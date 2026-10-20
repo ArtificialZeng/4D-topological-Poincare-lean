@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T18:11:30.763186+00:00
+Updated: 2026-10-20T18:12:20.911324+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,7 +40,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-NATIVE-SMOOTH-END-COLLAR | codex | IN_PROGRESS |  |
-| CX-ACTUAL-HEIGHT-COMPENSATED-FOOT | codex | IN_PROGRESS |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -709,7 +708,7 @@ External reservation development-pull-6efd7e53af0d42f9911780a9d8c37027: HANDED_O
 External reservation CX-ACTUAL-COMPACT-END-COLLAR: AUTHOR_COMPILED_ALL75_STD3_NATIVE_SMOOTH_TRACE_RESIDUAL — 
 External reservation CX-RELATIVE-NORMAL-HEIGHT-CALIBRATION: AUTHOR_COMPILED_ALL15_STD3_ACTUAL_SMOOTH_CALIBRATION — 
 External reservation CX-NATIVE-SMOOTH-END-COLLAR: ACTUAL_SCOPED_AUTHOR_PRODUCER — 
-External reservation CX-ACTUAL-HEIGHT-COMPENSATED-FOOT: ACTUAL_SCOPED_AUTHOR_PRODUCER — 
+External reservation CX-ACTUAL-HEIGHT-COMPENSATED-FOOT: AUTHOR_COMPILED_ORIGINAL_BOTHEND_ACTUAL_HEIGHT_COMPACT_CLOSED_EMBEDDING — 
 External reservation DS-137-ACTUAL-FOOT-CORNER-FRONTIER: EXACT_BOTH_FOOT_ACTUAL_FRONTIER_CORNER_CONSUMER — 
 External reservation development-pull-e702b88e358f4df9adad37e3a7602727: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-137-actual-foot-corner-frontier/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
