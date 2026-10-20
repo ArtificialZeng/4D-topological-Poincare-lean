@@ -1,3 +1,13 @@
+## Current accepted scoped progress: actual global protected collar (2026-10-21)
+
+Accepted L2 `b7f65f24f612bb8f12f5f43286ea1d4ffca73b80`: `Poincare4D.ActualGlobalProtectedCollar.exists_actual_global_protected_collar F n` supplies a genuine ONE-SIDED open collar of the original `frontier(physicalTail F(n+1))` into that SAME closed physical tail, with original zero/boundary preimage, whole image in `actualBand F n`, and BOTH literal physical-end laws on ONE c. Seventeen source/review commits are mapped in `coord/milestones/L2-ACTUAL-GLOBAL-PROTECTED-COLLAR-20261021/`. Terminal primary002 empty log and unique ALL4/std3 gate are reused with the fresh independent semantic PASS, not an all-library rebuild. Original theorem remains incomplete/unsubmitted.
+
+Authorship: Codex supplies actual all-frontier charts, local collars, expanded-region/single/finite pushes, extraction and final application; DeepSeek DS157 `361834535f3aec1041245dd3ccc69eb8dc7d9f21` supplies SAME actual finite patches and same-index peaked cutoffs, consuming DS156 protected bands. Root host repaired only source-text archival/manifest metadata after successful author math/audit; no mathematical recompile or attribution transfer. Historical step accounting is preserved.
+
+The new Codex generic `CollaredSideRegularClosed` (`0522fa374d79b90e499658b1dda39043601736f3`, primary004 empty, ALL11/std3) proves regular closedness and equality of the opposite frontier from the actual collar. Its application to the original tails is DeepSeek DS158, now dispatched in the existing isolated pull slot. Codex separately constructs generic ambient gluing of the two actual collars; the outside collar and the actual ambient bicollar remain missing. No ambient isotopy, relative handle exchange, Whitney/DET, geometric 2/3 cancellation or W proper product follows just from this milestone.
+
+Claude remains active on actual boundary psi, with receipts94/95 `openBook`/`orbitTiling`/`slabPhase_cover` author-compiled and committed (official4.35, standard3); no permission wait was observed. Codex target-window Phi work is now deriving the literal tube-exterior profile and correct marked cells, in a disjoint scope. Four-quadrant coverage or one arch profile does not yet supply Phi or full psi. The historical 45% work estimate/15% subjective delivery confidence was not remeasured from these local modules.
+
 # Actual project state — Git migration 2026-10-18
 
 ## Latest actual finite high-slab geometry acceptance
