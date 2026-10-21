@@ -1,0 +1,28 @@
+import ActualBoundaryPsiGlueTools
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric
+open DifferentialGeometry.Topology
+open Poincare4D.ActualCofaceSmallRadiusTransport
+open Poincare4D.ActualSignedRamifiedDesignBridge
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): gluing a map that is not constant on the fibres (`Bool → Unit`, identity upstairs). -/
+theorem control_glue_fibre : ∃ χ : Unit → Bool, Continuous χ ∧ ∀ p : Bool, χ ((fun _ => ()) p) = p :=
+  exists_glue continuous_const continuous_id (fun _ => ⟨true, rfl⟩) (fun p p' _ => Subsingleton.elim p p')
+
+/-- CONTROL 2 (must fail): the lower point of the small tube core claimed on the small boundary. -/
+theorem control_core (z : loopCircle) (h0 : ‖(0 : ℂ)‖ ≤ rhoTwo s) :
+    lowerS s (tubeAt s z 0 h0 : GlobalSelfPlumbing.Space s) ∈ radiusBoundary s (rho_pos s) (rho_protected s) :=
+  lowerS_mem_radiusBoundary s _ (fun z' w hw _ h => absurd h (by simp))
+
+/-- CONTROL 3 (must fail): the forced parent and coface pieces claimed to meet. -/
+theorem control_meet (a : FiniteKinkPorts.OuterTorus 1) (b : Parameters) :
+    smallSourceOuter s a = smallSourceCoface s b :=
+  (smallSourceOuter_ne_smallSourceCoface s a b).elim
+
+end Poincare4D.ActualBoundaryPsi
