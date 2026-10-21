@@ -1,0 +1,4 @@
+Absolute working directory: /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field
+Write math in source/NativeQNonaxisField.lean; final frozen exact target is source/NativeQNonaxisFieldTarget.lean.
+
+WHOLE q NONAXIS target (no orientedTube premise): raw qnorm²<3epsilon + posPart≠0 imply SAME canonical k.field(qχy)≠0. Split tube inside/outside internally. Inside use root exact original full qZ+DS189 actual coefficient; outside use actual q pullback, middle indicator0, posPart_qPerturbationField=0, theta>0. No Claude-axis/capture overlap. At most2 canonical definition/value adapters; no new successful qZ/coefficient/nonzero hypotheses. FIRST FIVE calls write proof source; no ≤40-call admin/API inventory. Final marker DS190_EXACT_WHOLE_QNONAXIS_FIELD_PROOF, never whole qball/cancellation. Root commits/registers/launches separately.
