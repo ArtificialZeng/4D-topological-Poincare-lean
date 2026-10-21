@@ -1,0 +1,61 @@
+Poincare4D.ActualFiberCompactification.val_image_branchFiber : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T)),
+  Subtype.val '' (Poincare4D.ActualResidualQuotient.rootActualRegions T).branchFiber b =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+'Poincare4D.ActualFiberCompactification.val_image_branchFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiberCompactification.preimage_boundaryImage : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ⁻¹'
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+        Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) =
+    Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) ∪
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet
+'Poincare4D.ActualFiberCompactification.preimage_boundaryImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiberCompactification.openPieceHomeomorph : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ↑(Poincare4D.ActualFiberCompactification.openPiece T) ≃ₜ ↑(Poincare4D.ActualFiberCompactification.quotientOpenPiece T)
+'Poincare4D.ActualFiberCompactification.openPieceHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ActualFiberCompactification.quotientFiber_classification : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (z : (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Space),
+  (∃ x ∉ (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet,
+      Poincare4D.ActualFiberCompactification.quotientFiber T z = {x}) ∨
+    ∃ b,
+      Poincare4D.ActualFiberCompactification.quotientFiber T z =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b
+'Poincare4D.ActualFiberCompactification.quotientFiber_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (z : (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Space)
+  (U : TopologicalSpace.Opens (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+  (hU : Poincare4D.ActualFiberCompactification.quotientFiber T z ⊆ ↑U),
+  (Poincare4D.ActualFiberCompactification.setInclusion U hU).Nullhomotopic
+'Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ↑(Poincare4D.ActualFiberCompactification.blockInterior T) ≃ₜ
+    ↑(Poincare4D.ActualFiberCompactification.quotientOpenPiece T)
+'Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v))
+  (hp :
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p ∈
+      Poincare4D.ActualFiberCompactification.blockInterior T),
+  ↑((Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph T)
+        ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p, hp⟩) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+      ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p)
+'Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

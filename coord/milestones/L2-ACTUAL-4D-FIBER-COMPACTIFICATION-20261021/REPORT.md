@@ -1,0 +1,5 @@
+# Original four-dimensional fiber compactification — scoped L2
+
+Claude proved the literal full-fiber boundary trace, exact saturated boundary preimage B ∪ L, actual quotient open-piece homeomorphism, explicit nullhomotopies of fiber inclusions into each given ambient open neighborhood, and the exact interior subspace of the pre-existing corrected block union. DeepSeek DS167 supplies the actual exterior quotient homeomorphism and is really consumed here. Independent Codex semantic review:26 checks PASS. All9 author/handoff/review commits imported with history; original Lean blobs checked unchanged.
+
+Four new integrated mathematical modules and a7-terminal full-type/axiom probe actually compiled on official Lean4.35.0. Author all-owned coverage:Claude83, separate DS167 supplier14; only standard three axioms. Existing dependency objects reused; this is not a clean whole-project build, intrinsic fiber contractibility, cellularity, whole-quotient recognition, ambient extension, Edwards shrinking, Casson standardness, DET or the original Poincare theorem. Human expert semantic confirmation and the core-engine acceptance seal are not claimed.

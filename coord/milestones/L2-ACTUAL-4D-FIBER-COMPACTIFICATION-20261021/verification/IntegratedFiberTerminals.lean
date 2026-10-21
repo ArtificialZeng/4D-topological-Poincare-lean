@@ -1,0 +1,16 @@
+import FiberContraction
+import BlockInterior
+#check @Poincare4D.ActualFiberCompactification.val_image_branchFiber
+#print axioms Poincare4D.ActualFiberCompactification.val_image_branchFiber
+#check @Poincare4D.ActualFiberCompactification.preimage_boundaryImage
+#print axioms Poincare4D.ActualFiberCompactification.preimage_boundaryImage
+#check @Poincare4D.ActualFiberCompactification.openPieceHomeomorph
+#print axioms Poincare4D.ActualFiberCompactification.openPieceHomeomorph
+#check @Poincare4D.ActualFiberCompactification.quotientFiber_classification
+#print axioms Poincare4D.ActualFiberCompactification.quotientFiber_classification
+#check @Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic
+#print axioms Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic
+#check @Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph
+#print axioms Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph
+#check @Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block
+#print axioms Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block
