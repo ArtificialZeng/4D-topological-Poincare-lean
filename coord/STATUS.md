@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T16:54:27.348501+00:00
+Updated: 2026-10-21T16:55:57.025184+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-GOOD-WIDTH-NUMERICS | claude | IN_PROGRESS | Continue current numeric/shrink/carrier work; commit exact numeric checkpoint then preauthorized final full Good assembly using actual DS195 publication. |
+| CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL | claude | READY | Same sole Claude author: continue unchanged raw-C nativeGoodCancelConstsTarget with actual numeric6f69c38c and actual DS1954b4d75c8; all required direct development inputs author-compiled. No reproof/permission wait. |
 | DS-196-NATIVE-QCHART-FLOW-ODE | deepseek | CLAIMED | Development pull claim development-pull-754e20694bcb412291dc05408b7bdbcc |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -987,8 +987,8 @@ External reservation development-pull-6de8e05c88d446118ba24e485320cfaa: HANDED_O
 External reservation CX-NATIVE-CANCEL-COMPLETE-FLOW: AUTHOR_ACTUAL_MAIN021_ALL4_PASS_TIMESTAMPS_EXPLICITLY_UNKNOWN — 
 External reservation CX-NATIVE-CANCEL-FLOW-LAWS: AUTHOR_COMPILED_SAME_ACTUAL_FIELD_GLOBAL_SMOOTH_FLOW — 
 External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: ACTIVE_PARENT_AWAITING_CHILD_PROOFS_NOT_A_WRITER — 
-External reservation CL-NATIVE-GOOD-WIDTH-NUMERICS: ACTUAL_ACK_SOURCE_MAIN_BUILD_SEEN — 
-External reservation CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL: WAITING_ONLY_ACTUAL_NUMERIC_CHECKPOINT_SIGN_NOW_REAL — 
+External reservation CL-NATIVE-GOOD-WIDTH-NUMERICS: AUTHOR_COMPILED_EXACT_NUMERICS_AND_FINAL_SHRINK_CARRIER_HELPERS — 
+External reservation CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL: EXACT_ALL14_FIELD_RAW_C_ASSEMBLY_ACTUAL_INPUTS_AVAILABLE — 
 External reservation CX-NATIVE-OTHERARM-NEWFLOW-ESCAPE: AUTHOR_COMPILED_ACTUAL_NEWFLOW_OPPOSITE_ARM_FINITE_ESCAPE — 
 External reservation DS-196-NATIVE-QCHART-FLOW-ODE: EXACT_SAME_NEW_FLOW_LOCAL_Q_DERIVATIVES_READY — 
 External reservation development-pull-754e20694bcb412291dc05408b7bdbcc: AWAITING_HANDOFF — Explicit development pull claim
