@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExit.lean:42:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PInnerAngularExit.coordinate_source`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExit.lean:117:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PInnerAngularExit.region_subset_pBall`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExit.lean:161:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Φ.toFun 0 ?x
+in the target expression
+  HasDerivAt (CancelModel.axial C.e₁ ∘ fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x))
+    ((CancelModel.dotL C.e₁) (PChartFlowRates.actualPVelocity k (↑(D.chart p hp).χ.symm x))) 0
+
+case hd₂
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+H : PRadialSignTargets.nativePRadialSignTarget
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+G : NativeGood C K hg hε hchart hlt
+Φ : Flow ℝ ↑(CappedCylinder ↑U)
+k : NativeCancelFieldAssembly.Parameters D F hp hq := parameters C K hg hε hchart hlt
+hΦ : ∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field
+ρs : ℝ
+hAs : C.data.ρA ≤ ρs
+hsB : ρs < C.data.ρB
+hsign :
+  ∀ (y : Fin 5 → ℝ),
+    morseNorm 5 y ≤ ρs ∨ ρs ≤ morseNorm 5 y ∧ morseNorm 5 y ≤ C.data.ρB ∧ K.τ ^ 2 / 4 ≤ CancelModel.axialDefect C.e₁ y →
+      PAngularControlTargets.pReversalWeight (parameters C K hg hε hchart hlt) y ≤ 1 / 10 ∧
+        radialDefectRate C.e₁ y (PChartFlowRates.actualPVelocity (parameters C K hg hε hchart hlt) y) ≤ 0 ∧
+          (radialDefectRate C.e₁ y (PChartFlowRates.actualPVelocity (parameters C K hg hε hchart hlt) y) = 0 →
+            radialDefect C.e₁ y = 0)
+hball : pInnerAngularRegion C K ρs ⊆ ↑(D.chart p hp).χ '' {y | morseNorm 5 y ^ 2 < 3 * ε}
+hinv : ContinuousOn (↑(D.chart p hp).χ.symm) (pInnerAngularRegion C K ρs)
+hRc : Continuous (radialDefect C.e₁)
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ pInnerAngularRegion C K ρs
+hR : x ∈ {x | radialDefect C.e₁ (↑(D.chart p hp).χ.symm x) = 0}
+hy : ↑(D.chart p hp).χ.symm x ∈ pInnerAngularCoordinates C K ρs
+hc :
+  HasDerivAt (fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x))
+    (PChartFlowRates.actualPVelocity k (↑(D.chart p hp).χ.symm x)) 0
+hd :
+  HasDerivAt (CancelModel.axial C.e₁ ∘ fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x))
+    ((CancelModel.dotL C.e₁) (PChartFlowRates.actualPVelocity k (↑(D.chart p hp).χ.symm x))) 0
+⊢ ∃ r, 0 < r ∧ HasDerivAt (fun s => CancelModel.axial C.e₁ (↑(D.chart p hp).χ.symm (Φ.toFun s x))) r 0
+'Poincare4D.NativeRelativeCriticalSwap.PInnerAngularExit.nativePInnerAngularExit_of_radialSign' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
