@@ -1,0 +1,1 @@
+DS192 PREPARATION ONLY: actual canonical original-flow sheet neighborhood for native Good width selection. Exact target already typechecked; mathematical proof remains OPEN. No FullCancelConsts or Good premise; no model launched here.

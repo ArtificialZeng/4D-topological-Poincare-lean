@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-192-native-sheet-neighborhood/source/NativeSheetNeighborhoodTarget.lean:31:5: warning: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-192-native-sheet-neighborhood/source/NativeSheetNeighborhoodTarget.lean:34:13: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-192-native-sheet-neighborhood/source/NativeSheetNeighborhoodTarget.lean:35:5: warning: Variable name `hchart` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hchart
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-192-native-sheet-neighborhood/source/NativeSheetNeighborhoodTarget.lean:36:5: warning: Variable name `hlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@nativeSheetNeighborhoodTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeSheetNeighborhoodTargets.nativeSheetNeighborhoodTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε),
+                ∃ r,
+                  0 < r ∧
+                    ∀ (v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))),
+                      ‖v‖ < r →
+                        ‖v‖ ^ 2 < ε ∧
+                          flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v ∈
+                              ↑(D.chart p hp).χ '' {y | morseNorm 5 y ^ 2 < 3 * ε} ∧
+                            0 <
+                              transitionAxial C.e₁
+                                (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v)
