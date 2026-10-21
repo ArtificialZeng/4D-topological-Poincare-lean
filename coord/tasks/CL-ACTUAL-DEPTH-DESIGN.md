@@ -1,7 +1,10 @@
 # CL-ACTUAL-DEPTH-DESIGN — proposal: compatible framed choices through depth (spec phase first)
 
-- Status: **proposed** (Claude, 2026-10-21). This is not dispatched, not started, and not a proof. The coordinator
-  decides priority and dispatch.
+- Status: **dispatched** by root `8bac9e4f6` (BRIEF `coord/dispatch/claude-actual-depth-design/BRIEF.md`) with a
+  CORRECTED contract: tubes are matched setwise at every depth, with the boundary marking pointwise, the deepest level
+  pointwise, and the increment supported in the standard depth-`D` tubes. Exclusive scope:
+  `research/git_claude/depth_design/`. The ACK is in that scope. The proposal text below is kept for the record. Its
+  item 2 (pointwise at all depths) is superseded by the BRIEF.
 - Owner (proposed): Claude, `agent/claude`. Proposed reviewer: Codex.
 - Proposed write scope:
   - `research/git_claude/depth_design/`;
