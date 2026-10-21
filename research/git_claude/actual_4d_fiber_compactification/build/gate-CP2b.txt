@@ -1,0 +1,51 @@
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockIn_mem_blockInterior_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInterior_eq_preimage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.homeomorph_mem_openPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.blockInterior	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	BlockInterior	16
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+blockInterior : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T)
+blockInterior_eq_preimage : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  blockInterior T =
+    (fun β => ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T) β)) ⁻¹' openPiece T
+blockInteriorHomeomorph : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  ↑(blockInterior T) ≃ₜ ↑(quotientOpenPiece T)
+blockInteriorHomeomorph_apply : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (β : ↑(blockInterior T)),
+  ↑((blockInteriorHomeomorph T) β) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+      ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T) ↑β)
+blockInteriorHomeomorph_block : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v))
+  (hp : (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p ∈ blockInterior T),
+  ↑((blockInteriorHomeomorph T)
+        ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p, hp⟩) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+      ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p)
+blockIn_mem_blockInterior_iff : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) p ∈ blockInterior T ↔
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p ∉
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+'Poincare4D.ActualFiberCompactification.blockInterior_eq_preimage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.blockInteriorHomeomorph_block' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

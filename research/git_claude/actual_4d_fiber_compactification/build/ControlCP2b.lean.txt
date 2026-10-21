@@ -1,0 +1,24 @@
+import BlockInterior
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualFiberCompactification
+
+open Set
+open Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected (BlockUnion)
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree)
+
+/-- CONTROL 1 (must fail): the WHOLE block union claimed homeomorphic to the quotient open piece. -/
+def control_whole_union (T : LevelTree) : BlockUnion T ≃ₜ quotientOpenPiece T :=
+  blockInteriorHomeomorph T
+
+/-- CONTROL 2 (must fail): the interior claimed to be all of the block union. -/
+theorem control_interior_univ (T : LevelTree) : blockInterior T = univ :=
+  rfl
+
+/-- CONTROL 3 (must fail): the open piece claimed to be the old complement `Lᶜ`, forgetting the boundary. -/
+theorem control_openPiece_complement (T : LevelTree) :
+    openPiece T = (CassonDesignRealization.ArbitraryTree.actualRegions T).limitSetᶜ :=
+  rfl
+
+end Poincare4D.ActualFiberCompactification
