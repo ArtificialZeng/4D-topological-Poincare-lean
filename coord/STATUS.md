@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T17:39:58.078411+00:00
+Updated: 2026-10-21T17:47:58.710230+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS196 exact obligation transferred to Codex after stopped second attempt; next distinct strict q-coefficient sign contract requires preparation. No live DS writer or claimed new proof. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Original DS196 all-three unchanged target now actually compiled by Codex recovery; new distinct strict q coefficient task in preparation for DeepSeek. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-196-NATIVE-QCHART-FLOW-ODE | codex | IN_PROGRESS | Codex independent recovery of unchanged original three-clause target, using only original Target definitions and compiled q bridge, excluding failed DS main. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -989,7 +988,7 @@ External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: LOCAL_ALL14_FIELD_OBJECTIVE_A
 External reservation CL-NATIVE-GOOD-WIDTH-NUMERICS: AUTHOR_COMPILED_EXACT_NUMERICS_AND_FINAL_SHRINK_CARRIER_HELPERS — 
 External reservation CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL: AUTHOR_COMPILED_EXACT_ALL14_NATIVE_GOOD — 
 External reservation CX-NATIVE-OTHERARM-NEWFLOW-ESCAPE: AUTHOR_COMPILED_ACTUAL_NEWFLOW_OPPOSITE_ARM_FINITE_ESCAPE — 
-External reservation DS-196-NATIVE-QCHART-FLOW-ODE: TRANSFERRED_EXACT_ORIGINAL_TARGET_AFTER_TWO_BOUNDED_API_STALLS — 
+External reservation DS-196-NATIVE-QCHART-FLOW-ODE: AUTHOR_COMPILED_BY_CODEX_RECOVERY_EXACT_ORIGINAL_ALL3 — 
 External reservation development-pull-754e20694bcb412291dc05408b7bdbcc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-196-native-qchart-flow-ode/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-QCHART-FLOW-BRIDGE: AUTHOR_COMPILED_ACTUAL_SAME_NEW_FIELD_Q_COORDINATE_BRIDGE — 
 External reservation CL-NATIVE-PANGULAR-CONTROL: AUTHOR_COMPILED_EXACT_PANGULAR_CONTROL — 
