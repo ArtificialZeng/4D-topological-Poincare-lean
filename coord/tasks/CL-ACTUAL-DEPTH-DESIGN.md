@@ -9,7 +9,7 @@
     diagnostic are proved, and the corrected contract is stated.
   - CP1 is DELIVERED: `650cc720b`. It proves the disjoint nested standard tubes, 3D invariance of domain, and that each
     frontier lies in its boundary-torus image.
-  - CP2 is DELIVERED (receipt DD-CP2): the finite supported pasting, and `depthDesignFamily T` for every `LevelTree`.
+  - CP2 is DELIVERED: `a22f5fa46`, receipt DD-CP2. It gives the finite supported pasting, and `depthDesignFamily T` for every `LevelTree`.
     It is finite only.
 - Owner (proposed): Claude, `agent/claude`. Proposed reviewer: Codex.
 - Proposed write scope:
