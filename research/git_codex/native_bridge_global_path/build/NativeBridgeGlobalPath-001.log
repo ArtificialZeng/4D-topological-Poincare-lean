@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_bridge_global_path/source/NativeBridgeGlobalPath.lean:40:2: error: Tactic `apply` failed: could not unify the conclusion of `Tendsto.eventually continuousAt_subtype_val`
+  ∀ᶠ (x : Subtype ?m.112) in 𝓝 ?m.113, ?m.119 ↑x
+with the goal
+  ∀ᶠ (y : ↑(g ⁻¹' Iic b)) in 𝓝 z, cls ↑y = cls ↑z
+
+Note: The full type of `Tendsto.eventually continuousAt_subtype_val` is
+  (∀ᶠ (y : ?m.115) in 𝓝 ↑?m.113, ?m.119 y) → ∀ᶠ (x : Subtype ?m.112) in 𝓝 ?m.113, ?m.119 ↑x
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hab : a ≤ b
+cls : ↑(CappedCylinder ↑U) → Option ↑(CappedCylinder ↑U)
+hbot : ∀ x ∈ F.bottom, cls x = none
+hstrip : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc a b → ∀ᶠ (y : ↑(CappedCylinder ↑U)) in 𝓝 x, cls y = cls x
+z : ↑(g ⁻¹' Iic b)
+⊢ ∀ᶠ (y : ↑(g ⁻¹' Iic b)) in 𝓝 z, cls ↑y = cls ↑z

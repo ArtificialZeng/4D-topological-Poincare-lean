@@ -1,0 +1,114 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge_of_bounded_path	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeBridgeGlobalPath.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.locallyConstant_classifier_sublevel	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalBoundedPaths.exists_bounded_original_seed_path	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeBridgeGlobalPath.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalBoundedPaths.exists_original_seed_path_regular_cut	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualOriginalBoundedPaths	2
+MODULE	NativeBridgeGlobalPath	3
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualOriginalBoundedPaths.exists_bounded_original_seed_path : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R R' : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), ∃ B γ, ∀ (t : ↑unitInterval), R'.function (γ t) < B
+'Poincare4D.ActualOriginalBoundedPaths.exists_bounded_original_seed_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalBoundedPaths.exists_original_seed_path_regular_cut : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R R' : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  R'.top_function = R.top_function →
+    ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (c : ℝ),
+      ∃ n,
+        c < R'.inputs.level n ∧
+          (∃ γ, ∀ (t : ↑unitInterval), R'.function (γ t) < R'.inputs.level n) ∧
+            R'.function
+                  ((Poincare4D.ProperCobordism.top ↑U) (Poincare4D.ActualOriginalLevelResidents.originalTopSeed R)) =
+                R.top_function (Poincare4D.ActualOriginalLevelResidents.originalTopSeed R) ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  R'.function x = R'.inputs.level n →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel R'.function x) ∧
+                (∀ (x : P),
+                    R'.bottom_function x = R'.inputs.level n →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R'.bottom_function x) ∧
+                  ∀ (x : ↥U),
+                    R'.top_function x = R'.inputs.level n →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                          (modelWithCornersSelf ℝ Poincare4D.Euclidean4) R'.top_function x
+'Poincare4D.ActualOriginalBoundedPaths.exists_original_seed_path_regular_cut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge_of_bounded_path : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      0 < ρ →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+            (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+            (D.chart p hp).k < (D.chart q hq).k → g p < g q) →
+          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+              (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+              (D.chart p hp).k = 1 →
+                (D.chart q hq).k = 1 →
+                  g p < g q →
+                    ∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          (D.chart q hq).leftModelSphere (Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D q),
+                      ∀ (t : ℝ),
+                        0 ≤ t →
+                          F.flow t x ∉
+                            ↑(D.chart p hp).χ ''
+                              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}) →
+            Set.InjOn g ↑crit →
+              ∀ {p₀ q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp₀ : p₀ ∈ crit),
+                (D.chart p₀ hp₀).k = 0 →
+                  g q ≤ a →
+                    ∀ (γ : Path p₀ q),
+                      (∀ (t : ↑unitInterval), g (γ t) ≤ b) →
+                        ∃ p q, ∃ (hp : p ∈ crit) (hq : q ∈ crit), F.nativeGoodPair p q hp hq
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge_of_bounded_path' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+
+SOURCE-EXPLICIT EXISTENTIAL/PATH BINDER CONTRACTS
+theorem exists_bounded_original_seed_path (R R' : OriginalRealization U)
+    (p : CappedCylinder (U:Set P)) :
+    ∃ B : ℝ, ∃ γ : Path p (top (U:Set P) (originalTopSeed R)),
+      ∀ t, R'.function (γ t)<B
+
+theorem exists_original_seed_path_regular_cut (R R' : OriginalRealization U)
+    (htop : R'.top_function=R.top_function)
+    (p : CappedCylinder (U:Set P)) (c : ℝ) :
+    ∃ n : ℕ, c<R'.inputs.level n ∧
+      (∃ γ : Path p (top (U:Set P) (originalTopSeed R)),
+        ∀ t,R'.function (γ t)<R'.inputs.level n) ∧
+      R'.function (top (U:Set P) (originalTopSeed R))=R.top_function (originalTopSeed R) ∧
+      (∀ x,R'.function x=R'.inputs.level n →
+        ¬IsCriticalPointAt nativeModel R'.function x) ∧
+      (∀ x,R'.bottom_function x=R'.inputs.level n →
+        ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R'.bottom_function x) ∧
+      (∀ x,R'.top_function x=R'.inputs.level n →
+        ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R'.top_function x)
+
+theorem exists_bridge_of_bounded_path (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : 0<ρ)
+    (hidx : ∀ p hp q hq,(D.chart p hp).k<(D.chart q hq).k → g p<g q)
+    (harm : ∀ p hp q hq,(D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →
+      ∀ x∈(D.chart q hq).χ '' (D.chart q hq).leftModelSphere (terminalEpsilon D q),
+      ∀ t,0≤t → F.flow t x∉(D.chart p hp).χ '' {y | morseNorm 5 y<ρ})
+    (hinj : InjOn g (crit:Set (CappedCylinder (U:Set P))))
+    {p₀ q : CappedCylinder (U:Set P)} (hp₀ : p₀∈crit) (hk₀ : (D.chart p₀ hp₀).k=0)
+    (hq : g q≤a) (γ : Path p₀ q) (hγ : ∀t,g (γ t)≤b) :
+    ∃ p q hp hq,F.nativeGoodPair p q hp hq
+

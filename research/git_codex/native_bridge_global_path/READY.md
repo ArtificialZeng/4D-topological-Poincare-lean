@@ -1,0 +1,3 @@
+# Ready for root locked commit
+
+Two math modules/145 lines; actual bounded original R/Rprime seed path and original cofinal cut, plus genuine fixed-D bounded-path bridge consumer. Mathematical003/002 and Audit001 ALL5/std3 PASS; no warnings. Same W, unchanged D/F; no entire compactstrip connectedness or producer path certificate. Three original failed receipts retained. Selected-cut D/F is explicitly OPEN because current constructor needs whole-window hB/hT; actual physical seed-low comparison is also not silently produced. Full diagnosis in EXACT_WINDOW_OBSTRUCTION.md. Frozen source hashes and root-relative allowlist recorded; author no Git mutation.
