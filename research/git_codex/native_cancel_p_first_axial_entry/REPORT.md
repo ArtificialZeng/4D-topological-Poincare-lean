@@ -1,0 +1,15 @@
+# Actual first axial-annulus entry — author compiled
+
+`PFirstAxialEntry.nativePFirstAxialEntryTarget_holds` proves the unchanged Target001. For the same original D/F/C/K/G and any actual flow Φ whose curves integrate the same canonical field, it selects one ρs, retaining the cutoff ≥9/10 and angular weight ≤1/10. Every point of the original inner-angular region reaches the literal χp-image annulus `{ρs≤N≤ρB ∧ axialDefect≤τ²/4}` at a nonnegative time; the whole preceding closed time interval remains in the literal χp-image closed ρB-ball.
+
+The proof uses the fixed inner-angular finite-exit producer once. Before an annulus hit, the closed ball is the union of the inner-angular region and annulus. At the outer sphere, the fixed actual inward-dot producer and the existing coordinate derivative give a strictly negative derivative of N². Closed-set continuation therefore supplies the stay segment internally; compactness of the actual annulus gives the first hit. No stay, first-hit or inwardness certificate is added to the frozen target.
+
+The geometric regions are actual chart images. Compactness and inverse-coordinate claims use the original chart source/target and actual χ inverse identities. The norm-square derivative composes the existing same-field coordinate-rate theorem with the existing differential of morseNorm². Φ and ρs are not reselected during the proof.
+
+Official Lean 4.35: Target001, Helpers003, Main002 and Audit001 exit 0. Audit001 covers all 30 declarations of the three mathematical modules (10+18+2), including private/generated declarations, with only propext/Classical.choice/Quot.sound, rejecting owned axioms, unsafe, partial and implementedBy. Its exact raw target and actual origin-entry/whole-prior-stay examples also pass. Receipt source/snapshot/log/environment/current local object bindings were checked without recompilation. Shared dependency objects were reused; an independent clean build of the full dependency bank was not performed.
+
+All failed attempts remain: two API probes; Helpers001 folded-membership and draft-helper errors; Helpers002 an unnecessary T2 inference through an old radius helper; Main001 folded strict-image membership inference. The diagnostic probe is excluded from the three-module accepted import graph. No failed source is represented as successful.
+
+The main barrier proof is a faithful port/specialization of reference CancelFlow 1834–1889. The tiny first-time and one-sided derivative proofs come from reference Isolate 975–985 and CancelFlow 53–75. Existing closed-step continuation comes from StripFlow. Exact reference paths, hashes and the fixed upstream commits a54676b4… and 8c97422b… are in PROVENANCE.json. Mathematical author: Codex; independent semantic review PENDING; human NOT_REVIEWED.
+
+This result ends at the stated axial annulus with the prior closed-ball stay. Whole p-ball exit, middle-tube entry, global escape, cancellation functions, products, Whitney/DET and the original Freedman theorem are not established by this module.

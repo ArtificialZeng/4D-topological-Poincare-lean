@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:33:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PFirstAxialEntry.closed_coordinate_source`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:53:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PFirstAxialEntry.mem_closedBall_of_target`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:57:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PFirstAxialEntry.inner_subset_closedBall`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.PFirstAxialEntry.annulus_subset_closedBall`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:85:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  morseNorm ?m.264 0
+in the target expression
+  0 ∈ {y | ρs ≤ morseNorm 5 y}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+ρs : ℝ
+hAs : C.data.ρA ≤ ρs
+hs0 : 0 < ρs
+hy : 0 ∈ {y | ρs ≤ morseNorm 5 y}
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:98:17: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:163:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Graph ?m.225 ?m.226) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Graph ?m.225 ?m.226
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:163:45: error: Type mismatch
+  -t
+has type
+  ℝ
+but is expected to have type
+  Graph ?m.225 ?m.226
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_first_axial_entry/source/NativePFirstAxialEntryHelpers.lean:163:24: error: linarith failed to find a contradiction
+X : Type u_1
+inst✝ : TopologicalSpace X
+γ : ℝ → X
+hγ : Continuous[_, inst✝] γ
+O : Set X
+hO : IsOpen[inst✝] O
+t : ℝ
+ht : γ t ∈ O
+δ : ℝ
+hδ : δ > 0
+hsub : Metric.ball t δ ⊆ γ ⁻¹' O
+s : ℝ
+hs : s ∈ Icc t (t + δ / 2)
+⊢ False
+failed
