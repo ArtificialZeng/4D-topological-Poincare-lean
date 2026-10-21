@@ -1589827,6 +1589827,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-21",
       "daily_calls": 13
+    },
+    {
+      "at": "2026-10-21T04:48:07.214779+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-4a052e10df7a430b8cd60c61f3256240",
+      "reason": "Author compiled 11a5c82eb4fa9c703990d0cfa3af24e91c68d41b"
+    },
+    {
+      "at": "2026-10-21T04:48:07.214792+00:00",
+      "kind": "author_compiled",
+      "task": "DS-170-NATIVE-BASIN-CAPTURED",
+      "candidate_sha": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+      "record_sha256": "67389e98e9f69499fde3cebe0f8a9ca84b98e0b7202c799f852578d2c2b9e97b"
     }
   ],
   "milestones": [
@@ -1590786,7 +1590799,7 @@
       "deepseek": 13
     }
   },
-  "updated_at": "2026-10-21T04:43:20.656509+00:00",
+  "updated_at": "2026-10-21T04:48:07.214820+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1630103,7 +1630116,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_ORIGINAL_NATIVE_BASIN_CAPTURED_GEOMETRIC_SEPARATION",
       "allowed_paths": [
         "research/git_deepseek/DS-170-native-basin-captured/"
@@ -1630118,20 +1630131,127 @@
       "spec_approved": true,
       "proof_accepted": false,
       "development_dependency_pins": [],
-      "next_step": "Development pull claim development-pull-4a052e10df7a430b8cd60c61f3256240",
-      "updated_at": "2026-10-21T04:43:18.739874+00:00",
+      "next_step": "Integration/root may commit this scope. The next native bridge work remains Codex-owned bottom/basin separation and the classifier; full terminal classification and the actual index-one entering arm remain open. This scope must not be described as a completed bridge or cancellation.",
+      "updated_at": "2026-10-21T04:48:07.214787+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-4a052e10df7a430b8cd60c61f3256240",
           "at": "2026-10-21T04:43:18.739876+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+          "at": "2026-10-21T04:48:07.214773+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T04:48:07.214788+00:00"
         }
       ],
-      "obligation_key": "original-native-index0-basin-versus-distinct-stable-captured-slice-disjoint"
+      "obligation_key": "original-native-index0-basin-versus-distinct-stable-captured-slice-disjoint",
+      "development_candidates": {
+        "DS-170-NATIVE-BASIN-CAPTURED": {
+          "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-170-NATIVE-BASIN-CAPTURED",
+            "candidate_sha": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+            "base_sha": "10d0129272814be6cbbcd2e58901de41420d3238",
+            "sources": {
+              "research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+              "research/git_deepseek/DS-170-native-basin-captured/source/Audit.lean": "43fcbd79d77fdf56ec7c986098a6682e26b398d87f6c4f9833dceb712e4326d5"
+            },
+            "build": {
+              "module": "NativeBasinCaptured",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/objects/NativeBasinCaptured.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured",
+              "started_at": "2026-10-21T04:46:44.597598+00:00",
+              "finished_at": "2026-10-21T04:46:49.468491+00:00",
+              "exit_code": 0,
+              "source_sha256": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+              "source_sha256_after": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/objects/NativeBasinCaptured.olean",
+              "olean_sha256": "2f5d5f13de6d7dc0aff0cac83231ecd1ef6af919bbf9fac8ac7682d7e3941fa6"
+            },
+            "dependency_pins": [],
+            "record_sha256": "67389e98e9f69499fde3cebe0f8a9ca84b98e0b7202c799f852578d2c2b9e97b",
+            "recorded_at": "2026-10-21T04:48:07.214741+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-170-NATIVE-BASIN-CAPTURED": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b"
+      },
+      "candidate_sha": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+      "base_sha": "10d0129272814be6cbbcd2e58901de41420d3238",
+      "host_commit": {
+        "candidate_sha": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+        "base_sha": "10d0129272814be6cbbcd2e58901de41420d3238",
+        "sources": {
+          "research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+          "research/git_deepseek/DS-170-native-basin-captured/source/Audit.lean": "43fcbd79d77fdf56ec7c986098a6682e26b398d87f6c4f9833dceb712e4326d5"
+        },
+        "build": {
+          "module": "NativeBasinCaptured",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/objects/NativeBasinCaptured.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured",
+          "started_at": "2026-10-21T04:46:44.597598+00:00",
+          "finished_at": "2026-10-21T04:46:49.468491+00:00",
+          "exit_code": 0,
+          "source_sha256": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+          "source_sha256_after": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-003.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/objects/NativeBasinCaptured.olean",
+          "olean_sha256": "2f5d5f13de6d7dc0aff0cac83231ecd1ef6af919bbf9fac8ac7682d7e3941fa6"
+        },
+        "next_step": "Integration/root may commit this scope. The next native bridge work remains Codex-owned bottom/basin separation and the classifier; full terminal classification and the actual index-one entering arm remain open. This scope must not be described as a completed bridge or cancellation.",
+        "manifest_sha256": "86d78b9bdf4b71ba17310b1f9493e0cca2265e5f9405d7e3f4d7cb51ff4bf359",
+        "committed_files": [
+          "research/git_deepseek/DS-170-native-basin-captured/READY.md",
+          "research/git_deepseek/DS-170-native-basin-captured/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-170-native-basin-captured/REPORT.md",
+          "research/git_deepseek/DS-170-native-basin-captured/build/Audit-001.json",
+          "research/git_deepseek/DS-170-native-basin-captured/build/Audit-001.log",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-001.json",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-001.log",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-002.json",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-002.log",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-003.json",
+          "research/git_deepseek/DS-170-native-basin-captured/build/NativeBasinCaptured-003.log",
+          "research/git_deepseek/DS-170-native-basin-captured/environment/build.py",
+          "research/git_deepseek/DS-170-native-basin-captured/environment/environment.json",
+          "research/git_deepseek/DS-170-native-basin-captured/source/Audit.lean",
+          "research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean"
+        ]
+      }
     },
     "development-pull-4a052e10df7a430b8cd60c61f3256240": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-170-NATIVE-BASIN-CAPTURED"
@@ -1630147,7 +1630267,8 @@
       "lease_token": "99432f43443a4aaab3aa276daa046dca",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T04:43:18.739857+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+      "released_at": "2026-10-21T04:48:07.214766+00:00"
     }
   },
   "recovery": {
@@ -1631655,6 +1631776,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "eb5433c3ebde6eb7f3d04001520f2efa5b2d7f2f141915dd794bec3d5bed4b31",
       "updated_at": "2026-10-21T04:28:17.089889+00:00"
+    },
+    "original-native-index0-basin-versus-distinct-stable-captured-slice-disjoint": {
+      "task_id": "DS-170-NATIVE-BASIN-CAPTURED",
+      "candidate_sha": "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "67389e98e9f69499fde3cebe0f8a9ca84b98e0b7202c799f852578d2c2b9e97b",
+      "updated_at": "2026-10-21T04:48:07.214759+00:00"
     }
   },
   "dispatch_context_policy": {
