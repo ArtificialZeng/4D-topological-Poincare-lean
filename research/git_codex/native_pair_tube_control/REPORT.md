@@ -1,0 +1,5 @@
+# Actual original pair-tube control
+
+Port of reference EqualIndexPosition1077–1200. Main003 exit0/emptylog, unique Audit001 exit0, ALL13/std3 (includes generated/private definitions, not progress count). The actual same D/F finite-stage sphere separation and small-ball arm avoidance produce internally a positive-width whole left tube avoiding the actual closed half-ball union for every time of the entire compact interval. Both transported thick tubes are disjoint at the original common level; all smaller positive widths also work. Full boundary-native original W, no Boundaryless.
+
+The required sphere separation/arm inputs are still supplied explicitly from the actual finite stage; this does not produce that stage, a global field, an admissible boundary Morse function, all-pairs no-ball, cancellation, product, or Poincare. Main001–002 errors and logs retained; no unchanged-gate repeat, old sources not edited. Direct frozen native baseline ff37ddebe and source-derived environment reused, no global bank rebuild. Next: actual all-pair uniform width plus uniform shrink, preserve transported tubes using real flow comparison, then DS175 max-visited-point argument.
