@@ -1,0 +1,126 @@
+AUDIT	_private.NativeTrajectoryCutoffRadius.0.Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius._simp_1_4	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.throughBall.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.thick.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeTrajectoryCutoffRadius	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+BINDER	0	P	structural
+BINDER	1	inst._@.ActualNativeTrajectoryCutoff.3297395673._hygCtx._hyg.3	structural
+BINDER	2	inst._@.ActualNativeTrajectoryCutoff.3297395673._hygCtx._hyg.6	structural
+BINDER	3	inst._@.ActualNativeTrajectoryCutoff.3297395673._hygCtx._hyg.10	structural
+BINDER	4	inst._@.ActualNativeTrajectoryCutoff.3297395673._hygCtx._hyg.36	structural
+BINDER	5	U	structural
+BINDER	6	g	structural
+BINDER	7	a	structural
+BINDER	8	b	structural
+BINDER	9	crit	structural
+BINDER	10	inst._@.ActualNativeTrajectoryCutoff.3297395673._hygCtx._hyg.66	structural
+BINDER	11	hf	structural
+BINDER	12	D	reducible-defeq
+BINDER	13	F	structural
+BINDER	14	hint	reducible-defeq
+BINDER	15	P₀	structural
+BINDER	16	P₁	structural
+BINDER	17	hP	structural
+BINDER	18	hdisj	structural
+BINDER	19	c	structural
+BINDER	20	ε	structural
+BINDER	21	hc	structural
+BINDER	22	hcU	reducible-defeq
+BINDER	23	hε	structural
+BINDER	24	hεr	reducible-defeq
+BINDER	25	hcε	structural
+BINDER	26	r'	structural
+BINDER	27	hr'	reducible-defeq
+BINDER	28	hnocommon	reducible-defeq
+HYPOTHESES-EQUAL	all 29 binders
+@Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  [SigmaCompactSpace ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)],
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+      (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+          ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+            Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) →
+        ∀ (P₀ P₁ : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+          (∀ p ∈ crit, p ∈ P₀ ∨ p ∈ P₁) →
+            (∀ p ∈ P₀, p ∈ P₁ → False) →
+              ∀ {c ε : ℝ},
+                c ∈ Set.Ioo a b →
+                  (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                      ∀ y ∈ D.smallBall p hp, g y ≠ c) →
+                    0 < ε →
+                      (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                          (D.chart p hp).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm p hp ^ 2) →
+                        (∀ p ∈ crit, (g p < c → g p + ε < c) ∧ (c < g p → c < g p - ε)) →
+                          ∀ (r' : (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → p ∈ crit → ℝ),
+                            (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                                (D.chart p hp).r₀ < r' p hp) →
+                              (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+                                  (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                  p ∈ P₀ →
+                                    q ∈ P₁ →
+                                      ∀
+                                        x ∈
+                                          ↑(D.chart p hp).χ ''
+                                            {y |
+                                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y <
+                                                r' p hp},
+                                        ∀ (t : ℝ),
+                                          F.flow t x ∉
+                                            ↑(D.chart q hq).χ ''
+                                              {y |
+                                                DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y <
+                                                  r' q hq}) →
+                                ∃ μ ρ,
+                                  (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                                      (D.chart p hp).r₀ < ρ p hp ∧ ρ p hp ≤ r' p hp ∧ ρ p hp ^ 2 ≤ 2 * ε) ∧
+                                    ContMDiffOn Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ)
+                                        (↑⊤) μ (g ⁻¹' Set.Ioo a b) ∧
+                                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), μ x ∈ Set.Icc 0 1) ∧
+                                        (∀ x ∈ g ⁻¹' Set.Ioo a b, (mfderiv% μ x) (D.V x) = 0) ∧
+                                          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                                              p ∈ P₀ →
+                                                ∀
+                                                  x ∈
+                                                    ↑(D.chart p hp).χ ''
+                                                      {y |
+                                                        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                                                            y <
+                                                          ρ p hp},
+                                                  μ x = 0) ∧
+                                            (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                                                p ∈ P₁ →
+                                                  ∀
+                                                    x ∈
+                                                      ↑(D.chart p hp).χ ''
+                                                        {y |
+                                                          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                                                              y <
+                                                            ρ p hp},
+                                                    μ x = 1) ∧
+                                              (∀
+                                                  x ∈
+                                                    ModelWithCorners.boundary
+                                                      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U),
+                                                  g x ∈ Set.Ioo a b →
+                                                    ∀ᶠ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) in nhds x,
+                                                      μ y = 0) ∧
+                                                (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                    (hp : p ∈ crit),
+                                                    p ∈ P₀ → ∀ x ∈ F.throughBall p hp (ρ p hp) c, μ x = 0) ∧
+                                                  ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                    (hp : p ∈ crit),
+                                                    p ∈ P₁ → ∀ x ∈ F.throughBall p hp (ρ p hp) c, μ x = 1
+'Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_trajectoryCutoff_with_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WATCH reason=done exit=0 maxRSS_KB=3747248 elapsed=6s

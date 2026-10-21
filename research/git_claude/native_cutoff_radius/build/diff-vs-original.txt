@@ -1,0 +1,104 @@
+# diff: Codex ActualNativeTrajectoryCutoff.lean (read-only; committed at 4605ecf75a7df35a0d57b66c2f4abab7dccf60ae, blob 96075940950b8d602d7598fdd50cef550ea4813d = working tree) vs this scope's NativeTrajectoryCutoffRadius.lean
+--- original
++++ with-radius
+@@ -1,10 +1,31 @@
+ import NativeBoundaryFlowAvoidance
+ 
++/-!
++# CL-NATIVE-CUTOFF-RADIUS: the actual invariant trajectory cutoff RETAINING its open radius room
++
++Root dispatch `0c4e98116`. This is a local faithful port of Codex's read-only
++`Poincare4D.NativeRelativeCriticalSwap.exists_native_trajectoryCutoff` (`ActualNativeTrajectoryCutoff.lean`, frozen
++native scope `ff37ddebe`). It has EXACTLY the same hypotheses. Its proof already constructs actual radii
++`ρ p hp` with `r₀ < ρ ≤ r'` and `ρ² ≤ 2ε`, and the original statement discards them.
++
++`exists_native_trajectoryCutoff_with_radius` RETURNS that `ρ` with its bounds. Its two 0/1 clauses are stated on
++the ACTUAL `ρ`-balls `χ '' {‖y‖ < ρ}`, not weakened back to the old `smallBall` (radius `r₀`). Two clauses are added:
++`μ = 0` / `1` on the WHOLE `F.throughBall p hp (ρ p hp) c`, from the existing `hmemA₀`/`hmemA₁` and `hμA₀`/`hμA₁`.
++Everything else is the original proof, verbatim: the compact-set separation, the regular-level projection, and the
++flow-invariant smooth `μ`. `build/diff-vs-original.txt` is the full diff.
++
++The consumer is the critical-point lowering port (reference `Cancellation/Setup/Isolate.lean`, `exists_lower_q`
++1408ff). That port needs radii `ρ > r₀`, so that an actual smaller-radius Morse neighbourhood can be chosen after
++lowering. The output still depends on the actual no-common-orbit input `hnocommon`, which the all-pairs geometry
++supplies when specialized. This module does NOT lower or cancel critical points, and does NOT prove admissible
++Morse data, collars, Whitney/DET, a product or Poincaré.
++-/
++
+ noncomputable section
+ set_option autoImplicit false
+ open Set Function Filter Topology TopologicalSpace
+ open scoped Manifold ContDiff Classical
+-namespace Poincare4D.NativeRelativeCriticalSwap
++namespace Poincare4D.NativeRelativeCriticalSwap.CutoffRadius
+ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+ open DifferentialGeometry.Topology.Morse.CellAttachment
+ open DifferentialGeometry.Topology.GradientLikeStrip
+@@ -18,7 +39,7 @@
+ private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+   change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+   infer_instance
+-theorem exists_native_trajectoryCutoff [SigmaCompactSpace (CappedCylinder (U:Set P))]
++theorem exists_native_trajectoryCutoff_with_radius [SigmaCompactSpace (CappedCylinder (U:Set P))]
+     (hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) {D : GradientLikeStrip fiveModel g a b crit} (F:RelativeGradientFlow D)
+     (hint:∀p hp x,x∈(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R'→
+       nativeModel.IsInteriorPoint x) (P₀ P₁ : Set (CappedCylinder (U:Set P)))
+@@ -30,12 +51,16 @@
+     (hnocommon : ∀ p hp q hq, p ∈ P₀ → q ∈ P₁ →
+       ∀ x ∈ (D.chart p hp).χ '' {y | morseNorm 5 y < r' p hp}, ∀ t,
+         F.flow t x ∉ (D.chart q hq).χ '' {y | morseNorm 5 y < r' q hq}) :
+-    ∃ μ : (CappedCylinder (U:Set P)) → ℝ, ContMDiffOn fiveModel 𝓘(ℝ, ℝ) ∞ μ (g ⁻¹' Ioo a b) ∧ (∀ x, μ x ∈ Icc 0 1) ∧
+-      (∀ x ∈ g ⁻¹' Ioo a b, (mfderiv fiveModel 𝓘(ℝ, ℝ) μ x) (D.V x) = 0) ∧
+-      (∀ p hp, p ∈ P₀ → ∀ x ∈ D.smallBall p hp, μ x = 0) ∧
+-      (∀ p hp, p ∈ P₁ → ∀ x ∈ D.smallBall p hp, μ x = 1) ∧
++    ∃ μ : (CappedCylinder (U:Set P)) → ℝ, ∃ ρ : ∀ p ∈ crit, ℝ,
++      (∀ p hp, (D.chart p hp).r₀ < ρ p hp ∧ ρ p hp ≤ r' p hp ∧ ρ p hp ^ 2 ≤ 2 * ε) ∧
++      ContMDiffOn fiveModel 𝓘(ℝ, ℝ) ∞ μ (g ⁻¹' Ioo a b) ∧ (∀ x, μ x ∈ Icc 0 1) ∧
++      (∀ x ∈ g ⁻¹' Ioo a b, (mfderiv fiveModel 𝓘(ℝ, ℝ) μ x) (D.V x) = 0) ∧
++      (∀ p hp, p ∈ P₀ → ∀ x ∈ (D.chart p hp).χ '' {y | morseNorm 5 y < ρ p hp}, μ x = 0) ∧
++      (∀ p hp, p ∈ P₁ → ∀ x ∈ (D.chart p hp).χ '' {y | morseNorm 5 y < ρ p hp}, μ x = 1) ∧
+       (∀ x∈nativeModel.boundary (CappedCylinder (U:Set P)), g x∈Ioo a b→
+-        ∀ᶠ y in 𝓝 x, μ y=0) := by
++        ∀ᶠ y in 𝓝 x, μ y=0) ∧
++      (∀ p hp, p ∈ P₀ → ∀ x ∈ F.throughBall p hp (ρ p hp) c, μ x = 0) ∧
++      (∀ p hp, p ∈ P₁ → ∀ x ∈ F.throughBall p hp (ρ p hp) c, μ x = 1) := by
+   classical
+   have : LocallyCompactSpace (ModelProd Euclidean4 (EuclideanHalfSpace 1)) := fiveModel.locallyCompactSpace
+   have : LocallyCompactSpace (CappedCylinder (U:Set P)) :=
+@@ -203,7 +228,8 @@
+     · refine (hνπ x).congr_of_eventuallyEq ?_
+       filter_upwards [hΩopen.mem_nhds hxΩ] with y hy
+       exact hμΩ y hy
+-  refine ⟨μ, fun x hx => (hsmooth x hx).contMDiffWithinAt, ?_, ?_, ?_, ?_, ?_⟩
++  refine ⟨μ, ρ, fun p hp => ⟨hρ₀ p hp, hρr' p hp, hρε p hp⟩,
++    fun x hx => (hsmooth x hx).contMDiffWithinAt, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+   · intro x
+     simp only [hμ]
+     split_ifs
+@@ -228,13 +254,9 @@
+     · filter_upwards [hflow0 (F.regularFlowDomain c) hΩopen hxΩ] with s hs
+       rw [hμΩ _ hs, hμΩ x hxΩ, F.π_flow hf hcI hcU hxΩ hs]
+   · intro p hp hpP x hx
+-    refine hμA₀ x ((hmemA₀ x).2 ⟨p, hp, hpP, ?_⟩)
+-    refine F.mem_throughBall_of_mem_ball p hp (hρR' p hp) ?_
+-    exact image_mono (fun y (hy : morseNorm 5 y < _) => hy.trans (hρ₀ p hp)) hx
++    exact hμA₀ x ((hmemA₀ x).2 ⟨p, hp, hpP, F.mem_throughBall_of_mem_ball p hp (hρR' p hp) hx⟩)
+   · intro p hp hpP x hx
+-    refine hμA₁ x ((hmemA₁ x).2 ⟨p, hp, hpP, ?_⟩)
+-    refine F.mem_throughBall_of_mem_ball p hp (hρR' p hp) ?_
+-    exact image_mono (fun y (hy : morseNorm 5 y < _) => hy.trans (hρ₀ p hp)) hx
++    exact hμA₁ x ((hmemA₁ x).2 ⟨p, hp, hpP, F.mem_throughBall_of_mem_ball p hp (hρR' p hp) hx⟩)
+ 
+   · intro x hx hxg
+     have hxΩ := F.boundary_mem_regularFlowDomain hint hx hxg (c:=c)
+@@ -243,5 +265,9 @@
+       (F.continuous_π hf c).continuousAt.preimage_mem_nhds (hN₀.mem_nhds hπN)] with y hyΩ hyN
+     rw [hμΩ y hyΩ]
+     exact hνN₀ (F.π c y) hyN
++  · intro p hp hpP x hx
++    exact hμA₀ x ((hmemA₀ x).2 ⟨p, hp, hpP, hx⟩)
++  · intro p hp hpP x hx
++    exact hμA₁ x ((hmemA₁ x).2 ⟨p, hp, hpP, hx⟩)
+ 
+-end Poincare4D.NativeRelativeCriticalSwap
++end Poincare4D.NativeRelativeCriticalSwap.CutoffRadius
