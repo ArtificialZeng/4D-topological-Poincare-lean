@@ -1,4 +1,5 @@
 import NativeCancelZetaLowerBoundTarget
+import NativeMiddleCarrierCharacterization
 
 /-!
 # CL-NATIVE-CANCEL-ZETA-LOWER-BOUND: the actual positive ζ lower bound on the canonical p-annulus
@@ -26,9 +27,10 @@ No ζ-nonzero, compactness or lower-bound certificate is an input.
 **Independent level bound.** On the annulus,
 `g(χ_p y) = g p + ‖y‖²/2 ∈ [c₁ − η/4, c₁ + η/4] ⊆ Icc (c₁ − η/2) (c₂ + η/2)`.
 
-**CP3**, the exact target, still needs DS191's
-`NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube`, which is not yet published. Only its `←`
-direction is needed: oriented, at that level and `‖ζ‖ ≤ δ'` implies the carrier. It is NOT reproved here.
+**CP3, the exact target.** Each requested point is oriented, has `‖ζ‖ ≤ δ'`, and has the annulus level. So it lies in
+the carrier, by the `←` direction of DS191's published
+`NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube` (DeepSeek author host commit `5a112742f`,
+source `f3dddb8e…`, object `7150fcd3…`). That supplier is imported and NOT reproved. The CP1/CP2 minimum then applies.
 
 Not claimed: that the current widths are Good, escape of the new S, cancellation, a product, DET or Freedman.
 -/
@@ -190,5 +192,18 @@ theorem carrier_annulus_zeta_lower_bound [T2Space P] {p q : CappedCylinder (U:Se
   · obtain ⟨y₀, hy₀, hmin⟩ := hBc.exists_isMinOn hBne hcont
     exact ⟨‖k.middle.ζ ((D.chart p hp).χ y₀)‖, hpos y₀ hy₀,
       fun y h1 h2 h3 h4 => hmin (show y ∈ B from ⟨h1, h2, h3, h4⟩)⟩
+
+/-- **CP3: the actual positive ζ lower bound on the canonical p-annulus** (native reference `exists_mζ`). It proves
+EXACTLY root's `NativeCancelZetaLowerBoundTargets.nativeCancelZetaLowerBoundTarget`, with the explicit Hausdorff
+binder. -/
+theorem nativeCancelZetaLowerBoundTarget_proof [T2Space P] :
+    NativeCancelZetaLowerBoundTargets.nativeCancelZetaLowerBoundTarget (P := P) (U := U) (g := g) (a := a)
+      (b := b) := by
+  unfold NativeCancelZetaLowerBoundTargets.nativeCancelZetaLowerBoundTarget
+  intro p q D F hp hq hg ε hε hchart hlt C k
+  obtain ⟨m, hm, hmin⟩ := carrier_annulus_zeta_lower_bound D F hp hq hg hε hchart hlt C
+  refine ⟨m, hm, fun y h1 h2 h3 hT hζ => hmin y h1 h2 h3 ?_⟩
+  exact (NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube D F hq k.middle hg
+    ((D.chart p hp).χ y) hT).2 ⟨annulus_level_mem D F hp hq hg hε hchart hlt C h1 h2, hζ⟩
 
 end Poincare4D.NativeRelativeCriticalSwap.CancelZetaLowerBound
