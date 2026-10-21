@@ -1,0 +1,7 @@
+# Actual same-new-field q-chart bridge
+
+Official Lean4.35 Target001/main001/Audit001 all exit0, ALL9 owned/private/generated declarations standard3/safety; named exact raw consumer also passes. No old library rebuild. The raw local statement preserves original physical-boundary W, literal actual k.field, any existing same-field Flow/integral curves, and the entire actual q-ball including origin/axes. It does not assume the desired derivative, Good, a stay/escape certificate or Boundaryless.
+
+The proof uses the existing fiveModel HasMFDerivAt.comp/HasFDerivAt bridge, actual normal-chart domain/inverse, and already-proved k.pullback_field_q_of_sq_lt. It does not replace S by old D.V or reprove generic chain rule. actualQVelocity is literally the old q-pullback right side, definitionally equal to DS196 qCancellationModel; no change to its raw three-clause target. The root-owned module deliberately imports no unproved DS196 main or target, avoiding a cyclic development dependency. It proves ONLY DS196 first coordinate derivative; q-positive-norm and axial formulas remain DeepSeek's original task.
+
+Actual DS196 predecessor stopped at STEP_LIMIT after API search and zero main compilations; its2862-byte sorry draft is retained and NOT counted as a proof. This new checked proof is Codex's contribution, with supplier provenance retained. The unchanged DS196 may resume only on this actual compiled bridge and a bounded concrete algebra plan. Human expert NOT_REVIEWED; independent milestone review PENDING; full original theorem NOT_COMPLETE.

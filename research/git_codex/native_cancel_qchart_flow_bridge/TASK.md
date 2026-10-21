@@ -1,0 +1,1 @@
+Exact current consumer: DS196 first local q-coordinate derivative for SAME new cancellation k.field. Preserve DS196 original three-clause target; this actual bridge supplies only first clause, no Good/Boundaryless/desired derivative input. Reuses actual q-pullback and the existing manifold chain rule. DS196 draft remains preserved; no writer is live there.
