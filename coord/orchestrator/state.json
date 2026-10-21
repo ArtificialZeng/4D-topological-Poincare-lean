@@ -1592399,6 +1592399,15 @@
       "Claude_fullGood_sha": "ebb4c70ef875bb84f76cd5f00d29768c45d14447",
       "Claude_gate_all": 66,
       "full_original": false
+    },
+    {
+      "at": "2026-10-21T17:20:13.670757+00:00",
+      "kind": "Claude_actual_pangular_successor_prepared",
+      "spec_sha": "7cf4e2d94a2236d72f08e3022a6eca90e3813e72",
+      "setup_sha": "2103e9101dd3e8a1ab2e0c598875d21d5637bd7b",
+      "packet_sha": "6f4023661d851dd033fa48ffd3db69b816c532ca",
+      "fullGood_actual": "ebb4c70ef875bb84f76cd5f00d29768c45d14447",
+      "actual_delivery": false
     }
   ],
   "milestones": [
@@ -1593388,7 +1593397,7 @@
       "deepseek": 46
     }
   },
-  "updated_at": "2026-10-21T17:14:25.693162+00:00",
+  "updated_at": "2026-10-21T17:20:13.670764+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1640348,6 +1640357,33 @@
       "development_heads": {
         "CX-NATIVE-QCHART-FLOW-BRIDGE": "312630139cfbf80de895979019ccf86364ded5ec"
       }
+    },
+    "CL-NATIVE-PANGULAR-CONTROL": {
+      "id": "CL-NATIVE-PANGULAR-CONTROL",
+      "owner": "claude",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "state": "READY",
+      "status": "EXACT_Good_CONTROLLED_P_ANGULAR_CONSUMER_READY",
+      "allowed_paths": [
+        "research/git_claude/native_pangular_control/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL"
+      ],
+      "source_inputs": [
+        "7cf4e2d94a2236d72f08e3022a6eca90e3813e72",
+        "2103e9101dd3e8a1ab2e0c598875d21d5637bd7b",
+        "ebb4c70ef875bb84f76cd5f00d29768c45d14447"
+      ],
+      "packet_sha": "6f4023661d851dd033fa48ffd3db69b816c532ca",
+      "prompt_path": "coord/dispatch/claude-native-pangular-control/PROMPT.md",
+      "theorem_statement": "import NativeGoodCancelConsts\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.PAngularControlTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen CanonicalCancelConsts CancelBufferCone GoodCancelConsts NativeFullCancelConstsTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\ndef pReversalWeight {p q : CappedCylinder (U:Set P)}\n    {D : GradientLikeStrip fiveModel g a b {p,q}} {F : RelativeGradientFlow D}\n    {hp : p∈({p,q}:Finset (CappedCylinder (U:Set P)))}\n    {hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))}\n    (k : NativeCancelFieldAssembly.Parameters D F hp hq) (y : Fin 5→ℝ) : ℝ :=\n  if (D.chart p hp).χ y∈k.middle.orientedTube then\n    k.middle.β ((D.chart p hp).χ y)*k.middle.ψ ((D.chart p hp).χ y) else 0\n\n/-- Actual first p-side angular Lyapunov control. Good has already been\nproduced; no desired rho, weight bound or chart/plateau identity is a premise. -/\ndef nativePAngularControlTarget [_instT2 : T2Space P] : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)\n    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}\n    (hε : 0<ε)\n    (hchart : ∀ r hr,(D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)\n    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε)\n    (_G : NativeGood C K hg hε hchart hlt),\n    let k := parameters C K hg hε hchart hlt\n    ∃ ρs : ℝ, C.data.ρA≤ρs ∧ ρs<C.data.ρB ∧\n      (∀ y : Fin 5→ℝ,morseNorm 5 y≤ρs →\n        9/10≤CancelModel.ψp C.data.ρA C.data.ρB y) ∧\n      ∀ y : Fin 5→ℝ,\n        (morseNorm 5 y≤ρs ∨\n          (ρs≤morseNorm 5 y ∧ morseNorm 5 y≤C.data.ρB ∧\n            K.τ^2/4≤CancelModel.axialDefect C.e₁ y)) →\n        pReversalWeight k y≤1/10\n\n#check @nativePAngularControlTarget\n#print nativePAngularControlTarget\nend Poincare4D.NativeRelativeCriticalSwap.PAngularControlTargets\n",
+      "created_at": "2026-10-21T17:20:13.670360+00:00",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "mathematical_source": "Reference CancelFlow1246–1285 and1620–1649 before p radial Lyapunov finite exit",
+      "next_step": "Actual sole original author ACK/source/compiler; produce radius and actual reversal-weight bound for SAME Good K. No waiting for fullGood routine review."
     }
   },
   "recovery": {
