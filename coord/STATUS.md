@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:48:34.003418+00:00
+Updated: 2026-10-21T00:49:43.288618+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -41,7 +41,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
-| CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Currently derives actual positive-clock whole-foot strip from SAME coherentS/extendedneatcharts; generic quotientxI deferred, no oldA-to-Aplus pair homeomorphism. |
+| CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | DS-162-ACTUAL-QUARTER-CORNER-MARKINGS | deepseek | CLAIMED | Development pull claim development-pull-2ac8a8a0b0f947d5813409c16beb99dc |
 
@@ -826,7 +826,7 @@ External reservation development-pull-462e17e99b4e43ea9d76f4e10d9518d2: HANDED_O
 External reservation development-pull-3873ba5df5f7435da2eae7b8bdb9ec80: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
 External reservation CX-TARGET-WINDOW-GROOVE-FLATTENING: AUTHOR_COMPILED — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PRODUCT: INTERNAL_AUTHOR_ACTIVE — 
-External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: INTERNAL_AUTHOR_ACTIVE — 
+External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: SCOPED_LOCAL_SUPPLIER_ACCEPTED_FULL_EXCHANGE_MISSING — 
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUADRANT-SEED: AUTHOR_COMPILED_JOINT_INPUT — 
 External reservation DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING: EXACT_ORIGINAL_OUTER_FACE_CONSUMER_READY — 
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: AUTHOR_COMPILED — 
