@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T13:46:47.314987+00:00
+Updated: 2026-10-21T13:49:32.694865+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual API tools after compaction, no permissionwait. Scoped CP1 guidance actually queued message118, not yet read. |
-| deepseek | BUSY | 2026-10-21T11:41:48.859080+00:00 | Actual DS188 exclusive headless worker and runner PID verified; API reads, no source yet. |
+| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Original author actually read CP1 guidance message118 and replied it will write proof directly; no permissionwait, newproof not yet compiled. |
+| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | DS188 bounded output stop with actual uncompiled draft; preserved and transferred to separate Codex repair. No live writer; no same-task retry. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -45,6 +45,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-PBALL-NONZERO | claude | IN_PROGRESS | Actual wholepball mathematical proof; includes allthreecheckpoints, no reviewwait. Prepare exact outside-balls successor before this ends. |
 | CL-NATIVE-CANCEL-OUTSIDE-NONZERO | claude | READY | After current sole author p-ball handoff, ACK and prove actual same S nonzero outside p/q model balls on actual closed height strip. |
+| CX-DS188-NATIVE-QSCALE-RECOVERY | codex | IN_PROGRESS | Actually compile faithful CP2 target; no desired hstay/scale input; one new-owned gate only after real proof compiles. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -955,9 +956,10 @@ External reservation CX-NATIVE-CANCEL-FIELD-ASSEMBLY: AUTHOR_COMPILED —
 External reservation CX-NATIVE-CANONICAL-CANCEL-CONSTS: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-QSTAY-ORIGINAL-CHECKPOINT: AUTHOR_COMPILED — 
 External reservation DS-187-CP1-PARTIAL: AUTHOR_COMPILED_PARTIAL_ONLY — 
-External reservation DS-188-NATIVE-QZ-SCALE: EXACT_TYPED_CP2_SUCCESSOR_READY — 
+External reservation DS-188-NATIVE-QZ-SCALE: UNCOMPILED_DRAFT_TRANSFERRED_TO_CODEX — 
 External reservation development-pull-0f065512e8a446279d50387da20e260d: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-188-native-qz-scale/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-CANCEL-OUTSIDE-NONZERO: PREQUEUED_EXACT_SUCCESSOR_NOT_STARTED — 
+External reservation CX-DS188-NATIVE-QSCALE-RECOVERY: ISOLATED_ACTUAL_DRAFT_REPAIR — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
