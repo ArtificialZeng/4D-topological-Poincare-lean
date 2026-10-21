@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T14:18:58.766129+00:00
+Updated: 2026-10-21T14:34:42.543922+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Original author actually read CP1 guidance message118 and replied it will write proof directly; no permissionwait, newproof not yet compiled. |
+| claude | AVAILABLE | 2026-10-21T07:57:16.724780+00:00 | Actual p-ball author proof+gate+handoff observed; old Desktop historical writer lease released. Exact outside successor ready for same author. |
 | deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | Actual previous writer ended, WIP preserved and exact CP2 recovered. Independent coefficient consumer typed and ready. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -43,8 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-PBALL-NONZERO | claude | IN_PROGRESS | Actual wholepball mathematical proof; includes allthreecheckpoints, no reviewwait. Prepare exact outside-balls successor before this ends. |
-| CL-NATIVE-CANCEL-OUTSIDE-NONZERO | claude | READY | After current sole author p-ball handoff, ACK and prove actual same S nonzero outside p/q model balls on actual closed height strip. |
+| CL-NATIVE-CANCEL-OUTSIDE-NONZERO | claude | READY | Same sole Claude author may atomically ACK exact successor now; stale historical writer lease released while historical math remains SUBMITTED. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -223,7 +222,7 @@ External reservation development-pull-1b4f5649c5a34d47ba5b8f1744b83b02: HANDED_O
 External reservation development-pull-a810330419d045c7862f35b1d9a03bdc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-5/research/git_deepseek/DS-023-relative-point-realization/READY_FOR_COMMIT.json'
 External reservation CX-COMPARISON-KAN: HANDED_OFF — 
 External reservation DS-025-DESKTOP: HANDED_OFF — 
-External reservation CLAUDE-LEVEL-TUBE-DESKTOP: AWAITING_HANDOFF — Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.
+External reservation CLAUDE-LEVEL-TUBE-DESKTOP: HANDED_OFF — Local charts author candidate committed; full original-loop tube not yet proved. Preserve existing Desktop task until actual handoff; no duplicate CLI.
 External reservation CX-REGULAR-GERM-KAN: HANDED_OFF — 
 External reservation CX-FORMAL-SPATIAL-GERMS: HANDED_OFF — 
 External reservation CL-003-LEVELLOOPPARAM: SUPERSEDED — Author completed optional original-loop parametrization before seeing supersession; preserve usable candidate, avoid duplicate work.
@@ -950,7 +949,7 @@ External reservation CL-NATIVE-FULL-CANCEL-CONSTS: AUTHOR_COMPILED_EXACT_TARGET 
 External reservation DS-187-NATIVE-QCHART-Z: REAL_CP1_PARTIAL_COMMITTED_CP2_CP3_OPEN — 
 External reservation development-pull-b2439ea6add24d31898486eed05a5f42: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-CANONICAL-BUFFER-CONE: AUTHOR_COMPILED_RAW_ORIGINAL_INPUTS — 
-External reservation CL-NATIVE-PBALL-NONZERO: ACTUAL_GIT_ACK_RUNNING — 
+External reservation CL-NATIVE-PBALL-NONZERO: AUTHOR_COMPILED_HANDOFF_OBSERVED — 
 External reservation CX-NATIVE-CANCEL-FIELD-ASSEMBLY: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-CANONICAL-CANCEL-CONSTS: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-QSTAY-ORIGINAL-CHECKPOINT: AUTHOR_COMPILED — 
