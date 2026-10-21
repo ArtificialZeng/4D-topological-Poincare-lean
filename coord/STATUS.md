@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T13:09:40.975854+00:00
+Updated: 2026-10-21T13:14:29.227696+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,11 +44,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-FULL-CANCEL-CONSTS | claude | READY | Verify actual original watcher/sessionACK and actualsource; no duplicate CLI. |
-| DS-187-NATIVE-QCHART-Z | deepseek | CLAIMED | Development pull claim development-pull-b2439ea6add24d31898486eed05a5f42 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-187-NATIVE-QCHART-Z |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -948,7 +947,7 @@ External reservation CX-NATIVE-MIDDLE-TUBE: AUTHOR_COMPILED —
 External reservation CX-NATIVE-MIDDLE-FIELD: AUTHOR_COMPILED — 
 External reservation CL-NATIVE-FULL-CANCEL-CONSTS: EXACT_SUCCESSOR_READY — 
 External reservation DS-187-NATIVE-QCHART-Z: EXACT_SUCCESSOR_READY — 
-External reservation development-pull-b2439ea6add24d31898486eed05a5f42: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-b2439ea6add24d31898486eed05a5f42: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-CANONICAL-BUFFER-CONE: AUTHOR_COMPILED_RAW_ORIGINAL_INPUTS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
