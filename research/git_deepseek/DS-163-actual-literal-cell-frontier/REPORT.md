@@ -1,0 +1,5 @@
+# DS163 actual literal-cell frontier: author compiled
+
+Mathematical author DeepSeek flash/max, with root exact API/orientation compiler guidance. First run wrote the full original theorem draft; root ran first compile and gave actual missing API errors. Second bounded call repaired and genuinely compiled main003 and Audit001 before STEP_LIMIT, but omitted READY metadata. Root recovered metadata and host Git only, with no source edit or further model call/recompile. All counters, failed receipts and prior draft retained.
+
+Proved original ambient frontier(cell s false false) iff original cell membership AND original full floor OR original rho ceiling OR norm8 OR realzero OR imagzero. Literal cell and full band floor are unchanged. The proof uses true global ambient A/B pushes, exact cylinder interior/frontier and full ribbon/oldcut label partitions; no ball/cell/frontier certificate or geometric premise. Main003 official435 exit0 emptylog; one finalAudit001 ALL30/std3/safety and5 named axiom queries. Immediate consumer is Codex full marked 3D boundary assembly, not FullProductExists or Poincare completion.
