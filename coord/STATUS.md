@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T10:44:10.485365+00:00
+Updated: 2026-10-21T10:45:07.513287+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -915,7 +915,7 @@ External reservation development-pull-02984f3e13af4430bf0235d087c965ce: HANDED_O
 External reservation CL-NATIVE-INDEXZERO-BASIN-CUTOFF: AUTHOR_COMPILED_ACTUALLY_CONSUMED_NATIVE_MOVES — 
 External reservation development-pull-88cacc3c77ad42ffa8af624df3541a2d: HANDED_OFF — Author compiled 6b18d37974113bcc97cdddfbbbefa88d15c90dbe
 External reservation CX-ACTUAL-CUT-COLLAR-DIFFEOMORPHISMS: SCOPED_L2_TRUE_HALFSPACE_TIME_BOTH_SMOOTH_DIRECTIONS — 
-External reservation DS-182-NATIVE-STRIP-RESTRICTION: AUTHOR_COMPILED_ROOT_FINISHED_BINDER_CLEANUP — 
+External reservation DS-182-NATIVE-STRIP-RESTRICTION: AUTHOR_COMPILED_UNIQUE_SPEC_MODULE_TRANSPORT — 
 External reservation CL-NATIVE-MOVE-VALUE-BANDS: AUTHOR_COMPILED_ACTUALLY_CONSUMED_QUANTITATIVE_MOVES — 
 External reservation development-pull-b09a94a0820c4d9b87470a13e55fe047: HANDED_OFF — Host handoff blocked; WIP preserved: Compiled source bytes changed
 External reservation CL-NATIVE-INDEXZERO-FLOW-RAY: EXACT_SUCCESSOR_READY — 
