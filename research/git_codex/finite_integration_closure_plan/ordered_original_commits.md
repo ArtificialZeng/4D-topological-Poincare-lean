@@ -1,0 +1,112 @@
+# Dependency-first original author commit sequence
+
+Baseline: `838839e6eb952c5469476318c3a495e4a85207b0`. The sequence is a topological order of per-author import-path histories and final Lean import edges. It does not assert compilation. Five ancillary document preimage issues need explicit resolution (see plan).
+
+| Order | Author | Original commit | Ancillary risk |
+|---|---|---|---|
+| 1 | claude | `0daba7a47ea70207eb5a82682c60de7b6ee0b7a1` | none |
+| 2 | claude | `cc6291c740f1f82ee069dd20a14874684cfc010f` | none |
+| 3 | claude | `8b768b455e2bb1d18b7a079d0c72845db7ae67ed` | none |
+| 4 | claude | `85e34396b72e062b6a4879b9d51c57fb86e91fa1` | research/git_claude/docs/THEOREM81-MODEL.md (missing-modification-base); research/git_claude/docs/TOOLBOX-INDEX.md (missing-modification-base) |
+| 5 | claude | `692c14caa9e8e9e04bf4f7667cba551eb6c847ac` | research/git_claude/docs/BUILD-RECORDS.md (modified-base-differs) |
+| 6 | claude | `f70517156863fda9a2d153542ac19fdb11d567dc` | none |
+| 7 | claude | `bb1dfbc090629588a79a4c7e21a845a299374276` | none |
+| 8 | claude | `f0bad4e3115e9bcda30a7f587eeb278205a1f367` | none |
+| 9 | claude | `8633fec3704ed88e52a235ff39c90f7ba7bbdabb` | none |
+| 10 | claude | `fdaf5cd22343d4242348cb9d5cbba0c95c01eafc` | none |
+| 11 | claude | `d2563b1d001acab18ef16cc45a243c9728654691` | none |
+| 12 | claude | `fc9cc79f425f89070bea4a7fa78873b8bd21fe0a` | none |
+| 13 | codex | `3a9f383ba0c28fac77ad636efb2151b7edbf122a` | none |
+| 14 | claude | `e33e1bf1e34757502ebc55127b0a944616d17128` | none |
+| 15 | claude | `34c094d0bcb0b0b2fde8e86fc28c5b0c7f0d09d0` | none |
+| 16 | claude | `28b598df107f663ac311a59445a5d7ebfe6f57de` | none |
+| 17 | claude | `3cb7877577ecf37376e26c8db74f73186c4b9984` | none |
+| 18 | claude | `8f5d62c797c5b80f06a9b3ad6e54b27c061b37e7` | none |
+| 19 | claude | `7ab8d85bc1aa6eecb7165d7820432f2ada778156` | none |
+| 20 | claude | `c0b93cde3aec5a5e5da8a9b843738e106dc15e7b` | none |
+| 21 | claude | `b29ba10c7aa2db94974621c9e85b5d2b011af100` | none |
+| 22 | claude | `532c5766893d3b0a6bb5b5574e62c382e0489bcb` | none |
+| 23 | claude | `c55108cc532111fa8abfffce50046581a4276346` | none |
+| 24 | claude | `ab09cbe7ece449d16cab92481fcde9718b7b331e` | none |
+| 25 | claude | `1c512e6615a20e1d659e513f6cdeaa60486777c5` | none |
+| 26 | claude | `f2fc7dc6ec9827a4d476ac1805efd828831b1808` | none |
+| 27 | claude | `8bf3bc42154a44ba34b32134a6618b935e1e37a4` | none |
+| 28 | claude | `707acd301105ffaa7d18cf88a1d7be89dbacd183` | none |
+| 29 | claude | `570d8f9cf4cb2facff85a398a1a1ec8ed655af0c` | none |
+| 30 | claude | `5a2b04d1bce965a0b422ff98c34cf47615788cce` | none |
+| 31 | claude | `954ee7f2aece634ac24db3c0d2f34d93307e828c` | research/git_claude/shrinking/actual-signed-coface-build/PSI-BLUEPRINT.md (missing-modification-base) |
+| 32 | claude | `0f4dbdbe396dbb891ec6c9b0d1e63d38efd5366c` | none |
+| 33 | claude | `346b520434901d91ae0f033792193019ecb35780` | none |
+| 34 | claude | `49b29cf4a0e59530c8e8f1e3c4f0df67abd25c0a` | none |
+| 35 | claude | `ce459323eb49ad4ed3de11830789203141c4b8ba` | none |
+| 36 | claude | `aed012d36b93fa007facb69d5cc61f7d6c048e5e` | none |
+| 37 | claude | `9060e28bf9f42a53046668b8769524db53e0b9e2` | none |
+| 38 | claude | `4ed265cee61534b1f1b021d07227885932f8e69c` | none |
+| 39 | claude | `1031068d16e37be7b9d2a1f13a233fb35a7e03c4` | none |
+| 40 | claude | `8c05499852ad67fcac672daedd7decf7bcc13263` | none |
+| 41 | claude | `cb612e1dc2f4175e5cbbc57e6e43261e6adcc644` | none |
+| 42 | claude | `d69dcad3aefd38f87a73a72fda9d8fcd6cab235f` | none |
+| 43 | claude | `3efa6fc70ff4b3a8dc621bab106d5dee4b48aa10` | none |
+| 44 | claude | `5944d0a0c002fcca7f62aa712e8d0d2239c0d129` | none |
+| 45 | claude | `bb81e84c411ea31cdc28ee796925392632df7e81` | none |
+| 46 | codex | `7f7d3bbdee3158d04395f69eb2ee0f3a22716692` | none |
+| 47 | codex | `be8526eb4cfcf6e7b163dad562530419a6c54d9d` | none |
+| 48 | codex | `afdba958fa4d4b3db584300adac587d58613bb1f` | none |
+| 49 | codex | `28e5b535a5c6255aa312912d5726d2bd9248b94e` | none |
+| 50 | codex | `7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0` | none |
+| 51 | codex | `355012679c6eb5f9478ccb333938a5a12a16b3c1` | none |
+| 52 | deepseek-4 | `ae342af0c6aaaa945efc1687e96881528c98a0cc` | none |
+| 53 | deepseek-4 | `994796beade38db6b86762ed3e5cd2451c9f102d` | none |
+| 54 | codex | `3bcdf3e1516699f0e8376bae1c63b5ec2e299b44` | none |
+| 55 | deepseek-4 | `9b2b1dab1a6ecbbd6f17e402a56d0cdeb667efa0` | none |
+| 56 | codex | `bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3` | none |
+| 57 | codex | `1918eb58411494a95227fd27a43ebc84723acbf4` | none |
+| 58 | deepseek-4 | `44c036e0fc0e1c5f6fc66f57f438f3786628f082` | none |
+| 59 | deepseek-4 | `b92802081c48f0aa7e569226b6d50900a19c6f8a` | none |
+| 60 | codex | `c4cab85521d4af0137efb9c61b4956224f4ed73a` | none |
+| 61 | codex | `71a234b627b23536e25cc21497cb929b1bab8e33` | none |
+| 62 | codex | `abbdde047ff6491b692308aca7c88b165696036a` | none |
+| 63 | codex | `5b6d09927eb2811fc627a1d25377306ef00df203` | none |
+| 64 | claude | `f524c888f26f8a3a21e04adbd13e8120e5556f78` | none |
+| 65 | claude | `b089bc532996de39f205333582c3fd84d7b35d89` | none |
+| 66 | claude | `210a5f3ef6b9779425b6000de98a0b8260a9c641` | none |
+| 67 | claude | `b9ebd3539e3ba0a77fa0ec6ca88a78911097cbd9` | none |
+| 68 | claude | `1bc701b83f5342d7359029a9704b1e552844d59f` | none |
+| 69 | claude | `c8a97eae784913fa5e334d90ec7361c952ce2fc3` | none |
+| 70 | claude | `79e69297f4be273bab8aad91c0ac07006f74a8b6` | none |
+| 71 | claude | `b3ea7f86085fe4306b60e2cb43c001a2890d3a4f` | none |
+| 72 | claude | `9f3fab6dc5d89d82099d19aa9c3c0359af787f71` | none |
+| 73 | claude | `ce5a90bfcdee5d59720efac6fa2f47e5f06d731d` | none |
+| 74 | claude | `9c27d090898fd0ef1622928b94378f799a49d02b` | none |
+| 75 | claude | `87cc7d246acfcbff9aa21abdcd797ad83d2c174f` | none |
+| 76 | claude | `beee287ce2ac793fbaeeecd50bff7afaf4833073` | none |
+| 77 | claude | `0c8425388909bcc53ca2def43f60ae631f1823f9` | none |
+| 78 | claude | `315e8e854bf2b31a821bf41bbaa9f9920916d43b` | none |
+| 79 | claude | `27c0463d293cda4772e084c8641460e5a70ad1c9` | none |
+| 80 | claude | `78ccef14bc0c429c6e563bf6f68425923b14f264` | none |
+| 81 | claude | `e0e4a2ea104f236417e2854a1c763e0f71a4ae2c` | none |
+| 82 | claude | `5e32f6faf0d8620dd52e267f3f2dd3e15fb32973` | none |
+| 83 | claude | `f32f0652e2a3fafb648f34bf26767cf1cfdcb12e` | none |
+| 84 | claude | `d0bccffaba7ad8ec2a799840c5692b7d1dbd2a65` | none |
+| 85 | claude | `2dd2f41a63375503be4a01641846c9f4afa8eaa3` | none |
+| 86 | claude | `b1f99980a2f8ee57e5ce5bd88336efa923a103df` | none |
+| 87 | claude | `58fb9fede80ab0177181edc8dfd8367afbb5a8be` | none |
+| 88 | claude | `2e7358ed944c5e8b6b1f9c35fd38449da1cb0162` | none |
+| 89 | claude | `d62d4b88ad42363a81984a922f6165f1a6f6328a` | none |
+| 90 | claude | `3df863b906062ea619c69b7db09297c068ba371a` | none |
+| 91 | claude | `ebfdac6436955ff7053a1897b42409c3e6f449a8` | none |
+| 92 | claude | `8af593933fe42c6c9d0b2f3cb5a498c4683e56aa` | none |
+| 93 | claude | `58a0a0294e22d48a660425217097e9c5826eb3d5` | none |
+| 94 | claude | `6d79ba44f85d2c74ec2989c5dc2e6e070bccd410` | none |
+| 95 | claude | `b86c4241c148f14bc3179a7481a65c0b4031ebe6` | none |
+| 96 | claude | `88ec16ed3b33f26500f9a01faf42adb26d47d7e1` | none |
+| 97 | claude | `27e81ed181bdc20b9026c46b94e21bcefd878b85` | none |
+| 98 | claude | `830be9db03413457180cd0989edd658a9b166947` | none |
+| 99 | claude | `b27c1387f09e57fb2b0fb0378cc6edee40f1357c` | none |
+| 100 | claude | `b09f572352e3a49b9128b851f331fa5683742fde` | none |
+| 101 | claude | `03d523586556311ff6caa8f823f30ae62a56cf0f` | none |
+| 102 | claude | `f74f3193d7143f8f8a7187447e5f88f452385839` | coord/tasks/CL-ACTUAL-MULTICHILD-FRAMED.md (missing-modification-base) |
+| 103 | codex | `f863cf908ce0828a61680319804cd24e9b9dbb06` | none |
+| 104 | codex | `592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21` | none |
+| 105 | codex | `adad090dbf3356714f7e910651fefdab823f92a1` | none |
+| 106 | codex | `d3689ad25df8ecb85cb74b9d818c76d4b48a41e5` | none |
