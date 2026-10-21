@@ -1,0 +1,83 @@
+AUDIT	NativeCancellationTransitTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget._proof_4	false	true	#[propext]
+AUDIT	NativeCancellationTransit	Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.native_cancellation_transit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransitTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransit	Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.negPart_eq_zero_of_index_zero'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransit	_private.NativeCancellationTransit.0.Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransit	Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.negPart_eq_zero_of_index_zero'._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransit	Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.exists_first_time'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransitTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget._proof_3	false	true	#[propext]
+AUDIT	NativeCancellationTransit	Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.nativeCancellationTransitTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransitTarget	_private.NativeCancellationTransitTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancellationTransitTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget._proof_1	false	true	#[propext]
+AUDIT	NativeCancellationTransitTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget._proof_2	false	true	#[propext]
+MODULE	NativeCancellationTransit	6
+MODULE	NativeCancellationTransitTarget	6
+COUNT	12
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.native_cancellation_transit : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+      0 < ε →
+        F.nativeGoodPairAt ε p q hp hq →
+          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+              (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g y ∈ Set.Icc (g p + ε) (g q - ε) →
+                    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+                      y ∉
+                        ↑(D.chart r hr).χ ''
+                          {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < (D.chart r hr).r₀}) →
+                ∃ (hk : (D.chart q hq).k = 1),
+                  ∃ i,
+                    have z₀ :=
+                      ↑(D.chart q hq).χ
+                        (Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε i);
+                    have z₁ :=
+                      ↑(D.chart q hq).χ
+                        (Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε
+                          (i + 1));
+                    ∃ T y₀ T₁,
+                      T = g q - g p - 2 * ε ∧
+                        0 < T ∧
+                          z₀ ∈ F.indexZeroBasin p hp ∧
+                            z₁ ∉ F.indexZeroBasin p hp ∧
+                              g z₀ = g q - ε ∧
+                                g z₁ = g q - ε ∧
+                                  (∀ s ∈ Set.Icc 0 T, g (F.flow s z₀) = g q - ε - s) ∧
+                                    ↑(D.chart p hp).χ y₀ = F.flow T z₀ ∧
+                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y₀ < D.rm p hp ∧
+                                        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y₀ ^ 2 = 2 * ε ∧
+                                          y₀ ≠ 0 ∧
+                                            (∀ (s : ℝ),
+                                                T ≤ s → ∃ l, 0 < l ∧ l ≤ 1 ∧ F.flow s z₀ = ↑(D.chart p hp).χ (l • y₀)) ∧
+                                              0 < T₁ ∧
+                                                g (F.flow T₁ z₁) = a ∧
+                                                  (∀ s ∈ Set.Ico 0 T₁, a < g (F.flow s z₁)) ∧
+                                                    ∀ (s t : ℝ), F.flow s z₀ ≠ F.flow t z₁
+'Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.native_cancellation_transit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.nativeCancellationTransitTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ},
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancellationTransitTargets.nativeCancellationTransitTarget
+'Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.nativeCancellationTransitTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.exists_first_time' : ∀ {M : Type u_1}
+  [inst : TopologicalSpace M] {K : Set M},
+  IsClosed K →
+    ∀ {γ : ℝ → M},
+      Continuous γ →
+        ∀ {t : ℝ}, (∃ s ∈ Set.Icc 0 t, γ s ∈ K) → ∃ s₀ ∈ Set.Icc 0 t, γ s₀ ∈ K ∧ ∀ s ∈ Set.Ico 0 s₀, γ s ∉ K
+'Poincare4D.NativeRelativeCriticalSwap.CancellationTransit.exists_first_time'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
