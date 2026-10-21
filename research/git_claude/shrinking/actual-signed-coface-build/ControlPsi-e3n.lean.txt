@@ -1,0 +1,26 @@
+import ActualBoundaryPsiTargetCover
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): the arc I coface claimed to fill the doubled hole disk of radius `1/16`. -/
+theorem control_big_disk (rN : Bool) {θ : ℝ} (hθ : θ ∈ levelRange) {x : ℂ} (hx : ‖x - holeI s θ‖ ≤ 1 / 16) :
+    ∃ z : closedBall (0 : ℂ) 2, ((target s true rN (((Real.pi - vL θ : ℝ) : Real.Angle), z)).1 : ℂ) = x :=
+  exists_target_arcI s rN hθ (le_trans hx (by norm_num))
+
+/-- CONTROL 2 (must fail): every normal value claimed to be at a flat slab level. -/
+theorem control_all_slab {v : ℂ} (hv : ‖v‖ = GlobalSelfPlumbing.normalRadius) :
+    ∃ θ ∈ levelRange, v = GlobalSelfPlumbing.normalRadius • ((Circle.exp θ : Circle) : ℂ) := by
+  obtain ⟨θ, h1, h2, he⟩ := exists_level_angle hv
+  exact ⟨θ, ⟨h1, by linarith⟩, he⟩
+
+/-- CONTROL 3 (must fail): the level angle claimed injective on the full turn `[0, 2π]`. -/
+theorem control_full_turn : InjOn Circle.exp (Icc 0 (2 * Real.pi)) :=
+  levelRange_exp_injOn.mono (fun x hx => (⟨by linarith [hx.1], by linarith [hx.2]⟩ : x ∈ levelRange))
+
+end Poincare4D.ActualBoundaryPsi
