@@ -1,0 +1,45 @@
+AUDIT	Poincare4D.NestedQuotientExterior.surjective_exteriorMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.continuous_exteriorMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorMap._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.injective_exteriorMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorEquiv._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.preimage_endSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorEquiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.isClosedMap_exteriorMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.quotientExterior	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorHomeomorph_symm_mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exteriorMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NestedQuotientExterior.exterior	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NestedQuotientExterior	14
+COUNT	14
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.NestedQuotientExterior.preimage_endSet.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u} [TopologicalSpace H]
+  (S : CassonDecompositionEnds.Regions parent H) : S.quotientMap ⁻¹' S.endSet = S.limitSet
+'Poincare4D.NestedQuotientExterior.preimage_endSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.NestedQuotientExterior.exteriorMap.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u} [TopologicalSpace H]
+  (S : CassonDecompositionEnds.Regions parent H) :
+  ↑(Poincare4D.NestedQuotientExterior.exterior S) → ↑(Poincare4D.NestedQuotientExterior.quotientExterior S)
+'Poincare4D.NestedQuotientExterior.exteriorMap' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.NestedQuotientExterior.exteriorHomeomorph.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u} [TopologicalSpace H] [T2Space H]
+  [CompactSpace H] (S : CassonDecompositionEnds.Regions parent H) :
+  ↑(Poincare4D.NestedQuotientExterior.exterior S) ≃ₜ ↑(Poincare4D.NestedQuotientExterior.quotientExterior S)
+'Poincare4D.NestedQuotientExterior.exteriorHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.NestedQuotientExterior.exteriorHomeomorph_apply.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u} [TopologicalSpace H] [T2Space H]
+  [CompactSpace H] (S : CassonDecompositionEnds.Regions parent H)
+  (x : ↑(Poincare4D.NestedQuotientExterior.exterior S)) :
+  ↑((Poincare4D.NestedQuotientExterior.exteriorHomeomorph S) x) = S.quotientMap ↑x
+'Poincare4D.NestedQuotientExterior.exteriorHomeomorph_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.NestedQuotientExterior.exteriorHomeomorph_symm_mk.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {H : Type u} [TopologicalSpace H] [T2Space H]
+  [CompactSpace H] (S : CassonDecompositionEnds.Regions parent H)
+  (x : ↑(Poincare4D.NestedQuotientExterior.exterior S)) :
+  (Poincare4D.NestedQuotientExterior.exteriorHomeomorph S).symm (Poincare4D.NestedQuotientExterior.exteriorMap S x) = x
+'Poincare4D.NestedQuotientExterior.exteriorHomeomorph_symm_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
