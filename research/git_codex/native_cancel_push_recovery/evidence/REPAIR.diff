@@ -1,0 +1,128 @@
+--- DS186-original/NativeCancelPush.lean
++++ source/NativeCancelPush.lean
+@@ -4,7 +4,9 @@
+ cobordism.  The quantitative support geometry is the already compiled DS-185
+ target; the reference model supplies the canonical p/q bump smoothness,
+ support and inner-ball nonzero theorems.  This file proves the literal
+-`nativeCancelPushTarget` and asserts nothing about the middle region. -/
++`nativeCancelPushTarget` and asserts nothing about the middle region.
++Original proof draft: DeepSeek DS186. Codex completes compiler/API and
++pullback repairs in this new exclusive recovery scope; original bytes retained. -/
+ noncomputable section
+ set_option autoImplicit false
+ open Set Function Filter Topology TopologicalSpace
+@@ -24,15 +26,15 @@
+   change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+   infer_instance
+ 
+-private lemma pSupportRegion_eq_model (δ τ : ℝ) (e₁ : Fin 5→ℝ) (ρB : ℝ) :
+-    NativeCancelSupportTargets.pSupportRegion δ τ e₁ ρB =
+-      CancelModel.pSupportRegion (n := 5) δ τ e₁ ρB := by
++private lemma pSupportRegion_eq_model (δ τ : ℝ) (e₁ : Fin 5→ℝ) (rhoB : ℝ) :
++    NativeCancelSupportTargets.pSupportRegion δ τ e₁ rhoB =
++      CancelModel.pSupportRegion (n := 5) δ τ e₁ rhoB := by
+   ext y
+   simp only [NativeCancelSupportTargets.pSupportRegion, CancelModel.pSupportRegion,
+     NativeCancelSupportTargets.supportAxial, CancelModel.axial, CancelModel.dot,
+     NativeCancelSupportTargets.supportPerpSq, CancelModel.perpSq]
+ 
+-private lemma qSupportRegion_eq_model (hk : (5:ℕ) ≤ 5) (hk1 : (5:ℕ) = 1)
++private lemma qSupportRegion_eq_model {k : ℕ} (hk : k ≤ 5) (hk1 : k = 1)
+     (δ τ σ uB : ℝ) :
+     NativeCancelSupportTargets.qSupportRegion hk hk1 δ τ σ uB =
+       CancelModel.qSupportRegion (n := 5) hk hk1 δ τ σ uB := by
+@@ -83,7 +85,7 @@
+       rw [Subsingleton.elim hp hq]
+     rw [hchart, hkq] at hkp
+     exact Nat.zero_ne_one hkp.symm
+-  have hKpmodel : Kp = CancelModel.pSupportRegion (n := 5) δ τ e₁ ρB := by
++  have hKpmodel : Kp = CancelModel.pSupportRegion (n := 5) δ τ e₁ rhoB := by
+     dsimp only [Kp]
+     exact pSupportRegion_eq_model δ τ e₁ rhoB
+   have hKqmodel : Kq = CancelModel.qSupportRegion (n := 5) (D.chart q hq).hk hkq
+@@ -111,7 +113,7 @@
+     dsimp only [Qq]
+     exact (D.chart q hq).contMDiff_push
+       (CancelModel.contDiff_qPerturbationField (n := 5) (D.chart q hq).hk hkq
+-        mprime uA uB) hKqc hKqball hzeroKq
++        δ τ σ mprime uA uB) hKqc hKqball hzeroKq
+   have hV_smooth : ContMDiff fiveModel (fiveModel.prod 𝓘(ℝ, Fin 5→ℝ)) ∞
+       (fun x => (⟨x, Vpq x⟩ : TangentBundle fiveModel (CappedCylinder (U:Set P)))) := by
+     have h1 : ContMDiff fiveModel (fiveModel.prod 𝓘(ℝ, Fin 5→ℝ)) ∞
+@@ -135,9 +137,9 @@
+     dsimp only [Qq] at hx
+     exact (D.chart q hq).support_push_subset hzeroKq hx
+   have hPp_compact : IsCompact (tsupport Pp) :=
+-    hKpimgc.of_isClosed_subset isClosed_tsupport hPp_tsupp
++    hKpimgc.of_isClosed_subset (isClosed_tsupport _) hPp_tsupp
+   have hQq_compact : IsCompact (tsupport Qq) :=
+-    hKqimgc.of_isClosed_subset isClosed_tsupport hQq_tsupp
++    hKqimgc.of_isClosed_subset (isClosed_tsupport _) hQq_tsupp
+   have hV_tsupp : tsupport Vpq ⊆
+       (tsupport D.V ∪ tsupport Pp) ∪ tsupport Qq := by
+     calc tsupport Vpq = tsupport (fun x => (D.V + Pp) x + Qq x) := rfl
+@@ -146,7 +148,7 @@
+         union_subset_union_left _ (tsupport_add _ _)
+   have hV_compact : IsCompact (tsupport Vpq) :=
+     ((D.compact.union hPp_compact).union hQq_compact).of_isClosed_subset
+-      isClosed_tsupport hV_tsupp
++      (isClosed_tsupport _) hV_tsupp
+   have hK_compact : IsCompact K := by
+     dsimp only [K]
+     exact hKpimgc.union hKqimgc
+@@ -192,7 +194,7 @@
+     have hyball : y ∈ Metric.ball 0 (D.chart p hp).R' :=
+       (D.chart p hp).mem_ball_of_le (hy.trans (hrhoA_lt_rhoB.le.trans hrhoB_le_R))
+     have hyrm : morseNorm 5 y < D.rm p hp :=
+-      hy.trans_lt (hrhoA_lt_rhoB.trans_lt hrhoB_lt_rm)
++      hy.trans_lt (hrhoA_lt_rhoB.trans hrhoB_lt_rm)
+     have hxPball : (D.chart p hp).χ y ∈
+         (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' := ⟨y, hyball, rfl⟩
+     have hxnotQ : (D.chart p hp).χ y ∉ (D.chart q hq).χ '' Kq := by
+@@ -205,8 +207,9 @@
+     have hQ0 : Qq ((D.chart p hp).χ y) = 0 := by
+       dsimp only [Qq]
+       exact (D.chart q hq).push_eq_zero_of_notMem_image hzeroKq hxnotQ
++    change D.V ((D.chart p hp).χ y)+Pp ((D.chart p hp).χ y)+Qq ((D.chart p hp).χ y)=0 at h0
+     have hder := congrArg
+-      (fun z => (mfderiv% ((D.chart p hp).χ.symm) ((D.chart p hp).χ y)) z) h0
++      (mfderiv fiveModel 𝓘(ℝ,Fin 5→ℝ) (D.chart p hp).χ.symm ((D.chart p hp).χ y)) h0
+     simp only [map_add, map_zero] at hder
+     rw [D.model p hp y hyrm, hkp,
+       (D.chart p hp).pullback_push Yp hyball, hQ0, map_zero, add_zero] at hder
+@@ -219,7 +222,7 @@
+     have hyball : y ∈ Metric.ball 0 (D.chart q hq).R' :=
+       (D.chart q hq).mem_ball_of_le (hy.trans (huA_lt_uB.le.trans huB_le_R))
+     have hyrm : morseNorm 5 y < D.rm q hq :=
+-      hy.trans_lt (huA_lt_uB.trans_lt huB_lt_rm)
++      hy.trans_lt (huA_lt_uB.trans huB_lt_rm)
+     have hxQball : (D.chart q hq).χ y ∈
+         (D.chart q hq).χ '' Metric.ball 0 (D.chart q hq).R' := ⟨y, hyball, rfl⟩
+     have hxnotP : (D.chart q hq).χ y ∉ (D.chart p hp).χ '' Kp := by
+@@ -232,11 +235,14 @@
+     have hP0 : Pp ((D.chart q hq).χ y) = 0 := by
+       dsimp only [Pp]
+       exact (D.chart p hp).push_eq_zero_of_notMem_image hzeroKp hxnotP
++    change D.V ((D.chart q hq).χ y)+Pp ((D.chart q hq).χ y)+Qq ((D.chart q hq).χ y)=0 at h0
+     have hder := congrArg
+-      (fun z => (mfderiv% ((D.chart q hq).χ.symm) ((D.chart q hq).χ y)) z) h0
++      (mfderiv fiveModel 𝓘(ℝ,Fin 5→ℝ) (D.chart q hq).χ.symm ((D.chart q hq).χ y)) h0
+     simp only [map_add, map_zero] at hder
+-    rw [D.model q hq y hyrm, hkq,
+-      (D.chart q hq).pullback_push Yq hyball, hP0, map_zero, zero_add] at hder
++    rw [D.model q hq y hyrm,
++      (D.chart q hq).pullback_push Yq hyball, hP0, map_zero] at hder
++    change ModelField.modelField (D.chart q hq).k rq y+0+Yq y=0 at hder
++    simp only [add_zero] at hder
+     have hψ : CancelModel.ψq (n := 5) (D.chart q hq).hk hkq uA uB y = 1 := by
+       apply CancelModel.ψq_eq_one (n := 5) (D.chart q hq).hk hkq (hua := huApos.le)
+         (hab := huA_lt_uB)
+@@ -244,7 +250,7 @@
+         rw [CancelModel.morseNorm_sq_eq_uq (n := 5) (D.chart q hq).hk hkq]
+         nlinarith [sq_nonneg (‖posPart (D.chart q hq).hk y‖)]
+       have h2 : morseNorm 5 y ^ 2 ≤ uA ^ 2 :=
+-        pow_le_pow_left₀ (morseNorm_nonneg 5 y) hy 2
++        pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+       exact h1.trans h2
+     exact (CancelModel.qPerturbationField_add_model_ne_zero (n := 5)
+       (D.chart q hq).hk hkq (δ := δ) (τ := τ) (σ := σ) (m := mprime)

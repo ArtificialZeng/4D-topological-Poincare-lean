@@ -1,0 +1,111 @@
+Exact source API, namespace Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.
+Same original native capped-cylinder context and literal crit={p,q}.
+
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:28
+def lowerEps (ε : ℝ) : ℝ := ((D.chart p hp).r₀^2/2+ε)/2
+
+def upperEps (ε : ℝ) : ℝ := ((D.chart q hq).r₀^2/2+ε)/2
+
+def bufferEta (ε : ℝ) : ℝ :=
+  min (lowerEps D hp ε-(D.chart p hp).r₀^2/2)
+    (upperEps D hq ε-(D.chart q hq).r₀^2/2)/2
+
+def rhoA (ε : ℝ) : ℝ := Real.sqrt (2*lowerEps D hp ε-bufferEta D hp hq ε/2)
+def rhoB (ε : ℝ) : ℝ := Real.sqrt (2*lowerEps D hp ε+bufferEta D hp hq ε/2)
+
+/-- Output data are constructed, never an input. The annuli are the actual
+DS185 straddling radii, not DS184's third-radius intermediate buffers. -/
+structure CanonicalBufferCone (ε : ℝ) where
+  data : AxisData D F hp hq
+  nu_eq : data.ν=upperEps D hq ε
+  gamma_eq : data.γ=lowerEps D hp ε
+  rhoA_eq : data.ρA=rhoA D hp hq ε
+  rhoB_eq : data.ρB=rhoB D hp hq ε
+  lo_eq : data.lo=g p+lowerEps D hp ε-bufferEta D hp hq ε
+  hi_eq : data.hi=g q-upperEps D hq ε+bufferEta D hp hq ε
+  arm_index : Fin 2
+  arm_eq : data.u₀=NativeBridgeArmGeometry.armPt (D.chart q hq) data.hkq (upperEps D hq ε) arm_index
+  e₁ : Fin 5→ℝ
+  e₁_eq : e₁=data.axis
+  e₁_unit : morseNorm 5 e₁=1
+  σ : ℝ
+  sigma_eq : σ=(if arm_index=0 then 1 else -1)
+  sigma_cases : σ=1 ∨ σ=-1
+  sigma_forward : 0<σ*data.qUq data.u₀
+  cone_consts : ∀ δPrime : ℝ, 0<δPrime → Nonempty (NativeCancelConeConsts data σ δPrime ε)
+
+
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:62
+theorem exists_canonical_buffer_cone
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ}
+    (hε : 0<ε) (hgood : F.nativeGoodPairAt ε p q hp hq)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q) : Nonempty (CanonicalBufferCone D F hp hq ε)
+
+VERBATIM ACTUAL COMPILER OUTPUT
+@exists_canonical_buffer_cone : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q}),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ε : ℝ},
+      0 < ε →
+        F.nativeGoodPairAt ε p q hp hq →
+          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+              (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q → Nonempty (CanonicalBufferCone D F hp hq ε)
+@CanonicalBufferCone.rhoA_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε), self.data.ρA = rhoA D hp hq ε
+@CanonicalBufferCone.rhoB_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε), self.data.ρB = rhoB D hp hq ε
+@CanonicalBufferCone.arm_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε),
+  self.data.u₀ =
+    Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) ⋯ (upperEps D hq ε)
+      self.arm_index
+@CanonicalBufferCone.e₁_unit : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε), DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 self.e₁ = 1
+@CanonicalBufferCone.sigma_forward : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε), 0 < self.σ * self.data.qUq self.data.u₀
+@CanonicalBufferCone.cone_consts : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} {ε : ℝ}
+  (self : CanonicalBufferCone D F hp hq ε) (δPrime : ℝ),
+  0 < δPrime →
+    Nonempty
+      (Poincare4D.NativeRelativeCriticalSwap.CancelNormalizedCone.NativeCancelConeConsts self.data self.σ δPrime ε)
+'Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.exists_canonical_buffer_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

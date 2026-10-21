@@ -1,0 +1,309 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:131:69: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:79:12: error: don't know how to synthesize implicit argument `q`
+  @NativeCancelSupportTargets.nativeCancelSupportTarget_proof P inst✝³ inst✝² inst✝¹ inst✝ U g a b ?m.457 ?m.458
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := ⋯
+eps2 : ℝ := ⋯
+c1 : ℝ := ⋯
+c2 : ℝ := ⋯
+eta : ℝ := ⋯
+A : ℝ := ⋯
+B : ℝ := ⋯
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := ⋯
+⊢ ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:79:12: error: don't know how to synthesize implicit argument `p`
+  @NativeCancelSupportTargets.nativeCancelSupportTarget_proof P inst✝³ inst✝² inst✝¹ inst✝ U g a b ?m.457 ?m.458
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := ⋯
+eps2 : ℝ := ⋯
+c1 : ℝ := ⋯
+c2 : ℝ := ⋯
+eta : ℝ := ⋯
+A : ℝ := ⋯
+B : ℝ := ⋯
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := ⋯
+⊢ ↑(CappedCylinder ↑U)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:79:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:66:72: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := lowerEps D hp ε
+eps2 : ℝ := upperEps D hq ε
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := bufferEta D hp hq ε
+A : ℝ := rhoA D hp hq ε
+B : ℝ := rhoB D hp hq ε
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := NativeBridgeArmGeometry.armPt (D.chart q hq) hkq eps2 i
+⊢ Nonempty (CanonicalBufferCone D F hp hq ε)

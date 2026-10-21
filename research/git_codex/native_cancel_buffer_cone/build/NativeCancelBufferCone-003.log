@@ -1,0 +1,2021 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:96:20: error: linarith failed to find a contradiction
+case right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := lowerEps D hp ε
+eps2 : ℝ := upperEps D hq ε
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := bufferEta D hp hq ε
+A : ℝ := rhoA D hp hq ε
+B : ℝ := rhoB D hp hq ε
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := NativeBridgeArmGeometry.armPt (D.chart q hq) hkq eps2 i
+left✝⁴ : 3 / (D.chart p hp).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝³ : 3 / (D.chart q hq).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝² : 0 < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝¹ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart p hp).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+hlo12 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hlo21 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hhi12 :
+  g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hannp :
+  0 <
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart p hp).r₀ <
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm p hp ∧
+            √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart p hp).R
+hannq :
+  0 <
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart q hq).r₀ <
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm q hq ∧
+            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart q hq).R
+hAsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hBsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hrestS :
+  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ^
+        2 =
+      2 *
+        (g q -
+          (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              4)) ∧
+    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ^
+          2 =
+        2 *
+          (g q -
+            (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                4)) ∧
+      (∀ (y : Fin 5 → ℝ),
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              morseNorm 5 y →
+            morseNorm 5 y ≤
+                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      2) →
+              g (↑(D.chart p hp).χ y) ∈
+                Icc
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)) ∧
+        (∀ (y : Fin 5 → ℝ),
+            CellAttachment.posPart ⋯ y = 0 →
+              √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2) ≤
+                  |NativeCancelSupportTargets.supportUq ⋯ hkq y| →
+                |NativeCancelSupportTargets.supportUq ⋯ hkq y| ≤
+                    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2) →
+                  g (↑(D.chart q hq).χ y) ∈
+                    Icc
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)) ∧
+          ∀ (δ τ σ : ℝ) (e₁ : Fin 5 → ℝ),
+            0 < δ →
+              4 * δ ^ 2 < ε →
+                0 < τ →
+                  τ ^ 2 ≤ 1 / 4 →
+                    morseNorm 5 e₁ = 1 →
+                      σ = 1 ∨ σ = -1 →
+                        IsCompact
+                            (NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                              √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                      2 /
+                                    2)) ∧
+                          IsCompact
+                              (NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                        2 /
+                                      2)) ∧
+                            (∀
+                                y ∈
+                                  NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                    √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                            2 /
+                                          2),
+                                morseNorm 5 y ^ 2 < 3 * ε ∧
+                                  morseNorm 5 y < D.rm p hp ∧ morseNorm 5 y ≤ (D.chart p hp).R) ∧
+                              (∀
+                                  y ∈
+                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2),
+                                  morseNorm 5 y ^ 2 ≤
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ^
+                                            2 +
+                                          τ ^ 2 *
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                          (D.chart q hq).r₀ ^ 2 / 2) /
+                                                      2 /
+                                                    2) ^
+                                              2 +
+                                        2 * δ ^ 2 ∧
+                                    morseNorm 5 y ^ 2 < 3 * ε ∧
+                                      morseNorm 5 y < D.rm q hq ∧ morseNorm 5 y ≤ (D.chart q hq).R) ∧
+                                NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2) ⊆
+                                    Metric.ball 0 (D.chart p hp).R' ∧
+                                  NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                2 /
+                                              2) ⊆
+                                      Metric.ball 0 (D.chart q hq).R' ∧
+                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                  2 /
+                                                2) ⊆
+                                        (D.chart p hp).χ.source ∧
+                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ⊆
+                                          (D.chart q hq).χ.source ∧
+                                        IsCompact
+                                            (↑(D.chart p hp).χ ''
+                                              NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                    min
+                                                          (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart p hp).r₀ ^ 2 / 2)
+                                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart q hq).r₀ ^ 2 / 2) /
+                                                        2 /
+                                                      2)) ∧
+                                          IsCompact
+                                              (↑(D.chart q hq).χ ''
+                                                NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                      min
+                                                            (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart p hp).r₀ ^ 2 / 2)
+                                                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart q hq).r₀ ^ 2 / 2) /
+                                                          2 /
+                                                        2)) ∧
+                                            (∀
+                                                x ∈
+                                                  ↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2),
+                                                nativeModel.IsInteriorPoint x) ∧
+                                              (∀
+                                                  x ∈
+                                                    ↑(D.chart q hq).χ ''
+                                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                            min
+                                                                  (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart p hp).r₀ ^ 2 / 2)
+                                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart q hq).r₀ ^ 2 / 2) /
+                                                                2 /
+                                                              2),
+                                                  nativeModel.IsInteriorPoint x) ∧
+                                                Disjoint
+                                                  (↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+                                                  (↑(D.chart q hq).χ ''
+                                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+hη : 0 < eta
+hApos : 0 < A
+hleft : (D.chart p hp).r₀ < A
+hB_rm : B < D.rm p hp
+hAsq' : A ^ 2 = 2 * (c1 - eta / 4 - g p)
+hBsq' : B ^ 2 = 2 * (c1 + eta / 4 - g p)
+hheight_low : g p + A ^ 2 / 2 = c1 - eta / 4
+hheight_high : g p + B ^ 2 / 2 = c1 + eta / 4
+t : ℝ
+ht : t ∈ Icc (c1 - eta / 4) (c1 + eta / 4)
+a✝ : c2 + eta < t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:119:37: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := lowerEps D hp ε
+eps2 : ℝ := upperEps D hq ε
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := bufferEta D hp hq ε
+A : ℝ := rhoA D hp hq ε
+B : ℝ := rhoB D hp hq ε
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := NativeBridgeArmGeometry.armPt (D.chart q hq) hkq eps2 i
+left✝⁴ : 3 / (D.chart p hp).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝³ : 3 / (D.chart q hq).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝² : 0 < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝¹ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart p hp).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+hlo12 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hlo21 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hhi12 :
+  g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hannp :
+  0 <
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart p hp).r₀ <
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm p hp ∧
+            √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart p hp).R
+hannq :
+  0 <
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart q hq).r₀ <
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm q hq ∧
+            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart q hq).R
+hAsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hBsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hrestS :
+  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ^
+        2 =
+      2 *
+        (g q -
+          (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              4)) ∧
+    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ^
+          2 =
+        2 *
+          (g q -
+            (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                4)) ∧
+      (∀ (y : Fin 5 → ℝ),
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              morseNorm 5 y →
+            morseNorm 5 y ≤
+                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      2) →
+              g (↑(D.chart p hp).χ y) ∈
+                Icc
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)) ∧
+        (∀ (y : Fin 5 → ℝ),
+            CellAttachment.posPart ⋯ y = 0 →
+              √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2) ≤
+                  |NativeCancelSupportTargets.supportUq ⋯ hkq y| →
+                |NativeCancelSupportTargets.supportUq ⋯ hkq y| ≤
+                    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2) →
+                  g (↑(D.chart q hq).χ y) ∈
+                    Icc
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)) ∧
+          ∀ (δ τ σ : ℝ) (e₁ : Fin 5 → ℝ),
+            0 < δ →
+              4 * δ ^ 2 < ε →
+                0 < τ →
+                  τ ^ 2 ≤ 1 / 4 →
+                    morseNorm 5 e₁ = 1 →
+                      σ = 1 ∨ σ = -1 →
+                        IsCompact
+                            (NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                              √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                      2 /
+                                    2)) ∧
+                          IsCompact
+                              (NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                        2 /
+                                      2)) ∧
+                            (∀
+                                y ∈
+                                  NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                    √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                            2 /
+                                          2),
+                                morseNorm 5 y ^ 2 < 3 * ε ∧
+                                  morseNorm 5 y < D.rm p hp ∧ morseNorm 5 y ≤ (D.chart p hp).R) ∧
+                              (∀
+                                  y ∈
+                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2),
+                                  morseNorm 5 y ^ 2 ≤
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ^
+                                            2 +
+                                          τ ^ 2 *
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                          (D.chart q hq).r₀ ^ 2 / 2) /
+                                                      2 /
+                                                    2) ^
+                                              2 +
+                                        2 * δ ^ 2 ∧
+                                    morseNorm 5 y ^ 2 < 3 * ε ∧
+                                      morseNorm 5 y < D.rm q hq ∧ morseNorm 5 y ≤ (D.chart q hq).R) ∧
+                                NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2) ⊆
+                                    Metric.ball 0 (D.chart p hp).R' ∧
+                                  NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                2 /
+                                              2) ⊆
+                                      Metric.ball 0 (D.chart q hq).R' ∧
+                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                  2 /
+                                                2) ⊆
+                                        (D.chart p hp).χ.source ∧
+                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ⊆
+                                          (D.chart q hq).χ.source ∧
+                                        IsCompact
+                                            (↑(D.chart p hp).χ ''
+                                              NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                    min
+                                                          (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart p hp).r₀ ^ 2 / 2)
+                                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart q hq).r₀ ^ 2 / 2) /
+                                                        2 /
+                                                      2)) ∧
+                                          IsCompact
+                                              (↑(D.chart q hq).χ ''
+                                                NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                      min
+                                                            (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart p hp).r₀ ^ 2 / 2)
+                                                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart q hq).r₀ ^ 2 / 2) /
+                                                          2 /
+                                                        2)) ∧
+                                            (∀
+                                                x ∈
+                                                  ↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2),
+                                                nativeModel.IsInteriorPoint x) ∧
+                                              (∀
+                                                  x ∈
+                                                    ↑(D.chart q hq).χ ''
+                                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                            min
+                                                                  (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart p hp).r₀ ^ 2 / 2)
+                                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart q hq).r₀ ^ 2 / 2) /
+                                                                2 /
+                                                              2),
+                                                  nativeModel.IsInteriorPoint x) ∧
+                                                Disjoint
+                                                  (↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+                                                  (↑(D.chart q hq).χ ''
+                                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+hη : 0 < eta
+hApos : 0 < A
+hleft : (D.chart p hp).r₀ < A
+hB_rm : B < D.rm p hp
+hAsq' : A ^ 2 = 2 * (c1 - eta / 4 - g p)
+hBsq' : B ^ 2 = 2 * (c1 + eta / 4 - g p)
+hheight_low : g p + A ^ 2 / 2 = c1 - eta / 4
+hheight_high : g p + B ^ 2 / 2 = c1 + eta / 4
+hsub : Icc (g p + A ^ 2 / 2) (g p + B ^ 2 / 2) ⊆ Icc (c1 - eta) (c2 + eta)
+hbase : A ≤ √(2 * eps1) ∧ √(2 * eps1) ≤ B
+a✝ : c2 + eta ≤ c1 + eta / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:128:34: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := lowerEps D hp ε
+eps2 : ℝ := upperEps D hq ε
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := bufferEta D hp hq ε
+A : ℝ := rhoA D hp hq ε
+B : ℝ := rhoB D hp hq ε
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := NativeBridgeArmGeometry.armPt (D.chart q hq) hkq eps2 i
+left✝⁴ : 3 / (D.chart p hp).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝³ : 3 / (D.chart q hq).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝² : 0 < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝¹ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart p hp).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+hlo12 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hlo21 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hhi12 :
+  g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hannp :
+  0 <
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart p hp).r₀ <
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm p hp ∧
+            √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart p hp).R
+hannq :
+  0 <
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart q hq).r₀ <
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm q hq ∧
+            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart q hq).R
+hAsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hBsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hrestS :
+  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ^
+        2 =
+      2 *
+        (g q -
+          (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              4)) ∧
+    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ^
+          2 =
+        2 *
+          (g q -
+            (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                4)) ∧
+      (∀ (y : Fin 5 → ℝ),
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              morseNorm 5 y →
+            morseNorm 5 y ≤
+                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      2) →
+              g (↑(D.chart p hp).χ y) ∈
+                Icc
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)) ∧
+        (∀ (y : Fin 5 → ℝ),
+            CellAttachment.posPart ⋯ y = 0 →
+              √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2) ≤
+                  |NativeCancelSupportTargets.supportUq ⋯ hkq y| →
+                |NativeCancelSupportTargets.supportUq ⋯ hkq y| ≤
+                    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2) →
+                  g (↑(D.chart q hq).χ y) ∈
+                    Icc
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)) ∧
+          ∀ (δ τ σ : ℝ) (e₁ : Fin 5 → ℝ),
+            0 < δ →
+              4 * δ ^ 2 < ε →
+                0 < τ →
+                  τ ^ 2 ≤ 1 / 4 →
+                    morseNorm 5 e₁ = 1 →
+                      σ = 1 ∨ σ = -1 →
+                        IsCompact
+                            (NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                              √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                      2 /
+                                    2)) ∧
+                          IsCompact
+                              (NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                        2 /
+                                      2)) ∧
+                            (∀
+                                y ∈
+                                  NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                    √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                            2 /
+                                          2),
+                                morseNorm 5 y ^ 2 < 3 * ε ∧
+                                  morseNorm 5 y < D.rm p hp ∧ morseNorm 5 y ≤ (D.chart p hp).R) ∧
+                              (∀
+                                  y ∈
+                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2),
+                                  morseNorm 5 y ^ 2 ≤
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ^
+                                            2 +
+                                          τ ^ 2 *
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                          (D.chart q hq).r₀ ^ 2 / 2) /
+                                                      2 /
+                                                    2) ^
+                                              2 +
+                                        2 * δ ^ 2 ∧
+                                    morseNorm 5 y ^ 2 < 3 * ε ∧
+                                      morseNorm 5 y < D.rm q hq ∧ morseNorm 5 y ≤ (D.chart q hq).R) ∧
+                                NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2) ⊆
+                                    Metric.ball 0 (D.chart p hp).R' ∧
+                                  NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                2 /
+                                              2) ⊆
+                                      Metric.ball 0 (D.chart q hq).R' ∧
+                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                  2 /
+                                                2) ⊆
+                                        (D.chart p hp).χ.source ∧
+                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ⊆
+                                          (D.chart q hq).χ.source ∧
+                                        IsCompact
+                                            (↑(D.chart p hp).χ ''
+                                              NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                    min
+                                                          (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart p hp).r₀ ^ 2 / 2)
+                                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart q hq).r₀ ^ 2 / 2) /
+                                                        2 /
+                                                      2)) ∧
+                                          IsCompact
+                                              (↑(D.chart q hq).χ ''
+                                                NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                      min
+                                                            (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart p hp).r₀ ^ 2 / 2)
+                                                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart q hq).r₀ ^ 2 / 2) /
+                                                          2 /
+                                                        2)) ∧
+                                            (∀
+                                                x ∈
+                                                  ↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2),
+                                                nativeModel.IsInteriorPoint x) ∧
+                                              (∀
+                                                  x ∈
+                                                    ↑(D.chart q hq).χ ''
+                                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                            min
+                                                                  (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart p hp).r₀ ^ 2 / 2)
+                                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart q hq).r₀ ^ 2 / 2) /
+                                                                2 /
+                                                              2),
+                                                  nativeModel.IsInteriorPoint x) ∧
+                                                Disjoint
+                                                  (↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+                                                  (↑(D.chart q hq).χ ''
+                                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+hη : 0 < eta
+hApos : 0 < A
+hleft : (D.chart p hp).r₀ < A
+hB_rm : B < D.rm p hp
+hAsq' : A ^ 2 = 2 * (c1 - eta / 4 - g p)
+hBsq' : B ^ 2 = 2 * (c1 + eta / 4 - g p)
+hheight_low : g p + A ^ 2 / 2 = c1 - eta / 4
+hheight_high : g p + B ^ 2 / 2 = c1 + eta / 4
+hsub : Icc (g p + A ^ 2 / 2) (g p + B ^ 2 / 2) ⊆ Icc (c1 - eta) (c2 + eta)
+hbase : A ≤ √(2 * eps1) ∧ √(2 * eps1) ≤ B
+C : AxisData D F hp hq :=
+  { hkp := hkp, hkq := hkq, ν := eps2, γ := eps1, ρA := A, ρB := B, lo := c1 - eta, hi := c2 + eta, u₀ := u₀, y₀ := y₀,
+    hν := heps2, hγ := heps1, levels := ⋯, u_mem := hu_mem, u_pure := hu_pure, u_sq := hu_sq, y_mem := hy_mem,
+    y_sq := hy_sq, entry := hentry, left := hleft, base_bounds := hbase, right := hB_rm, heights := ⋯, avoids := ⋯,
+    regular := ⋯, lo_bound := ⋯, hi_bound := ⋯ }
+σ : ℝ := if i = 0 then 1 else -1
+hσ : σ = 1 ∨ σ = -1
+hi : i = 0
+a✝ : 2 * eps2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean:130:34: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hgood : F.nativeGoodPairAt ε p q hp hq
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+eps1 : ℝ := lowerEps D hp ε
+eps2 : ℝ := upperEps D hq ε
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := bufferEta D hp hq ε
+A : ℝ := rhoA D hp hq ε
+B : ℝ := rhoB D hp hq ε
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+heps1 : 0 < ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+heps2 : 0 < ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hlevels :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 <
+      g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∧
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+      g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 <
+        g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2
+hc1 : g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hc2 : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+i : Fin 2
+y₀ : Fin 5 → ℝ
+hu_mem :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) < D.rm q hq
+hu_pure :
+  CellAttachment.posPart ⋯ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) =
+    0
+hu_sq :
+  morseNorm 5 (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ^ 2 =
+    2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hy_mem : morseNorm 5 y₀ < D.rm p hp
+hy_sq : morseNorm 5 y₀ ^ 2 = 2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+hentry :
+  F.flow (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))
+      (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+    ↑(D.chart p hp).χ y₀
+hrest :
+  ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i) ∈
+      F.indexZeroBasin p hp ∧
+    ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (i + 1)) ∉
+        F.indexZeroBasin p hp ∧
+      g (↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i)) =
+          g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∧
+        (∀ s ∈ Icc 0 (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)),
+            g
+                (F.flow s
+                  (↑(D.chart q hq).χ
+                    (NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i))) =
+              g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - s) ∧
+          NativeBridgeArmGeometry.armPt (D.chart q hq) hkq (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) i ≠ 0 ∧ y₀ ≠ 0
+u₀ : Fin 5 → ℝ := NativeBridgeArmGeometry.armPt (D.chart q hq) hkq eps2 i
+left✝⁴ : 3 / (D.chart p hp).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝³ : 3 / (D.chart q hq).r₀ < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝² : 0 < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝¹ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart p hp).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+left✝ :
+  ∀ (y : Fin 5 → ℝ),
+    ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y < 3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1
+hlo12 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hlo21 :
+  g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hhi12 :
+  g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4 <
+    g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2 /
+        4
+hannp :
+  0 <
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart p hp).r₀ <
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm p hp ∧
+            √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart p hp).R
+hannq :
+  0 <
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ∧
+    (D.chart q hq).r₀ <
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ∧
+      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) <
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ∧
+        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ^
+              2 <
+            2 * ε ∧
+          √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) <
+              D.rm q hq ∧
+            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              (D.chart q hq).R
+hAsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hBsq :
+  √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            2) ^
+      2 =
+    2 *
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+              2 /
+            4 -
+        g p)
+hrestS :
+  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              2) ^
+        2 =
+      2 *
+        (g q -
+          (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2 /
+              4)) ∧
+    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2) ^
+          2 =
+        2 *
+          (g q -
+            (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                4)) ∧
+      (∀ (y : Fin 5 → ℝ),
+          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2 /
+                    2) ≤
+              morseNorm 5 y →
+            morseNorm 5 y ≤
+                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      2) →
+              g (↑(D.chart p hp).χ y) ∈
+                Icc
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)) ∧
+        (∀ (y : Fin 5 → ℝ),
+            CellAttachment.posPart ⋯ y = 0 →
+              √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2) ≤
+                  |NativeCancelSupportTargets.supportUq ⋯ hkq y| →
+                |NativeCancelSupportTargets.supportUq ⋯ hkq y| ≤
+                    √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2) →
+                  g (↑(D.chart q hq).χ y) ∈
+                    Icc
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)) ∧
+          ∀ (δ τ σ : ℝ) (e₁ : Fin 5 → ℝ),
+            0 < δ →
+              4 * δ ^ 2 < ε →
+                0 < τ →
+                  τ ^ 2 ≤ 1 / 4 →
+                    morseNorm 5 e₁ = 1 →
+                      σ = 1 ∨ σ = -1 →
+                        IsCompact
+                            (NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                              √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                      2 /
+                                    2)) ∧
+                          IsCompact
+                              (NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                        2 /
+                                      2)) ∧
+                            (∀
+                                y ∈
+                                  NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                    √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                            2 /
+                                          2),
+                                morseNorm 5 y ^ 2 < 3 * ε ∧
+                                  morseNorm 5 y < D.rm p hp ∧ morseNorm 5 y ≤ (D.chart p hp).R) ∧
+                              (∀
+                                  y ∈
+                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2),
+                                  morseNorm 5 y ^ 2 ≤
+                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ^
+                                            2 +
+                                          τ ^ 2 *
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                          (D.chart q hq).r₀ ^ 2 / 2) /
+                                                      2 /
+                                                    2) ^
+                                              2 +
+                                        2 * δ ^ 2 ∧
+                                    morseNorm 5 y ^ 2 < 3 * ε ∧
+                                      morseNorm 5 y < D.rm q hq ∧ morseNorm 5 y ≤ (D.chart q hq).R) ∧
+                                NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                              2 /
+                                            2) ⊆
+                                    Metric.ball 0 (D.chart p hp).R' ∧
+                                  NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                            min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                2 /
+                                              2) ⊆
+                                      Metric.ball 0 (D.chart q hq).R' ∧
+                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                          √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                                                  2 /
+                                                2) ⊆
+                                        (D.chart p hp).χ.source ∧
+                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                            √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                                                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                        (D.chart q hq).r₀ ^ 2 / 2) /
+                                                    2 /
+                                                  2) ⊆
+                                          (D.chart q hq).χ.source ∧
+                                        IsCompact
+                                            (↑(D.chart p hp).χ ''
+                                              NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                    min
+                                                          (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart p hp).r₀ ^ 2 / 2)
+                                                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                            (D.chart q hq).r₀ ^ 2 / 2) /
+                                                        2 /
+                                                      2)) ∧
+                                          IsCompact
+                                              (↑(D.chart q hq).χ ''
+                                                NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                  √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                      min
+                                                            (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart p hp).r₀ ^ 2 / 2)
+                                                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                              (D.chart q hq).r₀ ^ 2 / 2) /
+                                                          2 /
+                                                        2)) ∧
+                                            (∀
+                                                x ∈
+                                                  ↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2),
+                                                nativeModel.IsInteriorPoint x) ∧
+                                              (∀
+                                                  x ∈
+                                                    ↑(D.chart q hq).χ ''
+                                                      NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                        √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                            min
+                                                                  (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart p hp).r₀ ^ 2 / 2)
+                                                                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                    (D.chart q hq).r₀ ^ 2 / 2) /
+                                                                2 /
+                                                              2),
+                                                  nativeModel.IsInteriorPoint x) ∧
+                                                Disjoint
+                                                  (↑(D.chart p hp).χ ''
+                                                    NativeCancelSupportTargets.pSupportRegion δ τ e₁
+                                                      √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+                                                  (↑(D.chart q hq).χ ''
+                                                    NativeCancelSupportTargets.qSupportRegion ⋯ hkq δ τ σ
+                                                      √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) +
+                                                          min
+                                                                (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart p hp).r₀ ^ 2 / 2)
+                                                                (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 -
+                                                                  (D.chart q hq).r₀ ^ 2 / 2) /
+                                                              2 /
+                                                            2))
+hη : 0 < eta
+hApos : 0 < A
+hleft : (D.chart p hp).r₀ < A
+hB_rm : B < D.rm p hp
+hAsq' : A ^ 2 = 2 * (c1 - eta / 4 - g p)
+hBsq' : B ^ 2 = 2 * (c1 + eta / 4 - g p)
+hheight_low : g p + A ^ 2 / 2 = c1 - eta / 4
+hheight_high : g p + B ^ 2 / 2 = c1 + eta / 4
+hsub : Icc (g p + A ^ 2 / 2) (g p + B ^ 2 / 2) ⊆ Icc (c1 - eta) (c2 + eta)
+hbase : A ≤ √(2 * eps1) ∧ √(2 * eps1) ≤ B
+C : AxisData D F hp hq :=
+  { hkp := hkp, hkq := hkq, ν := eps2, γ := eps1, ρA := A, ρB := B, lo := c1 - eta, hi := c2 + eta, u₀ := u₀, y₀ := y₀,
+    hν := heps2, hγ := heps1, levels := ⋯, u_mem := hu_mem, u_pure := hu_pure, u_sq := hu_sq, y_mem := hy_mem,
+    y_sq := hy_sq, entry := hentry, left := hleft, base_bounds := hbase, right := hB_rm, heights := ⋯, avoids := ⋯,
+    regular := ⋯, lo_bound := ⋯, hi_bound := ⋯ }
+σ : ℝ := if i = 0 then 1 else -1
+hσ : σ = 1 ∨ σ = -1
+hi : ¬i = 0
+a✝ : 2 * eps2 ≤ 0
+⊢ False
+failed

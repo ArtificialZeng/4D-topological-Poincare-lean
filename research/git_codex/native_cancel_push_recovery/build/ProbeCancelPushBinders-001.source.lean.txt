@@ -1,0 +1,48 @@
+import NativeCancelPushTarget
+
+/-! DS-186: actual canonical chart pushes on the original native capped
+cobordism.  The quantitative support geometry is the already compiled DS-185
+target; the reference model supplies the canonical p/q bump smoothness,
+support and inner-ball nonzero theorems.  This file proves the literal
+`nativeCancelPushTarget` and asserts nothing about the middle region. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeCancelPushTargets
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+private lemma pSupportRegion_eq_model (δ τ : ℝ) (e₁ : Fin 5→ℝ) (ρB : ℝ) :
+    NativeCancelSupportTargets.pSupportRegion δ τ e₁ ρB =
+      CancelModel.pSupportRegion (n := 5) δ τ e₁ ρB := by
+  ext y
+  simp only [NativeCancelSupportTargets.pSupportRegion, CancelModel.pSupportRegion,
+    NativeCancelSupportTargets.supportAxial, CancelModel.axial, CancelModel.dot,
+    NativeCancelSupportTargets.supportPerpSq, CancelModel.perpSq]
+
+private lemma qSupportRegion_eq_model (hk : (5:ℕ) ≤ 5) (hk1 : (5:ℕ) = 1)
+    (δ τ σ uB : ℝ) :
+    NativeCancelSupportTargets.qSupportRegion hk hk1 δ τ σ uB =
+      CancelModel.qSupportRegion (n := 5) hk hk1 δ τ σ uB := by
+  ext y
+  simp only [NativeCancelSupportTargets.qSupportRegion, CancelModel.qSupportRegion,
+    NativeCancelSupportTargets.supportUq, CancelModel.uq]
+
+example : nativeCancelPushTarget (P := P) (U := U) (g := g) (a := a) (b := b) := by
+  intro p q D F hg hp hq hkp hkq ε hε hcst hlt
+  dsimp only
+  trace_state
+  fail "BINDER_TRACE_STOP"
+end Poincare4D.NativeRelativeCriticalSwap.NativeCancelPushTargets

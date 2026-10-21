@@ -1,0 +1,79 @@
+{
+  "status": "AUTHOR_COMPILED_ALL43_STD3_SAFETY_PASS",
+  "proof_commit": null,
+  "human_expert": "NOT_REVIEWED",
+  "independent_semantic_review": "PENDING",
+  "original_theorem": "NOT_COMPLETE",
+  "owned_count": 43,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety": "PASS all private/generated; no axiom/unsafe/partial/implementedBy",
+  "records": {
+    "NativeCancelBufferCone": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/NativeCancelBufferCone.lean",
+      "source_sha256": "3d78cb5dd1949d2291196d1c7ab9802bbff912f1a4b5e4089cff56789b6938d8",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/build/NativeCancelBufferCone-005.json",
+      "receipt_sha256": "ef634ec2478179073b3d8342a656375337d89b2f459e6a04ff6144524fbb5d40",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/build/NativeCancelBufferCone-005.log",
+      "log_sha256": "2673983bc429f2777c6914fa2d0fe830b667d07ca3218a1ab828db50230b0205",
+      "exit_code": 0
+    },
+    "AuditBufferCone": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/source/AuditBufferCone.lean",
+      "source_sha256": "c752822febea8868c9a471d150513bbbec690d05ded48f6466fae24768a29295",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/build/AuditBufferCone-001.json",
+      "receipt_sha256": "116cde039b56e05f973764e01bf6bc89a9d8475f11084ceebe200310a78ff11a",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_buffer_cone/build/AuditBufferCone-001.log",
+      "log_sha256": "ad815b8b9dc76851405f9bbde2e98a92de679f0fdca6fe58a74febbcaa2e46b2",
+      "exit_code": 0
+    }
+  },
+  "terminal_theorem": "Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.exists_canonical_buffer_cone",
+  "produced_type": "Nonempty (CanonicalBufferCone D F hp hq epsilon)",
+  "original_inputs_only": [
+    "same D with literal crit={p,q}",
+    "same actual RelativeGradientFlow F",
+    "hp/hq",
+    "smooth original g",
+    "epsilon>0",
+    "nativeGoodPairAt epsilon",
+    "all original r0^2<2epsilon and 8epsilon<rm^2",
+    "g p+2epsilon<g q"
+  ],
+  "external_flow_entry_axisdata_samearm_orientation_or_cone_certificate": false,
+  "all_raw_axisdata_conditions_discharged": true,
+  "missing_axisdata_condition": null,
+  "produced_witnesses": [
+    "AxisData nu=epsilon2 gamma=epsilon1",
+    "DS185 rhoA=sqrt(2epsilon1-eta/2) rhoB=sqrt(2epsilon1+eta/2)",
+    "lo=c1-eta hi=c2+eta",
+    "actual selected arm index and literal armPt equality",
+    "actual unit e1 tied to same y0 entry",
+    "sigma=+-1 and actual forward sigma*uq(u0)>0",
+    "for all deltaPrime>0: actual NativeCancelConeConsts numeric+normalized strict hcone"
+  ],
+  "hdB_proved_or_assumed": false,
+  "dependencies_root_supplied": {
+    "buffer_entry_prefix": "f679f72",
+    "DS185_support_prefix": "91a34",
+    "normalized_cone_ready_sha256": "8cc06c80f76cd2273f77764c10cbcff757bd3bda92aee29180cd8dbb8d9573cf"
+  },
+  "dependency_source_sha256": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/NativeCancelNormalizedCone.lean": "69d48e53e9f0293047796a056c5bdabfb427370140f5a2e661d3dceae8a2cac9",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancellation_buffer_entry/source/NativeCancellationBufferEntry.lean": "eec6c63a636c14b1aaf978766ac73fb64594ac35a5eb2fdb0f21ef5ccb84fd9a",
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean": "321c19587ee525ff49847e1f99b53caf9e83111a81638744ceb074b7b0a66d1e",
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupportTarget.lean": "ba949c9179565bc17eb4b4a706a3fa64b41bffb053ca7538e2aa39043ac93e94"
+  },
+  "old_sources_mutated_or_rebuilt": false,
+  "not_proved": [
+    "hdB",
+    "full CancelConsts",
+    "whole cancellation field",
+    "0/1 cancellation",
+    "original theorem"
+  ],
+  "git_state_ui_foreign_mutations": false
+}
