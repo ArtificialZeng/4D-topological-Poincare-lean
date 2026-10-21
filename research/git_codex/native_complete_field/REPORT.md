@@ -1,0 +1,24 @@
+# Actual canonical nonzero FIELD package
+
+The root-authored package constructs C and the SAME canonical field S on the original W=`CappedCylinder (U:Set P)` from the actual original D/F/g and raw good-pair inputs. It proves smoothness of the tangent section, compact carrier and compact support, interior modification, agreement with the old field on physical bottom/top ends and outside the carrier, and nonzero S at every x with g(x) in the ORIGINAL closed strip [a,b].
+
+The terminal theorem is `Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.exists_native_canonical_field_nonzero`. Its raw inputs are [IsManifold 𝓘(ℝ,Euclidean4) ∞ P], [T2Space P], D, F, hp/hq, global smooth g, ε>0, r0²<2ε and 8ε<rm² at all original critical charts, g p+2ε<g q, and F.nativeGoodPairAt ε p q hp hq. C and all listed field properties are OUTPUTS; no successful field, compact slab, nonzero, capture or escape certificate is an input. The exact actual printed terminal type is preserved in EXACT_TYPES.txt from the existing audit log.
+
+`field_ne_zero` combines the already proved actual p-ball field result, q-axis and whole q-nonaxis results, and outside result, all for the SAME canonicalFieldParameters. `exists_native_canonical_field_nonzero` consumes the earlier actual canonical field package and supplies the full closed-strip nonzero conclusion. The p/q split is exhaustive; this administrative freeze does not re-prove or recompile those modules.
+
+Actual compilation and audit:
+
+- NativeCompleteField-003: official Lean4.35 path recorded in the original receipt; exit 0; finished 2026-10-21T15:04:16.485768+00:00. Current source, preserved attempt snapshot and object match the successful receipt. Its log is genuinely empty.
+- AuditCompleteField-001: exit 0; finished 2026-10-21T15:08:40.237471+00:00. ALL3 NativeCompleteField-owned declarations were audited by actual module index, including the private generated fiveIsManifold instance and both public theorems. Every transitive axiom set is exactly within propext/Classical.choice/Quot.sound; owned axiom, unsafe, partial and implementedBy are rejected. The separate exact raw consumer is typechecked and its safety/axiom set checked. The audit source itself is not claimed as part of the ALL3 main-module count.
+
+All original attempts are preserved:
+
+- Main001 exit 1: missing transitive search path for NativeQChartZFormula. The original environment snapshot is preserved as environment/environment-before-missing-transitive-path-fix.json. It was an environment failure; no mathematical success is claimed.
+- Main002 exit 1: the original doc-comment followed by `omit C in` caused `unexpected token omit; expected lemma`. Its exact source snapshot and 164-byte log remain. Main003 removes that one `omit C in` line; the emitted successful theorem type has no extraneous C input.
+- Main003 and Audit001 are the actual successful checkpoints. No test or Lean compile was run during this freeze. Receipt files store environment path rather than a receipt-time environment hash; PROVENANCE hashes the preserved old/current environment files separately and states this limitation.
+
+Dependency attribution: Claude p-ball 3d06fd3f0; Claude outside d0a517047; DeepSeek/Codex host-frozen DS190 q-nonaxis 73fde3628d8ce312fc41e2c4c2bf68b883b49058; Codex pS/q-axis 7398df174d2eae3b562e4832730c47cc77ef18f2; Codex raw compact-slab prefix 688e18. These are root-supplied commit identities; no Git was invoked here. Actual direct source/object identities are read and hashed in PROVENANCE.json. New package mathematics is attributed to Codex root; this subagent only prepared the administrative freeze.
+
+Independent semantic review: PASS from the actual completed independent Codex reviewer report `/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_complete_field_semantics/REPORT.md` and RESULT.json. Its exact verdict is `PASS_ASSEMBLED_ACTUAL_NONZERO_FIELD_ON_ENTIRE_ORIGINAL_CLOSED_STRIP`. The review checked exhaustive closed-strip coverage, SAME C/D/F/g/canonical field in every branch, internally produced C rather than an outer-C input, and actual DS190/qZ/coefficient consumption without desired-success inputs. Its main/audit source identities match this package. Report SHA256 `e126e265d6a18b3d5cb5243fef8f25f312f2004d3df767363cb05c173f4f0fa4`; review result SHA256 `99e775ec434769b06f94c89c49a0cb7a50abc3ffc1d87e3fcddf296e20cb9686`. The reviewer did not author this assembly or DS190. Human expert: NOT_REVIEWED.
+
+Scope boundary: this is the FIELD milestone only. Ordinary full constants are not `CancelConsts.Good`. Smooth compact nonzero S does not establish orbit escape, a modified Morse function, index0/1 cancellation, Whitney cancellation, a product, DET or the original Freedman theorem. The original theorem remains NOT_COMPLETE.
