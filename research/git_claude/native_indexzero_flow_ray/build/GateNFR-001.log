@@ -1,0 +1,51 @@
+AUDIT	NativeIndexZeroFlowRayTarget	Poincare4D.NativeRelativeCriticalSwap.NativeRadialFlowTargets.nativeIndexZeroFlowRayTarget._proof_1	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_6	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_3	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_2	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.modelField_index_zero_apply'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_8	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRayTarget	Poincare4D.NativeRelativeCriticalSwap.NativeRadialFlowTargets.nativeIndexZeroFlowRayTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRayTarget	_private.NativeIndexZeroFlowRayTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeRadialFlowTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_4	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.morseNorm_smul'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._simp_1_5	false	true	#[propext]
+AUDIT	NativeIndexZeroFlowRay	_private.NativeIndexZeroFlowRay.0.Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.nativeIndexZeroFlowRayTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeIndexZeroFlowRay	Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeIndexZeroFlowRay	13
+MODULE	NativeIndexZeroFlowRayTarget	3
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp : p ∈ crit),
+  (D.chart p hp).k = 0 →
+    ∀ {y : Fin 5 → ℝ},
+      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < D.rm p hp →
+        ∀ {t : ℝ}, 0 ≤ t → ∃ l, 0 < l ∧ l ≤ 1 ∧ F.flow t (↑(D.chart p hp).χ y) = ↑(D.chart p hp).χ (l • y)
+'Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.native_flow_ray_of_index_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.nativeIndexZeroFlowRayTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.NativeRelativeCriticalSwap.NativeRadialFlowTargets.nativeIndexZeroFlowRayTarget
+'Poincare4D.NativeRelativeCriticalSwap.IndexZeroFlowRay.nativeIndexZeroFlowRayTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.NativeRadialFlowTargets.nativeIndexZeroFlowRayTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} → {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop
