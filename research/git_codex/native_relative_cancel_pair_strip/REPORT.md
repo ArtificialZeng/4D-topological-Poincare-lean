@@ -1,0 +1,9 @@
+# Actual original-data relative single-pair strip cancellation
+
+The frozen raw target is proved by `NativeRelativeCancelPairStrip.nativeRelativeCancelPairStripTarget_holds`. It uses only original native D/F/g, selected good pair, original chart/gap hypotheses. Unlike C1 low-level R, cone/C/K/G/new Flow are internally constructed from existing real producers, not raw inputs. The function is on SAME capped W, is smooth, ModifiedWithin, MorseStrip with no critical point in the strip, and fixes BOTH literal physical ends, including points with original height inside (a,b).
+
+The adapter reuses C2 NativeCancelPairStripCore construction, replaces its named modification input by C1 genuine calibrated end-relative theorem, and retains the end equality. No scalar calibration, end flow or bottom geometry is reproved. C1 R semantic review PASS is at desktop commit9956c2314.
+
+Official Lean4.35: Target002, Main001, fully expanded raw Consumer002, Audit001 exit0 zero warnings. ALL11 includes private/generated declarations, std3 only, rejects axiom/unsafe/partial/implementedBy. Original Target001 and Consumer001 unused-variable warnings are preserved; only bound variable names acquired underscores before final snapshots. Frozen Target002 was committed96fbbc754 before Main. Source hashes/objects in RECEIPT.json.
+
+Actual consumers: finite relative batch (Codex2) and locally finite proper patches (Codex4). They may immediately use the candidate, without routine review delay. This result is for selected good pairs; it does NOT select pairs, separate windows, remove every0/5 handle, produce proper2/3 normalization, immersed/framed/embedded Whitney disks, DET, geometric cancelling attachments, global product or full Poincare theorem. Those are still genuine missing producers. No Boundaryless instance on W was used.
