@@ -1589622,6 +1589622,13 @@
       "task": "CL-ACTUAL-RESIDUAL-QUOTIENT",
       "dispatch_commit": "8b41c350a4b0912addee5577874b301c23ba52e9",
       "delivered": false
+    },
+    {
+      "at": "2026-10-21T03:39:32.951543+00:00",
+      "kind": "exact_nonconflicting_DeepSeek167",
+      "task": "DS-167-NESTED-QUOTIENT-EXTERIOR",
+      "actual_consumer": "CL-ACTUAL-RESIDUAL-QUOTIENT",
+      "model_started": false
     }
   ],
   "milestones": [
@@ -1590549,7 +1590556,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-21T03:36:33.732711+00:00",
+  "updated_at": "2026-10-21T03:39:32.952149+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1629291,6 +1629298,26 @@
       "spec_approved": true,
       "proof_accepted": false,
       "next_step": "Actually deliver and ACK; instantiate existing nonshrinking Regions then prove genuine quotient homeomorphism on actual exteriors and same-branch collapsed fibers, no nullity input."
+    },
+    "DS-167-NESTED-QUOTIENT-EXTERIOR": {
+      "id": "DS-167-NESTED-QUOTIENT-EXTERIOR",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "state": "READY",
+      "status": "GENUINE_NONSHRINKING_QUOTIENT_EXTERIOR_SUPPLIER_READY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-167-nested-quotient-exterior/"
+      ],
+      "dependencies": [],
+      "prompt_path": "coord/dispatch/deepseek-nested-quotient-exterior/PROMPT.txt",
+      "obligation_key": "existing-nonshrinking-Regions-quotient-restricted-exterior-homeomorphism",
+      "theorem_statement": "DS167 — the genuine restriction of an existing nonshrinking decomposition quotient to its exterior.\n\nOwner DeepSeek, same isolated deepseek-4 worktree. Own ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-167-nested-quotient-exterior/. Root owns Git/Engine. DS166 completed a23a34541a10925a11ba95a7174857c7450c76e7 and was actually consumed by root2d51dc6a. No live prior DeepSeek proof. No Desktop duplication. Module NestedQuotientExterior, namespace Poincare4D.NestedQuotientExterior.\n\nREAL critical consumer: Claude is ACTUALLY starting CL-ACTUAL-RESIDUAL-QUOTIENT, packet8b41c350a4b0912addee5577874b301c23ba52e9, on original actual/standard design quotients. He owns actual Regions instances and full quotient comparison. YOUR bounded helper gives the true homeomorphism between an ambient exterior and the complement of quotient ends, so his existing genuine exterior map can be transported to the existing quotient spaces. Root will tell Claude not to duplicate this exact helper. This is a shared producer, not a redefinition of the Poincare goal.\n\nImport ONLY Poincare4D.Freedman.Casson.TreeRealization.QuotientEnds plus directly needed standard Mathlib topology APIs. Canonical original source:\n/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/Freedman/Casson/TreeRealization/NestedDecomposition.lean\nand its adjacent QuotientEnds.lean. Both official435 objects ARE ALREADY available on your exact environment LEAN_PATH. Do not copy/rewrite/rebuild those sources. Existing Regions has compact/nonempty/nested/disjoint finite regions, NO shrinking field; its Space is quotient by independent Related (x=y OR every level shares a region). quotient_t2Space and quotient_compactSpace already proved, quotientMap continuous/surjective, singleton_off_limit proved, endSet := quotientMap image limitSet, isClosed_limitSet proved. No certificate or metric/nullity added.\n\nFor universe u, width:Nat->Nat, parent:forall n,Fin(width(n+1))->Fin(width n), {H:Type u}[TopologicalSpace H][T2Space H][CompactSpace H], S:CassonDecompositionEnds.Regions parent H, prove:\n1. preimage_endSet : S.quotientMap preimage S.endSet = S.limitSet.\n2. def exteriorMap : (S.limitSet complement : Set H) -> (S.endSet complement : Set S.Space), underlying map EXACTLY quotientMap.\n3. def exteriorHomeomorph (S) : (S.limitSet complement : Set H) homeomorphic to (S.endSet complement : Set S.Space), actual map exteriorMap.\n4. exteriorHomeomorph_apply (x : exterior source) : (exteriorHomeomorph S x).val = S.quotientMap x.val.\n5. exteriorHomeomorph_symm_mk (x : exterior source): inverse of exteriorHomeomorph on that exact image equals x.\nUse named exterior sets if necessary to avoid Lean parsing complement of Type instead of Set. No new nonempty/connected/metric/shrinking/homeomorphism hypothesis allowed. The empty-space/empty-branch case must remain valid.\n\nProof hint: quotientMap_eq_iff and Related show no limit point is equivalent to a point outside the limit, proving1. singleton_off_limit gives injectivity of restricted quotient map; Quotient.mk_surjective gives surjectivity into the target exterior using1. QuotientMap is continuous and closed since H compact and S.Space Hausdorff. A closed map restricted to the PREIMAGE of a target set is still closed on those subtypes (look for IsClosedMap.restrictPreimage in Mathlib). Therefore the actual continuous closed bijection gives a Homeomorph, without proving either exterior compact. If API not available, a relatively closed C = ambient closed F intersect source exterior has quotient image equal q(F) intersect target exterior by1, so the restricted map is closed. Then Equiv.ofBijective.toHomeomorphOfContinuousClosed applies. Do not incorrectly assert the open exterior is compact.\n\nFIRST create actual Lean source after at most2 directly needed source/API reads and compile using python3 environment/build.py NestedQuotientExterior. Fix real compiler errors. Main PASS then ONE Audit all owned/generated declarations, reject owned axiom/unsafe/partial/implementedBy/nonstandard transitive axioms, allow propext/Classical.choice/Quot.sound only; print5 terminal types/axioms. No dependency rebuild or broad project scan.\n\nWrite REPORT/READY bystep18. Handoff manifest filenames repository-relative; source_files hashes exact all owned Lean. BUT build MUST be the successful original build JSON copied AS IS: keep its ABSOLUTE cwd AND ABSOLUTE log_path! DO NOT convert these to repository-relative paths (this caused DS166 host metadata rejection). files list itself is relative. Include source+Audit+main/audit receipts/logs+environment files+REPORT+READY, exclude objects/cache/.gitignore. No Git yourself. Preserve failed logs, no model/provider/account/payment/security/API changes. Do not claim full quotient comparison, shrinking, infinite ambient extension, Casson/DET/Poincare.\n",
+      "mathematical_source": "Canonical NestedDecomposition/QuotientEnds plus the closed-map preimage restriction theorem",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Actually claim and compile the exact exterior quotient restriction; Claude owns complete actual quotient comparison."
     }
   },
   "recovery": {
