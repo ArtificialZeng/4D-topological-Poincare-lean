@@ -1589422,6 +1589422,12 @@
       "kind": "actual_marked_cell_consumers_registered",
       "count": 4,
       "root_cube": "71a234b627b23536e25cc21497cb929b1bab8e33"
+    },
+    {
+      "at": "2026-10-21T02:13:59.814034+00:00",
+      "kind": "root_exact_dispatch",
+      "task": "DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION",
+      "consumer": "same original CompactHandle n extension of actual multi-child boundary homeomorphism"
     }
   ],
   "milestones": [
@@ -1590349,7 +1590355,7 @@
       "deepseek": 7
     }
   },
-  "updated_at": "2026-10-21T02:03:49.611330+00:00",
+  "updated_at": "2026-10-21T02:13:59.814417+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1628064,6 +1628070,34 @@
       "development_heads": {
         "CX-TARGET-WINDOW-SOURCE-CUT-TRACE": "abbdde047ff6491b692308aca7c88b165696036a"
       }
+    },
+    "DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION": {
+      "id": "DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "state": "READY",
+      "status": "ACTUAL_WHOLE_FINITE_HANDLE_BOUNDARY_EXTENSION_CONSUMER_READY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-165-actual-bidisk-boundary-extension/"
+      ],
+      "dependencies": [
+        "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION",
+          "candidate_sha": "44c036e0fc0e1c5f6fc66f57f438f3786628f082"
+        }
+      ],
+      "prompt_path": "coord/dispatch/deepseek-actual-bidisk-boundary-extension/PROMPT.txt",
+      "obligation_key": "actual-positive-bidisk-whole-four-dimensional-finite-handle-boundary-extension",
+      "theorem_statement": "# DS165: actual bidisk boundary extension for the entire finite handle\n\nDS164 completed44c036e0fc0e1c5f6fc66f57f438f3786628f082, no live prior child. Mathematical author DeepSeek, root owns Git/Engine. Own ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-165-actual-bidisk-boundary-extension/. Module ActualBidiskBoundaryExtension, namespace Poincare4D.ActualBidiskBoundaryExtension. Existing environment/build.py ready. Import UnitSquareBoundaryExtension (already built). May import ActualCubeBoundaryExtension as exact prior template, no dependency rebuild.\n\nREAL consumer: Claude's now-compiled multi-child comparison gives one homeomorphism of the actual BoundarySphere n, fixing the WHOLE parent attaching torus and mapping every original child coface. To get the genuine WHOLE four-dimensional finite handle map, root/Claude need extend that exact boundary map over CompactHandle n = closedBall(0:Complex)(4*(n+1)) x closedBall(0:Complex)normalRadius. This is NOT arbitrary Casson handle standardness/DET. Your exact generic bidisk theorem supplies this original consumer, with positivity proved separately from its actual radii. No FullProductExists/psi/framing certificate is your hypothesis.\n\nExact outputs:\n- abbrev Bidisk(a b:Real) := closedBall(0:Complex)a x closedBall(0:Complex)b.\n- def boundary(a b:Real):Set(Bidisk a b) := {z | norm(z.1.val)=a OR norm(z.2.val)=b}. This is definitionally the literal original bidiskBoundary; do not use a desired image definition.\n- def bidiskBall {a b}(ha:0<a)(hb:0<b): Bidisk a b homeomorphic to closedBall(0:Complex x Complex)1. Product norm is SUP of the two ordinary complex norms. Forward EXACT (a^{-1} smul z.1.val,b^{-1} smul z.2.val); actual inverse (a smul u.1,b smul u.2). Prove both inverse identities/continuities and closed-ball membership, including origin.\n- boundary_iff_norm_one(ha)(hb)(z): norm((bidiskBall ha hb z).val)=1 iff z in boundary a b.\n- boundarySphere(ha)(hb): boundary a b homeomorphic to sphere(0:Complex x Complex)1, forward that exact normalization; boundarySphere_val.\n- extend(ha)(hb)(f:boundary a b homeomorphic to boundary a b):Bidisk a b homeomorphic to Bidisk a b.\n- extend_boundary(ha)(hb)(f)(z:boundary a b): extend ha hb f z.val=(f z).val.\nOnly positive input radii and ONE actual supplied boundary homeomorphism are hypotheses. No boundary certificate, sphere identification, desired whole-handle map, chart, framing or standardness is assumed. It is actual four-real-dimensional product Complex x Complex, not Euclidean round-ball conversion disguised as equality.\n\nUse your frozen DS164 source /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-164-actual-cube-boundary-extension/source/ActualCubeBoundaryExtension.lean as short extension pattern. The affine square normalization is replaced by two positive complex radial scalings, no unbounded API survey. Existing DifferentialGeometry.Topology.closedBallHomeomorphExtension and _apply_sphere already imported by UnitSquareBoundaryExtension. Norm APIs: Prod.norm_def, norm_smul, Real.norm_eq_abs, abs_of_pos ha/hb, inv_pos.mpr ha, mem_closedBall_zero_iff, mem_sphere_zero_iff_norm. Continuity scalar multiplication: `.const_smul (a:Real)` explicit. Bidisk compactness follows closed balls in Complex, inverse can be fully explicit rather than compactness if easier.\n\nFIRST create mathematical source after at most2 exact template reads and compile. Repair actual compiler errors, do not spend a call making only a plan. Main PASS first, then ONE Audit scanning ALL owned/generated constants, rejecting owned axiom/unsafe/partial/implementedBy and requiring only propext/Classical.choice/Quot.sound. Print5 exact terminal axioms/types. Begin READY/REPORT bystep18. All changed math source in exact manifest with hash-bound successful main+audit and actual logs. Do NOT list .gitignore (host only accepts approved code/document/log extensions); root preserves/build ignores cache itself. Preserve failed logs. No broad Git, provider/account/auth/model/payment/config change, no dependency rebuild or original theorem completion claim. Root can consume author-compiled candidate immediately.\n",
+      "mathematical_source": "Alexander radial sphere extension already proved in reference library, applied via genuine positive bidisk/sup-ball normalization; original finite-handle consumer explicit.",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Actual nonoverlapping queue launch, then whole finite-handle consumer by Claude/root."
     }
   },
   "recovery": {
