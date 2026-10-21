@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:15:50.515152+00:00
+Updated: 2026-10-21T00:20:49.447310+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | Actual global one-sided protected collar scoped L2 accepted b7f65f24f; actual opposite-side/bicollar plus literal Casson target-window profiles are active disjoint proof tasks. |
-| claude | BUSY | 2026-10-20T22:41:18.999659+00:00 | Actual sourcecover96 and Lambda_n slab surjectivity97 committed58a0a0294; native running targetcover98/no approvalwait; preserve writer. |
-| deepseek | AVAILABLE | 2026-10-20T23:03:05.537162+00:00 | DS158 math and current Audit002 hostsubmitted37fe72be; DS159 actual OUTSIDE finitecover running91631/91632 after e01a9 actual point producer. No stale158 restart. |
+| codex | BUSY | 2026-10-21T00:20:48.430724+00:00 | Actual protected ambient bicollar scopedL2 accepted90ca4ae14. Full marked target groovepacket actual7math all188/std3; original full-clock relativetrace is active, no generic product wrapping. |
+| claude | BUSY | 2026-10-21T00:20:48.430751+00:00 | Actual targetcover98 committed6d79ba44f; native observed actively running source-separation/quotient-gluing99 with no permission wait. Preserve author, Opus5.5highest. |
+| deepseek | AVAILABLE | 2026-10-21T00:20:48.430755+00:00 | DS159 committeda7cb34d18 and consumed acceptedactualbicollar; DS160 actual claimed/run94452+94453, flash/max, source quadrant consumer disjoint from Codex target. Eligibility AVAILABLE is not idle. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
