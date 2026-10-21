@@ -1589235,6 +1589235,48 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-21",
       "daily_calls": 6
+    },
+    {
+      "at": "2026-10-21T01:24:12.935699+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+      "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1",
+      "record_sha256": "c8d833ee4eb115714f9aae663fc14224915c5f144bdf068c02cbd7e5e2dc8bde"
+    },
+    {
+      "at": "2026-10-21T01:24:12.935732+00:00",
+      "kind": "root_fixed_candidate_registered",
+      "task": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+      "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1",
+      "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-21T01:24:13.157452+00:00",
+      "kind": "author_compiled",
+      "task": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+      "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44",
+      "record_sha256": "4626e2727288b6ab9083651022cd0b593393b7f206f1263d3811568b6cfefb11"
+    },
+    {
+      "at": "2026-10-21T01:24:13.157491+00:00",
+      "kind": "root_fixed_candidate_registered",
+      "task": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+      "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44",
+      "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-21T01:24:13.461107+00:00",
+      "kind": "author_compiled",
+      "task": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+      "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3",
+      "record_sha256": "cda5411ff06764394d6434dd8285709df7eae2339f4af7c0578f40f32e739d00"
+    },
+    {
+      "at": "2026-10-21T01:24:13.461162+00:00",
+      "kind": "root_fixed_candidate_registered",
+      "task": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+      "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1590162,7 +1590204,7 @@
       "deepseek": 6
     }
   },
-  "updated_at": "2026-10-21T01:18:44.369440+00:00",
+  "updated_at": "2026-10-21T01:24:13.461169+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1626839,6 +1626881,244 @@
       ],
       "claimed_at": "2026-10-21T01:18:42.609692+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-ACTUAL-QUARTER-LIFT-RECTANGLE": {
+      "id": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+      "owner": "codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL91_STD3_MARKED_SOURCE_CELL",
+      "allowed_paths": [
+        "research/git_codex/actual_quarter_lift_rectangle/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE"
+      ],
+      "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1",
+      "theorem_statement": "Explicit rectangleHomeomorph:(Icc01 x Icc01) homeomorphic to ORIGINAL quarterLift; exact5 source-edge labels,3 original corners and original clock prismHomeomorph with six cube-face correspondence.",
+      "mathematical_source": "Unchanged original finite Casson target-window source and marked-boundary contract; explicit elementary homeomorphism construction using proved SphereExtension. See exact source report.",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Use fixed author-compiled candidate immediately in true marked 3D assembly; complete FullProductExists remains open.",
+      "development_candidates": {
+        "CX-ACTUAL-QUARTER-LIFT-RECTANGLE": {
+          "355012679c6eb5f9478ccb333938a5a12a16b3c1": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+            "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1",
+            "base_sha": "d75ee227a0ec6a89c4309ce44ff4f084fc2a72d8",
+            "sources": {
+              "research/git_codex/actual_quarter_lift_rectangle/source/ActualQuarterLiftRectangle.lean": "839d20bd26f3ccae428ae9a3706dbb8ae53b0eff360479cadc60fdc1e7848e13",
+              "research/git_codex/actual_quarter_lift_rectangle/source/ActualQuarterRayCoordinates.lean": "0c18d167c17fb161347f8a691ed8118ba66085a1ca3cae0bf8fe3d7973087701",
+              "research/git_codex/actual_quarter_lift_rectangle/source/Audit.lean": "f4ed08776c391f659b423b9f50ad2340da4a95569f54b4c0e44a811f34326240",
+              "research/git_codex/actual_quarter_lift_rectangle/source/ActualQuarterRectangleBoundary.lean": "d2db099350b624d7e70ce1c0b3a338dd23510844c7d73aff0b8b8b7df63d1edf"
+            },
+            "build": {
+              "module": "ActualQuarterRectangleBoundary",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/source/ActualQuarterRectangleBoundary.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/objects/ActualQuarterRectangleBoundary.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle",
+              "started_at": "2026-10-21T01:13:56.432241+00:00",
+              "finished_at": "2026-10-21T01:14:00.138067+00:00",
+              "exit_code": 0,
+              "source_sha256": "d2db099350b624d7e70ce1c0b3a338dd23510844c7d73aff0b8b8b7df63d1edf",
+              "source_sha256_after": "d2db099350b624d7e70ce1c0b3a338dd23510844c7d73aff0b8b8b7df63d1edf",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/build/ActualQuarterRectangleBoundary-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/objects/ActualQuarterRectangleBoundary.olean",
+              "olean_sha256": "422f48b5dde5a7587c5c61954cd8437b3f065e28bc478c4a9b4f46c77943fe62"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+                "candidate_sha": "7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0"
+              }
+            ],
+            "record_sha256": "c8d833ee4eb115714f9aae663fc14224915c5f144bdf068c02cbd7e5e2dc8bde",
+            "recorded_at": "2026-10-21T01:24:12.935221+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-QUARTER-LIFT-RECTANGLE": "355012679c6eb5f9478ccb333938a5a12a16b3c1"
+      }
+    },
+    "CX-TARGET-WINDOW-MARKED-CELL-PREFIX": {
+      "id": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+      "owner": "codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_STABLE_PREFIX_OWNED_AUDIT_AT_FINAL_ASSEMBLY",
+      "allowed_paths": [
+        "research/git_codex/target_window_marked_cell_product/"
+      ],
+      "dependencies": [
+        "CX-TARGET-WINDOW-GROOVE-FLATTENING",
+        "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+        "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS"
+      ],
+      "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44",
+      "theorem_statement": "Frozen nine actual floor/band reflection,rho-ceiling swap, signed covariance, quotient swap, same-cell ceiling and original three marked central edges. No full window product.",
+      "mathematical_source": "Unchanged original finite Casson target-window source and marked-boundary contract; explicit elementary homeomorphism construction using proved SphereExtension. See exact source report.",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Use fixed author-compiled candidate immediately in true marked 3D assembly; complete FullProductExists remains open.",
+      "development_candidates": {
+        "CX-TARGET-WINDOW-MARKED-CELL-PREFIX": {
+          "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+            "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44",
+            "base_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1",
+            "sources": {
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorPageReflection.lean": "f1e37a4793d14c1891373c42786598256ed09b35c91c494b60d73a646f0d667d",
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorBandReflection.lean": "b0bf30e641053979e1c2f446ec76c4bfee0980f13143ea752bfa88b37f4cb407",
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorReflection.lean": "3250ee72462ca1ab9c43a840cbd4e70251b97c595f14982d5a57e791bb2bdcc1",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCeilingSwapFormula.lean": "3bb33f77ef0ae5dd749a639d072dc00a98713d300388d5e88932ecc07d7f0f48",
+              "research/git_codex/target_window_marked_cell_product/source/TargetSignedMarkingReflection.lean": "6c4e2b8ecaa9b7acbc5efdac6a4b3103d3c9b2e141a27a28ee155b06089c8cf1",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterSwap.lean": "c586cd01b572c6fb0f820bc9d3bab42247fb5213c16fd801efa22439474d1e16",
+              "research/git_codex/target_window_marked_cell_product/source/TargetMarkedCellCeiling.lean": "3019725a25ffacf751df305c0f1327fe028675448d7fc5abfabe59a7793448c5",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCentralAxisEdges.lean": "1bfb9b9ea5ab82822954e21ad25d459b6702750773a3111b33667f5b9aaa9972",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCentralEdgeMarkings.lean": "fb039bbd989e48bd4fc6341763b25fbe294e7d1ff2604068f7837174307d141c"
+            },
+            "build": {
+              "module": "TargetCentralEdgeMarkings",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetCentralEdgeMarkings.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/objects/TargetCentralEdgeMarkings.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product",
+              "started_at": "2026-10-21T01:18:27.447269+00:00",
+              "finished_at": "2026-10-21T01:18:31.521498+00:00",
+              "exit_code": 0,
+              "source_sha256": "fb039bbd989e48bd4fc6341763b25fbe294e7d1ff2604068f7837174307d141c",
+              "source_sha256_after": "fb039bbd989e48bd4fc6341763b25fbe294e7d1ff2604068f7837174307d141c",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/build/TargetCentralEdgeMarkings-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/objects/TargetCentralEdgeMarkings.olean",
+              "olean_sha256": "46ef6bd550c9ee509e64d096c8627cd74eb965672958565f334f5b490e3ac1f8"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-TARGET-WINDOW-GROOVE-FLATTENING",
+                "candidate_sha": "afdba958fa4d4b3db584300adac587d58613bb1f"
+              },
+              {
+                "task_id": "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+                "candidate_sha": "7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0"
+              },
+              {
+                "task_id": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+                "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d"
+              }
+            ],
+            "record_sha256": "4626e2727288b6ab9083651022cd0b593393b7f206f1263d3811568b6cfefb11",
+            "recorded_at": "2026-10-21T01:24:13.157434+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-TARGET-WINDOW-MARKED-CELL-PREFIX": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44"
+      }
+    },
+    "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT": {
+      "id": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+      "owner": "codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL241_STD3_NO_BOUNDARY_CERTIFICATE",
+      "allowed_paths": [
+        "research/git_codex/target_window_outer_cut_product/"
+      ],
+      "dependencies": [
+        "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+        "DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING",
+        "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS"
+      ],
+      "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3",
+      "theorem_statement": "Only s input: actual outerCutProduct:(leftLiftEdge x I) homeomorphic to literal realOuterCut; SAME homeomorphism satisfies original floor,rho-ceiling,linear outer clock,central axisEdge0 laws.",
+      "mathematical_source": "Unchanged original finite Casson target-window source and marked-boundary contract; explicit elementary homeomorphism construction using proved SphereExtension. See exact source report.",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Use fixed author-compiled candidate immediately in true marked 3D assembly; complete FullProductExists remains open.",
+      "development_candidates": {
+        "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT": {
+          "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+            "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3",
+            "base_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44",
+            "sources": {
+              "research/git_codex/target_window_outer_cut_product/source/Audit.lean": "f69e61375d3e7ce95d1f06557269023d2197fe326915331999ffcf0782e17d9f",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutBoundaryBijective.lean": "b31d7166f139094a93ba42eff98081dc4bcc3208e6e3c8ef886adc129e3523fa",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean": "3ee049e8dd37e5bbe0f45d9bf1aeea217c1ddb30976fe77c0bb92e3896c40a5c",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingImage.lean": "e9ba92631633a37e35dde903ec37ddc347edba0fcca2768188b1aaa782f6b7ef",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutFloorArc.lean": "0255111f485a6cef0ab658f1b06e571a442bb874c920247e0cff257c51b80f59",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutGraph.lean": "054d901e859a4ecf0a033410a56da36d58844929d3104deb1dfe50db0b99e2de",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutGraphBoundary.lean": "410379fa4b1675a7958caf938683087a966736ce09cbd69ec6b7c9a5c3a0194e",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutPerimeter.lean": "feed6021f79d1e8aea612ab23e00171f10a0d713aeac5f89d37c2f88200655ba",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean": "2b7c2d6d7cd974a1efdd997ec0957c03fa562579a2ed14d25ecfecbbcb616479",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutRectangle.lean": "3134f863213dfd60e03046df6c0d0683cdb032e499e6a7f8c2d276a89a8b7cd2",
+              "research/git_codex/target_window_outer_cut_product/source/TargetOuterCutSquare.lean": "268b3576cfb3789f55a791c39b5334a503704407a55456159de944cb0c6b7830",
+              "research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean": "2111664941ab9cf1a4e4058273811e746e0815b6463448560301efcc752b195c",
+              "research/git_codex/target_window_outer_cut_product/source/UnitSquareFourEdges.lean": "6237e4927b527bb8fbfb0a4df4badba33fb527b9514a5b12213b8e8d198c21f8"
+            },
+            "build": {
+              "module": "TargetOuterCutProduct",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/objects/TargetOuterCutProduct.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product",
+              "started_at": "2026-10-21T01:14:28.814164+00:00",
+              "finished_at": "2026-10-21T01:14:32.578949+00:00",
+              "exit_code": 0,
+              "source_sha256": "2b7c2d6d7cd974a1efdd997ec0957c03fa562579a2ed14d25ecfecbbcb616479",
+              "source_sha256_after": "2b7c2d6d7cd974a1efdd997ec0957c03fa562579a2ed14d25ecfecbbcb616479",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/build/TargetOuterCutProduct-003.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/objects/TargetOuterCutProduct.olean",
+              "olean_sha256": "5b57741c3f0818d6404d9f5d4fc7e62a36cf9efc0f9efb77535854fb18daf219"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+                "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44"
+              },
+              {
+                "task_id": "DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING",
+                "candidate_sha": "ae342af0c6aaaa945efc1687e96881528c98a0cc"
+              },
+              {
+                "task_id": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+                "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d"
+              }
+            ],
+            "record_sha256": "cda5411ff06764394d6434dd8285709df7eae2339f4af7c0578f40f32e739d00",
+            "recorded_at": "2026-10-21T01:24:13.461089+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3"
+      }
     }
   },
   "recovery": {
