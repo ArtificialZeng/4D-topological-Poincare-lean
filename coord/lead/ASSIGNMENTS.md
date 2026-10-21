@@ -1,3 +1,30 @@
+# Current verified coordination snapshot (2026-10-21T21:45:54.411468+00:00)
+
+Latest human authority restores Codex coordination; see coord/LEADERSHIP.json (d709c6a8a). Preserve all existing writer leases. Historical generated rows below are NOT current dispatch.
+
+- **Original Freedman 4D theorem is still not fully formalized.**
+- **Native same-W cancellation-function checkpoint:** desktop commit411f6584d, preceding leaf d5ff7673c and crossing supplier6d459deda. Frozen original bottom/top/modification now proved without named temporary reach/high-tube assumptions; Main004, exact expanded3 + ALL15 std3/safety, independent assembly semantics PASS. Still uses the original raw good-pair/geometric data.
+- **Physical ends checkpoint:** desk ec54e5efa, actual supplied flow agrees with old flow on both physical ends; exact modified-end scalar profile, ALL24 std3/safety. Relative function equality needs the smooth inverse currently being proved.
+- Claude pair reduction652999694 (ALL83) and exhaustion-product10df0444e (ALL44) are real conditional results; actual Beta/design/shrinking and compatible product stages remain missing. They are not Casson/DET/product completion.
+
+| Actual author | Current task / scope | Observed execution | Immediate consumer |
+|---|---|---|---|
+| Codex desktop + scoped collaborator | native_end_height_profile_inverse | actual Calculus002 compiled; inverse compiling | relative end-fixing cancellation |
+| Codex CLI1, codex | CX-CODEX1-RELATIVE-CANCEL-ENDS | live source edits and compiler, proxy restored | original end-relative single-pair cancellation |
+| Codex CLI2, codex-2 | CX-CODEX2-STRIP-FINAL-AND-FINITE-BATCH | strip Final author compiled; finite batch underway | actual finite low-index elimination |
+| Codex CLI3, codex-3 | CX-CODEX3-CLEAN-SPHERE-ARCS | PlanarCleanArc compiler and sphere source activity | actual clean arcs for Whitney circle |
+| Codex CLI4, codex-4 | LEAD016 compact-block gluing | finished ALL63 conditional Core; handoff received, next geometry not yet dispatched | same-W global product from actual block charts |
+| Claude original, claude-q | CX-CLAUDE-W11-GEOMETRIC-CANCELLATION | ACKa4f58b9e0, broad search; bounded continuation pointer supplied | actual marked geometric2/3 local cancellation |
+| Claude Casson fork, claude | LEAD011 | completed652999694; no successor yet, not counted running | actual Casson attaching-pair standardness |
+| DeepSeek | DS203 | stopped duplicate; original draft preserved, Codex repaired proof | tube inclusion now supplied, not an active job |
+
+CLI1/2/3 initially failed before sampling because their process environment lacked the user's existing proxy. Only those unACKed launches were stopped; resumed with existing subscription and explicit127.0.0.1:7897 proxy. Actual ACK/tool/compile activity is now confirmed. No paid API or account change.
+
+Remaining deep producers: proper relative2/3 normalization; actual working-component/group/dual/framing conditions; framed immersed then locally flat embedded Whitney disks/DET and moves; actual geometric cancellation realization; Casson framing/design/gaps/Edwards shrinking; smoothing inputs and global product-stage geometry. No percentages inferred from line counts.
+
+---
+Historical state retained below.
+
 # Leader assignments (Claude lead) — live table
 
 Authority: coord/LEADERSHIP.json (human transfer 2026-10-22). Each row names the real consumer.

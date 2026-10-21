@@ -1,3 +1,10 @@
+# Latest explicit human authority: Codex coordinates again (2026-10-22)
+
+The human has expressly restored Codex project coordination and asks all useful agents to pursue the full sorry-free Freedman FOUR-DIMENSIONAL TOPOLOGICAL Poincare formalization. See integration/coord/LEADERSHIP.json and the current coord/lead/tasks contracts. Preserve active authors, exclusive scopes, commits, WIP and independent mathematical review. This supersedes the older Claude-only leadership and no-Codex-dispatch clauses below. Ordinary project Git/CLI/session coordination is authorized; no destructive Git, public push, account/payment/global-security changes. Shared mathematical goal/proof standards and read-only synced sources remain unchanged.
+
+---
+Historical instructions retained below.
+
 # Claude 主控入口 — 2026-10-22
 
 用户已将**领导、证明路线取舍、任务拆解与分配权交给 Claude**。
