@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T10:00:42.543953+00:00
+Updated: 2026-10-21T10:02:37.640318+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -902,10 +902,10 @@ External reservation DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH: SCOPED_L2_ACTUAL_CUT_
 External reservation development-pull-5cc7365fa6154145832f68a8a11d5599: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-177-native-complete-family-smooth/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-GOODPAIR-SCALE: AUTHOR_COMPILED_ALL7_STD3_ACTUAL_ARM_SCALE_TRANSPORT — 
 External reservation CX-ACTUAL-SMOOTH-CUT-COLLARS: SCOPED_L2_ACTUAL_CUT_COLLARS_INTEGRATED — 
-External reservation DS-178-RAW-BOUNDARY-BASE-PATH: AUTHOR_COMPILED_ALL52_STD3_ACTUALLY_CONSUMED_FINITE_BOUNDARY — 
+External reservation DS-178-RAW-BOUNDARY-BASE-PATH: SCOPED_L2_ACTUAL_FINITE_BOUNDARY_FILLING_INTEGRATED — 
 External reservation development-pull-8d81addf5a1946359d282e7f9476fc7e: HANDED_OFF — Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4
 External reservation CL-NATIVE-CUTOFF-RADIUS: AUTHOR_COMPILED_NATIVE_BAND_CUTOFF_ALL8_STD3_ACTUALLY_CONSUMED — 
-External reservation CX-ACTUAL-FINITE-RAW-BOUNDARY-FILLING: AUTHOR_COMPILED_ALL181_STD3_ACTUAL_FINITE_BOUNDARY_FILLING — 
+External reservation CX-ACTUAL-FINITE-RAW-BOUNDARY-FILLING: SCOPED_L2_ACTUAL_FINITE_BOUNDARY_FILLING_INTEGRATED — 
 External reservation DS-179-NATIVE-POSITIVE-TIME-CHANGE: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation CL-NATIVE-RESCALED-STRIP: AUTHOR_COMPILED_ALL9_STD3_ACTUALLY_CONSUMED_NATIVE_LOWERED_STRIP — 
 External reservation development-pull-1d4906e147d345f5bd3d8ab1a7bf7967: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/READY_FOR_COMMIT.json'
