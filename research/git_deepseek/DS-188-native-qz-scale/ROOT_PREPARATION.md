@@ -1,0 +1,9 @@
+# DS188 administrative launch preparation
+
+The requested absolute D188 directory was absent before creation. This preparation created only that new isolated directory. No writer/runner/model was started; no task registry, Git, state, API or GUI was touched. Root supplied exact CP1 commit cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724 and DS187 partial commit aeb514899f4d0ce33ec20055808ec6db81e6b7f4. Root will commit exact listed files, register and launch separately.
+
+The frozen CP2-only target is copied byte-for-byte from native_qstay_checkpoint/source/NativeQScaleTarget.lean. It retains explicit T2 and original real raw inputs; actual hstay is not input. Official435 target001 exited 0 without diagnostics. CP1 source/object hashes and inherited dependency runtime are fixed in environment/FROZEN_INPUTS.json. Existing CP1/old D187 mathematical files were hash-checked unchanged. No ancestor module was rebuilt.
+
+Main source NativeQZScale.lean is intentionally absent; Audit is an uncompiled template in environment/Audit.lean.txt. No REPORT or mathematical proof result is fabricated. The prepared full finalizer requires actual successful current target/main/Audit receipts with snapshot/log/environment/object hashes, strict new-owned std3/safety gate and independent exact CP2 proof marker. Its source_files and build keys retain the correct host manifest shape. Partial mode truthfully marks the requested CP2 target unproved and still requires a real compiled main. Full CP2 success leaves CP3_proved=false and original_full_qChartZ_target_proved=false.
+
+TASK/GUIDANCE begin with exact absolute working/source paths and require mathematical source within five tool calls. No worker administration/probe inventory, CP1 reproving or qChartZ CP3 task is requested. Human expert NOT_REVIEWED; original theorem NOT_COMPLETE. This scaffold adds no mathematical result.
