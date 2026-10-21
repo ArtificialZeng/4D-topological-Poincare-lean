@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T17:58:02.774570+00:00
+Updated: 2026-10-21T18:02:09.635325+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T17:39:57.193943+00:00 | Two active mathematical branches: same-field q rates recovery and actual marked pants boundary relation; p rates completed. |
 | claude | BUSY | 2026-10-21T17:54:34.570518+00:00 | Exact radial sign task actually sent into original session; input cleared and new response observed; ACK/source next. |
-| deepseek | AVAILABLE | 2026-10-21T17:55:27.510563+00:00 | Exact new strict sign task prepared and original two-stop task transferred; actual launch next |
+| deepseek | AVAILABLE | 2026-10-21T18:02:08.733307+00:00 | DS197 author-compiled and host-committed; exact immediate q Lyapunov consumer ready |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Independent strict q coefficient sign proof; no DS196 reimplementation. Parent original goal stays ACTIVE. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual same-field q positive-square Lyapunov sign and exact zero set, supplied by prior strict coefficient and recovered original rates. Parent not complete. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-P-RADIAL-SIGN | claude | IN_PROGRESS | Verify actual new ACK/source/compiler; exact radial sign proof, no repeated whole-repo read. |
+| DS-198-NATIVE-QPOSITIVE-LYAPUNOV | deepseek | READY | Actual bounded same-provider run; verify early main source and compiler, no duplicate |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1001,6 +1002,7 @@ External reservation CX-NATIVE-PCHART-FLOW-RATES: AUTHOR_COMPILED_EXACT_SAME_FIE
 External reservation CL-NATIVE-P-RADIAL-SIGN: ACTUAL_ORIGINAL_UI_DELIVERY_NEW_TURN_ACK_PENDING — 
 External reservation DS-197-NATIVE-QPOSITIVE-NEGATIVE: EXACT_NATIVE_STRICT_Q_COEFFICIENT_READY — 
 External reservation development-pull-5a0c7939501d4a8e89bbabe8d9448bf4: HANDED_OFF — Author compiled 4dadcfd2c48b54daa8d2368fff6412280162ab0d
+External reservation DS-198-NATIVE-QPOSITIVE-LYAPUNOV: EXACT_SAME_FIELD_Q_LYAPUNOV_SIGN_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
