@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_axial_annulus_geometry/source/NativePAxialAnnulusGeometry.lean:114:2: error: Type mismatch
+  hT
+has type
+  ↑(D.chart p hp).χ y ∈
+      nativeTransverseTube F hq (g p + lowerEps D hp ε - bufferEta D hp hq ε)
+        (g q - upperEps D hq ε + bufferEta D hp hq ε) (g q - upperEps D hq ε) ∧
+    ↑(D.chart p hp).χ y ∈ {x | 0 < C.σ * C.data.qUq (nativeTransverseCoordinates F hq (g q - upperEps D hq ε) x)}
+but is expected to have type
+  ↑(D.chart p hp).χ y ∈
+      nativeTransverseTube F hq (g p + lowerEps D hp ε - bufferEta D hp hq ε)
+        (g q - upperEps D hq ε + bufferEta D hp hq ε) (g q - upperEps D hq ε) ∧
+    ↑(D.chart p hp).χ y ∈
+      {x |
+        0 <
+          (parameters C K hg hε hchart hlt).middle.σ *
+            CancelModel.uq ⋯ ⋯ (nativeTransverseCoordinates F hq (parameters C K hg hε hchart hlt).middle.c₂ x)}
+'Poincare4D.NativeRelativeCriticalSwap.PAxialAnnulusGeometry.nativePAxialAnnulusGeometryTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
