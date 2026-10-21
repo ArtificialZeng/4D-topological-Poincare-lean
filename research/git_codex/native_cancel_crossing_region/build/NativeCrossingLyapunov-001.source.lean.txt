@@ -1,0 +1,98 @@
+import NativeCrossingRegionGeometry
+import NativeQPositiveLyapunov
+import NativeMiddleTubeBasin
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.CrossingRegion
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CanonicalCancelConsts CancelBufferCone GoodCancelConsts NativeFullCancelConstsTargets
+open NativeLevelTransitionTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+open NativeCrossingRegionTargets
+variable [T2Space P] {p q : CappedCylinder (U:Set P)}
+  (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+  (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+  (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+  (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ} (hε : 0<ε)
+  (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+  (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)
+  (K : NativeFullCancelConsts C.data C.σ ε)
+  (G : NativeGood C K hg hε hchart hlt)
+local notation "k" => (parameters C K hg hε hchart hlt)
+
+local notation "E" => EuclideanSpace ℝ (Fin (5-(D.chart q hq).k))
+local notation "Y" => pChartTransition F hp hq (g p+C.data.γ) (g q-C.data.ν) C.data.ν C.data.u₀
+local notation "H" => flowedTransitionSheet F hq (g p+C.data.γ) (g q-C.data.ν) C.data.ν C.data.u₀
+
+theorem pBall_target {x : CappedCylinder (U:Set P)} (hx : x∈pBall C) : x∈(D.chart p hp).χ.target := by
+  obtain ⟨y,hy,rfl⟩ := hx
+  exact (D.chart p hp).χ.map_source ((D.chart p hp).hsrc y
+    (((k).norm_lt_rm_of_sq_lt_three_ε hp hy).le.trans (D.hrm p hp).2))
+
+theorem pBall_inverse_sq {x : CappedCylinder (U:Set P)} (hx : x∈pBall C) :
+    morseNorm 5 ((D.chart p hp).χ.symm x)^2<3*ε := by
+  obtain ⟨y,hy,rfl⟩ := hx
+  rwa [(D.chart p hp).χ.left_inv ((D.chart p hp).hsrc y
+    (((k).norm_lt_rm_of_sq_lt_three_ε hp hy).le.trans (D.hrm p hp).2))]
+
+theorem disjoint_pBall_qBall : Disjoint (pBall C) (qBall C) := by
+  refine (D.disjoint p hp q hq (k).p_ne_q).mono ?_ ?_
+  · rintro x ⟨y,hy,rfl⟩
+    exact ⟨y,mem_ball_of_morseNorm_lt (((k).norm_lt_rm_of_sq_lt_three_ε hp hy).trans (D.rm_lt_R' p hp)),rfl⟩
+  · rintro x ⟨y,hy,rfl⟩
+    exact ⟨y,mem_ball_of_morseNorm_lt (((k).norm_lt_rm_of_sq_lt_three_ε hq hy).trans (D.rm_lt_R' q hq)),rfl⟩
+
+theorem lyapunov_of_pBall {x : CappedCylinder (U:Set P)} (hx : x∈pBall C) :
+    lyapunovFunction C K hg hε hchart hlt x=CancelModel.axialDefect C.e₁ ((D.chart p hp).χ.symm x) := by
+  simp only [lyapunovFunction,if_pos hx]
+
+theorem lyapunov_of_qBall {x : CappedCylinder (U:Set P)} (hx : x∈qBall C) :
+    lyapunovFunction C K hg hε hchart hlt x=qAxialDefect C ((D.chart q hq).χ.symm x) := by
+  have hp : x∉pBall C := fun h=>(disjoint_pBall_qBall D F hg hp hq hε hchart hlt C K).notMem_of_mem_left h hx
+  simp only [lyapunovFunction,if_neg hp,if_pos hx]
+
+theorem sheet_radius {v : E} (hv : ‖v‖<G.δ'') :
+    morseNorm 5 (transitionSheet hq C.data.ν C.data.u₀ v)<D.rm q hq := by
+  have hsq := LevelTransition.morseNorm_sheet_sq hq C.data.hν C.data.u_pure C.data.u_sq v
+  have hvsq : ‖v‖^2<ε := (G.hHσ v hv).1
+  have hν : C.data.ν<ε := by rw [C.nu_eq]; unfold upperEps; linarith [(hchart q hq).1]
+  apply lt_of_pow_lt_pow_left₀ 2 (D.rm_pos q hq).le
+  rw [hsq]
+  linarith [(hchart q hq).2]
+
+theorem contDiffAt_sheetCoordinates {v : E} (hv : ‖v‖<G.δ'') : ContDiffAt ℝ ∞ Y v := by
+  have hpT := pBall_target D F hg hp hq hε hchart hlt C K (G.hHσ v hv).2.1
+  have hpB : H v∈(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' :=
+    (D.chart p hp).χ.symm_image_eq_target.symm ▸ hpT
+  exact (((D.chart p hp).contMDiffAt_symm hpB).comp v
+    (LevelTransition.contMDiffAt_H hq F C.data.hν _ _ _
+      (sheet_radius D F hg hp hq hε hchart hlt C K G hv))).contDiffAt
+
+theorem sheetCoordinates_ne_zero {v : E} (hv : ‖v‖<G.δ'') : Y v≠0 := by
+  intro hz
+  have hax := (G.hHσ v hv).2.2
+  rw [hz] at hax
+  simpa only [transitionAxial,Pi.zero_apply,mul_zero,Finset.sum_const_zero,lt_self_iff_false] using hax
+
+theorem hasFDerivAt_sheetAxialDefect {v : E} (hv : ‖v‖<G.δ'') :
+    HasFDerivAt (sheetAxialDefect C)
+      ((CancelModel.axialDefectDeriv C.e₁ (Y v)).comp (fderiv ℝ Y v)) v :=
+  (CancelModel.hasFDerivAt_axialDefect C.e₁
+    (sheetCoordinates_ne_zero D F hg hp hq hε hchart hlt C K G hv)).comp v
+      ((contDiffAt_sheetCoordinates D F hg hp hq hε hchart hlt C K G hv).differentiableAt (by simp)).hasFDerivAt
+
+end Poincare4D.NativeRelativeCriticalSwap.CrossingRegion

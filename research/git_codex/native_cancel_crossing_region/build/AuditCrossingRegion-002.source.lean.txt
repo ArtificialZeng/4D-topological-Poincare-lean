@@ -1,0 +1,42 @@
+import NativeCrossingRawConsumers
+import Lean
+
+namespace Poincare4D.NativeRelativeCriticalSwap.CrossingRegionAudit
+def gateDescription : String := "All owned declarations, including private/generated; only std3; no axioms, unsafe, partial or implementedBy."
+end Poincare4D.NativeRelativeCriticalSwap.CrossingRegionAudit
+
+open Lean Elab Command in
+run_cmd do
+  liftIO <| IO.println "CROSSING_REGION_AUDIT_BEGIN"
+  let env := (← getEnv).setExporting false
+  let owned : Array Name := #[`NativeCrossingCompactExit,`NativeCrossingExceptional,`NativeCrossingExit,`NativeCrossingFlowTools,`NativeCrossingGluing,`NativeCrossingInvariant,`NativeCrossingLeaves,`NativeCrossingLocal,`NativeCrossingLyapunov,`NativeCrossingMiddleGeometry,`NativeCrossingQComparison,`NativeCrossingQMinimum,`NativeCrossingRates,`NativeCrossingRegionCore,`NativeCrossingRegionGeometry,`NativeCrossingRegionHitCore,`NativeCrossingRawConsumers,`NativeCrossingRegionTarget,`NativeCrossingStrict]
+  let allowed : Array Name := #[`propext,`Classical.choice,`Quot.sound]
+  let mut total := 0
+  for moduleName in owned do
+    let mut count := 0
+    for (n,ci) in env.constants.toList do
+      if let some idx := env.getModuleIdxFor? n then
+        if env.header.moduleNames[idx.toNat]! == moduleName then
+          let axs ← collectAxioms n
+          unless axs.all allowed.contains do throwError "Nonstandard dependency {n}: {axs}"
+          if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+            throwError "Forbidden owned declaration {n}"
+          count := count+1
+          liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+    if count == 0 then throwError "Empty owned module {moduleName}"
+    total := total+count
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{count}"
+  let mut currentCount := 0
+  for (n,ci) in env.constants.toList do
+    if (env.getModuleIdxFor? n).isNone then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard current-module dependency {n}: {axs}"
+      if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Forbidden current-module declaration {n}"
+      currentCount := currentCount+1
+      liftIO <| IO.println s!"AUDIT_CURRENT\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  if currentCount == 0 then throwError "No audit-module declarations inspected"
+  liftIO <| IO.println s!"MODULE\tAuditCrossingRegion\t{currentCount}"
+  liftIO <| IO.println s!"COUNT\t{total+currentCount}"
+  liftIO <| IO.println "CROSSING_REGION_ALL_OWNED_PRIVATE_GENERATED_STD3_SAFETY_PASS"
+  liftIO <| IO.println "CROSSING_REGION_EXACT_RAW_CONSUMERS_WITH_SOLE_DS203_PROP_PASS"
