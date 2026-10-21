@@ -1589876,6 +1589876,13 @@
       "estimate_percent": 49,
       "historical_model_shares_recounted": false,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-21T05:04:47.304271+00:00",
+      "kind": "ready_exact_independent_native_stable_decay",
+      "task": "DS-171-NATIVE-CAPTURED-SMALL",
+      "sha": "a28791a72df037aa978534324b1a05aba0b9fa34",
+      "overlap_checked": true
     }
   ],
   "milestones": [
@@ -1590835,7 +1590842,7 @@
       "deepseek": 13
     }
   },
-  "updated_at": "2026-10-21T05:03:13.648657+00:00",
+  "updated_at": "2026-10-21T05:04:47.304309+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1630358,6 +1630365,34 @@
         "first_proof_source_observed": false,
         "at": "2026-10-21T13:02:18.964775+08:00"
       }
+    },
+    "DS-171-NATIVE-CAPTURED-SMALL": {
+      "id": "DS-171-NATIVE-CAPTURED-SMALL",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "state": "READY",
+      "status": "READY_REAL_GENERAL_STABLE_SLICE_DECAY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-171-native-captured-small/"
+      ],
+      "dependencies": [],
+      "prompt_path": "coord/dispatch/deepseek-native-captured-small/PROMPT.txt",
+      "theorem_statement": "DS171 - genuine eventual shrinking for the actual stable-slice captured set, arbitrary Morse index.\n\n# Exact independent DS task: general native stable-slice shrinking\n\nOwner scope: root should allocate a new exclusive DS directory, e.g. `research/git_deepseek/DS-next-native-captured-eventually-small/`. This file is a dispatch specification, NOT a proof or an active call. Root controls DS mutual exclusion and actual execution. Do not touch native_uniform_exit or existing supplier sources.\n\nImports: `NativeBasinCaptured` from fixed DS170 commit `11a5c82eb4fa9c703990d0cfa3af24e91c68d41b`; `NativeModelFlowConfinement` from the fixed native source/object stack (source at ff37ddebe2440f0f11897ca7529f34c79ab7acb8 also matches the inherited 4852636 integration). The existing actual zero-basin source at `48c3b96468e27f69cbe67cf44f53d1a40f7f71fe` may be read as proof guidance; do NOT merely restate its index-zero result. Use the official435 inherited object environment; no whole-library rebuild.\n\nNamespace/API: `Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow`. The context is exactly DS170 NativeBasinCaptured.lean: P topological/charted Euclidean4/smooth/T2; U:Opens P; g:actual CappedCylinder U→Real; actual a,b,crit,D,fiveModel,F. Proposed public name `nativeCaptured_eventually_small`:\n\n```lean\n(F : RelativeGradientFlow D)\n{r : CappedCylinder (U:Set P)} {hr : r∈crit}\n{x : CappedCylinder (U:Set P)} (hx : x∈F.nativeCaptured r hr)\n{rho : ℝ} (hrho : 0<rho) ⊢\n∃T : ℝ, ∀t, T≤t → F.flow t x∈(D.chart r hr).χ ''\n  {y | morseNorm 5 y<rho ∧ negPart (D.chart r hr).hk y=0}\n```\n\nThis is for EVERY Morse index, not only k=0. Do not add an index-zero assumption, C∞/SC/Boundaryless, desired attraction/terminal/classifier, arbitrary tube certificate or any new stable-entry input beyond the actual nativeCaptured membership. No new captured definition: directly consume DS170's literal stable-slice saturation. Its witness time may be any real number.\n\nMinimal read list: DS170 NativeBasinCaptured.lean; native_relative_critical_swap/NativeModelFlowConfinement.lean:38 (actual coordinate ODE), :45 (actual forward stable-slice confinement); native_relative_critical_swap/NativeGradientFlowLaws.lean (actual flow laws); reference Strip/Terminal.lean:22–51 (pure scalar decay) and :507–end (reference captured_eventually_small). Existing zero-basin NativeIndexZeroBasinTube.lean's private scalar estimate/uniform-attraction proof is optional guidance.\n\nThe genuine analytical chain is: unpack ONE actual stable-slice entry (negPart=0), keep its forward orbit in the original compact coordinate ball by the already proved native confinement, use ModelField.theta_ge_of_le to obtain a positive scalar rate bound, and integrate the existing coordinate-ODE derivative estimate for normSq_posPart. This proves eventual arbitrary-radius shrinking. The reference pure scalar estimate has no Boundaryless requirement, but no compiled Terminal object is available in the inherited bank; if needed include that small scalar calculation privately from already loaded ModelField lemmas rather than rebuilding Terminal/library or exporting a duplicate generic layer. Preserve arbitrary Morse index; negPart=0 is from the supplied real stable-slice entry, not Fin0.\n\nReal consumer: original Cancellation/Setup/Bridge.lean IsClassFun.extend, at the hC neighborhood argument, uses captured_eventually_small to move an actual captured point into a common small chart neighborhood and pull its constant-class neighborhood back by the real continuous F.flow T. This is independent of the actual uniform exit for non-stable initial points in native_uniform_exit. Return real main/audit official435 receipts, all-owned std3/safety records, frozen source/host allowlist and fixed supplier SHAs. Root owns Git.\n\n\nExecution: existing isolated deepseek-4 only; exclusively research/git_deepseek/DS-171-native-captured-small/. Module NativeCapturedEventuallySmall. Root owns shared Git. No live previous DS child; DS170 completed/hostcommitted. Codex owns native_uniform_exit and will NOT implement this stable-decay block. First read the listed actual stable ODE and DS170 header, then write genuine source; no whole repository reread or rebuilding inherited library. Official435 build: python3 environment/build.py NativeCapturedEventuallySmall from this scope. After main PASS run ONE strict all-owned std3/safety audit with actual terminal type and #print axioms. Freeze REPORT.md, READY.json/author-build.json and actual source-linked receipt metadata, host files restricted to this scope excluding objects and .gitignore. Absolute cwd and log paths; repo-relative manifest files. Preserve failed build logs. Do not claim Bridge or cancellation or original theorem complete. No direct Git, Desktop duplicate, account/payment/API/model/permission changes.\n",
+      "mathematical_source": "DG Morse/Strip/Terminal:22-51,507; native model ODE and stable-slice confinement on original physical-boundary W",
+      "source_inputs": [
+        "11a5c82eb4fa9c703990d0cfa3af24e91c68d41b",
+        "ff37ddebe2440f0f11897ca7529f34c79ab7acb8",
+        "f36309cd911f2b0d21e12b3fd5b6855eb1fe2f5d"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "development_dependency_pins": [],
+      "next_step": "Prove actual stable-slice eventual shrinking for arbitrary index; do not duplicate Codex uniform-exit. Real consumer IsClassFun.extend.",
+      "updated_at": "2026-10-21T05:04:47.058225+00:00",
+      "history": [],
+      "obligation_key": "same-native-F-any-index-stable-captured-eventually-arbitrarily-small"
     }
   },
   "recovery": {
