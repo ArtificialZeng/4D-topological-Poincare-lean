@@ -1,0 +1,77 @@
+{
+  "status": "EXISTING_STANDARD_RESULT_FOUND_NO_DUPLICATE_MATH",
+  "goal": "SimplyConnectedSpace complement of original codimension-three framed circle in actual four-level",
+  "sources": {
+    "circle": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_attaching_circle_pi1/ActualCircleComplementPi1.lean",
+      "fixed_commit": "c0db2acb1ed4e2b6b45f2ea66288fdc45a705694",
+      "source_sha256": "767b0ab72ded3fc550507dcb7f0226828e90ef3975115b722551073e2e85985d"
+    },
+    "native_circle": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_attaching_circle_pi1/NativeAttachingCirclePi1.lean",
+      "fixed_commit": "c0db2acb1ed4e2b6b45f2ea66288fdc45a705694",
+      "source_sha256": "89a300deebbcd767da952b944a00f479f1911622178992258a8b2fc5ec50c6f5"
+    },
+    "closed_exterior": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_closed_tube_exterior_pi1/ClosedTubeExteriorPi1.lean",
+      "fixed_commit": "450b0378d98df10ef110fdbb9d8ab548eae19b38",
+      "source_sha256": "047a9f622e559b8aecb554fe87d90307b0ac467ef83fa216d4076dd2b8c53b36"
+    },
+    "local_SC": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_surgery_pi1/ActualUpperLevelFromIncoming.lean",
+      "fixed_commit": "816c0a6af627118729fac6f386795c5227317edb",
+      "source_sha256": "d5130448b0bc98e14e6b45eeb0961f3b91868c7d0cdc5e759dc21b2e2033d56b"
+    },
+    "sorted_R": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/original_slab_ordered_realization/OriginalSlabOrderedRealization.lean",
+      "fixed_commit": "41478c13e633e020f05e23921c32e1b86ea420ad",
+      "source_sha256": "d93e1cb0bbcc203bf5ddf587deed97dfc5800cf8e124846d63a3bc43d4fcebc2"
+    },
+    "ordered_sublevels": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_high_slab_pi1/ActualFiniteHighSlabPi1.lean",
+      "fixed_commit": "61e2bf95a3d374e9f674eb0383e23dc386ad79b3",
+      "source_sha256": "a3f7914f5019f67a9de9ec589abb638c2c47efc47149b9bd83a5892439a7b62a"
+    },
+    "reverse_sublevels": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_reverse_slab_pi1/ActualReverseCrossingAdapter.lean",
+      "fixed_commit": "82d9fb4cf0e376c3e4417451c1cc26fff4931a6b",
+      "source_sha256": "6cc386d920e234f707570199033a58d48bacafda0c4d1e207399516d46aa77ed"
+    },
+    "cut_geometry": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_ordered_slab_cut/OrderedCutLevelAtlas.lean",
+      "fixed_commit": null,
+      "source_sha256": "6e1ba282989640ca10c6afb8b5fdb25229c59ab1b752234d7c056d5412477636"
+    },
+    "cut_resident": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_ordered_slab_cut/OrderedCutResident.lean",
+      "fixed_commit": null,
+      "source_sha256": "495f69a03af17c1b5a3e29ac08b939d44d820dc199e2bd769e4565d505971033"
+    }
+  },
+  "precise_existing_theorems": [
+    "Poincare4D.CodimThreeCircleComplement.circleComplement_simplyConnected",
+    "Poincare4D.NativeAttachingCirclePi1.simplyConnected_attachingSphere_complement",
+    "Poincare4D.ClosedTubeExteriorPi1.closedTubeExterior_simplyConnected",
+    "Poincare4D.ActualNativeSurgeryPi1.actual_upper_simplyConnected_of_incomingLevel"
+  ],
+  "actual_middle_exists": true,
+  "actual_middle_carrier": "FullLevel U R_prime.function t on SAME original W after exists_original_slab_ordered_realization",
+  "actual_middle_geometry": "CompactSpace + canonical ChartedSpace EH4 + IsManifold with boundary + smooth actual inclusion; no unconditional connected/SC statement",
+  "actual_local_surgery_missing_premise": "SimplyConnectedSpace of the SAME original full AttachingLevel Dq, not of W or a sublevel",
+  "why_sorting_does_not_supply": "Index sorting preserves all native critical points and indices, including index0/1 below t and index4/5 above t. Current upper/reverse slab pi1 compare only actual sublevel/superlevel inclusions.",
+  "remaining_prerequisites": [
+    "Nonempty connected actual working component/cut (nonempty presently conditional on low/high critical residents and Joined path).",
+    "Actual whole incoming-level SC seed, or an actual relative 0/1 elimination/presentation producer proving it.",
+    "A geometrically instantiated finite index-two crossing sequence from that same seed to the selected working cut; not an abstract list of successful SC steps.",
+    "Whole-window original physical-end regularity remains a true sorting input."
+  ],
+  "do_not_repeat": [
+    "No generic full-E3 to ball-tube adapter: original handle already provides actual Ball3 times Circle.",
+    "No general-position proof of an already proved codimension-three complement theorem.",
+    "No finite SC propagation wrapper with another missing SC seed."
+  ],
+  "compiler_invocations": 3,
+  "math_source_edits": "one new scoped high-level-resident module only; no duplicate complement source",
+  "git_mutations": false,
+  "subsequent_real_result": "ActualOriginalHighLevelResidents.lean now proves the high full-level resident candidate, under the explicit original seed/window bound. It does not provide the missing level SC seed."
+}

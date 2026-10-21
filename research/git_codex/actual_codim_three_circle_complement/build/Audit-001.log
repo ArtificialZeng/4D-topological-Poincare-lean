@@ -1,0 +1,56 @@
+AUDIT	Poincare4D.ActualOriginalLevelResidents.sorted_full_level_nonempty_of_original_top_seed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalLevelResidents.originalTopSeed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalLevelResidents.original_high_full_levels_nonempty	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalLevelResidents.original_function_unbounded_above	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualOriginalLevelResidents.original_full_level_nonempty_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualOriginalHighLevelResidents	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualOriginalLevelResidents.original_function_unbounded_above : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ},
+  (∀ (a : ℝ), IsCompact {x | g x ≤ a}) → ∀ (a : ℝ), ∃ x, a < g x
+'Poincare4D.ActualOriginalLevelResidents.original_function_unbounded_above' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalLevelResidents.original_full_level_nonempty_of_le : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U)
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ},
+  Continuous g →
+    (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+      ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) {t : ℝ},
+        g p ≤ t → Nonempty (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g t)
+'Poincare4D.ActualOriginalLevelResidents.original_full_level_nonempty_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalLevelResidents.originalTopSeed : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} → Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → ↥U
+'Poincare4D.ActualOriginalLevelResidents.originalTopSeed' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualOriginalLevelResidents.original_high_full_levels_nonempty : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) {t : ℝ},
+  R.top_function (Poincare4D.ActualOriginalLevelResidents.originalTopSeed R) ≤ t →
+    Nonempty (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U R.function t)
+'Poincare4D.ActualOriginalLevelResidents.original_high_full_levels_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualOriginalLevelResidents.sorted_full_level_nonempty_of_original_top_seed : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R R' : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U),
+  R'.top_function = R.top_function →
+    ∀ {a t : ℝ},
+      R.top_function (Poincare4D.ActualOriginalLevelResidents.originalTopSeed R) < a →
+        a < t → Nonempty (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U R'.function t)
+'Poincare4D.ActualOriginalLevelResidents.sorted_full_level_nonempty_of_original_top_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
