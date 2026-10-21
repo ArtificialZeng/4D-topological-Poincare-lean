@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:140:24: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  productTwist δ hδ m
+of type
+  loopCircle × ↑(closedBall 0 δ) ≃ₜ loopCircle × ↑(closedBall 0 δ)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:150:20: error: Application type mismatch: The argument
+  Homeomorph.isClosedEmbedding (productTwist δ hδ m)
+has type
+  IsClosedEmbedding ⇑(productTwist δ hδ m)
+but is expected to have type
+  IsClosedEmbedding ⇑(twistMap δ hδ m)
+in the application
+  IsClosedEmbedding.comp hG.left (Homeomorph.isClosedEmbedding (productTwist δ hδ m))
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:151:4: error: 'change' tactic failed, pattern
+  G ((productTwist δ hδ m) (z, ⟨0, ⋯⟩)) = ?m.50
+is not definitionally equal to target
+  (G.comp (twistMap δ hδ m)) (z, ⟨0, ⋯⟩) = (BoundaryPeriodicFamily.coreCircle negative) z
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:159:6: error: 'change' tactic failed, pattern
+  G ((productTwist δ hδ m) (p.1, ⟨↑p.2, ?m.127⟩)) = G (((ballTwist δ m) p).1, ⟨↑((ballTwist δ m) p).2, ?m.139⟩)
+is not definitionally equal to target
+  (G.comp (twistMap δ hδ m)) (p.1, ⟨↑p.2, ⋯⟩) = ((fun p => G (p.1, ⟨↑p.2, ⋯⟩)) ∘ ⇑(ballTwist δ m)) p
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:172:2: error: Type mismatch
+  Surjective.range_comp (Homeomorph.surjective (productTwist δ hδ m)) ⇑G
+has type
+  range (⇑G ∘ ⇑(productTwist δ hδ m)) = range ⇑G
+but is expected to have type
+  range (⇑G ∘ ⇑(twistMap δ hδ m)) = range ⇑G
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:193:4: error: Type mismatch
+  DFunLike.congr_fun hml (phaseCoordinate.symm c, x)
+has type
+  ((fun m => G.comp (twistMap δ hδ m)) m) (phaseCoordinate.symm c, x) =
+    ((fun m => G.comp (twistMap δ hδ m)) l) (phaseCoordinate.symm c, x)
+but is expected to have type
+  G ((productTwist δ hδ m) (phaseCoordinate.symm c, x)) = G ((productTwist δ hδ l) (phaseCoordinate.symm c, x))

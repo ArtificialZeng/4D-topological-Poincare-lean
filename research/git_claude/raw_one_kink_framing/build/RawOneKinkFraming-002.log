@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:139:24: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  productTwist δ hδ m
+of type
+  loopCircle × ↑(closedBall 0 δ) ≃ₜ loopCircle × ↑(closedBall 0 δ)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:149:20: error: Application type mismatch: The argument
+  Homeomorph.isClosedEmbedding (productTwist δ hδ m)
+has type
+  IsClosedEmbedding ⇑(productTwist δ hδ m)
+but is expected to have type
+  IsClosedEmbedding ⇑(twistMap δ hδ m)
+in the application
+  IsClosedEmbedding.comp hG.left (Homeomorph.isClosedEmbedding (productTwist δ hδ m))
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:150:4: error: 'change' tactic failed, pattern
+  G ((productTwist δ hδ m) (z, ⟨0, ⋯⟩)) = ?m.50
+is not definitionally equal to target
+  (G.comp (twistMap δ hδ m)) (z, ⟨0, ⋯⟩) = (BoundaryPeriodicFamily.coreCircle negative) z
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:158:6: error: 'change' tactic failed, pattern
+  G ((productTwist δ hδ m) (p.1, ⟨↑p.2, ?m.127⟩)) = G (((ballTwist δ m) p).1, ⟨↑((ballTwist δ m) p).2, ?m.139⟩)
+is not definitionally equal to target
+  (G.comp (twistMap δ hδ m)) (p.1, ⟨↑p.2, ⋯⟩) = ((fun p => G (p.1, ⟨↑p.2, ⋯⟩)) ∘ ⇑(ballTwist δ m)) p
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:170:2: error: Type mismatch
+  Surjective.range_comp (Homeomorph.surjective (productTwist δ hδ m)) ⇑G
+has type
+  range (⇑G ∘ ⇑(productTwist δ hδ m)) = range ⇑G
+but is expected to have type
+  range ⇑(G.comp (twistMap δ hδ m)) = range ⇑G
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:194:25: error: Application type mismatch: The argument
+  hnorm
+has type
+  True
+but is expected to have type
+  ↑(c ^ m) * ↑δ = ↑(c ^ l) * ↑δ
+in the application
+  mul_right_cancel₀ hx hnorm
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:191:13: warning: This simp argument is unused:
+  productTwist_normal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.apply_symm_apply] at hnorm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:191:34: warning: This simp argument is unused:
+  Homeomorph.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [productTwist_normal] at hnorm
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/raw_one_kink_framing/source/RawOneKinkFraming.lean:252:14: error: Application type mismatch: The argument
+  FiniteKinkPlumbing.outerMark Fin.elim0
+    ((FiniteOuterTorusTwist.outerTwist 0 (FiniteCorrectedOuterMark.correction Fin.elim0)) a)
+has type
+  FiniteKinkPlumbing.Space Fin.elim0
+but is expected to have type
+  FiniteKinkPlumbing.Space (?m.26 k)
+in the application
+  ⟨k,
+    FiniteKinkPlumbing.outerMark Fin.elim0
+      ((FiniteOuterTorusTwist.outerTwist 0 (FiniteCorrectedOuterMark.correction Fin.elim0)) a)⟩
