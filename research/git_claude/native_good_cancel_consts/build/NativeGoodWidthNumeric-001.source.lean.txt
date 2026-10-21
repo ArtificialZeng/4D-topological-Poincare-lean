@@ -1,0 +1,116 @@
+import NativeGoodWidthNumericTarget
+import NativeSmallFullCancelConsts
+
+/-!
+# CL-NATIVE-GOOD-WIDTH-NUMERICS: actual full constants below the Good width ceilings
+
+Phase 1 of the native Good producer. From the SAME raw data and the SAME supplied canonical
+`C : CanonicalBufferCone`, and for arbitrary positive ceilings `δ''` and `rCarrier`, we select
+a literal `NativeFullCancelConsts C.data C.σ ε` (DS194's actual arbitrary-small producer) and
+prove the numeric width facts the reference Good selection needs:
+
+* `K.δ' < δ''`, `K.δ' ≤ rCarrier`;
+* `8 K.δ'² ≤ ε` and `K.δ'² ≤ ε/16`;
+* the reference G6 bound `K.δ'² ≤ 21(2ε - r_q₀²)(2ν - η)/(384ε)`.
+
+The G6 ceiling is positive by `hchart q` and the literal canonical equalities
+`C.nu_eq : ν = upperEps` together with the actual `bufferEta` definition, which gives
+`η ≤ (upperEps - r_q₀²/2)/2`. No τ bound beyond `K.hτ1` is used.
+
+Not proved here: the full fourteen-field `NativeGood` (parent target stays OPEN), any sign,
+capture, ζmin or escape statement.
+-/
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.GoodWidthNumeric
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CanonicalCancelConsts CancelBufferCone NativeFullCancelConstsTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+section Numerics
+variable {p q : CappedCylinder (U:Set P)}
+  {D : GradientLikeStrip fiveModel g a b {p,q}} {F : RelativeGradientFlow D}
+  {hp : p∈({p,q}:Finset (CappedCylinder (U:Set P)))}
+  {hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))}
+
+/-- The actual buffer width is at most half of the upper excess, by its literal definition. -/
+theorem bufferEta_le_upper (ε : ℝ) :
+    bufferEta D hp hq ε ≤ (upperEps D hq ε-(D.chart q hq).r₀^2/2)/2 := by
+  have h := min_le_right (lowerEps D hp ε-(D.chart p hp).r₀^2/2)
+    (upperEps D hq ε-(D.chart q hq).r₀^2/2)
+  unfold bufferEta
+  linarith
+
+/-- `2ν - η > 0` for the canonical cone, from `ν = upperEps` and the buffer definition. -/
+theorem two_nu_sub_eta_pos [T2Space P] {ε : ℝ} (hε : 0<ε)
+    (C : CanonicalBufferCone D F hp hq ε) :
+    0<2*C.data.ν-bufferEta D hp hq ε := by
+  have hη := bufferEta_le_upper (D := D) (hp := hp) (hq := hq) ε
+  have hu : upperEps D hq ε = ((D.chart q hq).r₀^2/2+ε)/2 := rfl
+  have hr2 : 0 ≤ (D.chart q hq).r₀^2 := sq_nonneg _
+  rw [C.nu_eq]
+  linarith
+
+/-- The literal reference G6 ceiling is positive. -/
+theorem g6_pos [T2Space P] {ε : ℝ} (hε : 0<ε) (hq2 : (D.chart q hq).r₀^2<2*ε)
+    (C : CanonicalBufferCone D F hp hq ε) :
+    0<21*(2*ε-(D.chart q hq).r₀^2)*(2*C.data.ν-bufferEta D hp hq ε)/(384*ε) := by
+  have h1 : 0<2*ε-(D.chart q hq).r₀^2 := by linarith
+  have h2 := two_nu_sub_eta_pos hε C
+  exact div_pos (mul_pos (mul_pos (by norm_num) h1) h2) (mul_pos (by norm_num) hε)
+
+end Numerics
+
+/-- A positive number strictly below `√c` has square strictly below `c`. -/
+theorem sq_lt_of_lt_sqrt {x c : ℝ} (hx : 0<x) (hc : 0<c) (h : x<Real.sqrt c) : x^2<c := by
+  have hs : Real.sqrt c^2 = c := Real.sq_sqrt hc.le
+  have := mul_lt_mul'' h h hx.le hx.le
+  nlinarith
+
+/-- **CL-NATIVE-GOOD-WIDTH-NUMERICS.** Actual full constants on the SAME canonical cone below
+arbitrary positive ceilings, with the reference 8-, ε/16- and G6-width bounds. -/
+theorem nativeGoodWidthNumericTarget_holds [T2Space P] :
+    GoodWidthNumericTargets.nativeGoodWidthNumericTarget
+      (P := P) (U := U) (g := g) (a := a) (b := b) := by
+  unfold GoodWidthNumericTargets.nativeGoodWidthNumericTarget
+  intro p q D F hg hp hq ε hε hchart hlt C δ'' rC hδ'' hrC
+  set G : ℝ := 21*(2*ε-(D.chart q hq).r₀^2)*(2*C.data.ν-bufferEta D hp hq ε)/(384*ε)
+    with hGdef
+  have hG : 0<G := g6_pos hε (hchart q hq).1 C
+  set R : ℝ := min δ'' (min rC (min (Real.sqrt ε/4) (Real.sqrt G))) with hRdef
+  have hR : 0<R :=
+    lt_min hδ'' (lt_min hrC (lt_min (div_pos (Real.sqrt_pos.2 hε) (by norm_num))
+      (Real.sqrt_pos.2 hG)))
+  have H := NativeSmallFullCancelConstsTargets.nativeSmallFullCancelConstsTarget_proof
+    (P := P) (U := U) (g := g) (a := a) (b := b)
+  unfold NativeSmallFullCancelConstsTargets.nativeSmallFullCancelConstsTarget at H
+  obtain ⟨K, hK⟩ := H D F hg hp hq hε hchart hlt C R hR
+  have hK1 : K.δ'<δ'' := hK.trans_le (min_le_left _ _)
+  have hK2 : K.δ'≤rC := (hK.trans_le ((min_le_right _ _).trans (min_le_left _ _))).le
+  have hK3 : K.δ'<Real.sqrt ε/4 :=
+    hK.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+  have hK4 : K.δ'<Real.sqrt G :=
+    hK.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _)))
+  have h16 : K.δ'^2<ε/16 := by
+    have hs : Real.sqrt ε^2 = ε := Real.sq_sqrt hε.le
+    have := mul_lt_mul'' hK3 hK3 K.hδ'.le K.hδ'.le
+    nlinarith
+  have h6 : K.δ'^2<G := sq_lt_of_lt_sqrt K.hδ' hG hK4
+  exact ⟨K, hK1, hK2, by linarith, h16.le, h6.le⟩
+
+#print axioms nativeGoodWidthNumericTarget_holds
+
+end Poincare4D.NativeRelativeCriticalSwap.GoodWidthNumeric

@@ -1,0 +1,42 @@
+'Poincare4D.NativeRelativeCriticalSwap.GoodWidthNumeric.nativeGoodWidthNumericTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_good_cancel_consts/source/NativeGoodWidthNumeric.lean:274:34: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_good_cancel_consts/source/NativeGoodWidthNumeric.lean:277:47: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+hpos : 0 < 2 * C.data.ν - bufferEta D hp hq ε
+hu : upperEps D hq ε = ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+hr : 0 ≤ (D.chart q hq).r₀ ^ 2
+a✝ : ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_good_cancel_consts/source/NativeGoodWidthNumeric.lean:313:76: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+of sort `Prop` but is expected to have type
+  NativeFullCancelConsts C.data C.σ ε
+of sort `Type` in the application
+  νm_sq C hε
+'Poincare4D.NativeRelativeCriticalSwap.GoodWidthNumeric.carrier_subset_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.GoodWidthNumeric.exists_final_shrink' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
