@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T13:22:31.870761+00:00
+Updated: 2026-10-21T13:32:36.953278+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual original session message116 running and GitACKde9141217; no projectpermissionwait. |
+| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Original message116 newproof active; API reading and context compaction observed, no project permission wait. |
 | deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | DS187 actual partial compiled, writerended; root exactCP1 receipt and independentCP2 successor being prepared, no samefulltaskretry/no livewriter. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -946,10 +946,13 @@ External reservation CX-NATIVE-NORMALIZED-CONE: AUTHOR_COMPILED —
 External reservation CX-NATIVE-MIDDLE-TUBE: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-MIDDLE-FIELD: AUTHOR_COMPILED — 
 External reservation CL-NATIVE-FULL-CANCEL-CONSTS: AUTHOR_COMPILED_EXACT_TARGET — 
-External reservation DS-187-NATIVE-QCHART-Z: EXACT_SUCCESSOR_READY — 
+External reservation DS-187-NATIVE-QCHART-Z: REAL_CP1_PARTIAL_COMMITTED_CP2_CP3_OPEN — 
 External reservation development-pull-b2439ea6add24d31898486eed05a5f42: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-CANONICAL-BUFFER-CONE: AUTHOR_COMPILED_RAW_ORIGINAL_INPUTS — 
 External reservation CL-NATIVE-PBALL-NONZERO: ACTUAL_GIT_ACK_RUNNING — 
+External reservation CX-NATIVE-CANCEL-FIELD-ASSEMBLY: AUTHOR_COMPILED — 
+External reservation CX-NATIVE-CANONICAL-CANCEL-CONSTS: AUTHOR_COMPILED — 
+External reservation CX-NATIVE-QSTAY-ORIGINAL-CHECKPOINT: AUTHOR_COMPILED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
