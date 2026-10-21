@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:18:31.877209+00:00
+Updated: 2026-10-21T18:26:54.606210+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,11 +44,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-P-NORMALIZED-DEFECT | claude | READY | Actual same original session message/ACK/proof; do not count READY as running |
-| DS-199-NATIVE-QREGION-GEOMETRY | deepseek | CLAIMED | Development pull claim development-pull-5876df822ad249f893bcd7e2a4c4a198 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-199-NATIVE-QREGION-GEOMETRY |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1008,7 +1007,7 @@ External reservation CX-NATIVE-PAXIS-POSITIVE-VELOCITY: AUTHOR_COMPILED_ACTUAL_P
 External reservation CL-NATIVE-P-NORMALIZED-DEFECT: EXACT_NORMALIZED_P_DEFECT_PROOF_READY — 
 External reservation CX-NATIVE-QAXIS-SIGNED-VELOCITY: AUTHOR_COMPILED_ACTUAL_SIGNED_QAXIS_VELOCITY — 
 External reservation DS-199-NATIVE-QREGION-GEOMETRY: EXACT_SAME_FIELD_QREGION_GEOMETRY_READY — 
-External reservation development-pull-5876df822ad249f893bcd7e2a4c4a198: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-5876df822ad249f893bcd7e2a4c4a198: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-199-native-qregion-geometry/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-INNER-ANGULAR-EXIT: AUTHOR_COMPILED_ACTUAL_P_INNER_ANGULAR_EXIT_SAME_RHO_CONTROLS — 
 External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
