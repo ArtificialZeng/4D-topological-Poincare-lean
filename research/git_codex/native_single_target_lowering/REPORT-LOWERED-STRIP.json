@@ -1,0 +1,76 @@
+{
+  "status": "AUTHOR_PASS",
+  "checkpoint": "actual original q-only lowered function, rescaled native strip, and actual complete native flow",
+  "namespace": "Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering",
+  "sources": {
+    "NativeLoweringFlowTransport": "4b931dcd0184592d910f906fd487cc4fecfebe038e1887e071f42fe0093e044f",
+    "NativeLoweredStrip": "8a5cc88279b8f06e55ca5528a1c9f69f7f6edbbb9eb5a159fd12e83f370444ac"
+  },
+  "terminals": {
+    "exists_native_lowering_flow_of_scalar": {
+      "module": "NativeLoweringFlowTransport",
+      "line": 30
+    },
+    "native_flow_eq_on_ends_of_field_eq": {
+      "module": "NativeLoweringFlowTransport",
+      "line": 46
+    },
+    "native_indexZeroBasin_eq_of_positive_scalar": {
+      "module": "NativeLoweringFlowTransport",
+      "line": 71
+    },
+    "native_armPt_eq_ite": {
+      "module": "NativeLoweringFlowTransport",
+      "line": 88
+    },
+    "nativeGoodPairAt_of_positive_scalar": {
+      "module": "NativeLoweringFlowTransport",
+      "line": 104
+    },
+    "exists_native_lowered_strip_of_radius_cutoff": {
+      "module": "NativeLoweredStrip",
+      "line": 32
+    }
+  },
+  "main": {
+    "NativeLoweringFlowTransport": "build/NativeLoweringFlowTransport-002.json",
+    "NativeLoweredStrip": "build/NativeLoweredStrip-001.json"
+  },
+  "single_all_owned_gate": "build/AuditLoweredStrip-001.json",
+  "all_owned_declarations": 12,
+  "module_counts": {
+    "NativeLoweringFlowTransport": 10,
+    "NativeLoweredStrip": 2
+  },
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_suppliers": {
+    "CP1_M0": "a44daab0f5b098299271602aadf6cac5e4a53650",
+    "RADII": "aff45fd20c939eb09cbdc3c0da98dce10d1cd27c",
+    "DS172": "c3503c6e40315b72f831006e3c6518e5becda948",
+    "DS179": "bb3d80fcc461a8dbac701fa1bb44774483127b89",
+    "ClaudeRescale": "aaccfbff82d9fb9ec726c2bffde8d0f6a0ce0262"
+  },
+  "independent_semantics": "NOT_REVIEWED",
+  "human_expert": "NOT_REVIEWED",
+  "original_freedman": "NOT_COMPLETE",
+  "concrete_defects": [],
+  "scope": [
+    "Original W/g/f₀/f₁ and arbitrary finite crit are retained; no Boundaryless.",
+    "Actual geometric μ/ρ cutoff is an honest separate-producer input, not a desired-function certificate.",
+    "The scalar σ, its translation germ, all positive radii, E/FE, D₂/F₂, D₁ original Morse data and compact native-interior K are internally constructed.",
+    "The new function is literally Rearrange.rearranged g μ σ.",
+    "All actual global critical points and indices are preserved; only q critical height changes to y₂.",
+    "Both physical end fields and actual flows agree with the original for every real time.",
+    "DS179 is actually consumed for the positive scalar basin and nativeGoodPairAt transport lemmas."
+  ],
+  "limits": [
+    "The terminal lowered-strip constructor does not yet claim nativeGoodPairAt from the original F: the actual D→E shrink basin comparison is a separate DS181 supplier.",
+    "Full allPairs→cutoff→lowered-goodPair instantiation is the next checkpoint.",
+    "No p-only raising, isolated pair, cancellation, product, DET, Poincare, or original Freedman conclusion."
+  ],
+  "failure_history": "NativeLoweringFlowTransport001 failed in a generic end helper then removed to preserve the reserved Claude proof scope; exact source/log retained. FlowTransport002 passes clean. NativeLoweredStrip001 passes with one unused existential FE-binder warning. No lint-only rebuild."
+}
