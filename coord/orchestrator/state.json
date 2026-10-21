@@ -1589569,6 +1589569,13 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-166-CLOSED-SHELL-FRONTIER",
       "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute"
+    },
+    {
+      "at": "2026-10-21T03:16:41.114073+00:00",
+      "kind": "precise_Claude_infinite_exterior_successor",
+      "dispatch_commit": "bce78d7103857d58efb7b64be550d2214fb6371b",
+      "task": "CL-ACTUAL-DESIGN-COMPLEMENT",
+      "not_delivered_yet": true
     }
   ],
   "milestones": [
@@ -1590496,7 +1590503,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-21T03:13:38.878100+00:00",
+  "updated_at": "2026-10-21T03:16:41.114368+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1629052,6 +1629059,29 @@
       "claimed_at": "2026-10-21T03:10:09.170104+00:00",
       "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
       "released_at": "2026-10-21T03:13:38.878054+00:00"
+    },
+    "CL-ACTUAL-DESIGN-COMPLEMENT": {
+      "id": "CL-ACTUAL-DESIGN-COMPLEMENT",
+      "owner": "claude",
+      "execution_surface": "existing-claude-desktop",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "state": "READY",
+      "status": "PRECISE_ORIGINAL_INFINITE_EXTERIOR_CONSUMER_DELIVERY_PENDING",
+      "allowed_paths": [
+        "research/git_claude/design_complement/",
+        "coord/handoffs/CLAUDE-DESIGN-COMPLEMENT-"
+      ],
+      "dependencies": [],
+      "source_inputs": [
+        "a22f5fa46",
+        "f792ba632"
+      ],
+      "prompt_path": "coord/dispatch/claude-actual-design-complement/BRIEF.md",
+      "theorem_statement": "# CL-ACTUAL-DESIGN-COMPLEMENT — the genuine infinite exterior, without a false limit claim\n\nYour CP2 `a22f5fa46` and root-boundary CP2a `f792ba632`, handoffs\n`1caad3a1d` / `ecf6bd66b`, are received. Continue in a NEW independent scope\n`research/git_claude/design_complement/` in your existing Claude worktree.\nKeep all depth sources frozen. Root is separately reviewing the assembled\nfinite milestone and integrating its actual source closure; ordinary review\ndoes not block this exact successor. No overlapping CLI or account changes.\n\n## Original consumer and mathematical scope\n\nThis is the first infinite-stage comparison of the REGULAR EXTERIOR of the\nactual coattaching design, built from the ORIGINAL `LevelTree`, `actPath`\nand `nodeEmbedding`; not an independently chosen new model. It supplies\nthe actual exterior/gap correspondence for the design branch, before any\ncontrolled completion across the residual end sets. The source context is\nFreedman 1982 pp.394–395 (recursive ramified Whitehead tori) and §5–§6 design;\nthe stabilization argument below is elementary topology, not a claim to\nhave proved his six-stage or completed-design theorem.\n\nFinite supported increments alone DO give an infinite exterior\nhomeomorphism: each point outside the nested intersection eventually lies\noutside a CLOSED tube set, where all later maps agree locally. They do NOT\ngive a homeomorphism across the residual sets. No nullity, diameter decay,\nlimit theorem or extension certificate may be introduced as a new input.\n\n## Precise parameter-space terminal\n\nReuse `DepthPasting`, `DepthTubes`, and the frozen actual producer. For each\noriginal `T : LevelTree`, independently define BEFORE the new map:\n\n- `actualTubes T D := union w : Vertex T D, range (actPath T D w)`;\n- `actualEnds T := intersection D, actualTubes T D`;\n- `standardEnds T := intersection D, stdTubes T D`.\n\nDerive closedness, nesting and the exact image/preimage equations from\nthe proved actual finite family, rather than assuming these as certificates.\nUse the ACTUAL explicit `designMap T D`, not a separately postulated family.\n\nConstruct and prove ONE genuine homeomorphism\n\n`designExteriorHomeomorph (T : LevelTree) :\n  (actualEnds T).compl homeomorphic to (standardEnds T).compl`.\n\nIts precise forward formula must hold for EVERY D at which a point has\nescaped: if `x` lies in the source complement and\n`x.val notin actualTubes T D`, then\n\n`(designExteriorHomeomorph T x).val = designMap T D x.val`.\n\nProve the corresponding inverse formula: for EVERY D and target point y\noutside `stdTubes T D`, the inverse value is\n`(designMap T D).symm y.val`. Thus the eventual choice is independent of\nthe first escape depth and both directions stabilize on open neighborhoods.\nProve both inverse identities and both continuities. No merely continuous\nbijection or unproved open-map certificate is sufficient.\n\nThe complete original OUTER parameter-boundary torus is outside the residual\nsets and fixed pointwise by the same homeomorphism (prove membership first).\nWhere useful, show exact image of each finite exterior and the original\nfinite tube-boundary markings at all levels after their escape. Keep the\nmarking restriction mathematically correct: a point in a residual end set\nis not in this map's domain.\n\n## Root boundary-sphere terminal, actual original cofaces\n\nAfter the parameter terminal, use your existing ACTUAL `rootDepthDesign`\nfamily/`exists_lift` to prove the analogous exterior homeomorphism in the\nsame original root `BoundarySphere`:\n\n- source residual set is the intersection of finite unions of\n  `range (actualPoint T D w)`, where `actualPoint` is literally\n  `nodeEmbedding T D w (cofaceParam _ a)`;\n- target residual set uses your already defined `standardPoint`;\n- terminal same forward/inverse eventual formulas for that root family;\n- the WHOLE original root attaching solid torus `parentOuterN` lies in the\n  complement and is fixed pointwise by the SAME exterior homeomorphism.\n\nDo not silently substitute a source pattern-preimage definition, lose the\nnormal rim, conflate corrected and raw outer marks, or infer convergence\non the excluded residual sets. The root complement theorem is a real\nconsumer of the parameter theorem or of a genuinely reusable stabilization\nlemma, not just a new name for the parameter assertion.\n\n## Suggested bounded proof route and reuse\n\nFirst prove actual finite open exteriors are nested and mapped onto their\nstandard exteriors by the same finite `designMap`. The step-support law and\nnested standard tubes prove eventual forward equality by induction; inverse\nequality follows from forward equality plus injectivity/surjectivity.\nDefine via any escape index (for example `Nat.find`) and prove independence.\nContinuity is local on the OPEN exterior of a sufficiently large finite\nCLOSED tube union, where the eventual map equals the actual finite map.\nAlternatively glue the compatible open-exterior homeomorphisms by an\nEXISTING library directed-union API if one really supplies both directions.\nLook at only immediately needed APIs. No broad project reread or repeated\ngeneric pasting work. Finite leafless levels/empty `Vertex` sets are genuine\ncases, not an excuse to assume infinite branching or nonempty levels.\n\nSource/build discipline: reuse the exact working depth environment and\ncompiled dependencies. One official435 compile for each new source and\none strict ALL-owned axiom/safety gate per assembled packet; standard\npropext/Classical.choice/Quot.sound only. Preserve failures and commit actual\nsource, exact statements, receipt and SHA-linked handoff. Print terminal\ntypes/axioms. Controls are failed attempted shortcuts, not counterexamples.\n\nRoot continues the actual proper finite-shell atlas, source integration,\nand remaining deep specifications. Do not duplicate DS165 whole-handle\nextension or root `actualFiniteFilledFramed`. No smoothness, completed\ndesign, six-stage reembedding, arbitrary Casson standardness, Whitney/DET,\nproper h-cobordism product or original Poincare completion is claimed here.\n",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Actual delivery/ACK to the now completed finite-depth author; then prove eventual stabilization and true complement homeomorphism, no residual-set extension."
     }
   },
   "recovery": {
