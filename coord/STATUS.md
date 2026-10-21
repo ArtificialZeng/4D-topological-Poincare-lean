@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T16:35:39.263444+00:00
+Updated: 2026-10-21T16:37:41.124202+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,12 +43,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-195-NATIVE-SHEET-DEFECT-SIGN | deepseek | CLAIMED | Development pull claim development-pull-6de8e05c88d446118ba24e485320cfaa |
 | CL-NATIVE-GOOD-WIDTH-NUMERICS | claude | READY | Actual original-session ACK and proof of exact raw-C numeric K width/G6 consumer; final Good remains OPEN. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-195-NATIVE-SHEET-DEFECT-SIGN |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -983,7 +982,7 @@ External reservation development-pull-3a50866649e94d7bb7e0fad63e7be79b: HANDED_O
 External reservation CX-NATIVE-FULL-CONSTS-DELTA-SHRINK: AUTHOR_COMPILED_EXACT_RECORD_CONSTRUCTION — 
 External reservation CL-NATIVE-OTHERARM-FULL-SUPPORT-ESCAPE: AUTHOR_COMPILED_WHOLE_ACTUAL_CARRIER_ROBUST_ESCAPE — 
 External reservation DS-195-NATIVE-SHEET-DEFECT-SIGN: EXACT_RAW_SIGN_RADIUS_READY — 
-External reservation development-pull-6de8e05c88d446118ba24e485320cfaa: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-6de8e05c88d446118ba24e485320cfaa: HANDED_OFF — Author compiled 4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e
 External reservation CX-NATIVE-CANCEL-COMPLETE-FLOW: AUTHOR_ACTUAL_MAIN021_ALL4_PASS_TIMESTAMPS_EXPLICITLY_UNKNOWN — 
 External reservation CX-NATIVE-CANCEL-FLOW-LAWS: AUTHOR_COMPILED_SAME_ACTUAL_FIELD_GLOBAL_SMOOTH_FLOW — 
 External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: ACTIVE_PARENT_AWAITING_CHILD_PROOFS_NOT_A_WRITER — 

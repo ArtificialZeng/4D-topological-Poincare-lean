@@ -1592252,6 +1592252,19 @@
       "goal": "CL-NATIVE-GOOD-CANCEL-CONSTS",
       "state": "BLOCKED_WAITING_REAL_CHILD_PROOFS",
       "goal_status": "ACTIVE"
+    },
+    {
+      "at": "2026-10-21T16:37:40.237663+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-6de8e05c88d446118ba24e485320cfaa",
+      "reason": "Author compiled 4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e"
+    },
+    {
+      "at": "2026-10-21T16:37:40.237672+00:00",
+      "kind": "author_compiled",
+      "task": "DS-195-NATIVE-SHEET-DEFECT-SIGN",
+      "candidate_sha": "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+      "record_sha256": "53a86ff0fa5abed8b972725a2d39ba674a60d40382fca2a2c844456c67da1a63"
     }
   ],
   "milestones": [
@@ -1593241,7 +1593254,7 @@
       "deepseek": 45
     }
   },
-  "updated_at": "2026-10-21T16:35:38.437125+00:00",
+  "updated_at": "2026-10-21T16:37:40.237723+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1639355,7 +1639368,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "EXACT_RAW_SIGN_RADIUS_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-195-native-sheet-defect-sign/"
@@ -1639374,25 +1639387,156 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T16:29:36.556246+00:00",
       "mathematical_source": "Reference Good.hLsigma/CancelGoodExists chosen δDoublePrime; existing actual hdB is stronger pointwise but raw same-C radius bridge must be supplied",
-      "next_step": "Development pull claim development-pull-6de8e05c88d446118ba24e485320cfaa",
+      "next_step": "Use the actual sign radius in the Good deltaDoublePrime minimum with the separate DS192 and whole-hdB radii; this proves no Good or modified-field escape.",
       "development_dependency_pins": [
         {
           "task_id": "CX-NATIVE-CANONICAL-CANCEL-CONSTS",
           "candidate_sha": "cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724"
         }
       ],
-      "updated_at": "2026-10-21T16:29:49.665901+00:00",
+      "updated_at": "2026-10-21T16:37:40.237669+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-6de8e05c88d446118ba24e485320cfaa",
           "at": "2026-10-21T16:29:49.665902+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+          "at": "2026-10-21T16:37:40.237653+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T16:37:40.237670+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-195-NATIVE-SHEET-DEFECT-SIGN": {
+          "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-195-NATIVE-SHEET-DEFECT-SIGN",
+            "candidate_sha": "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+            "base_sha": "80bda153c632241d6b2eac950c4eb3022cdbf74c",
+            "sources": {
+              "research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSignTarget.lean": "b09fc649d1bbf91c8e801e532527838931ba189358c3139c50cc31806419be75",
+              "research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+              "research/git_deepseek/DS-195-native-sheet-defect-sign/source/Audit.lean": "85a7788c1f8ef2d6dbfca48d9ecdca48afb4de5cabf45846a1f2aad022cc05c7"
+            },
+            "build": {
+              "module": "NativeSheetDefectSign",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/objects/NativeSheetDefectSign.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign",
+              "started_at": "2026-10-21T16:36:43.881263+00:00",
+              "finished_at": "2026-10-21T16:36:52.205456+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+              "source_sha256_after": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.source.lean.txt",
+              "source_snapshot_sha256": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/environment/environment.json",
+              "environment_sha256": "7765bca511cc93a8ba0108f1f718a4059f55a4c2e9a0f739213cda4eb71587da",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/objects/NativeSheetDefectSign.olean",
+              "olean_sha256": "6964a6521fc75381055ce9e8b9946658735c673877a2a6545ef77c2bfaa7a684"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-NATIVE-CANONICAL-CANCEL-CONSTS",
+                "candidate_sha": "cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724"
+              }
+            ],
+            "record_sha256": "53a86ff0fa5abed8b972725a2d39ba674a60d40382fca2a2c844456c67da1a63",
+            "recorded_at": "2026-10-21T16:37:40.237617+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-195-NATIVE-SHEET-DEFECT-SIGN": "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e"
+      },
+      "candidate_sha": "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+      "base_sha": "80bda153c632241d6b2eac950c4eb3022cdbf74c",
+      "host_commit": {
+        "candidate_sha": "4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+        "base_sha": "80bda153c632241d6b2eac950c4eb3022cdbf74c",
+        "sources": {
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSignTarget.lean": "b09fc649d1bbf91c8e801e532527838931ba189358c3139c50cc31806419be75",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/source/Audit.lean": "85a7788c1f8ef2d6dbfca48d9ecdca48afb4de5cabf45846a1f2aad022cc05c7"
+        },
+        "build": {
+          "module": "NativeSheetDefectSign",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/objects/NativeSheetDefectSign.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign",
+          "started_at": "2026-10-21T16:36:43.881263+00:00",
+          "finished_at": "2026-10-21T16:36:52.205456+00:00",
+          "exit_code": 0,
+          "timed_out": false,
+          "source_sha256": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+          "source_sha256_after": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.source.lean.txt",
+          "source_snapshot_sha256": "d33f5069a4559bccf3027e9fbf9a434fc3f54f73b6902d7c3d773d6a247d6b2d",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/environment/environment.json",
+          "environment_sha256": "7765bca511cc93a8ba0108f1f718a4059f55a4c2e9a0f739213cda4eb71587da",
+          "error": null,
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/objects/NativeSheetDefectSign.olean",
+          "olean_sha256": "6964a6521fc75381055ce9e8b9946658735c673877a2a6545ef77c2bfaa7a684"
+        },
+        "next_step": "Use the actual sign radius in the Good deltaDoublePrime minimum with the separate DS192 and whole-hdB radii; this proves no Good or modified-field escape.",
+        "manifest_sha256": "28ea7f5485766a885bf639f287343edb140b5b7c7d8ca92bc6eaeebc123496c0",
+        "committed_files": [
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/REPORT.md",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/Audit-001.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/Audit-001.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/Audit-001.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-001.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-001.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-001.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-002.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-002.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-002.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-003.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-003.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-003.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-004.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-004.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-004.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.json",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.log",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/build/NativeSheetDefectSign-005.source.lean.txt",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/source/Audit.lean",
+          "research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean"
+        ]
+      }
     },
     "development-pull-6de8e05c88d446118ba24e485320cfaa": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-195-NATIVE-SHEET-DEFECT-SIGN"
@@ -1639413,7 +1639557,8 @@
         }
       ],
       "claimed_at": "2026-10-21T16:29:49.665885+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 4b4d75c81a2c85f4596d8c03d4e7c4c7d426978e",
+      "released_at": "2026-10-21T16:37:40.237636+00:00"
     },
     "CX-NATIVE-CANCEL-COMPLETE-FLOW": {
       "id": "CX-NATIVE-CANCEL-COMPLETE-FLOW",
