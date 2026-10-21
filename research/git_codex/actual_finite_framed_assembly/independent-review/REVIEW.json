@@ -1,0 +1,171 @@
+{
+  "review": "actual-finite-framed-assembly-semantic",
+  "created_at": "2026-10-21T02:48:20.299702+00:00",
+  "reviewer": "Codex peer /root/changed_cut_adjunction_semantics",
+  "verdict": "PASS_EXACT_UNCONDITIONAL_FINITE_CAPPED_FILLING",
+  "candidate_commit": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5",
+  "direct_supplier_commit": "b92802081c48f0aa7e569226b6d50900a19c6f8a",
+  "source_scope": [
+    "source/ActualFiniteFramedAssembly.lean",
+    "source/ActualWholeFiniteFramedHandle.lean"
+  ],
+  "checks": [
+    {
+      "id": "F01",
+      "status": "PASS",
+      "check": "Fixed candidate and final verification receipts",
+      "evidence": "d3689ad25 fixed sources; Assembly-004 and Whole-002 both official Lean 4.35.0 exit 0 with empty logs. Audit-001 exit 0. Independently checked only these source/log SHA-256 bindings against fixed Git bytes."
+    },
+    {
+      "id": "F02",
+      "status": "PASS",
+      "check": "The former FullProductExists input is discharged",
+      "evidence": "ActualFiniteFramedAssembly.lean:20–41 passes the previously reviewed actualFullProductExists to the original one-child and multi-child consumers. Terminals take only s or n/sign; no hPhi, extension certificate, or desired conclusion premise remains."
+    },
+    {
+      "id": "F03",
+      "status": "PASS",
+      "check": "One-child result retains its original actual source and full formulas",
+      "evidence": "Assembly:20–27 has actualBoundary s as source, complete parentOuter equality and all Parameters in the unchanged signedTubeParam0/parameterGauge formula. It calls the already reviewed exists_actual_boundary_psi_gauge with the actual producer."
+    },
+    {
+      "id": "F04",
+      "status": "PASS",
+      "check": "Simultaneous finite comparison includes every child and n = 0",
+      "evidence": "Assembly:34–41 supplies the existing MultiChildFramedStatement sign (fun _ => true) sign for arbitrary n/sign. The prior reviewed consumer constructs one boundary homeomorphism per finite parent. No positive-n premise has appeared; at n=0 the child equations are empty while the entire parent-torus equation remains."
+    },
+    {
+      "id": "F05",
+      "status": "PASS",
+      "check": "The actual extension types are definitionally the same two-radius bidisk",
+      "evidence": "Whole:17–28 sets a=FiniteKinkPorts.outerRadius n and b=normalRadius. CompactHandle n is literally closedBall C a × closedBall C b; BoundarySphere n is the disjunction of the corresponding coordinate norm equalities. These match DS165 Bidisk/boundary definitions without a substituted boundary type."
+    },
+    {
+      "id": "F06",
+      "status": "PASS",
+      "check": "Both original radii stay positive; no norm substitution",
+      "evidence": "outerRadius_pos n is used for every n; normalRadius positivity is proved by norm_num. DS165:58–112 divides the two coordinates by their own radii, with an explicit inverse and both continuity proofs. The normalized C×C ball uses Prod.norm_def=max, with Euclidean complex norm within each factor; no Euclidean four-ball identification is assumed."
+    },
+    {
+      "id": "F07",
+      "status": "PASS",
+      "check": "The literal boundary is proved, not defined through the desired map",
+      "evidence": "DS165 boundary_iff_norm_one proves max(norm(z1)/a,norm(z2)/b)=1 iff norm(z1)=a or norm(z2)=b, using the actual closed-ball bounds. boundarySphere has proved inverse and continuity and parameterizes precisely this original product boundary."
+    },
+    {
+      "id": "F08",
+      "status": "PASS",
+      "check": "Whole-bidisk extension is an actual homeomorphism",
+      "evidence": "DS165 extend conjugates the existing sphere radial extension by bidiskBall/boundarySphere. The directly read SphereExtension.lean:69–82 constructs closedBallHomeomorphExtension by restricting a genuine radial homeomorphism, with its sphere restriction theorem. No whole-handle extension input is assumed."
+    },
+    {
+      "id": "F09",
+      "status": "PASS",
+      "check": "The extension agrees pointwise with the same supplied H",
+      "evidence": "DS165 extend_boundary proves the original bidisk boundary restriction by exact conjugacy and inverse identities. Whole:23–28 instantiates this theorem with the same H and unchanged subtype values; it is stronger than setwise boundary preservation."
+    },
+    {
+      "id": "F10",
+      "status": "PASS",
+      "check": "One and the same G fixes the complete parent torus and realizes all child formulas",
+      "evidence": "Whole:32–47 obtains one H and constructs G=extendActualBoundary H. It uses the proved boundary membership ha for every original multiCoface and the entire parentOuterN p. Thus the two families of formulas hold simultaneously for one G, not separately chosen extensions."
+    },
+    {
+      "id": "F11",
+      "status": "PASS",
+      "check": "The terminal source is the existing original finite CAPPED filling",
+      "evidence": "FiniteMarkedPairBase.lean:15–24 defines Filled sign as CorrectedNext sign (fun _ => 0) (fun _ => Fin.elim0), and outerIn using FiniteCorrectedOuterMark.correctedMark. Whole:56–63 constructs F=(finitePair sign).trans G on exactly that source. This is not the arbitrary infinite Casson handle type."
+    },
+    {
+      "id": "F12",
+      "status": "PASS",
+      "check": "The same final F preserves corrected marking and every original filledBlock/localCoface formula",
+      "evidence": "Whole:64–71 uses finitePair_outer and the previously reviewed CP1 multiCoface_eq_block (03d523586:231ff). The former fixes the complete corrected solid-torus parameters; the latter identifies the actual cap coface with finitePair of the original filledBlock/localCoface. The statement does not replace corrected marking by raw marking or omit the normal rim."
+    },
+    {
+      "id": "F13",
+      "status": "PASS",
+      "check": "Actual all-owned standard-axiom and safety gates",
+      "evidence": "Assembly Audit-001 enumerates ALL 11 owned declarations (4+7, including helper), rejects nonstandard dependencies, owned axioms, unsafe/partial/implementedBy and empty module coverage, and prints 9 axiom sets plus 4 terminal types. DS165 Audit-001 applies the same rejecting gate to ALL 36 owned declarations and 5 axiom prints. Both fixed source/log bindings match and logs show only propext, Classical.choice, Quot.sound."
+    },
+    {
+      "id": "F14",
+      "status": "PASS",
+      "check": "Recorded failed attempt is not presented as successful evidence",
+      "evidence": "Whole-001 is retained as historical heartbeat/whnf failure. Final Whole-002 contains the explicit boundary subtype in Whole:47 and proves the same original formula; no weaker type or extra premise is introduced. Acceptance uses only final exit-0 receipts, not the failed attempt."
+    }
+  ],
+  "scope_limits": [
+    {
+      "id": "M01",
+      "status": "MISSING",
+      "claim": "Infinite Casson handle standardness/coherent infinite extension",
+      "evidence": "No arbitrary infinite tower, compatible system over all stages, shrinking control, or infinite-handle standardness theorem is provided by this finite capped-filling milestone."
+    },
+    {
+      "id": "M02",
+      "status": "MISSING",
+      "claim": "DET / Whitney moves / handle cancellation / final Poincare",
+      "evidence": "These modules provide no such downstream theorem. Their absence here is not a claim that the classical mathematical results are open or false."
+    },
+    {
+      "id": "M03",
+      "status": "MISSING",
+      "claim": "Ambient isotopy and raw-mark/framing upgrades",
+      "evidence": "A homeomorphism with the stated complete corrected markings is proved. No ambient-isotopy theorem, raw-outer-mark identity, or additional unformulated framing equivalence follows merely from this extension."
+    }
+  ],
+  "concrete_defects": [],
+  "remaining_full_product_or_boundary_extension_input": false,
+  "verification": {
+    "mode": "inspected fixed author receipts and rejecting audit source; no fresh compile",
+    "lean": "official 4.35.0",
+    "assembly_final_receipts": [
+      "ActualFiniteFramedAssembly-004",
+      "ActualWholeFiniteFramedHandle-002",
+      "Audit-001"
+    ],
+    "ds165_final_receipts": [
+      "ActualBidiskBoundaryExtension-003",
+      "Audit-001"
+    ],
+    "all_exit_zero": true,
+    "final_math_logs_empty": true,
+    "fixed_source_log_receipt_bindings_checked": true,
+    "assembly_all_owned_count": 11,
+    "ds165_all_owned_count": 36,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "nonstandard dependencies",
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy",
+      "empty owned-module coverage"
+    ],
+    "assembly_axiom_prints": 9,
+    "assembly_terminal_type_checks": 4,
+    "ds165_axiom_prints": 5
+  },
+  "prior_reviews_reused": [
+    "85e3bdbf4c433757af74e0a619991c9805f25ad3",
+    "bfee7958fb50638b23ac23ccf175ceec4abb63df",
+    "042f90bad6c430fade3799b9b11853eadf1f3bd4"
+  ],
+  "not_established": [
+    "arbitrary infinite Casson handle standardness",
+    "coherent controlled infinite extension",
+    "DET",
+    "Whitney moves",
+    "2/3 handle cancellation",
+    "proper product structure",
+    "original 4D topological Poincare theorem",
+    "ambient isotopy",
+    "raw-mark identity"
+  ],
+  "no_git_or_math_source_mutations": true
+}

@@ -1,0 +1,42 @@
+# Independent semantic review: actual finite framed assembly
+
+**Verdict: PASS for the exact unconditional finite capped-filling comparison. No concrete defect found.**
+
+Fixed assembly: `d3689ad25df8ecb85cb74b9d818c76d4b48a41e5`. Direct extension supplier DS165: `b92802081c48f0aa7e569226b6d50900a19c6f8a`. This bounded review read both complete new mathematical files (116 lines), all 258 lines of DS165, the relevant original `Filled`/`CompactHandle`/mark definitions and the exact `finitePair_outer` and `multiCoface_eq_block` formulas. It reuses the already completed original FullProduct and MC2 semantic reviews rather than re-auditing their proof trees.
+
+The actual achievement is: for every finite `n` and sign assignment, one homeomorphism `F : ArbitraryFinite.Filled sign ≃ₜ CompactHandle n` fixes the complete existing **corrected** parent marking and simultaneously realizes every existing `filledBlock sign k (localCoface sign k a)` formula. The original finite filling is capped by zero-generator children. This is a substantive unconditional finite result; it is not arbitrary infinite Casson handle standardness or DET.
+
+## Evidence checks
+
+| ID | Status | Check | Evidence |
+| --- | --- | --- | --- |
+| F01 | PASS | Fixed candidate and final verification receipts | d3689ad25 fixed sources; Assembly-004 and Whole-002 both official Lean 4.35.0 exit 0 with empty logs. Audit-001 exit 0. Independently checked only these source/log SHA-256 bindings against fixed Git bytes. |
+| F02 | PASS | The former FullProductExists input is discharged | ActualFiniteFramedAssembly.lean:20–41 passes the previously reviewed actualFullProductExists to the original one-child and multi-child consumers. Terminals take only s or n/sign; no hPhi, extension certificate, or desired conclusion premise remains. |
+| F03 | PASS | One-child result retains its original actual source and full formulas | Assembly:20–27 has actualBoundary s as source, complete parentOuter equality and all Parameters in the unchanged signedTubeParam0/parameterGauge formula. It calls the already reviewed exists_actual_boundary_psi_gauge with the actual producer. |
+| F04 | PASS | Simultaneous finite comparison includes every child and n = 0 | Assembly:34–41 supplies the existing MultiChildFramedStatement sign (fun _ => true) sign for arbitrary n/sign. The prior reviewed consumer constructs one boundary homeomorphism per finite parent. No positive-n premise has appeared; at n=0 the child equations are empty while the entire parent-torus equation remains. |
+| F05 | PASS | The actual extension types are definitionally the same two-radius bidisk | Whole:17–28 sets a=FiniteKinkPorts.outerRadius n and b=normalRadius. CompactHandle n is literally closedBall C a × closedBall C b; BoundarySphere n is the disjunction of the corresponding coordinate norm equalities. These match DS165 Bidisk/boundary definitions without a substituted boundary type. |
+| F06 | PASS | Both original radii stay positive; no norm substitution | outerRadius_pos n is used for every n; normalRadius positivity is proved by norm_num. DS165:58–112 divides the two coordinates by their own radii, with an explicit inverse and both continuity proofs. The normalized C×C ball uses Prod.norm_def=max, with Euclidean complex norm within each factor; no Euclidean four-ball identification is assumed. |
+| F07 | PASS | The literal boundary is proved, not defined through the desired map | DS165 boundary_iff_norm_one proves max(norm(z1)/a,norm(z2)/b)=1 iff norm(z1)=a or norm(z2)=b, using the actual closed-ball bounds. boundarySphere has proved inverse and continuity and parameterizes precisely this original product boundary. |
+| F08 | PASS | Whole-bidisk extension is an actual homeomorphism | DS165 extend conjugates the existing sphere radial extension by bidiskBall/boundarySphere. The directly read SphereExtension.lean:69–82 constructs closedBallHomeomorphExtension by restricting a genuine radial homeomorphism, with its sphere restriction theorem. No whole-handle extension input is assumed. |
+| F09 | PASS | The extension agrees pointwise with the same supplied H | DS165 extend_boundary proves the original bidisk boundary restriction by exact conjugacy and inverse identities. Whole:23–28 instantiates this theorem with the same H and unchanged subtype values; it is stronger than setwise boundary preservation. |
+| F10 | PASS | One and the same G fixes the complete parent torus and realizes all child formulas | Whole:32–47 obtains one H and constructs G=extendActualBoundary H. It uses the proved boundary membership ha for every original multiCoface and the entire parentOuterN p. Thus the two families of formulas hold simultaneously for one G, not separately chosen extensions. |
+| F11 | PASS | The terminal source is the existing original finite CAPPED filling | FiniteMarkedPairBase.lean:15–24 defines Filled sign as CorrectedNext sign (fun _ => 0) (fun _ => Fin.elim0), and outerIn using FiniteCorrectedOuterMark.correctedMark. Whole:56–63 constructs F=(finitePair sign).trans G on exactly that source. This is not the arbitrary infinite Casson handle type. |
+| F12 | PASS | The same final F preserves corrected marking and every original filledBlock/localCoface formula | Whole:64–71 uses finitePair_outer and the previously reviewed CP1 multiCoface_eq_block (03d523586:231ff). The former fixes the complete corrected solid-torus parameters; the latter identifies the actual cap coface with finitePair of the original filledBlock/localCoface. The statement does not replace corrected marking by raw marking or omit the normal rim. |
+| F13 | PASS | Actual all-owned standard-axiom and safety gates | Assembly Audit-001 enumerates ALL 11 owned declarations (4+7, including helper), rejects nonstandard dependencies, owned axioms, unsafe/partial/implementedBy and empty module coverage, and prints 9 axiom sets plus 4 terminal types. DS165 Audit-001 applies the same rejecting gate to ALL 36 owned declarations and 5 axiom prints. Both fixed source/log bindings match and logs show only propext, Classical.choice, Quot.sound. |
+| F14 | PASS | Recorded failed attempt is not presented as successful evidence | Whole-001 is retained as historical heartbeat/whnf failure. Final Whole-002 contains the explicit boundary subtype in Whole:47 and proves the same original formula; no weaker type or extra premise is introduced. Acceptance uses only final exit-0 receipts, not the failed attempt. |
+
+## Exact scope limits
+
+| ID | Status | Unprovided claim | Boundary |
+| --- | --- | --- | --- |
+| M01 | MISSING | Infinite Casson handle standardness/coherent infinite extension | No arbitrary infinite tower, compatible system over all stages, shrinking control, or infinite-handle standardness theorem is provided by this finite capped-filling milestone. |
+| M02 | MISSING | DET / Whitney moves / handle cancellation / final Poincare | These modules provide no such downstream theorem. Their absence here is not a claim that the classical mathematical results are open or false. |
+| M03 | MISSING | Ambient isotopy and raw-mark/framing upgrades | A homeomorphism with the stated complete corrected markings is proved. No ambient-isotopy theorem, raw-outer-mark identity, or additional unformulated framing equivalence follows merely from this extension. |
+
+## Verification provenance
+
+No fresh Lean compilation, dependency rebuild, object census or Git mutation was performed in this review. Kernel and safety evidence is the fixed, source-bound **author** receipts inspected above. The rejecting audit bodies were read, not inferred from `nonstandard=0` prose. Final mathematical logs are empty. Source and log hashes of the two assembly modules, their audit, DS165 and its audit independently matched their fixed receipts. The assembly gate owns 11 declarations; DS165 owns 36. These are scope counts, not project completion percentages.
+
+Reused prior reviews: FullProduct `85e3bdbf4c433757af74e0a619991c9805f25ad3`; conditional MC2 `bfee7958fb50638b23ac23ccf175ceec4abb63df`, with its separately recorded safety supplement `042f90bad6c430fade3799b9b11853eadf1f3bd4`. The new assembly genuinely discharges MC2's formerly explicit product input. No circularity or new geometric assumption was found.
+
+Only this new review directory was written. Mathematical sources, worktrees, task state, integration and global progress estimates were left untouched.
