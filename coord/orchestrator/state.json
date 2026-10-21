@@ -1576591,7 +1576591,7 @@
     },
     "claude": {
       "status": "AVAILABLE",
-      "reason": "Actual same-session final proof and SHA handoff observed; next real full-carrier producer target being frozen",
+      "reason": "Actual opposite-arm proof finished; full-carrier target published, actual ACK pending",
       "capability": {
         "available": true,
         "auth_method": "claude_subscription",
@@ -1576659,12 +1576659,12 @@
       "project_permission_wait": false,
       "next_step": "Continue the single existing same-author bounded otherarm proof; do not create an overlapping writer.",
       "availability": "AVAILABLE",
-      "last_observed_at": "2026-10-21T16:12:36.244053+00:00",
+      "last_observed_at": "2026-10-21T16:15:28.222715+00:00",
       "current_task": null,
       "actual_ack": "f2dd2abfef34983ed8d15a3852626a034b22660e",
       "designated_successor": {
-        "task_id": "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
-        "packet_sha": "613d5c1ecb6777d82ca3118e0639daf164cef2c5"
+        "task_id": "CL-NATIVE-OTHERARM-FULL-SUPPORT-ESCAPE",
+        "packet_sha": "98df8e78b9d0cb1c47ed5b28c3498747dc06e2a6"
       },
       "last_completed_task": "CL-NATIVE-CANCEL-ZETA-LOWER-BOUND",
       "last_completed_candidate_sha": "e54dcbfbcb45f5c85b87882f12f29ba064cb2781",
@@ -1592175,6 +1592175,14 @@
       "task": "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
       "candidate_sha": "555d90d8a989140fcd388c82f9ceb3ecd80db8df",
       "record_sha256": "fb3503bdb2f9cf3e7a0c3285e81fa92760603ea35e8eba75074be819b31ea107"
+    },
+    {
+      "at": "2026-10-21T16:15:28.222730+00:00",
+      "kind": "claude_exact_full_carrier_successor_published",
+      "task_id": "CL-NATIVE-OTHERARM-FULL-SUPPORT-ESCAPE",
+      "packet_sha": "98df8e78b9d0cb1c47ed5b28c3498747dc06e2a6",
+      "setup_sha": "34e4143b969eb45e63b4095692295912a2883895",
+      "actual_delivery": false
     }
   ],
   "milestones": [
@@ -1593164,7 +1593172,7 @@
       "deepseek": 44
     }
   },
-  "updated_at": "2026-10-21T16:12:36.402065+00:00",
+  "updated_at": "2026-10-21T16:15:28.222735+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1639186,6 +1639194,34 @@
       "development_heads": {
         "CX-NATIVE-FULL-CONSTS-DELTA-SHRINK": "3e104100632b3ce35035f9f5e73229dd667acb8a"
       }
+    },
+    "CL-NATIVE-OTHERARM-FULL-SUPPORT-ESCAPE": {
+      "id": "CL-NATIVE-OTHERARM-FULL-SUPPORT-ESCAPE",
+      "owner": "claude",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "state": "READY",
+      "status": "EXACT_TYPED_SUCCESSOR_AWAITING_ACTUAL_ACK",
+      "allowed_paths": [
+        "research/git_claude/native_otherarm_support_escape/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
+        "DS-193-NATIVE-MIDDLE-TUBE-BASIN"
+      ],
+      "source_inputs": [
+        "34e4143b969eb45e63b4095692295912a2883895",
+        "555d90d8a989140fcd388c82f9ceb3ecd80db8df",
+        "ac28bedf9a408f3ebe53c1fb9b34a13baa211107"
+      ],
+      "prompt_path": "coord/dispatch/claude-native-otherarm-full-support-escape/PROMPT.md",
+      "packet_sha": "98df8e78b9d0cb1c47ed5b28c3498747dc06e2a6",
+      "theorem_statement": "import NativeOtherArmEscape\nimport NativeMiddleTubeBasin\n\n/-! Exact raw input producer specification. No theorem asserting it is supplied. -/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativeOtherArmSupportEscapeTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts CancelBufferCone\nopen NativeOtherArmEscapeTargets CanonicalCancelConsts NativeFullCancelConstsTargets NativeCancelOutsideTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P) → ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n/-- Produce a width ceiling; every actual full-constants field narrower than\nit has a robust opposite epsilon-sheet family avoiding its ENTIRE actual\nmodification carrier. No successful carrier avoidance/basin/exit certificate\nis an input. The ceiling is OUTPUT, later consumed by arbitrary-small width\nchoice. This is only Good.harm's original-flow producer, not Good itself. -/\ndef nativeOtherArmSupportEscapeTarget [_instT2 : T2Space P] : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (hq : q ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (_hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ}\n    (_hε : 0 < ε) (_hgood : F.nativeGoodPairAt ε p q hp hq)\n    (_hchart : ∀ r hr, (D.chart r hr).r₀^2 < 2*ε ∧ 8*ε < D.rm r hr^2)\n    (_hlt : g p+2*ε < g q) (C : CanonicalBufferCone D F hp hq ε),\n  ∃ r : ℝ, 0 < r ∧ ∀ K : NativeFullCancelConsts C.data C.σ ε,\n    K.δ' ≤ r →\n    let CC : CanonicalFullCancelConsts D F hp hq ε := ⟨C,K⟩\n    let k := canonicalFieldParameters D F hp hq _hg _hε _hchart _hlt CC\n    ∃ ρ₁ T₂ : ℝ, 0 < ρ₁ ∧ 0 ≤ T₂ ∧ ρ₁^2 ≤ ε ∧\n      g (F.flow T₂ (otherArmPoint D F hp hq C)) < a ∧\n      ∀ y : Fin 5 → ℝ,\n        morseNormalForm (D.chart q hq).hk (g q) y = g q-ε →\n        C.σ * CancelModel.uq (D.chart q hq).hk C.data.hkq y < 0 →\n        4 * (‖negPart (D.chart q hq).hk y‖^2 * ‖posPart (D.chart q hq).hk y‖^2) ≤ ρ₁^4 →\n        (∀ s ∈ Icc 0 T₂, F.flow s ((D.chart q hq).χ y) ∉ k.carrier) ∧\n        g (F.flow T₂ ((D.chart q hq).χ y)) < a\n#check @nativeOtherArmSupportEscapeTarget\n#print nativeOtherArmSupportEscapeTarget\nend Poincare4D.NativeRelativeCriticalSwap.NativeOtherArmSupportEscapeTargets\n",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "mathematical_source": "Reference CancelGoodExists136-239,406-446; real Good.harm original-flow producer on literal actual field carrier",
+      "created_at": "2026-10-21T16:15:28.222678+00:00",
+      "next_step": "Actual same-session ACK and genuine whole-carrier robust escape proof, no hidden basin/avoidance certificate."
     }
   },
   "recovery": {
