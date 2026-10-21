@@ -1,0 +1,60 @@
+@Poincare4D.ActualDETLevelComponent.actual_component_environment : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  [SecondCountableTopology.{0} P] (U : TopologicalSpace.Opens.{0} P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ),
+  ContMDiff.{0, 0, 0, 0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf.{0, 0} ℝ ℝ)
+      (↑Top.top.{0}) g →
+    ∀ (c : ℝ),
+      (∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+          ModelWithCorners.IsInteriorPoint.{0, 0, 0, 0} Poincare4D.NativeComparisonTransport.nativeModel ↑w →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                Poincare4D.NativeComparisonTransport.nativeModel g ↑w) →
+        (∀ (p : P),
+            Eq.{1} (g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) p)) c →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                  (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                  (fun x => g ((Poincare4D.ProperCobordism.bottom.{0} ↑U) x)) p) →
+          (∀ (p : ↥U),
+              Eq.{1} (g ((Poincare4D.ProperCobordism.top.{0} ↑U) p)) c →
+                ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{0, 0, 0}
+                    (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4)
+                    (fun x => g ((Poincare4D.ProperCobordism.top.{0} ↑U) x)) p) →
+            ∀ (v₀ : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+              Poincare4D.ActualDETLevelComponent.ComponentEnvironment U g c v₀
+@Poincare4D.ActualDETLevelComponent.original_indexTwo_belt_component : ∀ {P : Type} [inst : TopologicalSpace.{0} P]
+  [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  [SecondCountableTopology.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {c : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₀ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 2 ⋯ c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  ∃ S,
+    let t :=
+      HAdd.hAdd.{0, 0, 0} c
+        (HDiv.hDiv.{0, 0, 0}
+          (HPow.hPow.{0, 0, 0} (Poincare4D.ProperMorseHandleAttachment.handleRadius.{0, 0} S.chart) 2) 2);
+    have b := Poincare4D.ActualMorseLevelSpheres.beltSphereAt.{0, 0} S.chart;
+    Poincare4D.ActualDETLevelComponent.ComponentEnvironment U g t (b Poincare4D.ActualMorseLevelSpheres.spherePoint3) ∧
+      ∃ β,
+        Topology.IsClosedEmbedding.{0, 0} ⇑β ∧
+          ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Eq.{1} (↑(β u)) (b u)
+@Poincare4D.ActualDETLevelComponent.original_indexThree_attaching_component : ∀ {P : Type}
+  [inst : TopologicalSpace.{0} P] [inst_1 : ChartedSpace.{0, 0} Poincare4D.Euclidean4 P]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersSelf.{0, 0} ℝ Poincare4D.Euclidean4) (↑Top.top.{0}) P] [T2Space.{0} P]
+  [SecondCountableTopology.{0} P] {U : TopologicalSpace.Opens.{0} P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder.{0} ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {c : ℝ}
+  (D : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+  (D₀ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart.{0, 0} 5 3 ⋯ c
+      Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  ∃ S,
+    let t := HSub.hSub.{0, 0, 0} c (Poincare4D.ProperMorseHandleAttachment.handleHeight.{0, 0} S.chart);
+    have a := Poincare4D.ActualMorseLevelSpheres.attachingSphereAt.{0, 0} S.chart;
+    Poincare4D.ActualDETLevelComponent.ComponentEnvironment U g t (a Poincare4D.ActualMorseLevelSpheres.spherePoint3) ∧
+      ∃ α,
+        Topology.IsClosedEmbedding.{0, 0} ⇑α ∧
+          ∀ (u : DifferentialGeometry.Topology.CellBoundary 3), Eq.{1} (↑(α u)) (a u)
+'Poincare4D.ActualDETLevelComponent.rawDETComponentConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]

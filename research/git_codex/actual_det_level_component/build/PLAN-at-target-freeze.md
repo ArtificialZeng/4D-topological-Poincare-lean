@@ -1,0 +1,308 @@
+# LEAD-010: consumer-first DET / Whitney lane
+
+Author: Codex CLI 3. Leader: Claude. Date: 2026-10-22.
+This is a bounded implementation plan, not a proof of the open nodes.
+No Git commands, new model dispatch, or coordination-file edits are authorized.
+
+## Fixed terminal and identity invariant
+
+The consumer is
+`Poincare4D.ActualProductEndpointUniverse.poincare_of_actual_bare_proper_product`
+in `research/git_codex/universe_actual_puncture_smoothing/ActualProductEndpointUniverse.lean:12`.
+Its complete product binder, including its universe and hypotheses, is unchanged.
+Write `P = ({p}ᶜ : Set M)`, `U : Opens P`, `W = CappedCylinder (U : Set P)`.
+The mathematical output of this lane is exactly
+
+```lean
+def SameWBareProduct (U : Opens P) : Prop :=
+  Nonempty (CappedCylinder (U : Set P) ≃ₜ P × unitInterval)
+```
+
+This displayed definition is an exact type sketch, not a new compiled declaration.
+Every proposed structure below is indexed by this **same** U and its literal W;
+all replacement handlebodies must carry realization maps to W and marked face
+equalities. A product of an abstract model or a finite stage is not this output.
+No global `Boundaryless` instance on W is permitted. Only topological products
+and cancellation are sought; DET disks are not silently promoted to smooth disks.
+
+## Dependency order (arrows point to consumers)
+
+```text
+original W + original proper Morse realization [PROVED, bounded scope]
+  -> N: proper relative 2/3 normalization [OPEN]
+  -> V: actual common working-level placement [OPEN]
+       V.atlas [PROVED] -> V.component [FIRST LEAF, initially OPEN]
+  -> A: actual sphere/intersection/chain-complex data [OPEN]
+  -> G: working-space and protected-complement pi1 + DET hypotheses [OPEN]
+  -> T: framed immersed Whitney disks and actual Casson towers [OPEN]
+                 + CH: Casson pair standardness [OPEN, Claude interface]
+  -> D: flat embedded disks WITH geometric duals [OPEN]
+  -> C: topological geometric 2/3 cancellation [OPEN, W11]
+  -> Q: compatible, cofinal, proper infinite assembly [OPEN, W12]
+  -> SameWBareProduct -> fixed original Poincare consumer
+```
+
+The nodes are large theorem contracts, not structure fields that count as
+producers. Below, names not already in the library are frozen **type sketches**;
+their geometric structure types still need implementation. This plan does not
+introduce axioms, opaque predicates with claimed proofs, or numerical dimension
+antecedents that are false for W. Size estimates are proof-engineering estimates,
+not a claim that the classical mathematics is open.
+
+## N — proper normalization, only 2- and 3-handles
+
+Frozen sketch:
+
+```lean
+NativeProper23Normalization (U : Opens P) : Prop :=
+  ∃ N : NativeProper23Presentation U,
+    N.realization = canonicalRealization U ∧ N.markedEndsPreserved ∧
+    N.locallyFinite ∧ N.cofinal ∧ N.properSupport ∧
+    (∀ j, N.interiorIndex j = 2 ∨ N.interiorIndex j = 3)
+```
+
+`NativeProper23Presentation` must contain actual collared compact relative triads,
+lower/upper/side face maps, a vertical side product, actual handle attachments
+and comparison homeomorphisms to subsets of W. It must retain exhaustion nesting,
+finite support per operation and eventual protection of every compact subset.
+End half-handle exchanges, end-component injectivity, relative pi1 and homology
+improvements are prerequisites, not inferred from contractibility of W.
+The relative height need not be the original compact-sublevel exhaustion g: a
+height constant on a noncompact end cannot retain that compact-sublevel property.
+
+Reuse: actual countable realization CP1 `6f0f61394`, CP2 `a5e76dc3a`, supply
+`506cc7c50`; refined original sphere realization
+`actual_regular_morse_sphere_levels/ActualRefinedOriginalRealization.lean`;
+native local cancellation lane LEAD-005/006/008 is a separate supplier, not
+duplicated here. `actual_working_level_sc_contract/TRIAD_CONTRACT.md` records the
+remaining actual triad and end improvements. Reference `exists_index_in_middle`
+is a compact boundaryless theorem and is not applicable directly to W.
+Consumer: V, A and the eventual relative cancellation. Status **OPEN**.
+Size **XL**, several substantive geometry packages.
+
+## V — actual four-dimensional working level (W02)
+
+Frozen large sketch:
+
+```lean
+ActualWorkingMiddle (N : NativeProper23Presentation U) : Prop :=
+  ∃ c (v₀ : FullLevel U N.height c),
+    ActualDETLevelComponent.ComponentEnvironment U N.height c v₀ ∧
+    N.allRelevantSpheresFactorThrough c (connectedComponent v₀) ∧
+    N.markedFacesAgreeAt c
+```
+
+The exact compiled first-leaf Prop will be
+`Poincare4D.ActualDETLevelComponent.actualDETComponentTarget` in
+`../actual_det_level_component/source/ActualDETComponentTarget.lean`.
+It constructs a connected, indeed path-connected, four-manifold with the
+inherited topology on `connectedComponent v₀` in the literal full level, with
+smooth inclusion into W and boundary exactly the inverse image of the physical
+ends. No regularity, chart, or openness certificate is stored in its point set.
+Original smooth g and the three original stratum regularity hypotheses are its
+inputs. It cannot prove that different actual spheres are in one component or
+even in one common level. Those remain V's open placement obligations.
+
+Reuse: interior atlas `17c3f98384ef63523619a4b37a10efb31b6779a5`;
+full smooth level `b448b10ef1497a9253edc239ef8af58060f7f501`;
+smooth lifting/factor `4227aab7c18e38c8e5b25bf1bc72a49395a86674`;
+tangent/kernel identification `e4f8183c` (task pin);
+DS-180 `a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946` is a duplicate infinity-only
+specialization of the preceding lifting theorem and receives no new credit.
+Whole-halfhandle corner/free-face charts `190c12b02`, `5159f1dc0` support N's
+relative geometry; they do not prove level pi1.
+Consumer: A and G's connected ambient; first-leaf exact consumer is the original
+Morse belt/attaching S², factored into its own component with the old map and
+closed embedding preserved. Status: atlas/tangent **PROVED** in their stated
+scopes; component leaf **OPEN at plan freeze**, result recorded in REPORT;
+common-level placement **OPEN**. Size leaf **S/M**, placement **L**.
+
+## A — actual attaching/belt spheres and algebraic pairing (W03)
+
+Frozen sketch:
+
+```lean
+ActualAlgebraic23Data (N : NativeProper23Presentation U)
+    (V : ActualMiddleLevel N) : Prop :=
+  ∃ A B : ActualFramedTransverseSphereFamilies V,
+    A.maps = N.attachingMapsIn V ∧ B.maps = N.beltMapsIn V ∧
+    A.locallyFinite ∧ B.locallyFinite ∧
+    SignedIntersectionMatrix A B = N.relativeBoundaryMatrix ∧
+    N.actualRelativeChainComplexIsAcyclic ∧
+    N.finiteSupportedSlidesRealizeElementaryOperations
+```
+
+The structure must supply actual finite transverse intersection sets on each
+compact block, orientation signs (and whiskers/group labels where needed),
+normal framing and the chain-boundary comparison. Unit algebraic entries are
+not singleton intersection sets. A separate bounded combinatorial leaf can pair
+opposite signs once the *actual* signed finite set exists; it cannot replace its
+geometric producer.
+Reuse: original spheres and normal products `ef4cb442216f3afce458c88bec5077d75cdc0c4f`,
+`6527eb7a516d07a518db5a667399a6ae058fc342`,
+`cfcf37afdb783e177c1ed85c2753ef45fb92f5db`; globally regular sphere charts
+`ActualGloballyRegularSphereLevels.lean`; tangent pin above. Reference
+`BlockConfig.count`, `count_surjective`, `exists_unit_count` are source evidence,
+not a native 5D producer; the complete high-dimensional chain was SOURCE_ONLY
+in the audit. Consumer: T and G. Status **OPEN**, size **L/XL**.
+
+## G/T — fundamental groups, framed disks, and actual towers
+
+Frozen sketches:
+
+```lean
+ActualDETHypotheses (V : ActualMiddleLevel N) (F : DiskFamily V)
+    (g : SphereFamily V) : Prop :=
+  ConnectedSpace V ∧ GoodFundamentalGroup V ∧
+  LocallyFlatEmbeddedBoundaryInActualBoundary F ∧
+  AlgebraicDual F g ∧ (∀ i j, lambda (g i) (g j) = 0) ∧
+  (∀ i, reducedMu (g i) = 0) ∧ RequiredBoundaryFraming F
+
+ActualWhitneyTowerInput (A : ActualAlgebraicSphereData N V) : Prop :=
+  ∃ F g, ActualDETHypotheses V F g ∧
+    F.boundsActualPairedWhitneyArcs A ∧ F.relativeProtectedGeometry ∧
+    ActualZeroFramedCassonTowerRealizations F g
+```
+
+The simply connected specialization must **prove** SC of V (or each actual
+punctured/tubed work space) and then trivial-group goodness. SC of W does not
+supply it. When Whitney boundary circles lie on interior sheets, remove actual
+sheet neighborhoods and use the induced boundary problem; prove its pi1 and
+framing conditions rather than applying the boundary formulation unchanged.
+Use PRT's geometric-dual construction in the tower process. A group isomorphism
+after deleting disks requires geometric meridian control, not algebraic duality.
+
+Reuse: `actual_upper_level_pi1_spec/ActualUpperLevelSimplyConnected.lean` is a
+local conditional crossing result with incoming-complement SC and a supplied
+actual radial flow. `WeakWhitneyComplement`, `NormalImmersionComplement`,
+`TransverseDualSeed` are genuine conditional complement consumers; local finger
+Whitney disks/framing and relative general position are useful local producers.
+None constructs arbitrary actual duals or framed Whitney disks. Consumer: D.
+Status **OPEN**, size **XL**. G and immersed-disk construction have **no Casson
+standardness dependency**; the following D node does.
+
+## CH — frozen exact interface to Claude's Casson lane
+
+The agreed-by-definition handoff name in this plan is the **existing exact Prop**
+
+```lean
+Poincare4D.CoreCassonTarget.candidate_cassonHandle_standard
+-- definitional value:
+∀ T : Poincare4D.CoreCassonTarget.Tree,
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+  Poincare4D.CoreCassonTarget.CandidatePairStandard T
+-- CandidatePairStandard T is exactly:
+∃ h : CandidateCassonSpace T ≃ₜ StandardOpenHandle T,
+  h '' Set.range (attachingMap T) = Set.range (standardAttachingMap T)
+```
+
+Source: `research/core_casson_target/CandidateTargets.lean:75–90`.
+This is a frozen request for a proof, **not a theorem currently available**, and
+not evidence of Claude's acceptance; the leader reconciles this checkpoint with
+the active Casson lane. It is the full retained-root open attaching **pair**,
+not raw limit, interior-only R4, or finite cancellation. It deliberately does
+not silently require the stronger `CandidateMarkedStandard` pointwise marking.
+
+The DET lane separately owes `ActualZeroFramedCassonTowerRealizations`: comparison
+of its actual framed towers to these candidate quotient models, and a relative
+attaching-collar/boundary-framing matching lemma converting the setwise pair
+homeomorphism to the required disk boundary data. Neither is free from the
+displayed Prop. If the Casson lane proves a stronger relative theorem, use its
+explicit restriction; do not pretend the setwise statement already supplies it.
+Finite standard-pair, arbitrary finite-depth designs, exterior and nonshrinking
+quotient comparisons (handoff §4) are reusable prerequisites, not universal CH.
+Consumer: **D**, and no earlier leaf. Status **OPEN**, size **XL**, Claude lane.
+
+## D — corrected DET output, flat disks WITH geometric duals (W06/W10)
+
+Frozen sketch:
+
+```lean
+ActualEmbeddedDisksWithDuals (F : DiskFamily V) (g : SphereFamily V) : Prop :=
+  ∃ Fbar gbar,
+    LocallyFlatEmbedding (disjointUnionMap Fbar) ∧
+    SameBoundaryMaps Fbar F ∧ SameInducedBoundaryFramings Fbar F ∧
+    GenericallyImmersedFramedSpheres gbar ∧
+    GeometricDualFamily Fbar gbar ∧ (∀ i, Homotopic (gbar i) (g i))
+```
+
+`GeometricDualFamily` means one transverse point for i=j and no points for i≠j.
+It does not require dual spheres embedded or mutually disjoint. It is not the
+algebraic equation lambda=delta. Families are finite in each DET application;
+proper scheduling and protected supports remain explicit in Q. The producer
+consumes G/T, **CH**, and the actual-to-candidate relative/framing comparisons.
+Consumer: controlled topological Whitney operations and C. Status **OPEN**, size
+**XL**. Existing fixed finger models do not discharge these universal quantifiers.
+
+## C — geometric topological 2/3 cancellation (W11)
+
+Frozen sketch:
+
+```lean
+ActualGeometric23Cancellation (N : NativeProper23Presentation U) : Prop :=
+  ∀ j, ∃ h : N.cancelledBlock j ≃ₜ N.originalBlock j,
+    N.markedLowerFaceFixed h ∧ N.verticalSideFixed h ∧
+    N.protectedOldCompactFixed h ∧ N.realizesGeometricPairRemoval h
+```
+
+First construct actual geometrically cancelling attaching/belt pairs after the
+controlled topological Whitney moves, then cancel as marked topological handles.
+Reference smooth `WhitneyDisc` / `exists_single_zero` / `middle_target` use h6
+and smooth embedded disks; n=5 cannot satisfy h6 and flat DET disks do not fill
+those types. Native smooth local cancellation is a bounded supplier where its
+actual hypotheses hold, not a replacement for this topological bridge.
+Consumer: Q. Status **OPEN**, size **L/XL**.
+
+## Q — compatible proper infinite assembly (W12)
+
+Frozen sketch:
+
+```lean
+CompatibleProperProductExhaustion (U : Opens P) : Prop :=
+  ∃ K L (h : ∀ n, K n ≃ₜ L n),
+    NestedCompactExhaustionsOfSameWAndProduct K L ∧
+    (∀ n x, h (n+1) (K.inclusion n x) = L.inclusion n (h n x)) ∧
+    InverseCompatibility h ∧ BothDirectionsProper h ∧
+    ExactMarkedEndTraces h
+-- intended Core theorem:
+CompatibleProperProductExhaustion U → SameWBareProduct U
+```
+
+The local maps must agree on whole earlier stages, their inverses too; every
+compact subset is eventually protected and both exhaustion systems are cofinal.
+Pointwise stabilization alone does not prove inverse continuity or properness.
+Reuse: countable source realization and closed stage inclusions (CP1/CP2 above),
+protected finite attachments `a378ebaa5`, same-field protected transport
+`b00416460`, genuine countable attachments and proper end-equivalences. These
+retain handles and are not already product charts. The end adapter consumes a
+bare product; it cannot produce one. Consumer: the unchanged outer endpoint.
+Status **OPEN**, size **L/XL**.
+
+## Literature and proof-order checks
+
+Freedman [1982 §10, pp.438–446](https://www.maths.gla.ac.uk/~mpowell/1982_The%20topology%20of%20four-dimensional%20manifolds.pdf#page=82)
+first improves proper end neighborhoods and relative handle data. In dimension
+five he obtains topological Whitney disks using towers and Casson standardness,
+and postpones Whitney isotopy to a final cancellation. The original all-strata
+Morse exhaustion cannot bypass those improvements.
+
+Freedman–Quinn, *Topology of 4-Manifolds* (1990), Theorem 5.1A / Corollary 5.1B,
+and the [2021 Disc Embedding Theorem book](https://doi.org/10.1093/oso/9780198841319.001.0001)
+provide the tower/disc-embedding route. Apply them with the
+[PRT 2025 corrected Theorem A, pp.3–4 and §5](https://www.maths.gla.ac.uk/~mpowell/s00029-025-01069-y.pdf#page=3):
+retain actual boundary embedding, algebraic-dual and dual self-intersection
+conditions, and produce geometric duals and the boundary framing conclusion.
+The correction is not an additional requirement that the duals be embedded.
+The first-leaf component choice supplies only the connected ambient prerequisite.
+It supplies neither goodness nor any disk-family condition.
+
+## First-leaf acceptance
+
+Freeze raw Target before proof; compile Target001; retain all failed attempts.
+Compile an exact raw-target consumer, plus an original index-two belt and
+index-three attaching sphere consumer with original map equalities and closed
+embeddings. Run the all-owned gate (private/generated included) allowing only
+`propext`, `Classical.choice`, `Quot.sound`, and rejecting owned axioms,
+unsafe, partial and implementedBy. Build only through the scope's official
+Lean 4.35.0 `environment/build.py`. REPORT records actual paths and residual
+scope. Compilation is author evidence; the leader owns commits and review.

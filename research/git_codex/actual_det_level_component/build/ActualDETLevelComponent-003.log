@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_det_level_component/source/ActualDETLevelComponent.lean:53:65: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_det_level_component/source/ActualDETLevelComponent.lean:78:38: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SecondCountableTopology ↑(LevelComponent U g c v₀)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_det_level_component/source/ActualDETLevelComponent.lean:79:60: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsManifold (𝓡∂ 4) ∞ ↑(LevelComponent U g c v₀)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_det_level_component/source/ActualDETLevelComponent.lean:81:6: error: Application type mismatch: The argument
+  contMDiff_subtype_val
+has type
+  @ContMDiff ?m.282 ?m.283 ?m.284 ?m.285 ?m.286 ?m.287 ?m.288 ?m.289 (↥?m.294) instTopologicalSpaceSubtype
+    (Opens.instChartedSpace ?m.294) ?m.284 ?m.285 ?m.286 ?m.287 ?m.288 ?m.289 ?m.290 ?m.291 ?m.292 ?m.293 Subtype.val
+but is expected to have type
+  @ContMDiff ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+    (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4) (@Elem (FullLevel U g c) (LevelComponent U g c v₀))
+    instTopologicalSpaceSubtype inferInstance (EuclideanSpace ℝ (Fin 4)) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4) (instTopologicalSpaceEuclideanHalfSpace 4) (𝓡∂ 4)
+    { w // g w = c } instTopologicalSpaceSubtype (actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT) ∞ Subtype.val
+in the application
+  ContMDiff.comp (actualFullLevel_native_inclusion_smooth U g hg c hrI hrB hrT) contMDiff_subtype_val
