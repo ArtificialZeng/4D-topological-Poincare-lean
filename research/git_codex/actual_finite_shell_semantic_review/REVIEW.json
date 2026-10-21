@@ -1,0 +1,192 @@
+{
+  "schema": "bounded-independent-semantic-review/v1",
+  "candidate_commit": "2d51dc6a22f169b161c825040b5c9aa358d778bd",
+  "reviewed_at_utc": "2026-10-21T03:27:11.223049+00:00",
+  "status": "PASS",
+  "milestone_count": 1,
+  "specific_mathematical_defects": [],
+  "checks": [
+    {
+      "id": "exact_carrier",
+      "status": "PASS",
+      "finding": "DS153 actualShell remains the literal physicalTail F (n+1) minus interior physicalTail F (n+2); no substitute carrier.",
+      "evidence": "DS153 ActualPhysicalCompactCuts.lean:66; ActualShellLocalCharts.lean:39–51"
+    },
+    {
+      "id": "same_family_indices",
+      "status": "PASS",
+      "finding": "Every theorem keeps the identical F and consecutive original indices n+1,n+2; no new F, independent exhaustion, or thinning.",
+      "evidence": "ActualShellBoundary.lean:23–46; ActualShellMarkedBoundary.lean:84–144"
+    },
+    {
+      "id": "generic_DS166",
+      "status": "PASS",
+      "finding": "Directly read all of ClosedShellFrontier: shell interior, frontier union and disjointness follow from their stated elementary topology hypotheses.",
+      "evidence": "DS166 ClosedShellFrontier.lean:15–76"
+    },
+    {
+      "id": "inner_regular_closed_offset",
+      "status": "PASS",
+      "finding": "physicalTail_regularClosed F k concludes regular closedness of physicalTail F (k+1); k=n+1 supplies the actual inner n+2, not the outer n+1.",
+      "evidence": "DS158 ActualOppositePhysicalFrontier.lean:103; ActualShellBoundary.lean:26,33,41"
+    },
+    {
+      "id": "closedness_supplied",
+      "status": "PASS",
+      "finding": "A closedness and inner frontier-subset facts are supplied by existing actual physicalTail_closed; no closure certificate is added.",
+      "evidence": "ActualShellBoundary.lean:33; ActualShellLocalCharts.lean:31–35"
+    },
+    {
+      "id": "strict_nesting_supplied",
+      "status": "PASS",
+      "finding": "physicalTail_next_subset_interior F (n+1) is exactly inner n+2 subset interior outer n+1 and is internally proved from actual stage interleaving.",
+      "evidence": "ActualStrictPhysicalTails.lean:42–46; ActualShellBoundary.lean:34,41"
+    },
+    {
+      "id": "outer_avoids_whole_inner",
+      "status": "PASS",
+      "finding": "An outer frontier point is shown outside the entire inner physical tail, rather than merely outside its frontier or handle cores.",
+      "evidence": "ActualShellLocalCharts.lean:24–28"
+    },
+    {
+      "id": "inner_inside_open_outer",
+      "status": "PASS",
+      "finding": "Every inner frontier point lies in the actual open outer interior, using inner closedness then strict nesting.",
+      "evidence": "ActualShellLocalCharts.lean:31–35"
+    },
+    {
+      "id": "neighborhood_membership_outer",
+      "status": "PASS",
+      "finding": "On the open complement of the entire inner tail the shell membership is exactly outer-tail membership.",
+      "evidence": "ActualShellLocalCharts.lean:39–43,78–112"
+    },
+    {
+      "id": "neighborhood_membership_inner",
+      "status": "PASS",
+      "finding": "On the actual outer interior the shell membership is exactly the literal opposite closed side of inner n+2, via closure complement equals complement interior.",
+      "evidence": "ActualShellLocalCharts.lean:46–51,115–151"
+    },
+    {
+      "id": "target_restriction",
+      "status": "PASS",
+      "finding": "restrictTarget is an actual OpenPartialHomeomorph restriction; its target is intersected with V and its source retains points mapping into V.",
+      "evidence": "PhysicalFootCornerAdapter.lean:19; ActualShellLocalCharts.lean:53–74"
+    },
+    {
+      "id": "full_source_laws",
+      "status": "PASS",
+      "finding": "Both localization helpers use source conjuncts hy.1 and hy.2 to transport shell iff and retain end-marker laws on every point of the complete restricted open source.",
+      "evidence": "ActualShellLocalCharts.lean:53–74"
+    },
+    {
+      "id": "six_chart_families",
+      "status": "PASS",
+      "finding": "Outer/inner each have away, physical bottom, and physical top charts. Own physical clock is preserved and opposite end excluded.",
+      "evidence": "ActualShellLocalCharts.lean:78–151"
+    },
+    {
+      "id": "exhaustive_frontier_cover",
+      "status": "PASS",
+      "finding": "The exact frontier-union theorem selects an outer or inner branch, and away/bottom/top statements cover every ambient-W frontier point; no physical-end corner is omitted.",
+      "evidence": "ActualShellBoundary.lean:30–74"
+    },
+    {
+      "id": "identity_boundary_comparison",
+      "status": "PASS",
+      "finding": "shellBoundaryComparison sends both cuts to the same ambient W point. Continuous sum branches use subtype inclusion.",
+      "evidence": "ActualShellMarkedBoundary.lean:24–35"
+    },
+    {
+      "id": "boundary_bijection",
+      "status": "PASS",
+      "finding": "Injection uses actual disjointness of the two cuts; surjection uses exact whole-shell frontier equality. No arbitrary bijection is assumed.",
+      "evidence": "ActualShellMarkedBoundary.lean:37–60"
+    },
+    {
+      "id": "boundary_homeomorphism",
+      "status": "PASS",
+      "finding": "Actual compactness of each original frontier supplies compactness of the sum; the ambient Hausdorff frontier makes the continuous bijection a genuine homeomorphism.",
+      "evidence": "ActualShellMarkedBoundary.lean:64–80; ActualStrictPhysicalTails.lean:88"
+    },
+    {
+      "id": "independent_quotient_source",
+      "status": "PASS",
+      "finding": "ShellBoundarySource is the sum of the two existing original seamSetoid quotients. The earlier seam is defined geometrically by old/free axial-foot attachments, not by arbitrary comparison fibers.",
+      "evidence": "ActualShellMarkedBoundary.lean:84–85; ActualChangedCutQuotient.lean:39–69"
+    },
+    {
+      "id": "actual_changed_cut_consumption",
+      "status": "PASS",
+      "finding": "The new H genuinely consumes changedCutHomeomorph F n and F(n+1), which target physical frontiers n+1 and n+2, then composes with the identity-on-W sum comparison.",
+      "evidence": "ActualShellMarkedBoundary.lean:98–101; ActualChangedCutQuotient.lean:87–94"
+    },
+    {
+      "id": "all_original_source_points",
+      "status": "PASS",
+      "finding": "Both source equations quantify every original ChangedSource point, including the entire old piece, all free faces, feet/rim/roof seams and clock-zero corners.",
+      "evidence": "ActualShellMarkedBoundary.lean:105–114,134–144"
+    },
+    {
+      "id": "one_H_two_independent_marks",
+      "status": "PASS",
+      "finding": "Both marks are defined before H as sums of prior independently descended geometric marks. The terminal theorem uses one H for both full-source equations and both bottom/top iff laws.",
+      "evidence": "ActualShellMarkedBoundary.lean:89–101,116–144; ActualChangedCutMarkedHomeomorph.lean:28–93"
+    },
+    {
+      "id": "terminal_context",
+      "status": "PASS",
+      "finding": "The printed terminal types expose only the ambient manifold/T2 context, original R, F:CofinalFamily R and n; no desired atlas, frontier, compactness or comparison certificate is a new binder. n=0 uses original cuts 1 and 2.",
+      "evidence": "TerminalTypes-003.log; ActualShellBoundary.lean:46; ActualShellMarkedBoundary.lean:134"
+    },
+    {
+      "id": "author_evidence",
+      "status": "PASS",
+      "finding": "The five selected existing final receipts report official Lean4.35 exit 0; Boundary and Marked logs are empty. LocalCharts has only two unused-section-variable lint warnings. Audit lists all 41 owned constants (13/4/24), rejects owned axioms/unsafe/partial/implementedBy and checks transitive axioms against standard three; 29 explicit print-axioms queries supplement the gate.",
+      "evidence": "build LocalCharts001, Boundary001, MarkedBoundary002, Audit001, TerminalTypes003; source/Audit.lean"
+    },
+    {
+      "id": "claim_boundary",
+      "status": "PASS",
+      "finding": "This is one milestone: the exact ambient-W frontier, its exhaustive local TOP pair atlas and simultaneous marked quotient comparison. It does not construct a global shell manifold/chart compatibility, smooth rounding, relative exchange/trace, 2/3 cancellation, interior/product structure, proper product, infinite Casson standardness, DET or Poincare.",
+      "evidence": "ActualShellBoundary.lean:46–74; ActualShellMarkedBoundary.lean:134–144; REPORT.md Remaining true main-line work"
+    }
+  ],
+  "reviewed_math_modules": [
+    {
+      "module": "ActualShellLocalCharts",
+      "lines": 153
+    },
+    {
+      "module": "ActualShellBoundary",
+      "lines": 76
+    },
+    {
+      "module": "ActualShellMarkedBoundary",
+      "lines": 144
+    }
+  ],
+  "math_line_count": 373,
+  "fixed_commit_source_byte_equality": true,
+  "direct_dependency_commits": {
+    "DS166": "a23a34541a10925a11ba95a7174857c7450c76e7",
+    "DS153": "a45b075241dd5180dddf67109c5d1751bf4dc478",
+    "DS158": "2997feb3f6d274fdb62a1c9dfa65f66626ca4c80",
+    "changed_cut_adjunction": "958e8b824bfbd773865f9b4b5746543098a78794",
+    "changed_cut_pieces": "55a3c29baf9eb117ced1b2f8b2bb1216423fea61",
+    "strict_original_tails": "a300b52edc327dc482ce6c59eba00be10e52129c",
+    "tail_atlas": "80ee53e3470294eb099e88d9fde520fbcb764a5f",
+    "opposite_pair_atlas": "14bac81d5518cf2e422963953462e3430fe56a81"
+  },
+  "local_environment_qualification": "Original LocalCharts receipt names the mutable final environment path. The author preserved a reconstructed local-charts-environment and supplemental binding. Read-only JSON comparison finds the same non-LEAN_PATH fields and exactly one subsequent DS166 object-bank prefix; remaining 586 roots match. This is qualified existing author evidence, not a newly reproduced historical compile.",
+  "boundary_qualification": "frontier S is relative to the ambient CappedCylinder/W. Bottom/top marks are its intersections with the literal physical ends; this is not an already constructed intrinsic manifold boundary containing physical-end face interiors.",
+  "method_limits": {
+    "recompiled": false,
+    "object_inspection_or_hash_survey": false,
+    "source_hash_survey": false,
+    "repository_wide_scan": false,
+    "mathematical_source_edits": false,
+    "git_or_index_mutation": false,
+    "full_dependency_reaudit": false
+  },
+  "independent_subreview": "A parallel source-only reviewer independently confirmed all six chart families, restriction source/target behavior, DS166 index offset and internally supplied nesting/regularity; no local chart defect found."
+}
