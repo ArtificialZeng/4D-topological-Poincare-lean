@@ -1,0 +1,35 @@
+import ActualBoundaryPsiChi
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric unitInterval
+open TorusCore (torSurf)
+open Poincare4D.CoreFramedTubeBridge
+
+variable {s : Bool}
+
+/-- CONTROL 1 (must fail): a window point on the floor surface claimed to be a column TOP. -/
+theorem control_floor_top (X : WindowParam s) {q : Page s × I} {m : torSurf} (h : X.Ξ q = (m, 0)) :
+    q = ((Achart s (kW0 s) (hRegion s)).symm m, 1) :=
+  X.eq_zero h
+
+/-- CONTROL 2 (must fail): the arc I hole seam claimed at an interior coface parameter `z = 1`. -/
+theorem control_interior_seam {θ : ℝ} (hθ : θ ∈ levelRange) (z : closedBall (0 : ℂ) 2) (hz1 : (z : ℂ) = 1) :
+    slabPoint s (lamNMap s (kW0 s) (hRegion s)) θ ((target s true s (((Real.pi - vL θ : ℝ) : Real.Angle), z)).1 : ℂ) =
+      ((Poincare4D.ActualCofaceSmallRadiusTransport.smallSourceCoface s (((Real.pi - vL θ : ℝ) : Real.Angle), z) :
+        Poincare4D.ActualCofaceSmallRadiusTransport.radiusBoundary s (rho_pos s) (rho_protected s)) :
+          Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.Filled s (rho_protected s)) :=
+  slabPoint_arcI s _ hθ z (by rw [hz1]; norm_num)
+
+/-- CONTROL 3 (must fail): the outer window column claimed to run at phase `θF + t` instead of `θF + t/2`. -/
+theorem control_outer_phase {p : Page s} {q : ℂ} (hq : ‖q‖ = 8)
+    (hp : (p : GlobalPlumbingBoundaryDefs.BoundarySpace s) = outerPage s hq) (t : I) :
+    windowCol s (p, t) = CassonNormalProduct.boundaryAction s
+      (thF + (t : ℝ), outerPage s hq) := by
+  rw [windowCol_outer s hq hp t]
+  congr 2
+  ring
+
+end Poincare4D.ActualBoundaryPsi
