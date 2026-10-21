@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/PantsBasedComposition.lean:27:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FundamentalGroup.map (ContinuousMap.comp ?g ?f) ?x
+in the target expression
+  (fundamentalGroupChangeBasepoint (γ.trans (β.map ⋯)))
+      ((FundamentalGroup.map g (f x)) ((FundamentalGroup.map f x) a)) =
+    (markedMap (g.comp f) x (γ.trans (β.map ⋯))) a
+
+X : Type u_1
+Y : Type u_2
+Z : Type u_3
+inst✝² : TopologicalSpace X
+inst✝¹ : TopologicalSpace Y
+inst✝ : TopologicalSpace Z
+f : C(X, Y)
+g : C(Y, Z)
+x : X
+y : Y
+z : Z
+β : Path y (f x)
+γ : Path z (g y)
+a : FundamentalGroup X x
+⊢ (fundamentalGroupChangeBasepoint (γ.trans (β.map ⋯)))
+      ((FundamentalGroup.map g (f x)) ((FundamentalGroup.map f x) a)) =
+    (markedMap (g.comp f) x (γ.trans (β.map ⋯))) a

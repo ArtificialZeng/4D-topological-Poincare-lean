@@ -1,0 +1,9 @@
+# Provenance and proof boundary
+
+Frozen actual annulus/connector supplier: Codex commit `15d2bcb897fa535f8d037bc664c70f666bbda043`, original scope `preferred_framing_surface_boundary_word`. Those source bytes were not changed. The existing actual source-boundary-to-corrected-longitude consumer is `actual_corrected_longitude_abelian_null/source/ActualSeifertAbelianConsumer.lean`.
+
+Reference mathematics is reused, not claimed as new: `Blocks.lean:52–91` supplies literal round-domain/circle definitions; `ClosedTerminalFinitePants.lean:21–129,132–318,346–357` supplies actual radial-annulus/half-domain topology; `ClosedTerminalFinitePantsRelations.lean:31–201,313–397` supplies the semicircle/central-strip and boundary-relation route. Its unrelated generation proof is excluded. `PantsDegrees.lean:63–76,312–327,333–348`, `TwoFillingDetection.lean:221–226,294–345,513–561,585–625,663–666`, and the small Retraction/MarkedFundamentalGroup facts supply the cited local transport and normalized-direction arguments. Full absolute paths and source hashes are frozen in `environment/reference_sources.json`.
+
+Local formalization work includes adapting old quotient proofs to current `CategoryTheory.End.asHom`/endpoint-cast APIs, proving the minimal actual normalized translation/contraction route without importing the broad torus-degree framework, the actual scale/radial maps into the original outside base, and assembling the actual Hopf cancellation at the original source basepoint. No imported source was modified. Existing `FundamentalGroup.Circle` and `HomotopyEquiv` objects were reused. No dependency bank was rebuilt.
+
+No Git, coordination state, UI, external model or public upload action occurred. This is author proof + kernel gate evidence, not an independent semantic or human review. All failed attempts and snapshots remain in `build/`.

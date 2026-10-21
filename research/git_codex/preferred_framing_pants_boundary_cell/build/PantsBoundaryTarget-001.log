@@ -1,0 +1,12 @@
+∀ (s : Bool), SourceBoundaryAbelianNull s : Prop
+def Poincare4D.ActualCorrectedLongitudeAbelianNull.SourceBoundaryAbelianNull : Bool → Prop :=
+fun s => Abelianization.of (sourceBoundaryElement s) = 1
+@[defeq] theorem FundamentalGroup.mul_def.{u_1} : ∀ {X : Type u_1} [inst : TopologicalSpace X] {x : X}
+  {p q : FundamentalGroup X x}, p * q = { asHom := Path.Homotopic.Quotient.trans q.asHom p.asHom } :=
+fun {X} [TopologicalSpace X] {x} {p q} => rfl
+Poincare4D.PreferredFramingSurfaceBoundaryWord.leftConnector : (s : Bool) →
+  Path ((sourceBoundaryCircle s) 0) ((Poincare4D.PreferredFramingSurfaceBoundaryWord.portCircleMap s false) 1)
+Poincare4D.PreferredFramingSurfaceBoundaryWord.rightConnector : (s : Bool) →
+  Path ((sourceBoundaryCircle s) 0)
+    ((Poincare4D.PreferredFramingSurfaceBoundaryWord.portCircleMap s true)
+      (Poincare4D.PreferredFramingSurfaceBoundaryWord.hopfPhase s))
