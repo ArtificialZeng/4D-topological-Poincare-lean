@@ -1,0 +1,35 @@
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.correction_one	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.one_corrected_center	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.correction_one_ne_zero	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.one_normal_winding	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.one_marking_normal	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawCorrectedOneKinkCalculation	Poincare4D.ActualRawCorrectedTraceBridge.child_leg	#[propext, Classical.choice, Quot.sound]
+MODULE	RawCorrectedOneKinkCalculation	6
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+correction_one : ∀ (s : Bool), (Poincare4D.FiniteCorrectedOuterMark.correction fun x => s) = if s = true then 2 else -2
+correction_one_ne_zero : ∀ (s : Bool), (Poincare4D.FiniteCorrectedOuterMark.correction fun x => s) ≠ 0
+one_marking_normal : ∀ (s : Bool) (θ : DifferentialGeometry.Topology.loopCircle)
+  (w : ↑Poincare4D.GlobalPlumbingPushOff.NormalDisk),
+  ↑((Poincare4D.FiniteCorrectedOuterMark.markingTwist fun x => s)
+          ((Poincare4D.FiniteOuterCoordinates.circleCoordinate 1).symm θ, w)).2 =
+    ↑(Poincare4D.FiniteOuterTorusTwist.phaseCoordinate θ ^ if s = true then 2 else -2) * ↑w
+one_corrected_center : ∀ (s : Bool) (z : ↑(Metric.sphere 0 (Poincare4D.FiniteKinkPorts.outerRadius 1))),
+  Poincare4D.FiniteCorrectedOuterMark.correctedMark (fun x => s) (z, Poincare4D.GlobalPlumbingCore.normalZero) =
+    Poincare4D.FiniteKinkPlumbing.outerMark (fun x => s) (z, Poincare4D.GlobalPlumbingCore.normalZero)
+one_normal_winding : ∀ (s : Bool) (a : ℝ) (ha : 0 < a) (har : a ≤ Poincare4D.GlobalSelfPlumbing.normalRadius),
+  Poincare4D.FramingInvariant.normalWinding (Poincare4D.FramingInvariant.baseCircleLoop.map ⋯) =
+    if s = true then 2 else -2
+@child_leg : ∀ {q : ℕ} (t : Fin q → Bool) (z : Poincare4D.FiniteKinkPorts.OuterTorus q),
+  Poincare4D.FiniteKinkPlumbing.outerMark t z =
+    Poincare4D.FiniteCorrectedOuterMark.correctedMark t ((Poincare4D.FiniteCorrectedOuterMark.markingTwist t).symm z)
+'Poincare4D.ActualRawCorrectedTraceBridge.correction_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRawCorrectedTraceBridge.correction_one_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRawCorrectedTraceBridge.one_marking_normal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRawCorrectedTraceBridge.one_corrected_center' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRawCorrectedTraceBridge.one_normal_winding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRawCorrectedTraceBridge.child_leg' depends on axioms: [propext, Classical.choice, Quot.sound]
