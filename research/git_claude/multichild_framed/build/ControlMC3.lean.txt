@@ -1,0 +1,31 @@
+import ActualMultiChildTreeNodes
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualMultiChildFramed
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.CassonDesignRealization.ArbitraryFinite
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex childCount)
+
+/-- CONTROL 1 (must fail): the every-node comparison claimed without Codex's window product. -/
+theorem control_node_unconditional (T : LevelTree) (d : ℕ) (v : Vertex T d) :
+    ∃ H : BoundarySphere (T.kinkCount d v) ≃ₜ BoundarySphere (T.kinkCount d v),
+      (∀ p : FiniteKinkPorts.OuterTorus (T.kinkCount d v), H (parentOuterN p) = parentOuterN p) ∧
+      ∀ (k : Fin (T.kinkCount d v)) (a : Parameters), ∃ ha : treeCoface T d v k a ∈ boundarySet _,
+        (H ⟨treeCoface T d v k a, ha⟩).val = multiTarget (T.sign d v) (fun _ => true) (T.sign d v) k a :=
+  node_multiChildFramed T d v
+
+/-- CONTROL 2 (must fail): the coattaching faces of the 1-kink and 0-kink handles claimed to have the same base norm,
+i.e. the base-radius change claimed unnecessary (`outerRadius 1 = 8`, `outerRadius 0 = 4`). -/
+theorem control_no_rescale (a : Parameters) (ha : (a.2 : ℂ) ≠ 0) :
+    ‖((cofaceParam 1 a).1 : ℂ)‖ = ‖((cofaceParam 0 a).1 : ℂ)‖ := by
+  simp [cofaceParam, norm_smul]
+
+/-- CONTROL 3 (must fail): the actual coface of the child at kink `k` claimed to be the source of another kink. -/
+theorem control_wrong_index (T : LevelTree) (d : ℕ) (v : Vertex T d) (k k' : Fin (T.kinkCount d v))
+    (hk : k ≠ k') (a : Parameters) :
+    treeCoface T d v k a = multiCoface (T.sign d v) k' a :=
+  treeCoface_eq T d v k a
+
+end Poincare4D.ActualMultiChildFramed

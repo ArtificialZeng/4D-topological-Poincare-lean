@@ -9,6 +9,9 @@
   - CP2 is DELIVERED CONDITIONALLY: `f74f3193d`, receipt MC2. It is the simultaneous gluing of the same one-child ψ with the
     identity host, giving `multiChildFramed_of_product`. Its only hypothesis is Codex's open `FullProductExists` at
     the child signs.
+  - MC3 (receipt MC3) is the exact consumer extension. CP2 already covers the actual tree caps
+    `cap sign k (childCount …)` at every node of an arbitrary `LevelTree` (`node_multiChildFramed`,
+    `nodeEmbedding_child_coface`), under the same window-product condition.
 - Not claimed: `FullProductExists`, depth coherence, Thm 5.1 control, Casson standardness, DET, Poincaré.
 
 ## Original proposal (2026-10-21, kept for the record)
