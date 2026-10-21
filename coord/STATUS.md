@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T07:01:01.439809+00:00
+Updated: 2026-10-21T07:09:13.372328+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,6 +44,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-EQUAL-INDEX-STAGE | claude | IN_PROGRESS |  |
+| CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE | codex | IN_PROGRESS | Resolve actual raw boundary peripheral/framing obstruction or construct genuine ambient parent map; do not infer extension from evenness alone. |
+| CX-NATIVE-PAIR-TUBE-CONTROL | codex | IN_PROGRESS | Combine with Claude actual native stage and DS175 no-ball max argument, then discharge global harm for common-epsilon bridge. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -885,6 +887,8 @@ External reservation DS-174-NATIVE-COMMON-EPSILON-SETUP: AUTHOR_COMPILED_ALL5_ST
 External reservation CL-NATIVE-EQUAL-INDEX-STAGE: GIT_ACK_SOURCE_STAGE_IN_PROGRESS — 
 External reservation development-pull-358430e24d424f948481d172840f1ab3: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-174-native-common-epsilon-setup/READY_FOR_COMMIT.json'
 External reservation development-pull-dde530a7f30f4918bab54117cfcca0c8: HANDED_OFF — Author compiled f53094fe6cbe6b0c8c23319cf7f2abc63f7238ff
+External reservation CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE: CP0_AUTHOR_COMPILED_CORE_PARENT_OPEN — 
+External reservation CX-NATIVE-PAIR-TUBE-CONTROL: None — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
