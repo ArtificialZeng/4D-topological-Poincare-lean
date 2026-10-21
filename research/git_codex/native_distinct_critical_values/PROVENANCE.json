@@ -1,0 +1,287 @@
+{
+  "task": "CX-CODEX1-NATIVE-DISTINCT-CRITICAL-VALUES",
+  "recorded_at": "2026-10-21T23:53:56.718969+00:00",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values",
+  "status": "TRUE_RAW_FINAL_AND_CP1_CP2_CP3_PROVED; ALL150_OWNED_STD3_SAFETY_PASS",
+  "theorems": {
+    "final": "Poincare4D.NativeDistinctAssembly.nativeDistinctCriticalValuesTarget_holds",
+    "finite_cp1": "Poincare4D.NativeDistinctFinite.nativeFiniteDistinctTarget_holds",
+    "countability": "Poincare4D.NativeDistinctCountable.nativeCriticalCountabilityTarget_holds",
+    "actual_spatial_cp2": "Poincare4D.NativeDistinctFamily.nativeSpatialFamilyTarget_holds",
+    "expanded_original_and_regular_gaps": "Poincare4D.NativeDistinctConsumers.expanded_original_distinct_and_regular_gaps",
+    "regular_window": "Poincare4D.NativeDistinctConsumers.unique_critical_regular_window"
+  },
+  "target_freezes": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/TARGET_FREEZE.json",
+      "sha256": "ce1fc2ca59a51893d0761889ad242b11c2f09bd3d094f5ca4d4ca47b1b1cd670"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/FAMILY_TARGET_FREEZE.json",
+      "sha256": "8579a48087a4271fc2ef158a18727afbbfd9559b6b49529b1bac6dfc2d5b1d30"
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/CHECKPOINT01.json",
+      "sha256": "2312b745efece8d12794ce0a573ee1518067e719e58f644fcfc37f191a84af6b"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/CHECKPOINT02.json",
+      "sha256": "73f299fa76887c847e78865a43560a5779497f6a8e6a007620a4e9581218ed96"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/CHECKPOINT03.json",
+      "sha256": "84e741453c44534f90a5375423c2ca48de3eff00150b815d8570defdbf69b285"
+    }
+  ],
+  "raw_inputs": [
+    "literal OriginalMorseData U g f0 f1 on original W",
+    "original smooth P manifold/T2 instances",
+    "resident Nonempty P in raw Final"
+  ],
+  "excluded_raw_inputs": [
+    "finite total critical set",
+    "distinct original critical heights",
+    "successful simultaneous shift/assembly certificate",
+    "disjoint numerical windows",
+    "good pair or cancellation input",
+    "Boundaryless W"
+  ],
+  "empty_and_finite_critical_sets_allowed": true,
+  "remaining_gap_for_frozen_targets": null,
+  "temporary_core_hypotheses": [],
+  "outside_scope": [
+    "actual index-ordering moves after distinct heights",
+    "good-pair existence and same-index obstruction avoidance",
+    "cancellation scheduling and coverage",
+    "Whitney/DET and geometric 2-3 cancellation",
+    "SAME-W proper product and original topological Poincare theorem"
+  ],
+  "actual_support_construction": "Encoded well-founded recursion; finite previous-support complement; reused native-interior shift; finite forbidden new values plus zero; actual pairwise disjoint and height-controlled locally finite supports.",
+  "actual_assembly": "Spatial patch, proved old/single-shift germs, exact criticality/indices, uniform <1/2, compact sublevels/properness, one open complement preserving both entire ends and the same original record/end functions.",
+  "original_apis": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-CODEX1-NATIVE-DISTINCT-CRITICAL-VALUES/TASK.md",
+      "sha256": "1da8dcbe4c8d5ef60e98141d9ec4b18de90b394a9f1ea5ae28a313324c9794ab",
+      "use": "Exact root contract, read first"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/ActualNativeCriticalValueShift.lean",
+      "sha256": "7dc2fc85278c98a1e923af9f5fbdffeb883257114f63c710d4d802b77040587b",
+      "use": "Named strong actual support-band shift and its existing native-interior outer construction"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/ActualNonzeroShift.lean",
+      "sha256": "41ffac3682e5ddbcda693d6cb6270071bd5e9ec94cdc775b98c355417f3ffbd6",
+      "use": "Named actual nonneutral shift interface, read-only"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/NativeShiftMorseData.lean",
+      "sha256": "67134eb11f5fb2d59e94c68ac8dd403fcd35da9907dbfa948ae9dd8eef528a52",
+      "use": "Existing actual original-record builder, directly reused"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/LocalBumpShift.lean",
+      "sha256": "e1d496abcccc0278bebcdb8770cfa5c35f742bd9f770651d87f496120c3d5f33",
+      "use": "Existing actual native-interior bump/transition producer, directly reused without reproof"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_native_critical_value_shift/CompactPerturbation.lean",
+      "sha256": "29e9f82a19b22498e9e941f3af2568cf8a3506abac9deef45d963852c8a4490f",
+      "use": "Existing local isolation and original compact perturbation infrastructure"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Rearrangement/DistinctValues.lean",
+      "sha256": "354b890fe3d6fb945935db195b1b34b729df3c6f06e1eeedc5698dca05f5cc15",
+      "use": "Finite distinctness architecture and eight-line finite real-value avoidance lemma; Boundaryless shift is NOT used"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_refined_original_geometry_peer/ActualNativeRegularGap.lean",
+      "sha256": "959891221b6277cef33d336a8ab1618ad4ff4bc01f2b2ede297ab55bece8086f",
+      "use": "Actual native/end-restriction regular-gap API"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_refined_original_geometry_peer/ActualIsolatedCriticalValueGap.lean",
+      "sha256": "2c6a7d8743f25f8875579dca9e259d926b4a1a5c110716c03e47c445a012e9d4",
+      "use": "Actual common RegularAt punctured gap, reused for expanded regular-window consumer"
+    }
+  ],
+  "imports": {
+    "AuditDistinct": [
+      "NativeDistinctConsumers",
+      "Lean"
+    ],
+    "NativeDistinctAssembly": [
+      "NativeDistinctFamily"
+    ],
+    "NativeDistinctConsumers": [
+      "NativeDistinctAssembly",
+      "NativeDistinctFinite"
+    ],
+    "NativeDistinctCountable": [
+      "NativeDistinctShift",
+      "Mathlib.Topology.LocallyFinite",
+      "Mathlib.Basic.Denumerable"
+    ],
+    "NativeDistinctFamily": [
+      "NativeDistinctFamilyTarget"
+    ],
+    "NativeDistinctFamilyTarget": [
+      "NativeDistinctCountable"
+    ],
+    "NativeDistinctFinite": [
+      "NativeDistinctShift"
+    ],
+    "NativeDistinctShift": [
+      "NativeDistinctTarget"
+    ],
+    "NativeDistinctTarget": [
+      "ActualNonzeroShift"
+    ]
+  },
+  "supplier_binding_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/environment/supplier_bindings.json",
+    "sha256": "08984af45425d01138026313d0b4e94a486938edef4ad13b2fc3a6988e1cb7fe",
+    "supplier_count": 9,
+    "status": "PASS"
+  },
+  "legacy_binding_note": "All nine selected suppliers have source-matching exit-0 receipts. Some legacy receipts omit historical object/log/snapshot hashes; actual current object/log hashes are recorded separately and not represented as old receipt fields. Own consumers and all-owned gate kernel-check their actual imported consequences.",
+  "official_compiler": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "version_command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--version"
+    ],
+    "version_output": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "environment": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/environment/environment.json",
+    "sha256": "6eaaa7d10a7affdadc0eac4a451237a63be6917e6983b206051bb9520d065faa"
+  },
+  "build_wrapper": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/environment/build.py",
+    "sha256": "81dbbe9cc9bf431475ec6dd7118d877ff0fe8dba84cad3633d65d738c5984a2e",
+    "timeout_seconds": 240,
+    "autoImplicit": false,
+    "finite_heartbeats": true
+  },
+  "owned_receipts": {
+    "AuditDistinct": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/AuditDistinct-001.json",
+      "receipt_sha256": "2423a4c1a3492b2f2333d7d1d4820a5d3890d5e169a53b7209e1bea67a3f40bb",
+      "source_sha256": "5402bacc67d7085b50ef36d46d3453d2d558382af809da47b38facc6edc64988",
+      "olean_sha256": "7b7ac7e2df6f5250342ffe33b0b7bfba91a938ff0d46dad45081c9d0c7849518"
+    },
+    "NativeDistinctAssembly": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctAssembly-002.json",
+      "receipt_sha256": "78610ed1e2feef36a2a6b3b425711ccd13e9d2e391112a186433b278852028af",
+      "source_sha256": "81ce6230a381a6620368851d4f1aae867593fe5faea7c3199ae1e8ad3c1bf66f",
+      "olean_sha256": "2b6bca840d1c37afc40c2531549b956b982566e240a1c015b3fd924fb7440941"
+    },
+    "NativeDistinctConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctConsumers-001.json",
+      "receipt_sha256": "381b2b1dfb4b803299e7a6a2921b53af8f4c94790526cad669384bffd00f2c12",
+      "source_sha256": "7af92877624a0b5a391a81de4fbc0803efa96679ed9a2ad9574fd8721981ec0f",
+      "olean_sha256": "a3cef632ca7f155a35ce8a1efb1e3207235b0105c94626bb5ffd1b9736d4ec12"
+    },
+    "NativeDistinctCountable": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctCountable-002.json",
+      "receipt_sha256": "cf9c4502f909a942d580666db04773d03c4c1a05d7810962312bdd21c30efcf0",
+      "source_sha256": "d3214b3ae3c2af5b9c37722a5fbcb0ca06429b2471ccbd19b0176a7bd22cc2e6",
+      "olean_sha256": "0634ae29fca447c90b080846b42caebc30aabaf7138aea47ed8fcfd1856a730f"
+    },
+    "NativeDistinctFamily": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctFamily-002.json",
+      "receipt_sha256": "a8953bf448c82c7884ef4b3f6f64f4348e7d94df35becce89d8c792ebc48a279",
+      "source_sha256": "e1ff78a1437fc55afbd6951b635a83adbf7685fea41788b018d923995892c3b1",
+      "olean_sha256": "9f252a1f0ddc93ae358ec096a65c36980edba0d06accee28d98636e7b884b603"
+    },
+    "NativeDistinctFamilyTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctFamilyTarget-001.json",
+      "receipt_sha256": "cafc55045475e67cfa963d74b693bbf73d73ce998c942d978d6171a643173d60",
+      "source_sha256": "7dfda6be4865b920c9f71e8be4fdea0c15218f65b8e9676dd75d40cf964575ad",
+      "olean_sha256": "9d3e6726147193aefe531126927dac98430c04edf1360276bd2212c191c24848"
+    },
+    "NativeDistinctFinite": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctFinite-002.json",
+      "receipt_sha256": "3083e2c051105163ab3a8792b9d964dcb4110313f88ee194e34acf9480e1c983",
+      "source_sha256": "77d18623f638f27dc18264b61ba4f6eb4774ffdc5ffa529e2423ba1ee1391e9d",
+      "olean_sha256": "23091f3d112ebd7741e66188011afa714692c0c443734037f620566f914b514f"
+    },
+    "NativeDistinctShift": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctShift-002.json",
+      "receipt_sha256": "0e37825d3a06ee13ef8545ea9dc82d8d966d9cef2fedcee9a6174236b76996d8",
+      "source_sha256": "532c59f55f397aec63a76cdf5041dd829e3e6280da617c387d52503fef197254",
+      "olean_sha256": "9c0b859892822f9c3b206acf9c1ba191460e840c5458d944c720d286dceea7d2"
+    },
+    "NativeDistinctTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctTarget-002.json",
+      "receipt_sha256": "40fcd56562061e756c60ba0620ae68fd1a71704c9834702065486ab196c150fc",
+      "source_sha256": "d80636fd197e720e3dd10e30a6a0fc0314613f7b1a508bc836a872a80fb510d9",
+      "olean_sha256": "3a060d9b1c99fdafd1ff159a47fcc24a83413d275fc96b842b03332d59eac10d"
+    }
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/verification.json",
+    "sha256": "51c0ab1541f11854afb3851f6bc1a05cec4accfcc3f261aa028de7d3fe7cdd94",
+    "verifier": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/environment/verify_receipts.py",
+    "verifier_sha256": "d7a297c8f8a8420adf2c25c1f83de3cdf80a4650793fb2936bab4f40b6c1db16"
+  },
+  "audit_counts": {
+    "owned_module_count": 9,
+    "owned_declaration_count": 150,
+    "private_declaration_count": 0,
+    "internal_detail_declaration_count": 24,
+    "module_counts": {
+      "NativeDistinctAssembly": 31,
+      "NativeDistinctConsumers": 6,
+      "NativeDistinctCountable": 6,
+      "NativeDistinctFamily": 33,
+      "NativeDistinctFamilyTarget": 30,
+      "NativeDistinctFinite": 5,
+      "NativeDistinctShift": 23,
+      "NativeDistinctTarget": 15,
+      "AuditDistinct": 1
+    }
+  },
+  "compiler_attempts_checked": 15,
+  "failed_compiler_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctAssembly-001.json",
+      "sha256": "90b58a229a3dea72a808101176695a4c8e4f3a20d6fed47f2792de4bbb5b903d"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctCountable-001.json",
+      "sha256": "650f688a09c2b078937dfa8867ee8f63e0947d5261600e442be2737702b961ef"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctFamily-001.json",
+      "sha256": "90f62b9b56d75371228afc7f7b4e8074ce6632450307a881a9a23daee2d1eb05"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctFinite-001.json",
+      "sha256": "a8770a4c993531dbcfbf514922caa4b51c933b1f0babbda5e73ca7d958e742e7"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctShift-001.json",
+      "sha256": "cf0012d4a2419832d7e2a2dbe3f59af233bc22b93c4a3171aff21a7ff3965ec1"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/build/NativeDistinctTarget-001.json",
+      "sha256": "f04416e04327bb4c5eeceb7e968a14dd9967aa39c939d69a46b54059d9297439"
+    }
+  ],
+  "upstream_commits_user_reported": {
+    "contract": "851e6cb19",
+    "prior_local_rate_ALL141": "d92c0873f"
+  },
+  "commit_sha": null,
+  "commit_policy": "No Git; coordinator commits. Consecutive actual checkpoints completed without ordinary review wait.",
+  "no_models_or_push_or_foreign_writes": true,
+  "report": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/REPORT.md",
+    "sha256": "395496897c6230284cbdc17561bfab8f959901be512504ac914be33e06c8b40e"
+  }
+}
