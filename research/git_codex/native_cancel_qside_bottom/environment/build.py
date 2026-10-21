@@ -25,14 +25,14 @@ try:
             print(line,end='',flush=True)
     reader=threading.Thread(target=read_output);reader.start()
     try:
-        code=proc.wait(timeout=240)
+        code=proc.wait(timeout=(900 if module.startswith("Audit") else 240))
     except subprocess.TimeoutExpired:
         timed_out=True;code=124;proc.kill();proc.wait()
     reader.join()
     output=''.join(chunks)
     if timed_out:
-        output+='\nBUILD_TIMEOUT_240_SECONDS\n'
-        print('BUILD_TIMEOUT_240_SECONDS',flush=True)
+        output+='\nBUILD_TIMEOUT\n'
+        print('BUILD_TIMEOUT',flush=True)
 except OSError as exc:
     code=127;error=repr(exc);output=error+'\n'
 log=stem.with_suffix('.log');log.write_text(output)
