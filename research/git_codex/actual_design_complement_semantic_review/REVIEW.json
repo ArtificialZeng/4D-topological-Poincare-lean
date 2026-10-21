@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-21",
+  "reviewer": "Codex independent semantic review",
+  "status": "PASS",
+  "concrete_semantic_defects_found": 0,
+  "findings": [],
+  "source_scope": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/design_complement",
+  "proof_commit": "59697c699969780cb8e2b697ed09e6caa29b8bc4",
+  "handoff_commit": "c96835ec6eeee6b2e1b1d4335cd61b926407b594",
+  "claim_accepted": "One genuine homeomorphism between the residual complements of the original actual and standard coattaching nested designs, both in Parameters and in the root boundary sphere, with every escape-depth forward/inverse formula, complete outer attaching fixed, original markings retained, and parameter/root coface compatibility.",
+  "claim_not_accepted": "A homeomorphism defined on or extended across the residual sets; an ambient global limit homeomorphism or CH/DET/Poincare conclusion.",
+  "methods": {
+    "all_two_new_modules_read": true,
+    "source_line_count": 618,
+    "author_receipt_read": true,
+    "author_handoff_read": true,
+    "strict_gate_source_and_existing_output_read": true,
+    "previous_actual_finite_depth_semantic_PASS_reused": true,
+    "compile_rerun": false,
+    "gate_rerun": false,
+    "dependency_library_scan": false,
+    "source_object_hash_reaudit": false,
+    "mathematical_source_modified": false,
+    "git_mutation": false,
+    "failed_controls_treated_as_counterexamples": false,
+    "independent_generic_stabilization_cross_check": "PASS"
+  },
+  "pass": [
+    {
+      "id": "GENERIC-INPUT",
+      "source": "ExteriorStabilization.lean:37",
+      "conclusion": "SupportedFamily contains only finite G D homeomorphisms, closed nested A/S, same-stage image law and target increment support; no limit, convergence, nullity, desired exterior homeomorphism, or continuity input."
+    },
+    {
+      "id": "FORWARD-STABILITY",
+      "source": "ExteriorStabilization.lean:71,76",
+      "conclusion": "From source escape D, nesting plus the image law keep G_D' x outside S_D'; support gives equality at every later stage by Nat.le_induction."
+    },
+    {
+      "id": "INVERSE-STABILITY-ANY-ESCAPE",
+      "source": "ExteriorStabilization.lean:88,97,103,125,128",
+      "conclusion": "Inverse stability is proved separately; total-order comparison makes values independent of chosen escape depth and gives both formulas at every valid D."
+    },
+    {
+      "id": "CODOMAIN-MEMBERSHIP",
+      "source": "ExteriorStabilization.lean:109,114,131,135,142,146",
+      "conclusion": "Complement membership supplies a finite escape; both outputs lie outside the opposite finite tube at that same D, hence in the opposite residual complement."
+    },
+    {
+      "id": "BOTH-INVERSES",
+      "source": "ExteriorStabilization.lean:172",
+      "conclusion": "Both inverse fields use same-stage escape range facts and the corresponding finite G_D inverse identity; neither direction is omitted."
+    },
+    {
+      "id": "BOTH-CONTINUITIES",
+      "source": "ExteriorStabilization.lean:150,160,172",
+      "conclusion": "Each map locally equals the continuous finite G_D or inverse on an open finite exterior neighborhood; no limit theorem or circular continuity assumption is used."
+    },
+    {
+      "id": "FINITE-EXTERIOR-IMAGES",
+      "source": "ExteriorStabilization.lean:203",
+      "conclusion": "Final exterior homeomorphism has exact two-direction image equality on each finite escape subset of the final exterior subtypes."
+    },
+    {
+      "id": "ACTUAL-RESIDUAL-DEFINITIONS",
+      "source": "DesignComplement.lean:59,62,65,68,71",
+      "conclusion": "Actual tubes are original actPath ranges, and actual/standard residual sets are defined before the final map as intersections; no image-defined proxy source set is introduced."
+    },
+    {
+      "id": "CLOSED-NESTED-DERIVED",
+      "source": "DesignComplement.lean:73,76,79,84",
+      "conclusion": "Finite-vertex unions of compact continuous path ranges are closed; successor nesting is derived from the original T.children path recursions, including leaves."
+    },
+    {
+      "id": "ACTUAL-GENERIC-SUPPLY",
+      "source": "DesignComplement.lean:90,95",
+      "conclusion": "Every designFamily field is supplied from actual finite-depth results; image is the union of same-stage setwise laws and support is exactly designMap_support."
+    },
+    {
+      "id": "PARAMETER-OUTER-MEMBERSHIP-FIXING",
+      "source": "DesignComplement.lean:125,130,138,142,145,149",
+      "conclusion": "Whole boundaryP escapes at depth one via standard strict interior and finite image/fixed-outer laws; the one final designExteriorHomeomorph then fixes it pointwise."
+    },
+    {
+      "id": "PARAMETER-MARKING-MEMBERSHIP",
+      "source": "DesignComplement.lean:156,166,171",
+      "conclusion": "Every original tube boundary point escapes at d+1, proved through finite image/marking and standard boundary-not-deeper; the same final map carries its exact original marking to stdPath."
+    },
+    {
+      "id": "ROOT-ORIGINAL-EMBEDDING",
+      "source": "DesignComplement.lean:206,212,223; DepthRootLift.lean:161,168",
+      "conclusion": "Root residual sets use actualPoint literally wrapping original nodeEmbedding(cofaceParam); rootActualTubes_eq is proved using actualPoint_eq, not redefined by standard paths."
+    },
+    {
+      "id": "ROOT-FINITE-SAME-LIFT",
+      "source": "DesignComplement.lean:194,197,201",
+      "conclusion": "One chosen lift rootMap_D of the actual designMap_D satisfies both full attach fixing and original coface conjugacy."
+    },
+    {
+      "id": "ROOT-GENERIC-SUPPLY",
+      "source": "DesignComplement.lean:235,240,245,249,253,257,264,267,283",
+      "conclusion": "Membership iff, closedness, nesting, image and target support are derived; support covers both whole attaching and coattaching pieces, with explicit inverse formula."
+    },
+    {
+      "id": "ROOT-FULL-ATTACH-MEMBERSHIP-FIXING",
+      "source": "DesignComplement.lean:313,320,328,333,339,345,351",
+      "conclusion": "Every point with base on outerRadius, including all parentOuterN normal disk/rim parameters, is proved in both residual complements and fixed by the same final rootExteriorHomeomorph."
+    },
+    {
+      "id": "ROOT-COFACE-AND-MARKINGS",
+      "source": "DesignComplement.lean:356,362,370,380,386,392",
+      "conclusion": "On the coface residual complement the final root map equals transport of the final parameter map; original root markings escape and are preserved by this same root homeomorphism."
+    },
+    {
+      "id": "DEGENERATE-CASES",
+      "source": "ExteriorStabilization.lean:37–213; DesignComplement.lean escape and membership proofs",
+      "conclusion": "Parameter depth-zero tubes are univ and cannot supply escape; root depth-zero tube is the whole coface so attach seam also requires depth one. Zero kink counts, leaves, empty layers, empty exteriors and whole-space layers require no hidden nonemptiness or no-leaves assumptions."
+    }
+  ],
+  "existing_strict_gate": {
+    "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/design_complement/build/ComplementGate.lean.txt",
+    "output": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/design_complement/build/gate-complement.txt",
+    "evidence_status": "Existing source and log inspected, not rerun or rebound.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "nonstandard axiom dependency",
+      "owned axiom",
+      "unsafe owned declaration",
+      "partial owned declaration",
+      "implementedBy owned declaration",
+      "empty owned module coverage"
+    ],
+    "modules": {
+      "ExteriorStabilization": 67,
+      "DesignComplement": 70
+    },
+    "total_declarations": 137,
+    "printed_terminal_type_checks": 16,
+    "printed_terminal_axiom_checks": 12,
+    "terminal_axiom_result": "All 12 inspected axiom outputs are the standard three.",
+    "author_compilation_record": "Receipt reports official Lean 4.35.0 success for both files with empty logs; no fresh build in this review."
+  },
+  "missing": [
+    {
+      "id": "MISSING-RESIDUAL-EXTENSION",
+      "scope_defect": false,
+      "description": "No map is defined on actual/root residual sets, and no continuous extension across them or whole ambient homeomorphism is proved."
+    },
+    {
+      "id": "MISSING-NULLITY-CONTROL",
+      "scope_defect": false,
+      "description": "No point-fiber/nullity result, diameter decay, uniform shrinking, residual convergence, six-stage/tau control, controlled reembedding, or smoothness."
+    },
+    {
+      "id": "MISSING-4D-PRODUCT",
+      "scope_defect": false,
+      "description": "No identification of the entire 4D nested-handle residual, compatible 4D extension, proper h-cobordism product, relative exchange, or new handle cancellation."
+    },
+    {
+      "id": "MISSING-RECOGNITION",
+      "scope_defect": false,
+      "description": "No arbitrary Casson-handle standardness, CH/Whitney/DET, or Poincare theorem."
+    },
+    {
+      "id": "MISSING-NEW-RUNTIME-CERTIFICATION",
+      "scope_defect": false,
+      "description": "No fresh compile, gate replay, or source-object-environment/hash binding audit was performed, as requested."
+    }
+  ],
+  "recommendation": "Accept the genuine infinite-stage residual-complement homeomorphism milestone and all stated outer, marking and coface compatibility laws, while preserving the complement domain/codomain restriction."
+}
