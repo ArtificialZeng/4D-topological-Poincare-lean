@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:26:8: error: Invalid simp theorem: Expected a proposition, but found
+  ℝ → ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:24:72: error: unsolved goals
+x : ℝ × ℝ
+⊢ (RadialReuse.radial linear x).re = ‖x‖ / ‖↑x.1 + ↑x.2 * I‖ * x.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:30:8: error: Invalid simp theorem: Expected a proposition, but found
+  ℝ → ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:28:72: error: unsolved goals
+x : ℝ × ℝ
+⊢ (RadialReuse.radial linear x).im = ‖x‖ / ‖↑x.1 + ↑x.2 * I‖ * x.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:37:43: error: Invalid simp theorem: Expected a proposition, but found
+  ℝ → ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:37:2: error: unsolved goals
+case pos
+⊢ ({ toFun := RadialReuse.radial linear, invFun := RadialReuse.radial linear.symm, left_inv := ⋯, right_inv := ⋯ }
+        0).re =
+    0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:44:43: error: Invalid simp theorem: Expected a proposition, but found
+  ℝ → ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:44:2: error: unsolved goals
+case pos
+⊢ ({ toFun := RadialReuse.radial linear, invFun := RadialReuse.radial linear.symm, left_inv := ⋯, right_inv := ⋯ }
+        0).im =
+    0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:74:4: error: Type mismatch
+  Continuous.const_smul
+    (Continuous.comp (Homeomorph.continuous core)
+      (Continuous.prodMk (Continuous.comp continuous_subtype_val continuous_fst)
+        (Continuous.comp continuous_subtype_val continuous_snd)))
+    8
+has type
+  Continuous (8 • ⇑core ∘ fun x => ((Subtype.val ∘ Prod.fst) x, (Subtype.val ∘ Prod.snd) x))
+but is expected to have type
+  Continuous fun x => 8 • core (↑x.1, ↑x.2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:83:26: error: Application type mismatch: The argument
+  ?m.91
+has type
+  8 ≠ 0
+of sort `Prop` but is expected to have type
+  Type ?u.58
+of sort `Type (?u.58 + 1)` in the application
+  @smul_right_injective ?m.85 ?m.91
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:91:39: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:92:39: error: `simp` made no progress
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:101:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(1 / 8) * ↑z‖ ≤ 1
+
+z : ↑QuarterDisk
+w : ℂ := (1 / 8) • ↑z
+x : ℝ × ℝ := core.symm w
+hwr : 0 ≤ w.re
+hwi : 0 ≤ w.im
+hx₀ : 0 ≤ x.1
+hy₀ : 0 ≤ x.2
+⊢ ‖↑(1 / 8) * ↑z‖ ≤ 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_cylinder_cube/source/ActualQuarterDiskSquare.lean:113:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  8 * (↑(1 / 8) * ↑z) = ↑z
+
+z : ↑QuarterDisk
+w : ℂ := (1 / 8) • ↑z
+x : ℝ × ℝ := core.symm w
+hwr : 0 ≤ w.re
+hwi : 0 ≤ w.im
+hx₀ : 0 ≤ x.1
+hy₀ : 0 ≤ x.2
+hn : ‖x‖ ≤ 1
+hm : max x.1 x.2 ≤ 1
+q : Square := (⟨x.1, ⋯⟩, ⟨x.2, ⋯⟩)
+⊢ 8 * (↑(1 / 8) * ↑z) = ↑z
