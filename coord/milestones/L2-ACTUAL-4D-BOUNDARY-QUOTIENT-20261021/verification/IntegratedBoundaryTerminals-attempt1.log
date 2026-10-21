@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/integration/coord/milestones/L2-ACTUAL-4D-BOUNDARY-QUOTIENT-20261021/verification/IntegratedBoundaryTerminals.lean:2:0: error: Unknown option `pp.width`
+@Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (m : ℕ)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m) x ∈
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet n ↔
+    x ∈ Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam m)
+'Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ),
+  0 < d →
+    ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+      (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (T.kinkCount d w)),
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x ∈
+          Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) ↔
+        x ∈ Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam (T.kinkCount d w))
+'Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryTrace.related_iff : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (x y : ↑(Poincare4D.ActualSignedRamifiedDesignBridge.BoundarySphere (Poincare4D.ActualDepthDesign.rootN T))),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Related ↑x ↑y ↔
+    (Poincare4D.ActualResidualQuotient.rootActualRegions T).Related x y
+'Poincare4D.ActualBoundaryTrace.related_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ActualBoundaryTrace.isClosedEmbedding_boundaryQuotientMap : ∀
+  (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Topology.IsClosedEmbedding ⇑(Poincare4D.ActualBoundaryTrace.boundaryQuotientMap T)
+'Poincare4D.ActualBoundaryTrace.isClosedEmbedding_boundaryQuotientMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryTrace.boundaryQuotientHomeomorph : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (Poincare4D.ActualResidualQuotient.rootActualRegions T).Space ≃ₜ
+    ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+        Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T))
+'Poincare4D.ActualBoundaryTrace.boundaryQuotientHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (Poincare4D.ActualResidualQuotient.rootStdRegions T).Space ≃ₜ
+    ↑((Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+        Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T))
+'Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryTrace.standardBoundary_endPoint : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T)),
+  ↑((Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph T)
+        ((Poincare4D.ActualResidualQuotient.rootStdRegions T).endPoint b)) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).endPoint b
+'Poincare4D.ActualBoundaryTrace.standardBoundary_endPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ActualBoundaryTrace.standardBoundary_parentOuter : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (p : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.ActualDepthDesign.rootN T)),
+  ↑((Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph T)
+        ((Poincare4D.ActualResidualQuotient.rootStdRegions T).quotientMap
+          (Poincare4D.ActualMultiChildFramed.parentOuterN p))) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T p)
+'Poincare4D.ActualBoundaryTrace.standardBoundary_parentOuter' depends on axioms: [propext, Classical.choice, Quot.sound]

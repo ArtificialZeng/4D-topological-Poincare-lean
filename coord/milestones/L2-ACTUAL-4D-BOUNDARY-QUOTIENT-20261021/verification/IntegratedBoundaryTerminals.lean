@@ -1,0 +1,17 @@
+import BoundaryQuotientEmbedding
+#check @Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff
+#print axioms Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff
+#check @Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos
+#print axioms Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos
+#check @Poincare4D.ActualBoundaryTrace.related_iff
+#print axioms Poincare4D.ActualBoundaryTrace.related_iff
+#check @Poincare4D.ActualBoundaryTrace.isClosedEmbedding_boundaryQuotientMap
+#print axioms Poincare4D.ActualBoundaryTrace.isClosedEmbedding_boundaryQuotientMap
+#check @Poincare4D.ActualBoundaryTrace.boundaryQuotientHomeomorph
+#print axioms Poincare4D.ActualBoundaryTrace.boundaryQuotientHomeomorph
+#check @Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph
+#print axioms Poincare4D.ActualBoundaryTrace.standardBoundaryQuotientHomeomorph
+#check @Poincare4D.ActualBoundaryTrace.standardBoundary_endPoint
+#print axioms Poincare4D.ActualBoundaryTrace.standardBoundary_endPoint
+#check @Poincare4D.ActualBoundaryTrace.standardBoundary_parentOuter
+#print axioms Poincare4D.ActualBoundaryTrace.standardBoundary_parentOuter
