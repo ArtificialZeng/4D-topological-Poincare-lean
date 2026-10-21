@@ -1,3 +1,17 @@
+# Latest human authority: Claude leads (2026-10-22)
+
+The human transferred leadership, proof-route decisions, decomposition and task
+allocation to Claude. Codex is a proof engineer, not the coordinator. This
+supersedes every older Codex-leads/root-dispatch clause below. Read the current
+CLAUDE.md and /Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md.
+Authority is recorded in integration/coord/LEADERSHIP.json. Preserve all WIP,
+independent author commits and existing file/Bash/Lean/Git access. No new Codex
+dispatch, session control or priority change follows from a historical task.
+The original mathematical goal and proof standards are unchanged.
+
+---
+Historical instructions follow; allocation conflicts are superseded above.
+
 # Equal proof-engineering collaboration
 
 ## Worktrees and authority

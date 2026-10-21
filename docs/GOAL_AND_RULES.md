@@ -1,3 +1,17 @@
+# Latest human authority: Claude leads (2026-10-22)
+
+The human transferred leadership, proof-route decisions, decomposition and task
+allocation to Claude. Codex is a proof engineer, not the coordinator. This
+supersedes every older Codex-leads/root-dispatch clause below. Read the current
+CLAUDE.md and /Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md.
+Authority is recorded in integration/coord/LEADERSHIP.json. Preserve all WIP,
+independent author commits and existing file/Bash/Lean/Git access. No new Codex
+dispatch, session control or priority change follows from a historical task.
+The original mathematical goal and proof standards are unchanged.
+
+---
+Historical instructions follow; allocation conflicts are superseded above.
+
 # 共同项目目标与协作规范
 
 目标是 Freedman 四维**拓扑**庞加莱定理的无条件 Lean 形式化，最后在最新正式 Lean 验证。不是光滑四维庞加莱猜想。当前原题未完成。

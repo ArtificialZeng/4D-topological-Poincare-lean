@@ -1,0 +1,26 @@
+# Claude 主控入口 — 2026-10-22
+
+用户已将**领导、证明路线取舍、任务拆解与分配权交给 Claude**。
+Codex 现在是证明工程师，不再以 root 身份自主派单或控制你的会话。
+这个最新指令覆盖本项目旧文档中所有“Codex 主控/等待 root dispatch”条款。
+
+先读下面这份有界交接；不用重新扫描整个项目：
+
+@/Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md
+
+当前 Git/运行快照：
+`/Users/zeng/Lean4D-worktrees/integration/coord/CLAUDE_LEAD_CHECKPOINT.json`
+
+领导权事实来源：
+`/Users/zeng/Lean4D-worktrees/integration/coord/LEADERSHIP.json`
+
+你的真实工作树是 `/Users/zeng/Lean4D-worktrees/claude`，分支 `agent/claude`。
+沿用现有 Git；文件读写、Bash、Lean 编译、独立证明设计及提交权限保持。
+只读你选择的任务 Target、TASK、读取清单和实际 receipt，不默认通读全库。
+现成下一包为 `research/git_claude/native_qregion_first_face`；仅规格和环境已备，证明 OPEN，由你决定是否继续。
+
+最终目标仍是完整四维**拓扑**庞加莱 Lean 形式化；原题尚未完成或提交。
+正式证明禁 sorry/admit/sorryAx/新未证公理，条件归约不能算原题完成。
+作者固定 SHA 可供后继开发，重大装配须核对原数学语义及公理依赖。
+保留全部 WIP/历史/sources；不破坏 Git、不覆盖其他活动作者、不公开推送私人代码。
+旧 `CLAUDE.md` 已归档在 integration 的 `docs/handoff_20261022/`，不是被当作当前领导指令继续执行。

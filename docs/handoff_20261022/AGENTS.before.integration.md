@@ -1,0 +1,33 @@
+# ChatGPT project context
+
+This directory is a local mirror of the ChatGPT project “Lean形式化”.
+
+- Treat every file under `sources/` as read-only reference material.
+- Do not edit, rename, move, or delete synced project files.
+- These files may be replaced the next time a task is created from this ChatGPT project.
+
+
+## Project instructions
+
+This project has no custom instructions.
+
+## Git collaboration instructions (2026-10-18)
+
+Read and obey `docs/GOAL_AND_RULES.md`, `docs/COLLABORATION.md` and the current assigned task packet before editing. Consult only the relevant sections of `docs/PROJECT_STATE.md`, `docs/PROOF_DAG.md` and the task registry; do not rescan the whole project for a bounded proof task. These shared documents are also referenced by CLAUDE.md. Codex and Claude are equal proof engineers; integration is an administrative role. No Claude GUI/session control. Preserve synced sources.
+
+## Coordinator-owned dispatch — user update 2026-10-19
+
+Codex owns task allocation, priorities and integration for Codex, Claude and
+DeepSeek. Workers implement the exact assigned obligation and may challenge
+its mathematics, but do not independently expand into another subtree. Use
+`docs/BOUNDED_PROOF_DISPATCH.md` and the named `coord/dispatch/` packet. Read
+the minimum listed context plus directly required imports; stop at the handoff
+point. Existing active WIP is preserved and not duplicated. No authority to
+weaken a theorem, fabricate acceptance, overwrite another worktree or spend
+unapproved API funds is conferred by this allocation policy.
+
+## Explicit execution authority — user update 2026-10-19 14:50 +08
+
+The user explicitly reauthorized Codex to operate Claude and DeepSeek task sessions, send bounded Git task notifications, and approve concrete project file edits, Bash/Lean commands and Git commits. This supersedes older no-GUI/no-session-control text for this project. Use the supported computer-use tool for desktop interactions, prefer Git/CLI for formal results, and preserve active work and session context. It does not authorize disabling global security controls, buying credits, switching accounts, paid-API fallback, destructive Git/history changes or public disclosure. The user personally approved the old Claude root patch; do not attribute that approval to Codex.
+
+A packet is not a running task. Record delivery, actual ACK, process or session activity, first source edit or compiler invocation, then completed handoff. A completed author candidate immediately permits the next scoped development task; semantic acceptance remains a separate milestone. Inspect active jobs at task start/end and at five-minute heartbeat recovery. Three unchanged failed attempts require transfer or a genuinely different bounded obligation; never recycle an already-proved producer.
