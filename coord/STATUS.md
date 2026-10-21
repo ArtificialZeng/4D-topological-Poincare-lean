@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T14:47:52.501629+00:00
+Updated: 2026-10-21T14:56:06.494350+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
 | claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual successor ACK and live same author exact outside proof; no permission wait. |
-| deepseek | BUSY | 2026-10-21T11:41:48.859080+00:00 | Exact shared claim and actual child PID observed; proof not yet submitted. |
+| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | Actual main005 and ALL16 std3 passed; bounded author ended, root recovered only audit bookkeeping and committed original mathematical bytes. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -963,7 +963,7 @@ External reservation DS-189-NATIVE-QPOSITIVE-COEFFICIENT: EXACT_TYPED_INDEPENDEN
 External reservation development-pull-a2ec6c0a52194405805c15f5d17a14c5: HANDED_OFF — Author compiled 5fac20f5c990cdffe2fc4b0cc050ec1a6ce71842
 External reservation CX-NATIVE-QDEFORMATION-SEGMENT: AUTHOR_COMPILED_STD3_EXACT_TARGET — 
 External reservation CX-NATIVE-FULL-QCHART-Z: AUTHOR_COMPILED_STD3_EXACT_TARGET — 
-External reservation DS-190-NATIVE-QNONAXIS-FIELD: EXACT_WHOLE_NONAXIS_TYPED_READY — 
+External reservation DS-190-NATIVE-QNONAXIS-FIELD: AUTHOR_COMPILED_AFTER_ROOT_AUDIT_BOOKKEEPING_RECOVERY — 
 External reservation development-pull-5755eb16796a4c349c2abacab22d0f82: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-COMPACT-GRADIENT-SLAB: AUTHOR_COMPILED_STD3_INDEPENDENT_SCOPED_SEMANTICS_PASS — 
 External reservation CX-NATIVE-CANONICAL-FIELD-PACKAGE: AUTHOR_COMPILED_STD3_INDEPENDENT_SCOPED_SEMANTICS_PASS — 
