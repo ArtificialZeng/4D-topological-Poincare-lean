@@ -1,0 +1,1 @@
+Ready for root-owned locked commit only: NativeBottomBasinSeparation main001/Audit001 first-attempt PASS, ALL17/std3, seven public full types, 136 math lines. Exact main source unchanged. One private style lint retained. No actual partner/bridge/cancellation/level-SC claim. DS170 separate, not duplicated or imported.
