@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T19:04:27.256209+00:00
+Updated: 2026-10-21T19:08:41.045727+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -1015,7 +1015,7 @@ External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: HANDED_O
 External reservation CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY: AUTHOR_COMPILED_ACTUAL_ANNULUS_GEOMETRY_ALL19 — 
 External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: AUTHOR_COMPILED_ACTUAL_P_AXIAL_ANNULUS_EXIT_ALL18 — 
 External reservation CX-NATIVE-P-FIRST-AXIAL-ENTRY: AUTHOR_COMPILED_ACTUAL_FIRST_AXIAL_ENTRY_ALL30 — 
-External reservation DS-201-NATIVE-POUTER-MIDDLE: EXACT_POINTWISE_OUTER_FACE_MIDDLE_READY — 
+External reservation DS-201-NATIVE-POUTER-MIDDLE: AUTHOR_COMPILED_ACTUAL_POUTER_MIDDLE_CHECKPOINT — 
 External reservation development-pull-6a0447e35d094035aeb2c73e00ce7e13: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-201-native-pouter-middle/.gitignore
 External reservation CX-NATIVE-QREGION-EXIT: AUTHOR_COMPILED_EXACT_ORIGINAL_QREGION_FINITE_EXIT — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
