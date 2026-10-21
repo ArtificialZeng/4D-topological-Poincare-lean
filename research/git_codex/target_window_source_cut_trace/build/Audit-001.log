@@ -1,0 +1,42 @@
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.inverse_floor_reflection_fixed_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_imag_cut_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarter_pi_real_reflection_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarter_pi_imag_reflection_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_norm8_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarter_pi_real_reflection_iff._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.reflectSurf.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarter_pi_imag_reflection_iff._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.physicalReflect_re_fixed_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.physicalReflect_im_fixed_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_real_cut_iff	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	TargetQuarterFloorCutTrace	10
+MODULE	TargetQuarterFloorNormTrace	1
+COUNT	11
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_real_cut_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_real_cut_iff (s : Bool)
+  (w : ↑Poincare4D.ActualPuncturedTorusQuadrant.quarterLift) :
+  (↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+              (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))).2.re =
+      0 ↔
+    (↑w).re = 0 ∨ (↑w).re = 1 / 2
+'Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_imag_cut_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_imag_cut_iff (s : Bool)
+  (w : ↑Poincare4D.ActualPuncturedTorusQuadrant.quarterLift) :
+  (↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+              (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))).2.im =
+      0 ↔
+    (↑w).im = 0 ∨ (↑w).im = -(1 / 2)
+'Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_norm8_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowSourceCutTrace.quarterFloor_norm8_iff (s : Bool)
+  (w : ↑Poincare4D.ActualPuncturedTorusQuadrant.quarterLift) :
+  ‖(↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+              (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))).2‖ =
+      8 ↔
+    ‖↑w‖ = 1 / 40
