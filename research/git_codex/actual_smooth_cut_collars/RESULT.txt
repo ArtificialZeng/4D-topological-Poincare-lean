@@ -1,0 +1,92 @@
+Actual smooth original slab cut collars -- author candidate, 2026-10-21
+
+Main theorem:
+  Poincare4D.ActualSmoothCutCollars.exists_actual_smooth_cut_collars
+  source/ActualSmoothCutCollars.lean:87
+
+Original mathematical inputs: R : OriginalRealization U, n, m, and
+R.inputs.level n < R.inputs.level m, in the existing smooth Hausdorff
+4-manifold/open-U ambient context. The width epsilon is chosen internally,
+with 0 < epsilon < level(m)-level(n). Empty original cut faces are allowed.
+No wide regular-window, desired collar/product, boundaryless native model,
+nonempty-face, smooth prior TOP collar, or end-preservation input is added.
+
+Outputs retain complete literal topological collars:
+  entire original lowerFace times Ico 0 epsilon is homeomorphic onto
+  {w : Slab R n m | R.function w.val < level(n)+epsilon};
+  entire original upperFace times Ico 0 epsilon is homeomorphic onto
+  {w : Slab R n m | level(m)-epsilon < R.function w.val}.
+Their topological fields give literal zero inclusion, exact original height
+level(n)+t / level(m)-t, and both physical bottom/top face membership iff
+for every time. The same original slab is used throughout.
+
+Genuine smooth content:
+  SmoothLowerCutCollar.extension : lowerFace R n m times real time -> W;
+  SmoothUpperCutCollar.extension : upperFace R n m times real time -> W.
+Each agrees with the actual corresponding topological collar on Ico.
+  SmoothLowerCutCollar.extension_smooth and the upper analogue prove
+  ContMDiff ((Rhalf4).prod realModel) nativeModel infinity of the extension,
+  directly on the literal original cut face with the explicitly specified
+  lowerFaceChartedSpace / upperFaceChartedSpace.
+The collar_smooth corollaries give ContMDiffOn on univ times Ico 0 epsilon,
+including t=0 and the physical corner edges.
+
+Exact face structures:
+  lowerFaceFullLevel and upperFaceFullLevel are explicit homeomorphisms
+  between entire literal faces and the canonical actual original full levels.
+  endpointLevelChartedSpace is the previously proved actualFullLevel atlas,
+  whose three-stratum regularity is supplied internally by R.inputs.
+  cutTransportChartedSpace pulls these charts back explicitly; every chart
+  transition is exactly a canonical level transition. Both directions of
+  the displayed face/full-level maps are proved smooth.
+  lowerFace_isManifold / upperFace_isManifold prove the literal face models;
+  lowerFace_inclusion_smooth / upperFace_inclusion_smooth prove the actual
+  inclusions into original W are smooth;
+  lowerFace_boundary_iff / upperFace_boundary_iff prove that the face
+  boundaries are exactly the two unchanged physical edges.
+No compatibility with the separately constructed finiteSlab atlas is assumed.
+
+Actual dynamics and product construction:
+  exists_actual_ds177_regular_flow produces the actual compactly supported
+  normalized native V from R and an internally proved narrow regular band,
+  obtains its actual complete family, and explicitly consumes
+  Poincare4D.NativeRegularSlabProduct.exists_smooth_native_complete_family
+  from NativeCompleteFamilySmooth (DS177).
+  smoothFlowBandHomeomorph and nativeCollarDataOfSmoothFlow rebuild the
+  product from this SAME V/Phi, with explicit opposite-time inverses.
+  Lower smooth extension is Phi(x,-t). Upper extension is Phi(x,t); its
+  equality with the rebased upper topological collar is proved using the
+  actual slice inverse and flow law. An arbitrary NativeCollarData is never
+  promoted to smoothness. NativeSmoothRegularFlow is imported for its data
+  structure; the actual arbitrary-time supplier call is explicitly DS177.
+
+Dependencies pinned:
+  topological collar checkpoint 78ac4a9bf34c5ac0736d72a986c9b7311f799a9e;
+  DS177 c753fa9d9f51adb53c8577572b8ae8d3af2b0650;
+  DS177 source sha256
+  03982fcd2494fae5adc8d30e1b9baad66d936b01fedb1375de7fe856cde77d56.
+All three frozen topological mathematical sources were verified unchanged.
+No Git mutation was performed in either scope.
+
+Validation:
+  All six mathematical modules compiled with the official Lean 4.35.0
+  arm64 toolchain using environment/build.py and source-bound receipts.
+  AuditSmoothCutCollars-001: exit 0; one all-owned gate, all 118 declarations
+  including private/internal ones. Only propext, Classical.choice, Quot.sound;
+  no owned axiom, unsafe, partial, or implementedBy declaration is accepted.
+  Latest source/log/olean hashes all match their receipts.
+  Every previous diagnostic log/receipt remains preserved outside the
+  successful integration allowlist.
+
+Scope boundary:
+  No remaining gap for the assigned ambient-W smooth collar-map target.
+  This release proves globally smooth ambient extensions and literal
+  neighborhood homeomorphisms, not smooth inverses in the finiteSlab atlas.
+  No originalFreedman, triadMorse, cancellation, whole-slab product, or
+  progress-percentage increase is claimed. These collars are upstream of
+  later compact-triad relative Morse/rounding work.
+
+FREEZE.smooth.json is the exact successful integration allowlist. Include
+its seven listed successful logs explicitly despite the local .gitignore.
+Generated object hashes are recorded for verification; objects are excluded
+from the integration allowlist. Root handles Git and integration.
