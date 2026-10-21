@@ -1,0 +1,13 @@
+# DS197: actual strict negative q coefficient
+
+WORKING DIRECTORY: /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-197-native-qpositive-negative
+WRITE EARLY: source/NativeQPositiveNegative.lean
+BUILD: python3 environment/build.py NativeQPositiveNegative
+
+Prove exactly `Poincare4D.NativeRelativeCriticalSwap.NativeQPositiveNegativeTargets.nativeQPositiveNegativeTarget_proof : nativeQPositiveNegativeTarget` from the frozen own source/NativeQPositiveNegativeTarget.lean. Its actual original physical-boundary W/raw D/F/g/SAME C, original q ball and oriented tube are unchanged. This strengthens DS189 coefficient != 0 to coefficient < 0 and supplies the real q Lyapunov sign missing after the actual three flow rates now proved by Codex39472a5f. This is a faithful native port of a known reference sign argument, not a new mathematical conjecture.
+
+Only narrow reading: READ_FIRST.md. Primary reference CancelFlowQ406-463. Existing DS189 helper exact types are printed in the successful own Target log. Do NOT run an API search or rebuild old bank. Do NOT attempt the reference Boundaryless index-pair API on original W. Reuse the DS189 actual raw substitution and helpers. Write own main and actually compile within first FIVE author tool calls; keep real helpers there, no throwaway probes or wrapper-only output.
+
+Two exact checkpoints in SAME main: (1) pure real coefficient_core_neg with exactly DS189 coefficient_core_ne_zero hypotheses (A<=1/2: nonpositive plus existing ne_zero; A>1/2: B=1, positive u+v multiplication, left<=1 and right>4); (2) specialize to actual same canonical middleParameters, following existing DS189 wrapper. Do NOT infer sign from nonzero alone. No desired sign/Good/Boundaryless/nonaxis/escape certificate input. Keep every original target assumption, axes and actual coefficient. No modification of target, predecessors, foreign scopes, shared state, Git, UI, model launch or account/payment setup. Root host owns commits and launches.
+
+After actual main success run python3 environment/run_audit.py; exact frozen gate checks all owned target/main declarations, std3+safety and exact raw consumer. Do not weaken it. Write REPORT.md with actual proved scope, original reference port, all failed attempts and next missing input. Then python3 environment/finalize.py creates source-bound READY_FOR_COMMIT.json; root commits it after actual writer ends. Main rc0 with sorry is NOT proof. Original theorem NOT_COMPLETE; human NOT_REVIEWED. No old bank audit, no hash census and no unrelated tasks. Existing one bounded worker/cumulative accounting/provider preserved.
