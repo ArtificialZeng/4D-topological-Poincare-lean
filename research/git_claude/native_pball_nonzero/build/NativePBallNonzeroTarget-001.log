@@ -1,0 +1,20 @@
+@nativePBallNonzeroTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+@pChartCancellationModel : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {p q : ↑(CappedCylinder ↑U)} →
+                {D : GradientLikeStrip fiveModel g a b {p, q}} →
+                  {F : RelativeGradientFlow D} →
+                    {hp : p ∈ {p, q}} →
+                      {hq : q ∈ {p, q}} →
+                        {ε : ℝ} →
+                          (C : CanonicalBufferCone D F hp hq ε) →
+                            NativeFullCancelConsts C.data C.σ ε → (Fin 5 → ℝ) → Fin 5 → ℝ
