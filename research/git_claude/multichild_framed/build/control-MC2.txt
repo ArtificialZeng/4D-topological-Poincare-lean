@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC2.lean:15:2: error: Type mismatch
+  multiChildFramed_of_localPsi sign
+has type
+  ∀ (P : (k : Fin n) → LocalPsi (sign k)), MultiChildFramedStatement sign (fun x => true) sign
+but is expected to have type
+  MultiChildFramedStatement sign (fun x => true) sign
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC2.lean:21:2: error: Type mismatch
+  multiChildFramed_of_product sign hΦ
+has type
+  MultiChildFramedStatement sign (fun x => true) sign
+but is expected to have type
+  MultiChildFramedStatement sign (fun x => true) fun k => !sign k
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC2.lean:26:83: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.18 = ?m.18
+but is expected to have type
+  ↑((Homeomorph.refl ↑(BoundarySphere n)) ⟨multiCoface sign k a, ⋯⟩) = multiTarget sign (fun x => true) sign k a
+in the application
+  Exists.intro (multiCoface_mem_boundary sign k a) rfl

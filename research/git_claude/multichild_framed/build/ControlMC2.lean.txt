@@ -1,0 +1,28 @@
+import ActualMultiChildGluing
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualMultiChildFramed
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.CassonDesignRealization.ArbitraryFinite
+
+/-- CONTROL 1 (must fail): the simultaneous comparison claimed without the one-child ψ data, i.e. without Codex's
+window product. -/
+theorem control_unconditional {n : ℕ} (sign : Fin n → Bool) :
+    MultiChildFramedStatement sign (fun _ => true) sign :=
+  multiChildFramed_of_localPsi sign
+
+/-- CONTROL 2 (must fail): the glued comparison claimed in the WRONG normal gauge `rN = !sign`. -/
+theorem control_wrong_gauge {n : ℕ} (sign : Fin n → Bool)
+    (hΦ : ∀ k, ActualBoundaryPsi.TargetWindowProduct.FullProductExists (sign k)) :
+    MultiChildFramedStatement sign (fun _ => true) (fun k => !sign k) :=
+  multiChildFramed_of_product sign hΦ
+
+/-- CONTROL 3 (must fail): the identity of the parent boundary claimed to realize the comparison. -/
+theorem control_identity {n : ℕ} (sign : Fin n → Bool) :
+    MultiChildFramedStatement sign (fun _ => true) sign :=
+  ⟨Homeomorph.refl _, fun _ => rfl, fun k a => ⟨multiCoface_mem_boundary sign k a, rfl⟩⟩
+
+end Poincare4D.ActualMultiChildFramed
