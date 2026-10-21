@@ -1,0 +1,58 @@
+theorem exists_native_actual_isolated_pair
+    [_instT2 : T2Space P]
+    (D₀ : OriginalMorseData U g f₀ f₁)
+    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+    (hcrit : ∀ x, x∈crit ↔ g x∈Ioo a b ∧ IsCriticalPointAt nativeModel g x)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ r hr x, x∈(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' →
+      nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (crit:Set (CappedCylinder (U:Set P))))
+    (hidx : ∀ r hr s hs, (D.chart r hr).k<(D.chart s hs).k → g r<g s)
+    {G ε r' : ℝ} (hG : 0<G) (hε : 0<ε) (hr'ε : r'^2<ε)
+    (hRG : ∀ r hr, (D.chart r hr).R^2≤G)
+    (hgap : ∀ r∈crit, ∀ s∈crit, g r<g s → g r+16*G<g s)
+    (hab : ∀ r∈crit, a+16*G<g r ∧ g r+16*G<b)
+    (hrad : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 24*ε<D.rm r hr^2 ∧ (D.chart r hr).r₀<r')
+    (horbit : ∀ p hp q hq, (D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →
+      ∀ x∈(D.chart p hp).χ '' {y | morseNorm 5 y<r'}, ∀ t,
+        F.flow t x∉(D.chart q hq).χ '' {y | morseNorm 5 y<r'})
+    {p q : CappedCylinder (U:Set P)} (hp : p∈crit) (hq : q∈crit)
+    (hgood : F.nativeGoodPairAt ε p q hp hq) :
+    ∃ (g₂ : CappedCylinder (U:Set P)→ℝ) (Dorig : OriginalMorseData U g₂ f₀ f₁)
+      (K : Set (CappedCylinder (U:Set P)))
+      (Dmove : GradientLikeStrip fiveModel g₂ a b crit) (Fmove : RelativeGradientFlow Dmove)
+      (ε' v₀ : ℝ)
+      (D' : GradientLikeStrip fiveModel g₂ (v₀+2*G) (v₀+10*G) {p,q})
+      (F' : RelativeGradientFlow D'),
+      (∃ μq σq μp σp, g₂=Rearrange.rearranged (Rearrange.rearranged g μq σq) μp σp) ∧
+      IsCompact K ∧ K⊆g ⁻¹' Ioo a b ∧ (∀ x∈K, nativeModel.IsInteriorPoint x) ∧
+      EqOn g₂ g Kᶜ ∧ ModifiedWithin g a b g₂ ∧
+      (∀ x, IsCriticalPointAt nativeModel g₂ x ↔ IsCriticalPointAt nativeModel g x) ∧
+      (∀ x, IsCriticalPointAt nativeModel g x → morseIndex nativeModel g₂ x=morseIndex nativeModel g x) ∧
+      (∀ x, IsCriticalPointAt nativeModel g x → x≠p → x≠q → g₂ x=g x) ∧
+      Dorig.neighborhood=D₀.neighborhood ∧
+      Dorig.bottom_neighborhood=D₀.bottom_neighborhood\K ∧
+      Dorig.top_neighborhood=D₀.top_neighborhood\K ∧
+      (∀ x, x∈crit ↔ g₂ x∈Ioo a b ∧ IsCriticalPointAt nativeModel g₂ x) ∧
+      p≠q ∧ 0<ε' ∧ ε'≤ε ∧ 24*ε'<G ∧
+      g₂ p=v₀+4*G ∧ g₂ q=v₀+8*G ∧
+      a<v₀+2*G ∧ v₀+2*G<g₂ p ∧ g₂ p<g₂ q ∧ g₂ q<v₀+10*G ∧ v₀+10*G<b ∧
+      (∀ x, g₂ x=v₀+2*G ∨ g₂ x=v₀+10*G → ¬IsCriticalPointAt nativeModel g₂ x) ∧
+      (∀ x, x∈({p,q}:Finset (CappedCylinder (U:Set P))) ↔
+        g₂ x∈Ioo (v₀+2*G) (v₀+10*G) ∧ IsCriticalPointAt nativeModel g₂ x) ∧
+      F'.nativeGoodPairAt ε' p q (by simp) (by simp) ∧
+      (∀ r hr, (D'.chart r hr).r₀^2<2*ε' ∧ 8*ε'<D'.rm r hr^2) ∧
+      g₂ p+2*ε'<g₂ q ∧
+      (∀ y, g₂ y∈Icc (g₂ p+ε') (g₂ q-ε') → ∀ r hr,
+        y∉(D'.chart r hr).χ '' {z | morseNorm 5 z<(D'.chart r hr).r₀}) ∧
+      (D'.chart p (by simp)).χ=(D.chart p hp).χ ∧
+      (D'.chart q (by simp)).χ=(D.chart q hq).χ ∧
+      (∀ x, D'.V x=Dmove.V x) ∧ (∀ x t, F'.flow t x=Fmove.flow t x) ∧
+      NativeFlow.TangentToEnds U (toNativeField Dmove.V) ∧
+      NativeFlow.TangentToEnds U (toNativeField D'.V) ∧
+      (∀ r hr x, x∈(Dmove.chart r hr).χ '' Metric.ball 0 (Dmove.chart r hr).R' →
+        nativeModel.IsInteriorPoint x) ∧
+      (∀ x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+        toNativeField D'.V x=toNativeField D.V x) ∧
+      (∀ x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+        ∀ t, F'.flow t x=F.flow t x)
