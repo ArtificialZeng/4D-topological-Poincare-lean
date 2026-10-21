@@ -1,0 +1,344 @@
+{
+  "task": "CX-CODEX1-DUAL-HIGH-PAIR-CANCELLATION",
+  "recorded_at": "2026-10-21T22:47:46.251374+00:00",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel",
+  "status": "ALL_THREE_EXACT_SELECTED_HIGH_PAIR_TARGETS_PROVED; BOTH_CHECKPOINTS_AND_ALL_OWNED_STD3_SAFETY_PASS",
+  "theorems": {
+    "window": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairCancel.nativeHighPairCancelTarget_holds",
+    "survivors": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairSurvivorTarget_holds",
+    "original_morse": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairOriginalMorseTarget_holds",
+    "expanded_consumer": "Poincare4D.NativeRelativeCriticalSwap.NativeHighPairConsumers.expanded_original_morse_consumer"
+  },
+  "target_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/source/NativeHighPairTarget.lean",
+  "target_sha256": "d044369a300cdf550fb35ec1333e16f40ca7d51945d70e6092033dd6b15703e2",
+  "temporary_core_hypotheses": [],
+  "remaining_gap_for_frozen_targets": null,
+  "explicit_raw_geometric_assumptions": [
+    "Old chart indices p=5,q=4",
+    "epsilon>0",
+    "nativeGoodPairAt on the deterministic reversedFlow hM D F",
+    "original chart radius inequalities",
+    "reversed height gap -g p+2epsilon < -g q"
+  ],
+  "proof_route": "Internally assemble actual deterministic negative RawCancelPair; invoke actual root open-end producer; negate final function back to original window. Prove single-window native survivor/germ/index and old-g sublevel control. Reuse CLI4 generic open-end OriginalMorseData mapper through a local bridge, with the same f0/f1 and explicit neighborhood intersections.",
+  "no_sublevel_inference_for_negative_g": true,
+  "no_countable_patch_reproof": true,
+  "no_boundaryless_W": true,
+  "original_apis": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-CODEX1-DUAL-HIGH-PAIR-CANCELLATION/TASK.md",
+      "sha256": "8a75604e384401eb88eaf18e1bb958129453883e24df31e36314e2594d53ba61",
+      "use": "Exact assigned task; no all-pair selection authorization"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Cancellation/CancelFunction.lean",
+      "sha256": "1c3a68a8e5e1a93d4ce3933967a5d25b9548e0f462af378a9dd9d0322eb34b1c",
+      "use": "Pinned standard actual handle cancellation reference"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Rearrangement/NegDual.lean",
+      "sha256": "f12019d70a8e388c0d49029d4d82352a26665f3407709b0fd4f8d52ee83fecf2",
+      "use": "Pinned dual ModifiedWithin/MorseStrip and critical-point negation facts, reused through completed owned namespace port"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Rearrangement/MonotoneShift.lean",
+      "sha256": "51060ba8842566977ac6fef5bda02136a661d97d21e58c372f582742b3a276e8",
+      "use": "Germ congruence: criticality307, nondegeneracy326, native index334"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Strip/Defs.lean",
+      "sha256": "9d9e4b8149b68a71aed14246aedc2e9f2c5c7b3f2bf25c335b8ef23069f43cec",
+      "use": "MorseStrip27 and ModifiedWithin35: actual regular endpoints and interval-control semantics"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualStrip.lean",
+      "sha256": "02c647c936a4af082abe82847724f22d65c6f39a7729b805e728a19fc0008082",
+      "use": "Deterministic actual same-W reversed strip, unchanged R/Rprime/r0/rm"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualFlow.lean",
+      "sha256": "79c4c18bc502b4d0abcecc45955d25bb201e383934208a6d67c3e1a5a397b00e",
+      "use": "Deterministic actual same-W time-reversed native/five flow"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/source/NativeOpenEndPair.lean",
+      "sha256": "47a4d2b49b2298d8f40614b9fbbc31be3bd8ad6b863e605bccdac96688c69187",
+      "use": "Actual root producer internally chooses cone, K, G and assembled-field flow, with genuinely open physical-end equality"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/source/CancelOriginalOpenEndsCore.lean",
+      "sha256": "aac56cbb9f3304027d28bdd543dedf486705740109c9a8d899afee3d1ae0b744",
+      "use": "Existing literal originalMorseData_of_ambient_open:50; reuse only, no countable patch reproof"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/source/CancelOriginalAmbient.lean",
+      "sha256": "7885426d478ad481058934d4ecd7f9a2f09f88cfacf6ce03bd8181e171dce452",
+      "use": "Existing critical_five_iff_native:24 used for actual boundary-bearing W"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/native_finite_disjoint_cancel/source/NativeFiniteDisjointCancelTarget.lean",
+      "sha256": "d28ead2a76ca3bebda7e24ca9f2fb98777a78f47eb032afc31b5a7ad4ecd6843",
+      "use": "RawCancelPair:23, internally assembled here from exact actual negative data"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Maps/Proper/CompactlyGenerated.lean",
+      "sha256": "28c04088c7caf4953862add27bc44e5e626309e9e8342d9820affd225d754400",
+      "use": "Properness from continuous compact preimages:29"
+    }
+  ],
+  "actual_import_and_api_suppliers": [
+    {
+      "module": "CancelOriginalAmbient",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/objects/CancelOriginalAmbient.olean",
+      "object_sha256": "24f7df27a601d54c010d891d353f9be356b8ce56a3d6792f2a231c724d49d0f4",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/source/CancelOriginalAmbient.lean",
+      "source_sha256": "7885426d478ad481058934d4ecd7f9a2f09f88cfacf6ce03bd8181e171dce452",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/build/CancelOriginalAmbient-001.json",
+          "sha256": "2a4372fbccda5657f11939234334a69030ec24b3a7e06e608b88fdeb31e96bec"
+        }
+      ]
+    },
+    {
+      "module": "CancelOriginalOpenEndsCore",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/objects/CancelOriginalOpenEndsCore.olean",
+      "object_sha256": "8c199f76c23cbea907ceed3209ccba81a3336e3b2d00035d074346ae56c9d089",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/source/CancelOriginalOpenEndsCore.lean",
+      "source_sha256": "aac56cbb9f3304027d28bdd543dedf486705740109c9a8d899afee3d1ae0b744",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/build/CancelOriginalOpenEndsCore-001.json",
+          "sha256": "719c476c0fbe34285b7fe253bfc57f475d1eae6eb3eda710c537ee875a31a8de"
+        }
+      ]
+    },
+    {
+      "module": "CancelOriginalSublevels",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/objects/CancelOriginalSublevels.olean",
+      "object_sha256": "40a0a6ed13c763b6a73361ea36b99bc6a0b6a3a067291d34b02b313ed934586b",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/source/CancelOriginalSublevels.lean",
+      "source_sha256": "a90895c4e31dec1d4e0e4656211dd9d4c8f137bfe9b6404ec28c27366ad98bc6",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/cancel_original_morse_data/build/CancelOriginalSublevels-002.json",
+          "sha256": "b21fd66bbb16e2fd4b85cf9c49f2e76019d071ef8fc881152218998f9c76e8f4"
+        }
+      ]
+    },
+    {
+      "module": "Lean",
+      "actual_read_only_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean/Lean.olean",
+      "object_sha256": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1"
+    },
+    {
+      "module": "Mathlib.Topology.Maps.Proper.CompactlyGenerated",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/objects.overlay/Mathlib/Topology/Maps/Proper/CompactlyGenerated.olean",
+      "object_sha256": "5427374edeafce3969b3ec47846879328ac3e1f7bcdbe9a187100b1b2e6669f8",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Maps/Proper/CompactlyGenerated.lean",
+      "source_sha256": "28c04088c7caf4953862add27bc44e5e626309e9e8342d9820affd225d754400",
+      "matching_actual_compiler_receipts": []
+    },
+    {
+      "module": "NativeFiniteDisjointCancelTarget",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/native_finite_disjoint_cancel/objects/NativeFiniteDisjointCancelTarget.olean",
+      "object_sha256": "203765e9674174e9b69b7f0ae5ff3fc072a7f8563a09988eff2d98594dd22315",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/native_finite_disjoint_cancel/source/NativeFiniteDisjointCancelTarget.lean",
+      "source_sha256": "d28ead2a76ca3bebda7e24ca9f2fb98777a78f47eb032afc31b5a7ad4ecd6843",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/native_finite_disjoint_cancel/build/NativeFiniteDisjointCancelTarget-001.json",
+          "sha256": "dd7f5e1bd338063b80e154cffeef1d0aa674bd35e0fec27c8043d3be367abaf3"
+        }
+      ]
+    },
+    {
+      "module": "NativeNegativeDualFinal",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/objects/NativeNegativeDualFinal.olean",
+      "object_sha256": "f6f744ec030eaa7399dcde6c1f8e10511b9e7b10b398fd3ad8c22a2c2cb0da9b",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualFinal.lean",
+      "source_sha256": "e5f64843e7ad8bcf4436fc05c54d0f9832211887833b5757ca79b3e001f2e5c5",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/build/NativeNegativeDualFinal-002.json",
+          "sha256": "170f0a42d28817ade21fad70c40b91b44ccbc866689da39a5c7f9645155d05ec"
+        }
+      ]
+    },
+    {
+      "module": "NativeNegativeDualFlow",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/objects/NativeNegativeDualFlow.olean",
+      "object_sha256": "d3ade0c690a72d3ca7677735a5c1bd102b17e6f2bf5fa2637e8e0d4b765bd018",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualFlow.lean",
+      "source_sha256": "79c4c18bc502b4d0abcecc45955d25bb201e383934208a6d67c3e1a5a397b00e",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/build/NativeNegativeDualFlow-003.json",
+          "sha256": "9f67237b996fbef0108ad44855e50b9957d0fb75ac491b18e45141cc7ada6f96"
+        }
+      ]
+    },
+    {
+      "module": "NativeNegativeDualStrip",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/objects/NativeNegativeDualStrip.olean",
+      "object_sha256": "5f719dbb495c5a9258bcb3459ca8f0509da9400ffef7e95e15b133f116e78621",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualStrip.lean",
+      "source_sha256": "02c647c936a4af082abe82847724f22d65c6f39a7729b805e728a19fc0008082",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/build/NativeNegativeDualStrip-002.json",
+          "sha256": "a061848041679aae282b24fb16a6b77ec2a7ac641d2edf5925a40db990f9999c"
+        }
+      ]
+    },
+    {
+      "module": "NativeOpenEndPair",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/objects/NativeOpenEndPair.olean",
+      "object_sha256": "104119e0abecb74b824f3cca3c78d98c0d8dd246762c9d532d536ce102a5182e",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/source/NativeOpenEndPair.lean",
+      "source_sha256": "47a4d2b49b2298d8f40614b9fbbc31be3bd8ad6b863e605bccdac96688c69187",
+      "matching_actual_compiler_receipts": [
+        {
+          "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/build/NativeOpenEndPair-001.json",
+          "sha256": "152c2ef482ca446a051d6cfaafcca481cf931cd00f03658b9b4fe7066c8e89d4"
+        }
+      ]
+    }
+  ],
+  "supplier_binding_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/environment/supplier_bindings.json",
+    "sha256": "9c853773841d707196f4b8b75526226254eac69723c6ca3ee4a177ecc89e7692",
+    "supplier_count": 7,
+    "status": "PASS"
+  },
+  "imports": {
+    "AuditHighPair": [
+      "NativeHighPairConsumers",
+      "Lean"
+    ],
+    "NativeHighPairPreservation": [
+      "NativeHighPairCancel",
+      "Mathlib.Topology.Maps.Proper.CompactlyGenerated"
+    ],
+    "NativeHighPairTarget": [
+      "NativeNegativeDualFinal",
+      "NativeOpenEndPair",
+      "CancelOriginalOpenEndsCore"
+    ],
+    "NativeHighPairCancel": [
+      "NativeHighPairTarget"
+    ],
+    "NativeHighPairWindowConsumers": [
+      "NativeHighPairCancel"
+    ],
+    "NativeHighPairConsumers": [
+      "NativeHighPairPreservation",
+      "NativeHighPairWindowConsumers"
+    ]
+  },
+  "official_compiler": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "version_command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--version"
+    ],
+    "version_output": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "environment": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/environment/environment.json",
+    "sha256": "df732af9928de28b0e74f6c9c7ca139165a71ce58bff87bed1e1028275584b2d"
+  },
+  "build_wrapper": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/environment/build.py",
+    "sha256": "39b06be3e2418c9bf3af10e22688e066469af3e2d7cb2239629fe3c21424d942",
+    "timeout_seconds": 240,
+    "autoImplicit": false,
+    "finite_heartbeat_limits": true
+  },
+  "owned_receipts": {
+    "AuditHighPair": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/AuditHighPair-001.json",
+      "receipt_sha256": "4aad208624ab612e054b1930c79ebc591efa141972625becc90f3f2486e5cef4",
+      "source_sha256": "787be240f340aefef34ad8662ef49569c3d2554b67039c4c211367f4900455d1",
+      "olean_sha256": "035de1a05dfd0ae12292ecccd1a3b32bc4d21f03fdff436638066cfa57cdcdd8"
+    },
+    "NativeHighPairCancel": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairCancel-001.json",
+      "receipt_sha256": "e68ef50b64b8f92c9c0a89f9ae0e529b5df7433ae448a934bd73773c16d78b26",
+      "source_sha256": "51a759eb5f95885ae14c18281536a26f14987cfd7feb3d31d0f351f43bbd2838",
+      "olean_sha256": "265d261711379c66d06a1f81f2d844fbf505addca19e24427cc7061b49117fe7"
+    },
+    "NativeHighPairConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairConsumers-001.json",
+      "receipt_sha256": "58161267e7696ca326fce1b96b69ed3cfe9b952b7cf62d4b1b11817bb163828c",
+      "source_sha256": "cebdcdd278c79c598a7505926bde66ef8566b3f8a8cc9fba907fb63a65466d1b",
+      "olean_sha256": "eb417ce0ce06571ae398f118dd71aa74b8f7039dafdbf52475bb0db1fe07ffab"
+    },
+    "NativeHighPairPreservation": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairPreservation-002.json",
+      "receipt_sha256": "367cf97a8181c2338abb00882a357f8145a3f233ef2f0e4b6d8979c1bc53653e",
+      "source_sha256": "06c0488b2bde882a1c12122425e54d3dbc08eef792c5ba1d8f346150c838ee9b",
+      "olean_sha256": "a4470a2d4761f234e113d273414ec4b5c07cd6e8e487dd22733444915cf2fff8"
+    },
+    "NativeHighPairTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairTarget-001.json",
+      "receipt_sha256": "9e3d7b7be9f8cdf2618878971c137c70471817d867b3478c45c2873d41e51c9e",
+      "source_sha256": "d044369a300cdf550fb35ec1333e16f40ca7d51945d70e6092033dd6b15703e2",
+      "olean_sha256": "f94185ced16a8f2be79918ef4b282847a5256bbddf89c5b8036d92b0b256f0af"
+    },
+    "NativeHighPairWindowConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairWindowConsumers-001.json",
+      "receipt_sha256": "a72ae08697f5afcad7cbe961c57b34c9f6ac2ef85fdedf4f22410582820d5b81",
+      "source_sha256": "c6f2a58bd615a1a69be9a6d42e40954b14e8bde6c9366c674315fe3528ae6955",
+      "olean_sha256": "d4c450bf17938ff530c43c73415876997891f84175bbe37644c881f8b46ab9d0"
+    }
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/verification.json",
+    "sha256": "9180b8629a5af7247b1e7701743fb13d3598b534e5f5fc5ee2a24b3f480af8bf",
+    "verifier": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/environment/verify_receipts.py",
+    "verifier_sha256": "1d339c39211a75876f65d47d3214157286b837ad041f4183bb257ddd8993f701"
+  },
+  "audit_counts": {
+    "owned_module_count": 6,
+    "owned_declaration_count": 56,
+    "private_declaration_count": 5,
+    "internal_detail_declaration_count": 14,
+    "module_counts": {
+      "NativeHighPairCancel": 7,
+      "NativeHighPairConsumers": 4,
+      "NativeHighPairPreservation": 11,
+      "NativeHighPairTarget": 30,
+      "NativeHighPairWindowConsumers": 3,
+      "AuditHighPair": 1
+    }
+  },
+  "compiler_attempts_checked": 7,
+  "failed_compiler_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/build/NativeHighPairPreservation-001.json",
+      "sha256": "8d08f6a4bc523bddd46c36c1b38750083160cbeb08ee0ae3c6b63f993ec83793"
+    }
+  ],
+  "upstream_host_commits_user_reported": {
+    "negative_dual": "02b681469eda30c34beb66ee89cde68ebae8c718",
+    "root_open_end": "400cd4d3fb7cdb79c92655aaf068d75500a2a0f3",
+    "CLI4_original_morse": "1cfbfbb8a912a668dfd5b54b70fba073ca511a8b",
+    "original_cancellation": "b3e44ddee",
+    "task_integration": "0d12fc277"
+  },
+  "commit_sha": null,
+  "actions": "All writes confined to assigned new scope. No Git, model calls, other-worktree writes, integration edits, dependency rebuilds, account/API/billing change or push.",
+  "remaining_global_inputs": [
+    "high-pair selection and actual geometric good pairs on arbitrary original data",
+    "disjoint and locally finite window scheduling",
+    "full 0/5 removal and normalization N",
+    "DET/W11 and proper product",
+    "original Poincare theorem"
+  ],
+  "report": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/REPORT.md",
+    "sha256": "a8ee3ca0bf5f3e8b248b485e51c76c1a72d15b9cc20d731e874bad346d4ace2a"
+  }
+}

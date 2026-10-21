@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/source/NativeHighPairPreservation.lean:30:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.off_closed_germ`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/source/NativeHighPairPreservation.lean:76:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  h x
+in the target expression
+  x ∈ {x | h x ≤ c}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+h : ↑(CappedCylinder ↑U) → ℝ
+H : WindowResult g h a b
+c : ℝ
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ {x | h x ≤ c}
+ho : g x ∉ Ioo a b
+⊢ g x ≤ c
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/source/NativeHighPairPreservation.lean:125:5: warning: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairSurvivorTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeHighPairPreservation.nativeHighPairOriginalMorseTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
