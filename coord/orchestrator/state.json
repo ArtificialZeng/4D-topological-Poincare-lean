@@ -1592598,6 +1592598,13 @@
       "setup_sha": "b763ca1e00ab0058daf091f5c3c024ed662ea1f7",
       "packet_sha": "6766b1ebf5571cfdbfd74f05350f60f442890377",
       "prior_candidate": "4dadcfd2c48b54daa8d2368fff6412280162ab0d"
+    },
+    {
+      "at": "2026-10-21T18:02:13.720620+00:00",
+      "kind": "development_claimed",
+      "task": "DS-198-NATIVE-QPOSITIVE-LYAPUNOV",
+      "claim_id": "development-pull-b3806714f87648d79b6700e5cd4f1cc3",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1593587,7 +1593594,7 @@
       "deepseek": 48
     }
   },
-  "updated_at": "2026-10-21T18:02:08.733323+00:00",
+  "updated_at": "2026-10-21T18:02:13.720693+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1641339,7 +1641346,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_SAME_FIELD_Q_LYAPUNOV_SIGN_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-198-native-qpositive-lyapunov/"
@@ -1641360,7 +1641367,54 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T18:02:08.733249+00:00",
       "mathematical_source": "Reference qRegion Lyapunov proof CancelFlowQ1063-1098; raw actual all-q-ball damping and coordinate rates",
-      "next_step": "Actual bounded same-provider run; verify early main source and compiler, no duplicate"
+      "next_step": "Development pull claim development-pull-b3806714f87648d79b6700e5cd4f1cc3",
+      "development_dependency_pins": [
+        {
+          "task_id": "DS-197-NATIVE-QPOSITIVE-NEGATIVE",
+          "candidate_sha": "4dadcfd2c48b54daa8d2368fff6412280162ab0d"
+        },
+        {
+          "task_id": "DS-196-NATIVE-QCHART-FLOW-ODE",
+          "candidate_sha": "39472a5f267785307860a534fbcd96bb56990ff9"
+        }
+      ],
+      "updated_at": "2026-10-21T18:02:13.720615+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-b3806714f87648d79b6700e5cd4f1cc3",
+          "at": "2026-10-21T18:02:13.720617+00:00"
+        }
+      ]
+    },
+    "development-pull-b3806714f87648d79b6700e5cd4f1cc3": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-198-NATIVE-QPOSITIVE-LYAPUNOV"
+      ],
+      "obligation_key": null,
+      "allowed_paths": [
+        "research/git_deepseek/DS-198-native-qpositive-lyapunov/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "e7760f17671740b09dfeecf8d84c00ae",
+      "dependency_pins": [
+        {
+          "task_id": "DS-197-NATIVE-QPOSITIVE-NEGATIVE",
+          "candidate_sha": "4dadcfd2c48b54daa8d2368fff6412280162ab0d"
+        },
+        {
+          "task_id": "DS-196-NATIVE-QCHART-FLOW-ODE",
+          "candidate_sha": "39472a5f267785307860a534fbcd96bb56990ff9"
+        }
+      ],
+      "claimed_at": "2026-10-21T18:02:13.720590+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
