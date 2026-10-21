@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-165-actual-bidisk-boundary-extension/source/ActualBidiskBoundaryExtension.lean:102:4: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.subtype_mk`
+  Continuous[?inst✝, instTopologicalSpaceSubtype] fun x => ⟨?f x, ⋯⟩
+with the goal
+  Continuous fun u => (⟨a • (↑u).1, ⋯⟩, ⟨b • (↑u).2, ⋯⟩)
+
+Note: The full type of `@Continuous.subtype_mk` is
+  ∀ {X : Type ?u.287} {Y : Type ?u.286} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] {p : X → Prop}
+    {f : Y → X}, Continuous f → ∀ (hp : ∀ (x : Y), p (f x)), Continuous fun x => ⟨f x, ⋯⟩
+
+a b : ℝ
+ha : 0 < a
+hb : 0 < b
+⊢ Continuous fun u => (⟨a • (↑u).1, ⋯⟩, ⟨b • (↑u).2, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-165-actual-bidisk-boundary-extension/source/ActualBidiskBoundaryExtension.lean:117:32: error(lean.invalidField): Invalid field `val`: The environment does not contain `Prod.val`, so it is not possible to project the field `val` from an expression
+  (bidiskBall ha hb).symm u
+of type
+  ↑(closedBall 0 a) × ↑(closedBall 0 b)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-165-actual-bidisk-boundary-extension/source/ActualBidiskBoundaryExtension.lean:208:6: error: Application type mismatch: The argument
+  Continuous.const_smul (Continuous.comp continuous_subtype_val continuous_fst) a
+has type
+  Continuous[instTopologicalSpaceProd, ?m.307] (a • Subtype.val ∘ Prod.fst)
+but is expected to have type
+  Continuous fun x => ⟨a • (↑⟨↑x, ⋯⟩).1, ⋯⟩
+in the application
+  Continuous.prodMk (Continuous.const_smul (Continuous.comp continuous_subtype_val continuous_fst) a)
