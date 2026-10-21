@@ -1,0 +1,41 @@
+@[reducible] def Poincare4D.SignedWhitneyFillings.ActualIntersection.{u} : {V : Type u} →
+  [inst : TopologicalSpace V] →
+    C(↑Poincare4D.CleanSphereArcs.SphereTwo, V) → C(↑Poincare4D.CleanSphereArcs.SphereTwo, V) → Type (max 0 u) :=
+fun {V} [TopologicalSpace V] f g => { x // x ∈ Set.range ⇑f ∩ Set.range ⇑g }
+def Poincare4D.SignedWhitneyFillings.actualIntersectionLabel.{u} : {V : Type u} →
+  [inst : TopologicalSpace V] →
+    {f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)} →
+      (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) →
+        Poincare4D.SignedWhitneyFillings.ActualIntersection f g → FundamentalGroup V W.base :=
+fun {V} [TopologicalSpace V] {f g} W x =>
+  Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯
+    (Poincare4D.SignedWhitneyFillings.canonicalLeftSourcePath W x)
+    (Poincare4D.SignedWhitneyFillings.canonicalRightSourcePath W x)
+def Poincare4D.SignedWhitneyFillings.canonicalLeftSourcePath.{u} : {V : Type u} →
+  [inst : TopologicalSpace V] →
+    {f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)} →
+      (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) →
+        (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g) →
+          Path W.leftAnchor ↑(Poincare4D.SignedWhitneyFillings.leftPreimage f g x) :=
+fun {V} [TopologicalSpace V] {f g} W x =>
+  have x_1 := Poincare4D.WhiskeredWhitney.sphereTwo_source_simplyConnected;
+  PathConnectedSpace.somePath W.leftAnchor ↑(Poincare4D.SignedWhitneyFillings.leftPreimage f g x)
+def Poincare4D.SignedWhitneyFillings.canonicalRightSourcePath.{u} : {V : Type u} →
+  [inst : TopologicalSpace V] →
+    {f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)} →
+      (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) →
+        (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g) →
+          Path W.rightAnchor ↑(Poincare4D.SignedWhitneyFillings.rightPreimage f g x) :=
+fun {V} [TopologicalSpace V] {f g} W x =>
+  have x_1 := Poincare4D.WhiskeredWhitney.sphereTwo_source_simplyConnected;
+  PathConnectedSpace.somePath W.rightAnchor ↑(Poincare4D.SignedWhitneyFillings.rightPreimage f g x)
+def Poincare4D.SignedWhitneyFillings.canonicalLabelChoiceTarget.{u} : Prop :=
+∀ (V : Type u) [inst : TopologicalSpace V] [T2Space V] (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Function.Injective ⇑f →
+    Function.Injective ⇑g →
+      ∀ (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g)
+        (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g) (a b : ↑Poincare4D.CleanSphereArcs.SphereTwo)
+        (ha : f a = ↑x) (hb : g b = ↑x) (p : Path W.leftAnchor a) (q : Path W.rightAnchor b),
+        Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x =
+          Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯ p q
+'Poincare4D.SignedWhitneyFillings.canonicalLabelRawConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]

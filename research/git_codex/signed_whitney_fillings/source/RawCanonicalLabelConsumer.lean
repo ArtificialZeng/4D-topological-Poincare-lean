@@ -1,0 +1,15 @@
+import ActualIntersectionLabels
+
+set_option autoImplicit false
+namespace Poincare4D.SignedWhitneyFillings
+universe u
+theorem canonicalLabelRawConsumer : canonicalLabelChoiceTarget.{u} :=
+  canonicalLabelChoiceTarget_holds
+end Poincare4D.SignedWhitneyFillings
+
+#print Poincare4D.SignedWhitneyFillings.ActualIntersection
+#print Poincare4D.SignedWhitneyFillings.actualIntersectionLabel
+#print Poincare4D.SignedWhitneyFillings.canonicalLeftSourcePath
+#print Poincare4D.SignedWhitneyFillings.canonicalRightSourcePath
+#print Poincare4D.SignedWhitneyFillings.canonicalLabelChoiceTarget
+#print axioms Poincare4D.SignedWhitneyFillings.canonicalLabelRawConsumer

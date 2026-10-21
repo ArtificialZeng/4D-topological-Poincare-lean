@@ -1,0 +1,91 @@
+def Poincare4D.SignedWhitneyFillings.signedWhitneyFillingsFinalTarget.{u} : Prop :=
+∀ (V : Type u) [inst : TopologicalSpace V] [T2Space V] (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Injective ⇑f →
+    Injective ⇑g →
+      ∀ (hfinite : (range ⇑f ∩ range ⇑g).Finite) (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g)
+        (sign : Poincare4D.SignedWhitneyFillings.ActualIntersection f g → ℤ),
+        (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), sign x = 1 ∨ sign x = -1) →
+          (have x := hfinite.fintype;
+            ∑ x, Finsupp.single (Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) (sign x) = 0) →
+            ∃ σ,
+              Involutive ⇑σ ∧
+                (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), σ x ≠ x) ∧
+                  (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g),
+                      Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W (σ x) =
+                        Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) ∧
+                    (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), sign (σ x) = -sign x) ∧
+                      (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), ∃! p, x = ↑p ∨ x = σ ↑p) ∧
+                        ∃ A D,
+                          Poincare4D.SignedWhitneyFillings.SignedFamilyGeometry f g σ sign A D ∧
+                            Pairwise fun p q =>
+                              Disjoint (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A p)))
+                                (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A q)))
+def Poincare4D.SignedWhitneyFillings.SignedFamilyGeometry.{u} : {V : Type u} →
+  [inst : TopologicalSpace V] →
+    (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)) →
+      Poincare4D.SignedWhitneyFillings.ActualIntersection f g ≃
+          Poincare4D.SignedWhitneyFillings.ActualIntersection f g →
+        (sign : Poincare4D.SignedWhitneyFillings.ActualIntersection f g → ℤ) →
+          (Poincare4D.SignedWhitneyFillings.PositiveIndex sign → Poincare4D.ActualWhitneyCircle.CleanArcPair V) →
+            (Poincare4D.SignedWhitneyFillings.PositiveIndex sign → C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, V)) →
+              Prop :=
+fun {V} [TopologicalSpace V] f g σ sign A D =>
+  ∀ (p : Poincare4D.SignedWhitneyFillings.PositiveIndex sign),
+    Poincare4D.CleanSphereArcs.SphereSheetArcConclusion f g (↑↑p) (↑(σ ↑p)) (A p) ∧
+      IsClosedEmbedding ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A p)) ∧
+        ∀ (z : Circle), (D p) ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap (A p)) z
+theorem Poincare4D.SignedWhitneyFillings.signedFinalExpandedConsumer.{u} : ∀ {V : Type u} [inst : TopologicalSpace V]
+  [T2Space V] (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Injective ⇑f →
+    Injective ⇑g →
+      ∀ (hfinite : (range ⇑f ∩ range ⇑g).Finite) (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g)
+        (sign : Poincare4D.SignedWhitneyFillings.ActualIntersection f g → ℤ),
+        (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), sign x = 1 ∨ sign x = -1) →
+          (have x := hfinite.fintype;
+            ∑ x, Finsupp.single (Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) (sign x) = 0) →
+            ∃ σ,
+              Involutive ⇑σ ∧
+                (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), σ x ≠ x) ∧
+                  (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g),
+                      Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W (σ x) =
+                        Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) ∧
+                    (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), sign (σ x) = -sign x) ∧
+                      (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f g), ∃! p, x = ↑p ∨ x = σ ↑p) ∧
+                        ∃ A D,
+                          (∀ (p : Poincare4D.SignedWhitneyFillings.PositiveIndex sign),
+                              Poincare4D.CleanSphereArcs.SphereSheetArcConclusion f g (↑↑p) (↑(σ ↑p)) (A p) ∧
+                                IsClosedEmbedding ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A p)) ∧
+                                  ∀ (z : Circle), (D p) ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap (A p)) z) ∧
+                            Pairwise fun p q =>
+                              Disjoint (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A p)))
+                                (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A q))) :=
+fun {V} [TopologicalSpace V] [T2Space V] f g hf hg hfinite W sign hsign hzero =>
+  Poincare4D.SignedWhitneyFillings.signedWhitneyFillingsFinalTarget_holds V f g hf hg hfinite W sign hsign hzero
+Poincare4D.SignedWhitneyFillings.native_signed_whitney_final {P : Type} [TopologicalSpace P] [T2Space P]
+  (U : TopologicalSpace.Opens P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (c : ℝ)
+  (v₀ : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c)
+  (f h : C(↑Poincare4D.CleanSphereArcs.SphereTwo, ↑(Poincare4D.ActualDETLevelComponent.LevelComponent U g c v₀)))
+  (hf : Injective ⇑f) (hh : Injective ⇑h) (hfinite : (range ⇑f ∩ range ⇑h).Finite)
+  (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f h)
+  (sign : Poincare4D.SignedWhitneyFillings.ActualIntersection f h → ℤ)
+  (hsign : ∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f h), sign x = 1 ∨ sign x = -1)
+  (hzero :
+    have x := hfinite.fintype;
+    ∑ x, Finsupp.single (Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) (sign x) = 0) :
+  ∃ σ,
+    Involutive ⇑σ ∧
+      (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f h), σ x ≠ x) ∧
+        (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f h),
+            Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W (σ x) =
+              Poincare4D.SignedWhitneyFillings.actualIntersectionLabel W x) ∧
+          (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f h), sign (σ x) = -sign x) ∧
+            (∀ (x : Poincare4D.SignedWhitneyFillings.ActualIntersection f h), ∃! p, x = ↑p ∨ x = σ ↑p) ∧
+              ∃ A D,
+                Poincare4D.SignedWhitneyFillings.SignedFamilyGeometry f h σ sign A D ∧
+                  Pairwise fun p q =>
+                    Disjoint (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A p)))
+                      (range ⇑(Poincare4D.ActualWhitneyCircle.circleMap (A q)))
+'Poincare4D.SignedWhitneyFillings.signedFinalRawConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.SignedWhitneyFillings.native_signed_whitney_final' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
