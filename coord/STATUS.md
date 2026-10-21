@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-20T23:59:19.938890+00:00
+Updated: 2026-10-21T00:00:43.918176+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-20T19:38:16.125596+00:00 | Actual global one-sided protected collar scoped L2 accepted b7f65f24f; actual opposite-side/bicollar plus literal Casson target-window profiles are active disjoint proof tasks. |
-| claude | BUSY | 2026-10-20T22:41:18.999659+00:00 | Actual receipt94 openBook/orbitTiling and95 slabPhase_cover committed; native UI RUNNING/no approval wait; preserve CP2 source-cover author. |
-| deepseek | AVAILABLE | 2026-10-20T23:03:05.537162+00:00 | DS157 actual finitecollar cover committed361834535; precise DS158 same opposite frontier/compactcut actually running89350/89351, preserving budgets and prior accounting. |
+| claude | BUSY | 2026-10-20T22:41:18.999659+00:00 | Actual sourcecover96 and Lambda_n slab surjectivity97 committed58a0a0294; native running targetcover98/no approvalwait; preserve writer. |
+| deepseek | AVAILABLE | 2026-10-20T23:03:05.537162+00:00 | DS158 math and current Audit002 hostsubmitted37fe72be; DS159 actual OUTSIDE finitecover running91631/91632 after e01a9 actual point producer. No stale158 restart. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
