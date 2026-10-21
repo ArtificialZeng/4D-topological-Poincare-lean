@@ -1,0 +1,35 @@
+AUDIT	NativeMiddleCarrierCharacterizationTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	_private.NativeMiddleCarrierCharacterization.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.mem_carrier_of_bounds	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterizationTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget._proof_1	false	true	#[propext]
+AUDIT	NativeMiddleCarrierCharacterizationTarget	_private.NativeMiddleCarrierCharacterizationTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget_proof	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	_private.NativeMiddleCarrierCharacterization.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.morseNorm_sq_coordinates	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	_private.NativeMiddleCarrierCharacterization.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.norm_ζ_le_of_mem_carrier	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterization	_private.NativeMiddleCarrierCharacterization.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleCarrierCharacterizationTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget._proof_2	false	true	#[propext]
+AUDIT	NativeMiddleCarrierCharacterization	_private.NativeMiddleCarrierCharacterization.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeMiddleCarrierCharacterization	7
+MODULE	NativeMiddleCarrierCharacterizationTarget	4
+COUNT	11
+DS191_ALL_OWNED_STD3_SAFETY_PASS
+@Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [_instT2 : T2Space P]
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit)
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit)
+  (c : Poincare4D.NativeRelativeCriticalSwap.NativeMiddleField.Parameters D F hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ x ∈ c.orientedTube, x ∈ c.carrier ↔ g x ∈ Set.Icc (c.c₁ - c.η / 2) (c.c₂ + c.η / 2) ∧ ‖c.ζ x‖ ≤ c.δ'
+@Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget_proof : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget
+'Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+DS191_EXACT_CARRIER_CHARACTERIZATION_PROOF
