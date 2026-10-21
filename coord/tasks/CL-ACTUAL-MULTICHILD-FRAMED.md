@@ -6,7 +6,7 @@
   - CP0 is DELIVERED: `b09f57235`, receipt MC0. It gives the exact statement and the proved `n = 1` reduction.
   - CP1 is DELIVERED: `03d523586`, receipt MC1. The interface is the complete local torus, and it supplies the
     radius.
-  - CP2 is DELIVERED CONDITIONALLY, in receipt MC2. It is the simultaneous gluing of the same one-child ψ with the
+  - CP2 is DELIVERED CONDITIONALLY: `f74f3193d`, receipt MC2. It is the simultaneous gluing of the same one-child ψ with the
     identity host, giving `multiChildFramed_of_product`. Its only hypothesis is Codex's open `FullProductExists` at
     the child signs.
 - Not claimed: `FullProductExists`, depth coherence, Thm 5.1 control, Casson standardness, DET, Poincaré.
