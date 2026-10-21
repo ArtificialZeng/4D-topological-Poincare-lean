@@ -1,0 +1,23 @@
+@nativeRestrictionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → Prop
+@RelativeGradientFlow : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → GradientLikeStrip fiveModel g a b crit → Type
+@toNativeField : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        ((x : ↑(CappedCylinder ↑U)) → TangentSpace fiveModel x) →
+          (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x
+@NativeFlow.integralCurve_eq : ∀ {E : Type u_1} {H : Type u_2} {M : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace H] [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H} [inst_5 : IsManifold I 1 M] {γ γ' : ℝ → M} {v : (x : M) → TangentSpace I x} {t₀ : ℝ}
+  [T2Space M],
+  (ContMDiff I I.tangent 1 fun x => ⟨x, v x⟩) → IsMIntegralCurve γ v → IsMIntegralCurve γ' v → γ t₀ = γ' t₀ → γ = γ'

@@ -1,0 +1,246 @@
+{
+  "order": [
+    "NativeSingleTargetLowering",
+    "NativeBandTrajectoryCutoffRadius",
+    "NativeSingleTargetLoweringFromAllPairs",
+    "NativeLoweringModelRadii",
+    "NativePositiveTimeChange",
+    "NativeGoodPairScale",
+    "NativeLoweringFlowTransport",
+    "NativeRescaledStrip",
+    "NativeRescaledStripEnds",
+    "NativeLoweredStrip",
+    "NativeLoweredGoodPair",
+    "NativeShrinkBasin",
+    "NativeLoweredGoodPairFromAllPairs",
+    "NativeTranslationIntervalShift",
+    "NativeQuantitativeLoweringRadii",
+    "NativeQuantitativeLowering",
+    "NativeSingleTargetRaising",
+    "NativeIndexZeroBasinCutoff",
+    "NativeSingleTargetRaisingFromBasin",
+    "Target",
+    "NativeMoveValueBands",
+    "NativeQuantitativeMoves",
+    "NativeRestrictedGoodPair",
+    "DS182RestrictionTarget",
+    "NativeStripRestriction",
+    "DS183IsolatedRestrictionTarget",
+    "NativeIsolatedRestriction",
+    "NativeActualIsolatedPair"
+  ],
+  "imports": {
+    "NativeActualIsolatedPair": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_actual_isolated_pair/source/NativeActualIsolatedPair.lean",
+      "imports": [
+        "NativeQuantitativeMoves",
+        "NativeIsolatedRestriction"
+      ]
+    },
+    "NativeIsolatedRestriction": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean",
+      "imports": [
+        "DS183IsolatedRestrictionTarget"
+      ]
+    },
+    "DS183IsolatedRestrictionTarget": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source/DS183IsolatedRestrictionTarget.lean",
+      "imports": [
+        "NativeRestrictedGoodPair",
+        "NativeStripRestriction"
+      ]
+    },
+    "NativeStripRestriction": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-182-native-strip-restriction/source/NativeStripRestriction.lean",
+      "imports": [
+        "DS182RestrictionTarget"
+      ]
+    },
+    "DS182RestrictionTarget": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-182-native-strip-restriction/source/DS182RestrictionTarget.lean",
+      "imports": [
+        "NativeRelativeGradientFlow"
+      ]
+    },
+    "NativeRestrictedGoodPair": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_restricted_goodpair/source/NativeRestrictedGoodPair.lean",
+      "imports": [
+        "NativeSingleTargetRaising"
+      ]
+    },
+    "NativeSingleTargetRaising": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeSingleTargetRaising.lean",
+      "imports": [
+        "NativeTranslationIntervalShift",
+        "NativeLoweredStrip"
+      ]
+    },
+    "NativeLoweredStrip": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweredStrip.lean",
+      "imports": [
+        "NativeLoweringFlowTransport",
+        "NativeRescaledStripEnds"
+      ]
+    },
+    "NativeRescaledStripEnds": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_rescaled_strip/source/NativeRescaledStripEnds.lean",
+      "imports": [
+        "NativeRescaledStrip"
+      ]
+    },
+    "NativeRescaledStrip": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_rescaled_strip/source/NativeRescaledStrip.lean",
+      "imports": [
+        "NativeBoundaryFlowAvoidance",
+        "DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange",
+        "DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues"
+      ]
+    },
+    "NativeLoweringFlowTransport": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringFlowTransport.lean",
+      "imports": [
+        "NativeLoweringModelRadii",
+        "NativePositiveTimeChange",
+        "NativeGoodPairScale"
+      ]
+    },
+    "NativeGoodPairScale": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_goodpair_scale/NativeGoodPairScale.lean",
+      "imports": [
+        "NativeBridgeProducer",
+        "NativeModelFlowExits"
+      ]
+    },
+    "NativePositiveTimeChange": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/source/NativePositiveTimeChange.lean",
+      "imports": [
+        "NativeEqualIndexEnds"
+      ]
+    },
+    "NativeLoweringModelRadii": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean",
+      "imports": [
+        "NativeSingleTargetLoweringFromAllPairs",
+        "NativeFiniteShrinkAll"
+      ]
+    },
+    "NativeSingleTargetLoweringFromAllPairs": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeSingleTargetLoweringFromAllPairs.lean",
+      "imports": [
+        "NativeSingleTargetLowering",
+        "ActualNativePairCutoff",
+        "NativeBandTrajectoryCutoffRadius"
+      ]
+    },
+    "NativeBandTrajectoryCutoffRadius": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_cutoff_radius/NativeBandTrajectoryCutoffRadius.lean",
+      "imports": [
+        "NativeBoundaryFlowAvoidance"
+      ]
+    },
+    "NativeSingleTargetLowering": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeSingleTargetLowering.lean",
+      "imports": [
+        "NativeTwoPointRearrangement"
+      ]
+    },
+    "NativeTranslationIntervalShift": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeTranslationIntervalShift.lean",
+      "imports": [
+        "NativeLoweringFlowTransport"
+      ]
+    },
+    "NativeQuantitativeMoves": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_quantitative_moves/source/NativeQuantitativeMoves.lean",
+      "imports": [
+        "NativeQuantitativeLowering",
+        "NativeSingleTargetRaisingFromBasin",
+        "NativeMoveValueBands"
+      ]
+    },
+    "NativeMoveValueBands": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_move_value_bands/source/NativeMoveValueBands.lean",
+      "imports": [
+        "Target"
+      ]
+    },
+    "Target": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_move_value_bands/source/Target.lean",
+      "imports": [
+        "NativeRelativeGradientFlow"
+      ]
+    },
+    "NativeSingleTargetRaisingFromBasin": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeSingleTargetRaisingFromBasin.lean",
+      "imports": [
+        "NativeSingleTargetRaising",
+        "NativeIndexZeroBasinCutoff"
+      ]
+    },
+    "NativeIndexZeroBasinCutoff": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_indexzero_basin_cutoff/source/NativeIndexZeroBasinCutoff.lean",
+      "imports": [
+        "NativeIndexZeroBasinTube",
+        "NativeBoundaryFlowAvoidance"
+      ]
+    },
+    "NativeQuantitativeLowering": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLowering.lean",
+      "imports": [
+        "NativeQuantitativeLoweringRadii"
+      ]
+    },
+    "NativeQuantitativeLoweringRadii": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLoweringRadii.lean",
+      "imports": [
+        "NativeLoweredGoodPairFromAllPairs",
+        "NativeTranslationIntervalShift"
+      ]
+    },
+    "NativeLoweredGoodPairFromAllPairs": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweredGoodPairFromAllPairs.lean",
+      "imports": [
+        "NativeLoweredGoodPair",
+        "NativeShrinkBasin"
+      ]
+    },
+    "NativeShrinkBasin": {
+      "source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-181-native-shrink-basin/source/NativeShrinkBasin.lean",
+      "imports": [
+        "NativeGoodPairScale",
+        "NativeLoweringModelRadii"
+      ]
+    },
+    "NativeLoweredGoodPair": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweredGoodPair.lean",
+      "imports": [
+        "NativeLoweredStrip"
+      ]
+    }
+  },
+  "boundary": [
+    "ActualNativePairCutoff",
+    "DifferentialGeometry.Topology.Morse.Rearrangement.DistinctValues",
+    "DifferentialGeometry.Topology.Morse.Rearrangement.Rearrange",
+    "NativeBoundaryFlowAvoidance",
+    "NativeBridgeProducer",
+    "NativeEqualIndexEnds",
+    "NativeFiniteShrinkAll",
+    "NativeIndexZeroBasinTube",
+    "NativeModelFlowExits",
+    "NativeRelativeGradientFlow",
+    "NativeTwoPointRearrangement"
+  ],
+  "basename_collisions": {},
+  "DS182_legacy_Target_excluded": [
+    "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-182-native-strip-restriction/source/Target.lean"
+  ],
+  "unimported_owner_files_excluded": [
+    "ClaudeBasinCutoffTarget",
+    "DS181Target",
+    "NativeFlowConsumerAPI",
+    "NativeTrajectoryCutoffRadius"
+  ],
+  "generic_Target_origin": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_move_value_bands/source/Target.lean",
+  "commit_provenance": "Root supplied, no Git invocation"
+}
