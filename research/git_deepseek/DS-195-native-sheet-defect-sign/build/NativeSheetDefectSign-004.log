@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean:160:8: error: Application type mismatch: The argument
+  negPart_sheet hq C.data.ν C.data.u₀ v
+has type
+  CellAttachment.negPart ⋯ (transitionSheet hq C.data.ν C.data.u₀ v) =
+    (√(2 * C.data.ν + ‖v‖ ^ 2) / √(2 * C.data.ν)) • CellAttachment.negPart ⋯ C.data.u₀
+but is expected to have type
+  ?m.4676 = ?m.4677
+in the application
+  congrArg
+    (fun z =>
+      z
+        ⟨0,
+          Eq.mpr (id (congrArg (fun _a => 0 < _a) C.data.hkq))
+            (Decidable.byContradiction fun a => nativeSheetDefectSignTarget_proof._proof_1_1 a)⟩)
+    (negPart_sheet hq C.data.ν C.data.u₀ v)

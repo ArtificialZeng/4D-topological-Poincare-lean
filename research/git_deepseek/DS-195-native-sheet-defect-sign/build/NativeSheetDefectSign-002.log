@@ -1,0 +1,142 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean:146:8: error(lean.unknownIdentifier): Unknown identifier `LevelTransition.pi_H`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-195-native-sheet-defect-sign/source/NativeSheetDefectSign.lean:158:71: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+buf :
+  NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀ (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2)
+    (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+hγ : lowerEps D hp ε < ε
+hη : 0 < bufferEta D hp hq ε
+hc : g p + lowerEps D hp ε < g q - upperEps D hq ε
+hsl : a < g p + lowerEps D hp ε - bufferEta D hp hq ε
+hsr : g q - upperEps D hq ε + bufferEta D hp hq ε < b
+h2γ : 2 * C.data.γ < 3 * ε
+h3ε : 3 * ε < D.rm p hp ^ 2
+hlo : g p + (D.chart p hp).r₀ ^ 2 / 2 < C.data.lo
+hreg : g ⁻¹' Ioo C.data.lo C.data.hi ⊆ F.regularFlowDomain (g q - C.data.ν)
+hc₂ab : g q - C.data.ν ∈ Ioo a b
+hc₂hi : g q - C.data.ν < C.data.hi
+hρA : 0 < C.data.ρA
+hsq : √(2 * C.data.γ) ^ 2 = 2 * C.data.γ
+hA2 : C.data.ρA ^ 2 ≤ 2 * C.data.γ
+hB2 : 2 * C.data.γ ≤ C.data.ρB ^ 2
+hc₁mem : g p + C.data.γ ∈ Icc (g p + C.data.ρA ^ 2 / 2) (g p + C.data.ρB ^ 2 / 2)
+hc₁ab : g p + C.data.γ ∈ Ioo a b
+hloc₁ : C.data.lo < g p + C.data.γ
+hord : C.data.lo < g p + C.data.γ ∧ g p + C.data.γ < g q - C.data.ν ∧ g q - C.data.ν < C.data.hi
+δ : ℝ
+hδ : 0 < δ
+hdB :
+  ∀ (y : Fin 5 → ℝ),
+    morseNorm 5 y ^ 2 < 3 * ε →
+      ↑(D.chart p hp).χ y ∈ nativeTransverseTube F hq C.data.lo C.data.hi (g q - C.data.ν) →
+        0 < C.σ * negativeCoordinate ⋯ ⋯ (nativeTransverseCoordinates F hq (g q - C.data.ν) (↑(D.chart p hp).χ y)) →
+          0 < ‖nativeTransverseZeta F hq (g q - C.data.ν) (↑(D.chart p hp).χ y)‖ →
+            ‖nativeTransverseZeta F hq (g q - C.data.ν) (↑(D.chart p hp).χ y)‖ < δ →
+              (axialDefectDifferential (transitionAxis C.data.y₀) y) (pChartZ F hp hq (g q - C.data.ν) C.data.ν y) < 0
+left✝¹⁰ : pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ 0 = C.data.y₀
+left✝⁹ : morseNorm 5 (transitionAxis C.data.y₀) = 1
+left✝⁸ : transverseTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ C.data.y₀ 0 = 0
+rT : ℝ
+hrT : 0 < rT
+left✝⁷ :
+  ContDiffOn ℝ ∞ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀) (Metric.ball 0 rT)
+left✝⁶ :
+  ContDiffOn ℝ ∞ (transverseTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ C.data.y₀)
+    (Metric.ball 0 rT)
+hpt :
+  ∀ (v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))),
+    ‖v‖ < rT →
+      morseNorm 5 (transitionSheet hq C.data.ν C.data.u₀ v) < D.rm q hq ∧
+        flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v ∈
+            ↑(D.chart p hp).χ '' {y | morseNorm 5 y < D.rm p hp} ∧
+          morseNorm 5 (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) ^ 2 =
+              2 * C.data.γ ∧
+            reverseTransitionProjection F hp hq (g p + C.data.γ) (g q - C.data.ν)
+                  (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+                v ∧
+              nativeTransverseZeta F hq (g q - C.data.ν)
+                    (flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+                  v ∧
+                pChartZ F hp hq (g q - C.data.ν) C.data.ν
+                    (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+                  -(fderiv ℝ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀) v) v
+left✝⁵ : Injective ⇑(fderiv ℝ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀) 0)
+left✝⁴ :
+  ∀ (w : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))),
+    transitionAxial (transitionAxis C.data.y₀)
+        ((fderiv ℝ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀) 0) w) =
+      0
+left✝³ :
+  Injective ⇑(fderiv ℝ (transverseTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ C.data.y₀) 0)
+w✝ : ℝ
+left✝² : 0 < w✝
+left✝¹ : w✝ ≤ rT
+right✝¹ :
+  ∀ (v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))),
+    v ≠ 0 →
+      ‖v‖ < w✝ →
+        0 <
+          ⟪transverseTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ C.data.y₀ v,
+            (fderiv ℝ (transverseTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ C.data.y₀) v)
+              v⟫
+v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))
+hv0 : v ≠ 0
+hvr : ‖v‖ < min rT δ
+hvT : ‖v‖ < rT
+hvδ : ‖v‖ < δ
+hsheet : morseNorm 5 (transitionSheet hq C.data.ν C.data.u₀ v) < D.rm q hq
+hHp :
+  flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v ∈
+    ↑(D.chart p hp).χ '' {y | morseNorm 5 y < D.rm p hp}
+hYsq : morseNorm 5 (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) ^ 2 = 2 * C.data.γ
+left✝ :
+  reverseTransitionProjection F hp hq (g p + C.data.γ) (g q - C.data.ν)
+      (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+    v
+hζ :
+  nativeTransverseZeta F hq (g q - C.data.ν)
+      (flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+    v
+right✝ :
+  pChartZ F hp hq (g q - C.data.ν) C.data.ν
+      (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+    -(fderiv ℝ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀) v) v
+hχY :
+  ↑(D.chart p hp).χ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) =
+    flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v
+hytube :
+  ↑(D.chart p hp).χ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v) ∈
+    nativeTransverseTube F hq C.data.lo C.data.hi (g q - C.data.ν)
+hxy :
+  nativeTransverseCoordinates F hq (g q - C.data.ν)
+      (↑(D.chart p hp).χ (pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v)) =
+    transitionSheet hq C.data.ν C.data.u₀ v
+⊢ √(2 * C.data.ν + ‖v‖ ^ 2) / √(2 * C.data.ν) * (CellAttachment.negPart ⋯ C.data.u₀).ofLp ⟨0, ⋯⟩ =
+    √(2 * C.data.ν + ‖v‖ ^ 2) / √(2 * C.data.ν) * negativeCoordinate ⋯ ⋯ C.data.u₀
