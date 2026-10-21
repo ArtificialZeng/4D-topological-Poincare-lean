@@ -1,0 +1,39 @@
+@DifferentialGeometry.Topology.GradientLikeStrip.shrinkAt : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              [inst_3 : IsManifold I (↑⊤) M] →
+                {f : M → ℝ} →
+                  {a b : ℝ} →
+                    {crit : Finset M} →
+                      {D : DifferentialGeometry.Topology.GradientLikeStrip I f a b crit} →
+                        {p : M} →
+                          {hp : p ∈ crit} →
+                            {r₀' : ℝ} →
+                              [T2Space M] →
+                                ContMDiff I (modelWithCornersSelf ℝ ℝ) (↑⊤) f →
+                                  0 < r₀' →
+                                    r₀' ≤ (D.chart p hp).r₀ →
+                                      DifferentialGeometry.Topology.GradientLikeStrip I f a b crit
+@DifferentialGeometry.Topology.GradientLikeStrip.shrunkV_of_notMem_image : ∀ {n : ℕ} {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (Fin n → ℝ) H} [inst_3 : IsManifold I (↑⊤) M] {f : M → ℝ} {a b : ℝ} {crit : Finset M}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip I f a b crit} {p : M} {hp : p ∈ crit} {r₀' : ℝ},
+  0 < r₀' →
+    r₀' ≤ (D.chart p hp).r₀ →
+      ∀ {x : M},
+        x ∉
+            ↑(D.chart p hp).χ ''
+              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y ≤ (D.chart p hp).r₀ / 2} →
+          DifferentialGeometry.Topology.GradientLikeStrip.shrunkV p hp r₀' x = D.V x
+@Poincare4D.NativeRelativeCriticalSwap.exists_relative_gradient_flow : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  Poincare4D.NativeFlow.TangentToEnds U (Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V) →
+    Nonempty (Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)

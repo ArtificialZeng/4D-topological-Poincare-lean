@@ -1,0 +1,4 @@
+import NativeNoCommonTrajectories
+#check @DifferentialGeometry.Topology.GradientLikeStrip.shrinkAt
+#check @DifferentialGeometry.Topology.GradientLikeStrip.shrunkV_of_notMem_image
+#check @Poincare4D.NativeRelativeCriticalSwap.exists_relative_gradient_flow
