@@ -1592782,6 +1592782,13 @@
       "task": "DS-200-NATIVE-QREGION-WIDTH",
       "setup": "40cc7aa0cd917828927181c02dacc669eb12baf8",
       "packet_sha": "776da62d27323987951f181797c018a83ae81513"
+    },
+    {
+      "at": "2026-10-21T18:40:51.328720+00:00",
+      "kind": "development_claimed",
+      "task": "DS-200-NATIVE-QREGION-WIDTH",
+      "claim_id": "development-pull-ee4f6d54fac84910b48a0793f8e42a67",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1593771,7 +1593778,7 @@
       "deepseek": 50
     }
   },
-  "updated_at": "2026-10-21T18:40:46.164946+00:00",
+  "updated_at": "2026-10-21T18:40:51.328763+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1642417,7 +1642424,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_TWO_NUMERIC_QWIDTH_OUTPUTS_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-200-native-qregion-width/"
@@ -1642436,7 +1642443,46 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T18:40:46.164702+00:00",
       "mathematical_source": "CancelFlowQ: literal nuMax sqrt and Good hdeltaq, consumer Codex geometry_of_numeric",
-      "next_step": "Actual main early, no broad topology API scan; fixed raw numeric output for active Codex consumer."
+      "next_step": "Development pull claim development-pull-ee4f6d54fac84910b48a0793f8e42a67",
+      "development_dependency_pins": [
+        {
+          "task_id": "CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL",
+          "candidate_sha": "ebb4c70ef875bb84f76cd5f00d29768c45d14447"
+        }
+      ],
+      "updated_at": "2026-10-21T18:40:51.328715+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-ee4f6d54fac84910b48a0793f8e42a67",
+          "at": "2026-10-21T18:40:51.328716+00:00"
+        }
+      ]
+    },
+    "development-pull-ee4f6d54fac84910b48a0793f8e42a67": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-200-NATIVE-QREGION-WIDTH"
+      ],
+      "obligation_key": null,
+      "allowed_paths": [
+        "research/git_deepseek/DS-200-native-qregion-width/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "4765dfc6e6a34cbf90ee4b4956142524",
+      "dependency_pins": [
+        {
+          "task_id": "CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL",
+          "candidate_sha": "ebb4c70ef875bb84f76cd5f00d29768c45d14447"
+        }
+      ],
+      "claimed_at": "2026-10-21T18:40:51.328690+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
