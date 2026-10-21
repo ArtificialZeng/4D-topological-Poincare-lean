@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T11:40:24.605706+00:00
+Updated: 2026-10-21T11:41:49.941975+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | New value-bands task actually read in existing GUI session; GitACK/source pending, no permission wait. |
-| deepseek | AVAILABLE | 2026-10-21T07:57:16.724780+00:00 | DS1816b18 actual consumed; DS182 runner90064/provider90065 live under supervisor90032; not merely READY. |
+| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual original session Git watcher read exact391ad82fc and ACK2d24a41e; author actively checking native derivative proof, no new duplicate CLI. |
+| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | Eligibility AVAILABLE; actual DS185 live runner1281/provider1282, not idle. DS1846f8246f3 actual author compiled, no acceptance wait. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -43,7 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-TRANSVERSE-FIELD | claude | READY | Actual existing-session watcher pickup or short Git pointer; verify ACK/source activity, packet alone not execution. |
+| CL-NATIVE-TRANSVERSE-FIELD | claude | IN_PROGRESS | Actual native transverse deformation/field source, preserve active author; use same F and raw domain input, independent DS185. |
 | DS-185-NATIVE-CANCEL-SUPPORT | deepseek | CLAIMED | Development pull claim development-pull-c1052867eb944db58b656858c81eeef1 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -929,7 +929,7 @@ External reservation development-pull-72e83eeeb25f4cd88c8ade95fd34a74f: HANDED_O
 External reservation development-pull-ba894b88b0d44ec699a867a48bfb0a04: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-NORMAL-CHART-INTERIOR: AUTHOR_COMPILED — 
 External reservation development-pull-7fb1ab3b7e0a4785aa3e9cf19c3faf27: HANDED_OFF — Host handoff blocked; WIP preserved: Unlisted changed Lean source in the task scope
-External reservation CL-NATIVE-TRANSVERSE-FIELD: EXACT_SUCCESSOR_READY — 
+External reservation CL-NATIVE-TRANSVERSE-FIELD: ACTUAL_SESSION_ACK_RUNNING — 
 External reservation development-pull-0c4fdcee970b4d8dbcccf26d9783bc43: HANDED_OFF — Author compiled 6f8246f34a64ec12eca5f6b72e4c61ea07151ec6
 External reservation DS-185-NATIVE-CANCEL-SUPPORT: EXACT_SUCCESSOR_READY — 
 External reservation development-pull-c1052867eb944db58b656858c81eeef1: AWAITING_HANDOFF — Explicit development pull claim
