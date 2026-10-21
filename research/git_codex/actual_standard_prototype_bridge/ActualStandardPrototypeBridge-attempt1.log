@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_standard_prototype_bridge/ActualStandardPrototypeBridge.lean:79:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.5 = ?m.5
+with the goal
+  inputTwist (inputUntwist a) = a
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.5.2 = ?m.5.2 → ?m.5 = ?m.5
+
+a : Parameters
+⊢ inputTwist (inputUntwist a) = a
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_standard_prototype_bridge/ActualStandardPrototypeBridge.lean:144:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cofaceParam ?m.59 (stdPattern ?sign ?k ?a)
+in the target expression
+  (fun a => cofaceParam n (stdPattern sign k a)) (inverseInput (sign k) a) = placedPrototype sign k b a
+
+case mpr
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+b : Bool
+a : Parameters
+⊢ (fun a => cofaceParam n (stdPattern sign k a)) (inverseInput (sign k) a) = placedPrototype sign k b a

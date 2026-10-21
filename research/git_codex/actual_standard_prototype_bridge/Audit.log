@@ -1,0 +1,62 @@
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.correctedInput_inverseInput	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_4	#[propext]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.range_stdPattern_coface_eq_prototype	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypeParameter	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototype_snd_mem	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypePoint	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputUntwist._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypeInput	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_2	#[propext]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.stdPattern_childD_point	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.placedPrototype	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.childD_projection	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_5	#[propext]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_7	#[propext]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.parameterGauge_involutive	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypeParameter_eq_raw	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypePoint_mem	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inverseInput	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.stdPattern_coface_placed	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.prototypeInput_mem	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputUntwist	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.corrected_eq_prototype	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.correctedInput	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_1	#[propext]
+AUDIT	Poincare4D.ActualStandardPrototypeBridge.inputTwist_inputUntwist._simp_1_3	#[propext]
+COUNT	29
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ActualStandardPrototypeBridge.childD_projection : ∀ (b : Bool)
+  (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  ((↑(Poincare4D.BingShrinking.Whitehead.childD (Poincare4D.BingShrinking.Whitehead.lvlC b))
+          (Poincare4D.ActualStandardPrototypeBridge.prototypeInput a)).1,
+      (↑(Poincare4D.BingShrinking.Whitehead.childD (Poincare4D.BingShrinking.Whitehead.lvlC b))
+            (Poincare4D.ActualStandardPrototypeBridge.prototypeInput a)).2.2) =
+    ↑Poincare4D.BingShrinking.Whitehead.tubeChart (a.1, ↑a.2)
+@Poincare4D.ActualStandardPrototypeBridge.stdPattern_childD_point : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (b : Bool) (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+  Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam n (Poincare4D.ActualDepthDesign.stdPattern sign k a) =
+    let q :=
+      (Poincare4D.BingShrinking.Whitehead.signMap (sign k ^^ true))
+        (↑(Poincare4D.BingShrinking.Whitehead.childD (Poincare4D.BingShrinking.Whitehead.lvlC b))
+          (Poincare4D.ActualStandardPrototypeBridge.prototypeInput
+            (Poincare4D.ActualStandardPrototypeBridge.correctedInput (sign k) a)));
+    (Poincare4D.CassonDesignRealization.ArbitraryFinite.targetBlock k)
+      ((Poincare4D.CassonDesignRealization.ArbitraryFinite.phaseDiskHomeomorph
+          (Poincare4D.CassonDesignRealization.ArbitraryFinite.innerPhaseExtension sign k))
+        (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam 1 (q.1, ⟨q.2.2, ⋯⟩)))
+@Poincare4D.ActualStandardPrototypeBridge.range_stdPattern_coface_eq_prototype : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (k : Fin n) (b : Bool),
+  (Set.range fun a =>
+      Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam n (Poincare4D.ActualDepthDesign.stdPattern sign k a)) =
+    Set.range (Poincare4D.ActualStandardPrototypeBridge.placedPrototype sign k b)
+'Poincare4D.ActualStandardPrototypeBridge.childD_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualStandardPrototypeBridge.stdPattern_childD_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualStandardPrototypeBridge.range_stdPattern_coface_eq_prototype' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
