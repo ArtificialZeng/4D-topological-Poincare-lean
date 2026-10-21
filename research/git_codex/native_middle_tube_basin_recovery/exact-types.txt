@@ -1,0 +1,86 @@
+@nativeMiddleTubeSheetInverseTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε) (δPrime : ℝ),
+                0 < δPrime →
+                  2 * δPrime ^ 2 + 2 * C.data.ν < D.rm q hq ^ 2 →
+                    ∀ x ∈ canonicalClosedMiddleTube D F hp hq C δPrime,
+                      have v := nativeTransverseZeta F hq (g q - C.data.ν) x;
+                      nativeTransverseCoordinates F hq (g q - C.data.ν) x = transitionSheet hq C.data.ν C.data.u₀ v ∧
+                        ‖v‖ ≤ δPrime ∧
+                          F.flow (g x - (g p + C.data.γ)) x =
+                            flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v
+@nativeMiddleTubeBasinTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε),
+                ∃ δ₀,
+                  0 < δ₀ ∧
+                    δ₀ ^ 2 < ε ∧
+                      2 * δ₀ ^ 2 + 2 * C.data.ν < D.rm q hq ^ 2 ∧
+                        ∀ (δPrime : ℝ),
+                          0 < δPrime →
+                            δPrime ≤ δ₀ → canonicalClosedMiddleTube D F hp hq C δPrime ⊆ F.indexZeroBasin p hp
+
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget._proof_1	false	true	#[propext]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.canonicalClosedMiddleTube._proof_3	false	true	#[propext]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.canonicalClosedMiddleTube._proof_1	false	true	#[propext]
+AUDIT	NativeMiddleTubeBasin	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget_proof	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasin	_private.NativeMiddleTubeBasin.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.canonicalClosedMiddleTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.canonicalClosedMiddleTube._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasin	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget_proof	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasinTarget	_private.NativeMiddleTubeBasinTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMiddleTubeBasinTarget	Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeMiddleTubeBasin	3
+MODULE	NativeMiddleTubeBasinTarget	8
+COUNT	11
+DS193_ALL_OWNED_STD3_SAFETY_PASS
+@Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget_proof : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget
+'Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget_proof : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget
+'Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXACT_EXAMPLE_STD3_SAFETY	Poincare4D.NativeRelativeCriticalSwap.exact_basin_example	#[propext, Classical.choice, Quot.sound]
+EXACT_EXAMPLE_STD3_SAFETY	Poincare4D.NativeRelativeCriticalSwap.exact_sheet_inverse_example	#[propext, Classical.choice, Quot.sound]
+DS193_EXACT_SHEET_INVERSE_AND_CLOSED_TUBE_BASIN_PROOF

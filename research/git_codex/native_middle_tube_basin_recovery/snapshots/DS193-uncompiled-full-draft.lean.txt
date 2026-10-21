@@ -1,0 +1,339 @@
+import NativeMiddleTubeBasinTarget
+
+/-!
+# DS193 — actual whole closed middle tube enters the original p-basin
+
+This file proves EXACTLY the two frozen targets
+
+* `nativeMiddleTubeSheetInverseTarget`
+* `nativeMiddleTubeBasinTarget`
+
+from the SAME original physical-boundary data `W/g`, a `GradientLikeStrip`
+`D : GradientLikeStrip fiveModel g a b {p,q}`, an actual
+`RelativeGradientFlow F`, the raw hypotheses `hg/hp/hq`, `ε > 0`, the original
+chart inequalities `r₀² < 2ε` and `8ε < rm²`, the raw level gap
+`g p + 2ε < g q`, and the already produced `C : CanonicalBufferCone`.
+
+No `FullCancelConsts`, desired sheet inverse, basin membership, capture,
+`Good`, successful radius or any other certificate is an input.
+
+The two new mathematical ingredients are:
+
+* **CP1 (reverse selected-sheet identification).**  For EVERY point of the
+  literal closed middle tube (including BOTH closed height faces and the
+  initially weak orientation boundary), the actual q transverse coordinate is
+  the selected transition sheet of its actual `nativeTransverseZeta`, and its
+  actual orbit at `c₁` is that flowed sheet.  This is global in the tube and
+  is not the forward `π_H`/`ζ_H` identity: it uses the q-level normal form,
+  the strict selected arm orientation produced by
+  `closedFlowTube_subset_orientedTube`, and one-dimensional negative
+  coordinate uniqueness (`kq = 1`).
+* **CP2 (whole-tube basin ceiling before constants).**  The honest DS192
+  radius is called, a strictly smaller width ceiling `δ₀` is produced, and
+  the SAME actual all-real-time orbit transfers the DS192 p-chart membership
+  into the ORIGINAL `indexZeroBasin`.  The orbit time `g x - c₁` may be
+  negative near the lower closed height face, so all-real-time invariance
+  (not a time-sign hypothesis) is used.
+
+No modified-field trajectory escape, `Good`, cancellation, DET/product or CH
+standardness claim is made here.
+-/
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CancelBufferCone CancelMiddleTube LevelTransition NativeLevelTransitionTargets
+open NativeTransverseFieldTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-! ## One-dimensional negative-coordinate uniqueness -/
+
+/-- In the one-negative-dimensional model (`k = 1`), equal squared
+`uq`-coordinates together with the same weak orientation determine the signed
+negative part.  This is the genuine scalar uniqueness step of CP1: it never
+assumes the desired sheet inverse. -/
+theorem negPart_eq_smul_of_orientation {n k : ℕ} (hk : k ≤ n) (hk1 : k = 1)
+    {σ r c : ℝ} (hσ : σ = 1 ∨ σ = -1) (hr : 0 < r) (hc : 0 < c)
+    {y u₀ : Fin n → ℝ}
+    (hy_sq : (CancelModel.uq hk hk1 y)^2 = r)
+    (hu_sq : (CancelModel.uq hk hk1 u₀)^2 = c)
+    (hy_or : 0 ≤ σ * CancelModel.uq hk hk1 y)
+    (hu_or : 0 < σ * CancelModel.uq hk hk1 u₀) :
+    negPart hk y = (Real.sqrt r / Real.sqrt c) • negPart hk u₀ := by
+  let a := CancelModel.uq hk hk1 y
+  let b := CancelModel.uq hk hk1 u₀
+  let s := Real.sqrt r / Real.sqrt c
+  have ha_sq : a^2 = r := hy_sq
+  have hb_sq : b^2 = c := hu_sq
+  have ha_ne : a ≠ 0 := by
+    intro h
+    rw [h] at ha_sq
+    nlinarith
+  have hb_ne : b ≠ 0 := by
+    intro h
+    rw [h] at hb_sq
+    nlinarith
+  have hab : 0 < a * b := by
+    rcases hσ with hσ | hσ
+    · rw [hσ, one_mul] at hy_or hu_or
+      have ha : 0 < a := lt_of_le_of_ne hy_or (Ne.symm ha_ne)
+      exact mul_pos ha hu_or
+    · rw [hσ] at hy_or hu_or
+      have ha : a < 0 := lt_of_le_of_ne (by linarith) ha_ne
+      have hb : b < 0 := by linarith
+      exact mul_pos_of_neg_of_neg ha hb
+  have hs_pos : 0 < s := div_pos (Real.sqrt_pos.2 hr) (Real.sqrt_pos.2 hc)
+  have hs_sq : s^2 * c = r := by
+    dsimp only [s]
+    rw [div_pow, Real.sq_sqrt hr.le, Real.sq_sqrt hc.le]
+    field_simp
+  have hsq : a^2 = (s*b)^2 := by
+    rw [ha_sq, mul_pow, hb_sq, hs_sq]
+  have hzero : (a - s*b)*(a+s*b) = 0 := by
+    nlinarith [hsq]
+  have hsum_ne : a + s*b ≠ 0 := by
+    intro h
+    have hb' : s*b = -a := by linarith
+    have hpos : 0 < a * (s*b) := by
+      have heq : a * (s*b) = (a*b)*s := by ring
+      rw [heq]
+      exact mul_pos hab hs_pos
+    rw [hb'] at hpos
+    nlinarith [sq_nonneg a]
+  have hdiff : a - s*b = 0 := by
+    rcases mul_eq_zero.mp hzero with h | h
+    · exact h
+    · exact absurd h hsum_ne
+  have haeq : a = s*b := by linarith
+  have hvec : negPart hk y = s • negPart hk u₀ := by
+    ext i
+    have hi : i = (⟨0, by omega⟩ : Fin k) := Fin.ext (by have := i.isLt; omega)
+    rw [hi]
+    simp only [PiLp.smul_apply, smul_eq_mul]
+    change (CancelModel.uq hk hk1 y) = s * (CancelModel.uq hk hk1 u₀)
+    exact haeq
+  exact hvec
+
+/-! ## CP1: reverse selected-sheet identification on the whole closed tube -/
+
+/-- **CP1.**  Every point of the literal original closed middle tube has the
+actual selected-sheet q-coordinates, its actual transverse norm is at most the
+tube width, and its actual orbit at `c₁` is the corresponding flowed sheet.
+The height time may be negative; no sign of `g x - c₁` is assumed. -/
+theorem middleTubeSheetCoordinates
+    {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    {ε : ℝ} (hε : 0<ε)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε) :
+    ∀ δPrime : ℝ, 0<δPrime → 2*δPrime^2+2*C.data.ν < D.rm q hq^2 →
+      ∀ x ∈ canonicalClosedMiddleTube D F hp hq C δPrime,
+        nativeTransverseCoordinates F hq (g q-C.data.ν) x =
+          transitionSheet hq C.data.ν C.data.u₀
+            (nativeTransverseZeta F hq (g q-C.data.ν) x) ∧
+        ‖nativeTransverseZeta F hq (g q-C.data.ν) x‖ ≤ δPrime ∧
+        F.flow (g x-(g p+C.data.γ)) x =
+          flowedTransitionSheet F hq (g p+C.data.γ) (g q-C.data.ν)
+            C.data.ν C.data.u₀ (nativeTransverseZeta F hq (g q-C.data.ν) x) := by
+  intro δPrime hδPrime hrad x hx
+  have heta : 0 < bufferEta D hp hq ε :=
+    NativeSheetNeighborhoodTargets.bufferEta_pos (D:=D) (hp:=hp) (hq:=hq) (ε:=ε) hchart
+  have hkq : (D.chart q hq).k = 1 := C.data.hkq
+  -- Unfold the literal closed tube (both height faces retained in `hx.1`).
+  unfold canonicalClosedMiddleTube at hx
+  -- The actual DS184 regular flow band, derived from the original raw data.
+  have buf := CancellationBufferTargets.nativeCancellationBuffers D F hg hp hq hε hchart hlt
+  have hreg : g ⁻¹' Ioo C.data.lo C.data.hi ⊆ F.regularFlowDomain (g q-C.data.ν) := by
+    intro z hz
+    have hz' : g z ∈ Ioo (g p + lowerEps D hp ε - bufferEta D hp hq ε)
+        (g q - upperEps D hq ε + bufferEta D hp hq ε) := by
+      simpa only [Set.mem_preimage, C.lo_eq, C.hi_eq] using hz
+    rw [C.nu_eq]
+    exact buf.tube_flow_domain ⟨hz'.1.le,hz'.2.le⟩
+  have hlo : C.data.lo < g p + C.data.γ - bufferEta D hp hq ε/2 := by
+    rw [C.lo_eq, C.gamma_eq]
+    linarith [heta]
+  have hhi : (g q - C.data.ν) + bufferEta D hp hq ε/2 < C.data.hi := by
+    rw [C.hi_eq, C.nu_eq]
+    linarith [heta]
+  -- The strict selected orientation and the actual tube membership.
+  have horx := CancelMiddleTube.closedFlowTube_subset_orientedTube
+    (D:=D) (q:=q) (F:=F) (hq:=hq) (hg:=hg) (hk:=hkq)
+    (lo:=C.data.lo) (hi:=C.data.hi)
+    (L:=g p + C.data.γ - bufferEta D hp hq ε/2)
+    (H:=(g q - C.data.ν) + bufferEta D hp hq ε/2)
+    (c₂:=g q - C.data.ν) (δ':=δPrime) (ν:=C.data.ν) (σ:=C.sigma)
+    (hν:=C.data.hν) (hc₂:=rfl) (hσ:=C.sigma_cases)
+    (hlo:=hlo) (hhi:=hhi) (hrad:=hrad) (hreg:=hreg) (hx:=hx)
+  obtain ⟨hxT, horient⟩ := horx
+  -- The actual q-coordinate of the tube point.
+  obtain ⟨y, hy, hyx⟩ := hx.2
+  have hyrm := CancelMiddleTube.morseNorm_lt_rm_of_mem_qTubeCoordinates hq hkq hrad hy
+  have hyxπ : (D.chart q hq).χ y = F.π (g q-C.data.ν) x := hyx
+  have hw : nativeTransverseCoordinates F hq (g q-C.data.ν) x = y := by
+    unfold nativeTransverseCoordinates
+    rw [← hyxπ]
+    exact (D.chart q hq).χ.left_inv
+      ((D.chart q hq).hsrc y (hyrm.le.trans (D.hrm q hq).2))
+  have horient' : 0 < C.sigma * CancelModel.uq (D.chart q hq).hk hkq y := by
+    rw [hw] at horient
+    exact horient
+  -- The q normal form: negative norm squared = positive norm squared + 2ν.
+  have hc2ab : g q - C.data.ν ∈ Ioo a b :=
+    CancelMiddleTube.reference_level_mem_strip (D:=D) (q:=q) (hq:=hq)
+      (δ':=δPrime) (ν:=C.data.ν) (hk:=hkq) (hν:=C.data.hν) (hrad:=hrad)
+  have hnorm := TransverseField.normSq_negPart_w
+    (D:=D) (q:=q) (F:=F) (hq:=hq) (hg:=hg)
+    (lo:=C.data.lo) (hi:=C.data.hi) (c₂:=g q-C.data.ν) (ν:=C.data.ν)
+    (hc₂:=rfl) (hreg:=hreg) (hc₂ab:=hc2ab) (hx:=hxT)
+  rw [hw] at hnorm
+  -- The actual transverse vector `v = ζ x` and its norm.
+  set v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k)) :=
+    nativeTransverseZeta F hq (g q-C.data.ν) x with hvdef
+  have hvdef' : v = posPart (D.chart q hq).hk y := by
+    rw [hvdef]
+    unfold nativeTransverseZeta
+    rw [hw]
+  have hneg_sq : ‖negPart (D.chart q hq).hk y‖^2 = 2*C.data.ν + ‖v‖^2 := by
+    rw [hnorm, hvdef']
+    ring
+  have hy_uq_sq : (CancelModel.uq (D.chart q hq).hk hkq y)^2 =
+      2*C.data.ν + ‖v‖^2 := by
+    rw [← CancelModel.norm_negPart_sq (D.chart q hq).hk hkq y]
+    exact hneg_sq
+  have hu_uq_sq : (CancelModel.uq (D.chart q hq).hk hkq C.data.u₀)^2 =
+      2*C.data.ν := by
+    rw [← CancelModel.norm_negPart_sq (D.chart q hq).hk hkq C.data.u₀]
+    exact LevelTransition.normSq_negPart_u₀ hq C.data.u_pure C.data.u_sq
+  -- The one-dimensional negative-coordinate equality, with the arm sign.
+  have hneg_eq : negPart (D.chart q hq).hk y =
+      (Real.sqrt (2*C.data.ν + ‖v‖^2) / Real.sqrt (2*C.data.ν)) •
+        negPart (D.chart q hq).hk C.data.u₀ :=
+    negPart_eq_smul_of_orientation (n:=5) (k:=(D.chart q hq).k)
+      (D.chart q hq).hk hkq (σ:=C.sigma) (r:=2*C.data.ν+‖v‖^2) (c:=2*C.data.ν)
+      C.sigma_cases (by nlinarith [C.data.hν, sq_nonneg ‖v‖]) (by linarith [C.data.hν])
+      hy_uq_sq hu_uq_sq (le_of_lt horient') (by simpa using C.sigma_forward)
+  -- CP1(1): the actual coordinates ARE the selected sheet.
+  have hsheet : nativeTransverseCoordinates F hq (g q-C.data.ν) x =
+      transitionSheet hq C.data.ν C.data.u₀ v := by
+    rw [hw]
+    unfold transitionSheet
+    rw [← recombine_decompose (D.chart q hq).hk y, hneg_eq, ← hvdef']
+  -- CP1(2): the actual transverse norm is bounded by the tube width.
+  have hv_le : ‖v‖ ≤ δPrime := by
+    have hmorse : morseNorm 5 y^2 = 2*‖v‖^2 + 2*C.data.ν := by
+      rw [morseNorm_sq_eq_negPart_add_posPart (D.chart q hq).hk, hneg_sq, hvdef']
+      ring
+    have hle_sq : ‖v‖^2 ≤ δPrime^2 := by nlinarith [hy.1, hmorse]
+    exact (sq_le_sq₀ (norm_nonneg v) hδPrime.le).mp hle_sq
+  -- CP1(3): chart inverse plus the actual flow addition law.
+  have hχw : (D.chart q hq).χ (nativeTransverseCoordinates F hq (g q-C.data.ν) x) =
+      F.flow (g x - (g q-C.data.ν)) x := by
+    rw [hw]
+    exact hyx
+  have hχsheet : (D.chart q hq).χ (transitionSheet hq C.data.ν C.data.u₀ v) =
+      F.flow (g x - (g q-C.data.ν)) x := by
+    rw [← hsheet]
+    exact hχw
+  have horbit : F.flow (g x-(g p+C.data.γ)) x =
+      flowedTransitionSheet F hq (g p+C.data.γ) (g q-C.data.ν)
+        C.data.ν C.data.u₀ v := by
+    unfold flowedTransitionSheet
+    rw [hχsheet, F.add]
+    congr 1
+    ring
+  exact ⟨hsheet, hv_le, horbit⟩
+
+/-- The frozen CP1 target. -/
+theorem nativeMiddleTubeSheetInverseTarget_proof [T2Space P] :
+    nativeMiddleTubeSheetInverseTarget (U:=U) (g:=g) (a:=a) (b:=b) := by
+  intro p q D F hg hp hq ε hε hchart hlt C δPrime hδPrime hrad x hx
+  exact middleTubeSheetCoordinates D F hg hp hq hε hchart hlt C
+    δPrime hδPrime hrad x hx
+
+/-! ## CP2: the whole closed tube lies in the original p-basin -/
+
+/-- **CP2.**  The DS192 honest radius is consumed to produce a positive width
+ceiling independent of any `FullCancelConsts`; every smaller positive-width
+literal closed middle tube is contained in the ORIGINAL actual
+`indexZeroBasin`.  The transfer is along the SAME actual orbit and uses
+all-real-time invariance, so negative height time is allowed. -/
+theorem nativeMiddleTubeBasinTarget_proof [T2Space P] :
+    nativeMiddleTubeBasinTarget (U:=U) (g:=g) (a:=a) (b:=b) := by
+  intro p q D F hg hp hq ε hε hchart hlt C
+  -- CP2(a): the genuine DS192 point-neighborhood on the SAME raw D/F.
+  have H192 := NativeSheetNeighborhoodTargets.nativeSheetNeighborhoodTarget_proof
+    (P:=P) (U:=U) (g:=g) (a:=a) (b:=b)
+  obtain ⟨r, hr, hball⟩ := H192 D F hg hp hq hε hchart hlt C
+  -- CP2(b): the width ceiling, strictly below DS192's r and with δ₀² < ε.
+  let δ₀ : ℝ := min (r/2) (Real.sqrt ε/2)
+  have hδ0pos : 0 < δ₀ :=
+    lt_min (by linarith) (div_pos (Real.sqrt_pos.2 hε) two_pos)
+  have hδ0r : δ₀ < r := lt_of_le_of_lt (min_le_left _ _) (by linarith)
+  have hδ0ε : δ₀^2 < ε := by
+    have hle : δ₀ ≤ Real.sqrt ε/2 := min_le_right _ _
+    have hsq : δ₀^2 ≤ (Real.sqrt ε/2)^2 := pow_le_pow_left₀ hδ0pos.le hle 2
+    have hval : (Real.sqrt ε/2)^2 = ε/4 := by
+      rw [div_pow, Real.sq_sqrt hε.le]
+      norm_num
+    nlinarith
+  have hδ0q : 2*δ₀^2+2*C.data.ν < D.rm q hq^2 := by
+    have hr0q : (D.chart q hq).r₀^2 < 2*ε := (hchart q hq).1
+    have hrmq : 8*ε < D.rm q hq^2 := (hchart q hq).2
+    have hνval : C.data.ν = ((D.chart q hq).r₀^2/2 + ε)/2 := by
+      rw [C.nu_eq]
+      rfl
+    nlinarith [hr0q, hrmq, hδ0ε, hε, hνval]
+  refine ⟨δ₀, hδ0pos, hδ0ε, hδ0q, ?_⟩
+  intro δPrime hδPrime hδle x hx
+  have hδsq : δPrime^2 < ε := by
+    have hle : δPrime^2 ≤ δ₀^2 := pow_le_pow_left₀ hδPrime.le hδle 2
+    linarith
+  have hrad : 2*δPrime^2+2*C.data.ν < D.rm q hq^2 := by
+    have : 2*δPrime^2 < 2*δ₀^2 := by linarith
+    linarith
+  -- CP2(c): CP1 identifies the whole tube point with the selected sheet.
+  obtain ⟨hsheet, hvnorm, horbit⟩ :=
+    middleTubeSheetCoordinates D F hg hp hq hε hchart hlt C
+      δPrime hδPrime hrad x hx
+  -- CP2(d): DS192 applies because ‖ζ x‖ ≤ δPrime ≤ δ₀ < r.
+  have hvlt : ‖nativeTransverseZeta F hq (g q-C.data.ν) x‖ < r :=
+    lt_of_le_of_lt hvnorm (lt_of_le_of_lt hδle hδ0r)
+  obtain ⟨-, hmem192, -⟩ := hball (nativeTransverseZeta F hq (g q-C.data.ν) x) hvlt
+  obtain ⟨z, hzN, hzχ⟩ := hmem192
+  -- CP2(e): the raw 8ε < rm p² puts the DS192 p-chart point in the ORIGINAL
+  -- p model ball.
+  have hzrm : morseNorm 5 z < D.rm p hp := by
+    have hr0p : 8*ε < D.rm p hp^2 := (hchart p hp).2
+    have hsq : morseNorm 5 z^2 < (D.rm p hp)^2 := by nlinarith
+    exact (sq_lt_sq₀ (morseNorm_nonneg z) (D.rm_pos p hp).le).mp hsq
+  have hHball : F.flow (g x - (g p + C.data.γ)) x ∈
+      (D.chart p hp) '' {y | morseNorm 5 y < D.rm p hp} := by
+    refine ⟨z, hzrm, ?_⟩
+    rw [horbit]
+    exact hzχ
+  -- CP2(f): that point is in the actual basin at time 0.
+  have hbasin : F.flow (g x - (g p + C.data.γ)) x ∈ F.indexZeroBasin p hp :=
+    ⟨0, le_rfl, by rwa [F.flow_zero]⟩
+  -- CP2(g): all-real-time invariance transfers back to the tube point,
+  -- including when g x - c₁ < 0 near the lower closed height face.
+  exact (F.flow_mem_indexZeroBasin_iff (p:=p) (hp:=hp) (x:=x) C.data.hkp
+    (g x - (g p + C.data.γ))).1 hbasin
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets
