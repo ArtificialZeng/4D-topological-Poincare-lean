@@ -1,0 +1,30 @@
+{
+  "schema": "freedman4d/conditional-coordination-watchdog/v1",
+  "authority": "Explicit user instruction 2026-10-22 in this desktop Codex thread",
+  "automation_id": "deepseek",
+  "automation_target_thread_id": "01a14167-7a1a-77f2-a7a0-0cffe3df6da3",
+  "check_interval_minutes": 5,
+  "status": "WAITING_FOR_NEW_EXPLICIT_DESKTOP_ASSIGNMENT",
+  "task_id": "LEAD-005",
+  "completed_handoff_sha": "027b2b383b4ba04836cf43318eef6ec4a5b2e44c",
+  "task_completed_at": "2026-10-21T20:52:50.167747+00:00",
+  "deadline": "2026-10-21T21:52:50.167747+00:00",
+  "deadline_utc_plus_8": "2026-10-22T05:52:50.167747+08:00",
+  "last_checked_at": "2026-10-21T20:57:14.635741+00:00",
+  "last_assignment_sha": "8260ca76b9244769eeeec6bf1472a410a0e6fc66",
+  "new_assignment_observed": false,
+  "integration_head_observed": "cef78f2a6a4b46988646f18dea28ef0ccc618067",
+  "own_head_before_policy_commit": "027b2b383b4ba04836cf43318eef6ec4a5b2e44c",
+  "takeover_triggered": false,
+  "current_leader": "claude",
+  "takeover_condition": "Completed assigned desktop task, then >=3600 seconds without a new explicit assignment to this desktop Codex; other authors ordinary commits do not reset timer.",
+  "no_new_models_started": true,
+  "other_worktrees_written": false,
+  "original_theorem_complete": false,
+  "validation": {
+    "saved_automation_active": true,
+    "saved_interval_minutes": 5,
+    "clock_before_deadline": true
+  },
+  "next_action": "At next heartbeat inspect current shared assignments and actual handoffs; honor any new explicit desktop assignment. On verified deadline expiry without assignment, persist evidence and resume coordination using existing Git task/lock protocol."
+}
