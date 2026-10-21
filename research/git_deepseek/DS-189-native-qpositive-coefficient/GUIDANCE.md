@@ -1,0 +1,4 @@
+Absolute working directory: /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-189-native-qpositive-coefficient
+Write math in source/NativeQPositiveCoefficient.lean; frozen exact target is source/NativeQPositiveCoefficientTarget.lean.
+
+Actual numerical coefficient ONLY. Same canonicalFieldParameters(C).middle, real q-chart normal form/height, actual beta/psi/lambda and literal κ. No qZ/hstay/axis producer, no posPart≠0 assumption, no desired numeric certificate. Within first five calls write mathematical source; do not waste ≤40 calls on admin/inventory. Follow reference hK1885–1943 and reuse existing M bounds/one-support lemmas. Compile actual main, strict owned Audit, report precise scope, finalize last. Root alone registers/launches/commits. CP2/CP3 and whole q-ball nonzero stay unproved by this task.
