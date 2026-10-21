@@ -1,0 +1,71 @@
+theorem exists_native_lowered_goodPair_of_allPairs
+    (D₀ : OriginalMorseData U g f₀ f₁)
+    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+    (hcrit : ∀ x, x∈crit ↔ g x∈Ioo a b ∧ IsCriticalPointAt nativeModel g x)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ r hr x, x∈(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' →
+      nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (crit:Set (CappedCylinder (U:Set P))))
+    {ε r' : ℝ} (hε : 0<ε) (hr'ε : r'^2<ε)
+    (hrad : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 24*ε<D.rm r hr^2 ∧ (D.chart r hr).r₀<r')
+    (horbit : ∀ p hp q hq, (D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →
+      ∀ x∈(D.chart p hp).χ '' {y | morseNorm 5 y<r'}, ∀ t,
+        F.flow t x∉(D.chart q hq).χ '' {y | morseNorm 5 y<r'})
+    {q : CappedCylinder (U:Set P)} (hq : q∈crit)
+    {p : CappedCylinder (U:Set P)} (hp : p∈crit)
+    (hgood : F.nativeGoodPairAt ε p q hp hq)
+    (hidx : ∀ r hr s hs, (D.chart r hr).k<(D.chart s hs).k → g r<g s)
+    {a₂ b₂ a₃ b₃ y₂ : ℝ} (ha₂ : a≤a₂) (hb₂ : b₂≤b) (h₃ : a₂<a₃ ∧ b₃<b₂)
+    (hidx1 : ∀ r hr, g r∈Ioo a₂ b₂ → (D.chart r hr).k=1)
+    (hsep : ∀ r hr, g r∉Ioo a₂ b₂ →
+      g r+(D.chart r hr).R^2/2+ε<a₂ ∨ b₂+ε<g r-(D.chart r hr).R^2/2)
+    (hqI : g q∈Ioo a₂ b₂) (hy₂ : a₃+ε<y₂ ∧ y₂<g q) (hq₃ : g q+ε<b₃)
+    {c : ℝ} (hc : c∈Ioo a₂ b₂)
+    (hcr : ∀ r∈crit, g r∈Ioo a₂ b₂ → c<g r-ε) :
+    ∃ μ : CappedCylinder (U:Set P)→ℝ,
+    ∃ (σ : ℝ→ℝ) (D₁ : OriginalMorseData U (Rearrange.rearranged g μ σ) f₀ f₁)
+      (K : Set (CappedCylinder (U:Set P))) (Rn rmn : ∀ r∈crit, ℝ)
+      (E : GradientLikeStrip fiveModel g a b crit) (FE : RelativeGradientFlow E)
+      (D₂ : GradientLikeStrip fiveModel (Rearrange.rearranged g μ σ) a b crit)
+      (F₂ : RelativeGradientFlow D₂),
+      ContDiff ℝ ∞ σ ∧ (∀ t, 0<deriv σ t) ∧ (∀ t, t∉Ioo a₃ b₃ → σ t=t) ∧
+      (∀ᶠ t in 𝓝 (g q), σ t=t+(y₂-g q)) ∧
+      K=tsupport (fun x => Rearrange.rearranged g μ σ x-g x) ∧
+      IsCompact K ∧ K⊆g ⁻¹' Ioo a₂ b₂ ∧ (∀ x∈K, nativeModel.IsInteriorPoint x) ∧
+      EqOn (Rearrange.rearranged g μ σ) g Kᶜ ∧
+      ModifiedWithin g a₂ b₂ (Rearrange.rearranged g μ σ) ∧
+      (∀ x, IsCriticalPointAt nativeModel (Rearrange.rearranged g μ σ) x ↔
+        IsCriticalPointAt nativeModel g x) ∧
+      (∀ x, IsCriticalPointAt nativeModel g x →
+        morseIndex nativeModel (Rearrange.rearranged g μ σ) x=morseIndex nativeModel g x) ∧
+      Rearrange.rearranged g μ σ q=y₂ ∧
+      (∀ x, IsCriticalPointAt nativeModel g x → x≠q → Rearrange.rearranged g μ σ x=g x) ∧
+      (∀ x, IsCriticalPointAt nativeModel g x → x≠q → x∉K) ∧
+      D₁.neighborhood=D₀.neighborhood ∧
+      D₁.bottom_neighborhood=D₀.bottom_neighborhood\K ∧
+      D₁.top_neighborhood=D₀.top_neighborhood\K ∧
+      (∀ r hr, (E.chart r hr).χ=(D.chart r hr).χ ∧ (E.chart r hr).k=(D.chart r hr).k ∧
+        (E.chart r hr).R=(D.chart r hr).R ∧ (E.chart r hr).R'=(D.chart r hr).R') ∧
+      (∀ r hr, E.rm r hr=D.rm r hr) ∧
+      (∀ x, (∀ r hr, x∉(D.chart r hr).χ ''
+        {y | morseNorm 5 y≤(D.chart r hr).r₀/2}) → E.V x=D.V x) ∧
+      (∀ r hr, g r∉Ioo a₂ b₂ → Rn r hr=(D.chart r hr).R ∧ rmn r hr=D.rm r hr) ∧
+      (∀ r hr, (D₂.chart r hr).χ=(E.chart r hr).χ ∧ (D₂.chart r hr).k=(E.chart r hr).k ∧
+        (D₂.chart r hr).r₀=(E.chart r hr).r₀ ∧ (D₂.chart r hr).R'=(E.chart r hr).R' ∧
+        (D₂.chart r hr).R=Rn r hr) ∧
+      (∀ r hr, D₂.rm r hr=rmn r hr) ∧
+      (∃ φ : CappedCylinder (U:Set P)→ℝ, Continuous φ ∧
+        (∃ m M₀, 0<m ∧ ∀ x, m≤φ x ∧ φ x≤M₀) ∧ (∀ x, D₂.V x=φ x • E.V x)) ∧
+      NativeFlow.TangentToEnds U (toNativeField D₂.V) ∧
+      (∀ r hr x, x∈(D₂.chart r hr).χ '' Metric.ball 0 (D₂.chart r hr).R' →
+        nativeModel.IsInteriorPoint x) ∧
+      (∀ x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+        toNativeField D₂.V x=toNativeField D.V x) ∧
+      (∀ x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+        ∀ t, F₂.flow t x=F.flow t x) ∧
+      ∃ ε' : ℝ, 0<ε' ∧ ε'≤ε ∧ 24*ε'<D₂.rm p hp^2 ∧ 24*ε'<D₂.rm q hq^2 ∧
+        F₂.nativeGoodPairAt ε' p q hp hq ∧
+        (∀ x, x∈crit ↔ Rearrange.rearranged g μ σ x∈Ioo a b ∧
+          IsCriticalPointAt nativeModel (Rearrange.rearranged g μ σ) x) ∧
+        (∀ r hr s hs, (D₂.chart r hr).k<(D₂.chart s hs).k →
+          Rearrange.rearranged g μ σ r<Rearrange.rearranged g μ σ s)
