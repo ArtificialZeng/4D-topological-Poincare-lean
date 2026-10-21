@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T07:22:20.269410+00:00
+Updated: 2026-10-21T07:23:52.163596+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -45,6 +45,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE | codex | IN_PROGRESS | Resolve actual raw boundary peripheral/framing obstruction or construct genuine ambient parent map; do not infer extension from evenness alone. |
 | CL-NATIVE-ALLPAIR-GEOMETRY | claude | READY | Prove actual near-ball orbit conversion now; discharge its local tube input with actualDS175/rootuniformproducer rather than duplicate their source. |
+| CX-NATIVE-NOBALL-TUBE-REPAIR | codex | IN_PROGRESS | Freeze actual main/std3 and feed Claude allpair orbit consumer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -888,10 +889,11 @@ External reservation development-pull-358430e24d424f948481d172840f1ab3: HANDED_O
 External reservation development-pull-dde530a7f30f4918bab54117cfcca0c8: HANDED_OFF — Author compiled f53094fe6cbe6b0c8c23319cf7f2abc63f7238ff
 External reservation CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE: CP0_AUTHOR_COMPILED_CORE_PARENT_OPEN — 
 External reservation CX-NATIVE-PAIR-TUBE-CONTROL: AUTHOR_COMPILED_ALL13_STD3 — 
-External reservation DS-175-NATIVE-NOBALL-TUBE: READY — 
+External reservation DS-175-NATIVE-NOBALL-TUBE: FIRST_CALL_ZERO_SOURCE_API_SEARCH_STEP_LIMIT_TRANSFERRED_TO_CODEX — 
 External reservation development-pull-485c3422b4ab4704bd114621117a8931: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-175-native-noball-tube/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-COMPACT-SLAB-CORNERS: AUTHOR_COMPILED_ALL274_STD3_SEMANTIC_REVIEW_PENDING — 
 External reservation CL-NATIVE-ALLPAIR-GEOMETRY: READY — 
+External reservation CX-NATIVE-NOBALL-TUBE-REPAIR: ACTUAL_INTERNAL_AUTHOR_DISPATCHED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
