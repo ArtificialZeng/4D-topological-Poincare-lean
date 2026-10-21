@@ -1,0 +1,11 @@
+Actual native field assembly and both pullbacks PASS. Official Lean 4.35 main005 passed; its two unused ambient T2 linter warnings are preserved. The sole new owned audit module passed on attempt002, checking all 73 public/private/generated declarations with only propext, Classical.choice and Quot.sound, rejecting unsafe, partial, implementedBy and owned axioms. The audit also checks the exact literal same S term and typed smoothness/support/compact consumers. All failed attempts and exact source snapshots remain available.
+
+Parameters is a transparent raw record: the original actual middle Parameters, epsilon/tau/unit e1 and the honest original g/D/F index, smoothness, radius/gap and width bounds. It contains no desired S, smoothness, support or pullback certificate. All p/q buffers and model bump pushes are literal definitions; field is the original V plus those two pushes plus actual localizedMiddle. The recovered NativeCancelPush producer and frozen NativeMiddleField are actually called.
+
+The main new results are pullback_field_p and pullback_field_q on morseNorm<rm, and their *_of_sq_lt versions on morseNorm²<3epsilon. Both use the same field. Their actual orientedTube branch fully expands the middle term; q retains its original chart k, and pChartZ/qChartZ are the literal inverse-chart mfderiv applied to the actual nativeTransverseField. No pullback, inverse-map vector or cone certificate is assumed.
+
+C-infinity, outside/end equality, carrier interiority and support results take no properness premise. Only carrier compactness and compact tsupport of S take the original-g compact height slab. Modification support and tsupport lie in the actual pK/qK/middleCarrier union. Support S lies in old tsupport(D.V) union this carrier.
+
+The initial dispatch phrase support(S) subset the perturbation carrier alone was mathematically incorrect: S=D.V outside that carrier and D.V may be nonzero there. Root explicitly amended it to the reference shape above. The corrected shape is proved; the incorrect original claim is not reported closed.
+
+Middle nu/eta/c1/c2 remain independent raw data, distinct from the derived canonical p/q buffers. Full canonical instantiation, full-field nonzero/holefree, new cancellation function, flow, cancellation/product/DET and original Freedman completion are not claimed. Human expert: NOT_REVIEWED.

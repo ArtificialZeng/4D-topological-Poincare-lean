@@ -1,0 +1,118 @@
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.mk : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                      {p, q}} →
+                  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} →
+                    {hp : p ∈ {p, q}} →
+                      {hq : q ∈ {p, q}} →
+                        (middle : Poincare4D.NativeRelativeCriticalSwap.NativeMiddleField.Parameters D F hq) →
+                          (ε τ : ℝ) →
+                            (e₁ : Fin 5 → ℝ) →
+                              ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+                                (D.chart p hp).k = 0 →
+                                  0 < ε →
+                                    (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+                                        (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+                                      g p + 2 * ε < g q →
+                                        4 * middle.δ ^ 2 < ε →
+                                          0 < τ →
+                                            τ ^ 2 ≤ 1 / 4 →
+                                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 e₁ = 1 →
+                                                Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters
+                                                  D F hp hq
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.contMDiff_field : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+    (Poincare4D.ProperMorseHandleCharts.fiveModel.prod 𝓘(ℝ, Fin 5 → ℝ)) ∞ fun x => ⟨x, k.field x⟩
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.isCompact_tsupport_field : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq),
+  IsCompact (g ⁻¹' Icc (k.middle.c₁ - k.middle.η / 2) (k.middle.c₂ + k.middle.η / 2)) → IsCompact (tsupport k.field)
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_p : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq) {y : Fin 5 → ℝ},
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < D.rm p hp →
+    (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y)) (k.field (↑(D.chart p hp).χ y)) =
+      DifferentialGeometry.Topology.ModelField.modelField 0 k.rp y + k.pModel y +
+        if ↑(D.chart p hp).χ y ∈ k.middle.orientedTube then
+          (2 * (k.middle.β (↑(D.chart p hp).χ y) * k.middle.ψ (↑(D.chart p hp).χ y))) •
+              -DifferentialGeometry.Topology.ModelField.modelField 0 k.rp y +
+            (2 * (k.middle.lam * (k.middle.β' (↑(D.chart p hp).χ y) * k.middle.ψ' (↑(D.chart p hp).χ y)))) • k.pChartZ y
+        else 0
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_q : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq) {y : Fin 5 → ℝ},
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < D.rm q hq →
+    (mfderiv% ↑(D.chart q hq).χ.symm (↑(D.chart q hq).χ y)) (k.field (↑(D.chart q hq).χ y)) =
+      DifferentialGeometry.Topology.ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+        if ↑(D.chart q hq).χ y ∈ k.middle.orientedTube then
+          (2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+              -DifferentialGeometry.Topology.ModelField.modelField (D.chart q hq).k k.rq y +
+            (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) • k.qChartZ y
+        else 0
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_p_of_sq_lt : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq) {y : Fin 5 → ℝ},
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * k.ε →
+    (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y)) (k.field (↑(D.chart p hp).χ y)) =
+      DifferentialGeometry.Topology.ModelField.modelField 0 k.rp y + k.pModel y +
+        if ↑(D.chart p hp).χ y ∈ k.middle.orientedTube then
+          (2 * (k.middle.β (↑(D.chart p hp).χ y) * k.middle.ψ (↑(D.chart p hp).χ y))) •
+              -DifferentialGeometry.Topology.ModelField.modelField 0 k.rp y +
+            (2 * (k.middle.lam * (k.middle.β' (↑(D.chart p hp).χ y) * k.middle.ψ' (↑(D.chart p hp).χ y)))) • k.pChartZ y
+        else 0
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_q_of_sq_lt : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq) {y : Fin 5 → ℝ},
+  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * k.ε →
+    (mfderiv% ↑(D.chart q hq).χ.symm (↑(D.chart q hq).χ y)) (k.field (↑(D.chart q hq).χ y)) =
+      DifferentialGeometry.Topology.ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+        if ↑(D.chart q hq).χ y ∈ k.middle.orientedTube then
+          (2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+              -DifferentialGeometry.Topology.ModelField.modelField (D.chart q hq).k k.rq y +
+            (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) • k.qChartZ y
+        else 0
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_p' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.pullback_field_q' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

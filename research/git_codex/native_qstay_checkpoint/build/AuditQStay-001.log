@@ -1,0 +1,82 @@
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget._proof_1	false	true	#[propext]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.flow_segment_mem_qChartBall_of_raw	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget._proof_2	false	true	#[propext]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.flow_mem_qChartBall_of_nonneg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall._proof_1	false	true	#[propext]
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget._proof_3	false	true	#[propext]
+AUDIT	NativeQScaleTarget	_private.NativeQScaleTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.flow_mem_qChartBall_of_sq_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQChartZ	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.flow_mem_qChartBall_of_nonpos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQStayCheckpoint	Poincare4D.NativeRelativeCriticalSwap.NativeQStayCheckpoint.native_qstay_from_original	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget._proof_4	false	true	#[propext]
+AUDIT	NativeQChartZ	_private.NativeQChartZ.0.Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQStayCheckpoint	_private.NativeQStayCheckpoint.0.Poincare4D.NativeRelativeCriticalSwap.NativeQStayCheckpoint.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQScaleTarget	Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeQChartZ	7
+MODULE	NativeQStayCheckpoint	2
+MODULE	NativeQScaleTarget	7
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+CP1_ONLY_ALL_OWNED_SAFETY_PASS
+@Poincare4D.NativeRelativeCriticalSwap.NativeQStayCheckpoint.native_qstay_from_original : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+      0 < ε →
+        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+            (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+          g p + 2 * ε < g q →
+            ∀ {y : Fin 5 → ℝ},
+              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε →
+                have ε₁ := ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2;
+                have ν := ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2;
+                have c₁ := g p + ε₁;
+                have c₂ := g q - ν;
+                have η := min (ε₁ - (D.chart p hp).r₀ ^ 2 / 2) (ν - (D.chart q hq).r₀ ^ 2 / 2) / 2;
+                ↑(D.chart q hq).χ y ∈
+                    Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq
+                      (c₁ - η) (c₂ + η) c₂ →
+                  ∀ s ∈ Set.uIcc 0 (g (↑(D.chart q hq).χ y) - c₂),
+                    F.flow s (↑(D.chart q hq).χ y) ∈
+                      ↑(D.chart q hq).χ ''
+                        {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < D.rm q hq}
+'Poincare4D.NativeRelativeCriticalSwap.NativeQStayCheckpoint.native_qstay_from_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.flow_segment_mem_qChartBall_of_raw : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε ε₁ ν c₁ c₂ η : ℝ},
+      0 < ε →
+        8 * ε < D.rm q hq ^ 2 →
+          ε / 2 < ε₁ →
+            ε / 2 < ν →
+              η < ε / 2 →
+                c₁ = g p + ε₁ →
+                  c₂ = g q - ν →
+                    g p + 2 * ε < g q →
+                      ∀ {y : Fin 5 → ℝ},
+                        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε →
+                          g (↑(D.chart q hq).χ y) ∈ Set.Ioo (c₁ - η) (c₂ + η) →
+                            ∀ s ∈ Set.uIcc 0 (g (↑(D.chart q hq).χ y) - c₂),
+                              F.flow s (↑(D.chart q hq).χ y) ∈
+                                Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq
+@Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.nativeQScaleTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
