@@ -1,0 +1,73 @@
+'Poincare4D.GroupRingSignPairingConsumers.exact_raw_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.GroupRingSignPairingConsumers.exact_expanded_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.GroupRingSignPairing.exists_label_preserving_opposite_pairing' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.GroupRingSignPairing.exists_label_preserving_opposite_pairing.{u_1, u_2} : ∀ {I : Type u_1}
+  {G : Type u_2} [inst : Fintype I] [Group G] (label : I → G) (sign : I → ℤ),
+  (∀ (i : I), sign i = 1 ∨ sign i = -1) →
+    ∑ i, Finsupp.single (label i) (sign i) = 0 →
+      ∃ σ,
+        Function.Involutive ⇑σ ∧
+          (∀ (i : I), σ i ≠ i) ∧ (∀ (i : I), label (σ i) = label i) ∧ ∀ (i : I), sign (σ i) = -sign i :=
+fun {I} {G} [Fintype I] [Group G] label sign hsign hzero =>
+  have hfiber := fun g =>
+    OppositeSignPairing.exists_opposite_sign_pairing (fun i => sign ↑i) (fun i => hsign ↑i)
+      (GroupRingSignPairing.fiber_subtype_sum_zero label sign hzero g);
+  let τg := fun g => (hfiber g).choose;
+  have hτg_invol := fun g => (Exists.choose_spec (hfiber g)).left;
+  have hτg_ne := fun g => (Exists.choose_spec (hfiber g)).right.left;
+  have hτg_sign := fun g => (Exists.choose_spec (hfiber g)).right.right;
+  let e := Equiv.sigmaFiberEquiv label;
+  let tauSigma := Equiv.sigmaCongrRight τg;
+  let σ := e.symm.trans (tauSigma.trans e);
+  have htauSigma_apply := fun g i => Equiv.sigmaCongrRight_apply τg ⟨g, i⟩;
+  have hσ_apply := fun i => Eq.refl (σ i);
+  have htauSigma_invol := fun p =>
+    Sigma.casesOn p fun g j =>
+      Eq.mpr (id (congrArg (fun _a => _a = ⟨g, j⟩) (htauSigma_apply (tauSigma ⟨g, j⟩).fst (tauSigma ⟨g, j⟩).snd)))
+        (Eq.mpr (id (congrArg (fun _a => ⟨_a.fst, (τg _a.fst) _a.snd⟩ = ⟨g, j⟩) (htauSigma_apply g j)))
+          (Eq.mpr (id (congrArg (fun _a => ⟨⟨g, (τg g) j⟩.fst, _a⟩ = ⟨g, j⟩) (hτg_invol g j)))
+            (Eq.refl ⟨⟨g, (τg g) j⟩.fst, j⟩)));
+  have htauSigma_fixed := fun p hp =>
+    Sigma.casesOn (motive := fun x => tauSigma x = x → False) p
+      (fun g j hp =>
+        have h3 :=
+          Eq.mp
+            (Eq.trans
+              (Eq.trans (congrFun' (congrArg Eq (Equiv.sigmaCongrRight_apply τg ⟨g, j⟩)) ⟨g, j⟩)
+                (Sigma.mk.injEq g ((τg g) j) g j))
+              (Eq.trans (congr (congrArg And (eq_self g)) (heq_eq_eq ((τg g) j) j)) (true_and ((τg g) j = j))))
+            hp;
+        hτg_ne g j h3)
+      hp;
+  have hlabel_e := fun p => Sigma.casesOn p fun g snd => Subtype.casesOn snd fun j hj => hj;
+  have hsign_e := fun p => Eq.refl (sign (e p));
+  have hlabel_tauSigma := fun p =>
+    Sigma.casesOn p fun g j =>
+      Eq.mpr (id (congrArg (fun _a => _a.fst = ⟨g, j⟩.fst) (htauSigma_apply g j))) (Eq.refl ⟨g, (τg g) j⟩.fst);
+  have hsign_tauSigma := fun p =>
+    Sigma.casesOn p fun g j =>
+      Eq.mpr (id (congrArg (fun _a => sign ↑_a.snd = -sign ↑⟨g, j⟩.snd) (htauSigma_apply g j))) (hτg_sign g j);
+  Exists.intro σ
+    ⟨fun i =>
+      have h := htauSigma_invol (e.symm i);
+      Eq.mpr (id (congrArg (fun _a => _a = i) (hσ_apply (σ i))))
+        (Eq.mpr (id (congrArg (fun _a => e (tauSigma (e.symm _a)) = i) (hσ_apply i)))
+          (Eq.mpr (id (congrArg (fun _a => e (tauSigma _a) = i) (Equiv.symm_apply_apply e (tauSigma (e.symm i)))))
+            (Eq.mpr (id (congrArg (fun _a => e _a = i) h))
+              (Eq.mpr (id (congrArg (fun _a => _a = i) (Equiv.apply_symm_apply e i))) (Eq.refl i))))),
+      ⟨fun i hfix =>
+        have h1 :=
+          have h2 := congrArg (⇑e.symm) hfix;
+          Eq.mp (congrArg (fun _a => _a = e.symm i) (Equiv.symm_apply_apply e (tauSigma (e.symm i))))
+            (Eq.mp (congrArg (fun _a => e.symm _a = e.symm i) (hσ_apply i)) h2);
+        htauSigma_fixed (e.symm i) h1,
+        ⟨fun i =>
+          Eq.mpr (id (congrArg (fun _a => label _a = label i) (hσ_apply i)))
+            (Trans.trans (Trans.trans (hlabel_e (tauSigma (e.symm i))) (hlabel_tauSigma (e.symm i))) rfl),
+          fun i =>
+          Eq.mpr (id (congrArg (fun _a => sign _a = -sign i) (hσ_apply i)))
+            (Trans.trans (Trans.trans (hsign_e (tauSigma (e.symm i))) (hsign_tauSigma (e.symm i))) rfl)⟩⟩⟩

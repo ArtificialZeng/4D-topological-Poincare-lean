@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-204-group-ring-sign-pairing/GroupRingSignPairingTarget.lean:35:5: warning: Variable name `hsign` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hsign
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-204-group-ring-sign-pairing/GroupRingSignPairingTarget.lean:36:5: warning: Variable name `hzero` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hzero
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+existsLabelPreservingOppositePairingTarget : Prop
+def Poincare4D.GroupRingSignPairingTargets.existsLabelPreservingOppositePairingTarget.{u_1, u_2} : Prop :=
+∀ {I : Type u_1} {G : Type u_2} [inst : Fintype I] [Group G] (label : I → G) (sign : I → ℤ),
+  (∀ (i : I), sign i = 1 ∨ sign i = -1) →
+    ∑ i, Finsupp.single (label i) (sign i) = 0 →
+      ∃ σ,
+        Function.Involutive ⇑σ ∧
+          (∀ (i : I), σ i ≠ i) ∧ (∀ (i : I), label (σ i) = label i) ∧ ∀ (i : I), sign (σ i) = -sign i
