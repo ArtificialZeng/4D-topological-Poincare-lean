@@ -1592964,6 +1592964,19 @@
       "leader": "claude",
       "deepseek_candidate": "38ab810cd25b8138c1226b45f42e844e2d5f5610",
       "new_codex_dispatch": false
+    },
+    {
+      "at": "2026-10-21T19:17:41.902826+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY",
+      "candidate_sha": "10101b38d63cb50133b91f4bc9d510d0f86aaff4",
+      "record_sha256": "08a882ddc6d67593444e7ba2f63d86995dfa277b94f977dc0a712e1446a090c1"
+    },
+    {
+      "at": "2026-10-21T19:17:41.902866+00:00",
+      "kind": "existing_codex_author_task_checkpoint_for_claude_lead",
+      "candidate_sha": "10101b38d63cb50133b91f4bc9d510d0f86aaff4",
+      "no_new_dispatch": true
     }
   ],
   "milestones": [
@@ -1593953,7 +1593966,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-21T19:08:40.168086+00:00",
+  "updated_at": "2026-10-21T19:17:41.902871+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643299,6 +1643312,94 @@
       "status": "AUTHOR_COMPILED_EXACT_ORIGINAL_QREGION_FINITE_EXIT",
       "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9",
       "next_step": "Actual q-ball successor; local Q exit is not whole ball/strip cancellation/DET/product."
+    },
+    "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY": {
+      "id": "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-P-AXIAL-ANNULUS-EXIT",
+        "DS-201-NATIVE-POUTER-MIDDLE",
+        "CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY"
+      ],
+      "created_at": "2026-10-21T19:17:41.797212+00:00",
+      "existing_author_task_completion_checkpoint": true,
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "import NativePFirstAxialEntry\nimport NativePAxialAnnulusExitTarget\nimport NativeMiddleCarrierCharacterization\n\n/-! Specification ONLY: the missing actual outer-face/barrier connection,\nreference CancelFlow2025--2105. Finite annulus exit does not itself supply\nthis entry or its whole stay segment. No exit/stay/entry premise is added. -/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativePBallMiddleNextTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen CanonicalCancelConsts CancelBufferCone GoodCancelConsts NativeFullCancelConstsTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\n/-- The first-entry and annulus-exit domains are literally the same set.\nThis acceptance identity adds no dynamical theorem. -/\ntheorem annulus_domain_defeq [T2Space P]\n    {p q : CappedCylinder (U:Set P)}\n    {D : GradientLikeStrip fiveModel g a b {p,q}} {F : RelativeGradientFlow D}\n    {hp : p∈({p,q}:Finset (CappedCylinder (U:Set P)))}\n    {hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))} {ε : ℝ}\n    (C : CanonicalBufferCone D F hp hq ε) (K : NativeFullCancelConsts C.data C.σ ε) (ρs : ℝ) :\n    NativePFirstAxialEntryTargets.pAxialAnnulus C K ρs=\n      NativePAxialAnnulusExitTargets.pAxialAnnulus C K ρs := rfl\n\n/-- Same actual raw D/F/C/K/G/Phi and the already-chosen rhoS/cut control.\nThe actual middle carrier and lo2 entry, and the WHOLE preceding annulus\nsegment, are conclusions. No successful annulus exit is a raw premise. -/\ndef nativePAxialAnnulusReachMiddleTarget [_instT2 : T2Space P] : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)\n    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}\n    (hε : 0<ε)\n    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)\n    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε)\n    (_G : NativeGood C K hg hε hchart hlt)\n    (ρs : ℝ) (_hAs : C.data.ρA≤ρs) (_hsB : ρs<C.data.ρB)\n    (_hcut : ∀ y : Fin 5→ℝ, morseNorm 5 y≤ρs →\n      9/10≤CancelModel.ψp C.data.ρA C.data.ρB y)\n    (Φ : Flow ℝ (CappedCylinder (U:Set P))),\n    let k := GoodCancelConsts.parameters C K hg hε hchart hlt\n    (∀ z, IsMIntegralCurve (fun t=>Φ t z) k.field) →\n    ∀ x∈NativePFirstAxialEntryTargets.pAxialAnnulus C K ρs,\n      ∃ t : ℝ, 0≤t ∧\n        Φ t x∈k.middle.carrier∩g ⁻¹' Icc k.middle.lo₂ k.middle.hi₁ ∧\n        g (Φ t x)=k.middle.lo₂ ∧\n        ∀ s∈Icc 0 t, Φ s x∈NativePFirstAxialEntryTargets.pAxialAnnulus C K ρs\n\n#check @nativePAxialAnnulusReachMiddleTarget\n#print nativePAxialAnnulusReachMiddleTarget\n#check @annulus_domain_defeq\n#check @PFirstAxialEntry.nativePFirstAxialEntryTarget_holds\n#check @PAxialAnnulusGeometry.inner_sphere_dot_positive\n#check @PNormalizedDefect.nativePNormalizedDefectTarget_holds\n#check @NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube\n#check @PFirstAxialEntry.morseNormSq_rate\n#check @PFirstAxialEntry.exists_first_time\n#check @NativeCancelFlowLaws.exists_canonical_field_flow\nend Poincare4D.NativeRelativeCriticalSwap.NativePBallMiddleNextTargets\n",
+      "mathematical_source": "Original CancelFlow2032-2105, actual annulus barriers/first outer hit and DS201 physical middle identification",
+      "development_candidates": {
+        "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY": {
+          "10101b38d63cb50133b91f4bc9d510d0f86aaff4": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY",
+            "candidate_sha": "10101b38d63cb50133b91f4bc9d510d0f86aaff4",
+            "base_sha": "aa38b67d575d3d336718951c14b71faf4451cee9",
+            "sources": {
+              "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/NativePAnnulusMiddleEntryTarget.lean": "355bb56421f6f4b4bbab4e24acced3a0d1d6f0cab50b4d876a4b13e7eab05a44",
+              "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/NativePAnnulusMiddleEntryHelpers.lean": "24566fb622e9df96dac253afa667f5c1b9f192cee51d5b48cc0848cb06141467",
+              "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/NativePAnnulusMiddleEntryFinal.lean": "ef3b703ffa4f151c6c88934fe1b2fc632a9b5453e90d6b0f1255ff71cae84f1d",
+              "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/NativePAnnulusMiddleEntryCore.lean": "62a1acaae153aea35f84b0eafdb4dc8a4625dfaa78b11b7a331a7631240742f5",
+              "research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/AuditPAnnulusMiddleEntry.lean": "c54aaec96c9a15cda5e22295f6ccefc9d7250a107e30e10b21d13fb4b5a5de9f"
+            },
+            "build": {
+              "module": "AuditPAnnulusMiddleEntry",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/source/AuditPAnnulusMiddleEntry.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/objects/AuditPAnnulusMiddleEntry.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery",
+              "started_at": "2026-10-21T19:08:26.112495+00:00",
+              "finished_at": "2026-10-21T19:12:19.564934+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "c54aaec96c9a15cda5e22295f6ccefc9d7250a107e30e10b21d13fb4b5a5de9f",
+              "source_sha256_after": "c54aaec96c9a15cda5e22295f6ccefc9d7250a107e30e10b21d13fb4b5a5de9f",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/build/AuditPAnnulusMiddleEntry-001.source.lean.txt",
+              "source_snapshot_sha256": "c54aaec96c9a15cda5e22295f6ccefc9d7250a107e30e10b21d13fb4b5a5de9f",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/build/AuditPAnnulusMiddleEntry-001.log",
+              "log_sha256": "3486c228584b72f387b950a396044de49f57be77e3836b8cf2a441fca84e124a",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/environment/full_environment.json",
+              "environment_sha256": "dcbf9487d33c466ae8a46c47320d6a2aa28cc0ee70db88e45a5294a5d57db6ab",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_annulus_middle_entry_recovery/objects/AuditPAnnulusMiddleEntry.olean",
+              "olean_sha256": "5bd80579f426ca131c6d340f8d9ea6c15e065e8074c23dd176b6cad490e9ee01"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CL-NATIVE-P-AXIAL-ANNULUS-EXIT",
+                "candidate_sha": "b270165665c00195cdc03e87749e77351f7071fe"
+              },
+              {
+                "task_id": "DS-201-NATIVE-POUTER-MIDDLE",
+                "candidate_sha": "38ab810cd25b8138c1226b45f42e844e2d5f5610"
+              },
+              {
+                "task_id": "CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY",
+                "candidate_sha": "42f143de78731bfd6d66b7a08129fa4eca6544f5"
+              }
+            ],
+            "record_sha256": "08a882ddc6d67593444e7ba2f63d86995dfa277b94f977dc0a712e1446a090c1",
+            "recorded_at": "2026-10-21T19:17:41.902802+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY": "10101b38d63cb50133b91f4bc9d510d0f86aaff4"
+      },
+      "status": "AUTHOR_COMPILED_ORIGINAL_ANNULUS_MIDDLE_FINAL005_ALL25",
+      "candidate_sha": "10101b38d63cb50133b91f4bc9d510d0f86aaff4",
+      "next_step": "Claude leader chooses successors. Whole p-ball and global cancellation remain unproved."
     }
   },
   "recovery": {
