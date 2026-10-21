@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T16:07:57.009206+00:00
+Updated: 2026-10-21T16:12:37.285808+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual same-session Git ACK plus current targeted source-reading tools verified; no permission wait |
+| claude | AVAILABLE | 2026-10-21T07:57:16.724780+00:00 | Actual same-session final proof and SHA handoff observed; next real full-carrier producer target being frozen |
 | deepseek | AVAILABLE | 2026-10-21T16:02:44.110538+00:00 | Actual prior DS193 child and runner ended after finite STEP_LIMIT; no auth/quota fault, different exact DS194 ready. WIP preserved. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-OTHERARM-ROBUST-ESCAPE | claude | IN_PROGRESS | Existing same-author exact bounded otherarm proof contract; actual ACK and tool activity observed, no new proof source or theorem result yet recorded. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -974,8 +973,8 @@ External reservation CX-ACTUAL-CANONICAL-PBALL-FIELD: AUTHOR_COMPILED_STD3_SCOPE
 External reservation CX-ACTUAL-CANONICAL-QAXIS-FIELD: AUTHOR_COMPILED_STD3_SCOPED_SEMANTIC_PASS — 
 External reservation DS-192-NATIVE-SHEET-NEIGHBORHOOD: EXACT_RAW_CONE_SHEET_NEIGHBORHOOD_READY — 
 External reservation development-pull-2b974529a437445f84f9919eefec3d8f: HANDED_OFF — Author compiled 614953d10e6ca647daf4820cc9a2190302ca058f
-External reservation CL-NATIVE-OTHERARM-ROBUST-ESCAPE: ACTUAL_ACK_TOOLS — 
-External reservation DS-193-NATIVE-MIDDLE-TUBE-BASIN: UNCOMPILED_DRAFT_TRANSFERRED_TO_ISOLATED_CODEX — 
+External reservation CL-NATIVE-OTHERARM-ROBUST-ESCAPE: AUTHOR_COMPILED_EXACT_THREE_TARGETS — 
+External reservation DS-193-NATIVE-MIDDLE-TUBE-BASIN: EXACT_ORIGINAL_TARGETS_AUTHOR_COMPILED_JOINT_CODEX_RECOVERY — 
 External reservation development-pull-8bfaa7d34fdd46a6b787bc1359744493: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-193-native-middle-tube-basin/READY_FOR_COMMIT.json'
 External reservation DS-194-NATIVE-SMALL-FULL-CONSTS: EXACT_INDEPENDENT_SUCCESSOR_AFTER_REAL_DS193_STOP — 
 External reservation development-pull-3a50866649e94d7bb7e0fad63e7be79b: HANDED_OFF — Author compiled 21b50022e3873ec2978211865128884150e56703
