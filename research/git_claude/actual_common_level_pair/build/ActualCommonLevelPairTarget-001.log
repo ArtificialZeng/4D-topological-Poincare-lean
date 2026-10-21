@@ -1,0 +1,182 @@
+def Poincare4D.ActualCommonLevelPair.cp1Target : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Poincare4D.Euclidean4 P] →
+      (U : Opens P) → (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U g =>
+  ∀ {c₂ c₃ : ℝ}
+    (D₂ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+        Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (D₃ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (hlt : c₂ < c₃),
+    ∃ D₂' D₃' a b,
+      D₂' = Poincare4D.RegularMorseSphereLevels.gapChart D₂ ⋯ ∧
+        D₃' = Poincare4D.RegularMorseSphereLevels.gapChart D₃ ⋯ ∧
+          (D₂'.χ = D₂.χ ∧ D₂'.p = D₂.p) ∧
+            (D₃'.χ = D₃.χ ∧ D₃'.p = D₃.p) ∧
+              (D₂'.R = Poincare4D.RegularMorseSphereLevels.gapRadius D₂ (c₃ - c₂) ∧
+                  D₂'.smoothRadius = Poincare4D.RegularMorseSphereLevels.gapRadius D₂ (c₃ - c₂) ∧
+                    D₂'.ε = Poincare4D.RegularMorseSphereLevels.gapRadius D₂ (c₃ - c₂) ^ 2 / 4) ∧
+                (D₃'.R = Poincare4D.RegularMorseSphereLevels.gapRadius D₃ (c₃ - c₂) ∧
+                    D₃'.smoothRadius = Poincare4D.RegularMorseSphereLevels.gapRadius D₃ (c₃ - c₂) ∧
+                      D₃'.ε = Poincare4D.RegularMorseSphereLevels.gapRadius D₃ (c₃ - c₂) ^ 2 / 4) ∧
+                  (0 < D₂'.R ∧ D₂'.R ≤ D₂.R ∧ D₂'.smoothRadius ≤ D₂.smoothRadius ∧ D₂'.R ≤ 1 ∧ D₂'.R ≤ c₃ - c₂) ∧
+                    (0 < D₃'.R ∧ D₃'.R ≤ D₃.R ∧ D₃'.smoothRadius ≤ D₃.smoothRadius ∧ D₃'.R ≤ 1 ∧ D₃'.R ≤ c₃ - c₂) ∧
+                      (∀ (y : DifferentialGeometry.Topology.Morse.MorseModel 5),
+                          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ D₂'.R →
+                            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ D₂.R ∧
+                              ↑D₂'.χ y = ↑D₂.χ y ∧
+                                y ∈ D₂.χ.source ∧
+                                  g (↑D₂.χ y) =
+                                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm
+                                      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ y) ∧
+                        (∀ (y : DifferentialGeometry.Topology.Morse.MorseModel 5),
+                            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ D₃'.R →
+                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ D₃.R ∧
+                                ↑D₃'.χ y = ↑D₃.χ y ∧
+                                  y ∈ D₃.χ.source ∧
+                                    g (↑D₃.χ y) =
+                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm
+                                        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ y) ∧
+                          Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' =
+                              Poincare4D.RegularMorseSphereLevels.gapRadius D₂ (c₃ - c₂) / 4 ∧
+                            Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' =
+                                Poincare4D.RegularMorseSphereLevels.gapRadius D₃ (c₃ - c₂) ^ 2 / 16 ∧
+                              (c₂ < c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2 ∧
+                                  c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2 < (c₂ + c₃) / 2 ∧
+                                    (c₂ + c₃) / 2 < c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' ∧
+                                      c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' < c₃) ∧
+                                a = c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2 ∧
+                                  b = c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' ∧
+                                    Icc a b ⊆ Ioo c₂ c₃ ∧ (c₂ + c₃) / 2 ∈ Ioo a b
+def Poincare4D.ActualCommonLevelPair.cp2Target : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        (U : Opens P) → (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) → (P → ℝ) → (↥U → ℝ) → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] U g f₀
+    f₁ =>
+  ∀ (A : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁) {c₂ c₃ : ℝ}
+    (D₂ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+        Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (D₃ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (G : Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c₃),
+    have D₂' := Poincare4D.RegularMorseSphereLevels.gapChart D₂ ⋯;
+    have D₃' := Poincare4D.RegularMorseSphereLevels.gapChart D₃ ⋯;
+    have m := (c₂ + c₃) / 2;
+    ∃ a b,
+      ∃ (hs₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2 ∈ Icc a b) (hs₃ :
+        c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' ∈ Icc a b) (hm : m ∈ Icc a b),
+        a = c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2 ∧
+          b = c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃' ∧
+            Icc a b ⊆ Ioo c₂ c₃ ∧
+              (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g x ∈ Icc a b →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                        Poincare4D.NativeComparisonTransport.nativeModel g x) ∧
+                (∀ (p : P),
+                    g ((Poincare4D.ProperCobordism.bottom ↑U) p) ∈ Icc a b →
+                      ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4)
+                          (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p) ∧
+                  (∀ (p : ↥U),
+                      g ((Poincare4D.ProperCobordism.top ↑U) p) ∈ Icc a b →
+                        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4)
+                            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p) ∧
+                    ∃ (R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b),
+                      ∃ B,
+                        Poincare4D.FramedSphereTransport.HasBandBeltFramedTransport B D₂' hs₂ m hm ∧
+                          Poincare4D.FramedSphereTransport.HasBandAttachingFramedTransport B D₃' hs₃ m hm ∧
+                            (have x :=
+                                Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯
+                                  (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2) hs₂;
+                              have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯ m hm;
+                              ∀
+                                (z :
+                                  Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                    (Poincare4D.ProperMorseHandleAttachment.handleRadius D₂')),
+                                ↑((Poincare4D.FramedSphereTransport.bandBeltTube D₂' hs₂ B m hm) z) =
+                                    (B.maps (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2) hs₂ m
+                                        hm)
+                                      (Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂' z) ∧
+                                  (↑↑((Poincare4D.FramedSphereTransport.bandBeltTube D₂' hs₂ B m hm) z) ∈
+                                        range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                      ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂' z) ∈
+                                        range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                    (↑↑((Poincare4D.FramedSphereTransport.bandBeltTube D₂' hs₂ B m hm) z) ∈
+                                        range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                      ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂' z) ∈
+                                        range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                              (have x :=
+                                  Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯
+                                    (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2) hs₂;
+                                have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯ m hm;
+                                ∀
+                                  (y :
+                                    ↥(Poincare4D.FramedSphereTransport.transportedTubeOpen
+                                        (B.maps (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2)
+                                          hs₂ m hm)
+                                        (Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g D₂'))),
+                                  ∃ (h :
+                                    (Diffeomorph.symm
+                                          (B.maps (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2)
+                                            hs₂ m hm))
+                                        ↑y ∈
+                                      Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g D₂'),
+                                    (Diffeomorph.symm (Poincare4D.FramedSphereTransport.bandBeltTube D₂' hs₂ B m hm))
+                                        y =
+                                      Poincare4D.ActualSmoothMorseNormalProducts.beltTubeInverseOnOpen U g D₂'
+                                        ⟨(Diffeomorph.symm
+                                              (B.maps
+                                                (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂' ^ 2 / 2)
+                                                hs₂ m hm))
+                                            ↑y,
+                                          h⟩) ∧
+                                (have x :=
+                                    Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯
+                                      (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃') hs₃;
+                                  have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯ m hm;
+                                  ∀
+                                    (z :
+                                      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                        (Poincare4D.ProperMorseHandleAttachment.handleRadius D₃')),
+                                    ↑((Poincare4D.FramedSphereTransport.bandAttachingTube D₃' hs₃ B m hm) z) =
+                                        (B.maps (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃') hs₃ m hm)
+                                          (Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D₃' z) ∧
+                                      (↑↑((Poincare4D.FramedSphereTransport.bandAttachingTube D₃' hs₃ B m hm) z) ∈
+                                            range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                          ↑(Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D₃' z) ∈
+                                            range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                        (↑↑((Poincare4D.FramedSphereTransport.bandAttachingTube D₃' hs₃ B m hm) z) ∈
+                                            range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                          ↑(Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D₃' z) ∈
+                                            range ⇑(Poincare4D.ProperCobordism.top ↑U))) ∧
+                                  have x :=
+                                    Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯
+                                      (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃') hs₃;
+                                  have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R ⋯ m hm;
+                                  ∀
+                                    (y :
+                                      ↥(Poincare4D.FramedSphereTransport.transportedTubeOpen
+                                          (B.maps (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃') hs₃ m
+                                            hm)
+                                          (Poincare4D.ActualSmoothMorseNormalProducts.attachingTubeOpen U g D₃'))),
+                                    ∃ (h :
+                                      (Diffeomorph.symm
+                                            (B.maps (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃') hs₃ m
+                                              hm))
+                                          ↑y ∈
+                                        Poincare4D.ActualSmoothMorseNormalProducts.attachingTubeOpen U g D₃'),
+                                      (Diffeomorph.symm
+                                            (Poincare4D.FramedSphereTransport.bandAttachingTube D₃' hs₃ B m hm))
+                                          y =
+                                        Poincare4D.ActualSmoothMorseNormalProducts.attachingTubeInverseOnOpen U g D₃'
+                                          ⟨(Diffeomorph.symm
+                                                (B.maps (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃')
+                                                  hs₃ m hm))
+                                              ↑y,
+                                            h⟩
