@@ -295,7 +295,7 @@ class Supervisor:
                     'selected_task_ids': selected.get('task_ids')}
         # Leave the existing worker's full 1200s limit unchanged. Do not begin
         # a new call close to the supervisor deadline; allow host handoff time.
-        if self.max_seconds - self.elapsed() < 1500:
+        if self.max_seconds is not None and self.max_seconds - self.elapsed() < 1500:
             return {'status': 'WALL_BUDGET_REACHED', 'reason': 'Less than 1200s worker + 300s host margin remains'}
         return {'status': 'READY', 'task': expected}
 

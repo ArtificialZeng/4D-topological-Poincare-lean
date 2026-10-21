@@ -1,0 +1,47 @@
+{
+  "status": "READY_FOR_ROOT",
+  "created_at_utc": "2026-10-21T09:20:43.525700+00:00",
+  "task": "Bounded uncapped-wall-time successor inspection repair",
+  "write_allowlist": [
+    "tools/dsh_goal_supervisor.py",
+    "tests/test_dsh_goal_supervisor.py",
+    "coord/monitoring/dsh-supervisor-uncapped-wall-guard-repair-20261021T092043Z.json"
+  ],
+  "change": "Guard host-margin arithmetic with self.max_seconds is not None; no local wall cap now allows READY successor inspection without TypeError.",
+  "regression": "New isolated fake Engine/clock test marks T1 author-compiled, advances the fake clock by one year, and requires T2 READY with state unchanged and no queue or runner call. Existing wall-margin test now explicitly supplies max_seconds=7200.",
+  "reproduction": {
+    "command": "python3 -B -m unittest discover -s tests -p test_dsh_goal_supervisor.py -k uncapped_wall_time -v",
+    "exit_code": 1,
+    "tests": 1,
+    "result": "FAILED (errors=1)",
+    "failure": "tools/dsh_goal_supervisor.py:298: TypeError: unsupported operand type(s) for -: NoneType and float"
+  },
+  "focused_validation": {
+    "command": "python3 -B -m unittest discover -s tests -p test_dsh_goal_supervisor.py -v",
+    "exit_code": 0,
+    "tests": 21,
+    "output_summary": "Ran 21 tests in 0.041s; OK",
+    "fixtures": "Only temporary fake Engine/clock/queue/process fixtures; no real supervisor or queue run."
+  },
+  "safeguards_preserved": [
+    "Existing per-call 1200-second limit and 300-second host margin when a local wall cap is configured",
+    "Explicit local call limits",
+    "Worker/provider/auth/quota pauses",
+    "Live process and active lease exclusion",
+    "Lock recheck before claim",
+    "No automatic retry of blocked children"
+  ],
+  "no_changes_to": [
+    "DS179 active task",
+    "coord/orchestrator/state.json",
+    "scheduler config",
+    "mathematical sources",
+    "model/provider routes"
+  ],
+  "no_git_operations": true,
+  "no_real_supervisor_queue_model_or_UI_calls": true,
+  "sha256": {
+    "tools/dsh_goal_supervisor.py": "c333f104877ab2cb4995c9d1ced7f5f718a485b9c76633e3a6ecf7b55ce9dcd6",
+    "tests/test_dsh_goal_supervisor.py": "1f4fc2e172069c4b935540238669fce67011f09094daaee6c285facb9135e3d5"
+  }
+}

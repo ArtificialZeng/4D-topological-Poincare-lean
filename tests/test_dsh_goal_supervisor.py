@@ -235,8 +235,24 @@ class SupervisorTests(unittest.TestCase):
         self.assertEqual(restarted.run()['status'], 'CALL_BUDGET_REACHED')
         self.assertEqual(self.calls, ['T1'])
 
+    def test_uncapped_wall_time_keeps_ready_successor_available(self):
+        self.engine.state['external_reservations']['T1'].update(
+            state='SUBMITTED', status='SUBMITTED', author_compiled=True)
+        queue = mock.Mock(side_effect=AssertionError('Inspection must not dispatch'))
+        runner = mock.Mock(side_effect=AssertionError('Inspection must not start a process'))
+        supervisor = self.supervisor(queue=queue, runner=runner)
+        self.assertIsNone(supervisor.max_seconds)
+        self.clock.value = 365 * 24 * 60 * 60
+        before = copy.deepcopy(self.engine.state)
+
+        self.assertEqual(supervisor.inspect(), {'status': 'READY', 'task': 'T2'})
+        self.assertEqual(self.engine.state, before)
+        queue.assert_not_called()
+        runner.assert_not_called()
+        self.assertFalse(self.calls)
+
     def test_wall_and_host_margin_prevent_late_new_calls(self):
-        supervisor = self.supervisor()
+        supervisor = self.supervisor(max_seconds=7200)
         self.clock.value = 6000
         self.assertEqual(supervisor.run(once=True)['status'], 'WALL_BUDGET_REACHED')
         self.assertFalse(self.calls)
