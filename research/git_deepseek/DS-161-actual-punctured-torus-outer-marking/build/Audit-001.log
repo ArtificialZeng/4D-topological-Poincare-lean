@@ -1,0 +1,204 @@
+AUDIT	Poincare4D.ActualPuncturedTorusOuterMarking.floor_inv_inner_circle_norm8	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualPuncturedTorusOuterMarking.floor_inv_inner_circle	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualPuncturedTorusOuterMarking	2
+COUNT	2
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualPuncturedTorusOuterMarking.floor_inv_inner_circle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPuncturedTorusOuterMarking.floor_inv_inner_circle_norm8' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualPuncturedTorusOuterMarking.floor_inv_inner_circle : ∀ (s : Bool)
+  (w : ↑Poincare4D.ActualPuncturedTorusQuadrant.quarterLift),
+  ‖↑w‖ = 1 / 40 →
+    ↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+          (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w)) =
+      (Poincare4D.ActualBoundaryPsi.TorusCore.thF', (5 * ↑w)⁻¹) :=
+fun s w hw =>
+  let q := (5 * ↑w)⁻¹;
+  Eq.mpr
+    (id
+      (congrArg
+        (fun _a =>
+          ↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+                (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w)) =
+            (Poincare4D.ActualBoundaryPsi.TorusCore.thF', _a))
+        (have this := rfl;
+        this)))
+    (have hq := rfl;
+    have hw0 := fun h =>
+      False.elim
+        (Eq.mp
+          (eq_false
+            (Mathlib.Meta.NormNum.isNNRat_eq_false
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+              (Mathlib.Meta.NormNum.isNNRat_div
+                (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                  (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40))))
+                  (Eq.refl (Nat.mul 1 1)) (Eq.refl 40)))
+              (Eq.refl false)))
+          (Eq.mp (congrArg (fun _a => _a = 1 / 40) norm_zero) (Eq.mp (congrArg (fun _a => ‖_a‖ = 1 / 40) h) hw)));
+    have hqnorm :=
+      Eq.mpr (id (congrArg (fun _a => ‖_a‖ = 8) hq))
+        (Eq.mpr (id (congrArg (fun _a => _a = 8) (norm_inv (5 * ↑w))))
+          (Eq.mpr (id (congrArg (fun _a => _a⁻¹ = 8) (norm_mul 5 ↑w)))
+            (Eq.mpr (id (congrArg (fun _a => (‖5‖ * _a)⁻¹ = 8) hw))
+              (of_eq_true
+                (Eq.trans
+                  (Eq.trans
+                    (congrFun'
+                      (congrArg Eq
+                        (Eq.trans
+                          (Eq.trans
+                            (congrArg Inv.inv
+                              (Eq.trans
+                                (congr (congrArg HMul.hMul (Complex.norm_ofNat 5))
+                                  (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                                    (Mathlib.Meta.NormNum.isNNRat_div
+                                      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40))))
+                                        (Eq.refl (Nat.mul 1 1)) (Eq.refl 40)))
+                                    Nat.cast_one (Eq.refl 40)))
+                                (Mathlib.Meta.NormNum.IsNNRat.to_eq
+                                  (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 5)))
+                                    (Mathlib.Meta.NormNum.isNNRat_div
+                                      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                                        (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 40))))
+                                        (Eq.refl (Nat.mul 1 1)) (Eq.refl 40)))
+                                    (Eq.refl (Nat.mul 5 1)) (Eq.refl 40))
+                                  Nat.cast_one (Eq.refl 8))))
+                            (inv_div 1 8))
+                          (Mathlib.Meta.NormNum.IsNat.to_eq
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_div
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                  (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))
+                                    (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                                      (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                        (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))))
+                                    (Eq.refl 8)))))
+                            (Eq.refl 8))))
+                      8)
+                    (eq_self 8))
+                  (eq_true True.intro))))));
+    have hqpage :=
+      Poincare4D.ActualBoundaryPsi.TorusCore.mem_floorPage_of_ring
+        (Eq.mpr (id (congrArg (fun _a => 2 ≤ _a) hqnorm))
+          (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)) (Eq.refl true)))
+        (Eq.mpr (id (congrArg (fun _a => _a ≤ 8) hqnorm)) (le_refl 8));
+    let x := (Poincare4D.ActualBoundaryPsi.TorusCore.thF', q);
+    have hxpage := ⟨rfl, hqpage⟩;
+    have hxsurf := Or.inl hxpage;
+    have hlift :=
+      Eq.mpr (id (congrArg (fun _a => _a = ↑w) (Poincare4D.ActualBoundaryPsi.TorusCore.ringLift.eq_1 q)))
+        (Eq.mpr (id (congrArg (fun _a => (5 * _a)⁻¹ = ↑w) hq))
+          (of_eq_true
+            (Eq.trans
+              (Mathlib.Tactic.FieldSimp.eq_eq_cancel_eq
+                (Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul
+                  (Eq.trans
+                    (congr_arg Inv.inv
+                      (Eq.trans
+                        (congr_arg₂ HMul.hMul rfl
+                          (Eq.trans (congr_arg Inv.inv (Eq.trans (congr_arg₂ HMul.hMul rfl rfl) rfl)) rfl))
+                        rfl))
+                    rfl)
+                  (Eq.trans
+                    (Mathlib.Tactic.FieldSimp.NF.inv_eq_eval
+                      (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval
+                        (Eq.trans (Eq.refl 5) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval 5))
+                        (Mathlib.Tactic.FieldSimp.NF.inv_eq_eval
+                          (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval
+                            (Eq.trans (Eq.refl 5) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval 5))
+                            (Eq.trans (Eq.refl ↑w) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval ↑w))
+                            (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃ (1, ↑w) (mul_one ((1, 5) ::ᵣ []).eval))))
+                        (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₃ (-1, ↑w)
+                          (Mathlib.Tactic.FieldSimp.NF.mul_eq_eval₂ 1 (-1) 5
+                            (one_mul (Mathlib.Tactic.FieldSimp.NF.eval []))))))
+                    (Eq.symm
+                      (Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval 1 (↑w)
+                        (Mathlib.Tactic.FieldSimp.NF.eval_mul_eval_cons_zero
+                          (one_mul (Mathlib.Tactic.FieldSimp.NF.eval []))
+                          (Mathlib.Tactic.FieldSimp.NF.eval_cons_of_pow_eq_zero (of_decide_eq_true (id (Eq.refl true)))
+                            (Mathlib.Meta.NormNum.isNat_eq_false (Mathlib.Meta.NormNum.isNat_ofNat ℂ (Eq.refl 5))
+                              (Mathlib.Meta.NormNum.isNat_ofNat ℂ Nat.cast_zero) (Eq.refl false))
+                            [])))))
+                  rfl (Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst (Eq.symm (div_one 1)) rfl))
+                (Mathlib.Tactic.FieldSimp.eq_mul_of_eq_eq_eq_mul rfl
+                  (Eq.trans (Eq.trans (Eq.refl ↑w) (Mathlib.Tactic.FieldSimp.NF.atom_eq_eval ↑w))
+                    (Eq.symm
+                      (Mathlib.Tactic.FieldSimp.NF.eval_cons_mul_eval 1 (↑w)
+                        (one_mul (Mathlib.Tactic.FieldSimp.NF.eval [])))))
+                  rfl (Mathlib.Tactic.FieldSimp.eq_div_of_eq_one_of_subst (Eq.symm (div_one 1)) rfl))
+                (Mathlib.Tactic.FieldSimp.NF.cons_ne_zero 1 hw0 one_ne_zero))
+              (eq_self 1))));
+    have hchart :=
+      Subtype.ext
+        (Eq.mpr
+          (id
+            (congrArg (fun _a => _a = ↑(Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))
+              (Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo_apply (s ^^ true) ⟨x, hxsurf⟩)))
+          (id
+            (Eq.mpr
+              (id
+                (congrArg (fun _a => _a = ↑(Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))
+                  (Poincare4D.ActualBoundaryPsi.TorusCore.surfChart_page hxpage (s ^^ true))))
+              (id
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => _a = ↑(Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))
+                      (Poincare4D.ActualBoundaryPsi.TorusCore.floorChart_ring
+                        (Eq.mpr (id (congrArg (fun _a => 2 ≤ _a) hqnorm))
+                          (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))
+                            (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8)) (Eq.refl true)))
+                        (Eq.mpr (id (congrArg (fun _a => _a ≤ 8) hqnorm)) (le_refl 8)))))
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => _a = ↑(Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))
+                        (Poincare4D.ActualBoundaryPsi.TorusCore.ringChart.eq_1 q)))
+                    (Eq.mpr
+                      (id
+                        (congrArg
+                          (fun _a =>
+                            Poincare4D.ActualBoundaryPsi.TorusCore.π
+                                (Poincare4D.ActualBoundaryPsi.TorusCore.ringLift q) =
+                              _a)
+                          (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap_val w)))
+                      (Eq.mpr
+                        (id
+                          (congrArg
+                            (fun _a =>
+                              Poincare4D.ActualBoundaryPsi.TorusCore.π _a = Poincare4D.ActualBoundaryPsi.TorusCore.π ↑w)
+                            hlift))
+                        (Eq.refl (Poincare4D.ActualBoundaryPsi.TorusCore.π ↑w))))))))));
+    have hs :=
+      Trans.trans
+        (Eq.mpr
+          (id
+            (congrArg
+              (fun _a =>
+                (Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+                    (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w) =
+                  (Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm _a)
+              hchart))
+          (Eq.refl
+            ((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+              (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))))
+        (Homeomorph.symm_apply_apply (Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)) ⟨x, hxsurf⟩);
+    Eq.mpr (id (congrArg (fun _a => ↑_a = (Poincare4D.ActualBoundaryPsi.TorusCore.thF', q)) hs)) (Eq.refl ↑⟨x, hxsurf⟩))
