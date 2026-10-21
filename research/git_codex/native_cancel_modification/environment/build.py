@@ -30,5 +30,7 @@ receipt={'module':module,'command':command,'cwd':str(root),'started_at':datetime
 if code==0:
     obj=pathlib.Path(command[-1]);receipt.update({'olean_path':str(obj),'olean_sha256':hashof(obj)})
 stem.with_suffix('.json').write_text(json.dumps(receipt,indent=2)+'\n')
-print(output,end='');print('exit_code='+str(code)+' receipt='+str(stem.with_suffix('.json')))
+print(output[:16000],end='');
+if len(output)>16000: print('\n[Console output truncated; full attempt log preserved.]')
+print('exit_code='+str(code)+' receipt='+str(stem.with_suffix('.json')))
 sys.exit(code)

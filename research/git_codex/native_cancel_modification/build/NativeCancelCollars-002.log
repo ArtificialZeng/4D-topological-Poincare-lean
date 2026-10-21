@@ -1,0 +1,189 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_modification/source/NativeCancelCollars.lean:73:20: error: linarith failed to find a contradiction
+case inr.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ k.middle.carrier
+L : a < g p + lowerEps D hp ε - bufferEta D hp hq ε
+R : g q - upperEps D hq ε + bufferEta D hp hq ε < b
+H : g x ∈ Icc (g p + lowerEps D hp ε - bufferEta D hp hq ε / 2) (g q - upperEps D hq ε + bufferEta D hp hq ε / 2)
+he :
+  0 <
+    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2
+a✝ : g x ≤ a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_modification/source/NativeCancelCollars.lean:73:20: error: linarith failed to find a contradiction
+case inr.right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ k.middle.carrier
+L : a < g p + lowerEps D hp ε - bufferEta D hp hq ε
+R : g q - upperEps D hq ε + bufferEta D hp hq ε < b
+H : g x ∈ Icc (g p + lowerEps D hp ε - bufferEta D hp hq ε / 2) (g q - upperEps D hq ε + bufferEta D hp hq ε / 2)
+he :
+  0 <
+    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2
+a✝ : b ≤ g x
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_modification/source/NativeCancelCollars.lean:83:21: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+he :
+  0 <
+    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2
+L : a < g p + lowerEps D hp ε - bufferEta D hp hq ε
+R : g q - upperEps D hq ε + bufferEta D hp hq ε < b
+a✝ : g p + lowerEps D hp ε - bufferEta D hp hq ε / 2 < a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_modification/source/NativeCancelCollars.lean:86:18: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+he :
+  0 <
+    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2
+L : a < g p + lowerEps D hp ε - bufferEta D hp hq ε
+R : g q - upperEps D hq ε + bufferEta D hp hq ε < b
+hac : a ≤ k.middle.c₁ - k.middle.η / 2
+a✝ : b < g q - upperEps D hq ε + bufferEta D hp hq ε / 2
+⊢ False
+failed

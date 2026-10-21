@@ -1,0 +1,72 @@
+import NativeCancelCollarExact
+import NativeCancelGivenSmooth
+import NativeCancelTimeCalculus
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CanonicalCancelConsts CancelBufferCone GoodCancelConsts NativeFullCancelConstsTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+
+open NativeCancelTimeCalculus NativeCancelCollars NativeCancelModificationTargets
+
+/-- The two raw first-hit inputs are the only undischarged proof inputs.
+All collar, smooth-flow and regular-endpoint data must be constructed below
+on the original W and the very same supplied flow. -/
+theorem nativeCancelModificationTarget_of_reach [T2Space P]
+    (HB : nativeReachBottomTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b))
+    (HT : nativeReachTopTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b)) :
+    nativeCancelModificationTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b) := by
+  intro p q D F hg hp hq ε hε hchart hlt C K G Φ k hcurve
+  obtain ⟨h,hh,hhgap,hm⟩ := exists_collar_margin D F hg hp hq hε hchart hlt C K
+  have hreg : ∀ x, g x=a ∨ g x=b → ¬ IsCriticalPointAt fiveModel g x := by
+    intro x hx hc
+    have hz : dfV fiveModel g k.field x=0 := by simp only [dfV,hc,ContinuousLinearMap.zero_apply,NormedSpace.fromTangentSpace_zero]
+    rcases hx with hx|hx
+    · have H := unit_lower D F hg hp hq k h hm (x:=x) (by linarith) (by linarith)
+      change dfV fiveModel g k.field x = -1 at H
+      linarith
+    · have H := unit_upper D F hg hp hq k h hm (x:=x) (by linarith) (by linarith)
+      change dfV fiveModel g k.field x = -1 at H
+      linarith
+  have hpab := D.inStrip p hp (D.chart p hp).p_mem_image_ball
+  let c : SourceData fiveModel g a b := {
+    hfs := hg
+    lt := hpab.1.trans hpab.2
+    compact := NativeCompactGradientSlab.isCompact_heightSlab D hg le_rfl le_rfl
+    regular := hreg
+    η₀ := h
+    η₀_pos := hh
+    two_η₀_lt := hhgap }
+  let T : Transit c := {
+    cancellationField := k.field
+    cancellationFlow := Φ
+    isMIntegralCurve_cancellationFlow := hcurve
+    smoothTime := fun t => hg.comp (NativeCancelGivenSmooth.nativeGivenFlowSmooth D F hg hp hq hε hchart hlt C K G Φ hcurve t)
+    f_cancellationFlow_le_b' := fun hx ht => forward_le_top D F hg hp hq k Φ hcurve h hh hm hx ht
+    f_cancellationFlow_neg_ge_a' := fun hx ht => backward_ge_bottom D F hg hp hq k Φ hcurve h hh hm hx ht
+    lower_bounds := fun hx ht => lower_bounds D F hg hp hq k Φ hcurve h hm hx ht
+    upper_bounds := fun hx ht => upper_bounds D F hg hp hq k Φ hcurve h hm hx ht
+    f_cancellationFlow_lower_collar := fun ht hs => lower_exact D F hg hp hq k Φ hcurve h hm ht hs
+    f_cancellationFlow_upper_collar := fun ht hs => upper_exact D F hg hp hq k Φ hcurve h hm ht hs
+    f_cancellationFlow_lt_of_le_a' := fun hx hs => strict_bottom D F hg hp hq k Φ hcurve h hh hm hx hs
+    b'_lt_f_cancellationFlow_of_le := fun hx hs => strict_top D F hg hp hq k Φ hcurve h hh hm hx hs
+    reaches_bottom := fun hx => HB D F hg hp hq hε hchart hlt C K G Φ hcurve _ hx
+    reaches_top := fun hx => (HT D F hg hp hq hε hchart hlt C K G Φ hcurve).1 _ hx }
+  exact T.exists_modification
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore

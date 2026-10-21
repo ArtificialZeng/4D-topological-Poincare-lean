@@ -1,0 +1,229 @@
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore.nativeCancelModificationTarget_of_reach' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationAudit.exact_raw_modification_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationAudit.exact_raw_modification_consumer : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget →
+    Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachTopTarget →
+      ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+        (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+        (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+        (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+        {ε : ℝ} (hε : 0 < ε)
+        (hchart :
+          ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+            (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+        (hlt : g p + 2 * ε < g q)
+        (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+        (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+        (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt)
+        (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        have k := Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters C K hg hε hchart hlt;
+        (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+          ∃ g',
+            DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+              DifferentialGeometry.Topology.MorseStrip Poincare4D.ProperMorseHandleCharts.fiveModel g' a b ∧
+                ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g' x ∈ Ioo a b →
+                    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.ProperMorseHandleCharts.fiveModel
+                        g' x :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {a b} [T2Space P] HB HT {p q} =>
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore.nativeCancelModificationTarget_of_reach
+    (fun {p q} => HB) fun {p q} => HT
+AUDIT	_private.NativeCancelCollarDynamics.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation_of_le_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.continuous_cancellationFlow_joint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_le_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g_of_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.contMDiff_g	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollars.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars._aux_NativeCancelCollars___unexpand_Poincare4D_NativeRelativeCriticalSwap_GoodCancelConsts_parameters_1	true	true	#[]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollars.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars._aux_NativeCancelCollars___macroRules__private_NativeCancelCollars_0_Poincare4D_NativeRelativeCriticalSwap_NativeCancelCollars_termK_1	true	true	#[]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationFlow_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g_of_notMem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_nonneg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.contMDiffAt_τ₁	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_eq_sub_τ₁_of_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.smoothTime	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.bridge.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.outside_upper	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.dfV.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollarExact.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.η₀_le_τ₁_or_τ₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.contMDiffOn_τ₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g_mem_Ioo	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolationLineDeriv_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g_eq_f_of_ge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationFlow_cancellationFlow_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_cancellationFlow_lower_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_antitone	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.flow_eq_old_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.bridge_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.continuous_cancellationFlow_neg_curve	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.contDiff_lam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.lower_exact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.antitoneOn_Icc_of_hasDerivAt_nonpos'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.deriv_lam_eq_zero_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeCancelModificationTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelGivenSmooth.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelGivenSmooth.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.reaches_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.contMDiffOn_τ₁	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollars.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.termK	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.lower_bounds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollars.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.isMIntegralCurve_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.backward_ge_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.g_eq_f_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.flow_eq_old_upper	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolationLineDeriv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_neg_of_agree	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.exists_modification	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.ctorIdx	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀_unique	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.eventually_lt_of_hasDerivAt_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationFlow_neg_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelModificationTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.b'_lt_f_cancellationFlow_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.deriv_lam_eq_zero_of_le_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.upper_exact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.hfs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget._proof_3	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_eq_add_τ₀_of_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.modifiedWithin_g	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.η₀_le_τ₀_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.chartCaps_subset_strip	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.two_η₀_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelCollarTransport.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.outside_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore.nativeCancelModificationTarget_of_reach	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData._sizeOf_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.compact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_cancellationFlow_upper_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.casesOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.chartCaps._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.isCompact_chartCaps	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.reaches_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.exists_shift_τ₁	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelSmoothTransfer.contMDiff_time	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.integralCurve_eq_on_Icc_of_agree	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.strict_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.lower_bounds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation_of_le_half_left	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.pushCarrier_subset_caps	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.hasDerivAt_lam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_cancellationFlow_le_b'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.η₀_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.convex_lt_upper	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁_collar	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.interpolationLineDeriv_g_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk.inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_cancellationFlow_neg_ge_a'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.rec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.eventually_gt_of_hasDerivAt_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.upper_bounds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.eventually_τ_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.unit_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.mk.injEq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.hasDerivAt_g_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelGivenSmooth.nativeGivenFlowSmooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.convex_lt_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁_add	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.deriv_lam_nonpos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.noConfusionType	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData._sizeOf_inst	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.upper_bounds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_lt_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.η₀_le_τ₁_of_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁_unique	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.continuous_cancellationFlow_curve	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.height_derivative_neg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.nonpos_of_deriv_le_mul	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.regular	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.contDiffAt_interpolation_pair	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.recOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.morseStrip_g	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.deriv_nonpos_of_antitone	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.height_derivative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk._flat_ctor	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.exists_shift_τ₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₁	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.forward_le_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.bridge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.strict_top	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_eq_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.contMDiffAt_τ₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.exists_collar_margin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.unit_upper	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationField	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀_add	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.noConfusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.cancellationFlow_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachTopTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.old_height_add_time_monotone	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelModificationCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationCore.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.not_isCriticalPointAt_g	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.continuous_cancellationFlow	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.interpolation_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelDynamicsTools.monotoneOn_Icc_of_hasDerivAt_nonneg'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.f_cancellationFlow_lt_of_le_a'	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.hasDerivAt_interpolation_line	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.carrier_subset_strip	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.mk.sizeOf_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.SourceData.η₀	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTimeCalculus.Transit.τ₀_spec	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCollars.chartCaps	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelInterpolation.Interp.lam_eq_one	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCancelModificationTarget	7
+MODULE	NativeCancelInterpolation	30
+MODULE	NativeCancelTimeCalculus	96
+MODULE	NativeCancelCollars	12
+MODULE	NativeCancelDynamicsTools	7
+MODULE	NativeCancelCollarDynamics	10
+MODULE	NativeCancelCollarTransport	6
+MODULE	NativeCancelCollarExact	5
+MODULE	NativeCancelSmoothTransfer	1
+MODULE	NativeCancelGivenSmooth	2
+MODULE	NativeCancelModificationCore	2
+ALL_OWNED_STD3_SAFETY_PASS COUNT=178
+EXACT_RAW_MODIFICATION_CONSUMER_PASS
