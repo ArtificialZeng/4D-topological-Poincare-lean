@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:49:43.288618+00:00
+Updated: 2026-10-21T00:54:04.133197+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,11 +43,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
-| DS-162-ACTUAL-QUARTER-CORNER-MARKINGS | deepseek | CLAIMED | Development pull claim development-pull-2ac8a8a0b0f947d5813409c16beb99dc |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-162-ACTUAL-QUARTER-CORNER-MARKINGS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -832,7 +831,7 @@ External reservation DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING: EXACT_ORIGINAL
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: AUTHOR_COMPILED — 
 External reservation development-pull-fcab3a1ee2224e4685c05c8938ebe3fe: HANDED_OFF — Author compiled ae342af0c6aaaa945efc1687e96881528c98a0cc
 External reservation DS-162-ACTUAL-QUARTER-CORNER-MARKINGS: THREE_ORIGINAL_CENTRAL_EDGE_CORNER_MARKINGS_READY — 
-External reservation development-pull-2ac8a8a0b0f947d5813409c16beb99dc: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-2ac8a8a0b0f947d5813409c16beb99dc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
