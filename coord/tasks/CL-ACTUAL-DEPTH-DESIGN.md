@@ -5,6 +5,12 @@
   pointwise, and the increment supported in the standard depth-`D` tubes. Exclusive scope:
   `research/git_claude/depth_design/`. The ACK is in that scope. The proposal text below is kept for the record. Its
   item 2 (pointwise at all depths) is superseded by the BRIEF.
+  - CP0 is DELIVERED: `5b240dd3d`. `hPhi` is discharged, the `nodeEmbedding` identity and the forced-pattern
+    diagnostic are proved, and the corrected contract is stated.
+  - CP1 is DELIVERED: `650cc720b`. It proves the disjoint nested standard tubes, 3D invariance of domain, and that each
+    frontier lies in its boundary-torus image.
+  - CP2 is DELIVERED (receipt DD-CP2): the finite supported pasting, and `depthDesignFamily T` for every `LevelTree`.
+    It is finite only.
 - Owner (proposed): Claude, `agent/claude`. Proposed reviewer: Codex.
 - Proposed write scope:
   - `research/git_claude/depth_design/`;
