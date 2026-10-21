@@ -1,0 +1,71 @@
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget._proof_2	false	true	#[propext]
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget._proof_3	false	true	#[propext]
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePNormalizedDefectTarget	_private.NativePNormalizedDefectTarget.0.Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePNormalizedDefect	_private.NativePNormalizedDefect.0.Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefect.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget._proof_4	false	true	#[propext]
+AUDIT	NativePNormalizedDefectTarget	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget._proof_1	false	true	#[propext]
+AUDIT	NativePNormalizedDefect	Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefect.nativePNormalizedDefectTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativePNormalizedDefect	2
+MODULE	NativePNormalizedDefectTarget	7
+COUNT	9
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefect.nativePNormalizedDefectTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget
+'Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefect.nativePNormalizedDefectTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+def Poincare4D.NativeRelativeCriticalSwap.PNormalizedDefectTargets.nativePNormalizedDefectTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+    (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+    (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+    (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (hp : p ∈ {p, q})
+    (hq : q ∈ {p, q}) {ε : ℝ} (hε : 0 < ε)
+    (hchart :
+      ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+        (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q)
+    (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+    (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε),
+    have k := Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters C K hg hε hchart hlt;
+    (∀ (y : Fin 5 → ℝ),
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε →
+          y ≠ 0 →
+            have rate :=
+              (DifferentialGeometry.Topology.CancelModel.axialDefectDeriv C.e₁ y)
+                (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k y);
+            have transverseWeight :=
+              if ↑(D.chart p hp).χ y ∈ k.middle.orientedTube then
+                k.middle.β' (↑(D.chart p hp).χ y) * k.middle.ψ' (↑(D.chart p hp).χ y)
+              else 0;
+            rate ≤ 0 ∧
+              (rate = 0 →
+                (DifferentialGeometry.Topology.CancelModel.βp K.δ K.τ C.e₁ y *
+                        DifferentialGeometry.Topology.CancelModel.ψp C.data.ρA C.data.ρB y =
+                      0 ∨
+                    DifferentialGeometry.Topology.CancelModel.perpSq C.e₁ y = 0) ∧
+                  (transverseWeight = 0 ∨
+                    ↑(D.chart p hp).χ y ∈ k.middle.orientedTube ∧ k.middle.ζ (↑(D.chart p hp).χ y) = 0))) ∧
+      ∀ (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+          ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+            Φ.toFun s x ∈
+                ↑(D.chart p hp).χ ''
+                  {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε} →
+              have y := fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x);
+              y s ≠ 0 →
+                HasDerivAt (fun t => DifferentialGeometry.Topology.CancelModel.axialDefect C.e₁ (y t))
+                  ((DifferentialGeometry.Topology.CancelModel.axialDefectDeriv C.e₁ (y s))
+                    (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k (y s)))
+                  s
