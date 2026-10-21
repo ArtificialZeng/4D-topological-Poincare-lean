@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T16:35:09.705004+00:00
+Updated: 2026-10-21T16:35:39.263444+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,7 +44,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | DS-195-NATIVE-SHEET-DEFECT-SIGN | deepseek | CLAIMED | Development pull claim development-pull-6de8e05c88d446118ba24e485320cfaa |
-| CL-NATIVE-GOOD-CANCEL-CONSTS | claude | IN_PROGRESS | Phase1 exact numeric producer READY from actual suppliers. Final full14-field assembly must wait for real numeric and DS195 candidate; no extra sign input in final target. |
 | CL-NATIVE-GOOD-WIDTH-NUMERICS | claude | READY | Actual original-session ACK and proof of exact raw-C numeric K width/G6 consumer; final Good remains OPEN. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -987,7 +986,7 @@ External reservation DS-195-NATIVE-SHEET-DEFECT-SIGN: EXACT_RAW_SIGN_RADIUS_READ
 External reservation development-pull-6de8e05c88d446118ba24e485320cfaa: AWAITING_HANDOFF — Explicit development pull claim
 External reservation CX-NATIVE-CANCEL-COMPLETE-FLOW: AUTHOR_ACTUAL_MAIN021_ALL4_PASS_TIMESTAMPS_EXPLICITLY_UNKNOWN — 
 External reservation CX-NATIVE-CANCEL-FLOW-LAWS: AUTHOR_COMPILED_SAME_ACTUAL_FIELD_GLOBAL_SMOOTH_FLOW — 
-External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: ACTIVE_ENGINEERING_MODULE_GOAL — 
+External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: ACTIVE_PARENT_AWAITING_CHILD_PROOFS_NOT_A_WRITER — 
 External reservation CL-NATIVE-GOOD-WIDTH-NUMERICS: EXACT_INDEPENDENT_WIDTH_NUMERIC_PHASE_READY — 
 External reservation CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL: PREAUTHORIZED_WAITING_EXACT_NUMERIC_AND_SIGN_PRODUCERS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
