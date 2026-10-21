@@ -1,0 +1,163 @@
+{
+  "schema": "scoped-independent-semantic-review-v1",
+  "created_at": "2026-10-21T09:39:58.894709+00:00",
+  "task_id": "CX-ACTUAL-FINITE-RAW-BOUNDARY-FILLING",
+  "candidate_commit": "4825e095904f85f5bf572fa7727cbf505a3b6143",
+  "candidate_commit_identity_provenance": "supplied by root; no Git invocation by reviewer",
+  "dependency_commits": {
+    "DS178": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+    "CP1": "9fce97927c9cb9b83c7df2579aec5638e16f7e1f"
+  },
+  "reviewer": "independent internal Codex subagent /root/finite_boundary_filling_semantics",
+  "distinct_from_candidate_author": true,
+  "review_type": "read-only proof-definition fidelity and exact scope review",
+  "semantic_decision": "PASS",
+  "concrete_defects": [],
+  "checks": [
+    {
+      "check": "original_raw_quotient_and_physical_boundary",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryCore.lean:15-16; FiniteKinkQuotient.lean:42; FiniteKinkBoundaryDefs.lean:26-30,88-97; FiniteKinkBoundaryAtlas.lean:56-70"
+    },
+    {
+      "check": "original_zero_normal_core",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryCore.lean:23-40; FiniteKinkCore.lean:158-167"
+    },
+    {
+      "check": "arbitrary_finite_n_and_signs",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryFilling.lean:22-44; FiniteRawBoundaryAnnulus.lean:19-85"
+    },
+    {
+      "check": "signed_annulus_endpoints",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryAnnulus.lean:38-85,122-126"
+    },
+    {
+      "check": "ds178_actually_instantiated_no_path_certificate",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryFilling.lean:16-19; NativeRawBoundaryBasePath.lean:12-266"
+    },
+    {
+      "check": "transport_and_outer_cap_in_actual_boundary",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryHoleFilling.lean:22-88"
+    },
+    {
+      "check": "whole_hole_disk_and_cone_fibers",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryHoleFilling.lean:90-137; RawBoundaryHoleDisk.lean:14-88"
+    },
+    {
+      "check": "finite_closed_cover_pasting",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryDisk.lean:17-97; FiniteKinkCore.lean:17-40,102-139"
+    },
+    {
+      "check": "exact_original_outer_rim_and_normalBase",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryFilling.lean:25-30; FiniteRawBoundaryDisk.lean:99-119; RawBoundaryAnnulus.lean:99"
+    },
+    {
+      "check": "correct_based_nullhomotopy",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryCore.lean:45-79; FiniteRawBoundaryDisk.lean:121-177"
+    },
+    {
+      "check": "zero_kink_case",
+      "decision": "PASS",
+      "source_anchors": "FiniteRawBoundaryDisk.lean:184-192; FiniteRawBoundaryFilling.lean:38-40"
+    },
+    {
+      "check": "abelianization_inference",
+      "decision": "PASS_WITH_SCOPE_CLARIFICATION",
+      "source_anchors": "FiniteRawBoundaryCore.lean:35-40; FiniteRawBoundaryDisk.lean:179-182"
+    }
+  ],
+  "terminal_names": [
+    "Poincare4D.ActualFiniteRawBoundaryFilling.boundaryFillingDisk",
+    "Poincare4D.ActualFiniteRawBoundaryFilling.boundaryFillingDisk_outerCircle",
+    "Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCoreClass_eq_one",
+    "Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCore_null_in_boundary",
+    "Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCoreNullHomologous"
+  ],
+  "residual_terminal_mathematical_certificate_premises": [],
+  "universal_parameters": [
+    "n : ℕ (implicit, including 0)",
+    "s : Fin n → Bool (arbitrary)"
+  ],
+  "homology_scope": "Abelianization.of (boundaryCoreClass s) = 1; no separate singular homology/Hurewicz comparison constructed",
+  "scope_limitations": [
+    "continuous disk map only",
+    "no embedded or locally flat disk",
+    "no disk framing or prescribed framing extension",
+    "no Whitney disk",
+    "no Disk Embedding Theorem",
+    "no Casson-handle standardness",
+    "no ambient raw/corrected extension or no-go theorem",
+    "peripheral exterior and preferred zero-framing recognition separate"
+  ],
+  "build_evidence": {
+    "mode": "reused existing official Lean 4.35.0 author/root receipts, not re-executed",
+    "all_owned": 181,
+    "candidate_owned": 129,
+    "DS178_owned": 52,
+    "standard_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_safety_gate": "PASS per existing Audit-001.log",
+    "reviewer_built": false
+  },
+  "source_binding": {
+    "candidate_five_match_FREEZE": true,
+    "DS178_matches_environment": true,
+    "manifest": {
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/FiniteRawBoundaryCore.lean": {
+        "sha256": "5e89a039813ed86d19ae614b9d4b1d5d87cef3683d08b29d97d2ea8e8889bd97",
+        "expected_sha256": "5e89a039813ed86d19ae614b9d4b1d5d87cef3683d08b29d97d2ea8e8889bd97",
+        "match": true
+      },
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/FiniteRawBoundaryAnnulus.lean": {
+        "sha256": "146311db8a72edd1ca6b51135af8820e8e5446ea491059875c72b6c11eb9a238",
+        "expected_sha256": "146311db8a72edd1ca6b51135af8820e8e5446ea491059875c72b6c11eb9a238",
+        "match": true
+      },
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/FiniteRawBoundaryHoleFilling.lean": {
+        "sha256": "c1a43b03cf2e70a3f69d49bfe40729bff6be97b67b546bab85fdf1c550e53fcc",
+        "expected_sha256": "c1a43b03cf2e70a3f69d49bfe40729bff6be97b67b546bab85fdf1c550e53fcc",
+        "match": true
+      },
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/FiniteRawBoundaryDisk.lean": {
+        "sha256": "077dbb75459b0942a2e7d35500a5303f7cdd99c328e0c4c55dedf3faf8673517",
+        "expected_sha256": "077dbb75459b0942a2e7d35500a5303f7cdd99c328e0c4c55dedf3faf8673517",
+        "match": true
+      },
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/FiniteRawBoundaryFilling.lean": {
+        "sha256": "2977755a914642f949ea7a5b4eba76b692a0345e2dda56b3a1f21e16e69bfd2a",
+        "expected_sha256": "2977755a914642f949ea7a5b4eba76b692a0345e2dda56b3a1f21e16e69bfd2a",
+        "match": true
+      },
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean": {
+        "sha256": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+        "expected_sha256": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+        "match": true
+      }
+    }
+  },
+  "reviewer_operations": {
+    "builds": false,
+    "git": false,
+    "other_model_calls": false,
+    "browser_or_ui": false,
+    "mathematical_source_edits": false,
+    "writes_only_own_report_directory": true
+  },
+  "unchanged_library_scope": "specific referenced definitions and interfaces read only; no whole-library re-audit or rebuild",
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem_complete": false,
+  "original_theorem_submitted": false,
+  "final_integration_acceptance": "left to root; this records only scoped semantic PASS"
+}
