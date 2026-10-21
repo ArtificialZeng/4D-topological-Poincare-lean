@@ -1,3 +1,12 @@
+# Current core proof work — 2026-10-21T23:34:54.602901+00:00
+
+Codex selected mixed low/high cancellation902672ebb is author compiled ALL80; full arbitrary pair selection/scheduling/coverage remain inputs. Actual local oriented E2/E4 intersection sign42ca31bfa ALL103 is computed from actual derivatives; global oriented group-ring comparison/vanishing remains. Independent selected cancellation/OriginalMorse/prescribed-end milestone reviewcf3483868 PASS, human semantic review NOT_REVIEWED. Claude corrected physical boundarya0d8a7e52 ALL42 and actual common-level CP12 at4d41d33f2 are real author proofs.
+
+Current exact tasks: CLI1 local native rate normalization; CLI2 actual manifold-relative immersion455c99d59 (LIVE/tool ACK); CLI3 whole two-corner Whitney collar37ec2fca3 (LIVE/tool ACK); CLI4 smooth signed Whitney boundaries; Claude original actual common-level CP3; Claude Casson true unfilled three-stage low-spine meridiancfc22b56a (actual source/tool ACK, not merely queued). DeepSeek available; no filler/duplicate task. Preserve all live scopes. Latest runtime/PID/activity in coord/monitoring/deepseek.json; current proof handoff coord/handoffs/CODEX-ACTUAL-CORE-PROOFS-20261022T0735.json.
+
+Full Freedman topological Poincare remains INCOMPLETE. No sorry/new axioms/Boundaryless-W fiction; actual framing/embedded DET/Whitney moves/marked2-3/global normalization and product/Casson/smoothing inputs still required. No percentage inferred from source counts.
+
+---
 # Current author continuation — 2026-10-21T23:18:47.390268+00:00
 
 Codex4 has actually completed smooth original-sheet networksbc2efac516 ALL98/std3 (not smooth/framed disks) and now runs e116ca283 smooth signed Whitney boundaries + same continuous fillings/corner velocities. Codex3 signed simultaneous continuous fillingsa3d709a5f ALL35 are complete; now independent ONE native cancellation assembly milestone review18ac5200b. Codex1 local old-field rate normalizationfd5e494b2, Codex2 mixed original Morse23 normalization006cee7fd, Claude actual common-level pair0158acbfb and Claude corrected quotient physical boundary continue. No old completed task is a permanent assignment. DeepSeek's exact API adapter is finished/available; do not launch duplicate or filler work. Runtime/PID/tool ACK/HEAD snapshots in coord/monitoring/deepseek.json. Original theorem incomplete.
