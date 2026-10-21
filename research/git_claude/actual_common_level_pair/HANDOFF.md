@@ -1,0 +1,35 @@
+# HANDOFF — CL-W11-ACTUAL-COMMON-LEVEL
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `0158acbfb`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_common_level_pair/`.
+- **Commits.**
+  - CP1/CP2 target freeze: `d2484107c`.
+  - CP1+CP2 proof: `4d41d33f2`.
+  - CP3 target freeze: `4cd75e9f9`.
+  - CP3 proof and handoff: the commit that adds this file (SHA reported in the session handoff message).
+- **Read first.** `REPORT.md`, `source/ActualCommonLevelPairTarget.lean`, `source/ActualCommonLevelComponentTarget.lean`, `build/GateACL-002.json`.
+- **Proved.** All three use only `propext`, `Classical.choice` and `Quot.sound`:
+  - `Poincare4D.ActualCommonLevelPair.cp1Target_holds`;
+  - `cp2Target_holds` (with `[T2Space P]`);
+  - `cp3Target_holds` (with `[T2Space P]` and `[SecondCountableTopology P]`).
+- **Receipts.**
+  - `build/ActualCommonLevelPair-002.json`.
+  - `build/ActualCommonLevelComponent-001.json`.
+  - `build/GateACL-002.json` (COUNT 44).
+  - Kept: `ActualCommonLevelPair-001`, which has a linter warning.
+- **Consumed, not reproved.**
+  - `FramedSphereTransport.exists_original_morse_framed_band_transport` (ALL102) and its tube lemmas.
+  - `RegularMorseSphereLevels.gapChart` and the level lemmas.
+  - `originalRegularBand`.
+  - `ActualDETLevelComponent.actualDETComponentTarget_holds`, `componentLift` and `actualSphereTwo_connected`.
+  - `ActualTransverseSphereCornerChart.exists_actual_band_corner_chart`.
+- **Raw inputs that are still named obligations.** `AdjacentGap`: `c₂ < c₃`, and no critical point of `g`, `f₀` or `f₁` with value in `Ioo c₂ c₃`. These must be supplied by a global normalization producer.
+- **Not claimed.**
+  - That the actual spheres meet, or meet exactly once (Whitney/DET).
+  - Compatibility with `CommonCrossing.homeo` cell copies.
+  - M3, actual cancellation, full M1 for all handle stages, DET, a proper product or Poincaré.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model, session or author started or reassigned.
+  - The frozen target hashes are unchanged (`TARGET_FREEZE.sha256`).

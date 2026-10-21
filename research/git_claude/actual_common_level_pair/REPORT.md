@@ -82,6 +82,34 @@ These give:
 
 The same `g`, `W` (`CappedCylinder U`), `f₀` and `f₁` are used throughout, with no `Boundaryless` on `W`.
 
+### CP3 — `cp3Target_holds` (with `[T2Space P]`, `[SecondCountableTopology P]`)
+
+The target is frozen separately at `4cd75e9f9` (`ActualCommonLevelComponentTarget`, hash `242f9a28…`). It applies to
+the SAME kind of single `B` as CP2, and restates CP2's two `HasBand…FramedTransport` facts for that `B`. The proof
+(`source/ActualCommonLevelComponent.lean`) gives:
+
+- **Component environment.** `ComponentEnvironment U g m v₀` holds in the ORIGINAL literal level. The chosen resident
+  is `v₀ = bandBeltSphere … spherePoint3` on the actual belt sphere. The proof uses codex-3
+  `actualDETComponentTarget_holds` (`6985f7782`), whose regularity at `m` comes from the SAME band. The component map
+  is `componentLift` into `LevelComponent U g m v₀ = connectedComponent v₀`; it is not an ambient copy.
+- **Belt lift.** The actual belt sphere is a closed embedding into that component, with values literally
+  `bandBeltSphere`.
+- **Attaching lift.** The actual attaching sphere is a closed embedding into the SAME component, with values literally
+  `bandAttachingSphere`, whenever the two actual spheres meet at a point `β₀ u = α₀ v`. Membership is DERIVED from
+  connectedness of `S²` and that meeting point; it is not assumed.
+- **Corner chart.** At an actual meeting with `MeetTransverseAt` stated on the ACTUAL maps, the existing
+  `exists_actual_band_corner_chart` gives an `ActualCornerChart` for the SAME tubes `T₂`, `T₃` and zero slices. The
+  belt zero slice equals `bandBeltSphere` by the supplier's zero-section law. The chart is re-centred at the meeting
+  point. In it:
+  - first coordinate `0` ⟺ the point is on the actual belt sphere;
+  - second coordinate `0` ⟺ the point is on the actual attaching sphere;
+  - inside the chart source, the two actual spheres meet ONLY at the meeting point, by chart injectivity.
+
+  No corner chart is assumed.
+
+CP3 does NOT prove that the actual spheres meet at all, or meet exactly once: global single incidence is the
+Whitney/DET obligation. It also does not prove full M1 for all handle stages.
+
 ## Environment
 
 `environment/environment.json` lists, in order:
@@ -100,10 +128,13 @@ Checked before switching: every non-audit module resolves to byte-identical olea
 | ActualCommonLevelPair-001 | exit 0, kept: one unused-instance linter warning on `cp1Target_holds` |
 | ActualCommonLevelPair-002 | exit 0, clean log; std3 |
 | GateACL-001 | exit 0: owned 5 + target 19 = COUNT 24, std3/safety; three expanded raw consumers |
+| ActualCommonLevelComponentTarget-001 | exit 0, frozen `4cd75e9f9` |
+| ActualCommonLevelComponent-001 | exit 0, clean log; std3 |
+| GateACL-002 | exit 0: Pair 5 + PairTarget 19 + Component 9 + ComponentTarget 11 = COUNT 44, std3/safety; five expanded raw consumers |
 
 ## Honest scope
 
-This closes the bounded geometric placement producer for the stated ADJACENT pair: actual `g`-level spheres from shrunk original charts, in one actual regular level, with full framed tubes from one transport. It does not cover:
+This closes the bounded geometric placement producer for the stated ADJACENT pair (CP1–CP2), and exposes it in the original level component with the existing corner chart at actual transverse meetings (CP3): actual `g`-level spheres from shrunk original charts, in one actual regular level, with full framed tubes from one transport. It does not cover:
 - **Gap hypotheses.** The global gap hypotheses (`AdjacentGap`) are inputs.
 - **Compatibility.** Compatibility with the original `CommonCrossing.homeo` cell copies is separate.
 - **M3.** The M3 marked two-thick-handle realization is separate.
