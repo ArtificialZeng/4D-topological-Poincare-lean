@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T08:42:39.703416+00:00
+Updated: 2026-10-21T08:44:42.450176+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CX-ACTUAL-SMOOTH-CUT-COLLARS | codex | IN_PROGRESS | Establish exact original cut-face model and rebuild actual smooth family parametrization, consuming actual DS177; do not infer arbitrary homeo smoothness |
 | CL-NATIVE-CUTOFF-RADIUS | claude | READY | Deliver exact amendment to existing active author, preserve all WIP; actual global producer alone does not discharge lower-q |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -901,7 +900,7 @@ External reservation CX-ACTUAL-SLAB-CUT-COLLARS: AUTHOR_COMPILED_COMPLETE_TOPOLO
 External reservation DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH: AUTHOR_COMPILED_ALL8_STD3_ROOT_METADATA_RECOVERY — 
 External reservation development-pull-5cc7365fa6154145832f68a8a11d5599: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-177-native-complete-family-smooth/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-GOODPAIR-SCALE: AUTHOR_COMPILED_ALL7_STD3_ACTUAL_ARM_SCALE_TRANSPORT — 
-External reservation CX-ACTUAL-SMOOTH-CUT-COLLARS: ACTUAL_M0_SMOOTH_CONSUMER_AFTER_TOPOLOGICAL_CHECKPOINT — 
+External reservation CX-ACTUAL-SMOOTH-CUT-COLLARS: AUTHOR_COMPILED_ALL118_STD3_GENUINE_SMOOTH_COLLARS — 
 External reservation DS-178-RAW-BOUNDARY-BASE-PATH: READY_REAL_FINITE_RAW_BOUNDARY_FILLING_CONSUMER — 
 External reservation development-pull-8d81addf5a1946359d282e7f9476fc7e: HANDED_OFF — Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4
 External reservation CL-NATIVE-CUTOFF-RADIUS: ACTIVE_SPEC_AMENDMENT_NATIVE_BAND_AWARE_CUTOFF — 
