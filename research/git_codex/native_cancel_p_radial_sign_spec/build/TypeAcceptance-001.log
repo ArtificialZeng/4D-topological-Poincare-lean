@@ -1,0 +1,30 @@
+@PAngularControl.nativePAngularControlTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P], PAngularControlTargets.nativePAngularControlTarget
+@PChartFlowRates.coordinate_rate : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(CappedCylinder ↑U)} {D : GradientLikeStrip fiveModel g a b {p, q}} {F : RelativeGradientFlow D}
+  {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} (k : NativeCancelFieldAssembly.Parameters D F hp hq)
+  (Φ : Flow ℝ ↑(CappedCylinder ↑U)),
+  (∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+    ∀ (x : ↑(CappedCylinder ↑U)) (s : ℝ),
+      Φ.toFun s x ∈ ↑(D.chart p hp).χ '' {y | morseNorm 5 y ^ 2 < 3 * k.ε} →
+        HasDerivAt (fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x))
+          (PChartFlowRates.actualPVelocity k (↑(D.chart p hp).χ.symm (Φ.toFun s x))) s
+@PChartFlowRates.radialDefect_rate : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(CappedCylinder ↑U)} {D : GradientLikeStrip fiveModel g a b {p, q}} {F : RelativeGradientFlow D}
+  {hp : p ∈ {p, q}} {hq : q ∈ {p, q}} (k : NativeCancelFieldAssembly.Parameters D F hp hq)
+  (Φ : Flow ℝ ↑(CappedCylinder ↑U)),
+  (∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+    ∀ (x : ↑(CappedCylinder ↑U)) (s : ℝ),
+      Φ.toFun s x ∈ ↑(D.chart p hp).χ '' {y | morseNorm 5 y ^ 2 < 3 * k.ε} →
+        ∀ (e : Fin 5 → ℝ),
+          HasDerivAt (fun t => NativePChartRadialDefect.radialDefect e (↑(D.chart p hp).χ.symm (Φ.toFun t x)))
+            (NativePChartRadialDefect.radialDefectRate e (↑(D.chart p hp).χ.symm (Φ.toFun s x))
+              (PChartFlowRates.actualPVelocity k (↑(D.chart p hp).χ.symm (Φ.toFun s x))))
+            s
+NativePChartRadialDefect.radialDefectRate_zero : ∀ (e v : Fin 5 → ℝ),
+  NativePChartRadialDefect.radialDefectRate e 0 v = 0
+TARGET_DECLARATIONS_STD3_SAFETY	8
+EXACT_TYPE_ACCEPTED_MAIN_RADIAL_SIGN_PROOF_OPEN
