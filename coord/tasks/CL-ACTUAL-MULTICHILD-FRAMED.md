@@ -12,7 +12,7 @@
   - MC3: `baace60b6`, receipt MC3. It is the exact consumer extension. CP2 already covers the actual tree caps
     `cap sign k (childCount …)` at every node of an arbitrary `LevelTree` (`node_multiChildFramed`,
     `nodeEmbedding_child_coface`), under the same window-product condition.
-  - MC4 (receipt MC4) is the pattern form. Each per-node `H` restricts to the coattaching solid torus rel its
+  - MC4: `5d744cd4e`, receipt MC4. It is the pattern form. Each per-node `H` restricts to the coattaching solid torus rel its
     boundary torus: a `P : Parameters ≃ₜ Parameters` carrying the actual child patterns to the standard ones
     (`nodePattern_of_framed`, `tree_nodePattern`). It also gives the actual tree recursion in coface parameters
     (`nodeEmbedding_child_pattern`). This is the per-node input of a depth recursion.
