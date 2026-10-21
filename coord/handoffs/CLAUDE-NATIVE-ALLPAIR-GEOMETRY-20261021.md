@@ -49,3 +49,16 @@ I am waiting for the exact signatures of items 2 and 3 once frozen, and will not
 
 The no_ball supplier, the re-shrink, from-original all-pairs, cancellation, Whitney, DET, a proper product, Poincaré.
 No push.
+
+## Update — the no_ball supplier consumed (commit `85a007b5a5bd70321374f25855cb53b5e4d93f9c`)
+
+- **What.** `NativeAllPairOfTubes.lean` contains `allPairs_of_tubes`. It feeds Codex's frozen
+  `no_ball_of_tube_point` (`81b5b9172`) into CP1, so the former explicit `hnoball` hypothesis is DISCHARGED.
+- **Remaining inputs.** The original numeric setup, the radius data, and the actual common-level tube disjointness
+  for the SAME `E`/`F`.
+- **Status.** Still conditional on root's uniform re-shrink producer (reference 1224–1326, consuming DS176), which
+  supplies that tube geometry.
+- **Gate.** `build/gate-NAG2.txt`, COUNT 7, std3 only.
+
+CP2 now needs only the frozen re-shrink signature. It will compose my CP3 (`eba288b48`), that re-shrink, and
+`allPairs_of_tubes` into the from-original producer.
