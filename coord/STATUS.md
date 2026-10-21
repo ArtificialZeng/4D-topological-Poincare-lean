@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T08:39:22.739309+00:00
+Updated: 2026-10-21T08:42:39.703416+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,7 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CX-ACTUAL-SMOOTH-CUT-COLLARS | codex | IN_PROGRESS | Establish exact original cut-face model and rebuild actual smooth family parametrization, consuming actual DS177; do not infer arbitrary homeo smoothness |
-| CL-NATIVE-CUTOFF-RADIUS | claude | READY | Existing preserved author Git watcher should acknowledge then implement; do not duplicate CLI |
+| CL-NATIVE-CUTOFF-RADIUS | claude | READY | Deliver exact amendment to existing active author, preserve all WIP; actual global producer alone does not discharge lower-q |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -904,7 +904,7 @@ External reservation CL-NATIVE-GOODPAIR-SCALE: AUTHOR_COMPILED_ALL7_STD3_ACTUAL_
 External reservation CX-ACTUAL-SMOOTH-CUT-COLLARS: ACTUAL_M0_SMOOTH_CONSUMER_AFTER_TOPOLOGICAL_CHECKPOINT — 
 External reservation DS-178-RAW-BOUNDARY-BASE-PATH: READY_REAL_FINITE_RAW_BOUNDARY_FILLING_CONSUMER — 
 External reservation development-pull-8d81addf5a1946359d282e7f9476fc7e: HANDED_OFF — Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4
-External reservation CL-NATIVE-CUTOFF-RADIUS: READY_NATIVE_SINGLE_TARGET_LOWERING_SUPPLIER — 
+External reservation CL-NATIVE-CUTOFF-RADIUS: ACTIVE_SPEC_AMENDMENT_NATIVE_BAND_AWARE_CUTOFF — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
