@@ -1,0 +1,5 @@
+# CX-NATIVE-COMMON-EPSILON-BRIDGE
+
+Root Codex exclusive scope. Real all-pairs consumer supplies ONE common epsilon; old frozen bridge uses point-dependent terminalEpsilon D q. Do not silently substitute these. Parameterize genuine existing classifier using the already arbitrary-epsilon leftSphere_terminal/IsClassFun.extend; supply actual common-epsilon classifier, GoodPairAt and bounded-path bridge. Original W/D/F unchanged. Explicit epsilon>0 and8epsilon<each rm² are outputs of the future stronger all-pairs24epsilon margin, not a proof that all-pairs exists. Keep hidx/harm/actual bounded path and actual strip/window inputs explicit. No global geometry, cancellation or proper product asserted.
+
+Pinned classification3c48b9bc1864362f4467712ba168121ae313efa7, consumer637a910f84fd8fc2454f3fa9b43177875dc6cece, path6c79f6c0860c0d410033665f110f9f6562bc8b94. Old proofs reused/parameterized faithfully, not discovery; all old sources read-only. No alternative model or hidden new final hypothesis.

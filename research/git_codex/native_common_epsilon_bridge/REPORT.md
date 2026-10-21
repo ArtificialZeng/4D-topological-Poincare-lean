@@ -1,0 +1,7 @@
+# Actual common-epsilon classifier and bridge
+
+The finite all-pairs theorem supplies avoidance at one epsilon. The existing native consumer used a different terminalEpsilon at every critical point, so direct substitution was unjustified. This module closes that consumer interface faithfully: the original actual finite-height classifier is parameterized at common epsilon, reusing the already arbitrary-epsilon terminal theorem and IsClassFun.extend. It proves the corresponding two-arm GoodPairAt and both connected-strip/bounded-path bridge variants on the SAME D/F/W. No radial transport certificate or replacement model is introduced.
+
+Official435 Classification002 and Bridge001 compile with empty logs. The unique all-owned gate covers18 declarations, including generated/private; only standard3 and strict safety. The first classification attempt left two old terminalEpsilon occurrences; its exact source snapshot and failure log are preserved, followed by the common-epsilon-only repair. No old source or frozen dependency was rebuilt. This is a usable development candidate, not a new independent milestone acceptance.
+
+The conclusion still explicitly requires actual same-index avoidance, index ordering/injective critical heights, actual path/strip geometry, and the original actual gradient strip/flow. The forthcoming all-pairs24epsilon margin supplies its8epsilon margin. Neither that producer, whole-window boundary regularity, stage cancellation, proper product nor Poincare is proved here.
