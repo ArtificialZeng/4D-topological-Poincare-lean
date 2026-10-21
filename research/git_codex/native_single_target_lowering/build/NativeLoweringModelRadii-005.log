@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:85:76: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:179:73: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:214:22: error: unexpected token '('; expected ',' or binderPred
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:203:6: error: Type mismatch: After simplification, term
+  hμ1 x hx
+ has type
+  @Eq ℝ (μ x) 1
+but is expected to have type
+  @Eq ℝ (μ x) (if True then 1 else 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:214:19: error: elaboration function for `Lean.«termSatisfies_binder_pred%__»` has not been implemented
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeLoweringModelRadii.lean:196:56: error: unsolved goals
+case right
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D E : GradientLikeStrip fiveModel g a b crit
+hV :
+  ∀ (x : ↑(CappedCylinder ↑U)),
+    (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+        x ∉ ↑(D.chart r hr).χ '' {y | morseNorm 5 y ≤ (D.chart r hr).r₀ / 2}) →
+      E.V x = D.V x
+a₂ b₂ ε : ℝ
+hε : 0 < ε
+hsep :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∉ Ioo a₂ b₂ → g r + (D.chart r hr).R ^ 2 / 2 + ε < a₂ ∨ b₂ + ε < g r - (D.chart r hr).R ^ 2 / 2
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+μ : ↑(CappedCylinder ↑U) → ℝ
+ρ : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ
+hρ : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).r₀ < ρ r hr ∧ ρ r hr ≤ (D.chart r hr).R'
+hμV : ∀ x ∈ g ⁻¹' Ioo a₂ b₂, (mfderiv% μ x) (D.V x) = 0
+hμ0 :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    r ≠ q → g r ∈ Ioo a₂ b₂ → ∀ x ∈ ↑(D.chart r hr).χ '' {z | morseNorm 5 z < ρ r hr}, μ x = 0
+hμ1 : ∀ x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < ρ q hq}, μ x = 1
+hμconst :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∈ Ioo a₂ b₂ → ∀ x ∈ ↑(D.chart r hr).χ '' {z | morseNorm 5 z < ρ r hr}, μ x = if r = q then 1 else 0
+hloc :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∈ Ioo a₂ b₂ →
+      ∀ x ∈ ↑(D.chart r hr).χ '' {z | morseNorm 5 z < ρ r hr}, ∀ᶠ (y : ↑(CappedCylinder ↑U)) in 𝓝 x, μ y = μ x
+⊢ ∀ r ∈ crit, g r ∈ Ioo a₂ b₂ → ∀ᶠ (x : ↑(CappedCylinder ↑U)) in 𝓝 r, μ x = μ r

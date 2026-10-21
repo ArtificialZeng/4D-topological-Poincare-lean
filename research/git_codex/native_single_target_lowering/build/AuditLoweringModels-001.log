@@ -1,0 +1,142 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.eventually_deriv_eq_one_of_translation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeLoweringModelRadii.0.Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_model_radius_of_eventually._simp_1_1	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeLoweringModelRadii.0.Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.chart_level_of_le	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeLoweringModelRadii.0.Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeLoweringModelRadii.0.Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_model_radius_of_eventually	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_native_lowering_model_radii	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_native_lowering_prepared_shrink	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.native_cutoff_invariant_of_shrink	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeLoweringModelRadii	8
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.eventually_deriv_eq_one_of_translation : ∀ {σ : ℝ → ℝ}
+  {v Δ : ℝ}, (∀ᶠ (t : ℝ) in nhds v, σ t = t + Δ) → ∀ᶠ (t : ℝ) in nhds v, deriv σ t = 1
+@Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_native_lowering_model_radii : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit},
+  Continuous g →
+    ∀ {a₂ b₂ a₃ b₃ ε : ℝ},
+      0 < ε →
+        a₂ < a₃ ∧ b₃ < b₂ →
+          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+              g r ∉ Set.Ioo a₂ b₂ → g r + (D.chart r hr).R ^ 2 / 2 + ε < a₂ ∨ b₂ + ε < g r - (D.chart r hr).R ^ 2 / 2) →
+            ∀ {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit)
+              {μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+              {ρ : (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → r ∈ crit → ℝ},
+              (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).r₀ < ρ r hr) →
+                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                    r ≠ q →
+                      g r ∈ Set.Ioo a₂ b₂ →
+                        ∀
+                          x ∈
+                            ↑(D.chart r hr).χ ''
+                              {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ r hr},
+                          μ x = 0) →
+                  (∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ q hq},
+                      μ x = 1) →
+                    ∀ {σ : ℝ → ℝ} {Δ : ℝ},
+                      (∀ t ∉ Set.Ioo a₃ b₃, σ t = t) →
+                        (∀ᶠ (t : ℝ) in nhds (g q), σ t = t + Δ) →
+                          ∃ Rn rmn,
+                            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                0 < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R) ∧
+                              (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                  0 < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr) ∧
+                                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                    g r ∈ Set.Ioo a₂ b₂ → Rn r hr ≤ ρ r hr / 2) ∧
+                                  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                      g r ∉ Set.Ioo a₂ b₂ → Rn r hr = (D.chart r hr).R ∧ rmn r hr = D.rm r hr) ∧
+                                    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit)
+                                      (y : DifferentialGeometry.Topology.Morse.MorseModel 5),
+                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ Rn r hr →
+                                        μ (↑(D.chart r hr).χ y) *
+                                              (σ (g (↑(D.chart r hr).χ y)) - g (↑(D.chart r hr).χ y)) =
+                                            μ r * (σ (g r) - g r) ∧
+                                          μ (↑(D.chart r hr).χ y) * (deriv σ (g (↑(D.chart r hr).χ y)) - 1) = 0
+@Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.native_cutoff_invariant_of_shrink : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit},
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+          x ∉
+            ↑(D.chart r hr).χ ''
+              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ (D.chart r hr).r₀ / 2}) →
+        E.V x = D.V x) →
+    ∀ {a₂ b₂ ε : ℝ},
+      0 < ε →
+        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+            g r ∉ Set.Ioo a₂ b₂ → g r + (D.chart r hr).R ^ 2 / 2 + ε < a₂ ∨ b₂ + ε < g r - (D.chart r hr).R ^ 2 / 2) →
+          ∀ {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit)
+            {μ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+            {ρ : (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → r ∈ crit → ℝ},
+            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                (D.chart r hr).r₀ < ρ r hr ∧ ρ r hr ≤ (D.chart r hr).R') →
+              (∀ x ∈ g ⁻¹' Set.Ioo a₂ b₂, (mfderiv% μ x) (D.V x) = 0) →
+                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                    r ≠ q →
+                      g r ∈ Set.Ioo a₂ b₂ →
+                        ∀
+                          x ∈
+                            ↑(D.chart r hr).χ ''
+                              {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ r hr},
+                          μ x = 0) →
+                  (∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ q hq},
+                      μ x = 1) →
+                    (∀ x ∈ g ⁻¹' Set.Ioo a₂ b₂, (mfderiv% μ x) (E.V x) = 0) ∧
+                      ∀ r ∈ crit,
+                        g r ∈ Set.Ioo a₂ b₂ →
+                          ∀ᶠ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) in nhds r, μ x = μ r
+@Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_native_lowering_prepared_shrink : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    Poincare4D.NativeFlow.TangentToEnds U (Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V) →
+      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+          ∀ x ∈ ↑(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R',
+            Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) →
+        ∀ {Rn rmn : (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → r ∈ crit → ℝ},
+          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+              0 < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R) →
+            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                0 < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr) →
+              ∃ E FE,
+                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                    (E.chart r hr).χ = (D.chart r hr).χ ∧
+                      (E.chart r hr).k = (D.chart r hr).k ∧
+                        (E.chart r hr).R = (D.chart r hr).R ∧ (E.chart r hr).R' = (D.chart r hr).R') ∧
+                  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                      4 * (E.chart r hr).r₀ < Rn r hr ∧ Rn r hr ≤ (E.chart r hr).R) ∧
+                    (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                        2 * (E.chart r hr).r₀ < rmn r hr ∧ rmn r hr ≤ E.rm r hr ∧ rmn r hr ≤ Rn r hr) ∧
+                      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit), E.rm r hr = D.rm r hr) ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                x ∉
+                                  ↑(D.chart r hr).χ ''
+                                    {y |
+                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤
+                                        (D.chart r hr).r₀ / 2}) →
+                              E.V x = D.V x) ∧
+                          Poincare4D.NativeFlow.TangentToEnds U
+                              (Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V) ∧
+                            ∀
+                              x ∈
+                                Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                  Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                              Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V x =
+                                Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V x
