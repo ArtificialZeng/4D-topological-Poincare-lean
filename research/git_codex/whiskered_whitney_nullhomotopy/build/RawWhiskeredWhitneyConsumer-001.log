@@ -1,0 +1,63 @@
+def Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel.{u, v, w} : {X : Type u} →
+  {Y : Type v} →
+    {V : Type w} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          [inst_2 : TopologicalSpace V] →
+            {f : C(X, V)} →
+              {g : C(Y, V)} →
+                (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) →
+                  {a : X} →
+                    {b : Y} → f a = g b → Path W.leftAnchor a → Path W.rightAnchor b → FundamentalGroup V W.base :=
+fun {X} {Y} {V} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace V] {f} {g} W {a} {b} h p q =>
+  FundamentalGroup.fromPath
+    (Path.Homotopic.Quotient.mk
+      ((Poincare4D.WhiskeredWhitney.leftApproach W p).trans (Poincare4D.WhiskeredWhitney.rightApproach W h q).symm))
+def Poincare4D.WhiskeredWhitney.cleanWhitneyLoop.{w} : {V : Type w} →
+  [inst : TopologicalSpace V] → (A : Poincare4D.ActualWhitneyCircle.CleanArcPair V) → Path (A.left 0) (A.left 0) :=
+fun {V} [TopologicalSpace V] A =>
+  (Poincare4D.WhiskeredWhitney.cleanLeftPath A).trans (Poincare4D.WhiskeredWhitney.cleanRightPath A).symm
+def Poincare4D.WhiskeredWhitney.sphereWhiskeredWhitneyTarget.{w} : Prop :=
+∀ (V : Type w) [inst : TopologicalSpace V] [T2Space V] (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Function.Injective ⇑f →
+    Function.Injective ⇑g →
+      ∀ (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) (A : Poincare4D.ActualWhitneyCircle.CleanArcPair V),
+        (∀ (t : ↑unitInterval), A.left t ∈ Set.range ⇑f) →
+          (∀ (t : ↑unitInterval), A.right t ∈ Set.range ⇑g) →
+            ∀ (aₓ aᵧ bₓ bᵧ : ↑Poincare4D.CleanSphereArcs.SphereTwo) (hf₀ : f aₓ = A.left 0) (hf₁ : f aᵧ = A.left 1)
+              (hg₀ : g bₓ = A.left 0) (hg₁ : g bᵧ = A.left 1) (pₓ : Path W.leftAnchor aₓ) (pᵧ : Path W.leftAnchor aᵧ)
+              (qₓ : Path W.rightAnchor bₓ) (qᵧ : Path W.rightAnchor bᵧ),
+              Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯ pₓ qₓ =
+                  Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯ pᵧ qᵧ →
+                (Poincare4D.WhiskeredWhitney.cleanWhitneyLoop A).Homotopic (Path.refl (A.left 0)) ∧
+                  (Poincare4D.WhiskeredWhitney.conjugateLoop (Poincare4D.WhiskeredWhitney.arcConjugatingPath W A hf₀ pₓ)
+                          (Poincare4D.WhiskeredWhitney.cleanWhitneyLoop A)).Homotopic
+                      (Path.refl W.base) ∧
+                    (Poincare4D.ActualWhitneyCircle.circleMap A).Nullhomotopic ∧
+                      Topology.IsClosedEmbedding ⇑(Poincare4D.ActualWhitneyCircle.circleMap A) ∧
+                        ∃ D, ∀ (z : Circle), D ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A) z
+def Poincare4D.WhiskeredWhitney.whitneyCircleLoopAdapterTarget.{w} : Prop :=
+∀ (V : Type w) [inst : TopologicalSpace V] (A : Poincare4D.ActualWhitneyCircle.CleanArcPair V),
+  (Poincare4D.WhiskeredWhitney.cleanWhitneyLoop A).Homotopic (Path.refl (A.left 0)) →
+    (Poincare4D.ActualWhitneyCircle.circleMap A).Nullhomotopic ∧
+      ∃ D, ∀ (z : Circle), D ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A) z
+Poincare4D.WhiskeredWhitney.actual_component_whiskered_whitney_filling {P : Type} [TopologicalSpace P] [T2Space P]
+  (U : TopologicalSpace.Opens P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (c : ℝ)
+  (v₀ : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c)
+  (f h : C(↑Poincare4D.CleanSphereArcs.SphereTwo, ↑(Poincare4D.ActualDETLevelComponent.LevelComponent U g c v₀)))
+  (hf : Function.Injective ⇑f) (hh : Function.Injective ⇑h) (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f h)
+  (A : Poincare4D.ActualWhitneyCircle.CleanArcPair ↑(Poincare4D.ActualDETLevelComponent.LevelComponent U g c v₀))
+  (hleft : ∀ (t : ↑unitInterval), A.left t ∈ Set.range ⇑f) (hright : ∀ (t : ↑unitInterval), A.right t ∈ Set.range ⇑h)
+  (aₓ aᵧ bₓ bᵧ : ↑Poincare4D.CleanSphereArcs.SphereTwo) (hf₀ : f aₓ = A.left 0) (hf₁ : f aᵧ = A.left 1)
+  (hh₀ : h bₓ = A.left 0) (hh₁ : h bᵧ = A.left 1) (pₓ : Path W.leftAnchor aₓ) (pᵧ : Path W.leftAnchor aᵧ)
+  (qₓ : Path W.rightAnchor bₓ) (qᵧ : Path W.rightAnchor bᵧ)
+  (he :
+    Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯ pₓ qₓ =
+      Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W ⋯ pᵧ qᵧ) :
+  (Poincare4D.ActualWhitneyCircle.circleMap A).Nullhomotopic ∧
+    Topology.IsClosedEmbedding ⇑(Poincare4D.ActualWhitneyCircle.circleMap A) ∧
+      ∃ D, ∀ (z : Circle), D ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A) z
+'Poincare4D.WhiskeredWhitney.sphereWhiskeredRawConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.WhiskeredWhitney.actual_component_whiskered_whitney_filling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

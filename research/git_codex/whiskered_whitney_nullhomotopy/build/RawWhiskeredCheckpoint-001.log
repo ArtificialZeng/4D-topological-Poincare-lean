@@ -1,0 +1,43 @@
+structure Poincare4D.WhiskeredWhitney.SheetWhiskers.{u, v, w} {X : Type u} {Y : Type v} {V : Type w}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace V] (f : C(X, V)) (g : C(Y, V)) : Type (max (max u v) w)
+number of parameters: 8
+fields:
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.base : V
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.leftAnchor : X
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.rightAnchor : Y
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.left : Path self.base (f self.leftAnchor)
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.right : Path self.base (g self.rightAnchor)
+constructor:
+  Poincare4D.WhiskeredWhitney.SheetWhiskers.mk.{u, v, w} {X : Type u} {Y : Type v} {V : Type w} [TopologicalSpace X]
+    [TopologicalSpace Y] [TopologicalSpace V] {f : C(X, V)} {g : C(Y, V)} (base : V) (leftAnchor : X) (rightAnchor : Y)
+    (left : Path base (f leftAnchor)) (right : Path base (g rightAnchor)) :
+    Poincare4D.WhiskeredWhitney.SheetWhiskers f g
+def Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel.{u, v, w} : {X : Type u} →
+  {Y : Type v} →
+    {V : Type w} →
+      [inst : TopologicalSpace X] →
+        [inst_1 : TopologicalSpace Y] →
+          [inst_2 : TopologicalSpace V] →
+            {f : C(X, V)} →
+              {g : C(Y, V)} →
+                (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) →
+                  {a : X} →
+                    {b : Y} → f a = g b → Path W.leftAnchor a → Path W.rightAnchor b → FundamentalGroup V W.base :=
+fun {X} {Y} {V} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace V] {f} {g} W {a} {b} h p q =>
+  FundamentalGroup.fromPath
+    (Path.Homotopic.Quotient.mk
+      ((Poincare4D.WhiskeredWhitney.leftApproach W p).trans (Poincare4D.WhiskeredWhitney.rightApproach W h q).symm))
+def Poincare4D.WhiskeredWhitney.genericWhiskeredSourceTarget.{u, v, w} : Prop :=
+∀ (X : Type u) (Y : Type v) (V : Type w) [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [inst_2 : TopologicalSpace V] [SimplyConnectedSpace X] [SimplyConnectedSpace Y] (f : C(X, V)) (g : C(Y, V))
+  (W : Poincare4D.WhiskeredWhitney.SheetWhiskers f g) (aₓ aᵧ : X) (bₓ bᵧ : Y) (hₓ : f aₓ = g bₓ) (hᵧ : f aᵧ = g bᵧ)
+  (pₓ : Path W.leftAnchor aₓ) (pᵧ : Path W.leftAnchor aᵧ) (qₓ : Path W.rightAnchor bₓ) (qᵧ : Path W.rightAnchor bᵧ)
+  (p : Path aₓ aᵧ) (q : Path bₓ bᵧ),
+  Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W hₓ pₓ qₓ =
+      Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel W hᵧ pᵧ qᵧ →
+    (p.map ⋯).Homotopic ((q.map ⋯).cast hₓ hᵧ) ∧
+      (Poincare4D.WhiskeredWhitney.sourceWhitneyLoop hₓ hᵧ p q).Homotopic (Path.refl (f aₓ)) ∧
+        (Poincare4D.WhiskeredWhitney.conjugateLoop (Poincare4D.WhiskeredWhitney.leftApproach W pₓ)
+              (Poincare4D.WhiskeredWhitney.sourceWhitneyLoop hₓ hᵧ p q)).Homotopic
+          (Path.refl W.base)
+'Poincare4D.WhiskeredWhitney.genericWhiskeredRawConsumer' depends on axioms: [propext, Classical.choice, Quot.sound]

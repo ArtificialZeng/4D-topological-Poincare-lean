@@ -1,0 +1,20 @@
+import WhiskeredWhitneyConsumer
+import RawWhiskeredCheckpoint
+
+set_option autoImplicit false
+namespace Poincare4D.WhiskeredWhitney
+universe w
+theorem sphereWhiskeredRawConsumer : sphereWhiskeredWhitneyTarget.{w} :=
+  sphereWhiskeredWhitneyTarget_holds
+
+theorem circleLoopAdapterRawConsumer : whitneyCircleLoopAdapterTarget.{w} :=
+  whitneyCircleLoopAdapterTarget_holds
+end Poincare4D.WhiskeredWhitney
+
+#print Poincare4D.WhiskeredWhitney.whiskeredIntersectionLabel
+#print Poincare4D.WhiskeredWhitney.cleanWhitneyLoop
+#print Poincare4D.WhiskeredWhitney.sphereWhiskeredWhitneyTarget
+#print Poincare4D.WhiskeredWhitney.whitneyCircleLoopAdapterTarget
+#check Poincare4D.WhiskeredWhitney.actual_component_whiskered_whitney_filling
+#print axioms Poincare4D.WhiskeredWhitney.sphereWhiskeredRawConsumer
+#print axioms Poincare4D.WhiskeredWhitney.actual_component_whiskered_whitney_filling
