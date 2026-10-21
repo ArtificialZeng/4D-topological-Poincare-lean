@@ -1,3 +1,14 @@
+# Actual current continuation — 2026-10-21T23:52:44.835487+00:00
+
+Claude has TWO real core proof writers (observed Opus5.5 Extra): Casson true unfilled three-stage meridian/spine construction cfc22b56a, and W11 whole original thick attaching overlap6e65f4bee. BOTH messages actually sent/input cleared, new response/tool/source ACK confirmed. W11 common-level CP123f8a6d8bd8 ALL44 is complete; corrected physical boundarya0d8a7e52 ALL42 is complete. No repeated model/domain normalization.
+
+Four isolated Codex CLI writers are currently doing native critical-value distinctness, manifold-relative immersion, whole two-corner Whitney collar, and actual original-sheet coefficients. Actual PID/log/source observations: coord/monitoring/deepseek.json. Do not redispatch their historical completed tasks. DeepSeek slot available; no fabricated or duplicate job.
+
+New completed author candidates: local positive native-rate/actual-flow normalizationd92c0873f ALL141 removes OTHER-BALL-clearance while selected chart/centre/good-pair inputs stay; smooth signed boundaries with true endpoint velocitiesc0fba7018 ALL66; computed actual local E2/E4 intersection coefficient42ca31bfa ALL103; same-atlas actual smooth component lift916db1bf6 ALL28 (reuses already proved component/Opens/factor theory); selected mixed Morse23902672ebb ALL80 with selection/scheduling/coverage still explicit. Selected older native cancellation milestone independent reviewcf3483868 PASS, not a review of all these newer packets. No new independent or human semantic acceptance is invented.
+
+Full original theorem is INCOMPLETE. Whitney framing/immersed-to-embedded DET/moves, actual marked2/3 trace and global normalization/product/Casson control/smoothing remain substantive. Exact new handoff: coord/handoffs/CODEX-CLAUDE-ACTUAL-CORE-CONTINUATION-20261022.json.
+
+---
 # Current core proof work — 2026-10-21T23:34:54.602901+00:00
 
 Codex selected mixed low/high cancellation902672ebb is author compiled ALL80; full arbitrary pair selection/scheduling/coverage remain inputs. Actual local oriented E2/E4 intersection sign42ca31bfa ALL103 is computed from actual derivatives; global oriented group-ring comparison/vanishing remains. Independent selected cancellation/OriginalMorse/prescribed-end milestone reviewcf3483868 PASS, human semantic review NOT_REVIEWED. Claude corrected physical boundarya0d8a7e52 ALL42 and actual common-level CP12 at4d41d33f2 are real author proofs.

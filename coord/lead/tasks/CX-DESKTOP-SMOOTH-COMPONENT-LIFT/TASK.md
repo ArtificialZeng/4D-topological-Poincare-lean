@@ -1,6 +1,6 @@
 # CX-DESKTOP-SMOOTH-COMPONENT-LIFT
 
-Owner Codex desktop/scoped collaborator; exclusive `codex-desk/research/git_codex/smooth_component_lift/`. State IN_PROGRESS. Actual code consumers: CLI2 manifold-relative immersion and CLI3 whole Whitney collar in the original working component; CLI4 actual sheet coefficients. Other workers must not recreate this optional component adapter.
+Owner Codex desktop/scoped collaborator; exclusive `codex-desk/research/git_codex/smooth_component_lift/`. State SUBMITTED; author compiled ALL28/std3 at916db1bf615076188cce8423ec241c4e29292a7d, exact receipt in scope/RECEIPT.json; no independent semantic acceptance claimed. Actual code consumers: CLI2 manifold-relative immersion and CLI3 whole Whitney collar in the original working component; CLI4 actual sheet coefficients. Other workers must not recreate this optional component adapter.
 
 Existing facts to REUSE: `actual_det_level_component/source/ActualDETLevelComponent.lean` already proves original level component open and its full ComponentEnvironment, including an actual atlas. `actual_regular_middle_level_smooth` already proves the full original EH4 atlas; `_smooth_factor` proves the genuine ambient smooth factor criterion. Mathlib `ContMDiff.subtypeVal_comp_iff` already handles canonical Opens-atlas factors at infinity. This packet is a small missing practical consumer, not a new component/atlas theorem.
 

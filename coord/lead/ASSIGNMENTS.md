@@ -1,3 +1,19 @@
+# Current exact nonoverlapping writers — 2026-10-21T23:52:44.835487+00:00
+
+This current table supersedes historical task rows below. No ordinary author-compiled result waits for daily re-review.
+
+| Writer | Exact task | Exclusive scope | Actual execution |
+|---|---|---|---|
+|codex|CX-CODEX1-NATIVE-DISTINCT-CRITICAL-VALUES|research/git_codex/native_distinct_critical_values/|LIVE PID 21869, actual tools/compilation; see runtime|
+|codex-2|CX-CODEX2-MANIFOLD-RELATIVE-IMMERSION|research/git_codex/manifold_relative_immersion/|LIVE PID 21066, actual tools/compilation; see runtime|
+|codex-3|CX-CODEX3-WHOLE-WHITNEY-COLLAR|research/git_codex/whole_whitney_collar/|LIVE PID 21070, actual tools/compilation; see runtime|
+|codex-4|CX-CODEX4-ACTUAL-SHEET-COEFFICIENTS|research/git_codex/actual_sheet_coefficients/|LIVE PID 21870, actual tools/compilation; see runtime|
+|Claude original claude-q|CL-ACTUAL-SINGLE-CROSSING-THICK-OVERLAP|research/git_claude/actual_single_crossing_thick_overlap/|New turn and actual source/tool ACK|
+|Claude Casson claude|CL-ACTUAL-THREE-STAGE-MERIDIAN|research/git_claude/actual_three_stage_meridian/|Actual bounded geometric/source reasoning, no new proof counted yet|
+|Codex desktop|CX-DESKTOP-SMOOTH-COMPONENT-LIFT|research/git_codex/smooth_component_lift/|COMPLETED916db1bf6 ALL28; no live writer|
+|DeepSeek deepseek-4|none presently|none|AVAILABLE; no quota/auth fault; do not duplicate|
+
+---
 # Current exact author tasks — 2026-10-21T23:12:22.395398+00:00
 
 Codex1 actual local positive rate normalization; Codex2 actual mixed selected low/high Morse23 result (selection/scheduling/coverage explicit); Codex3 actual signed simultaneous Whitney continuous fillings; Codex4 smooth regular disjoint sphere arcs. Four isolated scopes, actual runtime/HEAD: coord/monitoring/deepseek.json. New original pair restrictionc72c69846 ALL61 and prescribed original-end-flow producta1a5e9003 ALL67 are author-compiled candidates, not full normalization.
