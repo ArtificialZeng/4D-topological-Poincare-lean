@@ -1,0 +1,68 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.bufferEta.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qAxialRate.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.canonical_qChartZ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters.rq.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DifferentialGeometry.Topology.CancelModel.qPerturbationField.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQChartFlowODERecovery.0.Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQChartFlowODERecovery.0.Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery._aux_NativeQChartFlowODERecovery___macroRules__private_NativeQChartFlowODERecovery_0_Poincare4D_NativeRelativeCriticalSwap_NativeQChartFlowODERecovery_termK_1	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.nativeQChartFlowODETarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQChartFlowODERecovery.0.Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.termK	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.posPart_velocity	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.upperEps.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.lowerEps.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qPositiveRate.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qAxialRate.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.uq_velocity	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qTransportKappa.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qTransportKappa.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.nativeQChartFlowODETarget_holds._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeQChartFlowODERecovery	20
+COUNT	20
+NATIVE_QCHART_FLOW_ODE_RECOVERY_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.canonical_qChartZ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.posPart_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.uq_velocity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODERecovery.nativeQChartFlowODETarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.QChartFlowODERecoveryAudit.exact_original_raw_three_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.QChartFlowODERecoveryAudit.exact_original_raw_three_rates : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q)
+  (C : Poincare4D.NativeRelativeCriticalSwap.CanonicalCancelConsts.CanonicalFullCancelConsts D F hp hq ε),
+  have k :=
+    Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε hchart hlt
+      C;
+  ∀ (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+    (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+      ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+        Φ.toFun s x ∈
+            ↑(D.chart q hq).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε} →
+          have y := fun t => ↑(D.chart q hq).χ.symm (Φ.toFun t x);
+          HasDerivAt y (Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qCancellationModel k (y s)) s ∧
+            HasDerivAt (fun t => ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ (y t)‖ ^ 2)
+                (2 * Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qPositiveRate k (y s) *
+                  ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ (y s)‖ ^ 2)
+                s ∧
+              HasDerivAt (fun t => DifferentialGeometry.Topology.CancelModel.uq ⋯ ⋯ (y t))
+                (Poincare4D.NativeRelativeCriticalSwap.NativeQChartFlowODETargets.qAxialRate k (y s)) s
+NATIVE_QCHART_FLOW_ODE_RECOVERY_EXACT_ORIGINAL_RAW_CONSUMER_PASS

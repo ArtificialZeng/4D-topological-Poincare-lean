@@ -1,0 +1,216 @@
+@nativeQChartFlowODETarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:128:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:137:15: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:126:2: error: unsolved goals
+case pos.e_a
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+inst✝ : T2Space P
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hmem : ↑(D.chart q hq).χ y ∈ (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.orientedTube
+hZ :
+  (canonicalFieldParameters D F hp hq hg hε hchart hlt C).qChartZ y =
+    recombine ⋯
+      ((-NativeQChartZTargets.qTransportKappa F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+              (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.posPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.negPart ⋯ y)
+      ((-NativeQChartZTargets.qTransportKappa F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+              (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.negPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.posPart ⋯ y)
+⊢ -ModelField.theta (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y +
+          ModelField.theta (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y *
+                (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β (↑(D.chart q hq).χ y) *
+              (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ (↑(D.chart q hq).χ y) *
+            2 -
+        (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                      (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' (↑(D.chart q hq).χ y) *
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' (↑(D.chart q hq).χ y) *
+                  ‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                        (↑(D.chart q hq).χ y)‖ ^
+                    2 *
+                (‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                          (↑(D.chart q hq).χ y)‖ ^
+                      2 +
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν * 2)⁻¹ *
+              ‖CellAttachment.negPart ⋯ y‖ ^ 2 *
+            (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2)⁻¹ *
+          4 -
+      (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' (↑(D.chart q hq).χ y) *
+                  (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' (↑(D.chart q hq).χ y) *
+                (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν *
+              (‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                        (↑(D.chart q hq).χ y)‖ ^
+                    2 +
+                  (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν * 2)⁻¹ *
+            ‖CellAttachment.negPart ⋯ y‖ ^ 2 *
+          (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2)⁻¹ *
+        4 =
+    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β (↑(D.chart q hq).χ y) *
+                (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ (↑(D.chart q hq).χ y) *
+              ModelField.theta (D.chart q hq).r₀ y *
+            2 -
+          (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                        (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' (↑(D.chart q hq).χ y) *
+                      (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' (↑(D.chart q hq).χ y) *
+                    ‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                          (↑(D.chart q hq).χ y)‖ ^
+                      2 *
+                  (‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                            (↑(D.chart q hq).χ y)‖ ^
+                        2 +
+                      (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν * 2)⁻¹ *
+                ‖CellAttachment.negPart ⋯ y‖ ^ 2 *
+              (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2)⁻¹ *
+            4 -
+        (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                      (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' (↑(D.chart q hq).χ y) *
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' (↑(D.chart q hq).χ y) *
+                  (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν *
+                (‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂
+                          (↑(D.chart q hq).χ y)‖ ^
+                      2 +
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν * 2)⁻¹ *
+              ‖CellAttachment.negPart ⋯ y‖ ^ 2 *
+            (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2)⁻¹ *
+          4 -
+      ModelField.theta (D.chart q hq).r₀ y
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:140:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:140:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:162:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:165:26: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:168:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:168:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qchart_flow_ode_recovery/source/NativeQChartFlowODERecovery.lean:168:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ↑(D.chart q hq).χ y ∈ (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.orientedTube then ?m.896
+  else ?m.897
+in the target expression
+  CancelModel.uq ⋯ ⋯
+      (ModelField.modelField (D.chart q hq).k (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y +
+          (canonicalFieldParameters D F hp hq hg hε hchart hlt C).qModel y +
+        0) =
+    have x := ↑(D.chart q hq).χ y;
+    have θ := ModelField.theta (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y;
+    have u := CancelModel.uq ⋯ ⋯ y;
+    have zsq := ‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂ x‖ ^ 2;
+    have κ :=
+      (2 * zsq + 2 * (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν) /
+        (zsq + 2 * (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν);
+    have usq := ‖CellAttachment.negPart ⋯ y‖ ^ 2;
+    have vsq := ‖CellAttachment.posPart ⋯ y‖ ^ 2;
+    θ * u + CancelModel.uq ⋯ ⋯ ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).qModel y) +
+      if x ∈ (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.orientedTube then
+        2 *
+              ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β x *
+                (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ x) *
+            (-θ * u) +
+          2 *
+                ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                  ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' x *
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' x)) *
+              (-κ * (vsq / (usq + vsq))) *
+            u
+      else 0
+
+case neg
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+inst✝ : T2Space P
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hmem : ↑(D.chart q hq).χ y ∉ (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.orientedTube
+⊢ CancelModel.uq ⋯ ⋯
+      (ModelField.modelField (D.chart q hq).k (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y +
+          (canonicalFieldParameters D F hp hq hg hε hchart hlt C).qModel y +
+        0) =
+    have x := ↑(D.chart q hq).χ y;
+    have θ := ModelField.theta (canonicalFieldParameters D F hp hq hg hε hchart hlt C).rq y;
+    have u := CancelModel.uq ⋯ ⋯ y;
+    have zsq := ‖nativeTransverseZeta F hq (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.c₂ x‖ ^ 2;
+    have κ :=
+      (2 * zsq + 2 * (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν) /
+        (zsq + 2 * (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ν);
+    have usq := ‖CellAttachment.negPart ⋯ y‖ ^ 2;
+    have vsq := ‖CellAttachment.posPart ⋯ y‖ ^ 2;
+    θ * u + CancelModel.uq ⋯ ⋯ ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).qModel y) +
+      if x ∈ (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.orientedTube then
+        2 *
+              ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β x *
+                (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ x) *
+            (-θ * u) +
+          2 *
+                ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.lam *
+                  ((canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.β' x *
+                    (canonicalFieldParameters D F hp hq hg hε hchart hlt C).middle.ψ' x)) *
+              (-κ * (vsq / (usq + vsq))) *
+            u
+      else 0
