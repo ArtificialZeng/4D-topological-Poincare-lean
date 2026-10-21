@@ -44,5 +44,75 @@
   "task_source": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/LEAD-001-codex-pball-middle/TASK.md",
   "task_sha256": "550b795f5ca2706506f089d64fda8e426d3ba507738ac4ce7bac4c5982e29be7",
   "scope_boundary": "Whole closed p-ball to actual middle only. No q-side, cancellation, product, DET, or original theorem claim.",
-  "independent_semantic_review": "PENDING"
+  "independent_semantic_review": "PENDING",
+  "leader_checkpoint": {
+    "reported_target_commit": "c8911f4ec",
+    "reported_target_approved": true,
+    "source": "Explicit user/leader update on 2026-10-22; no Git query used"
+  },
+  "author_git_policy": "Do not use Git at all; leave scoped files for leader checkpoint commits.",
+  "one_radius_proof_route": [
+    "Invoke PFirstAxialEntry.nativePFirstAxialEntryTarget_holds once. It internally consumes PInnerAngularExit.nativePInnerAngularExitWithControlsTarget_holds and returns a single rhoS with cutoff controls and first-entry/stay witnesses.",
+    "Use this same rhoS in PFirstAxialEntry.closedBall_eq_union and PAnnulusMiddleEntry.nativePAxialAnnulusReachMiddleTarget_holds. No second radius is selected.",
+    "For the inner-angular piece, add the two nonnegative times with the supplied Flow.map_add and join the original closed-ball stay segment with the annulus stay segment.",
+    "For the annulus piece, use the same middle producer and annulus_subset_closedBall directly."
+  ],
+  "owned_sources": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/source/AuditPBallMiddle.lean",
+      "sha256": "4cad11c4979180defea90bfb2e05f799ca386f922360ff6d8dcd5ecadf1afed3"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/source/NativePBallMiddle.lean",
+      "sha256": "b4cc81acb3c04d30d85a86e619cf3f6bb35204d97db9ad1c9c1d8b0638efdf9a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/source/NativePBallMiddleTarget.lean",
+      "sha256": "b88598941169ad75de0624b492cd487a066126c2e1cc7d280e51621e84644289"
+    }
+  ],
+  "current_compiler_receipts": {
+    "NativePBallMiddleTarget": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/build/NativePBallMiddleTarget-001.json",
+      "sha256": "df533dea521a83b0b0620f4de01d304a869097c7591e748d5d447ac9c83e0a90"
+    },
+    "NativePBallMiddle": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/build/NativePBallMiddle-001.json",
+      "sha256": "a21280c2b3018f125b95749c4fd5c833a459b3f198a8c8560b74a06727e38ebd"
+    },
+    "AuditPBallMiddle": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/build/AuditPBallMiddle-001.json",
+      "sha256": "442b7695bab593dd5357642a15948429bc8741197f103422e96a7df3ebe2ed88"
+    }
+  },
+  "all_owned_gate": {
+    "status": "PASS",
+    "module_counts": {
+      "NativePBallMiddleTarget": 5,
+      "NativePBallMiddle": 2
+    },
+    "total": 7,
+    "exact_consumers": 2,
+    "allowed_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "reject_owned": [
+      "axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "private_and_generated_included": true
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/build/verification.json",
+    "sha256": "2ea758b57383fd75d1c530705af01105114373127e958ef04cf088af7dc293da",
+    "script": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pball_middle/environment/verify.py",
+    "script_sha256": "1378e673889cacb9ca63860c0e00c62f67073a95e9431d7f7aecd59b2f744dfe"
+  },
+  "main_commit_sha": null,
+  "checkpoint_commit_policy": "Leader commits the completed Main/Gate checkpoint; no Git was used by Codex after the explicit leader update.",
+  "mathematical_gap_in_local_target": null
 }

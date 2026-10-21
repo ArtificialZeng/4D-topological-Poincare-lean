@@ -1,43 +1,68 @@
-# LEAD-001: compiled raw target; mandatory freeze commit blocked
+# LEAD-001: whole original closed p-ball to actual middle
 
-`NativePBallMiddleTarget.lean` defines the exact raw target
+`Poincare4D.NativeRelativeCriticalSwap.PBallMiddle.nativePClosedBallReachMiddleTarget_holds`
+proves the unchanged frozen raw
 `NativePBallMiddleTargets.nativePClosedBallReachMiddleTarget` on the original
-capped W. Its only inputs are the assigned original D/F/hg/hp/hq/ε/hε/hchart/hlt,
-C/K/NativeGood, and an arbitrary Flow Φ whose curves integrate the actual field.
-It uses the existing literal `NativePFirstAxialEntryTargets.pClosedBall C`.
-Radius, cutoff, exit, entry, and stay certificates are not raw inputs. The
-conclusion includes actual middle carrier and closed height-strip membership,
-exact lo₂ height, and the entire preceding closed time interval in the original
-closed p-ball.
+capped W. For every point in the literal existing
+`NativePFirstAxialEntryTargets.pClosedBall C`, the supplied arbitrary actual
+same-field Flow reaches `k.middle.carrier ∩ g ⁻¹' Icc k.middle.lo₂ k.middle.hi₁`
+at exact height `k.middle.lo₂`, with the entire preceding closed time interval
+inside that original closed p-ball. The raw inputs remain exactly the assigned
+original D/F/hg/hp/hq/ε/hε/hchart/hlt/C/K/NativeGood/Φ/hcurve. There are no added
+radius, cutoff, entry, exit, or stay hypotheses and no Boundaryless instance
+or replacement flow.
 
-Official Lean 4.35.0 compiled Target001 with exit 0. The generated receipt is
-`build/NativePBallMiddleTarget-001.json`; its source, preserved source snapshot,
-environment, log, and local object SHA256 bindings were checked against the
-actual files. `TARGET_FREEZE.json` records the target source SHA256.
+The proof is a native port of reference `CancelFlow.lean:2127–2160`.
+It invokes `PFirstAxialEntry.nativePFirstAxialEntryTarget_holds` (26781b71)
+once. That actual producer internally invokes the WithControls inner-angular
+exit producer (a54676b4) and returns one radius ρs with its cutoff controls,
+first-entry witnesses, and all prior closed-ball stay segments. This same ρs
+is used in the existing closed-ball union identity and the actual
+annulus-to-middle terminal (10101b38). No second radius is selected.
 
-The next mandatory operation, staging this new scope for the standalone
-`spec(LEAD-001)` checkpoint, failed because the execution sandbox denied Git
-creation of the shared worktree's `index.lock`. An explicit Git metadata path
-failed identically. `build/GIT_FREEZE_BLOCKER.txt` preserves both observed
-attempts. No commit was created and no staged files were changed. The active
-approval policy is `never`; no escalation or alternate write mechanism was
-attempted.
+For the inner-angular piece, first entry takes time t₁ and the annulus stage
+takes time t₂. The supplied Flow's `map_add` identifies the endpoint at
+t₁+t₂. For each s in the whole closed interval, s≤t₁ uses the first producer's
+stay segment; s>t₁ uses the annulus segment at s−t₁ and the existing annulus
+subset of the same closed ball. The annulus starting piece uses that subset
+directly. DS201's pointwise bridge (38ab810c) is already consumed inside the
+annulus-to-middle producer and is not a new premise here.
 
-TASK.md requires committing the compiled raw target before writing Main. Main
-has therefore not been started, and the all-owned Target+Main gate has not run.
-There is no proof claim or Main/Gate success receipt. Target and Main commit
-SHAs are null. Once ordinary Git metadata writes are available, the next action
-is the standalone target commit, followed by the assigned same-radius proof
-and gate.
+Official Lean 4.35.0 compiled all three modules with exit 0, without warnings:
 
-The existing first-entry producer selects its one radius from the existing
-inner-angular WithControls producer and returns the cutoff controls and all
-prior closed-ball stay segments. The existing union identity and annulus-to-
-middle terminal provide the remaining inputs for the assigned proof. These
-dependencies were read only; no old scope, integration coordination file,
-other worktree, or synced source was changed. No model was dispatched and
-nothing was pushed.
+| Check | Generated receipt |
+|---|---|
+| Frozen raw Target001 | `build/NativePBallMiddleTarget-001.json` |
+| Main001 | `build/NativePBallMiddle-001.json` |
+| Gate001 | `build/AuditPBallMiddle-001.json` |
 
-Scope is only whole closed p-ball to middle. This checkpoint proves no q-side,
-cancellation, product, DET, or original Freedman theorem result. Independent
-semantic review remains pending.
+Gate001 audits ALL7 declarations: 5 in Target, including its three generated
+proof declarations and private instance, and 2 in Main, including its private
+instance. Transitive axioms are restricted to propext/Classical.choice/Quot.sound;
+owned axioms, unsafe, partial, and implementedBy declarations are rejected.
+Both separately checked consumers pass: the exact frozen raw Target, and a
+literal original chart-ball point with no supplied radius or controls. The
+gate also prints the full raw Target and terminal axiom list.
+
+`environment/verify.py` ran successfully and generated `build/verification.json`.
+It checks all current source/snapshot/environment/log/object receipt bindings,
+the frozen target hash, unchanged read-only native sources, actual gate counts
+and consumer markers, and the three fixed supplier receipt bindings without
+recompilation. Existing dependency objects were reused; no old bank or entire
+dependency closure was rebuilt. `PROVENANCE.json` records the source hashes,
+receipt hashes, original reference, and exact producer chain.
+
+The initial Git permission failure is preserved in
+`build/GIT_FREEZE_BLOCKER.txt`. The subsequent explicit leader update approved
+Target001 and reported its checkpoint commit as **c8911f4ec** on agent/codex.
+That supplied abbreviated SHA is recorded without a Git query. Since that
+update, Codex has used no Git at all. Main and Gate files await the leader's
+checkpoint commit; no Main commit SHA is claimed.
+
+There is no remaining proof gap in this local raw Target. Independent semantic
+review remains pending. Mathematical author: Codex. All changes are confined
+to this new scope; prior scopes are read only. No model was dispatched,
+integration file edited, or push performed.
+
+Scope ends at whole closed p-ball to middle only. This is not q-side escape,
+cancellation, a product/DET result, or the original Freedman theorem.
