@@ -1,0 +1,84 @@
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.nodeCoordinates._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.nodeCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.quotientFiber	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.branchFiber_inclusion_nullhomotopic	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.scale_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.handleCenter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.setInclusion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.handleCenter._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.continuous_contractMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.handleCenter._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.setInclusion._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_11	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_10	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.region_inclusion_nullhomotopic	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.quotientFiber_classification	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.setInclusion._proof_1	false	true	#[]
+AUDIT	Poincare4D.ActualFiberCompactification.handleCenter.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.contractMap._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.regionContraction._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.setInclusion._proof_2	false	true	#[]
+AUDIT	Poincare4D.ActualFiberCompactification.nodeEmbedding_nodeCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FiberContraction	36
+COUNT	36
+STD3	#[propext, Classical.choice, Quot.sound]
+contractMap : (k : ℕ) →
+  ↑unitInterval × Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle k →
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle k
+regionContraction : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (n : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T n) →
+      (U : TopologicalSpace.Opens (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)) →
+        (hreg : Poincare4D.CassonDesignRealization.ArbitraryTree.region T n v ⊆ ↑U) →
+          (A : Set (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)) →
+            (hA : A ⊆ Poincare4D.CassonDesignRealization.ArbitraryTree.region T n v) →
+              (setInclusion U ⋯).Homotopy
+                (ContinuousMap.const ↑A
+                  ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T n v)
+                      (handleCenter (T.kinkCount n v)),
+                    ⋯⟩)
+region_inclusion_nullhomotopic : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (n : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T n)
+  (U : TopologicalSpace.Opens (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+  (hreg : Poincare4D.CassonDesignRealization.ArbitraryTree.region T n v ⊆ ↑U), (setInclusion U hreg).Nullhomotopic
+branchFiber_inclusion_nullhomotopic : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T))
+  (U : TopologicalSpace.Opens (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+  (hU : (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ⊆ ↑U),
+  ∃ n, Poincare4D.CassonDesignRealization.ArbitraryTree.region T n (↑b n) ⊆ ↑U ∧ (setInclusion U hU).Nullhomotopic
+quotientFiber_classification : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (z : (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Space),
+  (∃ x ∉ (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet, quotientFiber T z = {x}) ∨
+    ∃ b, quotientFiber T z = (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b
+quotientFiber_inclusion_nullhomotopic : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (z : (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Space)
+  (U : TopologicalSpace.Opens (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T))
+  (hU : quotientFiber T z ⊆ ↑U), (setInclusion U hU).Nullhomotopic
+'Poincare4D.ActualFiberCompactification.regionContraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiberCompactification.region_inclusion_nullhomotopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.branchFiber_inclusion_nullhomotopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.quotientFiber_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.quotientFiber_inclusion_nullhomotopic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
