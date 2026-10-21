@@ -1,0 +1,28 @@
+import DepthTubes
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualDepthDesign
+
+open Set
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualMultiChildFramed
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+
+/-- CONTROL 1 (must fail): a standard child tube claimed to reach the outer boundary torus. -/
+theorem control_pattern_on_boundary {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (a : Parameters) :
+    ‖((stdPattern sign k a).2 : ℂ)‖ = 2 :=
+  le_antisymm (stdPattern_interior sign k a).le (by norm_num)
+
+/-- CONTROL 2 (must fail): a standard child pattern claimed disjoint from ITSELF (disjointness needs distinct
+indices). -/
+theorem control_self_disjoint {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+    Disjoint (range (stdPattern sign k)) (range (stdPattern sign k)) :=
+  disjoint_stdPattern sign (by decide)
+
+/-- CONTROL 3 (must fail): the frontier of a standard tube claimed inside the image of the OPEN solid torus. -/
+theorem control_frontier_interior (T : LevelTree) (d : ℕ) (w : Vertex T d) :
+    frontier (range (stdPath T d w)) ⊆ stdPath T d w '' interiorP :=
+  frontier_stdTube T d w
+
+end Poincare4D.ActualDepthDesign
