@@ -1,0 +1,56 @@
+@Poincare4D.NativeRelativeCriticalSwap.CancellationBufferEntry.exists_native_buffer_level_entry : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+  0 < ε →
+    F.nativeGoodPairAt ε p q hp hq →
+      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+          (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+        g p + 2 * ε < g q →
+          have rp := (D.chart p hp).r₀;
+          have rq := (D.chart q hq).r₀;
+          have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+          have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+          have c₁ := g p + ε₁;
+          have c₂ := g q - ε₂;
+          have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+          have ρa := (2 * rp + √(2 * ε₁)) / 3;
+          have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+          have ua := (2 * rq + √(2 * ε₂)) / 3;
+          have ub := (rq + 2 * √(2 * ε₂)) / 3;
+          have m := 2 / rp + 2 / rq + 1;
+          Poincare4D.NativeRelativeCriticalSwap.CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq
+              ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m ∧
+            0 < ε₁ ∧
+              0 < ε₂ ∧
+                (c₁ - η < c₁ ∧ c₁ < c₂ ∧ c₂ < c₂ + η) ∧
+                  c₁ ∈ Ioo a b ∧
+                    c₂ ∈ Ioo a b ∧
+                      g ⁻¹' Ioo (c₁ - η) (c₂ + η) ⊆ F.regularFlowDomain c₂ ∧
+                        ∃ (_ : (D.chart p hp).k = 0) (hk : (D.chart q hq).k = 1),
+                          ∃ i,
+                            have u₀ :=
+                              Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε₂
+                                i;
+                            ∃ y₀,
+                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 u₀ < D.rm q hq ∧
+                                DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ u₀ = 0 ∧
+                                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 u₀ ^ 2 = 2 * ε₂ ∧
+                                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y₀ < D.rm p hp ∧
+                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y₀ ^ 2 = 2 * ε₁ ∧
+                                        F.flow (c₂ - c₁) (↑(D.chart q hq).χ u₀) = ↑(D.chart p hp).χ y₀ ∧
+                                          ↑(D.chart q hq).χ u₀ ∈ F.indexZeroBasin p hp ∧
+                                            ↑(D.chart q hq).χ
+                                                  (Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt
+                                                    (D.chart q hq) hk ε₂ (i + 1)) ∉
+                                                F.indexZeroBasin p hp ∧
+                                              g (↑(D.chart q hq).χ u₀) = c₂ ∧
+                                                (∀ s ∈ Icc 0 (c₂ - c₁), g (F.flow s (↑(D.chart q hq).χ u₀)) = c₂ - s) ∧
+                                                  u₀ ≠ 0 ∧ y₀ ≠ 0
+'Poincare4D.NativeRelativeCriticalSwap.CancellationBufferEntry.exists_native_buffer_level_entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
