@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T01:25:59.902371+00:00
+Updated: 2026-10-21T01:29:14.070690+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -16,7 +16,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-TAGGED-UPPER-DIAGONAL-CONSUMER | claude | IN_PROGRESS | Actual parent transport and whole-disk future upper-box avoidance, finite-layer positive radial clearance; retain signed/ramified and physical separation limitations. |
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
-| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Current native author E2 explicit D-face isotopy; preserve same normalized pants map for slab/window; no permission wait or duplicate writer. |
+| CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
 | DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS101 source/audit actually compiled26f1cd37. DS102 exact prescribed corner patch registered, immediate exclusive shared queue execution. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
@@ -43,6 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
+| CL-ACTUAL-MULTICHILD-FRAMED | claude | READY | Existing Desktop author ACK exact dispatch; typecheck original multi-child contract and prove n1 reduction plus actual local interface/radius suppliers; no overlapping CLI. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -381,7 +382,7 @@ External reservation CX-NATIVE-END-PAIR-BOUNDARY-PRESERVATION: AUTHOR_COMPILED �
 External reservation CX-ACTUAL-ALL-STRATA-PAIR-PASTING: AUTHOR_COMPILED — 
 External reservation DS-080-ORIGINAL-ALL-CELL-ADJUNCTION: AUTHOR_COMPILED — 
 External reservation development-pull-2e4b085b36de4bb3bf4ee42e1a3a018c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-080-original-all-cell-adjunction/READY_FOR_COMMIT.json'
-External reservation CL-ACTUAL-BOUNDARY-PSI: ACTUAL_E21_WINDOW_COLUMNS_AUTHOR_AUDIT_ACTIVE — 
+External reservation CL-ACTUAL-BOUNDARY-PSI: AUTHOR_CONDITIONAL_PSI_DELIVERED_FULLPRODUCT_INPUT_REMAINS — 
 External reservation DS-081-ORIGINAL-ADJUNCTION-END-RESTRICTIONS: ACTUAL_SAVED_SOURCE_COMPILER_REPAIR_RUNNING — 
 External reservation development-pull-929c728e73aa45a0bd9e0e783693029c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-081-original-adjunction-end-restrictions/READY_FOR_COMMIT.json'
 External reservation development-pull-d91eb4cd36eb46d2b8e11840796ed7f2: HANDED_OFF — Author compiled d30747b0a6ddd843ef820221bf7f6e24a464273e
@@ -839,6 +840,7 @@ External reservation development-pull-8609740b34374e94b28ec335dbd66a9d: HANDED_O
 External reservation CX-ACTUAL-QUARTER-LIFT-RECTANGLE: AUTHOR_COMPILED_ALL91_STD3_MARKED_SOURCE_CELL — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PREFIX: AUTHOR_COMPILED_STABLE_PREFIX_OWNED_AUDIT_AT_FINAL_ASSEMBLY — 
 External reservation CX-TARGET-WINDOW-OUTER-CUT-PRODUCT: AUTHOR_COMPILED_ALL241_STD3_NO_BOUNDARY_CERTIFICATE — 
+External reservation CL-ACTUAL-MULTICHILD-FRAMED: SPECIFICATION_AND_ACTUAL_INTERFACE_PRODUCER_AUTHORIZED_DELIVERY_PENDING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
