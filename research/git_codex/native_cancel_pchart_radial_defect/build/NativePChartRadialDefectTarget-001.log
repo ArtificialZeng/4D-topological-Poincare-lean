@@ -1,0 +1,4 @@
+Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget : Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget : Prop :=
+∀ (e : Fin 5 → ℝ) (y : ℝ → Fin 5 → ℝ) (v : Fin 5 → ℝ) (s : ℝ),
+  HasDerivAt y v s → HasDerivAt (fun t => radialDefect e (y t)) (radialDefectRate e (y s) v) s

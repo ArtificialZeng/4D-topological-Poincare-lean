@@ -1,0 +1,35 @@
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefect	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectRate._proof_1	false	true	#[propext]
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectRate	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefectTarget	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativePChartRadialDefectTarget	6
+AUDIT	NativePChartRadialDefect	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectRate.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefect	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.hasDerivAt_radialDefect_at_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefect	_private.NativePChartRadialDefect.0.Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.hasDerivAt_axial_mul_norm_at_zero	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefect	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectRate_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefect	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativePChartRadialDefect	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.hasDerivAt_radialDefect	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativePChartRadialDefect	6
+COUNT	12
+RADIAL_DEFECT_ALL_OWNED_STD3_SAFETY_PASS
+EXAMPLE_STD3_SAFETY	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefectExamples.exact_target_example	#[propext, Classical.choice, Quot.sound]
+EXAMPLE_STD3_SAFETY	Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefectExamples.actual_origin_crossing_example	#[propext, Classical.choice, Quot.sound]
+RADIAL_DEFECT_EXACT_TARGET_AND_ORIGIN_EXAMPLES_PASS
+Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.hasDerivAt_radialDefect : ∀ (e : Fin 5 → ℝ)
+  {y : ℝ → Fin 5 → ℝ} {v : Fin 5 → ℝ} {s : ℝ},
+  HasDerivAt y v s →
+    HasDerivAt (fun t => Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefect e (y t))
+      (Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectRate e (y s) v) s
+Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.hasDerivAt_radialDefect_at_zero : ∀ (e : Fin 5 → ℝ)
+  {y : ℝ → Fin 5 → ℝ} {v : Fin 5 → ℝ} {s : ℝ},
+  HasDerivAt y v s →
+    y s = 0 →
+      HasDerivAt (fun t => Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefect e (y t)) 0 s
+'Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect.radialDefectTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefectExamples.actual_origin_crossing_example' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
