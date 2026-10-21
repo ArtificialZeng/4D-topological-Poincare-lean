@@ -1,0 +1,99 @@
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.coordinates_axis	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	_private.NativeCancelOrientedAxisCone.0.Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.axis_mem_orientedConeDomain	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.qUq._proof_2	#[propext]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.cone_control_of_open	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.qUq._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.exists_oriented_cone_control	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.isOpen_orientedTube	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.orientedTube	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.qUq	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.orientedConeDomain	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.qUq._proof_3	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.continuous_qUq	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.qUq._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOrientedAxisCone	Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.isOpen_orientedConeDomain	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCancelOrientedAxisCone	15
+COUNT	15
+STD3	#[propext, Classical.choice, Quot.sound]
+@AxisData.coordinates_axis : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      ρ ∈ Set.Icc B.ρA B.ρB →
+        Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - B.ν)
+            (↑(D.chart p hp).χ (ρ • B.axis)) =
+          B.u₀
+@AxisData.axis_mem_orientedConeDomain : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {σ δ' : ℝ},
+      0 < σ * B.qUq B.u₀ →
+        0 < δ' → ∀ {ρ : ℝ}, ρ ∈ Set.Icc B.ρA B.ρB → ↑(D.chart p hp).χ (ρ • B.axis) ∈ B.orientedConeDomain σ δ'
+@AxisData.cone_control_of_open : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq)
+  {O : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsOpen O →
+    (∀ ρ ∈ Set.Icc B.ρA B.ρB, ↑(D.chart p hp).χ (ρ • B.axis) ∈ O) →
+      ∀ {δmax τmax : ℝ},
+        0 < δmax →
+          0 < τmax →
+            ∃ δ τ,
+              0 < δ ∧
+                δ < δmax ∧
+                  0 < τ ∧
+                    τ < τmax ∧
+                      τ ^ 2 ≤ 1 / 4 ∧
+                        δ < B.ρA / 2 ∧
+                          ∀ (y : Fin 5 → ℝ),
+                            B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+                                B.perpSq y ≤ τ ^ 2 * B.axial y ^ 2 + 2 * δ ^ 2 →
+                                  -δ ≤ B.axial y → ↑(D.chart p hp).χ y ∈ O
+@AxisData.exists_oriented_cone_control : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {σ δ' δmax τmax : ℝ},
+      σ = 1 ∨ σ = -1 →
+        0 < σ * B.qUq B.u₀ →
+          0 < δ' →
+            0 < δmax →
+              0 < τmax →
+                ∃ δ τ,
+                  0 < δ ∧
+                    δ < δmax ∧
+                      0 < τ ∧
+                        τ < τmax ∧
+                          τ ^ 2 ≤ 1 / 4 ∧
+                            δ < B.ρA / 2 ∧
+                              ∀ (y : Fin 5 → ℝ),
+                                B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+                                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+                                    B.perpSq y ≤ τ ^ 2 * B.axial y ^ 2 + 2 * δ ^ 2 →
+                                      -δ ≤ B.axial y → ↑(D.chart p hp).χ y ∈ B.orientedConeDomain σ δ'
+'Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.exists_oriented_cone_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

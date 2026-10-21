@@ -1,0 +1,324 @@
+Exact signatures; namespace Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.
+Same section context as each source; no fresh declaration query.
+
+FILE /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean
+SHA256 85757092a2a04152f6b53a863cbaaa16c1a907a8e9fcb01107b00bc65ab17801
+LINE 26
+structure AxisData (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D)
+    {p q : CappedCylinder (U:Set P)} (hp : p∈crit) (hq : q∈crit) where
+
+LINE 60
+private theorem index_zero_chart_value (hk : (D.chart p hp).k=0)
+    (y : Fin 5→ℝ) (hy : morseNorm 5 y≤(D.chart p hp).R) :
+    g ((D.chart p hp).χ y)=g p+morseNorm 5 y^2/2
+
+LINE 73
+def axis : Fin 5→ℝ
+
+LINE 75
+theorem y_norm_pos : 0<morseNorm 5 B.y₀
+
+LINE 79
+theorem y_norm_eq : morseNorm 5 B.y₀=Real.sqrt (2*B.γ)
+
+LINE 82
+theorem axis_norm : morseNorm 5 B.axis=1
+
+LINE 86
+theorem base_axis : morseNorm 5 B.y₀ • B.axis=B.y₀
+
+LINE 89
+theorem rhoA_pos : 0<B.ρA
+
+LINE 91
+theorem axis_radius_norm {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) : morseNorm 5 (ρ • B.axis)=ρ
+
+LINE 94
+theorem axis_height {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    g ((D.chart p hp).χ (ρ • B.axis))=g p+ρ^2/2
+
+LINE 100
+theorem radius_height_mem {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    g p+ρ^2/2∈Icc (g p+B.ρA^2/2) (g p+B.ρB^2/2)
+
+LINE 107
+theorem flow_axis_to_radius (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ σ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) (hσ : σ∈Icc B.ρA B.ρB) (hσρ : σ≤ρ) :
+    F.flow ((ρ^2-σ^2)/2) ((D.chart p hp).χ (ρ • B.axis))=
+      (D.chart p hp).χ (σ • B.axis)
+
+LINE 143
+theorem axis_eq_flow_entry (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    (D.chart p hp).χ (ρ • B.axis)=
+      F.flow (B.γ-ρ^2/2) ((D.chart p hp).χ B.y₀)
+
+LINE 160
+theorem pi_axis (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    F.π (g q-B.ν) ((D.chart p hp).χ (ρ • B.axis))=(D.chart q hq).χ B.u₀
+
+LINE 168
+theorem axis_mem_tube (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    (D.chart p hp).χ (ρ • B.axis)∈nativeTransverseTube F hq B.lo B.hi (g q-B.ν)
+
+LINE 179
+theorem zeta_axis (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    nativeTransverseZeta F hq (g q-B.ν) ((D.chart p hp).χ (ρ • B.axis))=0
+
+FILE /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeAxisConeGeometry.lean
+SHA256 41714fb8e61287a4ec443bb30270eaee540ae451ab9d5fbaae85083eba3952a5
+LINE 12
+theorem compact_axis_cone {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    {e : E} (he : ‖e‖=1) {A B : ℝ} (hA : 0<A) (hAB : A≤B)
+    {V : Set E} (hV : IsOpen V)
+    (haxis : ∀ ρ∈Icc A B, ρ • e∈V) :
+    ∃ δ τ : ℝ, 0<δ ∧ 0<τ ∧ τ^2≤1/4 ∧ δ<A/2 ∧
+      ∀ x : E, A≤‖x‖ → ‖x‖≤B →
+        ‖x‖^2-(inner ℝ x e)^2≤τ^2*(inner ℝ x e)^2+2*δ^2 →
+        -δ ≤ inner ℝ x e → x∈V
+
+FILE /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisCone.lean
+SHA256 4019944e143e3c99d837f401bfe455061a494cad74f5738f089e60ec2434b1b8
+LINE 28
+def coneDomain (δ' : ℝ) : Set (CappedCylinder (U:Set P))
+
+LINE 32
+theorem isOpen_coneDomain (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (δ' : ℝ) :
+    IsOpen (B.coneDomain δ')
+
+LINE 37
+theorem axis_mem_coneDomain (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {δ' : ℝ} (hδ' : 0<δ') {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    (D.chart p hp).χ (ρ • B.axis)∈B.coneDomain δ'
+
+LINE 46
+def axial (y : Fin 5→ℝ) : ℝ
+
+LINE 50
+def perpSq (y : Fin 5→ℝ) : ℝ
+
+LINE 54
+theorem exists_cone_control (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {δ' : ℝ} (hδ' : 0<δ') :
+    ∃ δ τ : ℝ, 0<δ ∧ 0<τ ∧ τ^2≤1/4 ∧ δ<B.ρA/2 ∧
+      ∀ y : Fin 5→ℝ, B.ρA≤morseNorm 5 y → morseNorm 5 y≤B.ρB →
+        B.perpSq y≤τ^2*B.axial y^2+2*δ^2 → -δ≤B.axial y →
+        (D.chart p hp).χ y∈B.coneDomain δ'
+
+FILE /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelOrientedAxisCone.lean
+SHA256 8b4a7de1f4d4e9c2fb9faf31d79e4991d40bfa3e03922e27021d20522292f090
+LINE 28
+def qUq (y : Fin 5→ℝ) : ℝ
+
+LINE 31
+theorem continuous_qUq : Continuous B.qUq
+
+LINE 37
+def orientedTube (σ : ℝ) : Set (CappedCylinder (U:Set P))
+
+LINE 41
+def orientedConeDomain (σ δ' : ℝ) : Set (CappedCylinder (U:Set P))
+
+LINE 44
+theorem coordinates_axis (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    nativeTransverseCoordinates F hq (g q-B.ν) ((D.chart p hp).χ (ρ • B.axis))=B.u₀
+
+LINE 51
+theorem isOpen_orientedTube (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (σ : ℝ) :
+    IsOpen (B.orientedTube σ)
+
+LINE 59
+theorem isOpen_orientedConeDomain (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (σ δ' : ℝ) :
+    IsOpen (B.orientedConeDomain σ δ')
+
+LINE 64
+theorem axis_mem_orientedConeDomain (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {σ δ' : ℝ} (hσu : 0<σ*B.qUq B.u₀) (hδ' : 0<δ')
+    {ρ : ℝ} (hρ : ρ∈Icc B.ρA B.ρB) :
+    (D.chart p hp).χ (ρ • B.axis)∈B.orientedConeDomain σ δ'
+
+LINE 77
+theorem cone_control_of_open {O : Set (CappedCylinder (U:Set P))} (hO : IsOpen O)
+    (haxis : ∀ ρ∈Icc B.ρA B.ρB, (D.chart p hp).χ (ρ • B.axis)∈O)
+    {δmax τmax : ℝ} (hδmax : 0<δmax) (hτmax : 0<τmax) :
+    ∃ δ τ : ℝ, 0<δ ∧ δ<δmax ∧ 0<τ ∧ τ<τmax ∧ τ^2≤1/4 ∧ δ<B.ρA/2 ∧
+      ∀ y : Fin 5→ℝ, B.ρA≤morseNorm 5 y → morseNorm 5 y≤B.ρB →
+        B.perpSq y≤τ^2*B.axial y^2+2*δ^2 → -δ≤B.axial y → (D.chart p hp).χ y∈O
+
+LINE 125
+theorem exists_oriented_cone_control (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {σ δ' δmax τmax : ℝ} (_hσ : σ=1 ∨ σ=-1) (hσu : 0<σ*B.qUq B.u₀)
+    (hδ' : 0<δ') (hδmax : 0<δmax) (hτmax : 0<τmax) :
+    ∃ δ τ : ℝ, 0<δ ∧ δ<δmax ∧ 0<τ ∧ τ<τmax ∧ τ^2≤1/4 ∧ δ<B.ρA/2 ∧
+      ∀ y : Fin 5→ℝ, B.ρA≤morseNorm 5 y → morseNorm 5 y≤B.ρB →
+        B.perpSq y≤τ^2*B.axial y^2+2*δ^2 → -δ≤B.axial y →
+        (D.chart p hp).χ y∈B.orientedConeDomain σ δ'
+
+
+VERBATIM ACTUAL COMPILER OUTPUT AuditAxisTube-001
+@AxisData.pi_axis : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ}, ρ ∈ Set.Icc B.ρA B.ρB → F.π (g q - B.ν) (↑(D.chart p hp).χ (ρ • B.axis)) = ↑(D.chart q hq).χ B.u₀
+@AxisData.axis_mem_tube : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      ρ ∈ Set.Icc B.ρA B.ρB →
+        ↑(D.chart p hp).χ (ρ • B.axis) ∈
+          Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq B.lo B.hi
+            (g q - B.ν)
+@AxisData.zeta_axis : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      ρ ∈ Set.Icc B.ρA B.ρB →
+        Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - B.ν)
+            (↑(D.chart p hp).χ (ρ • B.axis)) =
+          0
+@compact_axis_cone : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] {e : E},
+  ‖e‖ = 1 →
+    ∀ {A B : ℝ},
+      0 < A →
+        A ≤ B →
+          ∀ {V : Set E},
+            IsOpen V →
+              (∀ ρ ∈ Set.Icc A B, ρ • e ∈ V) →
+                ∃ δ τ,
+                  0 < δ ∧
+                    0 < τ ∧
+                      τ ^ 2 ≤ 1 / 4 ∧
+                        δ < A / 2 ∧
+                          ∀ (x : E),
+                            A ≤ ‖x‖ →
+                              ‖x‖ ≤ B →
+                                ‖x‖ ^ 2 - inner ℝ x e ^ 2 ≤ τ ^ 2 * inner ℝ x e ^ 2 + 2 * δ ^ 2 →
+                                  -δ ≤ inner ℝ x e → x ∈ V
+@AxisData.exists_cone_control : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {δ' : ℝ},
+      0 < δ' →
+        ∃ δ τ,
+          0 < δ ∧
+            0 < τ ∧
+              τ ^ 2 ≤ 1 / 4 ∧
+                δ < B.ρA / 2 ∧
+                  ∀ (y : Fin 5 → ℝ),
+                    B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+                        B.perpSq y ≤ τ ^ 2 * B.axial y ^ 2 + 2 * δ ^ 2 →
+                          -δ ≤ B.axial y → ↑(D.chart p hp).χ y ∈ B.coneDomain δ'
+'Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.pi_axis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.exists_cone_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+VERBATIM ACTUAL COMPILER OUTPUT AuditOrientedAxisCone-001
+@AxisData.coordinates_axis : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      ρ ∈ Set.Icc B.ρA B.ρB →
+        Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - B.ν)
+            (↑(D.chart p hp).χ (ρ • B.axis)) =
+          B.u₀
+@AxisData.axis_mem_orientedConeDomain : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {σ δ' : ℝ},
+      0 < σ * B.qUq B.u₀ →
+        0 < δ' → ∀ {ρ : ℝ}, ρ ∈ Set.Icc B.ρA B.ρB → ↑(D.chart p hp).χ (ρ • B.axis) ∈ B.orientedConeDomain σ δ'
+@AxisData.cone_control_of_open : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq)
+  {O : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  IsOpen O →
+    (∀ ρ ∈ Set.Icc B.ρA B.ρB, ↑(D.chart p hp).χ (ρ • B.axis) ∈ O) →
+      ∀ {δmax τmax : ℝ},
+        0 < δmax →
+          0 < τmax →
+            ∃ δ τ,
+              0 < δ ∧
+                δ < δmax ∧
+                  0 < τ ∧
+                    τ < τmax ∧
+                      τ ^ 2 ≤ 1 / 4 ∧
+                        δ < B.ρA / 2 ∧
+                          ∀ (y : Fin 5 → ℝ),
+                            B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+                              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+                                B.perpSq y ≤ τ ^ 2 * B.axial y ^ 2 + 2 * δ ^ 2 →
+                                  -δ ≤ B.axial y → ↑(D.chart p hp).χ y ∈ O
+@AxisData.exists_oriented_cone_control : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit} (B : AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {σ δ' δmax τmax : ℝ},
+      σ = 1 ∨ σ = -1 →
+        0 < σ * B.qUq B.u₀ →
+          0 < δ' →
+            0 < δmax →
+              0 < τmax →
+                ∃ δ τ,
+                  0 < δ ∧
+                    δ < δmax ∧
+                      0 < τ ∧
+                        τ < τmax ∧
+                          τ ^ 2 ≤ 1 / 4 ∧
+                            δ < B.ρA / 2 ∧
+                              ∀ (y : Fin 5 → ℝ),
+                                B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+                                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+                                    B.perpSq y ≤ τ ^ 2 * B.axial y ^ 2 + 2 * δ ^ 2 →
+                                      -δ ≤ B.axial y → ↑(D.chart p hp).χ y ∈ B.orientedConeDomain σ δ'
+'Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.exists_oriented_cone_control' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

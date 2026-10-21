@@ -1,0 +1,122 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:60:8: warning: automatically included section variable(s) unused in theorem `_private.NativeCancelAxisTube.0.Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.index_zero_chart_value`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:75:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.y_norm_pos`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:79:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.y_norm_eq`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:89:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData.rhoA_pos`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:134:4: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+p q : ↑(CappedCylinder ↑U)
+hp : p ∈ crit
+hq : q ∈ crit
+B : AxisData D F hp hq
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ρ σ : ℝ
+hρ : ρ ∈ Icc B.ρA B.ρB
+hσ : σ ∈ Icc B.ρA B.ρB
+hσρ : σ ≤ ρ
+hρ0 : 0 < ρ
+hσ0 : 0 < σ
+hρrm : morseNorm 5 (ρ • B.axis) < D.rm p hp
+ht : 0 ≤ (ρ ^ 2 - σ ^ 2) / 2
+l : ℝ
+hl0 : 0 < l
+hl1 : l ≤ 1
+hl : F.flow ((ρ ^ 2 - σ ^ 2) / 2) (↑(D.chart p hp).χ (ρ • B.axis)) = ↑(D.chart p hp).χ (l • ρ • B.axis)
+hρlev : g p + ρ ^ 2 / 2 ∈ Icc (g p + B.ρA ^ 2 / 2) (g p + B.ρB ^ 2 / 2)
+hσlev : g p + σ ^ 2 / 2 ∈ Icc (g p + B.ρA ^ 2 / 2) (g p + B.ρB ^ 2 / 2)
+he :
+  g (F.flow ((ρ ^ 2 - σ ^ 2) / 2) (↑(D.chart p hp).χ (ρ • B.axis))) =
+    g (↑(D.chart p hp).χ (ρ • B.axis)) - (ρ ^ 2 - σ ^ 2) / 2
+a✝ : D.rm p hp ≤ l * ρ
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:137:25: error: linarith failed to find a contradiction
+case h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+p q : ↑(CappedCylinder ↑U)
+hp : p ∈ crit
+hq : q ∈ crit
+B : AxisData D F hp hq
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ρ σ : ℝ
+hρ : ρ ∈ Icc B.ρA B.ρB
+hσ : σ ∈ Icc B.ρA B.ρB
+hσρ : σ ≤ ρ
+hρ0 : 0 < ρ
+hσ0 : 0 < σ
+hρrm : morseNorm 5 (ρ • B.axis) < D.rm p hp
+ht : 0 ≤ (ρ ^ 2 - σ ^ 2) / 2
+l : ℝ
+hl0 : 0 < l
+hl1 : l ≤ 1
+hl : F.flow ((ρ ^ 2 - σ ^ 2) / 2) (↑(D.chart p hp).χ (ρ • B.axis)) = ↑(D.chart p hp).χ (l • ρ • B.axis)
+hρlev : g p + ρ ^ 2 / 2 ∈ Icc (g p + B.ρA ^ 2 / 2) (g p + B.ρB ^ 2 / 2)
+hσlev : g p + σ ^ 2 / 2 ∈ Icc (g p + B.ρA ^ 2 / 2) (g p + B.ρB ^ 2 / 2)
+he : g p + (l * ρ) ^ 2 / 2 = g p + ρ ^ 2 / 2 - (ρ ^ 2 - σ ^ 2) / 2
+hlrm : morseNorm 5 (l • ρ • B.axis) < D.rm p hp
+a✝ : l * ρ < σ
+⊢ False
+failed
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:155:27: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:155:27: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:165:54: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:165:66: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:165:54: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean:165:66: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
