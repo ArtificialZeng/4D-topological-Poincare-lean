@@ -1591417,6 +1591417,13 @@
       "task": "DS-186-NATIVE-CANCEL-PUSH",
       "packet_sha": "30794bbc688152d90d84e46096a3bbab35cc8e7f",
       "previous_candidate": "91a34d54405f058cd0af327a24d957fcdc29b767"
+    },
+    {
+      "at": "2026-10-21T12:28:05.641698+00:00",
+      "kind": "development_claimed",
+      "task": "DS-186-NATIVE-CANCEL-PUSH",
+      "claim_id": "development-pull-6e8de643dea94a519f6abd87df57eb52",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1592406,7 +1592413,7 @@
       "deepseek": 34
     }
   },
-  "updated_at": "2026-10-21T12:27:37.756957+00:00",
+  "updated_at": "2026-10-21T12:28:05.641733+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1635310,7 +1635317,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_SUCCESSOR_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-186-native-cancel-push/"
@@ -1635329,8 +1635336,35 @@
       "proof_accepted": false,
       "packet_sha": "30794bbc688152d90d84e46096a3bbab35cc8e7f",
       "created_at": "2026-10-21T12:27:37.756718+00:00",
-      "updated_at": "2026-10-21T12:27:37.756903+00:00",
-      "next_step": "Actually run existing bounded DS186 worker; not proof acceptance."
+      "updated_at": "2026-10-21T12:28:05.641694+00:00",
+      "next_step": "Development pull claim development-pull-6e8de643dea94a519f6abd87df57eb52",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-6e8de643dea94a519f6abd87df57eb52",
+          "at": "2026-10-21T12:28:05.641695+00:00"
+        }
+      ]
+    },
+    "development-pull-6e8de643dea94a519f6abd87df57eb52": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-186-NATIVE-CANCEL-PUSH"
+      ],
+      "obligation_key": null,
+      "allowed_paths": [
+        "research/git_deepseek/DS-186-native-cancel-push/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "8095f7f5e5924dfbbaad7e3a7f06a50c",
+      "dependency_pins": [],
+      "claimed_at": "2026-10-21T12:28:05.641675+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
