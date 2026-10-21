@@ -1,0 +1,26 @@
+import DepthDesignContract
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualDepthDesign
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualMultiChildFramed
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex rootVertex)
+
+/-- CONTROL 1 (must fail): the uncorrected pointwise design at depth two, claimed with the identity map. -/
+theorem control_pointwise_identity (T : LevelTree) : PointwiseDepthDesign T 2 :=
+  ⟨Homeomorph.refl _, fun _ _ => rfl, fun _ _ _ _ => rfl⟩
+
+/-- CONTROL 2 (must fail): the original tree claimed to place cofaces by the STANDARD path instead of the actual one. -/
+theorem control_identification_std (T : LevelTree) (d : ℕ) (w : Vertex T d) (a : Parameters) :
+    CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w (cofaceParam (T.kinkCount d w) a) =
+      cofaceParam (T.kinkCount 0 (rootVertex T)) (stdPath T d w a) :=
+  nodeEmbedding_cofaceParam T d w a
+
+/-- CONTROL 3 (must fail): the actual and standard depth-one paths claimed definitionally equal (no pattern map). -/
+theorem control_deepest_identity (T : LevelTree) (w : Vertex T 1) (a : Parameters) :
+    actPath T 1 w a = stdPath T 1 w a :=
+  rfl
+
+end Poincare4D.ActualDepthDesign
