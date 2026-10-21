@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T13:36:20.979662+00:00
+Updated: 2026-10-21T13:42:54.433190+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Original message116 newproof active; API reading and context compaction observed, no project permission wait. |
-| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | No live prior writer; source-bound CP1 partial preserved and exact CP2 consumer ready. |
+| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual API tools after compaction, no permissionwait. Scoped CP1 guidance actually queued message118, not yet read. |
+| deepseek | BUSY | 2026-10-21T11:41:48.859080+00:00 | Actual DS188 exclusive headless worker and runner PID verified; API reads, no source yet. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
