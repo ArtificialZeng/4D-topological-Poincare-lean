@@ -1,0 +1,56 @@
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.extendActualBoundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualCorrectedMultiChildCheckpoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualCorrectedSignedFramedCheckpoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualWholeHandleFramed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.extendActualBoundary_restrict	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.WholeHandleFramedStatement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualBoundaryPsi_gauge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.wholeHandleFramed_of_boundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualMultiChildFramed	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.extendActualBoundary._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualFiniteFramedAssembly	4
+MODULE	ActualWholeFiniteFramedHandle	7
+COUNT	11
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualBoundaryPsi_gauge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualCorrectedSignedFramedCheckpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualMultiChildFramed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualCorrectedMultiChildCheckpoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.extendActualBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.extendActualBoundary_restrict' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.wholeHandleFramed_of_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualWholeHandleFramed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualFiniteFramedAssembly.actualCorrectedSignedFramedCheckpoint :
+  Poincare4D.ActualSignedRamifiedDesignBridge.CorrectedSignedFramedCheckpoint true
+Poincare4D.ActualFiniteFramedAssembly.actualMultiChildFramed {n : ℕ} (sign : Fin n → Bool) :
+  Poincare4D.ActualMultiChildFramed.MultiChildFramedStatement sign (fun x => true) sign
+Poincare4D.ActualFiniteFramedAssembly.actualWholeHandleFramed {n : ℕ} (sign : Fin n → Bool) :
+  Poincare4D.ActualFiniteFramedAssembly.WholeHandleFramedStatement sign (fun x => true) sign
+Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed {n : ℕ} (sign : Fin n → Bool) :
+  ∃ F,
+    (∀ (p : Poincare4D.FiniteKinkPorts.OuterTorus n),
+        F (Poincare4D.CassonDesignRealization.ArbitraryFinite.outerIn sign p) =
+          ↑(Poincare4D.ActualMultiChildFramed.parentOuterN p)) ∧
+      ∀ (k : Fin n) (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+        F
+            ((Poincare4D.CassonDesignRealization.ArbitraryFinite.filledBlock sign k)
+              (Poincare4D.ActualMultiChildFramed.localCoface sign k a)) =
+          Poincare4D.ActualMultiChildFramed.multiTarget sign (fun x => true) sign k a
