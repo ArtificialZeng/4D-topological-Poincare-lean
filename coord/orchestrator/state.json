@@ -1592904,6 +1592904,19 @@
       "kind": "actual_qregion_proof_frozen",
       "task": "DS-199-NATIVE-QREGION-GEOMETRY",
       "candidate_sha": "1e95283c193291a4bd15b1e3649dc440520db5c0"
+    },
+    {
+      "at": "2026-10-21T18:59:08.996422+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-QREGION-EXIT",
+      "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9",
+      "record_sha256": "992268c6a29f35dd8508babba38b72237251b662ef37ffef9e71a4fcb1979897"
+    },
+    {
+      "at": "2026-10-21T18:59:08.996457+00:00",
+      "kind": "actual_qregion_proof_frozen",
+      "task": "CX-NATIVE-QREGION-EXIT",
+      "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9"
     }
   ],
   "milestones": [
@@ -1593893,7 +1593906,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-21T18:59:06.989258+00:00",
+  "updated_at": "2026-10-21T18:59:08.996459+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643012,6 +1643025,92 @@
       ],
       "claimed_at": "2026-10-21T18:58:11.830911+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-NATIVE-QREGION-EXIT": {
+      "id": "CX-NATIVE-QREGION-EXIT",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "created_at": "2026-10-21T18:59:08.901699+00:00",
+      "state": "SUBMITTED",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_qregion_exit/"
+      ],
+      "dependencies": [
+        "DS-199-NATIVE-QREGION-GEOMETRY",
+        "DS-198-NATIVE-QPOSITIVE-LYAPUNOV",
+        "CX-NATIVE-QAXIS-SIGNED-VELOCITY"
+      ],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExit.nativeQRegionExitTarget_proof",
+      "mathematical_source": "Original raw physical-boundary W, SAME C/K/G/Phi; Native CancelFlowQ local compact region exit",
+      "development_candidates": {
+        "CX-NATIVE-QREGION-EXIT": {
+          "aa38b67d575d3d336718951c14b71faf4451cee9": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-QREGION-EXIT",
+            "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9",
+            "base_sha": "1e95283c193291a4bd15b1e3649dc440520db5c0",
+            "sources": {
+              "research/git_codex/native_cancel_qregion_exit/source/NativeQRegionExit.lean": "e024266e03a76124875de4db0dffb0985b8ed57a9aae1500761fafce1606c70b",
+              "research/git_codex/native_cancel_qregion_exit/source/AuditQRegionExit.lean": "fec0cc09e50bd937ed00b857f021ad7cfa440613b6ceaa4550750fa792b54640",
+              "research/git_codex/native_cancel_qregion_exit/source/NativeQRegionExitTarget.lean": "cff835f746de118fc278915d8c1c0c31b8366e63e33062d0723d337fc994541a",
+              "research/git_codex/native_cancel_qregion_exit/source/NativeQRegionExitCore.lean": "74e2c29e91f4f518d6af695b977fb2c404cd54fd55e45eeb1e75bac7a445cb09"
+            },
+            "build": {
+              "module": "AuditQRegionExit",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/source/AuditQRegionExit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/objects/AuditQRegionExit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit",
+              "started_at": "2026-10-21T18:52:32.333391+00:00",
+              "finished_at": "2026-10-21T18:53:42.026335+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "fec0cc09e50bd937ed00b857f021ad7cfa440613b6ceaa4550750fa792b54640",
+              "source_sha256_after": "fec0cc09e50bd937ed00b857f021ad7cfa440613b6ceaa4550750fa792b54640",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/build/AuditQRegionExit-001.source.lean.txt",
+              "source_snapshot_sha256": "fec0cc09e50bd937ed00b857f021ad7cfa440613b6ceaa4550750fa792b54640",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/build/AuditQRegionExit-001.log",
+              "log_sha256": "fba170322dc3feda33c0bda6b35c668d1b91a427911c210c1e440dc002763b1d",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/environment/environment.json",
+              "environment_sha256": "0c138ad9723f9e0c08987382edf20b7885a02fce9f09d54190f1d295a3fa7377",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_qregion_exit/objects/AuditQRegionExit.olean",
+              "olean_sha256": "9c7cdbc3813fe4417df0e5e515e2a715e847f92820260c3f50daad3115e0f739"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-199-NATIVE-QREGION-GEOMETRY",
+                "candidate_sha": "1e95283c193291a4bd15b1e3649dc440520db5c0"
+              },
+              {
+                "task_id": "DS-198-NATIVE-QPOSITIVE-LYAPUNOV",
+                "candidate_sha": "e11252db84d4a874525bb17e905a1e93afb95963"
+              },
+              {
+                "task_id": "CX-NATIVE-QAXIS-SIGNED-VELOCITY",
+                "candidate_sha": "908f6de9011753e9abbe84f828fb526e9ea23573"
+              }
+            ],
+            "record_sha256": "992268c6a29f35dd8508babba38b72237251b662ef37ffef9e71a4fcb1979897",
+            "recorded_at": "2026-10-21T18:59:08.996407+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-QREGION-EXIT": "aa38b67d575d3d336718951c14b71faf4451cee9"
+      },
+      "status": "AUTHOR_COMPILED_EXACT_ORIGINAL_QREGION_FINITE_EXIT",
+      "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9",
+      "next_step": "Actual q-ball successor; local Q exit is not whole ball/strip cancellation/DET/product."
     }
   },
   "recovery": {
