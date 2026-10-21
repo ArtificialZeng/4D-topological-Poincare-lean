@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/reference_23_pair_model/source/ReferencePairModelTarget.lean:60:65: error: Ambiguous term
+  beltSphere
+Possible interpretations:
+  StandardPair.beltSphere : Set Pt
+  
+  Handle.beltSphere : (k l : ℕ) → Set (StandardHandle k l)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/reference_23_pair_model/source/ReferencePairModelTarget.lean:64:70: error: Ambiguous term
+  attachingSphere
+Possible interpretations:
+  StandardPair.attachingSphere : Set Pt
+  
+  Handle.attachingSphere : (k l : ℕ) → Set (StandardHandle k l)
+def Poincare4D.Geometric23Cancellation.ReferencePair.cp1Target : Prop :=
+(∃ f,
+    (∀ (x : ↑Poincare4D.Geometric23Cancellation.ReferencePair.cyl),
+        ↑x ∈ Poincare4D.Geometric23Cancellation.ReferencePair.cylBoundary ↔ ‖↑(f x)‖ = 1) ∧
+      f ⟨(0, 0), Poincare4D.Geometric23Cancellation.ReferencePair.cylTop_mem⟩ =
+        Poincare4D.Geometric23Cancellation.ReferencePair.northPole) ∧
+  ∃ g,
+    (∀ (y : ↑Poincare4D.Geometric23Cancellation.StandardPair.cone3),
+        ↑y ∈ Poincare4D.Geometric23Cancellation.StandardPair.cone3Boundary ↔ ‖↑(g y)‖ = 1) ∧
+      g ⟨(0, 1), Poincare4D.Geometric23Cancellation.ReferencePair.coneApex_mem⟩ =
+        Poincare4D.Geometric23Cancellation.ReferencePair.northPole
+def Poincare4D.Geometric23Cancellation.ReferencePair.cp2Target : Prop :=
+∃ φ2 φ3,
+  (fun p => ↑(φ2 p)) '' attachingRegion 2 3 =
+      Poincare4D.Geometric23Cancellation.StandardPair.H2 ∩
+        Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∧
+    (fun p => ↑(φ2 p)) '' range (beltSphereInclusion 2 3) = sorry ∧
+      (fun p => ↑(φ2 p)) '' range (attachingSphereInclusion 2 3) = {p | ∃ u, ‖u‖ = 1 ∧ p = (((3 / 2) • u, 0), 0)} ∧
+        (fun p => ↑(φ3 p)) '' attachingRegion 3 2 =
+            Poincare4D.Geometric23Cancellation.StandardPair.H3 ∩
+              (Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∪
+                Poincare4D.Geometric23Cancellation.StandardPair.H2) ∧
+          (fun p => ↑(φ3 p)) '' range (attachingSphereInclusion 3 2) = sorry ∧
+            (fun p => ↑(φ3 p)) '' range (beltSphereInclusion 3 2) =
+                {p | ∃ w, ‖w‖ = 1 ∧ p = ((0, (15 / 8) • w), 1 / 4)} ∧
+              ↑(φ2 (closedCellCenter 2, Poincare4D.Geometric23Cancellation.ReferencePair.northPole)) =
+                  Poincare4D.Geometric23Cancellation.StandardPair.incidencePoint ∧
+                ↑(φ3 (Poincare4D.Geometric23Cancellation.ReferencePair.northPole, closedCellCenter 2)) =
+                    Poincare4D.Geometric23Cancellation.StandardPair.incidencePoint ∧
+                  (fun p => ↑(φ2 p)) '' range (beltSphereInclusion 2 3) ∩
+                      (fun p => ↑(φ3 p)) '' range (attachingSphereInclusion 3 2) =
+                    {Poincare4D.Geometric23Cancellation.StandardPair.incidencePoint}
+def Poincare4D.Geometric23Cancellation.ReferencePair.cp3Target : Prop :=
+∃ φ2 φ3 h,
+  (fun p => ↑(φ2 p)) '' attachingRegion 2 3 =
+      Poincare4D.Geometric23Cancellation.StandardPair.H2 ∩
+        Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∧
+    (fun p => ↑(φ3 p)) '' attachingRegion 3 2 =
+        Poincare4D.Geometric23Cancellation.StandardPair.H3 ∩
+          (Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∪
+            Poincare4D.Geometric23Cancellation.StandardPair.H2) ∧
+      (fun p => ↑(φ2 p)) '' range (beltSphereInclusion 2 3) ∩
+            (fun p => ↑(φ3 p)) '' range (attachingSphereInclusion 3 2) =
+          {Poincare4D.Geometric23Cancellation.StandardPair.incidencePoint} ∧
+        (∀
+            (p :
+              ↑(Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∪
+                    Poincare4D.Geometric23Cancellation.StandardPair.H2 ∪
+                  Poincare4D.Geometric23Cancellation.StandardPair.H3)),
+            (↑(h p)).1 = (↑p).1) ∧
+          (∀
+              (p :
+                ↑(Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∪
+                      Poincare4D.Geometric23Cancellation.StandardPair.H2 ∪
+                    Poincare4D.Geometric23Cancellation.StandardPair.H3)),
+              (↑p).2 = -1 → ↑(h p) = ↑p) ∧
+            (∀
+                (p :
+                  ↑(Poincare4D.Geometric23Cancellation.slab Poincare4D.Geometric23Cancellation.StandardPair.Base ∪
+                        Poincare4D.Geometric23Cancellation.StandardPair.H2 ∪
+                      Poincare4D.Geometric23Cancellation.StandardPair.H3)),
+                Poincare4D.Geometric23Cancellation.StandardPair.φstd (↑p).1 = 0 → ↑(h p) = ↑p) ∧
+              ∀ (z : Poincare4D.Geometric23Cancellation.StandardPair.Base),
+                Poincare4D.Geometric23Cancellation.StandardPair.φstd z ≠ 0 → ‖z.1‖ < 2 ∧ ‖z.2‖ < 2
