@@ -1,0 +1,58 @@
+@nativeCancelHdBTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] → {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → Prop
+@nativePChartZRadialTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] → {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeCancelHdBTargets.nativeCancelHdBTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] → {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}),
+        (D.chart p hp).k = 0 →
+          ∀ (hkq : (D.chart q hq).k = 1) {ε ν γ lo hi : ℝ},
+            0 < ε →
+              0 < ν →
+                0 < γ →
+                  2 * γ < 3 * ε →
+                    3 * ε < D.rm p hp ^ 2 →
+                      g p + (D.chart p hp).r₀ ^ 2 / 2 < lo →
+                        have c₁ := g p + γ;
+                        have c₂ := g q - ν;
+                        lo < c₁ ∧ c₁ < c₂ ∧ c₂ < hi →
+                          c₁ ∈ Ioo a b →
+                            c₂ ∈ Ioo a b →
+                              g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂ →
+                                ∀ (u₀ y₀ : Fin 5 → ℝ),
+                                  morseNorm 5 u₀ < D.rm q hq →
+                                    CellAttachment.posPart ⋯ u₀ = 0 →
+                                      morseNorm 5 u₀ ^ 2 = 2 * ν →
+                                        morseNorm 5 y₀ < D.rm p hp →
+                                          morseNorm 5 y₀ ^ 2 = 2 * γ →
+                                            F.flow (c₂ - c₁) (↑(D.chart q hq).χ u₀) = ↑(D.chart p hp).χ y₀ →
+                                              ∀ (σ : ℝ),
+                                                σ = 1 ∨ σ = -1 →
+                                                  0 < σ * negativeCoordinate ⋯ hkq u₀ →
+                                                    ∃ δ₀,
+                                                      0 < δ₀ ∧
+                                                        ∀ (y : Fin 5 → ℝ),
+                                                          morseNorm 5 y ^ 2 < 3 * ε →
+                                                            ↑(D.chart p hp).χ y ∈ nativeTransverseTube F hq lo hi c₂ →
+                                                              0 <
+                                                                  σ *
+                                                                    negativeCoordinate ⋯ hkq
+                                                                      (nativeTransverseCoordinates F hq c₂
+                                                                        (↑(D.chart p hp).χ y)) →
+                                                                0 <
+                                                                    ‖nativeTransverseZeta F hq c₂
+                                                                        (↑(D.chart p hp).χ y)‖ →
+                                                                  ‖nativeTransverseZeta F hq c₂ (↑(D.chart p hp).χ y)‖ <
+                                                                      δ₀ →
+                                                                    (axialDefectDifferential (transitionAxis y₀) y)
+                                                                        (pChartZ F hp hq c₂ ν y) <
+                                                                      0
