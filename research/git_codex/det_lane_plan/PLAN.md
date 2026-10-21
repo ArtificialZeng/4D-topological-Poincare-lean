@@ -403,3 +403,68 @@ CL-Q-CORE (W12 compatible-stage-homeomorphism core) is Claude's in `claude-q`;
 this scope does not implement or duplicate it. The generic new T-circle theorem
 is universe-polymorphic; its native W02 consumer retains the earlier Type-0
 scope. No claim about the endpoint's full universe-polymorphic production changes.
+
+## CX-CODEX3-CLEAN-SPHERE-ARCS — exact next geometric input discharged
+
+The previous LEAD-014 `CleanArcPair` input is now **produced**, for the assigned
+case of two continuous injective genuine S² maps with finite actual image
+intersection and two distinct specified common points. Scope:
+`../clean_sphere_arcs/`; parent LEAD-014 host commit `4cb7245d9` (coordinator pin).
+Two author checkpoints completed consecutively without review wait:
+planar producer ALL34, then genuine sphere producer and same-W consumer ALL64.
+Both use official 4.35.0, std3/safety and zero final warnings.
+
+Exact frozen compiled Props in `Poincare4D.CleanSphereArcs`:
+
+```lean
+planarCleanArcTarget : Prop
+-- Finite forbidden set in R×R, distinct permitted endpoints:
+-- produce an explicit injective two-segment polygon, avoiding the whole set.
+
+sphereFiniteAvoidanceTarget : Prop
+-- Same finite-avoidance arc assertion on
+-- Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1.
+
+cleanSphereSheetArcsTarget : Prop
+-- ∀ V [TopologicalSpace V] [T2Space V] (f g : C(SphereTwo,V)),
+-- Injective f -> Injective g -> (range f ∩ range g).Finite ->
+-- ∀ x y, x∈range f∩range g -> y∈range f∩range g -> x≠y ->
+-- ∃ A : ActualWhitneyCircle.CleanArcPair V,
+--   SphereSheetArcConclusion f g x y A
+```
+
+`SphereSheetArcConclusion` retains both exact endpoints, left/right traces in
+the original entire sheet ranges, and avoidance of the entire common image by
+both arc interiors. `cleanSphereSheetArcsTarget_holds` proves this raw Target;
+clean arcs are not an input. Both individual arc injectivities and their
+cross-only-at-shared-endpoints condition are internally proved.
+
+The proof edge is now:
+
+```text
+finite bad affine lines -> actual noncollinear elbow
+ -> literal injective two-segment finite-avoidance plane arc [CP1]
+ -> actual stereographic pole outside finite source points and endpoints
+ -> injective finite-avoidance arc on genuine S²
+ -> original sphere-image arcs, avoiding other actual common points
+ -> CleanArcPair on original ambient V [CP2]
+ -> native_clean_sphere_whitney_core [actual same-W consumer]
+```
+
+The native consumer accepts original `CellBoundary 3` maps to the same literal
+`FullLevel U g c`; `cellSphereHomeomorph` reuses W02's known genuine sphere
+parametrization and `range_comp_homeomorph` proves equality of entire original
+sheet ranges. Only source coordinates are changed. The ambient level/component
+and every mapped point remain original. Applying the prior
+`actual_component_whitney_circle_core` no longer needs a supplied CleanArcPair.
+
+Retained OPEN inputs: actual common-level sphere maps/injectivity and finite
+intersection production from the Morse/handle data (W03), the named
+`ActualWorkingComponentSC`, local-flat/Whitney boundary germ, generic immersed
+filling and framing. This is the injective-sphere case, not a theorem for
+arbitrary self-intersecting immersed sheets. It neither produces a framed disk
+from the continuous filling nor closes DET/cancellation/product. The generic
+ambient result is Type u; the native consumer inherits the previous Type-0
+scope. Root's bottom/top/modification, reaches_bottom, DS203 and W12 work were
+not duplicated. Exact receipts and the two checkpoint records are in the new
+scope's `REPORT.md` and `verification.json`.
