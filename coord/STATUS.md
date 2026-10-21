@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T05:48:54.627793+00:00
+Updated: 2026-10-21T05:56:31.737714+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -875,7 +875,7 @@ External reservation CL-ACTUAL-4D-FIBER-COMPACTIFICATION: AUTHOR_COMPILED_CP0_CP
 External reservation DS-171-NATIVE-CAPTURED-SMALL: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation development-pull-548c27279bdc4e498aa0e3199d831118: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-171-native-captured-small/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-EQUAL-INDEX: READY_REAL_NATIVE_EQUAL_INDEX_PAIR_GEOMETRY — 
-External reservation DS-172-NATIVE-FINITE-SHRINK: READY_NATIVE_FINITE_UNIFORM_RADII_WITH_ACTUAL_END_CONTROL — 
+External reservation DS-172-NATIVE-FINITE-SHRINK: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation development-pull-0e8505369ef14b7e9b964b7f5f8070ea: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-172-native-finite-shrink/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
