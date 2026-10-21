@@ -1592446,6 +1592446,49 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-196-NATIVE-QCHART-FLOW-ODE",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-196-native-qchart-flow-ode/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-21T17:27:40.470132+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE",
+      "candidate_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+      "record_sha256": "55935226e2fb6a16d2c9d34a21e65bc7c533f0ceb2ce6a47e17d9b2a959cd5c3"
+    },
+    {
+      "at": "2026-10-21T17:27:40.871960+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE",
+      "candidate_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+      "record_sha256": "017892b71c36cf18935524d6531475f658d58810f00df764d81f0515cd0dcd53"
+    },
+    {
+      "at": "2026-10-21T17:27:41.174591+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS",
+      "candidate_sha": "15d2bcb897fa535f8d037bc664c70f666bbda043",
+      "record_sha256": "b72621e34103b8c846d9344caa60964dede51e390759b30eb5df465f1d46f1c4"
+    },
+    {
+      "at": "2026-10-21T17:27:41.174629+00:00",
+      "kind": "three_real_author_results_fixed",
+      "results": {
+        "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE": {
+          "candidate_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+          "record_sha256": "55935226e2fb6a16d2c9d34a21e65bc7c533f0ceb2ce6a47e17d9b2a959cd5c3",
+          "files": 22
+        },
+        "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE": {
+          "candidate_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+          "record_sha256": "017892b71c36cf18935524d6531475f658d58810f00df764d81f0515cd0dcd53",
+          "files": 79
+        },
+        "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS": {
+          "candidate_sha": "15d2bcb897fa535f8d037bc664c70f666bbda043",
+          "record_sha256": "b72621e34103b8c846d9344caa60964dede51e390759b30eb5df465f1d46f1c4",
+          "files": 38
+        }
+      },
+      "original_complete": false
     }
   ],
   "milestones": [
@@ -1593435,7 +1593478,7 @@
       "deepseek": 47
     }
   },
-  "updated_at": "2026-10-21T17:26:58.562241+00:00",
+  "updated_at": "2026-10-21T17:27:41.174632+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1640479,6 +1640522,231 @@
       "claimed_at": "2026-10-21T17:22:06.105614+00:00",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-196-native-qchart-flow-ode/READY_FOR_COMMIT.json'",
       "released_at": "2026-10-21T17:26:58.562207+00:00"
+    },
+    "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE": {
+      "id": "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_EXACT_LOCAL_TARGET",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_pchart_radial_defect/"
+      ],
+      "dependencies": [],
+      "candidate_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+      "base_sha": "7cf4e2d94a2236d72f08e3022a6eca90e3813e72",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "created_at": "2026-10-21T17:27:40.375761+00:00",
+      "theorem_statement": "import NativeCancelModel\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Filter\nopen scoped Topology\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.ModelField\nopen DifferentialGeometry.Topology.Morse.CellAttachment CancelModel\n\n/-- The actual nonnormalized p-side radial defect, retaining the origin. -/\ndef radialDefect (e y : Fin 5 → ℝ) : ℝ :=\n  morseNorm 5 y^2-axial e y*morseNorm 5 y\n\n/-- Literal derivative rate. At y=0 the numerator vanishes and the true\nrate is zero, proved in the main module without differentiating norm at zero. -/\ndef radialDefectRate (e y v : Fin 5 → ℝ) : ℝ :=\n  2*dot y v-axial e v*morseNorm 5 y-axial e y*dot y v/morseNorm 5 y\n\n/-- Every true Fin5 curve derivative produces the true radial-defect\ncurve derivative at EVERY point, with no nonzero or desired-norm premise.\nThe fixed e is arbitrary; no unit-axis assumption is necessary. -/\ndef radialDefectTarget : Prop :=\n  ∀ (e : Fin 5 → ℝ) (y : ℝ → Fin 5 → ℝ) (v : Fin 5 → ℝ) (s : ℝ),\n    HasDerivAt y v s →\n    HasDerivAt (fun t => radialDefect e (y t)) (radialDefectRate e (y s) v) s\n\n#check radialDefectTarget\n#print radialDefectTarget\nend Poincare4D.NativeRelativeCriticalSwap.NativePChartRadialDefect\n",
+      "original_theorem_complete": false,
+      "full_parent_target_proved": true,
+      "next_step": "Actual p-flow specialization to be proved separately; scalar derivative has no rate sign/exit claim.",
+      "development_candidates": {
+        "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE": {
+          "6faf20e7278b78c169b91989adb19ff28c22a7f7": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE",
+            "candidate_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+            "base_sha": "7cf4e2d94a2236d72f08e3022a6eca90e3813e72",
+            "sources": {
+              "research/git_codex/native_cancel_pchart_radial_defect/source/Audit.lean": "2b05584729b87886421486271ed8edb306d3def02bf7c9fcec496dedcbb18d29",
+              "research/git_codex/native_cancel_pchart_radial_defect/source/NativePChartRadialDefect.lean": "5a61fe64c82fd0572e5309cbf76431f6f689b2d3f40cff766d57302588705aad",
+              "research/git_codex/native_cancel_pchart_radial_defect/source/NativePChartRadialDefectTarget.lean": "c4aec737fbc8884c8f53bdf51aef7a316e1bf0babd20743d4fe481ed791df984"
+            },
+            "build": {
+              "module": "Audit",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/source/Audit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/objects/Audit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect",
+              "started_at": "2026-10-21T17:10:23.592739+00:00",
+              "finished_at": "2026-10-21T17:12:26.733766+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "2b05584729b87886421486271ed8edb306d3def02bf7c9fcec496dedcbb18d29",
+              "source_sha256_after": "2b05584729b87886421486271ed8edb306d3def02bf7c9fcec496dedcbb18d29",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/build/Audit-001.source.lean.txt",
+              "source_snapshot_sha256": "2b05584729b87886421486271ed8edb306d3def02bf7c9fcec496dedcbb18d29",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/build/Audit-001.log",
+              "log_sha256": "d2e3f6a538deaee7be080598629b668851abe9f1d4255b5c7e67759a8b9612c4",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/environment/environment.json",
+              "environment_sha256": "b6f1e6b60bef0bdc77f66a28dd6d4f80884abf302c18fda53c2036e872035e64",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_pchart_radial_defect/objects/Audit.olean",
+              "olean_sha256": "8d461d67b163be567609d29f159c506e81dbdd5d04ff47a064e61b9a7775cc5e",
+              "inherited_commits": [
+                "79813ce7c5c8471b21da8ce820e873ad4794173a"
+              ],
+              "inherited_scope": "Pinned existing NativeCancelModel source port; no new mathematical assumption."
+            },
+            "dependency_pins": [],
+            "record_sha256": "55935226e2fb6a16d2c9d34a21e65bc7c533f0ceb2ce6a47e17d9b2a959cd5c3",
+            "recorded_at": "2026-10-21T17:27:40.470115+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE": "6faf20e7278b78c169b91989adb19ff28c22a7f7"
+      }
+    },
+    "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE": {
+      "id": "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_EXACT_LOCAL_TARGET",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_middle_newflow_escape/"
+      ],
+      "dependencies": [
+        "CX-NATIVE-CANCEL-FLOW-LAWS"
+      ],
+      "candidate_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+      "base_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "created_at": "2026-10-21T17:27:40.750217+00:00",
+      "theorem_statement": "import NativeCancelFlowLaws\n\n/-! Exact actual middle finite-exit target. No Good, compactness, derivative,\nflow, uniqueness or desired-exit certificate is a raw input. -/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativeMiddleNewFlowEscapeTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen CanonicalCancelConsts CancelBufferCone NativeCancelOutsideTargets NativeFullCancelConstsTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\ndef nativeMiddleNewFlowEscapeTarget : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))\n    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ} (hε : 0<ε)\n    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)\n    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε),\n    let k := canonicalFieldParameters D F hp hq hg hε hchart hlt ⟨C,K⟩\n    let M := k.middle.carrier ∩ g ⁻¹' Icc k.middle.lo₂ k.middle.hi₁\n    ∃Φ : Flow ℝ (CappedCylinder (U:Set P)),\n      (∀x, IsMIntegralCurve (fun t => Φ t x) k.field) ∧\n      ContMDiff (𝓘(ℝ,ℝ).prod fiveModel) fiveModel ∞\n        (fun z:ℝ×CappedCylinder (U:Set P) => Φ z.1 z.2) ∧\n      ∀x∈M, ∃t : ℝ, 0≤t ∧ Φ t x∉M\n#check @nativeMiddleNewFlowEscapeTarget\nend Poincare4D.NativeRelativeCriticalSwap.NativeMiddleNewFlowEscapeTargets\n",
+      "original_theorem_complete": false,
+      "full_parent_target_proved": true,
+      "next_step": "Use same-flow middle_exit alongside other-arm escape; p entry/q controlled trajectory and full strip exit still open.",
+      "development_candidates": {
+        "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE": {
+          "e88fae4b889ade57dfd75f47c0af24c7f509b9a2": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE",
+            "candidate_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+            "base_sha": "6faf20e7278b78c169b91989adb19ff28c22a7f7",
+            "sources": {
+              "research/git_codex/native_cancel_middle_newflow_escape/source/AuditMiddleNewFlowEscape.lean": "1b7fdb307aadfe9016d082b61eea37986aeabf317befa9ecc832b384201062d7",
+              "research/git_codex/native_cancel_middle_newflow_escape/source/FlowCompactLyapunov.lean": "7d9259ff8a3bc14130e27910874a2660dc32d5ba634df6d23ac70677c99073ce",
+              "research/git_codex/native_cancel_middle_newflow_escape/source/NativeMiddleNewFlowDerivatives.lean": "1cb4efcc2a4a8bf924f0851bcc3b648f4a87e3d0e57c359522661e17a00ef6b3",
+              "research/git_codex/native_cancel_middle_newflow_escape/source/NativeMiddleNewFlowEscape.lean": "9c7c62af550a9c8e67722d61a6f69562b21697477b5dbf02f737bad7b172a671",
+              "research/git_codex/native_cancel_middle_newflow_escape/source/NativeMiddleNewFlowEscapeTarget.lean": "5507f18cd67d710706662afbce5b11cff776d1cc4f4c8531343b494b6a82e978"
+            },
+            "build": {
+              "module": "AuditMiddleNewFlowEscape",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/source/AuditMiddleNewFlowEscape.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/objects/AuditMiddleNewFlowEscape.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape",
+              "started_at": "2026-10-21T17:19:18.758100+00:00",
+              "finished_at": "2026-10-21T17:20:23.385261+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "1b7fdb307aadfe9016d082b61eea37986aeabf317befa9ecc832b384201062d7",
+              "source_sha256_after": "1b7fdb307aadfe9016d082b61eea37986aeabf317befa9ecc832b384201062d7",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/build/AuditMiddleNewFlowEscape-001.source.lean.txt",
+              "source_snapshot_sha256": "1b7fdb307aadfe9016d082b61eea37986aeabf317befa9ecc832b384201062d7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/build/AuditMiddleNewFlowEscape-001.log",
+              "log_sha256": "7f922aef265c1e3a482bcc4496af348131454a1abdeab5ea6b857645e874155a",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/environment/environment.json",
+              "environment_sha256": "7a93d1cf44590ecbda8cc4d1c42d27ff13bacffb2ad4c0e0faf37088166180e2",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/objects/AuditMiddleNewFlowEscape.olean",
+              "olean_sha256": "fbaedaf9f7296bbc26a955a7adb7756806f3f63eed6a96d54651577095786f28"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-NATIVE-CANCEL-FLOW-LAWS",
+                "candidate_sha": "7cac8638a4b79b50126fbe156a8dc82a5ea84bba"
+              }
+            ],
+            "record_sha256": "017892b71c36cf18935524d6531475f658d58810f00df764d81f0515cd0dcd53",
+            "recorded_at": "2026-10-21T17:27:40.871939+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2"
+      }
+    },
+    "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS": {
+      "id": "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_REAL_ANNULUS_CONNECTORS_CP_FINAL_ABNULL_OPEN",
+      "allowed_paths": [
+        "research/git_codex/preferred_framing_surface_boundary_word/"
+      ],
+      "dependencies": [],
+      "candidate_sha": "15d2bcb897fa535f8d037bc664c70f666bbda043",
+      "base_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "created_at": "2026-10-21T17:27:41.073953+00:00",
+      "theorem_statement": "Actual WHOLE annulus two end circles/homotopy and original-sourceBoundaryCircle s0 pointed alpha/beta paths. This is only CP; final SourceBoundaryAbelianNull remains OPEN.",
+      "original_theorem_complete": false,
+      "full_parent_target_proved": false,
+      "next_step": "Actual marked-pants boundary cell/word remains open; do not infer P extension/no-go or Casson standardness.",
+      "development_candidates": {
+        "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS": {
+          "15d2bcb897fa535f8d037bc664c70f666bbda043": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS",
+            "candidate_sha": "15d2bcb897fa535f8d037bc664c70f666bbda043",
+            "base_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2",
+            "sources": {
+              "research/git_codex/preferred_framing_surface_boundary_word/source/ActualPantsConnectors.lean": "bf0bc05fbd1acf8d39947cf60a1f5aba0faa90b385bf36cd213db29ee1b931a6",
+              "research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean": "74557340330e41fbf81f307454818bbf34a4d5e14bc6b235fd0b1635c7acd820",
+              "research/git_codex/preferred_framing_surface_boundary_word/source/AuditSurfaceBoundaryWord.lean": "e6aa87b906b77c8b0d114cb857e9b8ae718dd55ec5f8691d6e060c921baa728a",
+              "research/git_codex/preferred_framing_surface_boundary_word/source/SourceBoundaryTarget.lean": "a4d94dc7866da5d77477979d30f71d0c5745835bb63bba39b82feac09be3ed2b"
+            },
+            "build": {
+              "module": "AuditSurfaceBoundaryWord",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/AuditSurfaceBoundaryWord.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/objects/AuditSurfaceBoundaryWord.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word",
+              "started_at": "2026-10-21T17:20:16.135760+00:00",
+              "finished_at": "2026-10-21T17:20:20.845612+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "e6aa87b906b77c8b0d114cb857e9b8ae718dd55ec5f8691d6e060c921baa728a",
+              "source_sha256_after": "e6aa87b906b77c8b0d114cb857e9b8ae718dd55ec5f8691d6e060c921baa728a",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/build/AuditSurfaceBoundaryWord-001.source.lean.txt",
+              "source_snapshot_sha256": "e6aa87b906b77c8b0d114cb857e9b8ae718dd55ec5f8691d6e060c921baa728a",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/build/AuditSurfaceBoundaryWord-001.log",
+              "log_sha256": "99b40a44272284b3a457cecd10216f45bb197137a301481d554f1cffa89caa64",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/environment/environment.json",
+              "environment_sha256": "0380f848743316689865afb706138f931fde0bc623a881adbd590435c9be2a69",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/objects/AuditSurfaceBoundaryWord.olean",
+              "olean_sha256": "94b2be1b7de2f130afd0cd8f4e22bf0ba296a2cd78b22d4393ec4c914ff40b17",
+              "record_scope": "Only actual CP equations, homotopy and pointed paths, not final abelian-null target."
+            },
+            "dependency_pins": [],
+            "record_sha256": "b72621e34103b8c846d9344caa60964dede51e390759b30eb5df465f1d46f1c4",
+            "recorded_at": "2026-10-21T17:27:41.174577+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS": "15d2bcb897fa535f8d037bc664c70f666bbda043"
+      }
     }
   },
   "recovery": {
