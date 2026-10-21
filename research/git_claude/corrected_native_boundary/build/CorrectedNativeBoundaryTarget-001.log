@@ -1,0 +1,20 @@
+def Poincare4D.CorrectedNativeBoundary.parentBoundaryTarget : Prop :=
+∀ (n : ℕ) (sign : Fin n → Bool) (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p ∈
+      Poincare4D.CorrectedNativeBoundary.compactBoundary n ↔
+    p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign ∧ p ∉ Poincare4D.CorrectedNativeBoundary.outgoingOpen sign
+def Poincare4D.CorrectedNativeBoundary.compactBoundary : (n : ℕ) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n) :=
+fun n => {x | ‖↑x.1‖ = Poincare4D.FiniteKinkPorts.outerRadius n ∨ ‖↑x.2‖ = Poincare4D.GlobalSelfPlumbing.normalRadius}
+def Poincare4D.CorrectedNativeBoundary.outgoingOpen : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign =>
+  ⋃ k,
+    ⇑(Poincare4D.CoreFramedTubeBridge.explicitAttachMap sign (fun x => 0) k) ''
+      {a | ‖↑a.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+def Poincare4D.CassonDesignRealization.ArbitraryTree.block : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    C(Poincare4D.FiniteKinkPlumbing.Space sign, Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n) :=
+fun {n} sign =>
+  { toFun := ⇑(Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign), continuous_toFun := ⋯ }.comp
+    (Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn sign)
