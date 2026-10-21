@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/MeridianFilling.lean:52:4: error: Type mismatch
+  (track_props ?m.135 ((CoreFramedTubeBridge.explicitAttachMap ?m.135 (T.kinkCount (0 + 1)) w) a)
+        (CoreFramedTubeBridge.explicitAttachMap_mem_boundary ?m.135 (T.kinkCount (0 + 1)) w a)
+        (explicitAttach_ne_outerMark ?m.135 (T.kinkCount (0 + 1) w) w a) 0).left
+    (of_eq_true (Eq.trans zero_lt_one._simp_1 (eq_true True.intro)))
+has type
+  FiniteKinkRetraction.homotopyFun ?m.135
+      (0, (CoreFramedTubeBridge.explicitAttachMap ?m.135 (T.kinkCount (0 + 1)) w) a) ∉
+    FiniteKinkRetraction.coreSet ?m.135
+but is expected to have type
+  FiniteKinkRetraction.homotopyFun (T.sign 0 ((T.children 0) w).fst)
+      (0,
+        (CoreFramedTubeBridge.explicitAttachMap (T.sign 0 ((T.children 0) w).fst) (fun x => T.kinkCount (0 + 1) w)
+            ((T.children 0) w).snd)
+          a) ∉
+    FiniteKinkRetraction.coreSet (T.sign 0 ((T.children 0) w).fst)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/MeridianFilling.lean:129:28: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.sub_im, Complex.mul_im, Complex.ofReal_re, Complex.I_im, Complex.ofReal_im, Complex.I_re,
+    mul_zero, add_zero, mul_one, sub_zero] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/MeridianFilling.lean:172:29: error: don't know how to synthesize implicit argument `n`
+  @meridianOutside_normal_ne (?m.57 T v p) p.2
+context:
+T : LevelTree
+v : Vertex T 1
+p : ↑I × ↑(sphere 0 1)
+⊢ ℕ

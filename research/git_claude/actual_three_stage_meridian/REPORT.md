@@ -1,0 +1,161 @@
+# CL-ACTUAL-THREE-STAGE-MERIDIAN: unfilled three-stage low spine, meridian, first filling leaf (author report)
+
+Author: Claude proof engineer (LEAD-011 Casson lane), on branch `agent/claude`, in the exclusive scope
+`research/git_claude/actual_three_stage_meridian/`. Dispatch `c7a224fbc`, supplement `cfc22b56a`.
+
+**Status**
+- CP1 is proved (Final).
+- The CP2 targets are frozen.
+- The first CP2 leaf is proved (Final).
+- **The CP2 disk target `lemma41_meridian_filling_target` is NOT proved.** The gate checks
+  syntactically that no owned declaration claims it.
+- Nothing has been independently reviewed.
+- Nothing outside the scope was changed: no raw or corrected retarget, no capped `Windows.Window`,
+  and no edits to stable435 or to other scopes.
+
+Source: Freedman (1982) §4, read in `research/sources/freedman1982.txt` lines 1212–1360 and 1472–1535,
+i.e. printed pp. 385–388 and 391–393.
+- Notation `C_{a–b}` (p. 385).
+- Lemma 4.1 with the final clause "a small linking circle to C₂ is already null homotopic in
+  T₃ − C₁₋₂ … since C₂ ∩ (X ∪ Y's) = ∅" (p. 388).
+- The proof of 4.2 gives `a₂ = [a₁, γ⁻¹a₁γ]`, with γ zero in `T₂₋₄ − C₂₋₃` (p. 388).
+- The use in 4.4 (p. 391).
+
+## Commits
+
+| Commit | Content |
+|---|---|
+| `fc2b4231c` | CP1 geometry and Target frozen (`ThreeStageMeridianTarget`, sha256 in `TARGET_FREEZE.sha256`) |
+| `5c5c460f3` | CP1 proved: `cp1 : cp1Target`, with the gate (65 declarations) |
+| `4edab1984` | CP2 Target (verbatim dispatch statement) and first leaf `seamSlideTarget` frozen (`MeridianFillingTarget`) |
+| this commit | First leaf proved (`seamSlide_holds`); combined gate; this report |
+
+## CP1: the actual geometry (`ThreeStageMeridianTarget.lean`, proofs in `ThreeStageMeridian.lean`)
+
+**Definitions.** All are built on the EXISTING `InfiniteCorrected.BlockUnion T`.
+- `threeStagePrefix T = ⋃ d < 3, ⋃ v, range (blockIn T d v)`. These are the unfilled original node
+  blocks.
+- `coreImage T d v = blockIn T d v '' range (FiniteKinkCore.coreDisk (T.sign d v))`.
+- `tubeCore T w z` is the parent's explicit attaching map at normal zero, i.e. the generator core.
+- `attachTrack T w (t, z) = FiniteKinkRetraction.homotopyFun _ (t, tubeCore T w z)` is the parent's
+  ACTUAL SDR track. `attachCylinder T w` is its image in the quotient.
+- `lowSpine T = C₁₋₂` consists of the depth-0 and depth-1 cores together with ALL depth-1 attachment
+  cylinders.
+- `ThreeStageLowSpineComplement T = ↥(threeStagePrefix T \ lowSpine T)`.
+- `meridianPoint T v` is the normal circle of radius `normalRadius/2` over the outside-chart base
+  `2i` of block `(1, v)`. The base is at distance ≥ 2 from every port center (which lie on the real
+  axis), and it is chosen independently of any filling.
+
+**Proved (`cp1`).** These properties make the SDR track a genuinely attached mapping cylinder, not
+an assumed one.
+- **Top.** `attachCylinder T w (0, z) = blockIn T 1 w (coreDisk ⟨z,_⟩)`: the child core boundary,
+  via the corrected `Edge.seam`, `markingTwist_center` and `core_outerCircle`.
+- **Bottom.** `attachCylinder T w (1, z) ∈ coreImage T 0 (parent)`, via `homotopyFun_one_mem_core`.
+- **Off the parent core before the bottom.** For `t < 1`, the track is not a parent core point.
+- **Off the parent boundary after the top.** For `t > 0`, the track is not a parent physical-boundary
+  point.
+- **Contact with the second stage.** The cylinder meets second-stage blocks ONLY along its top: for
+  `t > 0` it differs from every `blockIn T 1 w' q`.
+- `lowSpine T ⊆ threeStagePrefix T`.
+- The whole meridian lies in `threeStagePrefix T \ lowSpine T`. `secondCoreMeridian T v` is the
+  resulting loop into the complement.
+
+**Key lemma `track_props`.** The generator core is a physical-boundary point that is not on the outer
+torus (`explicitAttach_ne_outerMark`, via `block_mem_cap_iff` and `outer_not_mem_cap`).
+- **Outside representative `(b, w)`.** Here `‖w‖ = normalRadius` and the track is `(b, (1−t)w)`.
+- **Local representative with realization `(z, w)`.** Here both `‖z‖, ‖w‖ ≥ normalRadius`, and the
+  track is the actual straight line `((1−t+tc₁)z, (1−t+tc₂)w)`. The smaller coordinate has
+  coefficient `0` (`coefficient_eq_zero`).
+- Ports reach a local axis only at normal zero (`port_normal_eq_zero_of_axes`).
+
+**Not proved: injectivity of the SDR track for `t < 1`.** Freedman's mapping cylinder is the
+mapping cylinder of a map and need not be embedded at its bottom. The spine here is the image set, so
+this does not affect the target. I record it rather than claim it.
+
+## CP2: frozen targets (`MeridianFillingTarget.lean`)
+
+- `lemma41_meridian_filling_target` is the dispatch statement verbatim, with the actual names:
+  `∀ T, NoTerminalVertices T → ∀ v : Vertex T 1, ∃ F : C(closedBall 0 1, ThreeStageLowSpineComplement T),
+  F|∂ = secondCoreMeridian T v`. **OPEN.**
+- `seamSlideTarget` is the first leaf. **PROVED** (`seamSlide_holds`).
+
+## First leaf: `seamSlide_holds` (`MeridianFilling.lean`)
+
+`child_point_not_mem_lowSpine` is a reusable fact: any depth-1 block point off its own core avoids
+ALL of `C₁₋₂`. Two cases make this work:
+- A root point coinciding with a depth-1 point is an explicit tube point. It is never a root core
+  point (CP1 track at `t = 0`).
+- A cylinder point coinciding with a depth-1 point is at `t = 0`, i.e. that child's core boundary.
+
+**The slide.**
+- It keeps the normal `meridianRadius • z` and moves the base along `((1−s)·2 + s·R)·i`. The base
+  stays at imaginary part ≥ 2, away from every port, and reaches `seamPoint = R·i`.
+- It is an actual free homotopy of loops in `T₃ − C₁₋₂`, from `secondCoreMeridian` to the seam
+  meridian.
+- Through `markingTwist⁻¹` and `Edge.seam`, the seam meridian is EXACTLY the parent's explicit tube at
+  `seamPoint` with normal `meridianRadius • (c·z)`, where `c = phase(θ₀)^(−correction)`. This is a full
+  normal circle at the attachment-cylinder top.
+
+## Receipts
+
+All builds used official Lean 4.35.0 via `environment/build.py`, under the self-watchdog. Failures are
+kept.
+
+| Receipt | Exit | Notes |
+|---|---|---|
+| `ThreeStageMeridianTarget-001` | 1 | Two definitional-proof errors. |
+| `ThreeStageMeridianTarget-002` | 0 | |
+| `ThreeStageMeridian-001` | 1 | Missing `open DifferentialGeometry.Topology`. |
+| `ThreeStageMeridian-002` | 0 | Empty log. |
+| `AuditThreeStageMeridian-001` | 1 | The gate correctly REJECTED a malformed consumer containing `sorryAx`. |
+| `AuditThreeStageMeridian-002` | 0 | 65 declarations; CP1 EXACT_RAW_CONSUMER_PASS. |
+| `MeridianFillingTarget-001` | 0 | |
+| `MeridianFilling-001`, `-002` | 1 | Implicit-argument elaboration; in one case the unifier picked `count := T.kinkCount 1`. |
+| `MeridianFilling-003` | 0 | One lint warning. |
+| `MeridianFilling-004` | 0 | Empty log. |
+| `AuditMeridianFilling-001` | 1 | The gate correctly rejected a `sorryAx` consumer (wrong lemma namespace). |
+| `AuditMeridianFilling-002` | 0 | See below. |
+
+`AuditMeridianFilling-002` prints:
+- `THREE_STAGE_MERIDIAN_CP1_LEAF1_ALL_OWNED_STD3_SAFETY_PASS`. It covers 94 owned declarations over 4
+  modules, private and generated ones included, all std3, with no owned axiom, unsafe, partial or
+  implementedBy.
+- `CP2_DISK_TARGET_NOT_CLAIMED`.
+- `SEAM_SLIDE_EXACT_RAW_CONSUMER_PASS`.
+
+The environment is the `corrected_native_boundary` node path (`compile-bt.sh` lineage), with
+`core_casson_target/evidence` appended for `CandidateTargets`.
+
+## Honest remaining leaf DAG for the CP2 disk (Freedman's mechanism, pp. 388, 391)
+
+The meridian is now at the cylinder top. Freedman's 4.2 proof says this circle is `[a₁, γ⁻¹a₁γ]`.
+That is null exactly when the conjugating loop `γ`, the zero-framed pushoff of `∂C₂`, is null in the
+complement. The remaining leaves:
+
+1. **L2, cylinder descent (M).**
+   - Slide the seam meridian down `attachCylinder` to a small loop around the cylinder's foot on
+     `C₁`, inside the root block minus (core ∪ cylinders).
+   - Use the outside-chart formula `outsidePoint t q = (gamma t u, nR·e^{i·normalAngle})` and the
+     track `(b, (1−t)w)`. Root-block points off the parent boundary never coincide with depth-1
+     points (`root_child_coincidence`), so only the root core and cylinders need avoiding.
+   - It must first be checked that `seamPoint`'s tube parameter lies in the outside half of
+     `periodicFamily`. If not, choose the slide endpoint accordingly; any base with imaginary part
+     ≥ 2 works.
+2. **L3, three-page relation at the foot (M).** Near the foot, `C₁ ∪ cylinder` is three half-planes
+   along the shadow arc. The foot loop is freely homotopic to `a₊ · a₋⁻¹`: root-core meridians on the
+   two sides of the shadow arc, conjugate by a loop around it.
+3. **L4, γ null in `T₃ − C₁₋₂` (L–XL; the genuine zero-framed three-stage calculation).** The
+   corrected longitude `blockIn T 1 v (correctedMark (θ, w₀))`, `w₀ ≠ 0`, is the zero-framed pushoff
+   of `∂C₂`. It bounds the pushoff of `C₂`, which meets `C₂` in pairs near each self-plumbing of
+   block `v`. Those pairs are removed using the depth-2 (third-stage) blocks, whose cores bound
+   block `v`'s generators. This is where `NoTerminalVertices` and the zero framings enter. Whole-tower
+   simple connectivity does NOT supply it.
+4. **L5, assembly (S–M).** `[a, g a g⁻¹]` with `g` null gives a disk, composed with L1–L3.
+
+None of L2–L5 is asserted. The later consumers in Freedman's chain (Lemma 4.2 torus surgery,
+Lemma 3.1, Theorems 4.1–4.5/5.1) are NOT implemented anywhere and remain open, as do:
+- the raw/corrected comparison;
+- the six-stage reembedding, design and β;
+- framing, control and shrinking;
+- DET;
+- the full Poincaré theorem.
