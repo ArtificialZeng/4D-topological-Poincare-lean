@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T09:39:43.882653+00:00
+Updated: 2026-10-21T09:42:37.321804+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS179 actual proofbb3d80fcc main003/Audit001 ALL5std3, root metadata-only handoff after STEP41; existing supervisor ACTUALLY auto-claimed and launched DS180, no repeated model proof. Preserve active author; supply next actual inverse consumer after successful handoff. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Start exact DS181 native shrink-basin proof through existing exclusive supervisor; DS180 authorcompiled but duplicate existing4227aab7 and counted0. Codex consumer has reserved DS181 and is implementing separate final lowering assembly. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-RESCALED-STRIP | claude | IN_PROGRESS | Author constructing native rescaled-strip in exclusive scope; no duplicate CLI and no permission wait observed. |
+| DS-181-NATIVE-SHRINK-BASIN | deepseek | READY |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -910,6 +911,7 @@ External reservation CL-NATIVE-RESCALED-STRIP: GIT_ACKED_EXISTING_DESKTOP_PROOF_
 External reservation development-pull-1d4906e147d345f5bd3d8ab1a7bf7967: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/READY_FOR_COMMIT.json'
 External reservation DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING: AUTHOR_COMPILED_DUPLICATE_EXISTING_CANONICAL_FACTOR_NO_NEW_CREDIT — 
 External reservation development-pull-c77f8cd042ee4806810a44a2cc278bc7: HANDED_OFF — Author compiled a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946
+External reservation DS-181-NATIVE-SHRINK-BASIN: READY_ORIGINAL_NATIVE_SHRINK_BASIN_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
