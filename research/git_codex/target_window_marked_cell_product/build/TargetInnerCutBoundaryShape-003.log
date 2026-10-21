@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:102:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (innerPoint p).1
+in the target expression
+  max
+      (128 *
+        (2 * Real.pi + θB - (innerLower (innerRadius * ↑p.1) + ↑p.2 * (innerRoof - innerLower (innerRadius * ↑p.1)))))
+      0 =
+    D
+
+p : ↑unitInterval × ↑unitInterval
+y : ℝ := innerRadius * ↑p.1
+D : ℝ := √(innerRadius ^ 2 - y ^ 2)
+M : ℝ := max (128 * (2 * Real.pi + θB - (innerPoint p).1)) 0
+hy0 : 0 ≤ y
+hy1 : y ≤ innerRadius
+hd0 : 0 ≤ D
+hd2 : D ^ 2 = innerRadius ^ 2 - y ^ 2
+hm0 : 0 ≤ M
+hb0 : 0 ≤ archBRadius (innerPoint p)
+hb2 : archBRadius (innerPoint p) ^ 2 = y ^ 2 + M ^ 2
+hb1 : archBRadius (innerPoint p) ≤ innerRadius
+hv : p.2 = 0
+ht : (innerPoint p).1 = innerLower y
+⊢ max
+      (128 *
+        (2 * Real.pi + θB - (innerLower (innerRadius * ↑p.1) + ↑p.2 * (innerRoof - innerLower (innerRadius * ↑p.1)))))
+      0 =
+    D

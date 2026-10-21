@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:52:81: error: unsolved goals
+case neg
+s : Bool
+w : ↑outerLiftArc
+t : ↑unitInterval
+ht0 : ¬t = 0
+ht1 : ¬t = 1
+⊢ (if h : ‖↑↑w‖ = 40⁻¹ then ↑((quarterOuterCylinder s) (⟨↑w, ⋯⟩, t))
+    else
+      if h : (↑↑w).re = 0 then ↑↑((outerCutProduct s) (⟨↑w, ⋯⟩, t))
+      else
+        if h : (↑↑w).im = 0 then ↑↑((imaginaryOuterCutProduct s) (⟨↑w, ⋯⟩, t))
+        else
+          if h : (↑↑w).re = 2⁻¹ then ↑((innerCutProduct s) (⟨↑w, ⋯⟩, t))
+          else if h : (↑↑w).im = -2⁻¹ then ↑((imaginaryInnerCutProduct s) (⟨↑w, ⋯⟩, t)) else (quarterFloor s) ↑w) =
+    ↑((quarterOuterCylinder s) (w, t))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:61:37: warning: This simp argument is unused:
+  w.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quarterBoundaryValue, ht0, ht1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:80:76: error: unsolved goals
+case neg
+s : Bool
+w : ↑leftLiftEdge
+t : ↑unitInterval
+ht0 : ¬t = 0
+ht1 : ¬t = 1
+hn : ¬‖↑↑w‖ = 1 / 40
+⊢ (if h : ‖↑↑w‖ = 40⁻¹ then ↑((quarterOuterCylinder s) (⟨↑w, ⋯⟩, t))
+    else
+      if h : (↑↑w).re = 0 then ↑↑((outerCutProduct s) (⟨↑w, ⋯⟩, t))
+      else
+        if h : (↑↑w).im = 0 then ↑↑((imaginaryOuterCutProduct s) (⟨↑w, ⋯⟩, t))
+        else
+          if h : (↑↑w).re = 2⁻¹ then ↑((innerCutProduct s) (⟨↑w, ⋯⟩, t))
+          else if h : (↑↑w).im = -2⁻¹ then ↑((imaginaryInnerCutProduct s) (⟨↑w, ⋯⟩, t)) else (quarterFloor s) ↑w) =
+    ↑↑((outerCutProduct s) (w, t))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:95:37: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quarterBoundaryValue, ht0, ht1, w.property]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:95:40: warning: This simp argument is unused:
+  w.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quarterBoundaryValue, ht0, ht1, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:98:85: error: unsolved goals
+case neg
+s : Bool
+w : ↑imagOuterLiftEdge
+t : ↑unitInterval
+ht0 : ¬t = 0
+ht1 : ¬t = 1
+hn : ¬‖↑↑w‖ = 1 / 40
+hr : (↑↑w).re ≠ 0
+⊢ (if h : ‖↑↑w‖ = 40⁻¹ then ↑((quarterOuterCylinder s) (⟨↑w, ⋯⟩, t))
+    else
+      if h : (↑↑w).im = 0 then ↑↑((imaginaryOuterCutProduct s) (⟨↑w, ⋯⟩, t))
+      else
+        if h : (↑↑w).re = 2⁻¹ then ↑((innerCutProduct s) (⟨↑w, ⋯⟩, t))
+        else if h : (↑↑w).im = -2⁻¹ then ↑((imaginaryInnerCutProduct s) (⟨↑w, ⋯⟩, t)) else (quarterFloor s) ↑w) =
+    ↑↑((imaginaryOuterCutProduct s) (w, t))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:117:37: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quarterBoundaryValue, ht0, ht1, hr, w.property]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean:117:43: warning: This simp argument is unused:
+  w.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [quarterBoundaryValue, ht0, ht1, hn, hr]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

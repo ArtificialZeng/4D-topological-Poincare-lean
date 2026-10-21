@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:50:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p.2
+in the target expression
+  (innerPoint p).1 = innerRoof
+
+case mpr
+p : ↑unitInterval × ↑unitInterval
+hd : 0 < innerRoof - innerLower (innerRadius * ↑p.1)
+h : p.2 = 1
+⊢ (innerPoint p).1 = innerRoof
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:58:32: error(lean.unknownIdentifier): Unknown identifier `θB`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:69:4: error: Type mismatch
+  Real.sq_sqrt (add_nonneg (sq_nonneg ?m.271) (sq_nonneg ?m.278))
+has type
+  √(?m.271 ^ 2 + ?m.278 ^ 2) ^ 2 = ?m.271 ^ 2 + ?m.278 ^ 2
+but is expected to have type
+  archBRadius (innerPoint p) ^ 2 = y ^ 2 + M ^ 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:80:32: error(lean.unknownIdentifier): Unknown identifier `θB`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:82:36: error(lean.unknownIdentifier): Unknown identifier `θB`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean:86:82: error: linarith failed to find a contradiction
+case h1
+p : ↑unitInterval × ↑unitInterval
+y : ℝ := innerRadius * ↑p.1
+D : ℝ := √(innerRadius ^ 2 - y ^ 2)
+M : ℝ := max (128 * (2 * Real.pi + sorry - (innerPoint p).1)) 0
+hy0 : 0 ≤ y
+hy1 : y ≤ innerRadius
+hd0 : 0 ≤ D
+hd2 : D ^ 2 = innerRadius ^ 2 - y ^ 2
+hm0 : 0 ≤ M
+hb0 : 0 ≤ archBRadius (innerPoint p)
+hb2 : archBRadius (innerPoint p) ^ 2 = y ^ 2 + M ^ 2
+hb1 : archBRadius (innerPoint p) ≤ innerRadius
+hb : archBRadius (innerPoint p) = innerRadius
+hu : ¬p.1 = 1
+hu1 : ↑p.1 < 1
+hylt : y < innerRadius
+hdpos : 0 < D
+hmd : M = D
+ht :
+  128 *
+      (2 * Real.pi + sorry () -
+        (2 * Real.pi + BingShrinking.Whitehead.θB - √(innerRadius ^ 2 - (innerRadius * ↑p.1) ^ 2) / 128 +
+          ↑p.2 *
+            (innerRoof -
+              (2 * Real.pi + BingShrinking.Whitehead.θB - √(innerRadius ^ 2 - (innerRadius * ↑p.1) ^ 2) / 128)))) =
+    √(innerRadius ^ 2 - y ^ 2)
+a✝ :
+  2 * Real.pi + BingShrinking.Whitehead.θB - √(innerRadius ^ 2 - (innerRadius * ↑p.1) ^ 2) / 128 +
+      ↑p.2 *
+        (innerRoof - (2 * Real.pi + BingShrinking.Whitehead.θB - √(innerRadius ^ 2 - (innerRadius * ↑p.1) ^ 2) / 128)) <
+    2 * Real.pi + BingShrinking.Whitehead.θB - √(innerRadius ^ 2 - y ^ 2) / 128
+⊢ False
+failed

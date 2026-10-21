@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutCeilingArc.lean:52:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -↑Real.pi / (2 * ↑Real.pi)
+in the target expression
+  π (↑(bandX (σ, -2).1) + ↑(-Real.pi / (2 * Real.pi)) * I) = π ↑w
+
+s : Bool
+w : ↑quarterLift
+hw : (↑w).im = -(1 / 2)
+hb : ↑w ∈ bandHalf
+σ : ℝ := bandXinv (↑w).re
+hσ1 : sI ≤ σ
+hσ2 : σ ≤ cA
+hp : (σ, -2) ∈ Bpar
+hc : bconj (s ^^ true) (-2) = -2
+ha : (-2).arg = Real.pi
+⊢ π (↑(bandX (σ, -2).1) + ↑(-Real.pi / (2 * Real.pi)) * I) = π ↑w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetInnerCutCeilingArc.lean:109:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  -↑Real.pi / (2 * ↑Real.pi)
+in the target expression
+  π (↑(bandX (σ, -2).1) + ↑(-Real.pi / (2 * Real.pi)) * I) = π w
+
+case inr
+c : Bool
+σ : ℝ
+ζ : ℂ
+hp : (σ, ζ) ∈ Bpar
+hq : bandPt c (σ, ζ) ∈ quadrant false false
+hqi : (bandPt c (σ, ζ)).2.im = 0
+hR : 1 + (σ, ζ).2.re / 64 ≤ 1 - grooveRadius
+hσ : (σ, ζ).1 ≤ cA
+hζ : -2 ≤ ζ.re
+hζr : ζ.re = -2
+hζi : ζ.im = 0
+hζe : ζ = -2
+w : ℂ := ↑(bandX σ) + ↑(-(1 / 2)) * I
+hw : w ∈ bandHalf
+hc : bconj c (-2) = -2
+ha : (-2).arg = Real.pi
+⊢ π (↑(bandX (σ, -2).1) + ↑(-Real.pi / (2 * Real.pi)) * I) = π w
