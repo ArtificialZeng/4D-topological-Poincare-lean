@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T01:50:41.827872+00:00
+Updated: 2026-10-21T02:03:50.643052+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -840,9 +840,15 @@ External reservation development-pull-8609740b34374e94b28ec335dbd66a9d: HANDED_O
 External reservation CX-ACTUAL-QUARTER-LIFT-RECTANGLE: AUTHOR_COMPILED_ALL91_STD3_MARKED_SOURCE_CELL — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PREFIX: AUTHOR_COMPILED_STABLE_PREFIX_OWNED_AUDIT_AT_FINAL_ASSEMBLY — 
 External reservation CX-TARGET-WINDOW-OUTER-CUT-PRODUCT: AUTHOR_COMPILED_ALL241_STD3_NO_BOUNDARY_CERTIFICATE — 
-External reservation CL-ACTUAL-MULTICHILD-FRAMED: ACTUAL_DESKTOP_ACK_CP0_COMPILED_CP1_ACTIVE — 
+External reservation CL-ACTUAL-MULTICHILD-FRAMED: ACTUAL_CP0_CP1_COMMITTED_CP2_RUNNING — 
 External reservation DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION: AUTHOR_COMPILED_ALL36_STD3_HANDOFF_METADATA_RECOVERED — 
 External reservation development-pull-5b1c992feab44e8593639f49e88f3c43: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-164-actual-cube-boundary-extension/.gitignore
+External reservation CX-ACTUAL-CHANGED-CUT-ATTACHMENT-STAGE1: AUTHOR_COMPILED_ALL29_STD3_SCOPED_L2 — 
+External reservation CX-ACTUAL-CHANGED-CUT-ADJUNCTION: AUTHOR_COMPILED_ALL56_STD3_SCOPED_L2 — 
+External reservation CX-TARGET-WINDOW-INNER-CUT-PREFIX: AUTHOR_COMPILED_PREFIX_NO_SEPARATE_FINAL_AUDIT — 
+External reservation CX-TARGET-WINDOW-INNER-CUT-PRODUCT: AUTHOR_COMPILED_NEW125_PLUS_PROVIDER122_STD3 — 
+External reservation CX-ACTUAL-QUARTER-CYLINDER-CUBE: AUTHOR_COMPILED_ALL82_STD3_WITH10_RADIAL_REUSE — 
+External reservation CX-TARGET-WINDOW-SOURCE-CUT-TRACE: AUTHOR_COMPILED_ALL11_STD3 — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
