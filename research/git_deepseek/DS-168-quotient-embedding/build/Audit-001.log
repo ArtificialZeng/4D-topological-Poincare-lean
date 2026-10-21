@@ -1,0 +1,30 @@
+AUDIT	Poincare4D.QuotientEmbedding.descend._proof_1	false	true	#[Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.isClosedEmbedding_descend	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.descend_mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.injective_descend	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.range_descend	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.descend._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.QuotientEmbedding.descend	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	QuotientEmbedding	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.QuotientEmbedding.descend.{u, v} {A : Type u} {B : Type v} [TopologicalSpace A] [TopologicalSpace B]
+  {sA : Setoid A} {sB : Setoid B} (e : C(A, B)) (hiff : ∀ (x y : A), sB (e x) (e y) ↔ sA x y) :
+  C(Quotient sA, Quotient sB)
+'Poincare4D.QuotientEmbedding.descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.QuotientEmbedding.descend_mk.{u, v} {A : Type u} {B : Type v} [TopologicalSpace A] [TopologicalSpace B]
+  {sA : Setoid A} {sB : Setoid B} (e : C(A, B)) (hiff : ∀ (x y : A), sB (e x) (e y) ↔ sA x y) (a : A) :
+  (Poincare4D.QuotientEmbedding.descend e hiff) ⟦a⟧ = ⟦e a⟧
+'Poincare4D.QuotientEmbedding.descend_mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.QuotientEmbedding.injective_descend.{u, v} {A : Type u} {B : Type v} [TopologicalSpace A]
+  [TopologicalSpace B] {sA : Setoid A} {sB : Setoid B} (e : C(A, B)) (hiff : ∀ (x y : A), sB (e x) (e y) ↔ sA x y) :
+  Function.Injective ⇑(Poincare4D.QuotientEmbedding.descend e hiff)
+'Poincare4D.QuotientEmbedding.injective_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.QuotientEmbedding.isClosedEmbedding_descend.{u, v} {A : Type u} {B : Type v} [TopologicalSpace A]
+  [TopologicalSpace B] {sA : Setoid A} {sB : Setoid B} (e : C(A, B)) (hiff : ∀ (x y : A), sB (e x) (e y) ↔ sA x y)
+  [CompactSpace A] [T2Space (Quotient sB)] : Topology.IsClosedEmbedding ⇑(Poincare4D.QuotientEmbedding.descend e hiff)
+'Poincare4D.QuotientEmbedding.isClosedEmbedding_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.QuotientEmbedding.range_descend.{u, v} {A : Type u} {B : Type v} [TopologicalSpace A] [TopologicalSpace B]
+  {sA : Setoid A} {sB : Setoid B} (e : C(A, B)) (hiff : ∀ (x y : A), sB (e x) (e y) ↔ sA x y) :
+  Set.range ⇑(Poincare4D.QuotientEmbedding.descend e hiff) = (fun b => ⟦b⟧) '' Set.range ⇑e
+'Poincare4D.QuotientEmbedding.range_descend' depends on axioms: [propext, Classical.choice, Quot.sound]
