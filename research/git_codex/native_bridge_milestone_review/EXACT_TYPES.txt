@@ -1,0 +1,513 @@
+EXACT SOURCE DECLARATION TYPES — bounded native finite milestone audit
+These are unmodified source excerpts, not a new Lean build. Namespace-qualified names are supplied for lookup.
+Actual shared manifold/context (from NativeBridgeProducer.lean:36–49):
+namespace Poincare4D.NativeRelativeCriticalSwap.BridgeProducer
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+All carrier occurrences below are the literal CappedCylinder (U : Set P); D/E have fiveModel, g, a, b, crit unchanged.
+Source excerpts use each file’s existing opens/namespace. The bridge producer gate separately prints the elaborated terminal type.
+
+Poincare4D.NativeCommonEpsilonSetup.exists_common_epsilon_setup
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-174-native-common-epsilon-setup/source/NativeCommonEpsilonSetup.lean:59–106
+theorem exists_common_epsilon_setup
+    (D : GradientLikeStrip fiveModel g a b crit)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit)
+      (x : CappedCylinder (U:Set P)),
+      x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' →
+      nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (↑crit : Set (CappedCylinder (U:Set P))))
+    (hidx : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit)
+      (q : CappedCylinder (U:Set P)) (hq : q ∈ crit),
+      (D.chart p hp).k < (D.chart q hq).k → g p < g q) :
+    ∃ (eps : ℝ) (E : GradientLikeStrip fiveModel g a b crit)
+      (FE : RelativeGradientFlow E),
+      0 < eps ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit)
+        (q : CappedCylinder (U:Set P)) (hq : q ∈ crit),
+        g p < g q → g p + 40*eps < g q) ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit),
+        a + 40*eps < g p ∧ g p + 40*eps < b) ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit),
+        2*eps ≤ (E.chart p hp).R ^ 2 ∧
+        (E.chart p hp).r₀ ^ 2 < eps/2 ∧
+        65*eps < (E.rm p hp) ^ 2) ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit),
+        (E.chart p hp).χ = (D.chart p hp).χ ∧
+        (E.chart p hp).k = (D.chart p hp).k ∧
+        (E.chart p hp).R = (D.chart p hp).R ∧
+        (E.chart p hp).R' = (D.chart p hp).R') ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit),
+        E.rm p hp = D.rm p hp) ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit),
+        (E.chart p hp).r₀ ≤ (D.chart p hp).r₀) ∧
+      NativeFlow.TangentToEnds U (toNativeField E.V) ∧
+      (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+        E.V x = D.V x) ∧
+      (∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit)
+        (x : CappedCylinder (U:Set P)),
+        x ∈ (E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' →
+        nativeModel.IsInteriorPoint x) ∧
+      Set.InjOn g (↑crit : Set (CappedCylinder (U:Set P))) ∧
+      (∀ (m : CappedCylinder (U:Set P)) (hm : m ∈ crit)
+        (q : CappedCylinder (U:Set P)) (hq : q ∈ crit)
+        (q' : CappedCylinder (U:Set P)) (hq' : q' ∈ crit),
+        q ∈ crit.filter (fun q => morseIndex fiveModel g q = 1) →
+        q' ∈ crit.filter (fun q => morseIndex fiveModel g q = 1) →
+        g q < g m → g m < g q' →
+        m ∈ crit.filter (fun q => morseIndex fiveModel g q = 1))
+
+Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageSetup
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_equal_index_stage/NativeEqualIndexStage.lean:163–177
+structure NativeStageSetup (D₀ : GradientLikeStrip fiveModel g a b crit)
+    (crit₁ : Finset (CappedCylinder (U:Set P))) (ε : ℝ) : Prop where
+  hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+  hε : 0 < ε
+  hcrit₁ : ∀ q, q ∈ crit₁ ↔ q ∈ crit ∧ morseIndex fiveModel g q = 1
+  hgap : ∀ p ∈ crit, ∀ q ∈ crit, g p < g q → g p + 40 * ε < g q
+  hab : ∀ p ∈ crit, a + 40 * ε < g p ∧ g p + 40 * ε < b
+  hinj : ∀ p ∈ crit, ∀ q ∈ crit, g p = g q → p = q
+  hmid : ∀ m ∈ crit, ∀ q ∈ crit₁, ∀ q' ∈ crit₁, g q < g m → g m < g q' → m ∈ crit₁
+  hR : ∀ q hq, 2 * ε ≤ (D₀.chart q hq).R ^ 2
+  hr₀ : ∀ q hq, (D₀.chart q hq).r₀ ^ 2 < ε / 2
+  hrm : ∀ q hq, 65 * ε < D₀.rm q hq ^ 2
+  htan : NativeFlow.TangentToEnds U (toNativeField D₀.V)
+  hint : ∀ p hp x, x ∈ (D₀.chart p hp).χ '' Metric.ball 0 (D₀.chart p hp).R' →
+    nativeModel.IsInteriorPoint x
+
+Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageInv
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_equal_index_stage/NativeEqualIndexStage.lean:182–196
+def NativeStageInv (D₀ : GradientLikeStrip fiveModel g a b crit) (F₀ : RelativeGradientFlow D₀)
+    (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D)
+    (crit₁ S : Finset (CappedCylinder (U:Set P))) (ε : ℝ) : Prop :=
+  (∀ q hq, (D.chart q hq).χ = (D₀.chart q hq).χ ∧ (D.chart q hq).k = (D₀.chart q hq).k ∧
+    (D.chart q hq).R = (D₀.chart q hq).R ∧ (D.chart q hq).R' = (D₀.chart q hq).R') ∧
+  (∀ q hq, (D.chart q hq).r₀ ≤ (D₀.chart q hq).r₀) ∧
+  (∀ q hq, q ∈ S → D.rm q hq ^ 2 = 32 * ε) ∧
+  (∀ q hq, q ∉ S → D.rm q hq = D₀.rm q hq) ∧
+  (∀ q hq, q ∈ S → ∀ q' hq', q' ∈ crit₁ → g q < g q' →
+    Disjoint (F.rightSphere q hq ε (g q + 33 * ε)) (F.leftSphere q' hq' ε (g q + 33 * ε))) ∧
+  (∀ q hq, q ∈ S → ∀ q' hq', q' ∈ crit₁ → g q < g q' →
+    ∀ x ∈ (D.chart q' hq').χ '' (D.chart q' hq').leftModelSphere ε, ∀ t, 0 ≤ t →
+      F.flow t x ∉ D.smallBall q hq) ∧
+  (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), D.V x = D₀.V x) ∧
+  (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), ∀ t, F.flow t x = F₀.flow t x)
+
+Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.exists_nativeStageInv_all
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_equal_index_stage/NativeEqualIndexStage.lean:535–537
+theorem exists_nativeStageInv_all (F₀ : RelativeGradientFlow D₀) (hS : NativeStageSetup D₀ crit₁ ε) :
+    ∃ (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D),
+      NativeStageInv D₀ F₀ D F crit₁ crit₁ ε
+
+Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.exists_nativeEqualIndexStage_of_original
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_equal_index_stage/NativeEqualIndexStageOriginal.lean:49–68
+theorem exists_nativeEqualIndexStage_of_original (D : GradientLikeStrip fiveModel g a b crit)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (x : CappedCylinder (U:Set P)),
+      x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' → nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (↑crit : Set (CappedCylinder (U:Set P))))
+    (hidx : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (q : CappedCylinder (U:Set P)) (hq : q ∈ crit),
+      (D.chart p hp).k < (D.chart q hq).k → g p < g q) :
+    ∃ (ε : ℝ) (E : GradientLikeStrip fiveModel g a b crit) (FE : RelativeGradientFlow E)
+      (D' : GradientLikeStrip fiveModel g a b crit) (F' : RelativeGradientFlow D'),
+      NativeStageSetup E (crit.filter fun q => morseIndex fiveModel g q = 1) ε ∧
+      NativeStageInv E FE D' F' (crit.filter fun q => morseIndex fiveModel g q = 1)
+        (crit.filter fun q => morseIndex fiveModel g q = 1) ε ∧
+      (∀ p hp, (E.chart p hp).χ = (D.chart p hp).χ ∧ (E.chart p hp).k = (D.chart p hp).k ∧
+        (E.chart p hp).R = (D.chart p hp).R ∧ (E.chart p hp).R' = (D.chart p hp).R') ∧
+      (∀ p hp, E.rm p hp = D.rm p hp) ∧ (∀ p hp, (E.chart p hp).r₀ ≤ (D.chart p hp).r₀) ∧
+      (∀ p hp, (D'.chart p hp).χ = (D.chart p hp).χ ∧ (D'.chart p hp).k = (D.chart p hp).k ∧
+        (D'.chart p hp).R = (D.chart p hp).R ∧ (D'.chart p hp).R' = (D.chart p hp).R') ∧
+      (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), D'.V x = D.V x) ∧
+      (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), ∀ t, F'.flow t x = FE.flow t x)
+
+Poincare4D.NativeRelativeCriticalSwap.PairTubeControl.halfBalls
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_tube_control/source/NativePairTubeControl.lean:64–66
+def halfBalls (D : GradientLikeStrip fiveModel g a b crit) : Set (CappedCylinder (U:Set P)) :=
+  ⋃ m : {m : CappedCylinder (U:Set P) // m∈crit},
+    (D.chart m.1 m.2).χ '' {z | morseNorm 5 z≤(D.chart m.1 m.2).r₀/2}
+
+Poincare4D.NativeRelativeCriticalSwap.PairTubeControl.exists_pair_tube
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_tube_control/source/NativePairTubeControl.lean:87–108
+theorem exists_pair_tube
+    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {crit₁ : Finset (CappedCylinder (U:Set P))} {ε : ℝ} (hε : 0<ε)
+    (hgap : ∀ p (_hp : p∈crit) q (_hq : q∈crit),g p<g q → g p+40*ε<g q)
+    (hinj : Set.InjOn g (crit : Set (CappedCylinder (U:Set P))))
+    (hmid : ∀ m,m∈crit → ∀ p∈crit₁,∀ q∈crit₁,g p<g m → g m<g q → m∈crit₁)
+    (hR : ∀ m hm,m∈crit₁ → 2*ε≤(D.chart m hm).R^2)
+    (hr₀ : ∀ m hm,(D.chart m hm).r₀^2<ε/2)
+    {q q' : CappedCylinder (U:Set P)} (hq : q∈crit) (hq' : q'∈crit)
+    (hq₁ : q∈crit₁) (hq'₁ : q'∈crit₁) (hlt : g q<g q')
+    (hdisj : Disjoint (F.rightSphere q hq ε (g q+33*ε))
+      (F.leftSphere q' hq' ε (g q+33*ε)))
+    (harm : ∀ m hm,m∈crit₁ → g m<g q' →
+      ∀ x∈(D.chart q' hq').χ '' (D.chart q' hq').leftModelSphere ε,
+      ∀ s,0≤s → F.flow s x∉D.smallBall m hm) :
+    ∃ δ₀,0<δ₀ ∧ ∀ δ,0<δ → δ≤δ₀ →
+      Disjoint
+        (F.flow (g q+ε-(g q+33*ε)) '' ((D.chart q hq).χ '' D.rightTube q hq ε δ))
+        (F.flow (g q'-ε-(g q+33*ε)) '' ((D.chart q' hq').χ '' D.leftTube q' hq' ε δ)) ∧
+      ∀ y∈D.leftTube q' hq' ε δ,∀ s∈Icc 0 (g q'-ε-(g q+33*ε)),
+        F.flow s ((D.chart q' hq').χ y)∉halfBalls D
+
+Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.exists_uniform_pair_tube_width
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-176-native-uniform-pair-width/source/NativeUniformPairTubeWidth.lean:74–79
+theorem exists_uniform_pair_tube_width
+    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+    {S : Finset (CappedCylinder (U:Set P))} {ε : ℝ} (hε : 0 < ε)
+    (hpair : ∀ x ∈ S ×ˢ S, ∃ d0, 0 < d0 ∧ ∀ d, 0 < d → d ≤ d0 →
+      PairWidth D F ε x d) :
+    ∃ δ0, 0 < δ0 ∧ δ0 ≤ ε ∧ ∀ x ∈ S ×ˢ S, PairWidth D F ε x δ0
+
+Poincare4D.NativeFiniteShrinkAll.exists_uniform_shrink_native
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-172-native-finite-shrink/source/NativeFiniteShrinkAll.lean:131–154
+theorem exists_uniform_shrink_native (D : GradientLikeStrip fiveModel g a b crit)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ p hp x, x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' →
+      nativeModel.IsInteriorPoint x)
+    {lambda : ℝ} (hlambda : 0 < lambda) :
+    ∃ (rho : ℝ) (E : GradientLikeStrip fiveModel g a b crit)
+      (FE : RelativeGradientFlow E),
+      0 < rho ∧
+      (∀ p hp, rho ≤ (D.chart p hp).r₀) ∧
+      rho ^ 2 < lambda ∧
+      (∀ p hp, (E.chart p hp).χ = (D.chart p hp).χ ∧
+        (E.chart p hp).k = (D.chart p hp).k ∧
+        (E.chart p hp).R = (D.chart p hp).R ∧
+        (E.chart p hp).R' = (D.chart p hp).R') ∧
+      (∀ p hp, (E.chart p hp).r₀ = rho / 2) ∧
+      (∀ p hp, (E.chart p hp).r₀ ^ 2 < lambda) ∧
+      (∀ p hp, E.rm p hp = D.rm p hp) ∧
+      (∀ x, (∀ p hp, x ∉ (D.chart p hp).χ '' {y | morseNorm 5 y ≤ (D.chart p hp).r₀ / 2}) →
+        E.V x = D.V x) ∧
+      NativeFlow.TangentToEnds U (toNativeField E.V) ∧
+      (∀ x, FE.flow 0 x = x) ∧
+      (∀ x ∈ range (bottom (U : Set P)) ∪ range (top (U : Set P)),
+        toNativeField E.V x = toNativeField D.V x)
+
+Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.pair_tube_images_eq_of_shrink
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_uniform_pair_tube_shrink/source/NativePairTubeShrinkTransfer.lean:47–70
+theorem pair_tube_images_eq_of_shrink
+    {D₀ D E : GradientLikeStrip fiveModel g a b crit}
+    {F₀ : RelativeGradientFlow D₀} (F : RelativeGradientFlow D)
+    (FE : RelativeGradientFlow E)
+    {crit₁ : Finset (CappedCylinder (U:Set P))} {ε : ℝ}
+    (hS : NativeStageSetup D₀ crit₁ ε)
+    (hD : NativeStageInv D₀ F₀ D F crit₁ crit₁ ε)
+    (hE : ∀q hq,(E.chart q hq).χ=(D.chart q hq).χ ∧
+      (E.chart q hq).k=(D.chart q hq).k)
+    (hV : ∀x∈(PairTubeControl.halfBalls D)ᶜ,D.V x=E.V x)
+    {δ : ℝ} (hδε : δ≤ε)
+    {q q' : CappedCylinder (U:Set P)} (hq : q∈crit) (hq' : q'∈crit)
+    (hq₁ : q∈crit₁) (hq'₁ : q'∈crit₁) (hlt : g q<g q')
+    (havoid : ∀y∈D.leftTube q' hq' ε δ,
+      ∀s∈Icc 0 (g q'-ε-(g q+33*ε)),
+        F.flow s ((D.chart q' hq').χ y)∉PairTubeControl.halfBalls D) :
+    (FE.flow (g q+ε-(g q+33*ε)) ''
+      ((E.chart q hq).χ '' E.rightTube q hq ε δ) =
+      F.flow (g q+ε-(g q+33*ε)) ''
+        ((D.chart q hq).χ '' D.rightTube q hq ε δ)) ∧
+    (FE.flow (g q'-ε-(g q+33*ε)) ''
+      ((E.chart q' hq').χ '' E.leftTube q' hq' ε δ) =
+      F.flow (g q'-ε-(g q+33*ε)) ''
+        ((D.chart q' hq').χ '' D.leftTube q' hq' ε δ))
+
+Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.exists_gradientLikeStrip_disjoint_tubes
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_uniform_pair_tube_shrink/source/NativeUniformPairTubeShrink.lean:45–75
+theorem exists_gradientLikeStrip_disjoint_tubes
+    {D₀ D : GradientLikeStrip fiveModel g a b crit}
+    {F₀ : RelativeGradientFlow D₀} {F : RelativeGradientFlow D}
+    {crit₁ : Finset (CappedCylinder (U:Set P))} {ε : ℝ}
+    (hS : NativeStageSetup D₀ crit₁ ε)
+    (hD : NativeStageInv D₀ F₀ D F crit₁ crit₁ ε) :
+    ∃ (E : GradientLikeStrip fiveModel g a b crit) (FE : RelativeGradientFlow E) (ρ : ℝ),
+      0<ρ ∧ 4*ρ^2<ε ∧
+      (∀q hq,(E.chart q hq).χ=(D₀.chart q hq).χ ∧
+        (E.chart q hq).k=(D₀.chart q hq).k ∧
+        (E.chart q hq).R=(D₀.chart q hq).R ∧
+        (E.chart q hq).R'=(D₀.chart q hq).R') ∧
+      (∀q hq,(E.chart q hq).r₀=ρ/2) ∧
+      (∀q hq,q∈crit₁ → E.rm q hq^2=32*ε) ∧
+      (∀q hq,q∉crit₁ → E.rm q hq=D₀.rm q hq) ∧
+      ∃ δ₀,0<δ₀ ∧ δ₀≤ε ∧ (2*ρ)^4≤2*ε*δ₀ ∧
+        (∀q hq q' hq',q∈crit₁ → q'∈crit₁ → g q<g q' →
+          Disjoint
+            (FE.flow (g q+ε-(g q+33*ε)) ''
+              ((E.chart q hq).χ '' E.rightTube q hq ε δ₀))
+            (FE.flow (g q'-ε-(g q+33*ε)) ''
+              ((E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀))) ∧
+        NativeFlow.TangentToEnds U (toNativeField E.V) ∧
+        (∀p hp x,x∈(E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' →
+          nativeModel.IsInteriorPoint x) ∧
+        (∀x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),E.V x=D₀.V x) ∧
+        (∀x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+          toNativeField E.V x=toNativeField D₀.V x) ∧
+        (∀x∈range (bottom (U:Set P)) ∪ range (top (U:Set P)),
+          ∀t,FE.flow t x=F₀.flow t x) ∧
+        (∀x∈(PairTubeControl.halfBalls D)ᶜ,E.V x=D.V x)
+
+Poincare4D.NativeRelativeCriticalSwap.no_ball_of_tube_point
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_no_ball_tube_repair/source/NativeNoBallOfTubePoint.lean:33–53
+theorem no_ball_of_tube_point
+    {E : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow E)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {S : Finset (CappedCylinder (U:Set P))} {ε : ℝ} (hε : 0<ε)
+    (hgap : ∀p∈crit,∀q∈crit,g p<g q→g p+40*ε<g q)
+    (hab : ∀p∈crit,a+40*ε<g p ∧ g p+40*ε<b)
+    (hinj : ∀p∈crit,∀q∈crit,g p=g q→p=q)
+    (hmid : ∀m∈crit,∀q∈S,∀q'∈S,g q<g m→g m<g q'→m∈S)
+    {ρ : ℝ} (hρ : 0<ρ) (hρε : 4*ρ^2<ε)
+    (hE2 : ∀q (hq:q∈crit),(E.chart q hq).r₀=ρ/2)
+    (hE3 : ∀q (hq:q∈crit),q∈S→E.rm q hq^2=32*ε)
+    {δ₀ : ℝ} (hδ₀ε : δ₀≤ε) (hρδ : (2*ρ)^4≤2*ε*δ₀)
+    (htube : ∀q (hq:q∈crit) q' (hq':q'∈crit),q∈S→q'∈S→g q<g q'→
+      Disjoint
+        (F.flow (g q+ε-(g q+33*ε)) '' ((E.chart q hq).χ '' E.rightTube q hq ε δ₀))
+        (F.flow (g q'-ε-(g q+33*ε)) '' ((E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀)))
+    {q' : CappedCylinder (U:Set P)} (hq' : q'∈crit) (hq'S : q'∈S)
+    {e : CappedCylinder (U:Set P)}
+    (he : e∈(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀) :
+    ∀q (hq:q∈crit),q∈S→g q<g q'→∀t,0≤t→
+      F.flow t e∉(E.chart q hq).χ '' {z | morseNorm 5 z<ρ}
+
+Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.allPairs_of_tubes
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_allpair_geometry/NativeAllPairOfTubes.lean:47–70
+theorem allPairs_of_tubes (hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    {E : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow E)
+    {crit₁ : Finset (CappedCylinder (U:Set P))} {ε ρ δ₀ : ℝ} (hε : 0 < ε)
+    (hcrit₁ : ∀ q, q ∈ crit₁ ↔ q ∈ crit ∧ morseIndex fiveModel g q = 1)
+    (hgap : ∀ p ∈ crit, ∀ q ∈ crit, g p < g q → g p + 40 * ε < g q)
+    (hab : ∀ p ∈ crit, a + 40 * ε < g p ∧ g p + 40 * ε < b)
+    (hinj : ∀ p ∈ crit, ∀ q ∈ crit, g p = g q → p = q)
+    (hmid : ∀ m ∈ crit, ∀ q ∈ crit₁, ∀ q' ∈ crit₁, g q < g m → g m < g q' → m ∈ crit₁)
+    (hρ : 0 < ρ) (hρε : 4 * ρ ^ 2 < ε)
+    (hE2 : ∀ q hq, (E.chart q hq).r₀ = ρ / 2)
+    (hE3 : ∀ q hq, q ∈ crit₁ → E.rm q hq ^ 2 = 32 * ε)
+    (hE4 : ∀ q hq, q ∉ crit₁ → 24 * ε < E.rm q hq ^ 2)
+    (hδ₀ : 0 < δ₀) (hδ₀ε : δ₀ ≤ ε) (hρδ : (2 * ρ) ^ 4 ≤ 2 * ε * δ₀)
+    (htube : ∀ q hq q' hq', q ∈ crit₁ → q' ∈ crit₁ → g q < g q' →
+      Disjoint (F.flow (g q + ε - (g q + 33 * ε)) '' ((E.chart q hq).χ '' E.rightTube q hq ε δ₀))
+        (F.flow (g q' - ε - (g q + 33 * ε)) '' ((E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀))) :
+    0 < ρ ∧ ρ ^ 2 < ε ∧
+      (∀ q hq, (E.chart q hq).r₀ < ρ ∧ 24 * ε < E.rm q hq ^ 2) ∧
+      (∀ p hp q hq, (E.chart p hp).k = 1 → (E.chart q hq).k = 1 → g p < g q →
+        ∀ x ∈ (E.chart p hp).χ '' {y | morseNorm 5 y < ρ}, ∀ t,
+          F.flow t x ∉ (E.chart q hq).χ '' {y | morseNorm 5 y < ρ}) ∧
+      (∀ p hp q hq, (E.chart p hp).k = 1 → (E.chart q hq).k = 1 → g p < g q →
+        ∀ x ∈ (E.chart q hq).χ '' (E.chart q hq).leftModelSphere ε, ∀ t, 0 ≤ t →
+          F.flow t x ∉ (E.chart p hp).χ '' {y | morseNorm 5 y < ρ})
+
+Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.exists_nativeAllPairs_of_original
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_allpair_geometry/NativeAllPairOriginal.lean:55–78
+theorem exists_nativeAllPairs_of_original (D : GradientLikeStrip fiveModel g a b crit)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (x : CappedCylinder (U:Set P)),
+      x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' → nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (↑crit : Set (CappedCylinder (U:Set P))))
+    (hidx : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (q : CappedCylinder (U:Set P)) (hq : q ∈ crit),
+      (D.chart p hp).k < (D.chart q hq).k → g p < g q) :
+    ∃ (ε : ℝ) (E : GradientLikeStrip fiveModel g a b crit) (FE : RelativeGradientFlow E) (r' : ℝ),
+      0 < ε ∧ 0 < r' ∧ r' ^ 2 < ε ∧
+      (∀ q hq, (E.chart q hq).χ = (D.chart q hq).χ ∧ (E.chart q hq).k = (D.chart q hq).k ∧
+        (E.chart q hq).R = (D.chart q hq).R ∧ (E.chart q hq).R' = (D.chart q hq).R') ∧
+      (∀ q hq, (E.chart q hq).r₀ < r' ∧ 24 * ε < E.rm q hq ^ 2) ∧
+      (∀ p hp q hq, (E.chart p hp).k = 1 → (E.chart q hq).k = 1 → g p < g q →
+        ∀ x ∈ (E.chart p hp).χ '' {y | morseNorm 5 y < r'}, ∀ t,
+          FE.flow t x ∉ (E.chart q hq).χ '' {y | morseNorm 5 y < r'}) ∧
+      (∀ p hp q hq, (E.chart p hp).k = 1 → (E.chart q hq).k = 1 → g p < g q →
+        ∀ x ∈ (E.chart q hq).χ '' (E.chart q hq).leftModelSphere ε, ∀ t, 0 ≤ t →
+          FE.flow t x ∉ (E.chart p hp).χ '' {y | morseNorm 5 y < r'}) ∧
+      NativeFlow.TangentToEnds U (toNativeField E.V) ∧
+      (∀ p hp x, x ∈ (E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R' → nativeModel.IsInteriorPoint x) ∧
+      (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), E.V x = D.V x) ∧
+      (∀ FD : RelativeGradientFlow D, ∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), ∀ t,
+        FE.flow t x = FD.flow t x)
+
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeArmsAgreeAt
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_common_epsilon_bridge/source/NativeCommonEpsilonClassification.lean:30–36
+def nativeArmsAgreeAt (ε : ℝ) : Prop :=
+  ∀ q hq (hk : (D.chart q hq).k=1),
+    (∀ i, (D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk
+      ε i)∈F.bottom) ∨
+    ∃ p hp,(D.chart p hp).k=0 ∧
+      ∀ i,(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk
+        ε i)∈F.indexZeroBasin p hp
+
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPairAt
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_common_epsilon_bridge/source/NativeCommonEpsilonBridge.lean:56–61
+def nativeGoodPairAt (ε : ℝ) (p q : CappedCylinder (U:Set P)) (hp : p∈crit) (hq : q∈crit) : Prop :=
+  (D.chart p hp).k=0 ∧ ∃ hk : (D.chart q hq).k=1,∃ i : Fin 2,
+    (D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε i)
+      ∈F.indexZeroBasin p hp ∧
+    (D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε (i+1))
+      ∉F.indexZeroBasin p hp
+
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge_at_of_bounded_path
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_common_epsilon_bridge/source/NativeCommonEpsilonBridge.lean:160–169
+theorem exists_bridge_at_of_bounded_path (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε) (hεr : ∀ r hr, 8 * ε < D.rm r hr ^ 2)
+    {ρ : ℝ} (hρ : 0<ρ)
+    (hidx : ∀ p hp q hq,(D.chart p hp).k<(D.chart q hq).k → g p<g q)
+    (harm : ∀ p hp q hq,(D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →
+      ∀ x∈(D.chart q hq).χ '' (D.chart q hq).leftModelSphere ε,
+      ∀ t,0≤t → F.flow t x∉(D.chart p hp).χ '' {y | morseNorm 5 y<ρ})
+    (hinj : InjOn g (crit:Set (CappedCylinder (U:Set P))))
+    {p₀ q : CappedCylinder (U:Set P)} (hp₀ : p₀∈crit) (hk₀ : (D.chart p₀ hp₀).k=0)
+    (hq : g q≤a) (γ : Path p₀ q) (hγ : ∀t,g (γ t)≤b) :
+    ∃ p q hp hq,F.nativeGoodPairAt ε p q hp hq
+
+Poincare4D.NativeRelativeCriticalSwap.BridgeProducer.exists_nativeGoodPair_of_original
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_bridge_producer/NativeBridgeProducer.lean:53–71
+theorem exists_nativeGoodPair_of_original (D : GradientLikeStrip fiveModel g a b crit)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (x : CappedCylinder (U:Set P)),
+      x ∈ (D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R' → nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (↑crit : Set (CappedCylinder (U:Set P))))
+    (hidx : ∀ (p : CappedCylinder (U:Set P)) (hp : p ∈ crit) (q : CappedCylinder (U:Set P)) (hq : q ∈ crit),
+      (D.chart p hp).k < (D.chart q hq).k → g p < g q)
+    {p₀ q : CappedCylinder (U:Set P)} (hp₀ : p₀ ∈ crit) (hk₀ : (D.chart p₀ hp₀).k = 0)
+    (hq : g q ≤ a) (γ : Path p₀ q) (hγ : ∀ t, g (γ t) ≤ b) :
+    ∃ (ε : ℝ) (E : GradientLikeStrip fiveModel g a b crit) (FE : RelativeGradientFlow E),
+      0 < ε ∧ (∃ p q hp hq, FE.nativeGoodPairAt ε p q hp hq) ∧
+      (∀ r hr, (E.chart r hr).χ = (D.chart r hr).χ ∧ (E.chart r hr).k = (D.chart r hr).k ∧
+        (E.chart r hr).R = (D.chart r hr).R ∧ (E.chart r hr).R' = (D.chart r hr).R') ∧
+      NativeFlow.TangentToEnds U (toNativeField E.V) ∧
+      (∀ r hr x, x ∈ (E.chart r hr).χ '' Metric.ball 0 (E.chart r hr).R' → nativeModel.IsInteriorPoint x) ∧
+      (∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), E.V x = D.V x) ∧
+      (∀ FD : RelativeGradientFlow D, ∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), ∀ t,
+        FE.flow t x = FD.flow t x)
+
+Poincare4D.NativeRelativeCriticalSwap.EqualIndex.flow_eq_on_ends_of_V_eq
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_equal_index/NativeEqualIndexEnds.lean:68–72
+theorem flow_eq_on_ends_of_V_eq {D₁ D₂ : GradientLikeStrip fiveModel g a b crit}
+    (F₁ : RelativeGradientFlow D₁) (F₂ : RelativeGradientFlow D₂)
+    (hV : ∀ x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)), D₂.V x = D₁.V x)
+    {x : CappedCylinder (U:Set P)} (hx : x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)))
+    (t : ℝ) : F₂.flow t x = F₁.flow t x
+
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean:27–40
+structure RelativeGradientFlow (D:GradientLikeStrip fiveModel g a b crit) where
+  flow : ℝ→CappedCylinder (U:Set P)→CappedCylinder (U:Set P)
+  initial : ∀x,flow 0 x=x
+  integral : ∀x,IsMIntegralCurve (fun t=>flow t x) D.V
+  native_integral : ∀x,IsMIntegralCurve (fun t=>flow t x) (toNativeField D.V)
+  add : ∀x s t,flow t (flow s x)=flow (s+t) x
+  smooth : ContMDiff (𝓘(ℝ,ℝ).prod fiveModel) fiveModel ∞
+    (fun z:ℝ×CappedCylinder (U:Set P)=>flow z.1 z.2)
+  native_smooth : ContMDiff (𝓘(ℝ,ℝ).prod nativeModel) nativeModel ∞
+    (fun z:ℝ×CappedCylinder (U:Set P)=>flow z.1 z.2)
+  ends : ∀x t,(flow t x∈range (bottom (U:Set P)) ↔ x∈range (bottom (U:Set P))) ∧
+    (flow t x∈range (top (U:Set P)) ↔ x∈range (top (U:Set P)))
+  support : ∀x t,flow t x∈tsupport (toNativeField D.V) ↔ x∈tsupport (toNativeField D.V)
+  stationary : ∀x,x∉tsupport (toNativeField D.V)→∀t,flow t x=x
+
+Poincare4D.NativeRelativeCriticalSwap.exists_relative_gradient_flow
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean:45–46
+theorem exists_relative_gradient_flow (D:GradientLikeStrip fiveModel g a b crit)
+    (htan:TangentToEnds U (toNativeField D.V)) : Nonempty (RelativeGradientFlow D)
+
+Poincare4D.NativeRelativeCriticalSwap.relative_flow_eq_of_agree
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowLaws.lean:115–121
+theorem relative_flow_eq_of_agree
+    {D₁ D₂:GradientLikeStrip fiveModel g a b crit}
+    (F₁:RelativeGradientFlow D₁) (F₂:RelativeGradientFlow D₂)
+    {O:Set (CappedCylinder (U:Set P))} (hO:IsOpen O)
+    (hV:∀x∈O,D₁.V x=D₂.V x) {x:CappedCylinder (U:Set P)} {T:ℝ}
+    (hmem:∀s∈Ico 0 T,F₁.flow s x∈O) :
+    ∀s∈Icc 0 T,F₂.flow s x=F₁.flow s x
+
+Poincare4D.NativeRelativeCriticalSwap.relative_flow_eq_of_agree_neg
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeFlowChartCalculus.lean:65–71
+theorem relative_flow_eq_of_agree_neg
+    {D₁ D₂:GradientLikeStrip fiveModel g a b crit}
+    (F₁:RelativeGradientFlow D₁) (F₂:RelativeGradientFlow D₂)
+    {O:Set (CappedCylinder (U:Set P))} (hO:IsOpen O)
+    (hV:∀x∈O,D₁.V x=D₂.V x) {x:CappedCylinder (U:Set P)} {T:ℝ} (hT:0≤T)
+    (hmem:∀s∈Ico (-T) 0,F₁.flow s x∈O) :
+    ∀s∈Icc (-T) 0,F₂.flow s x=F₁.flow s x
+
+Existing author435 gate: exact GoodPair definition and elaborated primary terminal (verbatim reused):
+def Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPairAt : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                      crit} →
+                  Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D →
+                    ℝ → (p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → p ∈ crit → q ∈ crit → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {g} {a b} {crit} {D} F ε p q hp hq =>
+  (D.chart p hp).k = 0 ∧
+    ∃ (hk : (D.chart q hq).k = 1),
+      ∃ i,
+        ↑(D.chart q hq).χ (Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε i) ∈
+            F.indexZeroBasin p hp ∧
+          ↑(D.chart q hq).χ
+              (Poincare4D.NativeRelativeCriticalSwap.NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε (i + 1)) ∉
+            F.indexZeroBasin p hp
+@exists_nativeGoodPair_of_original : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    Poincare4D.NativeFlow.TangentToEnds U (Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V) →
+      (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+          ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+            Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) →
+        Set.InjOn g ↑crit →
+          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+              (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+              (D.chart p hp).k < (D.chart q hq).k → g p < g q) →
+            ∀ {p₀ q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp₀ : p₀ ∈ crit),
+              (D.chart p₀ hp₀).k = 0 →
+                g q ≤ a →
+                  ∀ (γ : Path p₀ q),
+                    (∀ (t : ↑unitInterval), g (γ t) ≤ b) →
+                      ∃ ε E FE,
+                        0 < ε ∧
+                          (∃ p q, ∃ (hp : p ∈ crit) (hq : q ∈ crit), FE.nativeGoodPairAt ε p q hp hq) ∧
+                            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                (E.chart r hr).χ = (D.chart r hr).χ ∧
+                                  (E.chart r hr).k = (D.chart r hr).k ∧
+                                    (E.chart r hr).R = (D.chart r hr).R ∧ (E.chart r hr).R' = (D.chart r hr).R') ∧
+                              Poincare4D.NativeFlow.TangentToEnds U
+                                  (Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V) ∧
+                                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                    ∀ x ∈ ↑(E.chart r hr).χ '' Metric.ball 0 (E.chart r hr).R',
+                                      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                                  (∀
+                                      x ∈
+                                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                      E.V x = D.V x) ∧
+                                    ∀ (FD : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+                                      ∀
+                                        x ∈
+                                          Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                            Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                        ∀ (t : ℝ), FE.flow t x = FD.flow t x
