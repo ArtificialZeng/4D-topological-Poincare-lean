@@ -1591047,6 +1591047,19 @@
       "candidate_sha": "2b30ef5f8ba5cc0292f79a9834f627cb95063051",
       "all_owned": 4,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-21T11:03:06.302176+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-ebb7e6941ded4de3aa091a3df981b599",
+      "reason": "Author compiled c639314d3ff20d5b0069d9997229c05dda49343b"
+    },
+    {
+      "at": "2026-10-21T11:03:06.302188+00:00",
+      "kind": "author_compiled",
+      "task": "DS-183-NATIVE-ISOLATED-RESTRICTION",
+      "candidate_sha": "c639314d3ff20d5b0069d9997229c05dda49343b",
+      "record_sha256": "1eebf5da619e649f064089768b68930d54928c1673f9d91075b23d394b9776c7"
     }
   ],
   "milestones": [
@@ -1592014,7 +1592027,7 @@
       "deepseek": 29
     }
   },
-  "updated_at": "2026-10-21T11:00:04.320100+00:00",
+  "updated_at": "2026-10-21T11:03:06.302223+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1634033,7 +1634046,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "EXACT_GUIDED_COMPILER_REPAIR",
       "allowed_paths": [
         "research/git_deepseek/DS-183-native-isolated-restriction/"
@@ -1634050,8 +1634063,8 @@
       "proof_accepted": false,
       "packet_sha": "df34677ce60c271d6c88ece2cbffa3fb135b928a",
       "created_at": "2026-10-21T10:48:15.207454+00:00",
-      "updated_at": "2026-10-21T10:59:49.720711+00:00",
-      "next_step": "Development pull claim development-pull-ebb7e6941ded4de3aa091a3df981b599",
+      "updated_at": "2026-10-21T11:03:06.302181+00:00",
+      "next_step": "Supply the real two-critical native strip and exact arm witness for subsequent cancellation; not cancellation itself.",
       "history": [
         {
           "from": "READY",
@@ -1634070,9 +1634083,20 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-ebb7e6941ded4de3aa091a3df981b599",
           "at": "2026-10-21T10:59:49.720713+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled c639314d3ff20d5b0069d9997229c05dda49343b",
+          "at": "2026-10-21T11:03:06.302165+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T11:03:06.302182+00:00"
         }
       ],
-      "auto_unblock": false,
       "attempt_history": [
         {
           "at": "2026-10-21T10:59:45.636660+00:00",
@@ -1634081,7 +1634105,104 @@
         }
       ],
       "guided_retries": 1,
-      "guidance_sha": "c688acd99a57c199ed72c15f7a483841c4218a95"
+      "guidance_sha": "c688acd99a57c199ed72c15f7a483841c4218a95",
+      "development_candidates": {
+        "DS-183-NATIVE-ISOLATED-RESTRICTION": {
+          "c639314d3ff20d5b0069d9997229c05dda49343b": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-183-NATIVE-ISOLATED-RESTRICTION",
+            "candidate_sha": "c639314d3ff20d5b0069d9997229c05dda49343b",
+            "base_sha": "fc4bccc77ee08a80357af59644226d61113873ae",
+            "sources": {
+              "research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+              "research/git_deepseek/DS-183-native-isolated-restriction/source/DS183IsolatedRestrictionTarget.lean": "91292a5c6f0b7b84d956613d69600babf19f9366e3d2ded86621c769dd694dd8",
+              "research/git_deepseek/DS-183-native-isolated-restriction/source/Audit.lean": "f50f37ce1327ab462da55b43e151720866dcce17b2cfd36d07e031cf035fed9f"
+            },
+            "build": {
+              "module": "NativeIsolatedRestriction",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/objects/NativeIsolatedRestriction.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction",
+              "started_at": "2026-10-21T11:01:16.912852+00:00",
+              "finished_at": "2026-10-21T11:01:45.967762+00:00",
+              "exit_code": 0,
+              "source_sha256": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+              "source_sha256_after": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/build/NativeIsolatedRestriction-004.log",
+              "log_sha256": "8691581e08e9595b7df1336a3271a7b483a5ff1e62af4eb9a95f9d9b26baca74",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/objects/NativeIsolatedRestriction.olean",
+              "olean_sha256": "bbfb55c33822479300e10cf77cd19c22eee7eb4fd7e15e1b553bd6be76cf93bc"
+            },
+            "dependency_pins": [],
+            "record_sha256": "1eebf5da619e649f064089768b68930d54928c1673f9d91075b23d394b9776c7",
+            "recorded_at": "2026-10-21T11:03:06.302142+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-183-NATIVE-ISOLATED-RESTRICTION": "c639314d3ff20d5b0069d9997229c05dda49343b"
+      },
+      "candidate_sha": "c639314d3ff20d5b0069d9997229c05dda49343b",
+      "base_sha": "fc4bccc77ee08a80357af59644226d61113873ae",
+      "host_commit": {
+        "candidate_sha": "c639314d3ff20d5b0069d9997229c05dda49343b",
+        "base_sha": "fc4bccc77ee08a80357af59644226d61113873ae",
+        "sources": {
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/DS183IsolatedRestrictionTarget.lean": "91292a5c6f0b7b84d956613d69600babf19f9366e3d2ded86621c769dd694dd8",
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/Audit.lean": "f50f37ce1327ab462da55b43e151720866dcce17b2cfd36d07e031cf035fed9f"
+        },
+        "build": {
+          "module": "NativeIsolatedRestriction",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/objects/NativeIsolatedRestriction.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction",
+          "started_at": "2026-10-21T11:01:16.912852+00:00",
+          "finished_at": "2026-10-21T11:01:45.967762+00:00",
+          "exit_code": 0,
+          "source_sha256": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+          "source_sha256_after": "cd7205b55337beeaa8654dc2f7ed9a6b06b5402328b21bc85086be7f9866b09a",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/build/NativeIsolatedRestriction-004.log",
+          "log_sha256": "8691581e08e9595b7df1336a3271a7b483a5ff1e62af4eb9a95f9d9b26baca74",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/objects/NativeIsolatedRestriction.olean",
+          "olean_sha256": "bbfb55c33822479300e10cf77cd19c22eee7eb4fd7e15e1b553bd6be76cf93bc"
+        },
+        "next_step": "Supply the real two-critical native strip and exact arm witness for subsequent cancellation; not cancellation itself.",
+        "manifest_sha256": "de578f0a78dde425886300ead066819870818caf63b297f4d732cf2821afc1ee",
+        "committed_files": [
+          "research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-183-native-isolated-restriction/REPORT.md",
+          "research/git_deepseek/DS-183-native-isolated-restriction/TASK.md",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/Audit-001.json",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/Audit-001.log",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/DS183IsolatedRestrictionTarget-001.json",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/DS183IsolatedRestrictionTarget-001.log",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/NativeIsolatedRestriction-004.json",
+          "research/git_deepseek/DS-183-native-isolated-restriction/build/NativeIsolatedRestriction-004.log",
+          "research/git_deepseek/DS-183-native-isolated-restriction/environment/build.py",
+          "research/git_deepseek/DS-183-native-isolated-restriction/environment/environment.json",
+          "research/git_deepseek/DS-183-native-isolated-restriction/environment/finalize.py",
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/Audit.lean",
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/DS183IsolatedRestrictionTarget.lean",
+          "research/git_deepseek/DS-183-native-isolated-restriction/source/NativeIsolatedRestriction.lean"
+        ]
+      }
     },
     "development-pull-e7ab5f52a3ed400987dab192943fe099": {
       "status": "HANDED_OFF",
@@ -1634129,7 +1634250,7 @@
       "next_step": "Observe actual existing-session ACK and source activity; no duplicate model."
     },
     "development-pull-ebb7e6941ded4de3aa091a3df981b599": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-183-NATIVE-ISOLATED-RESTRICTION"
@@ -1634145,7 +1634266,8 @@
       "lease_token": "ef6f84a2ba1443d2bca23f44e3d60e97",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T10:59:49.720693+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled c639314d3ff20d5b0069d9997229c05dda49343b",
+      "released_at": "2026-10-21T11:03:06.302155+00:00"
     }
   },
   "recovery": {
