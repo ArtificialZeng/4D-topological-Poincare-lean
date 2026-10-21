@@ -1,0 +1,11 @@
+Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs : (X : Type u_1) →
+  (Y : Type u_2) → [TopologicalSpace X] → [TopologicalSpace Y] → Type (max u_1 u_2)
+def Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget.{u, v} : Prop :=
+∀ (X : Type u) (Y : Type v) [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (a : Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs X Y), Nonempty (X ≃ₜ Y)
+def Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget.{u} : Prop :=
+∀ {M : Type u} [inst : TopologicalSpace M] (p : M) (U : TopologicalSpace.Opens ↑{p}ᶜ)
+  (a :
+    Poincare4D.ProperExhaustionProduct.CompatibleExhaustionHomeomorphs (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+      (↑{p}ᶜ × ↑unitInterval)),
+  Nonempty (↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
