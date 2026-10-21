@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:47:01.572816+00:00
+Updated: 2026-10-21T18:50:39.327400+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -1012,7 +1012,7 @@ External reservation development-pull-5876df822ad249f893bcd7e2a4c4a198: HANDED_O
 External reservation CX-NATIVE-P-INNER-ANGULAR-EXIT: AUTHOR_COMPILED_ACTUAL_P_INNER_ANGULAR_EXIT_SAME_RHO_CONTROLS — 
 External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL — 
 External reservation CX-NATIVE-P-OUTER-SPHERE-INWARD: AUTHOR_COMPILED_ACTUAL_OUTER_SPHERE_INWARD — 
-External reservation DS-200-NATIVE-QREGION-WIDTH: EXACT_TWO_NUMERIC_QWIDTH_OUTPUTS_READY — 
+External reservation DS-200-NATIVE-QREGION-WIDTH: AUTHOR_COMPILED_EXACT_TWO_QWIDTH_NUMERIC_OUTPUTS — 
 External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-200-native-qregion-width/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY: AUTHOR_COMPILED_ACTUAL_ANNULUS_GEOMETRY_ALL19 — 
 External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: EXACT_ACTUAL_P_AXIAL_ANNULUS_EXIT_READY — 
