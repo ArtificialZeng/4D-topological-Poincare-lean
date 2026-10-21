@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T07:34:46.748069+00:00
+Updated: 2026-10-21T07:37:17.534056+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -117,7 +117,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active scheduler CLI jobs: 0. Milestones: 38.
+Active scheduler CLI jobs: 0. Milestones: 39.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -890,7 +890,7 @@ External reservation CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE: CP0_AUTHOR_COMPILED_C
 External reservation CX-NATIVE-PAIR-TUBE-CONTROL: AUTHOR_COMPILED_ALL13_STD3 — 
 External reservation DS-175-NATIVE-NOBALL-TUBE: FIRST_CALL_ZERO_SOURCE_API_SEARCH_STEP_LIMIT_TRANSFERRED_TO_CODEX — 
 External reservation development-pull-485c3422b4ab4704bd114621117a8931: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-175-native-noball-tube/READY_FOR_COMMIT.json'
-External reservation CX-ACTUAL-COMPACT-SLAB-CORNERS: AUTHOR_COMPILED_ALL274_STD3_SEMANTIC_REVIEW_PENDING — 
+External reservation CX-ACTUAL-COMPACT-SLAB-CORNERS: SCOPED_L2_INTEGRATED_TARGETED_FRESH3_GATE23_PEER15 — 
 External reservation CL-NATIVE-ALLPAIR-GEOMETRY: READY — 
 External reservation CX-NATIVE-NOBALL-TUBE-REPAIR: AUTHOR_COMPILED_FIRSTPASS_ALL2_STD3 — 
 External reservation DS-176-NATIVE-UNIFORM-PAIR-WIDTH: READY_ACTUAL_COMPILED_CONTEXT_WRITE_BEFORE_SEARCH — 
