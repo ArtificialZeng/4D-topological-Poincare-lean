@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:39:53.837288+00:00
+Updated: 2026-10-21T00:42:34.674920+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -42,12 +42,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Currently derives actual positive-clock whole-foot strip from SAME coherentS/extendedneatcharts; generic quotientxI deferred, no oldA-to-Aplus pair homeomorphism. |
-| DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING | deepseek | CLAIMED | Development pull claim development-pull-fcab3a1ee2224e4685c05c8938ebe3fe |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | ActualexactimagefirstPASS releases existing markedcell same-domain consumer; fullhomeomorphismfollows. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -830,7 +829,7 @@ External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: INTERNAL_AUTHOR_ACTIVE —
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUADRANT-SEED: AUTHOR_COMPILED_JOINT_INPUT — 
 External reservation DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING: EXACT_ORIGINAL_OUTER_FACE_CONSUMER_READY — 
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: INTERNAL_AUTHOR_ACTIVE — 
-External reservation development-pull-fcab3a1ee2224e4685c05c8938ebe3fe: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-fcab3a1ee2224e4685c05c8938ebe3fe: HANDED_OFF — Author compiled ae342af0c6aaaa945efc1687e96881528c98a0cc
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
