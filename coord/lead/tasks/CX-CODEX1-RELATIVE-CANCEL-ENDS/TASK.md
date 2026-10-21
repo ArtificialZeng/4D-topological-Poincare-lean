@@ -12,6 +12,8 @@ The root assembled and closed the original native bottom/top/modification:
 DS203 raw high-tube inclusion was proved in recovery commitd5ff7673c.
 Do not redo any of those facts or spend a new call on DS203.
 
+Read PROFILE_INVERSE_UPDATE.md FIRST: a real scalar-profile issue and nonoverlapping inverse provider were found.
+
 ## New genuine consumer: physical-end relative cancellation R
 
 The existing raw modification Target does NOT state that g'=g on physical
