@@ -1589576,6 +1589576,21 @@
       "dispatch_commit": "bce78d7103857d58efb7b64be550d2214fb6371b",
       "task": "CL-ACTUAL-DESIGN-COMPLEMENT",
       "not_delivered_yet": true
+    },
+    {
+      "at": "2026-10-21T03:19:54.457285+00:00",
+      "kind": "author_compiled",
+      "task": "DS-166-CLOSED-SHELL-FRONTIER",
+      "candidate_sha": "a23a34541a10925a11ba95a7174857c7450c76e7",
+      "record_sha256": "8555ec1a3f4b9d81d768b5d22e1b163c346cc0c5af8fe470c92fe3f5451ffd1e"
+    },
+    {
+      "at": "2026-10-21T03:19:54.616672+00:00",
+      "kind": "DS166_metadata_only_host_recovery",
+      "candidate_sha": "a23a34541a10925a11ba95a7174857c7450c76e7",
+      "runtime_terminal": true,
+      "source_edit": false,
+      "model_rerun": false
     }
   ],
   "milestones": [
@@ -1590503,7 +1590518,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-21T03:16:41.114368+00:00",
+  "updated_at": "2026-10-21T03:19:54.616763+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1629009,8 +1629024,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "ACTUAL_WHOLE_FINITE_SHELL_FRONTIER_SUPPLIER_READY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL6_STD3_ACTUAL_SHELL_CONSUMER_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-166-closed-shell-frontier/"
       ],
@@ -1629021,9 +1629036,9 @@
       "mathematical_source": "Elementary nested regular-closed shell topology; Mathlib.Topology.Closure identities",
       "spec_approved": true,
       "proof_accepted": false,
-      "next_step": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
+      "next_step": "Already actually imported by Codex actual_proper_next_stage; freeze this candidate as its exact dependency.",
       "development_dependency_pins": [],
-      "updated_at": "2026-10-21T03:13:38.878085+00:00",
+      "updated_at": "2026-10-21T03:19:54.457331+00:00",
       "history": [
         {
           "from": "READY",
@@ -1629036,9 +1629051,66 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
           "at": "2026-10-21T03:13:38.878088+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Completed author proof recovered by exact existing successful receipt; metadata only, no repeat model run",
+          "at": "2026-10-21T03:19:54.457333+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-166-CLOSED-SHELL-FRONTIER": {
+          "a23a34541a10925a11ba95a7174857c7450c76e7": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-166-CLOSED-SHELL-FRONTIER",
+            "candidate_sha": "a23a34541a10925a11ba95a7174857c7450c76e7",
+            "base_sha": "b92802081c48f0aa7e569226b6d50900a19c6f8a",
+            "sources": {
+              "research/git_deepseek/DS-166-closed-shell-frontier/source/ClosedShellFrontier.lean": "e912b9ad62a24ba35a41d2011036ac376f64cec77c145a15423347a1cc04ceb7",
+              "research/git_deepseek/DS-166-closed-shell-frontier/source/Audit.lean": "76ba83bb1f8abdb42216c1983b92b9ee98382dfa629254c0a7ee66aa0f9c0082"
+            },
+            "build": {
+              "module": "ClosedShellFrontier",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/source/ClosedShellFrontier.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/objects/ClosedShellFrontier.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier",
+              "started_at": "2026-10-21T03:11:09.539202+00:00",
+              "finished_at": "2026-10-21T03:11:11.522124+00:00",
+              "exit_code": 0,
+              "source_sha256": "e912b9ad62a24ba35a41d2011036ac376f64cec77c145a15423347a1cc04ceb7",
+              "source_sha256_after": "e912b9ad62a24ba35a41d2011036ac376f64cec77c145a15423347a1cc04ceb7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/build/ClosedShellFrontier-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/objects/ClosedShellFrontier.olean",
+              "olean_sha256": "3c96c17516600b650c75502005e957ec3f0bbae950b47bff5b54c71d9c1251bc"
+            },
+            "dependency_pins": [],
+            "record_sha256": "8555ec1a3f4b9d81d768b5d22e1b163c346cc0c5af8fe470c92fe3f5451ffd1e",
+            "recorded_at": "2026-10-21T03:19:54.456873+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-166-CLOSED-SHELL-FRONTIER": "a23a34541a10925a11ba95a7174857c7450c76e7"
+      },
+      "candidate_sha": "a23a34541a10925a11ba95a7174857c7450c76e7",
+      "base_sha": "b92802081c48f0aa7e569226b6d50900a19c6f8a",
+      "root_metadata_recovery": {
+        "reason": "READY copied a relative log_path, actual original main002 receipt was absolute and successful",
+        "math_edits": 0,
+        "model_reruns": 0,
+        "diagnostic_before": "/Users/zeng/Lean4D-worktrees/integration/coord/dispatch/deepseek-closed-shell-frontier/host-recovery-before.json"
+      }
     },
     "development-pull-f7372b05e3c14050a1145d51a09d5df4": {
       "status": "HANDED_OFF",
@@ -1630561,6 +1630633,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "94a5aaac32d95027c6a8263a8e0b54cc225eb6282cda1653ebc54c0196c27ba8",
       "updated_at": "2026-10-21T03:03:23.211794+00:00"
+    },
+    "exact-boundaries-of-original-nested-finite-closed-shell": {
+      "task_id": "DS-166-CLOSED-SHELL-FRONTIER",
+      "candidate_sha": "a23a34541a10925a11ba95a7174857c7450c76e7",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "8555ec1a3f4b9d81d768b5d22e1b163c346cc0c5af8fe470c92fe3f5451ffd1e",
+      "updated_at": "2026-10-21T03:19:54.457270+00:00"
     }
   },
   "dispatch_context_policy": {

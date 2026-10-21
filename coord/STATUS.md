@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T03:16:42.427336+00:00
+Updated: 2026-10-21T03:19:55.827911+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -858,7 +858,7 @@ External reservation CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING: AUTHOR_COMPILED_A
 External reservation CL-ACTUAL-FINITE-WHOLE-FRAMED: SUPERSEDED_BEFORE_DELIVERY_ROOT_OWNS_COMPOSITION_PRESERVE_CLAUDE_DEPTH_CONTEXT — 
 External reservation CX-ACTUAL-FINITE-WHOLE-FRAMED: AUTHOR_COMPILED_ALL11_STD3_ORIGINAL_WHOLE_FINITE_FILLING_PEER14_PASS — 
 External reservation CL-ACTUAL-DEPTH-DESIGN: CP0_AUTHOR_COMPILED_ALL107_STD3_NEXT_CP1_CP2 — 
-External reservation DS-166-CLOSED-SHELL-FRONTIER: ACTUAL_WHOLE_FINITE_SHELL_FRONTIER_SUPPLIER_READY — 
+External reservation DS-166-CLOSED-SHELL-FRONTIER: AUTHOR_COMPILED_ALL6_STD3_ACTUAL_SHELL_CONSUMER_READY — 
 External reservation development-pull-f7372b05e3c14050a1145d51a09d5df4: HANDED_OFF — Host handoff blocked; WIP preserved: Build log and cwd must be absolute
 External reservation CL-ACTUAL-DESIGN-COMPLEMENT: PRECISE_ORIGINAL_INFINITE_EXTERIOR_CONSUMER_DELIVERY_PENDING — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
