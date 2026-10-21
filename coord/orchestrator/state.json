@@ -1590993,6 +1590993,18 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-21",
       "daily_calls": 28
+    },
+    {
+      "at": "2026-10-21T10:55:19.798458+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-e7ab5f52a3ed400987dab192943fe099",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-21T10:55:19.798460+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-183-NATIVE-ISOLATED-RESTRICTION",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'"
     }
   ],
   "milestones": [
@@ -1591960,7 +1591972,7 @@
       "deepseek": 28
     }
   },
-  "updated_at": "2026-10-21T10:48:50.934256+00:00",
+  "updated_at": "2026-10-21T10:55:19.798462+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1633978,7 +1633990,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "EXACT_SUCCESSOR_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-183-native-isolated-restriction/"
@@ -1633995,19 +1634007,26 @@
       "proof_accepted": false,
       "packet_sha": "df34677ce60c271d6c88ece2cbffa3fb135b928a",
       "created_at": "2026-10-21T10:48:15.207454+00:00",
-      "updated_at": "2026-10-21T10:48:49.191910+00:00",
-      "next_step": "Development pull claim development-pull-e7ab5f52a3ed400987dab192943fe099",
+      "updated_at": "2026-10-21T10:55:19.798450+00:00",
+      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-e7ab5f52a3ed400987dab192943fe099",
           "at": "2026-10-21T10:48:49.191912+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'",
+          "at": "2026-10-21T10:55:19.798455+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-e7ab5f52a3ed400987dab192943fe099": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-183-NATIVE-ISOLATED-RESTRICTION"
@@ -1634023,7 +1634042,8 @@
       "lease_token": "729fed1b8c644b64afae6ec781ce9cbc",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T10:48:49.191887+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'",
+      "released_at": "2026-10-21T10:55:19.798431+00:00"
     }
   },
   "recovery": {
