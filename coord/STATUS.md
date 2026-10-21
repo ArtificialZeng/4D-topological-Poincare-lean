@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:40:54.107268+00:00
+Updated: 2026-10-21T18:43:10.849528+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -45,6 +45,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | DS-199-NATIVE-QREGION-GEOMETRY | codex | IN_PROGRESS | Codex geometry_of_numeric actual clean rc0. Only two literal width conclusions pending; DS200 supplies them. No qRegion final proof claimed. |
 | DS-200-NATIVE-QREGION-WIDTH | deepseek | CLAIMED | Development pull claim development-pull-ee4f6d54fac84910b48a0793f8e42a67 |
+| CL-NATIVE-P-AXIAL-ANNULUS-EXIT | claude | READY | Deliver original Claude session and verify ACK/source; READY not running. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1014,6 +1015,8 @@ External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACT
 External reservation CX-NATIVE-P-OUTER-SPHERE-INWARD: AUTHOR_COMPILED_ACTUAL_OUTER_SPHERE_INWARD — 
 External reservation DS-200-NATIVE-QREGION-WIDTH: EXACT_TWO_NUMERIC_QWIDTH_OUTPUTS_READY — 
 External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY: AUTHOR_COMPILED_ACTUAL_ANNULUS_GEOMETRY_ALL19 — 
+External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: EXACT_ACTUAL_P_AXIAL_ANNULUS_EXIT_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
