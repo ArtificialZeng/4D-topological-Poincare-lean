@@ -1,0 +1,16 @@
+def Poincare4D.CorrectedNativeBoundary.blockUnionBoundaryTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CorrectedNativeBoundary.correctedPhysicalBoundary T =
+    ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.homeomorph T) ⁻¹'
+      {x |
+        ↑x ∈
+          Poincare4D.CorrectedNativeBoundary.compactBoundary
+            (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))}
+def Poincare4D.CorrectedNativeBoundary.correctedPhysicalBoundary : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T) :=
+fun T =>
+  ⋃ d,
+    ⋃ v,
+      ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v) ''
+        Poincare4D.CorrectedNativeBoundary.nodeKeptBoundary T d v
