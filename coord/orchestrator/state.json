@@ -1592917,6 +1592917,20 @@
       "kind": "actual_qregion_proof_frozen",
       "task": "CX-NATIVE-QREGION-EXIT",
       "candidate_sha": "aa38b67d575d3d336718951c14b71faf4451cee9"
+    },
+    {
+      "at": "2026-10-21T19:01:15.682813+00:00",
+      "kind": "author_compiled",
+      "task": "CL-NATIVE-P-AXIAL-ANNULUS-EXIT",
+      "candidate_sha": "b270165665c00195cdc03e87749e77351f7071fe",
+      "record_sha256": "66e21572617d6244709a78348f01914013ff946d72a539a309f770d3da682ec0"
+    },
+    {
+      "at": "2026-10-21T19:01:15.821371+00:00",
+      "kind": "actual_new_exit_proofs_and_ds201_runtime_reconciled",
+      "claude": "b270165665c00195cdc03e87749e77351f7071fe",
+      "deepseek_pid": 66781,
+      "q_exit": "aa38b67d575d3d336718951c14b71faf4451cee9"
     }
   ],
   "milestones": [
@@ -1593906,7 +1593920,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-21T18:59:08.996459+00:00",
+  "updated_at": "2026-10-21T19:01:15.821486+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1642833,8 +1642847,8 @@
       "owner": "claude",
       "worktree": "/Users/zeng/Lean4D-worktrees/claude",
       "branch": "agent/claude",
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_ORIGINAL_SESSION_ACK_AND_SOURCE_RESEARCH",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ACTUAL_P_AXIAL_ANNULUS_EXIT_ALL18",
       "allowed_paths": [
         "research/git_claude/native_p_axial_annulus_exit/"
       ],
@@ -1642856,8 +1642870,76 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T18:43:09.965433+00:00",
       "mathematical_source": "Reference CancelFlow1960-1987 actual same-flow annulus finite exit",
-      "next_step": "Actual original session annulus finite exit; no second writer.",
-      "ack_sha": "d0fe0f9b1b3299ae15651aaeec06500643a57e9d"
+      "next_step": "Codex actual p outer-face/middle Core consumes this. Next Claude qRegion face-hit raw target being prepared, not launched.",
+      "ack_sha": "d0fe0f9b1b3299ae15651aaeec06500643a57e9d",
+      "development_candidates": {
+        "CL-NATIVE-P-AXIAL-ANNULUS-EXIT": {
+          "b270165665c00195cdc03e87749e77351f7071fe": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CL-NATIVE-P-AXIAL-ANNULUS-EXIT",
+            "candidate_sha": "b270165665c00195cdc03e87749e77351f7071fe",
+            "base_sha": "d0fe0f9b1b3299ae15651aaeec06500643a57e9d",
+            "sources": {
+              "research/git_claude/native_p_axial_annulus_exit/source/NativePAxialAnnulusExit.lean": "2669c3bf37a5f176c72a04bc41d70cb00978ab3116c763deb4c91668b89cb923",
+              "research/git_claude/native_p_axial_annulus_exit/source/GatePAE.lean": "b2118024911746c0cab65a53c23d7c79e042deec01897ae1133f872d5a84b56c",
+              "research/git_claude/native_p_axial_annulus_exit/source/NativePAxialAnnulusExitTarget.lean": "797b531c71c9cb72c8cd6f73196fb604a316600429ee0c92b7f4833b835404dc"
+            },
+            "build": {
+              "module": "GatePAE",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/source",
+                "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/source/GatePAE.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/objects/GatePAE.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit",
+              "started_at": "2026-10-21T18:50:32.791360+00:00",
+              "finished_at": "2026-10-21T18:50:41.582502+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "b2118024911746c0cab65a53c23d7c79e042deec01897ae1133f872d5a84b56c",
+              "source_sha256_after": "b2118024911746c0cab65a53c23d7c79e042deec01897ae1133f872d5a84b56c",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/build/GatePAE-001.source.lean.txt",
+              "source_snapshot_sha256": "b2118024911746c0cab65a53c23d7c79e042deec01897ae1133f872d5a84b56c",
+              "log_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/build/GatePAE-001.log",
+              "log_sha256": "e0e6fdf6ec220b0bc51ec24371e34fa51e7bfcf8700e2a8c5b527307bb0cac00",
+              "environment": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/environment/environment.json",
+              "environment_sha256": "4d9de3c423697819b0b3210fa6dd8ead035450430d2d7b9171cdff98b2d79b26",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_p_axial_annulus_exit/objects/GatePAE.olean",
+              "olean_sha256": "2a6a6dbc86dab10795f9c514d6ebdf39e4e2819f13c66677850abebf89eed640"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CL-NATIVE-P-NORMALIZED-DEFECT",
+                "candidate_sha": "d89311f5c2cb6d0c12113bfdc6d2593b3f5dad3f"
+              },
+              {
+                "task_id": "CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY",
+                "candidate_sha": "42f143de78731bfd6d66b7a08129fa4eca6544f5"
+              },
+              {
+                "task_id": "CX-NATIVE-PAXIS-POSITIVE-VELOCITY",
+                "candidate_sha": "05de8f0fdd418f76785e553236a7364efaf73e07"
+              },
+              {
+                "task_id": "CX-NATIVE-P-INNER-ANGULAR-EXIT",
+                "candidate_sha": "a54676b4f50d1255cc281004fd92d9858511e48d"
+              }
+            ],
+            "record_sha256": "66e21572617d6244709a78348f01914013ff946d72a539a309f770d3da682ec0",
+            "recorded_at": "2026-10-21T19:01:15.682629+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CL-NATIVE-P-AXIAL-ANNULUS-EXIT": "b270165665c00195cdc03e87749e77351f7071fe"
+      },
+      "candidate_sha": "b270165665c00195cdc03e87749e77351f7071fe",
+      "handoff_sha": "a7824bac34e5a550cbf34ade06cd526a7dbcb1d9"
     },
     "CX-NATIVE-P-FIRST-AXIAL-ENTRY": {
       "id": "CX-NATIVE-P-FIRST-AXIAL-ENTRY",

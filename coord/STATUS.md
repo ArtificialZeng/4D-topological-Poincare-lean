@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:59:09.878050+00:00
+Updated: 2026-10-21T19:01:16.738257+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-P-AXIAL-ANNULUS-EXIT | claude | IN_PROGRESS | Actual original session annulus finite exit; no second writer. |
 | DS-201-NATIVE-POUTER-MIDDLE | deepseek | CLAIMED | Development pull claim development-pull-6a0447e35d094035aeb2c73e00ce7e13 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -1015,7 +1014,7 @@ External reservation CX-NATIVE-P-OUTER-SPHERE-INWARD: AUTHOR_COMPILED_ACTUAL_OUT
 External reservation DS-200-NATIVE-QREGION-WIDTH: AUTHOR_COMPILED_EXACT_TWO_QWIDTH_NUMERIC_OUTPUTS — 
 External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-200-native-qregion-width/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY: AUTHOR_COMPILED_ACTUAL_ANNULUS_GEOMETRY_ALL19 — 
-External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: ACTUAL_ORIGINAL_SESSION_ACK_AND_SOURCE_RESEARCH — 
+External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: AUTHOR_COMPILED_ACTUAL_P_AXIAL_ANNULUS_EXIT_ALL18 — 
 External reservation CX-NATIVE-P-FIRST-AXIAL-ENTRY: AUTHOR_COMPILED_ACTUAL_FIRST_AXIAL_ENTRY_ALL30 — 
 External reservation DS-201-NATIVE-POUTER-MIDDLE: EXACT_POINTWISE_OUTER_FACE_MIDDLE_READY — 
 External reservation development-pull-6a0447e35d094035aeb2c73e00ce7e13: AWAITING_HANDOFF — Explicit development pull claim
