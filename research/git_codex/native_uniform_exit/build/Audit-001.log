@@ -1,0 +1,88 @@
+AUDIT	_private.NativeUniformExit.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftTube_zero_subset	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_exit_mem_leftTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformExit.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_at_critical_level	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformExit.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformExit.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftThick_at_critical_level	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit_of_small_negPart	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeUniformExit	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_exit_mem_leftTube : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) {ε : ℝ},
+      0 < ε →
+        ∀ {y : Fin 5 → ℝ},
+          2 * ε + 2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ y‖ ^ 2 < D.rm q hq ^ 2 →
+            DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y ≠ 0 →
+              g q - ε ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNormalForm ⋯ (g q) y →
+                ∀ {ρ : ℝ},
+                  4 *
+                        (‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y‖ ^ 2 *
+                          ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ y‖ ^ 2) ≤
+                      ρ ^ 4 →
+                    ∃ t,
+                      0 ≤ t ∧
+                        g (F.flow t (↑(D.chart q hq).χ y)) = g q - ε ∧
+                          (∀ s ∈ Set.Icc 0 t,
+                              F.flow s (↑(D.chart q hq).χ y) ∈
+                                ↑(D.chart q hq).χ ''
+                                  {z |
+                                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z ^ 2 ≤
+                                      2 * ε +
+                                        2 * ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart ⋯ y‖ ^ 2}) ∧
+                            F.flow t (↑(D.chart q hq).χ y) ∈ ↑(D.chart q hq).χ '' (D.chart q hq).leftTube ε ρ
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_exit_mem_leftTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit_of_small_negPart : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit) {ε : ℝ},
+      0 < ε →
+        8 * ε < D.rm r hr ^ 2 →
+          ∀ {O : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+            IsOpen O →
+              F.leftSphere r hr ε (g r - ε) ⊆ O →
+                ∃ δ > 0,
+                  ∀ (y : Fin 5 → ℝ),
+                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 2 * ε →
+                      ‖DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y‖ < δ →
+                        DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y ≠ 0 →
+                          ∃ t, 0 ≤ t ∧ F.flow t (↑(D.chart r hr).χ y) ∈ O ∧ g (F.flow t (↑(D.chart r hr).χ y)) = g r - ε
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit_of_small_negPart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit) {ε : ℝ},
+      0 < ε →
+        8 * ε < D.rm r hr ^ 2 →
+          ∀ {O : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+            IsOpen O →
+              F.leftSphere r hr ε (g r - ε) ⊆ O →
+                ∃ ρ > 0,
+                  ∀ (y : Fin 5 → ℝ),
+                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ →
+                      DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y ≠ 0 →
+                        ∃ t, 0 ≤ t ∧ F.flow t (↑(D.chart r hr).χ y) ∈ O ∧ g (F.flow t (↑(D.chart r hr).χ y)) = g r - ε
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_uniform_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
