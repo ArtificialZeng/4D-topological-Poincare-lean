@@ -1,0 +1,30 @@
+import DepthRootLift
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualDepthDesign
+
+open Set
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualMultiChildFramed
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+
+/-- CONTROL 1 (must fail): the lift claimed for a parameter homeomorphism not known to fix the boundary torus. -/
+theorem control_lift_unfixed (n : ℕ) (G : Parameters ≃ₜ Parameters) :
+    ∃ H : BoundarySphere n ≃ₜ BoundarySphere n, ∀ a : Parameters, H (cofaceMap n a).1 = (cofaceMap n (G a)).1 := by
+  obtain ⟨H, -, hC⟩ := exists_lift n G (fun _ _ => rfl)
+  exact ⟨H, hC⟩
+
+/-- CONTROL 2 (must fail): an original depth-one coface point claimed to be its standard point (no design map). -/
+theorem control_actual_is_standard (T : LevelTree) (w : Vertex T 1) (a : Parameters) :
+    actualPoint T 1 w a = standardPoint T 1 w a :=
+  rfl
+
+/-- CONTROL 3 (must fail): the uncorrected all-depth pointwise statement claimed from the root family. -/
+theorem control_root_pointwise (T : LevelTree) :
+    ∃ H : ℕ → BoundarySphere (rootN T) ≃ₜ BoundarySphere (rootN T),
+      ∀ D, ∀ d ≤ D, ∀ (w : Vertex T d) (a : Parameters), H D (actualPoint T d w a) = standardPoint T d w a := by
+  obtain ⟨H, -, -, -, hdeep, -⟩ := rootDepthDesign T
+  exact ⟨H, fun D d hd w a => hdeep D w a⟩
+
+end Poincare4D.ActualDepthDesign
