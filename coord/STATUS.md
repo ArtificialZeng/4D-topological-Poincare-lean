@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:58:14.512389+00:00
+Updated: 2026-10-21T18:59:07.865606+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-199-NATIVE-QREGION-GEOMETRY | codex | IN_PROGRESS | Codex geometry_of_numeric actual clean rc0. Only two literal width conclusions pending; DS200 supplies them. No qRegion final proof claimed. |
 | CL-NATIVE-P-AXIAL-ANNULUS-EXIT | claude | IN_PROGRESS | Actual original session annulus finite exit; no second writer. |
 | DS-201-NATIVE-POUTER-MIDDLE | deepseek | CLAIMED | Development pull claim development-pull-6a0447e35d094035aeb2c73e00ce7e13 |
 
@@ -1008,7 +1007,7 @@ External reservation development-pull-b3806714f87648d79b6700e5cd4f1cc3: HANDED_O
 External reservation CX-NATIVE-PAXIS-POSITIVE-VELOCITY: AUTHOR_COMPILED_ACTUAL_PAXIS_STRICT_POSITIVE_INCLUDING_ORIGIN — 
 External reservation CL-NATIVE-P-NORMALIZED-DEFECT: AUTHOR_COMPILED_EXACT_P_NORMALIZED_DEFECT_SIGN_ZEROSET_FLOW — 
 External reservation CX-NATIVE-QAXIS-SIGNED-VELOCITY: AUTHOR_COMPILED_ACTUAL_SIGNED_QAXIS_VELOCITY — 
-External reservation DS-199-NATIVE-QREGION-GEOMETRY: CODEX_ACTUAL_GEOMETRY_RECOVERY_CORE_COMPILED_NUMERIC_PENDING — 
+External reservation DS-199-NATIVE-QREGION-GEOMETRY: AUTHOR_COMPILED_EXACT_ORIGINAL_QREGION_SIX_GEOMETRY_FIELDS — 
 External reservation development-pull-5876df822ad249f893bcd7e2a4c4a198: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-199-native-qregion-geometry/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-INNER-ANGULAR-EXIT: AUTHOR_COMPILED_ACTUAL_P_INNER_ANGULAR_EXIT_SAME_RHO_CONTROLS — 
 External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL — 
