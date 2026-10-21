@@ -1,0 +1,78 @@
+{
+  "modules": [
+    {
+      "module": "NativeBridgeArmGeometry",
+      "source": "source/NativeBridgeArmGeometry.lean",
+      "source_sha256": "ad76990151e205fe903e8d6095fc29e72299767e0e37830cd69060d6dde7a4c4",
+      "lines": 77,
+      "public_named": [
+        "armPt",
+        "armPt_mem_leftModelSphere",
+        "eq_armPt_of_mem_leftModelSphere",
+        "isPreconnected_leftModelSphere",
+        "leftModelSphere_nonempty"
+      ],
+      "all_owned_count": 14,
+      "math_receipt": "build/NativeBridgeArmGeometry-002.json",
+      "audit_receipt": "build/Audit-001.json"
+    },
+    {
+      "module": "NativeBridgeClassBase",
+      "source": "source/NativeBridgeClassBase.lean",
+      "source_sha256": "cc9841e19db7c77f1d98743b4fb881f678d087752cfec47183b16cbac637a489",
+      "lines": 177,
+      "public_named": [
+        "critical_le_flow_of_mem_nativeCaptured",
+        "notMem_nativeCaptured_of_f_flow_lt",
+        "nativeCaptured_index_zero_eq_basin",
+        "disjoint_bottom_nativeCaptured",
+        "disjoint_indexZeroBasin_indexZeroBasin",
+        "leftSphere_terminal",
+        "IsClassFun",
+        "nativeArmsAgree",
+        "exists_isClassFun_base"
+      ],
+      "all_owned_count": 22,
+      "math_receipt": "build/NativeBridgeClassBase-002.json",
+      "audit_receipt": "build/Audit-001.json"
+    },
+    {
+      "module": "NativeBridgeClassExtend",
+      "source": "source/NativeBridgeClassExtend.lean",
+      "source_sha256": "f72141a1ed03dbb10b06ddf4106b78aab39760bb4d1647c3028120f7f8b3a82d",
+      "lines": 146,
+      "public_named": [
+        "exists_f_flow_lt_of_mem_nativeCaptured",
+        "IsClassFun.extend"
+      ],
+      "all_owned_count": 5,
+      "math_receipt": "build/NativeBridgeClassExtend-001.json",
+      "audit_receipt": "build/Audit-001.json"
+    },
+    {
+      "module": "NativeBridgeClassification",
+      "source": "source/NativeBridgeClassification.lean",
+      "source_sha256": "8ac94dba17b5432b3dfe2868d8bce33bb68c7338bfa87db5f4e6238f8dd14503",
+      "lines": 121,
+      "public_named": [
+        "IsClassFun.exists_const_leftSphere",
+        "exists_isClassFun",
+        "exists_cls"
+      ],
+      "all_owned_count": 5,
+      "math_receipt": "build/NativeBridgeClassification-002.json",
+      "audit_receipt": "build/Audit-001.json"
+    }
+  ],
+  "fixed_direct_supplier_commits": {
+    "NativeTerminalClassification": "f36309cd911f2b0d21e12b3fd5b6855eb1fe2f5d",
+    "NativeCapturedEventuallySmall": "524622701175c7ae7d752433a85ffc7b165a9c98",
+    "NativeUniformExit": "f8f36c3dceaff3b354df075e261d2bd3b3bd5d9a"
+  },
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "dependency_rebuild": false
+}
