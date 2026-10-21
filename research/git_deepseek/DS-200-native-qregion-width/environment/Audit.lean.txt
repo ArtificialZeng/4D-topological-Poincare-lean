@@ -28,8 +28,8 @@ run_cmd do
   liftIO <| IO.println s!"COUNT\t{count}"
   liftIO <| IO.println "DS200_ALL_OWNED_STD3_SAFETY_PASS"
 
-#check @Poincare4D.NativeRelativeCriticalSwap.NativeQRegionWidthTargets.nativeQRegionGeometryTarget_proof
-#print axioms Poincare4D.NativeRelativeCriticalSwap.NativeQRegionWidthTargets.nativeQRegionGeometryTarget_proof
+#check @Poincare4D.NativeRelativeCriticalSwap.NativeQRegionWidthTargets.nativeQRegionWidthTarget_proof
+#print axioms Poincare4D.NativeRelativeCriticalSwap.NativeQRegionWidthTargets.nativeQRegionWidthTarget_proof
 
 noncomputable section
 open scoped Manifold ContDiff
@@ -38,9 +38,9 @@ open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
 theorem exact_qregion_width_example {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
     [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P] {U : TopologicalSpace.Opens P}
     {g : CappedCylinder (U:Set P) → ℝ} {a b : ℝ} :
-    NativeQRegionWidthTargets.nativeQRegionGeometryTarget
+    NativeQRegionWidthTargets.nativeQRegionWidthTarget
       (P:=P) (U:=U) (g:=g) (a:=a) (b:=b) :=
-  NativeQRegionWidthTargets.nativeQRegionGeometryTarget_proof
+  NativeQRegionWidthTargets.nativeQRegionWidthTarget_proof
 end Poincare4D.NativeRelativeCriticalSwap
 open Lean Elab Command in
 run_cmd do
