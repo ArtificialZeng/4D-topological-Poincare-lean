@@ -1,0 +1,51 @@
+@nativeMiddleTubeSheetInverseTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeSheetInverseTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε) (δPrime : ℝ),
+                0 < δPrime →
+                  2 * δPrime ^ 2 + 2 * C.data.ν < D.rm q hq ^ 2 →
+                    ∀ x ∈ canonicalClosedMiddleTube D F hp hq C δPrime,
+                      have v := nativeTransverseZeta F hq (g q - C.data.ν) x;
+                      nativeTransverseCoordinates F hq (g q - C.data.ν) x = transitionSheet hq C.data.ν C.data.u₀ v ∧
+                        ‖v‖ ≤ δPrime ∧
+                          F.flow (g x - (g p + C.data.γ)) x =
+                            flowedTransitionSheet F hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀ v
+@nativeMiddleTubeBasinTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeMiddleTubeBasinTargets.nativeMiddleTubeBasinTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε),
+                ∃ δ₀,
+                  0 < δ₀ ∧
+                    δ₀ ^ 2 < ε ∧
+                      2 * δ₀ ^ 2 + 2 * C.data.ν < D.rm q hq ^ 2 ∧
+                        ∀ (δPrime : ℝ),
+                          0 < δPrime →
+                            δPrime ≤ δ₀ → canonicalClosedMiddleTube D F hp hq C δPrime ⊆ F.indexZeroBasin p hp
