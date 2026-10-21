@@ -1592875,6 +1592875,13 @@
       "task": "DS-201-NATIVE-POUTER-MIDDLE",
       "setup": "90bb7bd477e50c4e9dc8d5077bd6c71dbe3cd599",
       "packet_sha": "a16c3cc062b870792e030e06ec81ca4f42fa2a33"
+    },
+    {
+      "at": "2026-10-21T18:58:11.830943+00:00",
+      "kind": "development_claimed",
+      "task": "DS-201-NATIVE-POUTER-MIDDLE",
+      "claim_id": "development-pull-6a0447e35d094035aeb2c73e00ce7e13",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1593864,7 +1593871,7 @@
       "deepseek": 51
     }
   },
-  "updated_at": "2026-10-21T18:58:06.897178+00:00",
+  "updated_at": "2026-10-21T18:58:11.830985+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1642844,7 +1642851,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "READY",
+      "state": "CLAIMED",
       "status": "EXACT_POINTWISE_OUTER_FACE_MIDDLE_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-201-native-pouter-middle/"
@@ -1642867,7 +1642874,62 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T18:58:06.896979+00:00",
       "mathematical_source": "CancelFlow2032-2105: original p normal form plus actual annulus geometry and middle carrier characterization",
-      "next_step": "Write and compile actual pointwise producer; Codex already proves time barrier/first outer-face, no overlapping proof."
+      "next_step": "Development pull claim development-pull-6a0447e35d094035aeb2c73e00ce7e13",
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY",
+          "candidate_sha": "42f143de78731bfd6d66b7a08129fa4eca6544f5"
+        },
+        {
+          "task_id": "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION",
+          "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892"
+        },
+        {
+          "task_id": "DS-184-NATIVE-CANCELLATION-BUFFERS",
+          "candidate_sha": "6f8246f34a64ec12eca5f6b72e4c61ea07151ec6"
+        }
+      ],
+      "updated_at": "2026-10-21T18:58:11.830938+00:00",
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-6a0447e35d094035aeb2c73e00ce7e13",
+          "at": "2026-10-21T18:58:11.830940+00:00"
+        }
+      ]
+    },
+    "development-pull-6a0447e35d094035aeb2c73e00ce7e13": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-201-NATIVE-POUTER-MIDDLE"
+      ],
+      "obligation_key": null,
+      "allowed_paths": [
+        "research/git_deepseek/DS-201-native-pouter-middle/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "ffd2ea233e174e32b6baadbecf11caf9",
+      "dependency_pins": [
+        {
+          "task_id": "CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY",
+          "candidate_sha": "42f143de78731bfd6d66b7a08129fa4eca6544f5"
+        },
+        {
+          "task_id": "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION",
+          "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892"
+        },
+        {
+          "task_id": "DS-184-NATIVE-CANCELLATION-BUFFERS",
+          "candidate_sha": "6f8246f34a64ec12eca5f6b72e4c61ea07151ec6"
+        }
+      ],
+      "claimed_at": "2026-10-21T18:58:11.830911+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
