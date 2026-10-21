@@ -1,0 +1,7 @@
+# Author bounded semantic check
+
+Actual W, g, crit, E and F are unchanged. The private fiveModel instance transports the genuine native model via fiveCoordinates; no Boundaryless instance appears. All actual trajectory and tube images use F. DS173 call is F F with identity chart/index/field equalities, and no desired avoidance conclusion is an input.
+
+S is finite but need not be assumed critical or index1. Every use of an E.chart has its true crit membership proof. Visited set A includes both selected membership and a genuine nonnegative-time F visit with genuine critical membership. It is nonempty because it contains the supposed visited q. Finset.exists_max_image uses actual original g. Static hmid places intermediate p′ in S; the smallBall radius equation and rho>0 include that actual visit in the rho-ball, hence in A. Its strictly higher height contradicts maximality. This gives precisely the local dynamic premise on DS173’s actual time interval; nonnegative endpoint of the interval is explicitly used.
+
+Tube and ball heights are derived from original model hnorm and norm-square split, with no EqualIndexPosition import. The independent exact terminal type in original Audit001 confirms only static hmid, not dynamic/global avoidance, is present. Axiom audit checks the public theorem and private instance, including full transitive axioms, standard3 only. This is author self-check, not independent review.

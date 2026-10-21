@@ -1,0 +1,55 @@
+AUDIT	_private.NativeNoBallOfTubePoint.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.no_ball_of_tube_point	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeNoBallOfTubePoint	2
+COUNT	2
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.no_ball_of_tube_point : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow E),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {S : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε : ℝ},
+      0 < ε →
+        (∀ p ∈ crit, ∀ q ∈ crit, g p < g q → g p + 40 * ε < g q) →
+          (∀ p ∈ crit, a + 40 * ε < g p ∧ g p + 40 * ε < b) →
+            (∀ p ∈ crit, ∀ q ∈ crit, g p = g q → p = q) →
+              (∀ m ∈ crit, ∀ q ∈ S, ∀ q' ∈ S, g q < g m → g m < g q' → m ∈ S) →
+                ∀ {ρ : ℝ},
+                  0 < ρ →
+                    4 * ρ ^ 2 < ε →
+                      (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                          (E.chart q hq).r₀ = ρ / 2) →
+                        (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                            q ∈ S → E.rm q hq ^ 2 = 32 * ε) →
+                          ∀ {δ₀ : ℝ},
+                            δ₀ ≤ ε →
+                              (2 * ρ) ^ 4 ≤ 2 * ε * δ₀ →
+                                (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit)
+                                    (q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq' : q' ∈ crit),
+                                    q ∈ S →
+                                      q' ∈ S →
+                                        g q < g q' →
+                                          Disjoint
+                                            (F.flow (g q + ε - (g q + 33 * ε)) ''
+                                              ↑(E.chart q hq).χ '' E.rightTube q hq ε δ₀)
+                                            (F.flow (g q' - ε - (g q + 33 * ε)) ''
+                                              ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀)) →
+                                  ∀ {q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq' : q' ∈ crit),
+                                    q' ∈ S →
+                                      ∀ {e : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+                                        e ∈ ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀ →
+                                          ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                            q ∈ S →
+                                              g q < g q' →
+                                                ∀ (t : ℝ),
+                                                  0 ≤ t →
+                                                    F.flow t e ∉
+                                                      ↑(E.chart q hq).χ ''
+                                                        {z |
+                                                          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                                                              z <
+                                                            ρ}
+'Poincare4D.NativeRelativeCriticalSwap.no_ball_of_tube_point' depends on axioms: [propext, Classical.choice, Quot.sound]
