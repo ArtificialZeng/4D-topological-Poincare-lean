@@ -1,0 +1,62 @@
+@qLowerExitRegion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {p q : ↑(CappedCylinder ↑U)} →
+                {D : GradientLikeStrip fiveModel g a b {p, q}} →
+                  {F : RelativeGradientFlow D} →
+                    {hp : p ∈ {p, q}} →
+                      {hq : q ∈ {p, q}} →
+                        {ε : ℝ} →
+                          (C : CanonicalBufferCone D F hp hq ε) →
+                            NativeFullCancelConsts C.data C.σ ε → Set ↑(CappedCylinder ↑U)
+@qExitSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              [T2Space P] →
+                {p q : ↑(CappedCylinder ↑U)} →
+                  {D : GradientLikeStrip fiveModel g a b {p, q}} →
+                    {F : RelativeGradientFlow D} →
+                      {hp : p ∈ {p, q}} →
+                        {hq : q ∈ {p, q}} →
+                          {ε : ℝ} →
+                            (C : CanonicalBufferCone D F hp hq ε) →
+                              NativeFullCancelConsts C.data C.σ ε →
+                                ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+                                  0 < ε →
+                                    (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+                                        (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+                                      g p + 2 * ε < g q → Set ↑(CappedCylinder ↑U)
+@nativeQRegionFaceTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeQRegionFaceTargets.nativeQRegionFaceTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+    (hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q) (C : CanonicalBufferCone D F hp hq ε) (K : NativeFullCancelConsts C.data C.σ ε)
+    (_G : NativeGood C K hg hε hchart hlt),
+    have k := parameters C K hg hε hchart hlt;
+    ∀ (Φ : Flow ℝ ↑(CappedCylinder ↑U)),
+      (∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+        ∀ x ∈ qRegion C K hg hε hchart hlt,
+          ∃ t,
+            0 ≤ t ∧
+              (∀ s ∈ Icc 0 t, Φ.toFun s x ∈ qRegion C K hg hε hchart hlt) ∧
+                (∀ s ∈ Ico 0 t, Φ.toFun s x ∉ qExitSet C K hg hε hchart hlt) ∧
+                  (C.σ * CancelModel.uq ⋯ ⋯ (↑(D.chart q hq).χ.symm (Φ.toFun t x)) = -(2 * K.δ) ∨
+                    g (Φ.toFun t x) = k.middle.hi₁)
