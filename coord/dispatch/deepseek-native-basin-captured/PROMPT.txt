@@ -1,0 +1,23 @@
+DS170 - real native basin/captured separation for the relative0/1 bridge.
+
+Owner DeepSeek, existing isolated deepseek-4. Write ONLY research/git_deepseek/DS-170-native-basin-captured/. Prior DS169 completed and host committed10d012927; no live previous worker. Module NativeBasinCaptured, use namespace Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow. Root owns Engine/Git. No Desktop duplicate.
+
+REAL consumer: DG Morse/Cancellation/Setup/Bridge.lean:180 disjoint_basin_captured is Boundaryless. The original actual five-dimensional W has physical boundary, so that theorem cannot be instantiated. Codex has ACTUALLY proved native index0 basin openness, true global F-flow invariance, uniform attraction and interior compact-tube geometry, commit48c3b96468e27f69cbe67cf44f53d1a40f7f71fe. Its public basin is now the actual relative bridge source. You prove the next genuine geometric disjointness using SAME D,F and actual model stable slices. Codex independently owns bottom/basin separation and the next classifier, NOT this captured disjointness; do not duplicate bottom work.
+
+Import NativeIndexZeroBasinTube, already compiled in fixed Codex objects and prepended environment. Source:/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean. Read only its header/basin/invariance first85lines, HANDOFF.md for exact target, and inherited /codex/research/git_codex/native_relative_critical_swap/NativeModelFlowConfinement.lean (flow_mem_of_negPart_eq_zero). Do not rebuild or rewrite them. Original D.disjoint type can be #checked directly if needed.
+
+Context EXACTLY the imported package:
+{P:Type}[TopologicalSpace P][ChartedSpace Euclidean4 P][IsManifold (I(R,Euclidean4)) infinity P][T2Space P], U:Opens P, W=CappedCylinder(U:Set P), g:W->Real, a b:Real, crit:Finset W, D:GradientLikeStrip fiveModel g a b crit, F:RelativeGradientFlow D. Copy necessary local CappedBoundary instances/fiveIsManifold proof from imported header; NEVER create a Boundaryless fiveModel instance.
+
+1. Define nativeCaptured (r:W)(hr:r in crit) : Set W :=
+ {x | exists T:Real, F.flow T x in (D.chart r hr).chi '' {y | morseNorm5 y < D.rm r hr AND negPart (D.chart r hr).hk y=0}}.
+T is ANY real; this is the complete stable-slice saturation, not an assumed successful pair or terminal classifier.
+2. Prove flow_mem_nativeCaptured_iff for every time t, directly from F.add and shifting the witness T-t. No openness of captured is claimed (it is generally NOT open).
+3. Prove disjoint_indexZeroBasin_nativeCaptured
+ {p r:W}{hp:p in crit}{hr:r in crit}(hk:(D.chart p hp).k=0)(hpr:p!=r):
+ Disjoint (F.indexZeroBasin p hp) (F.nativeCaptured r hr).
+NO desired disjointness, entry-existence, cancellingPair, compactstrip-SC/connected, Boundaryless, or additional whole-flow-control hypothesis. Both memberships supply their actual entries.
+
+Proof route without duplicating private index_zero_negPart: for x in both sets, let T be its r stable entry. At S=max T0, basin membership still holds by public F.flow_mem_indexZeroBasin_iff hk S. Choose its basin-entry witness s>=0 for F.flow S x; then actual F.flow(s+S)x is in p's small model ball. Since s+S>=T, inherited flow_mem_of_negPart_eq_zero at time s+S-T puts SAME orbit in r's model ball. Rewrite using F.add and real ring. Each morseNorm<rm ball is inside original chart ball R' by mem_ball_of_morseNorm_lt and D.rm_lt_R'. Apply D.disjoint with hpr. This uses real model confinement, not an asserted basin certificate. Direct max of both original entries plus index0 contraction also works but needs the old private negPart lemma; prefer reusing basin flow invariance.
+
+Prepared scope environment/build.py uses official435; python3 environment/build.py NativeBasinCaptured. Create source after max2 direct reads, compile; no broad project history/library scans. Main PASS then ONE strict all-owned/std3/safety Audit, print3 terminal types/axioms. Write source/REPORT/READY bystep18. Keep successful receipt cwd/log_path ABSOLUTE and unchanged, files repo-relative; include source+Audit, actual main/audit receipts/logs, environment/build metadata, REPORT+READY; exclude objects/cache/.gitignore. No direct Git, no account/model/payment/API/permissions/public push changes. Do not claim actual arm/partner existence, bridge/classifier/cancellation or Poincare. Exact source commits and residual premises must be stated.
