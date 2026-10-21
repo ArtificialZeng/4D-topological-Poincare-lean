@@ -1,0 +1,30 @@
+import NativeEqualIndexEnds
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.EqualIndex.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-- CONTROL 1 (expected failure): at both chart indices one, the strict input `hidx` of the frozen producer
+`exists_native_gradient_generalPosition` (equivalently the `hlt` of the strict `F.exists_sard_z`) cannot be supplied. -/
+example {D : GradientLikeStrip fiveModel g a b crit} {p q : CappedCylinder (U:Set P)} (hp : p ∈ crit)
+    (hq : q ∈ crit) (hkq : (D.chart q hq).k = 1) (hkp : (D.chart p hp).k = 1) :
+    morseIndex fiveModel g q < morseIndex fiveModel g p := by
+  rw [(D.chart q hq).hkidx, (D.chart p hp).hkidx, hkq, hkp]
+  omega
+
+end Poincare4D.NativeRelativeCriticalSwap.EqualIndex.Control

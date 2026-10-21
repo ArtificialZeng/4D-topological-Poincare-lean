@@ -1,0 +1,100 @@
+import NativeEqualIndexEnds
+import Lean
+
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+
+/-! Strict ALL-owned gate (CL-NATIVE-EQUAL-INDEX CP0–CP2). It THROWS on a nonstandard axiom dependency, an owned
+axiom, or an unsafe/partial/implementedBy declaration. It then checks MECHANICALLY that the CP1 statement is the
+frozen producer's statement with exactly the binder `hidx` replaced by `hkq`, `hkp`: every other binder type and the
+COMPLETE output must be structurally identical. Finally the terminal types and axioms are printed. -/
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`NativeEqualIndexSard, `NativeEqualIndexPosition, `NativeEqualIndexEnds]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let moduleName := moduleNames[idx.toNat]!
+      if owned.contains moduleName then
+        let axs ← collectAxioms n
+        unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+        if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+          throwError "Unsafe/partial/implementedBy: {n}"
+        if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+        count := count + 1
+        counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+        liftIO <| IO.println s!"AUDIT\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
+
+/-! Mechanical output check: CP1 = frozen producer with ONLY `hidx` replaced by `hkq`, `hkp`. Each binder type and
+the output are compared. A comparison is "structural" when the two terms are syntactically equal. Otherwise it must be
+REDUCIBLE defeq, and the constants that occur in only one of the two terms are printed: each module declares its own
+private `fiveIsManifold` instance of the Prop-valued class `IsManifold`, so those instance proofs agree by proof
+irrelevance. -/
+open Lean Meta Elab Command in
+run_cmd liftTermElabM do
+  let env ← getEnv
+  let some cP := env.find? `Poincare4D.NativeRelativeCriticalSwap.exists_native_gradient_generalPosition
+    | throwError "frozen producer missing"
+  let some cE :=
+      env.find? `Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_native_gradient_generalPosition_index_one
+    | throwError "CP1 missing"
+  let cmp (a b : Expr) : MetaM String := do
+    if a == b then return "structural"
+    unless ← withReducible (isDefEq a b) do throwError "not reducibly defeq:\n{a}\n{b}"
+    let ca := a.getUsedConstants
+    let cb := b.getUsedConstants
+    return s!"reducible-defeq; only-producer {ca.filter (!cb.contains ·)}; only-CP1 {cb.filter (!ca.contains ·)}"
+  forallTelescope cP.type fun xs bodyP => do
+    let mut idx : Option Nat := none
+    for i in [0:xs.size] do
+      if (← xs[i]!.fvarId!.getUserName) == `hidx then idx := some i
+    let some i := idx | throwError "hidx binder not found"
+    let pre := xs.extract 0 i
+    forallBoundedTelescope cE.type (some i) fun zs _ => do
+      unless zs.size == i do throwError "CP1 has too few prefix binders"
+      for j in [0:i] do
+        let tP := (← inferType xs[j]!).replaceFVars pre zs
+        IO.println s!"PREFIX\t{j}\t{← xs[j]!.fvarId!.getUserName}\t{← cmp tP (← inferType zs[j]!)}"
+    let rest ← instantiateForall cE.type pre
+    forallBoundedTelescope rest (some 2) fun ys rest2 => do
+      let n0 ← ys[0]!.fvarId!.getUserName
+      let n1 ← ys[1]!.fvarId!.getUserName
+      unless n0 == `hkq && n1 == `hkp do throwError "unexpected new binders {n0} {n1}"
+      IO.println s!"REPLACED\thidx (index {i}) -> {n0} : {← ppExpr (← inferType ys[0]!)} ; {n1} : {← ppExpr (← inferType ys[1]!)}"
+      let expected ← mkForallFVars (xs.extract (i+1) xs.size) bodyP
+      IO.println s!"OUTPUT\t{xs.size - i - 1} later binders + complete output\t{← cmp expected rest2}"
+
+open Poincare4D.NativeRelativeCriticalSwap.EqualIndex in
+section
+#check @exists_avoid_finite
+#check @toE_smul
+#check @sphereParam_smul
+#check @sphereParam_index_one
+#check @sardMap_image_subset_index_one
+#check @exists_sard_z_index_one
+#check @exists_native_gradient_generalPosition_index_one
+#check @end_not_mem_chartBall
+#check @flow_eq_on_ends_of_V_eq
+#check @exists_native_gradient_generalPosition_both_index_one
+#check @exists_native_gradient_generalPosition_morseIndex_one
+end
+
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_avoid_finite
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.sphereParam_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.sardMap_image_subset_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_sard_z_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_native_gradient_generalPosition_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.end_not_mem_chartBall
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.flow_eq_on_ends_of_V_eq
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_native_gradient_generalPosition_both_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.EqualIndex.exists_native_gradient_generalPosition_morseIndex_one

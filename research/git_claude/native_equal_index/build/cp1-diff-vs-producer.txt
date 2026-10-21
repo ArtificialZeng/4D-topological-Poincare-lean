@@ -1,0 +1,31 @@
+# CP1 diff: frozen producer ActualNativeGeneralPosition.lean lines 21-275 (Codex ff37ddebe) vs this scope's
+# NativeEqualIndexPosition.lean theorem exists_native_gradient_generalPosition_index_one.
+# Producer sha256: 42639d4fe5516da9df5ab5594439a5c974201762e3b44fe0ba84325081fba89e
+# Copy sha256: 683d425565172baa18b0a20e75a1af20f5f3afb7f7ad3f2df050e6e629da0d6b
+# Producer git blob at ff37ddebe: c9cc1be30a4ecc7454234b2b4c47173a7fff7592 ; working-tree blob: c9cc1be30a4ecc7454234b2b4c47173a7fff7592
+--- producer:21-275
++++ cp1-copy
+@@ -1,9 +1,9 @@
+-theorem exists_native_gradient_generalPosition (hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
++theorem exists_native_gradient_generalPosition_index_one (hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g)
+     {D : GradientLikeStrip fiveModel g a b crit} (F:RelativeGradientFlow D)
+     (htan:NativeFlow.TangentToEnds U (toNativeField D.V))
+     (hint:∀p hp x,x∈(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R'→
+       nativeModel.IsInteriorPoint x) {p q : (CappedCylinder (U:Set P))} (hp : p ∈ crit) (hq : q ∈ crit) (hpq : p ≠ q)
+-    (hidx : morseIndex fiveModel g q < morseIndex fiveModel g p) {ε c : ℝ} (hε : 0 < ε)
++    (hkq : (D.chart q hq).k = 1) (hkp : 1 ≤ (D.chart p hp).k) {ε c : ℝ} (hε : 0 < ε)
+     (hr₀p : (D.chart p hp).r₀ ^ 2 < 2 * ε) (hr₀q : (D.chart q hq).r₀ ^ 2 < 2 * ε)
+     (hrmp : 24 * ε < D.rm p hp ^ 2) (hrmq : 4 * ε < D.rm q hq ^ 2)
+     (hc : g p + 8 * ε < c) (hcq : c < g q - ε)
+@@ -58,10 +58,7 @@
+   have hηc : g p + η < c := by rw [hηdef]; exact hc
+   have hlevη : ∀ y, g y ∈ Icc (g p + η) (g q - ε) → ∀ p' hp', y ∉ D.smallBall p' hp' :=
+     fun y hy => hlev y ⟨by rw [hηdef] at hy; linarith [hy.1], hy.2⟩
+-  have hlt : (D.chart q hq).k < (D.chart p hp).k := by
+-    rw [← (D.chart q hq).hkidx, ← (D.chart p hp).hkidx]; exact hidx
+-  obtain ⟨z, hzρ, hzF⟩ := F.exists_sard_z (p := p) (hq := hq) (ε := ε) (c := c) (η := η)
+-    (hp := hp) hf hε hη hεq hηc.le hcq.le hlevη hlt hρ
++  obtain ⟨z, hzρ, hzF⟩ := exists_sard_z_index_one F p hq ε c η hp hkq hkp hρ
+   have hz : ‖z‖ ≤ ρ := hzρ.le
+   obtain ⟨Dt, hDt⟩ : ∃ Dt : GradientLikeStrip fiveModel g a b crit,
+     twisted (z := z) hf hη hρ hsupp hηrm hr₀η = Dt := ⟨_, rfl⟩
