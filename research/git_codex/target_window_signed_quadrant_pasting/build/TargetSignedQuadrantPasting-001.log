@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantPasting.lean:30:6: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantPasting.lean:33:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun p => pastedFunction s H laws ↑p
+in the target expression
+  Continuous ((sourceSlab s i).domRestrict (pastedFunction s H laws))
+
+s : Bool
+H : ↑(floorDomain s false false) × ↑unitInterval ≃ₜ ↑(cell s false false)
+laws : PositiveProductLaws s H
+i : Signs
+he : (fun p => pastedFunction s H laws ↑p) = ⇑(branch s H i)
+⊢ Continuous ((sourceSlab s i).domRestrict (pastedFunction s H laws))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantPasting.lean:78:46: error: Application type mismatch: The argument
+  hsource
+has type
+  positiveSource s i P = positiveSource s j Q
+but is expected to have type
+  p = q
+in the application
+  congrArg Prod.snd hsource
