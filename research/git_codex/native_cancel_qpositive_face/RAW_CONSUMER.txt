@@ -1,0 +1,23 @@
+def nativeQPositiveFaceTarget [T2Space P] : Prop :=
+  ∀ {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ} (hε : 0<ε)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)
+    (K : NativeFullCancelConsts C.data C.σ ε)
+    (_G : GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+    let k := GoodCancelConsts.parameters C K hg hε hchart hlt
+    ∀ Φ : Flow ℝ (CappedCylinder (U:Set P)),
+      (∀ z, IsMIntegralCurve (fun t=>Φ t z) k.field) →
+      ∀ x∈qPositiveRegion C K hg hε hchart hlt,
+        ∃ t : ℝ, 0≤t ∧
+          (∀ s∈Icc 0 t, Φ s x∈NativeQRegionGeometryTargets.qRegion C K hg hε hchart hlt) ∧
+          (C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq ((D.chart q hq).χ.symm (Φ t x))=-(2*K.δ) ∨
+            (g (Φ t x)=k.middle.hi₁ ∧
+              Φ t x∈k.middle.carrier∩g ⁻¹' Icc k.middle.lo₂ k.middle.hi₁ ∧
+              Φ t x∈qPositiveRegion C K hg hε hchart hlt ∧
+              qNormProductSq C ((D.chart q hq).χ.symm (Φ t x))≤
+                qNormProductSq C ((D.chart q hq).χ.symm x)))
+
