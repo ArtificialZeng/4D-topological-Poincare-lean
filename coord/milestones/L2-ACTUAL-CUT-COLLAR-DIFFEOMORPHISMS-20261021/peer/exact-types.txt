@@ -1,0 +1,355 @@
+Exact types — independent source review
+
+Candidate a3f561a631b8bdc16fe164d874ce4448cd9b4507
+Inverse checkpoint c05a0a22c2fafc2868e110fa8b286bcc164af854
+Accepted old collars d703a4d7c95e94d3eee6203d92b6edc041979c77
+
+The signatures below are complete source signatures with their shared section
+binders and namespace/open context. Existing author-printed exact types follow.
+No Lean type query was executed by the reviewer.
+
+namespace Poincare4D.ActualCutCollarDiffeomorph
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+open ProperCobordism OriginalCountableMorseDecomposition NativeComparisonTransport
+open ActualCompactSlabCorners ActualSlabCutCollars ActualSmoothCutCollars
+open ActualSmoothCutCollarInverses RegularLevelSmoothTransport
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P}
+
+-- source/ActualHalfspaceCollarMaps.lean:14-15
+def collarTime (ε : ℝ) : Opens (EuclideanHalfSpace 1) :=
+  ⟨{u | u.val 0<ε},isOpen_lt halfLineVal_smooth.continuous continuous_const⟩
+
+-- source/ActualHalfspaceCollarMaps.lean:26-26
+def collarTimeHomeomorph (ε : ℝ) : collarTime ε ≃ₜ Ico (0:ℝ) ε where
+
+-- source/ActualHalfspaceCollarMaps.lean:40-40
+theorem collarTime_nonempty {ε : ℝ} (hε : 0<ε) : Nonempty (collarTime ε)
+
+-- source/ActualHalfspaceCollarMaps.lean:50-54
+def lowerHalfspaceHomeomorph (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n+ε)) :
+    (lowerFace R n m × collarTime ε) ≃ₜ lowerCutOpen R n m ε
+
+-- source/ActualHalfspaceCollarMaps.lean:60-64
+def upperHalfspaceHomeomorph (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level m-ε) (R.inputs.level m)) :
+    (upperFace R n m × collarTime ε) ≃ₜ upperCutOpen R n m ε
+
+-- source/ActualFiniteSlabSmoothFactor.lean:21-30
+theorem finiteSlab_contMDiffWithinAt_iff (R : OriginalRealization U) (n m : ℕ)
+    (A : FiniteMarkedSlabCornerAtlas R n m)
+    {F G X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace X] [ChartedSpace G X]
+    {k : WithTop ℕ∞} (hk : k≤∞)
+    {f : X → Slab R n m} {s : Set X} {z : X} :
+    let _ := finiteSlabChartedSpace A
+    ContMDiffWithinAt J cornerModel5 k f s z ↔
+      ContMDiffWithinAt J nativeModel k (Subtype.val ∘ f) s z
+
+-- source/ActualFiniteSlabSmoothFactor.lean:57-64
+theorem finiteSlab_contMDiff_iff (R : OriginalRealization U) (n m : ℕ)
+    (A : FiniteMarkedSlabCornerAtlas R n m)
+    {F G X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace X] [ChartedSpace G X]
+    {k : WithTop ℕ∞} (hk : k≤∞) {f : X → Slab R n m} :
+    let _ := finiteSlabChartedSpace A
+    ContMDiff J cornerModel5 k f ↔ ContMDiff J nativeModel k (Subtype.val ∘ f)
+
+-- source/ActualCutCollarDiffeomorph.lean:21-26
+theorem collarTime_contMDiff_iff (ε : ℝ)
+    {F G X : Type} [NormedAddCommGroup F] [NormedSpace ℝ F]
+    [TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+    [TopologicalSpace X] [ChartedSpace G X] (f : X → collarTime ε) :
+    ContMDiff J (𝓡∂ 1) ∞ f ↔
+      ContMDiff J 𝓘(ℝ,ℝ) ∞ (fun x => (f x).val.val 0)
+
+-- source/ActualCutCollarDiffeomorph.lean:48-56
+theorem lowerHalfspaceHomeomorph_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n+ε))
+    (A : FiniteMarkedSlabCornerAtlas R n m) :
+    let _ := finiteSlabChartedSpace A
+    let _ := lowerFaceChartedSpace R n m hab
+    ContMDiff ((𝓡∂ 4).prod (𝓡∂ 1)) cornerModel5 ∞
+      (lowerHalfspaceHomeomorph R n m hab hε hεab B)
+
+-- source/ActualCutCollarDiffeomorph.lean:76-84
+theorem upperHalfspaceHomeomorph_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level m-ε) (R.inputs.level m))
+    (A : FiniteMarkedSlabCornerAtlas R n m) :
+    let _ := finiteSlabChartedSpace A
+    let _ := upperFaceChartedSpace R n m hab
+    ContMDiff ((𝓡∂ 4).prod (𝓡∂ 1)) cornerModel5 ∞
+      (upperHalfspaceHomeomorph R n m hab hε hεab B)
+
+-- source/ActualCutCollarDiffeomorph.lean:106-114
+theorem lowerHalfspaceHomeomorph_symm_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n+ε))
+    (A : FiniteMarkedSlabCornerAtlas R n m) :
+    let _ := finiteSlabChartedSpace A
+    let _ := lowerFaceChartedSpace R n m hab
+    ContMDiff cornerModel5 ((𝓡∂ 4).prod (𝓡∂ 1)) ∞
+      (lowerHalfspaceHomeomorph R n m hab hε hεab B).symm
+
+-- source/ActualCutCollarDiffeomorph.lean:133-141
+theorem upperHalfspaceHomeomorph_symm_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level m-ε) (R.inputs.level m))
+    (A : FiniteMarkedSlabCornerAtlas R n m) :
+    let _ := finiteSlabChartedSpace A
+    let _ := upperFaceChartedSpace R n m hab
+    ContMDiff cornerModel5 ((𝓡∂ 4).prod (𝓡∂ 1)) ∞
+      (upperHalfspaceHomeomorph R n m hab hε hεab B).symm
+
+-- source/ActualCutCollarDiffeomorph.lean:162-171
+theorem lowerHalfspaceHomeomorph_laws (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n+ε)) :
+    let H := lowerHalfspaceHomeomorph R n m hab hε hεab B
+    (∀ x : lowerFace R n m,
+      (H (x,(collarTimeHomeomorph ε).symm ⟨0,le_rfl,hε⟩)).val=x.val) ∧
+    (∀ q, R.function (H q).val.val=R.inputs.level n+q.2.val.val 0) ∧
+    (∀ q, (H q).val∈bottomFace R n m ↔ q.1.val∈bottomFace R n m) ∧
+    (∀ q, (H q).val∈topFace R n m ↔ q.1.val∈topFace R n m)
+
+-- source/ActualCutCollarDiffeomorph.lean:184-193
+theorem upperHalfspaceHomeomorph_laws (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) {ε : ℝ} (hε : 0<ε)
+    (hεab : ε<R.inputs.level m-R.inputs.level n)
+    (B : SmoothRegularFlow U R.function (R.inputs.level m-ε) (R.inputs.level m)) :
+    let H := upperHalfspaceHomeomorph R n m hab hε hεab B
+    (∀ x : upperFace R n m,
+      (H (x,(collarTimeHomeomorph ε).symm ⟨0,le_rfl,hε⟩)).val=x.val) ∧
+    (∀ q, R.function (H q).val.val=R.inputs.level m-q.2.val.val 0) ∧
+    (∀ q, (H q).val∈bottomFace R n m ↔ q.1.val∈bottomFace R n m) ∧
+    (∀ q, (H q).val∈topFace R n m ↔ q.1.val∈topFace R n m)
+
+-- source/ActualCutCollarDiffeomorph.lean:210-226
+theorem exists_actual_cut_collar_diffeomorphisms
+    (R : OriginalRealization U) (n m : ℕ) (hab : R.inputs.level n<R.inputs.level m) :
+    ∃ A : FiniteMarkedSlabCornerAtlas R n m,
+    ∃ ε : ℝ, ∃ hε : 0<ε, ∃ hεab : ε<R.inputs.level m-R.inputs.level n,
+    ∃ Bl : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n+ε),
+    ∃ Bu : SmoothRegularFlow U R.function (R.inputs.level m-ε) (R.inputs.level m),
+      let _ := finiteSlabChartedSpace A
+      let _ := lowerFaceChartedSpace R n m hab
+      let _ := upperFaceChartedSpace R n m hab
+      (ContMDiff ((𝓡∂ 4).prod (𝓡∂ 1)) cornerModel5 ∞
+          (lowerHalfspaceHomeomorph R n m hab hε hεab Bl) ∧
+        ContMDiff cornerModel5 ((𝓡∂ 4).prod (𝓡∂ 1)) ∞
+          (lowerHalfspaceHomeomorph R n m hab hε hεab Bl).symm) ∧
+      (ContMDiff ((𝓡∂ 4).prod (𝓡∂ 1)) cornerModel5 ∞
+          (upperHalfspaceHomeomorph R n m hab hε hεab Bu) ∧
+        ContMDiff cornerModel5 ((𝓡∂ 4).prod (𝓡∂ 1)) ∞
+          (upperHalfspaceHomeomorph R n m hab hε hεab Bu).symm)
+
+end Poincare4D.ActualCutCollarDiffeomorph
+
+SOURCE IDENTITIES
+Slab R n m = {w : CappedCylinder (U:Set P) // R.function w ∈ Icc (R.inputs.level n) (R.inputs.level m)}
+lowerFace R n m = {w : Slab R n m // R.function w.val = R.inputs.level n}
+upperFace R n m = {w : Slab R n m // R.function w.val = R.inputs.level m}
+lowerCutOpen R n m ε = {w : Slab R n m // R.function w.val < R.inputs.level n + ε}
+upperCutOpen R n m ε = {w : Slab R n m // R.inputs.level m - ε < R.function w.val}
+Corner5 = EuclideanHalfSpace 1 × (EuclideanSpace ℝ (Fin 3) × EuclideanHalfSpace 1)
+cornerModel5 = (𝓡∂ 1).prod ((𝓡 3).prod (𝓡∂ 1))
+
+The only terminal inputs are the shared P/U structure, R, n, m and hab.
+A, ε, hε, hεab, Bl and Bu are existential outputs.
+The zero/height/bottom/top laws are companion universal theorems for those
+same homeomorphisms, rather than conjuncts of the terminal existential.
+
+EXISTING AUTHOR-PRINTED TYPES (reused exact-types.txt; no fresh query)
+
+@Poincare4D.ActualCutCollarDiffeomorph.exists_actual_cut_collar_diffeomorphisms : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  ∃ A ε,
+    ∃ (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n),
+      ∃ Bl Bu,
+        have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+        have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+        have x_2 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+        (ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1))
+              Poincare4D.ActualCompactSlabCorners.cornerModel5 ↑⊤
+              ⇑(Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph R n m hab hε hεab Bl) ∧
+            ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+              ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+              ⇑(Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph R n m hab hε hεab Bl).symm) ∧
+          ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1))
+              Poincare4D.ActualCompactSlabCorners.cornerModel5 ↑⊤
+              ⇑(Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph R n m hab hε hεab Bu) ∧
+            ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+              ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+              ⇑(Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph R n m hab hε hεab Bu).symm
+'Poincare4D.ActualCutCollarDiffeomorph.exists_actual_cut_collar_diffeomorphisms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCutCollarDiffeomorph.finiteSlab_contMDiffWithinAt_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m) {F G X : Type}
+  [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace ℝ F] [inst_6 : TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  [inst_7 : TopologicalSpace X] [inst_8 : ChartedSpace G X] {k : WithTop ℕ∞},
+  k ≤ ↑⊤ →
+    ∀ {f : X → ↑(Poincare4D.ActualCompactSlabCorners.Slab R n m)} {s : Set X} {z : X},
+      have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+      ContMDiffWithinAt J Poincare4D.ActualCompactSlabCorners.cornerModel5 k f s z ↔
+        ContMDiffWithinAt J Poincare4D.NativeComparisonTransport.nativeModel k (Subtype.val ∘ f) s z
+'Poincare4D.ActualCutCollarDiffeomorph.finiteSlab_contMDiffWithinAt_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCutCollarDiffeomorph.finiteSlab_contMDiff_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m) {F G X : Type}
+  [inst_4 : NormedAddCommGroup F] [inst_5 : NormedSpace ℝ F] [inst_6 : TopologicalSpace G] {J : ModelWithCorners ℝ F G}
+  [inst_7 : TopologicalSpace X] [inst_8 : ChartedSpace G X] {k : WithTop ℕ∞},
+  k ≤ ↑⊤ →
+    ∀ {f : X → ↑(Poincare4D.ActualCompactSlabCorners.Slab R n m)},
+      have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+      ContMDiff J Poincare4D.ActualCompactSlabCorners.cornerModel5 k f ↔
+        ContMDiff J Poincare4D.NativeComparisonTransport.nativeModel k (Subtype.val ∘ f)
+'Poincare4D.ActualCutCollarDiffeomorph.finiteSlab_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualCutCollarDiffeomorph.collarTimeHomeomorph : (ε : ℝ) →
+  ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε) ≃ₜ ↑(Set.Ico 0 ε)
+@Poincare4D.ActualCutCollarDiffeomorph.collarTime_nonempty : ∀ {ε : ℝ},
+  0 < ε → Nonempty ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)
+Poincare4D.ActualCutCollarDiffeomorph.collarTime_contMDiff_iff : ∀ (ε : ℝ) {F G X : Type} [inst : NormedAddCommGroup F]
+  [inst_1 : NormedSpace ℝ F] [inst_2 : TopologicalSpace G] {J : ModelWithCorners ℝ F G} [inst_3 : TopologicalSpace X]
+  [inst_4 : ChartedSpace G X] (f : X → ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+  ContMDiff J (modelWithCornersEuclideanHalfSpace 1) (↑⊤) f ↔
+    ContMDiff J (modelWithCornersSelf ℝ ℝ) ↑⊤ fun x => (↑↑(f x)).ofLp 0
+'Poincare4D.ActualCutCollarDiffeomorph.collarTime_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1))
+    Poincare4D.ActualCompactSlabCorners.cornerModel5 ↑⊤
+    ⇑(Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph R n m hab hε hεab B)
+@Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph_symm_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+    ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+    ⇑(Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph R n m hab hε hεab B).symm
+@Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1))
+    Poincare4D.ActualCompactSlabCorners.cornerModel5 ↑⊤
+    ⇑(Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph R n m hab hε hεab B)
+@Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph_symm_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+    ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+    ⇑(Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph R n m hab hε hεab B).symm
+@Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph_laws : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε)),
+  have H := Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph R n m hab hε hεab B;
+  (∀ (x : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m)),
+      ↑(H (x, (Poincare4D.ActualCutCollarDiffeomorph.collarTimeHomeomorph ε).symm ⟨0, ⋯⟩)) = ↑x) ∧
+    (∀
+        (q :
+          ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) ×
+            ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+        R.function ↑↑(H q) = R.inputs.level n + (↑↑q.2).ofLp 0) ∧
+      (∀
+          (q :
+            ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) ×
+              ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+          ↑(H q) ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ↔
+            ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m) ∧
+        ∀
+          (q :
+            ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) ×
+              ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+          ↑(H q) ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m ↔
+            ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualCutCollarDiffeomorph.lowerHalfspaceHomeomorph_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph_laws : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m)),
+  have H := Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph R n m hab hε hεab B;
+  (∀ (x : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m)),
+      ↑(H (x, (Poincare4D.ActualCutCollarDiffeomorph.collarTimeHomeomorph ε).symm ⟨0, ⋯⟩)) = ↑x) ∧
+    (∀
+        (q :
+          ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) ×
+            ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+        R.function ↑↑(H q) = R.inputs.level m - (↑↑q.2).ofLp 0) ∧
+      (∀
+          (q :
+            ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) ×
+              ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+          ↑(H q) ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ↔
+            ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m) ∧
+        ∀
+          (q :
+            ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) ×
+              ↥(Poincare4D.ActualCutCollarDiffeomorph.collarTime ε)),
+          ↑(H q) ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m ↔
+            ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualCutCollarDiffeomorph.upperHalfspaceHomeomorph_laws' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,183 @@
+{
+  "schema": "scoped-independent-semantic-review-v1",
+  "created_at": "2026-10-21T10:06:51.883577+00:00",
+  "reviewer": "independent internal Codex subagent /root/finite_boundary_filling_semantics",
+  "distinct_from_candidate_author": true,
+  "semantic_decision": "PASS",
+  "concrete_defects": [],
+  "candidate_commit": "a3f561a631b8bdc16fe164d874ce4448cd9b4507",
+  "inverse_checkpoint_commit": "c05a0a22c2fafc2868e110fa8b286bcc164af854",
+  "accepted_old_collar_L2_commit": "d703a4d7c95e94d3eee6203d92b6edc041979c77",
+  "commit_identity_provenance": "root-supplied frozen identities; no Git invocation by reviewer",
+  "candidate_READY_sha256": "33f6d1ec2e967c18f19b9ced82640daf2bcfd1bae8f34ad1945e4ce898bb298a",
+  "candidate_READY_stable_before_finalization": true,
+  "canonical_FullLevel_factor_commit": "4227aab7c18e38c8e5b25bf1bc72a49395a86674",
+  "finite_corners_baseline_commit": "b4645492f87827f4d49334eb1b9c05b3a82cc156",
+  "DS177_commit": "c753fa9d9f51adb53c8577572b8ae8d3af2b0650",
+  "DS180_new_dependency": false,
+  "main_theorem": "Poincare4D.ActualCutCollarDiffeomorph.exists_actual_cut_collar_diffeomorphisms",
+  "retained_premises": [
+    "P:Type with given topology, Euclidean4 charted C-infinity manifold structure, T2Space",
+    "U:Opens P",
+    "R:OriginalRealization U",
+    "n,m:Nat",
+    "hab:R.inputs.level n<R.inputs.level m"
+  ],
+  "internally_produced": [
+    "FiniteMarkedSlabCornerAtlas R n m A",
+    "common epsilon with 0<epsilon<level m-level n",
+    "Bl and Bu actual smooth regular flows",
+    "same-flow lower and upper Homeomorphs with C-infinity forward and inverse"
+  ],
+  "literal_Diffeomorph_structure_packaged": false,
+  "genuine_diffeomorphism_data": "actual Homeomorph definitions plus both ContMDiff directions in the correct corner models",
+  "physical_laws": "companion universal lower/upperHalfspaceHomeomorph_laws apply to the same produced witnesses; not conjuncts of final existential",
+  "checks": [
+    {
+      "check": "same_whole_original_slab_complete_faces",
+      "decision": "PASS",
+      "source_anchors": "CompactSlabCornerModel.lean:30-41; ActualInverseFlowCoordinates.lean:19-27"
+    },
+    {
+      "check": "internal_genuine_finite_atlas",
+      "decision": "PASS",
+      "source_anchors": "ActualFiniteSlabSmoothStructure.lean:18-38,42-96; ActualCutCollarDiffeomorph.lean:227"
+    },
+    {
+      "check": "correct_source_target_models_and_inherited_atlas",
+      "decision": "PASS",
+      "source_anchors": "CompactSlabCornerModel.lean:12-22; ActualCutCollarDiffeomorph.lean:53-56,111-114,216-226"
+    },
+    {
+      "check": "halfspace_time_includes_zero_nonempty",
+      "decision": "PASS",
+      "source_anchors": "ActualHalfspaceCollarMaps.lean:14-41"
+    },
+    {
+      "check": "same_original_homeomorphism_and_actual_inverse",
+      "decision": "PASS",
+      "source_anchors": "ActualHalfspaceCollarMaps.lean:49-67"
+    },
+    {
+      "check": "actual_same_flow_ambient_formulas",
+      "decision": "PASS",
+      "source_anchors": "ActualSmoothCutCollars.lean:21-81; ActualCutCollarDiffeomorph.lean:59-69,87-97"
+    },
+    {
+      "check": "reverse_finite_slab_initial_smoothness",
+      "decision": "PASS",
+      "source_anchors": "ActualFiniteSlabSmoothFactor.lean:21-70; CompactSlabCornerModel.lean:75-87"
+    },
+    {
+      "check": "forward_smoothness_in_actual_slab_atlas",
+      "decision": "PASS",
+      "source_anchors": "ActualCutCollarDiffeomorph.lean:48-102"
+    },
+    {
+      "check": "inverse_coordinate_actual_formula_and_correct_signs",
+      "decision": "PASS",
+      "source_anchors": "ActualInverseFlowCoordinates.lean:29-143"
+    },
+    {
+      "check": "canonical_fulllevel_initial_factor_not_DS180_duplicate",
+      "decision": "PASS",
+      "source_anchors": "ActualSmoothCutCollarInverses.lean:22-141; ActualFullLevelSmoothFactor.lean:92-96"
+    },
+    {
+      "check": "valid_nonnegative_smooth_time_lift",
+      "decision": "PASS",
+      "source_anchors": "ActualCutCollarDiffeomorph.lean:14-39; CornerSmoothPrimitives.lean:12-36"
+    },
+    {
+      "check": "both_genuine_inverses_smooth",
+      "decision": "PASS",
+      "source_anchors": "ActualCutCollarDiffeomorph.lean:106-158"
+    },
+    {
+      "check": "zero_height_and_both_physical_end_iff_laws",
+      "decision": "PASS",
+      "source_anchors": "ActualCutCollarDiffeomorph.lean:160-204"
+    },
+    {
+      "check": "all_width_flow_atlas_production_internal",
+      "decision": "PASS",
+      "source_anchors": "ActualCutCollarDiffeomorph.lean:210-241"
+    }
+  ],
+  "source_manifest": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cut_collar_diffeomorph/source/ActualHalfspaceCollarMaps.lean": {
+      "role": "candidate",
+      "module": "ActualHalfspaceCollarMaps",
+      "sha256": "1c89e94536abdaacfaa326eed52e8dafe741fbcb460c62c56d7099d38c3929b0",
+      "expected_sha256": "1c89e94536abdaacfaa326eed52e8dafe741fbcb460c62c56d7099d38c3929b0",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cut_collar_diffeomorph/source/ActualFiniteSlabSmoothFactor.lean": {
+      "role": "candidate",
+      "module": "ActualFiniteSlabSmoothFactor",
+      "sha256": "e1ed8b04c2b57ebe2ce932d5d31771d8a8e712b81f6dc943777969014044802f",
+      "expected_sha256": "e1ed8b04c2b57ebe2ce932d5d31771d8a8e712b81f6dc943777969014044802f",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cut_collar_diffeomorph/source/ActualCutCollarDiffeomorph.lean": {
+      "role": "candidate",
+      "module": "ActualCutCollarDiffeomorph",
+      "sha256": "ae07139cf7fd44b3a64dc0e6ccc6147c424dd6f03911e8be180525f26c51d034",
+      "expected_sha256": "ae07139cf7fd44b3a64dc0e6ccc6147c424dd6f03911e8be180525f26c51d034",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collar_inverses/source/ActualInverseFlowCoordinates.lean": {
+      "role": "inverse_checkpoint",
+      "module": "ActualInverseFlowCoordinates",
+      "sha256": "f0e46288ed48e60a3f3efd99b9fc6ed3b30ff919540f5a620b860c7e3f4af6c2",
+      "expected_sha256": "f0e46288ed48e60a3f3efd99b9fc6ed3b30ff919540f5a620b860c7e3f4af6c2",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collar_inverses/source/ActualSmoothCutCollarInverses.lean": {
+      "role": "inverse_checkpoint",
+      "module": "ActualSmoothCutCollarInverses",
+      "sha256": "a0445443b916aede5492d222faeb6457ee92974b03f548958bf36b23cb98314e",
+      "expected_sha256": "a0445443b916aede5492d222faeb6457ee92974b03f548958bf36b23cb98314e",
+      "match": true
+    }
+  },
+  "author_gate_evidence": {
+    "mode": "reused author receipts, no reviewer build",
+    "new_modules": 3,
+    "new_owned": 27,
+    "inverse_modules": 2,
+    "inverse_owned": 16,
+    "allowed_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_safety_gate": "PASS per existing author logs"
+  },
+  "root_planned_combined_gate": {
+    "math_modules": 5,
+    "owned": 43,
+    "status": "not executed or claimed by reviewer"
+  },
+  "scope_limitations": [
+    "OriginalRealization and ambient smooth structure remain inputs",
+    "same flow identity within each produced chain only, no equality to independently chosen older collar witness",
+    "no admissible Morse triad",
+    "no rounding",
+    "no handle cancellation",
+    "no whole-slab or same-W proper product",
+    "no Whitney/DET or arbitrary Casson standardness"
+  ],
+  "reviewer_operations": {
+    "builds": false,
+    "git": false,
+    "other_model_calls": false,
+    "browser_or_ui": false,
+    "mathematical_source_edits": false,
+    "writes_only_own_report_directory": true
+  },
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem_complete": false,
+  "original_theorem_submitted": false,
+  "final_integration_acceptance": "separate root action"
+}
