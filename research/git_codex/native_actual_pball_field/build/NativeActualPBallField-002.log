@@ -1,0 +1,484 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_actual_pball_field/source/NativeActualPBallField.lean:57:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (ModelField.modelField 0 (D.chart p hp).r₀ y +
+          CancelModel.pPerturbationField (3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1) C.consts.δ C.consts.τ
+            (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2 /
+                  2))
+            (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2 /
+                  2))
+            C.cone.e₁ y +
+        if
+            ↑(D.chart p hp).χ y ∈
+              NativeTransverseFieldTargets.nativeTransverseTube F hq
+                  (g p + C.cone.data.γ -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2)
+                  (g q - C.cone.data.ν +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                      2)
+                  (g q - C.cone.data.ν) ∩
+                {x |
+                  0 <
+                    C.cone.σ *
+                      CancelModel.uq ⋯ ⋯
+                        (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)} then
+          (2 *
+                (CancelModel.cut (C.consts.δ ^ 2) ((2 * C.consts.δ) ^ 2)
+                    (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                          (↑(D.chart p hp).χ y)‖ ^
+                      2) *
+                  CancelModel.plateau
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g p + C.cone.data.γ +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g (↑(D.chart p hp).χ y)))) •
+              -ModelField.modelField 0 (D.chart p hp).r₀ y +
+            (2 *
+                ((1 /
+                      (C.cone.data.ν -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2) +
+                    1) *
+                  (CancelModel.cut ((2 * C.consts.δ) ^ 2) (C.consts.δ' ^ 2)
+                      (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                            (↑(D.chart p hp).χ y)‖ ^
+                        2) *
+                    CancelModel.plateau
+                      (g p + C.cone.data.γ -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2)
+                      (g p + C.cone.data.γ -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - C.cone.data.ν +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - C.cone.data.ν +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2)
+                      (g (↑(D.chart p hp).χ y))))) •
+              (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y))
+                (NativeTransverseFieldTargets.nativeTransverseField F hq (g q - C.cone.data.ν) C.cone.data.ν
+                  (↑(D.chart p hp).χ y))
+        else 0) =
+      ModelField.modelField 0 (D.chart p hp).r₀ y +
+          CancelModel.pPerturbationField (3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1) C.consts.δ C.consts.τ
+            (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2 /
+                  2))
+            (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+                min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2 /
+                  2))
+            C.cone.e₁ y +
+        if
+            ↑(D.chart p hp).χ y ∈
+              NativeTransverseFieldTargets.nativeTransverseTube F hq _a C.cone.data.hi (g q - C.cone.data.ν) ∩
+                {x |
+                  0 <
+                    C.cone.σ *
+                      (CellAttachment.negPart ⋯
+                            (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν)
+                              x)).ofLp
+                        ⟨0, ⋯⟩} then
+          (2 *
+                (CancelModel.cut (C.consts.δ ^ 2) ((2 * C.consts.δ) ^ 2)
+                    (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                          (↑(D.chart p hp).χ y)‖ ^
+                      2) *
+                  CancelModel.plateau
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g p + C.cone.data.γ +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g (↑(D.chart p hp).χ y)))) •
+              -ModelField.modelField 0 (D.chart p hp).r₀ y +
+            (2 *
+                ((1 /
+                      (C.cone.data.ν -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2) +
+                    1) *
+                  (CancelModel.cut ((2 * C.consts.δ) ^ 2) (C.consts.δ' ^ 2)
+                      (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                            (↑(D.chart p hp).χ y)‖ ^
+                        2) *
+                    CancelModel.plateau
+                      (g p + C.cone.data.γ -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2)
+                      (g p + C.cone.data.γ -
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - C.cone.data.ν +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          4)
+                      (g q - C.cone.data.ν +
+                        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                            2 /
+                          2)
+                      (g (↑(D.chart p hp).χ y))))) •
+              (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y))
+                (NativeTransverseFieldTargets.nativeTransverseField F hq (g q - C.cone.data.ν) C.cone.data.ν
+                  (↑(D.chart p hp).χ y))
+        else 0
+Error: Application type mismatch: The argument
+  Classical.propDecidable (↑(D.chart p hp).χ y ∈ C.cone.data.orientedTube C.cone.σ)
+has type
+  Decidable (↑(D.chart p hp).χ y ∈ C.cone.data.orientedTube C.cone.σ)
+but is expected to have type
+  Decidable
+    (↑(D.chart p hp).χ y ∈
+      NativeTransverseFieldTargets.nativeTransverseTube F hq _a C.cone.data.hi (g q - C.cone.data.ν) ∩
+        {x |
+          0 <
+            C.cone.σ *
+              (CellAttachment.negPart ⋯
+                    (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)).ofLp
+                ⟨0, ⋯⟩})
+in the application
+  @ite (Fin 5 → ℝ)
+    (↑(D.chart p hp).χ y ∈
+      NativeTransverseFieldTargets.nativeTransverseTube F hq _a C.cone.data.hi (g q - C.cone.data.ν) ∩
+        {x |
+          0 <
+            C.cone.σ *
+              (CellAttachment.negPart ⋯
+                    (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)).ofLp
+                ⟨0, ⋯⟩})
+    (Classical.propDecidable (↑(D.chart p hp).χ y ∈ C.cone.data.orientedTube C.cone.σ))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+k : NativeCancelFieldAssembly.Parameters D F hp hq := canonicalFieldParameters D F hp hq hg hε hchart hlt C
+⊢ (ModelField.modelField 0 (D.chart p hp).r₀ y +
+        CancelModel.pPerturbationField (3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1) C.consts.δ C.consts.τ
+          (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2))
+          (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2))
+          C.cone.e₁ y +
+      if
+          ↑(D.chart p hp).χ y ∈
+            NativeTransverseFieldTargets.nativeTransverseTube F hq
+                (g p + C.cone.data.γ -
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2)
+                (g q - C.cone.data.ν +
+                  min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                      (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                    2)
+                (g q - C.cone.data.ν) ∩
+              {x |
+                0 <
+                  C.cone.σ *
+                    CancelModel.uq ⋯ ⋯
+                      (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)} then
+        (2 *
+              (CancelModel.cut (C.consts.δ ^ 2) ((2 * C.consts.δ) ^ 2)
+                  (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                        (↑(D.chart p hp).χ y)‖ ^
+                    2) *
+                CancelModel.plateau
+                  (g p + C.cone.data.γ -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + C.cone.data.γ +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g q - C.cone.data.ν -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g q - C.cone.data.ν +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g (↑(D.chart p hp).χ y)))) •
+            -ModelField.modelField 0 (D.chart p hp).r₀ y +
+          (2 *
+              ((1 /
+                    (C.cone.data.ν -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2) +
+                  1) *
+                (CancelModel.cut ((2 * C.consts.δ) ^ 2) (C.consts.δ' ^ 2)
+                    (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                          (↑(D.chart p hp).χ y)‖ ^
+                      2) *
+                  CancelModel.plateau
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2)
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2)
+                    (g (↑(D.chart p hp).χ y))))) •
+            (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y))
+              (NativeTransverseFieldTargets.nativeTransverseField F hq (g q - C.cone.data.ν) C.cone.data.ν
+                (↑(D.chart p hp).χ y))
+      else 0) =
+    ModelField.modelField 0 (D.chart p hp).r₀ y +
+        CancelModel.pPerturbationField (3 / (D.chart p hp).r₀ + 3 / (D.chart q hq).r₀ + 1) C.consts.δ C.consts.τ
+          (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2))
+          (√(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                    (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                  2 /
+                2))
+          C.cone.e₁ y +
+      if
+          ↑(D.chart p hp).χ y ∈
+            NativeTransverseFieldTargets.nativeTransverseTube F hq C.cone.data.lo C.cone.data.hi (g q - C.cone.data.ν) ∩
+              {x |
+                0 <
+                  C.cone.σ *
+                    (CellAttachment.negPart ⋯
+                          (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)).ofLp
+                      ⟨0, ⋯⟩} then
+        (2 *
+              (CancelModel.cut (C.consts.δ ^ 2) ((2 * C.consts.δ) ^ 2)
+                  (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                        (↑(D.chart p hp).χ y)‖ ^
+                    2) *
+                CancelModel.plateau
+                  (g p + C.cone.data.γ -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g p + C.cone.data.γ +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g q - C.cone.data.ν -
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g q - C.cone.data.ν +
+                    min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2 /
+                      4)
+                  (g (↑(D.chart p hp).χ y)))) •
+            -ModelField.modelField 0 (D.chart p hp).r₀ y +
+          (2 *
+              ((1 /
+                    (C.cone.data.ν -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                        2) +
+                  1) *
+                (CancelModel.cut ((2 * C.consts.δ) ^ 2) (C.consts.δ' ^ 2)
+                    (‖NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - C.cone.data.ν)
+                          (↑(D.chart p hp).χ y)‖ ^
+                      2) *
+                  CancelModel.plateau
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2)
+                    (g p + C.cone.data.γ -
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        4)
+                    (g q - C.cone.data.ν +
+                      min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                          2 /
+                        2)
+                    (g (↑(D.chart p hp).χ y))))) •
+            (mfderiv% ↑(D.chart p hp).χ.symm (↑(D.chart p hp).χ y))
+              (NativeTransverseFieldTargets.nativeTransverseField F hq (g q - C.cone.data.ν) C.cone.data.ν
+                (↑(D.chart p hp).χ y))
+      else 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (NativeTransverseFieldTargets.nativeTransverseTube F hq (g p + C.cone.data.γ - bufferEta D hp hq ε)
+          (g q - C.cone.data.ν + bufferEta D hp hq ε) (g q - C.cone.data.ν)).decidableInter
+      {x |
+        0 <
+          C.cone.σ *
+            CancelModel.uq ⋯ ⋯ (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)}
+      (↑(D.chart p hp).χ y)
+  has type
+    Decidable
+      (↑(D.chart p hp).χ y ∈
+        NativeTransverseFieldTargets.nativeTransverseTube F hq (g p + C.cone.data.γ - bufferEta D hp hq ε)
+            (g q - C.cone.data.ν + bufferEta D hp hq ε) (g q - C.cone.data.ν) ∩
+          {x |
+            0 <
+              C.cone.σ *
+                CancelModel.uq ⋯ ⋯
+                  (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)})
+  but is expected to have type
+    Decidable
+      (↑(D.chart p hp).χ y ∈
+        NativeTransverseFieldTargets.nativeTransverseTube F hq
+            (g p + C.cone.data.γ -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2)
+            (g q - C.cone.data.ν +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2)
+            (g q - C.cone.data.ν) ∩
+          {x |
+            0 <
+              C.cone.σ *
+                CancelModel.uq ⋯ ⋯
+                  (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)})
+  in the application
+    @ite (Fin 5 → ℝ)
+      (↑(D.chart p hp).χ y ∈
+        NativeTransverseFieldTargets.nativeTransverseTube F hq
+            (g p + C.cone.data.γ -
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2)
+            (g q - C.cone.data.ν +
+              min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+                2)
+            (g q - C.cone.data.ν) ∩
+          {x |
+            0 <
+              C.cone.σ *
+                CancelModel.uq ⋯ ⋯
+                  (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)})
+      ((NativeTransverseFieldTargets.nativeTransverseTube F hq (g p + C.cone.data.γ - bufferEta D hp hq ε)
+            (g q - C.cone.data.ν + bufferEta D hp hq ε) (g q - C.cone.data.ν)).decidableInter
+        {x |
+          0 <
+            C.cone.σ *
+              CancelModel.uq ⋯ ⋯
+                (NativeTransverseFieldTargets.nativeTransverseCoordinates F hq (g q - C.cone.data.ν) x)}
+        (↑(D.chart p hp).χ y))

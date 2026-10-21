@@ -1,0 +1,133 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qaxis_nonzero/source/NativeQAxisNonzero.lean:199:113: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+inst✝ : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hv : CellAttachment.posPart ⋯ y = 0
+k : NativeCancelFieldAssembly.Parameters D F hp hq := canonicalFieldParameters D F hp hq hg hε hchart hlt C
+B : AxisData D F hp hq := C.cone.data
+η : ℝ := bufferEta D hp hq ε
+x : ↑(CappedCylinder ↑U) := ↑(D.chart q hq).χ y
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+hνe : B.ν = upperEps D hq ε
+hγe : B.γ = lowerEps D hp ε
+hν : 0 < B.ν
+hγ : 0 < B.γ
+hη : 0 < η
+hνε : B.ν < ε
+hγε : B.γ < ε
+hηr : η < B.ν - (D.chart q hq).r₀ ^ 2 / 2
+hηl : η < B.γ - (D.chart p hp).r₀ ^ 2 / 2
+hclt : g p + B.γ < g q - B.ν
+hsl : a < g p + B.γ - η
+hsr : g q - B.ν + η < b
+hlo : B.lo = g p + B.γ - η
+hhi : B.hi = g q - B.ν + η
+hreg : g ⁻¹' Ioo (g p + B.γ - η) (g q - B.ν + η) ⊆ F.regularFlowDomain (g q - B.ν)
+hab : g q - B.ν ∈ Ioo a b
+hlh : g q - B.ν ∈ Ioo (g p + B.γ - η) (g q - B.ν + η)
+hhiq : g q - B.ν + η < g q
+hσ : C.cone.σ = 1 ∨ C.cone.σ = -1
+hσne : C.cone.σ ≠ 0
+hσsq : C.cone.σ * C.cone.σ = 1
+hyrm : morseNorm 5 y < D.rm q hq
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hsymm : ↑(D.chart q hq).χ.symm x = y
+hfx : g x = g q - CancelModel.uq ⋯ ⋯ y ^ 2 / 2
+hTiff : x ∈ k.middle.orientedTube ↔ x ∈ B.orientedTube C.cone.σ
+hγhalf : ε / 2 < B.γ
+hνhalf : ε / 2 < B.ν
+hηhalf : η < ε / 2
+stay_of_band :
+  g x ∈ Ioo (g p + B.γ - η) (g q - B.ν + η) → ∀ s ∈ uIcc 0 (g x - (g q - B.ν)), F.flow s x ∈ qChartBall D q hq
+horient :
+  g x ∈ Ioo (g p + B.γ - η) (g q - B.ν + η) →
+    (0 < C.cone.σ * CancelModel.uq ⋯ ⋯ y ↔
+      0 < C.cone.σ * CancelModel.uq ⋯ ⋯ (nativeTransverseCoordinates F hq (g q - B.ν) x))
+hUA : k.uA = √(2 * B.ν - η / 2)
+hUB : k.uB = √(2 * B.ν + η / 2)
+hUAarg : 0 < 2 * B.ν - η / 2
+hUA0 : 0 < k.uA
+hUB0 : 0 ≤ k.uB
+hUAsq : k.uA ^ 2 = 2 * B.ν - η / 2
+hUBsq : k.uB ^ 2 = 2 * B.ν + η / 2
+hUAB : k.uA < k.uB
+hm : ∀ (z : Fin 5 → ℝ), ModelField.theta (D.chart q hq).r₀ z * morseNorm 5 z < k.mprime
+hρBeq : B.ρB = √(2 * B.γ + η / 2)
+hρBsq : B.ρB ^ 2 = 2 * B.γ + η / 2
+hT : x ∈ k.middle.orientedTube
+hb : g x ∈ Ioo (g p + B.γ - η) (g q - B.ν + η)
+htube : x ∈ nativeTransverseTube F hq (g p + B.γ - η) (g q - B.ν + η) (g q - B.ν)
+hσu : 0 < C.cone.σ * CancelModel.uq ⋯ ⋯ y
+μ : ℝ
+left✝ : 0 < μ
+hμ : nativeTransverseZeta F hq (g q - B.ν) (↑(D.chart q hq).χ y) = μ • CellAttachment.posPart ⋯ y
+hζ : nativeTransverseZeta F hq (g q - B.ν) x = 0
+hZfield : nativeTransverseField F hq (g q - B.ν) B.ν x = 0
+hZ : k.qChartZ y = 0
+hβm : k.middle.β x = 1
+hβq : CancelModel.βq ⋯ ⋯ k.middle.δ k.τ k.middle.σ y = 1
+hπ : F.π (g q - B.ν) x = ↑(D.chart q hq).χ B.u₀
+hlevel : g p + B.γ + η / 4 ≤ g x
+hψsum :
+  CancelModel.ψq ⋯ ⋯ k.uA k.uB y +
+      CancelModel.plateau (g p + B.γ - η / 4) (g p + B.γ + η / 4) (g q - B.ν - η / 4) (g q - B.ν + η / 4)
+        (g q - CancelModel.uq ⋯ ⋯ y ^ 2 / 2) =
+    1
+hψq : CancelModel.ψq ⋯ ⋯ k.uA k.uB y = 1 - k.middle.ψ x
+habs : C.cone.σ * CancelModel.uq ⋯ ⋯ y = morseNorm 5 y
+hθu : 0 < ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y
+hineq :
+  ModelField.theta (D.chart q hq).r₀ y * morseNorm 5 y * (2 * (1 - k.middle.ψ x) - 1) - k.mprime * (1 - k.middle.ψ x) <
+    0
+hzero :
+  ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+      ((2 * (k.middle.β x * k.middle.ψ x)) • -ModelField.modelField (D.chart q hq).k k.rq y +
+        (2 * (k.middle.lam * (k.middle.β' x * k.middle.ψ' x))) • k.qChartZ y) =
+    0
+hu :
+  ModelField.theta k.rq y * CancelModel.uq ⋯ ⋯ y + -(k.middle.σ * k.mprime * (1 - k.middle.ψ x)) +
+      2 * k.middle.ψ x * -(ModelField.theta k.rq y * CancelModel.uq ⋯ ⋯ y) =
+    0
+⊢ ModelField.theta (D.chart q hq).r₀ y * CancelModel.uq ⋯ ⋯ y -
+          ModelField.theta (D.chart q hq).r₀ y * CancelModel.uq ⋯ ⋯ y * k.middle.ψ x * 2 -
+        C.cone.σ * k.mprime +
+      C.cone.σ * k.mprime * k.middle.ψ x =
+    -(CancelModel.uq ⋯ ⋯ y * k.middle.ψ x * ModelField.theta k.rq y * 2) +
+          CancelModel.uq ⋯ ⋯ y * ModelField.theta k.rq y +
+        k.mprime * k.middle.ψ x * k.middle.σ -
+      k.mprime * k.middle.σ
