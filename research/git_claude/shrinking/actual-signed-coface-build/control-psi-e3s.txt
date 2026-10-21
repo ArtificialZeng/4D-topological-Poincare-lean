@@ -1,0 +1,55 @@
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/ControlPsi_e3s.lean:13:58: error: unsolved goals
+s : Bool
+⊢ ∃ Φ,
+    (∀ (a b : AddCircle 1) (b_1 : (a, b) ∈ TorusCore.torSurf),
+        ↑(Φ (⟨(a, b), b_1⟩, 0)) = ↑((TorusCore.floorSurfHomeo (s ^^ true)).symm ⟨(a, b), b_1⟩)) ∧
+      (∀ (a b : AddCircle 1) (b_1 : (a, b) ∈ TorusCore.torSurf),
+          ↑(Φ (⟨(a, b), b_1⟩, 1)) =
+            TargetWindowProduct.windowR s
+              ↑((TorusCore.floorSurfHomeo (s ^^ true)).symm (TargetWindowProduct.rhoSurf s ⟨(a, b), b_1⟩))) ∧
+        ∀ (a : ℝ) (b : ℂ) (b_1 : (a, b) ∈ TorusCore.floorSurf !s),
+          ‖b‖ = 8 →
+            ∀ (a_2 : ℝ) (hp : 0 ≤ a_2) (hq : a_2 ≤ 1),
+              ↑(Φ ((TorusCore.floorSurfHomeo (s ^^ true)) ⟨(a, b), ⋯⟩, ⟨a_2, ⋯⟩)) = (TorusCore.thF' + a_2 / 2, b)
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/ControlPsi_e3s.lean:21:38: error: Tactic `rfl` failed: The left-hand side
+  cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a))
+is not definitionally equal to the right-hand side
+  cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true (!s) a))
+
+s : Bool
+hΦ : TargetWindowProduct.FullProductExists s
+ψ : ↑(actualBoundary s) ≃ₜ ↑(BoundarySphere 1)
+left✝ :
+  ∀ (a : FiniteKinkPorts.OuterTorus 1),
+    ψ
+        ⟨(FiniteSingleCancellation.filledToSingle (sgn s)) (CassonDesignRealization.ArbitraryFinite.outerIn (sgn s) a),
+          ⋯⟩ =
+      parentOuter a
+hC :
+  ∀ (a : Parameters),
+    ↑(ψ ⟨(FiniteSingleCancellation.filledToSingle (sgn s)) (childPoint (sgn s) 0 (cofaceParam 0 a)), ⋯⟩) =
+      cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a))
+a : Parameters
+⊢ cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a)) =
+    cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true (!s) a))
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/ControlPsi_e3s.lean:29:38: error: Tactic `rfl` failed: The left-hand side
+  cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a))
+is not definitionally equal to the right-hand side
+  cofaceParam 1 (signedTubeParam₀ (s ^^ false) (parameterGauge true s a))
+
+s : Bool
+hΦ : TargetWindowProduct.FullProductExists s
+ψ : ↑(actualBoundary s) ≃ₜ ↑(BoundarySphere 1)
+left✝ :
+  ∀ (a : FiniteKinkPorts.OuterTorus 1),
+    ψ
+        ⟨(FiniteSingleCancellation.filledToSingle (sgn s)) (CassonDesignRealization.ArbitraryFinite.outerIn (sgn s) a),
+          ⋯⟩ =
+      parentOuter a
+hC :
+  ∀ (a : Parameters),
+    ↑(ψ ⟨(FiniteSingleCancellation.filledToSingle (sgn s)) (childPoint (sgn s) 0 (cofaceParam 0 a)), ⋯⟩) =
+      cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a))
+a : Parameters
+⊢ cofaceParam 1 (signedTubeParam₀ (s ^^ true) (parameterGauge true s a)) =
+    cofaceParam 1 (signedTubeParam₀ (s ^^ false) (parameterGauge true s a))

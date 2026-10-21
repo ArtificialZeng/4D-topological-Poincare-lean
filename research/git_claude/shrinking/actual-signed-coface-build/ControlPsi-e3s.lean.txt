@@ -1,0 +1,31 @@
+import ActualBoundaryPsiAssembly
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualFilledCutBallBoundary
+open Poincare4D.CassonDesignRealization.ArbitraryFinite (CompactHandle)
+
+/-- CONTROL 1 (must fail): the checkpoint claimed WITHOUT Codex's window product. -/
+theorem control_no_product : CorrectedSignedFramedCheckpoint true :=
+  corrected_signed_framed_checkpoint_of_product (fun s => by unfold TargetWindowProduct.FullProductExists; simp)
+
+/-- CONTROL 2 (must fail): ψ claimed with the opposite normal gauge `reverseNormal = !s`. -/
+theorem control_wrong_normal (s : Bool) (hΦ : TargetWindowProduct.FullProductExists s) :
+    ∃ ψ : actualBoundary s ≃ₜ BoundarySphere 1,
+      (∀ a : Parameters, (ψ ⟨_, filledToSingle_coface_mem s a⟩ : CompactHandle 1) =
+        cofaceParam 1 (signedTubeParam₀ (xor s true) (parameterGauge true (!s) a))) := by
+  obtain ⟨ψ, _, hC⟩ := exists_actual_boundary_psi_gauge s hΦ
+  exact ⟨ψ, fun a => (hC a).trans (by rfl)⟩
+
+/-- CONTROL 3 (must fail): ψ claimed with the opposite chirality `xor s false`. -/
+theorem control_wrong_chirality (s : Bool) (hΦ : TargetWindowProduct.FullProductExists s) :
+    ∃ ψ : actualBoundary s ≃ₜ BoundarySphere 1,
+      (∀ a : Parameters, (ψ ⟨_, filledToSingle_coface_mem s a⟩ : CompactHandle 1) =
+        cofaceParam 1 (signedTubeParam₀ (xor s false) (parameterGauge true s a))) := by
+  obtain ⟨ψ, _, hC⟩ := exists_actual_boundary_psi_gauge s hΦ
+  exact ⟨ψ, fun a => (hC a).trans (by rfl)⟩
+
+end Poincare4D.ActualBoundaryPsi
