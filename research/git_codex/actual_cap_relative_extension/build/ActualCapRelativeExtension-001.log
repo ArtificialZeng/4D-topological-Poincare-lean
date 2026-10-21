@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:135:25: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:136:2: error: Tactic `rfl` failed: The left-hand side
+  (finitePair sign)
+    ((childrenInclusion sign (fun x => 0) fun x => Fin.elim0)
+      ⟨k, (if True then zeroChildAction m h else Homeomorph.refl ZeroChild) ((capCoordinates m) x)⟩)
+is not definitionally equal to the right-hand side
+  (cap sign k m) (h x)
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+m : ℕ
+h : CompactHandle m ≃ₜ CompactHandle m
+hh : FixesOuter h
+x : CompactHandle m
+⊢ (finitePair sign)
+      ((childrenInclusion sign (fun x => 0) fun x => Fin.elim0)
+        ⟨k, (if True then zeroChildAction m h else Homeomorph.refl ZeroChild) ((capCoordinates m) x)⟩) =
+    (cap sign k m) (h x)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:135:25: warning: This simp argument is unused:
+  if_pos rfl
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [portAction, zeroChildAction_coordinates]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:135:37: warning: This simp argument is unused:
+  zeroChildAction_coordinates
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [portAction, if_pos rfl]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:148:25: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_relative_extension/ActualCapRelativeExtension.lean:163:75: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+m : ℕ
+h : CompactHandle m ≃ₜ CompactHandle m
+hh : FixesOuter h
+a : FiniteKinkPorts.OuterTorus n
+⊢ (block sign) (FiniteCorrectedOuterMark.correctedMark sign a) = ↑(parentOuterN a)
