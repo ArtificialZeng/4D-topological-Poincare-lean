@@ -1589145,6 +1589145,22 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-21T00:56:09.387965+00:00",
+      "kind": "author_compiled",
+      "task": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+      "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+      "record_sha256": "6f5f98ec3e1f86523edb322f7f2387ca1c11b1382d1fd5beec517c7afc24e0b9"
+    },
+    {
+      "at": "2026-10-21T00:56:09.388076+00:00",
+      "kind": "dsh_metadata_only_recovery",
+      "task": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+      "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+      "runtime": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/.git/proof-orchestrator/dsh-queue/DS-162-ACTUAL-QUARTER-CORNER-MARKINGS-01defc15eef44b69893ea52cd587ae7d",
+      "model_rerun": false,
+      "math_source_changed": false
     }
   ],
   "milestones": [
@@ -1590072,7 +1590088,7 @@
       "deepseek": 4
     }
   },
-  "updated_at": "2026-10-21T00:54:03.059164+00:00",
+  "updated_at": "2026-10-21T00:56:09.388087+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1626403,15 +1626419,15 @@
         }
       ],
       "sources": [],
-      "state": "BLOCKED",
-      "status": "THREE_ORIGINAL_CENTRAL_EDGE_CORNER_MARKINGS_READY",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ALL3_STD3_METADATA_RECOVERED_NO_MODEL_RETRY",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "three-original-quarter-lift-floor-corners-identify-central-axis-edge-endpoints",
       "theorem_statement": "# DS162: THREE exact original floor corner markings\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/. DS161ae342af0 actuallycompleted and used; do notredoinnercircle. Fullquarterimage was actuallyproved byCodex7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0, ALL43/std3, so do not reopenthat task or DS160draft. Newthreecorner values are required by current true2D/3D markedboundaryrectification, not numericalbusywork: they identify endpoints of three distinct centralaxis edges. Codex separatelyconstructs targetaxisintervals andmaps; you supply ORIGINALfloorinversevaluesonly.\n\nImport ActualQuarterFloorImage (alreadycompiled, environmentready). Module ActualQuarterCornerMarkings; namespace Poincare4D.ActualQuarterCornerMarkings. Open Complex,Set,Metric,Topology, Poincare4D.ActualPuncturedTorusQuadrant, Poincare4D.ActualBoundaryPsi.TorusCore, Poincare4D.BingShrinking.Whitehead.\nLet c=xor s true. For w:quarterLift, use the ORIGINAL quarterMap (underlyingpi). Prove three theorems, ambientRealxComplex equality, no extra homeomorphism/cert assumptions:\n1 floor_corner_left(s)(w)(h:(w:Complex)=-(1/2:Complex)*I):\n (((floorSurfHomeo c).symm(quarterMap w):floorSurf c):Real×Complex)=(thF',0).\n2 floor_corner_inner(s)(w)(h:(w:Complex)=(1/2:Complex)-(1/2:Complex)*I):\n originalinverse=(2*Real.pi+thetaA+(1-(1/32:Real))/128,0).\n3 floor_corner_outer(s)(w)(h:(w:Complex)=(1/2:Complex)):\n originalinverse=(2*Real.pi+thetaA+(1+(1/32:Real))/128,0).\nUse actual Greek thetaA identifier fromimport. IMPORTANT thF' is realunwrappedfloor; DO NOT substitutethF (rawphase -1/4). Bothsigns internallyvia c, actual map unchanged.\n\nDirect exactactual sources, NOT guessed names or globalfind: /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_punctured_torus_quarter_image/source/ActualQuarterBandSigns.lean exports bandX_cA, phiA_cA(Greek), sW1_lt_cA,cA_lt_sW2,cA_mem_Icc, bandPt_snd_hookA. Its namespace is SAME Poincare4D.ActualPuncturedTorusQuadrant, not TorusCore. /same/source/ActualQuarterFloorImage.lean exports quarterLiftHomeomorph,rangequarterMap; do notread/reprovetheirproofs.\nOptionalactualClaude files only /Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/ActualBoundaryPsiTorusChartFloor.lean (quadLift_c1,c1X), ActualBoundaryPsiTorusChartBand.lean (bandChart,bandX,angCls_eq/neg), ActualBoundaryPsiTorusChartSurf.lean (bandPt,bandLev,Bpar, floorSurfHomeo_apply, surfChart_page/band). The file prefix ActualBoundaryPsi is mandatory. There is noActualTorusCore.lean; nofind/grep wholeproject/version/auth/model/receiptsurveys. Need definitions? readthese4exactpaths at namedsymbols. Allobjectsarealreadyimported.\n\nConcrete plan analogous yoursuccessfulDS161:\n- For firstcorner take x=(thF',0) inpagePart thenfloorSurf. floorChart0=pi(quadLift0) from floorChart_eq forfloorQ falsefalse; quadLift_c1(x=0) gives re=c1X0=0,im=-1/2. Hence originalhomeo(x)=quarterMap w; invert asDS161.\n- Second/third take x=bandPt c(cA,-2) orbandPt c(cA,2). ActualBpar followscA_mem_Icc andnorm(-/+2)=2. surfChart_band givesbandChart, bandX_cA givesX=1/2; angCls(bconj c(-/+2)) givesY=-1/2/0 usingangCls_eq orangCls_neg(positive2). Thusactualhomeo(x)=quarterMapw. Invert; compute x via bandLev branches (sW1<cA<sW2) and phiA_cA=0. wtepsilon/wtr actualconstants give level2pi+thetaA+(1-/+1/32)/128, spatialzero. bandPt_snd_hookA alreadyproved; don't rederivetubeChart. BothBoolc on realnormals±2 reduce bconj toidentity.\n- Complexarg/cast numeric errors ordinaryLean repair, not auth. Existing successful DS161 inverse pattern is usabletemplate.\n\nImmediatelycreate realownmodule andcompile python3 environment/build.py ActualQuarterCornerMarkings; no standaloneprobes. Scopeone module+Audit, freeze promptly afterthree actualtheorems. ONEfinalALL/std3/safety+#printthree afterlastsourcecompile. BeginREPORT/READY bystep20; finalsuccessfulreceipt/log/sourcebeforeaftermatch. READY_FOR_COMMIT.json exactprojectrelativefiles/source_files inclAudit +env/helper/REPORT/READY/currentreceiptlogs, noobjects/caches/secrets; rootGit. No Git/Engine/UI/othersourcewrites/dependencyrebuild/account/model/API/security/budgetchange or sorry/newaxiom/unsafe/partial/implementedBy. Originalgoalongoing; thispacketdoesnotassertfullPhi/psi/Casson/DET/Poincare. FirstPASSimmediatelyusableduringmetadata.\n",
       "prompt_path": "coord/dispatch/deepseek-actual-quarter-corner-markings/PROMPT.txt",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'",
-      "updated_at": "2026-10-21T00:54:03.059151+00:00",
+      "next_step": "Actual author main004/Audit001 passed before step limit; root recovered only missing handoff metadata. Use original corner values immediately, milestone review separate.",
+      "updated_at": "2026-10-21T00:56:09.388025+00:00",
       "history": [
         {
           "from": "READY",
@@ -1626424,9 +1626440,116 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'",
           "at": "2026-10-21T00:54:03.059154+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Actual author main004/Audit001 passed before step limit; root recovered only missing handoff metadata. Use original corner values immediately, milestone review separate.",
+          "at": "2026-10-21T00:56:09.388028+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS": {
+          "994796beade38db6b86762ed3e5cd2451c9f102d": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+            "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+            "base_sha": "ae342af0c6aaaa945efc1687e96881528c98a0cc",
+            "sources": {
+              "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/Audit.lean": "d692e99701694a373ad040c4985d4d69d0cd3e284600a5b4e88678f3936cbd79",
+              "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/ActualQuarterCornerMarkings.lean": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d"
+            },
+            "build": {
+              "module": "ActualQuarterCornerMarkings",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/source/ActualQuarterCornerMarkings.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/objects/ActualQuarterCornerMarkings.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings",
+              "started_at": "2026-10-21T00:53:36.786201+00:00",
+              "finished_at": "2026-10-21T00:53:45.604373+00:00",
+              "exit_code": 0,
+              "source_sha256": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d",
+              "source_sha256_after": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/objects/ActualQuarterCornerMarkings.olean",
+              "olean_sha256": "f517f4fbcd092a66489cb3164e28fe3142c602c9ccc073990890473e6f4607a4"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+                "candidate_sha": "7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0"
+              }
+            ],
+            "record_sha256": "6f5f98ec3e1f86523edb322f7f2387ca1c11b1382d1fd5beec517c7afc24e0b9",
+            "recorded_at": "2026-10-21T00:56:09.387658+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS": "994796beade38db6b86762ed3e5cd2451c9f102d"
+      },
+      "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+      "base_sha": "ae342af0c6aaaa945efc1687e96881528c98a0cc",
+      "host_commit": {
+        "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+        "base_sha": "ae342af0c6aaaa945efc1687e96881528c98a0cc",
+        "sources": {
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/Audit.lean": "d692e99701694a373ad040c4985d4d69d0cd3e284600a5b4e88678f3936cbd79",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/ActualQuarterCornerMarkings.lean": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d"
+        },
+        "build": {
+          "module": "ActualQuarterCornerMarkings",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/source/ActualQuarterCornerMarkings.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/objects/ActualQuarterCornerMarkings.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings",
+          "started_at": "2026-10-21T00:53:36.786201+00:00",
+          "finished_at": "2026-10-21T00:53:45.604373+00:00",
+          "exit_code": 0,
+          "source_sha256": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d",
+          "source_sha256_after": "568b33e439f0649c315b192502af2519d8964f03cbed6f132d5e8c94b7ce670d",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-004.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/objects/ActualQuarterCornerMarkings.olean",
+          "olean_sha256": "f517f4fbcd092a66489cb3164e28fe3142c602c9ccc073990890473e6f4607a4"
+        },
+        "next_step": "Use these three actual original floor inverse corner values in the same marked-cell boundary construction; do not repeat DS160 full image, DS161 innercircle, whole-edge parameterizations, or claim FullProductExists.",
+        "manifest_sha256": "64bbc5a8c8bc86bee948b37b6c913e7d41ac0a30c9dad7b15f31627f0deff36a",
+        "committed_files": [
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/REPORT.md",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-001.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-001.log",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-002.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-002.log",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-003.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-003.log",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-004.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/ActualQuarterCornerMarkings-004.log",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/Audit-001.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/build/Audit-001.log",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/environment/build.py",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/environment/environment.json",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/ActualQuarterCornerMarkings.lean",
+          "research/git_deepseek/DS-162-actual-quarter-corner-markings/source/Audit.lean"
+        ]
+      }
     },
     "development-pull-2ac8a8a0b0f947d5813409c16beb99dc": {
       "status": "HANDED_OFF",
@@ -1627896,6 +1628019,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "bf64116de1f42da5387bb6b3f020705314f4ef2ec1b72ccc6bd7efd74d28679b",
       "updated_at": "2026-10-21T00:49:42.410142+00:00"
+    },
+    "three-original-quarter-lift-floor-corners-identify-central-axis-edge-endpoints": {
+      "task_id": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+      "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "6f5f98ec3e1f86523edb322f7f2387ca1c11b1382d1fd5beec517c7afc24e0b9",
+      "updated_at": "2026-10-21T00:56:09.387932+00:00"
     }
   },
   "dispatch_context_policy": {

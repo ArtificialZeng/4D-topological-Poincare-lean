@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:54:04.133197+00:00
+Updated: 2026-10-21T00:56:10.540047+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -830,7 +830,7 @@ External reservation CX-ACTUAL-PUNCTURED-TORUS-QUADRANT-SEED: AUTHOR_COMPILED_JO
 External reservation DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING: EXACT_ORIGINAL_OUTER_FACE_CONSUMER_READY — 
 External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: AUTHOR_COMPILED — 
 External reservation development-pull-fcab3a1ee2224e4685c05c8938ebe3fe: HANDED_OFF — Author compiled ae342af0c6aaaa945efc1687e96881528c98a0cc
-External reservation DS-162-ACTUAL-QUARTER-CORNER-MARKINGS: THREE_ORIGINAL_CENTRAL_EDGE_CORNER_MARKINGS_READY — 
+External reservation DS-162-ACTUAL-QUARTER-CORNER-MARKINGS: AUTHOR_COMPILED_ALL3_STD3_METADATA_RECOVERED_NO_MODEL_RETRY — 
 External reservation development-pull-2ac8a8a0b0f947d5813409c16beb99dc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
