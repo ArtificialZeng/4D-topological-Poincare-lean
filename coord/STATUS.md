@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T10:00:06.576715+00:00
+Updated: 2026-10-21T10:00:40.744170+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,12 +43,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-181-NATIVE-SHRINK-BASIN | deepseek | READY | Implement exactnative proof with resolved operators/local scalarhelpers; no repeated broadAPIsearch. If no mathematical source progress after guidedcall, transfer concrete gap to Codex. |
+| DS-181-NATIVE-SHRINK-BASIN | deepseek | CLAIMED | Development pull claim development-pull-88cacc3c77ad42ffa8af624df3541a2d |
 | CL-NATIVE-INDEXZERO-BASIN-CUTOFF | claude | READY | Actual existing author must ACK/read/start; packet alone not running. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-181-NATIVE-SHRINK-BASIN |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -914,6 +914,7 @@ External reservation development-pull-c77f8cd042ee4806810a44a2cc278bc7: HANDED_O
 External reservation DS-181-NATIVE-SHRINK-BASIN: READY_ONE_CONCRETE_GUIDED_CONTINUATION — 
 External reservation development-pull-02984f3e13af4430bf0235d087c965ce: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-181-native-shrink-basin/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-INDEXZERO-BASIN-CUTOFF: READY_ACTUAL_WHOLE_BASIN_CUTOFF_FOR_NATIVE_RAISE_P — 
+External reservation development-pull-88cacc3c77ad42ffa8af624df3541a2d: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
