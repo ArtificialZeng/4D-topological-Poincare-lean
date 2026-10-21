@@ -1592697,6 +1592697,27 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-21",
       "daily_calls": 50
+    },
+    {
+      "at": "2026-10-21T18:18:30.454299+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-P-INNER-ANGULAR-EXIT",
+      "candidate_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+      "record_sha256": "4952fb4e0cacba9f319e83b55f2870e2252c3abc8c84c382d04f51794904980b"
+    },
+    {
+      "at": "2026-10-21T18:18:30.997296+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL",
+      "candidate_sha": "c2f939ca3010774b9ef5a7a68841d59013ff2342",
+      "record_sha256": "83840c4bda5c85a9ce1e0e13c9ab171e43e027cbf2db017918230e2c5c9e1495"
+    },
+    {
+      "at": "2026-10-21T18:18:30.997328+00:00",
+      "kind": "two_actual_geometry_candidates_frozen_for_substantive_peer",
+      "p_inner_exit_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+      "actual_source_boundary_sha": "c2f939ca3010774b9ef5a7a68841d59013ff2342",
+      "original_complete": false
     }
   ],
   "milestones": [
@@ -1593686,7 +1593707,7 @@
       "deepseek": 50
     }
   },
-  "updated_at": "2026-10-21T18:16:54.577736+00:00",
+  "updated_at": "2026-10-21T18:18:30.997331+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1641982,6 +1642003,175 @@
       ],
       "claimed_at": "2026-10-21T18:16:52.731961+00:00",
       "reason": "Explicit development pull claim"
+    },
+    "CX-NATIVE-P-INNER-ANGULAR-EXIT": {
+      "id": "CX-NATIVE-P-INNER-ANGULAR-EXIT",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ACTUAL_P_INNER_ANGULAR_EXIT_SAME_RHO_CONTROLS",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_p_inner_angular_exit/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-P-RADIAL-SIGN",
+        "CX-NATIVE-PAXIS-POSITIVE-VELOCITY",
+        "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE"
+      ],
+      "candidate_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+      "base_sha": "cafcc537b7d722e4ef22d47a43a0858f9179c090",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "import NativePAxisPositiveVelocity\nimport NativePRadialSignTarget\n\n/-! Exact actual same-S inner-angular finite-exit target. The final raw\ntarget has no radial-sign certificate premise; its conditional core is\nkept separately explicit until the actual sign producer is supplied. -/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativePInnerAngularExitTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen CanonicalCancelConsts CancelBufferCone GoodCancelConsts NativeFullCancelConstsTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\nsection Regions\nvariable [T2Space P] {p q : CappedCylinder (U:Set P)}\n  {D : GradientLikeStrip fiveModel g a b {p,q}} {F : RelativeGradientFlow D}\n  {hp : p∈({p,q}:Finset (CappedCylinder (U:Set P)))}\n  {hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))} {ε : ℝ}\n\ndef pInnerAngularCoordinates (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε) (ρs : ℝ) : Set (Fin 5→ℝ) :=\n  {y | morseNorm 5 y≤ρs ∨\n    (ρs≤morseNorm 5 y ∧ morseNorm 5 y≤C.data.ρB ∧\n      K.τ^2/4≤CancelModel.axialDefect C.e₁ y)}\n\n/-- Literal reference CancelFlow1423--1425 on the original p chart. -/\ndef pInnerAngularRegion (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε) (ρs : ℝ) : Set (CappedCylinder (U:Set P)) :=\n  (D.chart p hp).χ '' pInnerAngularCoordinates C K ρs\nend Regions\n\n/-- Same original W/D/F/C/K and already-produced Good. Phi is any genuine\nFlow of THIS actual field. All compactness and derivative facts, the radius,\nand finite exit are outputs; no H/sign/exit/Boundaryless input is added. -/\ndef nativePInnerAngularExitTarget [_instT2 : T2Space P] : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)\n    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}\n    (hε : 0<ε)\n    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)\n    (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)\n    (K : NativeFullCancelConsts C.data C.σ ε)\n    (_G : NativeGood C K hg hε hchart hlt)\n    (Φ : Flow ℝ (CappedCylinder (U:Set P))),\n    let k := GoodCancelConsts.parameters C K hg hε hchart hlt\n    (∀ z, IsMIntegralCurve (fun t=>Φ t z) k.field) →\n    ∃ ρs : ℝ, C.data.ρA≤ρs ∧ ρs<C.data.ρB ∧\n      ∀ x∈pInnerAngularRegion C K ρs,\n        ∃ t : ℝ, 0≤t ∧ Φ t x∉pInnerAngularRegion C K ρs\n\n#check @nativePInnerAngularExitTarget\n#print nativePInnerAngularExitTarget\nend Poincare4D.NativeRelativeCriticalSwap.NativePInnerAngularExitTargets\n",
+      "full_parent_target_proved": true,
+      "next_step": "One substantive assembled peer review, then actual first-hit p axial annulus; exit A is not pball exit or middle entry.",
+      "development_candidates": {
+        "CX-NATIVE-P-INNER-ANGULAR-EXIT": {
+          "a54676b4f50d1255cc281004fd92d9858511e48d": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-P-INNER-ANGULAR-EXIT",
+            "candidate_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+            "base_sha": "cafcc537b7d722e4ef22d47a43a0858f9179c090",
+            "sources": {
+              "research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExitFinal.lean": "a412790be9ef6aca93b42a780d49f8ac17d37ffa62ceeaafe604f570456f346c",
+              "research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExitTarget.lean": "214ec4ccd39ca84c83bb5d115deb6b4b51161ae2430df5da1f21771de52c1655",
+              "research/git_codex/native_cancel_p_inner_angular_exit/source/NativePInnerAngularExit.lean": "1be0c4da413911ed86541a9e0e3f9dbe8c38aa4f5ef2b714c8bde857032684f1",
+              "research/git_codex/native_cancel_p_inner_angular_exit/source/AuditPInnerAngularExit.lean": "896f9735bf5549406fb57a522c70554de59797958e397388d2085a63d80e76a5"
+            },
+            "build": {
+              "module": "AuditPInnerAngularExit",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/source/AuditPInnerAngularExit.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/objects/AuditPInnerAngularExit.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit",
+              "started_at": "2026-10-21T18:12:16.816319+00:00",
+              "finished_at": "2026-10-21T18:15:30.322400+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "896f9735bf5549406fb57a522c70554de59797958e397388d2085a63d80e76a5",
+              "source_sha256_after": "896f9735bf5549406fb57a522c70554de59797958e397388d2085a63d80e76a5",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/build/AuditPInnerAngularExit-001.source.lean.txt",
+              "source_snapshot_sha256": "896f9735bf5549406fb57a522c70554de59797958e397388d2085a63d80e76a5",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/build/AuditPInnerAngularExit-001.log",
+              "log_sha256": "77f19c9879f7f886484dee4ce49b4af1fc89715cd283de389ff67aa1411ef0f6",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/environment/environment.json",
+              "environment_sha256": "8ed34ddddbd86806db99b79f8b6f75ae06bad2ef19ad60145dc7b7a63e18dbe6",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_inner_angular_exit/objects/AuditPInnerAngularExit.olean",
+              "olean_sha256": "db8db2b73ae5a80edc7e3a5f9e7cc02491aa01fefa1b535db4c0de374c70f61c"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CL-NATIVE-P-RADIAL-SIGN",
+                "candidate_sha": "a1b98ab5ff267d179dedefb1e4a4a275f43b9e14"
+              },
+              {
+                "task_id": "CX-NATIVE-PAXIS-POSITIVE-VELOCITY",
+                "candidate_sha": "05de8f0fdd418f76785e553236a7364efaf73e07"
+              },
+              {
+                "task_id": "CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE",
+                "candidate_sha": "e88fae4b889ade57dfd75f47c0af24c7f509b9a2"
+              }
+            ],
+            "record_sha256": "4952fb4e0cacba9f319e83b55f2870e2252c3abc8c84c382d04f51794904980b",
+            "recorded_at": "2026-10-21T18:18:30.453964+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-P-INNER-ANGULAR-EXIT": "a54676b4f50d1255cc281004fd92d9858511e48d"
+      }
+    },
+    "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL": {
+      "id": "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL",
+      "allowed_paths": [
+        "research/git_codex/preferred_framing_pants_boundary_cell/"
+      ],
+      "dependencies": [],
+      "candidate_sha": "c2f939ca3010774b9ef5a7a68841d59013ff2342",
+      "base_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "theorem_statement": "For each s:Bool, prove unchanged ActualCorrectedLongitudeAbelianNull.SourceBoundaryAbelianNull s on original sourceBoundaryElement/sourceBoundaryCircle/basepoint; actually apply existing correctedLongitude consumer. No successful boundary-word/nullity premise.",
+      "full_parent_target_proved": true,
+      "next_step": "One independent semantic review of original S/basepoint, orientations and actual boundary-word/transport; not P/ambient/Kirby/CH.",
+      "development_candidates": {
+        "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL": {
+          "c2f939ca3010774b9ef5a7a68841d59013ff2342": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL",
+            "candidate_sha": "c2f939ca3010774b9ef5a7a68841d59013ff2342",
+            "base_sha": "a54676b4f50d1255cc281004fd92d9858511e48d",
+            "sources": {
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsCircleTransport.lean": "6340b30d25988130bceff1b5a24a0ee40fb43faed3fb04bdf1ed893882f8bf17",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PantsBoundaryTarget.lean": "73d32894cdde6f636f259e3d9dd4094c6fbd5224a19dd222fb60d6314bd07a9b",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsBoundaryRelation.lean": "6be3ab4bf871c32bdf55dc585caa90f3fffabb2973a2b2470e1944ec201990a9",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryMaps.lean": "aea6bc73d0a59a7e880113851a909f71f15557214f06137e9ccfc3d7a74fd772",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsSemicircles.lean": "e6fe2e9592444f3501ed994aa4d43d7803b9c27c65f7fc221bba8a6bb82fcf34",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsGeometry.lean": "f8013e9c8650a2ada2d4e9e0c4894144c2eac915e8bc3252446c6fbd36fcb01f",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryTransport.lean": "0b6007ff2fe4ef9ac370f197239d9bc9cb2a97f8c24ca84875b8bb91bfc0bd8c",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PantsLibraryProbe.lean": "646a06515eaff1dd0de785e898f70674dd75b8968eaa91563e0b9a10e7f6135b",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedRoundPants.lean": "29b37c11c640efc7177eb31739c73dab59f796ea7a2704849d2786d8d8f32788",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryCell.lean": "fbe1d7b9eb5a478aa3caebc60136944422ee66c2e44a90b9a68551971b54b5fd",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PantsBasedComposition.lean": "1eb7a486da732bbd0dc224de22386cea9f9768e8eaeea862b013da6a1dd54810",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsRetractions.lean": "3b17a03e9418cbf30addc7c5f94af8a092f14b16de2bf963912be587ad9008f0",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/AuditPantsBoundaryCell.lean": "b192b774970c09cefd65ff4b31ab1ca1f1e156b413473614a3730c5a8112ff5e",
+              "research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsCircleInversion.lean": "dfa52594a83bf5af6f308ccf58b5effe4cc2d33bc914687ce35f3e2b335e60ab"
+            },
+            "build": {
+              "module": "AuditPantsBoundaryCell",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/AuditPantsBoundaryCell.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/objects/AuditPantsBoundaryCell.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell",
+              "started_at": "2026-10-21T18:12:38.489052+00:00",
+              "finished_at": "2026-10-21T18:12:43.626488+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "b192b774970c09cefd65ff4b31ab1ca1f1e156b413473614a3730c5a8112ff5e",
+              "source_sha256_after": "b192b774970c09cefd65ff4b31ab1ca1f1e156b413473614a3730c5a8112ff5e",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/build/AuditPantsBoundaryCell-001.source.lean.txt",
+              "source_snapshot_sha256": "b192b774970c09cefd65ff4b31ab1ca1f1e156b413473614a3730c5a8112ff5e",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/build/AuditPantsBoundaryCell-001.log",
+              "log_sha256": "601c4a625894b73118bed5b6f3765b6c8b6928ada8a31d4264b1c18efab5dac3",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/environment/environment.json",
+              "environment_sha256": "6c70c556a2a5850ea78bf1a8a1345fb0a2eded66bd0eecd6f5e6c1ea794b153d",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/objects/AuditPantsBoundaryCell.olean",
+              "olean_sha256": "88b6e9b689d1f7eaf0ceee94912ede7623c4ed77b84701ae5fcb85773295e871",
+              "inherited_commits": [
+                "15d2bcb897fa535f8d037bc664c70f666bbda043"
+              ],
+              "inherited_scope": "Previously frozen actual annulus endpoints and marked pants paths; faithful selected reference port and existing corrected-longitude consumer source pins remain explicit in PROVENANCE/manifest."
+            },
+            "dependency_pins": [],
+            "record_sha256": "83840c4bda5c85a9ce1e0e13c9ab171e43e027cbf2db017918230e2c5c9e1495",
+            "recorded_at": "2026-10-21T18:18:30.997280+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL": "c2f939ca3010774b9ef5a7a68841d59013ff2342"
+      }
     }
   },
   "recovery": {
