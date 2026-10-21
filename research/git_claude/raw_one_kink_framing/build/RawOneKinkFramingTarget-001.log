@@ -1,0 +1,19 @@
+def Poincare4D.RawOneKinkFramingTargets.rawOneKinkFillingMarkedTarget : Prop :=
+∀ (sign : Fin 1 → Bool),
+  ∃ h,
+    ∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus 1),
+      h
+          ((Poincare4D.FiniteKinkActualChildren.parentInclusion sign (fun x => 0) fun x => Fin.elim0)
+            (Poincare4D.FiniteCorrectedOuterMark.correctedMark sign a)) =
+        (⟨↑a.1, ⋯⟩, a.2)
+@[reducible] def Poincare4D.CoreCassonTarget.FilledParent : {n : ℕ} → (Fin n → Bool) → Type :=
+fun {n} sign => Poincare4D.FiniteKinkActualChildren.Next sign (fun x => 0) fun x => Fin.elim0
+def Poincare4D.FiniteKinkActualChildren.attachMap : {n : ℕ} →
+  (parentSign : Fin n → Bool) →
+    (count : Fin n → ℕ) →
+      (k : Fin n) →
+        C(Poincare4D.FiniteKinkPorts.OuterTorus (count k), Poincare4D.FiniteKinkActualChildren.Parent parentSign) :=
+fun {n} parentSign count k =>
+  (Poincare4D.FiniteKinkGeneratorTubes.tube parentSign k).comp
+    ↑(Poincare4D.FiniteOuterCoordinates.torusCoordinates (count k)
+        (Poincare4D.FiniteKinkGeneratorTubes.radius parentSign k) ⋯)
