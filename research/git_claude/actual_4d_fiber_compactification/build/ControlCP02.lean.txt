@@ -1,0 +1,30 @@
+import FiberBoundaryTrace
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualFiberCompactification
+
+open Set
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualDepthDesign (rootN)
+open Poincare4D.ActualResidualQuotient (TreeBranch)
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree)
+
+/-- CONTROL 1 (must fail): the WHOLE 4D branch fiber claimed to lie in the boundary (only its intersection is
+identified). -/
+theorem control_fiber_in_boundary (T : LevelTree) (b : TreeBranch T) :
+    (CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ⊆ boundarySet (rootN T) :=
+  val_image_branchFiber T b
+
+/-- CONTROL 2 (must fail): the preimage of the boundary image claimed to be the boundary alone (forgetting `L`). -/
+theorem control_preimage_boundary (T : LevelTree) :
+    (CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ⁻¹'
+        ((CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap '' boundarySet (rootN T)) =
+      boundarySet (rootN T) :=
+  preimage_boundaryImage T
+
+/-- CONTROL 3 (must fail): the open piece claimed compact. -/
+def control_open_compact (T : LevelTree) : CompactSpace (openPiece T) :=
+  inferInstance
+
+end Poincare4D.ActualFiberCompactification
