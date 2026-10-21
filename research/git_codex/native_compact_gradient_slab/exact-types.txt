@@ -1,0 +1,38 @@
+Actual official Lean4.35 #check and #print axioms output.
+Selected gate: build/AuditCompactGradientSlab-001.json
+
+@heightStrip_subset_support_union_crit : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  g ⁻¹' Icc a b ⊆ tsupport D.V ∪ ↑crit
+@isCompact_heightSlab_of_continuous : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  Continuous g → ∀ {c d : ℝ}, a ≤ c → d ≤ b → IsCompact (g ⁻¹' Icc c d)
+@isCompact_heightSlab : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {c d : ℝ}, a ≤ c → d ≤ b → IsCompact (g ⁻¹' Icc c d)
+@Poincare4D.NativeRelativeCriticalSwap.CompactGradientSlabSeed.assembly_compact_seed : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q}}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} {hp : p ∈ {p, q}} {hq : q ∈ {p, q}}
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq),
+  a ≤ k.middle.c₁ - k.middle.η / 2 →
+    k.middle.c₂ + k.middle.η / 2 ≤ b → IsCompact k.carrier ∧ IsCompact (tsupport k.field)
+'Poincare4D.NativeRelativeCriticalSwap.NativeCompactGradientSlab.isCompact_heightSlab' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.CompactGradientSlabSeed.assembly_compact_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

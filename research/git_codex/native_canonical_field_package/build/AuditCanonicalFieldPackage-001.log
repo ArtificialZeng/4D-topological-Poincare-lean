@@ -1,0 +1,40 @@
+AUDIT	_private.NativeCanonicalFieldPackage.0.Poincare4D.NativeRelativeCriticalSwap.CanonicalFieldPackage.fiveIsManifold	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.lowerEps.congr_simp	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CanonicalFieldPackage.exists_native_canonical_field	false	#[propext, Classical.choice, Quot.sound]
+COUNT	3
+CANONICAL_ACTUAL_FIELD_NO_SLAB_INPUT_STD3_SAFETY_PASS
+@Poincare4D.NativeRelativeCriticalSwap.CanonicalFieldPackage.exists_native_canonical_field : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g) (hp : p ∈ {p, q})
+  (hq : q ∈ {p, q}) {ε : ℝ} (hε : 0 < ε),
+  F.nativeGoodPairAt ε p q hp hq →
+    ∀
+      (hchart :
+        ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+          (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+      (hlt : g p + 2 * ε < g q),
+      ∃ C,
+        have k :=
+          Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε
+            hchart hlt C;
+        (ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+            (Poincare4D.ProperMorseHandleCharts.fiveModel.prod (modelWithCornersSelf ℝ (Fin 5 → ℝ))) ↑⊤ fun x =>
+            ⟨x, k.field x⟩) ∧
+          IsCompact k.carrier ∧
+            IsCompact (tsupport k.field) ∧
+              (tsupport fun x => k.field x - D.V x) ⊆ k.carrier ∧
+                (∀ x ∈ k.carrier, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                  (∀
+                      x ∈
+                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                      k.field x = D.V x) ∧
+                    ∀ x ∉ k.carrier, k.field x = D.V x
+'Poincare4D.NativeRelativeCriticalSwap.CanonicalFieldPackage.exists_native_canonical_field' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
