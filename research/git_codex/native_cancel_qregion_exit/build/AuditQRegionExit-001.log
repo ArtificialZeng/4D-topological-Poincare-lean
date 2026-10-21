@@ -1,0 +1,71 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitTargets.nativeQRegionExitTarget._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitTargets.nativeQRegionExitTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionExitTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitCore.nativeQRegionExitTarget_of_geometry	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionExit.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExit.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitTargets.nativeQRegionExitTarget._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExit.nativeQRegionExitTarget_proof	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionExitCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitCore.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitTargets.nativeQRegionExitTarget._proof_3	false	true	#[propext]
+MODULE	NativeQRegionExitTarget	5
+MODULE	NativeQRegionExitCore	2
+MODULE	NativeQRegionExit	2
+COUNT	9
+NATIVE_QREGION_EXIT_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExitCore.nativeQRegionExitTarget_of_geometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExit.nativeQRegionExitTarget_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.QRegionExitAudit.exact_original_raw_qRegion_exit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.QRegionExitAudit.exact_original_raw_qRegion_exit : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q) (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+  (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+  (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+  have k := Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters C K hg hε hchart hlt;
+  ∀ (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+    (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+      ∀ x ∈ Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.qRegion C K hg hε hchart hlt,
+        ∃ t,
+          0 ≤ t ∧
+            Φ.toFun t x ∉
+              Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.qRegion C K hg hε hchart hlt
+theorem Poincare4D.NativeRelativeCriticalSwap.QRegionExitAudit.exact_original_raw_qRegion_exit : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q) (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+  (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+  (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+  have k := Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters C K hg hε hchart hlt;
+  ∀ (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+    (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+      ∀ x ∈ Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.qRegion C K hg hε hchart hlt,
+        ∃ t,
+          0 ≤ t ∧
+            Φ.toFun t x ∉
+              Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.qRegion C K hg hε hchart hlt :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {a b} [T2Space P] {p q} =>
+  Poincare4D.NativeRelativeCriticalSwap.NativeQRegionExit.nativeQRegionExitTarget_proof
+NATIVE_QREGION_EXIT_EXACT_RAW_NO_HGEO_CONSUMER_PASS
