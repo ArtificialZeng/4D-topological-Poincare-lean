@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T15:42:24.020856+00:00
+Updated: 2026-10-21T15:49:44.198568+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
 | claude | AVAILABLE | 2026-10-21T07:57:16.724780+00:00 | Previous actual mζ proof completed; next exact packet published, actual ACK pending |
-| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | Actual DS191 completed and consumed; exact new independent target approved. |
+| deepseek | AVAILABLE | 2026-10-21T15:49:43.308852+00:00 | DS192 actual host submission completed and no live writer; exact DS193 next contract ready |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual carrier iff consumed by Claude m-zeta. Prove independent chosen-sheet positive-axis neighborhood for next faithful Good constants. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual DS192 completed614953d10. Consume its r1 to prove whole closed selected middle tube belongs to actual p basin; no overlap Claude opposite-arm. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -45,6 +45,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-CANCEL-ZETA-LOWER-BOUND | claude | IN_PROGRESS | Actual same annulus compactness/continuity, zeta zero-to-axis contradiction, then positive minimum; reuse separately published DS191 iff. |
 | CL-NATIVE-OTHERARM-ROBUST-ESCAPE | claude | READY | Actual original-session ACK then proof, no routine review wait |
+| DS-193-NATIVE-MIDDLE-TUBE-BASIN | deepseek | READY | Prove exact arbitrary closed-tube point inverse and same-orbit basin membership, consuming real DS192 local sheet radius; not full Good/cancellation. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -976,6 +977,7 @@ External reservation CX-ACTUAL-CANONICAL-QAXIS-FIELD: AUTHOR_COMPILED_STD3_SCOPE
 External reservation DS-192-NATIVE-SHEET-NEIGHBORHOOD: EXACT_RAW_CONE_SHEET_NEIGHBORHOOD_READY — 
 External reservation development-pull-2b974529a437445f84f9919eefec3d8f: HANDED_OFF — Author compiled 614953d10e6ca647daf4820cc9a2190302ca058f
 External reservation CL-NATIVE-OTHERARM-ROBUST-ESCAPE: EXACT_TYPED_SUCCESSOR_AWAITING_ACTUAL_ACK — 
+External reservation DS-193-NATIVE-MIDDLE-TUBE-BASIN: EXACT_TYPED_RAW_CONE_TUBE_BASIN_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
