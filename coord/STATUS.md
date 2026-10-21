@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T15:29:54.734272+00:00
+Updated: 2026-10-21T15:30:45.825300+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,11 +44,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-CANCEL-ZETA-LOWER-BOUND | claude | IN_PROGRESS | Actual same annulus compactness/continuity, zeta zero-to-axis contradiction, then positive minimum; reuse separately published DS191 iff. |
-| DS-192-NATIVE-SHEET-NEIGHBORHOOD | deepseek | READY | Actual chosen sheet maps into p-prime ball with positive axial coordinate on a produced open radius; no new-field escape claim. |
+| DS-192-NATIVE-SHEET-NEIGHBORHOOD | deepseek | CLAIMED | Development pull claim development-pull-2b974529a437445f84f9919eefec3d8f |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-192-NATIVE-SHEET-NEIGHBORHOOD |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -974,6 +974,7 @@ External reservation development-pull-df6812fca6a34dca94e25bc884a8c839: HANDED_O
 External reservation CX-ACTUAL-CANONICAL-PBALL-FIELD: AUTHOR_COMPILED_STD3_SCOPED_SEMANTIC_PASS — 
 External reservation CX-ACTUAL-CANONICAL-QAXIS-FIELD: AUTHOR_COMPILED_STD3_SCOPED_SEMANTIC_PASS — 
 External reservation DS-192-NATIVE-SHEET-NEIGHBORHOOD: EXACT_RAW_CONE_SHEET_NEIGHBORHOOD_READY — 
+External reservation development-pull-2b974529a437445f84f9919eefec3d8f: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
