@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:98:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:99:21: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:102:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (E.K n).restrict E.toFun
+in the target expression
+  Continuous[instTopologicalSpaceSubtype, inst✝] ((E.K n).domRestrict E.toFun)
+
+X : Type u
+Y : Type v
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+E : CompatibleExhaustionHomeomorphs X Y
+x : X
+n : ℕ
+hn : x ∈ interior (E.K n)
+h : (E.K n).restrict E.toFun = fun z => ↑((E.e n) z)
+⊢ Continuous[instTopologicalSpaceSubtype, inst✝] ((E.K n).domRestrict E.toFun)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:110:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:111:21: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (E.L n).restrict E.invFun
+in the target expression
+  Continuous[instTopologicalSpaceSubtype, inst✝¹] ((E.L n).domRestrict E.invFun)
+
+X : Type u
+Y : Type v
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+E : CompatibleExhaustionHomeomorphs X Y
+y : Y
+n : ℕ
+hn : y ∈ interior (E.L n)
+h : (E.L n).restrict E.invFun = fun z => ↑((E.e n).symm z)
+⊢ Continuous[instTopologicalSpaceSubtype, inst✝¹] ((E.L n).domRestrict E.invFun)
+/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/proper_exhaustion_product/source/ProperExhaustionProduct.lean:140:2: error: Type mismatch
+  fun x x_1 x_2 E => ?m.6
+has type
+  (x : M✝) →
+    (x_1 : TopologicalSpace.Opens ↑{x}ᶜ) →
+      (x_2 : CompatibleExhaustionHomeomorphs (↑(ProperCobordism.CappedCylinder ↑x_1)) (↑{x}ᶜ × ↑unitInterval)) →
+        (E : ?m.7 x x_1 x_2) → ?m.8 x x_1 x_2 E
+but is expected to have type
+  ∀ (p : M✝) (U : TopologicalSpace.Opens ↑{p}ᶜ)
+    (a : CompatibleExhaustionHomeomorphs (↑(ProperCobordism.CappedCylinder ↑U)) (↑{p}ᶜ × ↑unitInterval)),
+    Nonempty (↑(ProperCobordism.CappedCylinder ↑U) ≃ₜ ↑{p}ᶜ × ↑unitInterval)
+the following variables have been introduced by the implicit lambda feature
+  M✝ : Type u
+  inst✝ : TopologicalSpace M✝
+you can disable implicit lambdas using `@` or writing a lambda expression with `{}` or `[]` binder annotations.
+'Poincare4D.ProperExhaustionProduct.properExhaustionProductTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ProperExhaustionProduct.sameWBareProductOfExhaustionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
