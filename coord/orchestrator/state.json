@@ -1592763,6 +1592763,18 @@
       "kind": "root_current_proofs_reconciled",
       "claude": "d89311f5c2cb6d0c12113bfdc6d2593b3f5dad3f",
       "transferred": "DS-199-NATIVE-QREGION-GEOMETRY"
+    },
+    {
+      "at": "2026-10-21T18:39:00.281609+00:00",
+      "kind": "author_compiled",
+      "task": "CX-NATIVE-P-OUTER-SPHERE-INWARD",
+      "candidate_sha": "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87",
+      "record_sha256": "11a95e6970d6cda749b2f39d585bcba632ef6b741b2163501307509923eb9bb9"
+    },
+    {
+      "at": "2026-10-21T18:39:00.281672+00:00",
+      "kind": "actual_p_outer_sphere_frozen",
+      "candidate_sha": "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87"
     }
   ],
   "milestones": [
@@ -1593752,7 +1593764,7 @@
       "deepseek": 50
     }
   },
-  "updated_at": "2026-10-21T18:38:58.067300+00:00",
+  "updated_at": "2026-10-21T18:39:00.281675+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1642300,6 +1642312,90 @@
       "scoped_l2_commit": "856179a5756332d67d082ac4028cbbd25a2b79df",
       "scoped_semantic_peer": "PASS_SCOPE",
       "source_integrated_commit": "13824b6e7a3a0645fb6c8efb0be0f95fd3c8ce5a"
+    },
+    "CX-NATIVE-P-OUTER-SPHERE-INWARD": {
+      "id": "CX-NATIVE-P-OUTER-SPHERE-INWARD",
+      "owner": "codex",
+      "worktree": "/Users/zeng/Lean4D-worktrees/codex",
+      "branch": "agent/codex",
+      "allowed_paths": [
+        "research/git_codex/native_cancel_p_outer_sphere_inward/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-PANGULAR-CONTROL",
+        "CX-NATIVE-PCHART-FLOW-RATES",
+        "CL-NATIVE-P-RADIAL-SIGN"
+      ],
+      "state": "SUBMITTED",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "created_at": "2026-10-21T18:39:00.201449+00:00",
+      "mathematical_source": "CancelFlow outer sphere barrier before first p axial entry",
+      "theorem_statement": "Actual same C/K/G, N y=rhoB and tau^2/4<=axialDefect -> dot y (actualPVelocity k y)<0.",
+      "development_candidates": {
+        "CX-NATIVE-P-OUTER-SPHERE-INWARD": {
+          "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-NATIVE-P-OUTER-SPHERE-INWARD",
+            "candidate_sha": "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87",
+            "base_sha": "67bb7ef733de76e888caba6994dc15745b9bd168",
+            "sources": {
+              "research/git_codex/native_cancel_p_outer_sphere_inward/source/NativePOuterSphereInward.lean": "e3c46dbe17da036f140162843c1e0fbee41e9d2638b614766a9ca0aa23497dd9",
+              "research/git_codex/native_cancel_p_outer_sphere_inward/source/AuditOuterSphere.lean": "b2a9fc20a0371a215c59616e1da6a4ce59a1f659e1d3f12bd9f0213b06a560d1"
+            },
+            "build": {
+              "module": "AuditOuterSphere",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/source/AuditOuterSphere.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/objects/AuditOuterSphere.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward",
+              "started_at": "2026-10-21T18:28:06.067397+00:00",
+              "finished_at": "2026-10-21T18:28:29.394923+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "b2a9fc20a0371a215c59616e1da6a4ce59a1f659e1d3f12bd9f0213b06a560d1",
+              "source_sha256_after": "b2a9fc20a0371a215c59616e1da6a4ce59a1f659e1d3f12bd9f0213b06a560d1",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/build/AuditOuterSphere-001.source.lean.txt",
+              "source_snapshot_sha256": "b2a9fc20a0371a215c59616e1da6a4ce59a1f659e1d3f12bd9f0213b06a560d1",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/build/AuditOuterSphere-001.log",
+              "log_sha256": "61f11011394732925d9f812d77998e352e33263728ba87d1814feab0ad2ea4bc",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/environment/environment.json",
+              "environment_sha256": "d60bdaec086cefef0b06305fca9ae1e305c91050a697ad05024932c5bc1f7a54",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_p_outer_sphere_inward/objects/AuditOuterSphere.olean",
+              "olean_sha256": "35016bcbe74c20f361584318bc85a8969d463590deedf4ca06753a5fac5e4d62"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CL-NATIVE-PANGULAR-CONTROL",
+                "candidate_sha": "8894c091281426e0c4ed73eb63d75fb519def3f2"
+              },
+              {
+                "task_id": "CX-NATIVE-PCHART-FLOW-RATES",
+                "candidate_sha": "9567a6022334d8b8b0d34137e0d7e964025c43c3"
+              },
+              {
+                "task_id": "CL-NATIVE-P-RADIAL-SIGN",
+                "candidate_sha": "a1b98ab5ff267d179dedefb1e4a4a275f43b9e14"
+              }
+            ],
+            "record_sha256": "11a95e6970d6cda749b2f39d585bcba632ef6b741b2163501307509923eb9bb9",
+            "recorded_at": "2026-10-21T18:39:00.281587+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-NATIVE-P-OUTER-SPHERE-INWARD": "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87"
+      },
+      "status": "AUTHOR_COMPILED_ACTUAL_OUTER_SPHERE_INWARD",
+      "candidate_sha": "8c97422b66b5ffe6dfd3fa0e61e1a3827a10ce87",
+      "next_step": "Consumed by actual first axial entry barrier. Not finite exit by itself."
     }
   },
   "recovery": {
