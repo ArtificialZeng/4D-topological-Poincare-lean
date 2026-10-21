@@ -1,0 +1,13 @@
+import NativeCancelPushTarget
+open Set Function
+open Poincare4D.NativeRelativeCriticalSwap.NativeCancelPushTargets
+#check @DifferentialGeometry.Topology.MorseNormalChart.contMDiff_push
+#check @DifferentialGeometry.Topology.MorseNormalChart.support_push_subset
+#check @DifferentialGeometry.Topology.MorseNormalChart.push_eq_zero_of_notMem_image
+#check @DifferentialGeometry.Topology.MorseNormalChart.pullback_push
+#check @DifferentialGeometry.Topology.GradientLikeStrip.model
+#check @DifferentialGeometry.Topology.GradientLikeStrip.disjoint
+#check @nativeCancelPushTarget
+#check @Poincare4D.NativeRelativeCriticalSwap.NativeCancelSupportTargets.nativeCancelSupportTarget_proof
+#check @DifferentialGeometry.Topology.MorseNormalChart.push
+#print DifferentialGeometry.Topology.MorseNormalChart

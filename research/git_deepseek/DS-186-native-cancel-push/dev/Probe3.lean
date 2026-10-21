@@ -1,0 +1,19 @@
+import NativeCancelPushTarget
+open Set Function
+#print Poincare4D.ProperCobordism.CappedCylinder
+#print Poincare4D.ProperCobordism.bottom
+#print Poincare4D.ProperCobordism.top
+#check @Poincare4D.ProperCobordism.bottom_apply
+#check @Poincare4D.ProperCobordism.top_apply
+#check @Poincare4D.ProperCobordism.bottom_coe
+#check @Poincare4D.ProperCobordism.top_coe
+#check @Poincare4D.ProperCobordism.mem_range_bottom
+#check @Poincare4D.ProperCobordism.mem_range_top
+#check @Poincare4D.ProperCobordism.not_isInteriorPoint_bottom
+#check @Poincare4D.ProperCobordism.bottom_not_isInteriorPoint
+#check @Poincare4D.ProperCobordism.not_isInteriorPoint_of_mem_range_bottom
+#check @Poincare4D.ProperCobordism.isInteriorPoint_iff
+#check @Poincare4D.ProperCobordism.isInteriorPoint_iff_snd
+#check @Poincare4D.ProperCobordism.bottom_ne_top
+#check @Poincare4D.ProperCobordism.range_bottom
+#check @Poincare4D.ProperCobordism.range_top
