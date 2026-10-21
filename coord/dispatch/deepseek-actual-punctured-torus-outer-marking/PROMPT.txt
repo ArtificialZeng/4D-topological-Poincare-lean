@@ -1,0 +1,28 @@
+# DS161: ONE precise original outer-floor marking, no rediscovery
+
+Own ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-161-actual-punctured-torus-outer-marking/. Mathematical authorDeepSeek; root hostGit. OldDS160 WIP is preserved; fullfloorimage is now exclusivelyCodex actual_punctured_torus_quarter_image. Do NOT repeat it. This task is one missing original marked-face input for FullProductExists, parallel to that image proof.
+
+The REAL compiled input is Codex+DS seed28e5b535a5c6255aa312912d5726d2bd9248b94e, source /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_punctured_torus_quadrant_seed/source/ActualPuncturedTorusQuadrantSeed.lean (official003 emptylog, finalAudit002 ALL23/std3). Import ActualPuncturedTorusQuadrantSeed. Supplied environment already contains all objects. Namespace Poincare4D.ActualPuncturedTorusQuadrant defines literal quarterLift and quarterMap:C(quarterLift,torSurf), with quarterMap_val(w):(quarterMap w).val = TorusCore.pi w.val. NO homeomorphism/image assumption needed for your task.
+
+Write source/ActualPuncturedTorusOuterMarking.lean; namespace Poincare4D.ActualPuncturedTorusOuterMarking. Open Complex,Set,Metric,Topology, Poincare4D.ActualPuncturedTorusQuadrant and Poincare4D.ActualBoundaryPsi.TorusCore.
+
+Exact theorem floor_inv_inner_circle (s:Bool)(w:quarterLift)(hw: norm(w.val)=(1/40:Real)):
+  (((floorSurfHomeo (xor s true)).symm (quarterMap w) : floorSurf (xor s true)) : Real × Complex)
+   = (thF', (5 * w.val)^(-1)).
+Also derive original inverse spatial norm8 ifeasy, but do not add moregoals beforemaintheoremcompiles. This identifies actualinnercircle with originalouterfloor, not arbitrarynewcircle. No FullProductExists/fullquarterhomeo/psi/Poincareclaim.
+
+All necessary REAL source filenames and signatures are given here. No file named ActualTorusCore.lean needs to be found; nofind/grep reposcan, version/auth/model/receiptcensus. Optional direct reads ONLY these exact files under /Users/zeng/Lean4D-worktrees/claude/research/git_claude/shrinking/:
+1 ActualBoundaryPsiTorusChartPage.lean:64 ringLift(q:Complex)=(5*q)^(-1), :92 ringChart q=pi(ringLift q).
+2 ActualBoundaryPsiTorusChartFloor.lean:278 floorPage={q|normq<=8 AND1/32<=norm(q-1)AND1/32<=norm(q+1)}.
+3 ActualBoundaryPsiTorusChartBand.lean:268 floorChart_ring{q}(h2:2<=normq)(h8:normq<=8):floorChart q=ringChart q.
+4 ActualBoundaryPsiTorusChartSurf.lean:249 pagePart={thF'}×floorPage; floorSurf c=pagePart union bandPt c''Bpar. :261 surfChart_page(hx:x inpagePart)(c):surfChart c x=floorChart x. :366 floorSurfHomeo c:floorSurf c≃torSurf; :373 floorSurfHomeo_apply(c)(x):((floorSurfHomeo c x):Tor)=surfChart c x.
+These objects alreadyimported. Root seed exactsource above supplies quarterMap_val.
+
+Concrete proof (start actualmodule NOW; no probes or broadreading):
+- q:=(5*w.val)^(-1), hw!=0 fromnorm1/40, prove normq=8 via norm_inv/norm_mul/numerals.
+- q in floorPage: normbound; norm_sub_norm_le q 1 gives7<=norm(q-1), same q(-1) gives7<=norm(q+1). No quadrantsign/bandgeometryneeded.
+- x=(thF',q) in pagePart then floorSurf c.
+- show floorSurfHomeo c x = quarterMap w by Subtype.ext, floorSurfHomeo_apply, surfChart_page, floorChart_ring, ringChart/ringLift; complex field_simp proves (5*(5*w)^(-1))^(-1)=w.
+- invert actualhomeo using its symm_apply_apply and takeunderlyingSubtype.val. Boths internal via c=xor s true. No sign changes or newmodel.
+
+Immediately create ownrealmodule and run python3 environment/build.py ActualPuncturedTorusOuterMarking. If a lemma name mismatches, inspect the namedfile at givenline or standardexistingMathlibdefinition; do not search million-file project. BeginREPORT/READY bystep15; ONE final all-owned/std3/safety Audit afterlastmainchange, key#printmain. Actualsuccessreceipt/log/object/finalsourcebound. READY_FOR_COMMIT.json format maycopy ownDS159smallmanifest only: exactprojectrelativefiles/source_files inclAudit plus buildreceipt/log/env/helper/REPORT/READY, noobjects/caches/secrets. No Git/Engine/UI/otherworktree/source edits, no dependencyrebuild, no API/account/model/security/budgetchanges, no sorry/newaxioms/unsafe/partial/implementedBy. All previousruns/counters/WIP retained; this is new exactconsumer, not a silentretry. Ifunexpectedactualmathcounterexample report exactpoint, don'tweakentheorem.
