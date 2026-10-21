@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:30:4: error: linarith failed to find a contradiction
+a c : ℝ
+q : OpenFootModel
+hq : q ∈ {q | 0 < ↑q.2}
+a✝ : ↑q.2 - c + c ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:42:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ((a + q.1.1 - a, _a.2), ⟨max (_a.1 + c) 0, ⋯⟩) = q
+Error: Application type mismatch: The argument
+  ?m.43 (a + q.1.1, splitFour.symm (↑q.2 - c, q.1.2))
+has type
+  max ((splitFour (a + q.1.1, splitFour.symm (↑q.2 - c, q.1.2)).2).1 + c) 0 ∈ NonnegativeNormal
+but is expected to have type
+  max (_a.1 + c) 0 ∈ NonnegativeNormal
+in the application
+  ⟨max (_a.1 + c) 0, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+a c : ℝ
+q : OpenFootModel
+hq : q ∈ {q | 0 < ↑q.2}
+⊢ ((a + q.1.1 - a, (splitFour (splitFour.symm (↑q.2 - c, q.1.2))).2),
+      ⟨max ((splitFour (splitFour.symm (↑q.2 - c, q.1.2))).1 + c) 0, ⋯⟩) =
+    q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:17:33: error: Application type mismatch: The argument
+  le_max_right ?m.40 ?m.41
+has type
+  ?m.41 ≤ max ?m.40 ?m.41
+but is expected to have type
+  max ((splitFour z.2).1 + c) 0 ∈ NonnegativeNormal
+in the application
+  ⟨max ((splitFour z.2).1 + c) 0, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:71:16: error(lean.unknownIdentifier): Unknown identifier `ActualRegularMiddleLevelBoundary.real_clm_surjective`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:70:62: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+w₀ : ↑(CappedCylinder ↑U)
+hi : nativeModel.IsInteriorPoint w₀
+hr : ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g w₀
+⊢ ∃ θ, w₀ ∈ θ.source ∧ (∀ w ∈ θ.source, (↑θ.toPartialEquiv w).1 = g w) ∧ (↑θ.toPartialEquiv w₀).2 = 0

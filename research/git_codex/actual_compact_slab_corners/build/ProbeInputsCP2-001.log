@@ -1,0 +1,59 @@
+Poincare4D.CountableBufferedAttachments.MorseInputs.regular {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} (self : MorseInputs U g f₀ f₁)
+  (n : ℕ) (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) :
+  g x ∈ Set.Icc (self.level n) (self.buffer n) →
+    ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeInputsCP2.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.CountableBufferedAttachments.MorseInputs.native_regular`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeInputsCP2.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.CountableBufferedAttachments.MorseInputs.noncritical`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeInputsCP2.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.CountableBufferedAttachments.MorseInputs.buffer_regular`
+Poincare4D.CountableBufferedAttachments.MorseInputs.lower {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} (self : MorseInputs U g f₀ f₁)
+  (n : ℕ) : self.level n < self.buffer n
+structure Poincare4D.CountableBufferedAttachments.MorseInputs {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ) : Type
+number of parameters: 7
+fields:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.level : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.buffer : ℕ → ℝ
+  Poincare4D.CountableBufferedAttachments.MorseInputs.lower : ∀ (n : ℕ), self.level n < self.buffer n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.upper : ∀ (n : ℕ), self.buffer n < self.level (n + 1)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.cofinal : ∀ (c : ℝ), ∃ n, c < self.level n
+  Poincare4D.CountableBufferedAttachments.MorseInputs.neighborhood : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.CountableBufferedAttachments.MorseInputs.family : (n : ℕ) →
+      Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ (self.buffer n) (self.level (n + 1)) self.neighborhood
+  Poincare4D.CountableBufferedAttachments.MorseInputs.ends : ∀ (n : ℕ),
+      Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints
+  Poincare4D.CountableBufferedAttachments.MorseInputs.regular : ∀ (n : ℕ)
+      (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.bottom_regular : ∀ (n : ℕ) (x : P),
+      f₀ x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x
+  Poincare4D.CountableBufferedAttachments.MorseInputs.top_regular : ∀ (n : ℕ) (x : ↥U),
+      f₁ x ∈ Set.Icc (self.level n) (self.buffer n) →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x
+constructor:
+  Poincare4D.CountableBufferedAttachments.MorseInputs.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+    {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} (level buffer : ℕ → ℝ)
+    (lower : ∀ (n : ℕ), level n < buffer n) (upper : ∀ (n : ℕ), buffer n < level (n + 1))
+    (cofinal : ∀ (c : ℝ), ∃ n, c < level n) (neighborhood : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+    (family : (n : ℕ) → Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ (buffer n) (level (n + 1)) neighborhood)
+    (ends : ∀ (n : ℕ), Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints)
+    (regular :
+      ∀ (n : ℕ) (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x)
+    (bottom_regular :
+      ∀ (n : ℕ) (x : P),
+        f₀ x ∈ Set.Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x)
+    (top_regular :
+      ∀ (n : ℕ) (x : ↥U),
+        f₁ x ∈ Set.Icc (level n) (buffer n) →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x) :
+    MorseInputs U g f₀ f₁

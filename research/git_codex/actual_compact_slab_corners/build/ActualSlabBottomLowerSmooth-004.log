@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualSlabBottomLowerSmooth.lean:104:6: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.2111 = ?m.2111
+with the goal
+  ↑(bottomHalfspaceInverse U
+        (↑(PartialDiffeomorph.symm χ).toPartialEquiv (a + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1),
+          ⟨(↑u.2.2).ofLp 0, ⋯⟩)) =
+    G u
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.2111.2 = ?m.2111.2 → ?m.2111 = ?m.2111
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+n m : ℕ
+hab : R.inputs.level n < R.inputs.level m
+p : P
+hp : R.bottom_function p = R.inputs.level n
+χ : FootCoordinates P
+C : OpenPartialHomeomorph (↑(Slab R n m)) Corner5
+hχp : p ∈ χ.source
+hχ : ∀ y ∈ χ.source, (↑χ.toPartialEquiv y).1 = R.bottom_function y
+hC : ⟨(bottom ↑U) p, ⋯⟩ ∈ C.source
+hsrc : ∀ (w : ↑(Slab R n m)), w ∈ C.source ↔ ↑w ∈ (regularFootOpenChart R n χ).source ∧ R.function ↑w < R.inputs.level m
+hread :
+  ∀ w ∈ C.source,
+    (↑(↑C w).1).ofLp 0 = R.function ↑w - R.inputs.level n ∧
+      (↑C w).2.1 = (↑χ.toPartialEquiv (↑↑w).1).2 ∧ (↑(↑C w).2.2).ofLp 0 = ↑(↑↑w).2
+hinv :
+  ∀ u ∈ C.target,
+    ↑(↑C.symm u) =
+      bottomHalfspaceInverse U
+        (↑(PartialDiffeomorph.symm χ).toPartialEquiv (R.inputs.level n + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1),
+          ⟨(↑u.2.2).ofLp 0, ⋯⟩)
+a : ℝ := R.inputs.level n
+b : ℝ := R.inputs.level m
+O : Set ↑(CappedCylinder ↑U) := (regularFootOpenChart R n χ).source ∩ slabSet R n m
+F : ↑(CappedCylinder ↑U) → Corner5 :=
+  fun w => cornerOfCoordinates (R.function w - a) (↑χ.toPartialEquiv (↑w).1).2 ↑(↑w).2
+hval : ContMDiff nativeModel nativeModel ∞ fun w => ↑w
+hbase : ContMDiff nativeModel 𝓘(ℝ, Euclidean4) ∞ fun w => (↑w).1
+htime : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ fun w => ↑(↑w).2
+hχsrc : ∀ w ∈ O, (↑w).1 ∈ χ.source
+hF : ContMDiffOn nativeModel cornerModel5 ∞ F O
+htarget : ∀ u ∈ C.target, (a + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1) ∈ χ.target ∧ (↑u.2.2).ofLp 0 < 1 / 2
+G : Corner5 → P × ↑unitInterval :=
+  fun u =>
+    (↑(PartialDiffeomorph.symm χ).toPartialEquiv (a + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1),
+      projIcc 0 1 ⋯ ((↑u.2.2).ofLp 0))
+ht : ∀ u ∈ C.target, (↑u.2.2).ofLp 0 ∈ Icc 0 1
+harg : ContMDiff cornerModel5 (𝓘(ℝ, ℝ).prod (𝓡 3)) ∞ fun u => (a + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1)
+hG : ContMDiffOn cornerModel5 nativeModel ∞ G C.target
+eD : PartialDiffeomorph nativeModel nativeModel (P × ↑unitInterval) ↥(CappedBoundary.cappedOpen U) ∞ :=
+  (openSubtypePartialDiffeomorph nativeModel (CappedBoundary.cappedOpen U) ⋯).symm
+he : ∀ u ∈ C.target, G u ∈ eD.source
+u : Corner5
+hu : u ∈ C.target
+hev : ↑(↑eD.toPartialEquiv (G u)) = G u
+⊢ ↑(bottomHalfspaceInverse U
+        (↑(PartialDiffeomorph.symm χ).toPartialEquiv (a + (↑u.1).ofLp 0 - (↑u.2.2).ofLp 0, u.2.1),
+          ⟨(↑u.2.2).ofLp 0, ⋯⟩)) =
+    G u

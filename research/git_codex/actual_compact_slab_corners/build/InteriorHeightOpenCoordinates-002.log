@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:46:32: error: Application type mismatch: The argument
+  ContinuousLinearEquiv.apply_symm_apply splitFour ?m.542
+has type
+  splitFour (splitFour.symm ?m.542) = ?m.542
+but is expected to have type
+  ((a + q.1.1 - a, (splitFour (splitFour.symm (↑q.2 - c, q.1.2))).2),
+        ⟨max ((splitFour (splitFour.symm (↑q.2 - c, q.1.2))).1 + c) 0, ⋯⟩).1 =
+    q.1
+in the application
+  congrArg Prod.snd (ContinuousLinearEquiv.apply_symm_apply splitFour ?m.542)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:73:16: error(lean.unknownIdentifier): Unknown identifier `real_clm_surjective`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/InteriorHeightOpenCoordinates.lean:72:62: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+w₀ : ↑(CappedCylinder ↑U)
+hi : nativeModel.IsInteriorPoint w₀
+hr : ¬IsCriticalPointAt nativeModel g w₀
+⊢ ∃ θ, w₀ ∈ θ.source ∧ (∀ w ∈ θ.source, (↑θ.toPartialEquiv w).1 = g w) ∧ (↑θ.toPartialEquiv w₀).2 = 0

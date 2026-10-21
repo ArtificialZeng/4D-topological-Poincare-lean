@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualSlabBottomLowerCorner.lean:28:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  R.function ((bottom ↑U) ?x)
+in the target expression
+  (bottom ↑U) p ∈ Slab R n m
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+n m : ℕ
+hab : R.inputs.level n < R.inputs.level m
+p : P
+hp : R.bottom_function p = R.inputs.level n
+χ : FootCoordinates P
+C : OpenPartialHomeomorph (↑(Slab R n m)) Corner5
+⊢ (bottom ↑U) p ∈ Slab R n m
