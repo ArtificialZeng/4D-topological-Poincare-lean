@@ -1,0 +1,22 @@
+@exists_actual_regular_collar_attachment : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  (U : Opens P) (g : ↑(CappedCylinder ↑U) → ℝ) (a b : ℝ) [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] (f₀ : P → ℝ)
+  (f₁ : ↥U → ℝ),
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g →
+    (∀ (c : ℝ), IsCompact {x | g x ≤ c}) →
+      (∀ (x : P), g ((bottom ↑U) x) = f₀ x) →
+        (∀ (x : ↥U), g ((top ↑U) x) = f₁ x) →
+          ∀ (hlt : a < b),
+            (∀ (x : ↑(CappedCylinder ↑U)),
+                g x ∈ Icc a b → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt nativeModel g x) →
+              (∀ (x : P),
+                  f₀ x ∈ Icc a b → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x) →
+                (∀ (x : ↥U),
+                    f₁ x ∈ Icc a b → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x) →
+                  Nonempty (NativeCollarData U g a b ⋯)
+@sliceHomeomorph : {X : Type} →
+  [inst : TopologicalSpace X] →
+    {g : X → ℝ} → {a b : ℝ} → {hab : a ≤ b} → ProductCollar g a b hab → (t : ℝ) → t ∈ Icc a b → level g a ≃ₜ level g t
+@sweep_ends : ∀ {P : Type} [inst : TopologicalSpace P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {hab : a ≤ b} (D : NativeCollarData U g a b hab) (s : ℝ) (hs : s ∈ Icc a b) (q : level g s × times a b),
+  (sweep D.product s hs q ∈ range ⇑(bottom ↑U) ↔ ↑q.1 ∈ range ⇑(bottom ↑U)) ∧
+    (sweep D.product s hs q ∈ range ⇑(top ↑U) ↔ ↑q.1 ∈ range ⇑(top ↑U))
