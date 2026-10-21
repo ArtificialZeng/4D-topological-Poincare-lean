@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T08:35:25.657787+00:00
+Updated: 2026-10-21T08:39:22.739309+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -896,7 +896,7 @@ External reservation CX-NATIVE-NOBALL-TUBE-REPAIR: AUTHOR_COMPILED_FIRSTPASS_ALL
 External reservation DS-176-NATIVE-UNIFORM-PAIR-WIDTH: AUTHOR_COMPILED_ALL6_STD3_ACTUALLY_CONSUMED — 
 External reservation development-pull-4a647dd9f0e346fb8589c81bd3a69877: HANDED_OFF — Author compiled 0eaff99622c8f0d259d678bca3f5a02bfe3cd818
 External reservation CX-NATIVE-UNIFORM-PAIR-TUBE-SHRINK: AUTHOR_COMPILED_ALL6_STD3 — 
-External reservation CL-NATIVE-BRIDGE-PRODUCER: AUTHOR_COMPILED_ALL3_STD3_BRIDGE_HARM_DISCHARGED — 
+External reservation CL-NATIVE-BRIDGE-PRODUCER: SCOPED_L2_FORMAL_AND_INDEPENDENT_AI_SEMANTICS_PASS — 
 External reservation CX-ACTUAL-SLAB-CUT-COLLARS: AUTHOR_COMPILED_COMPLETE_TOPOLOGICAL_COLLARS_ALL123_STD3 — 
 External reservation DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH: AUTHOR_COMPILED_ALL8_STD3_ROOT_METADATA_RECOVERY — 
 External reservation development-pull-5cc7365fa6154145832f68a8a11d5599: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-177-native-complete-family-smooth/READY_FOR_COMMIT.json'
