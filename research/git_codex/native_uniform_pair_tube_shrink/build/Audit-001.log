@@ -1,0 +1,121 @@
+AUDIT	_private.NativeUniformPairTubeShrink.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.exists_gradientLikeStrip_disjoint_tubes	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.pair_tube_images_eq_of_shrink	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.rightTube_height	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformPairTubeShrink.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.shrink_radius_bounds	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativePairTubeShrinkTransfer.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativePairTubeShrinkTransfer	3
+MODULE	NativeUniformPairTubeShrink	3
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.rightTube_height : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hq : q ∈ crit} {ε δ : ℝ},
+  δ ≤ ε →
+    4 * ε ≤ (D.chart q hq).R ^ 2 →
+      ∀ {y : Fin 5 → ℝ},
+        y ∈ D.rightTube q hq ε δ →
+          DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ (D.chart q hq).R ∧
+            g (↑(D.chart q hq).χ y) = g q + ε
+'Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.rightTube_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.pair_tube_images_eq_of_shrink : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D₀ D E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F₀ : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D₀}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  (FE : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow E)
+  {crit₁ : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε : ℝ},
+  Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageSetup D₀ crit₁ ε →
+    Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageInv D₀ F₀ D F crit₁ crit₁ ε →
+      (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+          (E.chart q hq).χ = (D.chart q hq).χ ∧ (E.chart q hq).k = (D.chart q hq).k) →
+        (∀ x ∈ (Poincare4D.NativeRelativeCriticalSwap.PairTubeControl.halfBalls D)ᶜ, D.V x = E.V x) →
+          ∀ {δ : ℝ},
+            δ ≤ ε →
+              ∀ {q q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) (hq' : q' ∈ crit),
+                q ∈ crit₁ →
+                  q' ∈ crit₁ →
+                    g q < g q' →
+                      (∀ y ∈ D.leftTube q' hq' ε δ,
+                          ∀ s ∈ Set.Icc 0 (g q' - ε - (g q + 33 * ε)),
+                            F.flow s (↑(D.chart q' hq').χ y) ∉
+                              Poincare4D.NativeRelativeCriticalSwap.PairTubeControl.halfBalls D) →
+                        FE.flow (g q + ε - (g q + 33 * ε)) '' ↑(E.chart q hq).χ '' E.rightTube q hq ε δ =
+                            F.flow (g q + ε - (g q + 33 * ε)) '' ↑(D.chart q hq).χ '' D.rightTube q hq ε δ ∧
+                          FE.flow (g q' - ε - (g q + 33 * ε)) '' ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ =
+                            F.flow (g q' - ε - (g q + 33 * ε)) '' ↑(D.chart q' hq').χ '' D.leftTube q' hq' ε δ
+'Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.pair_tube_images_eq_of_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.exists_gradientLikeStrip_disjoint_tubes : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D₀ D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F₀ : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D₀}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {crit₁ : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε : ℝ},
+  Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageSetup D₀ crit₁ ε →
+    Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.NativeStageInv D₀ F₀ D F crit₁ crit₁ ε →
+      ∃ E FE ρ,
+        0 < ρ ∧
+          4 * ρ ^ 2 < ε ∧
+            (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                (E.chart q hq).χ = (D₀.chart q hq).χ ∧
+                  (E.chart q hq).k = (D₀.chart q hq).k ∧
+                    (E.chart q hq).R = (D₀.chart q hq).R ∧ (E.chart q hq).R' = (D₀.chart q hq).R') ∧
+              (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit), (E.chart q hq).r₀ = ρ / 2) ∧
+                (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                    q ∈ crit₁ → E.rm q hq ^ 2 = 32 * ε) ∧
+                  (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                      q ∉ crit₁ → E.rm q hq = D₀.rm q hq) ∧
+                    ∃ δ₀,
+                      0 < δ₀ ∧
+                        δ₀ ≤ ε ∧
+                          (2 * ρ) ^ 4 ≤ 2 * ε * δ₀ ∧
+                            (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit)
+                                (q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq' : q' ∈ crit),
+                                q ∈ crit₁ →
+                                  q' ∈ crit₁ →
+                                    g q < g q' →
+                                      Disjoint
+                                        (FE.flow (g q + ε - (g q + 33 * ε)) ''
+                                          ↑(E.chart q hq).χ '' E.rightTube q hq ε δ₀)
+                                        (FE.flow (g q' - ε - (g q + 33 * ε)) ''
+                                          ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀)) ∧
+                              Poincare4D.NativeFlow.TangentToEnds U
+                                  (Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V) ∧
+                                (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+                                    ∀ x ∈ ↑(E.chart p hp).χ '' Metric.ball 0 (E.chart p hp).R',
+                                      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                                  (∀
+                                      x ∈
+                                        Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                          Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                      E.V x = D₀.V x) ∧
+                                    (∀
+                                        x ∈
+                                          Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                            Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                        Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V x =
+                                          Poincare4D.NativeRelativeCriticalSwap.toNativeField D₀.V x) ∧
+                                      (∀
+                                          x ∈
+                                            Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                              Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                          ∀ (t : ℝ), FE.flow t x = F₀.flow t x) ∧
+                                        ∀ x ∈ (Poincare4D.NativeRelativeCriticalSwap.PairTubeControl.halfBalls D)ᶜ,
+                                          E.V x = D.V x
+'Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeShrink.exists_gradientLikeStrip_disjoint_tubes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
