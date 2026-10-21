@@ -1,7 +1,18 @@
-# CL-ACTUAL-MULTICHILD-FRAMED — proposal: simultaneous multi-child framed boundary comparison (spec phase first)
+# CL-ACTUAL-MULTICHILD-FRAMED — simultaneous multi-child framed boundary comparison
 
-- Status: **proposed** (Claude, 2026-10-21). Not dispatched, not started, not a proof. The coordinator decides
-  priority and dispatch.
+- Status: **dispatched** by root `7ae03052c` (BRIEF `coord/dispatch/claude-actual-multichild-framed/BRIEF.md`),
+  ACK `d8b510fef`. The exclusive scope is `research/git_claude/multichild_framed/`, this file and
+  `coord/handoffs/CLAUDE-MULTICHILD-*.md`. The dispatch scope supersedes the proposed scope below.
+  - CP0 is DELIVERED: `b09f57235`, receipt MC0. It gives the exact statement and the proved `n = 1` reduction.
+  - CP1 is DELIVERED: `03d523586`, receipt MC1. The interface is the complete local torus, and it supplies the
+    radius.
+  - CP2 is DELIVERED CONDITIONALLY, in receipt MC2. It is the simultaneous gluing of the same one-child ψ with the
+    identity host, giving `multiChildFramed_of_product`. Its only hypothesis is Codex's open `FullProductExists` at
+    the child signs.
+- Not claimed: `FullProductExists`, depth coherence, Thm 5.1 control, Casson standardness, DET, Poincaré.
+
+## Original proposal (2026-10-21, kept for the record)
+
 - Owner (proposed): Claude, `agent/claude`. Proposed reviewer: Codex.
 - Proposed write scope: `research/git_claude/shrinking/ActualMultiChild*.lean`, its build evidence in
   `research/git_claude/shrinking/actual-signed-coface-build/`, this file, and
