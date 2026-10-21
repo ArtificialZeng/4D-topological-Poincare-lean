@@ -1,0 +1,63 @@
+Recovered topological cut collars -- checked 2026-10-21
+
+The mathematical sources were already complete when recovery began. They were
+read in full and left byte-for-byte unchanged. Current source, log, and olean
+hashes match the latest successful receipts for all four compiled modules.
+No Git command or mutation was performed.
+
+Main consumer theorem:
+  Poincare4D.ActualSlabCutCollars.exists_actual_slab_cut_collars
+  source/ActualUpperCutCollar.lean:103
+
+Its mathematical arguments are OriginalRealization R, n, m, and
+R.inputs.level n < R.inputs.level m, with the existing ambient smooth
+4-manifold, Hausdorff, and U-open context. It internally chooses one width
+0 < epsilon < level(m)-level(n). No additional regular-window, product,
+collar, boundaryless, nonempty-face, or end-preservation hypothesis is added.
+
+The lower collar is a homeomorphism from the entire original lowerFace times
+Ico 0 epsilon onto {w : Slab R n m | R.function w.val < level(n)+epsilon}.
+The upper collar uses the entire original upperFace and target
+{w : Slab R n m | level(m)-epsilon < R.function w.val}. Both have literal
+zero inclusion, exact original heights level(n)+t and level(m)-t, and iff
+preservation of each original physical bottom and top face for every time.
+The domain/range restriction homeomorphisms include explicit inverse laws.
+The upper product is rebased at its upper fiber using sliceHomeomorph;
+sweep_ends supplies both physical-face equivalences after that rebase.
+Empty faces are allowed throughout.
+
+Proof production:
+  ActualSlabCutRegularBands: punctured all-strata critical-value gaps plus
+  R.inputs endpoint regularity give internally chosen regular inward bands;
+  existing exists_actual_regular_collar_attachment supplies actual global
+  native products on those bands.
+  ActualLowerCutCollar: parameter a+t and restriction to the literal slab.
+  ActualUpperCutCollar: rebase, parameter b-t, literal-slab restriction,
+  and the final two-collar existence theorem.
+
+Validation already present and checked without redundant recompilation:
+  ActualSlabCutRegularBands-001.json: exit 0
+  ActualLowerCutCollar-002.json: exit 0
+  ActualUpperCutCollar-001.json: exit 0
+  AuditTopological-001.json: exit 0
+The all-owned audit covers 123 declarations including private/internal ones:
+2 regular-band declarations, 60 lower-collar declarations, 61 upper-collar
+declarations. It rejects owned axioms, unsafe/partial/implementedBy values,
+and any axiom dependency outside propext, Classical.choice, Quot.sound.
+Current source and log hashes match the receipts; olean hashes also match.
+The first failed lower-collar diagnostic receipt/log remains untouched as
+history and is not part of the successful integration allowlist.
+
+Only environment metadata was corrected during recovery: compile_order now
+names the four actual files and math_modules is 3. The compiler command,
+Lean binary, LEAN_PATH, and all mathematical sources are unchanged.
+
+Freeze scope: topological complete original cut collars only. No new global
+smooth-flow supplier was implemented here. Smooth compatibility is a later
+consumer of the independent DS177 work. No originalFreedman, triadMorse,
+cancellation, or whole-slab product result is claimed.
+
+FREEZE.topological.json is the exact integration allowlist with source/log
+hashes. Build log files are ignored by the local .gitignore, so integration
+must explicitly include the four listed successful logs. Generated object
+hashes are recorded for verification; object files are not in the allowlist.
