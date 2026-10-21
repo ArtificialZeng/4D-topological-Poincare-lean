@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:26:53.415968+00:00
+Updated: 2026-10-21T00:28:46.649829+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T00:20:48.430724+00:00 | Actual protected ambient bicollar scopedL2 accepted90ca4ae14. Full marked target groovepacket actual7math all188/std3; original full-clock relativetrace is active, no generic product wrapping. |
-| claude | BUSY | 2026-10-21T00:20:48.430751+00:00 | Actual targetcover98 committed6d79ba44f; native observed actively running source-separation/quotient-gluing99 with no permission wait. Preserve author, Opus5.5highest. |
-| deepseek | AVAILABLE | 2026-10-21T00:20:48.430755+00:00 | DS159 committeda7cb34d18 and consumed acceptedactualbicollar; DS160 actual claimed/run94452+94453, flash/max, source quadrant consumer disjoint from Codex target. Eligibility AVAILABLE is not idle. |
+| claude | BUSY | 2026-10-21T00:28:45.608243+00:00 | Receipt99 actual quotientgluingtools b86c4241c committed; native actuallyrunning receipt100seams, noapprovalwait; preserve author. |
+| deepseek | AVAILABLE | 2026-10-21T00:28:45.608223+00:00 | DS160 firstcall terminalSTEP_LIMIT/main001compileerrors, notauthentication; exact rootguided continuation nowLIVE96057/96058, no counter reset or duplicate. Fullquarterhomeomorphism remainsunproved. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
