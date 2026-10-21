@@ -1,0 +1,123 @@
+{
+  "status": "AUTHOR_COMPILED_ALL4_STD3_SAFETY_EXACT_EXAMPLE_PASS",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment",
+  "proof_commit": null,
+  "independent_semantic_review": "PENDING",
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem": "NOT_COMPLETE",
+  "owned_modules": {
+    "NativeQDeformationSegment": 4
+  },
+  "exact_raw_example_audited": true,
+  "example_manifold_instance_audited": true,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety": "All new mathematical declarations incl private/generated; no axiom/unsafe/partial/implementedBy; exact example separately checked",
+  "records": {
+    "NativeQDeformationSegment": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/NativeQDeformationSegment.lean",
+      "source_sha256": "1be5e8240260ac2201f659aefa86a2a1e9c3b37f54f011fe916894a5b77fd170",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/build/NativeQDeformationSegment-003.json",
+      "receipt_sha256": "033c1f7d74d0de1bc664abd8b801deacd3ef6e742722eabbf365798dd7528a5f",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/build/NativeQDeformationSegment-003.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 8.3732215
+    },
+    "AuditQDeformationSegment": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean",
+      "source_sha256": "dc1313c8b881959cd577af7cf0cead4ca05446555ab51d631a3edf1c84e9b019",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/build/AuditQDeformationSegment-003.json",
+      "receipt_sha256": "3fcc46c046d749dacafa17a90466c9e19b80a142e030ce6b8b619508fb9a0df9",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/build/AuditQDeformationSegment-003.log",
+      "log_sha256": "ac0176116c1adabdf0fa438a21c75c0703f7f77d477c37ae25b16958e755b580",
+      "exit_code": 0,
+      "seconds": 60.56948575
+    }
+  },
+  "main_theorem": "Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.native_qdeformation_segment_from_original",
+  "generic_theorems": [
+    "NativeQDeformationSegment.eventually_segment_mem",
+    "NativeQDeformationSegment.eventually_deformation_segment_mem"
+  ],
+  "original_inputs_only": [
+    "same actual D with crit={p,q}",
+    "same actual complete RelativeGradientFlow F",
+    "smooth original g",
+    "hp/hq",
+    "epsilon>0",
+    "all r0^2<2epsilon and 8epsilon<rm^2",
+    "g p+2epsilon<g q",
+    "morseNorm y^2<3epsilon",
+    "actual q-chart point in actual DS184-formula tube"
+  ],
+  "internally_called_CP1": "NativeQStayCheckpoint.native_qstay_from_original",
+  "internally_called_reverse": "NativeQScaleTargets.flow_segment_pi_mem_qChartBall",
+  "actual_compact_argument": "generalized_tube_lemma on compact uIcc0(c2-gx) times singleton0 in actual open flow/lev/q-chart neighborhood",
+  "conclusions": [
+    "eventually lev has actual norm<q rm",
+    "eventually actual nativeLevelDeformation remains in same actual nativeTransverseTube",
+    "eventually whole original reversed closed interval from actual chart lev stays in actual q rm ball",
+    "eventually whole actual reversed-pi segment of actual deformed point stays in actual q rm ball"
+  ],
+  "external_hstay_or_uniformity_or_regdomain_certificate": false,
+  "raw_conditions_added_or_unresolved": null,
+  "generic_domain_conditions": "honest hnu/hreg/c2 strip/c2 lohi bounds retained in generic composite; all internally derived by DS184 in original producer",
+  "dependencies": {
+    "sources": {
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qstay_checkpoint/source/NativeQStayCheckpoint.lean": {
+        "source_sha256": "eeb6f5e8db81927fdf7429b666799850777d6990cffb05c0b2c05ca9f63ddc09",
+        "selected_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qstay_checkpoint/build/NativeQStayCheckpoint-001.json",
+        "receipt_sha256": "422acdc2e1c14f698334784e4fb51cf516de97be66e6be358ec93325f1a6755f",
+        "exit_code": 0,
+        "object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qstay_checkpoint/objects/NativeQStayCheckpoint.olean",
+        "object_sha256": "87893aa261366a873b1ae5f678ced92d6b383a8ec6e630a93f2b9f235ed27379"
+      },
+      "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_transverse_field/source/NativeTransverseField.lean": {
+        "source_sha256": "60d7da42c4ef6856e04f5c7ad390d5d532472d8052353882943fe114020ee157",
+        "selected_receipt": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_transverse_field/build/NativeTransverseField-003.json",
+        "receipt_sha256": "114de8697f9573bd5d8b793ce0a414d3ca5af670e045da69c57aae29eba84979",
+        "exit_code": 0,
+        "object": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_transverse_field/objects/NativeTransverseField.olean",
+        "object_sha256": "41092a69eed385dc83505e5a859dd2d895d18cec10c910b3b91638ceff22582c"
+      },
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qscale_recovery/source/NativeQZScale.lean": {
+        "source_sha256": "9c4443cadc4e99b070408f64b32ddcaa825805577a959ae7b01013b53bf45b1b",
+        "selected_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qscale_recovery/build/NativeQZScale-004.json",
+        "receipt_sha256": "e17435d9b805f63933df5a46b35e678e5a1bc28ff315d0068a35255d7dd5e6c3",
+        "exit_code": 0,
+        "object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qscale_recovery/objects/NativeQZScale.olean",
+        "object_sha256": "885d984c3e6ec8575175331230a5e35f5fe480a6e1eba09d0892bbc818b1addd"
+      },
+      "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean": {
+        "source_sha256": "ef552247b7a550b13da00ff1993369c6c51f29cad71efd79b8657bc5ba2ad855",
+        "root_supplied_commit": "6f8246f34a64ec12eca5f6b72e4c61ea07151ec6",
+        "object": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/objects/NativeCancellationBuffers.olean",
+        "object_sha256": "22f1add7a5785c2992b1a68f9ddd1d46e4bff1e8a1e97493f1916ca8d1204b33"
+      }
+    },
+    "CP1_root_supplied_commit": "cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724",
+    "transverse_field_root_supplied_commit": "dabc46d6fc01398fd659eb20076096d415ec119f",
+    "CP2_frozen_ready": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qscale_recovery/READY.json",
+    "CP2_ready_sha256": "10220c27816697042628fae426d65f2dcb32d01e5900b3674add48018f1f14bd",
+    "CP2_public_symbol_used": "NativeQScaleTargets.flow_segment_pi_mem_qChartBall",
+    "source_of_fact": "selected actual successful author receipts and parent-supplied identities",
+    "commit_to_blob_independently_checked": false,
+    "old_math_modified_or_rebuilt": false
+  },
+  "only_new_math_compiled_and_audited": true,
+  "old_math_modified_or_rebuilt": false,
+  "no_git_state_ui_model_or_foreign_mutations": true,
+  "CP3_consumer": "root native q-chart transverse-field formula: feed eventually_segment_mem lev bound and whole chart-flow segment to existing product-invariant/derivative proof",
+  "not_proved": [
+    "DS188 positive scalar/scale repair (reused only reverse helper)",
+    "new product ODE theorem",
+    "transverseScale/coefficients",
+    "q-chart nativeTransverseField formula",
+    "whole cancellation field or 0/1 cancellation",
+    "original Freedman theorem"
+  ]
+}

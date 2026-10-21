@@ -1,0 +1,154 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean:26:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  IsManifold fiveModel ∞ ↑(CappedCylinder ↑U)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean:44:63: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+AUDIT	NativeQDeformationSegment	_private.NativeQDeformationSegment.0.Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQDeformationSegment	Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.native_qdeformation_segment_from_original	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQDeformationSegment	Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.eventually_deformation_segment_mem	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeQDeformationSegment	Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.eventually_segment_mem	#[propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean:54:0: error: Missing exact example
+@eventually_segment_mem : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) {lo hi c₂ ν : ℝ},
+  0 < ν →
+    ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+      x ∈ Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq lo hi c₂ →
+        (∀ s ∈ uIcc 0 (c₂ - g x),
+            F.flow s (F.π c₂ x) ∈ Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq) →
+          ∀ᶠ (r : ℝ) in 𝓝 0,
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                  (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift hq ν r
+                    (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates F hq
+                      c₂ x)) <
+                D.rm q hq ∧
+              ∀ s ∈ uIcc 0 (c₂ - g x),
+                F.flow s
+                    (↑(D.chart q hq).χ
+                      (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift hq ν
+                        r
+                        (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates
+                          F hq c₂ x))) ∈
+                  Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq
+@eventually_deformation_segment_mem : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {lo hi c₂ ν : ℝ},
+      0 < ν →
+        c₂ = g q - ν →
+          g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂ →
+            c₂ ∈ Ioo a b →
+              c₂ ∈ Ioo lo hi →
+                ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+                  x ∈
+                      Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq lo hi
+                        c₂ →
+                    (∀ s ∈ uIcc 0 (c₂ - g x),
+                        F.flow s (F.π c₂ x) ∈
+                          Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq) →
+                      ∀ᶠ (r : ℝ) in 𝓝 0,
+                        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                              (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift
+                                hq ν r
+                                (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates
+                                  F hq c₂ x)) <
+                            D.rm q hq ∧
+                          Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation F hq
+                                c₂ ν r x ∈
+                              Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F
+                                hq lo hi c₂ ∧
+                            (∀ s ∈ uIcc 0 (c₂ - g x),
+                                F.flow s
+                                    (↑(D.chart q hq).χ
+                                      (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift
+                                        hq ν r
+                                        (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates
+                                          F hq c₂ x))) ∈
+                                  Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq) ∧
+                              ∀
+                                s ∈
+                                  uIcc 0
+                                    (c₂ -
+                                      g
+                                        (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation
+                                          F hq c₂ ν r x)),
+                                F.flow s
+                                    (F.π c₂
+                                      (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation
+                                        F hq c₂ ν r x)) ∈
+                                  Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq
+@native_qdeformation_segment_from_original : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P]
+  {U : Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+      0 < ε →
+        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+            (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+          g p + 2 * ε < g q →
+            ∀ {y : Fin 5 → ℝ},
+              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε →
+                have ε₁ := ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2;
+                have ν := ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2;
+                have c₁ := g p + ε₁;
+                have c₂ := g q - ν;
+                have η := min (ε₁ - (D.chart p hp).r₀ ^ 2 / 2) (ν - (D.chart q hq).r₀ ^ 2 / 2) / 2;
+                have x := ↑(D.chart q hq).χ y;
+                x ∈
+                    Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq
+                      (c₁ - η) (c₂ + η) c₂ →
+                  ∀ᶠ (r : ℝ) in 𝓝 0,
+                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                          (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift
+                            hq ν r
+                            (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates
+                              F hq c₂ x)) <
+                        D.rm q hq ∧
+                      Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation F hq c₂
+                            ν r x ∈
+                          Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseTube F hq
+                            (c₁ - η) (c₂ + η) c₂ ∧
+                        (∀ s ∈ uIcc 0 (c₂ - g x),
+                            F.flow s
+                                (↑(D.chart q hq).χ
+                                  (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseLevelLift
+                                    hq ν r
+                                    (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseCoordinates
+                                      F hq c₂ x))) ∈
+                              Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq) ∧
+                          ∀
+                            s ∈
+                              uIcc 0
+                                (c₂ -
+                                  g
+                                    (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation
+                                      F hq c₂ ν r x)),
+                            F.flow s
+                                (F.π c₂
+                                  (Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeLevelDeformation
+                                    F hq c₂ ν r x)) ∈
+                              Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets.qChartBall D q hq
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean:87:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.NativeRelativeCriticalSwap.QDeformationSegmentExactExample.exact_raw_example`
+'Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.eventually_segment_mem' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQDeformationSegment.native_qdeformation_segment_from_original' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qdeformation_segment/source/AuditQDeformationSegment.lean:90:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.NativeRelativeCriticalSwap.QDeformationSegmentExactExample.exact_raw_example`
