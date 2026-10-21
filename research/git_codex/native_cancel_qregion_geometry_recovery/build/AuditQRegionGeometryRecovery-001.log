@@ -1,0 +1,61 @@
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___macroRules__private_NativeQRegionGeometryRecoveryCore_0_Poincare4D_NativeRelativeCriticalSwap_NativeQRegionGeometryRecoveryCore_termK_1	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.termρ	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.geometry_of_numeric	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.termK	true	true	#[]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___macroRules__private_NativeQRegionGeometryRecoveryCore_0_Poincare4D_NativeRelativeCriticalSwap_NativeQRegionGeometryRecoveryCore_termQcoord_1	true	true	#[]
+AUDIT	_private.NativeQRegionGeometryRecovery.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecovery.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___unexpand_Poincare4D_NativeRelativeCriticalSwap_GoodCancelConsts_νMax_1	true	true	#[]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.termQcoord	true	true	#[]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___unexpand_Poincare4D_NativeRelativeCriticalSwap_GoodCancelConsts_parameters_1	true	true	#[]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___unexpand_Poincare4D_NativeRelativeCriticalSwap_NativeQRegionGeometryTargets_qCoordinateRegion_1	true	true	#[]
+AUDIT	_private.NativeQRegionGeometryRecoveryCore.0.Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore._aux_NativeQRegionGeometryRecoveryCore___macroRules__private_NativeQRegionGeometryRecoveryCore_0_Poincare4D_NativeRelativeCriticalSwap_NativeQRegionGeometryRecoveryCore_termρ_1	true	true	#[]
+MODULE	NativeQRegionGeometryRecoveryCore	12
+MODULE	NativeQRegionGeometryRecovery	2
+COUNT	14
+NATIVE_QREGION_GEOMETRY_RECOVERY_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecoveryCore.geometry_of_numeric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.QRegionGeometryRecoveryAudit.exact_original_raw_six_fields' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.QRegionGeometryRecoveryAudit.exact_original_raw_six_fields : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q) (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+  (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+  (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+  Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.NativeQRegionGeometry C K hg hε hchart hlt
+theorem Poincare4D.NativeRelativeCriticalSwap.QRegionGeometryRecoveryAudit.exact_original_raw_six_fields : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q) (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+  (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+  (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+  Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryTargets.NativeQRegionGeometry C K hg hε hchart hlt :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {a b} [T2Space P] {p q} =>
+  Poincare4D.NativeRelativeCriticalSwap.NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof
+NATIVE_QREGION_GEOMETRY_RECOVERY_EXACT_ORIGINAL_RAW_NO_NUMERIC_INPUT_PASS
