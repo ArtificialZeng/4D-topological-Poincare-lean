@@ -1,0 +1,35 @@
+import ActualBoundaryPsiSourceSep
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric unitInterval
+open DifferentialGeometry.Topology
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualCofaceSmallRadiusTransport
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): a window column point in the closed small tube claimed always to be a column bottom. -/
+theorem control_tube_bottom (q : Page s × I) (z : loopCircle) (w : ℂ) (hw2 : ‖w‖ ≤ rhoTwo s) (hw : ‖w‖ ≤ rho s)
+    (h : windowCol s q = tubeAt s z w hw2) : q.2 = 0 :=
+  (windowCol_tube_closed s q z w hw2 hw h).2.elim (fun h => h.1) (fun h => h.1)
+
+/-- CONTROL 2 (must fail): a slab point that is a window column point claimed always to be on the floor slab. -/
+theorem control_slab_window_floor {θ : ℝ} (hθ : θ ∈ levelRange) (k : Page s) (q : Page s × I)
+    (h : slabMap s θ k = windowCol s q) : θ = thF := by
+  rcases slab_eq_window s hθ k q h with ⟨h1, _⟩ | ⟨h1, _⟩
+  · exact h1
+  · rw [h1, thC_eq, thF_eq]; linarith [Real.two_le_pi]
+
+/-- CONTROL 3 (must fail): a coface point that is a window column point claimed to have transverse norm `1`. -/
+theorem control_coface_unit {a : Parameters} {q : Page s × I}
+    (h : ((smallSourceCoface s a : radiusBoundary s (rho_pos s) (rho_protected s)) :
+      Poincare4D.CoreFramedTubeBridge.GeneratorRadiusChange.Filled s (rho_protected s)) =
+        lowerS s ((windowCol s q : GlobalPlumbingBoundaryDefs.BoundarySpace s) : GlobalSelfPlumbing.Space s)) :
+    ‖(a.2 : ℂ)‖ = 1 := by
+  have := (coface_window_longitude s h).1
+  linarith
+
+end Poincare4D.ActualBoundaryPsi
