@@ -1590490,6 +1590490,19 @@
       "semantic_review": "PASS",
       "integration_build": "PENDING",
       "original_complete": false
+    },
+    {
+      "at": "2026-10-21T08:32:12.438980+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-8d81addf5a1946359d282e7f9476fc7e",
+      "reason": "Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4"
+    },
+    {
+      "at": "2026-10-21T08:32:12.438986+00:00",
+      "kind": "author_compiled",
+      "task": "DS-178-RAW-BOUNDARY-BASE-PATH",
+      "candidate_sha": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+      "record_sha256": "ba735ab4860c6bdd96802ddaf10281ca4bf9f07089c31c4f738c31ea0d7eb279"
     }
   ],
   "milestones": [
@@ -1591457,7 +1591470,7 @@
       "deepseek": 22
     }
   },
-  "updated_at": "2026-10-21T08:29:13.580231+00:00",
+  "updated_at": "2026-10-21T08:32:12.439010+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1632355,7 +1632368,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_REAL_FINITE_RAW_BOUNDARY_FILLING_CONSUMER",
       "allowed_paths": [
         "research/git_deepseek/DS-178-raw-boundary-base-path/"
@@ -1632370,8 +1632383,8 @@
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "actual-every-finite-original-port-base-path-to-outer-rim",
-      "next_step": "Development pull claim development-pull-8d81addf5a1946359d282e7f9476fc7e",
-      "updated_at": "2026-10-21T08:27:23.350543+00:00",
+      "next_step": "Supply actual every original port base path to finite-kink boundary disk filling; no framing or embedding claim.",
+      "updated_at": "2026-10-21T08:32:12.438983+00:00",
       "packet_sha": "7faec36585f1a799ea8160d2ea85cd7f8a69640e",
       "history": [
         {
@@ -1632379,11 +1632392,115 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-8d81addf5a1946359d282e7f9476fc7e",
           "at": "2026-10-21T08:27:23.350545+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4",
+          "at": "2026-10-21T08:32:12.438974+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T08:32:12.438984+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-178-RAW-BOUNDARY-BASE-PATH": {
+          "328e3e9e5d553365e6b2dd294f413716e6b553d4": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-178-RAW-BOUNDARY-BASE-PATH",
+            "candidate_sha": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+            "base_sha": "c753fa9d9f51adb53c8577572b8ae8d3af2b0650",
+            "sources": {
+              "research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+              "research/git_deepseek/DS-178-raw-boundary-base-path/source/Audit.lean": "6723d94f432fc8db8e51c2cafeac5d8985f52afcb4b38b839a7f966a05934b78"
+            },
+            "build": {
+              "module": "NativeRawBoundaryBasePath",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/objects/NativeRawBoundaryBasePath.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path",
+              "started_at": "2026-10-21T08:31:25.158115+00:00",
+              "finished_at": "2026-10-21T08:31:28.948131+00:00",
+              "exit_code": 0,
+              "source_sha256": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+              "source_sha256_after": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/build/NativeRawBoundaryBasePath-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/objects/NativeRawBoundaryBasePath.olean",
+              "olean_sha256": "e144dc01041a8bd0af2f6bb8a7cff5f34a21de6970f41ba2ca0589cf874ea26b"
+            },
+            "dependency_pins": [],
+            "record_sha256": "ba735ab4860c6bdd96802ddaf10281ca4bf9f07089c31c4f738c31ea0d7eb279",
+            "recorded_at": "2026-10-21T08:32:12.438947+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-178-RAW-BOUNDARY-BASE-PATH": "328e3e9e5d553365e6b2dd294f413716e6b553d4"
+      },
+      "candidate_sha": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+      "base_sha": "c753fa9d9f51adb53c8577572b8ae8d3af2b0650",
+      "host_commit": {
+        "candidate_sha": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+        "base_sha": "c753fa9d9f51adb53c8577572b8ae8d3af2b0650",
+        "sources": {
+          "research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/source/Audit.lean": "6723d94f432fc8db8e51c2cafeac5d8985f52afcb4b38b839a7f966a05934b78"
+        },
+        "build": {
+          "module": "NativeRawBoundaryBasePath",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/objects/NativeRawBoundaryBasePath.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path",
+          "started_at": "2026-10-21T08:31:25.158115+00:00",
+          "finished_at": "2026-10-21T08:31:28.948131+00:00",
+          "exit_code": 0,
+          "source_sha256": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+          "source_sha256_after": "f6eab3737a639724b78e7194a5afc3c6991abb640cf9912b3f7955598f4b2410",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/build/NativeRawBoundaryBasePath-002.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-178-raw-boundary-base-path/objects/NativeRawBoundaryBasePath.olean",
+          "olean_sha256": "e144dc01041a8bd0af2f6bb8a7cff5f34a21de6970f41ba2ca0589cf874ea26b"
+        },
+        "next_step": "Supply actual every original port base path to finite-kink boundary disk filling; no framing or embedding claim.",
+        "manifest_sha256": "a183ab8c927d538b260a0eb7c54f57a1e544cf09b805af98581cc2fd3e606c86",
+        "committed_files": [
+          "research/git_deepseek/DS-178-raw-boundary-base-path/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/REPORT.md",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/TASK.md",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/build/Audit-001.json",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/build/Audit-001.log",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/build/NativeRawBoundaryBasePath-002.json",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/build/NativeRawBoundaryBasePath-002.log",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/environment/build.py",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/environment/environment.json",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/environment/finalize.py",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/source/Audit.lean",
+          "research/git_deepseek/DS-178-raw-boundary-base-path/source/NativeRawBoundaryBasePath.lean"
+        ]
+      }
     },
     "development-pull-8d81addf5a1946359d282e7f9476fc7e": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-178-RAW-BOUNDARY-BASE-PATH"
@@ -1632399,7 +1632516,8 @@
       "lease_token": "6265eae4a4fa471595e4c6e0440c492a",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T08:27:23.350536+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4",
+      "released_at": "2026-10-21T08:32:12.438966+00:00"
     }
   },
   "recovery": {
@@ -1633956,6 +1634074,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "62780dfa31a7c73fbea49b8ea7ba90d2c42b0cdf005621a452aae5e03834de69",
       "updated_at": "2026-10-21T08:17:45.359719+00:00"
+    },
+    "actual-every-finite-original-port-base-path-to-outer-rim": {
+      "task_id": "DS-178-RAW-BOUNDARY-BASE-PATH",
+      "candidate_sha": "328e3e9e5d553365e6b2dd294f413716e6b553d4",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "ba735ab4860c6bdd96802ddaf10281ca4bf9f07089c31c4f738c31ea0d7eb279",
+      "updated_at": "2026-10-21T08:32:12.438960+00:00"
     }
   },
   "dispatch_context_policy": {
