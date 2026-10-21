@@ -1,0 +1,19 @@
+# DS163 compiler repair ONLY: existing full source, no rediscovery
+
+You own SAME /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/. Your first run wrote a real 300-line source but used its call on reading and stopped before compilation. All WIP/counters preserved; no auth/quota fault. Root actually ran python3 environment/build.py ActualLiteralCellFrontier; receipt001 exit1 gives ONLY the concrete errors below. Do not rewrite architecture, search wholeproject or reread upstream geometry. All later proof bodies already exist, including original face-label transport and original frontier terminal. First operation: repair EXISTING source/ActualLiteralCellFrontier.lean, then compile it. No new mathgoals before mainPASS.
+
+1 Lines109/112: Complex.interior_preimage_re and _im do NOT exist. Replace with true open-map transport:
+   have hrOpen : IsOpenMap Complex.re := by
+     simpa using isOpenMap_fst.comp Complex.equivRealProdCLM.toHomeomorph.isOpenMap
+   have hiOpen : IsOpenMap Complex.im := by
+     simpa using isOpenMap_snd.comp Complex.equivRealProdCLM.toHomeomorph.isOpenMap
+Actual API Mathlib/Topology/Maps/Basic.lean:444:
+ IsOpenMap.preimage_interior_eq_interior_preimage (openf) (continuousf) (set)
+The equality has preimage(interior set) on LEFT and interior(preimage set) on RIGHT. Apply it backwards to hr/hi, then interior_Ici. Continuous maps are Complex.continuous_re/im. Original preimage sets are already literal re/im>=0. Do not assume openness as a hypothesis. Complex.equivRealProdCLM.toHomeomorph is an existing real-linear homeomorphism.
+2 Lines160/161: lt_of_le_of_ne needs 0 != re/im, while h provides re/im !=0. Use Ne.symm for these two terms. Theta lower already uses Ne.symm; upper/norm comparisons already have correct orientation.
+3 Lines184/192: le_or_lt identifier missing. Use le_total a b; second branch gives b<=a directly, not hlt.le. This proves same oldcut OR ribbon partition.
+4 Replace deprecated Set.mem_setOf_eq by Set.mem_ofPred_eq and push_neg by push Not. No linter suppression. Main goal remains unchanged.
+
+Immediately compile current source; root found no other errors in001, but dependent elaboration must now be genuinely rechecked. If API transport needs small local delta/unfold, repair directly. No standalone probes; no globalfind/version/auth/model/import surveys, no dependency builds or other scope edits. All frozen dependencies already in environment.
+
+After mainPASS stop mathematical development. Create ONE Audit.lean scanning ALL module-owned declarations incl auxiliaries: standard3 only, no owned axiom/unsafe/partial/implementedBy, and #print axioms main frontier_cell/isClosed_cell plus global ambient equivalence and frontier_condition_iff. Run python3 environment/build.py Audit after final mathsource modification. Then REPORT.md and READY_FOR_COMMIT.json exact projectrelative source_files hash map/files/final successful main receipt+log/build/next_step. Include BOTH Lean sources and current successful audit receipt/log. Keep failed001 and drafts. No objects/caches/secrets in Git. Formatting template is your existing DS162 READY_FOR_COMMIT.json (read only). Root hostGit, no Git/Engine/UI/paidAPI/account/security/budget changes, sorry/admit/newaxiom. Begin handoff bystep16, no new theorem after mainPASS. If remaining math blocks, freeze exact genuinely compiled CP with honest missing directions; no certificate assumptions or claimed Poincare completion.
