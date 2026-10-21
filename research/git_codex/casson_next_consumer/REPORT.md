@@ -1,3 +1,12 @@
+# Subsequent supplier discovery and actual task closures
+
+The analysis below is historical source-reading provenance, not a current task queue. DS205 later found EXISTING Claude `actual_4d_boundary_trace/CapBoundaryTrace.lean` proving the WHOLE cap law, and `NodeBoundaryTrace.lean` proving all-depth nodeEmbedding/coface traces. They were omitted from the earlier bounded read; the claim that whole-cap geometry was missing is superseded. DS205a8a0448ac is a tiny API reuse adapter, not new geometry, with Claude underlying attribution retained.
+
+The truly missing whole UNFILLED PARENT boundary law identified below is now actually proved by Claude4ce0ec1ec; the signed nodeBlock law followed at1108bbf4e. Claude is proving the existing BlockUnion physical-boundary equality (Target84c698fa0). Do not redispatch the older suggested first leaf. Raw/corrected comparison, residual completion and actual Casson standardness still remain open.
+
+---
+Historical bounded analysis follows, unchanged.
+
 # Casson: next nonduplicative producer after raw one-kink framing
 
 Status: **bounded source analysis / proposed exact implementation task**. This is not a new Lean proof, not a mathematical impossibility certificate, and not a route change. No Git, compilation, new model invocation, mathematical source modification or full-project census was performed. The only written file is this report. The supplied Claude commit identifier is `6aa89c193`; the actual inspected bytes are pinned in §8 without invoking Git.

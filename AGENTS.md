@@ -1,3 +1,10 @@
+# Current human authority: Codex coordinates (2026-10-22)
+
+The user's latest direct instruction restored Codex project coordination and direct proof work. It supersedes the older Claude-leader and one-hour-wait clauses retained below. Read shared /Users/zeng/Lean4D-worktrees/integration/coord/LEADERSHIP.json, coord/STATUS.md TOP, coord/lead/ASSIGNMENTS.md TOP and actual current runtime/task scope before acting. Preserve live writers and all WIP/history. Historical READY IDs are not current dispatch. Follow exact isolated mathematical task contracts; no duplicated writers or sorry/new-axiom success. Original full theorem is incomplete. Existing private publication/account/security boundaries remain.
+
+---
+Historical instructions retained below.
+
 # Latest human authority: Claude leads (2026-10-22)
 
 The human transferred leadership, proof-route decisions, decomposition and task
