@@ -1,0 +1,108 @@
+Exact types for candidate 4825e095904f85f5bf572fa7727cbf505a3b6143
+DS178 supplier 328e3e9e5d553365e6b2dd294f413716e6b553d4
+
+Provenance: complete source signatures transcribed from the frozen files, with
+all explicit/implicit declaration binders and the namespace/open context.
+These are source-derived records, not a fresh elaborator query by this reviewer.
+Existing Audit-001.log #check output was separately read; it uses printer proof
+elisions, which are deliberately not substituted for these complete signatures.
+
+SOURCE CONTEXT
+namespace Poincare4D.ActualFiniteRawBoundaryFilling
+open Set Metric Topology
+open DifferentialGeometry.Topology GlobalSelfPlumbing unitInterval FramingInvariant
+open ActualRawCorrectedTraceBridge (normalBase)
+
+DEFINITION EXPANSIONS (FiniteRawBoundaryCore.lean:15–40)
+abbrev RawSpace {n : ℕ} (s : Fin n → Bool) := FiniteKinkPlumbing.Space s
+abbrev RawBoundary {n : ℕ} (s : Fin n → Bool) := FiniteKinkBoundary.BoundarySpace s
+
+def boundaryCore {n : ℕ} (s : Fin n → Bool) : C(loopCircle,RawBoundary s) :=
+  ⟨fun θ => ⟨FiniteKinkPlumbing.outerMark s
+      ((FiniteOuterCoordinates.circleCoordinate n).symm θ,GlobalPlumbingCore.normalZero),
+    ActualRawCorrectedTraceBridge.rawOuter_mem_boundary _ _⟩,
+    ((FiniteKinkPlumbing.isClosedEmbedding_outerMark s).continuous.comp
+      ((FiniteOuterCoordinates.circleCoordinate n).symm.continuous.prodMk continuous_const)).subtype_mk _⟩
+
+def boundaryCoreClass {n : ℕ} (s : Fin n → Bool) :
+    FundamentalGroup (RawBoundary s) (boundaryCore s 0) :=
+  FundamentalGroup.fromPath ⟦baseCircleLoop.map (boundaryCore s).continuous⟧
+
+def BoundaryCoreNullHomologous {n : ℕ} (s : Fin n → Bool) : Prop :=
+  Abelianization.of (boundaryCoreClass s) = 1
+
+PRINCIPAL COMPLETE SIGNATURES (FiniteRawBoundaryFilling.lean)
+-- Lines 22–23
+def boundaryFillingDisk {n : ℕ} (s : Fin n → Bool) :
+    C(FiniteKinkCore.SourceDisk n,RawBoundary s)
+
+-- Lines 26–29
+theorem boundaryFillingDisk_outerCircle {n : ℕ} (s : Fin n → Bool)
+    (z : sphere (0:Plane) (FiniteKinkPorts.outerRadius n)) :
+    (boundaryFillingDisk s ⟨(z:Plane),sphere_subset_closedBall z.property⟩ : RawSpace s) =
+      FiniteKinkPlumbing.outerMark s (z,normalBase)
+
+-- Line 34
+theorem boundaryCoreClass_eq_one {n : ℕ} (s : Fin n → Bool) : boundaryCoreClass s = 1
+
+-- Lines 38–39
+theorem boundaryCore_null_in_boundary {n : ℕ} (s : Fin n → Bool) :
+    (baseCircleLoop.map (boundaryCore s).continuous).Homotopic (Path.refl (boundaryCore s 0))
+
+-- Lines 43–44
+theorem boundaryCoreNullHomologous {n : ℕ} (s : Fin n → Bool) :
+    BoundaryCoreNullHomologous s
+
+FULLY QUALIFIED DECLARATION NAMES
+Poincare4D.ActualFiniteRawBoundaryFilling.boundaryFillingDisk
+Poincare4D.ActualFiniteRawBoundaryFilling.boundaryFillingDisk_outerCircle
+Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCoreClass_eq_one
+Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCore_null_in_boundary
+Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCoreNullHomologous
+
+No additional section variables or typeclass hypotheses are abstracted over by
+these declarations. n is implicit and arbitrary, including 0; s is arbitrary.
+
+CONDITIONAL INTERMEDIATE INTERFACE (FiniteRawBoundaryHoleFilling.lean:17–20)
+structure OutsidePathData (n : ℕ) where
+  path : FiniteKinkPorts.Label n → C(I,FiniteKinkPorts.Base n)
+  start : ∀ a, path a 0 = (FiniteKinkPorts.outsidePort ⟨a,(ActualRawCorrectedTraceBridge.portBase,normalBase)⟩).1
+  outer : ∀ a, ‖(path a 1 : Plane)‖ = FiniteKinkPorts.outerRadius n
+
+ACTUAL TERMINAL INSTANTIATION (FiniteRawBoundaryFilling.lean:16–19)
+def outsidePathData (n : ℕ) : OutsidePathData n where
+  path a := Classical.choose (FiniteRawBoundaryBasePath.exists_base_path_to_outer a)
+  start a := (Classical.choose_spec (FiniteRawBoundaryBasePath.exists_base_path_to_outer a)).1
+  outer a := (Classical.choose_spec (FiniteRawBoundaryBasePath.exists_base_path_to_outer a)).2
+
+ACTUAL SUPPLIER TYPE (NativeRawBoundaryBasePath.lean:255–258)
+-- In namespace Poincare4D.FiniteRawBoundaryBasePath, with
+-- open Set Metric Topology
+-- open Poincare4D.GlobalSelfPlumbing Poincare4D.ActualRawCorrectedTraceBridge unitInterval
+theorem exists_base_path_to_outer {n : ℕ} (a : FiniteKinkPorts.Label n) :
+    ∃ γ : C(I, FiniteKinkPorts.Base n),
+      γ 0 = (FiniteKinkPorts.outsidePort ⟨a, (portBase, normalBase)⟩).1 ∧
+      ‖(γ 1 : Plane)‖ = FiniteKinkPorts.outerRadius n
+
+UNDERLYING SPACE IDENTITIES
+FiniteKinkPorts.Label n := Fin n × Bool
+FiniteKinkPorts.outerRadius n := 4*((n:ℝ)+1)
+FiniteKinkPorts.outsideBase n :=
+  closedBall 0 (FiniteKinkPorts.outerRadius n) \ ⋃ a : FiniteKinkPorts.Label n,
+    ball (FiniteKinkPorts.center a) portRadius
+FiniteKinkCore.SourceDisk n := closedBall (0:Plane) (FiniteKinkPorts.outerRadius n)
+FiniteKinkPlumbing.Space s :=
+  DifferentialGeometry.Topology.AdjunctionSpace (FiniteKinkPlumbing.localPorts s)
+    (FiniteKinkPorts.outsidePort (n:=n))
+FiniteKinkBoundary.BoundarySpace s :=
+  {x : FiniteKinkPlumbing.Space s // x ∈ FiniteKinkBoundary.boundarySet s}
+normalBase := ⟨normalRadius, proof of normal-disk membership⟩
+normalRadius := (1/8 : ℝ)
+
+SCOPE OF THE HOMOLOGY-NAMED DECLARATION, EXPANDING ITS PROPOSITION
+∀ {n : ℕ} (s : Fin n → Bool),
+  Abelianization.of (Poincare4D.ActualFiniteRawBoundaryFilling.boundaryCoreClass s) = 1
+
+Path.Homotopic is Nonempty of Path.Homotopy, and Path.Homotopy is a continuous
+homotopy relative to {0,1}. Thus the terminal nullhomotopy fixes its basepoint.
+No singular homology group or Hurewicz comparison occurs in this module.
