@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC1.lean:13:2: error: Type mismatch
+  Not.elim ⋯
+has type
+  (filledBlock sign 0) x = (filledBlock sign 1) y → ?m.23
+but is expected to have type
+  (filledBlock sign 0) x = (filledBlock sign 1) y
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC1.lean:19:42: error: linarith failed to find a contradiction
+case h1
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+x : LocalFilled sign k
+hx : ‖↑((localPair sign k) x).2‖ < GlobalSelfPlumbing.normalRadius
+a✝ : ‖↑((localPair sign k) x).2‖ < GlobalSelfPlumbing.normalRadius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/multichild_framed/ControlMC1.lean:25:2: error: Type mismatch
+  blockTransport_sourceOuter sign k a
+has type
+  (blockTransport sign k) ↑(ActualBoundaryPsi.sourceOuter (sign k) a) =
+    localOuterIn sign k
+      (FiniteSingleCancellation.outerCoordinates ((FiniteCorrectedOuterMark.markingTwist fun x => sign k) a))
+but is expected to have type
+  (blockTransport sign k) ↑(ActualBoundaryPsi.sourceOuter (sign k) a) =
+    localOuterIn sign k (FiniteSingleCancellation.outerCoordinates a)

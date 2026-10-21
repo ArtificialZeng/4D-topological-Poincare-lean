@@ -1,0 +1,27 @@
+import ActualMultiChildInterface
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualMultiChildFramed
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.CassonDesignRealization.ArbitraryFinite
+
+/-- CONTROL 1 (must fail): two distinct localized blocks claimed to meet. -/
+theorem control_blocks_meet (sign : Fin 2 → Bool) (x : LocalFilled sign 0) (y : LocalFilled sign 1) :
+    filledBlock sign 0 x = filledBlock sign 1 y :=
+  (filledBlocks_disjoint sign (by decide) x y).elim
+
+/-- CONTROL 2 (must fail): a block point with local normal strictly inside claimed on the parent boundary. -/
+theorem control_inside_boundary {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (x : LocalFilled sign k)
+    (hx : ‖((localPair sign k x).2 : GlobalSelfPlumbing.Plane)‖ < GlobalSelfPlumbing.normalRadius) :
+    finitePair sign (filledBlock sign k x) ∈ boundarySet n :=
+  (block_mem_boundary_iff sign k x).2 (by linarith)
+
+/-- CONTROL 3 (must fail): the one-child parent torus claimed to land on the UNTWISTED local outer marking. -/
+theorem control_untwisted {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (a : FiniteKinkPorts.OuterTorus 1) :
+    blockTransport sign k (ActualBoundaryPsi.sourceOuter (sign k) a).val =
+      localOuterIn sign k (FiniteSingleCancellation.outerCoordinates a) :=
+  blockTransport_sourceOuter sign k a
+
+end Poincare4D.ActualMultiChildFramed
