@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:40:31: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:35:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.isOpen_indexZeroBasin`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:45:8: warning: automatically included section variable(s) unused in theorem `_private.NativeIndexZeroBasinTube.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.index_zero_negPart`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:94:4: error: Type mismatch: After simplification, term
+  this
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    ((fun s => ‖CellAttachment.posPart hk (γ s)‖ ^ 2) + fun y => 2 * θ₀ * ‖CellAttachment.posPart hk (γ T)‖ ^ 2 * y)
+    (-(2 * ModelField.theta r₀ (γ t) * ‖CellAttachment.posPart hk (γ t)‖ ^ 2) +
+      2 * θ₀ * ‖CellAttachment.posPart hk (γ T)‖ ^ 2)
+    t
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun s => ‖CellAttachment.posPart hk (γ s)‖ ^ 2 + 2 * θ₀ * ‖CellAttachment.posPart hk (γ T)‖ ^ 2 * s)
+    (-(2 * ModelField.theta r₀ (γ t) * ‖CellAttachment.posPart hk (γ t)‖ ^ 2) +
+      2 * θ₀ * ‖CellAttachment.posPart hk (γ T)‖ ^ 2)
+    t
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:124:38: error: failed to prove strict positivity, but it would be possible to prove nonnegativity if desired
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:137:58: error(lean.invalidField): Invalid field `trans_le`: The environment does not contain `Real.le.trans_le`, so it is not possible to project the field `trans_le` from an expression
+  hz.left
+of type
+  Real.le✝ (morseNorm 5 z) (morseNorm 5 y)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean:185:39: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ {y | morseNorm 5 y < D.rm p hp}
+but is expected to have type
+  ?m.369 < ?m.370
+in the application
+  exists_between hz

@@ -1,0 +1,1 @@
+Root-authorized scope: same-original relative low-handle cancellation. Implement a real native index-zero basin compact interior tube from a single actual entry and existing end-preserving flow; retain real strip connectivity/lower level and bridge/cancellation as OPEN. No Git mutations, other-scope edits, whole-library rebuild, fake Boundaryless instance, or SC-wrapper claim.
