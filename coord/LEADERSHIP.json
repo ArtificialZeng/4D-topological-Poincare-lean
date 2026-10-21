@@ -1,12 +1,12 @@
 {
   "schema": "freedman4d/leadership/v1",
-  "effective_at": "2026-10-21T19:18:35.253023+00:00",
-  "source": "Explicit human instruction on2026-10-22",
-  "leader": "claude",
-  "route_decisions": "claude",
-  "task_decomposition_and_allocation": "claude",
-  "codex_role": "proof_engineer_and_checkpoint_author",
-  "codex_autonomous_new_dispatch": false,
+  "effective_at": "2026-10-21T21:04:52.804028+00:00",
+  "source": "Explicit user instruction 2026-10-22: immediately resume Codex coordination, use nonconflicting agents and directly attack Lean proofs; supersedes one-hour conditional wait.",
+  "leader": "codex",
+  "route_decisions": "codex_with_independent_mathematical_review",
+  "task_decomposition_and_allocation": "codex",
+  "codex_role": "coordinator_and_core_proof_engineer",
+  "codex_autonomous_new_dispatch": true,
   "old_root_dispatch_clauses_superseded": true,
   "existing_author_permissions_unchanged": [
     "file_read_write",
@@ -18,7 +18,7 @@
   "preserve_all_WIP": true,
   "main_handoff": "docs/CLAUDE_LEADER_HANDOFF.md",
   "checkpoint": "coord/CLAUDE_LEAD_CHECKPOINT.json",
-  "automation": "Existing2minute heartbeat now observation only; no new models, task claims or session control by Codex",
+  "automation": "Existing heartbeat active coordination; respect live writers and precise task ownership.",
   "scheduler_enforcement_note": "This records human authority and persistent instructions; no new authentication/permission layer or Claude CLI orchestrator was installed.",
   "original_theorem_complete": false,
   "original_theorem_submitted": false,
@@ -31,5 +31,18 @@
     "codex/AGENTS.md": "94ec42df251904dd7ecb1eb4eb39d1e6ea14629e966052a79f0d8fa974cb0fec",
     "deepseek-4/CLAUDE.md": "9e22f39ce3eb2f359a9e9364543134cbadde111115b5bba3c5c24914365258ae",
     "deepseek-4/AGENTS.md": "94ec42df251904dd7ecb1eb4eb39d1e6ea14629e966052a79f0d8fa974cb0fec"
-  }
+  },
+  "authority_history": [
+    {
+      "effective_at": "2026-10-21T19:18:35.253023+00:00",
+      "source": "Explicit human instruction on2026-10-22",
+      "leader": "claude",
+      "route_decisions": "claude",
+      "task_decomposition_and_allocation": "claude",
+      "codex_role": "proof_engineer_and_checkpoint_author",
+      "codex_autonomous_new_dispatch": false,
+      "automation": "Existing2minute heartbeat now observation only; no new models, task claims or session control by Codex"
+    }
+  ],
+  "coordination_claim": "coord/lead/claims/CODEX-USER-RESUMED-20261022.md"
 }
