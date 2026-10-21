@@ -1,0 +1,44 @@
+@DifferentialGeometry.Topology.CancelModel.pPerturbationField : {n : ℕ} →
+  ℝ → ℝ → ℝ → ℝ → ℝ → (Fin n → ℝ) → (Fin n → ℝ) → Fin n → ℝ
+@DifferentialGeometry.Topology.CancelModel.qPerturbationField : {n k : ℕ} →
+  k ≤ n → k = 1 → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → (Fin n → ℝ) → Fin n → ℝ
+@DifferentialGeometry.Topology.CancelModel.pPerturbationField_add_model_ne_zero_of_le : ∀ {n : ℕ} {δ τ : ℝ}
+  {e₁ : Fin n → ℝ} {ρa ρb m r₀ : ℝ},
+  0 < r₀ →
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n e₁ = 1 →
+      0 < δ →
+        0 ≤ ρa →
+          ρa < ρb →
+            (∀ (y : Fin n → ℝ),
+                DifferentialGeometry.Topology.ModelField.theta r₀ y *
+                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y <
+                  m) →
+              ∀ {y : Fin n → ℝ},
+                DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y ≤ ρa →
+                  DifferentialGeometry.Topology.ModelField.modelField 0 r₀ y +
+                      DifferentialGeometry.Topology.CancelModel.pPerturbationField m δ τ ρa ρb e₁ y ≠
+                    0
+@DifferentialGeometry.Topology.CancelModel.qPerturbationField_add_model_ne_zero : ∀ {n k : ℕ} (hk : k ≤ n) (hk1 : k = 1)
+  {δ τ σ ua ub m r₀ : ℝ},
+  0 < r₀ →
+    σ = 1 ∨ σ = -1 →
+      0 < δ →
+        0 ≤ ua →
+          ua < ub →
+            (∀ (y : Fin n → ℝ),
+                DifferentialGeometry.Topology.ModelField.theta r₀ y *
+                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n y <
+                  m) →
+              ∀ {y : Fin n → ℝ},
+                DifferentialGeometry.Topology.Morse.CellAttachment.posPart hk y ≠ 0 ∨
+                    σ * DifferentialGeometry.Topology.CancelModel.uq hk hk1 y ≤ 0 ∨
+                      DifferentialGeometry.Topology.CancelModel.ψq hk hk1 ua ub y = 1 →
+                  DifferentialGeometry.Topology.ModelField.modelField k r₀ y +
+                      DifferentialGeometry.Topology.CancelModel.qPerturbationField hk hk1 δ τ σ m ua ub y ≠
+                    0
+'DifferentialGeometry.Topology.CancelModel.pPerturbationField_add_model_ne_zero_of_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialGeometry.Topology.CancelModel.qPerturbationField_add_model_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
