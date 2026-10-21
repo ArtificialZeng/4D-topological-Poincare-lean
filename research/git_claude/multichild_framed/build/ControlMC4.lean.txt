@@ -1,0 +1,29 @@
+import ActualMultiChildPattern
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualMultiChildFramed
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.CassonDesignRealization.ArbitraryFinite
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+
+/-- CONTROL 1 (must fail): the actual child pattern claimed to be literally the standard one, with no pattern map. -/
+theorem control_pattern_trivial {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (a : Parameters) :
+    patternAct sign k a = patternStd sign (fun _ => true) sign k a :=
+  rfl
+
+/-- CONTROL 2 (must fail): the every-node pattern form claimed without Codex's window product. -/
+theorem control_pattern_unconditional (T : LevelTree) (d : ℕ) (v : Vertex T d) :
+    ∃ P : Parameters ≃ₜ Parameters,
+      (∀ a : Parameters, ‖(a.2 : ℂ)‖ = 2 → P a = a) ∧
+      ∀ (k : Fin (T.kinkCount d v)) (a : Parameters),
+        P (patternAct (T.sign d v) k a) = patternStd (T.sign d v) (fun _ => true) (T.sign d v) k a :=
+  tree_nodePattern T d v
+
+/-- CONTROL 3 (must fail): the restriction claimed for a boundary homeomorphism that is not known to fix the parent
+torus. -/
+def control_restrict_unfixed {n : ℕ} (H : BoundarySphere n ≃ₜ BoundarySphere n) : CofacePart n ≃ₜ CofacePart n :=
+  restrictCoface H (fun _ => rfl)
+
+end Poincare4D.ActualMultiChildFramed

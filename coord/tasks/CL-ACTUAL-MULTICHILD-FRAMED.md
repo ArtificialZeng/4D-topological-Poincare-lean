@@ -9,9 +9,13 @@
   - CP2 is DELIVERED CONDITIONALLY: `f74f3193d`, receipt MC2. It is the simultaneous gluing of the same one-child ψ with the
     identity host, giving `multiChildFramed_of_product`. Its only hypothesis is Codex's open `FullProductExists` at
     the child signs.
-  - MC3 (receipt MC3) is the exact consumer extension. CP2 already covers the actual tree caps
+  - MC3: `baace60b6`, receipt MC3. It is the exact consumer extension. CP2 already covers the actual tree caps
     `cap sign k (childCount …)` at every node of an arbitrary `LevelTree` (`node_multiChildFramed`,
     `nodeEmbedding_child_coface`), under the same window-product condition.
+  - MC4 (receipt MC4) is the pattern form. Each per-node `H` restricts to the coattaching solid torus rel its
+    boundary torus: a `P : Parameters ≃ₜ Parameters` carrying the actual child patterns to the standard ones
+    (`nodePattern_of_framed`, `tree_nodePattern`). It also gives the actual tree recursion in coface parameters
+    (`nodeEmbedding_child_pattern`). This is the per-node input of a depth recursion.
 - Not claimed: `FullProductExists`, depth coherence, Thm 5.1 control, Casson standardness, DET, Poincaré.
 
 ## Original proposal (2026-10-21, kept for the record)
