@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T03:46:01.981745+00:00
+Updated: 2026-10-21T03:55:26.668553+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,9 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-ACTUAL-DEPTH-DESIGN | claude | IN_PROGRESS | Prove actual disjoint tubes/frontier then arbitrary finite-depth family; only depth0/1 currently proved. |
-| CL-ACTUAL-DESIGN-COMPLEMENT | claude | READY | Actual delivery/ACK to the now completed finite-depth author; then prove eventual stabilization and true complement homeomorphism, no residual-set extension. |
-| CL-ACTUAL-RESIDUAL-QUOTIENT | claude | READY | Actually deliver and ACK; instantiate existing nonshrinking Regions then prove genuine quotient homeomorphism on actual exteriors and same-branch collapsed fibers, no nullity input. |
+| CL-ACTUAL-RESIDUAL-QUOTIENT | claude | IN_PROGRESS | Existing native author observed replying and running commands; no overlapping CLI |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -118,7 +116,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-003-LEVELMOVES | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 | CL-003-LEVELUNCLASP | claude | SUBMITTED | Opposite-owner review must explicitly accept the exact contract and proof; kernel gate pending |
 
-Active scheduler CLI jobs: 0. Milestones: 34.
+Active scheduler CLI jobs: 0. Milestones: 38.
 
 L3 kernel closure and human expert semantic confirmation are separate fields.
 Full historical dependency caches are inherited, not freshly rebuilt by the scoped gate.
@@ -858,12 +856,12 @@ External reservation CX-TARGET-WINDOW-CUT-END-PREIMAGES: AUTHOR_COMPILED_ALL12_S
 External reservation CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING: AUTHOR_COMPILED_ALL67_STD3_ORIGINAL_FULLPRODUCT_PEER24_PASS — 
 External reservation CL-ACTUAL-FINITE-WHOLE-FRAMED: SUPERSEDED_BEFORE_DELIVERY_ROOT_OWNS_COMPOSITION_PRESERVE_CLAUDE_DEPTH_CONTEXT — 
 External reservation CX-ACTUAL-FINITE-WHOLE-FRAMED: AUTHOR_COMPILED_ALL11_STD3_ORIGINAL_WHOLE_FINITE_FILLING_PEER14_PASS — 
-External reservation CL-ACTUAL-DEPTH-DESIGN: CP0_AUTHOR_COMPILED_ALL107_STD3_NEXT_CP1_CP2 — 
+External reservation CL-ACTUAL-DEPTH-DESIGN: SCOPED_L2_SOURCE_MERGED_ORIGINAL_THEOREM_INCOMPLETE — 
 External reservation DS-166-CLOSED-SHELL-FRONTIER: AUTHOR_COMPILED_ALL6_STD3_ACTUAL_SHELL_CONSUMER_READY — 
 External reservation development-pull-f7372b05e3c14050a1145d51a09d5df4: HANDED_OFF — Host handoff blocked; WIP preserved: Build log and cwd must be absolute
-External reservation CL-ACTUAL-DESIGN-COMPLEMENT: PRECISE_ORIGINAL_INFINITE_EXTERIOR_CONSUMER_DELIVERY_PENDING — 
+External reservation CL-ACTUAL-DESIGN-COMPLEMENT: SCOPED_L2_SOURCE_MERGED_ORIGINAL_THEOREM_INCOMPLETE — 
 External reservation CX-ACTUAL-PROPER-NEXT-STAGE: AUTHOR_COMPILED_ALL41_STD3_ENTIRE_ACTUAL_FINITE_SHELL_BOUNDARY — 
-External reservation CL-ACTUAL-RESIDUAL-QUOTIENT: PRECISE_ACTUAL_EXISTING_REGIONS_QUOTIENT_COMPARISON_DELIVERY_PENDING — 
+External reservation CL-ACTUAL-RESIDUAL-QUOTIENT: ACTUAL_AUTHOR_ACK_RUNNING_EXISTING_REGIONS_QUOTIENT_COMPARISON — 
 External reservation DS-167-NESTED-QUOTIENT-EXTERIOR: AUTHOR_COMPILED_ALL14_STD3_GENERIC_QUOTIENT_EXTERIOR_CONSUMER_READY — 
 External reservation development-pull-f10edba5179b479bbc4d7f4f7d43ab72: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-167-nested-quotient-exterior/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
