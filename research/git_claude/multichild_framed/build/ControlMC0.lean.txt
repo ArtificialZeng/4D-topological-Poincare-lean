@@ -1,0 +1,23 @@
+import ActualMultiChildContract
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualMultiChildFramed
+
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.CassonDesignRealization.ArbitraryFinite (CompactHandle innerPhaseExtension)
+
+/-- CONTROL 1 (must fail): the `n = 1` actual target claimed to be the UNSCALED one-child target. -/
+theorem control_unscaled (s rL rN : Bool) (a : Parameters) :
+    multiTarget (fun _ : Fin 1 => s) (fun _ => rL) (fun _ => rN) 0 a = ActualBoundaryPsi.target s rL rN a := rfl
+
+/-- CONTROL 2 (must fail): the radial normalizer claimed to be the identity at the coface target. -/
+theorem control_normalizer_id (s rL rN : Bool) (a : Parameters) :
+    radialNormalizer (ActualBoundaryPsi.target s rL rN a) = ActualBoundaryPsi.target s rL rN a := rfl
+
+/-- CONTROL 3 (must fail): the original block phase claimed trivial for TWO children too. -/
+theorem control_phase_two (s : Bool) (z : Metric.closedBall (0 : GlobalSelfPlumbing.Plane)
+    (FiniteKinkPorts.outerRadius 1)) : innerPhaseExtension (fun _ : Fin 2 => s) 0 z = 1 := by
+  simp [innerPhaseExtension]
+
+end Poincare4D.ActualMultiChildFramed

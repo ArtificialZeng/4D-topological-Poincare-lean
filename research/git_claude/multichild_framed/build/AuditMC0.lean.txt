@@ -1,0 +1,22 @@
+import ActualMultiChildContract
+
+open Lean Elab Command
+
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let mods := [`ActualMultiChildContract]
+  let names := env.constants.fold (init := #[]) fun acc n _ =>
+    match env.getModuleIdxFor? n with
+    | some idx => if mods.contains env.header.moduleNames[idx.toNat]! then acc.push n else acc
+    | none => acc
+  let mut bad : Nat := 0
+  for n in names.qsort (fun a b => a.toString < b.toString) do
+    let axs ← Lean.collectAxioms n
+    let ok := axs.all (fun a => a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
+    if !ok then bad := bad + 1
+    logInfo m!"{n}: {axs.toList}"
+  logInfo m!"AUDIT-MC0 owned declarations={names.size} nonstandard={bad}"
+
+#print axioms Poincare4D.ActualMultiChildFramed.multiChild_one_iff
+#print axioms Poincare4D.ActualMultiChildFramed.correctedMultiChild_one_iff
+#print axioms Poincare4D.ActualMultiChildFramed.framedFaceStatement_target_comp_iff
