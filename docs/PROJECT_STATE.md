@@ -1,3 +1,7 @@
+## 2026-10-21 actual whole-handle free frontier: scoped L2
+
+Candidate 74f42548188f55623b72af8453a54b64045345d8, peer d75ee227a0ec6a89c4309ce44ff4f084fc2a72d8. Same original physicalFamily/F/n, complete actual ambient frontier iff normal supnorm=radius OR originalclock1; exact own-end intersection and opposite-end exclusion. Official435/ALL24/std3; fresh15-check semanticPASS. Complementary changed cut/full relative exchange/DET/proper product remain missing.
+
 ## Current accepted actual whole-clock supplier (2026-10-21)
 
 Scoped L2 L2-ACTUAL-ORIGINAL-WHOLE-CLOCK-STRIP-20261021: source9cbee2dc6, independent15-check semanticPASS. SAME original F/n/Q/member supplies internally chosen positiveepsilon and genuine extended-strip closedembedding into literalW; allcentral clocks agreewith actualcalibratedG, completefoot old-side iff, truephysicalend clocks and range insideint(previousphysicalTail). Six official435 finalmains empty, ALL21/std3/12prints. This does NOT claim fullrelativeexchange/othercut/completefreefacecomparison/Whitney/DET/properproduct. Next: actual freefrontier of SAME wholehandle and real changed-cut pair. Details in coord/milestones/L2-ACTUAL-ORIGINAL-WHOLE-CLOCK-STRIP-20261021/. Historicalentries retained; originaltheorem incomplete/unsubmitted.
