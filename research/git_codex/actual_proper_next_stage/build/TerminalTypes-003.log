@@ -1,0 +1,64 @@
+@Poincare4D.ActualProperNextStage.actual_shell_interior : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  interior (Poincare4D.ActualPhysicalCompactCuts.actualShell F (n + 1) (n + 2)) =
+    interior (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) \
+      Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 2)
+@Poincare4D.ActualProperNextStage.actual_shell_frontier : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  frontier (Poincare4D.ActualPhysicalCompactCuts.actualShell F (n + 1) (n + 2)) =
+    frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)) ∪
+      frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 2))
+@Poincare4D.ActualProperNextStage.actual_shell_boundaries_disjoint : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  Disjoint (frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 1)))
+    (frontier (Poincare4D.ActualCofinalPhysicalHalfhandles.physicalTail F (n + 2)))
+@Poincare4D.ActualProperNextStage.actual_adjacent_shell_pair_atlas : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  have S := Poincare4D.ActualPhysicalCompactCuts.actualShell F (n + 1) (n + 2);
+  have B := Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U);
+  have T := Set.range ⇑(Poincare4D.ProperCobordism.top ↑U);
+  (∀ x ∈ frontier S,
+      x ∉ B →
+        x ∉ T →
+          ∃ (φ : OpenPartialHomeomorph (ℝ × (Fin 4 → ℝ)) ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            x ∈ φ.target ∧ ∀ y ∈ φ.source, (↑φ y ∈ S ↔ y.1 ≤ 0) ∧ ↑φ y ∉ B ∧ ↑φ y ∉ T) ∧
+    (∀ x ∈ frontier S,
+        x ∈ B →
+          ∃ (φ :
+            OpenPartialHomeomorph ((ℝ × (Fin 3 → ℝ)) × ↑(Set.Ici 0)) ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            x ∈ φ.target ∧ ∀ y ∈ φ.source, (↑φ y ∈ S ↔ y.1.1 ≤ 0) ∧ (↑φ y ∈ B ↔ ↑y.2 = 0) ∧ ↑φ y ∉ T) ∧
+      ∀ x ∈ frontier S,
+        x ∈ T →
+          ∃ (φ :
+            OpenPartialHomeomorph ((ℝ × (Fin 3 → ℝ)) × ↑(Set.Ici 0)) ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            x ∈ φ.target ∧ ∀ y ∈ φ.source, (↑φ y ∈ S ↔ y.1.1 ≤ 0) ∧ (↑φ y ∈ T ↔ ↑y.2 = 0) ∧ ↑φ y ∉ B
+@Poincare4D.ActualProperNextStage.exists_actual_full_shell_marked_boundary : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U}
+  (F : Poincare4D.ActualCofinalFiniteAugmentation.CofinalFamily R) (n : ℕ),
+  ∃ (H :
+    Poincare4D.ActualProperNextStage.ShellBoundarySource F n ≃ₜ
+      ↑(frontier (Poincare4D.ActualPhysicalCompactCuts.actualShell F (n + 1) (n + 2)))),
+    (∀ (x : Poincare4D.ActualChangedCutAdjunction.ChangedSource F n),
+        ↑(H (Sum.inl ⟦x⟧)) = Poincare4D.ActualChangedCutAdjunction.changedComparison F n x) ∧
+      (∀ (x : Poincare4D.ActualChangedCutAdjunction.ChangedSource F (n + 1)),
+          ↑(H (Sum.inr ⟦x⟧)) = Poincare4D.ActualChangedCutAdjunction.changedComparison F (n + 1) x) ∧
+        (∀ (q : Poincare4D.ActualProperNextStage.ShellBoundarySource F n),
+            Poincare4D.ActualProperNextStage.shellBottomMarked F n q ↔
+              ↑(H q) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+          ∀ (q : Poincare4D.ActualProperNextStage.ShellBoundarySource F n),
+            Poincare4D.ActualProperNextStage.shellTopMarked F n q ↔
+              ↑(H q) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)

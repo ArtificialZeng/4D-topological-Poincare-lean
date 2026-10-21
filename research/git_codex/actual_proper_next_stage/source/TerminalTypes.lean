@@ -1,0 +1,10 @@
+import ActualShellMarkedBoundary
+set_option pp.deepTerms true
+set_option pp.piBinderTypes true
+set_option pp.funBinderTypes true
+set_option pp.maxSteps 100000
+#check @Poincare4D.ActualProperNextStage.actual_shell_interior
+#check @Poincare4D.ActualProperNextStage.actual_shell_frontier
+#check @Poincare4D.ActualProperNextStage.actual_shell_boundaries_disjoint
+#check @Poincare4D.ActualProperNextStage.actual_adjacent_shell_pair_atlas
+#check @Poincare4D.ActualProperNextStage.exists_actual_full_shell_marked_boundary
