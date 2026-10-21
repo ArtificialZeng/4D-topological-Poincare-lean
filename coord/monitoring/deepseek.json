@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-10-21T23:03:57.886375+00:00",
+  "updated_at": "2026-10-21T23:12:22.395398+00:00",
   "last_observed_head": "c0f7d532bf76ffed1ba532d3e9da9a0db728ff56",
   "automation_id": "deepseek",
   "cadence_minutes": 5,
@@ -17,8 +17,8 @@
     "ds025_claim_and_open_chart_correction": "abc2b84dd4cdbd1afa3b701cc40a60d4eb44c870"
   },
   "active_cli_tasks": [
-    "CX-CODEX2-PRESCRIBED-END-SLAB-PRODUCT",
-    "CX-CODEX3-SIGNED-WHITNEY-FILLINGS",
+    "CX-CODEX1-NATIVE-LOCAL-RATE-NORMALIZATION",
+    "CX-CODEX2-MIXED-CANCEL-MORSE23",
     "CX-CODEX4-SMOOTH-DISJOINT-SPHERE-ARCS"
   ],
   "next_checks": [
@@ -572,7 +572,7 @@
   },
   "last_observed_claude_head": "b86c4241c148f14bc3179a7481a65c0b4031ebe6",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-21T23:03:57.886375+00:00",
+  "last_checked_at": "2026-10-21T23:12:22.395398+00:00",
   "last_observed_commit": "e8b72364728975fb283682380ed02adf53416e19",
   "last_guidance": "8bd362342",
   "last_delivery": {
@@ -1288,7 +1288,9 @@
       "input_cleared": true,
       "observed": "parent Main002 compiled and committed; continued node/quotient producer; existing cap helper pointer queued unread initially, not yet claimed author ACK",
       "last_completed_sha": "4ce0ec1ec",
-      "last_completed_result": "whole unfilled-parent boundary iff, author all-owned std3 PASS"
+      "last_completed_result": "whole unfilled-parent boundary iff, author all-owned std3 PASS",
+      "node_checkpoint_sha": "1108bbf4e",
+      "quotient_target_sha": "84c698fa0"
     }
   },
   "codex_current": {
@@ -2408,33 +2410,30 @@
   "leader": "codex",
   "actual_workers": {
     "codex": {
-      "task": "CX-CODEX1-NATIVE-PAIR-RESTRICTION",
-      "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX1-NATIVE-PAIR-RESTRICTION-20261021T225130Z",
-      "pid": 11952,
-      "process_live": false,
-      "runtime_state": "RETURNED_success",
+      "task": "CX-CODEX1-NATIVE-LOCAL-RATE-NORMALIZATION",
+      "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX1-NATIVE-LOCAL-RATE-NORMALIZATION-20261021T230641Z",
+      "pid": 14539,
+      "process_live": true,
+      "runtime_state": "STARTING",
       "author_tool_activity": true,
-      "last_activity_at": "2026-10-21T23:02:46.424051+00:00",
-      "head": "2ce8018f5e836b4dfd43e532e1029c3228eb001c"
+      "head": "c72c698463b39ff0fc160c6f5c4745e572b2e44e"
     },
     "codex-2": {
-      "task": "CX-CODEX2-PRESCRIBED-END-SLAB-PRODUCT",
-      "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX2-PRESCRIBED-END-SLAB-PRODUCT-20261021T224726Z",
-      "pid": 10645,
+      "task": "CX-CODEX2-MIXED-CANCEL-MORSE23",
+      "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX2-MIXED-CANCEL-MORSE23-20261021T231115Z",
+      "pid": 15545,
       "process_live": true,
-      "runtime_state": "AUTHOR_ACK_AND_TOOL_ACTIVITY_CONFIRMED",
+      "runtime_state": "STARTING",
       "author_tool_activity": true,
-      "last_activity_at": "2026-10-21T23:01:26.970583+00:00",
-      "head": "cbdc67f7cc6a3a268a6cf7906072c620a1291f3d"
+      "head": "a1a5e90035cc3a0ebce3ae1737db9fc36d3d8925"
     },
     "codex-3": {
       "task": "CX-CODEX3-SIGNED-WHITNEY-FILLINGS",
       "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX3-SIGNED-WHITNEY-FILLINGS-20261021T224726Z",
       "pid": 10646,
-      "process_live": true,
-      "runtime_state": "AUTHOR_ACK_AND_TOOL_ACTIVITY_CONFIRMED",
+      "process_live": false,
+      "runtime_state": "RETURNED_success",
       "author_tool_activity": true,
-      "last_activity_at": "2026-10-21T23:03:22.286027+00:00",
       "head": "2b387eaf0d05afcb57be49b1f2ef50f99aef6a6d"
     },
     "codex-4": {
@@ -2442,9 +2441,8 @@
       "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX4-SMOOTH-DISJOINT-SPHERE-ARCS-20261021T225743Z",
       "pid": 12894,
       "process_live": true,
-      "runtime_state": "STARTING",
+      "runtime_state": "AUTHOR_ACK_AND_TOOL_ACTIVITY_CONFIRMED",
       "author_tool_activity": true,
-      "last_activity_at": "2026-10-21T23:03:54.717095+00:00",
       "head": "2d7e85579a114c2239ad6bb2af4872f52d963b55"
     },
     "deepseek-4": {
@@ -2508,6 +2506,18 @@
       "state": "API_REUSE_AUTHOR_COMPILED",
       "attribution": "Claude underlying full cap geometry; DeepSeek discovery/adapter/3compiles; Codex audit+handoff recovery",
       "new_geometric_progress_counted": false
+    },
+    "native_pair_restriction": {
+      "sha": "c72c698463b39ff0fc160c6f5c4745e572b2e44e",
+      "all_owned": 61,
+      "state": "AUTHOR_COMPILED",
+      "remaining": "actual selected chart/other-ball clearance; no full pair selection"
+    },
+    "prescribed_end_product": {
+      "sha": "a1a5e90035cc3a0ebce3ae1737db9fc36d3d8925",
+      "all_owned": 67,
+      "state": "AUTHOR_COMPILED",
+      "result": "literal originalF(a-t) boundary formula on original carrier; no geometric2/3"
     }
   }
 }

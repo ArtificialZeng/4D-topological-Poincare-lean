@@ -1,3 +1,12 @@
+# Current exact author tasks — 2026-10-21T23:12:22.395398+00:00
+
+Codex1 actual local positive rate normalization; Codex2 actual mixed selected low/high Morse23 result (selection/scheduling/coverage explicit); Codex3 actual signed simultaneous Whitney continuous fillings; Codex4 smooth regular disjoint sphere arcs. Four isolated scopes, actual runtime/HEAD: coord/monitoring/deepseek.json. New original pair restrictionc72c69846 ALL61 and prescribed original-end-flow producta1a5e9003 ALL67 are author-compiled candidates, not full normalization.
+
+Claude actual common-level geometry task0158acbfb follows reference model5d11ed861 ALL183. Claude Casson whole parent4ce0ec1ec and signed node1108bbf4e are author-compiled; actual BlockUnion boundary Target84c698fa0 remains in progress. Existing old Claude cap geometry discovered and reused, never counted twice. DeepSeek DS205 adaptera8a0448ac is finished/available, not a live writer or quota error. Do not start a filler task without a new missing consumer.
+
+No final theorem completed; actual immersion/framing/DET/M3/global normalization/product remain. Source/review and handoff histories below retained.
+
+---
 # Latest actual recovery observation — 2026-10-21T23:03:57.886375+00:00
 
 Current exact workers/HEAD/runtime are in coord/monitoring/deepseek.json. Supersedes previous table's task labels, preserving its checkpoint history.
