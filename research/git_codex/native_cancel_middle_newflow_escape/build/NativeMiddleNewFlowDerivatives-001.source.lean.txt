@@ -1,0 +1,99 @@
+import NativeCancelFlowLaws
+
+/-! Exact actual middle finite-exit target. No Good, compactness, derivative,
+flow, uniqueness or desired-exit certificate is a raw input. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeMiddleNewFlowDerivatives
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CanonicalCancelConsts CancelBufferCone NativeCancelOutsideTargets NativeFullCancelConstsTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {p q : CappedCylinder (U:Set P)}
+  (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+  (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+  (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))
+  (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ} (hε : 0<ε)
+  (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+  (hlt : g p+2*ε<g q) (CC : CanonicalFullCancelConsts D F hp hq ε)
+local notation "k" => (canonicalFieldParameters D F hp hq hg hε hchart hlt CC)
+open NativeCancelFieldAssembly.Parameters NativeMiddleField.Parameters
+open DifferentialGeometry.Topology.Morse.CellAttachment CancelModel
+
+/-- Both chart perturbations vanish throughout the actual closed middle band.
+The support geometry is DS185, and the only comparison is the literal original
+Morse normal form at the two canonical cutoff radii. -/
+theorem pushes_zero {x : CappedCylinder (U:Set P)}
+    (hlo : k.middle.lo₂ ≤ g x) (hhi : g x ≤ k.middle.hi₁) :
+    k.pPush x=0 ∧ k.qPush x=0 := by
+  obtain ⟨_,_,_,_,_,_,_,_,
+    ⟨hρA,_,hρAB,_,_,hρBR⟩,⟨huA,_,huAB,_,_,_⟩,
+    _,hρBsq,_,huBsq,_,_,hsupp⟩ :=
+    NativeCancelSupportTargets.nativeCancelSupportTarget_proof D F hg hp hq
+      k.hkp k.middle.hkq hε hchart hlt
+  obtain ⟨_,_,hKpnorm,hKqnorm,_,_,_,_,_,_,_,_,_⟩ :=
+    hsupp k.middle.δ k.τ k.middle.σ k.e₁ k.middle.hδ k.h4δ k.hτ k.hτ2 k.he₁ k.middle.hσ
+  obtain ⟨_,_,_,_,_,_,hPs,hQs,_⟩ :=
+    NativeCancelPushTargets.nativeCancelPushTarget_proof D F hg hp hq k.hkp k.middle.hkq
+      hε hchart hlt k.middle.δ k.τ k.middle.σ k.e₁ k.middle.hδ k.h4δ
+      k.hτ k.hτ2 k.he₁ k.middle.hσ
+  have hloeq : k.middle.lo₂=g p+k.ε₁+k.η/4 := by
+    change g p+CC.cone.data.γ+bufferEta D hp hq ε/4=_
+    rw [CC.cone.gamma_eq]; rfl
+  have hhieq : k.middle.hi₁=g q-k.ε₂-k.η/4 := by
+    change g q-CC.cone.data.ν-bufferEta D hp hq ε/4=_
+    rw [CC.cone.nu_eq]; rfl
+  rw [hloeq] at hlo
+  rw [hhieq] at hhi
+  constructor
+  · by_cases hx : x∈(D.chart p hp).χ '' k.pK
+    · obtain ⟨y,hy,rfl⟩ := hx
+      have hyR := (hKpnorm y hy).2.2
+      change k.ρB^2=2*(g p+k.ε₁+k.η/4-g p) at hρBsq
+      have hf : g ((D.chart p hp).χ y)=g p+morseNorm 5 y^2/2 := by
+        rw [(D.chart p hp).hnorm y hyR,morseNormalForm_index_zero _ k.hkp]
+      have hρ : k.ρB≤morseNorm 5 y := by
+        apply (pow_le_pow_iff_left₀ (le_of_lt (show 0<k.ρB from hρA.trans hρAB))
+          (ModelField.morseNorm_nonneg y) two_ne_zero).1
+        rw [hf] at hlo
+        linarith
+      change (D.chart p hp).push k.pModel ((D.chart p hp).χ y)=0
+      rw [MorseNormalChart.push_apply_chart _ ((D.chart p hp).mem_ball_of_le hyR)]
+      have hz : k.pModel y=0 := by
+        unfold pModel
+        rw [pPerturbationField,ψp_eq_zero (show 0≤k.ρA from hρA.le) hρAB hρ,
+          mul_zero,mul_zero,zero_smul]
+      rw [hz,map_zero]
+    · exact image_eq_zero_of_notMem_tsupport (fun hs => hx (hPs hs))
+  · by_cases hx : x∈(D.chart q hq).χ '' k.qK
+    · obtain ⟨y,hy,rfl⟩ := hx
+      have hyR := (hKqnorm y hy).2.2.2
+      change k.uB^2=2*(g q-(g q-k.ε₂-k.η/4)) at huBsq
+      have hf : g ((D.chart q hq).χ y)=g q+
+          (‖posPart (D.chart q hq).hk y‖^2-uq (D.chart q hq).hk k.middle.hkq y^2)/2 := by
+        rw [(D.chart q hq).hnorm y hyR,morseNormalForm_split,
+          norm_negPart_sq (D.chart q hq).hk k.middle.hkq]; ring
+      have hu : k.uB^2≤uq (D.chart q hq).hk k.middle.hkq y^2 := by
+        rw [hf] at hhi
+        nlinarith [sq_nonneg ‖posPart (D.chart q hq).hk y‖]
+      change (D.chart q hq).push k.qModel ((D.chart q hq).χ y)=0
+      rw [MorseNormalChart.push_apply_chart _ ((D.chart q hq).mem_ball_of_le hyR)]
+      have hz : k.qModel y=0 := by
+        unfold qModel
+        rw [qPerturbationField,ψq_eq_zero (D.chart q hq).hk k.middle.hkq
+          (show 0≤k.uA from huA.le) huAB hu,mul_zero,mul_zero,neg_zero,zero_smul]
+      rw [hz,map_zero]
+    · exact image_eq_zero_of_notMem_tsupport (fun hs => hx (hQs hs))
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeMiddleNewFlowDerivatives
