@@ -30,6 +30,52 @@ lower face.
 | Main002 | exit 0, empty log apart from `#print axioms`; std3 |
 | GateG23C-001 | exit 0: owned 24 + target 23 = COUNT 47, std3 only, no owned axiom/unsafe/partial/implementedBy, exact example |
 
+
+## Checkpoint 2: the standard geometrically cancelling 2/3 pair model
+
+Target frozen at `e2a29097a` (`StandardPairModelTarget`, Target001 exit 0). Proved:
+`Poincare4D.Geometric23Cancellation.StandardPair.standardCancellingPairTarget_holds`. It concerns explicit sets in
+`ℝ²_a × ℝ²_c × ℝ_t`:
+- `H2 = {t ≥ 0, 1 ≤ ‖a‖+t ≤ 2, ‖c‖ ≤ 2 − t/2}`;
+- `H3 = {t ≥ 0, ‖a‖+t ≤ 1, ‖c‖ ≤ 2 − t/2}`;
+- `φstd = max 0 (min (2−‖a‖) (4−2‖c‖))`.
+
+It proves:
+- `slab ∪ H2 ∪ H3 = domeRegion φstd`, with `φstd` continuous, `≥ 0`, and supported in `‖a‖, ‖c‖ < 2`.
+- **The 2-handle.** The explicit `chart2 : D² × ([0,1] × D²) → H2` is a homeomorphism; its explicit inverse divides
+  only by `‖a‖+t ≥ 1` and `2 − t/2 ≥ 1`. `H2 ∩ slab = chart2 '' (S¹ × [0,1] × D²)` exactly.
+- **The 3-handle.** `chart3 : cone3 × D² → H3` is a homeomorphism, and `H3 ∩ (slab ∪ H2) = chart3 '' (∂cone3 × D²)`
+  exactly.
+- **Single incidence.** The belt sphere `chart2 '' ({0} × ∂([0,1] × D²))` meets the attaching sphere
+  `chart3 '' (∂cone3 × {0})` in exactly `{((0,0),1)}`.
+- **Transversality.** On `faceChartDomain` (the common face `H2 ∩ H3` near the point), the projection chart onto
+  `ball × ball` makes the belt sphere `{a = 0}` and the attaching sphere `{c = 0}`.
+
+Corollary `standardPair_product`: `slab ∪ H2 ∪ H3 ≃ₜ slab`. It preserves the base (rel vertical side), fixes the lower
+face, and is the identity off the compact support. This is checkpoint 1 composed with the model.
+
+| step | result |
+|---|---|
+| StandardPairModel-001 | exit 1, kept: two `rintro` binder slips and one opaque `linarith` goal |
+| StandardPairModel-002 | exit 124, BUILD_TIMEOUT, kept |
+| StandardPairModel-003 | exit 0, clean log; std3 |
+| GateSPM-001 | exit 1, kept: the audit passed but my second example's binder was inferred as `Pt` |
+| GateSPM-002 | exit 0: owned 70 + target 23 = COUNT 93, std3/safety, two exact examples |
+
+Build 002's timeout was diagnosed on scratch copies outside the scope's receipts. `have D := domeAbsorption …` let
+unification unfold the construction; D is now opaque through a `Nonempty` destructuring.
+
+**Updated next producers (still OPEN).**
+- **(i) Boxy to reference.** Homeomorphisms `D² × ([0,1] × D²) ≅ StandardHandle 2 3` and
+  `cone3 × D² ≅ StandardHandle 3 2`, carrying the attaching region, belt sphere and attaching sphere to the reference
+  `attachingRegion`/`beltSphereInclusion`/`attachingSphereInclusion`. Convex bodies, via Mathlib
+  `exists_homeomorph_image_eq`.
+- **(ii) M1/M2 on W.** Common-level placement of the actual belt and attaching spheres, together with the actual
+  corner chart. The latter can reuse `actual_transverse_sphere_corner_chart` `ActualCornerChart`
+  (`ActualTransverseCornerChart.lean:137`). The placement is unproduced (actual_framed_sphere_transport REPORT-CP2).
+- **(iii) M3, the realization transfer.** The actual pair, rel lower cut and vertical side, onto this explicit
+  model: the push of the attaching sphere to a single meridian disk.
+
 ## Exact missing realization map (actual on-W API is insufficient)
 
 The actual on-W realization is the recursive adjunction realization:
