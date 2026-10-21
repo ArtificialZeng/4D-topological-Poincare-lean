@@ -1,0 +1,216 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:75:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:124:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  CellAttachment.posPart ?hk (?a • ?y)
+in the target expression
+  -(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y) + 0 +
+      CellAttachment.posPart ⋯
+        ((2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+            -ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y +
+          (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) •
+            recombine ⋯
+              ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                  (‖CellAttachment.posPart ⋯ y‖ ^ 2 /
+                    (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+                CellAttachment.negPart ⋯ y)
+              ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                  (‖CellAttachment.negPart ⋯ y‖ ^ 2 /
+                    (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+                CellAttachment.posPart ⋯ y)) =
+    CellAttachment.posPart ⋯ 0
+
+case pos
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+_instT2 : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hv : CellAttachment.posPart ⋯ y ≠ 0
+k : Parameters D F hp hq := canonicalFieldParameters D F hp hq hg hε hchart hlt C
+hzero : k.field (↑(D.chart q hq).χ y) = 0
+hpb :
+  (mfderiv% ↑(D.chart q hq).χ.symm (↑(D.chart q hq).χ y)) (k.field (↑(D.chart q hq).χ y)) =
+    ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+      if ↑(D.chart q hq).χ y ∈ k.middle.orientedTube then
+        (2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+            -ModelField.modelField (D.chart q hq).k k.rq y +
+          (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) • k.qChartZ y
+      else 0
+hpb0 :
+  ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y + k.qModel y +
+      ((2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+          -ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y +
+        (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) •
+          recombine ⋯
+            ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                (‖CellAttachment.posPart ⋯ y‖ ^ 2 /
+                  (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+              CellAttachment.negPart ⋯ y)
+            ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                (‖CellAttachment.negPart ⋯ y‖ ^ 2 /
+                  (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+              CellAttachment.posPart ⋯ y)) =
+    0
+hc₂ab : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hmem : ↑(D.chart q hq).χ y ∈ k.middle.orientedTube
+hx :
+  ↑(D.chart q hq).χ y ∈
+    nativeTransverseTube F hq
+      (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2)
+      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+        min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+            (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+          2)
+      (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hQZall :
+  (∀ s ∈ uIcc 0 (g (↑(D.chart q hq).χ y) - (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)),
+      F.flow s (↑(D.chart q hq).χ y) ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}) ∧
+    (∃ μ,
+        0 < μ ∧
+          nativeTransverseZeta F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (↑(D.chart q hq).χ y) =
+            μ • CellAttachment.posPart ⋯ y) ∧
+      NativeQChartZTargets.qChartZ F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+          (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) y =
+        recombine ⋯
+          ((-NativeQChartZTargets.qTransportKappa F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (↑(D.chart q hq).χ y) *
+              (‖CellAttachment.posPart ⋯ y‖ ^ 2 /
+                (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+            CellAttachment.negPart ⋯ y)
+          ((-NativeQChartZTargets.qTransportKappa F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+                  (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (↑(D.chart q hq).χ y) *
+              (‖CellAttachment.negPart ⋯ y‖ ^ 2 /
+                (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+            CellAttachment.posPart ⋯ y)
+hQZ :
+  NativeQChartZTargets.qChartZ F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+      y =
+    recombine ⋯
+      ((-NativeQChartZTargets.qTransportKappa F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.posPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.negPart ⋯ y)
+      ((-NativeQChartZTargets.qTransportKappa F hq (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.negPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.posPart ⋯ y)
+hqZ_formula :
+  k.qChartZ y =
+    recombine ⋯
+      ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.posPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.negPart ⋯ y)
+      ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+          (‖CellAttachment.negPart ⋯ y‖ ^ 2 / (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+        CellAttachment.posPart ⋯ y)
+hproj :
+  -(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y) + 0 +
+      CellAttachment.posPart ⋯
+        ((2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+            -ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y +
+          (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) •
+            recombine ⋯
+              ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                  (‖CellAttachment.posPart ⋯ y‖ ^ 2 /
+                    (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+                CellAttachment.negPart ⋯ y)
+              ((-NativeQChartZTargets.qTransportKappa F hq k.middle.c₂ k.middle.ν (↑(D.chart q hq).χ y) *
+                  (‖CellAttachment.negPart ⋯ y‖ ^ 2 /
+                    (‖CellAttachment.negPart ⋯ y‖ ^ 2 + ‖CellAttachment.posPart ⋯ y‖ ^ 2))) •
+                CellAttachment.posPart ⋯ y)) =
+    CellAttachment.posPart ⋯ 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:141:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:150:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @Eq ?m.4563 (-?m.4565) 0
+in the target expression
+  @Eq (EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k)))
+    (-(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y)) (CellAttachment.posPart ⋯ 0)
+
+case neg
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+_instT2 : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hv : CellAttachment.posPart ⋯ y ≠ 0
+k : Parameters D F hp hq := canonicalFieldParameters D F hp hq hg hε hchart hlt C
+hzero : k.field (↑(D.chart q hq).χ y) = 0
+hpb :
+  (mfderiv% ↑(D.chart q hq).χ.symm (↑(D.chart q hq).χ y)) (k.field (↑(D.chart q hq).χ y)) =
+    ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+      if ↑(D.chart q hq).χ y ∈ k.middle.orientedTube then
+        (2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+            -ModelField.modelField (D.chart q hq).k k.rq y +
+          (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) • k.qChartZ y
+      else 0
+hpb0 : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y + k.qModel y + 0 = 0
+hc₂ab : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hmem : ↑(D.chart q hq).χ y ∉ k.middle.orientedTube
+hbase : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y + k.qModel y = 0
+hproj : -(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y) = CellAttachment.posPart ⋯ 0
+⊢ False

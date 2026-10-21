@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:59:11: error(lean.unknownIdentifier): Unknown identifier `upperEps`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:59:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  And (a < g q - CancelBufferCone.upperEps D hq ε) (g q - CancelBufferCone.upperEps D hq ε < b)
+but is expected to have type
+  And (a < g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 < b)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:68:42: error(lean.unknownIdentifier): Unknown identifier `bufferEta`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:69:27: error(lean.unknownIdentifier): Unknown identifier `bufferEta`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:72:11: error(lean.unknownIdentifier): Unknown identifier `lowerEps`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:72:21: error(lean.unknownIdentifier): Unknown identifier `upperEps`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:72:31: error(lean.unknownIdentifier): Unknown identifier `bufferEta`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:75:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:89:24: error(lean.unknownIdentifier): Unknown identifier `bufferEta`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:138:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-190-native-qnonaxis-field/source/NativeQNonaxisField.lean:143:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  CellAttachment.posPart ?hk (CancelModel.qPerturbationField ?hk ?hk1 ?δ ?τ ?σ ?m ?ua ?ub ?y)
+in the target expression
+  -(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y) + CellAttachment.posPart ⋯ (k.qModel y) =
+    CellAttachment.posPart ⋯ 0
+
+case neg
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+_instT2 : T2Space P
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalFullCancelConsts D F hp hq ε
+y : Fin 5 → ℝ
+hy : morseNorm 5 y ^ 2 < 3 * ε
+hv : CellAttachment.posPart ⋯ y ≠ 0
+k : Parameters D F hp hq := canonicalFieldParameters D F hp hq hg hε hchart hlt C
+hzero : k.field (↑(D.chart q hq).χ y) = 0
+hpb :
+  (mfderiv% ↑(D.chart q hq).χ.symm (↑(D.chart q hq).χ y)) (k.field (↑(D.chart q hq).χ y)) =
+    ModelField.modelField (D.chart q hq).k k.rq y + k.qModel y +
+      if ↑(D.chart q hq).χ y ∈ k.middle.orientedTube then
+        (2 * (k.middle.β (↑(D.chart q hq).χ y) * k.middle.ψ (↑(D.chart q hq).χ y))) •
+            -ModelField.modelField (D.chart q hq).k k.rq y +
+          (2 * (k.middle.lam * (k.middle.β' (↑(D.chart q hq).χ y) * k.middle.ψ' (↑(D.chart q hq).χ y)))) • k.qChartZ y
+      else 0
+hpb0 : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y + k.qModel y + 0 = 0
+hc₂ab : g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 ∈ Ioo a b
+hreg :
+  g ⁻¹'
+      Ioo
+        (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 -
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2)
+        (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 +
+          min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+              (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+            2) ⊆
+    F.regularFlowDomain (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+hmem : ↑(D.chart q hq).χ y ∉ k.middle.orientedTube
+hbase : ModelField.modelField (D.chart q hq).k (D.chart q hq).r₀ y + k.qModel y = 0
+hproj :
+  -(ModelField.theta (D.chart q hq).r₀ y • CellAttachment.posPart ⋯ y) + CellAttachment.posPart ⋯ (k.qModel y) =
+    CellAttachment.posPart ⋯ 0
+⊢ False
