@@ -1,0 +1,185 @@
+{
+  "review_id": "CX-ACTUAL-COMPACT-SLAB-CORNERS-INDEPENDENT-SEMANTIC-REVIEW",
+  "status": "PASS",
+  "reviewed_author_commit": "374dd435cf062097e8b559de08a59bccdc6d1028",
+  "source_root": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners",
+  "reviewer": "Codex /root/actual_depth_semantics/boundary_lift_check",
+  "mode": "Assembled milestone source-semantic review; prior official gates and audit read only",
+  "method": {
+    "math_modules_read": 23,
+    "direct_reference_definitions_read": true,
+    "independent_subreview": "finite_atlas_check: finite atlas, native inclusion, face laws and prior audit",
+    "recompiled": false,
+    "computed_hashes": false,
+    "git_used": false,
+    "mathematical_sources_modified": false,
+    "source_blob_binding_independently_checked": false
+  },
+  "required_missing": [],
+  "blocked": [],
+  "concrete_defects": [],
+  "checks": [
+    {
+      "id": "P01",
+      "status": "PASS",
+      "claim": "Literal original W, g, closed slab subtype and all four original faces retained",
+      "evidence": [
+        "source/CompactSlabCornerModel.lean:30-41",
+        "direct OriginalCountableMorseDecomposition.lean:50-57"
+      ]
+    },
+    {
+      "id": "P02",
+      "status": "PASS",
+      "claim": "Compactness of entire closed slab follows from original compact upper sublevel and closed Icc preimage",
+      "evidence": [
+        "source/CompactSlabCornerModel.lean:45-48"
+      ]
+    },
+    {
+      "id": "P03",
+      "status": "PASS",
+      "claim": "All points covered by six endpoint cases and strict-window case",
+      "evidence": [
+        "source/ActualSlabAllLocalCorners.lean:28-76"
+      ]
+    },
+    {
+      "id": "P04",
+      "status": "PASS",
+      "claim": "Strict-window physical restriction critical points retained without derivative assumptions",
+      "evidence": [
+        "source/ActualNativePhysicalNormal.lean:59-147",
+        "source/SlabStrictWindowChart.lean:19-94"
+      ]
+    },
+    {
+      "id": "P05",
+      "status": "PASS",
+      "claim": "Native interior endpoints use only actual endpoint regularity, interior IFT and strictly positive inactive physical normal",
+      "evidence": [
+        "source/ActualInteriorSlabLowerCorner.lean:37-74",
+        "source/ActualInteriorSlabUpperCorner.lean:38-75",
+        "source/ActualInteriorSlabLowerSmooth.lean:118-131",
+        "source/ActualInteriorSlabUpperSmooth.lean:118-131"
+      ]
+    },
+    {
+      "id": "P06",
+      "status": "PASS",
+      "claim": "Both bottom double-corner charts constructed on full original closed carrier with normal t and cut g-a or b-g",
+      "evidence": [
+        "source/ActualSlabBottomLowerCorner.lean:22-85",
+        "source/ActualSlabBottomUpperCorner.lean:21-110",
+        "source/ActualSlabBottomLowerSmooth.lean:34-171",
+        "source/ActualSlabBottomUpperSmooth.lean:34-171"
+      ]
+    },
+    {
+      "id": "P07",
+      "status": "PASS",
+      "claim": "Both top double-corner charts retain actual U base and inward normal 1-t; smoothness uses actual U x I reflection/open inclusion",
+      "evidence": [
+        "source/ActualSlabTopLowerCorner.lean:23-86",
+        "source/ActualSlabTopUpperCorner.lean:22-111",
+        "source/ActualSlabTopLowerSmooth.lean:50-152",
+        "source/ActualSlabTopUpperSmooth.lean:50-152"
+      ]
+    },
+    {
+      "id": "P08",
+      "status": "PASS",
+      "claim": "Nonnegative coordinate maps smooth only on legitimate nonnegative domains, genuine closed-band restriction and endpoint charts",
+      "evidence": [
+        "source/CornerSmoothPrimitives.lean:22-31",
+        "source/CornerSmoothPrimitives.lean:62-77",
+        "source/SlabQuarterCoordinates.lean:83-128",
+        "source/SlabUpperQuarterCoordinates.lean:11-38"
+      ]
+    },
+    {
+      "id": "P09",
+      "status": "PASS",
+      "claim": "Real C-infinity overlap transitions derived through same original W",
+      "evidence": [
+        "source/CompactSlabCornerModel.lean:106-117"
+      ]
+    },
+    {
+      "id": "P10",
+      "status": "PASS",
+      "claim": "Whole compact slab supplies finite subcover; ChartedSpace atlas exactly actual finite chart range",
+      "evidence": [
+        "source/ActualFiniteSlabSmoothStructure.lean:27-38",
+        "source/ActualFiniteSlabSmoothStructure.lean:42-64"
+      ]
+    },
+    {
+      "id": "P11",
+      "status": "PASS",
+      "claim": "Real IsManifold cornerModel5 proved using same finite chart transitions",
+      "evidence": [
+        "source/ActualFiniteSlabSmoothStructure.lean:68-75"
+      ]
+    },
+    {
+      "id": "P12",
+      "status": "PASS",
+      "claim": "Literal Subtype.val into same native W is C-infinity; final cs explicitly equals finiteSlabChartedSpace A",
+      "evidence": [
+        "source/ActualFiniteSlabSmoothStructure.lean:79-96",
+        "source/ActualFiniteSlabSmoothStructure.lean:103-114"
+      ]
+    },
+    {
+      "id": "P13",
+      "status": "PASS",
+      "claim": "Four face iff-laws hold on whole chart source; inactive normals positive; original faces closed/compact and four actual cut x physical edge iff-laws",
+      "evidence": [
+        "source/CompactSlabCornerModel.lean:75-95",
+        "source/ActualSlabMarkedFaces.lean:21-78"
+      ]
+    },
+    {
+      "id": "P14",
+      "status": "PASS",
+      "claim": "Existence terminals require only original R, n, m, hab and inherited ambient context; endpoint regularity legally supplied without whole-window physical noncriticality",
+      "evidence": [
+        "TerminalTypes.txt:1-74",
+        "direct OriginalRegularFootCoordinates.lean:26-37",
+        "direct ActualTopRegularFootHalfcorner.lean:22-33",
+        "source/ActualInteriorSlabLowerCorner.lean:46-50",
+        "source/ActualInteriorSlabUpperCorner.lean:47-51"
+      ]
+    },
+    {
+      "id": "P15",
+      "status": "PASS",
+      "claim": "Prior official main gates exit 0 and AuditAllSlab covers 23 modules/274 owned declarations, standard-three axiom subsets, with safety rejections",
+      "evidence": [
+        "build/ActualSlabAllLocalCorners-001.json",
+        "build/ActualFiniteSlabSmoothStructure-003.json",
+        "build/ActualSlabMarkedFaces-001.json",
+        "source/AuditAllSlab.lean:9-33",
+        "build/AuditAllSlab-001.json",
+        "build/AuditAllSlab-001.log"
+      ],
+      "receipt_only": true
+    },
+    {
+      "id": "M01",
+      "status": "MISSING",
+      "scope": "OUT_OF_SCOPE",
+      "claim": "Incoming/outgoing/vertical triad arrangement, any needed rounding, and admissible relative Morse function/presentation are not supplied"
+    },
+    {
+      "id": "M02",
+      "status": "MISSING",
+      "scope": "OUT_OF_SCOPE",
+      "claim": "Side product, handle trading/cancellation, middle-level SC and full Freedman conclusion are not supplied"
+    }
+  ],
+  "clarification": "Critical points allowed on physical faces in the strict height window are critical points of the physical restrictions. OriginalRealization already carries an ambient-native noncritical boundary neighborhood; the strict-window chart producer consumes no derivative condition.",
+  "receipt_boundary": "No fresh build, hash replay, Git/blob comparison or complete import/object census. Source manifest and existing receipts are accepted frozen provenance; root owns commit binding and integration. Historical environment.json compile_order/source-count fields are explicitly disclaimed by FINAL_ENVIRONMENT.json.",
+  "conclusion": "PASS for complete compact smooth-corners foundation on the literal original closed slab with marked original faces. No concrete semantic defect or required missing item found."
+}
