@@ -1591548,6 +1591548,13 @@
       "kind": "full_native_cancel_consts_exact_spec",
       "spec_sha": "0bce83784fcaf954992e4b191a46470422c20ee3",
       "explicit_T2": true
+    },
+    {
+      "at": "2026-10-21T13:00:21.121191+00:00",
+      "kind": "Claude_full_consts_successor",
+      "task": "CL-NATIVE-FULL-CANCEL-CONSTS",
+      "packet_sha": "cfa8fceba4763edc756337f589a5c561fc0c84a6",
+      "received_hdB_candidate": "2c67983bd41bb5eb4f16bf853a9b8241602ea931"
     }
   ],
   "milestones": [
@@ -1592537,7 +1592544,7 @@
       "deepseek": 36
     }
   },
-  "updated_at": "2026-10-21T13:00:19.231202+00:00",
+  "updated_at": "2026-10-21T13:00:21.121195+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1635562,8 +1635569,8 @@
       "owner": "claude",
       "worktree": "/Users/zeng/Lean4D-worktrees/claude",
       "branch": "agent/claude",
-      "state": "IN_PROGRESS",
-      "status": "ACTUAL_GIT_ACK_RUNNING",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_COMPILED_HAUSDORFF_SCOPE",
       "allowed_paths": [
         "research/git_claude/native_cancel_hdB/"
       ],
@@ -1635580,7 +1635587,7 @@
       "theorem_statement": "import NativeLevelTransition\n\n/-! OPEN specification only. The next actual consumer of the proved native\nlevel transition is the strict axial-defect inequality on the whole oriented\np-ball. No successful derivative, field scaling, or hdB certificate is input.\nThe sign selects the very same actual q arm used by the flow-entry equality.\n-/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativeCancelHdBTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen NativeTransverseFieldTargets NativeLevelTransitionTargets\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\n\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\n/-- Literal reference `CancelModel.axialDefectDeriv`, using the already\ndefined actual Euclidean axial continuous linear map. -/\ndef axialDefectDifferential (e₁ y : Fin 5→ℝ) : (Fin 5→ℝ) →L[ℝ] ℝ :=\n  (transitionAxial e₁ y / morseNorm 5 y^3) • LevelTransition.axialL y -\n    (morseNorm 5 y)⁻¹ • LevelTransition.axialL e₁\n\ndef negativeCoordinate {k : ℕ} (hk : k≤5) (hk1 : k=1) (y : Fin 5→ℝ) : ℝ :=\n  negPart hk y ⟨0,by omega⟩\n\n/-- First independently useful stage: actual field homogeneity along an\nindex-zero flow ray. The deformation, Z and both endpoint tubes are literal.\nThis is an OPEN goal, not an assumption of `nativeCancelHdBTarget`. -/\ndef nativePChartZRadialTarget : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D),\n    ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g →\n    ∀ (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n      (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))),\n    (D.chart p hp).k=0 → (D.chart q hq).k=1 →\n    ∀ {ν lo hi : ℝ}, 0<ν → g q-ν∈Ioo a b → g q-ν∈Ioo lo hi →\n    g p+(D.chart p hp).r₀^2/2<lo →\n    (g ⁻¹' Ioo lo hi⊆F.regularFlowDomain (g q-ν)) →\n    ∀ (y : Fin 5→ℝ) (t : ℝ), morseNorm 5 y<D.rm p hp →\n    (D.chart p hp).χ y∈nativeTransverseTube F hq lo hi (g q-ν) →\n    0<t → t≤1 →\n    (D.chart p hp).χ (t • y)∈nativeTransverseTube F hq lo hi (g q-ν) →\n    pChartZ F hp hq (g q-ν) ν (t • y)=t • pChartZ F hp hq (g q-ν) ν y\n\n/-- Genuine p-ball hdB, with all raw level, band, radius, arm and flow data.\nThe conclusion is exactly the strict inequality consumed in CancelConsts.hdB;\ndelta-prime is subsequently chosen smaller than the produced delta-zero.\nThe `lo` inequality is the raw exclusion of the p critical core, not a\nsuccessful cone or derivative assumption. -/\ndef nativeCancelHdBTarget : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D),\n    ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g →\n    ∀ (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n      (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))),\n    (D.chart p hp).k=0 → ∀ (hkq : (D.chart q hq).k=1),\n    ∀ {ε ν γ lo hi : ℝ}, 0<ε → 0<ν → 0<γ →\n    2*γ<3*ε → 3*ε<D.rm p hp^2 →\n    g p+(D.chart p hp).r₀^2/2<lo →\n    let c₁ := g p+γ\n    let c₂ := g q-ν\n    lo<c₁ ∧ c₁<c₂ ∧ c₂<hi → c₁∈Ioo a b → c₂∈Ioo a b →\n    (g ⁻¹' Ioo lo hi⊆F.regularFlowDomain c₂) →\n    ∀ (u₀ y₀ : Fin 5→ℝ),\n    morseNorm 5 u₀<D.rm q hq → posPart (D.chart q hq).hk u₀=0 →\n    morseNorm 5 u₀^2=2*ν → morseNorm 5 y₀<D.rm p hp →\n    morseNorm 5 y₀^2=2*γ →\n    F.flow (c₂-c₁) ((D.chart q hq).χ u₀)=(D.chart p hp).χ y₀ →\n    ∀ σ : ℝ, (σ=1 ∨ σ=-1) →\n    0<σ*negativeCoordinate (D.chart q hq).hk hkq u₀ →\n    ∃ δ₀ : ℝ, 0<δ₀ ∧\n      ∀ y : Fin 5→ℝ, morseNorm 5 y^2<3*ε →\n        (D.chart p hp).χ y∈nativeTransverseTube F hq lo hi c₂ →\n        0<σ*negativeCoordinate (D.chart q hq).hk hkq\n          (nativeTransverseCoordinates F hq c₂ ((D.chart p hp).χ y)) →\n        0<‖nativeTransverseZeta F hq c₂ ((D.chart p hp).χ y)‖ →\n        ‖nativeTransverseZeta F hq c₂ ((D.chart p hp).χ y)‖<δ₀ →\n        axialDefectDifferential (transitionAxis y₀) y (pChartZ F hp hq c₂ ν y)<0\n\n#check @nativeCancelHdBTarget\n#check @nativePChartZRadialTarget\n#print nativeCancelHdBTarget\nend Poincare4D.NativeRelativeCriticalSwap.NativeCancelHdBTargets\n",
       "mathematical_source": "CancelTransverse1138–1276; CancelField2470–2592/consumer1724–1728",
       "created_at": "2026-10-21T12:33:48.335530+00:00",
-      "updated_at": "2026-10-21T12:36:59.939183+00:00",
+      "updated_at": "2026-10-21T13:00:20.906104+00:00",
       "next_step": "Actual original session read exact contract and committed ACK; developing radial/hdB proof in isolated scope, no permission wait.",
       "actual_delivery": {
         "transport": "existing Claude desktop CUA scoped Git pointer",
@@ -1635591,7 +1635598,20 @@
         "observed_model": "Opus5.5highest",
         "packet_sha": "8981d63d5fa321346058ee8eb018c2b4de151c26"
       },
-      "ack_sha": "6ad44c0948666ff2ef4a1f9383a5ac00f59e0398"
+      "ack_sha": "6ad44c0948666ff2ef4a1f9383a5ac00f59e0398",
+      "candidate_sha": "2c67983bd41bb5eb4f16bf853a9b8241602ea931",
+      "handoff_sha": "e011a0393dd1c1c38ee1f66df06eea052f047292",
+      "actual_scope": "Original ambient [T2Space P] retained; literal nonHausdorff Props not proved.",
+      "build": {
+        "official435": true,
+        "main": "NativeCancelHdB-005 cleanexit0",
+        "audit": "GateNHDB-001 ALL44std3/safety",
+        "semantic_review": "PENDING"
+      },
+      "specification_challenge": {
+        "status": "ACKNOWLEDGED_FOR_ACTUAL_HAUSDORFF_SCOPE",
+        "reason": "Lean omitted unused section T2 from old Props; actual original P already T2; new consumers explicitly bind it, old frozen sources preserved."
+      }
     },
     "development-pull-27fe424790df4143ae6da2447e6fbf3f": {
       "status": "HANDED_OFF",
@@ -1635704,6 +1635724,31 @@
       "updated_at": "2026-10-21T12:57:32.836011+00:00",
       "original_theorem_complete": false,
       "next_step": "Consume in actual cancellation assembly; no fullnonzero/cancellation claim."
+    },
+    "CL-NATIVE-FULL-CANCEL-CONSTS": {
+      "id": "CL-NATIVE-FULL-CANCEL-CONSTS",
+      "owner": "claude",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "state": "READY",
+      "status": "EXACT_SUCCESSOR_READY",
+      "allowed_paths": [
+        "research/git_claude/native_full_cancel_consts/"
+      ],
+      "source_inputs": [
+        "2c67983bd41bb5eb4f16bf853a9b8241602ea931",
+        "29647c4900a27727e649fd4389445ce9dc360874",
+        "0bce83784fcaf954992e4b191a46470422c20ee3"
+      ],
+      "dependencies": [],
+      "spec_approved": true,
+      "proof_accepted": false,
+      "packet_sha": "cfa8fceba4763edc756337f589a5c561fc0c84a6",
+      "prompt_path": "coord/dispatch/claude-native-full-cancel-consts/PROMPT.md",
+      "theorem_statement": "import NativeCancelHdB\nimport NativeCancelNormalizedCone\n\n/-! OPEN exact successor of actual hdB and normalized cone control.\nThis packages the literal reference CancelConsts obligations on the SAME\nactual raw AxisData. It does not construct canonical AxisData from goodPair.\nThe producer target has an explicit Hausdorff binder, retained by Lean.\n-/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts\nopen NativeTransverseFieldTargets NativeLevelTransitionTargets NativeCancelHdBTargets\nopen CancelAxisTube\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}\n\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\n\n/-- Literal numeric, actual whole oriented p-ball hdB and normalized strict\nhcone obligations. Neither successful geometric conclusion is an input to\nthe producer specified below. -/\nstructure NativeFullCancelConsts {crit : Finset (CappedCylinder (U:Set P))}\n    {D : GradientLikeStrip fiveModel g a b crit} {F : RelativeGradientFlow D}\n    {p q : CappedCylinder (U:Set P)} {hp : p∈crit} {hq : q∈crit}\n    (B : AxisData D F hp hq) (σ ε : ℝ) where\n  δ : ℝ\n  δ' : ℝ\n  τ : ℝ\n  hδ : 0<δ\n  hδ' : 0<δ'\n  hτ : 0<τ\n  hδδ' : 2*δ<δ'\n  hδ'ε : δ'^2<ε\n  hτ1 : τ^2≤1/4\n  hδsq : 4*δ^2<ε\n  hdB : ∀ y : Fin 5→ℝ, morseNorm 5 y^2<3*ε →\n    (D.chart p hp).χ y∈B.orientedTube σ →\n    0<‖nativeTransverseZeta F hq (g q-B.ν) ((D.chart p hp).χ y)‖ →\n    ‖nativeTransverseZeta F hq (g q-B.ν) ((D.chart p hp).χ y)‖<δ' →\n    axialDefectDifferential B.axis y (pChartZ F hp hq (g q-B.ν) B.ν y)<0\n  hcone : ∀ y : Fin 5→ℝ, B.ρA≤morseNorm 5 y → morseNorm 5 y≤B.ρB →\n    B.perpSq y<(τ^2+2*δ^2/B.ρA^2)*morseNorm 5 y^2 → 0<B.axial y →\n    (D.chart p hp).χ y∈B.orientedTube σ ∧\n      ‖nativeTransverseZeta F hq (g q-B.ν) ((D.chart p hp).χ y)‖<δ'\n\n/-- The real full-constants producer. The explicit instance binder must stay:\nsection variables not present in a Prop's body are otherwise discarded.\nTwo elementary upper-level bounds are explicit because AxisData's heights\nfield only bounds the p-annulus, and does not state either bound for c₂. -/\ndef nativeFullCancelConstsTarget [_instT2 : T2Space P] : Prop :=\n  ∀ {p q : CappedCylinder (U:Set P)}\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D),\n    ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g →\n    ∀ (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))\n      (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))\n      (B : AxisData D F hp hq) (σ ε : ℝ),\n    (σ=1 ∨ σ=-1) → 0<σ*B.qUq B.u₀ →\n    0<ε → 2*B.γ<3*ε → 3*ε<D.rm p hp^2 →\n    g p+(D.chart p hp).r₀^2/2<B.lo →\n    (g ⁻¹' Ioo B.lo B.hi⊆F.regularFlowDomain (g q-B.ν)) →\n    g q-B.ν∈Ioo a b → g q-B.ν<B.hi →\n    Nonempty (NativeFullCancelConsts B σ ε)\n\n#check @nativeFullCancelConstsTarget\n#check @NativeFullCancelConsts\nend Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets\n",
+      "mathematical_source": "CancelField1073–1089/2726–2759; actual hdB+normalized suppliers",
+      "updated_at": "2026-10-21T13:00:21.121170+00:00",
+      "next_step": "Verify actual original watcher/sessionACK and actualsource; no duplicate CLI."
     }
   },
   "recovery": {
