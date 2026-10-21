@@ -1,0 +1,49 @@
+AUDIT	Poincare4D.CorrectedNativeBoundary.torusCoordinates_normal_norm	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.blockRadius_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.outgoingOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.cocore_mem_boundarySet_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.treeBlock_host	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.lower_openOuter_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.kinkBlock_mem_boundarySet_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.compactBoundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.lower_mem_filledBoundary_iff_space	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.kinkBlock_law.match_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.injective_restrictedTube	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.localPair_normal_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.hostIn_not_mem_outgoingOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.explicitAttach_eq_block	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.kinkBlock_mem_outgoingOpen_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.localPair_bidisk_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.parentBoundaryTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.host_law	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.restrictedTube_mem_boundarySet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.lower_mem_filledBoundary_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.cocore_mem_boundarySet_iff._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.CorrectedNativeBoundary.filledBlock_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.parentBoundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.injective_lower	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.kinkBlock_law	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.treeBlock_kinkBlock_mem_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.CorrectedNativeBoundary.host_mem_compactBoundary_iff	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	CorrectedNativeBoundaryTarget	3
+MODULE	CorrectedNativeBoundary	25
+COUNT	28
+CORRECTED_NATIVE_BOUNDARY_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.CorrectedNativeBoundary.parentBoundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.CorrectedNativeBoundaryAudit.exact_raw_parent_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.CorrectedNativeBoundaryAudit.exact_raw_parent_boundary : ∀ (n : ℕ) (sign : Fin n → Bool)
+  (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+  ‖↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign)
+                ((Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn sign) p)).1‖ =
+        Poincare4D.FiniteKinkPorts.outerRadius n ∨
+      ‖↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign)
+                ((Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn sign) p)).2‖ =
+        Poincare4D.GlobalSelfPlumbing.normalRadius ↔
+    p ∈ Poincare4D.FiniteKinkBoundary.boundarySet sign ∧
+      ∀ (k : Fin n) (a : Poincare4D.FiniteKinkPorts.OuterTorus 0),
+        ‖↑a.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+          (Poincare4D.CoreFramedTubeBridge.explicitAttachMap sign (fun x => 0) k) a ≠ p
+CORRECTED_NATIVE_BOUNDARY_EXACT_RAW_CONSUMER_PASS
