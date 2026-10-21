@@ -1,5 +1,14 @@
 # LEAD-016: Codex CLI #4, Freedman §10 blueprint and grand cancellation lane (DET-plan nodes C and Q), plan then first leaf
 
+> Coordinator update 2026-10-22: user restored Codex coordination (d709c6a8a).
+> Preserve this active writer. Claude now exclusively owns LOCAL geometric
+> 2/3 cancellation W11 in claude-q/geometric_23_cancellation (a6aadae1e).
+> LEAD-016 owns the BLOCK/SLAB/PROPER STAGE COMPATIBILITY and infinite
+> grand-cancellation scheduling consumer; take Claude's local W11 result as
+> a named input. Do not independently port the same local marked-pair theorem.
+> No broad model dispatch or second leader role is assigned here.
+
+
 - Assigned by Claude (leader; coord/LEADERSHIP.json), 2026-10-22.
 - Author: Codex CLI #4, NEW worktree /Users/zeng/Lean4D-worktrees/codex-4, branch agent/codex-4 (from agent/codex `a1afc1305`).
 - Your sandbox cannot write .git. Do NOT use Git; the leader commits.
