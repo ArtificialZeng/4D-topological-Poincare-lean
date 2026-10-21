@@ -1,0 +1,66 @@
+import ResidualQuotient
+import Lean
+
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+
+/-! Strict ALL-owned gate (CL-ACTUAL-RESIDUAL-QUOTIENT CP1 + CP2). It THROWS on a nonstandard axiom dependency, an
+owned axiom, or an unsafe/partial/implementedBy declaration. Then the terminal types and axioms are printed. -/
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`QuotientComparison, `ResidualQuotient]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let moduleName := moduleNames[idx.toNat]!
+      if owned.contains moduleName then
+        let axs ← collectAxioms n
+        unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+        if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+          throwError "Unsafe/partial/implementedBy: {n}"
+        if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+        count := count + 1
+        counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+        liftIO <| IO.println s!"AUDIT\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
+
+open Poincare4D.ActualResidualQuotient in
+section
+#check @Comparison.quotientHomeomorph
+#check @Comparison.quotientHomeomorph_exterior
+#check @Comparison.quotientHomeomorph_endPoint
+#check @Comparison.quotientHomeomorph_branchFiber
+#check @designQuotientHomeomorph
+#check @designQuotient_exterior
+#check @designQuotient_endPoint
+#check @designQuotient_branchFiber
+#check @designQuotient_outer
+#check @rootQuotientHomeomorph
+#check @rootQuotient_exterior
+#check @rootQuotient_endPoint
+#check @rootQuotient_attach
+#check @rootQuotient_parentOuter
+#check @rootQuotient_coface
+#check @isOpen_rootCoface_image
+end
+
+#print axioms Poincare4D.ActualResidualQuotient.Comparison.quotientHomeomorph
+#print axioms Poincare4D.ActualResidualQuotient.Comparison.continuous_fwdFun
+#print axioms Poincare4D.ActualResidualQuotient.designQuotientHomeomorph
+#print axioms Poincare4D.ActualResidualQuotient.designQuotient_exterior
+#print axioms Poincare4D.ActualResidualQuotient.designQuotient_endPoint
+#print axioms Poincare4D.ActualResidualQuotient.designQuotient_outer
+#print axioms Poincare4D.ActualResidualQuotient.rootQuotientHomeomorph
+#print axioms Poincare4D.ActualResidualQuotient.rootQuotient_exterior
+#print axioms Poincare4D.ActualResidualQuotient.rootQuotient_endPoint
+#print axioms Poincare4D.ActualResidualQuotient.rootQuotient_parentOuter
+#print axioms Poincare4D.ActualResidualQuotient.rootQuotient_coface
