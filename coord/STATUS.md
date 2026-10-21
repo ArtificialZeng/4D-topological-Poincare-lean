@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T07:40:59.091959+00:00
+Updated: 2026-10-21T07:52:09.800730+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,7 +44,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE | codex | IN_PROGRESS | Resolve actual raw boundary peripheral/framing obstruction or construct genuine ambient parent map; do not infer extension from evenness alone. |
-| CL-NATIVE-ALLPAIR-GEOMETRY | claude | READY | Prove actual near-ball orbit conversion now; discharge its local tube input with actualDS175/rootuniformproducer rather than duplicate their source. |
+| CL-NATIVE-BRIDGE-PRODUCER | claude | READY | Construct actual original-field index0/1 two-arm good-pair witness; later isolatedpair/cancellation still real separateobligation. |
+| CX-ACTUAL-SLAB-CUT-COLLARS | codex | IN_PROGRESS | Actualcompact-triad slabgluing/roundedincoming-outgoing geometry, thenadmissiblerelativeMorsefunction. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -891,11 +892,13 @@ External reservation CX-NATIVE-PAIR-TUBE-CONTROL: AUTHOR_COMPILED_ALL13_STD3 —
 External reservation DS-175-NATIVE-NOBALL-TUBE: FIRST_CALL_ZERO_SOURCE_API_SEARCH_STEP_LIMIT_TRANSFERRED_TO_CODEX — 
 External reservation development-pull-485c3422b4ab4704bd114621117a8931: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-175-native-noball-tube/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-COMPACT-SLAB-CORNERS: SCOPED_L2_INTEGRATED_TARGETED_FRESH3_GATE23_PEER15 — 
-External reservation CL-NATIVE-ALLPAIR-GEOMETRY: READY — 
+External reservation CL-NATIVE-ALLPAIR-GEOMETRY: AUTHOR_COMPILED_CP0_CP2_FROM_ORIGINAL_FINAL_AXIOMS_STD3 — 
 External reservation CX-NATIVE-NOBALL-TUBE-REPAIR: AUTHOR_COMPILED_FIRSTPASS_ALL2_STD3 — 
 External reservation DS-176-NATIVE-UNIFORM-PAIR-WIDTH: READY_ACTUAL_COMPILED_CONTEXT_WRITE_BEFORE_SEARCH — 
 External reservation development-pull-4a647dd9f0e346fb8589c81bd3a69877: HANDED_OFF — Author compiled 0eaff99622c8f0d259d678bca3f5a02bfe3cd818
 External reservation CX-NATIVE-UNIFORM-PAIR-TUBE-SHRINK: AUTHOR_COMPILED_ALL6_STD3 — 
+External reservation CL-NATIVE-BRIDGE-PRODUCER: READY — 
+External reservation CX-ACTUAL-SLAB-CUT-COLLARS: ACTUAL_INTERNAL_AUTHOR_DISPATCHED — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
