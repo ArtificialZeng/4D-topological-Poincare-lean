@@ -41,6 +41,24 @@ Deliver a typechecked **contract file** with the exact multi-child target. No pr
 - The target: `n` disjoint corrected tubes in the parent boundary. Codex's window product for `n` windows would be
   needed only if the localization route fails.
 
+## Feasibility evidence (read-only, 2026-10-21 09:3x)
+
+- The library `Freedman/Casson/FiniteCancellation/LocalizedFilledBlocks.lean` defines
+  `LocalFilled sign k := SingleKinkCancellation.RestrictedFilled (sign k) …`. That is the complete actual
+  single-kink filling at the k-th generator radius `ExplicitFiniteGeneratorTubes.radius sign k`, mapped into the
+  original `Filled sign`. Its companion is `ParentBlockDecomposition`.
+- The one-child ψ of CL-ACTUAL-BOUNDARY-PSI fixes the WHOLE parent attaching torus pointwise. If each local
+  block's interface to the parent block is that torus, a **localization route** looks available. Apply the one-child
+  ψ (sign `sign k`) on each local block's exterior boundary and the identity on the parent block's exterior
+  boundary, then paste along the fixed tori. This would make the multi-child comparison follow from n copies of the
+  delivered one-child theorem.
+- Spec questions this raises, to settle in the first checkpoint:
+  1. A radius transport from `tubeRadius` to the generator radius. The analogue of Codex's
+     `ActualCofaceRadiusTransport` is needed.
+  2. Whether the local interface is exactly the parent outer torus.
+  3. Whether the consumer needs explicit global targets. `finitePair` for `n` kinks is `Classical.choose`-based, so
+     targets transported through it are opaque. Explicit targets need the explicit block coordinates.
+
 ## Not claimed
 
 None of the following is claimed: any multi-child theorem, depth coherence, the τ-labelled six-stage control,
