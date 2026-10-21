@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:51:7: error(lean.unknownIdentifier): Unknown identifier `GeneratorOutsideSurface.outside_factor_ne`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:52:78: error: unsolved goals
+b : Bool
+z : Circle
+⊢ 4⁻¹ * ↑z * 4 = ↑z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:60:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:91:2: error: unsolved goals
+case true
+z : Circle
+⊢ ((starRingEnd ℂ) ↑z)⁻¹ = ↑z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:91:59: warning: This simp argument is unused:
+  Circle.coe_inv_eq_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [KinkyPlumbing.planeTwist, hopfPhase, phaseConstant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:100:2: error: unsolved goals
+case true
+z : Circle
+⊢ ((starRingEnd ℂ) 8)⁻¹ * ((starRingEnd ℂ) ↑z)⁻¹ = 8⁻¹ * ↑z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:99:22: warning: This simp argument is unused:
+  mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_inv_rev, mul_comm, mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:101:6: warning: This simp argument is unused:
+  Circle.coe_inv_eq_conj
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [portNormal, KinkyPlumbing.planeTwist, hopfPhase, phaseConstant]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:113:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  outsideInclusion ?negative (outsidePorts ?p)
+in the target expression
+  ↑((sourceHopfAnnulus s) (upperEnd z)) = outsideInclusion s (outsidePort false (portCoordinate z, portNormal s z))
+
+s : Bool
+z : Circle
+⊢ ↑((sourceHopfAnnulus s) (upperEnd z)) = outsideInclusion s (outsidePort false (portCoordinate z, portNormal s z))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_surface_boundary_word/source/ActualSeifertBoundaryWord.lean:136:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  outsideInclusion ?negative (outsidePorts ?p)
+in the target expression
+  ↑((sourceHopfAnnulus s) (lowerEnd z)) =
+    outsideInclusion s (outsidePort true (portCoordinate (hopfPhase s * z⁻¹), portNormal s (hopfPhase s * z⁻¹)))
+
+s : Bool
+z : Circle
+⊢ ↑((sourceHopfAnnulus s) (lowerEnd z)) =
+    outsideInclusion s (outsidePort true (portCoordinate (hopfPhase s * z⁻¹), portNormal s (hopfPhase s * z⁻¹)))

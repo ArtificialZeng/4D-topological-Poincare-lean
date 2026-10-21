@@ -1,0 +1,11 @@
+∀ (s : Bool), SourceBoundaryAbelianNull s : Prop
+def Poincare4D.ActualCorrectedLongitudeAbelianNull.SourceBoundaryAbelianNull : Bool → Prop :=
+fun s => Abelianization.of (sourceBoundaryElement s) = 1
+sourceBoundaryElement : (s : Bool) →
+  FundamentalGroup (↑(Poincare4D.CoreFramedTubeBridge.GeneratorSeifertSurface.surfaceSet s))
+    ((sourceBoundaryCircle s) 0)
+sourceBoundaryCircle : (s : Bool) →
+  C(DifferentialGeometry.Topology.loopCircle, ↑(Poincare4D.CoreFramedTubeBridge.GeneratorSeifertSurface.surfaceSet s))
+correctedLongitude_abelian_null_of_source_boundary : ∀ (s : Bool),
+  SourceBoundaryAbelianNull s →
+    Abelianization.of (Poincare4D.PreferredFramingTraceObligation.correctedLongitudeElement s) = 1
