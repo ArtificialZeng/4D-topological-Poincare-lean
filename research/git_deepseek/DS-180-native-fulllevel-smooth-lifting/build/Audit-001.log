@@ -1,0 +1,72 @@
+AUDIT	Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiff_iff	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeFullLevelSmoothLifting	1
+COUNT	1
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiff_iff : ∀ {E H M F K X : Type}
+  [inst : NormedAddCommGroup.{0} E]
+  [inst_1 : @NormedSpace.{0, 0} Real E Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} E inst)]
+  [inst_2 : TopologicalSpace.{0} H] [inst_3 : TopologicalSpace.{0} M] [inst_4 : @ChartedSpace.{0, 0} H inst_2 M inst_3]
+  [inst_5 : NormedAddCommGroup.{0} F]
+  [inst_6 : @NormedSpace.{0, 0} Real F Real.normedField (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} F inst_5)]
+  [inst_7 : TopologicalSpace.{0} K] [inst_8 : TopologicalSpace.{0} X] [inst_9 : @ChartedSpace.{0, 0} K inst_7 X inst_8]
+  (I :
+    @ModelWithCorners.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) E
+      inst inst_1 H inst_2)
+  (J :
+    @ModelWithCorners.{0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) F
+      inst_5 inst_6 K inst_7)
+  (A Bd : M → Prop)
+  (D :
+    (x : @Subtype.{1} M fun x => A x) →
+      @Poincare4D.ActualRegularMiddleLevelSmooth.AmbientSmoothLevelChart E H M inst inst_1 inst_2 I inst_3 inst_4 A Bd
+        x)
+  (f : X → @Subtype.{1} M fun x => A x),
+  have x :=
+    @Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevelChartedSpace E H M inst inst_1 inst_2 I inst_3 inst_4 A
+      Bd D;
+  Iff
+    (@ContMDiff.{0, 0, 0, 0, 0, 0, 0} Real
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) F inst_5 inst_6 K inst_7 J X
+      inst_8 inst_9 (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+      (@PiLp.normedAddCommGroup.{0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) fun i => Real.normedAddCommGroup)
+      (@PiLp.normedSpace.{0, 0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (fun i =>
+          @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+        fun i =>
+        @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯)
+      (@instTopologicalSpaceEuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯)
+      (@modelWithCornersEuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))) ⋯)
+      (@Subtype.{1} M fun x => A x) (@instTopologicalSpaceSubtype.{0} M (fun x => A x) inst_3) x
+      (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) f)
+    (@ContMDiff.{0, 0, 0, 0, 0, 0, 0} Real
+      (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) F inst_5 inst_6 K inst_7 J X
+      inst_8 inst_9 E inst inst_1 H inst_2 I M inst_3 inst_4 (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat))
+      fun x => @Subtype.val.{1} M (fun x => A x) (f x))
+'Poincare4D.ActualRegularMiddleLevelSmooth.ambientSmoothLevel_contMDiff_iff' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
