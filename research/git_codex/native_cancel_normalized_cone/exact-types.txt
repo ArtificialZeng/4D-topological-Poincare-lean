@@ -1,0 +1,89 @@
+Exact source signatures. Namespace Poincare4D.NativeRelativeCriticalSwap.CancelNormalizedCone.
+Same native capped-cylinder/IsManifold section context as source.
+
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/NativeCancelNormalizedCone.lean:16
+theorem normalized_cone_comparison {A T δ N z : ℝ}
+    (hA : 0<A) (hT : 0<T) (hT1 : T^2≤1/4) (hδ : 0<δ)
+    (hδA : δ≤T*A/4)
+    (hc : N^2-z^2<((T/2)^2+2*δ^2/A^2)*N^2) :
+    N^2-z^2<T^2*z^2
+
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/NativeCancelNormalizedCone.lean:49
+structure NativeCancelConeConsts (B : AxisData D F hp hq) (σ δPrime ε : ℝ) where
+  δ : ℝ
+  τ : ℝ
+  hδ : 0<δ
+  hτ : 0<τ
+  hδδPrime : 2*δ<δPrime
+  hδsq : 4*δ^2<ε
+  hτ1 : τ^2≤1/4
+  hcone : ∀ y : Fin 5→ℝ, B.ρA≤morseNorm 5 y → morseNorm 5 y≤B.ρB →
+    B.perpSq y<(τ^2+2*δ^2/B.ρA^2)*morseNorm 5 y^2 → 0<B.axial y →
+    (D.chart p hp).χ y∈B.orientedTube σ ∧
+      ‖nativeTransverseZeta F hq (g q-B.ν) ((D.chart p hp).χ y)‖<δPrime
+
+
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/NativeCancelNormalizedCone.lean:64
+theorem exists_nativeCancelConeConsts (B : AxisData D F hp hq)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {σ δPrime ε : ℝ} (hσ : σ=1 ∨ σ=-1) (hσu : 0<σ*B.qUq B.u₀)
+    (hδPrime : 0<δPrime) (hε : 0<ε) :
+    Nonempty (NativeCancelConeConsts B σ δPrime ε)
+
+VERBATIM ACTUAL COMPILER OUTPUT
+@normalized_cone_comparison : ∀ {A T δ N z : ℝ},
+  0 < A →
+    0 < T →
+      T ^ 2 ≤ 1 / 4 →
+        0 < δ →
+          δ ≤ T * A / 4 → N ^ 2 - z ^ 2 < ((T / 2) ^ 2 + 2 * δ ^ 2 / A ^ 2) * N ^ 2 → N ^ 2 - z ^ 2 < T ^ 2 * z ^ 2
+@NativeCancelConeConsts : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                      crit} →
+                  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} →
+                    {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                      {hp : p ∈ crit} →
+                        {hq : q ∈ crit} →
+                          Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData D F hp hq → ℝ → ℝ → ℝ → Type
+@NativeCancelConeConsts.hcone : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit}
+  {B : Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData D F hp hq} {σ δPrime ε : ℝ}
+  (self : NativeCancelConeConsts B σ δPrime ε) (y : Fin 5 → ℝ),
+  B.ρA ≤ DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y →
+    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ≤ B.ρB →
+      B.perpSq y <
+          (self.τ ^ 2 + 2 * self.δ ^ 2 / B.ρA ^ 2) *
+            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 →
+        0 < B.axial y →
+          ↑(D.chart p hp).χ y ∈ B.orientedTube σ ∧
+            ‖Poincare4D.NativeRelativeCriticalSwap.NativeTransverseFieldTargets.nativeTransverseZeta F hq (g q - B.ν)
+                  (↑(D.chart p hp).χ y)‖ <
+              δPrime
+@exists_nativeCancelConeConsts : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit}
+  (B : Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData D F hp hq),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {σ δPrime ε : ℝ},
+      σ = 1 ∨ σ = -1 → 0 < σ * B.qUq B.u₀ → 0 < δPrime → 0 < ε → Nonempty (NativeCancelConeConsts B σ δPrime ε)
+'Poincare4D.NativeRelativeCriticalSwap.CancelNormalizedCone.exists_nativeCancelConeConsts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

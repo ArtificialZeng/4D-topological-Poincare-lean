@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_tube/source/NativeCancelMiddleTube.lean:44:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.isCompact_qTubeCoordinates`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_tube/source/NativeCancelMiddleTube.lean:52:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.morseNorm_lt_rm_of_mem_qTubeCoordinates`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_tube/source/NativeCancelMiddleTube.lean:109:2: error: Type mismatch: After simplification, term
+  D.inStrip q hq (mem_image_of_mem (↑(D.chart q hq).χ) hyball)
+ has type
+  ↑(D.chart q hq).χ y ∈ g ⁻¹' Ioo a b
+but is expected to have type
+  g q - ν ∈ Ioo a b
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_tube/source/NativeCancelMiddleTube.lean:124:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun x => F.flow (g x - c₂) x) x
+in the target expression
+  ↑(D.chart q hq).χ.symm (F.π c₂ x) = y
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hk : (D.chart q hq).k = 1
+lo hi L H c₂ δ' ν σ : ℝ
+hν : 0 < ν
+hc₂ : c₂ = g q - ν
+hσ : σ = 1 ∨ σ = -1
+hlo : lo < L
+hhi : H < hi
+hrad : 2 * δ' ^ 2 + 2 * ν < D.rm q hq ^ 2
+hreg : g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ closedFlowTube F hq hk L H c₂ δ' ν σ
+hxT : x ∈ nativeTransverseTube F hq lo hi c₂
+y : Fin 5 → ℝ
+hy : y ∈ qTubeCoordinates hq hk δ' ν σ
+hyx : ↑(D.chart q hq).χ y = (fun x => F.flow (g x - c₂) x) x
+hyrm : morseNorm 5 y < D.rm q hq
+⊢ ↑(D.chart q hq).χ.symm (F.π c₂ x) = y

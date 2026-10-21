@@ -1,0 +1,87 @@
+{
+  "status": "AUTHOR_COMPILED_ALL27_STD3_SAFETY_PASS",
+  "proof_commit": null,
+  "human_expert": "NOT_REVIEWED",
+  "independent_semantic_review": "PENDING",
+  "original_theorem": "NOT_COMPLETE",
+  "math_module": "NativeCancelNormalizedCone",
+  "owned_count": 27,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety": "PASS private/generated; no axiom/unsafe/partial/implementedBy",
+  "records": {
+    "NativeCancelNormalizedCone": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/NativeCancelNormalizedCone.lean",
+      "source_sha256": "69d48e53e9f0293047796a056c5bdabfb427370140f5a2e661d3dceae8a2cac9",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/build/NativeCancelNormalizedCone-001.json",
+      "receipt_sha256": "c8142a5e94aedf38a8e3de324cf443f5244ff6273e95153b71dca56312b22655",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/build/NativeCancelNormalizedCone-001.log",
+      "log_sha256": "3d3d341463f1152b107c66665afc818127a515dc34cc6eada8e4da786e7e5de3",
+      "exit_code": 0
+    },
+    "AuditNormalizedCone": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/source/AuditNormalizedCone.lean",
+      "source_sha256": "08d8b99e3cbd7d343dbd4a37eb6b7449119c703c961c67d7cd466ef081a7fcd8",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/build/AuditNormalizedCone-001.json",
+      "receipt_sha256": "605245a0e9d605b48e12fcdf6b12c4599a2ccd646ab63bf919b0ed1f5c5e4faa",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_normalized_cone/build/AuditNormalizedCone-001.log",
+      "log_sha256": "dfa0232f8cc593316df1700bed7206f354eda8d2e707611caf4d9ca3f3d3fc09",
+      "exit_code": 0
+    }
+  },
+  "terminal_theorem": "Poincare4D.NativeRelativeCriticalSwap.CancelNormalizedCone.exists_nativeCancelConeConsts",
+  "produced_type": "Nonempty (NativeCancelConeConsts B sigma deltaPrime epsilon)",
+  "numeric_outputs": [
+    "0<delta",
+    "0<tau",
+    "2*delta<deltaPrime",
+    "4*delta^2<epsilon",
+    "tau^2<=1/4"
+  ],
+  "true_hcone_premises": [
+    "rhoA<=morseNorm y",
+    "morseNorm y<=rhoB",
+    "perpSq y<(tau^2+2*delta^2/rhoA^2)*morseNorm y^2",
+    "0<axial y"
+  ],
+  "true_hcone_output": "same actual p chart point in B.orientedTube sigma and actual zeta norm<deltaPrime",
+  "raw_inputs": [
+    "same actual AxisData D F hp hq",
+    "original smooth g",
+    "sigma=+-1",
+    "actual sigma*uq(u0)>0",
+    "deltaPrime>0",
+    "epsilon>0"
+  ],
+  "hdB_input_or_field": false,
+  "desired_cone_certificate_input": false,
+  "old_math_sources_unchanged": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisTube.lean": "85757092a2a04152f6b53a863cbaaa16c1a907a8e9fcb01107b00bc65ab17801",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeAxisConeGeometry.lean": "41714fb8e61287a4ec443bb30270eaee540ae451ab9d5fbaae85083eba3952a5",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelAxisCone.lean": "4019944e143e3c99d837f401bfe455061a494cad74f5738f089e60ec2434b1b8",
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_axis_tube/source/NativeCancelOrientedAxisCone.lean": "8b4a7de1f4d4e9c2fb9faf31d79e4991d40bfa3e03922e27021d20522292f090"
+  },
+  "old_axis_READY_sha256": "5ad7f0afb8616793bf6dcf070f0da87fe6220d215af2efb598716ccd45beb4d9",
+  "old_math_recompiled": false,
+  "reference": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Cancellation/Setup/CancelField.lean",
+    "sha256": "fb6fb63af619cb9c1e31779d69ad4d656ff22eca40c94e477205a863a1186944",
+    "anchors": [
+      "1073-1089",
+      "2643-2724"
+    ]
+  },
+  "not_proved": [
+    "hdB",
+    "full CancelConsts",
+    "deltaPrime^2<epsilon for arbitrary positive inputs",
+    "raw buffer-level entry/band instantiation",
+    "compact cancellation field",
+    "0/1 cancellation",
+    "original theorem"
+  ],
+  "git_state_ui_or_foreign_source_mutations": false
+}

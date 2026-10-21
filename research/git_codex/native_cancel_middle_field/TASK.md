@@ -1,0 +1,1 @@
+Actual original native middle perturbation via literal cut/plateau coefficients and actual transverse Z, zero extended from the selected oriented tube. Reference CancelField1095–1330. Raw band/width/regularity/compact slab data only; no desired smooth field or support certificate input. Complete cancellation/nonzero/DET remain missing. Root exclusive.

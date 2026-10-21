@@ -1,0 +1,66 @@
+@Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.isCompact_closedFlowTube : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ (hk : (D.chart q hq).k = 1) {A B L H c₂ δ' ν σ : ℝ},
+      IsCompact (g ⁻¹' Icc A B) →
+        A ≤ L →
+          H ≤ B →
+            2 * δ' ^ 2 + 2 * ν < D.rm q hq ^ 2 →
+              IsCompact (Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube F hq hk L H c₂ δ' ν σ)
+@Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube_subset_orientedTube : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ (hk : (D.chart q hq).k = 1) {lo hi L H c₂ δ' ν σ : ℝ},
+      0 < ν →
+        c₂ = g q - ν →
+          σ = 1 ∨ σ = -1 →
+            lo < L →
+              H < hi →
+                2 * δ' ^ 2 + 2 * ν < D.rm q hq ^ 2 →
+                  g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂ →
+                    Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube F hq hk L H c₂ δ' ν σ ⊆
+                      Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.orientedTube F hq hk lo hi c₂ σ
+@Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube_interior : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) (hk : (D.chart q hq).k = 1)
+  {lo hi L H c₂ δ' ν σ : ℝ},
+  lo < L →
+    H < hi →
+      2 * δ' ^ 2 + 2 * ν < D.rm q hq ^ 2 →
+        ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+          x ∈ Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube F hq hk L H c₂ δ' ν σ →
+            Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x
+@Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube_disjoint_ends : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) (hk : (D.chart q hq).k = 1)
+  {lo hi L H c₂ δ' ν σ : ℝ},
+  lo < L →
+    H < hi →
+      2 * δ' ^ 2 + 2 * ν < D.rm q hq ^ 2 →
+        Disjoint (Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube F hq hk L H c₂ δ' ν σ)
+          (range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U))
+'Poincare4D.NativeRelativeCriticalSwap.CancelMiddleTube.closedFlowTube_subset_orientedTube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
