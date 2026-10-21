@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T11:30:48.979449+00:00
+Updated: 2026-10-21T11:32:53.182317+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,12 +43,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-184-NATIVE-CANCELLATION-BUFFERS | deepseek | CLAIMED | Development pull claim development-pull-7fb1ab3b7e0a4785aa3e9cf19c3faf27 |
 | CL-NATIVE-TRANSVERSE-FIELD | claude | READY | Actual existing-session watcher pickup or short Git pointer; verify ACK/source activity, packet alone not execution. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-184-NATIVE-CANCELLATION-BUFFERS |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -928,7 +927,7 @@ External reservation DS-184-NATIVE-CANCELLATION-BUFFERS: CONCRETE_SOURCE_COMPILE
 External reservation development-pull-72e83eeeb25f4cd88c8ade95fd34a74f: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/READY_FOR_COMMIT.json'
 External reservation development-pull-ba894b88b0d44ec699a867a48bfb0a04: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-NORMAL-CHART-INTERIOR: AUTHOR_COMPILED — 
-External reservation development-pull-7fb1ab3b7e0a4785aa3e9cf19c3faf27: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-7fb1ab3b7e0a4785aa3e9cf19c3faf27: HANDED_OFF — Host handoff blocked; WIP preserved: Unlisted changed Lean source in the task scope
 External reservation CL-NATIVE-TRANSVERSE-FIELD: EXACT_SUCCESSOR_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
