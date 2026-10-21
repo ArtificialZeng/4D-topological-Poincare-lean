@@ -1,0 +1,63 @@
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle_meridianLoop	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_meridianMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.wholeDetector_base	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.wholeDetector_meridianLoop	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_base	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridian_zpow_injective	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.positiveNormal.eq_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.meridianDetectedLoop._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_meridianLoop	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.wholeDetector_meridianMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridianCharacter_meridian	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridian_zpow_eq_one_iff	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle.eq_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle_map_meridian	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.meridianDetectedLoop._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.FramingInvariant.positivePoint.congr_simp	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.wholeDetector_outer_fixedBase	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.instFactLtRealOfNat_actualMeridianCharacter	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.meridianDetectedLoop	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.meridianDetectedLoop_eq_standard	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridianElement	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.MeridianGroup	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.detectorBaseFactor	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle_base	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridianCharacter_zpow	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorCircle_meridianMap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianCharacter	Poincare4D.PreferredFramingTraceObligation.meridianCharacter	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualMeridianDetector	Poincare4D.PreferredFramingTraceObligation.basedDetectorAngle	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualMeridianDetector	22
+MODULE	ActualMeridianCharacter	9
+COUNT	31
+STD3	#[propext, Classical.choice, Quot.sound]
+wholeDetector_meridianLoop : ∀ (s : Bool) (t : ↑unitInterval),
+  (wholeDetector s) ((meridianLoop (oneSign s)) t) =
+    Poincare4D.FiniteOuterTorusTwist.phaseCoordinate (Poincare4D.FramingInvariant.baseCircleLoop t) *
+      (wholeDetector s) (peripheralBase (oneSign s))
+meridianDetectedLoop_eq_standard : ∀ (s : Bool), meridianDetectedLoop s = Poincare4D.FramingInvariant.baseCircleLoop
+meridianCharacter : (s : Bool) → MeridianGroup s →* Multiplicative ℤ
+meridianCharacter_meridian : ∀ (s : Bool), (meridianCharacter s) (meridianElement s) = Multiplicative.ofAdd 1
+meridianCharacter_zpow : ∀ (s : Bool) (j : ℤ), (meridianCharacter s) (meridianElement s ^ j) = Multiplicative.ofAdd j
+meridian_zpow_injective : ∀ (s : Bool), Function.Injective fun j => meridianElement s ^ j
+meridian_zpow_eq_one_iff : ∀ (s : Bool) (j : ℤ), meridianElement s ^ j = 1 ↔ j = 0
+'Poincare4D.PreferredFramingTraceObligation.wholeDetector_meridianLoop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PreferredFramingTraceObligation.meridianDetectedLoop_eq_standard' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PreferredFramingTraceObligation.meridianCharacter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PreferredFramingTraceObligation.meridianCharacter_meridian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PreferredFramingTraceObligation.meridian_zpow_injective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.PreferredFramingTraceObligation.meridian_zpow_eq_one_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
