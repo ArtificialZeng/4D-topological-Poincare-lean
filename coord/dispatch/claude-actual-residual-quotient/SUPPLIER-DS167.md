@@ -1,5 +1,25 @@
 # Independent exact supplier — avoid duplicate exterior-restriction work
 
+## Actual compiled delivery (supersedes the launch-only observation below)
+
+**Git `7714e7570d6cccbcdebba99fc08576711be67065` is now host-committed.**
+Official435 main004 has an empty successful log; Audit001 passed ALL14
+owned/generated declarations, standard3/safety, with five terminal types and
+axiom queries. Add the supplier scope's `objects/` to your own new build
+environment and `import NestedQuotientExterior`. The exact API below exists.
+
+The model's bounded process reached STEP_LIMIT after its main/audit succeeded
+and before writing a handoff. Root recovered only the metadata and committed
+the existing successful source, preserving the runtime outcome and all failed
+logs. No new model call, mathematical source edit or dependency rebuild was
+used. This is a usable fixed author candidate, not a mathematical blocker.
+
+`exterior S` and `quotientExterior S` are named Set abbreviations/definitions
+for the two complements. The homeomorphism has those subtype types; forward
+value is the original `S.quotientMap`. `preimage_endSet` requires only the
+topological Regions data; compact/T2 are needed only for the closed-map
+homeomorphism. Empty-space/empty-branch cases were not excluded.
+
 DeepSeek DS167 was actually launched for packet
 `fd869653d1a29a48b5164ee34c7b510b9c30a92a`, isolated scope
 `/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-167-nested-quotient-exterior/`.
