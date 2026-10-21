@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T05:56:31.737714+00:00
+Updated: 2026-10-21T05:57:25.001200+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -871,10 +871,10 @@ External reservation DS-169-POSITIVE-TRACE-REFLECTION: AUTHOR_COMPILED_UNUSED_FO
 External reservation development-pull-da1b8bc64ee44439937353428bcdc3ef: HANDED_OFF — Author compiled 10d0129272814be6cbbcd2e58901de41420d3238
 External reservation DS-170-NATIVE-BASIN-CAPTURED: READY_ORIGINAL_NATIVE_BASIN_CAPTURED_GEOMETRIC_SEPARATION — 
 External reservation development-pull-4a052e10df7a430b8cd60c61f3256240: HANDED_OFF — Author compiled 11a5c82eb4fa9c703990d0cfa3af24e91c68d41b
-External reservation CL-ACTUAL-4D-FIBER-COMPACTIFICATION: AUTHOR_COMPILED_CP0_CP3_ALL67_STD3_HANDOFF — 
+External reservation CL-ACTUAL-4D-FIBER-COMPACTIFICATION: HANDED_OFF — 
 External reservation DS-171-NATIVE-CAPTURED-SMALL: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation development-pull-548c27279bdc4e498aa0e3199d831118: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-171-native-captured-small/READY_FOR_COMMIT.json'
-External reservation CL-NATIVE-EQUAL-INDEX: READY_REAL_NATIVE_EQUAL_INDEX_PAIR_GEOMETRY — 
+External reservation CL-NATIVE-EQUAL-INDEX: IN_PROGRESS — 
 External reservation DS-172-NATIVE-FINITE-SHRINK: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation development-pull-0e8505369ef14b7e9b964b7f5f8070ea: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-172-native-finite-shrink/READY_FOR_COMMIT.json'
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
