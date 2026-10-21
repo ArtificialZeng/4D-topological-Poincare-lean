@@ -1,0 +1,7 @@
+# CX-DESKTOP-RELATIVE-CANCEL-PAIR-STRIP
+
+Owner Codex desktop, codex-desk/agent/codex-desk, exclusive new research/git_codex/native_relative_cancel_pair_strip/. No other author writes it.
+
+Raw target is C2 original nativeCancelPairStripTarget, SAME W/g/D/F/p/q/eps/good-pair/chart/gap, strengthened only by literal physical-bottom/physical-top equality even inside the numeric open strip. No C/K/G/new Flow/reach/end-clearance hypotheses are raw inputs. Construct actual canonical cone, actual NativeGood constants and actual global canonical-field Flow, then invoke C1 nativeRelativeCancelModificationTarget_holds (ALL44 author compiled, under semantic milestone review). This is a real producer removing the constructed C/K/G/Phi data; no reimplementation of scalar inverse or end-flow lemmas.
+
+Consumer: finite and locally finite batches can retain both actual physical ends when every single-pair patch does. C2 owns finite patching, C4 locally finite/proper patching, Claude geometric2/3 attachments; do not modify their scopes. Freeze Target001 first, then actual Core/Final and expanded consumer, official435 + std3/safety all owned. No global all-pair selection/proper normalization, Whitney disk/DET/geometric handle product or original Poincare completion claim. Source reuse: C2 NativeCancelPairStripCore construction plus C1 true calibrated R, cite their exact files. Git host commits only owned files, no push.
