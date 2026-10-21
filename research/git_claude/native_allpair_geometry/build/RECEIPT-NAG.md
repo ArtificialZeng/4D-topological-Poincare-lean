@@ -49,3 +49,18 @@ claimed.
 
 The no_ball supplier, the re-shrink, the from-original all-pairs producer (CP2), cancellation, Whitney, DET, a
 proper product, Poincaré, or whole-window boundary regularity.
+
+## Addendum: the no_ball supplier consumed (`NativeAllPairOfTubes.lean`)
+
+- **Supplier.** Codex `native_no_ball_tube_repair` `81b5b9172`, frozen. `NativeNoBallOfTubePoint.lean` blob
+  `c2d2ebbc7af74c3bab2bc3205271736e5aedceb8` equals its committed blob.
+- **Build environment.** `compile-nag.sh` now adds `native_no_ball_tube_repair/objects` before DS173.
+  `NativeAllPairGeometry` was recompiled in it (`build/compile-NativeAllPairGeometry-recheck.txt`, exit 0, no
+  messages).
+- **Source.** `NativeAllPairOfTubes.lean` sha256 `44ae4dff1e3393ad65906de17c3ce64f5d30078135bafd9fe15ec85e7f9f2e9b`.
+  Compile: exit 0, no messages, 5 s (`build/compile-NativeAllPairOfTubes.txt`).
+- **Gate.** `build/GateNAG2.lean.txt` → `build/gate-NAG2.txt`, exit 0:
+  `MODULE NativeAllPairGeometry 5`, `MODULE NativeAllPairOfTubes 2`, `COUNT 7`, std3 only.
+- **Result.** `allPairs_of_tubes` is the reference all-pairs output with NO no_ball hypothesis. It is still
+  conditional on the real tube geometry (root's uniform re-shrink, 1224–1326).
+- **compile-nag.sh** sha256 `0dceb90414571346005e0c03afd5ab4eab43e9dde3e14cc23654ab5d0d613fa4`.
