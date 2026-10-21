@@ -1,0 +1,47 @@
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.isOpen_stdPath_interiorP	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions_branchFiber	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.stdTube_succ_subset_image	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions_strict	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions_strict	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions_branchFiber	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.basePoint._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions_limitSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.TreeBranch	false	false	#[Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.treeParent	false	false	#[Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions_region	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.basePoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.disjoint_actPath	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions_region	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.standardRegions._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions_limitSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.actualRegions	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualResidualQuotient.rootCoface_branchFiber	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ResidualRegions	24
+COUNT	24
+STD3	#[propext, Classical.choice, Quot.sound]
+actualRegions : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  CassonDecompositionEnds.Regions (treeParent T) Poincare4D.ActualSignedRamifiedDesignBridge.Parameters
+standardRegions : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  CassonDecompositionEnds.Regions (treeParent T) Poincare4D.ActualSignedRamifiedDesignBridge.Parameters
+actualRegions_limitSet : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (actualRegions T).limitSet = Poincare4D.ActualDesignComplement.actualEnds T
+standardRegions_limitSet : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (standardRegions T).limitSet = Poincare4D.ActualDesignComplement.standardEnds T
+rootCoface_branchFiber : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (b : ↑(TreeBranch T)),
+  Poincare4D.ActualDesignComplement.rootCoface T '' (actualRegions T).branchFiber b =
+    ⋂ n, Set.range (Poincare4D.ActualDepthDesign.actualPoint T n (↑b n))
+actualRegions_strict : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (n : ℕ) (v : Fin (T.width (n + 1))),
+  (actualRegions T).region (n + 1) v ⊆ interior ((actualRegions T).region n (treeParent T n v))
+standardRegions_strict : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (n : ℕ) (v : Fin (T.width (n + 1))),
+  (standardRegions T).region (n + 1) v ⊆ interior ((standardRegions T).region n (treeParent T n v))
+'Poincare4D.ActualResidualQuotient.actualRegions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualResidualQuotient.standardRegions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualResidualQuotient.rootCoface_branchFiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualResidualQuotient.actualRegions_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualResidualQuotient.standardRegions_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
