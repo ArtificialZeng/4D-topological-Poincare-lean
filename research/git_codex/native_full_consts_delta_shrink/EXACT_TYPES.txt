@@ -1,0 +1,44 @@
+Verbatim actual AuditFullConstsDeltaShrink-001.log terminal types/axioms; no Lean rerun.
+
+@Poincare4D.NativeRelativeCriticalSwap.FullConstsDeltaShrink.shrink : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                      crit} →
+                  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D} →
+                    {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                      {hp : p ∈ crit} →
+                        {hq : q ∈ crit} →
+                          {B : Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData D F hp hq} →
+                            {σ ε : ℝ} →
+                              (K :
+                                  Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts
+                                    B σ ε) →
+                                (δnew : ℝ) →
+                                  0 < δnew →
+                                    δnew ≤ K.δ →
+                                      Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts
+                                        B σ ε
+@Poincare4D.NativeRelativeCriticalSwap.FullConstsDeltaShrink.exists_shrink : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {hq : q ∈ crit}
+  {B : Poincare4D.NativeRelativeCriticalSwap.CancelAxisTube.AxisData D F hp hq} {σ ε : ℝ}
+  (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts B σ ε) (δnew : ℝ),
+  0 < δnew → δnew ≤ K.δ → ∃ Knew, Knew.δ = δnew ∧ Knew.δ' = K.δ' ∧ Knew.τ = K.τ
+'Poincare4D.NativeRelativeCriticalSwap.FullConstsDeltaShrink.exists_shrink' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.FullConstsDeltaShrinkAudit.exactRawDeltaShrinkConstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+FULL_CONSTS_DELTA_SHRINK_EXACT_RAW_CONSTRUCTION_PASS
