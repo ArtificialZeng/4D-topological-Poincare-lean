@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.NativePairRestrictionCore.pair_mem`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:43:61: error: unexpected token 'include'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:52:10: error: Type mismatch: After simplification, term
+  (D.chart r hr).hr₀
+ has type
+  0 < (D.chart r hr).r₀
+but is expected to have type
+  0 ∈ {y | morseNorm 5 y < (D.chart r hr).r₀}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:107:72: error: unexpected token 'include'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:131:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hnrate
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:135:67: error: unexpected token 'include'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCore.lean:148:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hr
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'Poincare4D.NativeRelativeCriticalSwap.NativePairRestrictionCore.nativePairRestrictionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
