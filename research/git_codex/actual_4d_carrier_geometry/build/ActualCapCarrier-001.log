@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_4d_carrier_geometry/ActualCapCarrier.lean:93:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.7 = ?m.7
+with the goal
+  childCollar m (boundaryLevel, a) = cofaceParam m a
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.7.2 = ?m.7.2 → ?m.7 = ?m.7
+
+m : ℕ
+a : Parameters
+⊢ childCollar m (boundaryLevel, a) = cofaceParam m a
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_4d_carrier_geometry/ActualCapCarrier.lean:172:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cofaceParam n (stdPattern sign k a)
+in the target expression
+  (fun a => cofaceParam n (stdPattern sign k a)) a ∈ range (carrier sign k m) ∩ boundarySet n
+
+case mpr
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+m : ℕ
+a : Parameters
+⊢ (fun a => cofaceParam n (stdPattern sign k a)) a ∈ range (carrier sign k m) ∩ boundarySet n
