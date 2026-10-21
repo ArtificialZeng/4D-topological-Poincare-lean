@@ -1,0 +1,25 @@
+# CX-CODEX2-MANIFOLD-RELATIVE-IMMERSION
+
+Owner existing Codex CLI2, codex-2/agent/codex-2. Previous mixed cancellation `902672ebb` ALL80 is host committed and immediately available. NEW exclusive `research/git_codex/manifold_relative_immersion/`. No Git, additional models, foreign-source writes, push, or whole-project census. Current Codex authority supersedes historical local header. Preserve old sealed scopes. Continue substantive checkpoints without ordinary review wait.
+
+## Missing core consumer
+
+Original signed Whitney circles now have genuine continuous disk fillings in their actual working component (`codex-3/signed_whitney_fillings`, a3d709a5f) and smooth regular constituent arcs (`codex-4/smooth_disjoint_sphere_arcs`, bc2efac516). Existing `integration/research/core_reembedding/ContinuousWhitneyFilling.lean` and `RelativeWhitneyImmersion.lean` ACTUALLY smooth and immerse Euclidean-valued fillings relative to a protected collar. They do not cover a filling whose compact image needs several ambient charts. Implement that actual manifold-valued analytic primitive, not another conditional graph disk or framing predicate. Source analysis: `SOURCE_ANALYSIS.md`. C3 separately owns the whole two-corner boundary collar; C4 smooth signed arcs/corner velocities. Do not duplicate them.
+
+## Freeze a faithful raw target first
+
+Use domain ℂ (or R² with an actual explicit continuous-linear equivalence). Target X is a genuine smooth four-manifold with corners, e.g. `[ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X] [T2Space X]`; only the compact working-image is required to be interior. Never assert Boundaryless actual W/component. Raw inputs: continuous δ:ℂ→X; compact S,N and open U with N⊆U⊆S; δ smooth at all points outside N; actual injective manifold derivative on S\U; δ(S) consists of genuine interior points. Desired output: globally smooth d:ℂ→X with derivative injective on S, compact modification support C⊆U, genuine germ equality d=δ at every source outside C, and a continuous homotopy δ→d fixed outside U. No desired immersion, final field, successful approximation, single chart containing all δ(S), framing extension, or DET input is allowed in Final.
+
+The source analysis contains an uncompiled exact-form target; elaborate real names/types and freeze Target001 before proof. The input smooth immersed collar is HONEST and separately being constructed by C3. This analytic target does not itself close that geometric input. The final output only promises rank-two differential; generic transverse double points/self-pair finiteness is a separate real extension, not silently equated to immersion.
+
+## CP1: true chart-supported relative replacement
+
+Implement a replacement inside δ⁻¹(chart.source) with nested compact supports and proved range control in an actual INTERIOR chart. Vector-valued Mathlib SmoothApprox alone is not X-valued. Extend the chart-coordinate map with an actual cutoff/zero extension where needed, reuse existing Euclidean relative smoothing/immersion, and paste chart-inverse output to δ with proved germ agreement. Produce an actual relative homotopy (straight-line only in the verified coordinate target). Preserve arbitrary existing compact immersed loci by an actual C1-smallness/stability estimate; existing `RelativeWhitneyImmersion.exists_small_preserving_compact` is a supplier, not a theorem about arbitrary manifold by name. A local checkpoint may have explicit coordinate-domain/range hypotheses; full Final must internally choose all chart/support control from its raw hypotheses.
+
+## CP2/CP3: finite chart-cover construction and actual Final
+
+Choose a genuine finite compact source cover of the unsmoothed/critical compact core subordinate to the actual target charts. Inductively replace, retaining previously treated compact regions and keeping the next map in required coordinate domains by quantitative smallness. Do not assume the previous δ or its entire disk lies in one chart; do not change the original working space. Combine the real local homotopies, supports and compact unions to obtain one actual d and homotopy with the raw Target's full germ/relative clauses. If only local CP1 is achieved in the bounded run, submit that genuine source-bound proof plus exact remaining finite-induction DAG, never label the raw Final complete.
+
+## Acceptance and honest gaps
+
+Use official435, frozen pre-proof Targets, exact expanded raw consumers, all-owned/private/generated std3+safety gate, preserved failed attempts and source-bound receipts/MANIFEST/REPORT/HANDOFF. Keep disk corner-source comparison, actual Whitney section/framing and boundary twists, locally flat embedded disks, DET/moves/geometric2-3 cancellation and full Poincare separate. Do not use the full topological generic-immersion theorem as a black box (possible DET cycle); work in the already smooth actual interior-chart route. Mathematical source: standard smooth relative general position, project Euclidean affine perturbation proofs; PRT2025 §§3/6 only as specified in analysis, not an uninspected proof citation.
