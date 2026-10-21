@@ -1,0 +1,609 @@
+This file records source-exact declarations and reused author-printed types. It is not a new Lean compilation. Fully qualified names are fixed by the recorded namespaces.
+
+COMMON SMOOTH CONTEXT
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualSmoothCutCollars.lean:8-17
+namespace Poincare4D.ActualSmoothCutCollars
+open ProperCobordism OriginalCountableMorseDecomposition NativeComparisonTransport
+open ActualCompactSlabCorners ActualSlabCutCollars ActualRegularMiddleLevelBoundary
+open RegularLevelSmoothTransport RegularCollarAttachment RegularLevelTransport
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P}
+
+COMMON TOPOLOGICAL CONTEXT
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/source/ActualLowerCutCollar.lean:8-16
+namespace Poincare4D.ActualSlabCutCollars
+open ProperCobordism OriginalCountableMorseDecomposition NativeComparisonTransport
+open ActualCompactSlabCorners RegularCollarAttachment RegularLevelTransport
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P}
+
+REGULAR BANDS
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/source/ActualSlabCutRegularBands.lean:24-30
+theorem exists_actual_cut_regular_bands (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    ∃ ε : ℝ, 0<ε ∧ ε<R.inputs.level m-R.inputs.level n ∧
+      (∀t∈Icc (R.inputs.level n) (R.inputs.level n+ε),
+        RegularAt (g:=R.function) (f₀:=R.bottom_function) (f₁:=R.top_function) t) ∧
+      (∀t∈Icc (R.inputs.level m-ε) (R.inputs.level m),
+        RegularAt (g:=R.function) (f₀:=R.bottom_function) (f₁:=R.top_function) t) := by
+
+LITERAL NEIGHBORHOODS AND LOWER STRUCTURE
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/source/ActualLowerCutCollar.lean:18-30
+def lowerNeighborhood (R : OriginalRealization U) (n m : ℕ) (ε : ℝ) : Set (Slab R n m) :=
+  {w | R.function w.val<R.inputs.level n+ε}
+def upperNeighborhood (R : OriginalRealization U) (n m : ℕ) (ε : ℝ) : Set (Slab R n m) :=
+  {w | R.inputs.level m-ε<R.function w.val}
+
+/-- Actual lower cut collar, including its original physical-boundary
+points, zero inclusion, exact old height, and whole-time physical marks. -/
+structure LowerCutCollar (R : OriginalRealization U) (n m : ℕ) (ε : ℝ) (hε : 0<ε) where
+  homeo : (lowerFace R n m × Ico (0:ℝ) ε) ≃ₜ lowerNeighborhood R n m ε
+  zero : ∀x : lowerFace R n m,(homeo (x,⟨0,le_rfl,hε⟩)).val=x.val
+  height : ∀q,R.function (homeo q).val.val=R.inputs.level n+q.2.val
+  bottom : ∀q,(homeo q).val∈bottomFace R n m ↔ q.1.val∈bottomFace R n m
+  top : ∀q,(homeo q).val∈topFace R n m ↔ q.1.val∈topFace R n m
+
+UPPER STRUCTURE
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/source/ActualUpperCutCollar.lean:18-23
+structure UpperCutCollar (R : OriginalRealization U) (n m : ℕ) (ε : ℝ) (hε : 0<ε) where
+  homeo : (upperFace R n m × Ico (0:ℝ) ε) ≃ₜ upperNeighborhood R n m ε
+  zero : ∀x : upperFace R n m,(homeo (x,⟨0,le_rfl,hε⟩)).val=x.val
+  height : ∀q,R.function (homeo q).val.val=R.inputs.level m-q.2.val
+  bottom : ∀q,(homeo q).val∈bottomFace R n m ↔ q.1.val∈bottomFace R n m
+  top : ∀q,(homeo q).val∈topFace R n m ↔ q.1.val∈topFace R n m
+
+TOPOLOGICAL EXISTENCE
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/source/ActualUpperCutCollar.lean:103-106
+theorem exists_actual_slab_cut_collars (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    ∃ ε : ℝ, ∃ hε : 0<ε, ε<R.inputs.level m-R.inputs.level n ∧
+      Nonempty (LowerCutCollar R n m ε hε) ∧ Nonempty (UpperCutCollar R n m ε hε) := by
+
+CANONICAL FACE IDENTIFICATIONS
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualCutFaceSmoothStructure.lean:21-42
+def lowerFaceFullLevel (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n < R.inputs.level m) :
+    lowerFace R n m ≃ₜ FullLevel U R.function (R.inputs.level n) where
+  toFun x := ⟨x.val.val,x.property⟩
+  invFun x := ⟨⟨x.val,by change R.function x.val∈Icc (R.inputs.level n) (R.inputs.level m)
+                         rw [x.property]; exact ⟨le_rfl,hab.le⟩⟩,x.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+/-- Literal full upper face, with no physical-boundary points removed. -/
+def upperFaceFullLevel (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n < R.inputs.level m) :
+    upperFace R n m ≃ₜ FullLevel U R.function (R.inputs.level m) where
+  toFun x := ⟨x.val.val,x.property⟩
+  invFun x := ⟨⟨x.val,by change R.function x.val∈Icc (R.inputs.level n) (R.inputs.level m)
+                         rw [x.property]; exact ⟨hab.le,le_rfl⟩⟩,x.property⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+  continuous_toFun := by fun_prop
+  continuous_invFun := by fun_prop
+
+CANONICAL ENDPOINT CHARTS AND INCLUSION
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualCutFaceSmoothStructure.lean:72-90
+@[reducible] def endpointLevelChartedSpace (R : OriginalRealization U) (k : ℕ) :
+    ChartedSpace (EuclideanHalfSpace 4) (FullLevel U R.function (R.inputs.level k)) :=
+  actualFullLevelSmoothChartedSpace U R.function R.data.smooth (R.inputs.level k)
+    (endpointNativeRegular R k) (endpointBottomRegular R k) (endpointTopRegular R k)
+
+theorem endpointLevel_isManifold (R : OriginalRealization U) (k : ℕ) :
+    let _ := endpointLevelChartedSpace R k
+    IsManifold (𝓡∂ 4) ∞ (FullLevel U R.function (R.inputs.level k)) :=
+  actualFullLevel_isManifold U R.function R.data.smooth (R.inputs.level k)
+    (endpointNativeRegular R k) (endpointBottomRegular R k) (endpointTopRegular R k)
+
+/-- Compatibility with the original W is proved by the actual regular-level
+inclusion theorem; it is not inferred from a topological collar. -/
+theorem endpointLevel_inclusion_smooth (R : OriginalRealization U) (k : ℕ) :
+    let _ := endpointLevelChartedSpace R k
+    ContMDiff (𝓡∂ 4) nativeModel ∞
+      (Subtype.val : FullLevel U R.function (R.inputs.level k) → CappedCylinder (U:Set P)) :=
+  actualFullLevel_native_inclusion_smooth U R.function R.data.smooth (R.inputs.level k)
+    (endpointNativeRegular R k) (endpointBottomRegular R k) (endpointTopRegular R k)
+
+SMOOTH COLLAR STRUCTURES
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualSmoothCutCollarM0.lean:23-45
+structure SmoothLowerCutCollar (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) (ε : ℝ) (hε : 0<ε) where
+  topological : LowerCutCollar R n m ε hε
+  extension : lowerFace R n m × ℝ → CappedCylinder (U:Set P)
+  extension_eq : ∀q : lowerFace R n m × Ico (0:ℝ) ε,
+    extension (q.1,q.2.val)=(topological.homeo q).val.val
+  smooth : let _ := endpointLevelChartedSpace R n
+    ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞
+      (fun q : FullLevel U R.function (R.inputs.level n) × ℝ =>
+        extension ((lowerFaceFullLevel R n m hab).symm q.1,q.2))
+
+/-- The upper analogue uses the same canonical regular-level structure on
+the entire original upper cut face, including its physical boundary. -/
+structure SmoothUpperCutCollar (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) (ε : ℝ) (hε : 0<ε) where
+  topological : UpperCutCollar R n m ε hε
+  extension : upperFace R n m × ℝ → CappedCylinder (U:Set P)
+  extension_eq : ∀q : upperFace R n m × Ico (0:ℝ) ε,
+    extension (q.1,q.2.val)=(topological.homeo q).val.val
+  smooth : let _ := endpointLevelChartedSpace R m
+    ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞
+      (fun q : FullLevel U R.function (R.inputs.level m) × ℝ =>
+        extension ((upperFaceFullLevel R n m hab).symm q.1,q.2))
+
+DS177 ACTUAL SAME-V FLOW SUPPLIER
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualDS177RegularFlow.lean:24-28
+theorem exists_actual_ds177_regular_flow (R : OriginalRealization U) (a b : ℝ)
+    (hreg : ∀x,R.function x∈Icc a b→¬IsCriticalPointAt nativeModel R.function x)
+    (hBreg : ∀x,R.bottom_function x∈Icc a b→¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R.bottom_function x)
+    (hTreg : ∀x,R.top_function x∈Icc a b→¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) R.top_function x) :
+    Nonempty (SmoothRegularFlow U R.function a b) := by
+
+REAL SAME-FLOW PRODUCT
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualDS177RegularFlow.lean:46-48
+def smoothFlowBandHomeomorph (B : SmoothRegularFlow U g a b)
+    (hg : Continuous g) (hab : a≤b) :
+    collar g a b ≃ₜ {x : CappedCylinder (U:Set P) // g x∈Icc a b} where
+
+SAME-FLOW NATIVE DATA
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualDS177RegularFlow.lean:89-91
+def nativeCollarDataOfSmoothFlow (B : SmoothRegularFlow U g a b)
+    (hg : Continuous g) (hab : a≤b) (hsub : IsCompact {x | g x≤b}) :
+    NativeCollarData U g a b hab := by
+
+SMOOTH EXISTENCE
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualSmoothCutCollars.lean:87-91
+theorem exists_actual_smooth_cut_collars (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    ∃ ε : ℝ, ∃ hε : 0<ε, ε<R.inputs.level m-R.inputs.level n ∧
+      Nonempty (SmoothLowerCutCollar R n m hab ε hε) ∧
+      Nonempty (SmoothUpperCutCollar R n m hab ε hε) := by
+
+DIRECT FACE MANIFOLD, INCLUSION, BOUNDARY, AND EXTENSION STATEMENTS
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/source/ActualSmoothCutCollarDirect.lean:20-132
+/-- The literal full original lower cut face is a smooth manifold with
+boundary in the explicit transported canonical regular-level structure. -/
+theorem lowerFace_isManifold (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    let _ := lowerFaceChartedSpace R n m hab
+    IsManifold (𝓡∂ 4) ∞ (lowerFace R n m) := by
+  let _ := endpointLevelChartedSpace R n
+  let _ := endpointLevel_isManifold R n
+  exact cutTransport_isManifold (lowerFaceFullLevel R n m hab) (𝓡∂ 4)
+
+theorem upperFace_isManifold (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    let _ := upperFaceChartedSpace R n m hab
+    IsManifold (𝓡∂ 4) ∞ (upperFace R n m) := by
+  let _ := endpointLevelChartedSpace R m
+  let _ := endpointLevel_isManifold R m
+  exact cutTransport_isManifold (upperFaceFullLevel R n m hab) (𝓡∂ 4)
+
+/-- Actual compatibility of the literal original lower face inclusion into
+W. This is proved from the original regular-level inclusion theorem. -/
+theorem lowerFace_inclusion_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    let _ := lowerFaceChartedSpace R n m hab
+    ContMDiff (𝓡∂ 4) nativeModel ∞
+      (fun x : lowerFace R n m => x.val.val) := by
+  let _ := endpointLevelChartedSpace R n
+  let _ := lowerFaceChartedSpace R n m hab
+  exact (endpointLevel_inclusion_smooth R n).comp
+    (cutTransport_to_smooth (lowerFaceFullLevel R n m hab) (𝓡∂ 4))
+
+theorem upperFace_inclusion_smooth (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) :
+    let _ := upperFaceChartedSpace R n m hab
+    ContMDiff (𝓡∂ 4) nativeModel ∞
+      (fun x : upperFace R n m => x.val.val) := by
+  let _ := endpointLevelChartedSpace R m
+  let _ := upperFaceChartedSpace R n m hab
+  exact (endpointLevel_inclusion_smooth R m).comp
+    (cutTransport_to_smooth (upperFaceFullLevel R n m hab) (𝓡∂ 4))
+
+/-- The lower face's boundary is exactly its two original physical edges. -/
+theorem lowerFace_boundary_iff (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) (x : lowerFace R n m) :
+    let _ := lowerFaceChartedSpace R n m hab
+    (𝓡∂ 4).IsBoundaryPoint x ↔
+      x.val∈bottomFace R n m ∪ topFace R n m := by
+  let _ := endpointLevelChartedSpace R n
+  let _ := lowerFaceChartedSpace R n m hab
+  exact actualFullLevel_boundary_iff U R.function R.data.smooth (R.inputs.level n)
+    (endpointNativeRegular R n) (endpointBottomRegular R n) (endpointTopRegular R n)
+    (lowerFaceFullLevel R n m hab x)
+
+theorem upperFace_boundary_iff (R : OriginalRealization U) (n m : ℕ)
+    (hab : R.inputs.level n<R.inputs.level m) (x : upperFace R n m) :
+    let _ := upperFaceChartedSpace R n m hab
+    (𝓡∂ 4).IsBoundaryPoint x ↔
+      x.val∈bottomFace R n m ∪ topFace R n m := by
+  let _ := endpointLevelChartedSpace R m
+  let _ := upperFaceChartedSpace R n m hab
+  exact actualFullLevel_boundary_iff U R.function R.data.smooth (R.inputs.level m)
+    (endpointNativeRegular R m) (endpointBottomRegular R m) (endpointTopRegular R m)
+    (upperFaceFullLevel R n m hab x)
+
+variable {R : OriginalRealization U} {n m : ℕ}
+  {hab : R.inputs.level n<R.inputs.level m} {ε : ℝ} {hε : 0<ε}
+
+/-- The actual ambient extension is C∞ directly on the literal full lower
+face times real time, in its explicitly proved canonical charts. -/
+theorem SmoothLowerCutCollar.extension_smooth (C : SmoothLowerCutCollar R n m hab ε hε) :
+    let _ := lowerFaceChartedSpace R n m hab
+    ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞ C.extension := by
+  let _ := endpointLevelChartedSpace R n
+  let _ := lowerFaceChartedSpace R n m hab
+  have hp : ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) ∞
+      (fun q : lowerFace R n m × ℝ => (lowerFaceFullLevel R n m hab q.1,q.2)) :=
+    ((cutTransport_to_smooth (lowerFaceFullLevel R n m hab) (𝓡∂ 4)).comp contMDiff_fst).prodMk
+      contMDiff_snd
+  have h := C.smooth.comp hp
+  convert h using 1
+  funext q
+  exact congrArg (fun x => C.extension (x,q.2))
+    ((lowerFaceFullLevel R n m hab).symm_apply_apply q.1).symm
+
+theorem SmoothUpperCutCollar.extension_smooth (C : SmoothUpperCutCollar R n m hab ε hε) :
+    let _ := upperFaceChartedSpace R n m hab
+    ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞ C.extension := by
+  let _ := endpointLevelChartedSpace R m
+  let _ := upperFaceChartedSpace R n m hab
+  have hp : ContMDiff ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) ∞
+      (fun q : upperFace R n m × ℝ => (upperFaceFullLevel R n m hab q.1,q.2)) :=
+    ((cutTransport_to_smooth (upperFaceFullLevel R n m hab) (𝓡∂ 4)).comp contMDiff_fst).prodMk
+      contMDiff_snd
+  have h := C.smooth.comp hp
+  convert h using 1
+  funext q
+  exact congrArg (fun x => C.extension (x,q.2))
+    ((upperFaceFullLevel R n m hab).symm_apply_apply q.1).symm
+
+/-- In particular this is C∞ on the full half-open collar parameter,
+including the new t=0 cut and its physical corner edges. -/
+theorem SmoothLowerCutCollar.collar_smooth (C : SmoothLowerCutCollar R n m hab ε hε) :
+    let _ := lowerFaceChartedSpace R n m hab
+    ContMDiffOn ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞ C.extension
+      (univ ×ˢ Ico (0:ℝ) ε) := by
+  let _ := lowerFaceChartedSpace R n m hab
+  exact C.extension_smooth.contMDiffOn
+
+theorem SmoothUpperCutCollar.collar_smooth (C : SmoothUpperCutCollar R n m hab ε hε) :
+    let _ := upperFaceChartedSpace R n m hab
+    ContMDiffOn ((𝓡∂ 4).prod 𝓘(ℝ,ℝ)) nativeModel ∞ C.extension
+      (univ ×ˢ Ico (0:ℝ) ε) := by
+  let _ := upperFaceChartedSpace R n m hab
+  exact C.extension_smooth.contMDiffOn
+
+DS177 FULL ARBITRARY-TIME THEOREM
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-177-native-complete-family-smooth/source/NativeCompleteFamilySmooth.lean:111-121
+theorem exists_smooth_native_complete_family
+    (V:(z:W)→TangentSpace J z)
+    (hc:IsCompact (tsupport V)) (hfamily:HasNativeCompleteSolutionFamily U V) :
+    ∃Φ:W→ℝ→W,
+      (∀x,Φ x 0=x) ∧ (∀x,IsMIntegralCurve (Φ x) V) ∧
+      (∀x s t,Φ x (t+s)=Φ (Φ x s) t) ∧
+      ContMDiff (𝓘(ℝ,ℝ).prod J) J ∞ (fun q:ℝ×W=>Φ q.2 q.1) ∧
+      (∀x t,(Φ x t∈range (bottom (U:Set P)) ↔ x∈range (bottom (U:Set P))) ∧
+        (Φ x t∈range (top (U:Set P)) ↔ x∈range (top (U:Set P))) ∧
+        (Φ x t∈tsupport V ↔ x∈tsupport V)) ∧
+      (∀x,x∉tsupport V→∀t,Φ x t=x) := by
+
+AUTHOR-PRINTED TYPES
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_cut_collars/build/AuditSmoothCutCollars-001.log
+@Poincare4D.ActualSmoothCutCollars.exists_actual_smooth_cut_collars : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  ∃ ε,
+    ∃ (hε : 0 < ε),
+      ε < R.inputs.level m - R.inputs.level n ∧
+        Nonempty (Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar R n m hab ε hε) ∧
+          Nonempty (Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar R n m hab ε hε)
+'Poincare4D.ActualSmoothCutCollars.exists_actual_smooth_cut_collars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.exists_actual_ds177_regular_flow : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (a b : ℝ),
+  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      R.function x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel
+            R.function x) →
+    (∀ (x : P),
+        R.bottom_function x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+              R.bottom_function x) →
+      (∀ (x : ↥U),
+          R.top_function x ∈ Set.Icc a b →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+                R.top_function x) →
+        Nonempty (Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function a b)
+'Poincare4D.ActualSmoothCutCollars.exists_actual_ds177_regular_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRegularSlabProduct.exists_smooth_native_complete_family : ∀ {P : Type u_1} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] (U : TopologicalSpace.Opens P)
+  (V :
+    (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+      TangentSpace ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) z),
+  IsCompact (tsupport V) →
+    Poincare4D.NativeBoundaryFlow.HasNativeCompleteSolutionFamily U V →
+      ∃ Φ,
+        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), Φ x 0 = x) ∧
+          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (Φ x) V) ∧
+            (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s t : ℝ), Φ x (t + s) = Φ (Φ x s) t) ∧
+              (ContMDiff
+                  ((modelWithCornersSelf ℝ ℝ).prod
+                    ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)))
+                  ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) ↑⊤
+                  fun q => Φ q.2 q.1) ∧
+                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+                    (Φ x t ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                        x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                      (Φ x t ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                          x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                        (Φ x t ∈ tsupport V ↔ x ∈ tsupport V)) ∧
+                  ∀ x ∉ tsupport V, ∀ (t : ℝ), Φ x t = x
+'Poincare4D.NativeRegularSlabProduct.exists_smooth_native_complete_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.lowerFace_isManifold : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  have x := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m)
+'Poincare4D.ActualSmoothCutCollars.lowerFace_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.upperFace_isManifold : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  have x := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m)
+'Poincare4D.ActualSmoothCutCollars.upperFace_isManifold' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.lowerFace_inclusion_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  have x := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiff (modelWithCornersEuclideanHalfSpace 4) Poincare4D.NativeComparisonTransport.nativeModel ↑⊤ fun x => ↑↑x
+'Poincare4D.ActualSmoothCutCollars.lowerFace_inclusion_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.upperFace_inclusion_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  have x := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiff (modelWithCornersEuclideanHalfSpace 4) Poincare4D.NativeComparisonTransport.nativeModel ↑⊤ fun x => ↑↑x
+'Poincare4D.ActualSmoothCutCollars.upperFace_inclusion_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.lowerFace_boundary_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) (x : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m)),
+  have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  (modelWithCornersEuclideanHalfSpace 4).IsBoundaryPoint x ↔
+    ↑x ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ∪ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualSmoothCutCollars.lowerFace_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.upperFace_boundary_iff : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) (x : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m)),
+  have x_1 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  (modelWithCornersEuclideanHalfSpace 4).IsBoundaryPoint x ↔
+    ↑x ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ∪ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualSmoothCutCollars.upperFace_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar.extension_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {hab : R.inputs.level n < R.inputs.level m} {ε : ℝ} {hε : 0 < ε}
+  (C : Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar R n m hab ε hε),
+  have x := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ))
+    Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) C.extension
+'Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar.extension_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar.extension_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {hab : R.inputs.level n < R.inputs.level m} {ε : ℝ} {hε : 0 < ε}
+  (C : Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar R n m hab ε hε),
+  have x := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiff ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ))
+    Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) C.extension
+'Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar.extension_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar.collar_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {hab : R.inputs.level n < R.inputs.level m} {ε : ℝ} {hε : 0 < ε}
+  (C : Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar R n m hab ε hε),
+  have x := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiffOn ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ))
+    Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) C.extension (Set.univ ×ˢ Set.Ico 0 ε)
+'Poincare4D.ActualSmoothCutCollars.SmoothLowerCutCollar.collar_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar.collar_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {hab : R.inputs.level n < R.inputs.level m} {ε : ℝ} {hε : 0 < ε}
+  (C : Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar R n m hab ε hε),
+  have x := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiffOn ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ))
+    Poincare4D.NativeComparisonTransport.nativeModel (↑⊤) C.extension (Set.univ ×ˢ Set.Ico 0 ε)
+'Poincare4D.ActualSmoothCutCollars.SmoothUpperCutCollar.collar_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+
+AUTHOR-PRINTED TYPES
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_slab_cut_collars/build/AuditTopological-001.log
+@Poincare4D.ActualSlabCutCollars.exists_actual_cut_regular_bands : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ),
+  R.inputs.level n < R.inputs.level m →
+    ∃ ε,
+      0 < ε ∧
+        ε < R.inputs.level m - R.inputs.level n ∧
+          (∀ t ∈ Set.Icc (R.inputs.level n) (R.inputs.level n + ε), Poincare4D.CountableMorseSupplier.RegularAt t) ∧
+            ∀ t ∈ Set.Icc (R.inputs.level m - ε) (R.inputs.level m), Poincare4D.CountableMorseSupplier.RegularAt t
+'Poincare4D.ActualSlabCutCollars.exists_actual_cut_regular_bands' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSlabCutCollars.exists_actual_cut_product_data : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ),
+  R.inputs.level n < R.inputs.level m →
+    ∃ ε,
+      ∃ (hε : 0 < ε),
+        ε < R.inputs.level m - R.inputs.level n ∧
+          Nonempty
+              (Poincare4D.RegularCollarAttachment.NativeCollarData U R.function (R.inputs.level n)
+                (R.inputs.level n + ε) ⋯) ∧
+            Nonempty
+              (Poincare4D.RegularCollarAttachment.NativeCollarData U R.function (R.inputs.level m - ε)
+                (R.inputs.level m) ⋯)
+'Poincare4D.ActualSlabCutCollars.exists_actual_cut_product_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSlabCutCollars.lowerNeighborhood : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n m : ℕ) → ℝ → Set ↑(Poincare4D.ActualCompactSlabCorners.Slab R n m)
+'Poincare4D.ActualSlabCutCollars.lowerNeighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.upperNeighborhood : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) →
+              (n m : ℕ) → ℝ → Set ↑(Poincare4D.ActualCompactSlabCorners.Slab R n m)
+'Poincare4D.ActualSlabCutCollars.upperNeighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.LowerCutCollar : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → ℕ → ℕ → (ε : ℝ) → 0 < ε → Type
+'Poincare4D.ActualSlabCutCollars.LowerCutCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.UpperCutCollar : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [inst_3 : T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U → ℕ → ℕ → (ε : ℝ) → 0 < ε → Type
+'Poincare4D.ActualSlabCutCollars.UpperCutCollar' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.LowerCutCollar.zero : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.LowerCutCollar R n m ε hε)
+  (x : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m)), ↑(self.homeo (x, ⟨0, ⋯⟩)) = ↑x
+'Poincare4D.ActualSlabCutCollars.LowerCutCollar.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.LowerCutCollar.height : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.LowerCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) × ↑(Set.Ico 0 ε)),
+  R.function ↑↑(self.homeo q) = R.inputs.level n + ↑q.2
+'Poincare4D.ActualSlabCutCollars.LowerCutCollar.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.LowerCutCollar.bottom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.LowerCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) × ↑(Set.Ico 0 ε)),
+  ↑(self.homeo q) ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ↔
+    ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m
+'Poincare4D.ActualSlabCutCollars.LowerCutCollar.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.LowerCutCollar.top : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.LowerCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.lowerFace R n m) × ↑(Set.Ico 0 ε)),
+  ↑(self.homeo q) ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m ↔
+    ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualSlabCutCollars.LowerCutCollar.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.UpperCutCollar.zero : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.UpperCutCollar R n m ε hε)
+  (x : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m)), ↑(self.homeo (x, ⟨0, ⋯⟩)) = ↑x
+'Poincare4D.ActualSlabCutCollars.UpperCutCollar.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.UpperCutCollar.height : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.UpperCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) × ↑(Set.Ico 0 ε)),
+  R.function ↑↑(self.homeo q) = R.inputs.level m - ↑q.2
+'Poincare4D.ActualSlabCutCollars.UpperCutCollar.height' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.UpperCutCollar.bottom : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.UpperCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) × ↑(Set.Ico 0 ε)),
+  ↑(self.homeo q) ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m ↔
+    ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.bottomFace R n m
+'Poincare4D.ActualSlabCutCollars.UpperCutCollar.bottom' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.UpperCutCollar.top : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U} {n m : ℕ}
+  {ε : ℝ} {hε : 0 < ε} (self : Poincare4D.ActualSlabCutCollars.UpperCutCollar R n m ε hε)
+  (q : ↑(Poincare4D.ActualCompactSlabCorners.upperFace R n m) × ↑(Set.Ico 0 ε)),
+  ↑(self.homeo q) ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m ↔
+    ↑q.1 ∈ Poincare4D.ActualCompactSlabCorners.topFace R n m
+'Poincare4D.ActualSlabCutCollars.UpperCutCollar.top' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSlabCutCollars.exists_actual_slab_cut_collars : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ),
+  R.inputs.level n < R.inputs.level m →
+    ∃ ε,
+      ∃ (hε : 0 < ε),
+        ε < R.inputs.level m - R.inputs.level n ∧
+          Nonempty (Poincare4D.ActualSlabCutCollars.LowerCutCollar R n m ε hε) ∧
+            Nonempty (Poincare4D.ActualSlabCutCollars.UpperCutCollar R n m ε hε)
+'Poincare4D.ActualSlabCutCollars.exists_actual_slab_cut_collars' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
