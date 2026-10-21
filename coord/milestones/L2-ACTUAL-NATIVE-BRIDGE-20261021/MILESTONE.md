@@ -1,0 +1,9 @@
+# L2 — actual native all-pairs and original-data bridge
+
+PASS for the scoped theorem `BridgeProducer.exists_nativeGoodPair_of_original`, author9ff28780b1a2b5f5e5404d172b5fb879461bed79. All21 new mathematical modules freshly compiled in integration with officialLean4.35.0; one combined all-owned gate passed (148 declarations, only propext/Classical.choice/Quot.sound, no owned axiom/unsafe/partial/implementedBy). Older dependency objects reused: not a clean full-project build. Independent AI semantic review PASS; human expert NOT_REVIEWED.
+
+The same literal original W/g/cuts/critical set, internal common epsilon, finite descending stage, real positive-width thick tubes, old CLOSED halfball avoidance, all-real orbit separation, exact original χ/k/R/Rprime, and both physical-end fields/all-time flows are retained. Actual all-pairs family2 discharges harm in the actual bounded-path bridge. Terminal nativeGoodPairAt is exactly the two-arm asymmetric original indexZeroBasin witness.
+
+Honest original D/hg/htan/hint/hinj/hidx, original indexzero seed and actual bounded path remain inputs. No original globalMorse/admissibletriad/isolatedpair/cancellation/Whitney/DET/Cassonstandardness/properproduct/Poincare result is claimed. Original goal ACTIVE/incomplete/unsubmitted; no percentage change inferred from audit counts.
+
+Attribution: Codex actual native flow/basin/common-epsilon bridge, full-tube/shrink/no-ball geometry; Claude finite equal-index positioning/twist/stage, all-pairs and final original-data bridge; DeepSeek actual finite shrink, common-epsilon setup, arm flow comparison/avoidance, finite common pair width. SOURCE_MANIFEST.json binds author commits/blobs, peer/ has the independent table/types/receipts, BUILD_SUMMARY.json and build/ hold actual fresh integration commands/results.
