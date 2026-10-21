@@ -1,0 +1,38 @@
+@Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                    crit →
+                  ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ
+'Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.terminal_epsilon_bounds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit)
+  (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+  0 < Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D p ∧
+    (D.chart p hp).r₀ ^ 2 < 2 * Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D p ∧
+      8 * Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D p < D.rm p hp ^ 2
+'Poincare4D.NativeRelativeCriticalSwap.terminal_epsilon_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.terminal_classification : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+      g x ∈ Set.Icc a b → x ∈ F.bottom ∨ ∃ p, ∃ (hp : p ∈ crit), x ∈ F.nativeCaptured p hp
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.terminal_classification' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
