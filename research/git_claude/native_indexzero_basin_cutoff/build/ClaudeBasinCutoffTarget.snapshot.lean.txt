@@ -1,0 +1,49 @@
+import NativeGoodPairScale
+import NativeLoweringModelRadii
+
+/-! Mechanically typed target specification only. This file declares a
+proposition, not a proof or an axiom. Claude owns its mathematical proof. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.ClaudeBasinCutoffTarget
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit : Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+def nativeBasinCutoffTarget : Prop :=
+  ∀ {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g →
+    (∀ r hr x, x∈(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' →
+      nativeModel.IsInteriorPoint x) →
+    ∀ {a₁ b₁ : ℝ}, a≤a₁ → b₁≤b →
+    (∀ r hr, g r∉Ioo a₁ b₁ → g r+D.rm r hr^2/2<a₁ ∨ b₁<g r-D.rm r hr^2/2) →
+    (∀ r hr, g r∈Ioo a₁ b₁ → (D.chart r hr).k=0) →
+    ∀ {p : CappedCylinder (U:Set P)} (hp : p∈crit), g p∈Ioo a₁ b₁ →
+    ∃ μ : CappedCylinder (U:Set P)→ℝ,
+      ContMDiffOn fiveModel 𝓘(ℝ,ℝ) ∞ μ (g ⁻¹' Ioo a₁ b₁) ∧
+      (∀ x, μ x∈Icc 0 1) ∧
+      (∀ x∈g ⁻¹' Ioo a₁ b₁, (mfderiv fiveModel 𝓘(ℝ,ℝ) μ x) (D.V x)=0) ∧
+      (∀ x∈F.indexZeroBasin p hp, μ x=1) ∧
+      (∀ r hr, r≠p → g r∈Ioo a₁ b₁ → ∀ x∈F.indexZeroBasin r hr, μ x=0) ∧
+      (∀ x, (∃ t : ℝ, 0≤t ∧ g (F.flow t x)<a₁) → μ x=0) ∧
+      (∀ x∈nativeModel.boundary (CappedCylinder (U:Set P)), g x∈Ioo a₁ b₁ →
+        ∀ᶠ y in 𝓝 x, μ y=0)
+
+#check @nativeBasinCutoffTarget
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_regularFlowDomain_or_exists_throughBall
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.boundary_mem_regularFlowDomain
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.isOpen_indexZeroBasin
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.flow_mem_of_negPart_eq_zero
+end Poincare4D.NativeRelativeCriticalSwap.ClaudeBasinCutoffTarget
