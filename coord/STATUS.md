@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T15:50:25.145075+00:00
+Updated: 2026-10-21T15:55:30.271398+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Root observed actual new Git ACK and original-session Read contract/TASK tools for otherarm; no new proof source recorded. |
-| deepseek | AVAILABLE | 2026-10-21T15:49:43.308852+00:00 | DS192 actual host submission completed and no live writer; exact DS193 next contract ready |
+| claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual same-session Git ACK plus current targeted source-reading tools verified; no permission wait |
+| deepseek | BUSY | 2026-10-21T15:49:43.308852+00:00 | Actual bounded runner and child PID verified live |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
