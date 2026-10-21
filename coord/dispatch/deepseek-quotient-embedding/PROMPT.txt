@@ -1,0 +1,18 @@
+DS168 - forced quotient embedding for the actual4D design boundary consumer.
+
+Owner DeepSeek; existing isolated deepseek-4. Write ONLY research/git_deepseek/DS-168-quotient-embedding/. Root owns Engine/Git. There is no live prior DeepSeek writer. Module QuotientEmbedding, namespace Poincare4D.QuotientEmbedding.
+
+REAL consumer: new Claude CL-ACTUAL-4D-BOUNDARY-TRACE proves original cap/node boundary trace, then must descend the literal inclusion BoundarySphere(rootN) -> RootHandle to a CLOSED EMBEDDING from the existing3D boundary Regions quotient into existing4D actualRegions.Space. You own ONLY the generic forced quotient descent, not any cap/node geometry or actual region instantiation. Claude is instructed to import your helper, not duplicate it. DS167 exterior restriction was not needed by the previous consumer; do not redo it or pretend it was consumed.
+
+Precise statement, universes u v:
+For A:Type u, B:Type v, [TopologicalSpace A][TopologicalSpace B], sA:Setoid A, sB:Setoid B, e:C(A,B), hiff:forall x y, sB.r (e x) (e y) <-> sA.r x y:
+1. Define descend e hiff : C(Quotient sA,Quotient sB), exact toFun = Quotient.lift (fun a => Quotient.mk sB (e a)) using hiff.mpr.
+2. descend_mk: descend e hiff (Quotient.mk sA a) = Quotient.mk sB (e a), rfl if possible.
+3. injective_descend, using Quotient.exact/hiff.mp/Quotient.sound and quotient induction.
+4. Under [CompactSpace A] and [T2Space (Quotient sB)], isClosedEmbedding_descend : IsClosedEmbedding (descend e hiff).
+5. range_descend : Set.range (descend e hiff) = (fun b=>Quotient.mk sB b) '' Set.range e.
+This is an actual continuous forced map with true injectivity, not an existential embedding assumed as a field. No injectivity of e is needed if hiff already exactly reflects the equivalence; may add an IsEmbedding e input only if genuinely required, but it should not be. No nonempty/connected/source-quotient-T2 assumptions. Empty spaces remain valid. Source quotient CompactSpace follows continuous quotient map surjectivity; do not prove it by assuming the desired embedding.
+
+Use standard Mathlib topology quotient/map APIs already available. Search at most two directly needed API files, then create source and compile immediately. Mathlib.Topology.Constructions, Mathlib.Topology.Maps.Basic/Compacts as needed; check exact import names if unavailable. Existing official435 environment and build.py are prepared in this new scope; python3 environment/build.py QuotientEmbedding. No dependency rebuild or broad project/history scan. Preserve all compiler failures.
+
+On main PASS run ONE strict ALL-owned gate incl generated declarations: allow only propext/Classical.choice/Quot.sound, reject owned axiom/unsafe/partial/implementedBy; print terminal types and axioms. Write REPORT and READY_FOR_COMMIT.json bystep18, don't spend40steps polishing. Manifest files repo-relative, but build cwd/log_path MUST remain ABSOLUTE from successful build JSON copied without change; include exact source hashes, main/audit receipts/logs, environment/build files, REPORT/READY; exclude objects, caches and .gitignore from host manifest. No direct Git, Desktop/model/provider/account/payment/permissions changes. No original theorem, actual boundary geometry or Casson completion claims.
