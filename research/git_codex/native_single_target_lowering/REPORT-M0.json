@@ -1,0 +1,80 @@
+{
+  "task": "CX-NATIVE-SINGLE-TARGET-LOWERING",
+  "checkpoint": "M0_ACTUAL_ORIGINAL_GEOMETRY_TO_G1",
+  "status": "AUTHOR_COMPILED_NEW_ALL2_STD3_CORE_FROZEN_ALL5_STD3",
+  "principal_fullname": "Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering.exists_native_single_target_lowering_of_allPairs",
+  "principal_source": "source/NativeSingleTargetLoweringFromAllPairs.lean",
+  "principal_lines": [
+    30,
+    117
+  ],
+  "exact_type_source": "theorem exists_native_single_target_lowering_of_allPairs\n    (D₀ : OriginalMorseData U g f₀ f₁)\n    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)\n    (hcrit : ∀ x, x∈crit ↔ g x∈Ioo a b ∧ IsCriticalPointAt nativeModel g x)\n    (_htan : NativeFlow.TangentToEnds U (toNativeField D.V))\n    (hint : ∀ r hr x, x∈(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' →\n      nativeModel.IsInteriorPoint x)\n    (hinj : Set.InjOn g (crit:Set (CappedCylinder (U:Set P))))\n    {ε r' : ℝ} (hε : 0<ε) (_hr'ε : r'^2<ε)\n    (hrad : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 24*ε<D.rm r hr^2 ∧ (D.chart r hr).r₀<r')\n    (horbit : ∀ p hp q hq, (D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →\n      ∀ x∈(D.chart p hp).χ '' {y | morseNorm 5 y<r'}, ∀ t,\n        F.flow t x∉(D.chart q hq).χ '' {y | morseNorm 5 y<r'})\n    {q : CappedCylinder (U:Set P)} (hq : q∈crit)\n    {a₂ b₂ a₃ b₃ y₂ : ℝ} (ha₂ : a≤a₂) (hb₂ : b₂≤b) (h₃ : a₂<a₃ ∧ b₃<b₂)\n    (hidx1 : ∀ r hr, g r∈Ioo a₂ b₂ → (D.chart r hr).k=1)\n    (hsep : ∀ r hr, g r∉Ioo a₂ b₂ →\n      g r+(D.chart r hr).R^2/2+ε<a₂ ∨ b₂+ε<g r-(D.chart r hr).R^2/2)\n    (hqI : g q∈Ioo a₂ b₂) (hy₂ : a₃+ε<y₂ ∧ y₂<g q) (hq₃ : g q+ε<b₃)\n    {c : ℝ} (hc : c∈Ioo a₂ b₂)\n    (hcr : ∀ r∈crit, g r∈Ioo a₂ b₂ → c<g r-ε) :\n    ∃ (μ : CappedCylinder (U:Set P)→ℝ) (ρ : ∀ r∈crit, ℝ) (σ : ℝ→ℝ)\n      (g₁ : CappedCylinder (U:Set P)→ℝ) (D₁ : OriginalMorseData U g₁ f₀ f₁)\n      (K : Set (CappedCylinder (U:Set P))),\n      (∀ r hr, (D.chart r hr).r₀<ρ r hr ∧ ρ r hr≤r' ∧ (ρ r hr)^2≤2*ε) ∧\n      ContMDiffOn fiveModel 𝓘(ℝ,ℝ) ∞ μ (g ⁻¹' Ioo a₂ b₂) ∧ (∀ x, μ x∈Icc 0 1) ∧\n      (∀ x∈g ⁻¹' Ioo a₂ b₂, (mfderiv fiveModel 𝓘(ℝ,ℝ) μ x) (D.V x)=0) ∧\n      (∀ r hr, r≠q → g r∈Ioo a₂ b₂ →\n        ∀ x∈(D.chart r hr).χ '' {z | morseNorm 5 z<ρ r hr}, μ x=0) ∧\n      (∀ x∈(D.chart q hq).χ '' {z | morseNorm 5 z<ρ q hq}, μ x=1) ∧\n      (∀ x∈nativeModel.boundary (CappedCylinder (U:Set P)), g x∈Ioo a₂ b₂ →\n        ∀ᶠ y in 𝓝 x, μ y=0) ∧\n      (∀ r hr, r≠q → g r∈Ioo a₂ b₂ → ∀ x∈F.throughBall r hr (ρ r hr) c, μ x=0) ∧\n      (∀ x∈F.throughBall q hq (ρ q hq) c, μ x=1) ∧\n      ContDiff ℝ ∞ σ ∧ (∀ t, 0<deriv σ t) ∧ (∀ t, t∉Ioo a₃ b₃ → σ t=t) ∧\n      g₁=Rearrange.rearranged g μ σ ∧\n      IsCompact K ∧ K⊆g ⁻¹' Ioo a₂ b₂ ∧ (∀ x∈K, nativeModel.IsInteriorPoint x) ∧\n      EqOn g₁ g Kᶜ ∧ ModifiedWithin g a₂ b₂ g₁ ∧ ModifiedWithin g a b g₁ ∧\n      (∀ x, IsCriticalPointAt nativeModel g₁ x ↔ IsCriticalPointAt nativeModel g x) ∧\n      (∀ x, IsCriticalPointAt nativeModel g x → morseIndex nativeModel g₁ x=morseIndex nativeModel g x) ∧\n      g₁ q=y₂ ∧ (∀ x, IsCriticalPointAt nativeModel g x → x≠q → g₁ x=g x) ∧\n      (∀ x, IsCriticalPointAt nativeModel g x → x≠q → x∉K) ∧\n      (∀ᶠ x in 𝓝 q, g₁ x=g x+(y₂-g q)) ∧\n      D₁.neighborhood=D₀.neighborhood ∧\n      D₁.bottom_neighborhood=D₀.bottom_neighborhood\\K ∧\n      D₁.top_neighborhood=D₀.top_neighborhood\\K",
+  "terminal_types": "TerminalTypes-M0.txt",
+  "compiler": "official Lean4.35.0",
+  "main_receipt": "build/NativeSingleTargetLoweringFromAllPairs-002.json",
+  "single_new_gate_receipt": "build/AuditFromAllPairs-001.json",
+  "new_all_owned": 2,
+  "frozen_core_all_owned": 5,
+  "validation_scope": "Two separate substantive checkpoint gates, not a claimed combined rerun; includes all private/generated declarations in each owned module. Existing dependencies not rebuilt.",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "direct_cutoff_supplier": {
+    "commit_root_verified": "c9dbc5c1453532d93693e6cf1687708e0cc9684b",
+    "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_cutoff_radius/NativeBandTrajectoryCutoffRadius.lean",
+    "source_sha256": "9d244865df6e5a6e26a80e06c26ba4c645821dde22e746c5f9cf0bed6434e1de",
+    "actual_fullname": "Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_band_trajectoryCutoff_with_radius",
+    "actual_consumption_lines": [
+      97,
+      106
+    ],
+    "author_receipt": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_cutoff_radius/build/RECEIPT-NCR.md",
+    "preliminary_global_variant_not_used_as_lowering_input": "23dc99271664521a7370b8139bcccab6c68780a0"
+  },
+  "frozen_core_source_sha256": "d455d0215c6a1ebb60dee4d1b69ba32633148dcdd19e347d6198b632d8dc3b2a",
+  "real_proved": [
+    "Actual allPairs plus original band/index/critical-height facts internally produce genuine q-only native band cutoff",
+    "Actual retained μ/radius output internally produces σ and exactly g1=Rearrange.rearranged g μ σ",
+    "Original native Morse data retained globally, including all actual critical points and indices, properness/sublevels and original physical-end function data",
+    "Actual compact interior support K contained in original band; q height equals specified y2 and every other global original critical germ avoids K",
+    "Whole model-ball/throughBall μ geometry and actual old-field invariance retained as outputs for the later strip/flow phase"
+  ],
+  "honest_explicit_inputs": [
+    "OriginalMorseData D0, original actual D/F, native hcrit and htan/hint",
+    "Injective original critical heights and original radius margins/common epsilon",
+    "Actual all-real same-index allPairs orbit family",
+    "Actual index-one band, outside-band critical-chart separation and true inner-band target room",
+    "Actual regular cut c below every band-critical value minus epsilon"
+  ],
+  "not_input": [
+    "Desired g1",
+    "LocalShiftShape or critical/index equality certificate",
+    "Output OriginalMorseData",
+    "Assumed q-only cutoff",
+    "Two-critical-set assumption",
+    "Different-index GP shortcut",
+    "Outside-band orbit exclusion",
+    "Boundaryless"
+  ],
+  "not_claimed": [
+    "New D2/native flow/native goodPair retention",
+    "Unique isolated pair",
+    "New critical-height injectivity",
+    "Cancellation/product/Whitney/DET/original Freedman"
+  ],
+  "failures_preserved": {
+    "receipt": "build/NativeSingleTargetLoweringFromAllPairs-001.json",
+    "source_snapshot": "build/NativeSingleTargetLoweringFromAllPairs-001.lean.txt",
+    "cause": "Missing per-module actual five-model manifold instance, with secondary inference error; repaired in successful002."
+  },
+  "independent_semantics": "NOT_REVIEWED_FOR_M0",
+  "human_expert": "NOT_REVIEWED",
+  "original_freedman": "NOT_COMPLETE",
+  "git_commands": false,
+  "old_sources_modified": false,
+  "frozen_CP1_sources_modified": false,
+  "dependency_rebuild": false,
+  "full_bank_build": false
+}

@@ -1,0 +1,59 @@
+-- M0 ORIGINAL-GEOMETRY TARGET ONLY: exact signature, not yet claimed proved.
+-- The compiled genuine μ/radius consumer and all-pairs geometry helper are in
+-- source/NativeSingleTargetLowering.lean. No sorry/admit theorem is compiled.
+import NativeSingleTargetLowering
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open ActualNativeCriticalValueShift CountableMorseSupplier
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {f₀ : P→ℝ} {f₁ : U→ℝ} {a b : ℝ}
+  {crit : Finset (CappedCylinder (U:Set P))}
+
+-- Awaiting the separate actual band-cutoff supplier; no output certificate input.
+theorem exists_native_single_target_lowering_of_allPairs
+    (D₀ : OriginalMorseData U g f₀ f₁)
+    {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+    (hcrit : ∀ x, x∈crit ↔ g x∈Ioo a b ∧ IsCriticalPointAt nativeModel g x)
+    (htan : NativeFlow.TangentToEnds U (toNativeField D.V))
+    (hint : ∀ r hr x, x∈(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R' →
+      nativeModel.IsInteriorPoint x)
+    (hinj : Set.InjOn g (crit:Set (CappedCylinder (U:Set P))))
+    {ε r' : ℝ} (hε : 0<ε) (hr'ε : r'^2<ε)
+    (hrad : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 24*ε<D.rm r hr^2 ∧ (D.chart r hr).r₀<r')
+    (horbit : ∀ p hp q hq, (D.chart p hp).k=1 → (D.chart q hq).k=1 → g p<g q →
+      ∀ x∈(D.chart p hp).χ '' {y | morseNorm 5 y<r'}, ∀ t,
+        F.flow t x∉(D.chart q hq).χ '' {y | morseNorm 5 y<r'})
+    {q : CappedCylinder (U:Set P)} (hq : q∈crit)
+    {a₂ b₂ a₃ b₃ y₂ : ℝ} (ha₂ : a≤a₂) (hb₂ : b₂≤b) (h₃ : a₂<a₃ ∧ b₃<b₂)
+    (hidx1 : ∀ r hr, g r∈Ioo a₂ b₂ → (D.chart r hr).k=1)
+    (hsep : ∀ r hr, g r∉Ioo a₂ b₂ →
+      g r+(D.chart r hr).R^2/2+ε<a₂ ∨ b₂+ε<g r-(D.chart r hr).R^2/2)
+    (hqI : g q∈Ioo a₂ b₂) (hy₂ : a₃+ε<y₂ ∧ y₂<g q) (hq₃ : g q+ε<b₃)
+    {c : ℝ} (hc : c∈Ioo a₂ b₂)
+    (hcr : ∀ r∈crit, g r∈Ioo a₂ b₂ → c<g r-ε) :
+    ∃ (μ : CappedCylinder (U:Set P)→ℝ) (σ : ℝ→ℝ)
+      (g₁ : CappedCylinder (U:Set P)→ℝ) (D₁ : OriginalMorseData U g₁ f₀ f₁)
+      (K : Set (CappedCylinder (U:Set P))),
+      g₁=Rearrange.rearranged g μ σ ∧
+      IsCompact K ∧ K⊆g ⁻¹' Ioo a₂ b₂ ∧ (∀ x∈K, nativeModel.IsInteriorPoint x) ∧
+      EqOn g₁ g Kᶜ ∧ ModifiedWithin g a₂ b₂ g₁ ∧ ModifiedWithin g a b g₁ ∧
+      (∀ x, IsCriticalPointAt nativeModel g₁ x ↔ IsCriticalPointAt nativeModel g x) ∧
+      (∀ x, IsCriticalPointAt nativeModel g x → morseIndex nativeModel g₁ x=morseIndex nativeModel g x) ∧
+      g₁ q=y₂ ∧ (∀ x, IsCriticalPointAt nativeModel g x → x≠q → g₁ x=g x) ∧
+      D₁.neighborhood=D₀.neighborhood ∧
+      D₁.bottom_neighborhood=D₀.bottom_neighborhood\K ∧
+      D₁.top_neighborhood=D₀.top_neighborhood\K
+-- No proof body here: this is an exact target document, not an accepted theorem.
+end Poincare4D.NativeRelativeCriticalSwap.SingleTargetLowering
