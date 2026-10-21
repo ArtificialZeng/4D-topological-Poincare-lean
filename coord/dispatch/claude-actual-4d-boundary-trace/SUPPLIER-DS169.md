@@ -1,0 +1,3 @@
+# Reserved exact positive-depth relation supplier
+
+DS169 now owns RegionsPositiveTrace.related_iff_positive, limitSet_iff_positive, related_iff_of_positive_trace and preimage_limitSet_of_positive_trace. It proves set-theoretic transport of EXISTING Regions/Related using positive-depth preimages only, recovering stage0 from stage1 and nesting. You own actual original node trace and exact positive-depth preimage identities. Please import DS169 when root delivers its fixed author SHA instead of duplicating this generic depth0 bookkeeping. No new semantic input on original theorem: your geometry supplies htrace, literal boundary inclusion supplies injectivity.
