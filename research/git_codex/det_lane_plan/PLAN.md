@@ -311,3 +311,95 @@ Universe boundary: the existing full-level/Morse consumers and this first leaf
 use `P : Type` (universe 0). The outer endpoint is universe-polymorphic. Extending
 or transporting the eventual geometric production to its exact `Type u` binder
 remains an assembly obligation; a Type-0 leaf is not reported as its discharge.
+
+## LEAD-014 checkpoint — T.circle and framing obstruction core
+
+Parent W02 checkpoint: leader commit `6985f7782`. The next bounded local T
+subleaf is now author-proved in `../actual_whitney_circle_filling/` (ALL76;
+official Lean 4.35.0, standard three axioms, zero final warnings). This does not
+close the preferred full framed-immersed-Whitney-disk candidate or the large T
+node above. Exact types, source-bound receipts and residuals are in that scope's
+`REPORT.md`, `TARGET_FREEZE.json` and `verification.json`.
+
+Frozen compiled names, namespace `Poincare4D.ActualWhitneyCircle`:
+
+```lean
+-- Actual embedded arcs, only shared endpoints, no disk success input:
+CleanArcPair (V : Type u) [TopologicalSpace V]
+
+-- Universally quantified topological core (full definition in Target001):
+whitneyCircleFillingTarget : Prop
+-- ∀ V [TopologicalSpace V] [T2Space V] [SimplyConnectedSpace V]
+--   (A : CleanArcPair V), ∃ c : C(Circle,V),
+--   IsClosedEmbedding c ∧ exactUpperLowerArcTraces c A ∧
+--   range c = range A.left ∪ range A.right ∧
+--   ∃ D : C(closedBall (0 : ℂ) 1,V), exactCircleBoundary D c
+
+BoundaryFrameExtends (γ : C(Circle,Circle)) : Prop
+-- ∃ F : C(closedBall (0 : ℂ) 1,Circle),
+--   ∀ z : Circle, F ⟨z.val,sphere_subset_closedBall z.property⟩ = γ z
+
+boundaryFrameExtensionTarget : Prop
+-- ∀ γ : C(Circle,Circle), BoundaryFrameExtends γ ↔ γ.Nullhomotopic
+
+whitneyCircleCoreTarget : Prop
+-- whitneyCircleFillingTarget ∧ boundaryFrameExtensionTarget
+```
+
+`whitneyCircleCoreTarget_holds` proves that exact raw Target unchanged since
+Target001. The geometric construction parametrizes both entire arcs, proves
+continuity at both corners, injectivity and closed embedding of the circle,
+and proves its image is **exactly** the union of the original arc images. The
+circle's nullhomotopy is then filled by the existing genuine disk-extension
+producer, with the whole boundary equation retained. No dimension inequality,
+Boundaryless assumption or Casson theorem occurs in the new interfaces.
+
+The **actual** consumer is `actual_component_whitney_circle_core`. Given clean
+arcs of original full-level points, it constructs both arcs in the **same**
+component of their common endpoint (not two independently selected components).
+It uses W02's actual environment and preserves the original circle pointwise
+after forgetting the component subtype. Its only group input is explicitly
+named:
+
+```lean
+ActualWorkingComponentSC U g c v₀ : Prop :=
+  SimplyConnectedSpace (ActualDETLevelComponent.LevelComponent U g c v₀)
+```
+
+That Prop is an OPEN G obligation; simple connectivity of W is not substituted.
+This closes the edge `clean actual arcs + SC(actual component) -> embedded
+circle + continuous initial disk IN THAT COMPONENT`, which the subsequent
+relative manifold general-position/Whitney-germ construction needs.
+
+Framing is kept separate. The normalized boundary-section class is the exact
+extension obstruction **after** an actual oriented normal trivialization is
+provided. Constant sections extend; the identity section does not extend
+(`identity_boundary_frame_does_not_extend`, using the actual circle pi1).
+This prevents ambient SC from being mistaken for vanishing of a normal framing
+obstruction. It does not compute the relative Euler integer of an actual
+Whitney section, identify such a section, or produce a framed immersed disk.
+
+Reuse: W02 `6985f7782`; generic circle/path conversion and free-loop
+nullhomotopy; `Poincare.Topology.exists_disk_extension_of_nullhomotopic`;
+`DifferentialGeometry.Topology.fundamentalGroupCircleEquivInt`. Exact source
+and resolved read-only object hashes are in the new `DEPENDENCIES.json`.
+Size: completed local subleaf **M**; remaining actual relative immersion and
+framing construction **L/XL**, still OPEN. A real `ℂ × ℂ` semicircle example
+instantiates the raw topological target without a disk/embedding success input.
+
+Still OPEN on the full preferred T candidate: construct clean sheet arcs from
+an arbitrary actual opposite-sign transverse pair; certify their locally flat
+Whitney boundary germ; make the continuous disk generically immersed in the
+actual multi-chart manifold relative to that germ; construct its normal bundle
+and Whitney section; compute/correct the framing obstruction. The existing
+`ContinuousWhitneyFilling` and `SimultaneousWhitneyPosition` APIs require a
+Euclidean-chart filling and protected collar, so no direct application to the
+new arbitrary-manifold continuous disk is claimed. Opposite signs are not a
+premise of this weaker topological circle subleaf and are not silently treated
+as a framing certificate.
+
+Large G/T, DET, geometric W11 cancellation and the SAME-W product remain OPEN.
+CL-Q-CORE (W12 compatible-stage-homeomorphism core) is Claude's in `claude-q`;
+this scope does not implement or duplicate it. The generic new T-circle theorem
+is universe-polymorphic; its native W02 consumer retains the earlier Type-0
+scope. No claim about the endpoint's full universe-polymorphic production changes.
