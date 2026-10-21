@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:28:46.649829+00:00
+Updated: 2026-10-21T00:30:39.919157+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -40,13 +40,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-NATIVE-SURGERY-PI1 | codex | IN_PROGRESS | One bounded assembled semantic milestone review then exact working-sequence SC producer, no SC(W) substitution. |
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
-| DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT | deepseek | CLAIMED | Development pull claim development-pull-3873ba5df5f7435da2eae7b8bdb9ec80 |
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Currently derives actual positive-clock whole-foot strip from SAME coherentS/extendedneatcharts; generic quotientxI deferred, no oldA-to-Aplus pair homeomorphism. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -822,7 +821,7 @@ External reservation CX-ACTUAL-TARGET-WINDOW-CELL: AUTHOR_COMPILED —
 External reservation DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT: EXACT_SOURCE_QUADRANT_CONSUMER_READY — 
 External reservation development-pull-e270bf7fee77446782f39e2522688e47: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
 External reservation development-pull-462e17e99b4e43ea9d76f4e10d9518d2: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
-External reservation development-pull-3873ba5df5f7435da2eae7b8bdb9ec80: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-3873ba5df5f7435da2eae7b8bdb9ec80: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
 External reservation CX-TARGET-WINDOW-GROOVE-FLATTENING: AUTHOR_COMPILED — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PRODUCT: INTERNAL_AUTHOR_ACTIVE — 
 External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: INTERNAL_AUTHOR_ACTIVE — 
