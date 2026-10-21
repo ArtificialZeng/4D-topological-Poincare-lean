@@ -1,0 +1,287 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qchart_z_formula/source/NativeQChartZFormula.lean:96:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  nativeLevelDeformation F hq c₂ ν 0 x
+in the target expression
+  (EuclideanSpace.proj i) (CellAttachment.negPart ⋯ Zr) *
+        (⇑(EuclideanSpace.proj j) ∘ fun r =>
+            CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 +
+      (⇑(EuclideanSpace.proj i) ∘ fun r =>
+            CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 *
+        (EuclideanSpace.proj j) (CellAttachment.posPart ⋯ Zr) =
+    -qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+lo hi c₂ ν : ℝ
+hν : 0 < ν
+hc₂ : c₂ = g q - ν
+hreg : g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂
+hc₂ab : c₂ ∈ Ioo a b
+hc₂lh : c₂ ∈ Ioo lo hi
+hhi : hi ≤ g q
+y : Fin 5 → ℝ
+hy : morseNorm 5 y < D.rm q hq
+x : ↑(CappedCylinder ↑U) := ↑(D.chart q hq).χ y
+hx : x ∈ nativeTransverseTube F hq lo hi c₂
+hstay : ∀ s ∈ uIcc 0 (g x - c₂), F.flow s x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+hxdef : x = ↑(D.chart q hq).χ y
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hysrc : y ∈ (D.chart q hq).χ.source
+hyball : y ∈ Metric.ball 0 (D.chart q hq).R'
+hsymm : ↑(D.chart q hq).χ.symm x = y
+hstayπ : ∀ s ∈ uIcc 0 (c₂ - g x), F.flow s (F.π c₂ x) ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+Zr : Fin 5 → ℝ :=
+  (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+    ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hZr :
+  Zr =
+    (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+      ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hρ : HasDerivAt (fun r => ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)) Zr 0
+hev :
+  ∀ᶠ (r : ℝ) in 𝓝 0,
+    morseNorm 5 (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)) < D.rm q hq ∧
+      ∀ s ∈ uIcc 0 (c₂ - g x),
+        F.flow s (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x))) ∈
+          qChartBall D q hq
+hneg :
+  HasDerivAt (fun r => CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.negPart ⋯ Zr) 0
+hpos :
+  HasDerivAt (fun r => CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.posPart ⋯ Zr) 0
+i : Fin (D.chart q hq).k
+j : Fin (5 - (D.chart q hq).k)
+h1 :
+  HasDerivAt
+    (⇑(EuclideanSpace.proj i) ∘ fun r =>
+      CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    ((EuclideanSpace.proj i) (CellAttachment.negPart ⋯ Zr)) 0
+h2 :
+  HasDerivAt
+    (⇑(EuclideanSpace.proj j) ∘ fun r =>
+      CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    ((EuclideanSpace.proj j) (CellAttachment.posPart ⋯ Zr)) 0
+h3 :
+  HasDerivAt
+    ((⇑(EuclideanSpace.proj i) ∘ fun r =>
+        CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x))) *
+      ⇑(EuclideanSpace.proj j) ∘ fun r =>
+        CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    ((EuclideanSpace.proj i) (CellAttachment.negPart ⋯ Zr) *
+        (⇑(EuclideanSpace.proj j) ∘ fun r =>
+            CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 +
+      (⇑(EuclideanSpace.proj i) ∘ fun r =>
+            CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 *
+        (EuclideanSpace.proj j) (CellAttachment.posPart ⋯ Zr))
+    0
+h4 :
+  HasDerivAt
+    (fun r =>
+      transverseScale F hq c₂ ν x r * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j))
+    (-qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)) 0
+h5 :
+  HasDerivAt
+    (fun r =>
+      (CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x))).ofLp i *
+        (CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x))).ofLp j)
+    (-qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)) 0
+H :
+  (EuclideanSpace.proj i) (CellAttachment.negPart ⋯ Zr) *
+        (⇑(EuclideanSpace.proj j) ∘ fun r =>
+            CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 +
+      (⇑(EuclideanSpace.proj i) ∘ fun r =>
+            CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+          0 *
+        (EuclideanSpace.proj j) (CellAttachment.posPart ⋯ Zr) =
+    -qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)
+⊢ (CellAttachment.negPart ⋯ Zr).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j +
+      (CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ Zr).ofLp j =
+    -qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qchart_z_formula/source/NativeQChartZFormula.lean:110:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.flow (c₂ - g x) (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)))
+in the target expression
+  ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x) = z
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+lo hi c₂ ν : ℝ
+hν : 0 < ν
+hc₂ : c₂ = g q - ν
+hreg : g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂
+hc₂ab : c₂ ∈ Ioo a b
+hc₂lh : c₂ ∈ Ioo lo hi
+hhi : hi ≤ g q
+y : Fin 5 → ℝ
+hy : morseNorm 5 y < D.rm q hq
+x : ↑(CappedCylinder ↑U) := ↑(D.chart q hq).χ y
+hx : x ∈ nativeTransverseTube F hq lo hi c₂
+hstay : ∀ s ∈ uIcc 0 (g x - c₂), F.flow s x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+hxdef : x = ↑(D.chart q hq).χ y
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hysrc : y ∈ (D.chart q hq).χ.source
+hyball : y ∈ Metric.ball 0 (D.chart q hq).R'
+hsymm : ↑(D.chart q hq).χ.symm x = y
+hstayπ : ∀ s ∈ uIcc 0 (c₂ - g x), F.flow s (F.π c₂ x) ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+Zr : Fin 5 → ℝ :=
+  (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+    ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hZr :
+  Zr =
+    (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+      ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hρ : HasDerivAt (fun r => ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)) Zr 0
+hev :
+  ∀ᶠ (r : ℝ) in 𝓝 0,
+    morseNorm 5 (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)) < D.rm q hq ∧
+      ∀ s ∈ uIcc 0 (c₂ - g x),
+        F.flow s (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x))) ∈
+          qChartBall D q hq
+hneg :
+  HasDerivAt (fun r => CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.negPart ⋯ Zr) 0
+hpos :
+  HasDerivAt (fun r => CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.posPart ⋯ Zr) 0
+hprod :
+  ∀ (i : Fin (D.chart q hq).k) (j : Fin (5 - (D.chart q hq).k)),
+    (CellAttachment.negPart ⋯ Zr).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j +
+        (CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ Zr).ofLp j =
+      -qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)
+h3 :
+  HasDerivAt
+    ((fun x_1 => ‖CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν x_1 x))‖ ^ 2) -
+      fun x_1 => ‖CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν x_1 x))‖ ^ 2)
+    (2 *
+        ⟪CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν 0 x)),
+          CellAttachment.posPart ⋯ Zr⟫ -
+      2 *
+        ⟪CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν 0 x)),
+          CellAttachment.negPart ⋯ Zr⟫)
+    0
+r : ℝ
+hr :
+  morseNorm 5 (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)) < D.rm q hq ∧
+    ∀ s ∈ uIcc 0 (c₂ - g x),
+      F.flow s (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x))) ∈
+        qChartBall D q hq
+z : Fin 5 → ℝ
+hz : z ∈ {z | morseNorm 5 z < D.rm q hq}
+hzG :
+  ↑(D.chart q hq).χ z =
+    F.flow (c₂ - g x) (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)))
+⊢ ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x) = z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_qchart_z_formula/source/NativeQChartZFormula.lean:114:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (nativeLevelDeformation F hq c₂ ν r x)
+in the target expression
+  g (F.flow (c₂ - g x) (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)))) =
+    g q + 1 / 2 * (‖CellAttachment.posPart ⋯ z‖ ^ 2 - ‖CellAttachment.negPart ⋯ z‖ ^ 2)
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hq : q ∈ {p, q}
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+lo hi c₂ ν : ℝ
+hν : 0 < ν
+hc₂ : c₂ = g q - ν
+hreg : g ⁻¹' Ioo lo hi ⊆ F.regularFlowDomain c₂
+hc₂ab : c₂ ∈ Ioo a b
+hc₂lh : c₂ ∈ Ioo lo hi
+hhi : hi ≤ g q
+y : Fin 5 → ℝ
+hy : morseNorm 5 y < D.rm q hq
+x : ↑(CappedCylinder ↑U) := ↑(D.chart q hq).χ y
+hx : x ∈ nativeTransverseTube F hq lo hi c₂
+hstay : ∀ s ∈ uIcc 0 (g x - c₂), F.flow s x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+hxdef : x = ↑(D.chart q hq).χ y
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hysrc : y ∈ (D.chart q hq).χ.source
+hyball : y ∈ Metric.ball 0 (D.chart q hq).R'
+hsymm : ↑(D.chart q hq).χ.symm x = y
+hstayπ : ∀ s ∈ uIcc 0 (c₂ - g x), F.flow s (F.π c₂ x) ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq}
+Zr : Fin 5 → ℝ :=
+  (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+    ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hZr :
+  Zr =
+    (NormedSpace.fromTangentSpace (↑(D.chart q hq).χ.symm x))
+      ((mfderiv% ↑(D.chart q hq).χ.symm x) (nativeTransverseField F hq c₂ ν x))
+hρ : HasDerivAt (fun r => ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)) Zr 0
+hev :
+  ∀ᶠ (r : ℝ) in 𝓝 0,
+    morseNorm 5 (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)) < D.rm q hq ∧
+      ∀ s ∈ uIcc 0 (c₂ - g x),
+        F.flow s (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x))) ∈
+          qChartBall D q hq
+hneg :
+  HasDerivAt (fun r => CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.negPart ⋯ Zr) 0
+hpos :
+  HasDerivAt (fun r => CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x)))
+    (CellAttachment.posPart ⋯ Zr) 0
+hprod :
+  ∀ (i : Fin (D.chart q hq).k) (j : Fin (5 - (D.chart q hq).k)),
+    (CellAttachment.negPart ⋯ Zr).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j +
+        (CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ Zr).ofLp j =
+      -qTransportKappa F hq c₂ ν x * ((CellAttachment.negPart ⋯ y).ofLp i * (CellAttachment.posPart ⋯ y).ofLp j)
+h3 :
+  HasDerivAt
+    ((fun x_1 => ‖CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν x_1 x))‖ ^ 2) -
+      fun x_1 => ‖CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν x_1 x))‖ ^ 2)
+    (2 *
+        ⟪CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν 0 x)),
+          CellAttachment.posPart ⋯ Zr⟫ -
+      2 *
+        ⟪CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν 0 x)),
+          CellAttachment.negPart ⋯ Zr⟫)
+    0
+r : ℝ
+hr :
+  morseNorm 5 (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)) < D.rm q hq ∧
+    ∀ s ∈ uIcc 0 (c₂ - g x),
+      F.flow s (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x))) ∈
+        qChartBall D q hq
+z : Fin 5 → ℝ
+hz : z ∈ {z | morseNorm 5 z < D.rm q hq}
+hzG :
+  ↑(D.chart q hq).χ z =
+    F.flow (c₂ - g x) (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)))
+hz' : ↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x) = z
+hnf :
+  g (F.flow (c₂ - g x) (↑(D.chart q hq).χ (nativeTransverseLevelLift hq ν r (nativeTransverseCoordinates F hq c₂ x)))) =
+    g q + 1 / 2 * (‖CellAttachment.posPart ⋯ z‖ ^ 2 - ‖CellAttachment.negPart ⋯ z‖ ^ 2)
+⊢ ‖CellAttachment.posPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x))‖ ^ 2 -
+      ‖CellAttachment.negPart ⋯ (↑(D.chart q hq).χ.symm (nativeLevelDeformation F hq c₂ ν r x))‖ ^ 2 =
+    2 * (g x - g q)

@@ -1,0 +1,95 @@
+import NativeQZScale
+
+/-! Actual q-chart product transport and the derivative of the explicit
+level-lift scale. The generic coordinate-product proof is reused from the
+source-bound DeepSeek/Codex CP2 candidate, not rebuilt with the reference's
+boundaryless ambient model. No desired transport identity is assumed. -/
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.QChartTransport
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open NativeTransverseFieldTargets NativeQChartZTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-- Public reuse of the already compiled CP2 coordinate-product invariant.
+The private supplier name is pinned to the exact frozen NativeQZScale source. -/
+theorem coordinate_product_const {n k : ℕ} (hk : k≤n) {r₀ : ℝ}
+    {γ : ℝ→Fin n→ℝ} {t₀ t₁ : ℝ}
+    (hγ : ∀ t∈Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t)
+    (i : Fin k) (j : Fin (n-k)) :
+    ∀ t∈Icc t₀ t₁, negPart hk (γ t) i*posPart hk (γ t) j =
+      negPart hk (γ t₀) i*posPart hk (γ t₀) j :=
+  _private.NativeQZScale.0.Poincare4D.NativeRelativeCriticalSwap.NativeQScaleTargets.negPart_mul_posPart_const_coord hk hγ i j
+
+section Actual
+variable {crit : Finset (CappedCylinder (U:Set P))}
+  {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+  {q : CappedCylinder (U:Set P)} (hq : q∈crit)
+
+/-- The literal scale of a negative/positive coordinate product under the
+actual q-level lift. -/
+def transverseScale (c₂ ν : ℝ) (x : CappedCylinder (U:Set P)) (r : ℝ) : ℝ :=
+  Real.sqrt (Real.exp (-2*r)*‖nativeTransverseZeta F hq c₂ x‖^2+2*ν) /
+    Real.sqrt (‖nativeTransverseZeta F hq c₂ x‖^2+2*ν)*Real.exp (-r)
+
+theorem transverseScale_zero {c₂ ν : ℝ} (hν : 0<ν) (x : CappedCylinder (U:Set P)) :
+    transverseScale F hq c₂ ν x 0=1 := by
+  unfold transverseScale
+  rw [mul_zero,Real.exp_zero,one_mul,neg_zero,Real.exp_zero,mul_one,
+    div_self (Real.sqrt_ne_zero'.2 (by positivity))]
+
+theorem hasDerivAt_transverseScale {c₂ ν : ℝ} (hν : 0<ν) (x : CappedCylinder (U:Set P)) :
+    HasDerivAt (transverseScale F hq c₂ ν x) (-qTransportKappa F hq c₂ ν x) 0 := by
+  set A := ‖nativeTransverseZeta F hq c₂ x‖^2 with hA
+  have hA0 : 0≤A := by positivity
+  have hB : 0<A+2*ν := by positivity
+  have h1 : HasDerivAt (fun r : ℝ => Real.exp (-2*r)) (-2) 0 := by
+    have H := (Real.hasDerivAt_exp (-2*0)).comp (0:ℝ)
+      ((hasDerivAt_id (0:ℝ)).const_mul (-2))
+    refine H.congr_deriv ?_
+    simp
+  have h2 : HasDerivAt (fun r : ℝ => Real.exp (-2*r)*A+2*ν) (-2*A) 0 :=
+    (h1.mul_const A).add_const _
+  have h3 := h2.sqrt (by simp only [mul_zero,Real.exp_zero,one_mul,ne_eq]; positivity)
+  have h4 : HasDerivAt (fun r : ℝ => Real.exp (-r)) (-1) 0 := by
+    have H := (Real.hasDerivAt_exp (-0)).comp (0:ℝ) (hasDerivAt_neg (0:ℝ))
+    refine H.congr_deriv ?_
+    simp
+  have h5 := (h3.div_const (Real.sqrt (A+2*ν))).mul h4
+  refine h5.congr_deriv ?_
+  have hs : Real.sqrt (Real.exp (-2*0)*A+2*ν)=Real.sqrt (A+2*ν) := by simp
+  rw [hs,neg_zero,Real.exp_zero]
+  unfold qTransportKappa
+  have hsq : Real.sqrt (A+2*ν)^2=A+2*ν := Real.sq_sqrt hB.le
+  have hsp : 0<Real.sqrt (A+2*ν) := Real.sqrt_pos.2 hB
+  field_simp
+  nlinarith [hsq]
+
+theorem product_levelLift (c₂ ν : ℝ) (x : CappedCylinder (U:Set P)) (r : ℝ)
+    (i : Fin (D.chart q hq).k) (j : Fin (5-(D.chart q hq).k)) :
+    negPart (D.chart q hq).hk (nativeTransverseLevelLift (D:=D) hq ν r
+      (nativeTransverseCoordinates F hq c₂ x)) i *
+    posPart (D.chart q hq).hk (nativeTransverseLevelLift (D:=D) hq ν r
+      (nativeTransverseCoordinates F hq c₂ x)) j =
+      transverseScale F hq c₂ ν x r *
+        (negPart (D.chart q hq).hk (nativeTransverseCoordinates F hq c₂ x) i *
+          posPart (D.chart q hq).hk (nativeTransverseCoordinates F hq c₂ x) j) := by
+  rw [TransverseField.negPart_lev,TransverseField.posPart_lev]
+  simp only [PiLp.smul_apply,smul_eq_mul]
+  unfold transverseScale nativeTransverseZeta
+  ring
+
+end Actual
+end Poincare4D.NativeRelativeCriticalSwap.QChartTransport
