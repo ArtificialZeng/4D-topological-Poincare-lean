@@ -1591938,6 +1591938,19 @@
       "candidate_sha": "7398df174d2eae3b562e4832730c47cc77ef18f2",
       "independent_scoped_semantics": "PASS",
       "whole_strip_inferred": false
+    },
+    {
+      "at": "2026-10-21T15:14:13.510575+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-df6812fca6a34dca94e25bc884a8c839",
+      "reason": "Author compiled 5a112742f898154dd4f9a334621a2fff6bb2d892"
+    },
+    {
+      "at": "2026-10-21T15:14:13.510583+00:00",
+      "kind": "author_compiled",
+      "task": "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION",
+      "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892",
+      "record_sha256": "7ca65a0b53d11585e8043b778ca6309a0bd4948b17c483e76c2feb8302efd4fe"
     }
   ],
   "milestones": [
@@ -1592927,7 +1592940,7 @@
       "deepseek": 41
     }
   },
-  "updated_at": "2026-10-21T15:08:41.201391+00:00",
+  "updated_at": "2026-10-21T15:14:13.510611+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1637714,7 +1637727,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "EXACT_TYPED_TWO_WAY_CARRIER_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-191-native-middle-carrier-characterization/"
@@ -1637733,7 +1637746,7 @@
       "mathematical_source": "Reference CancelFlow722–745; actual NativeMiddleField.carrier literal closedFlowTube, actual w projection/level norm formulas.",
       "spec_approved": true,
       "proof_accepted": false,
-      "next_step": "Development pull claim development-pull-df6812fca6a34dca94e25bc884a8c839",
+      "next_step": "Publish the actual carrier iff API for Claude native_cancel_zeta_lower_bound; this proves no positive lower bound or field escape by itself.",
       "created_at": "2026-10-21T15:07:26.426814+00:00",
       "development_dependency_pins": [
         {
@@ -1637741,18 +1637754,140 @@
           "candidate_sha": "cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724"
         }
       ],
-      "updated_at": "2026-10-21T15:08:36.871076+00:00",
+      "updated_at": "2026-10-21T15:14:13.510580+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-df6812fca6a34dca94e25bc884a8c839",
           "at": "2026-10-21T15:08:36.871078+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 5a112742f898154dd4f9a334621a2fff6bb2d892",
+          "at": "2026-10-21T15:14:13.510565+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T15:14:13.510581+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION": {
+          "5a112742f898154dd4f9a334621a2fff6bb2d892": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION",
+            "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892",
+            "base_sha": "a252317906f41e5771cfdaebc7df3f61bea963e4",
+            "sources": {
+              "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterizationTarget.lean": "3623945cbaff20c9db3cf3692d18f3b52528311101abfa2e5c71dae74026c599",
+              "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterization.lean": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+              "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/Audit.lean": "84d5dad0209710ac449751bbb12593b6730d074f800809412127eba965ffe820"
+            },
+            "build": {
+              "module": "NativeMiddleCarrierCharacterization",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterization.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/objects/NativeMiddleCarrierCharacterization.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization",
+              "started_at": "2026-10-21T15:13:20.788811+00:00",
+              "finished_at": "2026-10-21T15:13:28.507219+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+              "source_sha256_after": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.source.lean.txt",
+              "source_snapshot_sha256": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/environment/environment.json",
+              "environment_sha256": "c5c20f1390d7259b3480540fd0054fb60a4f79ecf97897b48e090dd9df03284e",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/objects/NativeMiddleCarrierCharacterization.olean",
+              "olean_sha256": "7150fcd3479533e20ec883f4d8fe7bb14a743198e781b4a88d97bd9917351fcb"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-NATIVE-CANCEL-FIELD-ASSEMBLY",
+                "candidate_sha": "cebbcf0c6b8b966c4d7d50a04f639b2bd56c3724"
+              }
+            ],
+            "record_sha256": "7ca65a0b53d11585e8043b778ca6309a0bd4948b17c483e76c2feb8302efd4fe",
+            "recorded_at": "2026-10-21T15:14:13.510537+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION": "5a112742f898154dd4f9a334621a2fff6bb2d892"
+      },
+      "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892",
+      "base_sha": "a252317906f41e5771cfdaebc7df3f61bea963e4",
+      "host_commit": {
+        "candidate_sha": "5a112742f898154dd4f9a334621a2fff6bb2d892",
+        "base_sha": "a252317906f41e5771cfdaebc7df3f61bea963e4",
+        "sources": {
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterizationTarget.lean": "3623945cbaff20c9db3cf3692d18f3b52528311101abfa2e5c71dae74026c599",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterization.lean": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/Audit.lean": "84d5dad0209710ac449751bbb12593b6730d074f800809412127eba965ffe820"
+        },
+        "build": {
+          "module": "NativeMiddleCarrierCharacterization",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterization.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/objects/NativeMiddleCarrierCharacterization.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization",
+          "started_at": "2026-10-21T15:13:20.788811+00:00",
+          "finished_at": "2026-10-21T15:13:28.507219+00:00",
+          "exit_code": 0,
+          "timed_out": false,
+          "source_sha256": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+          "source_sha256_after": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.source.lean.txt",
+          "source_snapshot_sha256": "f3dddb8e5a672d3d4e055c801a19f758e398c83d640ccd8aaf9ea88c13baaf92",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/environment/environment.json",
+          "environment_sha256": "c5c20f1390d7259b3480540fd0054fb60a4f79ecf97897b48e090dd9df03284e",
+          "error": null,
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/objects/NativeMiddleCarrierCharacterization.olean",
+          "olean_sha256": "7150fcd3479533e20ec883f4d8fe7bb14a743198e781b4a88d97bd9917351fcb"
+        },
+        "next_step": "Publish the actual carrier iff API for Claude native_cancel_zeta_lower_bound; this proves no positive lower bound or field escape by itself.",
+        "manifest_sha256": "140d643240855a8837421759cc9370cd64ffcbf04d31c26d6d30852e4482ff2d",
+        "committed_files": [
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/REPORT.md",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/Audit-001.json",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/Audit-001.log",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/Audit-001.source.lean.txt",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-001.json",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-001.log",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-001.source.lean.txt",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.json",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.log",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/build/NativeMiddleCarrierCharacterization-002.source.lean.txt",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/Audit.lean",
+          "research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterization.lean"
+        ]
+      }
     },
     "development-pull-df6812fca6a34dca94e25bc884a8c839": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-191-NATIVE-MIDDLE-CARRIER-CHARACTERIZATION"
@@ -1637773,7 +1637908,8 @@
         }
       ],
       "claimed_at": "2026-10-21T15:08:36.871054+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 5a112742f898154dd4f9a334621a2fff6bb2d892",
+      "released_at": "2026-10-21T15:14:13.510555+00:00"
     }
   },
   "recovery": {
