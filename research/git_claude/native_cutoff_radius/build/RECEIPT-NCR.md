@@ -46,3 +46,27 @@ HYPOTHESES-EQUAL	all 29 binders
 ## Not claimed
 
 Lowering or cancellation of critical points, admissible Morse data, collars, Whitney/DET, a product, Poincaré.
+
+## Band checkpoint: amendment `3b6375e8c`, the PRIMARY lowering input (`NativeBandTrajectoryCutoffRadius.lean`)
+
+- **Port.** The faithful native port of reference `Cancellation/Setup/Isolate.lean` `exists_trajectoryCutoff'`
+  (554–~845), on the actual `W`, `D` and `F`, with no Boundaryless.
+  - The native global proof's structure and helpers come from Codex `4605ecf75` and my `23dc99271`.
+  - The reference contributes the band modifications: filtered `K₀`/`K₁`/`A₀`/`A₁`; `hcU` and `hcε'` derived
+    from `hsep`/`hcε`/`hcne`; `r₁` for out-of-band critical points; the band `hcover` case analysis through
+    `hsep` and the native flow-level bounds.
+  - Added: the native physical-boundary zero clause on the band, and in-band `throughBall` values.
+- **Source.** sha256 `9d244865df6e5a6e26a80e06c26ba4c645821dde22e746c5f9cf0bed6434e1de`.
+- **Compile.**
+  - Attempt 1 (`build/compile-NativeBandTrajectoryCutoffRadius-attempt1.txt`) failed. A hypothesis-side
+    `simp only [… Subtype.exists …]` also unfolded the `CappedCylinder` subtype. It was fixed with the native
+    `mem_iUnion.mp` destructuring.
+  - Attempt 2: exit 0, no messages, 8 s (`build/compile-NativeBandTrajectoryCutoffRadius.txt`).
+- **Gate.** `build/GateNCRB.lean.txt` → `build/gate-NCRB.txt`, exit 0:
+  ```
+MODULE	NativeBandTrajectoryCutoffRadius	8
+COUNT	8
+STD3	#[propext, Classical.choice, Quot.sound]
+  ```
+  `CutoffRadius.exists_native_band_trajectoryCutoff_with_radius` depends on `[propext, Classical.choice,
+  Quot.sound]`.
