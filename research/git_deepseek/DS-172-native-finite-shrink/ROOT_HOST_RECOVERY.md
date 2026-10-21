@@ -1,0 +1,1 @@
+The stopped DS172 writer reached step41 after main004/Audit002 PASS but before REPORT/manifest. Root confirmed both child PIDs absent, wrote metadata only and invoked the already supplied finalizer. All source, successful/failed compiler records and cumulative runtime accounting preserved. No extra model call or proof edit.
