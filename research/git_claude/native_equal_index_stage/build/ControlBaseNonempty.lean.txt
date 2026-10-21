@@ -1,0 +1,30 @@
+import NativeEqualIndexStage
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-- CONTROL (expected failure): the base invariant does NOT declare any point processed for free. A processed `q`
+requires the actual twist, shrink and flow construction of `NativeStageInv.step`, including `rm² = 32ε` and the
+REAL arm avoidance. -/
+example {D₀ : GradientLikeStrip fiveModel g a b crit} {F₀ : RelativeGradientFlow D₀}
+    {crit₁ : Finset (CappedCylinder (U:Set P))} {ε : ℝ} (hS : NativeStageSetup D₀ crit₁ ε)
+    {q : CappedCylinder (U:Set P)} (_hq₁ : q ∈ crit₁) : NativeStageInv D₀ F₀ D₀ F₀ crit₁ {q} ε :=
+  NativeStageInv.base hS
+
+end Poincare4D.NativeRelativeCriticalSwap.EqualIndexStage.Control
