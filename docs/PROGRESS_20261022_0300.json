@@ -1,5 +1,5 @@
 {
-  "as_of_utc": "2026-10-21T19:01:15.780141+00:00",
+  "as_of_utc": "2026-10-21T19:03:06.649576+00:00",
   "overall_estimate_percent": 49,
   "overall_range": [
     30,
@@ -102,7 +102,7 @@
       "root_gate": "Audit002 ALL10 std3 safety exactraw PASS",
       "root_changed_mathematical_source": false,
       "next_task": "DS-201-NATIVE-POUTER-MIDDLE",
-      "next_state": "ACTUAL_CHILD_RUNNING",
+      "next_state": "ACTUAL_SOURCE_AND_MAIN004_PASS_GATE_HANDOFF_PENDING",
       "local_daily_call_cap": null,
       "account_provider_billing_unchanged": true,
       "current_task": "DS-201-NATIVE-POUTER-MIDDLE",
@@ -111,8 +111,8 @@
         "state": "RUNNING",
         "pid": 66781,
         "runner_pid": 66780,
-        "steps": 14,
-        "elapsed_seconds": 178.54,
+        "steps": 24,
+        "elapsed_seconds": 286.21,
         "model": "deepseek-flash",
         "reasoning": "max",
         "provider": "deepseek-official",
@@ -123,8 +123,13 @@
           "pid": true,
           "runner_pid": true
         },
-        "main_source_exists": false,
-        "main_source_bytes": null
+        "main_source_exists": true,
+        "main_source_bytes": 6301,
+        "actual_main_compile": {
+          "receipt": "NativePOuterMiddle-004.json",
+          "exit_code": 0,
+          "full_handoff_complete": false
+        }
       }
     }
   },
