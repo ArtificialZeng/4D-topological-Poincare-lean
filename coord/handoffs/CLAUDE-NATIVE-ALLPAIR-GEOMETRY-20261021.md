@@ -62,3 +62,30 @@ No push.
 
 CP2 now needs only the frozen re-shrink signature. It will compose my CP3 (`eba288b48`), that re-shrink, and
 `allPairs_of_tubes` into the from-original producer.
+
+## CP2 DONE — the from-ORIGINAL all-pairs producer (proof commit `ed366712903b124d85f88b83c348fb60b17b40d6`)
+
+**Terminal.** `Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.exists_nativeAllPairs_of_original D hg htan hint
+hinj hidx`, `import NativeAllPairOriginal`, build `compile-nag2.sh`. It returns `∃ ε E FE r'` with:
+- `0 < ε`, `0 < r'`, `r'² < ε`;
+- `E`'s charts (`χ`, `k`, `R`, `R'`) EQUAL the ORIGINAL `D`'s;
+- `r₀ < r'` and `24ε < rm²`;
+- **family 1**: all-real near-ball orbit separation for every index-one pair;
+- **family 2**: positive-time left-model-sphere avoidance of the lower `r'`-ball (the input of native
+  `leftSphere_direct`);
+- end tangency and chart-ball interiority for `E`;
+- `E.V = D.V` on both physical ends;
+- `∀ FD : RelativeGradientFlow D`, `FE.flow t x = FD.flow t x` on both ends, for all real `t`.
+
+**Chain.** It consumes, without reproving:
+1. DS174 and my finite stage, through CP3 `eba288b48`;
+2. root's re-shrink `5b1c41b72`, which itself consumes DS176, DS172 and root's pair-tube control;
+3. Codex no_ball `81b5b9172`, through `allPairs_of_tubes` `85a007b5a`.
+
+**Gate.** `build/gate-NAG3.txt`: COUNT 9, std3 only. The final `#print axioms` is
+`[propext, Classical.choice, Quot.sound]`.
+
+**Honest inputs.** `hinj` and `hidx` stay outstanding original Morse inputs, as in DS174.
+
+**Not claimed.** The native bridge / `leftSphere_direct` consumer, cancellation, SC, a proper product, Whitney/DET,
+Poincaré. No push.
