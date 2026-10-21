@@ -5,7 +5,7 @@ root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
 config=json.loads(config_path.read_text())
 if len(sys.argv)!=2 or sys.argv[1] not in {'ReferencePairModelTarget','ReferencePairModel','GateRPM'}:
-    raise SystemExit('Build only owned NativePAngularControl or GateNPAC')
+    raise SystemExit('Build only owned ReferencePairModelTarget, ReferencePairModel or GateRPM')
 module=sys.argv[1]; source=root/'source'/(module+'.lean')
 if not source.is_file(): raise SystemExit('Missing actual source: '+str(source))
 ids=[int(p.stem.rsplit('-',1)[1]) for p in (root/'build').glob(module+'-*.json')]

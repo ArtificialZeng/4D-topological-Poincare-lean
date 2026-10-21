@@ -1,0 +1,26 @@
+# HANDOFF — CL-W11-REFERENCE-HANDLE-MODEL
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `f78a5fb17`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/reference_23_pair_model/`.
+- **Commits.**
+  - The target freeze is `ac029303c`.
+  - The proof commit is the commit that adds this file (SHA reported in the session handoff message).
+- **Read first.** `REPORT.md`, `source/ReferencePairModel.lean`, `build/GateRPM-002.json`.
+- **Proved.** `Poincare4D.Geometric23Cancellation.ReferencePair.cp1Target_holds`, `cp2Target_holds` and `cp3Target_holds`. Their dependencies are only `propext`, `Classical.choice` and `Quot.sound`.
+- **Receipts.**
+  - `build/ReferencePairModel-001.json` (exit 0).
+  - `build/GateRPM-002.json` (exit 0, COUNT 183, std3).
+  - Kept failures: `build/GateRPM-001.json`, `build/ReferencePairModelTarget-001.json`, `build/ReferencePairModelTarget-002.json`.
+- **Useful exports for later consumers.**
+  - `cylBall`, `coneBall`, `φ2`, `φ3`.
+  - The image lemmas `φ2_attach`, `φ3_attach`, `φ2_belt`, `φ3_attachingSphere`, `φ2_attachingSphere_image`, `φ3_beltSphere_image` and `reference_incidence`.
+  - The generic `radialFwd`/`radialBwd` gauge normalization (section `Radial`).
+- **Not claimed.**
+  - M1/M2 (actual common regular-level sphere placement in W) and M3 (actual realization transfer) remain OPEN.
+  - Nothing here is a statement about the actual W.
+  - No handle removal on W, DET, proper product or original Poincaré claim.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model, session or author started or reassigned.
+  - The frozen target hash was unchanged.
