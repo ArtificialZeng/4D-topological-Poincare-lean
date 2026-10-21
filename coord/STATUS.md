@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:30:39.919157+00:00
+Updated: 2026-10-21T00:39:49.763147+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -42,6 +42,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Currently derives actual positive-clock whole-foot strip from SAME coherentS/extendedneatcharts; generic quotientxI deferred, no oldA-to-Aplus pair homeomorphism. |
+| DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING | deepseek | READY | Prove the one originalfloorcircle marking with listedactualAPIs; sourceimage belongsCodex, no duplicate |
+| CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | ActualexactimagefirstPASS releases existing markedcell same-domain consumer; fullhomeomorphismfollows. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -818,13 +820,16 @@ External reservation development-pull-3224ce8f9aa44e7eb6da7e44824461be: HANDED_O
 External reservation CX-COLLAR-PAIR-AMBIENT-GLUING: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-PROTECTED-AMBIENT-BICOLLAR: AUTHOR_COMPILED — 
 External reservation CX-ACTUAL-TARGET-WINDOW-CELL: AUTHOR_COMPILED — 
-External reservation DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT: EXACT_SOURCE_QUADRANT_CONSUMER_READY — 
+External reservation DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT: TRANSFERRED_FULL_IMAGE_TO_CODEX_WIP_PRESERVED — 
 External reservation development-pull-e270bf7fee77446782f39e2522688e47: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
 External reservation development-pull-462e17e99b4e43ea9d76f4e10d9518d2: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
 External reservation development-pull-3873ba5df5f7435da2eae7b8bdb9ec80: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
 External reservation CX-TARGET-WINDOW-GROOVE-FLATTENING: AUTHOR_COMPILED — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PRODUCT: INTERNAL_AUTHOR_ACTIVE — 
 External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: INTERNAL_AUTHOR_ACTIVE — 
+External reservation CX-ACTUAL-PUNCTURED-TORUS-QUADRANT-SEED: AUTHOR_COMPILED_JOINT_INPUT — 
+External reservation DS-161-ACTUAL-PUNCTURED-TORUS-OUTER-MARKING: EXACT_ORIGINAL_OUTER_FACE_CONSUMER_READY — 
+External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: INTERNAL_AUTHOR_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
