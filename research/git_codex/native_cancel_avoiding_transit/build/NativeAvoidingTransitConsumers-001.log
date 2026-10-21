@@ -1,0 +1,28 @@
+theorem Poincare4D.NativeAvoidingTransit.exact_raw_times_consumer.{u_1, u_2} : ∀ {n : ℕ} {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b : ℝ} {c : SourceData I f a b}
+  (T : Transit c), avoidingTransitTimesTarget T :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} [IsManifold I ∞ M] [T2Space M] {f}
+    {a b} {c} T =>
+  avoidingTransitTimesTarget_holds T
+theorem Poincare4D.NativeAvoidingTransit.exact_raw_calibration_consumer.{u_1, u_2} : ∀ {n : ℕ} {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b : ℝ} {c : SourceData I f a b}
+  (T : Transit c), avoidingTransitCalibrationTarget T :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} [IsManifold I ∞ M] [T2Space M] {f}
+    {a b} {c} T =>
+  avoidingTransitCalibrationTarget_holds T
+theorem Poincare4D.NativeAvoidingTransit.actual_calibrated_point_consumer.{u_1, u_2} : ∀ {n : ℕ} {H : Type u_1}
+  [inst : TopologicalSpace H] {M : Type u_2} [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (Fin n → ℝ) H} [IsManifold I ∞ M] [T2Space M] {f : M → ℝ} {a b : ℝ} {c : SourceData I f a b}
+  (T : Transit c) (A : Set M),
+  (∀ (z : M), f z ∈ Icc a b → z ∉ A → dfV I f T.cancellationField z = -1) →
+    ∀ {x : M},
+      (∀ t ∈ Icc (-(b - a)) (b - a), T.cancellationFlow.toFun t x ∉ A) →
+        NativeRelativeCancelTransit.calibrated T x = f x :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} [IsManifold I ∞ M] [T2Space M] {f}
+    {a b} {c} T A hunit {x} havoid =>
+  calibrated_eq_of_finite_avoidance T A hunit havoid
+'Poincare4D.NativeAvoidingTransit.actual_calibrated_point_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

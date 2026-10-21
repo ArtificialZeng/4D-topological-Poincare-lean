@@ -1,0 +1,16 @@
+{
+  "task": "CX-DESKTOP-NATIVE-END-NEIGHBORHOOD/PRODUCER2",
+  "targets": [
+    "Poincare4D.NativeAvoidingTransit.avoidingTransitTimesTarget",
+    "Poincare4D.NativeAvoidingTransit.avoidingTransitCalibrationTarget"
+  ],
+  "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_avoiding_transit/source/NativeAvoidingTransitTarget.lean",
+  "source_sha256": "6eb63d159e6d5cc7b18e297da3bac5f2a38d350065383faafd300cf8d686c8d5",
+  "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_avoiding_transit/build/NativeAvoidingTransitTarget-002.json",
+  "raw_pointwise_unit_condition": "forall z, f z in Icc a b -> z notin A -> dfV I f T.cancellationField z = -1",
+  "raw_avoidance": "forall t in Icc (-(b-a)) (b-a), T.cancellationFlow t x notin A",
+  "ambient_context": "SourceData/Transit on original ModelWithCorners; IsManifold I infinity M and T2Space M; no Boundaryless",
+  "no_global_antitone_assumed": true,
+  "no_hit_time_or_stay_success_assumed": true,
+  "no_closedness_or_compactness_of_A_needed": true
+}

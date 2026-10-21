@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_avoiding_transit/source/NativeAvoidingTransitTarget.lean:20:5: warning: Variable name `hunit` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hunit
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_avoiding_transit/source/NativeAvoidingTransitTarget.lean:21:13: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_avoiding_transit/source/NativeAvoidingTransitTarget.lean:30:5: warning: Variable name `hunit` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hunit
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.NativeAvoidingTransit.avoidingTransitTimesTarget.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              {f : M → ℝ} → {a b : ℝ} → {c : SourceData I f a b} → Transit c → Prop :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} {f} {a b} {c} T =>
+  ∀ (A : Set M),
+    (∀ (z : M), f z ∈ Icc a b → z ∉ A → dfV I f T.cancellationField z = -1) →
+      ∀ (x : M),
+        f x ∈ Icc a b →
+          (∀ t ∈ Icc (-(b - a)) (b - a), T.cancellationFlow.toFun t x ∉ A) → T.τ₀ x = f x - a ∧ T.τ₁ x = b - f x
+def Poincare4D.NativeAvoidingTransit.avoidingTransitCalibrationTarget.{u_1, u_2} : {n : ℕ} →
+  {H : Type u_1} →
+    [inst : TopologicalSpace H] →
+      {M : Type u_2} →
+        [inst_1 : TopologicalSpace M] →
+          [inst_2 : ChartedSpace H M] →
+            {I : ModelWithCorners ℝ (Fin n → ℝ) H} →
+              {f : M → ℝ} → {a b : ℝ} → {c : SourceData I f a b} → Transit c → Prop :=
+fun {n} {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] {I} {f} {a b} {c} T =>
+  ∀ (A : Set M),
+    (∀ (z : M), f z ∈ Icc a b → z ∉ A → dfV I f T.cancellationField z = -1) →
+      ∀ (x : M),
+        (∀ t ∈ Icc (-(b - a)) (b - a), T.cancellationFlow.toFun t x ∉ A) →
+          NativeRelativeCancelTransit.calibrated T x = f x

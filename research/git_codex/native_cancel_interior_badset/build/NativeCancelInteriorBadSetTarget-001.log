@@ -1,0 +1,16 @@
+def Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) (k : NativeCancelFieldAssembly.Parameters D F hp hq),
+    ∃ A,
+      IsCompact A ∧
+        IsClosed A ∧
+          (∀ x ∈ A, nativeModel.IsInteriorPoint x) ∧
+            k.carrier ⊆ A ∧
+              (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), D.closedSmallBall r hr ⊆ A) ∧
+                Disjoint A (range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)) ∧
+                  ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc a b → x ∉ A → dfV fiveModel g k.field x = -1

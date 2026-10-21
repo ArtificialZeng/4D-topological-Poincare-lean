@@ -1,0 +1,6 @@
+def Poincare4D.NativeCancelEndTubeNeighborhood.compactTimeAvoidanceTarget.{u} : Prop :=
+∀ (X : Type u) [inst : TopologicalSpace X] (Φ : Flow ℝ X) (A S : Set X),
+  IsClosed A →
+    Disjoint S A →
+      (∀ (t : ℝ), MapsTo (Φ.toFun t) S S) →
+        ∀ (L : ℝ), 0 ≤ L → ∃ O, IsOpen O ∧ S ⊆ O ∧ ∀ y ∈ O, ∀ t ∈ Icc (-L) L, Φ.toFun t y ∉ A

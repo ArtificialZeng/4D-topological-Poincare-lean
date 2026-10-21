@@ -1,0 +1,56 @@
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.dfV_eq_neg_one_of_notMem_badSet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSetConsumer.exact_raw_interior_bad_set' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSetConsumer.exact_raw_interior_bad_set : ∀
+  {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [T2Space P]
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (k : Poincare4D.NativeRelativeCriticalSwap.NativeCancelFieldAssembly.Parameters D F hp hq),
+  ∃ A,
+    IsCompact A ∧
+      IsClosed A ∧
+        (∀ x ∈ A, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+          k.carrier ⊆ A ∧
+            (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}), D.closedSmallBall r hr ⊆ A) ∧
+              Disjoint A
+                  (Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                  g x ∈ Set.Icc a b →
+                    x ∉ A →
+                      DifferentialGeometry.Topology.dfV Poincare4D.ProperMorseHandleCharts.fiveModel g k.field x = -1 :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U} {g} {a b} [T2Space P] {p q} =>
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget_holds
+AUDIT	_private.NativeCancelInteriorBadSetConsumer.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSetConsumer.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelInteriorBadSetTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.smallBall_subset_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget._proof_1	false	true	#[propext]
+AUDIT	_private.NativeCancelInteriorBadSet.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.isCompact_middle_heightSlab	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.nativeCancelInteriorBadSetTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.dfV_eq_neg_one_of_notMem_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet_interior	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.carrier_subset_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.isCompact_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSetConsumer.exact_raw_interior_bad_set	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.badSet_disjoint_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.closedSmallBall_subset_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelInteriorBadSet.isClosed_badSet	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCancelInteriorBadSetTarget	3
+MODULE	NativeCancelInteriorBadSet	13
+MODULE	NativeCancelInteriorBadSetConsumer	2
+ACTUAL_NATIVE_NORMAL_CHART_INTERIOR_ORIGIN_PASS
+ALL_OWNED_STD3_SAFETY_PASS COUNT=18
+EXACT_RAW_ACTUAL_INTERIOR_BADSET_PASS

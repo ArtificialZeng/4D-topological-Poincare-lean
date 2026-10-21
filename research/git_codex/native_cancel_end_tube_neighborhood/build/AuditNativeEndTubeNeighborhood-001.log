@@ -1,0 +1,23 @@
+'Poincare4D.NativeCancelEndTubeNeighborhood.compactTimeAvoidanceTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeCancelEndTubeNeighborhood.compact_time_orbit_avoidance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.NativeCancelEndTubeNeighborhood.compact_time_orbit_avoidance : ∀ (X : Type u_1) [inst : TopologicalSpace X]
+  (Φ : Flow ℝ X) (A S : Set X),
+  IsClosed A →
+    Disjoint S A →
+      (∀ (t : ℝ), Set.MapsTo (Φ.toFun t) S S) →
+        ∀ (L : ℝ), 0 ≤ L → ∃ O, IsOpen O ∧ S ⊆ O ∧ ∀ y ∈ O, ∀ t ∈ Set.Icc (-L) L, Φ.toFun t y ∉ A
+ORIGIN	Flow	Mathlib.Dynamics.Flow
+ORIGIN	Flow.cont'	Mathlib.Dynamics.Flow
+ORIGIN	isClosedMap_snd_of_compactSpace	Mathlib.Topology.Maps.Proper.Basic
+ORIGIN	Poincare4D.NativeCancelEndTubeNeighborhood.compactTimeAvoidanceTarget	NativeEndTubeNeighborhoodTarget
+AUDIT	Poincare4D.NativeCancelEndTubeNeighborhood.compactTimeAvoidanceTarget	NativeEndTubeNeighborhoodTarget	private=false	generated=false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelEndTubeNeighborhood.compactTimeAvoidanceTarget_holds	NativeEndTubeNeighborhood	private=false	generated=false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelEndTubeNeighborhood.compact_time_orbit_avoidance	NativeEndTubeNeighborhood	private=false	generated=false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeEndTubeNeighborhoodTarget	1
+MODULE	NativeEndTubeNeighborhood	2
+ALL_OWNED_STD3_SAFETY_PASS COUNT=3
+EXACT_RAW_COMPACT_TIME_ORBIT_AVOIDANCE_CONSUMER_PASS
