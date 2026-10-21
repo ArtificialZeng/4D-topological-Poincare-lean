@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:56:2: error: Type mismatch: After simplification, term
+  hx.right
+ has type
+  ∃ x_1, morseNorm 5 x_1 < D.rm q hq ∧ ↑(D.chart q hq).χ x_1 = F.π c₂ x
+but is expected to have type
+  ∃ x_1, morseNorm 5 x_1 < D.rm q hq ∧ ↑(D.chart q hq).χ x_1 = x
+@ModelField.normSq_posPart_antitoneOn : ∀ {n k : ℕ} (hk : k ≤ n) {γ : ℝ → Fin n → ℝ} {t₀ t₁ r₀ : ℝ},
+  0 < r₀ →
+    (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+      AntitoneOn (fun t => ‖CellAttachment.posPart hk (γ t)‖ ^ 2) (Icc t₀ t₁)
+@ModelField.normSq_negPart_monotoneOn : ∀ {n k : ℕ} (hk : k ≤ n) {γ : ℝ → Fin n → ℝ} {t₀ t₁ r₀ : ℝ},
+  0 < r₀ →
+    (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+      MonotoneOn (fun t => ‖CellAttachment.negPart hk (γ t)‖ ^ 2) (Icc t₀ t₁)
+@ModelField.normSq_negPart_mul_posPart_const : ∀ {n k : ℕ} (hk : k ≤ n) {r₀ : ℝ} {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ},
+  (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+    ∀ t ∈ Icc t₀ t₁,
+      ‖CellAttachment.negPart hk (γ t)‖ ^ 2 * ‖CellAttachment.posPart hk (γ t)‖ ^ 2 =
+        ‖CellAttachment.negPart hk (γ t₀)‖ ^ 2 * ‖CellAttachment.posPart hk (γ t₀)‖ ^ 2
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:62:8: error(lean.unknownIdentifier): Unknown identifier `ModelField.negPart_mul_posPart_const`
+@ModelField.nf_le_linear : ∀ {n k : ℕ} (hk : k ≤ n) {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ} (c : ℝ) {r₀ θ₀ : ℝ},
+  0 < r₀ →
+    0 ≤ θ₀ →
+      (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+        (∀ t ∈ Icc t₀ t₁, θ₀ ≤ ModelField.theta r₀ (γ t)) →
+          ∀ t ∈ Icc t₀ t₁,
+            morseNormalForm hk c (γ t) ≤
+              morseNormalForm hk c (γ t₀) - θ₀ * ‖CellAttachment.negPart hk (γ t₀)‖ ^ 2 * (t - t₀)
+@ModelField.nf_ge_linear : ∀ {n k : ℕ} (hk : k ≤ n) (c : ℝ) {r₀ θ₀ : ℝ},
+  0 < r₀ →
+    0 ≤ θ₀ →
+      ∀ {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ},
+        (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+          (∀ t ∈ Icc t₀ t₁, θ₀ ≤ ModelField.theta r₀ (γ t)) →
+            t₀ ≤ t₁ →
+              morseNormalForm hk c (γ t₁) + θ₀ * ‖CellAttachment.posPart hk (γ t₁)‖ ^ 2 * (t₁ - t₀) ≤
+                morseNormalForm hk c (γ t₀)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:65:8: error(lean.unknownIdentifier): Unknown identifier `ModelField.solve_transport`
+@ModelField.negPart_eq_zero_of_left : ∀ {n k : ℕ} (hk : k ≤ n) {γ : ℝ → Fin n → ℝ} {t₀ t₁ r₀ : ℝ},
+  0 < r₀ →
+    (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+      CellAttachment.negPart hk (γ t₀) = 0 → t₀ ≤ t₁ → ∀ t ∈ Icc t₀ t₁, CellAttachment.negPart hk (γ t) = 0
+@ModelField.posPart_eq_zero_of_right : ∀ {n k : ℕ} (hk : k ≤ n) {γ : ℝ → Fin n → ℝ} {t₀ t₁ r₀ : ℝ},
+  0 < r₀ →
+    (∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t) →
+      CellAttachment.posPart hk (γ t₁) = 0 → t₀ ≤ t₁ → ∀ t ∈ Icc t₀ t₁, CellAttachment.posPart hk (γ t) = 0
+@RelativeGradientFlow.exists_Icc_flow_mem_open : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ} {crit : Finset ↑(CappedCylinder ↑U)}
+  {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D) {O : Set ↑(CappedCylinder ↑U)},
+  IsOpen O → ∀ {x : ↑(CappedCylinder ↑U)} {t : ℝ}, F.flow t x ∈ O → ∃ δ > 0, ∀ s ∈ Icc (t - δ) (t + δ), F.flow s x ∈ O
+@RelativeGradientFlow.hasDerivAt_symm_flow_Icc : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ} {crit : Finset ↑(CappedCylinder ↑U)}
+  {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D) {p : ↑(CappedCylinder ↑U)} (hp : p ∈ crit)
+  {x : ↑(CappedCylinder ↑U)} {t₀ t₁ : ℝ},
+  (∀ s ∈ Icc t₀ t₁, F.flow s x ∈ ↑(D.chart p hp).χ '' {y | morseNorm 5 y < D.rm p hp}) →
+    ∀ s ∈ Icc t₀ t₁,
+      HasDerivAt (fun s => ↑(D.chart p hp).χ.symm (F.flow s x))
+        (ModelField.modelField (D.chart p hp).k (D.chart p hp).r₀ (↑(D.chart p hp).χ.symm (F.flow s x))) s
+@RelativeGradientFlow.f_flow_eq_sub : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(CappedCylinder ↑U)} {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D),
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {x : ↑(CappedCylinder ↑U)} {T : ℝ},
+      (∀ s ∈ Icc 0 T, F.flow s x ∈ D.unitRegion) → ∀ s ∈ Icc 0 T, g (F.flow s x) = g x - s
+@RelativeGradientFlow.f_flow_eq_sub_of_levels : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {a b : ℝ} {crit : Finset ↑(CappedCylinder ↑U)}
+  {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D),
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {x : ↑(CappedCylinder ↑U)} {T : ℝ},
+      g x ∈ Icc a b →
+        g x - T ∈ Icc a b →
+          (∀ (y : ↑(CappedCylinder ↑U)),
+              g y ∈ uIcc (g x) (g x - T) → ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit), y ∉ D.smallBall p hp) →
+            ∀ s ∈ uIcc 0 T, g (F.flow s x) = g x - s
+@Icc_subset_of_isClosed_of_step : ∀ {Q : Set ℝ},
+  IsClosed Q → ∀ {T : ℝ}, 0 ∈ Q → (∀ t ∈ Ico 0 T, Icc 0 t ⊆ Q → Q ∈ 𝓝[>] t) → Icc 0 T ⊆ Q
+@Icc_neg_subset_of_isClosed_of_step : ∀ {Q : Set ℝ},
+  IsClosed Q → ∀ {T : ℝ}, 0 ∈ Q → (∀ t ∈ Ioc (-T) 0, Icc t 0 ⊆ Q → Q ∈ 𝓝[<] t) → Icc (-T) 0 ⊆ Q
+@MorseNormalChart.f_eq_nf_symm : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {w : M},
+  w ∈ ↑d.χ '' {y | morseNorm n y ≤ d.R} → f w = morseNormalForm ⋯ (f p) (↑d.χ.symm w)
+@MorseNormalChart.symm_image_eq : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {x : M}, x ∈ ↑d.χ '' Metric.ball 0 d.R' → ↑d.χ (↑d.χ.symm x) = x
+@MorseNormalChart.mem_image_of_symm_mem : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {S : Set (Fin n → ℝ)} {w : M},
+  w ∈ ↑d.χ '' Metric.ball 0 d.R' → ↑d.χ.symm w ∈ S → w ∈ ↑d.χ '' S
+@MorseNormalChart.isCompact_image_of_subset : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {K : Set (Fin n → ℝ)},
+  IsCompact K → ∀ {r : ℝ}, r < d.R' → K ⊆ {y | morseNorm n y ≤ r} → IsCompact (↑d.χ '' K)
+@MorseNormalChart.isCompact_image_le : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {r : ℝ}, r < d.R' → IsCompact (↑d.χ '' {y | morseNorm n y ≤ r})
+@MorseNormalChart.hnorm : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (self : MorseNormalChart I f p) (y : MorseModel n), morseNorm n y ≤ self.R → f (↑self.χ y) = morseNormalForm ⋯ (f p) y
+@MorseNormalChart.hsrc : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (self : MorseNormalChart I f p) (y : MorseModel n), morseNorm n y ≤ self.R → y ∈ self.χ.source
+@MorseNormalChart.hball : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (self : MorseNormalChart I f p), Metric.ball 0 self.R' ⊆ self.χ.source
+@MorseNormalChart.lt_subset_ball : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {r : ℝ}, r ≤ d.R' → {y | morseNorm n y < r} ⊆ Metric.ball 0 d.R'
+@MorseNormalChart.mem_image_of_symm_mem : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {S : Set (Fin n → ℝ)} {w : M},
+  w ∈ ↑d.χ '' Metric.ball 0 d.R' → ↑d.χ.symm w ∈ S → w ∈ ↑d.χ '' S
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:84:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.hrm`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:85:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.rm_lt_R'`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:86:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.isOpen_modelBall`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:87:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.modelBall_subset_image_ball`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/source/NativeQChartZ.lean:88:8: error(lean.unknownIdentifier): Unknown constant `DifferentialGeometry.Topology.MorseNormalChart.modelBall_subset_image_le`
+@MorseNormalChart.hχsymm : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (self : MorseNormalChart I f p), ContMDiffOn I 𝓘(ℝ, Fin n → ℝ) ∞ (↑self.χ.symm) (↑self.χ '' Metric.ball 0 self.R')
+@MorseNormalChart.mdifferentiableAt_symm : ∀ {n : ℕ} {H : Type u_1} [inst : TopologicalSpace H] {M : Type u_2}
+  [inst_1 : TopologicalSpace M] [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (Fin n → ℝ) H} {f : M → ℝ} {p : M}
+  (d : MorseNormalChart I f p) {x : M}, x ∈ ↑d.χ '' Metric.ball 0 d.R' → MDiffAt ↑d.χ.symm x

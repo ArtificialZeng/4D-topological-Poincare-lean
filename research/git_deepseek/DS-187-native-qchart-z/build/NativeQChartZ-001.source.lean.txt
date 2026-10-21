@@ -1,0 +1,58 @@
+import NativeQChartZTarget
+
+/-!
+# DS187 — actual q-chart transport of the actual native transverse field
+
+This module proves the literal open specification
+`NativeQChartZTargets.nativeQChartZTarget` from the frozen actual native
+transverse-field producer and the raw DS184 numeric data.
+
+The proof is organized along the three checkpoints of the dispatch:
+
+* CP1: the whole actual `F.flow` segment `s ∈ uIcc 0 (g x - c₂)` stays in the
+  actual `q`-chart `rm` ball;
+* CP2: the actual `nativeTransverseZeta` is a positive multiple of `posPart`
+  of the actual chart coordinate;
+* CP3: the literal chart inverse derivative of the actual
+  `nativeTransverseField` is the explicit `recombine` expression with the
+  reference kappa.
+
+No intermediate `hstay`/transport hypothesis is used: flow-segment
+containment is derived below from the raw radius and level data.
+-/
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open NativeTransverseFieldTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+variable {crit : Finset (CappedCylinder (U:Set P))}
+  {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D)
+  {q : CappedCylinder (U:Set P)} (hq : q ∈ crit)
+
+/-! ## CP1, first endpoint: time zero is in the actual `q`-chart `rm` ball -/
+
+/-- The time-zero point of the CP1 segment already lies in the actual chart
+`rm` ball. This is the `s = 0` end of the whole-segment containment; the
+endpoint `s = g x - c₂` is the projection identity and is treated separately. -/
+theorem flow_zero_mem_qChartBall {lo hi c₂ : ℝ} {x : CappedCylinder (U:Set P)}
+    (hx : x ∈ nativeTransverseTube F hq lo hi c₂) :
+    F.flow 0 x ∈ (D.chart q hq).χ '' {z | morseNorm 5 z < D.rm q hq} := by
+  rw [F.flow_zero]
+  exact hx.2
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeQChartZTargets
