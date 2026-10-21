@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:03:30.548690+00:00
+Updated: 2026-10-21T18:08:54.922299+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,11 +44,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-P-RADIAL-SIGN | claude | IN_PROGRESS | Verify actual new ACK/source/compiler; exact radial sign proof, no repeated whole-repo read. |
-| DS-198-NATIVE-QPOSITIVE-LYAPUNOV | deepseek | CLAIMED | Development pull claim development-pull-b3806714f87648d79b6700e5cd4f1cc3 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-198-NATIVE-QPOSITIVE-LYAPUNOV |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1003,7 +1002,7 @@ External reservation CL-NATIVE-P-RADIAL-SIGN: ACTUAL_ORIGINAL_UI_DELIVERY_NEW_TU
 External reservation DS-197-NATIVE-QPOSITIVE-NEGATIVE: EXACT_NATIVE_STRICT_Q_COEFFICIENT_READY — 
 External reservation development-pull-5a0c7939501d4a8e89bbabe8d9448bf4: HANDED_OFF — Author compiled 4dadcfd2c48b54daa8d2368fff6412280162ab0d
 External reservation DS-198-NATIVE-QPOSITIVE-LYAPUNOV: EXACT_SAME_FIELD_Q_LYAPUNOV_SIGN_READY — 
-External reservation development-pull-b3806714f87648d79b6700e5cd4f1cc3: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-b3806714f87648d79b6700e5cd4f1cc3: HANDED_OFF — Author compiled e11252db84d4a874525bb17e905a1e93afb95963
 External reservation CX-NATIVE-PAXIS-POSITIVE-VELOCITY: AUTHOR_COMPILED_ACTUAL_PAXIS_STRICT_POSITIVE_INCLUDING_ORIGIN — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.

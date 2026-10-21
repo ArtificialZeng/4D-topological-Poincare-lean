@@ -1592629,6 +1592629,19 @@
       "record_sha": "619a0686757058b6fee328eec8a3311ef44a085ec1aadf57822cee3b0b43748a",
       "handoff": "b15e8ac201658b0b58ea36a7fd09c6a02e0eff63",
       "original_complete": false
+    },
+    {
+      "at": "2026-10-21T18:08:54.003741+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-b3806714f87648d79b6700e5cd4f1cc3",
+      "reason": "Author compiled e11252db84d4a874525bb17e905a1e93afb95963"
+    },
+    {
+      "at": "2026-10-21T18:08:54.003750+00:00",
+      "kind": "author_compiled",
+      "task": "DS-198-NATIVE-QPOSITIVE-LYAPUNOV",
+      "candidate_sha": "e11252db84d4a874525bb17e905a1e93afb95963",
+      "record_sha256": "dff5c7de2a07c10ac40e67c4075cf8cff003460bc157456f12eee11067e956b4"
     }
   ],
   "milestones": [
@@ -1593618,7 +1593631,7 @@
       "deepseek": 49
     }
   },
-  "updated_at": "2026-10-21T18:03:29.668166+00:00",
+  "updated_at": "2026-10-21T18:08:54.003782+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1641379,7 +1641392,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "EXACT_SAME_FIELD_Q_LYAPUNOV_SIGN_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-198-native-qpositive-lyapunov/"
@@ -1641400,7 +1641413,7 @@
       "proof_accepted": false,
       "created_at": "2026-10-21T18:02:08.733249+00:00",
       "mathematical_source": "Reference qRegion Lyapunov proof CancelFlowQ1063-1098; raw actual all-q-ball damping and coordinate rates",
-      "next_step": "Development pull claim development-pull-b3806714f87648d79b6700e5cd4f1cc3",
+      "next_step": "Use the actual strict negative q coefficient with original DS196 recovered same-field scalar rates for q-region Lyapunov control; no finite exit or cancellation proved here.",
       "development_dependency_pins": [
         {
           "task_id": "DS-197-NATIVE-QPOSITIVE-NEGATIVE",
@@ -1641411,18 +1641424,153 @@
           "candidate_sha": "39472a5f267785307860a534fbcd96bb56990ff9"
         }
       ],
-      "updated_at": "2026-10-21T18:02:13.720615+00:00",
+      "updated_at": "2026-10-21T18:08:54.003747+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-b3806714f87648d79b6700e5cd4f1cc3",
           "at": "2026-10-21T18:02:13.720617+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled e11252db84d4a874525bb17e905a1e93afb95963",
+          "at": "2026-10-21T18:08:54.003730+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T18:08:54.003748+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-198-NATIVE-QPOSITIVE-LYAPUNOV": {
+          "e11252db84d4a874525bb17e905a1e93afb95963": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-198-NATIVE-QPOSITIVE-LYAPUNOV",
+            "candidate_sha": "e11252db84d4a874525bb17e905a1e93afb95963",
+            "base_sha": "b763ca1e00ab0058daf091f5c3c024ed662ea1f7",
+            "sources": {
+              "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunovTarget.lean": "a9fa312f95b0b3c016ed2a5719e4cdd66390058caf49b53420ea106131337311",
+              "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunov.lean": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+              "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/Audit.lean": "6b236bea237db4d0ed39481faac14efaaf8ae6c891a40035348e8bf560151028"
+            },
+            "build": {
+              "module": "NativeQPositiveLyapunov",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunov.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/objects/NativeQPositiveLyapunov.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov",
+              "started_at": "2026-10-21T18:08:04.891893+00:00",
+              "finished_at": "2026-10-21T18:08:15.699911+00:00",
+              "exit_code": 0,
+              "timed_out": false,
+              "source_sha256": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+              "source_sha256_after": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.source.lean.txt",
+              "source_snapshot_sha256": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/environment/environment.json",
+              "environment_sha256": "3795205ad979ce3d52b0576e8e41c2cc7ef2653ed50e826c14906aed1e6129d1",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/objects/NativeQPositiveLyapunov.olean",
+              "olean_sha256": "46846b6b02469c08e2d109479705a1811dfb70a9af2549fdc511063b2bb05bcb"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "DS-197-NATIVE-QPOSITIVE-NEGATIVE",
+                "candidate_sha": "4dadcfd2c48b54daa8d2368fff6412280162ab0d"
+              },
+              {
+                "task_id": "DS-196-NATIVE-QCHART-FLOW-ODE",
+                "candidate_sha": "39472a5f267785307860a534fbcd96bb56990ff9"
+              }
+            ],
+            "record_sha256": "dff5c7de2a07c10ac40e67c4075cf8cff003460bc157456f12eee11067e956b4",
+            "recorded_at": "2026-10-21T18:08:54.003697+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-198-NATIVE-QPOSITIVE-LYAPUNOV": "e11252db84d4a874525bb17e905a1e93afb95963"
+      },
+      "candidate_sha": "e11252db84d4a874525bb17e905a1e93afb95963",
+      "base_sha": "b763ca1e00ab0058daf091f5c3c024ed662ea1f7",
+      "host_commit": {
+        "candidate_sha": "e11252db84d4a874525bb17e905a1e93afb95963",
+        "base_sha": "b763ca1e00ab0058daf091f5c3c024ed662ea1f7",
+        "sources": {
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunovTarget.lean": "a9fa312f95b0b3c016ed2a5719e4cdd66390058caf49b53420ea106131337311",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunov.lean": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/Audit.lean": "6b236bea237db4d0ed39481faac14efaaf8ae6c891a40035348e8bf560151028"
+        },
+        "build": {
+          "module": "NativeQPositiveLyapunov",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunov.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/objects/NativeQPositiveLyapunov.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov",
+          "started_at": "2026-10-21T18:08:04.891893+00:00",
+          "finished_at": "2026-10-21T18:08:15.699911+00:00",
+          "exit_code": 0,
+          "timed_out": false,
+          "source_sha256": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+          "source_sha256_after": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.source.lean.txt",
+          "source_snapshot_sha256": "486759ef09fed0abd6a91b6a6bf364c0eb729ed5e7de1b340584f49228b38710",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/environment/environment.json",
+          "environment_sha256": "3795205ad979ce3d52b0576e8e41c2cc7ef2653ed50e826c14906aed1e6129d1",
+          "error": null,
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-198-native-qpositive-lyapunov/objects/NativeQPositiveLyapunov.olean",
+          "olean_sha256": "46846b6b02469c08e2d109479705a1811dfb70a9af2549fdc511063b2bb05bcb"
+        },
+        "next_step": "Use the actual strict negative q coefficient with original DS196 recovered same-field scalar rates for q-region Lyapunov control; no finite exit or cancellation proved here.",
+        "manifest_sha256": "0ed8865d10904eec83a5a542888fff247b9d1dd439cf8bebf3a7ad2b84cdffd4",
+        "committed_files": [
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/REPORT.md",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-001.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-001.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-001.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-002.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-002.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/Audit-002.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-001.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-001.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-001.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-002.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-002.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-002.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-003.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-003.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-003.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.json",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.log",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/build/NativeQPositiveLyapunov-004.source.lean.txt",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/Audit.lean",
+          "research/git_deepseek/DS-198-native-qpositive-lyapunov/source/NativeQPositiveLyapunov.lean"
+        ]
+      }
     },
     "development-pull-b3806714f87648d79b6700e5cd4f1cc3": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-198-NATIVE-QPOSITIVE-LYAPUNOV"
@@ -1641447,7 +1641595,8 @@
         }
       ],
       "claimed_at": "2026-10-21T18:02:13.720590+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled e11252db84d4a874525bb17e905a1e93afb95963",
+      "released_at": "2026-10-21T18:08:54.003718+00:00"
     },
     "CX-NATIVE-PAXIS-POSITIVE-VELOCITY": {
       "id": "CX-NATIVE-PAXIS-POSITIVE-VELOCITY",
