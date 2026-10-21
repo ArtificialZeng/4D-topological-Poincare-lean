@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T07:57:17.576204+00:00
+Updated: 2026-10-21T08:04:49.706561+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,6 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE | codex | IN_PROGRESS | Resolve actual raw boundary peripheral/framing obstruction or construct genuine ambient parent map; do not infer extension from evenness alone. |
 | CL-NATIVE-BRIDGE-PRODUCER | claude | IN_PROGRESS | Construct actual original-field index0/1 two-arm good-pair witness; later isolatedpair/cancellation still real separateobligation. |
 | CX-ACTUAL-SLAB-CUT-COLLARS | codex | IN_PROGRESS | Actualcompact-triad slabgluing/roundedincoming-outgoing geometry, thenadmissiblerelativeMorsefunction. |
 
@@ -887,7 +886,7 @@ External reservation DS-174-NATIVE-COMMON-EPSILON-SETUP: AUTHOR_COMPILED_ALL5_ST
 External reservation CL-NATIVE-EQUAL-INDEX-STAGE: AUTHOR_COMPILED_ALL46_STD3_CP0_CP3 — 
 External reservation development-pull-358430e24d424f948481d172840f1ab3: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-174-native-common-epsilon-setup/READY_FOR_COMMIT.json'
 External reservation development-pull-dde530a7f30f4918bab54117cfcca0c8: HANDED_OFF — Author compiled f53094fe6cbe6b0c8c23319cf7f2abc63f7238ff
-External reservation CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE: CORE_GEOMETRY_ACTIVE_AFTER_AUTHORIZED_MODEL_CAPACITY_RECOVERY — 
+External reservation CX-ACTUAL-RAW-CORRECTED-TRACE-BRIDGE: CP1_AUTHOR_COMPILED_ORIGINAL_BOUNDARY_CORE_NULLHOMOTOPY — 
 External reservation CX-NATIVE-PAIR-TUBE-CONTROL: AUTHOR_COMPILED_ALL13_STD3 — 
 External reservation DS-175-NATIVE-NOBALL-TUBE: FIRST_CALL_ZERO_SOURCE_API_SEARCH_STEP_LIMIT_TRANSFERRED_TO_CODEX — 
 External reservation development-pull-485c3422b4ab4704bd114621117a8931: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-175-native-noball-tube/READY_FOR_COMMIT.json'
