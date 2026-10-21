@@ -1,0 +1,30 @@
+import NativeFiniteTwist
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-- CONTROL 3 (expected failure): end TANGENCY of the twisted field is not the POINTWISE end equality that gives
+`FE.flow = F.flow` on the physical ends. -/
+example {D E : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D) (FE : RelativeGradientFlow E)
+    (htanE : NativeFlow.TangentToEnds U (toNativeField E.V))
+    {x : CappedCylinder (U:Set P)} (hx : x ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P))) (t : ℝ) :
+    FE.flow t x = F.flow t x :=
+  EqualIndex.flow_eq_on_ends_of_V_eq F FE (fun y hy => htanE y hy) hx t
+
+end Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control

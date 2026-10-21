@@ -1,0 +1,45 @@
+import NativeFiniteTwist
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+section Frozen
+variable {D:GradientLikeStrip fiveModel g a b crit}
+  (F:RelativeGradientFlow D) {p:CappedCylinder (U:Set P)} {hp:p∈crit} {η ρ:ℝ}
+  {z:EuclideanSpace ℝ (Fin (D.chart p hp).k)}
+  (hf:ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (hη:0<η) (hρ:0<ρ)
+  (hsupp:2*η+18*ρ^2/η<(D.chart p hp).R^2) (hηrm:η≤D.rm p hp^2)
+  (hr₀η:4*(D.chart p hp).r₀^2<η)
+  (Ft:RelativeGradientFlow (twisted (D:=D) (p:=p) (hp:=hp) (z:=z)
+    hf hη hρ hsupp hηrm hr₀η))
+
+/-- CONTROL 1 (expected failure): Codex's frozen `disjoint_spheres_twisted` cannot be fed the REFERENCE inputs
+(non-strict `c ≤ g q - ε`, corridor only through `c`). This is why the faithful weakened statement is needed. -/
+example {q : CappedCylinder (U:Set P)} (hq : q ∈ crit) {ε c : ℝ} (hε : 0 < ε) (hεη : ε ≤ η / 2)
+    (hr₀ε : (D.chart p hp).r₀ ^ 2 ≤ 8 * ε) (hz : ‖z‖ ≤ ρ)
+    (hB : 2 * η + ρ ^ 2 / ε < D.rm p hp ^ 2) (hεq : 2 * ε ≤ (D.chart q hq).R ^ 2)
+    (hc : g p + η < c) (hcq : c ≤ g q - ε)
+    (hlev : ∀ y, g y ∈ Icc (g p + η) c → ∀ p' hp', y ∉ D.smallBall p' hp')
+    (hzF : z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp) :
+    Disjoint (Ft.rightSphere p hp ε c) (Ft.leftSphere q hq ε c) :=
+  disjoint_spheres_twisted (F:=F) (Ft:=Ft) hf hη hρ hsupp hηrm hr₀η hq hε hεη hr₀ε hz hB hεq hc hcq hlev hzF
+
+end Frozen
+
+end Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control

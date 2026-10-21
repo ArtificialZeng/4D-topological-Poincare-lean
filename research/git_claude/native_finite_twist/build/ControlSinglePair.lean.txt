@@ -1,0 +1,33 @@
+import NativeFiniteTwist
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+omit [T2Space P] in
+/-- CONTROL 2 (expected failure): the ONE-pair witness `EqualIndex.exists_sard_z_index_one` for a single target
+`q₀ ∈ Q` does not avoid the images of ALL targets in `Q`; the finite union is genuinely needed. -/
+example {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D) (p : CappedCylinder (U:Set P))
+    (ε c η : ℝ) (hp : p ∈ crit) (Q : Finset (CappedCylinder (U:Set P))) (hQ : ∀ q ∈ Q, q ∈ crit)
+    (hkQ : ∀ q (hq : q ∈ crit), q ∈ Q → (D.chart q hq).k = 1) (hkp : 1 ≤ (D.chart p hp).k)
+    {q₀ : CappedCylinder (U:Set P)} (hq₀ : q₀ ∈ Q) :
+    ∃ z : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖z‖ < 1 ∧
+      ∀ q (hq : q ∈ crit), q ∈ Q → z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp :=
+  EqualIndex.exists_sard_z_index_one F p (hQ q₀ hq₀) ε c η hp (hkQ q₀ (hQ q₀ hq₀) hq₀) hkp one_pos
+
+end Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Control

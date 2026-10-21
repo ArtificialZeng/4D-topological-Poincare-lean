@@ -1,0 +1,104 @@
+import NativeFiniteTwist
+import Lean
+
+set_option pp.deepTerms true
+set_option pp.maxSteps 100000
+
+/-! Strict ALL-owned gate (CL-NATIVE-FINITE-TWIST). It THROWS on a nonstandard axiom dependency, an owned axiom, or
+an unsafe/partial/implementedBy declaration. Two positive checks follow: the weakened local disjointness implies
+Codex's frozen `disjoint_spheres_twisted`, so it is a genuine generalization; and CP0 instantiates at `Q = ∅`. Then
+the terminal types and axioms are printed. -/
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`NativeFiniteTwist]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    if let some idx := env.getModuleIdxFor? n then
+      let moduleName := moduleNames[idx.toNat]!
+      if owned.contains moduleName then
+        let axs ← collectAxioms n
+        unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+        if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+          throwError "Unsafe/partial/implementedBy: {n}"
+        if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+        count := count + 1
+        counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+        liftIO <| IO.println s!"AUDIT\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Check
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+section Generalizes
+variable {D:GradientLikeStrip fiveModel g a b crit}
+  (F:RelativeGradientFlow D) {p:CappedCylinder (U:Set P)} {hp:p∈crit} {η ρ:ℝ}
+  {z:EuclideanSpace ℝ (Fin (D.chart p hp).k)}
+  (hf:ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (hη:0<η) (hρ:0<ρ)
+  (hsupp:2*η+18*ρ^2/η<(D.chart p hp).R^2) (hηrm:η≤D.rm p hp^2)
+  (hr₀η:4*(D.chart p hp).r₀^2<η)
+  (Ft:RelativeGradientFlow (twisted (D:=D) (p:=p) (hp:=hp) (z:=z)
+    hf hη hρ hsupp hηrm hr₀η))
+
+/-- POSITIVE CHECK: the weakened local statement implies Codex's frozen `disjoint_spheres_twisted` (stronger corridor
+up to `g q - ε`, strict `c < g q - ε`), so it is a genuine generalization. -/
+example {q : CappedCylinder (U:Set P)} (hq : q ∈ crit) {ε c : ℝ} (hε : 0 < ε) (hεη : ε ≤ η / 2)
+    (hr₀ε : (D.chart p hp).r₀ ^ 2 ≤ 8 * ε) (hz : ‖z‖ ≤ ρ)
+    (hB : 2 * η + ρ ^ 2 / ε < D.rm p hp ^ 2) (hεq : 2 * ε ≤ (D.chart q hq).R ^ 2)
+    (hc : g p + η < c) (hcq : c < g q - ε)
+    (hlev : ∀ y, g y ∈ Icc (g p + η) (g q - ε) → ∀ p' hp', y ∉ D.smallBall p' hp')
+    (hzF : z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp) :
+    Disjoint (Ft.rightSphere p hp ε c) (Ft.leftSphere q hq ε c) :=
+  FiniteTwist.disjoint_spheres_twisted_le (F:=F) (Ft:=Ft) hf hη hρ hsupp hηrm hr₀η hq hε hεη hr₀ε hz hB hεq hc
+    hcq.le (by linarith [(D.f_mem_Ioo q hq).2]) (fun y hy => hlev y ⟨hy.1, by linarith [hy.2]⟩) hzF
+
+end Generalizes
+
+omit [T2Space P] in
+/-- POSITIVE CHECK: CP0 at the empty target set. -/
+example {D : GradientLikeStrip fiveModel g a b crit} (F : RelativeGradientFlow D) (p : CappedCylinder (U:Set P))
+    (ε c η : ℝ) (hp : p ∈ crit) (hkp : 1 ≤ (D.chart p hp).k) :
+    ∃ z : EuclideanSpace ℝ (Fin (D.chart p hp).k), ‖z‖ < 1 ∧
+      ∀ q (hq : q ∈ crit), q ∈ (∅ : Finset (CappedCylinder (U:Set P))) →
+        z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp :=
+  FiniteTwist.exists_sard_z_finite_index_one F p ε c η hp ∅ (by simp) (by simp) hkp one_pos
+
+end Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.Check
+
+open Poincare4D.NativeRelativeCriticalSwap.FiniteTwist in
+section
+#check @exists_sard_z_finite_index_one
+#check @disjoint_spheres_twisted_le
+#check @exists_native_twist_stage
+#check @exists_native_twist_stage_ends
+#check @Poincare4D.NativeRelativeCriticalSwap.disjoint_spheres_twisted
+end
+
+#print axioms Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_sard_z_finite_index_one
+#print axioms Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.disjoint_spheres_twisted_le
+#print axioms Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage
+#print axioms Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage_ends

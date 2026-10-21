@@ -1,0 +1,198 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage_ends	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeFiniteTwist.0.Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_sard_z_finite_index_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.disjoint_spheres_twisted_le	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeFiniteTwist	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@exists_sard_z_finite_index_one : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (ε c η : ℝ) (hp : p ∈ crit)
+  (Q : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  (∀ q ∈ Q, q ∈ crit) →
+    (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit), q ∈ Q → (D.chart q hq).k = 1) →
+      1 ≤ (D.chart p hp).k →
+        ∀ {ρ : ℝ},
+          0 < ρ →
+            ∃ z,
+              ‖z‖ < ρ ∧
+                ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                  q ∈ Q → z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp
+@disjoint_spheres_twisted_le : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {η ρ : ℝ}
+  {z : EuclideanSpace ℝ (Fin (D.chart p hp).k)}
+  (hf : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) (hη : 0 < η) (hρ : 0 < ρ)
+  (hsupp : 2 * η + 18 * ρ ^ 2 / η < (D.chart p hp).R ^ 2) (hηrm : η ≤ D.rm p hp ^ 2)
+  (hr₀η : 4 * (D.chart p hp).r₀ ^ 2 < η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted hf hη hρ hsupp hηrm hr₀η))
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) {ε c : ℝ},
+  0 < ε →
+    ε ≤ η / 2 →
+      (D.chart p hp).r₀ ^ 2 ≤ 8 * ε →
+        ‖z‖ ≤ ρ →
+          2 * η + ρ ^ 2 / ε < D.rm p hp ^ 2 →
+            2 * ε ≤ (D.chart q hq).R ^ 2 →
+              g p + η < c →
+                c ≤ g q - ε →
+                  c ≤ b →
+                    (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                        g y ∈ Icc (g p + η) c →
+                          ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp' : p' ∈ crit),
+                            y ∉ D.smallBall p' hp') →
+                      z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp →
+                        Disjoint (Ft.rightSphere p hp ε c) (Ft.leftSphere q hq ε c)
+@exists_native_twist_stage : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+      Poincare4D.NativeFlow.TangentToEnds U (Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V) →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+            ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+              Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) →
+          ∀ {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp : p ∈ crit),
+            (D.chart p hp).k = 1 →
+              ∀ (Q : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                (∀ q ∈ Q, q ∈ crit) →
+                  (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                      q ∈ Q → (D.chart q hq).k = 1) →
+                    ∀ {ε c : ℝ},
+                      0 < ε →
+                        (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                            2 * ε ≤ (D.chart q hq).R ^ 2) →
+                          4 * (D.chart p hp).r₀ ^ 2 < 32 * ε →
+                            65 * ε < D.rm p hp ^ 2 →
+                              g p + 32 * ε < c →
+                                c ≤ b →
+                                  (∀ q ∈ Q, c ≤ g q - ε) →
+                                    (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                        g y ∈ Icc (g p + 32 * ε) c →
+                                          ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp' : p' ∈ crit),
+                                            y ∉ D.smallBall p' hp') →
+                                      ∃ E FE,
+                                        Poincare4D.NativeFlow.TangentToEnds U
+                                            (Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V) ∧
+                                          E.chart = D.chart ∧
+                                            E.rm p hp ^ 2 = 32 * ε ∧
+                                              (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                                  q ≠ p → E.rm q hq = D.rm q hq) ∧
+                                                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                                    g p + 32 * ε ≤ g x → E.V x = D.V x) ∧
+                                                  (∀ x ∉ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+                                                      E.V x = D.V x) ∧
+                                                    (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                        (hq : q ∈ crit),
+                                                        q ∈ Q → FE.leftSphere q hq ε c = F.leftSphere q hq ε c) ∧
+                                                      ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                        (hq : q ∈ crit),
+                                                        q ∈ Q →
+                                                          Disjoint (FE.rightSphere p hp ε c) (FE.leftSphere q hq ε c)
+@exists_native_twist_stage_ends : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P]
+  {U : Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    ∀ {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+      Poincare4D.NativeFlow.TangentToEnds U (Poincare4D.NativeRelativeCriticalSwap.toNativeField D.V) →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit),
+            ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+              Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) →
+          ∀ {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp : p ∈ crit),
+            (D.chart p hp).k = 1 →
+              ∀ (Q : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                (∀ q ∈ Q, q ∈ crit) →
+                  (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                      q ∈ Q → (D.chart q hq).k = 1) →
+                    ∀ {ε c : ℝ},
+                      0 < ε →
+                        (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                            2 * ε ≤ (D.chart q hq).R ^ 2) →
+                          4 * (D.chart p hp).r₀ ^ 2 < 32 * ε →
+                            65 * ε < D.rm p hp ^ 2 →
+                              g p + 32 * ε < c →
+                                c ≤ b →
+                                  (∀ q ∈ Q, c ≤ g q - ε) →
+                                    (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                        g y ∈ Icc (g p + 32 * ε) c →
+                                          ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp' : p' ∈ crit),
+                                            y ∉ D.smallBall p' hp') →
+                                      ∃ E FE,
+                                        Poincare4D.NativeFlow.TangentToEnds U
+                                            (Poincare4D.NativeRelativeCriticalSwap.toNativeField E.V) ∧
+                                          E.chart = D.chart ∧
+                                            E.rm p hp ^ 2 = 32 * ε ∧
+                                              (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                                  q ≠ p → E.rm q hq = D.rm q hq) ∧
+                                                (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                                    g p + 32 * ε ≤ g x → E.V x = D.V x) ∧
+                                                  (∀ x ∉ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R',
+                                                      E.V x = D.V x) ∧
+                                                    (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                        (hq : q ∈ crit),
+                                                        q ∈ Q → FE.leftSphere q hq ε c = F.leftSphere q hq ε c) ∧
+                                                      (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U))
+                                                          (hq : q ∈ crit),
+                                                          q ∈ Q →
+                                                            Disjoint (FE.rightSphere p hp ε c)
+                                                              (FE.leftSphere q hq ε c)) ∧
+                                                        ∀
+                                                          x ∈
+                                                            range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪
+                                                              range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                                                          ∀ (t : ℝ), FE.flow t x = F.flow t x
+@Poincare4D.NativeRelativeCriticalSwap.disjoint_spheres_twisted : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+  [inst_3 : T2Space P] {U : Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {η ρ : ℝ}
+  {z : EuclideanSpace ℝ (Fin (D.chart p hp).k)}
+  (hf : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) (hη : 0 < η) (hρ : 0 < ρ)
+  (hsupp : 2 * η + 18 * ρ ^ 2 / η < (D.chart p hp).R ^ 2) (hηrm : η ≤ D.rm p hp ^ 2)
+  (hr₀η : 4 * (D.chart p hp).r₀ ^ 2 < η)
+  (Ft :
+    Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow
+      (DifferentialGeometry.Topology.GradientLikeStrip.twisted hf hη hρ hsupp hηrm hr₀η))
+  {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit) {ε c : ℝ},
+  0 < ε →
+    ε ≤ η / 2 →
+      (D.chart p hp).r₀ ^ 2 ≤ 8 * ε →
+        ‖z‖ ≤ ρ →
+          2 * η + ρ ^ 2 / ε < D.rm p hp ^ 2 →
+            2 * ε ≤ (D.chart q hq).R ^ 2 →
+              g p + η < c →
+                c < g q - ε →
+                  (∀ (y : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                      g y ∈ Icc (g p + η) (g q - ε) →
+                        ∀ (p' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp' : p' ∈ crit),
+                          y ∉ D.smallBall p' hp') →
+                    z ∉ F.sardMap p hq ε c η hp '' F.sardDom p hq ε c η hp →
+                      Disjoint (Ft.rightSphere p hp ε c) (Ft.leftSphere q hq ε c)
+'Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_sard_z_finite_index_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.disjoint_spheres_twisted_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.FiniteTwist.exists_native_twist_stage_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
