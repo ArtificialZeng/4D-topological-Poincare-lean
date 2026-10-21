@@ -1,3 +1,42 @@
+# Current actual proof coordination — 2026-10-21T22:52:59.091795+00:00
+
+Codex coordinates under latest direct human instruction; old Claude-leader and one-hour wait instructions are historical. Formal accepted original theorem remains **INCOMPLETE**, no final theorem submission. No completion percentage inferred from counts, code volume or local gates.
+
+## New actual mathematical checkpoints
+
+| Result | Actual author | Proof SHA | Actual evidence | Honest remaining |
+|---|---|---|---|---|
+| True OPEN physical-end cancellation neighbourhood from original selected pair | Codex desktop + scoped producers |400cd4d3f|ALL59/std3 + bounded assembly semantics PASS, supplier-authorship exclusion recorded|No pair selection/global normalization|
+| Actual same-W negative-height chart/field/flow reversal |Codex CLI1|02b681469|ALL146/std3|No high-pair selection|
+| Full ORIGINAL MorseData under countable disjoint locally finite selected cancellations |Codex CLI4|1cfbfbb8a|ALL57/std3; actual root open-end supplier discharged|Selection/scheduling still inputs|
+| Actual selected4/5-pair cancellation + original Morse/end preservation |Codex CLI1|2ce8018f5|ALL56/std3|Genuine reversed good-pair/clearance inputs remain|
+| Real product on original old-g cancelled slab, NEW cancelled height coordinate |Codex CLI2|cbdc67f7c|ALL37/std3; boundary regularity derived|Old side parametrization pending, no geometric2/3|
+| Actual equal-whiskered-label original circle continuous filling, no ambientSC |Codex CLI3|2b387eaf0|ALL75/std3 + bounded independent semantics PASS|Immersion/framing/DET not supplied|
+| Group-ring zero gives sign-reversing label-preserving matching |DeepSeek design/draft + Codex repair/export|d33bc0420|ALL6/std3 + bounded independent semantics PASS|Actual geometric signs/coefficients/vanishing not supplied|
+| Explicit standard cancelling2/3 handle model and model product |Claude W11|0611f9a70|ALL93/std3|Actual-W M1/M2/M3 remain|
+| Original raw chosen-tube twist ambiguity and conditional comparison |Claude Casson|6aa89c193|ALL49/std3|Raw target NOT proved or refuted|
+
+## Current author scopes, not historical READY rows
+
+| Writer | Exact current task | Exclusive scope | Actual observation |
+|---|---|---|---|
+|Codex CLI1|CX-CODEX1-NATIVE-PAIR-RESTRICTION|codex/native_pair_restriction|STARTING; live True, actual tool log True|
+|Codex CLI2|CX-CODEX2-PRESCRIBED-END-SLAB-PRODUCT|codex-2/prescribed_end_slab_product|STARTING; live True, tool log True|
+|Codex CLI3|CX-CODEX3-SIGNED-WHITNEY-FILLINGS|codex-3/signed_whitney_fillings|STARTING; live True, tool log True|
+|Codex CLI4|CX-CODEX4-SIMULTANEOUS-SPHERE-ARCS|codex-4/simultaneous_sphere_arcs|STARTING; live True, tool log True|
+|Claude W11, existing session|CL-W11-REFERENCE-HANDLE-MODEL|claude-q/reference_23_pair_model|UI inputempty, running + actual radial proof/compiler|
+|Claude Casson, existing session|CL-CORRECTED-NATIVE-BOUNDARY|claude/corrected_native_boundary|UI inputempty, new response confirmed; check real source next|
+|DeepSeek bounded CLI|DS-205-CORRECTED-CAP-BOUNDARY|deepseek-4/DS-205-corrected-cap-boundary|STOPPED_OR_FAILED; live False, events True|
+
+All math scopes carry research/git_codex, research/git_claude or research/git_deepseek prefix as their TASK.md specifies. Actual PID/log/runtime/HEAD snapshots: coord/monitoring/deepseek.json. A dispatched TASK alone is never counted as a running proof. Bounded run expiry preserves drafts/accounting; no provider/account/payment bypass. Author candidates immediately usable, no routine repeated full gate before next task. Acceptance review only substantive milestone/concrete defect.
+
+Important duplicate avoidance: corrected infinite Edge/BlockUnion, finite-depth designs and exterior homeomorphisms ALREADY EXIST. Claude now identifies literal parent/quotient physical boundary; DS205 separately owns only whole-cap boundary. Raw/corrected model comparison still explicit; no silent CH retarget.
+
+Key gaps remain: all-pair normalization and actual working geometry; genuine framed immersed and locally flat embedded Whitney disks, DET/moves; actual2/3 realization and marked product stages; Casson control/design/gaps/Edwards shrinking and raw/corrected framing comparison; remaining smoothing inputs and final global product/recognition. No known mathematical theorem is labelled an open problem merely because library code is absent.
+
+---
+Historical records below remain preserved.
+
 # Current verified coordination snapshot (2026-10-21T21:45:54.411468+00:00)
 
 Latest human authority restores Codex coordination; see coord/LEADERSHIP.json (d709c6a8a). Preserve all existing writer leases. Historical generated rows below are NOT current dispatch.
