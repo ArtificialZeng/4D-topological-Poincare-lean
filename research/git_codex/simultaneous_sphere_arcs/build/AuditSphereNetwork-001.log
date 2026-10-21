@@ -1,0 +1,34 @@
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh._simp_1_2	false	true	#[propext]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_finite_move_fresh	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereNetwork	Poincare4D.SimultaneousSphereArcs.sphere_disjoint_network	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh._simp_1_1	false	true	#[propext]
+AUDIT	SphereNetworkConsumer	Poincare4D.SimultaneousSphereArcs.actualSphereNetworkConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarDisjointNetwork	Poincare4D.SimultaneousSphereArcs.planar_disjoint_network	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereNetwork	Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_point_move	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.simultaneousSheetArcsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.boundaryTrace	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SimultaneousSphereArcsTarget	3
+MODULE	PlanarFinitePointMove	5
+MODULE	PlanarDisjointNetwork	1
+MODULE	SimultaneousSphereNetwork	2
+MODULE	SphereNetworkConsumer	1
+COUNT	12
+GATE_CURRENT	AuditSphereNetwork	0
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget : Prop :=
+∀ (Idx : Type) [Fintype Idx] (e : Idx ⊕ Idx → ↑Poincare4D.CleanSphereArcs.SphereTwo),
+  Function.Injective e →
+    ∃ γ,
+      (∀ (i : Idx), Function.Injective ⇑(γ i)) ∧
+        (∀ (i : Idx), (γ i) 0 = e (Sum.inl i)) ∧
+          (∀ (i : Idx), (γ i) 1 = e (Sum.inr i)) ∧ Pairwise fun i j => Disjoint (Set.range ⇑(γ i)) (Set.range ⇑(γ j))
+Poincare4D.SimultaneousSphereArcs.actualSphereNetworkConsumer : ∀ (Idx : Type) [Fintype Idx]
+  (e : Idx ⊕ Idx → ↑Poincare4D.CleanSphereArcs.SphereTwo),
+  Function.Injective e →
+    ∃ γ,
+      (∀ (i : Idx), Function.Injective ⇑(γ i)) ∧
+        (∀ (i : Idx), (γ i) 0 = e (Sum.inl i)) ∧
+          (∀ (i : Idx), (γ i) 1 = e (Sum.inr i)) ∧ Pairwise fun i j => Disjoint (Set.range ⇑(γ i)) (Set.range ⇑(γ j))

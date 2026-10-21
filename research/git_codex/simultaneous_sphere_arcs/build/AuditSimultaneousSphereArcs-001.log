@@ -1,0 +1,90 @@
+AUDIT	MatchedSheetsConsumer	Poincare4D.SimultaneousSphereArcs.actualMatchedSheetsConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh._simp_1_2	false	true	#[propext]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_finite_move_fresh	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	FiniteMatchingRepresentatives	Poincare4D.SimultaneousSphereArcs.finite_matching_representatives	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereNetwork	Poincare4D.SimultaneousSphereArcs.sphere_disjoint_network	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousOriginalSheets	Poincare4D.SimultaneousSphereArcs.original_sheets_of_endpoint_enumeration	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	FiniteMatchingRepresentatives	Poincare4D.SimultaneousSphereArcs.matchingEndpoints	false	false	#[]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousMatchedSheets	Poincare4D.SimultaneousSphereArcs.simultaneousSheetArcsTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh._simp_1_1	false	true	#[propext]
+AUDIT	SphereNetworkConsumer	Poincare4D.SimultaneousSphereArcs.actualSphereNetworkConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndpointNetworkLemmas	Poincare4D.SimultaneousSphereArcs.original_sheet_network	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EndpointNetworkLemmas	Poincare4D.SimultaneousSphereArcs.network_hit_endpoint	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarDisjointNetwork	Poincare4D.SimultaneousSphereArcs.planar_disjoint_network	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_fin_move_fresh	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereNetwork	Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PlanarFinitePointMove	Poincare4D.SimultaneousSphereArcs.planar_point_move	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.simultaneousSheetArcsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SimultaneousSphereArcsTarget	Poincare4D.SimultaneousSphereArcs.boundaryTrace	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SimultaneousSphereArcsTarget	3
+MODULE	PlanarFinitePointMove	5
+MODULE	PlanarDisjointNetwork	1
+MODULE	SimultaneousSphereNetwork	2
+MODULE	SphereNetworkConsumer	1
+MODULE	EndpointNetworkLemmas	2
+MODULE	FiniteMatchingRepresentatives	2
+MODULE	SimultaneousOriginalSheets	1
+MODULE	SimultaneousMatchedSheets	1
+MODULE	MatchedSheetsConsumer	1
+GATE_IMPORTED	AuditSphereNetwork	0
+COUNT	19
+GATE_CURRENT	AuditSimultaneousSphereArcs	0
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.SimultaneousSphereArcs.simultaneousSphereArcsTarget : Prop :=
+∀ (Idx : Type) [Fintype Idx] (e : Idx ⊕ Idx → ↑Poincare4D.CleanSphereArcs.SphereTwo),
+  Function.Injective e →
+    ∃ γ,
+      (∀ (i : Idx), Function.Injective ⇑(γ i)) ∧
+        (∀ (i : Idx), (γ i) 0 = e (Sum.inl i)) ∧
+          (∀ (i : Idx), (γ i) 1 = e (Sum.inr i)) ∧ Pairwise fun i j => Disjoint (Set.range ⇑(γ i)) (Set.range ⇑(γ j))
+def Poincare4D.SimultaneousSphereArcs.simultaneousSheetArcsTarget.{u} : Prop :=
+∀ (V : Type u) [inst : TopologicalSpace V] [T2Space V] (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Function.Injective ⇑f →
+    Function.Injective ⇑g →
+      (Set.range ⇑f ∩ Set.range ⇑g).Finite →
+        ∀ (mate : ↑(Set.range ⇑f ∩ Set.range ⇑g) → ↑(Set.range ⇑f ∩ Set.range ⇑g)),
+          Function.Involutive mate →
+            (∀ (x : ↑(Set.range ⇑f ∩ Set.range ⇑g)), mate x ≠ x) →
+              ∃ R,
+                (∀ (x : ↑(Set.range ⇑f ∩ Set.range ⇑g)), (x ∈ R ∨ mate x ∈ R) ∧ ¬(x ∈ R ∧ mate x ∈ R)) ∧
+                  ∃ A,
+                    (∀ (i : ↑R), Poincare4D.CleanSphereArcs.SphereSheetArcConclusion f g (↑↑i) (↑(mate ↑i)) (A i)) ∧
+                      Pairwise fun i j =>
+                        Disjoint (Poincare4D.SimultaneousSphereArcs.boundaryTrace (A i))
+                          (Poincare4D.SimultaneousSphereArcs.boundaryTrace (A j))
+Poincare4D.SimultaneousSphereArcs.actualSphereNetworkConsumer : ∀ (Idx : Type) [Fintype Idx]
+  (e : Idx ⊕ Idx → ↑Poincare4D.CleanSphereArcs.SphereTwo),
+  Function.Injective e →
+    ∃ γ,
+      (∀ (i : Idx), Function.Injective ⇑(γ i)) ∧
+        (∀ (i : Idx), (γ i) 0 = e (Sum.inl i)) ∧
+          (∀ (i : Idx), (γ i) 1 = e (Sum.inr i)) ∧ Pairwise fun i j => Disjoint (Set.range ⇑(γ i)) (Set.range ⇑(γ j))
+Poincare4D.SimultaneousSphereArcs.actualMatchedSheetsConsumer : ∀ (V : Type u_1) [inst : TopologicalSpace V] [T2Space V]
+  (f g : C(↑Poincare4D.CleanSphereArcs.SphereTwo, V)),
+  Function.Injective ⇑f →
+    Function.Injective ⇑g →
+      (Set.range ⇑f ∩ Set.range ⇑g).Finite →
+        ∀ (mate : ↑(Set.range ⇑f ∩ Set.range ⇑g) → ↑(Set.range ⇑f ∩ Set.range ⇑g)),
+          Function.Involutive mate →
+            (∀ (x : ↑(Set.range ⇑f ∩ Set.range ⇑g)), mate x ≠ x) →
+              ∃ R,
+                (∀ (x : ↑(Set.range ⇑f ∩ Set.range ⇑g)), (x ∈ R ∨ mate x ∈ R) ∧ ¬(x ∈ R ∧ mate x ∈ R)) ∧
+                  ∃ A,
+                    (∀ (i : ↑R),
+                        (A i).left 0 = ↑↑i ∧
+                          (A i).left 1 = ↑(mate ↑i) ∧
+                            (A i).right 0 = ↑↑i ∧
+                              (A i).right 1 = ↑(mate ↑i) ∧
+                                (∀ (t : ↑unitInterval), (A i).left t ∈ Set.range ⇑f) ∧
+                                  (∀ (t : ↑unitInterval), (A i).right t ∈ Set.range ⇑g) ∧
+                                    (∀ (t : ↑unitInterval),
+                                        t ≠ 0 → t ≠ 1 → (A i).left t ∉ Set.range ⇑f ∩ Set.range ⇑g) ∧
+                                      ∀ (t : ↑unitInterval),
+                                        t ≠ 0 → t ≠ 1 → (A i).right t ∉ Set.range ⇑f ∩ Set.range ⇑g) ∧
+                      Pairwise fun i j =>
+                        Disjoint (Set.range ⇑(A i).left ∪ Set.range ⇑(A i).right)
+                          (Set.range ⇑(A j).left ∪ Set.range ⇑(A j).right)
+'Poincare4D.SimultaneousSphereArcs.actualMatchedSheetsConsumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
