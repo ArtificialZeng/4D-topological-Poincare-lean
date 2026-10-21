@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutBoundaryBijective.lean:196:6: error: unsolved goals
+case pos.fst
+s : Bool
+z : ↑boundary
+hy0 : ↑(↑z).2 = 0
+hx : ↑(↑z).1 ≤ centralFraction
+t : ↑unitInterval := ⟨↑(↑z).1 / centralFraction, ⋯⟩
+p : ↑boundary := ⟨(0, t), ⋯⟩
+⊢ centralFraction * ↑(↑z).1 / centralFraction = ↑(↑z).1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutBoundaryBijective.lean:217:4: error: Type mismatch
+  IsClosed.union
+    (IsClosed.union (IsClosed.union (isClosed_eq hx continuous_const) (isClosed_eq hx continuous_const))
+      (isClosed_eq hy continuous_const))
+    (isClosed_eq hy continuous_const)
+has type
+  IsClosed ({y | ↑y.1 = ?m.72} ∪ {y | ↑y.1 = ?m.88} ∪ {y | ↑y.2 = ?m.104} ∪ {y | ↑y.2 = ?m.120})
+but is expected to have type
+  IsClosed ({a | ↑a.1 = 0} ∪ ({a | ↑a.1 = 1} ∪ ({a | ↑a.2 = 0} ∪ {a | ↑a.2 = 1})))

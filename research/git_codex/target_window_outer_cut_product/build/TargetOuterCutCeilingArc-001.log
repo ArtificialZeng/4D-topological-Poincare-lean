@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean:62:27: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean:96:48: error: unsolved goals
+case false
+w : ↑quarterLift
+hw : (↑w).im = 0
+hb : ↑w ∈ bandHalf
+σ : ℝ := bandXinv (↑w).re
+hσ1 : sI ≤ σ
+hσ2 : σ ≤ cA
+hp : (σ, 2) ∈ Bpar
+⊢ (starRingEnd ℂ) 2 = 2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean:116:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (↑⟨_a, ⋯⟩).2.re = 0
+Error: Application type mismatch: The argument
+  quarter_ceiling_mem_same_cell s ↑w
+has type
+  windowR s ↑((floorSurfHomeo (s ^^ true)).symm (rhoSurf s (quarterMap ↑w))) ∈ cell s false false
+but is expected to have type
+  _a ∈ cell s false false
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+s : Bool
+w : ↑leftLiftEdge
+⊢ (↑⟨windowR s ↑((floorSurfHomeo (s ^^ true)).symm (rhoSurf s (quarterMap ↑w))), ⋯⟩).2.re = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean:123:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => 1 + grooveRadius ≤ archBRadius ↑⟨_a, ⋯⟩
+Error: Application type mismatch: The argument
+  quarter_ceiling_mem_same_cell s ↑w
+has type
+  windowR s ↑((floorSurfHomeo (s ^^ true)).symm (rhoSurf s (quarterMap ↑w))) ∈ cell s false false
+but is expected to have type
+  _a ∈ cell s false false
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+s : Bool
+w : ↑leftLiftEdge
+⊢ 1 + grooveRadius ≤ archBRadius ↑⟨windowR s ↑((floorSurfHomeo (s ^^ true)).symm (rhoSurf s (quarterMap ↑w))), ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutCeilingArc.lean:134:21: error(lean.invalidField): Invalid field `continuous`: The environment does not contain `Function.continuous`, so it is not possible to project the field `continuous` from an expression
+  rhoSurf s
+of type `↑torSurf → ↑torSurf`
