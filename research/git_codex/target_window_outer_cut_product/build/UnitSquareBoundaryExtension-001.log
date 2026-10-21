@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean:35:24: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  h.right
+has type `Real.le✝ ‖(↑z).2‖ 1` which is not a one-constructor inductive type.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean:35:44: error: Invalid projection: Projections extract constructor fields for one-constructor inductive types. The expression
+  h.right
+has type `Real.le✝ ‖(↑z).2‖ 1` which is not a one-constructor inductive type.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean:61:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean:104:31: error: Application type mismatch: The argument
+  Homeomorph.apply_symm_apply squareBall ⟨↑z, sphere_subset_closedBall z.property⟩
+has type
+  squareBall (squareBall.symm ⟨↑z, ⋯⟩) = ⟨↑z, ⋯⟩
+but is expected to have type
+  (fun p => ⟨affine ↑p, ⋯⟩) ((fun z => ⟨squareBall.symm ⟨↑z, ⋯⟩, ⋯⟩) z) = z
+in the application
+  congrArg Subtype.val (Homeomorph.apply_symm_apply squareBall ⟨↑z, sphere_subset_closedBall z.property⟩)

@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:64:13: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_zero`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:66:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  8 * ↑u
+in the target expression
+  (thF' + ↑0 / 2, ↑(outerCutClearance (thF' + ↑0 / 2) + ↑u * (8 - outerCutClearance (thF' + ↑0 / 2))) * I) =
+    (thF', ↑↑((leftFloorHeight s) w) * I)
+
+s : Bool
+w : ↑leftLiftEdge
+u : ↑unitInterval := (leftSourceParameter s).symm w
+hu : (leftSourceParameter s) u = w
+he : (outerCutProduct s) (w, 0) = (outerCutSquare s) (0, u)
+hh : 8 * ↑u = ↑((leftFloorHeight s) w)
+⊢ (thF' + ↑0 / 2, ↑(outerCutClearance (thF' + ↑0 / 2) + ↑u * (8 - outerCutClearance (thF' + ↑0 / 2))) * I) =
+    (thF', ↑↑((leftFloorHeight s) w) * I)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:64:35: warning: This simp argument is unused:
+  zero_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, add_zero, graphHeight, outerCutClearance_floor, zero_add, mul_zero,
+    sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:64:44: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, zero_div, graphHeight, outerCutClearance_floor, zero_add, mul_zero,
+    sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:64:65: warning: This simp argument is unused:
+  outerCutClearance_floor
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, zero_div, add_zero, graphHeight, zero_add, mul_zero, sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:65:4: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, zero_div, add_zero, graphHeight, outerCutClearance_floor, mul_zero,
+    sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:65:13: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, zero_div, add_zero, graphHeight, outerCutClearance_floor, zero_add,
+    sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/TargetOuterCutProduct.lean:65:22: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [unitInterval.coe_zero, zero_div, add_zero, graphHeight, outerCutClearance_floor, zero_add,
+    mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
