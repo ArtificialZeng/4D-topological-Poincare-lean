@@ -1,0 +1,81 @@
+{
+  "status": "AUTHOR_PASS",
+  "checkpoint": "actual p-only raising with produced whole-basin cutoff, original Morse data, native strip/flow and same basin/goodPair",
+  "namespace": "Poincare4D.NativeRelativeCriticalSwap.SingleTargetRaising",
+  "terminals": {
+    "exists_translationShift": {
+      "module": "NativeTranslationIntervalShift",
+      "line": 12
+    },
+    "native_critical_mem_indexZeroBasin": {
+      "module": "NativeSingleTargetRaising",
+      "line": 30
+    },
+    "native_indexZeroBasin_eq_smaller_radius": {
+      "module": "NativeSingleTargetRaising",
+      "line": 41
+    },
+    "exists_native_raising_scalar_radii": {
+      "module": "NativeSingleTargetRaising",
+      "line": 83
+    },
+    "exists_native_single_target_raising_of_basin_cutoff": {
+      "module": "NativeSingleTargetRaising",
+      "line": 199
+    },
+    "exists_native_single_target_raising": {
+      "module": "NativeSingleTargetRaisingFromBasin",
+      "line": 30
+    }
+  },
+  "sources": {
+    "NativeTranslationIntervalShift": "949eb9b47466db7c099cd4d4cc1e80d7b92d08457724b2d0278e2df5a37eab6d",
+    "NativeSingleTargetRaising": "97b080e3b779589712cd388e4f546019347734032557282b193ee0796459954c",
+    "NativeSingleTargetRaisingFromBasin": "62fe3d2b1b025446474c674e85ca5a90147a6cc7b901c40dffd0d95a7b76350e"
+  },
+  "main": {
+    "NativeTranslationIntervalShift": "build/NativeTranslationIntervalShift-001.json",
+    "NativeSingleTargetRaising": "build/NativeSingleTargetRaising-003.json",
+    "NativeSingleTargetRaisingFromBasin": "build/NativeSingleTargetRaisingFromBasin-001.json"
+  },
+  "single_all_owned_gate": "build/AuditRaising-001.json",
+  "all_owned_declarations": 17,
+  "module_counts": {
+    "NativeTranslationIntervalShift": 8,
+    "NativeSingleTargetRaising": 7,
+    "NativeSingleTargetRaisingFromBasin": 2
+  },
+  "axioms_allowed": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "actual_suppliers": {
+    "ClaudeWholeBasinCutoff": "e96526d07d06dda05ecb5bc02eeb7843ad5a70dd",
+    "ClaudeRescale": "aaccfbff82d9fb9ec726c2bffde8d0f6a0ce0262",
+    "DS179": "bb3d80fcc461a8dbac701fa1bb44774483127b89",
+    "nativeUniformAttraction": "existing frozen nativeIndexZeroBasinTube"
+  },
+  "independent_semantics": "NOT_REVIEWED",
+  "human_expert": "NOT_REVIEWED",
+  "original_freedman": "NOT_COMPLETE",
+  "concrete_defects": [],
+  "scope": [
+    "Same original W/g/f₀/f₁ and arbitrary finite critical set; no Boundaryless.",
+    "Final terminal internally invokes the fixed actual whole-basin cutoff producer, with honest index-zero band separation and radius room.",
+    "Whole closed interval scalar translation is constructed, not assumed.",
+    "Explicit Rn/rmn=(oldrm+4oldr₀)/2 in band satisfy genuine raw hconst on all selected closed model balls.",
+    "Literal new function Rearrange.rearranged g μ σ and original Morse data are produced.",
+    "All global critical points and indices preserved; only p critical height changes.",
+    "Support is compact, band-contained and wholly in actual native interior; old physical end neighborhoods lose only K.",
+    "Actual positive time change plus actual uniform attraction preserve entire original p basin despite smaller new target radius.",
+    "Every original nativeGoodPairAt based at p remains true at the same epsilon.",
+    "Both native physical end fields and actual end flows agree for all real times."
+  ],
+  "limits": [
+    "Honest band separation, target room, 4oldr₀<oldrm, actual D/F/hcrit/htan/hint remain inputs.",
+    "This does not assert these inputs exist for every arbitrary wide window.",
+    "No assembled two-point isolation/restriction, cancellation, product, DET, Poincare or original Freedman theorem."
+  ],
+  "failure_history": "All attempts retained. Raising002 had only dependent chart rewrite failures in goodPair transport; applying canonical arm coordinates before chart equality fixed them. Raising003 and actual producer001 clean; single gate001 ALL17/std3/safety."
+}

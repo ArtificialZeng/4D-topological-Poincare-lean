@@ -1,0 +1,274 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeSingleTargetRaising.lean:82:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeRelativeCriticalSwap.SingleTargetRaising.exists_native_raising_scalar_radii`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeSingleTargetRaising.lean:303:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑_a (NativeBridgeArmGeometry.armPt (D₂.chart q hq) ⋯ ε i) ∈ F₂.indexZeroBasin p hp
+Error: Application type mismatch: The argument
+  hD₂chart q hq
+has type
+  (D₂.chart q hq).χ = (D.chart q hq).χ ∧
+    (D₂.chart q hq).k = (D.chart q hq).k ∧
+      (D₂.chart q hq).r₀ = (D.chart q hq).r₀ ∧ (D₂.chart q hq).R' = (D.chart q hq).R' ∧ (D₂.chart q hq).R = Rn q hq
+but is expected to have type
+  _a = (D.chart q hq).χ ∧
+    (D₂.chart q hq).k = (D.chart q hq).k ∧
+      (D₂.chart q hq).r₀ = (D.chart q hq).r₀ ∧ (D₂.chart q hq).R' = (D.chart q hq).R' ∧ (D₂.chart q hq).R = Rn q hq
+in the application
+  (hD₂chart q hq).right
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D₀ : OriginalMorseData U g f₀ f₁
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+hcrit : ∀ (x : ↑(CappedCylinder ↑U)), x ∈ crit ↔ g x ∈ Ioo a b ∧ IsCriticalPointAt nativeModel g x
+htan : NativeFlow.TangentToEnds U (toNativeField D.V)
+hint :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    ∀ x ∈ ↑(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R', nativeModel.IsInteriorPoint x
+a₁ b₁ a₃ b₃ y₁ : ℝ
+ha₁ : a ≤ a₁
+hb₁ : b₁ ≤ b
+h₃ : a₁ < a₃ ∧ b₃ < b₁
+hsep :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∉ Ioo a₁ b₁ → g r + (D.chart r hr).R ^ 2 / 2 < a₁ ∨ b₁ < g r - (D.chart r hr).R ^ 2 / 2
+p : ↑(CappedCylinder ↑U)
+hp : p ∈ crit
+hkp : (D.chart p hp).k = 0
+hpI : g p ∈ Ioo a₁ b₁
+hy₁ : g p < y₁
+hplat : a₃ < g p - D.rm p hp ^ 2 / 2 ∧ y₁ + D.rm p hp ^ 2 / 2 < b₃
+hr₀ : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 4 * (D.chart r hr).r₀ < D.rm r hr
+μ : ↑(CappedCylinder ↑U) → ℝ
+hμ : ContMDiffOn fiveModel 𝓘(ℝ, ℝ) ∞ μ (g ⁻¹' Ioo a₁ b₁)
+hμ01 : ∀ (x : ↑(CappedCylinder ↑U)), μ x ∈ Icc 0 1
+hμV : ∀ x ∈ g ⁻¹' Ioo a₁ b₁, (mfderiv% μ x) (D.V x) = 0
+hμ1 : ∀ x ∈ F.indexZeroBasin p hp, μ x = 1
+hμ0 : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), r ≠ p → g r ∈ Ioo a₁ b₁ → ∀ x ∈ F.indexZeroBasin r hr, μ x = 0
+hμB :
+  ∀ x ∈ ModelWithCorners.boundary ↑(CappedCylinder ↑U), g x ∈ Ioo a₁ b₁ → ∀ᶠ (y : ↑(CappedCylinder ↑U)) in 𝓝 x, μ y = 0
+σ : ℝ → ℝ
+Rn rmn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ
+hσ : ContDiff ℝ ∞ σ
+hσ' : ∀ (t : ℝ), 0 < deriv σ t
+hσid : ∀ t ∉ Ioo a₃ b₃, σ t = t
+hσmaps : MapsTo σ (Ioo a₁ b₁) (Ioo a₁ b₁)
+hσp : σ (g p) = y₁
+hσtrans : ∀ᶠ (t : ℝ) in 𝓝 (g p), σ t = t + (y₁ - g p)
+hRn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 4 * (D.chart r hr).r₀ < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R
+hrmn :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    2 * (D.chart r hr).r₀ < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr
+hRout :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), g r ∉ Ioo a₁ b₁ → Rn r hr = (D.chart r hr).R ∧ rmn r hr = D.rm r hr
+hrmp : D.rm p hp / 2 ≤ rmn p hp
+hpr : rmn p hp = Rn p hp
+hconst :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit) (y : MorseModel 5),
+    morseNorm 5 y ≤ Rn r hr →
+      μ (↑(D.chart r hr).χ y) * (σ (g (↑(D.chart r hr).χ y)) - g (↑(D.chart r hr).χ y)) = μ r * (σ (g r) - g r) ∧
+        μ (↑(D.chart r hr).χ y) * (deriv σ (g (↑(D.chart r hr).χ y)) - 1) = 0
+hg5 : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hμ0local : ∀ r ∈ crit, r ≠ p → g r ∈ Ioo a₁ b₁ → ∀ᶠ (x : ↑(CappedCylinder ↑U)) in 𝓝 r, μ x = 0
+hμplocal : ∀ᶠ (x : ↑(CappedCylinder ↑U)) in 𝓝 p, μ x = 1
+g₂ : ↑(CappedCylinder ↑U) → ℝ := Rearrange.rearranged g μ σ
+hshape : ∀ (x : ↑(CappedCylinder ↑U)), LocalShiftShape g g₂ (y₁ - g p) x
+hg₂5 : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g₂
+hg₂n : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g₂
+K : Set ↑(CappedCylinder ↑U) := tsupport fun x => g₂ x - g x
+hK : IsCompact (tsupport fun x => Rearrange.rearranged g μ σ x - g x)
+hKsub : (tsupport fun x => Rearrange.rearranged g μ σ x - g x) ⊆ g ⁻¹' Icc a₃ b₃
+hKi : ∀ x ∈ tsupport fun x => Rearrange.rearranged g μ σ x - g x, nativeModel.IsInteriorPoint x
+heq : EqOn (Rearrange.rearranged g μ σ) g (tsupport fun x => Rearrange.rearranged g μ σ x - g x)ᶜ
+D₁ : OriginalMorseData U g₂ f₀ f₁ := originalMorseDataOfLocalShift D₀ hK hKi heq hg₂n hshape
+hsame : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g x → x ≠ p → g₂ =ᶠ[𝓝 x] g
+hg₂p : g₂ p = y₁
+D₂ : GradientLikeStrip fiveModel (Rearrange.rearranged g μ σ) a b crit
+hD₂chart :
+  ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+    (D₂.chart p hp).χ = (D.chart p hp).χ ∧
+      (D₂.chart p hp).k = (D.chart p hp).k ∧
+        (D₂.chart p hp).r₀ = (D.chart p hp).r₀ ∧ (D₂.chart p hp).R' = (D.chart p hp).R' ∧ (D₂.chart p hp).R = Rn p hp
+hD₂rm : ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit), D₂.rm p hp = rmn p hp
+φ : ↑(CappedCylinder ↑U) → ℝ
+hφ : Continuous[instTopologicalSpaceSubtype, _] φ
+m M₀ : ℝ
+hm : 0 < m
+hb : ∀ (x : ↑(CappedCylinder ↑U)), m ≤ φ x ∧ φ x ≤ M₀
+hφV : ∀ (x : ↑(CappedCylinder ↑U)), D₂.V x = φ x • D.V x
+left✝¹ : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ φ
+right✝¹ : ∀ (x : ↑(CappedCylinder ↑U)), φ x = (1 + μ x * (deriv σ (g x) - 1))⁻¹
+hendD₂ : ∀ x ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U), D₂.V x = D.V x
+htanD₂ : NativeFlow.TangentToEnds U (toNativeField D.V) → NativeFlow.TangentToEnds U (toNativeField D₂.V)
+hintD₂ :
+  (∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+      ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R', nativeModel.IsInteriorPoint x) →
+    ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+      ∀ x ∈ ↑(D₂.chart p hp).χ '' Metric.ball 0 (D₂.chart p hp).R', nativeModel.IsInteriorPoint x
+htan₂ : NativeFlow.TangentToEnds U (toNativeField D₂.V)
+F₂ : RelativeGradientFlow D₂
+left✝ : NativeFlow.TangentToEnds U (toNativeField D₂.V)
+right✝ :
+  ∀ (x : ↑(CappedCylinder ↑U)), ∃ τ, StrictMono τ ∧ τ 0 = 0 ∧ Surjective τ ∧ ∀ (t : ℝ), F₂.flow t x = F.flow (τ t) x
+hbasin : F₂.indexZeroBasin p hp = F.indexZeroBasin p hp
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+ε : ℝ
+hk0 : (D.chart p hp).k = 0
+hk : (D.chart q hq).k = 1
+i : Fin 2
+hi : ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε i) ∈ F.indexZeroBasin p hp
+hi' : ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε (i + 1)) ∉ F.indexZeroBasin p hp
+⊢ ↑(D₂.chart q hq).χ (NativeBridgeArmGeometry.armPt (D₂.chart q hq) ⋯ ε i) ∈ F₂.indexZeroBasin p hp
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_raising/source/NativeSingleTargetRaising.lean:305:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑_a (NativeBridgeArmGeometry.armPt (D₂.chart q hq) ⋯ ε (i + 1)) ∉ F₂.indexZeroBasin p hp
+Error: Application type mismatch: The argument
+  hD₂chart q hq
+has type
+  (D₂.chart q hq).χ = (D.chart q hq).χ ∧
+    (D₂.chart q hq).k = (D.chart q hq).k ∧
+      (D₂.chart q hq).r₀ = (D.chart q hq).r₀ ∧ (D₂.chart q hq).R' = (D.chart q hq).R' ∧ (D₂.chart q hq).R = Rn q hq
+but is expected to have type
+  _a = (D.chart q hq).χ ∧
+    (D₂.chart q hq).k = (D.chart q hq).k ∧
+      (D₂.chart q hq).r₀ = (D.chart q hq).r₀ ∧ (D₂.chart q hq).R' = (D.chart q hq).R' ∧ (D₂.chart q hq).R = Rn q hq
+in the application
+  (hD₂chart q hq).right
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D₀ : OriginalMorseData U g f₀ f₁
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+hcrit : ∀ (x : ↑(CappedCylinder ↑U)), x ∈ crit ↔ g x ∈ Ioo a b ∧ IsCriticalPointAt nativeModel g x
+htan : NativeFlow.TangentToEnds U (toNativeField D.V)
+hint :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    ∀ x ∈ ↑(D.chart r hr).χ '' Metric.ball 0 (D.chart r hr).R', nativeModel.IsInteriorPoint x
+a₁ b₁ a₃ b₃ y₁ : ℝ
+ha₁ : a ≤ a₁
+hb₁ : b₁ ≤ b
+h₃ : a₁ < a₃ ∧ b₃ < b₁
+hsep :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∉ Ioo a₁ b₁ → g r + (D.chart r hr).R ^ 2 / 2 < a₁ ∨ b₁ < g r - (D.chart r hr).R ^ 2 / 2
+p : ↑(CappedCylinder ↑U)
+hp : p ∈ crit
+hkp : (D.chart p hp).k = 0
+hpI : g p ∈ Ioo a₁ b₁
+hy₁ : g p < y₁
+hplat : a₃ < g p - D.rm p hp ^ 2 / 2 ∧ y₁ + D.rm p hp ^ 2 / 2 < b₃
+hr₀ : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 4 * (D.chart r hr).r₀ < D.rm r hr
+μ : ↑(CappedCylinder ↑U) → ℝ
+hμ : ContMDiffOn fiveModel 𝓘(ℝ, ℝ) ∞ μ (g ⁻¹' Ioo a₁ b₁)
+hμ01 : ∀ (x : ↑(CappedCylinder ↑U)), μ x ∈ Icc 0 1
+hμV : ∀ x ∈ g ⁻¹' Ioo a₁ b₁, (mfderiv% μ x) (D.V x) = 0
+hμ1 : ∀ x ∈ F.indexZeroBasin p hp, μ x = 1
+hμ0 : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), r ≠ p → g r ∈ Ioo a₁ b₁ → ∀ x ∈ F.indexZeroBasin r hr, μ x = 0
+hμB :
+  ∀ x ∈ ModelWithCorners.boundary ↑(CappedCylinder ↑U), g x ∈ Ioo a₁ b₁ → ∀ᶠ (y : ↑(CappedCylinder ↑U)) in 𝓝 x, μ y = 0
+σ : ℝ → ℝ
+Rn rmn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ
+hσ : ContDiff ℝ ∞ σ
+hσ' : ∀ (t : ℝ), 0 < deriv σ t
+hσid : ∀ t ∉ Ioo a₃ b₃, σ t = t
+hσmaps : MapsTo σ (Ioo a₁ b₁) (Ioo a₁ b₁)
+hσp : σ (g p) = y₁
+hσtrans : ∀ᶠ (t : ℝ) in 𝓝 (g p), σ t = t + (y₁ - g p)
+hRn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 4 * (D.chart r hr).r₀ < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R
+hrmn :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    2 * (D.chart r hr).r₀ < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr
+hRout :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), g r ∉ Ioo a₁ b₁ → Rn r hr = (D.chart r hr).R ∧ rmn r hr = D.rm r hr
+hrmp : D.rm p hp / 2 ≤ rmn p hp
+hpr : rmn p hp = Rn p hp
+hconst :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit) (y : MorseModel 5),
+    morseNorm 5 y ≤ Rn r hr →
+      μ (↑(D.chart r hr).χ y) * (σ (g (↑(D.chart r hr).χ y)) - g (↑(D.chart r hr).χ y)) = μ r * (σ (g r) - g r) ∧
+        μ (↑(D.chart r hr).χ y) * (deriv σ (g (↑(D.chart r hr).χ y)) - 1) = 0
+hg5 : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hμ0local : ∀ r ∈ crit, r ≠ p → g r ∈ Ioo a₁ b₁ → ∀ᶠ (x : ↑(CappedCylinder ↑U)) in 𝓝 r, μ x = 0
+hμplocal : ∀ᶠ (x : ↑(CappedCylinder ↑U)) in 𝓝 p, μ x = 1
+g₂ : ↑(CappedCylinder ↑U) → ℝ := Rearrange.rearranged g μ σ
+hshape : ∀ (x : ↑(CappedCylinder ↑U)), LocalShiftShape g g₂ (y₁ - g p) x
+hg₂5 : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g₂
+hg₂n : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g₂
+K : Set ↑(CappedCylinder ↑U) := tsupport fun x => g₂ x - g x
+hK : IsCompact (tsupport fun x => Rearrange.rearranged g μ σ x - g x)
+hKsub : (tsupport fun x => Rearrange.rearranged g μ σ x - g x) ⊆ g ⁻¹' Icc a₃ b₃
+hKi : ∀ x ∈ tsupport fun x => Rearrange.rearranged g μ σ x - g x, nativeModel.IsInteriorPoint x
+heq : EqOn (Rearrange.rearranged g μ σ) g (tsupport fun x => Rearrange.rearranged g μ σ x - g x)ᶜ
+D₁ : OriginalMorseData U g₂ f₀ f₁ := originalMorseDataOfLocalShift D₀ hK hKi heq hg₂n hshape
+hsame : ∀ (x : ↑(CappedCylinder ↑U)), IsCriticalPointAt nativeModel g x → x ≠ p → g₂ =ᶠ[𝓝 x] g
+hg₂p : g₂ p = y₁
+D₂ : GradientLikeStrip fiveModel (Rearrange.rearranged g μ σ) a b crit
+hD₂chart :
+  ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+    (D₂.chart p hp).χ = (D.chart p hp).χ ∧
+      (D₂.chart p hp).k = (D.chart p hp).k ∧
+        (D₂.chart p hp).r₀ = (D.chart p hp).r₀ ∧ (D₂.chart p hp).R' = (D.chart p hp).R' ∧ (D₂.chart p hp).R = Rn p hp
+hD₂rm : ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit), D₂.rm p hp = rmn p hp
+φ : ↑(CappedCylinder ↑U) → ℝ
+hφ : Continuous[instTopologicalSpaceSubtype, _] φ
+m M₀ : ℝ
+hm : 0 < m
+hb : ∀ (x : ↑(CappedCylinder ↑U)), m ≤ φ x ∧ φ x ≤ M₀
+hφV : ∀ (x : ↑(CappedCylinder ↑U)), D₂.V x = φ x • D.V x
+left✝¹ : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ φ
+right✝¹ : ∀ (x : ↑(CappedCylinder ↑U)), φ x = (1 + μ x * (deriv σ (g x) - 1))⁻¹
+hendD₂ : ∀ x ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U), D₂.V x = D.V x
+htanD₂ : NativeFlow.TangentToEnds U (toNativeField D.V) → NativeFlow.TangentToEnds U (toNativeField D₂.V)
+hintD₂ :
+  (∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+      ∀ x ∈ ↑(D.chart p hp).χ '' Metric.ball 0 (D.chart p hp).R', nativeModel.IsInteriorPoint x) →
+    ∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+      ∀ x ∈ ↑(D₂.chart p hp).χ '' Metric.ball 0 (D₂.chart p hp).R', nativeModel.IsInteriorPoint x
+htan₂ : NativeFlow.TangentToEnds U (toNativeField D₂.V)
+F₂ : RelativeGradientFlow D₂
+left✝ : NativeFlow.TangentToEnds U (toNativeField D₂.V)
+right✝ :
+  ∀ (x : ↑(CappedCylinder ↑U)), ∃ τ, StrictMono τ ∧ τ 0 = 0 ∧ Surjective τ ∧ ∀ (t : ℝ), F₂.flow t x = F.flow (τ t) x
+hbasin : F₂.indexZeroBasin p hp = F.indexZeroBasin p hp
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+ε : ℝ
+hk0 : (D.chart p hp).k = 0
+hk : (D.chart q hq).k = 1
+i : Fin 2
+hi : ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε i) ∈ F.indexZeroBasin p hp
+hi' : ↑(D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) hk ε (i + 1)) ∉ F.indexZeroBasin p hp
+⊢ ↑(D₂.chart q hq).χ (NativeBridgeArmGeometry.armPt (D₂.chart q hq) ⋯ ε (i + 1)) ∉ F₂.indexZeroBasin p hp
