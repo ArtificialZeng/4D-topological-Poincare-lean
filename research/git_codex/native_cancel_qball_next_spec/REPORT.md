@@ -1,0 +1,7 @@
+# Next q-side specification result
+
+The exact next missing source consumer after completed finite qRegion exit is `exists_exit_qRegion_face`, reference CancelFlowQ2.lean 158–170, with its internal until-barrier obligation at 121–157. A faithful original-W raw Target is frozen and one-source official435 Target001 exits 0. It fixes SAME C/K/G and GIVEN SAME-field Phi and requires the complete first designated-face conclusion. It does not weaken this to an implication with a successful invariant/stay/first-hit certificate, and does not replace it by unverified whole-qBall or middle-entry behavior.
+
+The target's region definitions are literal reference qLowerExitRegion/qExitSet; the existing Q is imported ONLY from original DS199 Target. At the designated hit time the trajectory remains in Q, so the target correctly allows t=0 for initial face points and does not simultaneously demand an outside-Q endpoint.
+
+This scope is specification preparation only: mathematical proof OPEN, human review NOT_REVIEWED, original objective NOT_COMPLETE. No successor mathematical proof or new dispatch was performed. A separate authorized Claude preparation package contains the cloned original Target, actual environment/wrapper, exact Gate template and task/read allowlist; only its Target was compiled. All prior scopes remain untouched. Leadership/task allocation is transferred according to the user's current Claude handoff, outside this prep.

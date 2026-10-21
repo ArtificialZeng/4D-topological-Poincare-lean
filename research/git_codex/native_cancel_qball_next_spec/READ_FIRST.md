@@ -1,0 +1,11 @@
+# Exact next q-side specification — proof OPEN
+
+The current completed qRegion result supplies only some finite nonnegative time outside Q. Reference CancelFlowQ ends immediately after that theorem. The next actual reference consumer is CancelFlowQ2.lean 121–170: remain in Q until the designated qExitSet, then hit one of its two faces. This is the frozen target here, rather than an unsupported substitution of whole-qBall entry/exit or automatic middle entry.
+
+The exact literal qLowerExitRegion is χq '' {y | N(y)^2≤3ε ∧ σ*uq(y)≤−2*K.δ}; qExitSet is that region union {g≤actual hi₁}. From x∈the ORIGINAL Q, SAME C/K/G and the GIVEN SAME-field Phi, the target produces t≥0, all Icc(0,t) points in Q, all Ico(0,t) points outside qExitSet, and endpoint σ*uq=−2*K.δ or g=hi₁. At t the point is still in closed Q. No desired stay, barrier, first-hit, face, sign or exit premise is added. No Q definition is copied or replaced.
+
+Reference sources: CancelFlowQ2 99–170 is primary. The until/barrier argument is 121–157 and the exact next consumer 158–170. CancelFlowQ 798–816 explains the interval monotonicity consumer of the already actual DS198 positive-square derivative. CancelFlowTools 320–349 is the pure first-time/closed-endpoint route. Reference Boundaryless modules are read/source-port only; do not instantiate them on actual W.
+
+The all-point Q height inequality must be derived from the actual normal form and canonical uB square; the prior geometry record's axis-only height field is not itself the general height fact. Middle entry is later (Q2 178–247) and needs positive-region/product control; this target does not claim it. Q2 708–721 is a static support-carrier case split, not whole-qBall dynamic entry to Q.
+
+Official435 one-source Target001 is clean. No mathematical Main, stub, axiom or target-truth proof was written. The authorized Claude package is separately prepared at /Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_qregion_first_face/ with a byte-identical cloned Target, environment, snapshot wrapper, accurate all-owned/exact-raw Gate template, TASK and bounded read allowlist. The preparer did not start Claude, another model, GUI or CLI dispatch, Git or shared coordination state. The project leadership handoff controls any actual task allocation.
