@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T02:14:04.973178+00:00
+Updated: 2026-10-21T02:15:57.770251+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,8 +43,9 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
-| CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Actual CP0 proof commit b09f57235 and official435 receipt MC0 observed. |
+| CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION | deepseek | CLAIMED | Development pull claim development-pull-e1faea3320f34629b31f224c837ff5d8 |
+| CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING | codex | IN_PROGRESS | Actual global continuous bijective homeomorphism by four original sign reflections, precise quotient seams and all original terminal markings; parent must discharge H+5laws. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -841,7 +842,7 @@ External reservation development-pull-8609740b34374e94b28ec335dbd66a9d: HANDED_O
 External reservation CX-ACTUAL-QUARTER-LIFT-RECTANGLE: AUTHOR_COMPILED_ALL91_STD3_MARKED_SOURCE_CELL — 
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PREFIX: AUTHOR_COMPILED_STABLE_PREFIX_OWNED_AUDIT_AT_FINAL_ASSEMBLY — 
 External reservation CX-TARGET-WINDOW-OUTER-CUT-PRODUCT: AUTHOR_COMPILED_ALL241_STD3_NO_BOUNDARY_CERTIFICATE — 
-External reservation CL-ACTUAL-MULTICHILD-FRAMED: ACTUAL_CP0_CP1_COMMITTED_CP2_RUNNING — 
+External reservation CL-ACTUAL-MULTICHILD-FRAMED: ACTUAL_CP2_CONDITIONAL_MULTICHILD_SUBMITTED_SEMANTIC_REVIEW_RUNNING — 
 External reservation DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION: AUTHOR_COMPILED_ALL36_STD3_HANDOFF_METADATA_RECOVERED — 
 External reservation development-pull-5b1c992feab44e8593639f49e88f3c43: HANDED_OFF — Host handoff blocked; WIP preserved: Not an allowed code/document/build-log path: research/git_deepseek/DS-164-actual-cube-boundary-extension/.gitignore
 External reservation CX-ACTUAL-CHANGED-CUT-ATTACHMENT-STAGE1: AUTHOR_COMPILED_ALL29_STD3_SCOPED_L2 — 
@@ -852,6 +853,9 @@ External reservation CX-ACTUAL-QUARTER-CYLINDER-CUBE: AUTHOR_COMPILED_ALL82_STD3
 External reservation CX-TARGET-WINDOW-SOURCE-CUT-TRACE: AUTHOR_COMPILED_ALL11_STD3 — 
 External reservation DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION: ACTUAL_WHOLE_FINITE_HANDLE_BOUNDARY_EXTENSION_CONSUMER_READY — 
 External reservation development-pull-e1faea3320f34629b31f224c837ff5d8: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS: FROZEN_AUTHOR_COMPILED_PROVIDERS_ASSEMBLED_GATE_PENDING — 
+External reservation CX-TARGET-WINDOW-CUT-END-PREIMAGES: AUTHOR_COMPILED_ALL12_STD3 — 
+External reservation CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING: ACTUAL_H_AND5_MARKINGS_RECEIVED_CONSTRUCTING_TRUE_GLOBAL_GLUE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
