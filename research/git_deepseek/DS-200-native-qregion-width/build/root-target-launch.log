@@ -1,0 +1,22 @@
+@nativeQRegionWidthTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeQRegionWidthTargets.nativeQRegionWidthTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+    (hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q) (C : CanonicalBufferCone D F hp hq ε) (K : NativeFullCancelConsts C.data C.σ ε)
+    (_G : GoodCancelConsts.NativeGood C K hg hε hchart hlt),
+    GoodCancelConsts.νMax C K hg hε hchart hlt ^ 2 =
+        GoodCancelConsts.νm C K ^ 2 + K.τ ^ 2 * (GoodCancelConsts.parameters C K hg hε hchart hlt).uB ^ 2 +
+          2 * K.δ ^ 2 ∧
+      (GoodCancelConsts.parameters C K hg hε hchart hlt).uB ^ 2 + 2 * GoodCancelConsts.νMax C K hg hε hchart hlt ^ 2 <
+        3 * ε
+exit_code=0 receipt=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-200-native-qregion-width/build/NativeQRegionWidthTarget-001.json
