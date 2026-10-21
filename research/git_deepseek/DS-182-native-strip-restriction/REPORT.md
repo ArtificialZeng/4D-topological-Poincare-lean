@@ -149,3 +149,15 @@ These new receipts supersede the source hashes/build numbers above. The genuine
 constructor proof remains DeepSeek's; only declaration cleanup/build/handoff
 recovery is Codex's. This is author-compiled development, not milestone semantic
 acceptance or original-theorem completion.
+
+## Unique specification module transport (Codex integration repair)
+
+A real combined-supplier import exposed that root had dispatched both DS182
+and Claude value-bands using the module basename Target. Lean therefore loaded
+only one of the two different specifications, leaving the other's target
+constant unavailable. This was root's dispatch packaging error, not a mathematical
+proof defect. The exact unchanged DS specification is now source/DS182RestrictionTarget.lean;
+the producer import alone was renamed. Old Target objects are preserved outside
+LEAN_PATH in legacy_objects, all old source bytes remain in Git117b9b39, and
+the previous manifest is retained. Fresh unique-target/main/audit compilations
+all passed; no proof-body change, new axiom, or new mathematical credit.

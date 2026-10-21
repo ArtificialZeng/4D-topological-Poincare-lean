@@ -1,4 +1,4 @@
-import Target
+import DS182RestrictionTarget
 
 /-! DS-182: exact arbitrary finite-subset restriction of a native gradient-like
 strip, with the SAME actual vector field and the SAME actual all-real-time flow.

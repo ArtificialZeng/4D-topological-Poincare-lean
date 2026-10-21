@@ -4,7 +4,7 @@ root=Path(__file__).resolve().parent.parent
 worktree=root.parents[2]
 hashof=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 records=[]
-for module in ['NativeStripRestriction','Target','Audit']:
+for module in ['NativeStripRestriction','DS182RestrictionTarget','Audit']:
     paths=sorted((root/'build').glob(module+'-*.json'))
     assert paths, 'Missing actual compile receipt: '+module
     receipt=json.loads(paths[-1].read_text())
