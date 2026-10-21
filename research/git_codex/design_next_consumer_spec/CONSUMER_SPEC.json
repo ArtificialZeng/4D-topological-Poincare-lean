@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-21",
+  "status": "BOUNDED_CONSUMER_SPEC_WITH_SIGNATURE_CHECKS",
+  "mathematics_proved_in_this_task": false,
+  "first_open_bridge": "Exact reverse boundary trace of each original 4D cap, then each positive-depth original nodeEmbedding, supplying relation reflection from the original root boundary quotient into the preexisting 4D actualRegions quotient.",
+  "false_target_detected": "The all-depth boundarySet iff without 0<d is false at d=0: identity nodeEmbedding meets the whole boundary, whereas coface range omits the attaching-only part.",
+  "source": {
+    "local_freedman": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/sources/freedman1982.txt",
+    "pages": {
+      "396": "Frontier quotient comparison with the 3D Whitehead decomposition quotient.",
+      "394–395": "3D X_n as complete trace of 4D standard slices W_n; Wh4=intersection W_n; K_Q is the 4D quotient.",
+      "393,396–397": "Controlled 6-stage S–B embedding, fixed attaching region and first-four-stage spine, shrinking disjoint-ball geometry.",
+      "398–403": "tau-labelled S(Q), Cantor nested frontiers, radial coherence, 4D torus-times-interval boxes, A/Wh and embedding into K.",
+      "405–406,409,412": "Actual embedded design, gaps and threaded disks, gaps+, protected collar and nullity."
+    }
+  },
+  "exact_objects": {
+    "fourD_handle": "Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n",
+    "fourD_cap": "Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m",
+    "fourD_regions": "Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T",
+    "fourD_quotient": "(Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Space",
+    "boundary_set": "Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet n",
+    "boundary_definition": "norm(base)=FiniteKinkPorts.outerRadius n OR norm(normal)=GlobalSelfPlumbing.normalRadius",
+    "coface": "Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam m",
+    "boundary_regions": "Poincare4D.ActualResidualQuotient.rootActualRegions T",
+    "standard_boundary_regions": "Poincare4D.ActualResidualQuotient.rootStdRegions T"
+  },
+  "existing_commits": {
+    "old_actual_4D_regions_and_InfiniteCorrectedBlockQuotient_last_source_change": "611ef5cffea2c42b666ac9d690cf3b0d47e70126",
+    "full_product": "adad090dbf3356714f7e910651fefdab823f92a1",
+    "finite_root_family": "f792ba63282dde6a5031d180fc1fa35274551290",
+    "complement": "59697c699969780cb8e2b697ed09e6caa29b8bc4",
+    "nonshrinking_quotient": "9b21bb597b99e4a98f0c332e4a859a9ea6a0dc7b",
+    "finite_whole_filling_extension": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5"
+  },
+  "claude_task": {
+    "scope": "New disjoint mathematical scope owned by Claude; root chooses final dispatch name.",
+    "output_sequence": [
+      "Unconditional cap_mem_boundary_iff_coface for arbitrary finite sign, child index, child kink count and every child point.",
+      "Coface-preimage iff for one cap; all-depth coface-preimage theorem and positive-depth boundarySet trace theorem.",
+      "Positive-depth root-boundary preimage of the original 4D region equals the original rootActualRegions region, with d=0 treated separately.",
+      "Exact equivalence between old 4D Related on boundary inclusions and old root-boundary Related.",
+      "Use actual supplied relation iff with DS168 helper to obtain the forced quotient inclusion as a closed embedding and a homeomorphism onto the old 4D quotient boundary image.",
+      "Compose existing rootQuotientHomeomorph inverse with this boundary-image homeomorphism, preserving original branch endpoints, full parentOuterN/rootOuter and exterior formulas."
+    ],
+    "one_cap_target": "forall {n : Nat} (sign : Fin n -> Bool) (k : Fin n) (m : Nat) (x : CompactHandle m), cap sign k m x in boundarySet n iff x in Set.range (cofaceParam m)",
+    "node_target": "forall T d (hd : 0 < d) w x, nodeEmbedding T d w x in boundarySet (rootN T) iff x in Set.range (cofaceParam (T.kinkCount d w))",
+    "relation_target": "forall T (x y : BoundarySphere (rootN T)), (ArbitraryTree.actualRegions T).Related x.val y.val iff (ActualResidualQuotient.rootActualRegions T).Related x y",
+    "quotient_image_target": "forall T, exists J : (rootActualRegions T).Space homeomorphic_to ((ArbitraryTree.actualRegions T).quotientMap '' boundarySet (rootN T)), forall x : BoundarySphere (rootN T), (J (rootActualRegions.quotientMap x)).val = ArbitraryTree.actualRegions.quotientMap x.val",
+    "positive_direction_already_proved": [
+      "ActualMultiChildFramed.cap_cofaceParam",
+      "ActualMultiChildFramed.multiCoface_mem_boundary"
+    ],
+    "reverse_direction_existing_API": [
+      "ArbitraryFinite.filledBlock_child with localChildCoordinates(capCoordinates m x) rewrites the whole actual cap into its real local filled block.",
+      "ActualMultiChildFramed.block_mem_boundary_iff gives the same localPair output normal-edge condition.",
+      "Use (SingleKinkCancellation.cancellation).symm.trans localPair as an actual positive-radius bidisk homeomorphism; do not assume localPair preserves normal coordinates.",
+      "ActualFilledCutBallBoundary.homeomorph_mem_bidiskBoundary_iff pulls membership to the fixed cancellation boundary.",
+      "ActualFilledCutBallBoundary.cell_mem_filledBoundary_iff applies to all closed child coordinates, including seam and corner.",
+      "localChildCoordinates scales the unchanged capCoordinates/baseRescale normal by positive r/normalRadius; cancel the scale, then use cofaceMap/cofaceInv for coface range."
+    ],
+    "pitfalls": [
+      "localPair is arbitraryRadiusMarkedPair with radius changes and a chosen finite pair, not a direct cancellation normal-coordinate formula.",
+      "Do not redo already supplied coface-to-boundary direction.",
+      "Do not exclude child attaching seam normal rim: it belongs to coface range and must remain in the iff.",
+      "Do not use a false d=0 boundary trace equality.",
+      "The resulting closed image is not yet proved to be a topological frontier, a standard slice model, or the completed Freedman design."
+    ],
+    "direct_import_budget": [
+      "ResidualQuotient",
+      "ActualFilledCutBallBoundary",
+      "The actual delivered DS168 helper"
+    ]
+  },
+  "DS168_task": {
+    "assignment": "Root-selected precise generic auxiliary, not the one-cap geometry.",
+    "inputs": [
+      "Two existing Setoids on topological A and B",
+      "An actual ContinuousMap f : C(A,B)",
+      "forall a a', targetRelation (f a) (f a') iff sourceRelation a a'",
+      "CompactSpace A and T2Space of the target quotient, supplied by old Regions in the actual application"
+    ],
+    "outputs": [
+      "Forced Quotient.map f with the exact representative formula",
+      "IsClosedEmbedding of that same quotient map",
+      "Exact range equality: range induced = Quotient.mk targetSetoid '' range f, or the equivalent homeomorphism onto that image"
+    ],
+    "not_to_do": [
+      "Regions infrastructure",
+      "quotient-end API",
+      "exterior restriction",
+      "cap geometry",
+      "shrinking",
+      "desired quotient embedding as input"
+    ]
+  },
+  "signature_validation": {
+    "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/design_next_consumer_spec/SignatureProbe.lean",
+    "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/design_next_consumer_spec/signature-probe.log",
+    "metadata": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/design_next_consumer_spec/signature-probe.json",
+    "compiler": "Official pinned Lean 4.35.0",
+    "exit_code": 0,
+    "imports": [
+      "ResidualQuotient",
+      "ActualFilledCutBallBoundary"
+    ],
+    "targets_typechecked": [
+      "one-cap full boundary iff",
+      "one-cap coface preimage iff",
+      "positive-depth original nodeEmbedding boundary iff",
+      "original 4D/boundary quotient relation reflection",
+      "root actual-boundary quotient homeomorphism onto original 4D quotient boundary image",
+      "root standard-boundary quotient to same image with branch-end and complete parentOuter/rootOuter formulas"
+    ],
+    "assertions_or_proofs_added": false,
+    "objects_emitted": false,
+    "dependencies_recompiled": false,
+    "broad_hash_or_library_scan": false
+  },
+  "remaining_after_this_bridge": [
+    "Actual 4D standard-slice and physical-boundary/Casson-pair qualification",
+    "Controlled Theorem 5.1 S–B embedding from real six-stage towers, preserving the actual first four spines",
+    "tau-labelled S(Q), radial Cantor coherence, 4D boxes/design A/Wh and actual embedded g:Phi->CH",
+    "Actual gaps/gaps+, threaded disks, nullity/collar and subsequent approximation/recognition obligations"
+  ],
+  "git_mutation": false,
+  "old_mathematical_source_modified": false
+}

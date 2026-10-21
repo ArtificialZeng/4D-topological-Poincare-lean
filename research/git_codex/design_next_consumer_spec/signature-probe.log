@@ -1,0 +1,78 @@
+∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (m : ℕ)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m) x ∈ boundarySet n ↔ x ∈ range (cofaceParam m) : Prop
+∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (m : ℕ)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m) x ∈ range (cofaceParam n) ↔
+    x ∈ range (cofaceParam m) : Prop
+∀ (T : LevelTree) (d : ℕ),
+  0 < d →
+    ∀ (w : Vertex T d) (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (T.kinkCount d w)),
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x ∈ boundarySet (rootN T) ↔
+        x ∈ range (cofaceParam (T.kinkCount d w)) : Prop
+∀ (T : LevelTree) (x y : ↑(BoundarySphere (rootN T))),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).Related ↑x ↑y ↔
+    (Poincare4D.ActualResidualQuotient.rootActualRegions T).Related x y : Prop
+∀ (T : LevelTree),
+  ∃ J,
+    ∀ (x : ↑(BoundarySphere (rootN T))),
+      ↑(J ((Poincare4D.ActualResidualQuotient.rootActualRegions T).quotientMap x)) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ↑x : Prop
+Poincare4D.ActualMultiChildFramed.cap_cofaceParam {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (q : ℕ) (a : Parameters) :
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k q) (cofaceParam q a) =
+    Poincare4D.ActualMultiChildFramed.multiCoface sign k a
+Poincare4D.ActualMultiChildFramed.multiCoface_mem_boundary {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (a : Parameters) :
+  Poincare4D.ActualMultiChildFramed.multiCoface sign k a ∈ boundarySet n
+Poincare4D.ActualMultiChildFramed.block_mem_boundary_iff {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.LocalFilled sign k) :
+  (Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair sign)
+        ((Poincare4D.CassonDesignRealization.ArbitraryFinite.filledBlock sign k) x) ∈
+      boundarySet n ↔
+    ‖↑((Poincare4D.CassonDesignRealization.ArbitraryFinite.localPair sign k) x).2‖ =
+      Poincare4D.GlobalSelfPlumbing.normalRadius
+Poincare4D.ActualFilledCutBallBoundary.cell_mem_filledBoundary_iff (negative : Bool) {r : ℝ} (hr : 0 < r)
+  (hle : r ≤ Poincare4D.ExplicitPeriodicTube.radius negative) (z : ↑Poincare4D.ReferenceCancellation.Disk)
+  (w : ↑(Poincare4D.ReferenceCancellation.NormalDisk r)) :
+  DifferentialGeometry.Topology.adjunctionCell (Poincare4D.ReferenceCancellation.attachingInclusion r)
+        (Poincare4D.SingleKinkCancellation.restrictedTube negative hle) (z, w) ∈
+      Poincare4D.ActualFilledCutBallBoundary.filledBoundary negative hr hle ↔
+    ‖↑w‖ = r
+Poincare4D.ActualFilledCutBallBoundary.childPoint_mem_boundary_iff (s : Bool)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 0) :
+  (Poincare4D.CassonDesignRealization.ArbitraryFinite.finitePair (Poincare4D.ActualFilledCutBallBoundary.sgn s))
+        (childPoint (Poincare4D.ActualFilledCutBallBoundary.sgn s) 0 x) ∈
+      boundarySet 1 ↔
+    ‖↑x.2‖ = Poincare4D.GlobalSelfPlumbing.normalRadius
+Poincare4D.ActualFilledCutBallBoundary.homeomorph_mem_bidiskBoundary_iff {a b a' b' : ℝ} (ha : 0 < a) (hb : 0 < b)
+  (ha' : 0 < a') (hb' : 0 < b')
+  (h : Poincare4D.ActualFilledCutBallBoundary.Bidisk a b ≃ₜ Poincare4D.ActualFilledCutBallBoundary.Bidisk a' b')
+  (y : Poincare4D.ActualFilledCutBallBoundary.Bidisk a b) :
+  h y ∈ Poincare4D.ActualFilledCutBallBoundary.bidiskBoundary a' b' ↔
+    y ∈ Poincare4D.ActualFilledCutBallBoundary.bidiskBoundary a b
+Poincare4D.CassonDesignRealization.ArbitraryFinite.filledBlock_child {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (p :
+    ↑Poincare4D.ReferenceCancellation.Disk ×
+      ↑(Poincare4D.ReferenceCancellation.NormalDisk (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))) :
+  (Poincare4D.CassonDesignRealization.ArbitraryFinite.filledBlock sign k)
+      (DifferentialGeometry.Topology.adjunctionCell
+        (Poincare4D.ReferenceCancellation.attachingInclusion (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))
+        (Poincare4D.SingleKinkCancellation.restrictedTube (sign k) ⋯) p) =
+    (Poincare4D.CassonDesignRealization.ArbitraryFinite.filledChild sign k) p
+Poincare4D.CassonDesignRealization.ArbitraryFinite.localChildCoordinates {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  (Poincare4D.FiniteKinkPlumbing.Space fun x => x.elim0) ≃ₜ
+    ↑Poincare4D.ReferenceCancellation.Disk ×
+      ↑(Poincare4D.ReferenceCancellation.NormalDisk (Poincare4D.ExplicitFiniteGeneratorTubes.radius sign k))
+Poincare4D.CassonDesignRealization.ArbitraryFinite.localPair {n : ℕ} (sign : Fin n → Bool) (k : Fin n) :
+  Poincare4D.CassonDesignRealization.ArbitraryFinite.LocalFilled sign k ≃ₜ
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 1
+∀ (T : LevelTree),
+  ∃ J,
+    (∀ (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T)),
+        ↑(J ((Poincare4D.ActualResidualQuotient.rootStdRegions T).endPoint b)) =
+          (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).endPoint b) ∧
+      ∀ (p : Poincare4D.FiniteKinkPorts.OuterTorus (rootN T)),
+        ↑(J
+              ((Poincare4D.ActualResidualQuotient.rootStdRegions T).quotientMap
+                (Poincare4D.ActualMultiChildFramed.parentOuterN p))) =
+          (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap
+            (Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T p) : Prop
