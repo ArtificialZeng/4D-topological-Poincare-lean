@@ -1,0 +1,8 @@
+import NativeReachBottomLeaves
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeBottomLargeProductReturn
+abbrev Target := @NativeReachBottomLeaves.nativeHiFaceLargeProductReturn
+#print Target
+end Poincare4D.NativeRelativeCriticalSwap.NativeBottomLargeProductReturn
