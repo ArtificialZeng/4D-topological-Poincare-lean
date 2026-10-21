@@ -1589507,6 +1589507,33 @@
       "overall_estimate": 47,
       "full_delivery_confidence": 15,
       "original_theorem_complete": false
+    },
+    {
+      "at": "2026-10-21T03:03:23.211803+00:00",
+      "kind": "author_compiled",
+      "task": "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT",
+      "candidate_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21",
+      "record_sha256": "94a5aaac32d95027c6a8263a8e0b54cc225eb6282cda1653ebc54c0196c27ba8"
+    },
+    {
+      "at": "2026-10-21T03:03:23.393058+00:00",
+      "kind": "author_compiled",
+      "task": "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING",
+      "candidate_sha": "adad090dbf3356714f7e910651fefdab823f92a1",
+      "record_sha256": "824563036b896157e974342712575641ce048ab8a4cc435bcca5e6b5b8b3668c"
+    },
+    {
+      "at": "2026-10-21T03:03:23.521603+00:00",
+      "kind": "author_compiled",
+      "task": "CX-ACTUAL-FINITE-WHOLE-FRAMED",
+      "candidate_sha": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5",
+      "record_sha256": "d9506cc097186fc0cb7b1cff2d1b8f2a936578c91906412dc2e52c41c70604ed"
+    },
+    {
+      "at": "2026-10-21T03:03:23.530138+00:00",
+      "kind": "actual_finite_geometry_registration_complete",
+      "original_theorem_complete": false,
+      "legacy_Claude_MC2_is_explicit": true
     }
   ],
   "milestones": [
@@ -1590434,7 +1590461,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-21T02:58:59.617654+00:00",
+  "updated_at": "2026-10-21T03:03:23.530154+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1626351,7 +1626378,22 @@
       "allowed_paths": [
         "research/git_codex/target_window_marked_cell_product/"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+        "CX-TARGET-WINDOW-INNER-CUT-PREFIX",
+        "CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS",
+        "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+        "CX-TARGET-WINDOW-INNER-CUT-PRODUCT",
+        "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+        "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+        "CX-ACTUAL-QUARTER-CYLINDER-CUBE",
+        "CX-TARGET-WINDOW-SOURCE-CUT-TRACE",
+        "CX-TARGET-WINDOW-CUT-END-PREIMAGES",
+        "DS-163-ACTUAL-LITERAL-CELL-FRONTIER",
+        "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION",
+        "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+        "CX-ACTUAL-TARGET-WINDOW-CELL"
+      ],
       "sources": [],
       "state": "SUBMITTED",
       "status": "AUTHOR_COMPILED_ALL475_STD3_ACTUAL_POSITIVE_PRODUCT",
@@ -1626370,7 +1626412,154 @@
         }
       ],
       "candidate_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21",
-      "source_closure_integration_pending": true
+      "source_closure_integration_pending": true,
+      "dependency_contract_history": [
+        {
+          "at": "2026-10-21T03:03:22.417312+00:00",
+          "dependencies": [],
+          "reason": "Replace provisional specifications with actual frozen build providers; legacy Claude MC2 source pinned separately, not fabricated as an author run"
+        }
+      ],
+      "development_candidates": {
+        "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT": {
+          "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT",
+            "candidate_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21",
+            "base_sha": "f863cf908ce0828a61680319804cd24e9b9dbb06",
+            "sources": {
+              "research/git_codex/target_window_marked_cell_product/source/Audit.lean": "5959b388bc547197c5c6dd97ca4eeceaead05029d3697406243fda3b32bc05e2",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCeilingSwapFormula.lean": "3bb33f77ef0ae5dd749a639d072dc00a98713d300388d5e88932ecc07d7f0f48",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCentralAxisEdges.lean": "1bfb9b9ea5ab82822954e21ad25d459b6702750773a3111b33667f5b9aaa9972",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCentralEdgeMarkings.lean": "fb039bbd989e48bd4fc6341763b25fbe294e7d1ff2604068f7837174307d141c",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCutAxisPreimages.lean": "e8f93962c11f0808763eb2e82bb2851af0599e64cc36198fe9da5170219a1284",
+              "research/git_codex/target_window_marked_cell_product/source/TargetCutOuterPreimages.lean": "3235b137121503f691fd21311545b4995faa8f66c71729b59ec7eedbf76a3766",
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorBandReflection.lean": "b0bf30e641053979e1c2f446ec76c4bfee0980f13143ea752bfa88b37f4cb407",
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorPageReflection.lean": "f1e37a4793d14c1891373c42786598256ed09b35c91c494b60d73a646f0d667d",
+              "research/git_codex/target_window_marked_cell_product/source/TargetFloorReflection.lean": "3250ee72462ca1ab9c43a840cbd4e70251b97c595f14982d5a57e791bb2bdcc1",
+              "research/git_codex/target_window_marked_cell_product/source/TargetImaginaryInnerCutProduct.lean": "74fc4188d79484f784ff33e3d3e6f11c0abcda449196aa1ea13945e78d0f552b",
+              "research/git_codex/target_window_marked_cell_product/source/TargetImaginaryOuterCutMarkings.lean": "e9a95b14a136609086b9f6b2f06c66f5905ac8b406f3849820bd00e88477ebf8",
+              "research/git_codex/target_window_marked_cell_product/source/TargetImaginaryOuterCutProduct.lean": "a74bcb591e969d54a09acf573fa3018f631d547fbfb234eb66d82634efa4e439",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerCutBoundaryShape.lean": "64b48ceda91d03c1b014ce2c4b5d998daebdd64d347e69e004d497de0722c73d",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerCutCeilingArc.lean": "5d99049894112ff26cf509b58d25c6632deddde6963ab73c51d9e3bf490b6729",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerCutCeilingImage.lean": "0d81832d1f4d55c7584d663ec49293644379eed9e4cf934090bd427230699d79",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerCutFlattening.lean": "16c9f0f1907849f772975fb2a6441c67f64e6e6da1c4a81428a69fd8b6d464f7",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerCutRectangle.lean": "3fb39ceaf87e16cd62b7f30715fb5b8c4dc9f5a9552800047c79d6d4279afb16",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerFloorArc.lean": "c6dbf1f9b5117992e856d9eff70ebd99daf1eb609d6557907b97fbaff7eafcc1",
+              "research/git_codex/target_window_marked_cell_product/source/TargetInnerFloorHeight.lean": "8429810f0432520eaf1edcc9277317698cbb9743adea0cb5b3cc0ca78ac5ec36",
+              "research/git_codex/target_window_marked_cell_product/source/TargetMarkedCellCeiling.lean": "3019725a25ffacf751df305c0f1327fe028675448d7fc5abfabe59a7793448c5",
+              "research/git_codex/target_window_marked_cell_product/source/TargetMarkedFaceSeparation.lean": "676bfbea78dc2db5da7422b305dafb96b18cb66d6a1aca428dc7895be00c0881",
+              "research/git_codex/target_window_marked_cell_product/source/TargetOuterCylinderEndPreimages.lean": "109f3eaadd72f721d2096c6da14cc9f6a0f8cf21935ff0113c7e4f6cf49fa95a",
+              "research/git_codex/target_window_marked_cell_product/source/TargetPositiveCellProduct.lean": "79d5fcbe0811405af789ac9524ea8be898f7dabef1723a3fe26af99c7ec46fa7",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryContinuity.lean": "f73e4cb10d7c5fb110918400bc08a5a1b96c8482bad418abe0815fc1bcb2fdb9",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryCutPreimages.lean": "567eef53028517c429ddbf675a8c9e8f1ebc7377c1872846c79ca537ec4af6ab",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryEndPreimages.lean": "b4c27dcaee3303d9d6ec99961d5afbc03aaffdce8c222645fcbe3ec491d52380",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryFrontier.lean": "d7ea62c1a3c90473ec1f25b74140aef2dd73eabfd44b9b2cc8b7dbc68b260bde",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryInjective.lean": "ebc856d674612bc3e3961bec38e61bc175d7d6be10a546f98e7516c66816b308",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryOuterPreimage.lean": "4b3eb9faf9525566195df4a8b5ff794111db79a7e715e2ec3cbdfe29b4706d0b",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundarySurjective.lean": "2696e3b3847194d840cd89f37c36cc1be0a3be8a115fa5eafc08a11adf9218c8",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterBoundaryValue.lean": "8d38505090ccb3d18c3de59a551c5bb17d931d4fb993209e34deccd2d753ce75",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterCellProductMarkings.lean": "e5d8c8d8af061a5b04d0bdca18a34e6d137bb8aa729da4b9a856c9fd012b265d",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterMarkedBoundary.lean": "951998cc354f4ac944cbc30abc3adf6d270e93ad006b1eb77dfcefffa40ffebc",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterOuterCylinder.lean": "d875b307a96b1c2220185d657b423721acdb5c325bd8dad8d7483c205c1ba4ff",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterOuterCylinderImage.lean": "e54c577c0ce415b14703860394a288dce83a36aed96509aa001db1b59e3b3c9b",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterSourceBoundary.lean": "d287c31e05180613c732d3212ed4540907070780f9507722408d309808c39318",
+              "research/git_codex/target_window_marked_cell_product/source/TargetQuarterSwap.lean": "c586cd01b572c6fb0f820bc9d3bab42247fb5213c16fd801efa22439474d1e16",
+              "research/git_codex/target_window_marked_cell_product/source/TargetSignedMarkingReflection.lean": "6c4e2b8ecaa9b7acbc5efdac6a4b3103d3c9b2e141a27a28ee155b06089c8cf1"
+            },
+            "build": {
+              "module": "TargetPositiveCellProduct",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source/TargetPositiveCellProduct.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/objects/TargetPositiveCellProduct.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product",
+              "started_at": "2026-10-21T02:12:46.827617+00:00",
+              "finished_at": "2026-10-21T02:12:52.275457+00:00",
+              "exit_code": 0,
+              "source_sha256": "79d5fcbe0811405af789ac9524ea8be898f7dabef1723a3fe26af99c7ec46fa7",
+              "source_sha256_after": "79d5fcbe0811405af789ac9524ea8be898f7dabef1723a3fe26af99c7ec46fa7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/build/TargetPositiveCellProduct-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/objects/TargetPositiveCellProduct.olean",
+              "olean_sha256": "b1c4bbb2694b06e0172e99244b00a225a1d9162937d4e5352d11420a2c36275c",
+              "author_receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/build/TargetPositiveCellProduct-001.json"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PREFIX",
+                "candidate_sha": "3bcdf3e1516699f0e8376bae1c63b5ec2e299b44"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-INNER-CUT-PREFIX",
+                "candidate_sha": "1918eb58411494a95227fd27a43ebc84723acbf4"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS",
+                "candidate_sha": "5b6d09927eb2811fc627a1d25377306ef00df203"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+                "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-INNER-CUT-PRODUCT",
+                "candidate_sha": "c4cab85521d4af0137efb9c61b4956224f4ed73a"
+              },
+              {
+                "task_id": "CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE",
+                "candidate_sha": "7ec9a582a5113a9e1a7d2c2fd5f41c92e4a07ba0"
+              },
+              {
+                "task_id": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+                "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1"
+              },
+              {
+                "task_id": "CX-ACTUAL-QUARTER-CYLINDER-CUBE",
+                "candidate_sha": "71a234b627b23536e25cc21497cb929b1bab8e33"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-SOURCE-CUT-TRACE",
+                "candidate_sha": "abbdde047ff6491b692308aca7c88b165696036a"
+              },
+              {
+                "task_id": "CX-TARGET-WINDOW-CUT-END-PREIMAGES",
+                "candidate_sha": "f863cf908ce0828a61680319804cd24e9b9dbb06"
+              },
+              {
+                "task_id": "DS-163-ACTUAL-LITERAL-CELL-FRONTIER",
+                "candidate_sha": "9b2b1dab1a6ecbbd6f17e402a56d0cdeb667efa0"
+              },
+              {
+                "task_id": "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION",
+                "candidate_sha": "44c036e0fc0e1c5f6fc66f57f438f3786628f082"
+              },
+              {
+                "task_id": "DS-162-ACTUAL-QUARTER-CORNER-MARKINGS",
+                "candidate_sha": "994796beade38db6b86762ed3e5cd2451c9f102d"
+              },
+              {
+                "task_id": "CX-ACTUAL-TARGET-WINDOW-CELL",
+                "candidate_sha": "be8526eb4cfcf6e7b163dad562530419a6c54d9d"
+              }
+            ],
+            "record_sha256": "94a5aaac32d95027c6a8263a8e0b54cc225eb6282cda1653ebc54c0196c27ba8",
+            "recorded_at": "2026-10-21T03:03:23.211763+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21"
+      },
+      "author_compile_receipt_record": "94a5aaac32d95027c6a8263a8e0b54cc225eb6282cda1653ebc54c0196c27ba8",
+      "author_audit_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/build/Audit-001.json",
+      "source_manifest": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_marked_cell_product/source-manifest.json"
     },
     "CX-ACTUAL-RELATIVE-HANDLE-TRACE": {
       "id": "CX-ACTUAL-RELATIVE-HANDLE-TRACE",
@@ -1628505,8 +1628694,7 @@
         "research/git_codex/target_window_signed_quadrant_pasting/"
       ],
       "dependencies": [
-        "CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS",
-        "CX-TARGET-WINDOW-CUT-END-PREIMAGES"
+        "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT"
       ],
       "theorem_statement": "Original FullProductExists s from SAME H:(floorDomain s false false x unitInterval) homeomorphic to literal cell s false false, original floor/rho-ceiling/complete outer clock and both coordinate-cut iff. Final producer of actual H and all5 laws is Codex whole_scalar_normal_splice, already author-compiled; no new original theorem hypothesis accepted.",
       "spec_approved": true,
@@ -1628523,7 +1628711,73 @@
       ],
       "candidate_sha": "adad090dbf3356714f7e910651fefdab823f92a1",
       "observed_at": "2026-10-21T02:58:59.617564+00:00",
-      "source_closure_integration_pending": true
+      "source_closure_integration_pending": true,
+      "dependency_contract_history": [
+        {
+          "at": "2026-10-21T03:03:23.219057+00:00",
+          "dependencies": [
+            "CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS",
+            "CX-TARGET-WINDOW-CUT-END-PREIMAGES"
+          ],
+          "reason": "Replace provisional specifications with actual frozen build providers; legacy Claude MC2 source pinned separately, not fabricated as an author run"
+        }
+      ],
+      "development_candidates": {
+        "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING": {
+          "adad090dbf3356714f7e910651fefdab823f92a1": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING",
+            "candidate_sha": "adad090dbf3356714f7e910651fefdab823f92a1",
+            "base_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21",
+            "sources": {
+              "research/git_codex/target_window_signed_quadrant_pasting/source/Audit.lean": "e2c040cc20f0fde6fa4fddd326c6820cdf516eeab4f0c60a477c9f1cd8aa15f0",
+              "research/git_codex/target_window_signed_quadrant_pasting/source/TargetActualFullProduct.lean": "568f5ff7c8e21e32fd662c5cfd1d255259dbda0d2809f4f3bcfeb8f15401c80e",
+              "research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantBranches.lean": "da35837909d39f5d1b97f055d02c77c3c4ca05b3586687cf382ef1b7643628fa",
+              "research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantLemmas.lean": "081c349599faffc1fca36129d1d35715ea3909a2156e42bfd341a47f83b446fa",
+              "research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantMarkings.lean": "f41a7296c1caeabe138dbf469954de9b997162ab76d140c977fb50afb29bd2fc",
+              "research/git_codex/target_window_signed_quadrant_pasting/source/TargetSignedQuadrantPasting.lean": "282388527cd56daaacb25fae81170435687a1801c03d6405f5d247f6231103bf"
+            },
+            "build": {
+              "module": "TargetActualFullProduct",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source/TargetActualFullProduct.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/objects/TargetActualFullProduct.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting",
+              "started_at": "2026-10-21T02:18:41.035417+00:00",
+              "finished_at": "2026-10-21T02:18:46.070508+00:00",
+              "exit_code": 0,
+              "source_sha256": "568f5ff7c8e21e32fd662c5cfd1d255259dbda0d2809f4f3bcfeb8f15401c80e",
+              "source_sha256_after": "568f5ff7c8e21e32fd662c5cfd1d255259dbda0d2809f4f3bcfeb8f15401c80e",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/build/TargetActualFullProduct-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/objects/TargetActualFullProduct.olean",
+              "olean_sha256": "73cee1a2e30fa24e71d8748ebbdd20f128facc8dda854062dd647fe324377903",
+              "author_receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/build/TargetActualFullProduct-001.json"
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT",
+                "candidate_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21"
+              }
+            ],
+            "record_sha256": "824563036b896157e974342712575641ce048ab8a4cc435bcca5e6b5b8b3668c",
+            "recorded_at": "2026-10-21T03:03:23.393041+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING": "adad090dbf3356714f7e910651fefdab823f92a1"
+      },
+      "author_compile_receipt_record": "824563036b896157e974342712575641ce048ab8a4cc435bcca5e6b5b8b3668c",
+      "author_audit_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/build/Audit-001.json",
+      "source_manifest": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_signed_quadrant_pasting/source-manifest.json"
     },
     "CL-ACTUAL-FINITE-WHOLE-FRAMED": {
       "id": "CL-ACTUAL-FINITE-WHOLE-FRAMED",
@@ -1628567,7 +1628821,10 @@
       "allowed_paths": [
         "research/git_codex/actual_finite_framed_assembly/"
       ],
-      "dependencies": [],
+      "dependencies": [
+        "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING",
+        "DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION"
+      ],
       "source_inputs": [
         "adad090dbf3356714f7e910651fefdab823f92a1",
         "f74f3193d7143f8f8a7187447e5f88f452385839",
@@ -1628588,7 +1628845,78 @@
       ],
       "candidate_sha": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5",
       "observed_at": "2026-10-21T02:58:59.617574+00:00",
-      "source_closure_integration_pending": true
+      "source_closure_integration_pending": true,
+      "dependency_contract_history": [
+        {
+          "at": "2026-10-21T03:03:23.401200+00:00",
+          "dependencies": [],
+          "reason": "Replace provisional specifications with actual frozen build providers; legacy Claude MC2 source pinned separately, not fabricated as an author run"
+        }
+      ],
+      "development_candidates": {
+        "CX-ACTUAL-FINITE-WHOLE-FRAMED": {
+          "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "CX-ACTUAL-FINITE-WHOLE-FRAMED",
+            "candidate_sha": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5",
+            "base_sha": "042f90bad6c430fade3799b9b11853eadf1f3bd4",
+            "sources": {
+              "research/git_codex/actual_finite_framed_assembly/source/ActualFiniteFramedAssembly.lean": "5c61c18d314d32dc418405d2972f21eb777ad94cb47a011e5a13e47c76850cdb",
+              "research/git_codex/actual_finite_framed_assembly/source/ActualWholeFiniteFramedHandle.lean": "ae57c417785fa518488822368fded6ad9ab20c67b8213160de8f5fa01e9b7a1a",
+              "research/git_codex/actual_finite_framed_assembly/source/Audit.lean": "97b887f4dd8ca82b709d4f925209219c1c9097c35b0af01e6f378fa1278b7a6f"
+            },
+            "build": {
+              "module": "ActualWholeFiniteFramedHandle",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/source",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/source/ActualWholeFiniteFramedHandle.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/objects/ActualWholeFiniteFramedHandle.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly",
+              "started_at": "2026-10-21T02:37:47.134538+00:00",
+              "finished_at": "2026-10-21T02:37:51.350263+00:00",
+              "exit_code": 0,
+              "source_sha256": "ae57c417785fa518488822368fded6ad9ab20c67b8213160de8f5fa01e9b7a1a",
+              "source_sha256_after": "ae57c417785fa518488822368fded6ad9ab20c67b8213160de8f5fa01e9b7a1a",
+              "log_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/build/ActualWholeFiniteFramedHandle-002.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/objects/ActualWholeFiniteFramedHandle.olean",
+              "olean_sha256": "09d68e50423aa5a7ffced72b4a6e1295b897bf0e9aedd9db0051d58fed31fef3",
+              "author_receipt_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/build/ActualWholeFiniteFramedHandle-002.json",
+              "inherited_commits": [
+                "f74f3193d7143f8f8a7187447e5f88f452385839"
+              ]
+            },
+            "dependency_pins": [
+              {
+                "task_id": "CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING",
+                "candidate_sha": "adad090dbf3356714f7e910651fefdab823f92a1"
+              },
+              {
+                "task_id": "DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION",
+                "candidate_sha": "b92802081c48f0aa7e569226b6d50900a19c6f8a"
+              }
+            ],
+            "record_sha256": "d9506cc097186fc0cb7b1cff2d1b8f2a936578c91906412dc2e52c41c70604ed",
+            "recorded_at": "2026-10-21T03:03:23.521587+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "CX-ACTUAL-FINITE-WHOLE-FRAMED": "d3689ad25df8ecb85cb74b9d818c76d4b48a41e5"
+      },
+      "author_compile_receipt_record": "d9506cc097186fc0cb7b1cff2d1b8f2a936578c91906412dc2e52c41c70604ed",
+      "author_audit_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/build/Audit-001.json",
+      "source_manifest": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_framed_assembly/source-manifest.json",
+      "legacy_source_binding": {
+        "candidate_sha": "f74f3193d7143f8f8a7187447e5f88f452385839",
+        "source": "Claude MC2 compiler records preserved on author branch; actual strict129 root gate042f90bad, no fabricated Claude author invocation"
+      }
     },
     "CL-ACTUAL-DEPTH-DESIGN": {
       "id": "CL-ACTUAL-DEPTH-DESIGN",
@@ -1630104,6 +1630432,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "af02e61b358a25265f0edd19488e23d7bd3a4f3454f8f9678aa1cb1e49f85f24",
       "updated_at": "2026-10-21T02:21:18.814067+00:00"
+    },
+    "actual-quartercell-original-ceiling-rho-compatibility-and-full-marked-boundary-rectification": {
+      "task_id": "CX-TARGET-WINDOW-MARKED-CELL-PRODUCT",
+      "candidate_sha": "592cb14bb4d5538f1506a36d9ee5cdd7be2a1d21",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "94a5aaac32d95027c6a8263a8e0b54cc225eb6282cda1653ebc54c0196c27ba8",
+      "updated_at": "2026-10-21T03:03:23.211794+00:00"
     }
   },
   "dispatch_context_policy": {
