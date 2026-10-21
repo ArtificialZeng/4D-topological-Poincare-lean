@@ -1,0 +1,372 @@
+AUDIT	_private.NativeUniformPairTubeWidth.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.PairWidth._proof_2	true	true	#[propext]
+AUDIT	_private.NativeUniformPairTubeWidth.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformPairTubeWidth.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.PairWidth	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.exists_uniform_pair_tube_width	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformPairTubeWidth.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.exists_uniform_width	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeUniformPairTubeWidth.0.Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.PairWidth._proof_1	true	true	#[propext]
+MODULE	NativeUniformPairTubeWidth	6
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.exists_uniform_pair_tube_width {P : Type}
+  [TopologicalSpace.{0} P]
+  [@ChartedSpace.{0, 0} Poincare4D.Euclidean4
+      (@PiLp.topologicalSpace.{0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fun i =>
+        @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+      P inst✝]
+  [@IsManifold.{0, 0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+      Poincare4D.Euclidean4
+      (@PiLp.normedAddCommGroup.{0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) fun i => Real.normedAddCommGroup)
+      (@PiLp.normedSpace.{0, 0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (fun i =>
+          @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+        fun i =>
+        @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      Poincare4D.Euclidean4
+      (@UniformSpace.toTopologicalSpace.{0} Poincare4D.Euclidean4
+        (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.Euclidean4
+          (@SeminormedAddCommGroup.toPseudoMetricSpace.{0} Poincare4D.Euclidean4
+            (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Poincare4D.Euclidean4
+              (@PiLp.normedAddCommGroup.{0, 0}
+                (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+                  (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+                    (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                      (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+                    PiLp.innerProductSpace._proof_1))
+                (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+                fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+                fun i => Real.normedAddCommGroup)))))
+      (@modelWithCornersSelf.{0, 0} Real
+        (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField) Poincare4D.Euclidean4
+        (@PiLp.normedAddCommGroup.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) fun i => Real.normedAddCommGroup)
+        (@PiLp.normedSpace.{0, 0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real)
+          fact_one_le_two_ennreal (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+          (@NontriviallyNormedField.toNormedField.{0} Real
+            (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+          (fun i =>
+            @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          fun i =>
+          @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+            (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+              (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+                (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                  (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+            (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike)))
+      (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) P inst✝ inst✝¹]
+  {U : @TopologicalSpace.Opens.{0} P inst✝}
+  {g :
+    @Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+        (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+          (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P (@TopologicalSpace.Opens.instSetLike.{0} P inst✝)
+            U)) →
+      Real}
+  {a b : Real}
+  {crit :
+    Finset.{0}
+      (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+        (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+          (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P (@TopologicalSpace.Opens.instSetLike.{0} P inst✝)
+            U)))}
+  {D :
+    @DifferentialGeometry.Topology.GradientLikeStrip.{0, 0}
+      (@OfNat.ofNat.{0} Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))
+      (ModelProd.{0, 0} Poincare4D.Euclidean4
+        (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      (@instTopologicalSpaceModelProd.{0, 0} Poincare4D.Euclidean4
+        (@PiLp.topologicalSpace.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fun i =>
+          @UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+        (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯)
+        (@instTopologicalSpaceEuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))) ⋯))
+      (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+        (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+          (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P (@TopologicalSpace.Opens.instSetLike.{0} P inst✝)
+            U)))
+      (@instTopologicalSpaceSubtype.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+        (fun x =>
+          @Membership.mem.{0, 0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+            (Set.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+            (@Set.instMembership.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval)))
+            (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+              (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))
+            x)
+        (@instTopologicalSpaceProd.{0, 0} P (@Set.Elem.{0} Real unitInterval) inst✝
+          (@instTopologicalSpaceSubtype.{0} Real
+            (fun x => @Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real) unitInterval x)
+            (@UniformSpace.toTopologicalSpace.{0} Real
+              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)))))
+      (@Poincare4D.CappedBoundary.cappedChartedSpace.{0, 0} Poincare4D.Euclidean4
+        (@PiLp.normedAddCommGroup.{0, 0}
+          (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+            (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+              (@AddMonoidWithOne.toNatCast.{0} ENNReal
+                (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+              PiLp.innerProductSpace._proof_1))
+          (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) (fun x => Real) fact_one_le_two_ennreal
+          (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) fun i => Real.normedAddCommGroup)
+        P inst✝ inst✝¹ U)
+      Poincare4D.ProperMorseHandleCharts.fiveModel ⋯ g a b crit}
+  (F : @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow P inst✝ inst✝¹ inst✝² U g a b crit D)
+  {S :
+    Finset.{0}
+      (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+        (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+          (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P (@TopologicalSpace.Opens.instSetLike.{0} P inst✝)
+            U)))}
+  {ε : Real}
+  (hε : @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) ε)
+  (hpair :
+    ∀
+      (x :
+        Prod.{0, 0}
+          (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+            (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+              (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+          (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+            (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+              (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))),
+      @Membership.mem.{0, 0}
+          (Prod.{0, 0}
+            (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+              (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                  (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+            (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+              (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                  (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+          (Finset.{0}
+            (Prod.{0, 0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+          (@SetLike.instMembership.{0, 0}
+            (Finset.{0}
+              (Prod.{0, 0}
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+            (Prod.{0, 0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+            (@Finset.instSetLike.{0}
+              (Prod.{0, 0}
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))))
+          (@SProd.sprod.{0, 0, 0}
+            (Finset.{0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+            (Finset.{0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+            (Finset.{0}
+              (Prod.{0, 0}
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+            (@Finset.instSProd.{0, 0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+            S S)
+          x →
+        ∃ d0,
+          And
+            (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) d0)
+            (∀ (d : Real),
+              @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))
+                  d →
+                @LE.le.{0} Real Real.instLE d d0 →
+                  @Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.PairWidth✝ P inst✝ inst✝¹ inst✝² U g a b
+                    crit D F ε x d)) :
+  ∃ δ0,
+    And (@LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) δ0)
+      (And (@LE.le.{0} Real Real.instLE δ0 ε)
+        (∀
+          (x :
+            Prod.{0, 0}
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+              (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                  (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                    (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))),
+          @Membership.mem.{0, 0}
+              (Prod.{0, 0}
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                  (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                    (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                      (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+              (Finset.{0}
+                (Prod.{0, 0}
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+              (@SetLike.instMembership.{0, 0}
+                (Finset.{0}
+                  (Prod.{0, 0}
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+                (Prod.{0, 0}
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+                (@Finset.instSetLike.{0}
+                  (Prod.{0, 0}
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))))
+              (@SProd.sprod.{0, 0, 0}
+                (Finset.{0}
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+                (Finset.{0}
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+                (Finset.{0}
+                  (Prod.{0, 0}
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                    (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                      (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                        (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                          (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))))
+                (@Finset.instSProd.{0, 0}
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U)))
+                  (@Set.Elem.{0} (Prod.{0, 0} P (@Set.Elem.{0} Real unitInterval))
+                    (@Poincare4D.ProperCobordism.CappedCylinder.{0} P
+                      (@SetLike.coe.{0, 0} (@TopologicalSpace.Opens.{0} P inst✝) P
+                        (@TopologicalSpace.Opens.instSetLike.{0} P inst✝) U))))
+                S S)
+              x →
+            @Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.PairWidth✝ P inst✝ inst✝¹ inst✝² U g a b crit D
+              F ε x δ0))
+'Poincare4D.NativeRelativeCriticalSwap.UniformPairTubeWidth.exists_uniform_pair_tube_width' depends on axioms: [propext,
+ Classical.choice.{u},
+ Quot.sound.{u}]
