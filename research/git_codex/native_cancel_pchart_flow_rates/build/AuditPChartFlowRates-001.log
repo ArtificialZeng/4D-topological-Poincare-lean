@@ -1,0 +1,70 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.radialDefect_rate	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget._proof_2	false	true	#[propext]
+AUDIT	_private.NativePChartFlowRates.0.Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.coordinate_rate	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativePChartFlowRatesTarget.0.Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.radialDefect_rate_at_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativePChartFlowRatesTarget	9
+MODULE	NativePChartFlowRates	5
+COUNT	14
+NATIVE_PCHART_FLOW_RATES_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.coordinate_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.radialDefect_rate_at_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.pChartFlowRatesTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.PChartFlowRatesAudit.exact_raw_same_field_pchart_rates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.PChartFlowRatesAudit.exact_raw_same_field_pchart_rates : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q)
+  (C : Poincare4D.NativeRelativeCriticalSwap.CanonicalCancelConsts.CanonicalFullCancelConsts D F hp hq ε)
+  (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+  have k :=
+    Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε hchart hlt
+      C;
+  (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (s : ℝ),
+      Φ.toFun s x ∈
+          ↑(D.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε} →
+        have y := fun t => ↑(D.chart p hp).χ.symm (Φ.toFun t x);
+        HasDerivAt y (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k (y s)) s ∧
+          HasDerivAt
+            (fun t =>
+              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (y t) ^ 2 -
+                DifferentialGeometry.Topology.CancelModel.axial k.e₁ (y t) *
+                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (y t))
+            (2 *
+                  DifferentialGeometry.Topology.CancelModel.dot (y s)
+                    (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k (y s)) -
+                DifferentialGeometry.Topology.CancelModel.axial k.e₁
+                    (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k (y s)) *
+                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (y s) -
+              DifferentialGeometry.Topology.CancelModel.axial k.e₁ (y s) *
+                  DifferentialGeometry.Topology.CancelModel.dot (y s)
+                    (Poincare4D.NativeRelativeCriticalSwap.PChartFlowRates.actualPVelocity k (y s)) /
+                DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (y s))
+            s
+NATIVE_PCHART_FLOW_RATES_EXACT_RAW_CONSUMER_PASS
