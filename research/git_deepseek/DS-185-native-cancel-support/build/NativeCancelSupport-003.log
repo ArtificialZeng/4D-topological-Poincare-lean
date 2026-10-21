@@ -1,0 +1,417 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:226:26: error: Application type mismatch: The argument
+  hkp
+has type
+  1 = 0
+but is expected to have type
+  0 = 1
+in the application
+  Nat.zero_ne_one hkp
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:369:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖0‖
+in the target expression
+  g p + 1 / 2 * (‖CellAttachment.posPart ⋯ y‖ ^ 2 - 0 ^ 2) = g p + morseNorm 5 y ^ 2 / 2
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+ε : ℝ
+hε : 0 < ε
+hcst : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+eps1 : ℝ := (rp ^ 2 / 2 + ε) / 2
+eps2 : ℝ := (rq ^ 2 / 2 + ε) / 2
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := min (eps1 - rp ^ 2 / 2) (eps2 - rq ^ 2 / 2) / 2
+mprime : ℝ := 3 / rp + 3 / rq + 1
+lo1 : ℝ := c1 - eta / 4
+lo2 : ℝ := c1 + eta / 4
+hi1 : ℝ := c2 - eta / 4
+hi2 : ℝ := c2 + eta / 4
+rhoA : ℝ := √(2 * eps1 - eta / 2)
+rhoB : ℝ := √(2 * eps1 + eta / 2)
+uA : ℝ := √(2 * eps2 - eta / 2)
+uB : ℝ := √(2 * eps2 + eta / 2)
+hrp : 0 < rp
+hrq : 0 < rq
+h8p : 8 * ε < D.rm p hp ^ 2
+h8q : 8 * ε < D.rm q hq ^ 2
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+he1lo : rp ^ 2 / 2 < eps1
+he1lt : eps1 < ε
+he1pos : 0 < eps1
+he2lo : rq ^ 2 / 2 < eps2
+he2lt : eps2 < ε
+he2pos : 0 < eps2
+hc12 : c1 < c2
+heta_pos : 0 < eta
+heta_left : eta < eps1 - rp ^ 2 / 2
+heta_right : eta < eps2 - rq ^ 2 / 2
+hpq : p ≠ q
+h3rp : 0 < 3 / rp
+h3rq : 0 < 3 / rq
+hm1 : 3 / rp < mprime
+hm2 : 3 / rq < mprime
+hmpos : 0 < mprime
+hthetap : ∀ (y : Fin 5 → ℝ), theta rp y * morseNorm 5 y < mprime
+hthetaq : ∀ (y : Fin 5 → ℝ), theta rq y * morseNorm 5 y < mprime
+heps1_rel : eps1 - rp ^ 2 / 2 = ε - eps1
+heps2_rel : eps2 - rq ^ 2 / 2 = ε - eps2
+heta1 : eta < ε - eps1
+heta2 : eta < ε - eps2
+hc21 : c2 - c1 = g q - g p - eps1 - eps2
+hgap : 2 * eta < c2 - c1
+hlo12 : lo1 < lo2
+hlo2hi1 : lo2 < hi1
+hhi12 : hi1 < hi2
+hradA : 0 < 2 * eps1 - eta / 2
+hradB : 0 < 2 * eps1 + eta / 2
+hradC : 0 < 2 * eps2 - eta / 2
+hradD : 0 < 2 * eps2 + eta / 2
+hrhoA_sq_eq : rhoA ^ 2 = 2 * eps1 - eta / 2
+hrhoB_sq_eq : rhoB ^ 2 = 2 * eps1 + eta / 2
+huA_sq_eq : uA ^ 2 = 2 * eps2 - eta / 2
+huB_sq_eq : uB ^ 2 = 2 * eps2 + eta / 2
+hrhoApos : 0 < rhoA
+hrp_lt_rhoA : rp < rhoA
+hrhoA_lt_rhoB : rhoA < rhoB
+hrhoBpos : 0 < rhoB
+hradB_lt : 2 * eps1 + eta / 2 < 2 * ε
+hrhoB_sq_lt : rhoB ^ 2 < 2 * ε
+hrhoB_lt_rm : rhoB < D.rm p hp
+hrhoB_le_R : rhoB ≤ (D.chart p hp).R
+hannp : 0 < rhoA ∧ rp < rhoA ∧ rhoA < rhoB ∧ rhoB ^ 2 < 2 * ε ∧ rhoB < D.rm p hp ∧ rhoB ≤ (D.chart p hp).R
+huApos : 0 < uA
+hrq_lt_uA : rq < uA
+huA_lt_uB : uA < uB
+huBpos : 0 < uB
+hradD_lt : 2 * eps2 + eta / 2 < 2 * ε
+huB_sq_lt : uB ^ 2 < 2 * ε
+huB_lt_rm : uB < D.rm q hq
+huB_le_R : uB ≤ (D.chart q hq).R
+hannq : 0 < uA ∧ rq < uA ∧ uA < uB ∧ uB ^ 2 < 2 * ε ∧ uB < D.rm q hq ∧ uB ≤ (D.chart q hq).R
+hrhoA_target : rhoA ^ 2 = 2 * (lo1 - g p)
+hrhoB_target : rhoB ^ 2 = 2 * (lo2 - g p)
+huA_target : uA ^ 2 = 2 * (g q - hi2)
+huB_target : uB ^ 2 = 2 * (g q - hi1)
+y : Fin 5 → ℝ
+hyA : rhoA ≤ morseNorm 5 y
+hyB : morseNorm 5 y ≤ rhoB
+hyR : morseNorm 5 y ≤ (D.chart p hp).R
+hneg : ‖CellAttachment.negPart ⋯ y‖ = 0
+hsq : morseNorm 5 y ^ 2 = ‖CellAttachment.posPart ⋯ y‖ ^ 2
+⊢ g p + 1 / 2 * (‖CellAttachment.posPart ⋯ y‖ ^ 2 - 0 ^ 2) = g p + morseNorm 5 y ^ 2 / 2
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:392:63: error: Application type mismatch: The argument
+  hsq
+has type
+  |morseNorm 5 y| ^ 2 = supportUq ⋯ hkq y ^ 2
+but is expected to have type
+  morseNorm 5 y ^ 2 = |supportUq ⋯ hkq y| ^ 2
+in the application
+  (sq_eq_sq₀ (morseNorm_nonneg y) (abs_nonneg (supportUq (D.chart q hq).hk hkq y))).mp hsq
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:395:22: error: Application type mismatch: The argument
+  LT.lt.trans_le huB_lt_rm (D.hrm q hq).right
+has type
+  uB < (D.chart q hq).R
+but is expected to have type
+  uB ≤ (D.chart q hq).R
+in the application
+  LE.le.trans huB (LT.lt.trans_le huB_lt_rm (D.hrm q hq).right)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:406:43: error: Application type mismatch: The argument
+  huB
+has type
+  |supportUq ⋯ hkq y| ≤ uB
+but is expected to have type
+  uB ≤ ?m.5363
+in the application
+  pow_le_pow_left₀ (LT.lt.le huBpos) huB
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:408:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+ε : ℝ
+hε : 0 < ε
+hcst : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+eps1 : ℝ := (rp ^ 2 / 2 + ε) / 2
+eps2 : ℝ := (rq ^ 2 / 2 + ε) / 2
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := min (eps1 - rp ^ 2 / 2) (eps2 - rq ^ 2 / 2) / 2
+mprime : ℝ := 3 / rp + 3 / rq + 1
+lo1 : ℝ := c1 - eta / 4
+lo2 : ℝ := c1 + eta / 4
+hi1 : ℝ := c2 - eta / 4
+hi2 : ℝ := c2 + eta / 4
+rhoA : ℝ := √(2 * eps1 - eta / 2)
+rhoB : ℝ := √(2 * eps1 + eta / 2)
+uA : ℝ := √(2 * eps2 - eta / 2)
+uB : ℝ := √(2 * eps2 + eta / 2)
+hrp : 0 < rp
+hrq : 0 < rq
+h8p : 8 * ε < D.rm p hp ^ 2
+h8q : 8 * ε < D.rm q hq ^ 2
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+he1lo : rp ^ 2 / 2 < eps1
+he1lt : eps1 < ε
+he1pos : 0 < eps1
+he2lo : rq ^ 2 / 2 < eps2
+he2lt : eps2 < ε
+he2pos : 0 < eps2
+hc12 : c1 < c2
+heta_pos : 0 < eta
+heta_left : eta < eps1 - rp ^ 2 / 2
+heta_right : eta < eps2 - rq ^ 2 / 2
+hpq : p ≠ q
+h3rp : 0 < 3 / rp
+h3rq : 0 < 3 / rq
+hm1 : 3 / rp < mprime
+hm2 : 3 / rq < mprime
+hmpos : 0 < mprime
+hthetap : ∀ (y : Fin 5 → ℝ), theta rp y * morseNorm 5 y < mprime
+hthetaq : ∀ (y : Fin 5 → ℝ), theta rq y * morseNorm 5 y < mprime
+heps1_rel : eps1 - rp ^ 2 / 2 = ε - eps1
+heps2_rel : eps2 - rq ^ 2 / 2 = ε - eps2
+heta1 : eta < ε - eps1
+heta2 : eta < ε - eps2
+hc21 : c2 - c1 = g q - g p - eps1 - eps2
+hgap : 2 * eta < c2 - c1
+hlo12 : lo1 < lo2
+hlo2hi1 : lo2 < hi1
+hhi12 : hi1 < hi2
+hradA : 0 < 2 * eps1 - eta / 2
+hradB : 0 < 2 * eps1 + eta / 2
+hradC : 0 < 2 * eps2 - eta / 2
+hradD : 0 < 2 * eps2 + eta / 2
+hrhoA_sq_eq : rhoA ^ 2 = 2 * eps1 - eta / 2
+hrhoB_sq_eq : rhoB ^ 2 = 2 * eps1 + eta / 2
+huA_sq_eq : uA ^ 2 = 2 * eps2 - eta / 2
+huB_sq_eq : uB ^ 2 = 2 * eps2 + eta / 2
+hrhoApos : 0 < rhoA
+hrp_lt_rhoA : rp < rhoA
+hrhoA_lt_rhoB : rhoA < rhoB
+hrhoBpos : 0 < rhoB
+hradB_lt : 2 * eps1 + eta / 2 < 2 * ε
+hrhoB_sq_lt : rhoB ^ 2 < 2 * ε
+hrhoB_lt_rm : rhoB < D.rm p hp
+hrhoB_le_R : rhoB ≤ (D.chart p hp).R
+hannp : 0 < rhoA ∧ rp < rhoA ∧ rhoA < rhoB ∧ rhoB ^ 2 < 2 * ε ∧ rhoB < D.rm p hp ∧ rhoB ≤ (D.chart p hp).R
+huApos : 0 < uA
+hrq_lt_uA : rq < uA
+huA_lt_uB : uA < uB
+huBpos : 0 < uB
+hradD_lt : 2 * eps2 + eta / 2 < 2 * ε
+huB_sq_lt : uB ^ 2 < 2 * ε
+huB_lt_rm : uB < D.rm q hq
+huB_le_R : uB ≤ (D.chart q hq).R
+hannq : 0 < uA ∧ rq < uA ∧ uA < uB ∧ uB ^ 2 < 2 * ε ∧ uB < D.rm q hq ∧ uB ≤ (D.chart q hq).R
+hrhoA_target : rhoA ^ 2 = 2 * (lo1 - g p)
+hrhoB_target : rhoB ^ 2 = 2 * (lo2 - g p)
+huA_target : uA ^ 2 = 2 * (g q - hi2)
+huB_target : uB ^ 2 = 2 * (g q - hi1)
+hp_ann : ∀ (y : Fin 5 → ℝ), rhoA ≤ morseNorm 5 y → morseNorm 5 y ≤ rhoB → g (↑(D.chart p hp).χ y) ∈ Icc lo1 lo2
+y : Fin 5 → ℝ
+hpos : CellAttachment.posPart ⋯ y = 0
+huA : uA ≤ |supportUq ⋯ hkq y|
+huB : |supportUq ⋯ hkq y| ≤ uB
+hsq : morseNorm 5 y ^ 2 = supportUq ⋯ hkq y ^ 2
+hnorm_eq : morseNorm 5 y = |supportUq ⋯ hkq y|
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hqform : g (↑(D.chart q hq).χ y) = g q - supportUq ⋯ hkq y ^ 2 / 2
+hAsq : uA ^ 2 ≤ supportUq ⋯ hkq y ^ 2
+hBsq : supportUq ⋯ hkq y ^ 2 ≤ uB ^ 2
+⊢ c2 + eta * (-1 / 4) = g q + uB ^ 2 * (-1 / 2)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:411:43: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+hkp : (D.chart p hp).k = 0
+hkq : (D.chart q hq).k = 1
+ε : ℝ
+hε : 0 < ε
+hcst : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+eps1 : ℝ := (rp ^ 2 / 2 + ε) / 2
+eps2 : ℝ := (rq ^ 2 / 2 + ε) / 2
+c1 : ℝ := g p + eps1
+c2 : ℝ := g q - eps2
+eta : ℝ := min (eps1 - rp ^ 2 / 2) (eps2 - rq ^ 2 / 2) / 2
+mprime : ℝ := 3 / rp + 3 / rq + 1
+lo1 : ℝ := c1 - eta / 4
+lo2 : ℝ := c1 + eta / 4
+hi1 : ℝ := c2 - eta / 4
+hi2 : ℝ := c2 + eta / 4
+rhoA : ℝ := √(2 * eps1 - eta / 2)
+rhoB : ℝ := √(2 * eps1 + eta / 2)
+uA : ℝ := √(2 * eps2 - eta / 2)
+uB : ℝ := √(2 * eps2 + eta / 2)
+hrp : 0 < rp
+hrq : 0 < rq
+h8p : 8 * ε < D.rm p hp ^ 2
+h8q : 8 * ε < D.rm q hq ^ 2
+B :
+  have rp := (D.chart p hp).r₀;
+  have rq := (D.chart q hq).r₀;
+  have ε₁ := (rp ^ 2 / 2 + ε) / 2;
+  have ε₂ := (rq ^ 2 / 2 + ε) / 2;
+  have c₁ := g p + ε₁;
+  have c₂ := g q - ε₂;
+  have η := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2;
+  have ρa := (2 * rp + √(2 * ε₁)) / 3;
+  have ρb := (rp + 2 * √(2 * ε₁)) / 3;
+  have ua := (2 * rq + √(2 * ε₂)) / 3;
+  have ub := (rq + 2 * √(2 * ε₂)) / 3;
+  have m := 2 / rp + 2 / rq + 1;
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq rp rq ε₁ ε₂ c₁ c₂ η ρa ρb ua ub m
+he1lo : rp ^ 2 / 2 < eps1
+he1lt : eps1 < ε
+he1pos : 0 < eps1
+he2lo : rq ^ 2 / 2 < eps2
+he2lt : eps2 < ε
+he2pos : 0 < eps2
+hc12 : c1 < c2
+heta_pos : 0 < eta
+heta_left : eta < eps1 - rp ^ 2 / 2
+heta_right : eta < eps2 - rq ^ 2 / 2
+hpq : p ≠ q
+h3rp : 0 < 3 / rp
+h3rq : 0 < 3 / rq
+hm1 : 3 / rp < mprime
+hm2 : 3 / rq < mprime
+hmpos : 0 < mprime
+hthetap : ∀ (y : Fin 5 → ℝ), theta rp y * morseNorm 5 y < mprime
+hthetaq : ∀ (y : Fin 5 → ℝ), theta rq y * morseNorm 5 y < mprime
+heps1_rel : eps1 - rp ^ 2 / 2 = ε - eps1
+heps2_rel : eps2 - rq ^ 2 / 2 = ε - eps2
+heta1 : eta < ε - eps1
+heta2 : eta < ε - eps2
+hc21 : c2 - c1 = g q - g p - eps1 - eps2
+hgap : 2 * eta < c2 - c1
+hlo12 : lo1 < lo2
+hlo2hi1 : lo2 < hi1
+hhi12 : hi1 < hi2
+hradA : 0 < 2 * eps1 - eta / 2
+hradB : 0 < 2 * eps1 + eta / 2
+hradC : 0 < 2 * eps2 - eta / 2
+hradD : 0 < 2 * eps2 + eta / 2
+hrhoA_sq_eq : rhoA ^ 2 = 2 * eps1 - eta / 2
+hrhoB_sq_eq : rhoB ^ 2 = 2 * eps1 + eta / 2
+huA_sq_eq : uA ^ 2 = 2 * eps2 - eta / 2
+huB_sq_eq : uB ^ 2 = 2 * eps2 + eta / 2
+hrhoApos : 0 < rhoA
+hrp_lt_rhoA : rp < rhoA
+hrhoA_lt_rhoB : rhoA < rhoB
+hrhoBpos : 0 < rhoB
+hradB_lt : 2 * eps1 + eta / 2 < 2 * ε
+hrhoB_sq_lt : rhoB ^ 2 < 2 * ε
+hrhoB_lt_rm : rhoB < D.rm p hp
+hrhoB_le_R : rhoB ≤ (D.chart p hp).R
+hannp : 0 < rhoA ∧ rp < rhoA ∧ rhoA < rhoB ∧ rhoB ^ 2 < 2 * ε ∧ rhoB < D.rm p hp ∧ rhoB ≤ (D.chart p hp).R
+huApos : 0 < uA
+hrq_lt_uA : rq < uA
+huA_lt_uB : uA < uB
+huBpos : 0 < uB
+hradD_lt : 2 * eps2 + eta / 2 < 2 * ε
+huB_sq_lt : uB ^ 2 < 2 * ε
+huB_lt_rm : uB < D.rm q hq
+huB_le_R : uB ≤ (D.chart q hq).R
+hannq : 0 < uA ∧ rq < uA ∧ uA < uB ∧ uB ^ 2 < 2 * ε ∧ uB < D.rm q hq ∧ uB ≤ (D.chart q hq).R
+hrhoA_target : rhoA ^ 2 = 2 * (lo1 - g p)
+hrhoB_target : rhoB ^ 2 = 2 * (lo2 - g p)
+huA_target : uA ^ 2 = 2 * (g q - hi2)
+huB_target : uB ^ 2 = 2 * (g q - hi1)
+hp_ann : ∀ (y : Fin 5 → ℝ), rhoA ≤ morseNorm 5 y → morseNorm 5 y ≤ rhoB → g (↑(D.chart p hp).χ y) ∈ Icc lo1 lo2
+y : Fin 5 → ℝ
+hpos : CellAttachment.posPart ⋯ y = 0
+huA : uA ≤ |supportUq ⋯ hkq y|
+huB : |supportUq ⋯ hkq y| ≤ uB
+hsq : morseNorm 5 y ^ 2 = supportUq ⋯ hkq y ^ 2
+hnorm_eq : morseNorm 5 y = |supportUq ⋯ hkq y|
+hyR : morseNorm 5 y ≤ (D.chart q hq).R
+hqform : g (↑(D.chart q hq).χ y) = g q - supportUq ⋯ hkq y ^ 2 / 2
+hAsq : uA ^ 2 ≤ supportUq ⋯ hkq y ^ 2
+hBsq : supportUq ⋯ hkq y ^ 2 ≤ uB ^ 2
+h_hi1 : hi1 = g q - uB ^ 2 / 2
+⊢ c2 + eta * (1 / 4) = g q + uA ^ 2 * (-1 / 2)
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/source/NativeCancelSupport.lean:424:2: error: `dsimp` made no progress
