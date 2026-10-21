@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_4d_fiber_compactification/ControlCP02.lean:17:2: error: Type mismatch
+  val_image_branchFiber T b
+has type
+  Subtype.val '' (ActualResidualQuotient.rootActualRegions T).branchFiber b =
+    (CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ∩ boundarySet (rootN T)
+but is expected to have type
+  (CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ⊆ boundarySet (rootN T)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_4d_fiber_compactification/ControlCP02.lean:24:2: error: Type mismatch
+  preimage_boundaryImage T
+has type
+  (CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ⁻¹'
+      (CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap '' boundarySet (rootN T) =
+    boundarySet (rootN T) ∪ (CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet
+but is expected to have type
+  (CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ⁻¹'
+      (CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap '' boundarySet (rootN T) =
+    boundarySet (rootN T)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_4d_fiber_compactification/ControlCP02.lean:28:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  CompactSpace ↑(openPiece T)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_4d_fiber_compactification/ControlCP02.lean:26:0: warning: Definition `Poincare4D.ActualFiberCompactification.control_open_compact` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.

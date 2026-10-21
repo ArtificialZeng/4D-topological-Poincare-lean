@@ -1,0 +1,93 @@
+AUDIT	Poincare4D.ActualFiberCompactification.quotientMap_openPieceHomeomorph_symm	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.isOpen_openPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_10	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.image_openPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_11	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_13	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.val_image_limitSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_12	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph_apply	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.val_image_branchFiber	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph_symm_mk	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.quotientOpenPiece_subset_exterior	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.image_limitSet_subset	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_6	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.mem_quotientOpenPiece_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.isOpen_quotientOpenPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPieceHomeomorph._proof_5	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPiece_subset_exterior	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.preimage_boundaryImage	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.nonempty_branchFiber_inter_boundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.quotientOpenPiece	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualFiberCompactification.openPiece_singleton	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	FiberBoundaryTrace	31
+COUNT	31
+STD3	#[propext, Classical.choice, Quot.sound]
+val_image_branchFiber : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T)),
+  Subtype.val '' (Poincare4D.ActualResidualQuotient.rootActualRegions T).branchFiber b =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+nonempty_branchFiber_inter_boundary : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (b : ↑(Poincare4D.ActualResidualQuotient.TreeBranch T)),
+  ((Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).branchFiber b ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)).Nonempty
+val_image_limitSet : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Subtype.val '' (Poincare4D.ActualResidualQuotient.rootActualRegions T).limitSet =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+image_limitSet_subset : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet ⊆
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+preimage_boundaryImage : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ⁻¹'
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ''
+        Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) =
+    Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) ∪
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).limitSet
+image_openPiece : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap '' openPiece T = quotientOpenPiece T
+openPiece_singleton : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  {x : Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T},
+  x ∈ openPiece T →
+    ∀ (y : Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T),
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap y =
+          (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap x ↔
+        y = x
+openPieceHomeomorph : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) → ↑(openPiece T) ≃ₜ ↑(quotientOpenPiece T)
+openPieceHomeomorph_apply : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (x : ↑(openPiece T)),
+  ↑((openPieceHomeomorph T) x) = (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ↑x
+openPieceHomeomorph_symm_mk : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) (hx : x ∈ openPiece T),
+  ↑((openPieceHomeomorph T).symm
+        ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap x, ⋯⟩) =
+    x
+quotientMap_openPieceHomeomorph_symm : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (y : ↑(quotientOpenPiece T)),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.actualRegions T).quotientMap ↑((openPieceHomeomorph T).symm y) = ↑y
+'Poincare4D.ActualFiberCompactification.val_image_branchFiber' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.nonempty_branchFiber_inter_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.val_image_limitSet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiberCompactification.preimage_boundaryImage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiberCompactification.image_openPiece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiberCompactification.openPieceHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualFiberCompactification.openPieceHomeomorph_symm_mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
