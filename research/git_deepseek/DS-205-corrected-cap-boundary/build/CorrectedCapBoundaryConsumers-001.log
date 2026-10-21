@@ -1,0 +1,39 @@
+'Poincare4D.CorrectedCapBoundaryConsumers.exact_raw_consumer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.CorrectedCapBoundaryConsumers.exact_expanded_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CorrectedCapBoundary.cap_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem Poincare4D.CorrectedCapBoundary.cap_boundary : ∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (q : ℕ)
+  (x : CompactHandle q),
+  ‖↑((cap sign k q) x).1‖ = FiniteKinkPorts.outerRadius n ∨ ‖↑((cap sign k q) x).2‖ = normalRadius ↔
+    ‖↑x.2‖ = normalRadius :=
+fun n sign k q x =>
+  have h := ActualBoundaryTrace.cap_mem_boundary_iff sign k q x;
+  have hrange :=
+    {
+      mp := fun a =>
+        Exists.casesOn a fun a h_1 =>
+          Eq.ndrec (motive := fun x =>
+            ((cap sign k q) x ∈ ActualSignedRamifiedDesignBridge.boundarySet n ↔
+                x ∈ Set.range (ActualSignedRamifiedDesignBridge.cofaceParam q)) →
+              ‖↑x.2‖ = normalRadius)
+            (fun h => ActualMultiChildFramed.cofaceParam_normal q a) h_1 h,
+      mpr := ActualBoundaryTrace.mem_range_cofaceParam_of_normal x };
+  Eq.mpr
+    (id
+      (congr
+        (congrArg Iff
+          (congrArg (Or (‖↑((cap sign k q) x).1‖ = FiniteKinkPorts.outerRadius n))
+            (congrArg (Eq ‖↑((cap sign k q) x).2‖) (one_div 8))))
+        (congrArg (Eq ‖↑x.2‖) (one_div 8))))
+    (Eq.mp
+      (congr
+        (congrArg Iff
+          (congrFun'
+            (congrArg Membership.mem
+              (congrArg Set.ofPred
+                (funext fun x =>
+                  congrArg (Or (‖↑x.1‖ = FiniteKinkPorts.outerRadius n)) (congrArg (Eq ‖↑x.2‖) (one_div 8)))))
+            ((cap sign k q) x)))
+        (congrArg (Eq ‖↑x.2‖) (one_div 8)))
+      (Iff.trans h hrange))

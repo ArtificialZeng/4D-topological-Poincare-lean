@@ -1,0 +1,5 @@
+capBoundaryTarget : Prop
+def Poincare4D.CorrectedCapBoundaryTargets.capBoundaryTarget : Prop :=
+∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n) (q : ℕ) (x : CompactHandle q),
+  ‖↑((cap sign k q) x).1‖ = FiniteKinkPorts.outerRadius n ∨ ‖↑((cap sign k q) x).2‖ = normalRadius ↔
+    ‖↑x.2‖ = normalRadius

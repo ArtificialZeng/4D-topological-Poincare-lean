@@ -1,0 +1,8 @@
+import CapBoundaryTrace
+
+#check Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff
+#check Poincare4D.ActualMultiChildFramed.cofaceParam_normal
+#check Poincare4D.ActualBoundaryTrace.mem_range_cofaceParam_of_normal
+#check Poincare4D.CassonDesignRealization.ArbitraryTree.cap
+#check Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle
+#print Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet
