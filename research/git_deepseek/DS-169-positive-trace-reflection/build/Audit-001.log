@@ -1,0 +1,36 @@
+AUDIT	CassonDecompositionEnds.Regions.limitSet.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegionsPositiveTrace.limitSet_iff_positive._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.RegionsPositiveTrace.limitSet_iff_positive	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegionsPositiveTrace.limitSet_iff_positive._simp_1_3	false	true	#[propext]
+AUDIT	Poincare4D.RegionsPositiveTrace.preimage_limitSet_of_positive_trace	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegionsPositiveTrace.related_iff_positive	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.RegionsPositiveTrace.related_iff_of_positive_trace	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	RegionsPositiveTrace	7
+COUNT	7
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.RegionsPositiveTrace.related_iff_positive.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {A : Type u} [TopologicalSpace A]
+  (S : CassonDecompositionEnds.Regions parent A) (x y : A) :
+  S.Related x y ↔ x = y ∨ ∀ (n : ℕ), 0 < n → ∃ v, x ∈ S.region n v ∧ y ∈ S.region n v
+'Poincare4D.RegionsPositiveTrace.related_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.RegionsPositiveTrace.limitSet_iff_positive.{u} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {A : Type u} [TopologicalSpace A]
+  (S : CassonDecompositionEnds.Regions parent A) (x : A) : x ∈ S.limitSet ↔ ∀ (n : ℕ), 0 < n → ∃ v, x ∈ S.region n v
+'Poincare4D.RegionsPositiveTrace.limitSet_iff_positive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.RegionsPositiveTrace.related_iff_of_positive_trace.{u, v} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {A : Type u} {B : Type v} [TopologicalSpace A]
+  [TopologicalSpace B] (S : CassonDecompositionEnds.Regions parent A) (R : CassonDecompositionEnds.Regions parent B)
+  (e : A → B) (he : Function.Injective e)
+  (htrace : ∀ (n : ℕ), 0 < n → ∀ (v : Fin (width n)), e ⁻¹' R.region n v = S.region n v) (x y : A) :
+  R.Related (e x) (e y) ↔ S.Related x y
+'Poincare4D.RegionsPositiveTrace.related_iff_of_positive_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.RegionsPositiveTrace.preimage_limitSet_of_positive_trace.{u, v} {width : ℕ → ℕ}
+  {parent : (n : ℕ) → Fin (width (n + 1)) → Fin (width n)} {A : Type u} {B : Type v} [TopologicalSpace A]
+  [TopologicalSpace B] (S : CassonDecompositionEnds.Regions parent A) (R : CassonDecompositionEnds.Regions parent B)
+  (e : A → B) (htrace : ∀ (n : ℕ), 0 < n → ∀ (v : Fin (width n)), e ⁻¹' R.region n v = S.region n v) :
+  e ⁻¹' R.limitSet = S.limitSet
+'Poincare4D.RegionsPositiveTrace.preimage_limitSet_of_positive_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
