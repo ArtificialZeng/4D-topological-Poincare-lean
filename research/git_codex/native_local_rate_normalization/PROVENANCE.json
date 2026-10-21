@@ -1,0 +1,443 @@
+{
+  "task": "CX-CODEX1-NATIVE-LOCAL-RATE-NORMALIZATION",
+  "recorded_at": "2026-10-21T23:34:02.163063+00:00",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization",
+  "status": "CP1_CP2_CP3_EXACT_TARGETS_PROVED; ALL141_OWNED_STD3_SAFETY_PASS",
+  "theorems": {
+    "scalar_field": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateField.nativeLocalRateNormalizationTarget_holds",
+    "actual_flow_timechange": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateFlow.nativeLocalRateFlowTarget_holds",
+    "cancel_original": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateCancel.nativeLocalRateCancelOriginalTarget_holds",
+    "expanded_scalar_field": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateConsumers.expanded_scalar_field_consumer",
+    "expanded_flow": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateConsumers.expanded_timechanged_flow_consumer",
+    "expanded_original": "Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateConsumers.expanded_original_cancellation_consumer"
+  },
+  "target_freezes": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/TARGET_FREEZE.json",
+      "sha256": "381c96843484796528d4dfee030b91f2b2e437166c32b8f8583da3b3a8c6aa9a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/FLOW_TARGET_FREEZE.json",
+      "sha256": "06623fde33bcb92e41fda99e00cf946d921c37ac633f66797b02c7c903c5f87d"
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/CHECKPOINT01.json",
+      "sha256": "60edd8625191adc4fbc4b9ba97d6cb1ae546b437d4bfe45e6ce9aad1ae80cd4a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/CHECKPOINT02.json",
+      "sha256": "85fd550e789a52a98aaf6d12ec6c3b1999e9aa9717951cbe5978faa316d56195"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/CHECKPOINT03.json",
+      "sha256": "dc32c0cab08b6aa800094dfbf4d4b287436524b3b210af352eb3cc5d55ceff6d"
+    }
+  ],
+  "raw_geometry": [
+    "a <= a1 < a2 <= b",
+    "selected FULL original R-prime chart images fit the new OPEN subband",
+    "every other original critical CENTRE avoids the new CLOSED subband"
+  ],
+  "additional_cancellation_inputs": [
+    "original many-critical nativeGoodPairAt for selected p/q",
+    "epsilon > 0",
+    "selected original r0^2 < 2*epsilon and 8*epsilon < rm^2",
+    "g(p) + 2*epsilon < g(q)",
+    "original OriginalMorseData with the same f0/f1"
+  ],
+  "excluded_raw_inputs": [
+    "other-small-ball clearance",
+    "desired scalar/field/pair/flow success",
+    "global SigmaCompactSpace on W",
+    "Boundaryless W"
+  ],
+  "temporary_core_hypotheses": [],
+  "remaining_gap_for_frozen_targets": null,
+  "outside_scope": [
+    "producing full selected-chart fit and centre separation from a global selection scheme",
+    "arbitrary/all-pair selection and same-index trajectory avoidance",
+    "global scheduling/normalization N",
+    "DET/W11, proper product, and original Poincare theorem"
+  ],
+  "scalar_formula": "r=dg(D.V); K=closed new band intersect other CLOSED r0 chart balls; den=(1-phi)+phi*(-r); lam=den^-1",
+  "actual_construction": "Internally chosen finite-bump phi and scalar bound; genuine same-g Dpair; native tangency derived from old F; actual full new native/five flow; proved unbounded oriented time change; original basins/capture/goodpair; actual root cancellation and original record preservation.",
+  "original_apis": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-CODEX1-NATIVE-LOCAL-RATE-NORMALIZATION/TASK.md",
+      "sha256": "ef9ce225bb0434e115c34c3bedc1016cb5026ce1a26bf7f20f87554ae7f69bb2",
+      "use": "Exact task and formula; task authority read before broad searches"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Strip/Foundations/GradientLike.lean",
+      "sha256": "08851c0dc3249b0a3d59e1c30cbb123057b2f4f7c0669cb29bdbc3001fd4a4f5",
+      "use": "Actual GradientLikeStrip rate/unit/neg/model fields; no reference Boundaryless flow accessor"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Geometry/Manifold/BumpFunction.lean",
+      "sha256": "173f912bae98c83cc826de5800c49b47f94b9300751c7151fa03c3a4c3cb09e2",
+      "use": "Actual local smooth bump API, used in a finite compact-cover construction"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Geometry/Manifold/ContMDiffMFDeriv.lean",
+      "sha256": "840cd18495ea9cd2e42aee79002a9cd844e09fe02ff737532242694facafb080",
+      "use": "Actual smooth tangent-map and derivative API"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean",
+      "sha256": "7a9104d8c385e74ca7ec974773fd64a77c2b628d64b4a48127e3b9a6df28216d",
+      "use": "Actual full flow schema and native tangent compact-field flow producer; inherited object limitation above"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCancel.lean",
+      "sha256": "42afb28c7e76c817e9c5afaec62e92ccd5bb2cce46ac20e4b54d40a0531d3edb",
+      "use": "Read-only predecessor API and pair_mem helper; its old other-ball-clearance target is not invoked"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_normal_chart_interior/source/NativeNormalChartInterior.lean",
+      "sha256": "5e646faf3c47e5accc5636e0ca5a8ab419720e1a6cb870009c95e4c9014d57fb",
+      "use": "Actual normal-chart interiority; used to keep the cutoff support away from physical ends"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/source/NativePositiveTimeChange.lean",
+      "sha256": "e622ae8b79ee39c1f10b0a1585bcdf1553d601b8907dbdf387d41d172aa61e8a",
+      "use": "DS179 integral/order-isomorphism/native-uniqueness proof reused and generalized; exact local diff recorded"
+    }
+  ],
+  "imports": {
+    "AuditLocalRate": [
+      "NativeLocalRateConsumers",
+      "Lean"
+    ],
+    "NativeLocalRateCancel": [
+      "NativeLocalRateFlow"
+    ],
+    "NativeLocalRateConsumers": [
+      "NativeLocalRateCancel"
+    ],
+    "NativeLocalRateCutoff": [
+      "NativeLocalRateTarget"
+    ],
+    "NativeLocalRateField": [
+      "NativeLocalRateGeometry",
+      "NativeLocalRateScalar"
+    ],
+    "NativeLocalRateFlow": [
+      "NativeLocalRateTimeChange"
+    ],
+    "NativeLocalRateFlowTarget": [
+      "NativeLocalRateField",
+      "NativePositiveTimeChange"
+    ],
+    "NativeLocalRateGeometry": [
+      "NativeLocalRateTarget",
+      "NativeLocalRateCutoff"
+    ],
+    "NativeLocalRateScalar": [
+      "NativeLocalRateTarget"
+    ],
+    "NativeLocalRateTarget": [
+      "NativePairRestrictionCancel",
+      "NativeNormalChartInterior",
+      "Mathlib.Geometry.Manifold.BumpFunction",
+      "Mathlib.Geometry.Manifold.ContMDiffMFDeriv"
+    ],
+    "NativeLocalRateTimeChange": [
+      "NativeLocalRateFlowTarget"
+    ]
+  },
+  "read_only_import_and_api_objects": [
+    {
+      "module": "Lean",
+      "actual_read_only_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean/Lean.olean",
+      "object_sha256": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1"
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.BumpFunction",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/objects.overlay/Mathlib/Geometry/Manifold/BumpFunction.olean",
+      "object_sha256": "66093a075ef62f3d4bcb524f53bac8d02b3c7b7b6151a606f57427edcf04e93c",
+      "read_only_source_reference": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Geometry/Manifold/BumpFunction.lean",
+      "source_sha256": "173f912bae98c83cc826de5800c49b47f94b9300751c7151fa03c3a4c3cb09e2"
+    },
+    {
+      "module": "Mathlib.Geometry.Manifold.ContMDiffMFDeriv",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_middle_newflow_escape/objects.overlay/Mathlib/Geometry/Manifold/ContMDiffMFDeriv.olean",
+      "object_sha256": "98e97bad8f280abea28cc4272f98a867f10fd7b104b8fece78d0317f66696cbc",
+      "read_only_source_reference": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Geometry/Manifold/ContMDiffMFDeriv.lean",
+      "source_sha256": "840cd18495ea9cd2e42aee79002a9cd844e09fe02ff737532242694facafb080"
+    },
+    {
+      "module": "NativeBasinCaptured",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/objects/NativeBasinCaptured.olean",
+      "object_sha256": "2f5d5f13de6d7dc0aff0cac83231ecd1ef6af919bbf9fac8ac7682d7e3941fa6",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-170-native-basin-captured/source/NativeBasinCaptured.lean",
+      "source_sha256": "1cbffbc188fcb3e296f891965f950fdb468114a20512fd5e9947dd8d1d501abc"
+    },
+    {
+      "module": "NativeCommonEpsilonBridge",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_common_epsilon_bridge/objects/NativeCommonEpsilonBridge.olean",
+      "object_sha256": "4345551025f7f82809f73b048dfd6352d00440934678d3781f7ba033b77c2181",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_common_epsilon_bridge/source/NativeCommonEpsilonBridge.lean",
+      "source_sha256": "0ef7809f32f3ccd809e45bc05e1c48188d11bf382d8f279398b772e44cf214de"
+    },
+    {
+      "module": "NativeHighPairPreservation",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/objects/NativeHighPairPreservation.olean",
+      "object_sha256": "a4470a2d4761f234e113d273414ec4b5c07cd6e8e487dd22733444915cf2fff8",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_high_pair_cancel/source/NativeHighPairPreservation.lean",
+      "source_sha256": "06c0488b2bde882a1c12122425e54d3dbc08eef792c5ba1d8f346150c838ee9b"
+    },
+    {
+      "module": "NativeIndexZeroBasinTube",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/objects/NativeIndexZeroBasinTube.olean",
+      "object_sha256": "333561e4c241be77a54b349e0554aa93c693275cfc1f652bfce94ddbdbe69adc",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_low_handle_elimination/source/NativeIndexZeroBasinTube.lean",
+      "source_sha256": "e263c839bd9b75c48fcc2d686e19452653f65078c66ab284858d4f1257dff272"
+    },
+    {
+      "module": "NativeNormalChartInterior",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_normal_chart_interior/objects/NativeNormalChartInterior.olean",
+      "object_sha256": "450da59491007c6777db53cafa9565c4c9b20f7164665987bec346f93057e0fb",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_normal_chart_interior/source/NativeNormalChartInterior.lean",
+      "source_sha256": "5e646faf3c47e5accc5636e0ca5a8ab419720e1a6cb870009c95e4c9014d57fb"
+    },
+    {
+      "module": "NativeOpenEndPair",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/objects/NativeOpenEndPair.olean",
+      "object_sha256": "104119e0abecb74b824f3cca3c78d98c0d8dd246762c9d532d536ce102a5182e",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_cancel_end_neighborhood/source/NativeOpenEndPair.lean",
+      "source_sha256": "47a4d2b49b2298d8f40614b9fbbc31be3bd8ad6b863e605bccdac96688c69187"
+    },
+    {
+      "module": "NativePairRestrictionCancel",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/objects/NativePairRestrictionCancel.olean",
+      "object_sha256": "dcd0de5e1598c1a90a725eaee4c08c0cde384c107239a6594c76009d841e0fbe",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCancel.lean",
+      "source_sha256": "42afb28c7e76c817e9c5afaec62e92ccd5bb2cce46ac20e4b54d40a0531d3edb"
+    },
+    {
+      "module": "NativePositiveTimeChange",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/objects/NativePositiveTimeChange.olean",
+      "object_sha256": "05638413bbb578fc5a878a4ac7e4c083b4c20e2eaa0759ff75b13fbefc0b1732",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/source/NativePositiveTimeChange.lean",
+      "source_sha256": "e622ae8b79ee39c1f10b0a1585bcdf1553d601b8907dbdf387d41d172aa61e8a"
+    },
+    {
+      "module": "NativeRelativeGradientFlow",
+      "actual_read_only_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/objects/NativeRelativeGradientFlow.olean",
+      "object_sha256": "89edf8044766996bdb96d2c26e06518714dcd5d76b32d7dc11780eab9d31b8bb",
+      "read_only_source_reference": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean",
+      "source_sha256": "7a9104d8c385e74ca7ec974773fd64a77c2b628d64b4a48127e3b9a6df28216d",
+      "legacy_binding_limit": "Inherited actual API object; no matching current-source build receipt is claimed. The full ten-field schema and actual flow producer are used by compiled owned code. No predecessor rebuild."
+    }
+  ],
+  "supplier_binding_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/supplier_bindings.json",
+    "sha256": "af11f79685bdae14283ce260a0dd145382ef2ab9ae13afe7855373dabcf367d1",
+    "supplier_count": 8,
+    "status": "PASS"
+  },
+  "legacy_binding_note": "Actual source/object/success-receipt bindings below, preserving original receipt formats. Legacy Bridge/Basin and some DS receipts have no source snapshot: none is invented. The inherited NativeRelativeGradientFlow API object has no matching current-source build receipt; its exact ten-field schema is consumed by compiled owned flow/consumers. No predecessor rebuild is claimed.",
+  "timechange_reuse": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/timechange_port.json",
+    "sha256": "3bc6eaf974ec70e4fadaeceaf8ae26ab15aa7156597ae4ae2485b840c87552cd",
+    "read_only_source": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/source/NativePositiveTimeChange.lean",
+    "source_sha256": "e622ae8b79ee39c1f10b0a1585bcdf1553d601b8907dbdf387d41d172aa61e8a",
+    "owned_generalization": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/source/NativeLocalRateTimeChange.lean",
+    "changes": [
+      "own namespace/import and finite heartbeat/transparency options",
+      "allow D1 independent a-prime,b-prime,crit-prime in all three theorem statements",
+      "Explicitly expose scalar multiplication in both CL-map composition calculations; remove one redundant rfl after simplification."
+    ],
+    "proof_bodies": "DS179 integral/order-isomorphism/native uniqueness argument reused; only the listed scalar-map elaboration repairs, no new mathematical time-change premise.",
+    "owned_generalization_sha256": "07c998d6b8ee34ca048767ec1d27c2949004c7fa662a9a69854a6a71195a0397",
+    "exact_diff": {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/timechange_port.diff.txt",
+      "sha256": "b41196095322a8e986aad3e7febe8ef17d8bc932824b77f10af82931b48fde52"
+    }
+  },
+  "official_compiler": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "version_command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--version"
+    ],
+    "version_output": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "environment": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/environment.json",
+    "sha256": "a682f21d1437d3aaeee5c88f848ca782dfd51cb25b6d6c524701aa2506fa46c7"
+  },
+  "build_wrapper": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/build.py",
+    "sha256": "fbc3483768d5231240712691e185babc3103530aee3c30ab6cff5e78169ae9de",
+    "timeout_seconds": 240,
+    "autoImplicit": false,
+    "finite_heartbeat_limits": true
+  },
+  "owned_receipts": {
+    "AuditLocalRate": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/AuditLocalRate-001.json",
+      "receipt_sha256": "fa3aa2124f655123601c4bde8de3b822f6e1e94a109d6709e5c1a096f33098cb",
+      "source_sha256": "f18face341914b6bde966bb57a050de46f57a631883437611e99dceff87f1f1b",
+      "olean_sha256": "8f8799a2c939f51133b3aa369bc650dd0b3f29d6b732d3fb01f8f0eb2d86b667"
+    },
+    "NativeLocalRateCancel": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCancel-001.json",
+      "receipt_sha256": "6cb4afda94b482b942f3cc3ba4fb90b194663af649eee64590238e04e8a2bdf6",
+      "source_sha256": "64dd9e62e1d288e68ab761e99c4460ba5a644d3d68e22be8ea6c5951d9205446",
+      "olean_sha256": "2356c403d157733aed2e26cbd739af586ccbc19684994ed9d459f6a734970209"
+    },
+    "NativeLocalRateConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateConsumers-001.json",
+      "receipt_sha256": "bff8263f118c22f9d4109724187962ba8424b16f0e10060bc60f74eff41af126",
+      "source_sha256": "826a3c8e2b84e134d9e6df41aa32a73c44e966068b05e1bf9a5b025f8a4c0d17",
+      "olean_sha256": "5fbeffae8df2e9a14d9bb81ac31cc87764df948068d35cc739f8a1bc863db7b3"
+    },
+    "NativeLocalRateCutoff": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCutoff-005.json",
+      "receipt_sha256": "7bf5c38ebd16cb424bede9053aa5a1d9e8dac962adf58fa1659cc6d6d9a6897f",
+      "source_sha256": "9ce42332f35063682f9ab8754e50b790922f805a0b01b86b528b3744d6b524b8",
+      "olean_sha256": "aa31ec3868b925d07867df7e875317a466567d2b6f9b4aefff8bd35b6a38b328"
+    },
+    "NativeLocalRateField": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateField-003.json",
+      "receipt_sha256": "ea2259143a442d0969582f31570a7dda7c674d2be72b9fd8d9751cc65245a063",
+      "source_sha256": "1308527371aacb461af9d7b1f25879c23ac0edc64a435422f892579a8b12c30c",
+      "olean_sha256": "e5347dab08d546593b241ceaab27e1765e3e86fd4076c2db21d1ddda472b781f"
+    },
+    "NativeLocalRateFlow": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateFlow-002.json",
+      "receipt_sha256": "d61311ef9653c3798be39d916cb96209ac7f3c1a278e5d10cf01cc69961d04b3",
+      "source_sha256": "85cfa4eeb6fb53a2e96d410c45fc8886696442a9eb290a5b586e8b2a872e4be5",
+      "olean_sha256": "52d8b491c287b3ce675170775a8feae3afd818f5fc2792489e6471be043d3b83"
+    },
+    "NativeLocalRateFlowTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateFlowTarget-001.json",
+      "receipt_sha256": "add95828caee3e2128d24b336f26e63a3b772ff800710bab1357593d9b668db2",
+      "source_sha256": "c7b1ab0ef3a26171c217818c20ebfbe5593bebc71f8cb34dc7f626d682391b70",
+      "olean_sha256": "80406113473114fa911617a2a43c80b4d710939080e2ec4ea653c8ed78a25fa0"
+    },
+    "NativeLocalRateGeometry": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateGeometry-002.json",
+      "receipt_sha256": "08c4a36b7f27168b86ceb474e2b5c3a22e62ef3fbb51793aa0a0af12b423aee9",
+      "source_sha256": "4f4b6c94ed332b212c0cb5b42e7ae2e7224e01888894bc347a7a59fd63c9a0fe",
+      "olean_sha256": "81c791eae4fa764250cdc9943cb664981155b556d5cd18b71934c87f0282950f"
+    },
+    "NativeLocalRateScalar": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateScalar-003.json",
+      "receipt_sha256": "76b6bba3efc6c5c0dcd16d80d1ed4ab253c912d2edb3b7cc0b28033e5c3b158b",
+      "source_sha256": "2444f5a071d5be414dfca155d6c3bc3ac14cae1f8a91664a6b830206bd937bd3",
+      "olean_sha256": "c0cd857ef19525a69b4e3cbe3166e52c8752cfed32b321114fd61de3fb66116c"
+    },
+    "NativeLocalRateTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateTarget-002.json",
+      "receipt_sha256": "df32fccff5de22ea8062198108e5258e80e11d4b4869d8cd97f1d04461f5825c",
+      "source_sha256": "d934342fa274e77ad72f8f32699e26d10a32383e5ea6decf36e5851479431bc3",
+      "olean_sha256": "69644e83bb7bb47241c2227f3aadd3277ef9a1bb74e41ac103e5ef0884fb4dc2"
+    },
+    "NativeLocalRateTimeChange": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateTimeChange-003.json",
+      "receipt_sha256": "586d09d1cc9c87db4965b0263f657741b47767635cbd43363ca76af71273d89d",
+      "source_sha256": "07c998d6b8ee34ca048767ec1d27c2949004c7fa662a9a69854a6a71195a0397",
+      "olean_sha256": "f9a4a52d19c5114149f31e1c8d4c9635c68ee0c104a4e1d5b48f0c4134648e01"
+    }
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/verification.json",
+    "sha256": "c8f1bbdb06aaa05814eb3c98c8c8fa22d717b0976776e953a5c977d020466a84",
+    "verifier": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/environment/verify_receipts.py",
+    "verifier_sha256": "632d596cb810c67d0cd7942cbbf50727fb5fb0c9e692b75c2d7d09a894ce60bc"
+  },
+  "audit_counts": {
+    "owned_module_count": 11,
+    "owned_declaration_count": 141,
+    "private_declaration_count": 8,
+    "internal_detail_declaration_count": 43,
+    "module_counts": {
+      "NativeLocalRateCancel": 4,
+      "NativeLocalRateConsumers": 7,
+      "NativeLocalRateCutoff": 1,
+      "NativeLocalRateField": 40,
+      "NativeLocalRateFlow": 6,
+      "NativeLocalRateFlowTarget": 20,
+      "NativeLocalRateGeometry": 17,
+      "NativeLocalRateScalar": 19,
+      "NativeLocalRateTarget": 22,
+      "NativeLocalRateTimeChange": 4,
+      "AuditLocalRate": 1
+    }
+  },
+  "compiler_attempts_checked": 24,
+  "failed_compiler_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCutoff-001.json",
+      "sha256": "e965a6134429714612d425bc1657bc0cce2b68b56f85aeb12dca1a8afe34d8e8"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCutoff-002.json",
+      "sha256": "ad290d9eb29925bad3433098eca437bd25de6e09f051493973b1efa4e3e5833f"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCutoff-003.json",
+      "sha256": "2a710141938b796952acdec482fadeb27b02b265662b56a2cfb74ed7f3dcb59c"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateCutoff-004.json",
+      "sha256": "c87d56326626394fa019d8826d3a0b63b67d2d6bdc373fa536e602bae1abd3d7"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateField-001.json",
+      "sha256": "0a88398d22ef310797aded2026bd80477fbe10824b2c3a7ecf04903ec4085ef7"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateField-002.json",
+      "sha256": "641a90dc428ec93e4c3d90c8b1158591e6d579a72f7d5733653005e7b406bc97"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateFlow-001.json",
+      "sha256": "e2597a7d341e5eabeafcf17d35dcf6f56b2cdfb830564cc62d3454b5979c85dd"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateGeometry-001.json",
+      "sha256": "edf2b8b2db1c15eb3aef938014a0b9ba7ed693d83b352648a1e269a80cbdcf29"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateScalar-001.json",
+      "sha256": "c43ceda2d026ffa9d00d57b9db177f06d81b0afcd2269b2f7fe99c652d5c2e2a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateScalar-002.json",
+      "sha256": "db34573104a596bb7879800c664d95145351f00892ab6f7c6be0347a0b5e4203"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateTarget-001.json",
+      "sha256": "71937413144355b7116187738e6348e3e575171f8ade6d26609d2de3f7c12db8"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateTimeChange-001.json",
+      "sha256": "fd6c98d42d331b83fb899681adc39d62410bed58f5f30121de9b66072baf1154"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/build/NativeLocalRateTimeChange-002.json",
+      "sha256": "299744c726161f4d635a1a9f2b386f68d66406e938d4dbeffca11c2e5f159435"
+    }
+  ],
+  "upstream_commits_user_reported": {
+    "task_integration": "fd5e494b2",
+    "prior_high_pair_ALL56": "2ce8018f5e836b4dfd43e532e1029c3228eb001c",
+    "root_open_end": "400cd4d3f",
+    "CLI4_original_morse": "1cfbfbb8a",
+    "prior_pair_restriction_ALL61": "c72c69846"
+  },
+  "commit_sha": null,
+  "commit_policy": "No Git; coordinator commits. Authorized consecutive checkpoints completed without review wait.",
+  "write_boundary": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization",
+  "no_models_or_push_or_other_scope_writes": true,
+  "report": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/REPORT.md",
+    "sha256": "96f15d043f3cae063a1964c836ee26301802f1fda853b14c200ef360f0493458"
+  }
+}

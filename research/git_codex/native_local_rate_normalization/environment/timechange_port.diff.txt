@@ -1,0 +1,92 @@
+--- /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-179-native-positive-time-change/source/NativePositiveTimeChange.lean
++++ /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/source/NativeLocalRateTimeChange.lean
+@@ -1,10 +1,16 @@
+-import NativeEqualIndexEnds
++/- Provenance: DS179 positive-time-change construction, generalized
++to independent new numerical window and finite chart index set, with explicit
++scalar-map application repairs. The
++integral/uniqueness argument uses neither old nor new chart-index equality. -/
++import NativeLocalRateFlowTarget
+ 
+ noncomputable section
+ set_option autoImplicit false
++set_option maxHeartbeats 600000
++set_option backward.isDefEq.respectTransparency false
+ open Set Function Filter Topology TopologicalSpace
+ open scoped Manifold ContDiff Classical
+-namespace Poincare4D.NativeRelativeCriticalSwap.PositiveTimeChange
++namespace Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateTimeChange
+ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+ open DifferentialGeometry.Topology.Morse.CellAttachment
+ open DifferentialGeometry.Topology.GradientLikeStrip
+@@ -31,7 +37,8 @@
+ theorem exists_native_reparam
+     {g₁ : CappedCylinder (U:Set P)→ℝ}
+     {D : GradientLikeStrip fiveModel g a b crit}
+-    {D₁ : GradientLikeStrip fiveModel g₁ a b crit}
++    {a' b' : ℝ} {crit' : Finset (CappedCylinder (U:Set P))}
++    {D₁ : GradientLikeStrip fiveModel g₁ a' b' crit'}
+     (F : RelativeGradientFlow D) (F₁ : RelativeGradientFlow D₁)
+     {φ : CappedCylinder (U:Set P)→ℝ} (hφ : Continuous φ) {m M₀ : ℝ}
+     (hm : 0 < m) (hb : ∀ x, m ≤ φ x ∧ φ x ≤ M₀)
+@@ -104,9 +111,10 @@
+         (1 : ℝ →L[ℝ] ℝ).smulRight (D₁.V (δ s)) := by
+       apply ContinuousLinearMap.ext
+       intro r
+-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
+-        one_apply_eq_self, hδdef, hV, smul_smul]
+-      rfl
++      change (r*φ (γ (σ s))) • D.V (γ (σ s))=r • D₁.V (δ s)
++      rw [hV]
++      change (r*φ (γ (σ s))) • D.V (γ (σ s))=r • (φ (γ (σ s)) • D.V (γ (σ s)))
++      rw [smul_smul]
+     rw [← heq]
+     exact h3
+   have hδnative : IsMIntegralCurve δ (toNativeField D₁.V) := by
+@@ -120,15 +128,16 @@
+     have hVn : toNativeField D₁.V (δ s) =
+         φ (δ s) • toNativeField D.V (δ s) := by
+       simp only [hδdef, toNativeField, hV, map_smul]
+-      rfl
+     have heq : ((1 : ℝ →L[ℝ] ℝ).smulRight (toNativeField D.V (γ (σ s)))).comp
+         ((1 : ℝ →L[ℝ] ℝ).smulRight (φ (γ (σ s)))) =
+         (1 : ℝ →L[ℝ] ℝ).smulRight (toNativeField D₁.V (δ s)) := by
+       apply ContinuousLinearMap.ext
+       intro r
+-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.smulRight_apply,
+-        one_apply_eq_self, hδdef, hVn, smul_smul]
+-      rfl
++      change (r*φ (γ (σ s))) • toNativeField D.V (γ (σ s))=r • toNativeField D₁.V (δ s)
++      rw [hVn]
++      change (r*φ (γ (σ s))) • toNativeField D.V (γ (σ s))=
++        r • (φ (γ (σ s)) • toNativeField D.V (γ (σ s)))
++      rw [smul_smul]
+     rw [← heq]
+     exact h3
+   have hflow : (fun s => F₁.flow s x) = δ :=
+@@ -145,7 +154,8 @@
+ theorem exists_native_nonneg_flow_mem_iff
+     {g₁ : CappedCylinder (U:Set P)→ℝ}
+     {D : GradientLikeStrip fiveModel g a b crit}
+-    {D₁ : GradientLikeStrip fiveModel g₁ a b crit}
++    {a' b' : ℝ} {crit' : Finset (CappedCylinder (U:Set P))}
++    {D₁ : GradientLikeStrip fiveModel g₁ a' b' crit'}
+     (F : RelativeGradientFlow D) (F₁ : RelativeGradientFlow D₁)
+     {φ : CappedCylinder (U:Set P)→ℝ} (hφ : Continuous φ) {m M₀ : ℝ}
+     (hm : 0 < m) (hb : ∀ x, m ≤ φ x ∧ φ x ≤ M₀)
+@@ -168,7 +178,8 @@
+ theorem exists_native_flow_mem_iff
+     {g₁ : CappedCylinder (U:Set P)→ℝ}
+     {D : GradientLikeStrip fiveModel g a b crit}
+-    {D₁ : GradientLikeStrip fiveModel g₁ a b crit}
++    {a' b' : ℝ} {crit' : Finset (CappedCylinder (U:Set P))}
++    {D₁ : GradientLikeStrip fiveModel g₁ a' b' crit'}
+     (F : RelativeGradientFlow D) (F₁ : RelativeGradientFlow D₁)
+     {φ : CappedCylinder (U:Set P)→ℝ} (hφ : Continuous φ) {m M₀ : ℝ}
+     (hm : 0 < m) (hb : ∀ x, m ≤ φ x ∧ φ x ≤ M₀)
+@@ -183,4 +194,4 @@
+     obtain ⟨s, rfl⟩ := hσsurj t
+     exact ⟨s, by rwa [hflow]⟩
+ 
+-end Poincare4D.NativeRelativeCriticalSwap.PositiveTimeChange
++end Poincare4D.NativeRelativeCriticalSwap.NativeLocalRateTimeChange
