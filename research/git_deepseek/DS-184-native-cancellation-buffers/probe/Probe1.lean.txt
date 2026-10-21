@@ -1,0 +1,69 @@
+import DS184CancellationBufferTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.CancellationBufferTargets
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) (c : ℝ) (x : CappedCylinder (U:Set P))
+    (hx : x ∈ F.regularFlowDomain c) : g x ∈ Ioo a b := hx.1
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hf : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) (x : CappedCylinder (U:Set P)) (s : ℝ) :
+    g (F.flow s x) ∈ uIcc (g x) (g x - s) :=
+  F.f_flow_mem_uIcc hf x s
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q})
+    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) :
+    D.closedSmallBall p hp = (D.chart p hp).χ '' {y : Fin 5 → ℝ | morseNorm 5 y ≤ (D.chart p hp).r₀} := rfl
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q})
+    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) :
+    IsCompact ((D.chart p hp).χ '' {y : Fin 5 → ℝ | morseNorm 5 y ≤ (D.chart p hp).R}) :=
+  (D.chart p hp).isCompact_image_le (D.chart p hp).hRR'
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q})
+    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) :
+    (D.chart p hp).χ '' {y : Fin 5 → ℝ | morseNorm 5 y ≤ (D.chart p hp).R} ⊆
+      g ⁻¹' Ioo a b :=
+  (image_mono (D.chart p hp).le_subset_ball (D.chart p hp).hRR').trans (D.inStrip p hp)
+
+example {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) {r : CappedCylinder (U:Set P)}
+    (hr : r ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) {y : Fin 5 → ℝ}
+    (hy : morseNorm 5 y ≤ (D.chart r hr).r₀) :
+    g ((D.chart r hr).χ y) ∈ Icc (g r - (D.chart r hr).r₀^2/2) (g r + (D.chart r hr).r₀^2/2) := by
+  rw [(D.chart r hr).hnorm y (hy.trans (D.r₀_lt_R r hr).le), morseNormalForm_split]
+  have hsq := morseNorm_sq_eq_negPart_add_posPart (D.chart r hr).hk y
+  have hysq := pow_le_pow_left₀ (ModelField.morseNorm_nonneg y) hy 2
+  constructor <;> linarith [sq_nonneg ‖negPart (D.chart r hr).hk y‖,
+    sq_nonneg ‖posPart (D.chart r hr).hk y‖]
+
+#check @ModelField.theta_eq
+#check @Real.sqrt_lt
+#check @Real.lt_sqrt
+#check @Real.sqrt_lt_sqrt
+#check @Metric.exists_cthickening_subset_open
+#check @Metric.mem_cthickening_of_dist_le
+#check @IsCompact.exists_cthickening_subset_open
+
+end Poincare4D.NativeRelativeCriticalSwap.CancellationBufferTargets

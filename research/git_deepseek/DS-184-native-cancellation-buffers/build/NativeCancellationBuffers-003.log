@@ -1,0 +1,394 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:42:8: warning: automatically included section variable(s) unused in theorem `_private.NativeCancellationBuffers.0.Poincare4D.NativeRelativeCriticalSwap.CancellationBufferTargets.chart_level_of_model_bound`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:299:26: error: linarith failed to find a contradiction
+case inl.inl.right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+ε₁ : ℝ := (rp ^ 2 / 2 + ε) / 2
+ε₂ : ℝ := (rq ^ 2 / 2 + ε) / 2
+c₁ : ℝ := g p + ε₁
+c₂ : ℝ := g q - ε₂
+η : ℝ := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2
+ρa : ℝ := (2 * rp + √(2 * ε₁)) / 3
+ρb : ℝ := (rp + 2 * √(2 * ε₁)) / 3
+ua : ℝ := (2 * rq + √(2 * ε₂)) / 3
+ub : ℝ := (rq + 2 * √(2 * ε₂)) / 3
+m : ℝ := 2 / rp + 2 / rq + 1
+hrp : 0 < rp
+hrq : 0 < rq
+hr0p : rp ^ 2 < 2 * ε
+hr0q : rq ^ 2 < 2 * ε
+hrmp : 8 * ε < D.rm p hp ^ 2
+hrmq : 8 * ε < D.rm q hq ^ 2
+hε₁lo : rp ^ 2 / 2 < ε₁
+hε₁lt : ε₁ < ε
+hε₁pos : 0 < ε₁
+hε₂lo : rq ^ 2 / 2 < ε₂
+hε₂lt : ε₂ < ε
+hε₂pos : 0 < ε₂
+hc : c₁ < c₂
+heta_pos : 0 < η
+heta_left : η < ε₁ - rp ^ 2 / 2
+heta_right : η < ε₂ - rq ^ 2 / 2
+hlevel_left : g p + rp ^ 2 / 2 < c₁ - η
+hlevel_right : c₂ + η < g q - rq ^ 2 / 2
+hstrip_left : a < c₁ - η
+hstrip_right : c₂ + η < b
+hsqrtp : rp < √(2 * ε₁)
+hsqrtq : rq < √(2 * ε₂)
+hsqrtε₁ : √(2 * ε₁) < √(2 * ε)
+hsqrtε₂ : √(2 * ε₂) < √(2 * ε)
+hsqrt_rmp : √(2 * ε) < D.rm p hp / 2
+hsqrt_rmq : √(2 * ε) < D.rm q hq / 2
+hρa : rp < ρa
+hρab : ρa < ρb
+hρb : ρb < √(2 * ε₁)
+hρbrm : ρb < D.rm p hp / 2
+hρapos : 0 < ρa
+hua : rq < ua
+huab : ua < ub
+hub : ub < √(2 * ε₂)
+hubrm : ub < D.rm q hq / 2
+huapos : 0 < ua
+hm1 : 2 / rp < m
+hm2 : 2 / rq < m
+hmpos : 0 < m
+htheta_p : ∀ (y : Fin 5 → ℝ), rp / 2 ≤ morseNorm 5 y → ModelField.theta rp y * morseNorm 5 y < m
+htheta_q : ∀ (y : Fin 5 → ℝ), rq / 2 ≤ morseNorm 5 y → ModelField.theta rq y * morseNorm 5 y < m
+havoid :
+  ∀ (y : ↑(CappedCylinder ↑U)),
+    g y ∈ Icc (c₁ - η) (c₂ + η) →
+      ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), y ∉ ↑(D.chart r hr).χ '' {z | morseNorm 5 z ≤ (D.chart r hr).r₀}
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ {x | g x ∈ Icc (c₁ - η) (c₂ + η)}
+s : ℝ
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ {p, q}
+hmem : F.flow s x ∈ D.closedSmallBall r hr
+hxI : g x ∈ Icc (c₁ - η) (c₂ + η)
+h1 : g x ≤ g (F.flow s x)
+h2 : g (F.flow s x) ≤ g x - s
+h3 : 0 ≤ s
+h4 : s ≤ g x - c₂
+a✝ : c₂ + η < g (F.flow s x)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:299:26: error: linarith failed to find a contradiction
+case inl.inr.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+ε₁ : ℝ := (rp ^ 2 / 2 + ε) / 2
+ε₂ : ℝ := (rq ^ 2 / 2 + ε) / 2
+c₁ : ℝ := g p + ε₁
+c₂ : ℝ := g q - ε₂
+η : ℝ := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2
+ρa : ℝ := (2 * rp + √(2 * ε₁)) / 3
+ρb : ℝ := (rp + 2 * √(2 * ε₁)) / 3
+ua : ℝ := (2 * rq + √(2 * ε₂)) / 3
+ub : ℝ := (rq + 2 * √(2 * ε₂)) / 3
+m : ℝ := 2 / rp + 2 / rq + 1
+hrp : 0 < rp
+hrq : 0 < rq
+hr0p : rp ^ 2 < 2 * ε
+hr0q : rq ^ 2 < 2 * ε
+hrmp : 8 * ε < D.rm p hp ^ 2
+hrmq : 8 * ε < D.rm q hq ^ 2
+hε₁lo : rp ^ 2 / 2 < ε₁
+hε₁lt : ε₁ < ε
+hε₁pos : 0 < ε₁
+hε₂lo : rq ^ 2 / 2 < ε₂
+hε₂lt : ε₂ < ε
+hε₂pos : 0 < ε₂
+hc : c₁ < c₂
+heta_pos : 0 < η
+heta_left : η < ε₁ - rp ^ 2 / 2
+heta_right : η < ε₂ - rq ^ 2 / 2
+hlevel_left : g p + rp ^ 2 / 2 < c₁ - η
+hlevel_right : c₂ + η < g q - rq ^ 2 / 2
+hstrip_left : a < c₁ - η
+hstrip_right : c₂ + η < b
+hsqrtp : rp < √(2 * ε₁)
+hsqrtq : rq < √(2 * ε₂)
+hsqrtε₁ : √(2 * ε₁) < √(2 * ε)
+hsqrtε₂ : √(2 * ε₂) < √(2 * ε)
+hsqrt_rmp : √(2 * ε) < D.rm p hp / 2
+hsqrt_rmq : √(2 * ε) < D.rm q hq / 2
+hρa : rp < ρa
+hρab : ρa < ρb
+hρb : ρb < √(2 * ε₁)
+hρbrm : ρb < D.rm p hp / 2
+hρapos : 0 < ρa
+hua : rq < ua
+huab : ua < ub
+hub : ub < √(2 * ε₂)
+hubrm : ub < D.rm q hq / 2
+huapos : 0 < ua
+hm1 : 2 / rp < m
+hm2 : 2 / rq < m
+hmpos : 0 < m
+htheta_p : ∀ (y : Fin 5 → ℝ), rp / 2 ≤ morseNorm 5 y → ModelField.theta rp y * morseNorm 5 y < m
+htheta_q : ∀ (y : Fin 5 → ℝ), rq / 2 ≤ morseNorm 5 y → ModelField.theta rq y * morseNorm 5 y < m
+havoid :
+  ∀ (y : ↑(CappedCylinder ↑U)),
+    g y ∈ Icc (c₁ - η) (c₂ + η) →
+      ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), y ∉ ↑(D.chart r hr).χ '' {z | morseNorm 5 z ≤ (D.chart r hr).r₀}
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ {x | g x ∈ Icc (c₁ - η) (c₂ + η)}
+s : ℝ
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ {p, q}
+hmem : F.flow s x ∈ D.closedSmallBall r hr
+hxI : g x ∈ Icc (c₁ - η) (c₂ + η)
+h1 : g x ≤ g (F.flow s x)
+h2 : g (F.flow s x) ≤ g x - s
+h3 : g x - c₂ ≤ s
+h4 : s ≤ 0
+a✝ : g (F.flow s x) < c₁ - η
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:299:26: error: linarith failed to find a contradiction
+case inr.inl.right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+ε₁ : ℝ := (rp ^ 2 / 2 + ε) / 2
+ε₂ : ℝ := (rq ^ 2 / 2 + ε) / 2
+c₁ : ℝ := g p + ε₁
+c₂ : ℝ := g q - ε₂
+η : ℝ := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2
+ρa : ℝ := (2 * rp + √(2 * ε₁)) / 3
+ρb : ℝ := (rp + 2 * √(2 * ε₁)) / 3
+ua : ℝ := (2 * rq + √(2 * ε₂)) / 3
+ub : ℝ := (rq + 2 * √(2 * ε₂)) / 3
+m : ℝ := 2 / rp + 2 / rq + 1
+hrp : 0 < rp
+hrq : 0 < rq
+hr0p : rp ^ 2 < 2 * ε
+hr0q : rq ^ 2 < 2 * ε
+hrmp : 8 * ε < D.rm p hp ^ 2
+hrmq : 8 * ε < D.rm q hq ^ 2
+hε₁lo : rp ^ 2 / 2 < ε₁
+hε₁lt : ε₁ < ε
+hε₁pos : 0 < ε₁
+hε₂lo : rq ^ 2 / 2 < ε₂
+hε₂lt : ε₂ < ε
+hε₂pos : 0 < ε₂
+hc : c₁ < c₂
+heta_pos : 0 < η
+heta_left : η < ε₁ - rp ^ 2 / 2
+heta_right : η < ε₂ - rq ^ 2 / 2
+hlevel_left : g p + rp ^ 2 / 2 < c₁ - η
+hlevel_right : c₂ + η < g q - rq ^ 2 / 2
+hstrip_left : a < c₁ - η
+hstrip_right : c₂ + η < b
+hsqrtp : rp < √(2 * ε₁)
+hsqrtq : rq < √(2 * ε₂)
+hsqrtε₁ : √(2 * ε₁) < √(2 * ε)
+hsqrtε₂ : √(2 * ε₂) < √(2 * ε)
+hsqrt_rmp : √(2 * ε) < D.rm p hp / 2
+hsqrt_rmq : √(2 * ε) < D.rm q hq / 2
+hρa : rp < ρa
+hρab : ρa < ρb
+hρb : ρb < √(2 * ε₁)
+hρbrm : ρb < D.rm p hp / 2
+hρapos : 0 < ρa
+hua : rq < ua
+huab : ua < ub
+hub : ub < √(2 * ε₂)
+hubrm : ub < D.rm q hq / 2
+huapos : 0 < ua
+hm1 : 2 / rp < m
+hm2 : 2 / rq < m
+hmpos : 0 < m
+htheta_p : ∀ (y : Fin 5 → ℝ), rp / 2 ≤ morseNorm 5 y → ModelField.theta rp y * morseNorm 5 y < m
+htheta_q : ∀ (y : Fin 5 → ℝ), rq / 2 ≤ morseNorm 5 y → ModelField.theta rq y * morseNorm 5 y < m
+havoid :
+  ∀ (y : ↑(CappedCylinder ↑U)),
+    g y ∈ Icc (c₁ - η) (c₂ + η) →
+      ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), y ∉ ↑(D.chart r hr).χ '' {z | morseNorm 5 z ≤ (D.chart r hr).r₀}
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ {x | g x ∈ Icc (c₁ - η) (c₂ + η)}
+s : ℝ
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ {p, q}
+hmem : F.flow s x ∈ D.closedSmallBall r hr
+hxI : g x ∈ Icc (c₁ - η) (c₂ + η)
+h1 : g x - s ≤ g (F.flow s x)
+h2 : g (F.flow s x) ≤ g x
+h3 : 0 ≤ s
+h4 : s ≤ g x - c₂
+a✝ : c₂ + η < g (F.flow s x)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:299:26: error: linarith failed to find a contradiction
+case inr.inr.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hf : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+rp : ℝ := (D.chart p hp).r₀
+rq : ℝ := (D.chart q hq).r₀
+ε₁ : ℝ := (rp ^ 2 / 2 + ε) / 2
+ε₂ : ℝ := (rq ^ 2 / 2 + ε) / 2
+c₁ : ℝ := g p + ε₁
+c₂ : ℝ := g q - ε₂
+η : ℝ := min (ε₁ - rp ^ 2 / 2) (ε₂ - rq ^ 2 / 2) / 2
+ρa : ℝ := (2 * rp + √(2 * ε₁)) / 3
+ρb : ℝ := (rp + 2 * √(2 * ε₁)) / 3
+ua : ℝ := (2 * rq + √(2 * ε₂)) / 3
+ub : ℝ := (rq + 2 * √(2 * ε₂)) / 3
+m : ℝ := 2 / rp + 2 / rq + 1
+hrp : 0 < rp
+hrq : 0 < rq
+hr0p : rp ^ 2 < 2 * ε
+hr0q : rq ^ 2 < 2 * ε
+hrmp : 8 * ε < D.rm p hp ^ 2
+hrmq : 8 * ε < D.rm q hq ^ 2
+hε₁lo : rp ^ 2 / 2 < ε₁
+hε₁lt : ε₁ < ε
+hε₁pos : 0 < ε₁
+hε₂lo : rq ^ 2 / 2 < ε₂
+hε₂lt : ε₂ < ε
+hε₂pos : 0 < ε₂
+hc : c₁ < c₂
+heta_pos : 0 < η
+heta_left : η < ε₁ - rp ^ 2 / 2
+heta_right : η < ε₂ - rq ^ 2 / 2
+hlevel_left : g p + rp ^ 2 / 2 < c₁ - η
+hlevel_right : c₂ + η < g q - rq ^ 2 / 2
+hstrip_left : a < c₁ - η
+hstrip_right : c₂ + η < b
+hsqrtp : rp < √(2 * ε₁)
+hsqrtq : rq < √(2 * ε₂)
+hsqrtε₁ : √(2 * ε₁) < √(2 * ε)
+hsqrtε₂ : √(2 * ε₂) < √(2 * ε)
+hsqrt_rmp : √(2 * ε) < D.rm p hp / 2
+hsqrt_rmq : √(2 * ε) < D.rm q hq / 2
+hρa : rp < ρa
+hρab : ρa < ρb
+hρb : ρb < √(2 * ε₁)
+hρbrm : ρb < D.rm p hp / 2
+hρapos : 0 < ρa
+hua : rq < ua
+huab : ua < ub
+hub : ub < √(2 * ε₂)
+hubrm : ub < D.rm q hq / 2
+huapos : 0 < ua
+hm1 : 2 / rp < m
+hm2 : 2 / rq < m
+hmpos : 0 < m
+htheta_p : ∀ (y : Fin 5 → ℝ), rp / 2 ≤ morseNorm 5 y → ModelField.theta rp y * morseNorm 5 y < m
+htheta_q : ∀ (y : Fin 5 → ℝ), rq / 2 ≤ morseNorm 5 y → ModelField.theta rq y * morseNorm 5 y < m
+havoid :
+  ∀ (y : ↑(CappedCylinder ↑U)),
+    g y ∈ Icc (c₁ - η) (c₂ + η) →
+      ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), y ∉ ↑(D.chart r hr).χ '' {z | morseNorm 5 z ≤ (D.chart r hr).r₀}
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ {x | g x ∈ Icc (c₁ - η) (c₂ + η)}
+s : ℝ
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ {p, q}
+hmem : F.flow s x ∈ D.closedSmallBall r hr
+hxI : g x ∈ Icc (c₁ - η) (c₂ + η)
+h1 : g x - s ≤ g (F.flow s x)
+h2 : g (F.flow s x) ≤ g x
+h3 : g x - c₂ ≤ s
+h4 : s ≤ 0
+a✝ : g (F.flow s x) < c₁ - η
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:356:34: warning: Variable name `hf` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hf
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:359:5: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:360:5: warning: Variable name `hchart` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hchart
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-184-native-cancellation-buffers/source/NativeCancellationBuffers.lean:361:5: warning: Variable name `hlt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
