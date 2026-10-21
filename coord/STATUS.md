@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T13:16:51.409982+00:00
+Updated: 2026-10-21T13:16:53.354697+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,7 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-FULL-CANCEL-CONSTS | claude | READY | Verify actual original watcher/sessionACK and actualsource; no duplicate CLI. |
+| CL-NATIVE-PBALL-NONZERO | claude | READY | Actually original session ACK/start; root confirms UI and source, no packet-only claim. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -945,10 +945,11 @@ External reservation CX-DS186-NATIVE-CANCEL-PUSH-RECOVERY: AUTHOR_COMPILED_EXACT
 External reservation CX-NATIVE-NORMALIZED-CONE: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-MIDDLE-TUBE: AUTHOR_COMPILED — 
 External reservation CX-NATIVE-MIDDLE-FIELD: AUTHOR_COMPILED — 
-External reservation CL-NATIVE-FULL-CANCEL-CONSTS: EXACT_SUCCESSOR_READY — 
+External reservation CL-NATIVE-FULL-CANCEL-CONSTS: AUTHOR_COMPILED_EXACT_TARGET — 
 External reservation DS-187-NATIVE-QCHART-Z: EXACT_SUCCESSOR_READY — 
 External reservation development-pull-b2439ea6add24d31898486eed05a5f42: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-187-native-qchart-z/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-CANONICAL-BUFFER-CONE: AUTHOR_COMPILED_RAW_ORIGINAL_INPUTS — 
+External reservation CL-NATIVE-PBALL-NONZERO: EXACT_SUCCESSOR_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
