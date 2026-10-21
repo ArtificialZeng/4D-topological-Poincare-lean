@@ -1,0 +1,219 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:32:13: error(lean.unknownIdentifier): Unknown identifier `ModelField.morseNorm_pos`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:29:69: error: unsolved goals
+case neg
+e : Fin 5 → ℝ
+he : morseNorm 5 e = 1
+y : Fin 5 → ℝ
+hR : radialDefect e y = 0
+hy : ¬y = 0
+⊢ y = morseNorm 5 y • e
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:118:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.data.γ
+in the target expression
+  g p + morseNorm 5 y ^ 2 / 2 ≤ g q - C.data.ν - bufferEta D hp hq ε / 4
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+y : Fin 5 → ℝ
+hyB : morseNorm 5 y ≤ C.data.ρB
+hyax : y = morseNorm 5 y • C.e₁
+k : NativeCancelFieldAssembly.Parameters D F hp hq := parameters C K hg hε hchart hlt
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+hη : 0 < bufferEta D hp hq ε
+hηl : bufferEta D hp hq ε < C.data.γ - (D.chart p hp).r₀ ^ 2 / 2
+hlo : C.data.lo = g p + C.data.γ - bufferEta D hp hq ε
+hhi : C.data.hi = g q - C.data.ν + bufferEta D hp hq ε
+hreg : g ⁻¹' Ioo C.data.lo C.data.hi ⊆ F.regularFlowDomain (g q - C.data.ν)
+hc₁ : g p + C.data.γ ∈ Ioo C.data.lo C.data.hi
+hc₂ : g q - C.data.ν ∈ Ioo C.data.lo C.data.hi
+hyrm : morseNorm 5 y < D.rm p hp
+hlev : g (↑(D.chart p hp).χ y) = g p + morseNorm 5 y ^ 2 / 2
+hN0 : 0 ≤ morseNorm 5 y
+hπ_of_band :
+  0 < morseNorm 5 y →
+    g (↑(D.chart p hp).χ y) ∈ Ioo C.data.lo C.data.hi →
+      F.π (g q - C.data.ν) (↑(D.chart p hp).χ y) = ↑(D.chart q hq).χ C.data.u₀
+hA2 : C.data.ρA ^ 2 = 2 * lowerEps D hp ε - bufferEta D hp hq ε / 2
+hB2 : C.data.ρB ^ 2 = 2 * lowerEps D hp ε + bufferEta D hp hq ε / 2
+hN2 : morseNorm 5 y ^ 2 ≤ C.data.ρB ^ 2
+hηle : bufferEta D hp hq ε ≤ (lowerEps D hp ε - (D.chart p hp).r₀ ^ 2 / 2) / 2
+hl : lowerEps D hp ε = ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2
+hu : upperEps D hq ε = ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2
+⊢ g p + morseNorm 5 y ^ 2 / 2 ≤ g q - C.data.ν - bufferEta D hp hq ε / 4
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:128:54: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+y : Fin 5 → ℝ
+hyB : morseNorm 5 y ≤ C.data.ρB
+hyax : y = morseNorm 5 y • C.e₁
+k : NativeCancelFieldAssembly.Parameters D F hp hq := parameters C K hg hε hchart hlt
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+hη : 0 < bufferEta D hp hq ε
+hηl : bufferEta D hp hq ε < C.data.γ - (D.chart p hp).r₀ ^ 2 / 2
+hlo : C.data.lo = g p + C.data.γ - bufferEta D hp hq ε
+hhi : C.data.hi = g q - C.data.ν + bufferEta D hp hq ε
+hreg : g ⁻¹' Ioo C.data.lo C.data.hi ⊆ F.regularFlowDomain (g q - C.data.ν)
+hc₁ : g p + C.data.γ ∈ Ioo C.data.lo C.data.hi
+hc₂ : g q - C.data.ν ∈ Ioo C.data.lo C.data.hi
+hyrm : morseNorm 5 y < D.rm p hp
+hlev : g (↑(D.chart p hp).χ y) = g p + morseNorm 5 y ^ 2 / 2
+hN0 : 0 ≤ morseNorm 5 y
+hπ_of_band :
+  0 < morseNorm 5 y →
+    g (↑(D.chart p hp).χ y) ∈ Ioo C.data.lo C.data.hi →
+      F.π (g q - C.data.ν) (↑(D.chart p hp).χ y) = ↑(D.chart q hq).χ C.data.u₀
+hA2 : C.data.ρA ^ 2 = 2 * lowerEps D hp ε - bufferEta D hp hq ε / 2
+hB2 : C.data.ρB ^ 2 = 2 * lowerEps D hp ε + bufferEta D hp hq ε / 2
+hN2 : morseNorm 5 y ^ 2 ≤ C.data.ρB ^ 2
+hηle : bufferEta D hp hq ε ≤ (lowerEps D hp ε - (D.chart p hp).r₀ ^ 2 / 2) / 2
+hψsum : CancelModel.ψp C.data.ρA C.data.ρB y + k.middle.ψ (↑(D.chart p hp).χ y) = 1
+hpp : CancelModel.ψp C.data.ρA C.data.ρB y = 1 - k.middle.ψ (↑(D.chart p hp).χ y)
+a✝ : morseNorm 5 y < -(K.δ / 2)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:141:39: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:173:42: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:204:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F.π (g q - C.data.ν) (↑(D.chart p hp).χ y)
+in the target expression
+  ↑(D.chart p hp).χ y ∈ F.π (g q - C.data.ν) ⁻¹' ↑(D.chart q hq).χ '' {y | morseNorm 5 y < D.rm q hq}
+
+case left.refine_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+p q : ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b {p, q}
+F : RelativeGradientFlow D
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hp : p ∈ {p, q}
+hq : q ∈ {p, q}
+ε : ℝ
+hε : 0 < ε
+hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2
+hlt : g p + 2 * ε < g q
+C : CanonicalBufferCone D F hp hq ε
+K : NativeFullCancelConsts C.data C.σ ε
+y : Fin 5 → ℝ
+hyB : morseNorm 5 y ≤ C.data.ρB
+hyax : y = morseNorm 5 y • C.e₁
+k : NativeCancelFieldAssembly.Parameters D F hp hq := parameters C K hg hε hchart hlt
+buf :
+  CancellationBufferTargets.NativeCancellationBuffers D F hg hp hq (D.chart p hp).r₀ (D.chart q hq).r₀
+    (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (g p + ((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2) (g q - ((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2)
+    (min (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2 - (D.chart p hp).r₀ ^ 2 / 2)
+        (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2 - (D.chart q hq).r₀ ^ 2 / 2) /
+      2)
+    ((2 * (D.chart p hp).r₀ + √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart p hp).r₀ + 2 * √(2 * (((D.chart p hp).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    ((2 * (D.chart q hq).r₀ + √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (((D.chart q hq).r₀ + 2 * √(2 * (((D.chart q hq).r₀ ^ 2 / 2 + ε) / 2))) / 3)
+    (2 / (D.chart p hp).r₀ + 2 / (D.chart q hq).r₀ + 1)
+hη : 0 < bufferEta D hp hq ε
+hηl : bufferEta D hp hq ε < C.data.γ - (D.chart p hp).r₀ ^ 2 / 2
+hlo : C.data.lo = g p + C.data.γ - bufferEta D hp hq ε
+hhi : C.data.hi = g q - C.data.ν + bufferEta D hp hq ε
+hreg : g ⁻¹' Ioo C.data.lo C.data.hi ⊆ F.regularFlowDomain (g q - C.data.ν)
+hc₁ : g p + C.data.γ ∈ Ioo C.data.lo C.data.hi
+hc₂ : g q - C.data.ν ∈ Ioo C.data.lo C.data.hi
+hyrm : morseNorm 5 y < D.rm p hp
+hlev : g (↑(D.chart p hp).χ y) = g p + morseNorm 5 y ^ 2 / 2
+hN0 : 0 ≤ morseNorm 5 y
+hπ_of_band :
+  0 < morseNorm 5 y →
+    g (↑(D.chart p hp).χ y) ∈ Ioo C.data.lo C.data.hi →
+      F.π (g q - C.data.ν) (↑(D.chart p hp).χ y) = ↑(D.chart q hq).χ C.data.u₀
+hA2 : C.data.ρA ^ 2 = 2 * lowerEps D hp ε - bufferEta D hp hq ε / 2
+hB2 : C.data.ρB ^ 2 = 2 * lowerEps D hp ε + bufferEta D hp hq ε / 2
+hN2 : morseNorm 5 y ^ 2 ≤ C.data.ρB ^ 2
+hηle : bufferEta D hp hq ε ≤ (lowerEps D hp ε - (D.chart p hp).r₀ ^ 2 / 2) / 2
+hψsum : CancelModel.ψp C.data.ρA C.data.ρB y + k.middle.ψ (↑(D.chart p hp).χ y) = 1
+hpp : CancelModel.ψp C.data.ρA C.data.ρB y = 1 - k.middle.ψ (↑(D.chart p hp).χ y)
+hβp : CancelModel.βp K.δ K.τ C.e₁ y = 1
+hkA : k.ρA = C.data.ρA
+hkB : k.ρB = C.data.ρB
+hpM : k.pModel y = (k.mprime * CancelModel.ψp C.data.ρA C.data.ρB y) • C.e₁
+hmf : ModelField.modelField 0 k.rp y = -(ModelField.theta k.rp y • y)
+hθm : ModelField.theta k.rp y * morseNorm 5 y < k.mprime
+hT : ↑(D.chart p hp).χ y ∉ k.middle.orientedTube
+hψ : ¬k.middle.ψ (↑(D.chart p hp).χ y) = 0
+hm : k.middle.lo₁ < g (↑(D.chart p hp).χ y) ∧ g (↑(D.chart p hp).χ y) < k.middle.hi₂
+hb : g (↑(D.chart p hp).χ y) ∈ Ioo C.data.lo C.data.hi
+hN : 0 < morseNorm 5 y
+hπ : F.π (g q - C.data.ν) (↑(D.chart p hp).χ y) = ↑(D.chart q hq).χ C.data.u₀
+⊢ ↑(D.chart p hp).χ y ∈ F.π (g q - C.data.ν) ⁻¹' ↑(D.chart q hq).χ '' {y | morseNorm 5 y < D.rm q hq}
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_paxis_positive_velocity/source/NativePAxisPositiveVelocity.lean:212:42: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Poincare4D.NativeRelativeCriticalSwap.PAxisPositiveVelocity.nativePAxisPositiveVelocityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
