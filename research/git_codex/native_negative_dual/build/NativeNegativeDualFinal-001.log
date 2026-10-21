@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualFinal.lean:46:33: error: don't know how to synthesize placeholder for argument `hn`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g
+hab : a < b
+hM : MorseStrip fiveModel g a b
+D : GradientLikeStrip fiveModel g a b crit
+F : RelativeGradientFlow D
+p : ↑(CappedCylinder ↑U)
+hp : p ∈ crit
+⊢ IsNondegenerateCriticalPointAt fiveModel g p
+'Poincare4D.NativeRelativeCriticalSwap.NativeNegativeDualFinal.nativeNegativeDualTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

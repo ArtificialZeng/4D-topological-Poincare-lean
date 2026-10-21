@@ -1,0 +1,51 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Rearrangement/NegDual.lean
++++ /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualReference.lean
+@@ -1,6 +1,13 @@
+ import DifferentialGeometry.Topology.Morse.Rearrangement.MonotoneShift
+ 
+-namespace DifferentialGeometry.Topology
++/-! Namespace-only port of pinned reference NegDual.lean. Its original
++source is read-only; no original index/sign fact is rediscovered here. -/
++set_option autoImplicit false
++set_option maxHeartbeats 600000
++set_option backward.isDefEq.respectTransparency false
++
++namespace Poincare4D.NativeNegativeDualReference
++open DifferentialGeometry.Topology
+ 
+ open scoped Manifold ContDiff _root_.Topology
+ open Set
+@@ -195,7 +202,7 @@
+     exact hf.nondegenerate x (neg_mem_Ioo_iff.1 hx) ((isCriticalPointAt_neg_iff I f x).1 hc)
+ 
+ theorem MorseStrip.of_neg (hf : MorseStrip I (fun x => -f x) (-b) (-a)) : MorseStrip I f a b := by
+-  have h := hf.neg
++  have h := Poincare4D.NativeNegativeDualReference.MorseStrip.neg hf
+   simpa only [neg_neg_fun, neg_neg] using h
+ 
+ theorem isSelfIndexing.neg {n : ℕ} {I : ModelWithCorners ℝ (Fin n → ℝ) H}
+@@ -216,7 +223,8 @@
+ theorem isSelfIndexing.of_neg {n : ℕ} {I : ModelWithCorners ℝ (Fin n → ℝ) H}
+     (hf : MorseStrip I f a b) (h : isSelfIndexing I (fun x => -f x) (-b) (-a)) :
+     isSelfIndexing I f a b := by
+-  have h' := h.neg hf.neg
++  have h' := Poincare4D.NativeNegativeDualReference.isSelfIndexing.neg
++    (Poincare4D.NativeNegativeDualReference.MorseStrip.neg hf) h
+   simpa only [neg_neg_fun, neg_neg] using h'
+ 
+ omit [TopologicalSpace M] in
+@@ -232,7 +240,7 @@
+ omit [TopologicalSpace M] in
+ theorem ModifiedWithin.of_neg (h : ModifiedWithin (fun x => -f x) (-b) (-a) (fun x => -g x)) :
+     ModifiedWithin f a b g := by
+-  have h' := h.neg
++  have h' := Poincare4D.NativeNegativeDualReference.ModifiedWithin.neg h
+   simpa only [neg_neg_fun, neg_neg] using h'
+ 
+ omit [TopologicalSpace M] in
+@@ -242,4 +250,4 @@
+ 
+ end Structures
+ 
+-end DifferentialGeometry.Topology
++end Poincare4D.NativeNegativeDualReference

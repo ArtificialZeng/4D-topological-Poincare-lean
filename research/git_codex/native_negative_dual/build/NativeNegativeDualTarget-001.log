@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:40:27: error(lean.unknownIdentifier): Unknown identifier `morseNorm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:40:69: error(lean.unknownIdentifier): Unknown identifier `morseNorm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:62:45: error(lean.unknownIdentifier): Unknown identifier `morseNorm`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:62:87: error(lean.unknownIdentifier): Unknown identifier `morseNorm`
+def Poincare4D.NativeRelativeCriticalSwap.NativeNegativeDualTargets.nativeNegativeDualChartTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} {crit} =>
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    a < b →
+      MorseStrip fiveModel g a b →
+        ∀ (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D) (p : ↑(CappedCylinder ↑U))
+          (hp : p ∈ crit),
+          ∃ d,
+            d.k = 5 - (D.chart p hp).k ∧
+              d.R = (D.chart p hp).R ∧
+                d.R' = (D.chart p hp).R' ∧
+                  d.r₀ = (D.chart p hp).r₀ ∧
+                    (∀ (y : Fin 5 → ℝ), ↑d.χ y = ↑(D.chart p hp).χ (reverseCoords y)) ∧
+                      (∀ (x : ↑(CappedCylinder ↑U)), ↑d.χ.symm x = reverseCoords (↑(D.chart p hp).χ.symm x)) ∧
+                        (∀ (r : ℝ), ↑d.χ '' Metric.ball 0 r = ↑(D.chart p hp).χ '' Metric.ball 0 r) ∧
+                          ∀ (r : ℝ), ↑d.χ '' {y | sorry ≤ r} = ↑(D.chart p hp).χ '' {y | sorry ≤ r}
+def Poincare4D.NativeRelativeCriticalSwap.NativeNegativeDualTargets.nativeNegativeDualTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} {crit} =>
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    a < b →
+      MorseStrip fiveModel g a b →
+        ∀ (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D),
+          ∃ Drev Frev,
+            MorseStrip fiveModel (fun x => -g x) (-b) (-a) ∧
+              (∀ (x : ↑(CappedCylinder ↑U)), Drev.V x = -D.V x) ∧
+                (∀ (x : ↑(CappedCylinder ↑U)), toNativeField Drev.V x = -toNativeField D.V x) ∧
+                  (∀ (t : ℝ) (x : ↑(CappedCylinder ↑U)), Frev.flow t x = F.flow (-t) x) ∧
+                    (∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+                        (Drev.chart p hp).k = 5 - (D.chart p hp).k ∧
+                          (Drev.chart p hp).R = (D.chart p hp).R ∧
+                            (Drev.chart p hp).R' = (D.chart p hp).R' ∧
+                              (Drev.chart p hp).r₀ = (D.chart p hp).r₀ ∧
+                                Drev.rm p hp = D.rm p hp ∧
+                                  (∀ (y : Fin 5 → ℝ), ↑(Drev.chart p hp).χ y = ↑(D.chart p hp).χ (reverseCoords y)) ∧
+                                    (∀ (x : ↑(CappedCylinder ↑U)),
+                                        ↑(Drev.chart p hp).χ.symm x = reverseCoords (↑(D.chart p hp).χ.symm x)) ∧
+                                      (∀ (r : ℝ),
+                                          ↑(Drev.chart p hp).χ '' Metric.ball 0 r =
+                                            ↑(D.chart p hp).χ '' Metric.ball 0 r) ∧
+                                        ∀ (r : ℝ),
+                                          ↑(Drev.chart p hp).χ '' {y | sorry ≤ r} =
+                                            ↑(D.chart p hp).χ '' {y | sorry ≤ r}) ∧
+                      ∀ (x : ↑(CappedCylinder ↑U)) (t : ℝ),
+                        (Frev.flow t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                          (Frev.flow t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))

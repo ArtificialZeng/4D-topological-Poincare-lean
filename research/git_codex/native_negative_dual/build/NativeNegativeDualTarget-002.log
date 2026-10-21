@@ -1,0 +1,109 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:32:5: warning: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:32:43: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:33:5: warning: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:34:50: warning: Variable name `F` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _F
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:31:4: warning: Overlapping instance parameters in `nativeNegativeDualChartTarget`:
+
+⚠️ There are 2 `[T2Space P]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:47:5: warning: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:47:43: warning: Variable name `hab` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hab
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:48:5: warning: Variable name `hM` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hM
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_negative_dual/source/NativeNegativeDualTarget.lean:46:4: warning: Overlapping instance parameters in `nativeNegativeDualTarget`:
+
+⚠️ There are 2 `[T2Space P]` instances; one is sufficient.
+
+Note: This linter can be disabled with `set_option linter.overlappingInstances false`
+def Poincare4D.NativeRelativeCriticalSwap.NativeNegativeDualTargets.nativeNegativeDualChartTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} {crit}
+    [T2Space P] =>
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    a < b →
+      MorseStrip fiveModel g a b →
+        ∀ (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D) (p : ↑(CappedCylinder ↑U))
+          (hp : p ∈ crit),
+          ∃ d,
+            d.k = 5 - (D.chart p hp).k ∧
+              d.R = (D.chart p hp).R ∧
+                d.R' = (D.chart p hp).R' ∧
+                  d.r₀ = (D.chart p hp).r₀ ∧
+                    (∀ (y : Fin 5 → ℝ), ↑d.χ y = ↑(D.chart p hp).χ (reverseCoords y)) ∧
+                      (∀ (x : ↑(CappedCylinder ↑U)), ↑d.χ.symm x = reverseCoords (↑(D.chart p hp).χ.symm x)) ∧
+                        (∀ (r : ℝ), ↑d.χ '' Metric.ball 0 r = ↑(D.chart p hp).χ '' Metric.ball 0 r) ∧
+                          ∀ (r : ℝ), ↑d.χ '' {y | morseNorm 5 y ≤ r} = ↑(D.chart p hp).χ '' {y | morseNorm 5 y ≤ r}
+def Poincare4D.NativeRelativeCriticalSwap.NativeNegativeDualTargets.nativeNegativeDualTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → {crit : Finset ↑(CappedCylinder ↑U)} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} {crit}
+    [T2Space P] =>
+  ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+    a < b →
+      MorseStrip fiveModel g a b →
+        ∀ (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D),
+          ∃ Drev Frev,
+            MorseStrip fiveModel (fun x => -g x) (-b) (-a) ∧
+              (∀ (x : ↑(CappedCylinder ↑U)), Drev.V x = -D.V x) ∧
+                (∀ (x : ↑(CappedCylinder ↑U)), toNativeField Drev.V x = -toNativeField D.V x) ∧
+                  (∀ (t : ℝ) (x : ↑(CappedCylinder ↑U)), Frev.flow t x = F.flow (-t) x) ∧
+                    (∀ (p : ↑(CappedCylinder ↑U)) (hp : p ∈ crit),
+                        (Drev.chart p hp).k = 5 - (D.chart p hp).k ∧
+                          (Drev.chart p hp).R = (D.chart p hp).R ∧
+                            (Drev.chart p hp).R' = (D.chart p hp).R' ∧
+                              (Drev.chart p hp).r₀ = (D.chart p hp).r₀ ∧
+                                Drev.rm p hp = D.rm p hp ∧
+                                  (∀ (y : Fin 5 → ℝ), ↑(Drev.chart p hp).χ y = ↑(D.chart p hp).χ (reverseCoords y)) ∧
+                                    (∀ (x : ↑(CappedCylinder ↑U)),
+                                        ↑(Drev.chart p hp).χ.symm x = reverseCoords (↑(D.chart p hp).χ.symm x)) ∧
+                                      (∀ (r : ℝ),
+                                          ↑(Drev.chart p hp).χ '' Metric.ball 0 r =
+                                            ↑(D.chart p hp).χ '' Metric.ball 0 r) ∧
+                                        ∀ (r : ℝ),
+                                          ↑(Drev.chart p hp).χ '' {y | morseNorm 5 y ≤ r} =
+                                            ↑(D.chart p hp).χ '' {y | morseNorm 5 y ≤ r}) ∧
+                      ∀ (x : ↑(CappedCylinder ↑U)) (t : ℝ),
+                        (Frev.flow t x ∈ range ⇑(bottom ↑U) ↔ x ∈ range ⇑(bottom ↑U)) ∧
+                          (Frev.flow t x ∈ range ⇑(top ↑U) ↔ x ∈ range ⇑(top ↑U))

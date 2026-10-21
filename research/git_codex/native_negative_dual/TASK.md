@@ -1,0 +1,15 @@
+# CX-CODEX1-NATIVE-NEGATIVE-DUAL
+
+Owner existing CLI1/codex/agent/codex, new exclusive research/git_codex/native_negative_dual/. Previous R author result b3e44ddee is host-committed; no changes to it. Latest human restored Codex coordination overrides old local headers.
+
+Real consumer: normalization N node L must remove dual4/5 pairs after0/1 cancellation. An index renaming is insufficient. Produce the actual negative-height/chart/vector-field/time-reversed-flow data on SAME W before applying any cancellation theorem. No other author owns reversal.
+
+Freeze a raw native negative-dual Target first. Inputs original smooth g, a<b, actual MorseStrip fiveModel g a b, D:GradientLikeStrip fiveModel g a b crit, F:RelativeGradientFlow D. Add only exact original criticality data if genuinely needed and derive them from normal charts/OriginalMorseData when possible; never assume a reversed chart/field/flow success certificate.
+
+Output actual Drev:GradientLikeStrip fiveModel (fun x=>-g x) (-b) (-a) crit and Frev:RelativeGradientFlow Drev, with Drev.V x=-D.V x, Frev.flow t x=F.flow(-t)x, Drev.chart k=5-D.chart k, same literal original chart-image carriers and radii (after an explicit coordinate permutation interchanging negative/positive blocks), same rm and all radius inequalities. Preserve both literal physical end predicates and native/five integral and smooth laws. No Boundaryless on W.
+
+FIRST real checkpoint: explicit dual Morse coordinate linear homeomorphism, norm/normal-form/modelField conjugacies, and actual native MorseNormalChart negation retaining original images/radii. SECOND: full Drev + Frev construction, using those conjugacies and actual negative field/time reversal. If second is too large, keep named dependencies explicit and hand off the first complete producer rather than assert full reversal. Do not merely prove existing index-negation or scalar sign identities again.
+
+Reference reuse: H/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Rearrangement/NegDual.lean already proves MorseStrip.neg/of_neg, ModifiedWithin.neg/of_neg and morseIndex_neg_add/neg_eq under explicit nondegeneracy, with no global Boundaryless needed. EuclideanModelReverse.lean is about coordinate MODEL transport and is NOT height reversal. Native source: codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean:27 actual10-field RelativeGradientFlow; NativeRelativeGradientStrip.lean and NativeNormalCharts.lean. Reference GradientLikeStrip structure is Strip/Foundations/GradientLike.lean:559. Search only relevant negation/native coordinate APIs before proving missing geometry.
+
+Reuse existing exact source/objects; missing compiled reference modules may be ported in owned namespace with provenance, no library-wide rebuild. Official435 exact raw consumer + all-owned private/generated std3/safety, preserve failures. No Git/model calls/push/other-scope edits. No full0/5 removal, pair selection, N/DET/product completion claimed. Report honest next high-pair geometric condition.
