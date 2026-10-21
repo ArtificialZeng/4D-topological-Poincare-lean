@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:13:27.461361+00:00
+Updated: 2026-10-21T18:16:48.737297+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T17:39:57.193943+00:00 | Two active mathematical branches: same-field q rates recovery and actual marked pants boundary relation; p rates completed. |
 | claude | AVAILABLE | 2026-10-21T18:10:24.261863+00:00 | Actual radial sign completed; exact normalized derivative successor prepared for actual delivery |
-| deepseek | AVAILABLE | 2026-10-21T18:02:08.733307+00:00 | DS197 author-compiled and host-committed; exact immediate q Lyapunov consumer ready |
+| deepseek | AVAILABLE | 2026-10-21T18:16:47.858272+00:00 | DS198 actual author-compiled host commit; next exact same-field Q geometry ready |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual same-field q positive-square Lyapunov sign and exact zero set, supplied by prior strict coefficient and recovered original rates. Parent not complete. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual qRegion geometry closes sole missing data input to Codex same-S qRegion finite exit; parent original goal remains ACTIVE. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-P-NORMALIZED-DEFECT | claude | READY | Actual same original session message/ACK/proof; do not count READY as running |
+| DS-199-NATIVE-QREGION-GEOMETRY | deepseek | READY | Actual bounded author launch, early main compile; preserve same qRegion geometry and no certificates |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1006,6 +1007,7 @@ External reservation development-pull-b3806714f87648d79b6700e5cd4f1cc3: HANDED_O
 External reservation CX-NATIVE-PAXIS-POSITIVE-VELOCITY: AUTHOR_COMPILED_ACTUAL_PAXIS_STRICT_POSITIVE_INCLUDING_ORIGIN — 
 External reservation CL-NATIVE-P-NORMALIZED-DEFECT: EXACT_NORMALIZED_P_DEFECT_PROOF_READY — 
 External reservation CX-NATIVE-QAXIS-SIGNED-VELOCITY: AUTHOR_COMPILED_ACTUAL_SIGNED_QAXIS_VELOCITY — 
+External reservation DS-199-NATIVE-QREGION-GEOMETRY: EXACT_SAME_FIELD_QREGION_GEOMETRY_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
