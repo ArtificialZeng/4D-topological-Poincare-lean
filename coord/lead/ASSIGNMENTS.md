@@ -1,3 +1,15 @@
+# Latest actual recovery observation — 2026-10-21T23:03:57.886375+00:00
+
+Current exact workers/HEAD/runtime are in coord/monitoring/deepseek.json. Supersedes previous table's task labels, preserving its checkpoint history.
+- Claude W11 finished ALL183 reference marked model at5d11ed861; actual common-level task CL-W11-ACTUAL-COMMON-LEVEL was SENT, input cleared, real new responding turn. It consumes already-proved actual framed transport rather than rebuilding it.
+- Claude Casson finished the hard whole unfilled-parent boundary at4ce0ec1ec, continuing existing quotient boundary. Raw CH/model comparison still missing.
+- Codex4 completed simultaneous original-sheet disjoint continuous boundary networks2d7e85579 (ALL19). Codex3's signed-family writer can immediately consume it. Codex4 now real smooth-point/regular-arc upgrade, a different unproved obligation.
+- DS205 actual adaptera8a0448ac (ALL4) is finished. Its original cap geometry is OLD CLAUDE CapBoundaryTrace. The wrapper is credited as reuse, not added mathematical progress. DeepSeek slot is available, not counted as a running model while no new precise missing leaf is assigned; no quota/auth failure occurred. Original local STEP_LIMIT records preserved, administrative audit recovery complete.
+- Codex1 many-critical→two-point SAME-field/SAME-flow restriction; Codex2 prescribed original end-flow product; Codex3 actual signed simultaneous continuous fillings; Codex4 smooth disjoint arcs all have actual model/tool/source activity. Active compiler attempts that fail are retained as failed and never counted accepted.
+
+Original full Freedman topological Poincare remains incomplete. No sorry/new axioms/hidden success inputs are accepted. Actual immersion/framing/DET/M3/global normalization and same-W global product still remain. Current mathematical progress is not a replacement claim about smooth4D Poincare.
+
+---
 # Current actual proof coordination — 2026-10-21T22:52:59.091795+00:00
 
 Codex coordinates under latest direct human instruction; old Claude-leader and one-hour wait instructions are historical. Formal accepted original theorem remains **INCOMPLETE**, no final theorem submission. No completion percentage inferred from counts, code volume or local gates.
