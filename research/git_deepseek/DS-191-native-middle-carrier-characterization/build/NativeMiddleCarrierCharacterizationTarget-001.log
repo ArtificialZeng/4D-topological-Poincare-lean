@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-191-native-middle-carrier-characterization/source/NativeMiddleCarrierCharacterizationTarget.lean:31:5: warning: Variable name `hg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@nativeMiddleCarrierCharacterizationTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeMiddleCarrierCharacterizationTargets.nativeMiddleCarrierCharacterizationTarget : {P :
+    Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {crit : Finset ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b crit) (F : RelativeGradientFlow D)
+    {q : ↑(CappedCylinder ↑U)} (hq : q ∈ crit) (c : NativeMiddleField.Parameters D F hq),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ x ∈ c.orientedTube, x ∈ c.carrier ↔ g x ∈ Icc (c.c₁ - c.η / 2) (c.c₂ + c.η / 2) ∧ ‖c.ζ x‖ ≤ c.δ'

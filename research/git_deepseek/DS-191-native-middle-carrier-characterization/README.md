@@ -1,0 +1,1 @@
+DS191 scaffold only. Exact actual carrier iff supplier for Claude mζ. Original theorem NOT_COMPLETE. Proof is not supplied by preparation. All paths absolute in TASK.md; official compiler inherits already available dependency objects, no bank rebuild.
