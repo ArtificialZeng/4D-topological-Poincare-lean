@@ -1,0 +1,26 @@
+import ActualBoundaryPsiTargetSeams
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryPsi
+
+open Set Metric
+
+variable (s : Bool)
+
+/-- CONTROL 1 (must fail): a flat level and a window level with the same normal angle claimed equal as reals. -/
+theorem control_coincide_eq {θ θ' : ℝ} (hθ : θ ∈ levelRange) (hθ' : θ' ∈ TargetWindowProduct.windowInterval)
+    (h : Circle.exp θ = Circle.exp θ') : θ = θ' := by
+  rcases level_window_coincide hθ hθ' h with ⟨a, b⟩ | ⟨a, b⟩
+  · rw [a, b]
+  · rw [a, b]; linarith [Real.pi_pos]
+
+/-- CONTROL 2 (must fail): the ceiling level pants claimed to be the unrotated floor page. -/
+theorem control_ceiling_unrotated : levelPants s (1 / 4) = TorusCore.floorPage := by
+  rw [show (1 / 4 : ℝ) = TorusCore.thF' by unfold TorusCore.thF'; linarith [Real.pi_pos], levelPants_floor]
+
+/-- CONTROL 3 (must fail): an interior circle point of radius `4` claimed to chart into the closed corner disk. -/
+theorem control_corner_radius4 : TorusCore.floorChart 4 ∈ closedCorner :=
+  floorChart_outer_mem (by norm_num)
+
+end Poincare4D.ActualBoundaryPsi
