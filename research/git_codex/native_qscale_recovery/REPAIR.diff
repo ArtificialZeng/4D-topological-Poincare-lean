@@ -1,0 +1,213 @@
+--- DeepSeek-DS188-uncompiled-original/NativeQZScale.lean
++++ Codex-compiled-recovery/NativeQZScale.lean
+@@ -45,8 +45,8 @@
+     {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ}
+     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t)
+     {t : ℝ} (ht : t ∈ Icc t₀ t₁) (i : Fin k) :
+-    HasDerivAt (fun s => ModelField.negPart hk (γ s) i)
+-      (ModelField.theta r₀ (γ t) * ModelField.negPart hk (γ t) i) t := by
++    HasDerivAt (fun s => negPart hk (γ s) i)
++      (ModelField.theta r₀ (γ t) * negPart hk (γ t) i) t := by
+   have := (EuclideanSpace.proj i).hasFDerivAt.comp_hasDerivAt t
+     (ModelField.hasDerivAt_negPart_curve hk hγ ht)
+   refine this.congr_deriv ?_
+@@ -56,8 +56,8 @@
+     {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ}
+     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t)
+     {t : ℝ} (ht : t ∈ Icc t₀ t₁) (j : Fin (n - k)) :
+-    HasDerivAt (fun s => ModelField.posPart hk (γ s) j)
+-      (-(ModelField.theta r₀ (γ t) * ModelField.posPart hk (γ t) j)) t := by
++    HasDerivAt (fun s => posPart hk (γ s) j)
++      (-(ModelField.theta r₀ (γ t) * posPart hk (γ t) j)) t := by
+   have := (EuclideanSpace.proj j).hasFDerivAt.comp_hasDerivAt t
+     (ModelField.hasDerivAt_posPart_curve hk hγ ht)
+   refine this.congr_deriv ?_
+@@ -69,11 +69,11 @@
+     {γ : ℝ → Fin n → ℝ} {t₀ t₁ : ℝ}
+     (hγ : ∀ t ∈ Icc t₀ t₁, HasDerivAt γ (ModelField.modelField k r₀ (γ t)) t)
+     (i : Fin k) (j : Fin (n - k)) :
+-    ∀ t ∈ Icc t₀ t₁, ModelField.negPart hk (γ t) i * ModelField.posPart hk (γ t) j =
+-      ModelField.negPart hk (γ t₀) i * ModelField.posPart hk (γ t₀) j := by
++    ∀ t ∈ Icc t₀ t₁, negPart hk (γ t) i * posPart hk (γ t) j =
++      negPart hk (γ t₀) i * posPart hk (γ t₀) j := by
+   have hd : ∀ t ∈ Icc t₀ t₁,
+-      HasDerivAt (fun s => ModelField.negPart hk (γ s) i *
+-        ModelField.posPart hk (γ s) j) 0 t := by
++      HasDerivAt (fun s => negPart hk (γ s) i *
++        posPart hk (γ s) j) 0 t := by
+     intro t ht
+     have := (hasDerivAt_negPart_coord hk hγ ht i).mul
+       (hasDerivAt_posPart_coord hk hγ ht j)
+@@ -152,11 +152,11 @@
+     rw [F.add]
+     rw [show (g ((D.chart q hq).χ y) - c₂) + T = 0 by rw [hTdef]; ring, F.flow_zero]
+   have hprod : ∀ (i : Fin (D.chart q hq).k) (j : Fin (5 - (D.chart q hq).k)),
+-      ModelField.negPart (D.chart q hq).hk y i *
+-        ModelField.posPart (D.chart q hq).hk y j =
+-      ModelField.negPart (D.chart q hq).hk
++      negPart (D.chart q hq).hk y i *
++        posPart (D.chart q hq).hk y j =
++      negPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i *
+-        ModelField.posPart (D.chart q hq).hk
++        posPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) j := by
+     intro i j
+     have h0 := hconst i j 0 left_mem_uIcc
+@@ -164,92 +164,90 @@
+     rw [F.flow_zero] at h0
+     rw [hflowT, hsymm] at hT
+     exact hT.trans h0.symm
+-  have hwnz : ModelField.negPart (D.chart q hq).hk
++  have hwnz : negPart (D.chart q hq).hk
+       ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) ≠ 0 := by
+     intro hzero
+     have hns := TransverseField.normSq_negPart_w (F := F) (hq := hq) hg hc₂ hreg hc₂ab hx
+-    have hns' : ‖ModelField.negPart (D.chart q hq).hk
++    have hns' : ‖negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y)))‖ ^ 2 =
+-        ‖ModelField.posPart (D.chart q hq).hk
++        ‖posPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y)))‖ ^ 2 + 2 * ν := by
+       simpa only [nativeTransverseCoordinates] using hns
+     rw [hzero, norm_zero] at hns'
+-    nlinarith [sq_nonneg ‖ModelField.posPart (D.chart q hq).hk
++    nlinarith [sq_nonneg ‖posPart (D.chart q hq).hk
+       ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y)))‖, hν]
+-  have hnynz : ModelField.negPart (D.chart q hq).hk y ≠ 0 := by
++  have hnynz : negPart (D.chart q hq).hk y ≠ 0 := by
+     intro hy0
+     have hle : min (0 : ℝ) T ≤ max 0 T := min_le_max
+     have hmem0 : (0 : ℝ) ∈ Icc (min 0 T) (max 0 T) :=
+       ⟨min_le_left _ _, le_max_left _ _⟩
+     rcases le_or_gt 0 T with hT0 | hT0
+     · have hmax : max (0 : ℝ) T = T := max_eq_right hT0
+-      have h1 : ModelField.negPart (D.chart q hq).hk
++      have h1 : negPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.flow (max 0 T) (F.π c₂ ((D.chart q hq).χ y)))) = 0 := by
+         rw [hmax, hflowT, hsymm]; exact hy0
+-      have hall := ModelField.negPart_eq_zero_of_right (D.chart q hq).hr₀ hderiv h1 hle
++      have hall := ModelField.negPart_eq_zero_of_right (D.chart q hq).hk (D.chart q hq).hr₀ hderiv h1 hle
+       have h0eq := hall 0 hmem0
+       rw [F.flow_zero] at h0eq
+       exact hwnz h0eq
+     · have hmin : min (0 : ℝ) T = T := min_eq_right hT0.le
+-      have h0 : ModelField.negPart (D.chart q hq).hk
++      have h0 : negPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.flow (min 0 T) (F.π c₂ ((D.chart q hq).χ y)))) = 0 := by
+         rw [hmin, hflowT, hsymm]; exact hy0
+-      have hall := ModelField.negPart_eq_zero_of_left (D.chart q hq).hr₀ hderiv h0 hle
++      have hall := ModelField.negPart_eq_zero_of_left (D.chart q hq).hk (D.chart q hq).hr₀ hderiv h0 hle
+       have h0eq := hall 0 hmem0
+       rw [F.flow_zero] at h0eq
+       exact hwnz h0eq
+-  by_cases hv : ModelField.posPart (D.chart q hq).hk y = 0
+-  · obtain ⟨i, hi⟩ : ∃ i, ModelField.negPart (D.chart q hq).hk
++  by_cases hv : posPart (D.chart q hq).hk y = 0
++  · obtain ⟨i, hi⟩ : ∃ i, negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i ≠ 0 := by
+       by_contra h
+-      push_neg at h
++      push Not at h
+       exact hwnz (by ext i; exact h i)
+-    have hwzero : ModelField.posPart (D.chart q hq).hk
++    have hwzero : posPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) = 0 := by
+       ext j
+       have h := hprod i j
+-      have hpyj : ModelField.posPart (D.chart q hq).hk y j = 0 := by rw [hv]; rfl
++      have hpyj : posPart (D.chart q hq).hk y j = 0 := by rw [hv]; rfl
+       rw [hpyj, mul_zero] at h
+       exact (mul_eq_zero.1 h.symm).resolve_left hi
+     refine ⟨1, one_pos, ?_⟩
+-    change ModelField.posPart (D.chart q hq).hk
++    change posPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) =
+-      (1 : ℝ) • ModelField.posPart (D.chart q hq).hk y
++      (1 : ℝ) • posPart (D.chart q hq).hk y
+     rw [hwzero, hv, smul_zero]
+-  · obtain ⟨j₀, hj₀⟩ : ∃ j, ModelField.posPart (D.chart q hq).hk y j ≠ 0 := by
++  · obtain ⟨j₀, hj₀⟩ : ∃ j, posPart (D.chart q hq).hk y j ≠ 0 := by
+       by_contra h
+-      push_neg at h
++      push Not at h
+       exact hv (by ext j; exact h j)
+-    obtain ⟨i₀, hi₀⟩ : ∃ i, ModelField.negPart (D.chart q hq).hk y i ≠ 0 := by
++    obtain ⟨i₀, hi₀⟩ : ∃ i, negPart (D.chart q hq).hk y i ≠ 0 := by
+       by_contra h
+-      push_neg at h
++      push Not at h
+       exact hnynz (by ext i; exact h i)
+-    have hne : ModelField.negPart (D.chart q hq).hk y i₀ *
+-        ModelField.posPart (D.chart q hq).hk y j₀ ≠ 0 := mul_ne_zero hi₀ hj₀
++    have hne : negPart (D.chart q hq).hk y i₀ *
++        posPart (D.chart q hq).hk y j₀ ≠ 0 := mul_ne_zero hi₀ hj₀
+     have hprod0 := hprod i₀ j₀
+-    have hw0 : ModelField.negPart (D.chart q hq).hk
++    have hw0 : negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i₀ ≠ 0 := by
+       intro h
+       exact hne (by rw [hprod0, h, zero_mul])
+-    set hh : ℝ → ℝ := fun s => ModelField.negPart (D.chart q hq).hk
++    set hh : ℝ → ℝ := fun s => negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.flow s (F.π c₂ ((D.chart q hq).χ y)))) i₀ with hhdef
+     have hhcont : ContinuousOn hh (uIcc 0 T) := by
+       change ContinuousOn hh (Icc (min 0 T) (max 0 T))
+-      refine HasDerivAt.continuousOn ?_
+       intro s hs
+-      have := hasDerivAt_negPart_coord (D.chart q hq).hk hderiv hs i₀
+-      simpa only [hhdef] using this
+-    have hh0 : hh 0 = ModelField.negPart (D.chart q hq).hk
++      exact (hasDerivAt_negPart_coord (D.chart q hq).hk hderiv hs i₀).continuousAt.continuousWithinAt
++    have hh0 : hh 0 = negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i₀ := by
+       simp only [hhdef, F.flow_zero]
+-    have hhT : hh T = ModelField.negPart (D.chart q hq).hk y i₀ := by
++    have hhT : hh T = negPart (D.chart q hq).hk y i₀ := by
+       simp only [hhdef]
+       rw [hflowT, hsymm]
+     have hnever : ∀ s ∈ uIcc 0 T, hh s ≠ 0 := by
+       intro s hs hs0
+       have h1 := hconst i₀ j₀ s hs
+       have h3 := hconst i₀ j₀ T right_mem_uIcc
+-      have hs0' : ModelField.negPart (D.chart q hq).hk
++      have hs0' : negPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.flow s (F.π c₂ ((D.chart q hq).χ y)))) i₀ = 0 := hs0
+       rw [hs0', zero_mul] at h1
+       rw [hflowT, hsymm] at h3
+@@ -272,18 +270,18 @@
+         · exact hnever T right_mem_uIcc h'
+       · exact hgt
+     rw [hh0, hhT] at hpos
+-    refine ⟨ModelField.negPart (D.chart q hq).hk y i₀ /
+-      ModelField.negPart (D.chart q hq).hk
++    refine ⟨negPart (D.chart q hq).hk y i₀ /
++      negPart (D.chart q hq).hk
+         ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i₀, ?_, ?_⟩
+     · rcases pos_and_pos_or_neg_and_neg_of_mul_pos hpos with ⟨ha, hb⟩ | ⟨ha, hb⟩
+       · exact div_pos hb ha
+       · exact div_pos_of_neg_of_neg hb ha
+-    · change ModelField.posPart (D.chart q hq).hk
++    · change posPart (D.chart q hq).hk
+           ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) =
+-        (ModelField.negPart (D.chart q hq).hk y i₀ /
+-          ModelField.negPart (D.chart q hq).hk
++        (negPart (D.chart q hq).hk y i₀ /
++          negPart (D.chart q hq).hk
+             ((D.chart q hq).χ.symm (F.π c₂ ((D.chart q hq).χ y))) i₀) •
+-          ModelField.posPart (D.chart q hq).hk y
++          posPart (D.chart q hq).hk y
+       ext j
+       simp only [PiLp.smul_apply, smul_eq_mul]
+       have h := hprod i₀ j
+@@ -296,9 +294,7 @@
+     nativeQScaleTarget (P := P) (U := U) (g := g) (a := a) (b := b) := by
+   intro p q D F hg hp hq hk ε hε hchart hlt
+   dsimp only
+-  intro hc₂ab hreg y hy
+-  dsimp only
+-  intro hx
++  intro hc₂ab hreg y hy hx
+   have hyrm : morseNorm 5 y < D.rm q hq := by
+     apply lt_of_pow_lt_pow_left₀ 2 (D.rm_pos q hq).le
+     nlinarith [(hchart q hq).2, hε]
