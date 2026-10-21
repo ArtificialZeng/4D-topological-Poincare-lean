@@ -3,7 +3,11 @@
 import datetime,hashlib,json,os,pathlib,re,subprocess,sys,time
 root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
-config=json.loads(config_path.read_text())
+config_bytes=config_path.read_bytes()
+config=json.loads(config_bytes)
+archive_dir=root/'environment/archive';archive_dir.mkdir(exist_ok=True)
+config_hash=hashlib.sha256(config_bytes).hexdigest()
+config_archive=archive_dir/(config_hash+'.json');config_archive.write_bytes(config_bytes)
 if len(sys.argv)!=2 or not __import__('re').fullmatch(r'[A-Za-z][A-Za-z0-9_]*',sys.argv[1]):
     raise SystemExit('One local owned module name required')
 module=sys.argv[1]; source=root/'source'/(module+'.lean')
@@ -26,7 +30,7 @@ except subprocess.TimeoutExpired as exc:
 except OSError as exc:
     code=127;error=repr(exc);output=error+'\n'
 log=stem.with_suffix('.log');log.write_text(output)
-receipt={'module':module,'command':command,'cwd':str(root),'started_at':datetime.datetime.fromtimestamp(start,datetime.timezone.utc).isoformat(),'finished_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':code,'timed_out':timed_out,'source_sha256':before,'source_sha256_after':hashof(source),'source_snapshot':str(snapshot),'source_snapshot_sha256':hashof(snapshot),'log_path':str(log),'log_sha256':hashof(log),'environment':str(config_path),'environment_sha256':hashof(config_path),'error':error}
+receipt={'module':module,'command':command,'cwd':str(root),'started_at':datetime.datetime.fromtimestamp(start,datetime.timezone.utc).isoformat(),'finished_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'exit_code':code,'timed_out':timed_out,'source_sha256':before,'source_sha256_after':hashof(source),'source_snapshot':str(snapshot),'source_snapshot_sha256':hashof(snapshot),'log_path':str(log),'log_sha256':hashof(log),'environment':str(config_path),'environment_sha256':config_hash,'environment_snapshot':str(config_archive),'environment_sha256_after':hashof(config_path),'error':error}
 if code==0:
     obj=pathlib.Path(command[-1]);receipt.update({'olean_path':str(obj),'olean_sha256':hashof(obj)})
 stem.with_suffix('.json').write_text(json.dumps(receipt,indent=2)+'\n')

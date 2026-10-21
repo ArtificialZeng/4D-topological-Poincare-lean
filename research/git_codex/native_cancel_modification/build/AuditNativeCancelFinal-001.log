@@ -1,0 +1,88 @@
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelReachTop.nativeReachTopTarget_of_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelFromBottom.nativeCancelModificationTarget_of_bottom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelFinalAudit.exact_raw_single_bottom_consumer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.NativeRelativeCriticalSwap.NativeCancelFinalAudit.exact_raw_single_bottom_consumer : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ} [inst_3 : T2Space P],
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeReachBottomTarget →
+    ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+      (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+      (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+      {ε : ℝ} (hε : 0 < ε)
+      (hchart :
+        ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+          (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+      (hlt : g p + 2 * ε < g q)
+      (C : Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.CanonicalBufferCone D F hp hq ε)
+      (K : Poincare4D.NativeRelativeCriticalSwap.NativeFullCancelConstsTargets.NativeFullCancelConsts C.data C.σ ε)
+      (_G : Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.NativeGood C K hg hε hchart hlt)
+      (Φ : Flow ℝ ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      have k := Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.parameters C K hg hε hchart hlt;
+      (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+        ∃ g',
+          DifferentialGeometry.Topology.ModifiedWithin g a b g' ∧
+            DifferentialGeometry.Topology.MorseStrip Poincare4D.ProperMorseHandleCharts.fiveModel g' a b ∧
+              ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                g' x ∈ Ioo a b →
+                  ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.ProperMorseHandleCharts.fiveModel g'
+                      x :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {a b} [T2Space P] HB {p q} =>
+  Poincare4D.NativeRelativeCriticalSwap.NativeCancelFromBottom.nativeCancelModificationTarget_of_bottom fun {p q} => HB
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.radiusControls._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelReachTop.nativeReachTopTarget_of_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNegativeRegion._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeReachBottomLeaves.0.Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNonpositiveChartRegion._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCrossingBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomAssembly.carrierBottom_of_regions	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeReachBottomAssembly.0.Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomAssembly.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCarrierBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomAssembly.pClosedBallBottom_of_axial_entry	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeQNegativeBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNegativeRegion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeHitCarrierOrBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCarrierCover	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativePClosedBallAxialMiddle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeHiFaceLargeProductReturn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeHiFaceSmallProductMiddle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNegativeRegion._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomAssembly.reachBottom_of_carrier	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.crossingExit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCrossingLocal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeQRegionBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeAxialMiddleBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeSignedQFaceBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.middle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelReachTop.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelReachTop.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNegativeRegion._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeCancelTopTools.first_hit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativePClosedBallBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.pClosedAnnulus._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.pClosedAnnulus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCrossingFiniteExit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNonpositiveChartRegion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelFromBottom.nativeCancelModificationTarget_of_bottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.qNegativeRegion._proof_4	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeQPositiveNonpositiveBottom	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.radiusControls._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.crossing	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.radiusControls	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves.nativeCrossingFirstExit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeCancelTopTools.alphaLimit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCancelFromBottom.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelFromBottom.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCancelTopTools	2
+MODULE	NativeCancelReachTop	2
+MODULE	NativeCancelFromBottom	2
+MODULE	NativeReachBottomLeaves	32
+MODULE	NativeReachBottomAssembly	4
+ALL_NEW_TOP_DAG_STD3_SAFETY_PASS COUNT=42
+EXACT_RAW_SINGLE_BOTTOM_CONSUMER_PASS

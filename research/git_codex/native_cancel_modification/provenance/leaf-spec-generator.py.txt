@@ -1,0 +1,115 @@
+from pathlib import Path
+r=Path(__file__).resolve().parent.parent
+s=(r/'source/NativeCancelModificationTarget.lean').read_text()
+head=s[s.index('noncomputable section'):s.index('/-- Native reference')].replace('NativeCancelModificationTargets','NativeReachBottomLeaves')
+raw=s[s.index('  forall {p q'):] if '  forall {p q' in s else s[s.index('  \u2200 {p q'):s.index('    forall x,')]
+pre='''import NativeCancelModificationTarget
+import NativePBallMiddleTarget
+import NativeQPositiveFaceTarget
+import NativeQRegionFaceTarget
+
+/-! Frozen statement-only native obligations for reference CancelFlowExit.
+These are Props, not claims of truth. All use the original W/C/K/G and the
+GIVEN same-field flow. No successful trajectory certificate is a raw input. -/
+'''+head+'''
+section Regions
+variable [T2Space P] {p q : CappedCylinder (U:Set P)}
+  {D : GradientLikeStrip fiveModel g a b {p,q}} {F : RelativeGradientFlow D}
+  {hp : p\u2208({p,q}:Finset (CappedCylinder (U:Set P)))}
+  {hq : q\u2208({p,q}:Finset (CappedCylinder (U:Set P)))} {\u03b5 : \u211d}
+  (C : CanonicalBufferCone D F hp hq \u03b5)
+  (K : NativeFullCancelConsts C.data C.\u03c3 \u03b5)
+  (hg : ContMDiff fiveModel \U0001d4d8(\u211d,\u211d) \u221e g) (h\u03b5 : 0<\u03b5)
+  (hchart : \u2200 r hr, (D.chart r hr).r\u2080^2<2*\u03b5 \u2227 8*\u03b5<D.rm r hr^2)
+  (hlt : g p+2*\u03b5<g q)
+
+/-- Reference closed annulus, same original p chart. -/
+def pClosedAnnulus (\u03c1s : \u211d) : Set (CappedCylinder (U:Set P)) :=
+  (D.chart p hp).\u03c7 '' {y | \u03c1s\u2264morseNorm 5 y \u2227 morseNorm 5 y\u2264C.data.\u03c1B}
+/-- Literal q negative coordinate region (CancelFlowQ:879); not a new model. -/
+def qNegativeRegion : Set (CappedCylinder (U:Set P)) :=
+  (D.chart q hq).\u03c7 '' {y | -(2*K.\u03b4)\u2264C.\u03c3*CancelModel.uq (D.chart q hq).hk C.data.hkq y \u2227
+    C.\u03c3*CancelModel.uq (D.chart q hq).hk C.data.hkq y\u2264 0 \u2227
+    \u2016posPart (D.chart q hq).hk y\u2016\u2264GoodCancelConsts.\u03bdMax C K hg h\u03b5 hchart hlt}
+def qNonpositiveChartRegion : Set (CappedCylinder (U:Set P)) :=
+  (D.chart q hq).\u03c7 '' {y | morseNorm 5 y^2\u2264 3*\u03b5 \u2227
+    C.\u03c3*CancelModel.uq (D.chart q hq).hk C.data.hkq y\u2264 0}
+def middle : Set (CappedCylinder (U:Set P)) :=
+  let k := GoodCancelConsts.parameters C K hg h\u03b5 hchart hlt
+  k.middle.carrier \u2229 g \u207b\u00b9' Icc k.middle.lo\u2082 k.middle.hi\u2081
+def crossing (\u03c1s : \u211d) : Set (CappedCylinder (U:Set P)) :=
+  pClosedAnnulus C \u03c1s \u222a middle C K hg h\u03b5 hchart hlt \u222a
+    NativeQPositiveFaceTargets.qPositiveRegion C K hg h\u03b5 hchart hlt
+def crossingExit (\u03c1s : \u211d) : Set (CappedCylinder (U:Set P)) :=
+  (D.chart p hp).\u03c7 '' {y | morseNorm 5 y=\u03c1s} \u222a
+    (NativeQPositiveFaceTargets.qPositiveRegion C K hg h\u03b5 hchart hlt \u2229 qNonpositiveChartRegion C)
+/-- Pure numerical controls from the existing internal radius producer.
+No exit/entry/stay assertion is contained in this predicate. -/
+def radiusControls (\u03c1s : \u211d) : Prop :=
+  C.data.\u03c1A\u2264\u03c1s \u2227 \u03c1s<C.data.\u03c1B \u2227
+    (\u2200 y : Fin 5\u2192\u211d, morseNorm 5 y\u2264\u03c1s \u2192 9/10\u2264CancelModel.\u03c8p C.data.\u03c1A C.data.\u03c1B y) \u2227
+    (\u2200 y\u2208NativePInnerAngularExitTargets.pInnerAngularCoordinates C K \u03c1s,
+      PAngularControlTargets.pReversalWeight (GoodCancelConsts.parameters C K hg h\u03b5 hchart hlt) y\u2264 1/10)
+end Regions
+
+'''
+R='crossing C K hg h\u03b5 hchart hlt \u03c1s'
+E='crossingExit C K hg h\u03b5 hchart hlt \u03c1s'
+M='middle C K hg h\u03b5 hchart hlt'
+Q='NativeQRegionGeometryTargets.qRegion C K hg h\u03b5 hchart hlt'
+QN='qNegativeRegion C K hg h\u03b5 hchart hlt'
+QP='NativeQPositiveFaceTargets.qPositiveRegion C K hg h\u03b5 hchart hlt'
+PB='NativePFirstAxialEntryTargets.pClosedBall C'
+PA='NativePFirstAxialEntryTargets.pAxialAnnulus C K \u03c1s'
+rho='    \u2200 \u03c1s : \u211d, radiusControls C K hg h\u03b5 hchart hlt \u03c1s \u2192\n'
+def bot(A):return '    \u2200 x\u2208'+A+', \u2203 T : \u211d, 0\u2264 T \u2227 g (\u03a6 T x)\u2264a\n'
+leaves=[
+('nativeHitCarrierOrBottom','CancelFlow: exists_hit_perturbationSupportRegion_or_bottom',
+'''    \u2200 x, g x\u2208Icc a b \u2192 \u2203 t : \u211d, 0\u2264 t \u2227
+      (\u03a6 t x\u2208k.carrier \u2228 g (\u03a6 t x)\u2264a) \u2227
+      \u2200 s\u2208Ico 0 t, \u03a6 s x\u2209k.carrier \u2227 a<g (\u03a6 s x)
+'''),
+('nativeCarrierCover','CancelFlowQ2: mem_perturbationSupportRegion_cases',
+'    k.carrier\u2286'+PB+'\u222a'+M+'\u222a'+Q+'\n'),
+('nativeQNegativeBottom','CancelFlowQ2: exists_f_le_a\'_of_mem_qNegativeRegion',bot(QN)),
+('nativeSignedQFaceBottom','CancelFlowQ2: exists_f_le_a\'_of_mem_qRegion_face',
+'    \u2200 x\u2208'+Q+''', C.\u03c3*CancelModel.uq (D.chart q hq).hk C.data.hkq ((D.chart q hq).\u03c7.symm x)=-(2*K.\u03b4) \u2192
+      \u2203 T : \u211d, 0\u2264 T \u2227 g (\u03a6 T x)\u2264a
+'''),
+('nativeCrossingLocal','CancelFlowExit:971-983',rho+
+'    \u2200 z\u2208'+R+', z\u2209'+E+''' \u2192
+      \u2203 e : \u211d, 0<e \u2227 \u2200 u\u2208Icc 0 e, \u03a6 u z\u2208'''+R+'\n'),
+('nativeCrossingFiniteExit','CancelFlowExit:733',rho+
+'    \u2200 x\u2208'+R+', \u2203 t : \u211d, 0\u2264 t \u2227 \u03a6 t x\u2209'+R+'\n'),
+('nativeCrossingFirstExit','CancelFlowExit:985-1001',rho+
+'    \u2200 x\u2208'+R+', \u2203 t : \u211d, 0\u2264 t \u2227 \u03a6 t x\u2208'+E+' \u2227\n      \u2200 s\u2208Icc 0 t, \u03a6 s x\u2208'+R+'\n'),
+('nativeAxialMiddleBottom','CancelFlowExit:1009-1058',rho+
+'    \u2200 x\u2208'+PA+', x\u2208'+M+''' \u2192 g x=k.middle.lo\u2082 \u2192
+      \u2203 T : \u211d, 0\u2264 T \u2227 g (\u03a6 T x)\u2264a
+'''),
+('nativePClosedBallBottom','CancelFlowExit:1060-1064',bot(PB)),
+('nativeCrossingBottom','CancelFlowExit:1066-1078',rho+bot(R)),
+('nativeHiFaceLargeProductReturn','CancelFlowExit:1124-1172',
+'    \u2200 x\u2208'+Q+''', g x=k.middle.hi\u2081 \u2192
+      NativeQPositiveFaceTargets.qNormProductBound C K<
+        NativeQPositiveFaceTargets.qNormProductSq C ((D.chart q hq).\u03c7.symm x) \u2192
+      \u2203 t : \u211d, 0\u2264 t \u2227 (g (\u03a6 t x)\u2264a \u2228 \u03a6 t x\u2208'''+PB+'\u222a'+M+')\n'),
+('nativeQRegionBottom','CancelFlowExit:1087-1172',bot(Q)),
+('nativeCarrierBottom','CancelFlowExit:1174-1180',bot('k.carrier')),
+]
+leaves += [
+('nativeQPositiveNonpositiveBottom','CancelFlowExit:1003-1007',
+'    \u2200 x\u2208'+QP+', x\u2208qNonpositiveChartRegion C \u2192\n      \u2203 T : \u211d, 0\u2264 T \u2227 g (\u03a6 T x)\u2264a\n'),
+('nativePClosedBallAxialMiddle','CancelFlow:2127-2160, retained same-radius axial endpoint',
+'    \u2203 \u03c1s : \u211d, radiusControls C K hg h\u03b5 hchart hlt \u03c1s \u2227\n      \u2200 x\u2208'+PB+', \u2203 t : \u211d, 0\u2264 t \u2227 \u03a6 t x\u2208'+PA+' \u2227\n        \u03a6 t x\u2208'+M+' \u2227 g (\u03a6 t x)=k.middle.lo\u2082\n'),
+('nativeHiFaceSmallProductMiddle','CancelFlowExit:1105-1114',
+'    \u2200 x\u2208'+Q+''', g x=k.middle.hi\u2081 \u2192
+      NativeQPositiveFaceTargets.qNormProductSq C ((D.chart q hq).\u03c7.symm x)\u2264
+        NativeQPositiveFaceTargets.qNormProductBound C K \u2192 x\u2208'''+M+'\n')
+]
+out=pre
+for name,cite,body in leaves:
+ out+='\n/-- '+cite+'. OPEN statement, not a proved geometric leaf. -/\ndef '+name+' [T2Space P] : Prop :=\n'+raw+body
+out+='\nend Poincare4D.NativeRelativeCriticalSwap.NativeReachBottomLeaves\n'
+(r/'source/NativeReachBottomLeaves.lean').write_text(out)
+print('FROZEN_LEAF_PROPS',len(leaves))

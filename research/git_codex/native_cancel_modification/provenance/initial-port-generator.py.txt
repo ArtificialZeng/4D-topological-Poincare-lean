@@ -1,0 +1,109 @@
+from pathlib import Path
+r=Path(__file__).resolve().parent
+h=Path('/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182')
+ref=(h/'stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Cancellation/CancelFunction.lean').read_text()
+s=ref[ref.index('theorem deriv_nonpos_of_antitone'):ref.index('variable {n :')]
+s=s.replace('namespace CancelInterp','namespace Interp').replace('end CancelInterp','end Interp')
+out='''import NativeCancelModificationTarget
+
+/-! Verbatim dimension-independent interpolation algebra from the pinned
+reference CancelFunction.lean:14-222, under an owned namespace. -/
+noncomputable section
+set_option autoImplicit false
+open Set Filter DifferentialGeometry.Topology
+open scoped Manifold ContDiff Topology
+namespace Poincare4D.NativeCancelInterpolation
+'''+s+'\nend Poincare4D.NativeCancelInterpolation\n'
+(r/'source/NativeCancelInterpolation.lean').write_text(out)
+# These data are an internal reusable calculus interface. They are NOT added
+# to the frozen raw target; the native bridge must construct them.
+pre='''import NativeCancelInterpolation
+
+noncomputable section
+set_option autoImplicit false
+open Set Filter DifferentialGeometry.Topology
+open scoped Manifold ContDiff Topology
+namespace Poincare4D.NativeCancelTimeCalculus
+open DifferentialGeometry DifferentialGeometry.Analysis.ODE
+open GradientLikeStrip NativeCancelInterpolation
+variable {n : \u2115} {H : Type*} [TopologicalSpace H] {M : Type*} [TopologicalSpace M]
+  [ChartedSpace H M] {I : ModelWithCorners \u211d (Fin n \u2192 \u211d) H}
+  [IsManifold I \u221e M] [T2Space M] {f : M \u2192 \u211d} {a' b' : \u211d}
+structure SourceData (I : ModelWithCorners \u211d (Fin n \u2192 \u211d) H)
+    (f : M \u2192 \u211d) (a' b' : \u211d) where
+  hfs : ContMDiff I \U0001d4d8(\u211d,\u211d) \u221e f
+  lt : a'<b'
+  compact : IsCompact (f \u207b\u00b9' Icc a' b')
+  regular : \u2200 x, f x=a' \u2228 f x=b' \u2192 \u00ac Morse.IsCriticalPointAt I f x
+  \u03b7\u2080 : \u211d
+  \u03b7\u2080_pos : 0<\u03b7\u2080
+  two_\u03b7\u2080_lt : 2*\u03b7\u2080<b'-a'
+structure Transit (c : SourceData I f a' b') where
+  S : (x:M) \u2192 TangentSpace I x
+  \u03a6 : Flow \u211d M
+  integral : \u2200 x, IsMIntegralCurve (fun t=>\u03a6 t x) S
+  smoothTime : \u2200 t, ContMDiff I \U0001d4d8(\u211d,\u211d) \u221e (fun x=>f (\u03a6 t x))
+  le_top : \u2200 {x}, f x\u2264b' \u2192 \u2200 {t}, 0\u2264t \u2192 f (\u03a6 t x)\u2264b'
+  ge_bottom : \u2200 {x}, a'\u2264f x \u2192 \u2200 {t}, 0\u2264t \u2192 a'\u2264f (\u03a6 (-t) x)
+  lower_bounds : \u2200 {x}, f x<a'+c.\u03b7\u2080 \u2192 \u2200 {t}, 0\u2264t \u2192
+    f (\u03a6 t x)\u2264f x \u2227 f x-t\u2264f (\u03a6 t x)
+  upper_bounds : \u2200 {x}, b'-c.\u03b7\u2080<f x \u2192 \u2200 {t}, 0\u2264t \u2192
+    f x\u2264f (\u03a6 (-t) x) \u2227 f (\u03a6 (-t) x)\u2264f x+t
+  lower_exact : \u2200 {x t}, 0\u2264t \u2192
+    (\u2200 s\u2208Icc 0 t, a'\u2264f (\u03a6 s x) \u2227 f (\u03a6 s x)<a'+c.\u03b7\u2080) \u2192
+    f (\u03a6 t x)=f x-t
+  upper_exact : \u2200 {x t}, 0\u2264t \u2192
+    (\u2200 s\u2208Icc 0 t, b'-c.\u03b7\u2080<f (\u03a6 s x) \u2227 f (\u03a6 s x)\u2264b') \u2192
+    f (\u03a6 t x)=f x-t
+  strict_bottom : \u2200 {x t\u2080 s}, f (\u03a6 t\u2080 x)\u2264a' \u2192 t\u2080<s \u2192 f (\u03a6 s x)<a'
+  strict_top : \u2200 {x t\u2080 s}, b'\u2264f (\u03a6 t\u2080 x) \u2192 s<t\u2080 \u2192 b'<f (\u03a6 s x)
+  bottom : \u2200 {x}, f x\u2208Icc a' b' \u2192
+    \u2203 t, 0\u2264t \u2227 f (\u03a6 t x)=a' \u2227 \u2200 s\u2208Ico 0 t, a'<f (\u03a6 s x)
+  top : \u2200 {x}, f x\u2208Icc a' b' \u2192
+    \u2203 t, 0\u2264t \u2227 f (\u03a6 (-t) x)=b' \u2227 \u2200 s\u2208Ico 0 t, f (\u03a6 (-s) x)<b'
+variable {c : SourceData I f a' b'} (k : Transit c)
+namespace Transit
+abbrev cancellationFlow := k.\u03a6
+abbrev cancellationField := k.S
+theorem cancellationFlow_zero (x:M) : k.cancellationFlow 0 x=x := k.\u03a6.map_zero_apply x
+theorem cancellationFlow_cancellationFlow (t s : \u211d) (x:M) :
+    k.cancellationFlow t (k.cancellationFlow s x)=k.cancellationFlow (s+t) x := by
+  rw [add_comm]; exact (k.\u03a6.map_add t s x).symm
+theorem cancellationFlow_cancellationFlow_neg (t : \u211d) (x:M) :
+    k.cancellationFlow t (k.cancellationFlow (-t) x)=x := by
+  rw [k.cancellationFlow_cancellationFlow,neg_add_cancel,k.cancellationFlow_zero]
+theorem cancellationFlow_neg_cancellationFlow (t : \u211d) (x:M) :
+    k.cancellationFlow (-t) (k.cancellationFlow t x)=x := by
+  rw [k.cancellationFlow_cancellationFlow,add_neg_cancel,k.cancellationFlow_zero]
+theorem continuous_cancellationFlow_joint : Continuous (fun z:\u211d\u00d7M=>k.cancellationFlow z.1 z.2) := k.\u03a6.continuous
+theorem continuous_cancellationFlow (t:\u211d) : Continuous (k.cancellationFlow t) := k.\u03a6.continuous_toFun t
+theorem continuous_cancellationFlow_curve (x:M) : Continuous (fun t=>k.cancellationFlow t x) :=
+  k.\u03a6.continuous.comp (continuous_id.prodMk continuous_const)
+theorem continuous_cancellationFlow_neg_curve (x:M) : Continuous (fun t=>k.cancellationFlow (-t) x) :=
+  (k.continuous_cancellationFlow_curve x).comp continuous_neg
+abbrev reaches_bottom := k.bottom
+abbrev reaches_top := k.top
+abbrev isMIntegralCurve_cancellationFlow := k.integral
+abbrev f_cancellationFlow_le_b' := k.le_top
+abbrev f_cancellationFlow_neg_ge_a' := k.ge_bottom
+abbrev f_cancellationFlow_lower_collar := k.lower_exact
+abbrev f_cancellationFlow_upper_collar := k.upper_exact
+abbrev f_cancellationFlow_lt_of_le_a' := k.strict_bottom
+abbrev b'_lt_f_cancellationFlow_of_le := k.strict_top
+'''
+s=ref[ref.index('open scoped Classical in\ndef \u03c4\u2080'):ref.index('\nend CancelConsts',ref.index('open scoped Classical in\ndef \u03c4\u2080'))]
+s=s.replace(' hk','').replace('k.Good','True').replace('CancelInterp.','Interp.').replace('c.hf.','c.')
+# Port the two original old-flow collar bounds without a Boundaryless flow.
+a=s.index('  have hflow :',s.index('theorem \u03c4\u2080_collar'));b=s.index('  symm\n',a)
+s=s[:a]+'''  have hup : \u2200 s, 0\u2264s \u2192 f (k.cancellationFlow s x)\u2264f x := fun s hs => (k.lower_bounds h2 hs).1
+  have hlow : \u2200 s, 0\u2264s \u2192 f x-s\u2264f (k.cancellationFlow s x) := fun s hs => (k.lower_bounds h2 hs).2
+'''+s[b:]
+a=s.index('  have hflow :',s.index('theorem \u03c4\u2081_collar'));b=s.index('  have hcol :',a)
+s=s[:a]+'''  have hup : \u2200 s, 0\u2264s \u2192 f (k.cancellationFlow (-s) x)\u2264f x+s := fun s hs => (k.upper_bounds h1 hs).2
+  have hlow : \u2200 s, 0\u2264s \u2192 f x\u2264f (k.cancellationFlow (-s) x) := fun s hs => (k.upper_bounds h1 hs).1
+'''+s[b:]
+s=s.replace('c.a\'_add_\u03b7\u2080_lt_f_p, c.f_p_mem.2','c.two_\u03b7\u2080_lt').replace('c.f_q_add_\u03b7\u2080_lt_b\', c.f_q_mem.1','c.two_\u03b7\u2080_lt')
+s=s.replace("(c.hfs.contMDiffAt.comp x\u2080 (k.contMDiff_cancellationFlow t\u2081).contMDiffAt)","((k.smoothTime t\u2081).contMDiffAt)")
+s=s.replace("(c.hfs.contMDiffAt.comp x\u2080 (k.contMDiff_cancellationFlow (-t\u2081)).contMDiffAt)","((k.smoothTime (-t\u2081)).contMDiffAt)")
+s=s.replace('c.hf.lt','c.lt').replace('include k in','include k in')
+(r/'source/NativeCancelTimeCalculus.lean').write_text(pre+s+'\nend Transit\nend Poincare4D.NativeCancelTimeCalculus\n')
