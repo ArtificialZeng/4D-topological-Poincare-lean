@@ -1,0 +1,53 @@
+import ChartCoincidenceIsolation
+import Mathlib.Topology.DiscreteSubset
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology
+
+namespace Poincare4D.TransverseSphereFiniteness
+universe u
+open CleanSphereArcs
+
+theorem coincidencePairs_isClosed {V : Type u} [TopologicalSpace V] [T2Space V]
+    (f g : C(SphereTwo,V)) : IsClosed (coincidencePairs f g) :=
+  isClosed_eq (f.continuous.comp continuous_fst) (g.continuous.comp continuous_snd)
+
+theorem coincidencePairs_finite {V : Type u} [TopologicalSpace V] [T2Space V]
+    (f g : C(SphereTwo,V)) (ht : ChartTransverse f g) : (coincidencePairs f g).Finite := by
+  apply (coincidencePairs_isClosed f g).isCompact.finite
+  apply isDiscrete_iff_forall_mem_exists_isOpen.mpr
+  intro p hp
+  obtain ⟨U,hU,hpU,hiso⟩ := chart_transverse_isolates f g ht p hp
+  refine ⟨U,hU,?_⟩
+  ext q
+  constructor
+  · intro hq
+    exact Set.mem_singleton_iff.mpr (hiso q hq.1 hq.2)
+  · intro hq
+    have hqp : q = p := Set.mem_singleton_iff.mp hq
+    subst q
+    exact ⟨hpU,hp⟩
+
+/-- Finite coincidence pairs imply finiteness of the ENTIRE original image
+intersection. No sheet injectivity is needed for this implication. -/
+theorem image_intersection_finite {V : Type u} [TopologicalSpace V]
+    (f g : C(SphereTwo,V)) (hp : (coincidencePairs f g).Finite) :
+    (range f ∩ range g).Finite := by
+  have he : range f ∩ range g = (fun p : SphereTwo × SphereTwo => f p.1) ''
+      coincidencePairs f g := by
+    ext z
+    constructor
+    · rintro ⟨⟨a,rfl⟩,b,hb⟩
+      exact ⟨(a,b),hb.symm,rfl⟩
+    · rintro ⟨⟨a,b⟩,hab,rfl⟩
+      exact ⟨⟨a,rfl⟩,⟨b,hab.symm⟩⟩
+  rw [he]
+  exact hp.image _
+
+theorem chartTransverseSphereTarget_holds : chartTransverseSphereTarget.{u} := by
+  intro V _ _ f g ht
+  have hp := coincidencePairs_finite f g ht
+  exact ⟨hp,image_intersection_finite f g hp⟩
+
+end Poincare4D.TransverseSphereFiniteness

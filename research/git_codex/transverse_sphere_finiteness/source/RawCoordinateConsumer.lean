@@ -1,0 +1,10 @@
+import TransverseCoordinateIsolation
+
+set_option autoImplicit false
+namespace Poincare4D.TransverseSphereFiniteness
+theorem coordinateRawConsumer : coordinateCoincidenceTarget :=
+  coordinateCoincidenceTarget_holds
+end Poincare4D.TransverseSphereFiniteness
+
+#print Poincare4D.TransverseSphereFiniteness.coordinateCoincidenceTarget
+#print axioms Poincare4D.TransverseSphereFiniteness.coordinateRawConsumer

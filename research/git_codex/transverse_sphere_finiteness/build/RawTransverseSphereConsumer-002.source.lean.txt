@@ -1,0 +1,28 @@
+import TransverseSphereConsumer
+import RawCoordinateConsumer
+
+set_option autoImplicit false
+namespace Poincare4D.TransverseSphereFiniteness
+universe u
+
+theorem chartFinitenessRawConsumer : chartTransverseSphereTarget.{u} :=
+  chartTransverseSphereTarget_holds
+
+theorem chartCleanArcsRawConsumer : chartTransverseCleanArcsTarget.{u} :=
+  chartTransverseCleanArcsTarget_holds
+
+theorem smoothSphereRawConsumer : smoothTransverseSphereTarget.{u} :=
+  smoothTransverseSphereTarget_holds
+
+theorem manifoldSphereRawConsumer : manifoldTransverseSphereTarget.{u} :=
+  manifoldTransverseSphereTarget_holds
+
+end Poincare4D.TransverseSphereFiniteness
+
+#print Poincare4D.TransverseSphereFiniteness.ChartTransverse
+#print Poincare4D.TransverseSphereFiniteness.ExtendedChartTransverse
+#print Poincare4D.TransverseSphereFiniteness.ManifoldTangentTransverse
+#print Poincare4D.TransverseSphereFiniteness.manifoldTransverseSphereTarget
+#check Poincare4D.TransverseSphereFiniteness.native_smooth_transverse_sphere_whitney_core
+#print axioms Poincare4D.TransverseSphereFiniteness.manifoldSphereRawConsumer
+#print axioms Poincare4D.TransverseSphereFiniteness.native_smooth_transverse_sphere_whitney_core

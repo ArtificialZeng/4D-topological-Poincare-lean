@@ -1,0 +1,46 @@
+import TransverseSphereTarget
+import SphereFiniteAvoidance
+import Mathlib.Topology.Algebra.Module.Equiv.Prod
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology
+open scoped Manifold ContDiff
+
+namespace Poincare4D.TransverseSphereFiniteness
+universe u
+open CleanSphereArcs
+
+abbrev Euclidean2 := EuclideanSpace ℝ (Fin 2)
+
+/-- The preferred genuine sphere chart, with its model coordinates changed
+linearly to the Plane used by the first checkpoint. -/
+def smoothSphereChart (a : SphereTwo) : OpenPartialHomeomorph SphereTwo Plane :=
+  (chartAt Euclidean2 a).trans euclideanPlaneEquiv.toHomeomorph.toOpenPartialHomeomorph
+
+/-- Smoothness upgrades the actual preferred-chart derivative to a STRICT
+derivative. The tangent coordinate casts are precisely those in HasMFDerivAt. -/
+theorem strict_written_sheet {V : Type u} [TopologicalSpace V] [ChartedSpace Euclidean4 V]
+    (f : C(SphereTwo,V)) (hf : ContMDiff (𝓡 2) 𝓘(ℝ,Euclidean4) ∞ f) (a : SphereTwo) :
+    HasStrictFDerivAt (writtenInExtChartAt (𝓡 2) 𝓘(ℝ,Euclidean4) a f)
+      ((tangentSpaceCastModel 𝓘(ℝ,Euclidean4) (f a)) ∘L
+        mfderiv (𝓡 2) 𝓘(ℝ,Euclidean4) f a ∘L (tangentSpaceCastModel (𝓡 2) a).symm)
+      (extChartAt (𝓡 2) a a) := by
+  have hC : ContDiffAt ℝ ∞ (writtenInExtChartAt (𝓡 2) 𝓘(ℝ,Euclidean4) a f)
+      (extChartAt (𝓡 2) a a) := by
+    simpa only [writtenInExtChartAt,mfld_simps,contDiffWithinAt_univ]
+      using (contMDiffAt_iff.mp (hf a)).2
+  have hD : HasFDerivAt (writtenInExtChartAt (𝓡 2) 𝓘(ℝ,Euclidean4) a f)
+      ((tangentSpaceCastModel 𝓘(ℝ,Euclidean4) (f a)) ∘L
+        mfderiv (𝓡 2) 𝓘(ℝ,Euclidean4) f a ∘L (tangentSpaceCastModel (𝓡 2) a).symm)
+      (extChartAt (𝓡 2) a a) := by
+    simpa only [mfld_simps,hasFDerivWithinAt_univ]
+      using ((hf a).mdifferentiableAt (by simp)).hasMFDerivAt.2
+  exact hC.hasStrictFDerivAt' hD (by simp)
+
+#check ContinuousLinearEquiv.hasStrictFDerivAt
+#check OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm
+#check HasStrictFDerivAt.congr_of_eventuallyEq
+#check ContinuousLinearEquiv.prodCongr
+
+end Poincare4D.TransverseSphereFiniteness
