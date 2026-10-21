@@ -1,0 +1,25 @@
+@nativeSheetDefectSignTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeSheetDefectSignTargets.nativeSheetDefectSignTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D),
+    ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+      ∀ (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ},
+        0 < ε →
+          (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+            g p + 2 * ε < g q →
+              ∀ (C : CanonicalBufferCone D F hp hq ε),
+                have Y := pChartTransition F hp hq (g p + C.data.γ) (g q - C.data.ν) C.data.ν C.data.u₀;
+                ∃ r,
+                  0 < r ∧
+                    ∀ (v : EuclideanSpace ℝ (Fin (5 - (D.chart q hq).k))),
+                      v ≠ 0 →
+                        ‖v‖ < r →
+                          (axialDefectDifferential C.e₁ (Y v)) (pChartZ F hp hq (g q - C.data.ν) C.data.ν (Y v)) < 0
