@@ -1,0 +1,251 @@
+{
+  "reviewer": "Codex nonauthor agent changed_cut_adjunction_semantics",
+  "created_at": "2026-10-21T02:20:00.302429+00:00",
+  "status": "PASS_CONDITIONAL_FINITE_MULTICHILD_COMPARISON",
+  "candidates": [
+    {
+      "checkpoint": "CP0",
+      "commit": "b09f572352e3a49b9128b851f331fa5683742fde",
+      "module": "ActualMultiChildContract",
+      "lines": 227,
+      "source_sha256": "770cee3257c2c1865cf037cdb8247810fe8dd0081bcc6d3b3258a4cc7f906085",
+      "owned": 32,
+      "print_axioms": 3
+    },
+    {
+      "checkpoint": "CP1",
+      "commit": "03d523586556311ff6caa8f823f30ae62a56cf0f",
+      "module": "ActualMultiChildInterface",
+      "lines": 277,
+      "source_sha256": "8f2b6ea6c1cf459f6329f00ddc3a6a315280126e9102cefe09f79bb78e253f05",
+      "owned": 30,
+      "print_axioms": 5
+    },
+    {
+      "checkpoint": "CP2",
+      "commit": "f74f3193d7143f8f8a7187447e5f88f452385839",
+      "module": "ActualMultiChildGluing",
+      "lines": 476,
+      "source_sha256": "f5bb34b5aed7010d246fb44aa7589a5c1244db29eb69284adbb6793304e8b00b",
+      "owned": 67,
+      "print_axioms": 10
+    }
+  ],
+  "mathematical_modules_read": 3,
+  "mathematical_lines_read": 980,
+  "checks": [
+    {
+      "id": "same-original-finite-parent",
+      "status": "PASS",
+      "locations": "ActualMultiChildContract:52-79; ActualFiniteCaps:20-34",
+      "evidence": "multiCoface is the actual ArbitraryTree.cap sign k 0 applied to cofaceParam 0 a, retaining every original child k and sign. The cap is the original childrenInclusion transported by the existing finitePair, not a replacement chosen to meet the conclusion."
+    },
+    {
+      "id": "whole-coface-not-attaching-seam",
+      "status": "PASS",
+      "locations": "Contract:52-55; Interface:215-246; original cofaceParam contract",
+      "evidence": "a ranges over Real.Angle x the entire CLOSED radius-2 disk. The angle is the original normal circle, while the disk is the original base disk. The actual coattaching D2 x boundary(D2) is not confused with attaching boundary(D2) x D2, and its rim is retained."
+    },
+    {
+      "id": "whole-parent-solid-torus",
+      "status": "PASS",
+      "locations": "Contract:58-66,83-90; Gluing:415-433",
+      "evidence": "parentOuterN ranges over ALL OuterTorus n, including the complete normal disk and rim. The final H fixes each such point exactly, not only a core circle or an unmarked subset."
+    },
+    {
+      "id": "literal-block-phase-target",
+      "status": "PASS",
+      "locations": "Contract:72-79; FiniteMarkedPair:94-115; HostNormalPhase:197-200",
+      "evidence": "multiTarget is targetBlock k composed with the SAME innerPhaseExtension sign k and the explicit corrected one-child target. This is precisely the actual mappedBlock placement; other children's nontrivial phase factors are not discarded. Only at n=1 is that phase proved to be 1."
+    },
+    {
+      "id": "n1-true-normalization",
+      "status": "PASS",
+      "locations": "Contract:100-119,201-225",
+      "evidence": "For n=1 the source reduces by rfl; the target has the genuine 7/32 base scaling and unchanged normal, rather than being declared equal to the unscaled one-child target. Fin 1 quantification is genuinely reduced in both directions."
+    },
+    {
+      "id": "n1-normalizer-and-equivalence",
+      "status": "PASS",
+      "locations": "Contract:122-199",
+      "evidence": "The explicit full base homeomorphism scales the inner radius-4 region by 7/32 and fixes the radius-8 parent boundary. Target base norm <=2 supplies its actual use. Boundary restriction follows from proved bidisk-boundary invariance. Composing and uncomposing this parent-fixing homeomorphism proves the iff, not just a one-way implication."
+    },
+    {
+      "id": "two-distinct-actual-radii",
+      "status": "PASS",
+      "locations": "Interface:54-126,150-184",
+      "evidence": "The one-child and finite-block radii are distinct original choice values. Both positivity/protected bounds are supplied. radiusTransport goes through min(r1,r2), using a support radius below the protected bound; it never assumes the radii coincide."
+    },
+    {
+      "id": "radius-entire-parameters-no-twist",
+      "status": "PASS",
+      "locations": "Interface:77-126; GeneratorRadiusChange:407-441",
+      "evidence": "The radius comparison is a genuine adjunction homeomorphism, fixes the complete original outer marking, changes child normals by the POSITIVE REAL ratio r2/r1, and preserves all normalized coface parameters. No longitude-dependent framing twist is inserted by this transport."
+    },
+    {
+      "id": "actual-boundary-transport",
+      "status": "PASS",
+      "locations": "Interface:129-146,186-190; Gluing:54-69",
+      "evidence": "radiusBoundary is the literal bidisk boundary pulled back under the existing cancellation. Boundary invariance is proved via homeomorphisms of positive-radius bidisks/invariance of domain. blockBoundaryTransport therefore maps the true local boundaries in both directions."
+    },
+    {
+      "id": "complete-actual-host-interface",
+      "status": "PASS",
+      "locations": "Interface:194-204; FiniteMarkedPair:169-203; FilledBlockDecomposition:157-184",
+      "evidence": "Host/block overlap is exactly the entire local parent solid torus in original parameters. The directly cited supplier classifies actual filled-quotient parent/child collisions, not a declared intersection certificate. Distinct complete filled blocks are disjoint."
+    },
+    {
+      "id": "actual-coface-in-block",
+      "status": "PASS",
+      "locations": "Interface:206-246",
+      "evidence": "localChild_capCoordinates computes both unchanged original coordinates, including block radius. multiCoface_eq_block connects the SAME cap to the actual filledBlock at that normalized coface; finitePair_block is its exact actual block formula."
+    },
+    {
+      "id": "global-boundary-classification",
+      "status": "PASS",
+      "locations": "Interface:251-275; Gluing:177-211",
+      "evidence": "Each block base is strictly inside the parent outer radius, so its contribution to the GLOBAL parent boundary is precisely localPair normal on its circle. HostB and BlockB are literal boundary pieces, with genuine closedness and compactness. The complete local boundary is not incorrectly substituted for the global block-boundary piece."
+    },
+    {
+      "id": "explicit-local-psi-prerequisite",
+      "status": "PASS",
+      "locations": "Gluing:75-86,452-474; ActualBoundaryPsiAssembly:393-406",
+      "evidence": "LocalPsi has the actual one-child homeomorphism and exact parent/coface equations. Its producer explicitly consumes FullProductExists at that same sign. _of_psi reuses ONE supplied psi per sign for every child of that sign; no independent arbitrary block normal-form field is silently discharged."
+    },
+    {
+      "id": "corrected-marking-on-complete-seam",
+      "status": "PASS",
+      "locations": "Interface:172-184; Gluing:101-135; FiniteMarkedPair:26-48",
+      "evidence": "blockPsi_outer first accounts for the singleton markingTwist, then uses the actual raw localPair formula. The corrected phase and original normal coordinates cancel in the proved equation. This is a parameterwise law on the full local parent torus, not a core-only or setwise agreement."
+    },
+    {
+      "id": "psi-boundary-piece-preservation",
+      "status": "PASS",
+      "locations": "Gluing:137-173,342-390",
+      "evidence": "blockPsi_onTorus uses actual injectivity and its complete outer law. This yields preservation of the required normal-circle piece, including torus corners, and the inverse-side normal-circle statement needed in surjectivity. Merely mapping some boundary into boundary is not substituted for the inverse obligation."
+    },
+    {
+      "id": "actual-source-cover",
+      "status": "PASS",
+      "locations": "Gluing:251-270; LocalizedFilledBlocks:172-194",
+      "evidence": "surjective_Epos uses finitePair inverse and the actual filledHost_blocks_cover, handling every original parent boundary point. Each extracted block point is proved in BlockB by the exact global boundary iff."
+    },
+    {
+      "id": "all-seams-compatible",
+      "status": "PASS",
+      "locations": "Gluing:272-314",
+      "evidence": "compat handles all four Sum cases. Host/block collisions use the actual source and mapped mixed iff and the complete torus law; same-block points use actual injection; unequal blocks are excluded by true target-block disjointness. No desired global compatibility is assumed."
+    },
+    {
+      "id": "values-really-separate",
+      "status": "PASS",
+      "locations": "Gluing:317-352",
+      "evidence": "sep is independently proved: a new host/block collision forces the output onto the outer local torus through target_interface_iff, then blockPsi_onTorus and the seam law recover the old position. Same-block injection is unwound through targetBlock, the actual phase homeomorphism, and blockPsi; distinct blocks are disjoint."
+    },
+    {
+      "id": "all-target-values-and-inverse",
+      "status": "PASS",
+      "locations": "Gluing:354-394,411-420; ActualBoundaryPsiGlueTools:44-64",
+      "evidence": "surjective_Gval uses the complete actual target host/block cover and actual inverse phase and inverse blockPsi. The descended continuous map is proved injective and surjective, then compact-to-T2 gives a genuine Homeomorph with its inverse laws. A one-way map or homotopy is not relabelled a homeomorphism."
+    },
+    {
+      "id": "one-global-map-all-children",
+      "status": "PASS",
+      "locations": "Gluing:396-447,450-474",
+      "evidence": "The SAME H is exact on Epos for host and every indexed block. It fixes the host boundary pointwise and hence the entire parent attaching solid torus, while taking every complete actual child coface to its prescribed target with gauges rL=true and rN=sign k. No child is reindexed, omitted or given a separately chosen global H."
+    },
+    {
+      "id": "no-circular-proof-or-hidden-assumption",
+      "status": "PASS",
+      "locations": "All 3 fixed bodies; FullProductExists definition; one-child terminal supplier",
+      "evidence": "CP0 is a specification plus n1 iff; CP1 is actual geometry/transport; CP2 consumes a local psi produced conditionally from the typed window-product obligation. The reviewed chain does not prove that input, assume it as a new axiom, change its definition or feed its own conclusion back as a producer."
+    },
+    {
+      "id": "recorded-axioms-plus-executed-safety-supplement",
+      "status": "PASS",
+      "locations": "Original MC0/MC1/MC2 audit sources and logs; root MultichildSafetyAudit-001",
+      "evidence": "Author logs enumerate all 32+30+67=129 owned declarations with nonstandard=0 and 18 explicit axiom outputs. Their scripts only log and omit strong safety checks. That concrete gap was reported; the SEPARATE root supplement has now actually run official435 exit0, covers all129, rejects nonstandard/owned axiom/unsafe/partial/implementedBy with throwError, and prints 8 terminal dependencies. Its receipt/source/log bindings were inspected. This is a root supplement, not a retroactive claim about the original author scripts."
+    }
+  ],
+  "missing_or_blocked_beyond_conditional_result": [
+    {
+      "id": "FullProductExists-both-signs",
+      "status": "MISSING",
+      "reason": "The geometric typed one-child product, including its actual floor/ceiling/outer markings, remains an explicit undischarged input. No inhabitant is supplied in these commits."
+    },
+    {
+      "id": "unconditional-multichild-framing",
+      "status": "BLOCKED",
+      "reason": "The conditional finite comparison is proved; unconditional CorrectedMultiChildCheckpoint awaits FullProductExists. The n=1 equivalence does not independently discharge it."
+    },
+    {
+      "id": "depth-and-six-stage-control",
+      "status": "MISSING",
+      "reason": "No depth/radial coherence, tau-labelled six-stage controlled reembedding, Thm5.1 control, or infinite-stage compatible assembly is proved by this finite-layer localization."
+    },
+    {
+      "id": "Casson-DET-final-product",
+      "status": "MISSING",
+      "reason": "Arbitrary Casson handle standardness, DET, Whitney moves, geometric 2/3 cancellation, HC/proper product and the original topological Poincare theorem are not consequences already closed by this package."
+    }
+  ],
+  "concrete_mathematical_defects": [],
+  "verification_findings": [
+    {
+      "id": "author-audit-strength-gap",
+      "initial_status": "MISSING",
+      "author_scripts_only_log_nonstandard": true,
+      "author_scripts_reject_unsafe_partial_implementedBy_owned_axiom": false,
+      "actual_recorded_nonstandard_count": 0,
+      "resolution": "SEPARATE_ROOT_COMBINED_SUPPLEMENT_EXECUTED_PASS",
+      "supplement_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/claude_multichild_safety/build/MultichildSafetyAudit-001.json",
+      "supplement_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/claude_multichild_safety/build/MultichildSafetyAudit-001.log",
+      "supplement_exit_code": 0,
+      "supplement_all_owned": 129,
+      "supplement_print_axioms": 8,
+      "supplement_recorded_source_hash": "a25a6808e7f3698eefa999a9e93e7c3ff06aef7e79214bd3f5870ce98bdb6f48",
+      "supplement_recorded_log_hash": "c7c88d1b38d9eba20faf3c82d012f82545ca557bb8c2de898838cffdd3c6dad1",
+      "receipt_source_log_binding_checked": true
+    },
+    {
+      "id": "negative-controls-not-counterexamples",
+      "status": "REPORTING_LIMIT",
+      "evidence": "Rejected proof terms do not prove altered existential specifications false. Not used as impossibility/nonvacuity evidence."
+    }
+  ],
+  "verification": {
+    "author_official_lean": "4.35.0",
+    "all_three_recorded_math_logs_empty": true,
+    "source_hashes_match_fixed_receipts": true,
+    "cp0_cp1_sources_unchanged_in_cp2": true,
+    "current_three_sources_match_fixed_versions": true,
+    "author_all_owned": 129,
+    "author_print_axioms_outputs": 18,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "strong_safety_gate": "ROOT_SUPPLEMENT_ACTUALLY_PASSED",
+    "reviewer_lean_runs": 0,
+    "dependency_rebuilds": 0
+  },
+  "scope_boundaries": {
+    "FullProductExists_discharged": false,
+    "unconditional_finite_framing": false,
+    "depth_coherence_proved": false,
+    "six_stage_control_proved": false,
+    "arbitrary_Casson_standardness_proved": false,
+    "DET_proved": false,
+    "HC_product_proved": false,
+    "original_topological_Poincare_complete": false,
+    "human_expert_semantic_confirmation": false
+  },
+  "operations": {
+    "existing_Lean_or_Claude_files_edited": false,
+    "git_mutations": 0,
+    "engine_mutations": 0,
+    "ui_operations": 0,
+    "write_scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/claude_multichild_semantic_review"
+  }
+}
