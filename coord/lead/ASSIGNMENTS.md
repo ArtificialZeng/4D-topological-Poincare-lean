@@ -22,6 +22,7 @@ The CLI sandboxes cannot write .git. The leader commits their scopes and names t
 | LEAD-009 | DeepSeek CLI (deepseek-4) | D/research/git_deepseek/DS-203-native-tube-high-qpositive | Pointwise: actual closed middle tube above hi₁ ⊆ literal q positive region (ref CancelFlowQ2:644–706) | LEAD-006 (middle at hi₁), LEAD-008 (perturbation cases) | RUNNING (packet b29453896) |
 | LEAD-010 | Codex CLI #3 | codex-3/research/git_codex/det_lane_plan (+ first-leaf scope) | DET/Whitney lane: consumer-first plan to the same-W proper product (W02–W12, PRT 2025), DET↔Casson interface Prop, first leaf | outer endpoint poincare_of_actual_bare_proper_product | RUNNING |
 | LEAD-011 | Claude (fork) | L/research/git_claude/casson_lane_plan (+ first-leaf scope) | Casson standardness lane: consumer-first plan (shrinkability, design completion, arbitrary Casson standardness), first leaf | LEAD-010 DET↔Casson interface | RUNNING |
+| LEAD-012 | Claude (leader) | claude-lead/research/git_claude/native_reach_bottom_assembly | native reaches_bottom assembly (ref CancelFlowExit.lean:1003–1203) from frozen leaves LEAD-006/008/DS-203 + proved p/q producers | LEAD-005 nativeReachBottomTarget → modification Final | RUNNING |
 
 Deep lanes are now open: LEAD-010 (DET/Whitney, 2/3 cancellation, proper product plan) and LEAD-011 (Casson standardness).
 Their PLAN.md files define the next dispatchable leaves.
