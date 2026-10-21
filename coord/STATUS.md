@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T00:26:13.544599+00:00
+Updated: 2026-10-21T00:26:53.415968+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -41,6 +41,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-CLAUDE-TARGET-WINDOW-PRODUCT | codex | IN_PROGRESS | First specify literal one-quadrant target cell and all prescribed faces before product construction; no supplied cell certificate. |
 | CX-ACTUAL-FOOT-CORNER-PULLBACK | codex | IN_PROGRESS |  |
 | DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT | deepseek | CLAIMED | Development pull claim development-pull-3873ba5df5f7435da2eae7b8bdb9ec80 |
+| CX-TARGET-WINDOW-MARKED-CELL-PRODUCT | codex | IN_PROGRESS | Currently proves original full-floor reflection covariance to test rho/physical-R same-cell compatibility; DS160 supplies sourcequarterlift independently. No boundary certificate assumption. |
+| CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Currently derives actual positive-clock whole-foot strip from SAME coherentS/extendedneatcharts; generic quotientxI deferred, no oldA-to-Aplus pair homeomorphism. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -821,6 +823,9 @@ External reservation DS-160-ACTUAL-PUNCTURED-TORUS-QUADRANT: EXACT_SOURCE_QUADRA
 External reservation development-pull-e270bf7fee77446782f39e2522688e47: HANDED_OFF — Host handoff blocked; WIP preserved: 'prompt_path'
 External reservation development-pull-462e17e99b4e43ea9d76f4e10d9518d2: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-160-actual-punctured-torus-quadrant/READY_FOR_COMMIT.json'
 External reservation development-pull-3873ba5df5f7435da2eae7b8bdb9ec80: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-TARGET-WINDOW-GROOVE-FLATTENING: AUTHOR_COMPILED — 
+External reservation CX-TARGET-WINDOW-MARKED-CELL-PRODUCT: INTERNAL_AUTHOR_ACTIVE — 
+External reservation CX-ACTUAL-RELATIVE-HANDLE-TRACE: INTERNAL_AUTHOR_ACTIVE — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
