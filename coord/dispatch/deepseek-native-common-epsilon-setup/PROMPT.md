@@ -1,0 +1,20 @@
+# DS174 — actual producer of ONE common epsilon and initial stage setup
+
+Owner DeepSeek, existing isolated /Users/zeng/Lean4D-worktrees/deepseek-4, agent/deepseek-4. Exclusive NEW research/git_deepseek/DS-174-native-common-epsilon-setup/. Module NativeCommonEpsilonSetup. Codex owns the common-epsilon classifier consumer, Claude owns the finite stage invariant/step/induction. Do NOT reprove their mathematics, uniform tube widths, or old DS173. This module supplies their required eps/radius/critical-value NUMERICAL INPUTS from actual original data, not a setup certificate assumed from elsewhere.
+
+Inputs actual original P/U/W=CappedCylinder U/g/a/b/crit/D:GradientLikeStrip fiveModel g a b crit, hg smooth, original NativeFlow.TangentToEnds U(toNativeField D.V), original full chart-ball interiority hint, critical-value injectivity on crit, and original index-height order hidx: forall p hp q hq,k_p<k_q ->g p<g q. The last two are honest outstanding actual Morse/rearrangement hypotheses, not claimed proved by this task. No prescribed eps/rho/common margin input.
+
+Prove exists eps>0, E:GradientLikeStrip fiveModel g a b crit, FE:RelativeGradientFlow E with ALL:
+1 forall p hp q hq,g p<g q ->g p+40eps<g q;
+2 forall p hp,a+40eps<g p and g p+40eps<b;
+3 forall p hp,2eps<=R(E,p)^2 and r0(E,p)^2<eps/2 and65eps<rm(E,p)^2;
+4 actual chart/k/R/R' equal D, each rm unchanged, each new r0<=old r0;
+5 original htan transfers to E and E.V=D.V at both actual physical ends; the original hint transfers by actual chart/R' equalities;
+6 let crit1:=crit.filter(fun q =>morseIndex fiveModel g q=1); forall m hm q hq q' hq', q∈crit1 ->q'∈crit1 ->g q<g m ->g m<g q' ->m∈crit1. Derive from hidx and hkidx, do NOT assume hmid. Retain original injOn g on crit unchanged.
+This is raw true setup data, not a desired geometry or all-pairs input. Empty crit permitted. No Boundaryless, global arm avoidance, connected strip, smooth/function existence, desired E, or whole-window boundary regularity input/output.
+
+Faithful reference source EqualIndexPosition.lean:1000-1030,1498-1572 (actual scalar choices). You already have DS172 fixed c3503c6e40315b72f831006e3c6518e5becda948: import NativeFiniteShrinkAll, use exists_uniform_shrink_native with requested lambda=eps/2. Choose eps INTERNALLY small relative to finitely many positive endpoint gaps, ordered critical-value gaps, chart R² and actual rm² (D.hrm only bounds them; do NOT assume rm²=R²). Finite positive minima or an existing finite-small-parameter lemma suffice. You may privately port the short positive-finset lemma once; root/Claude won't independently copy your epsilon selection. E.rm equals old rm; E.chart radii/k/R' really retained; original boundaries avoid half-ball supports using hint and D.r0<R'. Derive actual E.V=D.V there using DS172 support law, not tangency. FE is genuinely produced by DS172. No old F equality claim necessary.
+
+Minimum context: DS172 source header/actual theorem131-end; reference scalar setup1498-1572; native ActualNativeGeneralPosition original context. Frozen ff37ddebe2440f0f11897ca7529f34c79ab7acb8. Own environment already prefixes DS172 objects+native baseline. No reference EqualIndexPosition import or rebuilding old bank.
+
+Build python3 environment/build.py NativeCommonEpsilonSetup. After mainPASS ONE Audit.lean for ALL owned declarations of that module, customaxiom/unsafe/partial/implementedBy rejected, full terminal type/#print axioms. python3 environment/build.py Audit. Write short REPORT.md and invoke supplied environment/finalize.py (EXACT READY_FOR_COMMIT.json, root host owns Git). If making temporary signature probe, name it .lean.txt and execute only when needed in a way preserving evidence; every changed .lean anywhere in scope must be covered in final source manifest. Do not strand a .lean probe under build/ outside finalizer's source set. Target math by step25, audit/finalizer before bound. Preserve failed source/logs; no direct Git, overlapping Desktop, account/model/payment/API/permission changes. Not all-pairs, bridge, cancellation, proper product, Poincare.
