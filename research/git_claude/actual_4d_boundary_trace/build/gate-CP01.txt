@@ -1,0 +1,75 @@
+AUDIT	Poincare4D.ActualBoundaryTrace.zeroHomeomorph_capCoordinates_snd	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.capCell._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.region_zero_eq_univ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.cap_eq_block	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.mem_range_actualPoint_of_region	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.cap_base_ne	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.capCell_normal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.nodeEmbedding_zero_mem_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.forall_level_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.actualPoint_zero_normal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.capCell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.cap_mem_coface_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.depth_zero_differs	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.mem_range_cofaceParam_of_normal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.region_zero_inter_boundary	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff.match_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff._f	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryTrace.region_inter_boundary	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	CapBoundaryTrace	9
+MODULE	NodeBoundaryTrace	12
+COUNT	21
+STD3	#[propext, Classical.choice, Quot.sound]
+@cap_mem_boundary_iff : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (m : ℕ)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m) x ∈
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet n ↔
+    x ∈ Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam m)
+@cap_mem_coface_iff : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (m : ℕ)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k m) x ∈
+      Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam n) ↔
+    x ∈ Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam m)
+nodeEmbedding_mem_boundary_iff_of_pos : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ),
+  0 < d →
+    ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+      (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (T.kinkCount d w)),
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x ∈
+          Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) ↔
+        x ∈ Set.range (Poincare4D.ActualSignedRamifiedDesignBridge.cofaceParam (T.kinkCount d w))
+region_inter_boundary : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1)),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.region T (d + 1) w ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) =
+    Subtype.val '' Set.range (Poincare4D.ActualDepthDesign.actualPoint T (d + 1) w)
+region_zero_inter_boundary : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 0),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.region T 0 v ∩
+      Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T) =
+    Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T)
+depth_zero_differs : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 0),
+  ∃ y ∈ Poincare4D.ActualSignedRamifiedDesignBridge.boundarySet (Poincare4D.ActualDepthDesign.rootN T),
+    y ∉ Subtype.val '' Set.range (Poincare4D.ActualDepthDesign.actualPoint T 0 v)
+forall_level_iff : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (x y : ↑(Poincare4D.ActualSignedRamifiedDesignBridge.BoundarySphere (Poincare4D.ActualDepthDesign.rootN T))),
+  (∀ (n : ℕ),
+      ∃ v,
+        ↑x ∈ Poincare4D.CassonDesignRealization.ArbitraryTree.region T n v ∧
+          ↑y ∈ Poincare4D.CassonDesignRealization.ArbitraryTree.region T n v) ↔
+    ∀ (n : ℕ),
+      ∃ v,
+        x ∈ Set.range (Poincare4D.ActualDepthDesign.actualPoint T n v) ∧
+          y ∈ Set.range (Poincare4D.ActualDepthDesign.actualPoint T n v)
+'Poincare4D.ActualBoundaryTrace.cap_mem_boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryTrace.cap_mem_coface_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryTrace.nodeEmbedding_mem_boundary_iff_of_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualBoundaryTrace.region_inter_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryTrace.region_zero_inter_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryTrace.depth_zero_differs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryTrace.forall_level_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
