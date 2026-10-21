@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLoweringRadii.lean:102:19: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+a₂ b₂ a₃ b₃ ε r' y₂ : ℝ
+hε : 0 < ε
+hr'ε : r' ^ 2 < ε
+hrm : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 8 * ε < D.rm r hr ^ 2
+h₃ : a₂ < a₃ ∧ b₃ < b₂
+hsep :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∉ Ioo a₂ b₂ → g r + (D.chart r hr).R ^ 2 / 2 + ε < a₂ ∨ b₂ + ε < g r - (D.chart r hr).R ^ 2 / 2
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+hy₂ : a₃ + ε < y₂ ∧ y₂ < g q
+hq₃ : g q + ε < b₃
+μ : ↑(CappedCylinder ↑U) → ℝ
+ρ : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ
+hρ : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).r₀ < ρ r hr ∧ ρ r hr ≤ r' ∧ ρ r hr ^ 2 ≤ 2 * ε
+hμ0 :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    r ≠ q → g r ∈ Ioo a₂ b₂ → ∀ x ∈ ↑(D.chart r hr).χ '' {z | morseNorm 5 z < ρ r hr}, μ x = 0
+hμ1 : ∀ x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < ρ q hq}, μ x = 1
+σ : ℝ → ℝ
+hσ : ContDiff ℝ ∞ σ
+hσ' : ∀ (t : ℝ), 0 < deriv σ t
+left✝ : StrictMono σ
+hσid : ∀ t ∉ Ioo a₃ b₃, σ t = t
+hσmaps₃ : MapsTo σ (Ioo a₃ b₃) (Ioo a₃ b₃)
+hσtr : ∀ t ∈ Icc (g q - ε) (g q + ε), σ t = t + (y₂ - g q)
+hσmaps : MapsTo σ (Ioo a₂ b₂) (Ioo a₂ b₂)
+hσtrans : ∀ᶠ (t : ℝ) in 𝓝 (g q), σ t = t + (y₂ - g q)
+hσq : σ (g q) = y₂
+hρpos : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < ρ r hr
+hρrm : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), ρ r hr < D.rm r hr
+Rn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ := fun r hr => if g r ∈ Ioo a₂ b₂ then ρ r hr / 2 else (D.chart r hr).R
+rmn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ := fun r hr => if g r ∈ Ioo a₂ b₂ then ρ r hr / 2 else D.rm r hr
+hRn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R
+hrmn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ crit
+h : g r ∈ Ioo a₂ b₂
+⊢ ((a₂ < g r → b₂ ≤ g r) → (D.chart r hr).R = ρ r hr / 2) ∧ ((a₂ < g r → b₂ ≤ g r) → D.rm r hr = ρ r hr / 2)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLoweringRadii.lean:103:19: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+a b : ℝ
+crit : Finset ↑(CappedCylinder ↑U)
+D : GradientLikeStrip fiveModel g a b crit
+a₂ b₂ a₃ b₃ ε r' y₂ : ℝ
+hε : 0 < ε
+hr'ε : r' ^ 2 < ε
+hrm : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 8 * ε < D.rm r hr ^ 2
+h₃ : a₂ < a₃ ∧ b₃ < b₂
+hsep :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    g r ∉ Ioo a₂ b₂ → g r + (D.chart r hr).R ^ 2 / 2 + ε < a₂ ∨ b₂ + ε < g r - (D.chart r hr).R ^ 2 / 2
+q : ↑(CappedCylinder ↑U)
+hq : q ∈ crit
+hy₂ : a₃ + ε < y₂ ∧ y₂ < g q
+hq₃ : g q + ε < b₃
+μ : ↑(CappedCylinder ↑U) → ℝ
+ρ : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ
+hρ : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).r₀ < ρ r hr ∧ ρ r hr ≤ r' ∧ ρ r hr ^ 2 ≤ 2 * ε
+hμ0 :
+  ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit),
+    r ≠ q → g r ∈ Ioo a₂ b₂ → ∀ x ∈ ↑(D.chart r hr).χ '' {z | morseNorm 5 z < ρ r hr}, μ x = 0
+hμ1 : ∀ x ∈ ↑(D.chart q hq).χ '' {z | morseNorm 5 z < ρ q hq}, μ x = 1
+σ : ℝ → ℝ
+hσ : ContDiff ℝ ∞ σ
+hσ' : ∀ (t : ℝ), 0 < deriv σ t
+left✝ : StrictMono σ
+hσid : ∀ t ∉ Ioo a₃ b₃, σ t = t
+hσmaps₃ : MapsTo σ (Ioo a₃ b₃) (Ioo a₃ b₃)
+hσtr : ∀ t ∈ Icc (g q - ε) (g q + ε), σ t = t + (y₂ - g q)
+hσmaps : MapsTo σ (Ioo a₂ b₂) (Ioo a₂ b₂)
+hσtrans : ∀ᶠ (t : ℝ) in 𝓝 (g q), σ t = t + (y₂ - g q)
+hσq : σ (g q) = y₂
+hρpos : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < ρ r hr
+hρrm : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), ρ r hr < D.rm r hr
+Rn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ := fun r hr => if g r ∈ Ioo a₂ b₂ then ρ r hr / 2 else (D.chart r hr).R
+rmn : (r : ↑(CappedCylinder ↑U)) → r ∈ crit → ℝ := fun r hr => if g r ∈ Ioo a₂ b₂ then ρ r hr / 2 else D.rm r hr
+hRn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < Rn r hr ∧ Rn r hr ≤ (D.chart r hr).R
+hrmn : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ crit), 0 < rmn r hr ∧ rmn r hr ≤ D.rm r hr ∧ rmn r hr ≤ Rn r hr
+r : ↑(CappedCylinder ↑U)
+hr : r ∈ crit
+h : g r ∉ Ioo a₂ b₂
+⊢ (a₂ < g r → g r < b₂ → ρ r hr / 2 = (D.chart r hr).R) ∧ (a₂ < g r → g r < b₂ → ρ r hr / 2 = D.rm r hr)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLoweringRadii.lean:102:35: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Rn, rmn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_single_target_lowering/source/NativeQuantitativeLoweringRadii.lean:103:35: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Rn, rmn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
