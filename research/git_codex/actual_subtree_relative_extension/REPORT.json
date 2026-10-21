@@ -1,0 +1,146 @@
+{
+  "task": "CX-ACTUAL-SUBTREE-RELATIVE-EXTENSION",
+  "status": "AUTHOR_COMPILED_ALL31_AUDITED_INTERNAL_READONLY_SEMANTIC_PASS",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension",
+  "namespace": "Poincare4D.ActualSubtreeRelativeExtension",
+  "terminal": "extendSubtree",
+  "original_tree": "FiniteBranchingPlumbingTower.LevelTree",
+  "original_address": "d:Nat, v:Vertex T d (already valid original finite vertex)",
+  "original_domain": "ArbitraryTree.NodeHandle T d v",
+  "original_target": "ArbitraryTree.RootHandle T",
+  "original_map": "ArbitraryTree.nodeEmbedding T d v",
+  "only_relative_input": "h is a homeomorphism of the original node handle; FixesOuter h fixes its entire original attaching solid torus including closed normal disk and rim",
+  "construction": "Explicit Nat.rec along original T.children parent, signs, original port and child kink count, using fixed original single-cap extendCap at each step; at depth0 use h itself",
+  "single_cap_consumed": "7b91b99448632907241bfd272ba0c14aa4e9a8bb",
+  "family_module_imported_or_called": false,
+  "family_eab731_geometry_not_attributed": true,
+  "proved": [
+    "whole original nodeEmbedding pointwise action by h",
+    "root address gives literal input h",
+    "whole original root outer fixed",
+    "every actual root point outside entire original node region fixed",
+    "true inverse on whole node and region exterior",
+    "inverse equals same original-chain construction for h.symm",
+    "entire original node region setwise invariant",
+    "same-address identity and composition",
+    "all geometrically disjoint whole original subtrees fixed",
+    "all same-level other original whole subtrees fixed",
+    "all incomparable whole original subtrees fixed in both ordered-depth forms"
+  ],
+  "ancestry": "ancestorAt only iterates original CassonGeometricControl.parent on original Vertex T(d+r); no replacement tree",
+  "incomparable_scope": [
+    "moved node at shallower d, other at d+r, v != ancestorAt other",
+    "moved node at deeper d+r, other at d, ancestorAt moved != other",
+    "r=0 allowed; arbitrary finite depths covered by the two ordered forms"
+  ],
+  "zero_and_leaves": "Root handled literally; all valid vertices including zero-kink leaves allowed; no infinite-branch or no-terminal assumption",
+  "compiler": "official Lean 4.35.0 darwin_aarch64",
+  "final_build": {
+    "module": "ActualSubtreeRelativeExtension",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=8000000",
+      "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension",
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/ActualSubtreeRelativeExtension.lean",
+      "-o",
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/objects/ActualSubtreeRelativeExtension.olean"
+    ],
+    "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension",
+    "exit_code": 0,
+    "seconds": 3.8845902089999997,
+    "source_sha256": "f7b19058885d4343da166af73d947793df175702330f0515fb5b9c68b327d9c0",
+    "source_sha256_after": "f7b19058885d4343da166af73d947793df175702330f0515fb5b9c68b327d9c0",
+    "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/build/ActualSubtreeRelativeExtension-003.log",
+    "dependency_rebuild": false
+  },
+  "main_log_empty": true,
+  "audit": {
+    "module": "Audit",
+    "command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "-DautoImplicit=false",
+      "-DmaxHeartbeats=8000000",
+      "--root=/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension",
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/Audit.lean",
+      "-o",
+      "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/objects/Audit.olean"
+    ],
+    "cwd": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension",
+    "exit_code": 0,
+    "seconds": 4.857419333999999,
+    "source_sha256": "996f77606ff71fd63040c688517a8974915815dbe8adb43d3fddb76b68ad2adb",
+    "source_sha256_after": "996f77606ff71fd63040c688517a8974915815dbe8adb43d3fddb76b68ad2adb",
+    "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/build/Audit-002.log",
+    "dependency_rebuild": false
+  },
+  "strict_all_owned": {
+    "ActualSubtreeRelativeExtension": 31,
+    "total": 31,
+    "includes_generated_private_internal": true,
+    "assembled_audit_attempts": 2,
+    "final_successful_audit": "Audit-002",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "terminal_type_checks": 22,
+    "explicit_terminal_axiom_inventories": 15
+  },
+  "safety_repair": {
+    "initial_gate": "Audit-001",
+    "result": "correctly rejected compiler-generated owned ancestorAt._unsafe_rec",
+    "repair": "Replace ordinary recursive definitions of ancestorAt and extendSubtree with explicit Nat.rec; keep every mathematical equation and hypothesis",
+    "gate_not_weakened": true,
+    "failure_log_preserved": true,
+    "exact_pre_repair_main_source": "build/ActualSubtreeRelativeExtension-002.pre-safe-recursion.lean.txt",
+    "snapshot_matches_main002_receipt_sha": true,
+    "not_a_mathematical_counterexample": true
+  },
+  "internal_readonly_semantic_check": {
+    "status": "PASS",
+    "checks": [
+      "original actual finite tree objects",
+      "whole-child original cap recursion",
+      "no desired root extension input",
+      "root equals input h",
+      "whole-node/rootOuter/region-exterior laws",
+      "actual inverse and composition",
+      "ancestorAt is original-parent iteration only",
+      "both ordered incomparable depth cases derived from original disjointness and nesting",
+      "singlecap truly consumed, family not imported"
+    ],
+    "compiled": false,
+    "edited": false,
+    "git": false,
+    "human_expert_certificate": false
+  },
+  "direct_bindings": "direct-imports.json",
+  "consumer": "A genuine ambient producer supported in one original finite-address subtree, for local full4D design reembedding",
+  "missing": [
+    "simultaneous compatibility at multiple finite addresses",
+    "preservation of every descendant inside moved subtree (not asserted for arbitrary h)",
+    "full-stage identification or standard4D model recognition",
+    "six-stage geometric control",
+    "old prototype shrinking transfer",
+    "infinite composition/conjugacy or ambient limit",
+    "shrinking/CH/DET"
+  ],
+  "dependency_rebuild": false,
+  "recursive_hash_census": false,
+  "old_math_or_Claude_DS_native_modified": false,
+  "projection_or_alternative_tree_used": false,
+  "original_cap_wholeG_or_stage_redefined": false,
+  "desired_ambient_frontier_pair_shrinking_input": false,
+  "git_mutation": false,
+  "root_owns_git": true,
+  "integration_L2_claimed": false,
+  "original_theorem_complete": false
+}

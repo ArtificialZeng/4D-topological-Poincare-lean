@@ -1,0 +1,235 @@
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree._sunfold	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.region_subset_ancestorAt	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_node._f	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_outer.match_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.region_subset_ancestorAt._f	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree.match_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.ancestorAt	#[Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_node.match_1_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualSubtreeRelativeExtension	Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_symm	#[propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_subtree_relative_extension/Audit.lean:8:0: error: Forbidden owned declaration: Poincare4D.ActualSubtreeRelativeExtension.ancestorAt._unsafe_rec
+liftParent : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1)) →
+      (h :
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v) →
+        Poincare4D.ActualCapRelativeExtension.FixesOuter h →
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d ((T.children d) v).fst ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d ((T.children d) v).fst
+liftParent_outer : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1))
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  Poincare4D.ActualCapRelativeExtension.FixesOuter (liftParent T d v h hh)
+liftParent_cap : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1))
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + 1) v),
+  (liftParent T d v h hh)
+      ((Poincare4D.CassonDesignRealization.ArbitraryTree.cap (T.sign d ((T.children d) v).fst) ((T.children d) v).snd
+          (T.kinkCount (d + 1) v))
+        x) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.cap (T.sign d ((T.children d) v).fst) ((T.children d) v).snd
+        (T.kinkCount (d + 1) v))
+      (h x)
+extendSubtree : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) →
+      (h :
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v) →
+        Poincare4D.ActualCapRelativeExtension.FixesOuter h →
+          Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T
+extendSubtree_root : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T 0
+        (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T) ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T 0
+        (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  extendSubtree T 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T) h hh = h
+extendSubtree_node : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v),
+  (extendSubtree T d v h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) x) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) (h x)
+extendSubtree_outer : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  Poincare4D.ActualCapRelativeExtension.FixesOuter (extendSubtree T d v h hh)
+extendSubtree_rootOuter : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T))),
+  (extendSubtree T d v h hh) (Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T a) =
+    Poincare4D.CassonDesignRealization.ArbitraryTree.rootOuter T a
+extendSubtree_outside : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  ∀ x ∉ Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v, (extendSubtree T d v h hh) x = x
+extendSubtree_symm_node : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v),
+  (extendSubtree T d v h hh).symm ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) x) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) (h.symm x)
+extendSubtree_symm_outside : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  ∀ x ∉ Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v, (extendSubtree T d v h hh).symm x = x
+root_homeomorph_ext : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (E F :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T),
+  (∀ (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v),
+      E ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) x) =
+        F ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v) x)) →
+    (∀ x ∉ Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v, E x = F x) → E = F
+extendSubtree_symm : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  (extendSubtree T d v h hh).symm = extendSubtree T d v h.symm ⋯
+extendSubtree_range : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h),
+  ⇑(extendSubtree T d v h hh) '' Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v =
+    Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v
+extendSubtree_trans : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h g :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h) (hg : Poincare4D.ActualCapRelativeExtension.FixesOuter g),
+  (extendSubtree T d v h hh).trans (extendSubtree T d v g hg) = extendSubtree T d v (h.trans g) ⋯
+extendSubtree_refl : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+  extendSubtree T d v (Homeomorph.refl (Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)) ⋯ =
+    Homeomorph.refl (Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T)
+extendSubtree_disjoint : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (h :
+    Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+  (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h) (e : ℕ)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T e),
+  Disjoint (Poincare4D.CassonDesignRealization.ArbitraryTree.region T d v)
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.region T e w) →
+    ∀ (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T e w),
+      (extendSubtree T d v h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T e w) x) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T e w) x
+extendSubtree_same_level : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+  v ≠ w →
+    ∀
+      (h :
+        Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+      (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+      (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d w),
+      (extendSubtree T d v h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x
+ancestorAt : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d r : ℕ) →
+    Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + r) → Poincare4D.FiniteBranchingPlumbingTower.Vertex T d
+region_subset_ancestorAt : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d r : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + r)),
+  Poincare4D.CassonDesignRealization.ArbitraryTree.region T (d + r) v ⊆
+    Poincare4D.CassonDesignRealization.ArbitraryTree.region T d (ancestorAt T d r v)
+extendSubtree_deeper_incomparable : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d r : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + r)),
+  v ≠ ancestorAt T d r w →
+    ∀
+      (h :
+        Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d v)
+      (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+      (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + r) w),
+      (extendSubtree T d v h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T (d + r) w) x) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T (d + r) w) x
+extendSubtree_shallower_incomparable : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d r : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + r))
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+  ancestorAt T d r v ≠ w →
+    ∀
+      (h :
+        Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + r) v ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T (d + r) v)
+      (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+      (x : Poincare4D.CassonDesignRealization.ArbitraryTree.NodeHandle T d w),
+      (extendSubtree T (d + r) v h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d w) x
+'Poincare4D.ActualSubtreeRelativeExtension.liftParent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_root' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_node' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_outer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_rootOuter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_outside' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_symm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_range' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_same_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.region_subset_ancestorAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_deeper_incomparable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSubtreeRelativeExtension.extendSubtree_shallower_incomparable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
