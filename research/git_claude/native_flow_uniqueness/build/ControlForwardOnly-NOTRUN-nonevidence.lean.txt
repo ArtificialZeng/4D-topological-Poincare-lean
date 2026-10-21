@@ -1,0 +1,31 @@
+import NativeFlowUniqueness
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FlowUniqueness.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+
+/-- CONTROL 1 (expected failure): Codex's open-set comparison `relative_flow_eq_of_agree` is a FORWARD-window
+statement (`s ∈ Icc 0 T`). Even for the SAME strip it does not give agreement at a negative time; the clopen argument
+of `flow_eq_of_V_eq_on_invariant` is what covers all real times. -/
+example {D : GradientLikeStrip fiveModel g a b crit} (F₁ F₂ : RelativeGradientFlow D) (x : CappedCylinder (U:Set P))
+    {t : ℝ} (ht : t < 0) : F₂.flow t x = F₁.flow t x :=
+  relative_flow_eq_of_agree F₁ F₂ isOpen_univ (fun _ _ => rfl) (T := 0) (fun _ _ => mem_univ _) t
+    ⟨by linarith, ht.le⟩
+
+end Poincare4D.NativeRelativeCriticalSwap.FlowUniqueness.Control

@@ -1,0 +1,31 @@
+import NativeFlowUniqueness
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeRelativeCriticalSwap.FlowUniqueness.Control
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ}
+  {a b : ℝ} {crit:Finset (CappedCylinder (U:Set P))}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+
+/-- CONTROL 2 (expected failure): the invariance hypothesis is not vacuous. Pointwise field agreement at a single
+point `x` gives no invariance of `{x}`, so the general statement cannot be applied there. -/
+example {D₁ D₂ : GradientLikeStrip fiveModel g a b crit} (F₁ : RelativeGradientFlow D₁)
+    (F₂ : RelativeGradientFlow D₂) (x : CappedCylinder (U:Set P)) (hVx : D₂.V x = D₁.V x) (t : ℝ) :
+    F₂.flow t x = F₁.flow t x :=
+  FlowUniqueness.flow_eq_of_V_eq_on_invariant F₁ F₂ (S := {x}) (fun y hy s => by simp) (fun y hy => by
+    rw [mem_singleton_iff.1 hy]; exact hVx) (mem_singleton x) t
+
+end Poincare4D.NativeRelativeCriticalSwap.FlowUniqueness.Control
