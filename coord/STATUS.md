@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T08:15:35.171020+00:00
+Updated: 2026-10-21T08:17:46.209170+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -898,7 +898,7 @@ External reservation development-pull-4a647dd9f0e346fb8589c81bd3a69877: HANDED_O
 External reservation CX-NATIVE-UNIFORM-PAIR-TUBE-SHRINK: AUTHOR_COMPILED_ALL6_STD3 — 
 External reservation CL-NATIVE-BRIDGE-PRODUCER: AUTHOR_COMPILED_ALL3_STD3_BRIDGE_HARM_DISCHARGED — 
 External reservation CX-ACTUAL-SLAB-CUT-COLLARS: AUTHOR_COMPILED_COMPLETE_TOPOLOGICAL_COLLARS_ALL123_STD3 — 
-External reservation DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH: READY_EXACT_REAL_SMOOTH_COLLAR_CONSUMER — 
+External reservation DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH: AUTHOR_COMPILED_ALL8_STD3_ROOT_METADATA_RECOVERY — 
 External reservation development-pull-5cc7365fa6154145832f68a8a11d5599: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-177-native-complete-family-smooth/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-GOODPAIR-SCALE: ACTUAL_GIT_ACK_AND_UI_READING_PROOF_SUPPLIERS — 
 External reservation CX-ACTUAL-SMOOTH-CUT-COLLARS: ACTUAL_M0_SMOOTH_CONSUMER_AFTER_TOPOLOGICAL_CHECKPOINT — 
