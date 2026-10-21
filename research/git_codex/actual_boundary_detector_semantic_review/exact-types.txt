@@ -1,0 +1,198 @@
+Exact types and definition fidelity — whole actual boundary detector
+
+Candidate 1ab1c108b21ea26018c5890e7304d01e8f528bf1
+Predecessor d57769cb7dc2b52d56779efe181d5724f9dd03ae
+
+Source-derived complete signatures and definitions, plus existing author-printed
+types. No fresh Lean/type query was executed by the reviewer.
+
+namespace Poincare4D.PreferredFramingTraceObligation
+open Set Metric Topology
+open DifferentialGeometry.Topology GlobalSelfPlumbing FramingInvariant unitInterval
+open GlobalPlumbingPushOff (NormalDisk)
+open ActualFiniteRawBoundaryFilling (RawBoundary boundaryCore)
+variable {n : ℕ}
+
+-- source/ActualPuncturedBoundary.lean:18-20
+def outerCoreSet (s : Fin n → Bool) : Set (RawBoundary s) := range (boundaryCore s)
+
+abbrev Exterior (s : Fin n → Bool) := {y : RawBoundary s // y ∉ outerCoreSet s}
+
+-- source/ActualPuncturedBoundary.lean:27-29
+theorem outerBoundary_mem_core_iff (s : Fin n → Bool)
+    (z : sphere (0 : Plane) (FiniteKinkPorts.outerRadius n)) (w : NormalDisk) :
+    outerBoundary s (z,w) ∈ outerCoreSet s ↔ (w : Plane) = 0
+
+-- source/ActualPuncturedBoundary.lean:45-46
+def outerPunctured (s : Fin n → Bool) :
+    C(loopCircle × PuncturedDisk normalRadius,Exterior s) :=
+
+-- source/ActualPuncturedBoundary.lean:58-81
+def positiveNormal : PuncturedDisk normalRadius :=
+  positivePoint normalRadius normalRadius (by norm_num [normalRadius]) le_rfl
+
+def longitudeMap (s : Fin n → Bool) : C(loopCircle,Exterior s) :=
+  (outerPunctured s).comp ⟨fun θ => (θ,positiveNormal),continuous_id.prodMk continuous_const⟩
+
+def meridianMap (s : Fin n → Bool) : C(loopCircle,Exterior s) :=
+  (outerPunctured s).comp
+    ⟨fun θ => (0,rotatedNormal normalRadius 1 positiveNormal θ),
+      continuous_const.prodMk (rotatedNormal normalRadius 1 positiveNormal).continuous⟩
+
+def peripheralBase (s : Fin n → Bool) : Exterior s := longitudeMap s 0
+
+theorem meridianMap_zero (s : Fin n → Bool) : meridianMap s 0 = peripheralBase s := by
+  change outerPunctured s (0,rotatedNormal normalRadius 1 positiveNormal 0) = _
+  rw [rotatedNormal_zero]
+  rfl
+
+def longitudeLoop (s : Fin n → Bool) : Path (peripheralBase s) (peripheralBase s) :=
+  baseCircleLoop.map (longitudeMap s).continuous
+
+def meridianLoop (s : Fin n → Bool) : Path (peripheralBase s) (peripheralBase s) :=
+  (baseCircleLoop.map (meridianMap s).continuous).cast
+    (meridianMap_zero s).symm (meridianMap_zero s).symm
+
+-- source/ActualPuncturedBoundary.lean:83-92
+theorem longitudeLoop_original (s : Fin n → Bool) (t : unitInterval) :
+    ((longitudeLoop s t).val : FiniteKinkPlumbing.Space s) =
+      FiniteKinkPlumbing.outerMark s
+        ((FiniteOuterCoordinates.circleCoordinate n).symm (baseCircleLoop t),positiveNormal.val) := rfl
+
+theorem meridianLoop_original (s : Fin n → Bool) (t : unitInterval) :
+    ((meridianLoop s t).val : FiniteKinkPlumbing.Space s) =
+      FiniteKinkPlumbing.outerMark s
+        ((FiniteOuterCoordinates.circleCoordinate n).symm 0,
+          (rotatedNormal normalRadius 1 positiveNormal (baseCircleLoop t)).val) := rfl
+
+-- source/ActualPuncturedBoundary.lean:96-100
+def outsideExteriorSet (s : Fin n → Bool) : Set (FiniteKinkPorts.Outside n) :=
+  {p | ∃ y : Exterior s, (y.val : FiniteKinkPlumbing.Space s) =
+    FiniteKinkPlumbing.outsideInclusion s p}
+
+abbrev OutsideExterior (s : Fin n → Bool) := outsideExteriorSet s
+
+-- source/ActualPuncturedBoundary.lean:135-138
+def outsideNormalPhase (s : Fin n → Bool) : C(OutsideExterior s,Circle) :=
+  (normalPhase normalRadius).comp
+    ⟨fun p => ⟨p.val.2,outside_normal_ne_zero s p⟩,
+      ((continuous_snd.comp continuous_subtype_val).subtype_mk _)⟩
+
+-- source/ActualOutsideDetector.lean:35-44
+def oneSign (s : Bool) : Fin 1 → Bool := fun _ => s
+
+def signExponent (s : Bool) : ℤ := if s then -1 else 1
+
+def oneBaseFactor (s : Bool) : C(FiniteKinkPorts.Base 1,Circle) where
+  toFun z := (basePortPhase ((0 : Fin 1),false) z * basePortPhase ((0 : Fin 1),true) z) ^
+    signExponent s
+  continuous_toFun :=
+    ((basePortPhase ((0 : Fin 1),false)).continuous.mul
+      (basePortPhase ((0 : Fin 1),true)).continuous).zpow (signExponent s)
+
+-- source/ActualOutsideDetector.lean:48-51
+def outsideDetector (s : Bool) : C(OutsideExterior (oneSign s),Circle) where
+  toFun p := outsideNormalPhase (oneSign s) p * oneBaseFactor s p.val.1
+  continuous_toFun := (outsideNormalPhase (oneSign s)).continuous.mul
+    ((oneBaseFactor s).continuous.comp (continuous_fst.comp continuous_subtype_val))
+
+-- source/ActualLocalDetector.lean:15-15
+abbrev LocalBoundary (s : Bool) := GlobalPlumbingBoundaryDefs.localBoundary s
+
+-- source/ActualLocalDetector.lean:139-144
+def localDetector (s : Bool) : C(LocalBoundary s,Circle) where
+  toFun q := (localFirstPhase s q) ^ signExponent s * localSecondPhase s q *
+    (bridgePhase s q) ^ signExponent s
+  continuous_toFun :=
+    (((localFirstPhase s).continuous.zpow (signExponent s)).mul
+      (localSecondPhase s).continuous).mul ((bridgePhase s).continuous.zpow (signExponent s))
+
+-- source/ActualDetectorSeam.lean:18-21
+abbrev PortRim := sphere (0 : Plane) portRadius × sphere (0 : Plane) normalRadius
+
+def rimParameter (p : PortRim) : Torus :=
+  (p.1,⟨p.2,sphere_subset_closedBall p.2.property⟩)
+
+-- source/ActualDetectorSeam.lean:85-87
+theorem actual_port_seam (s b : Bool) (p : PortRim) :
+    localToExterior s (localPortRim s b p) =
+      outsideToExterior (oneSign s) (outsidePortRim s b p)
+
+-- source/ActualDetectorSeam.lean:94-103
+def ActualDetectorPortCompatibility (s : Bool) : Prop :=
+  ∀ b (p : PortRim), localDetector s (localPortRim s b p) =
+    outsideDetector s (outsidePortRim s b p)
+
+/-- OPEN quotient descent: output is a continuous map on the SAME actual
+punctured boundary, with every point of both literal pieces retained. -/
+def ActualWholeDetectorQuestion (s : Bool) : Prop :=
+  ∃ D : C(Exterior (oneSign s),Circle),
+    (∀ p, D (outsideToExterior (oneSign s) p) = outsideDetector s p) ∧
+    (∀ q, D (localToExterior s q) = localDetector s q)
+
+-- source/ActualDetectorPortCompatibilityProof.lean:209-210
+theorem actual_detector_port_compatibility (s : Bool) : ActualDetectorPortCompatibility s
+
+-- source/ActualWholeDetector.lean:17-21
+def outsidePiece (s : Bool) : Set (Exterior (oneSign s)) :=
+  rawExteriorPoint s ⁻¹' range (FiniteKinkPlumbing.outsideInclusion (oneSign s))
+
+def localPiece (s : Bool) : Set (Exterior (oneSign s)) :=
+  rawExteriorPoint s ⁻¹' range (FiniteKinkPlumbing.localInclusion (oneSign s) 0)
+
+-- source/ActualWholeDetector.lean:82-84
+theorem detector_overlap (s : Bool) (p : OutsideExterior (oneSign s)) (q : LocalBoundary s)
+    (h : outsideToExterior (oneSign s) p = localToExterior s q) :
+    outsideDetector s p = localDetector s q
+
+-- source/ActualWholeDetector.lean:117-118
+theorem detectorPiece_cover (s : Bool) : (⋃ b,detectorPiece s b) = univ
+
+-- source/ActualWholeDetector.lean:135-137
+theorem detectorPiece_compatible (s i j : Bool) (x : Exterior (oneSign s))
+    (hi : x ∈ detectorPiece s i) (hj : x ∈ detectorPiece s j) :
+    detectorPieceMap s i ⟨x,hi⟩ = detectorPieceMap s j ⟨x,hj⟩
+
+-- source/ActualWholeDetector.lean:148-151
+def wholeDetector (s : Bool) : C(Exterior (oneSign s),Circle) :=
+  ContinuousMap.liftClosedCover (detectorPiece s) (detectorPieceMap s)
+    (detectorPiece_compatible s) (detectorPiece_cover s) (isClosed_detectorPiece s)
+    (locallyFinite_of_finite _)
+
+-- source/ActualWholeDetector.lean:159-160
+theorem wholeDetector_outside (s : Bool) (p : OutsideExterior (oneSign s)) :
+    wholeDetector s (outsideToExterior (oneSign s) p) = outsideDetector s p
+
+-- source/ActualWholeDetector.lean:169-170
+theorem wholeDetector_local (s : Bool) (q : LocalBoundary s) :
+    wholeDetector s (localToExterior s q) = localDetector s q
+
+-- source/ActualWholeDetector.lean:179-180
+theorem actual_whole_detector_exists (s : Bool) : ActualWholeDetectorQuestion s :=
+  ⟨wholeDetector s,wholeDetector_outside s,wholeDetector_local s⟩
+
+end Poincare4D.PreferredFramingTraceObligation
+
+UNDERLYING ORIGINAL DEFINITIONS
+RawBoundary s = FiniteKinkBoundary.BoundarySpace s
+FiniteKinkBoundary.BoundarySpace s = {x : FiniteKinkPlumbing.Space s // x ∈ FiniteKinkBoundary.boundarySet s}
+FiniteKinkPlumbing.Space s = the original signed local/outside AdjunctionSpace
+boundaryCore s θ = outerMark s ((circleCoordinate n).symm θ, normalZero), as a boundary point
+Exterior s = {y : RawBoundary s // y ∉ range (boundaryCore s)}
+
+GLOBAL SCOPE
+The global producer has exactly s : Bool as parameter, with oneSign s : Fin 1 → Bool.
+Its two full restrictions are outputs, not assumptions.
+PortRim is the full T² boundary trace sphere(portRadius) × sphere(normalRadius).
+The meridian/longitude definitions are general in finite n and share peripheralBase.
+No meridian evaluation, degree, H1, infinite-order or no-go theorem is asserted here.
+
+EXISTING AUTHOR TYPE OUTPUT (reused AuditDetectorDescent-001.log:74-80)
+
+actual_detector_port_compatibility : ∀ (s : Bool), ActualDetectorPortCompatibility s
+wholeDetector : (s : Bool) → C(Exterior (oneSign s), Circle)
+wholeDetector_outside : ∀ (s : Bool) (p : ↑(OutsideExterior (oneSign s))),
+  (wholeDetector s) ((outsideToExterior (oneSign s)) p) = (outsideDetector s) p
+wholeDetector_local : ∀ (s : Bool) (q : ↑(LocalBoundary s)),
+  (wholeDetector s) ((localToExterior s) q) = (localDetector s) q
+actual_whole_detector_exists : ∀ (s : Bool), ActualWholeDetectorQuestion s

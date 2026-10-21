@@ -1,0 +1,121 @@
+{
+  "schema": "scoped-independent-semantic-review-v1",
+  "created_at": "2026-10-21T11:26:42.719534+00:00",
+  "reviewer": "independent internal Codex subagent /root/finite_boundary_filling_semantics",
+  "distinct_from_source_author": true,
+  "candidate_commit": "8ed7eb7f0e533fccc118679359cb0d2aeb2b168d",
+  "commit_identity_provenance": "root supplied; no Git verification by reviewer",
+  "baseline_global_detector_commit": "1ab1c108b21ea26018c5890e7304d01e8f528bf1",
+  "baseline_predecessor_commit": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+  "semantic_decision": "PASS",
+  "concrete_defects": [],
+  "reviewed_math_modules": [
+    "ActualMeridianDetector",
+    "ActualMeridianCharacter"
+  ],
+  "source_manifest": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualMeridianDetector.lean": {
+      "module": "ActualMeridianDetector",
+      "sha256": "020c54d2f129bc3ac5997405615efcc50d3829f2f9869c19c8b2f243b5e1e340",
+      "expected_sha256": "020c54d2f129bc3ac5997405615efcc50d3829f2f9869c19c8b2f243b5e1e340",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualMeridianCharacter.lean": {
+      "module": "ActualMeridianCharacter",
+      "sha256": "cc4678c864e5976fe760ac796e91d59a1477f7d23308363ed29d7d4c207b0b70",
+      "expected_sha256": "cc4678c864e5976fe760ac796e91d59a1477f7d23308363ed29d7d4c207b0b70",
+      "match": true
+    }
+  },
+  "READY_MERIDIAN_sha256": "946e8a29beedc5f5263e87d6899c231d530cfc4bad68854d86c200f7956f4e88",
+  "source_hashes_match_before_read_and_finalization": true,
+  "scope": "n=1, both Bool signs, original Exterior (oneSign s), actual peripheralBase and meridianLoop",
+  "character_type": "(s : Bool) → FundamentalGroup (Exterior (oneSign s)) (peripheralBase (oneSign s)) →* Multiplicative ℤ",
+  "actual_meridian_value": "Multiplicative.ofAdd (1 : ℤ)",
+  "infinite_order_type": "∀ s : Bool, Function.Injective (fun j : ℤ => meridianElement s ^ j)",
+  "detector_degree_character_certificate_inputs": [],
+  "checks": [
+    {
+      "check": "actual_meridian_common_basepoint",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianDetector.lean:39-44"
+    },
+    {
+      "check": "pointwise_global_evaluation",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianDetector.lean:15-44"
+    },
+    {
+      "check": "correct_circle_normalization",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianDetector.lean:46-67"
+    },
+    {
+      "check": "real_AddCircle_homeomorphism_and_basepoint",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianDetector.lean:69-88; FiniteOuterTorusTwist.lean:45"
+    },
+    {
+      "check": "exact_actual_based_path_equality",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianDetector.lean:90-99"
+    },
+    {
+      "check": "based_pi1_map_and_cast_direction",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianCharacter.lean:15-26; FundamentalGroup.lean:79-86"
+    },
+    {
+      "check": "native_winding_iso_positive_generator_value",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianCharacter.lean:28-44; FundamentalGroupCircle.lean:44-78"
+    },
+    {
+      "check": "all_integer_powers_injective",
+      "decision": "PASS",
+      "source_anchor": "ActualMeridianCharacter.lean:46-68"
+    }
+  ],
+  "reused_library_interfaces": [
+    "FundamentalGroup.mapOfEq / mapOfEq_apply",
+    "AddCircle.windingNumberIso at p=1 and x=0",
+    "AddCircle.windingNumber_zsmulLoop",
+    "original phaseCoordinate / baseCircleLoop / rotated normal-phase formulas"
+  ],
+  "author_build_evidence": {
+    "mode": "reused official Lean 4.35.0 receipts; no reviewer build",
+    "new_owned": 31,
+    "module_counts": {
+      "ActualMeridianDetector": 22,
+      "ActualMeridianCharacter": 9
+    },
+    "allowed_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_safety": "PASS per existing AuditMeridian-001"
+  },
+  "old_six_report_modified": false,
+  "old_six_or_full_library_reaudit": false,
+  "not_claimed": [
+    "longitude relation",
+    "exported abelianization theorem",
+    "preferred framing recognition",
+    "actual parent boundary invariance",
+    "raw full-trace no-go",
+    "Casson-handle standardness",
+    "Freedman/Poincare completion"
+  ],
+  "operations": {
+    "build": false,
+    "git_or_state": false,
+    "UI_or_other_model": false,
+    "math_source_edits": false,
+    "only_new_review_scope_written": true
+  },
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem_complete": false,
+  "original_theorem_submitted": false,
+  "integration_acceptance": "separate root action"
+}

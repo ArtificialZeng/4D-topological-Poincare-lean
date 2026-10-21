@@ -1,0 +1,79 @@
+[
+  {
+    "module": "ActualPuncturedBoundary",
+    "import": "FiniteRawBoundaryFilling",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_finite_raw_boundary_filling/objects/FiniteRawBoundaryFilling.olean",
+    "assembly_owned": false,
+    "resolved_object_sha256": "24af99b5c2fb43ada25ccea9d5af1fc3ded366ed68276814263e4606815a45a4"
+  },
+  {
+    "module": "ActualOutsideDetector",
+    "import": "ActualPuncturedBoundary",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualPuncturedBoundary.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "0442552eb0a106159fa10d88e059c4d1e53e90493ce8fbe0c4b8fbee53457b3a"
+  },
+  {
+    "module": "ActualLocalDetector",
+    "import": "ActualOutsideDetector",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualOutsideDetector.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "ae622fcad8e7e24870c659c899e0369d3abfe87b9b73a17cb2d61995cf65af3d"
+  },
+  {
+    "module": "ActualDetectorSeam",
+    "import": "ActualLocalDetector",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualLocalDetector.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "2fcce3fbe88ee42fa9901580c7ae83d966684965e4d0a29aa86a917a33f41d37"
+  },
+  {
+    "module": "ActualDetectorPortCompatibilityProof",
+    "import": "ActualDetectorSeam",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualDetectorSeam.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "22991e284c4a330fc82ebe6ab6a5ee3d24de99f88d76e9d2db84b925cb570488"
+  },
+  {
+    "module": "ActualWholeDetector",
+    "import": "ActualDetectorPortCompatibilityProof",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualDetectorPortCompatibilityProof.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "7062eb5b3b5be04a8994dc6aa2f0d75ac110711930a590627bc7e3b4bdb287f6"
+  },
+  {
+    "module": "ActualMeridianDetector",
+    "import": "ActualWholeDetector",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualWholeDetector.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "dfd9abf21d9165993d5bd0b1d1e0030c852e5b42b34c3fb4a4578a85ad727385"
+  },
+  {
+    "module": "ActualMeridianDetector",
+    "import": "Poincare4D.NativeWindingTransport",
+    "resolved_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/build/lib/lean/Poincare4D/NativeWindingTransport.olean",
+    "assembly_owned": false,
+    "resolved_object_sha256": "efa2338425a5e6bf5d273fbcb81453cc80978515af4db3e8545cda25a127d6fa"
+  },
+  {
+    "module": "ActualMeridianCharacter",
+    "import": "ActualMeridianDetector",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualMeridianDetector.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "7c742f09d3f08eddd9d0822f0962e04252b9cf37d2e9a68df30ef1515426fb87"
+  },
+  {
+    "module": "IntegrationGate",
+    "import": "ActualMeridianCharacter",
+    "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_meridian_character_integration_gate/objects/ActualMeridianCharacter.olean",
+    "assembly_owned": true,
+    "resolved_object_sha256": "23703055a1da949f283977c95c64ea596b8149f56037607b55da360e752b322a"
+  },
+  {
+    "module": "IntegrationGate",
+    "import": "Lean",
+    "resolved_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean/Lean.olean",
+    "assembly_owned": false,
+    "resolved_object_sha256": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1"
+  }
+]

@@ -1,0 +1,180 @@
+{
+  "schema": "scoped-independent-semantic-review-v1",
+  "created_at": "2026-10-21T11:08:47.539368+00:00",
+  "reviewer": "independent internal Codex subagent /root/finite_boundary_filling_semantics",
+  "distinct_from_source_author": true,
+  "candidate_commit": "1ab1c108b21ea26018c5890e7304d01e8f528bf1",
+  "predecessor_commit": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+  "commit_identity_provenance": "root supplied; no Git invocation by reviewer",
+  "semantic_decision": "PASS",
+  "concrete_defects": [],
+  "main_producer": "Poincare4D.PreferredFramingTraceObligation.wholeDetector",
+  "exact_type": "(s : Bool) → C(Exterior (oneSign s), Circle)",
+  "global_scope": "one actual kink n=1, both Boolean signs; not arbitrary finite n",
+  "carrier": "original FiniteKinkBoundary.BoundarySpace s with only range of original zero-normal outer boundaryCore deleted",
+  "full_port_scope": "both entire T² physical-boundary trace tori; solid-torus interiors are not in this boundary overlap",
+  "certificate_inputs": [],
+  "checks": [
+    {
+      "check": "original_punctured_boundary_carrier",
+      "decision": "PASS",
+      "source_anchor": "ActualPuncturedBoundary.lean:18-20"
+    },
+    {
+      "check": "exact_deleted_core",
+      "decision": "PASS",
+      "source_anchor": "ActualPuncturedBoundary.lean:22-56"
+    },
+    {
+      "check": "real_common_base_meridian_and_longitude",
+      "decision": "PASS",
+      "source_anchor": "ActualPuncturedBoundary.lean:58-92"
+    },
+    {
+      "check": "whole_actual_outside_preimage",
+      "decision": "PASS",
+      "source_anchor": "ActualPuncturedBoundary.lean:94-142"
+    },
+    {
+      "check": "continuous_outside_piece_both_port_factors",
+      "decision": "PASS",
+      "source_anchor": "ActualOutsideDetector.lean:18-58"
+    },
+    {
+      "check": "actual_entire_local_boundary",
+      "decision": "PASS",
+      "source_anchor": "ActualLocalDetector.lean:15-71"
+    },
+    {
+      "check": "nowhere_zero_whole_local_bridge",
+      "decision": "PASS",
+      "source_anchor": "ActualLocalDetector.lean:73-144"
+    },
+    {
+      "check": "entire_boundary_port_torus_seams",
+      "decision": "PASS",
+      "source_anchor": "ActualDetectorSeam.lean:18-61,84-91"
+    },
+    {
+      "check": "local_piece_avoids_actual_core",
+      "decision": "PASS",
+      "source_anchor": "ActualDetectorSeam.lean:63-82"
+    },
+    {
+      "check": "full_numerical_compatibility_both_signs_and_ports",
+      "decision": "PASS",
+      "source_anchor": "ActualDetectorPortCompatibilityProof.lean:33-225"
+    },
+    {
+      "check": "real_closed_pieces_continuous_inverse_readers",
+      "decision": "PASS",
+      "source_anchor": "ActualWholeDetector.lean:14-80"
+    },
+    {
+      "check": "complete_actual_overlap_classification",
+      "decision": "PASS",
+      "source_anchor": "ActualWholeDetector.lean:82-107"
+    },
+    {
+      "check": "whole_closed_cover_and_pasting",
+      "decision": "PASS",
+      "source_anchor": "ActualWholeDetector.lean:109-151"
+    },
+    {
+      "check": "exact_global_restrictions_no_certificates",
+      "decision": "PASS",
+      "source_anchor": "ActualWholeDetector.lean:153-180"
+    }
+  ],
+  "source_manifest": {
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualPuncturedBoundary.lean": {
+      "module": "ActualPuncturedBoundary",
+      "commit_supplied_by_root": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+      "group": "first110",
+      "sha256": "274084dfaa43177d052394fac3ad86465a5019657ecfd38d0abf9cbe401fdb44",
+      "expected_sha256": "274084dfaa43177d052394fac3ad86465a5019657ecfd38d0abf9cbe401fdb44",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualOutsideDetector.lean": {
+      "module": "ActualOutsideDetector",
+      "commit_supplied_by_root": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+      "group": "first110",
+      "sha256": "fa950163eb656ec6fdd7a0057bda197aa868d10a1e4b6c7e16f34ba2684601fb",
+      "expected_sha256": "fa950163eb656ec6fdd7a0057bda197aa868d10a1e4b6c7e16f34ba2684601fb",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualLocalDetector.lean": {
+      "module": "ActualLocalDetector",
+      "commit_supplied_by_root": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+      "group": "first110",
+      "sha256": "97178f8f6974476608097db1f43686a999d0d66f83407c2b25551b91ffcbe6ae",
+      "expected_sha256": "97178f8f6974476608097db1f43686a999d0d66f83407c2b25551b91ffcbe6ae",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualDetectorSeam.lean": {
+      "module": "ActualDetectorSeam",
+      "commit_supplied_by_root": "d57769cb7dc2b52d56779efe181d5724f9dd03ae",
+      "group": "first110",
+      "sha256": "9d18ed125d430ac26adfcc675d9ec5e622f495aac64e83dc39abe9790a84ae53",
+      "expected_sha256": "9d18ed125d430ac26adfcc675d9ec5e622f495aac64e83dc39abe9790a84ae53",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualDetectorPortCompatibilityProof.lean": {
+      "module": "ActualDetectorPortCompatibilityProof",
+      "commit_supplied_by_root": "1ab1c108b21ea26018c5890e7304d01e8f528bf1",
+      "group": "descent69",
+      "sha256": "f43218471fb4d8807e2e4cfcbd6c3b998287b0114318f0cd7636b3abcd6b6b4f",
+      "expected_sha256": "f43218471fb4d8807e2e4cfcbd6c3b998287b0114318f0cd7636b3abcd6b6b4f",
+      "match": true
+    },
+    "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_trace_obligation/source/ActualWholeDetector.lean": {
+      "module": "ActualWholeDetector",
+      "commit_supplied_by_root": "1ab1c108b21ea26018c5890e7304d01e8f528bf1",
+      "group": "descent69",
+      "sha256": "1e3d9873003120d29189e10e8e29e250c12fb63b472348cdc7e133c9110ad76e",
+      "expected_sha256": "1e3d9873003120d29189e10e8e29e250c12fb63b472348cdc7e133c9110ad76e",
+      "match": true
+    }
+  },
+  "ready_manifest_sha256": {
+    "build/READY.json": "13d2f50295c60dd5a613e12ba1fb92f6ecbe2e7dfa6cfa92cc17af3ec5b24a26",
+    "build/READY_DETECTOR_DESCENT.json": "f7c87f77937bffe489a69a3ce6b2ef8234612cbe0f846bcd3728e3c6779485c8"
+  },
+  "source_hashes_checked_before_read_and_at_finalization": true,
+  "frozen_source_change_observed": false,
+  "author_build_evidence": {
+    "mode": "reused official Lean 4.35.0 receipts; no reviewer build",
+    "first_four_owned": 110,
+    "last_two_owned": 69,
+    "total_distinct_owned": 179,
+    "combined_fresh_gate_by_reviewer": false,
+    "standard_transitive_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_safety": "PASS per two existing all-owned gates"
+  },
+  "old_finite_filling_or_library_reaudit": false,
+  "active_successor_sources_read_or_modified": false,
+  "not_claimed": [
+    "meridian evaluation or degree",
+    "meridian infinite order",
+    "longitude relation",
+    "preferred framing recognition",
+    "raw self-extension no-go",
+    "Kirby/Whitehead marked pair recognition",
+    "Freedman/Poincare completion"
+  ],
+  "operations": {
+    "build": false,
+    "git_or_state": false,
+    "UI_or_other_model": false,
+    "math_source_edits": false,
+    "only_new_report_scope_written": true
+  },
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem_complete": false,
+  "original_theorem_submitted": false,
+  "integration_acceptance": "separate root action"
+}

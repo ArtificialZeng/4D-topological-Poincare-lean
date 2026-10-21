@@ -1,0 +1,99 @@
+Exact types and definitions — meridian character
+
+Fixed candidate 8ed7eb7f0e533fccc118679359cb0d2aeb2b168d
+Source-derived complete signatures/definitions; existing author type output follows.
+No fresh Lean type query was executed by the reviewer.
+
+namespace Poincare4D.PreferredFramingTraceObligation
+open Set Metric Topology
+open DifferentialGeometry.Topology GlobalSelfPlumbing FramingInvariant unitInterval
+local instance : Fact (0 < (1 : ℝ)) := ⟨zero_lt_one⟩
+
+def basedDetectorCircle (s : Bool) : C(Exterior (oneSign s),Circle) where
+  toFun x := wholeDetector s x / wholeDetector s (peripheralBase (oneSign s))
+  continuous_toFun := by
+    simp only [div_eq_mul_inv]
+    exact (wholeDetector s).continuous.mul continuous_const.inv
+
+def basedDetectorAngle (s : Bool) : C(Exterior (oneSign s),loopCircle) :=
+  (FiniteOuterTorusTwist.phaseCoordinate.symm : C(Circle,loopCircle)).comp (basedDetectorCircle s)
+
+theorem basedDetectorAngle_base (s : Bool) :
+  basedDetectorAngle s (peripheralBase (oneSign s)) = 0
+
+def meridianDetectedLoop (s : Bool) : Path (0 : loopCircle) 0 :=
+  ((meridianLoop (oneSign s)).map (basedDetectorAngle s).continuous).cast
+    (basedDetectorAngle_base s).symm (basedDetectorAngle_base s).symm
+
+theorem wholeDetector_meridianLoop (s : Bool) (t : I) :
+    wholeDetector s (meridianLoop (oneSign s) t) =
+      FiniteOuterTorusTwist.phaseCoordinate (baseCircleLoop t) *
+        wholeDetector s (peripheralBase (oneSign s))
+
+theorem meridianDetectedLoop_eq_standard (s : Bool) :
+    meridianDetectedLoop s = baseCircleLoop
+
+abbrev MeridianGroup (s : Bool) :=
+  FundamentalGroup (Exterior (oneSign s)) (peripheralBase (oneSign s))
+
+def meridianElement (s : Bool) : MeridianGroup s :=
+  FundamentalGroup.fromPath ⟦meridianLoop (oneSign s)⟧
+
+theorem basedDetectorAngle_map_meridian (s : Bool) :
+    FundamentalGroup.mapOfEq (basedDetectorAngle s) (basedDetectorAngle_base s)
+      (meridianElement s) = FundamentalGroup.fromPath ⟦baseCircleLoop⟧
+
+def meridianCharacter (s : Bool) : MeridianGroup s →* Multiplicative ℤ :=
+  (AddCircle.windingNumberIso (0 : loopCircle)).toMonoidHom.comp
+    (FundamentalGroup.mapOfEq (basedDetectorAngle s) (basedDetectorAngle_base s))
+
+theorem meridianCharacter_meridian (s : Bool) :
+    meridianCharacter s (meridianElement s) = Multiplicative.ofAdd (1 : ℤ)
+
+theorem meridianCharacter_zpow (s : Bool) (j : ℤ) :
+    meridianCharacter s ((meridianElement s)^j) = Multiplicative.ofAdd j
+
+theorem meridian_zpow_injective (s : Bool) :
+    Function.Injective (fun j : ℤ => (meridianElement s)^j)
+
+theorem meridian_zpow_eq_one_iff (s : Bool) (j : ℤ) :
+    (meridianElement s)^j = 1 ↔ j = 0
+
+end Poincare4D.PreferredFramingTraceObligation
+
+UNDERLYING PREVIOUSLY REVIEWED DEFINITIONS
+oneSign s : Fin 1 → Bool := fun _ => s
+Exterior s := {y : FiniteKinkBoundary.BoundarySpace s // y ∉ range (ActualFiniteRawBoundaryFilling.boundaryCore s)}
+meridianLoop s : Path (peripheralBase s) (peripheralBase s)
+  is the actual original outer-angle-zero positive-normal once-rotation loop,
+  with only its proved common-basepoint casts.
+baseCircleLoop : Path (0:loopCircle) 0 := AddCircle.zsmulLoop 1 0 1
+phaseCoordinate : loopCircle ≃ₜ Circle := AddCircle.homeomorphCircle one_ne_zero
+
+LIBRARY TYPES CHECKED IN SOURCE
+AddCircle.windingNumberIso (x : AddCircle p) [Fact (0<p)] :
+  FundamentalGroup (AddCircle p) x ≃* Multiplicative ℤ
+AddCircle.windingNumber_zsmulLoop (x : ℝ) (n : ℤ) [Fact (0<p)] :
+  AddCircle.windingNumber (x := x) (.of (.mk (AddCircle.zsmulLoop p x n))) = n
+FundamentalGroup.mapOfEq (f : C(X,Y)) (h : f x = y) :
+  FundamentalGroup X x →* FundamentalGroup Y y
+mapOfEq_apply maps a path class then casts both endpoints by h.symm.
+
+GLOBAL SCOPE
+Both signs, n=1, actual based fundamental group only.
+The +1 character value is proved from exact actual path equality, not assumed.
+No detector, degree, character or framing certificate is a terminal input.
+No new exported abelianization or longitude relation occurs here.
+
+EXISTING AUTHOR TYPE OUTPUT (reused AuditMeridian-001.log)
+
+wholeDetector_meridianLoop : ∀ (s : Bool) (t : ↑unitInterval),
+  (wholeDetector s) ((meridianLoop (oneSign s)) t) =
+    Poincare4D.FiniteOuterTorusTwist.phaseCoordinate (Poincare4D.FramingInvariant.baseCircleLoop t) *
+      (wholeDetector s) (peripheralBase (oneSign s))
+meridianDetectedLoop_eq_standard : ∀ (s : Bool), meridianDetectedLoop s = Poincare4D.FramingInvariant.baseCircleLoop
+meridianCharacter : (s : Bool) → MeridianGroup s →* Multiplicative ℤ
+meridianCharacter_meridian : ∀ (s : Bool), (meridianCharacter s) (meridianElement s) = Multiplicative.ofAdd 1
+meridianCharacter_zpow : ∀ (s : Bool) (j : ℤ), (meridianCharacter s) (meridianElement s ^ j) = Multiplicative.ofAdd j
+meridian_zpow_injective : ∀ (s : Bool), Function.Injective fun j => meridianElement s ^ j
+meridian_zpow_eq_one_iff : ∀ (s : Bool) (j : ℤ), meridianElement s ^ j = 1 ↔ j = 0
