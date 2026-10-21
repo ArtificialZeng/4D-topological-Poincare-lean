@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-21",
+  "reviewer": "Codex independent source-semantic review",
+  "status": "PASS",
+  "scope": "CP0–CP2a unconditional finite-depth 3D boundary design on the original signed finitely branching LevelTree",
+  "substantial_semantic_defects_found": 0,
+  "findings": [],
+  "source_scope": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/depth_design",
+  "report": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_depth_design_semantic_review/REVIEW.md",
+  "checkpoints": {
+    "CP0": "5b240dd3d2df4b678e7c6f27c1b06adebed2ce00",
+    "CP1": "650cc720b4acb0775f4eadb615e734b61b391cbd",
+    "CP2": "a22f5fa46fde24f52fb8ee32a7c13ad4bc62828d",
+    "CP2a": "f792ba63282dde6a5031d180fc1fa35274551290"
+  },
+  "methods": {
+    "all_five_new_modules_read": true,
+    "author_receipts_and_strict_gate_sources_and_outputs_read": true,
+    "necessary_direct_interface_sources_read": true,
+    "compile_rerun": false,
+    "gate_rerun": false,
+    "dependency_library_scan": false,
+    "source_object_hash_reaudit": false,
+    "mathematical_source_modified": false,
+    "git_mutation": false,
+    "failed_controls_treated_as_counterexamples": false,
+    "second_read_only_CP2a_cross_check": "PASS"
+  },
+  "pass": [
+    {
+      "id": "ORIGINAL-TREE",
+      "evidence": "DepthDesignContract.lean:51,56; original BranchingData.lean LevelTree/children",
+      "conclusion": "Both paths and ancestor recursions use the original finite-level child equivalences; arbitrary finite branching and zero kink counts remain allowed."
+    },
+    {
+      "id": "ORIGINAL-EMBEDDING",
+      "evidence": "DepthDesignContract.lean:74; ActualMultiChildTreeNodes.cap_cofaceParam; original ActualTreeRegions.nodeEmbedding",
+      "conclusion": "Original actual cap recursion is proved to equal root cofaceParam composed with actPath, including arbitrary child kink counts."
+    },
+    {
+      "id": "ACTUAL-PRODUCT-DISCHARGE",
+      "evidence": "DepthActualInputs.lean:39,43,47,55,59,63,72,80,87; TargetActualFullProduct.lean",
+      "conclusion": "All relevant hPhi inputs are supplied by actualFullProductExists with only Bool sign argument; no geometric product hypothesis remains in final new statements."
+    },
+    {
+      "id": "BOUNDARY-PARAMETERS",
+      "evidence": "DepthTubes.lean:40,43; ActualSignedCofaceContract.lean:23,28,42; ActualMultiChildContract.parentOuterN",
+      "conclusion": "Whole coface closed-disk parameters, 2D boundaryP seam, and whole 3D parent attaching solid torus are distinct and correctly used."
+    },
+    {
+      "id": "CORRECTED-CONTRACT",
+      "evidence": "DepthDesignContract.lean:108,121,133,148",
+      "conclusion": "One G satisfies outer, all-depth setwise, all-depth exact boundary marking, deepest pointwise; diagnostic is a necessary implication rather than a counterexample."
+    },
+    {
+      "id": "DEGENERATE-CASES",
+      "evidence": "DepthDesignContract.lean:60,62,154; DepthPasting.lean:70,182,187; original LevelTree.children",
+      "conclusion": "D=0 has one root tube equal to univ and empty outside piece. Fin 0 child laws are vacuous; empty standard tube levels give identity increments by increment_off. No positive branching assumption was introduced."
+    },
+    {
+      "id": "ACTUAL-STANDARD-TUBES",
+      "evidence": "DepthTubes.lean:47,60,74,84",
+      "conclusion": "Strict interior and complete same-depth disjointness are proved from actual placed target blocks and the original tree incidence."
+    },
+    {
+      "id": "NESTING-AND-MARKED-BOUNDARY",
+      "evidence": "DepthTubes.lean:117,131,137,144",
+      "conclusion": "Explicit ancestor decomposition proves tube inclusion, nonancestor disjointness, and exclusion of ancestor parameter boundary from all strict descendant tubes."
+    },
+    {
+      "id": "FRONTIER-PROOF",
+      "evidence": "DepthTubes.lean:245,313,342,363",
+      "conclusion": "Explicit torus-of-revolution chart and 3D invariance of domain yield openness and frontier subset boundary image; no frontier certificate is assumed."
+    },
+    {
+      "id": "QUOTIENT-PASTING",
+      "evidence": "DepthPasting.lean:76,94,104,111,121,141,164; ActualBoundaryPsiGlueTools.lean:44,57",
+      "conclusion": "Compact cover, position/value continuity and surjectivity, forward seam compatibility and reverse separation produce a bijective continuous descended map and hence one homeomorphism."
+    },
+    {
+      "id": "TARGET-COORDINATE-SUPPORT",
+      "evidence": "DepthPasting.lean:182,187,264,299,304",
+      "conclusion": "Increment acts after stdPath; composition order is increment after designMap; support formula is G_(D+1) o G_D^-1 off standard depth-D tubes."
+    },
+    {
+      "id": "ALL-INDUCTIVE-LAWS",
+      "evidence": "DepthPasting.lean:241,250,273,311,316",
+      "conclusion": "Finite induction separately proves deepest, outer, setwise equality using both directions, and boundary marking; one G/P family carries all retained laws."
+    },
+    {
+      "id": "ROOT-LIFT",
+      "evidence": "DepthRootLift.lean:46,74,85,91,100,114,134",
+      "conclusion": "One lift fixes the whole attaching solid torus and conjugates G on the whole coface; both seam directions and both surjectivities are proved for every n including zero."
+    },
+    {
+      "id": "ROOT-SAME-H-ALL-LAWS",
+      "evidence": "DepthRootLift.lean:161,168,174",
+      "conclusion": "A single chosen H family satisfies original-nodeEmbedding setwise, marking, deepest, whole-attach fixed, and target-coordinate support laws. H_0=id is logically implied by D=0 deepest plus outer coverage, although not a separate conjunct."
+    }
+  ],
+  "existing_strict_gates": {
+    "evidence_status": "Existing source and log evidence inspected; not rerun or rebound in this review.",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "rejects": [
+      "owned axiom",
+      "nonstandard axiom dependencies",
+      "unsafe owned declaration",
+      "partial owned declaration",
+      "implementedBy owned declaration",
+      "empty owned module coverage"
+    ],
+    "modules": {
+      "ActualMultiChildTreeNodes": 15,
+      "ActualMultiChildPattern": 35,
+      "DepthActualInputs": 17,
+      "DepthDesignContract": 40,
+      "DepthTubes": 55,
+      "DepthPasting": 41,
+      "DepthRootLift": 21
+    },
+    "total_declarations": 224,
+    "new_module_declarations": 174,
+    "MC3_MC4_supplement_declarations": 50,
+    "gate_counts": {
+      "CP0": 107,
+      "CP1": 55,
+      "CP2": 41,
+      "CP2a": 21
+    },
+    "terminal_axiom_prints": "All inspected relevant terminal outputs are subsets of standard three; forced_pattern_eq uses Quot.sound only."
+  },
+  "missing": [
+    {
+      "id": "MISSING-INFINITE",
+      "scope_defect": false,
+      "description": "No infinite limit homeomorphism, uniform convergence/Cauchy bound, inverse convergence, or continuity of an infinite composition."
+    },
+    {
+      "id": "MISSING-METRIC-CONTROL",
+      "scope_defect": false,
+      "description": "No diameter decay, uniform shrinking, six-stage or tau-labelled control, controlled reembedding, or smoothness."
+    },
+    {
+      "id": "MISSING-4D-CONSUMER",
+      "scope_defect": false,
+      "description": "No new compatible 4D extension family or new composition theorem with another finite 4D filling packet is supplied by this 3D boundary packet."
+    },
+    {
+      "id": "MISSING-RECOGNITION",
+      "scope_defect": false,
+      "description": "No arbitrary Casson-handle standardness, CH/DET, Poincare, or recognition theorem crossing from finite designs to an infinite object."
+    },
+    {
+      "id": "MISSING-NEW-RUNTIME-CERTIFICATION",
+      "scope_defect": false,
+      "description": "No fresh compilation, gate replay, clean-room rebuild, or source-object-environment binding audit was performed, as requested."
+    }
+  ],
+  "recommendation": "Accept CP0–CP2a as the claimed unconditional finite 3D boundary design milestone; require downstream infinite-control, compatible-4D-extension, and recognition inputs separately."
+}
