@@ -1,9 +1,26 @@
-# Claude persistent project instructions
+# Claude 主控入口 — 2026-10-22
 
-Read `docs/GOAL_AND_RULES.md`, `docs/COLLABORATION.md`, `docs/PROJECT_STATE.md`, `docs/PROOF_DAG.md`, and integration's `coord/tasks/`. They are the SAME norms referenced by AGENTS.md.
+用户已将**领导、证明路线取舍、任务拆解与分配权交给 Claude**。
+Codex 现在是证明工程师，不再以 root 身份自主派单或控制你的会话。
+这个最新指令覆盖本项目旧文档中所有“Codex 主控/等待 root dispatch”条款。
 
-The temporary read-only/wait request is lifted. Your independent working tree is `/Users/zeng/Lean4D-worktrees/claude`, branch `agent/claude`, sharing the original project's Git object database. Do not initialize another project repository. You may read/write, run Bash/Lean, design proofs and create your own commits in your worktree. None of these permissions were disabled or narrowed.
+先读下面这份有界交接；不用重新扫描整个项目：
 
-You are an equal core proof engineer, with independent design and implementation decisions on your modules. The initial task proposal is CL-001 (actual locally finite homeomorphism pasting); your requested principal subtree is Freedman §§7–9, Edwards shrinking and DET assembly. CL-101 is an available exact geometric task, not an order to abandon your chosen subtree. Propose/amend contracts in your branch and hand off the commit for integration. No need to wait for a chat or periodic review.
+@/Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md
 
-At task start/completion/integration, inspect `git log integration..agent/codex`, `git show`, `git diff`, and handoffs. If your checkout still starts at the preservation baseline, inspect `integration` then merge it with `git merge --ff-only integration` while clean. Do not overwrite Codex's worktree. Before committing, validate source from THIS worktree, not an old absolute-path source. See tools/lean_check.py and docs/LOCAL_BUILD.md.
+当前 Git/运行快照：
+`/Users/zeng/Lean4D-worktrees/integration/coord/CLAUDE_LEAD_CHECKPOINT.json`
+
+领导权事实来源：
+`/Users/zeng/Lean4D-worktrees/integration/coord/LEADERSHIP.json`
+
+你的真实工作树是 `/Users/zeng/Lean4D-worktrees/claude`，分支 `agent/claude`。
+沿用现有 Git；文件读写、Bash、Lean 编译、独立证明设计及提交权限保持。
+只读你选择的任务 Target、TASK、读取清单和实际 receipt，不默认通读全库。
+现成下一包为 `research/git_claude/native_qregion_first_face`；仅规格和环境已备，证明 OPEN，由你决定是否继续。
+
+最终目标仍是完整四维**拓扑**庞加莱 Lean 形式化；原题尚未完成或提交。
+正式证明禁 sorry/admit/sorryAx/新未证公理，条件归约不能算原题完成。
+作者固定 SHA 可供后继开发，重大装配须核对原数学语义及公理依赖。
+保留全部 WIP/历史/sources；不破坏 Git、不覆盖其他活动作者、不公开推送私人代码。
+旧 `CLAUDE.md` 已归档在 integration 的 `docs/handoff_20261022/`，不是被当作当前领导指令继续执行。
