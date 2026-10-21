@@ -1,0 +1,42 @@
+{
+  "task_id": "CX-ACTUAL-CHANGED-CUT-ATTACHMENT-STAGE1",
+  "status": "AUTHOR_COMPILED_ALL_OWNED_STD3_SAFETY_PASS",
+  "created_at": "2026-10-21T01:28:16.984442+00:00",
+  "mathematical_modules": [
+    "ActualChangedCutPieces",
+    "ActualChangedCutFrontier"
+  ],
+  "mathematical_lines": 256,
+  "audit": {
+    "all_owned": 29,
+    "named_or_noninternal": 20,
+    "internal_helpers": 9,
+    "print_axioms": 20,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "safety": "PASS"
+  },
+  "compiler": "official Lean 4.35.0 darwin_aarch64",
+  "source_definition": "retainedOldCut := frontier oldTail \\ removedFootInteriors. Removed foot interiors are original axis0or1 AND original normal SUPnorm<radius AND originalclock<1. Physicalclock0 included; rim/roof excluded from removal.",
+  "final_theorems": [
+    "frontier_eq_retained_union_free",
+    "retainedOldCut_eq_frontier_inter",
+    "retainedOldCut_isClosed",
+    "retainedOldCut_isCompact"
+  ],
+  "original_inputs": "Original smooth P/U/R and same F/n, no added desired frontier/cover/source/seam/gluing premises.",
+  "receipts": [
+    "build/ActualChangedCutPieces-001.json",
+    "build/ActualChangedCutFrontier-001.json",
+    "build/Audit-001.json"
+  ],
+  "independent_semantic_review": "ROOT_ARRANGES; NOT_SELF_CLAIMED",
+  "phase2_actual_adjunction": "NOT_YET_PROVED; CONTINUING_IN_SEPARATE_SCOPE",
+  "full_relative_exchange": "NOT_PROVED",
+  "no_git_engine_ui": true,
+  "no_other_scope_edit": true,
+  "no_dependency_rebuild": true
+}
