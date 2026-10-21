@@ -1,12 +1,12 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T17:47:58.710230+00:00
+Updated: 2026-10-21T17:49:24.377955+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T17:39:57.193943+00:00 | Two active mathematical branches: same-field q rates recovery and actual marked pants boundary relation; p rates completed. |
-| claude | AVAILABLE | 2026-10-21T17:39:57.193930+00:00 | Author handoff completed actual p angular proof; next precise radial sign contract being prepared. |
+| claude | AVAILABLE | 2026-10-21T17:39:57.193930+00:00 | Exact p radial sign packet prepared; original session delivery/ACK next |
 | deepseek | AVAILABLE | 2026-10-21T17:39:57.193938+00:00 | Second DS196 worker ended with STEP_LIMIT, not quota/auth. Exact original task transferred to Codex; no unchanged retry. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
@@ -43,6 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
+| CL-NATIVE-P-RADIAL-SIGN | claude | READY | Actual original-session dispatch, ACK, real source and compiler. No duplicate writer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -997,6 +998,7 @@ External reservation CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE: AUTHOR_COMPILED_EXACT
 External reservation CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE: AUTHOR_COMPILED_EXACT_LOCAL_TARGET — 
 External reservation CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS: AUTHOR_COMPILED_REAL_ANNULUS_CONNECTORS_CP_FINAL_ABNULL_OPEN — 
 External reservation CX-NATIVE-PCHART-FLOW-RATES: AUTHOR_COMPILED_EXACT_SAME_FIELD_P_RATES — 
+External reservation CL-NATIVE-P-RADIAL-SIGN: EXACT_ACTUAL_P_RADIAL_SIGN_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
