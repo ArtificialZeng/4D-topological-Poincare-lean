@@ -1589534,6 +1589534,13 @@
       "kind": "actual_finite_geometry_registration_complete",
       "original_theorem_complete": false,
       "legacy_Claude_MC2_is_explicit": true
+    },
+    {
+      "at": "2026-10-21T03:10:00.396324+00:00",
+      "kind": "precise_nonoverlapping_DeepSeek_successor",
+      "task": "DS-166-CLOSED-SHELL-FRONTIER",
+      "actual_consumer": "CX-ACTUAL-PROPER-NEXT-STAGE",
+      "no_model_started_yet": true
     }
   ],
   "milestones": [
@@ -1590461,7 +1590468,7 @@
       "deepseek": 8
     }
   },
-  "updated_at": "2026-10-21T03:03:23.530154+00:00",
+  "updated_at": "2026-10-21T03:10:00.396898+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1628960,6 +1628967,26 @@
       ],
       "ack_commit": "32b4ba90d",
       "checkpoint_sha": "5b240dd3d2df4b678e7c6f27c1b06adebed2ce00"
+    },
+    "DS-166-CLOSED-SHELL-FRONTIER": {
+      "id": "DS-166-CLOSED-SHELL-FRONTIER",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "state": "READY",
+      "status": "ACTUAL_WHOLE_FINITE_SHELL_FRONTIER_SUPPLIER_READY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-166-closed-shell-frontier/"
+      ],
+      "dependencies": [],
+      "prompt_path": "coord/dispatch/deepseek-closed-shell-frontier/PROMPT.txt",
+      "obligation_key": "exact-boundaries-of-original-nested-finite-closed-shell",
+      "theorem_statement": "DS166 — exact closed-shell frontier for the SAME original proper W finite-layer consumer.\n\nOwner DeepSeek; root owns Git/Engine. Own ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-166-closed-shell-frontier/. Prior DS165 completed and was really consumed by d3689ad25; do not re-prove extensions or touch old scopes. No Desktop duplication. New module ClosedShellFrontier, namespace Poincare4D.ClosedShellFrontier. Math imports only Mathlib.Topology.Closure (and Set tactics if needed). Existing environment/build.py ready. Generic topology, no T2/separation/finite-dimension needed.\n\nREAL consumer (root author active independently in research/git_codex/actual_proper_next_stage): original actual finite shell between physicalTail F(n+1) and physicalTail F(n+2), same original W and both literal physical end markings. DS153 only supplied closed/compact shell. Root will instantiate YOUR exact frontier theorem then construct the full shell-boundary atlas from the existing actual tail atlas. This is not a disconnected wrapper, quotient, old/new cut homeomorphism, Morse crossing, Whitney/DET or product theorem.\n\nExact four targets for {X:Type*}[TopologicalSpace X] {A B:Set X}:\n- shell_closed (hA:IsClosed A) : IsClosed(A \\ interior B).\n- interior_shell (hB:closure(interior B)=B) : interior(A \\ interior B)=interior A \\ B.\n- frontier_shell (hA:IsClosed A) (hB:closure(interior B)=B) (hBA:B ⊆ interior A) : frontier(A \\ interior B)=frontier A ∪ frontier B.\n- disjoint_shell_boundaries (hA:IsClosed A) (hB:closure(interior B)=B) (hBA:B ⊆ interior A) : Disjoint(frontier A)(frontier B).\nThe shell is DEFINED by actual A minus interior B, not by desired frontier. Prove these actual equalities; do not assume either desired conclusion, frontier certificate or homeomorphism. No regular-closed A hypothesis necessary; B regular-closed is explicitly supplied by actual tail geometry in the consumer. No extra nonempty hypotheses. Original mathematical end goal unchanged.\n\nMathematical source: elementary set topology of nested closed regular domains; direct Mathlib Topology.Closure identities. Useful actual APIs: interior_inter, interior_compl, closure_compl, isOpen_interior, IsClosed.frontier_eq, IsClosed.closure_eq, closure_isClosed/isClosed_closure, closure_minimal, interior_subset, subset_closure. First identity is interior_inter + interior_compl + hB. From hB derive IsClosed B using isClosed_closure. The shell is closed (A intersect complement interior B), so its frontier is shell minus its computed interior. After rewriting frontier A and frontier B as closed-set differences, final equality is set extensionality/propositional reasoning using hBA and interior_subset. For disjointness, a frontier B point lies in B then interior A, while frontier A excludes interior A.\n\nFIRST create actual Lean source after at most2 relevant API reads and compile. python3 environment/build.py ClosedShellFrontier. Repair real compiler errors. Main PASS first, then ONE Audit scanning all owned/generated constants, rejecting nonstandard dependencies, owned axioms, unsafe/partial/implementedBy; allow only propext/Classical.choice/Quot.sound. Print4 exact terminal axioms/types. Preserve all failed logs. Do not rebuild dependencies. Source only exact new scope, no provider/account/API key/model/security/permissions/payment/config changes, no Git yourself. Root host will commit checked manifest.\n\nWrite REPORT.md and READY_FOR_COMMIT.json by step18. Manifest includes every math source SHA256 and successful main/audit command/cwd/finished_at/exit_code=0/log_path/log_sha256. File names repository relative, include needed environment scripts/json and receipts/logs/report; no objects/cache/.gitignore. Do not claim original theorem, true shell manifold or actual W instantiation proved in this generic packet. Root actual consumer supplies original geometry and will compile separately.\n",
+      "mathematical_source": "Elementary nested regular-closed shell topology; Mathlib.Topology.Closure identities",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Actually claim and compile the exact four closed-shell theorems, consumed by actual_proper_next_stage original same-W atlas."
     }
   },
   "recovery": {
