@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:02:16.362286+00:00
+Updated: 2026-10-21T18:03:30.548690+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -1004,6 +1004,7 @@ External reservation DS-197-NATIVE-QPOSITIVE-NEGATIVE: EXACT_NATIVE_STRICT_Q_COE
 External reservation development-pull-5a0c7939501d4a8e89bbabe8d9448bf4: HANDED_OFF — Author compiled 4dadcfd2c48b54daa8d2368fff6412280162ab0d
 External reservation DS-198-NATIVE-QPOSITIVE-LYAPUNOV: EXACT_SAME_FIELD_Q_LYAPUNOV_SIGN_READY — 
 External reservation development-pull-b3806714f87648d79b6700e5cd4f1cc3: AWAITING_HANDOFF — Explicit development pull claim
+External reservation CX-NATIVE-PAXIS-POSITIVE-VELOCITY: AUTHOR_COMPILED_ACTUAL_PAXIS_STRICT_POSITIVE_INCLUDING_ORIGIN — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
