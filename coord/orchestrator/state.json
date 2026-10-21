@@ -1576590,8 +1576590,8 @@
       "last_observed_at": "2026-10-21T10:29:01.614675+00:00"
     },
     "claude": {
-      "status": "BUSY",
-      "reason": "Actual same-session ACK and11719byte new math source observed; original watcher active.",
+      "status": "AVAILABLE",
+      "reason": "Previous actual mζ proof completed; next exact packet published, actual ACK pending",
       "capability": {
         "available": true,
         "auth_method": "claude_subscription",
@@ -1576657,14 +1576657,14 @@
       },
       "ui_state": "ACTUAL_NEW_MATH_SOURCE_OBSERVED",
       "project_permission_wait": false,
-      "next_step": "同一有限Casson源的band部分和homeomorphism A，随后原isotopy链/window/psi。",
-      "availability": "BUSY",
-      "last_observed_at": "2026-10-21T15:16:04.162362+00:00",
+      "next_step": "Same-C original epsilon opposite-arm robust escape; exact bounded proof contract",
+      "availability": "AVAILABLE",
+      "last_observed_at": "2026-10-21T15:42:23.143291+00:00",
       "current_task": "CL-NATIVE-CANCEL-ZETA-LOWER-BOUND",
       "actual_ack": "f983b5b3dd51a9cbd65b71f1741238de44d2a88d",
       "designated_successor": {
-        "task_id": "CL-NATIVE-CANCEL-ZETA-LOWER-BOUND",
-        "packet_sha": "8b3127d791f78627b7e73e5a8d2d3bb05b7e8f6d"
+        "task_id": "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
+        "packet_sha": "613d5c1ecb6777d82ca3118e0639daf164cef2c5"
       }
     },
     "deepseek": {
@@ -1592040,6 +1592040,14 @@
       "task": "DS-192-NATIVE-SHEET-NEIGHBORHOOD",
       "candidate_sha": "614953d10e6ca647daf4820cc9a2190302ca058f",
       "record_sha256": "b31440494a563028d6a71a6976df7628f98a66b3218c83978f8c92b6bebb4820"
+    },
+    {
+      "at": "2026-10-21T15:42:23.143308+00:00",
+      "kind": "claude_exact_successor_published",
+      "task_id": "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
+      "packet_sha": "613d5c1ecb6777d82ca3118e0639daf164cef2c5",
+      "setup_sha": "f63d8e2c2e9f54ff4131743e5036ba2fe94252c6",
+      "actual_delivery": false
     }
   ],
   "milestones": [
@@ -1593029,7 +1593037,7 @@
       "deepseek": 42
     }
   },
-  "updated_at": "2026-10-21T15:37:08.004459+00:00",
+  "updated_at": "2026-10-21T15:42:23.143313+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1638431,6 +1638439,34 @@
       "claimed_at": "2026-10-21T15:30:44.952854+00:00",
       "reason": "Author compiled 614953d10e6ca647daf4820cc9a2190302ca058f",
       "released_at": "2026-10-21T15:37:08.004405+00:00"
+    },
+    "CL-NATIVE-OTHERARM-ROBUST-ESCAPE": {
+      "id": "CL-NATIVE-OTHERARM-ROBUST-ESCAPE",
+      "owner": "claude",
+      "worktree": "/Users/zeng/Lean4D-worktrees/claude",
+      "branch": "agent/claude",
+      "state": "READY",
+      "status": "EXACT_TYPED_SUCCESSOR_AWAITING_ACTUAL_ACK",
+      "allowed_paths": [
+        "research/git_claude/native_otherarm_escape/"
+      ],
+      "dependencies": [
+        "CL-NATIVE-PBALL-NONZERO",
+        "CX-NATIVE-CANONICAL-CANCEL-CONSTS"
+      ],
+      "source_inputs": [
+        "f63d8e2c2e9f54ff4131743e5036ba2fe94252c6",
+        "e54dcbfbcb45f5c85b87882f12f29ba064cb2781",
+        "614953d10e6ca647daf4820cc9a2190302ca058f"
+      ],
+      "prompt_path": "coord/dispatch/claude-native-otherarm-robust-escape/PROMPT.md",
+      "packet_sha": "613d5c1ecb6777d82ca3118e0639daf164cef2c5",
+      "theorem_statement": "import NativeCancelZetaLowerBound\nimport NativeBridgeClassBase\nimport NativeGoodPairScale\n\n/-! Open native proof targets. This module specifies propositions only;\nno theorem asserting any target is declared here. -/\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Topology TopologicalSpace\nopen scoped Manifold ContDiff Classical RealInnerProductSpace\nnamespace Poincare4D.NativeRelativeCriticalSwap.NativeOtherArmEscapeTargets\nopen DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse\nopen DifferentialGeometry.Topology.Morse.CellAttachment\nopen DifferentialGeometry.Topology.GradientLikeStrip\nopen ProperCobordism NativeComparisonTransport ProperMorseHandleCharts CancelBufferCone\nattribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped\n  TopologicalSpace.Opens.instChartedSpace\nvariable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]\nvariable {U : Opens P} {g : CappedCylinder (U:Set P) → ℝ} {a b : ℝ}\nprivate local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by\n  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _\n  infer_instance\nvariable {p q : CappedCylinder (U:Set P)}\n\n/-- The opposite arm at the ORIGINAL epsilon, with exactly C's selected index. -/\ndef otherArmPoint\n    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (hq : q ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    {ε : ℝ} (C : CanonicalBufferCone D F hp hq ε) : CappedCylinder (U:Set P) :=\n  (D.chart q hq).χ\n    (NativeBridgeArmGeometry.armPt (D.chart q hq) C.data.hkq ε (C.arm_index+1))\n\n/-- The closed original p-model ball; this is not a perturbation support. -/\ndef closedPModelBall\n    (D : GradientLikeStrip fiveModel g a b {p,q})\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P)))) : Set (CappedCylinder (U:Set P)) :=\n  (D.chart p hp).χ '' {y | morseNorm 5 y ≤ D.rm p hp}\n\n/-- CP0: identify the original good-pair arm with the one genuinely stored in C. -/\ndef nativeOtherArmIndexAlignmentTarget : Prop :=\n  ∀ (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (hq : q ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (_hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ}\n    (_hε : 0 < ε) (_hgood : F.nativeGoodPairAt ε p q hp hq)\n    (_hchart : ∀ r hr, (D.chart r hr).r₀^2 < 2*ε ∧ 8*ε < D.rm r hr^2)\n    (_hlt : g p+2*ε < g q) (C : CanonicalBufferCone D F hp hq ε),\n  ∀ i : Fin 2,\n    (D.chart q hq).χ (NativeBridgeArmGeometry.armPt (D.chart q hq) C.data.hkq ε i)\n      ∈ F.indexZeroBasin p hp ↔ i = C.arm_index\n\n/-- CP1: finite actual old-flow escape and avoidance on the SAME opposite arm.\nThe strict exit is to be obtained from existing leftSphere_terminal/bottom. -/\ndef nativeOtherArmFiniteEscapeTarget : Prop :=\n  ∀ (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (hq : q ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (_hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ}\n    (_hε : 0 < ε) (_hgood : F.nativeGoodPairAt ε p q hp hq)\n    (_hchart : ∀ r hr, (D.chart r hr).r₀^2 < 2*ε ∧ 8*ε < D.rm r hr^2)\n    (_hlt : g p+2*ε < g q) (C : CanonicalBufferCone D F hp hq ε),\n  let z := otherArmPoint D F hp hq C\n  z ∉ F.indexZeroBasin p hp ∧\n    Antitone (fun t : ℝ => g (F.flow t z)) ∧\n    (∀ s : ℝ, 0 ≤ s → F.flow s z ∉ closedPModelBall D hp) ∧\n    ∃ T₂ : ℝ, 0 ≤ T₂ ∧ g (F.flow T₂ z) < a\n\n/-- CP2: the uniform robust negative-sheet neighborhood needed by the\nother-arm component of Good.harm. No exit, nonbasin or uniformity certificate\nis an input. Avoidance of the entire perturbation support is a later consumer. -/\ndef nativeOtherArmRobustEscapeTarget : Prop :=\n  ∀ (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)\n    (hp : p ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (hq : q ∈ ({p,q} : Finset (CappedCylinder (U:Set P))))\n    (_hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ}\n    (_hε : 0 < ε) (_hgood : F.nativeGoodPairAt ε p q hp hq)\n    (_hchart : ∀ r hr, (D.chart r hr).r₀^2 < 2*ε ∧ 8*ε < D.rm r hr^2)\n    (_hlt : g p+2*ε < g q) (C : CanonicalBufferCone D F hp hq ε),\n  ∃ ρ₁ T₂ : ℝ, 0 < ρ₁ ∧ 0 ≤ T₂ ∧ ρ₁^2 ≤ ε ∧\n    g (F.flow T₂ (otherArmPoint D F hp hq C)) < a ∧\n    ∀ y : Fin 5 → ℝ,\n      morseNormalForm (D.chart q hq).hk (g q) y = g q-ε →\n      C.σ * CancelModel.uq (D.chart q hq).hk C.data.hkq y < 0 →\n      4 * (‖negPart (D.chart q hq).hk y‖^2 * ‖posPart (D.chart q hq).hk y‖^2) ≤ ρ₁^4 →\n      (∀ s ∈ Icc 0 T₂, F.flow s ((D.chart q hq).χ y) ∉ closedPModelBall D hp) ∧\n      g (F.flow T₂ ((D.chart q hq).χ y)) < a\n\nend Poincare4D.NativeRelativeCriticalSwap.NativeOtherArmEscapeTargets\n",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "mathematical_source": "Reference CancelGoodExists136-227; original same-C opposite arm robust avoidance of closed p-model ball and strict finite exit, not full perturbationSupportRegion avoidance",
+      "created_at": "2026-10-21T15:42:23.142780+00:00",
+      "next_step": "Actual original-session ACK then proof, no routine review wait"
     }
   },
   "recovery": {
