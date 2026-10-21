@@ -1590142,6 +1590142,24 @@
       "kind": "actual_common_epsilon_consumer_closed",
       "sha": "4004130767ee774a9e6989eb174d8e5e4c2e9082",
       "all_owned": 18
+    },
+    {
+      "at": "2026-10-21T06:28:22.209196+00:00",
+      "kind": "author_compiled",
+      "task": "DS-173-NATIVE-ARM-AVOIDANCE",
+      "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6",
+      "record_sha256": "188cd4d2cf3b74d7373ddee1a06e0363f687ac071c1f97cba2dcf4ee71b375d6"
+    },
+    {
+      "at": "2026-10-21T06:28:22.209240+00:00",
+      "kind": "ds173_original_arm_avoids_candidate",
+      "sha": "5f40832d3d00fe458446ee1c649039b22353a6a6"
+    },
+    {
+      "at": "2026-10-21T06:28:22.531530+00:00",
+      "kind": "actual_full_subtree_extension",
+      "sha": "6ee39dae02cfc345be24d344db6969d6ce1a8bcc",
+      "all_owned": 31
     }
   ],
   "milestones": [
@@ -1591101,7 +1591119,7 @@
       "deepseek": 16
     }
   },
-  "updated_at": "2026-10-21T06:17:20.501035+00:00",
+  "updated_at": "2026-10-21T06:28:22.531570+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1630986,8 +1631004,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "BLOCKED",
-      "status": "READY_ACTUAL_NATIVE_ARM_AVOIDANCE",
+      "state": "SUBMITTED",
+      "status": "AUTHOR_MAIN_PASS_ROOT_FIRST_AUDIT6_PLUS_PROBE_SAFETY1",
       "allowed_paths": [
         "research/git_deepseek/DS-173-native-arm-avoidance/"
       ],
@@ -1631002,7 +1631020,7 @@
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "actual-native-positive-arm-avoidance-from-thick-tube-disjointness",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/READY_FOR_COMMIT.json'",
+      "next_step": "Actual finite index-one stage consumes arm_avoids_of_tube; whole all-pairs remains separate",
       "updated_at": "2026-10-21T06:14:29.380845+00:00",
       "history": [
         {
@@ -1631016,9 +1631034,122 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/READY_FOR_COMMIT.json'",
           "at": "2026-10-21T06:14:29.380847+00:00"
+        },
+        {
+          "at": "2026-10-21T06:28:22.209228+00:00",
+          "event": "Root finishes unchanged author audit and separately binds preserved API probe; proof source unchanged, no model rerun",
+          "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "development_candidates": {
+        "DS-173-NATIVE-ARM-AVOIDANCE": {
+          "5f40832d3d00fe458446ee1c649039b22353a6a6": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-173-NATIVE-ARM-AVOIDANCE",
+            "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6",
+            "base_sha": "c3503c6e40315b72f831006e3c6518e5becda948",
+            "sources": {
+              "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmFlowComparison.lean": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+              "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmAvoidsOfTube.lean": "1452deba16ed67a50d56d8539534881d4531b77bba1f776d38a8b2b62817a321",
+              "research/git_deepseek/DS-173-native-arm-avoidance/source/Audit.lean": "3c7aac9c1cecfe81a056465b740beafa77aedf2c0233a2f2482d13ac08183eb2",
+              "research/git_deepseek/DS-173-native-arm-avoidance/build/Probe.lean": "b7dc2dc5df75779a559f7727ed9236c95f1278a003165e88bfd06bdc78a4f043",
+              "research/git_deepseek/DS-173-native-arm-avoidance/build/ProbeSafety.lean": "6928fc912aa3fdf4c7ef8ed457726638832604c78e3939b26b8fb4a0b0b9af0a"
+            },
+            "build": {
+              "module": "NativeArmFlowComparison",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmFlowComparison.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/objects/NativeArmFlowComparison.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance",
+              "started_at": "2026-10-21T06:13:39.774602+00:00",
+              "finished_at": "2026-10-21T06:13:44.172875+00:00",
+              "exit_code": 0,
+              "source_sha256": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+              "source_sha256_after": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmFlowComparison-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/objects/NativeArmFlowComparison.olean",
+              "olean_sha256": "b29c603f2958bd6cffd53dadd67fd2aac434586bea44cd5db7e012cd665c9bfb"
+            },
+            "dependency_pins": [],
+            "record_sha256": "188cd4d2cf3b74d7373ddee1a06e0363f687ac071c1f97cba2dcf4ee71b375d6",
+            "recorded_at": "2026-10-21T06:28:22.208466+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-173-NATIVE-ARM-AVOIDANCE": "5f40832d3d00fe458446ee1c649039b22353a6a6"
+      },
+      "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6",
+      "base_sha": "c3503c6e40315b72f831006e3c6518e5becda948",
+      "host_commit": {
+        "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6",
+        "base_sha": "c3503c6e40315b72f831006e3c6518e5becda948",
+        "sources": {
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmFlowComparison.lean": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmAvoidsOfTube.lean": "1452deba16ed67a50d56d8539534881d4531b77bba1f776d38a8b2b62817a321",
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/Audit.lean": "3c7aac9c1cecfe81a056465b740beafa77aedf2c0233a2f2482d13ac08183eb2",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Probe.lean": "b7dc2dc5df75779a559f7727ed9236c95f1278a003165e88bfd06bdc78a4f043",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/ProbeSafety.lean": "6928fc912aa3fdf4c7ef8ed457726638832604c78e3939b26b8fb4a0b0b9af0a"
+        },
+        "build": {
+          "module": "NativeArmFlowComparison",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmFlowComparison.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/objects/NativeArmFlowComparison.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance",
+          "started_at": "2026-10-21T06:13:39.774602+00:00",
+          "finished_at": "2026-10-21T06:13:44.172875+00:00",
+          "exit_code": 0,
+          "source_sha256": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+          "source_sha256_after": "89eb6b85f51073cfa770c0c7e5e2eadf9aa35abfa9ab6da1ae8a51ab6482fbab",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmFlowComparison-001.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/objects/NativeArmFlowComparison.olean",
+          "olean_sha256": "b29c603f2958bd6cffd53dadd67fd2aac434586bea44cd5db7e012cd665c9bfb"
+        },
+        "next_step": "Consume in actual equal-index finite stage induction; no global arms/whole-window/cancellation/product claimed.",
+        "manifest_sha256": "10df168211134194d057ea424240e37b8e2679cb5adde69abaaae21fadc033e2",
+        "committed_files": [
+          "research/git_deepseek/DS-173-native-arm-avoidance/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/REPORT.md",
+          "research/git_deepseek/DS-173-native-arm-avoidance/TASK.md",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Audit-001.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Audit-001.log",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmAvoidsOfTube-001.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmAvoidsOfTube-001.log",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmFlowComparison-001.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/NativeArmFlowComparison-001.log",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Probe-root-bound-001.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Probe-root-bound-001.log",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/Probe.lean",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/ProbeSafety-root-001.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/ProbeSafety-root-001.log",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/ProbeSafety.lean",
+          "research/git_deepseek/DS-173-native-arm-avoidance/build/READY-host-attempt1.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/environment/build.py",
+          "research/git_deepseek/DS-173-native-arm-avoidance/environment/environment.json",
+          "research/git_deepseek/DS-173-native-arm-avoidance/environment/finalize.py",
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/Audit.lean",
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmAvoidsOfTube.lean",
+          "research/git_deepseek/DS-173-native-arm-avoidance/source/NativeArmFlowComparison.lean"
+        ]
+      }
     },
     "CL-NATIVE-FINITE-TWIST": {
       "id": "CL-NATIVE-FINITE-TWIST",
@@ -1632597,6 +1632728,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "76e51dea7e457804a1c14f9f6ba6745ed8f7ab61c677b2f8374cd6af4ea85df1",
       "updated_at": "2026-10-21T05:56:30.871880+00:00"
+    },
+    "actual-native-positive-arm-avoidance-from-thick-tube-disjointness": {
+      "task_id": "DS-173-NATIVE-ARM-AVOIDANCE",
+      "candidate_sha": "5f40832d3d00fe458446ee1c649039b22353a6a6",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "188cd4d2cf3b74d7373ddee1a06e0363f687ac071c1f97cba2dcf4ee71b375d6",
+      "updated_at": "2026-10-21T06:28:22.209183+00:00"
     }
   },
   "dispatch_context_policy": {

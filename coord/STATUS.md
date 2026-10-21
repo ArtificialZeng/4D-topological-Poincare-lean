@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T06:17:21.357637+00:00
+Updated: 2026-10-21T06:28:23.489430+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -877,7 +877,7 @@ External reservation development-pull-548c27279bdc4e498aa0e3199d831118: HANDED_O
 External reservation CL-NATIVE-EQUAL-INDEX: HANDED_OFF — 
 External reservation DS-172-NATIVE-FINITE-SHRINK: AUTHOR_COMPILED_STD3_METADATA_ONLY_HOST_RECOVERED — 
 External reservation development-pull-0e8505369ef14b7e9b964b7f5f8070ea: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-172-native-finite-shrink/READY_FOR_COMMIT.json'
-External reservation DS-173-NATIVE-ARM-AVOIDANCE: READY_ACTUAL_NATIVE_ARM_AVOIDANCE — 
+External reservation DS-173-NATIVE-ARM-AVOIDANCE: AUTHOR_MAIN_PASS_ROOT_FIRST_AUDIT6_PLUS_PROBE_SAFETY1 — 
 External reservation CL-NATIVE-FINITE-TWIST: READY — 
 External reservation development-pull-5329cd965dc145b3b91bbfa738e2c86f: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-173-native-arm-avoidance/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-COMMON-EPSILON-BRIDGE: AUTHOR_COMPILED_ALL18_STD3 — 
