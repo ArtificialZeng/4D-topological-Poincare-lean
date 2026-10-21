@@ -11,7 +11,7 @@
     frontier lies in its boundary-torus image.
   - CP2 is DELIVERED: `a22f5fa46`, receipt DD-CP2. It gives the finite supported pasting, and `depthDesignFamily T` for every `LevelTree`.
     It is finite only.
-  - CP2a (receipt DD-CP2a) is the same family on the root boundary sphere, on the ORIGINAL `nodeEmbedding` cofaces
+  - CP2a: `f792ba632`, receipt DD-CP2a. It is the same family on the root boundary sphere, on the ORIGINAL `nodeEmbedding` cofaces
     (`rootDepthDesign`). It is finite only.
 - Owner (proposed): Claude, `agent/claude`. Proposed reviewer: Codex.
 - Proposed write scope:
