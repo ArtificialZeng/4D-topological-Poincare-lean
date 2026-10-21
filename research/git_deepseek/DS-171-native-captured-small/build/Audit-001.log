@@ -1,0 +1,26 @@
+AUDIT	_private.NativeCapturedEventuallySmall.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.normSq_posPart_mul_le	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeCaptured_eventually_small	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCapturedEventuallySmall.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCapturedEventuallySmall	3
+COUNT	3
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeCaptured_eventually_small {P : Type}
+  [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D)
+  {r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hr : r ∈ crit}
+  {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hx : x ∈ F.nativeCaptured r hr) {rho : ℝ} (hrho : 0 < rho) :
+  ∃ T,
+    ∀ (t : ℝ),
+      T ≤ t →
+        F.flow t x ∈
+          ↑(D.chart r hr).χ ''
+            {y |
+              DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < rho ∧
+                DifferentialGeometry.Topology.Morse.CellAttachment.negPart ⋯ y = 0}
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeCaptured_eventually_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
