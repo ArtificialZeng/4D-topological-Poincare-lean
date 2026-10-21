@@ -40,3 +40,35 @@
   specialized.
 - **Not claimed.** Lowering or cancellation of critical points, admissible Morse data, collars, Whitney/DET, a
   product, Poincaré. No push.
+
+## Update — the BAND checkpoint (amendment `3b6375e8c`; proof commit `c9dbc5c1453532d93693e6cf1687708e0cc9684b`)
+
+**This is the PRIMARY lowering input.** The global theorem `23dc99271` above is a preliminary checkpoint only.
+
+**Full name.** `Poincare4D.NativeRelativeCriticalSwap.CutoffRadius.exists_native_band_trajectoryCutoff_with_radius`.
+`import NativeBandTrajectoryCutoffRadius`; build `compile-ncr.sh`.
+
+**Inputs.** The reference `exists_trajectoryCutoff'` hypotheses, natively:
+- `[SigmaCompactSpace W]`, `hf`, `F`, `hint`;
+- `{a₂ b₂}`, `ha₂ : a ≤ a₂`, `hb₂ : b₂ ≤ b`;
+- `P₀`, `P₁`, `hP` (in-band partition), `hdisj`;
+- `hc : c ∈ Ioo a₂ b₂`, `hε`, `hεr`;
+- `hsep`, plus the band-qualified `hcε` and `hcne`;
+- `r'`, `hr'`;
+- the band-qualified `hnocommon`.
+
+**Output.**
+```lean
+∃ μ ρ, (∀ p hp, r₀ < ρ p hp ∧ ρ p hp ≤ r' p hp ∧ ρ p hp ^ 2 ≤ 2 * ε) ∧
+  ContMDiffOn fiveModel 𝓘(ℝ, ℝ) ∞ μ (g ⁻¹' Ioo a₂ b₂) ∧ (∀ x, μ x ∈ Icc 0 1) ∧
+  (∀ x ∈ g ⁻¹' Ioo a₂ b₂, (mfderiv fiveModel 𝓘(ℝ, ℝ) μ x) (D.V x) = 0) ∧
+  (in-band P₀ ρ-balls: μ = 0) ∧ (in-band P₁ ρ-balls: μ = 1) ∧
+  (∀ x ∈ nativeModel.boundary W, g x ∈ Ioo a₂ b₂ → ∀ᶠ y in 𝓝 x, μ y = 0) ∧
+  (in-band P₀ throughBalls: μ = 0) ∧ (in-band P₁ throughBalls: μ = 1)
+```
+
+**Gate.** `build/gate-NCRB.txt`: COUNT 8, std3 only.
+
+There is no global orbit exclusion outside the band: the outside-band index-0 → `q` good-pair connection is
+untouched. Not claimed: lowering or cancellation, admissible Morse data, collars, Whitney/DET, a product, Poincaré.
+No push.
