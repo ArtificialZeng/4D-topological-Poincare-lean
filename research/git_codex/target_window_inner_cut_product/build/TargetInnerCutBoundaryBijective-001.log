@@ -1,0 +1,109 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:25:54: error: linarith failed to find a contradiction
+case inl
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hl : lowerFraction ≤ ↑((normalizedInnerCeiling s) u).2
+hh : ↑((normalizedInnerCeiling s) u).2 ≤ upperFraction
+h : ((normalizedInnerCeiling s) u).1 = 1
+this : ((normalizedInnerCeiling s) u).1 = 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:26:54: error: linarith failed to find a contradiction
+case inr.inl
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hl : lowerFraction ≤ ↑((normalizedInnerCeiling s) u).2
+hh : ↑((normalizedInnerCeiling s) u).2 ≤ upperFraction
+h : ((normalizedInnerCeiling s) u).2 = 0
+this : ((normalizedInnerCeiling s) u).2 = 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:27:54: error: linarith failed to find a contradiction
+case inr.inr
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hl : lowerFraction ≤ ↑((normalizedInnerCeiling s) u).2
+hh : ↑((normalizedInnerCeiling s) u).2 ≤ upperFraction
+h : ((normalizedInnerCeiling s) u).2 = 1
+this : ((normalizedInnerCeiling s) u).2 = 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:36:58: error: linarith failed to find a contradiction
+case inl.h1
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hy : ↑((normalizedInnerCeiling s) u).2 ≤ lowerFraction
+h : ((normalizedInnerCeiling s) u).1 = 1
+this : ((normalizedInnerCeiling s) u).1 = 1
+a✝ : ↑((normalizedInnerCeiling s) u).2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:38:58: error: linarith failed to find a contradiction
+case inr.inr.h1
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hy : ↑((normalizedInnerCeiling s) u).2 ≤ lowerFraction
+h : ((normalizedInnerCeiling s) u).2 = 1
+this : ((normalizedInnerCeiling s) u).2 = 1
+a✝ : ↑((normalizedInnerCeiling s) u).2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:51:58: error: linarith failed to find a contradiction
+case inl.h1
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hy : upperFraction ≤ ↑((normalizedInnerCeiling s) u).2
+h : ((normalizedInnerCeiling s) u).1 = 1
+this : ((normalizedInnerCeiling s) u).1 = 1
+a✝ : ↑((normalizedInnerCeiling s) u).2 < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:52:58: error: linarith failed to find a contradiction
+case inr.inl.h1
+s : Bool
+u : ↑unitInterval
+hx : ↑((normalizedInnerCeiling s) u).1 = 0
+hy : upperFraction ≤ ↑((normalizedInnerCeiling s) u).2
+h : ((normalizedInnerCeiling s) u).2 = 0
+this : ((normalizedInnerCeiling s) u).2 = 0
+a✝ : ↑((normalizedInnerCeiling s) u).2 < 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:76:10: error: linarith failed to find a contradiction
+case pos.mp.h1
+s : Bool
+p : ↑boundary
+ht0 : ¬(↑p).2 = 0
+ht1 : ¬(↑p).2 = 1
+hu0 : (↑p).1 = 0
+h :
+  ↑(normalizedLowerCentral (↑p).2).1 = 0 ∧
+    lowerFraction ≤ ↑(normalizedLowerCentral (↑p).2).2 ∧ ↑(normalizedLowerCentral (↑p).2).2 ≤ upperFraction
+hh : lowerFraction ≤ lowerFraction * (1 - ↑(↑p).2)
+a✝ : ↑(↑p).2 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:212:8: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:227:10: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:241:10: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:212:8: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:227:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_inner_cut_product/source/TargetInnerCutBoundaryBijective.lean:241:10: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
