@@ -1,0 +1,13 @@
+# Handoff: actual original compact slab corners
+
+FROZEN mathematics: 23 source modules and AuditAllSlab. Root owns Git. Successful final gates and all source hashes are in source_manifest.json; exact compiled terminal types are in TerminalTypes.txt. Original CP1 five sources/AuditCP1 remain unchanged. No cleanbuild or global source/object census claim.
+
+The genuine consumer is the compact relative-triad stage required before the original Freedman printed pp.444–445 handle-trading argument can be instantiated on the actual proper W. The old native wide-window gradient constructor required whole-window physical hB/hT noncriticality; this result supplies the actual compact smooth carrier with all original cut/physical faces using ENDPOINT regularity alone. It does not claim to remove that old field constructor's hypotheses or instantiate it unchanged on a wide window.
+
+The next true producer must choose and justify the relative compact-triad incoming/outgoing/vertical marked face arrangement and any necessary corner rounding from the original compact-triad construction, then construct an admissible relative Morse/cobordism function on this carrier. The original g is not silently replaced here, and tangent unit descent of the old g across a physical-restriction critical point remains impossible. No admissible function, half-handle resolution, or relative handle decomposition is currently provided by this package. Preserve the existing conditional native flow/bridge infrastructure for the later correct function/triad consumer.
+
+Exact compiled entry points: ActualSlabAllLocalCorners.exists_actual_slab_smooth_corner; ActualFiniteSlabSmoothStructure.exists_actual_finite_slab_corner_atlas, finiteSlab_isManifold, finiteSlab_native_inclusion_smooth, exists_actual_compact_slab_smooth_structure; ActualSlabMarkedFaces.actual_slab_faces_closed/compact and the four edge iff laws. All namespace-qualified names have prefix Poincare4D.ActualCompactSlabCorners (module names are import names, not namespace segments).
+
+Open scope after this stage: admissible triad Morse function/relative presentation, genuine handle slides and cancellation, four-dimensional middle SC, 0/1 elimination, 2/3 cancellation, Whitney/DET/infinite Casson and proper back-and-forth. This package closes only the complete compact smooth-corners stage foundation and claims no whole-theorem percentage change.
+
+Root-relative host-files.txt base is /Users/zeng/Lean4D-worktrees/codex; it includes sources/docs/environment and original gate receipts/logs, including failures. Objects are local reuse only and excluded from commit list. All commits/integration/review are parent-owned.

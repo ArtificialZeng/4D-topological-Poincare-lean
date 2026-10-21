@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualInteriorSlabLowerCorner.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ModelWithCorners.boundary ↑(CappedCylinder ↑U)
+in the target expression
+  ¬nativeModel.IsBoundaryPoint ↑x₀
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+R : OriginalRealization U
+n m : ℕ
+hab : R.inputs.level n < R.inputs.level m
+x₀ : ↑(Slab R n m)
+hx₀ : R.function ↑x₀ = R.inputs.level n
+hphys : ↑(↑↑x₀).2 ∈ Ioo 0 1
+⊢ ¬nativeModel.IsBoundaryPoint ↑x₀

@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:17:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactSlabCorners.actual_mem_top_iff`:
+  [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:37:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  chartAt ?m.70 ?m.76
+in the target expression
+  w ∈ (chartAt NativeChart5 w₀).source
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+w₀ w : ↑(CappedCylinder ↑U)
+hw : w ∈ (chartAt NativeChart5 w₀).source
+⊢ (↑w).2 ∈ (chartAt (EuclideanHalfSpace 1) (↑w₀).2).source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:40:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactSlabCorners.actualNativeSmoothChart_normal_left`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:48:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactSlabCorners.actualNativeSmoothChart_normal_right`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:102:8: error: 'change' tactic failed, pattern
+  w ∈ V ∧ w ∈ E.source ↔ ?m.591
+is not definitionally equal to target
+  w ∈ e.source ↔ w ∈ E.source ∧ w ∈ V
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ActualNativePhysicalNormal.lean:143:9: error(lean.unknownIdentifier): Unknown identifier `OriginalRealization`
+
+Note: It is not possible to treat `OriginalRealization` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.

@@ -1,0 +1,28 @@
+contMDiffOn_chart.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M]
+  [ChartedSpace H M] {n : ℕ∞ω} {x : M} [IsManifold I n M] : ContMDiffOn I I n (↑(chartAt H x)) (chartAt H x).source
+contMDiffOn_chart_symm.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {x : M} [IsManifold I n M] :
+  ContMDiffOn I I n (↑(chartAt H x).symm) (chartAt H x).target
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffOn_chart_symm_of_mem_maximalAtlas`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffOn_chart_of_mem_maximalAtlas`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Set.openPartialHomeomorphSubtypeCoe`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `chartAt_prod`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `chartAt_opens`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `chartAt_subtype`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `Icc_chartAt_of_lt`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_compact_slab_corners/source/ProbeCP2.lean:13:7: error(lean.unknownIdentifier): Unknown identifier `Icc_chartAt_of_eq_right`
+DifferentialGeometry.Manifold.RegularLevel.exists_interior_submersion_coordinates.{u_2, u_3, u_4, u_5} {E' : Type u_2}
+  {H' : Type u_3} {M : Type u_4} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [TopologicalSpace H']
+  {I : ModelWithCorners ℝ E' H'} [TopologicalSpace M] [ChartedSpace H' M] [FiniteDimensional ℝ E'] [IsManifold I ∞ M]
+  {Q' : Type u_5} [NormedAddCommGroup Q'] [NormedSpace ℝ Q'] [FiniteDimensional ℝ Q'] {Q : M → Q'}
+  (hQ : ContMDiff I 𝓘(ℝ, Q') ∞ Q) {x : M} (hx : I.IsInteriorPoint x) (hsurj : Function.Surjective ⇑(mfderiv% Q x)) :
+  ∃ θ, x ∈ θ.source ∧ (∀ y ∈ θ.source, (↑θ.toPartialEquiv y).1 = Q y) ∧ (↑θ.toPartialEquiv x).2 = 0
+DifferentialGeometry.Topology.PartialDiffeomorph.restrict.{u_1, u_2, u_3, u_4, u_5, u_6} {E : Type u_1}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type u_2} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  {M : Type u_3} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace ℝ F]
+  {G : Type u_5} [TopologicalSpace G] {J : ModelWithCorners ℝ F G} {N : Type u_6} [TopologicalSpace N]
+  [ChartedSpace G N] (φ : PartialDiffeomorph I J M N ∞) (U : Set M) (hU : IsOpen U) : PartialDiffeomorph I J M N ∞
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i

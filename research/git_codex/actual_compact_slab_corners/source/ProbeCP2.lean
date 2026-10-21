@@ -1,0 +1,16 @@
+import ActualSlabTopUpperSmooth
+open Set
+open scoped Manifold ContDiff
+#check contMDiffOn_chart
+#check contMDiffOn_chart_symm
+#check contMDiffOn_chart_symm_of_mem_maximalAtlas
+#check contMDiffOn_chart_of_mem_maximalAtlas
+#check Set.openPartialHomeomorphSubtypeCoe
+#check chartAt_prod
+#check chartAt_opens
+#check chartAt_subtype
+#check Icc_chartAt_of_lt
+#check Icc_chartAt_of_eq_right
+#check DifferentialGeometry.Manifold.RegularLevel.exists_interior_submersion_coordinates
+#check DifferentialGeometry.Topology.PartialDiffeomorph.restrict
+#check IsCompact.elim_finite_subcover
