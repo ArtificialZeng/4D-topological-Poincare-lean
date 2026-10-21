@@ -64,3 +64,24 @@ proper product, Poincaré, or whole-window boundary regularity.
 - **Result.** `allPairs_of_tubes` is the reference all-pairs output with NO no_ball hypothesis. It is still
   conditional on the real tube geometry (root's uniform re-shrink, 1224–1326).
 - **compile-nag.sh** sha256 `0dceb90414571346005e0c03afd5ab4eab43e9dde3e14cc23654ab5d0d613fa4`.
+
+## CP2: the from-ORIGINAL all-pairs producer (`NativeAllPairOriginal.lean`)
+
+- **Suppliers (frozen, consumed).**
+  - Root re-shrink `5b1c41b726dd8a80f1bd49e4d6e05cfd0f3c90fe` (Codex `native_uniform_pair_tube_shrink`):
+    `NativeUniformPairTubeShrink.lean` blob `6e02706245409556eb259d87b73446eb54960f1b` and
+    `NativePairTubeShrinkTransfer.lean` blob `a0ff775f1c5c61cf9dcf73c311710bf382be5999`, both equal to their
+    committed blobs.
+  - Codex no_ball `81b5b9172`.
+  - My CP3 `eba288b48` (DS174 `f53094fe6`).
+- **Build environment.** `compile-nag2.sh` sha256 `0ed91e251aa8abc4578ac36cd5af1734898615125460c7e35ed3482947f4a586`.
+  `LEAN_PATH` is this scope's objects : Codex no_ball objects : the EXACT re-shrink `environment.json`
+  `LEAN_PATH` (re-shrink, DS176, root pair-tube control, my stage / finite twist / equal index, DS173, then the
+  DS174 environment ending in the native `ff37ddebe` base).
+- **Source.** `NativeAllPairOriginal.lean` sha256 `a2d2b6a7337ee6bf9e79f419a8d9e8ab69122862993161baf27561c83a528ffc`.
+  Compile: exit 0, no messages, 8 s, peak RSS 3.6 GB (`build/compile-NativeAllPairOriginal.txt`).
+- **Final gate.** `build/GateNAG3.lean.txt` → `build/gate-NAG3.txt`, exit 0, 8 s:
+  `MODULE NativeAllPairGeometry 5`, `MODULE NativeAllPairOfTubes 2`, `MODULE NativeAllPairOriginal 2`,
+  `COUNT 9`, STD3.
+- **Exact final axioms.** `'Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.exists_nativeAllPairs_of_original'
+  depends on axioms: [propext, Classical.choice, Quot.sound]`.
