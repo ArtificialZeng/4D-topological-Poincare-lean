@@ -1,0 +1,98 @@
+{
+  "status": "READY_AUTHOR_PASS",
+  "checkpoint": "whole Euclidean open-partial-chart native interior",
+  "principal": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_normal_chart_interior/source/NativeNormalChartInterior.lean",
+  "principal_line": 68,
+  "source_sha256": "5e646faf3c47e5accc5636e0ca5a8ab419720e1a6cb870009c95e4c9014d57fb",
+  "full_name": "Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.morseNormalChart_target_interior",
+  "compiler": "official Lean 4.35.0 darwin_aarch64",
+  "main_receipt": "build/NativeNormalChartInterior-001.json",
+  "single_new_gate": "build/AuditNormalChartInterior-001.json",
+  "all_owned_declarations": 4,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unsafe_partial_implementedBy_owned_axioms": "NONE",
+  "independent_semantics": "NOT_REVIEWED",
+  "human_expert": "NOT_REVIEWED",
+  "original_freedman": "NOT_COMPLETE",
+  "targets": {
+    "isInteriorPoint_of_mem_openPartialHomeomorph_target": {
+      "full_name": "Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.isInteriorPoint_of_mem_openPartialHomeomorph_target",
+      "line": 25,
+      "statement": "theorem isInteriorPoint_of_mem_openPartialHomeomorph_target\n    (I : ModelWithCorners ℝ E H) (hdim : Module.finrank ℝ F=Module.finrank ℝ E)\n    (e : OpenPartialHomeomorph F M) {x : M} (hx : x∈e.target) :\n    I.IsInteriorPoint x"
+    },
+    "native_isInteriorPoint_of_mem_openPartialHomeomorph_target": {
+      "full_name": "Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.native_isInteriorPoint_of_mem_openPartialHomeomorph_target",
+      "line": 61,
+      "statement": "theorem native_isInteriorPoint_of_mem_openPartialHomeomorph_target\n    (e : OpenPartialHomeomorph (Fin 5→ℝ) (CappedCylinder (U:Set P)))\n    {x : CappedCylinder (U:Set P)} (hx : x∈e.target) : nativeModel.IsInteriorPoint x"
+    },
+    "morseNormalChart_target_interior": {
+      "full_name": "Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.morseNormalChart_target_interior",
+      "line": 68,
+      "statement": "theorem morseNormalChart_target_interior {p : CappedCylinder (U:Set P)}\n    (d : MorseNormalChart fiveModel g p) {x : CappedCylinder (U:Set P)}\n    (hx : x∈d.χ.target) : nativeModel.IsInteriorPoint x"
+    },
+    "morseNormalChart_ball_interior": {
+      "full_name": "Poincare4D.NativeRelativeCriticalSwap.NormalChartInterior.morseNormalChart_ball_interior",
+      "line": 75,
+      "statement": "theorem morseNormalChart_ball_interior {p : CappedCylinder (U:Set P)}\n    (d : MorseNormalChart fiveModel g p) {x : CappedCylinder (U:Set P)}\n    (hx : x∈d.χ '' Metric.ball 0 d.R') : nativeModel.IsInteriorPoint x"
+    }
+  },
+  "actual_result": [
+    "generic finite-dimensional equal-finrank E/F: every point of an OpenPartialHomeomorph F M target is interior for actual corner model I on M",
+    "actual native W specialization for every OpenPartialHomeomorph (Fin5 to real) W, using the existing fiveCoordinates linear equivalence",
+    "every point of the WHOLE target of any actual MorseNormalChart fiveModel g p is native-interior",
+    "whole actual chi image of the Rprime ball is native-interior, without a numerical radius identity or extra interiority input"
+  ],
+  "actual_inputs": {
+    "generic": [
+      "real finite-dimensional normed E/F of equal finrank",
+      "actual ModelWithCorners I and ChartedSpace H M",
+      "OpenPartialHomeomorph F M and target membership"
+    ],
+    "native": [
+      "P with TopologicalSpace and ChartedSpace Euclidean4 only",
+      "literal W=CappedCylinder U",
+      "actual arbitrary open partial five-space chart, or actual MorseNormalChart data"
+    ]
+  },
+  "not_inputs": [
+    "hint or desired interiority",
+    "Boundaryless ambient W",
+    "IsManifold or T2 on P",
+    "original Morse data or flow",
+    "smoothness for the generic topology lemma"
+  ],
+  "proof": [
+    "intersect the Euclidean chart source with the preimage of the actual native chartAt source",
+    "the composite I o chartAt o e is continuous and injective on this OPEN Euclidean source",
+    "the existing genuine equal-finrank invariance-of-domain theorem makes its image open in the ambient normed space E",
+    "this open image contains the native extended-chart coordinate and lies inside range I, proving interiority",
+    "specialize dimensions via fiveCoordinates.symm.toLinearEquiv.finrank_eq; use actual d.hball for the Rprime consumer"
+  ],
+  "existing_api_check": "NativeNormalCharts and related DG strip sources provide construction-specific ball hints, not this arbitrary whole-target statement; canonical equal-finrank IoD is reused, not reproved",
+  "reference": [
+    {
+      "path": "stable435/differential-geometry/DifferentialGeometry/Topology/InvarianceOfDomainManifold.lean",
+      "declaration": "invariance_of_domain_isOpen_image_of_finrank_eq"
+    },
+    {
+      "path": "stable435/formal/Poincare4D/Freedman/Proper/BoundaryEndAdapter.lean",
+      "lines": "15-37",
+      "use": "canonical topological boundary-preservation approach checked"
+    },
+    {
+      "path": "stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Strip/Foundations/GradientLike.lean",
+      "lines": "76-93",
+      "use": "actual chi OpenPartialHomeomorph and hball definitions"
+    }
+  ],
+  "application": "fun r hr x hx => NormalChartInterior.morseNormalChart_ball_interior (Dprime.chart r hr) hx",
+  "scope_limits": [
+    "Only new generic lemma and actual chart consumers are proved; no old producer chain was rewritten",
+    "No arbitrary-window strip existence, cancellation, product, DET or original Freedman completion"
+  ],
+  "concrete_defects": []
+}

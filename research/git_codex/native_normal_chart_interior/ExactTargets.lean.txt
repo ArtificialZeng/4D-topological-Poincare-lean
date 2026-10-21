@@ -1,0 +1,16 @@
+theorem isInteriorPoint_of_mem_openPartialHomeomorph_target
+    (I : ModelWithCorners ℝ E H) (hdim : Module.finrank ℝ F=Module.finrank ℝ E)
+    (e : OpenPartialHomeomorph F M) {x : M} (hx : x∈e.target) :
+    I.IsInteriorPoint x
+
+theorem native_isInteriorPoint_of_mem_openPartialHomeomorph_target
+    (e : OpenPartialHomeomorph (Fin 5→ℝ) (CappedCylinder (U:Set P)))
+    {x : CappedCylinder (U:Set P)} (hx : x∈e.target) : nativeModel.IsInteriorPoint x
+
+theorem morseNormalChart_target_interior {p : CappedCylinder (U:Set P)}
+    (d : MorseNormalChart fiveModel g p) {x : CappedCylinder (U:Set P)}
+    (hx : x∈d.χ.target) : nativeModel.IsInteriorPoint x
+
+theorem morseNormalChart_ball_interior {p : CappedCylinder (U:Set P)}
+    (d : MorseNormalChart fiveModel g p) {x : CappedCylinder (U:Set P)}
+    (hx : x∈d.χ '' Metric.ball 0 d.R') : nativeModel.IsInteriorPoint x
