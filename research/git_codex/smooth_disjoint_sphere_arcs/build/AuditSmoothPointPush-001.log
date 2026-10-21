@@ -1,0 +1,21 @@
+AUDIT	SmoothFiniteObstaclePush	Poincare4D.SmoothDisjointSphereArcs.smooth_point_push_in_open	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothSphereArcsTarget	Poincare4D.SmoothDisjointSphereArcs.instFactEqNatFinrankRealEuclideanSpaceFinOfNatHAdd_smoothSphereArcsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothFiniteObstaclePush	Poincare4D.SmoothDisjointSphereArcs.smoothPointMoveTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothSphereArcsTarget	Poincare4D.SmoothDisjointSphereArcs.PlaneDiffeomorph	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothSphereArcsTarget	Poincare4D.SmoothDisjointSphereArcs.smoothSphereNetworkTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothLocalPointPush	Poincare4D.SmoothDisjointSphereArcs.smooth_small_point_push	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothLocalPointPush	Poincare4D.SmoothDisjointSphereArcs.smooth_small_point_push._abel_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothSphereArcsTarget	Poincare4D.SmoothDisjointSphereArcs.smoothPointMoveTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SmoothPointPushConsumer	Poincare4D.SmoothDisjointSphereArcs.actualSmoothPointPushConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SmoothSphereArcsTarget	4
+MODULE	SmoothLocalPointPush	2
+MODULE	SmoothFiniteObstaclePush	2
+MODULE	SmoothPointPushConsumer	1
+COUNT	9
+GATE_CURRENT	AuditSmoothPointPush	0
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.SmoothDisjointSphereArcs.smoothPointMoveTarget : Prop :=
+∀ (F : Set Poincare4D.CleanSphereArcs.Plane),
+  F.Finite → ∀ (p q : Poincare4D.CleanSphereArcs.Plane), p ∉ F → q ∉ F → ∃ h, Set.EqOn (⇑h) id F ∧ h p = q
+Poincare4D.SmoothDisjointSphereArcs.actualSmoothPointPushConsumer : ∀ (F : Set Poincare4D.CleanSphereArcs.Plane),
+  F.Finite → ∀ (p q : Poincare4D.CleanSphereArcs.Plane), p ∉ F → q ∉ F → ∃ h, Set.EqOn (⇑h) id F ∧ h p = q
