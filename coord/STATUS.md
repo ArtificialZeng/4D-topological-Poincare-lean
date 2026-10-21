@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T16:01:09.877057+00:00
+Updated: 2026-10-21T16:02:44.983041+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
 | claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual same-session Git ACK plus current targeted source-reading tools verified; no permission wait |
-| deepseek | BUSY | 2026-10-21T15:49:43.308852+00:00 | Actual bounded runner and child PID verified live |
+| deepseek | AVAILABLE | 2026-10-21T16:02:44.110538+00:00 | Actual prior DS193 child and runner ended after finite STEP_LIMIT; no auth/quota fault, different exact DS194 ready. WIP preserved. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual DS192 completed614953d10. Consume its r1 to prove whole closed selected middle tube belongs to actual p basin; no overlap Claude opposite-arm. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Ended DS193 uncompiled draft transferred to isolated Codex; independent exact DS194 ready for actual locked invocation. Original theorem remains open. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-OTHERARM-ROBUST-ESCAPE | claude | IN_PROGRESS | Existing same-author exact bounded otherarm proof contract; actual ACK and tool activity observed, no new proof source or theorem result yet recorded. |
+| DS-194-NATIVE-SMALL-FULL-CONSTS | deepseek | READY | Construct new actual FullConsts with arbitrarily small deltaPrime using actual hdB and normalized cone; no extra success input and no DS193 unfinished dependency. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -975,8 +976,9 @@ External reservation CX-ACTUAL-CANONICAL-QAXIS-FIELD: AUTHOR_COMPILED_STD3_SCOPE
 External reservation DS-192-NATIVE-SHEET-NEIGHBORHOOD: EXACT_RAW_CONE_SHEET_NEIGHBORHOOD_READY — 
 External reservation development-pull-2b974529a437445f84f9919eefec3d8f: HANDED_OFF — Author compiled 614953d10e6ca647daf4820cc9a2190302ca058f
 External reservation CL-NATIVE-OTHERARM-ROBUST-ESCAPE: ACTUAL_ACK_TOOLS — 
-External reservation DS-193-NATIVE-MIDDLE-TUBE-BASIN: EXACT_TYPED_RAW_CONE_TUBE_BASIN_READY — 
+External reservation DS-193-NATIVE-MIDDLE-TUBE-BASIN: UNCOMPILED_DRAFT_TRANSFERRED_TO_ISOLATED_CODEX — 
 External reservation development-pull-8bfaa7d34fdd46a6b787bc1359744493: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-193-native-middle-tube-basin/READY_FOR_COMMIT.json'
+External reservation DS-194-NATIVE-SMALL-FULL-CONSTS: EXACT_INDEPENDENT_SUCCESSOR_AFTER_REAL_DS193_STOP — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
