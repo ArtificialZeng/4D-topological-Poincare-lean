@@ -1,0 +1,43 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.field_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeCompleteField.0.Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.exists_native_canonical_field_nonzero	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCompleteField	3
+COUNT	3
+ACTUAL_COMPLETE_NONZERO_FIELD_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.exists_native_canonical_field_nonzero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.field_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.CompleteNativeFieldAudit.exactRawActualFieldPackage' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.CompleteNativeField.exists_native_canonical_field_nonzero : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q),
+  F.nativeGoodPairAt ε p q hp hq →
+    ∃ C,
+      have k :=
+        Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε hchart
+          hlt C;
+      (ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel
+          (Poincare4D.ProperMorseHandleCharts.fiveModel.prod 𝓘(ℝ, Fin 5 → ℝ)) ∞ fun x => ⟨x, k.field x⟩) ∧
+        IsCompact k.carrier ∧
+          IsCompact (tsupport k.field) ∧
+            (tsupport fun x => k.field x - D.V x) ⊆ k.carrier ∧
+              (∀ x ∈ k.carrier, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint x) ∧
+                (∀ x ∈ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ range ⇑(Poincare4D.ProperCobordism.top ↑U),
+                    k.field x = D.V x) ∧
+                  (∀ x ∉ k.carrier, k.field x = D.V x) ∧
+                    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), g x ∈ Icc a b → k.field x ≠ 0
+ACTUAL_COMPLETE_NONZERO_FIELD_EXACT_RAW_CONSUMER_PASS
