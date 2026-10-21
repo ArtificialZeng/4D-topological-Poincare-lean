@@ -1,0 +1,159 @@
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget._proof_5	false	true	#[propext]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeValueLevelsTarget._proof_2	false	true	#[propext]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativePostLoweringZeroBandTarget._proof_1	false	true	#[propext]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativePostLoweringZeroBandTarget._proof_2	false	true	#[propext]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_post_lowering_zero_band	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_lowering_band	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativePostLoweringZeroBandTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_lowering_band._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget._proof_4	false	true	#[propext]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget._proof_2	false	true	#[propext]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget._proof_3	false	true	#[propext]
+AUDIT	NativeMoveValueBands	DifferentialGeometry.Topology.GradientLikeStrip.rm.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	_private.NativeMoveValueBands.0.Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativePostLoweringZeroBandTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeValueLevelsTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.exists_native_value_levels	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeValueLevelsTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	DifferentialGeometry.Topology.GradientLikeStrip.chart.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeValueLevelsTarget._proof_1	false	true	#[propext]
+AUDIT	Target	_private.Target.0.Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.exists_native_value_levels._proof_1_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Target	Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget._proof_1	false	true	#[propext]
+AUDIT	NativeMoveValueBands	Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeLoweringBandTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeMoveValueBands	11
+MODULE	Target	13
+COUNT	24
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.exists_native_value_levels : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit),
+  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit)
+      (s : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hs : s ∈ crit),
+      (D.chart r hr).k < (D.chart s hs).k → g r < g s) →
+    ∀ {G : ℝ},
+      0 < G →
+        (∀ r ∈ crit, ∀ s ∈ crit, g r < g s → g r + 16 * G < g s) →
+          (∀ r ∈ crit, a + 16 * G < g r ∧ g r + 16 * G < b) →
+            ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp : p ∈ crit) (hq : q ∈ crit),
+              (D.chart p hp).k = 0 →
+                (D.chart q hq).k = 1 →
+                  ∃ v₀ u₁ w₂,
+                    (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                        (D.chart r hr).k = 0 → g r ≤ v₀) ∧
+                      a + 16 * G < v₀ ∧
+                        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                            1 ≤ (D.chart r hr).k → v₀ + 16 * G < g r) ∧
+                          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                              1 ≤ (D.chart r hr).k → u₁ ≤ g r) ∧
+                            v₀ + 16 * G < u₁ ∧
+                              u₁ ≤ g q ∧
+                                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                    2 ≤ (D.chart r hr).k → w₂ ≤ g r) ∧
+                                  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                      (D.chart r hr).k ≤ 1 → g r + 16 * G < w₂) ∧
+                                    w₂ ≤ b
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.exists_native_value_levels' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_lowering_band : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit)
+  {G ε v₀ w₂ : ℝ},
+  0 < G →
+    0 < ε →
+      24 * ε < G →
+        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).R ^ 2 ≤ G) →
+          a + 16 * G < v₀ →
+            w₂ ≤ b →
+              (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                  (D.chart r hr).k = 0 → g r ≤ v₀) →
+                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                    1 ≤ (D.chart r hr).k → v₀ + 16 * G < g r) →
+                  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                      2 ≤ (D.chart r hr).k → w₂ ≤ g r) →
+                    (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                        (D.chart r hr).k ≤ 1 → g r + 16 * G < w₂) →
+                      ∀ {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+                        (D.chart q hq).k = 1 →
+                          a ≤ v₀ + G ∧
+                            w₂ - G ≤ b ∧
+                              (v₀ + G < v₀ + 5 * G / 4 ∧ w₂ - 5 * G / 4 < w₂ - G) ∧
+                                (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                    g r ∈ Set.Ioo (v₀ + G) (w₂ - G) → (D.chart r hr).k = 1) ∧
+                                  (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                                      g r ∉ Set.Ioo (v₀ + G) (w₂ - G) →
+                                        g r + (D.chart r hr).R ^ 2 / 2 + ε < v₀ + G ∨
+                                          w₂ - G + ε < g r - (D.chart r hr).R ^ 2 / 2) ∧
+                                    g q ∈ Set.Ioo (v₀ + G) (w₂ - G) ∧
+                                      (v₀ + 5 * G / 4 + ε < v₀ + 8 * G ∧ v₀ + 8 * G < g q) ∧
+                                        g q + ε < w₂ - 5 * G / 4 ∧
+                                          v₀ + 2 * G ∈ Set.Ioo (v₀ + G) (w₂ - G) ∧
+                                            ∀ r ∈ crit, g r ∈ Set.Ioo (v₀ + G) (w₂ - G) → v₀ + 2 * G < g r - ε
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_lowering_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_post_lowering_zero_band : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit)
+  {G v₀ : ℝ},
+  0 < G →
+    v₀ + 16 * G < b →
+      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit), (D.chart r hr).R ^ 2 ≤ G) →
+        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+            (D.chart r hr).k = 0 → a + 16 * G < g r ∧ g r ≤ v₀) →
+          (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+              1 ≤ (D.chart r hr).k → v₀ + 8 * G ≤ g r) →
+            ∀ {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp : p ∈ crit),
+              (D.chart p hp).k = 0 →
+                a ≤ a + G ∧
+                  v₀ + 6 * G ≤ b ∧
+                    (a + G < a + 2 * G ∧ v₀ + 11 * G / 2 < v₀ + 6 * G) ∧
+                      (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                          g r ∈ Set.Ioo (a + G) (v₀ + 6 * G) → (D.chart r hr).k = 0) ∧
+                        (∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ crit),
+                            g r ∉ Set.Ioo (a + G) (v₀ + 6 * G) →
+                              g r + (D.chart r hr).R ^ 2 / 2 < a + G ∨ v₀ + 6 * G < g r - (D.chart r hr).R ^ 2 / 2) ∧
+                          g p ∈ Set.Ioo (a + G) (v₀ + 6 * G) ∧
+                            g p < v₀ + 4 * G ∧
+                              a + 2 * G < g p - D.rm p hp ^ 2 / 2 ∧ v₀ + 4 * G + D.rm p hp ^ 2 / 2 < v₀ + 11 * G / 2
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.native_post_lowering_zero_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeValueLevelsTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeValueLevelsTarget
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeValueLevelsTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeLoweringBandTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativeLoweringBandTarget
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativeLoweringBandTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativePostLoweringZeroBandTarget_holds : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.NativeRelativeCriticalSwap.NextIsolationTargets.nativePostLoweringZeroBandTarget
+'Poincare4D.NativeRelativeCriticalSwap.MoveValueBands.nativePostLoweringZeroBandTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
