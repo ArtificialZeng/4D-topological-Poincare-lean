@@ -1,0 +1,13 @@
+import NativeCancelZetaLowerBound
+import NativeBridgeClassBase
+import NativeGoodPairScale
+
+#print Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPairAt
+#print Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.bottom
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_terminal
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.flow_mem_indexZeroBasin_iff
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.eventually_f_flow_lt
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.f_flow_antitone
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPairAt_of_le
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_native_flow_armPt_eq
+#check @Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeCaptured_index_zero_eq_basin
