@@ -1,0 +1,176 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.chart_level_of_lt	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.allPairs_of_tube_noBall	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.orbit_separation_of_tube_noBall	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.leftSphere_avoid_of_tube_noBall	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeAllPairGeometry.0.Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeAllPairGeometry	5
+COUNT	5
+STD3	#[propext, Classical.choice, Quot.sound]
+@chart_level_of_lt : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit} {r : ℝ},
+  r ≤ (E.chart p hp).R →
+    ∀ {x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+      x ∈ ↑(E.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < r} →
+        g x ∈ Set.Icc (g p - r ^ 2 / 2) (g p + r ^ 2 / 2)
+@orbit_separation_of_tube_noBall : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow E)
+      {crit₁ : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε ρ δ₀ : ℝ},
+      0 < ε →
+        (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            q ∈ crit₁ ↔
+              q ∈ crit ∧
+                DifferentialGeometry.Topology.morseIndex Poincare4D.ProperMorseHandleCharts.fiveModel g q = 1) →
+          (∀ p ∈ crit, ∀ q ∈ crit, g p < g q → g p + 40 * ε < g q) →
+            0 < ρ →
+              4 * ρ ^ 2 < ε →
+                (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                    q ∈ crit₁ → E.rm q hq ^ 2 = 32 * ε) →
+                  (2 * ρ) ^ 4 ≤ 2 * ε * δ₀ →
+                    (∀ (q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq' : q' ∈ crit),
+                        q' ∈ crit₁ →
+                          ∀ e ∈ ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀,
+                            ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                              q ∈ crit₁ →
+                                g q < g q' →
+                                  ∀ (t : ℝ),
+                                    0 ≤ t →
+                                      F.flow t e ∉
+                                        ↑(E.chart q hq).χ ''
+                                          {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ}) →
+                      ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+                        (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                        (E.chart p hp).k = 1 →
+                          (E.chart q hq).k = 1 →
+                            g p < g q →
+                              ∀
+                                x ∈
+                                  ↑(E.chart p hp).χ ''
+                                    {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ},
+                                ∀ (t : ℝ),
+                                  F.flow t x ∉
+                                    ↑(E.chart q hq).χ ''
+                                      {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}
+@leftSphere_avoid_of_tube_noBall : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow E)
+  {crit₁ : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε ρ δ₀ : ℝ},
+  (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      q ∈ crit₁ ↔
+        q ∈ crit ∧ DifferentialGeometry.Topology.morseIndex Poincare4D.ProperMorseHandleCharts.fiveModel g q = 1) →
+    0 < δ₀ →
+      (∀ (q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq' : q' ∈ crit),
+          q' ∈ crit₁ →
+            ∀ e ∈ ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀,
+              ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                q ∈ crit₁ →
+                  g q < g q' →
+                    ∀ (t : ℝ),
+                      0 ≤ t →
+                        F.flow t e ∉
+                          ↑(E.chart q hq).χ ''
+                            {z | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z < ρ}) →
+        ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+          (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+          (E.chart p hp).k = 1 →
+            (E.chart q hq).k = 1 →
+              g p < g q →
+                ∀ x ∈ ↑(E.chart q hq).χ '' (E.chart q hq).leftModelSphere ε,
+                  ∀ (t : ℝ),
+                    0 ≤ t →
+                      F.flow t x ∉
+                        ↑(E.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}
+@allPairs_of_tube_noBall : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {E : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+      (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow E)
+      {crit₁ : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {ε ρ δ₀ : ℝ},
+      0 < ε →
+        (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            q ∈ crit₁ ↔
+              q ∈ crit ∧
+                DifferentialGeometry.Topology.morseIndex Poincare4D.ProperMorseHandleCharts.fiveModel g q = 1) →
+          (∀ p ∈ crit, ∀ q ∈ crit, g p < g q → g p + 40 * ε < g q) →
+            0 < ρ →
+              4 * ρ ^ 2 < ε →
+                (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit), (E.chart q hq).r₀ = ρ / 2) →
+                  (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                      q ∈ crit₁ → E.rm q hq ^ 2 = 32 * ε) →
+                    (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                        q ∉ crit₁ → 24 * ε < E.rm q hq ^ 2) →
+                      0 < δ₀ →
+                        (2 * ρ) ^ 4 ≤ 2 * ε * δ₀ →
+                          (∀ (q' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq' : q' ∈ crit),
+                              q' ∈ crit₁ →
+                                ∀ e ∈ ↑(E.chart q' hq').χ '' E.leftTube q' hq' ε δ₀,
+                                  ∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                    q ∈ crit₁ →
+                                      g q < g q' →
+                                        ∀ (t : ℝ),
+                                          0 ≤ t →
+                                            F.flow t e ∉
+                                              ↑(E.chart q hq).χ ''
+                                                {z |
+                                                  DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 z <
+                                                    ρ}) →
+                            0 < ρ ∧
+                              ρ ^ 2 < ε ∧
+                                (∀ (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                    (E.chart q hq).r₀ < ρ ∧ 24 * ε < E.rm q hq ^ 2) ∧
+                                  (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+                                      (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                      (E.chart p hp).k = 1 →
+                                        (E.chart q hq).k = 1 →
+                                          g p < g q →
+                                            ∀
+                                              x ∈
+                                                ↑(E.chart p hp).χ ''
+                                                  {y |
+                                                    DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y <
+                                                      ρ},
+                                              ∀ (t : ℝ),
+                                                F.flow t x ∉
+                                                  ↑(E.chart q hq).χ ''
+                                                    {y |
+                                                      DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y <
+                                                        ρ}) ∧
+                                    ∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+                                      (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+                                      (E.chart p hp).k = 1 →
+                                        (E.chart q hq).k = 1 →
+                                          g p < g q →
+                                            ∀ x ∈ ↑(E.chart q hq).χ '' (E.chart q hq).leftModelSphere ε,
+                                              ∀ (t : ℝ),
+                                                0 ≤ t →
+                                                  F.flow t x ∉
+                                                    ↑(E.chart p hp).χ ''
+                                                      {y |
+                                                        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5
+                                                            y <
+                                                          ρ}
+'Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.orbit_separation_of_tube_noBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.leftSphere_avoid_of_tube_noBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.AllPairGeometry.allPairs_of_tube_noBall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+WATCH reason=done exit=0 maxRSS_KB=3983552 elapsed=10s
