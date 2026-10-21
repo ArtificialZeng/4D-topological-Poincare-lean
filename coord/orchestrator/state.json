@@ -1589557,6 +1589557,18 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-21",
       "daily_calls": 9
+    },
+    {
+      "at": "2026-10-21T03:13:38.878091+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-f7372b05e3c14050a1145d51a09d5df4",
+      "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute"
+    },
+    {
+      "at": "2026-10-21T03:13:38.878095+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-166-CLOSED-SHELL-FRONTIER",
+      "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute"
     }
   ],
   "milestones": [
@@ -1590484,7 +1590496,7 @@
       "deepseek": 9
     }
   },
-  "updated_at": "2026-10-21T03:10:11.337013+00:00",
+  "updated_at": "2026-10-21T03:13:38.878100+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1628990,7 +1629002,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "ACTUAL_WHOLE_FINITE_SHELL_FRONTIER_SUPPLIER_READY",
       "allowed_paths": [
         "research/git_deepseek/DS-166-closed-shell-frontier/"
@@ -1629002,20 +1629014,27 @@
       "mathematical_source": "Elementary nested regular-closed shell topology; Mathlib.Topology.Closure identities",
       "spec_approved": true,
       "proof_accepted": false,
-      "next_step": "Development pull claim development-pull-f7372b05e3c14050a1145d51a09d5df4",
+      "next_step": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
       "development_dependency_pins": [],
-      "updated_at": "2026-10-21T03:10:09.170116+00:00",
+      "updated_at": "2026-10-21T03:13:38.878085+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-f7372b05e3c14050a1145d51a09d5df4",
           "at": "2026-10-21T03:10:09.170118+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
+          "at": "2026-10-21T03:13:38.878088+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-f7372b05e3c14050a1145d51a09d5df4": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-166-CLOSED-SHELL-FRONTIER"
@@ -1629031,7 +1629050,8 @@
       "lease_token": "a5d4e57f18ea4ef18d4eb4f53ddd3d33",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T03:10:09.170104+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: Build log and cwd must be absolute",
+      "released_at": "2026-10-21T03:13:38.878054+00:00"
     }
   },
   "recovery": {
