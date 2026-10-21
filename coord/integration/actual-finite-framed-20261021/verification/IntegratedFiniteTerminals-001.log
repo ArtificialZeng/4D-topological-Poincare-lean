@@ -1,0 +1,39 @@
+@Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed : ∀ {n : ℕ} (sign : Fin n → Bool),
+  ∃ F,
+    (∀ (p : Poincare4D.FiniteKinkPorts.OuterTorus n),
+        F (Poincare4D.CassonDesignRealization.ArbitraryFinite.outerIn sign p) =
+          ↑(Poincare4D.ActualMultiChildFramed.parentOuterN p)) ∧
+      ∀ (k : Fin n) (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+        F
+            ((Poincare4D.CassonDesignRealization.ArbitraryFinite.filledBlock sign k)
+              (Poincare4D.ActualMultiChildFramed.localCoface sign k a)) =
+          Poincare4D.ActualMultiChildFramed.multiTarget sign (fun x => true) sign k a
+Poincare4D.ActualDepthDesign.rootDepthDesign : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  ∃ H,
+    (∀ (D : ℕ) (p : Poincare4D.FiniteKinkPorts.OuterTorus (Poincare4D.ActualDepthDesign.rootN T)),
+        (H D) (Poincare4D.ActualMultiChildFramed.parentOuterN p) = Poincare4D.ActualMultiChildFramed.parentOuterN p) ∧
+      (∀ (D d : ℕ),
+          d ≤ D →
+            ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+              ⇑(H D) '' Set.range (Poincare4D.ActualDepthDesign.actualPoint T d w) =
+                Set.range (Poincare4D.ActualDepthDesign.standardPoint T d w)) ∧
+        (∀ (D d : ℕ),
+            d ≤ D →
+              ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d),
+                ∀ a ∈ Poincare4D.ActualDepthDesign.boundaryP,
+                  (H D) (Poincare4D.ActualDepthDesign.actualPoint T d w a) =
+                    Poincare4D.ActualDepthDesign.standardPoint T d w a) ∧
+          (∀ (D : ℕ) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D)
+              (a : Poincare4D.ActualSignedRamifiedDesignBridge.Parameters),
+              (H D) (Poincare4D.ActualDepthDesign.actualPoint T D w a) =
+                Poincare4D.ActualDepthDesign.standardPoint T D w a) ∧
+            ∀ (D : ℕ)
+              (y :
+                ↑(Poincare4D.ActualSignedRamifiedDesignBridge.BoundarySphere (Poincare4D.ActualDepthDesign.rootN T))),
+              (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T D),
+                  y ∉ Set.range (Poincare4D.ActualDepthDesign.standardPoint T D w)) →
+                (H (D + 1)) ((H D).symm y) = y
+'Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualDepthDesign.rootDepthDesign' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,3 +1,15 @@
+## Latest actual integrated finite-design and shell milestones — 2026-10-21
+
+Original Freedman topological Poincare remains **incomplete and unsubmitted**. The original window FullProductExists and original finite capped filling's full corrected framed comparison are now unconditional, compiled and peer-reviewed. The signed actual LevelTree has a proved family at EVERY finite depth and a genuine infinite residual-complement homeomorphism, including its original root sphere and full parent attaching torus; this does not extend across the residual sets.
+
+Same-W actualShell F(n+1)(n+2) now has exact ambient-frontier decomposition, six complete TOP pair-chart cases and the two independent changed-cut marked adjunctions on one H. The ambient-W frontier is not already the entire shell's manifold boundary; physical end-face interiors, a global shell manifold structure, compatible smooth rounding and real handle tracing/exchange remain separate.
+
+Scoped L2 records: `L2-ACTUAL-ORIGINAL-FINITE-FRAMED-FILLING-20261021`, `L2-ACTUAL-FINITE-DEPTH-DESIGN-20261021`, `L2-ACTUAL-FINITE-SHELL-AMBIENT-FRONTIER-20261021`, and `L2-ACTUAL-DESIGN-EXTERIOR-20261021` under coord/milestones/. The original finite-filling source closure has 209 own modules, all fixed Git blobs present in integration; author histories are retained with exact provenance. Integrated terminal main sources compiled on official435 using frozen existing dependency objects. No full clean rebuild is claimed.
+
+Current next original consumer: CL-ACTUAL-RESIDUAL-QUOTIENT, actual nonshrinking Regions/decomposition quotient comparison, with DS167's already compiled quotient-exterior supplier. Codex is checking the precise missing actual working-middle SC/finite-index2 iteration consumer; the standard codim3 circle-complement and actual local index2 supplier were discovered already proved and are not being rewritten. Six-stage control/mitosis, design completion/Edwards shrinking, arbitrary Casson standardness, genuine Whitney/DET, geometric2/3 cancellation and the same-W proper product remain unclosed. The prior percentage snapshot is not automatically changed by integration bookkeeping.
+
+Historical entries below are retained and superseded where this section explicitly closes their stated inputs.
+
 ## 2026-10-21 actual whole-handle free frontier: scoped L2
 
 Candidate 74f42548188f55623b72af8453a54b64045345d8, peer d75ee227a0ec6a89c4309ce44ff4f084fc2a72d8. Same original physicalFamily/F/n, complete actual ambient frontier iff normal supnorm=radius OR originalclock1; exact own-end intersection and opposite-end exclusion. Official435/ALL24/std3; fresh15-check semanticPASS. Complementary changed cut/full relative exchange/DET/proper product remain missing.

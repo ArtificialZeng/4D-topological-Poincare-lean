@@ -1,0 +1,6 @@
+import ActualWholeFiniteFramedHandle
+import DepthRootLift
+#check @Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed
+#check @Poincare4D.ActualDepthDesign.rootDepthDesign
+#print axioms Poincare4D.ActualFiniteFramedAssembly.actualFiniteFilledFramed
+#print axioms Poincare4D.ActualDepthDesign.rootDepthDesign
