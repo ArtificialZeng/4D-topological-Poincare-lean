@@ -1,0 +1,109 @@
+def Poincare4D.SingleCrossingThickOverlap.narrowFaceTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g} →
+              {a b : ℝ} → {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} → {c₃ : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {hg} {a b} {R} {c₃} =>
+  ∀
+    (D₃ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (h₃ : c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃ ∈ Icc a b)
+    (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t ∈ Icc a b) (δ : ℝ)
+    (hδ : 0 < δ) (hδr : δ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₃),
+    (∀ (uv : DifferentialGeometry.Topology.Handle.AttachingRegion 3 2),
+        Poincare4D.ProperMorseHandleAttachment.handleAttaching D₃
+            (uv.1, Poincare4D.SingleCrossingThickOverlap.narrowCell ⋯ ⋯ ⋯ uv.2) =
+          ↑(Poincare4D.ActualMorseLevelSpheres.attachingTubeMap D₃
+              (Poincare4D.SingleCrossingThickOverlap.thickNormal ⋯ hδr uv.2, uv.1))) ∧
+      (∀ (uv : DifferentialGeometry.Topology.Handle.AttachingRegion 3 2),
+          g
+              (Poincare4D.ProperMorseHandleAttachment.handleAttaching D₃
+                (uv.1, Poincare4D.SingleCrossingThickOverlap.narrowCell ⋯ ⋯ ⋯ uv.2)) =
+            c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃) ∧
+        (have x :=
+            Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+              (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃) h₃;
+          have x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg t ht;
+          ∀ (uv : DifferentialGeometry.Topology.Handle.AttachingRegion 3 2),
+            Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδr uv =
+              ↑((Poincare4D.FramedSphereTransport.bandAttachingTube D₃ h₃ B t ht)
+                  (Poincare4D.SingleCrossingThickOverlap.thickNormal ⋯ hδr uv.2, uv.1))) ∧
+          range (Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδr) =
+            Poincare4D.SingleCrossingThickOverlap.attachingThick D₃ h₃ B t ht δ
+def Poincare4D.SingleCrossingThickOverlap.thickOverlapTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g} →
+              {a b : ℝ} → {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g a b} → {c₂ c₃ : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {hg} {a b} {R} {c₂ c₃} =>
+  ∀
+    (D₂ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+        Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (h₂ : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Icc a b)
+    (D₃ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c₃ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (h₃ : c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃ ∈ Icc a b)
+    (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t ∈ Icc a b),
+    have x :=
+      Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+        (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2) h₂;
+    have x :=
+      Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg
+        (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃) h₃;
+    let x := Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace R hg t ht;
+    have x_1 := ⋯;
+    let O₂ :=
+      Poincare4D.FramedSphereTransport.transportedTubeOpen
+        (B.maps (c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2) h₂ t ht)
+        (Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g D₂);
+    let O₃ :=
+      Poincare4D.FramedSphereTransport.transportedTubeOpen
+        (B.maps (c₃ - Poincare4D.ProperMorseHandleAttachment.handleHeight D₃) h₃ t ht)
+        (Poincare4D.ActualSmoothMorseNormalProducts.attachingTubeOpen U g D₃);
+    have T₂ := Poincare4D.FramedSphereTransport.bandBeltTube D₂ h₂ B t ht;
+    have T₃ := Poincare4D.FramedSphereTransport.bandAttachingTube D₃ h₃ B t ht;
+    have z₂ := ⟨0, ⋯⟩;
+    have z₃ := ⟨0, ⋯⟩;
+    ∀ (u v : DifferentialGeometry.Topology.CellBoundary 3)
+      (h :
+        Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht u =
+          Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht v),
+      range (Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht) ∩
+            range (Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht) =
+          {Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht u} →
+        Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+            (Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht)
+            (Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht) u v h →
+          ∃ δ,
+            ∃ (hδ : 0 < δ) (_ : δ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₂) (hδ₃ :
+              δ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₃),
+              ∃ C,
+                (∀ x ∈ C.chart.source,
+                    (↑C.chart x).1 = 0 ↔ x ∈ range (Poincare4D.FramedSphereTransport.bandBeltSphere D₂ h₂ B t ht)) ∧
+                  (∀ x ∈ C.chart.source,
+                      (↑C.chart x).2 = 0 ↔
+                        x ∈ range (Poincare4D.FramedSphereTransport.bandAttachingSphere D₃ h₃ B t ht)) ∧
+                    (∀ (uv : DifferentialGeometry.Topology.Handle.AttachingRegion 3 2),
+                        Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδ₃ uv =
+                          ↑(T₃ (Poincare4D.SingleCrossingThickOverlap.thickNormal ⋯ hδ₃ uv.2, uv.1))) ∧
+                      range (Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδ₃) =
+                          Poincare4D.SingleCrossingThickOverlap.attachingThick D₃ h₃ B t ht δ ∧
+                        Poincare4D.SingleCrossingThickOverlap.beltThick D₂ h₂ B t ht δ ∩
+                              range (Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδ₃) ⊆
+                            C.chart.source ∧
+                          closedBall 0 δ ×ˢ closedBall 0 δ ⊆ C.chart.target ∧
+                            ↑C.chart ''
+                                (Poincare4D.SingleCrossingThickOverlap.beltThick D₂ h₂ B t ht δ ∩
+                                  range (Poincare4D.SingleCrossingThickOverlap.attach3δ D₃ h₃ B t ht hδ hδ₃)) =
+                              closedBall 0 δ ×ˢ closedBall 0 δ
