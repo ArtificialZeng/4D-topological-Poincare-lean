@@ -1,0 +1,21 @@
+AUDIT	Poincare4D.ClosedShellFrontier.frontier_shell._simp_1_1	false	true	#[propext]
+AUDIT	Poincare4D.ClosedShellFrontier.interior_shell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedShellFrontier.disjoint_shell_boundaries	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedShellFrontier.frontier_shell._simp_1_2	false	true	#[propext]
+AUDIT	Poincare4D.ClosedShellFrontier.frontier_shell	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ClosedShellFrontier.shell_closed	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ClosedShellFrontier	6
+COUNT	6
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ClosedShellFrontier.shell_closed.{u_1} {X : Type u_1} [TopologicalSpace X] {A B : Set X} (hA : IsClosed A) :
+  IsClosed (A \ interior B)
+'Poincare4D.ClosedShellFrontier.shell_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ClosedShellFrontier.interior_shell.{u_1} {X : Type u_1} [TopologicalSpace X] {A B : Set X}
+  (hB : closure (interior B) = B) : interior (A \ interior B) = interior A \ B
+'Poincare4D.ClosedShellFrontier.interior_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ClosedShellFrontier.frontier_shell.{u_1} {X : Type u_1} [TopologicalSpace X] {A B : Set X} (hA : IsClosed A)
+  (hB : closure (interior B) = B) (hBA : B ⊆ interior A) : frontier (A \ interior B) = frontier A ∪ frontier B
+'Poincare4D.ClosedShellFrontier.frontier_shell' depends on axioms: [propext, Classical.choice, Quot.sound]
+Poincare4D.ClosedShellFrontier.disjoint_shell_boundaries.{u_1} {X : Type u_1} [TopologicalSpace X] {A B : Set X}
+  (hA : IsClosed A) (hB : closure (interior B) = B) (hBA : B ⊆ interior A) : Disjoint (frontier A) (frontier B)
+'Poincare4D.ClosedShellFrontier.disjoint_shell_boundaries' depends on axioms: [propext, Classical.choice, Quot.sound]
