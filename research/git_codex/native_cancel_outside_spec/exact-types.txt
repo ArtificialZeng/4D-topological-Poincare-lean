@@ -1,0 +1,41 @@
+@canonicalFieldParameters : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {p q : ↑(CappedCylinder ↑U)} →
+                [T2Space P] →
+                  (D : GradientLikeStrip fiveModel g a b {p, q}) →
+                    (F : RelativeGradientFlow D) →
+                      (hp : p ∈ {p, q}) →
+                        (hq : q ∈ {p, q}) →
+                          ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g →
+                            {ε : ℝ} →
+                              0 < ε →
+                                (∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+                                    (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2) →
+                                  g p + 2 * ε < g q →
+                                    CanonicalFullCancelConsts D F hp hq ε →
+                                      NativeCancelFieldAssembly.Parameters D F hp hq
+@nativeCancelOutsideTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.nativeCancelOutsideTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+    (hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q) (C : CanonicalFullCancelConsts D F hp hq ε),
+    have k := canonicalFieldParameters D F hp hq hg hε hchart hlt C;
+    ∀ (x : ↑(CappedCylinder ↑U)),
+      g x ∈ Icc a b →
+        x ∉ ↑(D.chart p hp).χ '' {y | morseNorm 5 y ^ 2 < 3 * ε} →
+          x ∉ ↑(D.chart q hq).χ '' {y | morseNorm 5 y ^ 2 < 3 * ε} → k.field x ≠ 0

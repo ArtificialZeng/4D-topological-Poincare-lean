@@ -1,0 +1,47 @@
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.nativeCancelOutsideTarget	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.nativeCancelOutsideTarget._proof_1	#[propext]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_2	#[propext]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_8	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_5	#[propext]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_1	#[propext]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_7	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_6	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_3	#[propext]
+AUDIT	NativeCancelOutsideTarget	_private.NativeCancelOutsideTarget.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.fiveIsManifold	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeCancelOutsideTarget	Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters._proof_9	#[propext, Classical.choice, Quot.sound]
+ALL_OWNED_COUNT	13
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.nativeCancelOutsideTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} → {a b : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {a b} =>
+  ∀ {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+    (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+    (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+    (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+    (hchart :
+      ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+        (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q)
+    (C : Poincare4D.NativeRelativeCriticalSwap.CanonicalCancelConsts.CanonicalFullCancelConsts D F hp hq ε),
+    have k :=
+      Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε hchart
+        hlt C;
+    ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Icc a b →
+        x ∉ ↑(D.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε} →
+          x ∉ ↑(D.chart q hq).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y ^ 2 < 3 * ε} →
+            k.field x ≠ 0
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.nativeCancelOutsideTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
