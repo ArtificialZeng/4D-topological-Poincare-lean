@@ -1590675,6 +1590675,16 @@
       "task": "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING",
       "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
       "record_sha256": "e055f94984d539320c37de6121d285ecd24867d70be34856ccf28c8ce27686d0"
+    },
+    {
+      "at": "2026-10-21T09:33:47.812597+00:00",
+      "kind": "actual_smooth_collar_l2_accepted",
+      "milestone_sha": "d703a4d7c95e94d3eee6203d92b6edc041979c77",
+      "math_modules": 10,
+      "all_owned": 249,
+      "peer_commit": "2ccb03d4694dc2fe8fd45a862604d8ab1bce9585",
+      "human_expert": "NOT_REVIEWED",
+      "original_theorem_complete": false
     }
   ],
   "milestones": [
@@ -1591642,7 +1591652,7 @@
       "deepseek": 24
     }
   },
-  "updated_at": "2026-10-21T09:28:55.852649+00:00",
+  "updated_at": "2026-10-21T09:33:47.812605+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1632335,19 +1632345,23 @@
     "CX-ACTUAL-SLAB-CUT-COLLARS": {
       "id": "CX-ACTUAL-SLAB-CUT-COLLARS",
       "owner": "codex",
-      "state": "SUBMITTED",
-      "status": "AUTHOR_COMPILED_COMPLETE_TOPOLOGICAL_COLLARS_ALL123_STD3",
+      "state": "MERGED",
+      "status": "SCOPED_L2_ACTUAL_CUT_COLLARS_INTEGRATED",
       "allowed_paths": [
         "research/git_codex/actual_slab_cut_collars/"
       ],
-      "proof_accepted": false,
+      "proof_accepted": true,
       "source_inputs": [
         "374dd435cf062097e8b559de08a59bccdc6d1028"
       ],
       "theorem_statement": "From actual R/n/m/hab internallychoose onepositive epsilon andwhole original lower/uppercutface collarsonto their complete thinclosed-slab end neighborhoods, zero=literal inclusion, g=a+t/b−t, bothphysicalfaces preserved; no desiredcollar/widewindowregularity input. First check if exactexistingglobalproduceralreadyexists.",
       "next_step": "Genuine smooth collar compatibility uses DS177; no full-window physical regularity or product claimed.",
       "candidate_sha": "78ac4a9bf34c5ac0736d72a986c9b7311f799a9e",
-      "updated_at": "2026-10-21T08:15:13.969940+00:00"
+      "updated_at": "2026-10-21T09:33:47.812530+00:00",
+      "acceptance_scope": "Same literal original W/whole closed slab and complete cutfaces, internal epsilon, genuine TOP collars, same-produced normalized compact field/flow, all-time ambient W C∞ extensions with exact agreement, canonical fulllevel/literalface chart transport and direct smooth inclusion/extension.",
+      "milestone_commit": "d703a4d7c95e94d3eee6203d92b6edc041979c77",
+      "milestone_path": "coord/milestones/L2-ACTUAL-SMOOTH-CUT-COLLARS-20261021/L2_ACCEPTED.json",
+      "original_theorem_complete": false
     },
     "DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH": {
       "id": "DS-177-NATIVE-COMPLETE-FAMILY-SMOOTH",
@@ -1632355,8 +1632369,8 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "SUBMITTED",
-      "status": "AUTHOR_COMPILED_ALL8_STD3_ROOT_METADATA_RECOVERY",
+      "state": "MERGED",
+      "status": "SCOPED_L2_ACTUAL_CUT_COLLARS_INTEGRATED",
       "allowed_paths": [
         "research/git_deepseek/DS-177-native-complete-family-smooth/"
       ],
@@ -1632368,10 +1632382,10 @@
       "prompt_path": "coord/dispatch/deepseek-native-complete-family-smooth/PROMPT.md",
       "theorem_statement": "# DS177 — actual complete native family has arbitrary-time joint C∞ dependence\n\nWorktree /Users/zeng/Lean4D-worktrees/deepseek-4, branch agent/deepseek-4. Exclusive NEW research/git_deepseek/DS-177-native-complete-family-smooth/. Module NativeCompleteFamilySmooth. ROOT VALIDATED CONTEXT ONLY: source scaffold compiled official435 exit0; it has NO mathematical theorem. Supply the actual two proofs, don't claim scaffold as a result. No other author owns this supplier. Root's actual_slab_cut_collars author consumes it for the SAME original W smooth collar/product compatibility; this is a genuine missing C∞ conclusion, NOT another wrapper or duplicated continuity theorem.\n\nRead ONLY these direct original sources (all already compiled; no Boundaryless):\n/Users/zeng/Lean4D-worktrees/codex/research/terminal_codex_wave_20261018/proper_joint_handles/resume-006/CompactFlowContinuity.lean (the ~95-line proof to PORT to ContMDiff)\n/Users/zeng/Lean4D-worktrees/codex/research/terminal_codex_wave_20261018/proper_joint_handles/resume-006/NativeCompleteFlowContinuity.lean (exact wrapper output)\n/Users/zeng/Lean4D-worktrees/codex/research/terminal_codex_wave_20261018/proper_joint_handles/resume-005/CappedNativeCompleteness.lean lines31–50 (exact HasNativeCompleteSolutionFamily, includes full-W joint smooth nearzero neighborhoods).\nImport NativeCompleteFlowContinuity, retain validated original P/U context. W=CappedCylinder (U:Set P); J=(𝓘(ℝ,Euclidean4)).prod (𝓡∂ 1).\n\nFIRST theorem exact shape in namespace Poincare4D.NativeRegularSlabProduct, name contMDiff_compact_native_solution_family:\n(Φ:W→ℝ→W)(K:Set W)(hK:IsCompact K)(hclosed:IsClosed K)\n(hzero:∀x,Φ x 0=x)(hadd:∀x s t,Φ x(t+s)=Φ(Φ x s)t)\n(hstationary:∀x,x∉K→∀t,Φ x t=x)\n(hlocal:∀p:W,∃O:Set W,IsOpen O ∧ p∈O ∧ ∃T:ℝ,0<T ∧ ContMDiffOn(𝓘(ℝ,ℝ).prod J)J ∞ (fun q:ℝ×W=>Φ q.2 q.1)(Ioo(-T)T×ˢO)) :\nContMDiff(𝓘(ℝ,ℝ).prod J)J ∞ (fun q:ℝ×W=>Φ q.2 q.1).\nAll K/Φ conditions are honest premises already supplied by actual native completeness; DO NOT strengthen them with desired arbitrary-time smoothness, Boundaryless, extra ODE/flow certificates, no-physical-boundary or compact-W.\n\nProof mirror old continuous_compact_solution_family EXACT architecture: finite compact support cover → positive common nearzero interval → ContMDiffAt at all(t,x) within interval, on support use ContMDiffOn.contMDiffAt on open product, off closed support local equality to snd using stationarity → fixed-small-time maps C∞ → n-fold time subdivision induction (flow law, constant time and id product composition) → arbitrary fixed-time maps C∞ using n>|t|/ε → arbitrary joint(t,x) by flowlaw translation back to nearzero and the already proved fixed-time map. Use ContMDiffAt, comp/prodMk/congr_of_eventuallyEq and contMDiff_const/id/fst/snd; do not search global ODE/completeness/Boundaryless APIs, no repository census. Write proof and compile before any API exploration; search pinned mathlib ONLY for actual named compiler error.\n\nSECOND theorem exists_smooth_native_complete_family (U)(V:(z:W)→TangentSpace J z)(hc:IsCompact(tsupport V))(hfamily:HasNativeCompleteSolutionFamily U V): output EXACT old exists_continuous_native_complete_family witness Φ, zero, IsMIntegralCurve, add, BOTH physical end iff and support iff and stationarity; replace its joint Continuous by ContMDiff(𝓘(ℝ,ℝ).prod J)J ∞. Obtain same actual Φ and nearzero hlocal from hfamily and apply first theorem. Do not choose a different vector field or replace original physical capped cylinder.\n\nBuild from this scope: python3 environment/build.py NativeCompleteFamilySmooth. After genuine mainPASS, ONE strict all-owned audit: source/Audit.lean already supplied for EXACT two terminal names, python3 environment/build.py Audit. It rejects custom axioms/unsafe/partial/implementedBy and prints transitive axioms; only propext/Classical.choice/Quot.sound allowed, no sorry/admit/sorryAx. REPORT.md must name actual theorem limitations and main/audit receipts, root context scaffold vs your mathematical authorship. python3 environment/finalize.py creates exact READY_FOR_COMMIT.json; no direct Git or extra unlisted .lean probes. No repeated full-bank build, accounts, paid API, model changes or global permissions. Author candidate immediately usable by genuine smooth cut-collar consumer, one assembled milestone review later. Do not claim admissible Morse triad, cancellation, Whitney/DET, proper product or Poincare.\n",
       "spec_approved": true,
-      "proof_accepted": false,
+      "proof_accepted": true,
       "obligation_key": "actual-compact-native-complete-family-arbitrary-time-joint-smooth",
       "next_step": "Feed actual arbitrary-time joint smooth complete native flow to the original compact slab cut-collar smooth compatibility consumer.",
-      "updated_at": "2026-10-21T08:17:45.359752+00:00",
+      "updated_at": "2026-10-21T09:33:47.812589+00:00",
       "source_context_root_only": true,
       "packet_sha": "851c7ca2960c96c7ba4f841e686520874e048c84",
       "history": [
@@ -1632482,7 +1632496,11 @@
         ]
       },
       "mathematical_author": "DeepSeek",
-      "root_recovery": "Administrative report and manifest only; exact final main005/Audit001 unchanged; no model rerun"
+      "root_recovery": "Administrative report and manifest only; exact final main005/Audit001 unchanged; no model rerun",
+      "acceptance_scope": "Same literal original W/whole closed slab and complete cutfaces, internal epsilon, genuine TOP collars, same-produced normalized compact field/flow, all-time ambient W C∞ extensions with exact agreement, canonical fulllevel/literalface chart transport and direct smooth inclusion/extension.",
+      "milestone_commit": "d703a4d7c95e94d3eee6203d92b6edc041979c77",
+      "milestone_path": "coord/milestones/L2-ACTUAL-SMOOTH-CUT-COLLARS-20261021/L2_ACCEPTED.json",
+      "original_theorem_complete": false
     },
     "development-pull-5cc7365fa6154145832f68a8a11d5599": {
       "status": "HANDED_OFF",
@@ -1632535,8 +1632553,8 @@
     "CX-ACTUAL-SMOOTH-CUT-COLLARS": {
       "id": "CX-ACTUAL-SMOOTH-CUT-COLLARS",
       "owner": "codex",
-      "state": "SUBMITTED",
-      "status": "AUTHOR_COMPILED_ALL118_STD3_GENUINE_SMOOTH_COLLARS",
+      "state": "MERGED",
+      "status": "SCOPED_L2_ACTUAL_CUT_COLLARS_INTEGRATED",
       "allowed_paths": [
         "research/git_codex/actual_smooth_cut_collars/"
       ],
@@ -1632544,13 +1632562,17 @@
         "78ac4a9bf34c5ac0736d72a986c9b7311f799a9e"
       ],
       "spec_approved": true,
-      "proof_accepted": false,
+      "proof_accepted": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/codex",
       "branch": "agent/codex",
       "internal_agent": "slab_cut_collar_recovery",
       "next_step": "One independent assembled semantics review for actual topological+smooth collars; finiteSlab smooth-inverse compatibility remains outside scope",
-      "updated_at": "2026-10-21T08:44:41.587483+00:00",
-      "candidate_sha": "c27aa6204097de7feb5701e10a50c38bc4e48747"
+      "updated_at": "2026-10-21T09:33:47.812576+00:00",
+      "candidate_sha": "c27aa6204097de7feb5701e10a50c38bc4e48747",
+      "acceptance_scope": "Same literal original W/whole closed slab and complete cutfaces, internal epsilon, genuine TOP collars, same-produced normalized compact field/flow, all-time ambient W C∞ extensions with exact agreement, canonical fulllevel/literalface chart transport and direct smooth inclusion/extension.",
+      "milestone_commit": "d703a4d7c95e94d3eee6203d92b6edc041979c77",
+      "milestone_path": "coord/milestones/L2-ACTUAL-SMOOTH-CUT-COLLARS-20261021/L2_ACCEPTED.json",
+      "original_theorem_complete": false
     },
     "DS-178-RAW-BOUNDARY-BASE-PATH": {
       "id": "DS-178-RAW-BOUNDARY-BASE-PATH",
