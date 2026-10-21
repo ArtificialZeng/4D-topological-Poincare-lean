@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "date": "2026-10-21",
+  "status": "PASS",
+  "concrete_semantic_defects_found": 0,
+  "findings": [],
+  "reviewer": "Codex independent bounded semantic review",
+  "scope": "Original all-depth cap/node boundary trace and closed embedding of root boundary quotient into literal boundary image in the existing nonshrinking four-dimensional Regions quotient",
+  "source_scope": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_4d_boundary_trace",
+  "source_modules": ["CapBoundaryTrace", "NodeBoundaryTrace", "BoundaryQuotientEmbedding"],
+  "proof_commits": {
+    "CP0_CP1": "6a85fe6572f0dc2f0897e900adf57ca50715c8b1",
+    "CP2": "f5d4d18b108276843409ccd28b29339b319234e0"
+  },
+  "handoff": "c90205cffdaad63d05f50131c51a917dc300d2c2",
+  "methods": {
+    "all_three_new_modules_read": true,
+    "receipts_ack_gate_sources_existing_terminal_logs_read": true,
+    "necessary_direct_cap_boundary_region_setoid_compact_T2_interfaces_read": true,
+    "prior_residual_quotient_semantic_review_reused": true,
+    "fresh_lean_compile": false,
+    "fresh_gate_replay": false,
+    "terminal_probe_needed": false,
+    "broad_library_scan_or_rebuild": false,
+    "broad_source_object_hash_reaudit": false,
+    "mathematical_source_modified": false,
+    "failed_controls_treated_as_counterexamples": false,
+    "writes_limited_to_review_scope": true,
+    "git_mutation": false
+  },
+  "pass": [
+    {
+      "id": "ONE-CAP-EXACT-INPUTS",
+      "source": "CapBoundaryTrace.lean:84",
+      "conclusion": "Original cap boundary iff holds for every original sign, k, child kink count m and every whole child point. No boundary-preserving desired homeomorphism or normal-preservation input; m=0 retained and n=0 has no k."
+    },
+    {
+      "id": "ORIGINAL-CAP-BLOCK",
+      "source": "CapBoundaryTrace.lean:45,52,59,69",
+      "conclusion": "Original capCoordinates and localChildCoordinates express the actual cap as original filledBlock of its adjunction child cell. zeroParentCoordinates inverse and baseRescale recover the original normal coordinate for arbitrary m; local normal is a strictly positive real rescale."
+    },
+    {
+      "id": "NO-LOCALPAIR-NORMAL-ASSUMPTION",
+      "source": "CapBoundaryTrace.lean:84; ActualMultiChildGluing.lean:54",
+      "conclusion": "Reverse boundary proof uses block normal-circle criterion, actual bidisk boundary invariance through cancellation composed with localPair inverse, then whole-cell boundary iff. localPair is never assumed to preserve the normal coordinate."
+    },
+    {
+      "id": "SEAM-RIM-COMPLETE",
+      "source": "ActualFilledCutBallBoundary.lean:197; CapBoundaryTrace.lean:78,84",
+      "conclusion": "Closed child cell theorem includes seam/corner and the complete coface range includes attaching normal rim. Child attaching normal interior is not falsely placed on parent boundary."
+    },
+    {
+      "id": "COFACE-IFF",
+      "source": "CapBoundaryTrace.lean:109,119",
+      "conclusion": "Old outer_not_mem_cap excludes the complete parent attaching solid torus; boundary iff therefore yields exact parent-coface iff child-coface."
+    },
+    {
+      "id": "ORIGINAL-TREE-ALL-DEPTH",
+      "source": "NodeBoundaryTrace.lean:46,60,68; ActualTreeRegions.lean",
+      "conclusion": "Induction follows original T.children/nodeEmbedding recursion. Positive-depth node boundary trace and exact full-region boundary slice use original actualPoint cofaces, without a replacement tree or region."
+    },
+    {
+      "id": "DEPTH-ZERO-DISTINCTION",
+      "source": "NodeBoundaryTrace.lean:78,84,89,97",
+      "conclusion": "Four-dimensional depth-zero region is univ and meets boundary in the whole root boundary. Proven outer-base/normal-zero witness is outside depth-zero coface range; no positive-depth slice formula is asserted at zero."
+    },
+    {
+      "id": "EVERY-LEVEL-EQUIVALENCE",
+      "source": "NodeBoundaryTrace.lean:122",
+      "conclusion": "Forward depth-zero coface membership is obtained from a common depth-one node and original nesting; reverse four-dimensional zero level is univ. Empty levels and finite leaves introduce no hidden branch existence assumption."
+    },
+    {
+      "id": "PREEXISTING-FOUR-DIMENSIONAL-REGIONS",
+      "source": "ActualTreeRegions.lean actualRegions; NestedDecomposition.lean Regions/Related/setoid/Space",
+      "conclusion": "Target is the existing complete node-handle Regions quotient. Related is equality or same-region-at-every-depth and has no shrinking, point-fibre, desired-map or recognition field."
+    },
+    {
+      "id": "EXACT-RELATED-RESTRICTION",
+      "source": "BoundaryQuotientEmbedding.lean:49",
+      "conclusion": "Exact restriction of the existing four-dimensional Related to literal boundary inclusion equals the old rootActualRegions Related, by Subtype equality and proven every-level iff."
+    },
+    {
+      "id": "DS168-FORCED-DESCENT",
+      "source": "BoundaryQuotientEmbedding.lean:2,59,67,71",
+      "conclusion": "Module imports QuotientEmbedding and calls DS168 descend, isClosedEmbedding_descend and range_descend. The forced map is actual Quotient.lift of quotient class of boundary inclusion; generic helper is not reimplemented."
+    },
+    {
+      "id": "CLOSED-EMBEDDING-INSTANCES",
+      "source": "DepthRootLift.lean:49; NestedDecomposition.lean:112; QuotientEmbedding.lean",
+      "conclusion": "Compact root boundary source comes from closed boundarySet in compact original handle; target quotient Hausdorff comes from old closed Related on compact root handle. Continuous/injective descent yields closed embedding without a desired embedding assumption."
+    },
+    {
+      "id": "EVERY-REPRESENTATIVE-AND-EXACT-RANGE",
+      "source": "BoundaryQuotientEmbedding.lean:63,71",
+      "conclusion": "Every boundary representative y maps definitionally to old four-dimensional class of y.val, and range is exactly old quotientMap image of whole boundarySet, not the whole four-dimensional quotient."
+    },
+    {
+      "id": "SAME-ORIGINAL-BRANCH-END",
+      "source": "BoundaryQuotientEmbedding.lean:81",
+      "conclusion": "Every original branch endpoint maps to the same four-dimensional branch endpoint, using original coface membership in every node and old branch relatedness. Separately chosen ambient branchPoints are not asserted equal."
+    },
+    {
+      "id": "WHOLE-ATTACHING-MARK",
+      "source": "BoundaryQuotientEmbedding.lean:95,123; ActualMultiChildContract parentOuterN; ActualTreeRegions rootOuter",
+      "conclusion": "All original OuterTorus parameters, including entire closed normal disk and rim, map to the exact four-dimensional rootOuter class; same mark law holds for standard composite."
+    },
+    {
+      "id": "ACTUAL-HOMEO-BOTH-WAYS",
+      "source": "BoundaryQuotientEmbedding.lean:100,105",
+      "conclusion": "IsEmbedding.toHomeomorph plus range setCongr gives a genuine Homeomorph with both inverse laws and both continuous directions onto literal boundary image, retaining the representative formula."
+    },
+    {
+      "id": "STANDARD-HOMEO-BOTH-WAYS",
+      "source": "BoundaryQuotientEmbedding.lean:111,116,123",
+      "conclusion": "Correct orientation is old actual-to-standard quotientHomeomorph inverse followed by actual boundary-image homeomorphism. Homeomorph symm/trans supplies both inverse and continuity fields; old inverse endpoint and full parentOuter laws prove marks for this same object."
+    }
+  ],
+  "supplier_accounting": {
+    "DS168": {
+      "commit": "b487701d38d2d199f666aa6e1a1366cf1fd648ae",
+      "status": "CONSUMED",
+      "module": "QuotientEmbedding",
+      "called": ["descend", "isClosedEmbedding_descend", "range_descend"],
+      "generic_source_and_existing_ALL7_record_read": true,
+      "fresh_supplier_recompile_or_hash_rebind": false
+    },
+    "DS169": {"status": "NOT_CONSUMED", "count_as_supplier_edge": false},
+    "DS167": {"status": "NOT_CONSUMED", "count_as_supplier_edge": false},
+    "reused": [
+      "Original ActualFiniteCaps/ActualTreeRegions",
+      "Original nonshrinking NestedDecomposition Regions/Related quotient compactness and Hausdorffness",
+      "Whole-cell and bidisk boundary invariance",
+      "Actual multichild block and local-pair boundary interfaces",
+      "Previously reviewed root residual quotientHomeomorph and endpoint/full attaching laws"
+    ]
+  },
+  "existing_official_evidence": {
+    "status": "Author official435 compile and ALL-owned records reused without replay",
+    "compiler": "Lean 4.35.0",
+    "three_compile_logs_empty": true,
+    "receipts_report_compile_exit_zero": true,
+    "gates": {
+      "CP01": {"CapBoundaryTrace": 9, "NodeBoundaryTrace": 12, "total": 21, "terminal_axiom_checks": 7},
+      "CP2": {"BoundaryQuotientEmbedding": 15, "total": 15, "terminal_axiom_checks": 9}
+    },
+    "total_owned": 36,
+    "includes_generated_private_internal": true,
+    "allowed_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "rejects": ["owned axiom", "unsafe", "partial", "implementedBy", "nonstandard axiom dependency"],
+    "each_module_nonzero_coverage_required": true,
+    "terminal_types_have_no_remaining_desired_map_or_shrinking_inputs": true,
+    "DS168_separate_owned_coverage": 7,
+    "DS168_not_added_to_Claude_36": true
+  },
+  "missing": [
+    {"id": "FRONTIER", "scope_defect": false, "description": "No identification of literal boundary image as topological frontier or manifold boundary; quotient classes with boundary representatives need not lie wholly in ambient boundary."},
+    {"id": "WHOLE-4D-RECOGNITION", "scope_defect": false, "description": "No recognition of the whole four-dimensional-root-handle quotient as a handle, ball, manifold, Casson standard model or completed Freedman design."},
+    {"id": "AMBIENT-LIMIT-SHRINKING", "scope_defect": false, "description": "No ambient extension across residual set, global infinite-limit homeomorphism, nullity, cellularity, shrinkability or near-homeomorphism."},
+    {"id": "DESIGN-AND-CONTROL", "scope_defect": false, "description": "No longitude disk, flat cell, designPhi, gaps+, six-stage control, controlled reembedding or correction of old raw tower framing."},
+    {"id": "CH-DET", "scope_defect": false, "description": "No arbitrary Casson-handle standardness, Whitney/DET, proper product or Poincare."},
+    {"id": "NEW-RUNTIME-RECERTIFICATION", "scope_defect": false, "description": "No fresh compilation, gate replay or broad object/source/hash rebinding, as requested."}
+  ],
+  "recommendation": "Accept the substantial original 4D boundary-trace and literal quotient-boundary-image assembly as peer semantic PASS with author official435/ALL-owned evidence, preserving all quotient/image scope limits."
+}
