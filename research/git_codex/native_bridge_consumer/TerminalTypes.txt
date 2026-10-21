@@ -1,0 +1,133 @@
+AUDIT	_private.NativeBridgeExistence.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair._proof_2	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_direct	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair._proof_1	false	true	#[propext]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeArmsAgree_of_not_goodPair	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_direct._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeBridgeExistence	9
+COUNT	9
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_direct : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      0 < ρ →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+            (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+            (D.chart p hp).k < (D.chart q hq).k → g p < g q) →
+          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+              (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+              (D.chart p hp).k = 1 →
+                (D.chart q hq).k = 1 →
+                  g p < g q →
+                    ∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          (D.chart q hq).leftModelSphere (Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D q),
+                      ∀ (t : ℝ),
+                        0 ≤ t →
+                          F.flow t x ∉
+                            ↑(D.chart p hp).χ ''
+                              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}) →
+            ∀ {q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hq : q ∈ crit),
+              (D.chart q hq).k = 1 →
+                ∀
+                  x ∈
+                    ↑(D.chart q hq).χ ''
+                      (D.chart q hq).leftModelSphere (Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D q),
+                  x ∈ F.bottom ∨ ∃ p, ∃ (hp : p ∈ crit), (D.chart p hp).k = 0 ∧ x ∈ F.indexZeroBasin p hp
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.leftSphere_direct' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                {D :
+                    DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b
+                      crit} →
+                  Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D →
+                    (p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → p ∈ crit → q ∈ crit → Prop
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeGoodPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeArmsAgree_of_not_goodPair : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      0 < ρ →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+            (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+            (D.chart p hp).k < (D.chart q hq).k → g p < g q) →
+          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+              (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+              (D.chart p hp).k = 1 →
+                (D.chart q hq).k = 1 →
+                  g p < g q →
+                    ∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          (D.chart q hq).leftModelSphere (Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D q),
+                      ∀ (t : ℝ),
+                        0 ≤ t →
+                          F.flow t x ∉
+                            ↑(D.chart p hp).χ ''
+                              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}) →
+            (∀ (p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit) (hq : q ∈ crit),
+                ¬F.nativeGoodPair p q hp hq) →
+              F.nativeArmsAgree
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.nativeArmsAgree_of_not_goodPair' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {ρ : ℝ},
+      0 < ρ →
+        (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+            (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+            (D.chart p hp).k < (D.chart q hq).k → g p < g q) →
+          (∀ (p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hp : p ∈ crit)
+              (q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hq : q ∈ crit),
+              (D.chart p hp).k = 1 →
+                (D.chart q hq).k = 1 →
+                  g p < g q →
+                    ∀
+                      x ∈
+                        ↑(D.chart q hq).χ ''
+                          (D.chart q hq).leftModelSphere (Poincare4D.NativeRelativeCriticalSwap.terminalEpsilon D q),
+                      ∀ (t : ℝ),
+                        0 ≤ t →
+                          F.flow t x ∉
+                            ↑(D.chart p hp).χ ''
+                              {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < ρ}) →
+            Set.InjOn g ↑crit →
+              ConnectedSpace ↑(g ⁻¹' Set.Icc a b) →
+                (g ⁻¹' {a}).Nonempty →
+                  ∀ {p₀ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (hp₀ : p₀ ∈ crit),
+                    (D.chart p₀ hp₀).k = 0 → ∃ p q, ∃ (hp : p ∈ crit) (hq : q ∈ crit), F.nativeGoodPair p q hp hq
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_bridge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

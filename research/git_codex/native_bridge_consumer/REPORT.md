@@ -1,0 +1,11 @@
+# Actual native bridge consumer
+
+NativeBridgeExistence: 140 lines, 4 explicitly named public declarations. Official Lean4.35 main001 and sole Audit001 both first-pass PASS in this exclusive scope, without warnings. Audit covers ALL9 owned declarations including 1 private instance and 4 generated declarations; standard axioms only propext/Classical.choice/Quot.sound. A single failed provisional membership elaboration attempt made in the old core path before root assigned separation is preserved verbatim under build/provisional-core-path, including its original path metadata. No mathematical dependency was rebuilt.
+
+Actual leftSphere_direct consumes the already proved terminal classifier and DS171 eventual shrinking for the SAME D/F. On an index1 left sphere, critical-height order rules out index>=2 captured points; genuine stated same-index positive-time trajectory avoidance rules out the other index1 captured points. This leaves the actual bottom or an actual zero-index basin.
+
+The no-good-pair alternative then produces the real two-arm agreement, which is passed to the frozen full-strip classifier. The classifier is constant on the assumed actual connected compact strip, but its labels at the supplied real lower-level resident and the original zero-index critical seed differ. Contradiction proves an actual nativeGoodPair. The final exists_bridge does NOT assume armsAgree, successful-pair, terminal/classifier, isolation, or a cancellation certificate. It uses the internally proved q-dependent terminalEpsilon; no common epsilon is added to D.
+
+The original substantive hidx/harm/hinj, connected compact strip, actual lower resident, and zero-index seed remain explicit. In particular the current realization has NOT supplied same-index harm or strip connectedness here. Claude CL-NATIVE-EQUAL-INDEX independently owns the real same-index perturbation and a finite all-pairs producer remains needed. No unchanged-current-F avoidance is inferred from a construction of a different D'/F'. NativeGoodPair is a finite two-arm basin witness, not an isolated or cancellable pair, product trace, whole-level connectedness/SC, or the full Freedman theorem.
+
+Fixed root classifier supplier: 3c48b9bc1864362f4467712ba168121ae313efa7. Mathematical main001/Audit001 sources unchanged after this metadata pin.
