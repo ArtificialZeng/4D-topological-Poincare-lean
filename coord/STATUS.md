@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:39:01.181656+00:00
+Updated: 2026-10-21T18:40:47.052056+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Actual qRegion geometry closes sole missing data input to Codex same-S qRegion finite exit; parent original goal remains ACTIVE. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS200 supplies only two numeric outputs to active Codex original qRegion geometry recovery |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | DS-199-NATIVE-QREGION-GEOMETRY | codex | IN_PROGRESS | Codex geometry_of_numeric actual clean rc0. Only two literal width conclusions pending; DS200 supplies them. No qRegion final proof claimed. |
+| DS-200-NATIVE-QREGION-WIDTH | deepseek | READY | Actual main early, no broad topology API scan; fixed raw numeric output for active Codex consumer. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1011,6 +1012,7 @@ External reservation development-pull-5876df822ad249f893bcd7e2a4c4a198: HANDED_O
 External reservation CX-NATIVE-P-INNER-ANGULAR-EXIT: AUTHOR_COMPILED_ACTUAL_P_INNER_ANGULAR_EXIT_SAME_RHO_CONTROLS — 
 External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL — 
 External reservation CX-NATIVE-P-OUTER-SPHERE-INWARD: AUTHOR_COMPILED_ACTUAL_OUTER_SPHERE_INWARD — 
+External reservation DS-200-NATIVE-QREGION-WIDTH: EXACT_TWO_NUMERIC_QWIDTH_OUTPUTS_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
