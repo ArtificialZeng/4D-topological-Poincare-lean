@@ -1,0 +1,57 @@
+'Poincare4D.ActualIntersectionSign.localSignAlgebraTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntersectionSign.localSheetDifferenceTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntersectionSign.sheetDifference_hasStrictFDerivAt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntersectionSign.euclideanSheetDifferenceTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntersectionSign.actualEuclideanMeetingCoefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualIntersectionSign.actualEuclideanMeetingCoefficient : ∀ (f g : E2 → E4) (A B : E2 →L[ℝ] E4)
+  (u v : E2),
+  HasFDerivAt f A u →
+    HasFDerivAt g B v →
+      f u = g v →
+        (A.coprod (-B)).IsInvertible →
+          have Ac := sheetDerivativeMatrix (coordinateDerivative A);
+          have Bc := sheetDerivativeMatrix (coordinateDerivative B);
+          have z := Fin.append (euclideanCoordinates2 u) (euclideanCoordinates2 v);
+          sheetDifference (coordinateSheet f) (coordinateSheet g) z = 0 ∧
+            ↑(SignType.sign
+                    (Matrix.det
+                      (derivativeMatrix (fderiv ℝ (sheetDifference (coordinateSheet f) (coordinateSheet g)) z)))) =
+                localSign Ac Bc ∧
+              (localSign Ac Bc = 1 ∨ localSign Ac Bc = -1) :=
+fun f g A B u v hf hg hmeet hD =>
+  have h := euclideanSheetDifferenceTarget_holds f g A B u v hf hg hD;
+  ⟨of_eq_true
+      (Eq.trans
+        (congrFun'
+          (congrArg Eq
+            (Eq.trans
+              (congr
+                (congrArg HSub.hSub
+                  (congrArg (⇑euclideanCoordinates4)
+                    (Eq.trans
+                      (congrArg f
+                        (Eq.trans
+                          (congrArg (⇑euclideanCoordinates2.symm)
+                            (splitLeft_append (euclideanCoordinates2 u) (euclideanCoordinates2 v)))
+                          (ContinuousLinearEquiv.symm_apply_apply euclideanCoordinates2 u)))
+                      hmeet)))
+                (congrArg (⇑euclideanCoordinates4)
+                  (congrArg g
+                    (Eq.trans
+                      (congrArg (⇑euclideanCoordinates2.symm)
+                        (splitRight_append (euclideanCoordinates2 u) (euclideanCoordinates2 v)))
+                      (ContinuousLinearEquiv.symm_apply_apply euclideanCoordinates2 v)))))
+              (sub_self (euclideanCoordinates4 (g v)))))
+          0)
+        (eq_self 0)),
+    ⟨h.right.right.right.left, h.right.right.right.right⟩⟩

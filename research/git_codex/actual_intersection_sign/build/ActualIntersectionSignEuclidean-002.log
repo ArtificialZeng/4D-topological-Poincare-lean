@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:37:75: error: unsolved goals
+A B : E2 →L[ℝ] E4
+x : R4
+⊢ euclideanCoordinates4 (A (WithLp.toLp 2 (splitLeft x))) + -euclideanCoordinates4 (B (WithLp.toLp 2 (splitRight x))) =
+    euclideanCoordinates4
+        (A
+          (WithLp.toLp 2
+            ({ toFun := fun z => (splitLeft z, splitRight z), map_add' := splitLinearEquiv._proof_1,
+                  map_smul' := splitLinearEquiv._proof_2 }
+                x).1)) +
+      -euclideanCoordinates4
+          (B
+            (WithLp.toLp 2
+              ({ toFun := fun z => (splitLeft z, splitRight z), map_add' := splitLinearEquiv._proof_1,
+                    map_smul' := splitLinearEquiv._proof_2 }
+                  x).2))

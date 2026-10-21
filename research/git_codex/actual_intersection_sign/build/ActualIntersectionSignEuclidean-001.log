@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:21:4: error: Application type mismatch: The argument
+  (↑euclideanCoordinates2.symm).prodCongr ?m.111
+has type
+  (R2 × ?m.84) ≃ₗ[ℝ] E2 × ?m.85
+but is expected to have type
+  (R2 × R2) ≃L[ℝ] E2 × E2
+in the application
+  splitLinearEquiv.toContinuousLinearEquiv.trans ((↑euclideanCoordinates2.symm).prodCongr ?m.111)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:40:22: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.prodCongr_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:36:75: error: unsolved goals
+A B : E2 →L[ℝ] E4
+x : R4
+⊢ euclideanCoordinates4 (A (WithLp.toLp 2 (splitLeft x))) + -euclideanCoordinates4 (B (WithLp.toLp 2 (splitRight x))) =
+    euclideanCoordinates4 (A (sorry x).1) + -euclideanCoordinates4 (B (sorry x).2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:39:52: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_intersection_sign/ActualIntersectionSignEuclidean.lean:40:4: warning: This simp argument is unused:
+  splitLinearEquiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [differenceDerivative, coordinateDerivative, splitEuclideanEquiv, ContinuousLinearEquiv.prodCongr_apply,
+    sub_eq_add_neg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
