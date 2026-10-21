@@ -1,0 +1,176 @@
+import NativeQPositiveFaceTarget
+import NativeQHiFaceSignTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeQPositiveFaceCore
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open CanonicalCancelConsts CancelBufferCone NativeCancelOutsideTargets
+open NativeFullCancelConstsTargets NativeLevelTransitionTargets NativeCancelHdBTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+
+open GoodCancelConsts NativeQRegionGeometryTargets NativeQPositiveFaceTargets
+open NativeQChartFlowODETargets NativeQPositiveCoefficientTargets NativeTransverseFieldTargets
+
+theorem antitoneOn_Icc_of_hasDerivAt_nonpos' {g g' : ℝ → ℝ} {a b : ℝ}
+    (hd : ∀ t ∈ Icc a b, HasDerivAt g (g' t) t) (hle : ∀ t ∈ Ioo a b, g' t ≤ 0) :
+    AntitoneOn g (Icc a b) := by
+  refine antitoneOn_of_deriv_nonpos (convex_Icc a b) ?_ ?_ ?_
+  · intro t ht; exact (hd t ht).continuousAt.continuousWithinAt
+  · intro t ht; exact (hd t (interior_subset ht)).differentiableAt.differentiableWithinAt
+  · intro t ht
+    rw [interior_Icc] at ht
+    rw [(hd t (Ioo_subset_Icc_self ht)).deriv]; exact hle t ht
+
+theorem nonpos_of_deriv_le_mul {h h' : ℝ → ℝ} {K a b : ℝ}
+    (hd : ∀ t ∈ Icc a b, HasDerivAt h (h' t) t) (h0 : h a ≤ 0)
+    (hK : ∀ t ∈ Icc a b, 0 ≤ h t → h' t ≤ K * h t) : ∀ t ∈ Icc a b, h t ≤ 0 := by
+  by_contra hcon
+  push Not at hcon
+  obtain ⟨t₁, ht₁, hpos⟩ := hcon
+  have hcont : ContinuousOn h (Icc a b) := fun t ht => (hd t ht).continuousAt.continuousWithinAt
+  set S : Set ℝ := Icc a t₁ ∩ h ⁻¹' Iic 0 with hS
+  have hScl : IsClosed S :=
+    (hcont.mono (Icc_subset_Icc_right ht₁.2)).preimage_isClosed_of_isClosed isClosed_Icc
+      isClosed_Iic
+  have hSc : IsCompact S := isCompact_Icc.of_isClosed_subset hScl inter_subset_left
+  have haS : a ∈ S := ⟨left_mem_Icc.2 ht₁.1, h0⟩
+  obtain ⟨hts, hts0⟩ := hSc.sSup_mem ⟨a, haS⟩
+  set ts := sSup S with hts_def
+  have hts0' : h ts ≤ 0 := hts0
+  have hts1 : ts < t₁ := lt_of_le_of_ne hts.2 (fun h => by rw [h] at hts0'; linarith)
+  have hgt : ∀ t ∈ Ioc ts t₁, 0 < h t := by
+    intro t ht
+    by_contra hle
+    push Not at hle
+    have hmem : t ∈ S := ⟨⟨hts.1.trans ht.1.le, ht.2⟩, hle⟩
+    have := le_csSup hSc.bddAbove hmem
+    linarith [ht.1]
+  set φ : ℝ → ℝ := fun t => Real.exp (-K * t) * h t with hφ
+  have hφd : ∀ t ∈ Icc ts t₁, HasDerivAt φ (Real.exp (-K * t) * (h' t - K * h t)) t := by
+    intro t ht
+    have h1 : HasDerivAt (fun t => Real.exp (-K * t)) (Real.exp (-K * t) * (-K)) t := by
+      have h0 : HasDerivAt (fun t : ℝ => -K * t) (-K) t := by
+        simpa using (hasDerivAt_id t).const_mul (-K)
+      exact (Real.hasDerivAt_exp (-K * t)).comp t h0
+    have h2 := h1.mul (hd t ⟨hts.1.trans ht.1, ht.2.trans ht₁.2⟩)
+    convert h2 using 1; ring
+  have hanti : AntitoneOn φ (Icc ts t₁) := by
+    refine antitoneOn_Icc_of_hasDerivAt_nonpos' hφd fun t ht => ?_
+    have hpos' := hgt t ⟨ht.1, ht.2.le⟩
+    have := hK t ⟨hts.1.trans ht.1.le, ht.2.le.trans ht₁.2⟩ hpos'.le
+    have : 0 < Real.exp (-K * t) := Real.exp_pos _
+    nlinarith
+  have hle := hanti (left_mem_Icc.2 hts1.le) (right_mem_Icc.2 hts1.le) hts1.le
+  simp only [hφ] at hle
+  have e1 : 0 < Real.exp (-K * t₁) := Real.exp_pos _
+  have e2 : 0 < Real.exp (-K * ts) := Real.exp_pos _
+  nlinarith [mul_pos e1 hpos, mul_nonpos_iff.2 (Or.inl ⟨e2.le, hts0'⟩)]
+
+section SameData
+variable [T2Space P] {p q : CappedCylinder (U:Set P)}
+  (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+  (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+  (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P))))
+  (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g) {ε : ℝ} (hε : 0<ε)
+  (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+  (hlt : g p+2*ε<g q) (C : CanonicalBufferCone D F hp hq ε)
+  (K : NativeFullCancelConsts C.data C.σ ε)
+local notation "k" => (GoodCancelConsts.parameters C K hg hε hchart hlt)
+
+/-- The original q push, with the exact signed scalar and cutoff factors. -/
+theorem uq_qModel (y : Fin 5→ℝ) :
+    CancelModel.uq (D.chart q hq).hk C.data.hkq ((k).qModel y)=
+      -(C.σ*(k).mprime*(CancelModel.βq (D.chart q hq).hk C.data.hkq K.δ K.τ C.σ y*
+        CancelModel.ψq (D.chart q hq).hk C.data.hkq (k).uA (k).uB y)) := by
+  exact CancelModel.uq_qPerturbationField _ _ _
+
+/-- Both coefficients have the same theta/reversal part. Their transverse
+parts cancel in the derivative of the norm product. -/
+theorem rate_bounds (y : Fin 5→ℝ)
+    (hu : 0≤C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq y) :
+    C.σ*qAxialRate k y≤ModelField.theta (k).rq y*(C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq y) ∧
+    2*CancelModel.uq (D.chart q hq).hk C.data.hkq y*qAxialRate k y*‖posPart (D.chart q hq).hk y‖^2+
+      (CancelModel.uq (D.chart q hq).hk C.data.hkq y)^2*
+        (2*qPositiveRate k y*‖posPart (D.chart q hq).hk y‖^2)≤0 := by
+  let u := CancelModel.uq (D.chart q hq).hk C.data.hkq y
+  let v := ‖posPart (D.chart q hq).hk y‖^2
+  let θ := ModelField.theta (k).rq y
+  let push := (k).mprime*(CancelModel.βq (D.chart q hq).hk C.data.hkq K.δ K.τ C.σ y*
+        CancelModel.ψq (D.chart q hq).hk C.data.hkq (k).uA (k).uB y)
+  let z := (D.chart q hq).χ y
+  let A := (k).middle.β z*(k).middle.ψ z
+  let B := 2*((k).middle.lam*((k).middle.β' z*(k).middle.ψ' z))*
+    ((2*‖(k).middle.ζ z‖^2+2*(k).middle.ν)/(‖(k).middle.ζ z‖^2+2*(k).middle.ν))
+  have hσ : C.σ^2=1 := by rcases C.sigma_cases with h|h <;> rw [h] <;> norm_num
+  have hm : 0≤(k).mprime := by
+    have hp0 : 0<(k).rp := (D.chart p hp).hr₀
+    have hq0 : 0<(k).rq := (D.chart q hq).hr₀
+    dsimp [NativeCancelFieldAssembly.Parameters.mprime]
+    positivity
+  have hp0 : 0≤push := mul_nonneg hm (mul_nonneg
+    (CancelModel.βq_nonneg _ _ y) (CancelModel.ψq_nonneg _ _ y))
+  have hθ : 0≤θ := (ModelField.theta_pos (D.chart q hq).hr₀ y).le
+  have hv : 0≤v := sq_nonneg _
+  have hA : 0≤A := mul_nonneg ((k).middle.β_nonneg z) ((k).middle.ψ_nonneg z)
+  have hB : 0≤B := by
+    have hl : 0<(k).middle.lam := (CanonicalFullCancelConsts.middleParameters_lam_pos
+      (C:=⟨C,K⟩) hg hε hchart hlt)
+    have hn := (k).middle.hν
+    dsimp [B]
+    exact mul_nonneg (mul_nonneg (by norm_num) (mul_nonneg hl.le
+      (mul_nonneg ((k).middle.β'_nonneg z) ((k).middle.ψ'_nonneg z)))) (div_nonneg (by positivity) (by positivity))
+  have hax : qAxialRate k y=θ*u-C.σ*push+
+      (if z∈(k).middle.orientedTube then -2*A*θ*u-B*(v/(u^2+v))*u else 0) := by
+    rw [qAxialRate,uq_qModel D F hp hq hg hε hchart hlt C K y]
+    rw [CancelModel.norm_negPart_sq (D.chart q hq).hk C.data.hkq]
+    dsimp [u,v,θ,push,z,A,B,NativeMiddleField.Parameters.ζ]
+    split_ifs <;> ring
+  have hrq : (k).rq=(D.chart q hq).r₀ := rfl
+  have hpr : qPositiveRate k y= -θ+
+      (if z∈(k).middle.orientedTube then 2*A*θ-B*(u^2/(u^2+v)) else 0) := by
+    unfold qPositiveRate
+    split_ifs
+    · rw [qPositiveCoefficient,CancelModel.norm_negPart_sq (D.chart q hq).hk C.data.hkq]
+      dsimp [u,v,θ,push,z,A,B,NativeMiddleField.Parameters.ζ]
+      simp only [hrq]
+      ring
+    · simp [θ]
+  change C.σ*qAxialRate k y≤θ*(C.σ*u) ∧
+    2*u*qAxialRate k y*v+u^2*(2*qPositiveRate k y*v)≤0
+  rw [hax,hpr]
+  have hpush : 0≤C.σ*u*push := mul_nonneg hu hp0
+  by_cases hz : z∈(k).middle.orientedTube
+  · simp only [ite_eq_left hz]
+    have hden : 0≤u^2+v := add_nonneg (sq_nonneg _) hv
+    have hdec : 0≤2*A*θ*(C.σ*u)+B*(v/(u^2+v))*(C.σ*u) := by positivity
+    constructor
+    · nlinarith [hσ]
+    · by_cases hd : u^2+v=0
+      · have hu0 : u=0 := by nlinarith [sq_nonneg u]
+        simp [hu0]
+      · have he : 2*u*(θ*u-C.σ*push+(-2*A*θ*u-B*(v/(u^2+v))*u))*v+
+            u^2*(2*(-θ+(2*A*θ-B*(u^2/(u^2+v))))*v)=
+            -2*(C.σ*u*push)*v-2*B*u^2*v := by field_simp; ring
+        rw [he]
+        have hbprod : 0≤B*u^2*v := by positivity
+        nlinarith [mul_nonneg hpush hv]
+  · simp only [ite_eq_right hz]
+    constructor
+    · nlinarith [hσ]
+    · nlinarith [mul_nonneg hpush hv]
+end SameData
+end Poincare4D.NativeRelativeCriticalSwap.NativeQPositiveFaceCore

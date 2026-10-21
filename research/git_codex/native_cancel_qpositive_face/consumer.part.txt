@@ -1,0 +1,67 @@
+
+/-- Exact frozen raw q positive-region face consumer, with ONLY the DS202
+pointwise sign proposition as an explicit temporary hypothesis. -/
+theorem nativeQPositiveFaceTarget_of_hiFaceSign [T2Space P]
+    (Hsign : NativeQHiFaceSignTargets.nativeQHiFaceSignTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b)) :
+    nativeQPositiveFaceTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b) := by
+  intro p q D F hp hq hg ε hε hchart hlt C K G
+  dsimp only
+  intro Φ hcurve x hx
+  let k := GoodCancelConsts.parameters C K hg hε hchart hlt
+  have hxQ := positive_subset D F hp hq hg hε hchart hlt C K hx
+  obtain ⟨t,ht,hall,_hbefore,hface⟩ := NativeQRegionFirstFace.nativeQRegionFaceTarget_holds
+    D F hp hq hg hε hchart hlt C K G Φ hcurve x hxQ
+  refine ⟨t,ht,hall,?_⟩
+  rcases hface with hface|hface
+  · exact Or.inl hface
+  · right
+    obtain ⟨hy,hsq,hχ⟩ := q_inverse D F hp hq hg hε hchart hlt C K G (hall t ⟨ht,le_rfl⟩)
+    obtain ⟨huB,hT⟩ := hi₁_face D F hp hq hg hε hchart hlt C K G Hsign hy (by rw [hχ];exact hface)
+    rw [hχ] at hT
+    have hpos : 0<C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq ((D.chart q hq).χ.symm (Φ t x)) := by
+      have hs := (Hsign D F hp hq hg hε hchart hlt C K G).1
+      linarith [K.hδ]
+    have hprod := qNormProductSq_le_of_segment D F hp hq hg hε hchart hlt C K G Φ hcurve ht hall hpos
+    have hxbound : qNormProductSq C ((D.chart q hq).χ.symm x)≤qNormProductBound C K := by
+      obtain ⟨y,hy,rfl⟩ := hx
+      have hyQ : y∈qCoordinateRegion C K hg hε hchart hlt :=
+        ⟨by linarith [K.hδ,hy.1],hy.2.1,hy.2.2.1⟩
+      have hsq := (NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof
+        D F hp hq hg hε hchart hlt C K G).norm_sq_lt y hyQ
+      have hR := (k.norm_lt_rm_of_sq_lt_three_ε hq hsq).le.trans (D.hrm q hq).2
+      rw [(D.chart q hq).χ.left_inv ((D.chart q hq).hsrc y hR)]
+      exact hy.2.2.2
+    have hbound := hprod.trans hxbound
+    have hid := qNormProductSq_eq_ζ D F hp hq hg hε hchart hlt C K G hsq (by rw [hχ];exact hT)
+    rw [hχ] at hid
+    have hζ : ‖k.middle.ζ (Φ t x)‖≤K.δ' := by
+      by_contra hn
+      have hlt : K.δ'<‖k.middle.ζ (Φ t x)‖ := not_le.mp hn
+      have hs : K.δ'^2<‖k.middle.ζ (Φ t x)‖^2 :=
+        (pow_lt_pow_iff_left₀ K.hδ'.le (norm_nonneg _) two_ne_zero).2 hlt
+      have hm : 0<(‖k.middle.ζ (Φ t x)‖^2-K.δ'^2)*
+          (2*C.data.ν+‖k.middle.ζ (Φ t x)‖^2+K.δ'^2) :=
+        mul_pos (sub_pos.mpr hs) (by have := C.data.hν; positivity)
+      dsimp only [qNormProductBound] at hbound
+      nlinarith only [hid,hbound,hm]
+    have hheight : g (Φ t x)∈Icc (k.middle.c₁-k.middle.η/2) (k.middle.c₂+k.middle.η/2) := by
+      rw [hface]
+        exact (lo₂_lt_hi₁ D F hp hq hg hε hchart hlt C K G).le
+      · exact hface.le
+      · refine ⟨(D.chart q hq).χ.symm (Φ t x),⟨hpos.le,hy.2.1,hy.2.2,hbound⟩,hχ⟩
+    · rw [hface]
+      change k.middle.c₁-k.middle.η/2≤k.middle.c₂-k.middle.η/4 ∧
+        k.middle.c₂-k.middle.η/4≤k.middle.c₂+k.middle.η/2
+      have hLH := lo₂_lt_hi₁ D F hp hq hg hε hchart hlt C K G
+      change k.middle.c₁+k.middle.η/4<k.middle.c₂-k.middle.η/4 at hLH
+      constructor <;> linarith [k.middle.hη]
+    have hcarrier : Φ t x∈k.middle.carrier :=
+      (NativeMiddleCarrierCharacterization.mem_carrier_iff_of_mem_orientedTube
+        D F hq k.middle hg (Φ t x) hT).2 ⟨hheight,hζ⟩
+    refine ⟨hface,⟨hcarrier,?_,?_⟩,?_,hprod⟩
+    · rw [hface]
+      exact (lo₂_lt_hi₁ D F hp hq hg hε hchart hlt C K G).le
+    · exact hface.le
+    · exact ⟨(D.chart q hq).χ.symm (Φ t x),⟨hpos.le,hy.2.1,hy.2.2,hbound⟩,hχ⟩
+
+#print axioms nativeQPositiveFaceTarget_of_hiFaceSign

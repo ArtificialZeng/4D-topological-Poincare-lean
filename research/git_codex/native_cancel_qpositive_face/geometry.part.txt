@@ -1,0 +1,100 @@
+
+/-- The raw chart/gap buffers put the hi₁ face inside the real middle slab. -/
+theorem lo₂_lt_hi₁ : (k).middle.lo₂<(k).middle.hi₁ := by
+  have buf := CancellationBufferTargets.nativeCancellationBuffers D F hg hp hq hε hchart hlt
+  have h1 := buf.eta_left
+  have h2 := buf.eta_right
+  change bufferEta D hp hq ε<lowerEps D hp ε-(D.chart p hp).r₀^2/2 at h1
+  change bufferEta D hp hq ε<upperEps D hq ε-(D.chart q hq).r₀^2/2 at h2
+  change g p+C.data.γ+bufferEta D hp hq ε/4<g q-C.data.ν-bufferEta D hp hq ε/4
+  rw [C.gamma_eq,C.nu_eq]
+  dsimp only [lowerEps,upperEps] at h1 h2 ⊢
+  nlinarith only [h1,h2,hlt]
+
+/-- Literal hi₁ face: sign supplied only by the explicit DS202 proposition;
+the actual old-flow tube and orientation are proved here from raw geometry. -/
+theorem hi₁_face
+    (Hsign : NativeQHiFaceSignTargets.nativeQHiFaceSignTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b))
+    {y : Fin 5→ℝ} (hy : y∈qCoordinateRegion C K hg hε hchart hlt)
+    (hf : g ((D.chart q hq).χ y)=(k).middle.hi₁) :
+    (k).uB≤C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq y ∧
+      (D.chart q hq).χ y∈(k).middle.orientedTube := by
+  have hs := Hsign D F hp hq hg hε hchart hlt C K G
+  have hsign := hs.2 y hy hf
+  have hsq := (NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof
+    D F hp hq hg hε hchart hlt C K G).norm_sq_lt y hy
+  have hη := (k).middle.hη
+  have hband : g ((D.chart q hq).χ y)∈Ioo ((k).middle.c₁-(k).middle.η) ((k).middle.c₂+(k).middle.η) := by
+    rw [hf]
+    have hl := lo₂_lt_hi₁ D F hp hq hg hε hchart hlt C K G
+    change (k).middle.c₁+(k).middle.η/4<(k).middle.c₂-(k).middle.η/4 at hl
+    constructor <;> change _ < _ <;> dsimp only [NativeMiddleField.Parameters.hi₁] <;> linarith
+  have he₁ : ε/2<C.data.γ := by
+    rw [C.gamma_eq]
+    dsimp [lowerEps]
+    nlinarith [sq_pos_of_pos (D.chart p hp).hr₀]
+  have he₂ : ε/2<C.data.ν := by
+    rw [C.nu_eq]
+    dsimp [upperEps]
+    nlinarith [sq_pos_of_pos (D.chart q hq).hr₀]
+  have hηε : (k).middle.η<ε/2 := by
+    have buf := CancellationBufferTargets.nativeCancellationBuffers D F hg hp hq hε hchart hlt
+    have hh := buf.eta_right
+    change bufferEta D hp hq ε<upperEps D hq ε-(D.chart q hq).r₀^2/2 at hh
+    change bufferEta D hp hq ε<ε/2
+    dsimp only [upperEps] at hh
+    nlinarith [sq_nonneg (D.chart q hq).r₀]
+  have hstay := NativeQChartZTargets.flow_segment_mem_qChartBall_of_raw
+    (F:=F) (hq:=hq) hg hε (hchart q hq).2 he₁ he₂ hηε
+    (show (k).middle.c₁=g p+C.data.γ from rfl)
+    (show (k).middle.c₂=g q-C.data.ν from rfl) hlt hsq hband
+  have hT : (D.chart q hq).χ y∈nativeTransverseTube F hq
+      ((k).middle.c₁-(k).middle.η) ((k).middle.c₂+(k).middle.η) (k).middle.c₂ :=
+    ⟨hband,hstay _ right_mem_uIcc⟩
+  have hσ0 : C.σ≠0 := by rcases C.sigma_cases with h|h <;> rw [h] <;> norm_num
+  have hyR := ((k).norm_lt_rm_of_sq_lt_three_ε hq hsq).le.trans (D.hrm q hq).2
+  have hsymm := (D.chart q hq).χ.left_inv ((D.chart q hq).hsrc y hyR)
+  have hp : 0<C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq y :=
+    lt_of_lt_of_le (lt_trans (by linarith [K.hδ] : 0<2*K.δ) hs.1) hsign
+  have hq : g ((D.chart q hq).χ y)<g q := by
+    rw [hf]
+    change g q-C.data.ν-(k).middle.η/4<g q
+    linarith [C.data.hν]
+  have horient := (NativeQAxisGeometry.orientation_projection_iff F (hq:=hq) hg C.data.hkq hσ0
+    (k).middle.hc₂ab.le ((k).middle.hreg hband) hq
+    (by rw [(k).middle.hc₂]; linarith [(k).middle.hν]) hstay).1
+      (by rwa [hsymm])
+  exact ⟨hsign,hT,horient⟩
+
+/-- On the actual transverse tube, coordinate-product transport identifies
+the q norm product with the original ζ-normal quantity. -/
+theorem qNormProductSq_eq_ζ {y : Fin 5→ℝ} (hy : morseNorm 5 y^2<3*ε)
+    (hT : (D.chart q hq).χ y∈(k).middle.orientedTube) :
+    ‖(k).middle.ζ ((D.chart q hq).χ y)‖^2*
+      (2*C.data.ν+‖(k).middle.ζ ((D.chart q hq).χ y)‖^2)=qNormProductSq C y := by
+  have hstay := NativeQStayCheckpoint.native_qstay_from_original D F hg hp hq hε hchart hlt hy hT.1
+  have hstayπ := NativeQScaleTargets.flow_segment_pi_mem_qChartBall F (hq:=hq) hstay
+  have hyR := ((k).norm_lt_rm_of_sq_lt_three_ε hq hy).le.trans (D.hrm q hq).2
+  have hsymm := (D.chart q hq).χ.left_inv ((D.chart q hq).hsrc y hyR)
+  let w := nativeTransverseCoordinates F hq (k).middle.c₂ ((D.chart q hq).χ y)
+  have hprod : ∀ i j, negPart (D.chart q hq).hk y i*posPart (D.chart q hq).hk y j=
+      negPart (D.chart q hq).hk w i*posPart (D.chart q hq).hk w j := by
+    intro i j
+    have H := QChartTransport.product_w_eq F hq (k).middle.hν hT.1 hstayπ i j
+    rwa [hsymm] at H
+  have hQ : qNormProductSq C y=‖negPart (D.chart q hq).hk w‖^2*‖posPart (D.chart q hq).hk w‖^2 := by
+    unfold qNormProductSq
+    rw [EuclideanSpace.real_norm_sq_eq,EuclideanSpace.real_norm_sq_eq,
+      EuclideanSpace.real_norm_sq_eq,EuclideanSpace.real_norm_sq_eq,
+      Finset.sum_mul,Finset.sum_mul]
+    apply Finset.sum_congr rfl
+    intro i _
+    rw [Finset.mul_sum,Finset.mul_sum]
+    apply Finset.sum_congr rfl
+    intro j _
+    rw [← mul_pow,← mul_pow,hprod i j]
+  have hw := TransverseField.normSq_negPart_w F hq hg (k).middle.hc₂ (k).middle.hreg (k).middle.hc₂ab hT.1
+  rw [hQ,hw]
+  change ‖(k).middle.ζ ((D.chart q hq).χ y)‖^2*(2*C.data.ν+‖(k).middle.ζ ((D.chart q hq).χ y)‖^2)=
+    (‖(k).middle.ζ ((D.chart q hq).χ y)‖^2+2*C.data.ν)*‖(k).middle.ζ ((D.chart q hq).χ y)‖^2
+  ring

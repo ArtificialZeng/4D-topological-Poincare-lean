@@ -1,0 +1,68 @@
+
+variable (G : NativeGood C K hg hε hchart hlt)
+
+theorem positive_subset : qPositiveRegion C K hg hε hchart hlt⊆qRegion C K hg hε hchart hlt := by
+  rintro x ⟨y,hy,rfl⟩
+  exact ⟨y,⟨by linarith [hy.1,K.hδ],hy.2.1,hy.2.2.1⟩,rfl⟩
+
+theorem q_inverse {z : CappedCylinder (U:Set P)} (hz : z∈qRegion C K hg hε hchart hlt) :
+    (D.chart q hq).χ.symm z∈qCoordinateRegion C K hg hε hchart hlt ∧
+    morseNorm 5 ((D.chart q hq).χ.symm z)^2<3*ε ∧
+    (D.chart q hq).χ ((D.chart q hq).χ.symm z)=z := by
+  obtain ⟨y,hy,rfl⟩ := hz
+  have geo := NativeQRegionGeometryRecovery.nativeQRegionGeometryTarget_proof D F hp hq hg hε hchart hlt C K G
+  have hsq := geo.norm_sq_lt y hy
+  have hR := ((k).norm_lt_rm_of_sq_lt_three_ε hq hsq).le.trans (D.hrm q hq).2
+  rw [(D.chart q hq).χ.left_inv ((D.chart q hq).hsrc y hR)]
+  exact ⟨hy,hsq,rfl⟩
+
+/-- Actual interval estimate. The positive endpoint forces positive signed
+axial coordinate on the whole segment; no sign or monotonicity certificate is
+an input. The derivative is the real DS196/DS198 derivative of the given Φ. -/
+theorem qNormProductSq_le_of_segment
+    (Φ : Flow ℝ (CappedCylinder (U:Set P)))
+    (hcurve : ∀ z, IsMIntegralCurve (fun t=>Φ t z) (k).field)
+    {x : CappedCylinder (U:Set P)} {t : ℝ} (ht : 0≤t)
+    (hall : ∀ s∈Icc 0 t, Φ s x∈qRegion C K hg hε hchart hlt)
+    (hpos : 0<C.σ*CancelModel.uq (D.chart q hq).hk C.data.hkq ((D.chart q hq).χ.symm (Φ t x))) :
+    qNormProductSq C ((D.chart q hq).χ.symm (Φ t x))≤qNormProductSq C ((D.chart q hq).χ.symm x) := by
+  let y := fun s : ℝ => (D.chart q hq).χ.symm (Φ s x)
+  let u := fun s : ℝ => CancelModel.uq (D.chart q hq).hk C.data.hkq (y s)
+  let v := fun s : ℝ => ‖posPart (D.chart q hq).hk (y s)‖^2
+  have hb : ∀ s∈Icc 0 t, Φ s x∈(D.chart q hq).χ '' {z | morseNorm 5 z^2<3*ε} := by
+    intro s hs
+    obtain ⟨_,hsq,hχ⟩ := q_inverse D F hp hq hg hε hchart hlt C K G (hall s hs)
+    exact ⟨y s,hsq,hχ⟩
+  have hd := fun s hs => NativeQChartFlowODERecovery.nativeQChartFlowODETarget_holds
+    D F hp hq hg hε hchart hlt ⟨C,K⟩ Φ hcurve x s (hb s hs)
+  obtain ⟨M,hM⟩ := (isCompact_morseNorm_le (Real.sqrt (3*ε))).exists_bound_of_continuousOn
+    (ModelField.continuous_theta (D.chart q hq).hr₀).continuousOn
+  have hθ : ∀ s∈Icc 0 t, ModelField.theta (k).rq (y s)≤M := by
+    intro s hs
+    have hsq := (q_inverse D F hp hq hg hε hchart hlt C K G (hall s hs)).2.1
+    have hm := hM (y s) (Real.le_sqrt_of_sq_le hsq.le)
+    exact (le_abs_self _).trans hm
+  have hsign : ∀ s∈Icc 0 t, 0<C.σ*u s := by
+    intro s hs
+    by_contra hn
+    have h0 : C.σ*u s≤0 := not_lt.mp hn
+    have hnpos := nonpos_of_deriv_le_mul (K:=M)
+      (h:=fun r => C.σ*u r) (h':=fun r => C.σ*qAxialRate (k) (y r))
+      (fun r hr => ((hd r ⟨hs.1.trans hr.1,hr.2⟩).2.2).const_mul C.σ) h0
+      (fun r hr hu => ((rate_bounds D F hp hq hg hε hchart hlt C K (y r) hu).1).trans
+        (mul_le_mul_of_nonneg_right (hθ r ⟨hs.1.trans hr.1,hr.2⟩) hu))
+    exact not_le.mpr hpos (hnpos t ⟨hs.2,le_rfl⟩)
+  have hder : ∀ s∈Icc 0 t, HasDerivAt (fun r => u r^2*v r)
+      (2*u s*qAxialRate (k) (y s)*v s+u s^2*(2*qPositiveRate (k) (y s)*v s)) s := by
+    intro s hs
+    have H := ((hd s hs).2.2.fun_pow 2).mul (hd s hs).2.1
+    convert H using 1 <;> dsimp [u,v,y] <;> ring
+  have hanti : AntitoneOn (fun r => u r^2*v r) (Icc 0 t) := by
+    refine antitoneOn_of_hasDerivWithinAt_nonpos (convex_Icc 0 t)
+      (fun s hs => (hder s hs).continuousAt.continuousWithinAt)
+      (fun s hs => (hder s (interior_subset hs)).hasDerivWithinAt) ?_
+    intro s hs
+    exact (rate_bounds D F hp hq hg hε hchart hlt C K (y s) (hsign s (interior_subset hs)).le).2
+  have H := hanti ⟨le_rfl,ht⟩ ⟨ht,le_rfl⟩ ht
+  simpa only [u,v,y,qNormProductSq,CancelModel.norm_negPart_sq (D.chart q hq).hk C.data.hkq,
+    Φ.map_zero_apply] using H
