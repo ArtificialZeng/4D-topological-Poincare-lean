@@ -1,0 +1,94 @@
+{
+  "status": "AUTHOR_COMPILED_ALL4_PLUS2_SEED_STD3_SAFETY_PASS",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab",
+  "proof_commit": null,
+  "independent_semantic_review": "PENDING",
+  "human_expert": "NOT_REVIEWED",
+  "original_theorem": "NOT_COMPLETE",
+  "owned_count": 4,
+  "seed_count": 2,
+  "all_audited_count": 6,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety": "All new main declarations incl private/generated plus both named seed declarations; no axiom/unsafe/partial/implementedBy",
+  "records": {
+    "NativeCompactGradientSlab": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/source/NativeCompactGradientSlab.lean",
+      "source_sha256": "328c4795e947b1a6cb0ac35e104ab8a43475e1dab23d4112b74eda10769749dd",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/build/NativeCompactGradientSlab-002.json",
+      "receipt_sha256": "905cf9f43de82cece884b30309aae16c1f0760c527c94660909ef83de7fcf71f",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/build/NativeCompactGradientSlab-002.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit_code": 0,
+      "seconds": 6.777612375
+    },
+    "AuditCompactGradientSlab": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/source/AuditCompactGradientSlab.lean",
+      "source_sha256": "355974d5830b14ce22a002d03217e6c5bcb51d3afd911315147f468937dccede",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/build/AuditCompactGradientSlab-001.json",
+      "receipt_sha256": "bb2fa3b630af6c359a5ba92746dd990a4c65b439d85508d729d677931e28d4a9",
+      "log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_compact_gradient_slab/build/AuditCompactGradientSlab-001.log",
+      "log_sha256": "e01e787a7fe25030ea96efc17241008a19235451894d933421aaab7279d91e33",
+      "exit_code": 0,
+      "seconds": 66.062516084
+    }
+  },
+  "main_theorem": "Poincare4D.NativeRelativeCriticalSwap.NativeCompactGradientSlab.isCompact_heightSlab",
+  "exact_API": "isCompact_heightSlab D hg {c d} (hac : a<=c) (hdb : d<=b) : IsCompact (g preimage Icc c d)",
+  "generic_crit": true,
+  "manifold": "same actual native capped-cylinder fiveModel",
+  "supplied_inputs_only": [
+    "actual original GradientLikeStrip D",
+    "global smooth original g",
+    "a<=c",
+    "d<=b"
+  ],
+  "weaker_API": "isCompact_heightSlab_of_continuous D (hg : Continuous g) hac hdb",
+  "additional_compactSlab_or_properness_or_flow_or_c_le_d_or_T2_input": false,
+  "mechanism": [
+    "outside tsupport D.V, D.V x=0 and hence dfV=0",
+    "D.neg on whole closed original strip contradicts this unless x is critical",
+    "slab contained in compact tsupport D.V union finite original crit",
+    "global continuity makes the slab closed, hence compact closed subset"
+  ],
+  "seed_consumer": "same actual NativeCancelFieldAssembly.Parameters carrier and field tsupport compact, using only honest middle endpoint bounds",
+  "seed_endpoint_bounds_remain_explicit": [
+    "a<=middle.c1-middle.eta/2",
+    "middle.c2+middle.eta/2<=b"
+  ],
+  "remaining_typed_obstruction": null,
+  "dependencies": {
+    "assembly": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_field_assembly/source/NativeCancelFieldAssembly.lean",
+      "source_sha256": "1aa6c5c372df15c9f316bc52a10dc5f39817aa3170d217cefbc890df585f71d0",
+      "selected_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_field_assembly/build/NativeCancelFieldAssembly-005.json",
+      "receipt_sha256": "4364c0d299fd8266da42da3617f2188bb03f5a70a693108a0ac0e49bde4646e0",
+      "exit_code": 0,
+      "object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_field_assembly/objects/NativeCancelFieldAssembly.olean",
+      "object_sha256": "36f645014cf64a2fa930e0caf56411d3f4cea198fa02d23fdcda5e2b7cb2a04a",
+      "source_matches_receipt": true
+    },
+    "original_structure": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Strip/Foundations/GradientLike.lean",
+      "source_sha256": "08851c0dc3249b0a3d59e1c30cbb123057b2f4f7c0669cb29bdbc3001fd4a4f5",
+      "compact_field_line": 563,
+      "neg_field_line": 575,
+      "structure_start_line": 559,
+      "dfV_definition_line": 72
+    },
+    "old_sources_modified_or_rebuilt": false,
+    "git_commit_to_blob_checked": false
+  },
+  "only_new_math_compiled_and_audited": true,
+  "old_math_modified_or_rebuilt": false,
+  "no_git_state_ui_model_or_foreign_mutations": true,
+  "not_proved": [
+    "existence of original D from new weaker hypotheses",
+    "root canonical S wrapper",
+    "complete cancellation or 0/1 elimination",
+    "original Freedman theorem"
+  ]
+}
