@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsGeometry.lean:84:4: error: Tactic `rfl` failed: The left-hand side
+  { asHom := (Path.Homotopic.Quotient.map a.asHom ↑e).cast ⋯ ⋯ }.asHom
+is not definitionally equal to the right-hand side
+  ((FundamentalGroup.map (↑e) x) a).asHom
+
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+x : X
+a : FundamentalGroup X x
+⊢ { asHom := (Path.Homotopic.Quotient.map a.asHom ↑e).cast ⋯ ⋯ }.asHom = ((FundamentalGroup.map (↑e) x) a).asHom
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsGeometry.lean:86:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Function.Bijective ⇑(FundamentalGroup.mapOfEq e.toHomotopyEquiv.toFun ⋯)
+but is expected to have type
+  Function.Bijective ⇑(FundamentalGroup.map (↑e) x)

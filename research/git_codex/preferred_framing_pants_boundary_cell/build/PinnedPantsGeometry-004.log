@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/PinnedPantsGeometry.lean:88:2: error: Tactic `subst` failed: 'x' occurs at
+  e.symm (e x)
+
+X : Type u_1
+Y : Type u_2
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+e : X ≃ₜ Y
+x : X
+f : C(X, Y) := ↑e
+g : C(Y, X) := ↑e.symm
+hfg : Function.LeftInverse ⇑g ⇑f
+hgf : Function.LeftInverse ⇑f ⇑g
+a : FundamentalGroup Y (↑e x)
+hi : Function.LeftInverse ⇑(FundamentalGroup.mapOfEq f ⋯) ⇑(FundamentalGroup.map g (e x))
+ht : e.symm (e x) = x
+⊢ ∃ a_1, (FundamentalGroup.map (↑e) x) a_1 = a

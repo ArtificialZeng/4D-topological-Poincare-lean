@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryMaps.lean:47:79: error: don't know how to synthesize placeholder for argument `hp`
+context:
+⊢ ∀ (x : { x // x ∈ planarModel 3 }), ((2 / 3) • Subtype.val) x ∈ outsideBase
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryMaps.lean:51:2: error: 'change' tactic failed, pattern
+  (2 / 3) • planarCircleMap 3 0 z = ?m.26
+is not definitionally equal to target
+  ↑(scaledPants ((closedPantsCircle 0) z)) = 2 • ↑z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryMaps.lean:61:2: error: 'change' tactic failed, pattern
+  (2 / 3) • planarCircleMap 3 (holeIndex b) z = ?m.34
+is not definitionally equal to target
+  ↑(scaledPants ((closedPantsCircle (holeIndex b)) z)) = GlobalSelfPlumbing.center b + (1 / 3) • ↑z⁻¹
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/preferred_framing_pants_boundary_cell/source/ActualPantsBoundaryMaps.lean:155:4: error: Type mismatch: After simplification, term
+  Eq.symm (scaledPants_hole b z)
+ has type
+  GlobalSelfPlumbing.center b + ↑(1 / 3) * (↑z)⁻¹ = ↑(scaledPants ((closedPantsCircle (holeIndex b)) z))
+but is expected to have type
+  GlobalSelfPlumbing.center b + 1 / 3 * (↑z)⁻¹ = ↑(scaledPants ((closedPantsCircle (holeIndex b)) z))

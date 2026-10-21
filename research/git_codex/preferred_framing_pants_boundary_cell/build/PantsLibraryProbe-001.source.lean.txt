@@ -1,0 +1,3 @@
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalFinitePantsRelations
+#print GC.Seifert.exists_closedPants_boundary_generators
+#print axioms GC.Seifert.exists_closedPants_boundary_generators
