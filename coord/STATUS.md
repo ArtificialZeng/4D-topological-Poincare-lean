@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T12:09:26.853001+00:00
+Updated: 2026-10-21T12:12:25.439675+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -930,10 +930,11 @@ External reservation CX-NATIVE-NORMAL-CHART-INTERIOR: AUTHOR_COMPILED —
 External reservation development-pull-7fb1ab3b7e0a4785aa3e9cf19c3faf27: HANDED_OFF — Host handoff blocked; WIP preserved: Unlisted changed Lean source in the task scope
 External reservation CL-NATIVE-TRANSVERSE-FIELD: AUTHOR_COMPILED — 
 External reservation development-pull-0c4fdcee970b4d8dbcccf26d9783bc43: HANDED_OFF — Author compiled 6f8246f34a64ec12eca5f6b72e4c61ea07151ec6
-External reservation DS-185-NATIVE-CANCEL-SUPPORT: ACTUAL_HELPERS_COMPILED_EXTEND_TARGET — 
+External reservation DS-185-NATIVE-CANCEL-SUPPORT: ROOT_GATE_ADMINISTRATIVE_RECOVERY — 
 External reservation development-pull-c1052867eb944db58b656858c81eeef1: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/READY_FOR_COMMIT.json'
 External reservation development-pull-5f2b16a3c5d74d268c7a549e2887a748: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-185-native-cancel-support/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-LEVEL-TRANSITION: EXACT_SUCCESSOR_READY — 
+External reservation development-pull-267c298587794879a229bcb29425f490: HANDED_OFF — Author compiled 91a34d54405f058cd0af327a24d957fcdc29b767
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
