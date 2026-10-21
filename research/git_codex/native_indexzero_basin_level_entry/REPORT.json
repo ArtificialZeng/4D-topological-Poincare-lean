@@ -1,0 +1,61 @@
+{
+  "status": "READY_AUTHOR_PASS",
+  "checkpoint": "actual native index-zero basin height entry",
+  "principal": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_indexzero_basin_level_entry/source/NativeIndexZeroBasinLevelEntry.lean",
+  "source_sha256": "e243438e5dabc9543a31aa62a56b8661936c21afee67132adeee67b00833d345",
+  "full_name": "Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_modelBall_of_mem_indexZeroBasin",
+  "compiler": "official Lean 4.35.0 darwin_aarch64",
+  "main_receipt": "build/NativeIndexZeroBasinLevelEntry-003.json",
+  "single_new_gate": "build/AuditIndexZeroBasinLevelEntry-001.json",
+  "all_owned_declarations": 4,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unsafe_partial_implementedBy_owned_axioms": "NONE",
+  "independent_semantics": "NOT_REVIEWED",
+  "human_expert": "NOT_REVIEWED",
+  "original_freedman": "NOT_COMPLETE",
+  "scope": {
+    "manifold": "same actual W=CappedCylinder U",
+    "actual_input": "D:GradientLikeStrip fiveModel g a b crit and F:RelativeGradientFlow D",
+    "function_input": "ContMDiff fiveModel realModel infinity g",
+    "point_inputs": [
+      "p in crit",
+      "actual chart index k(p)=0",
+      "z in F.indexZeroBasin p",
+      "2*(g(z)-g(p))<D.rm(p)^2"
+    ],
+    "actual_output": "z in original chart chi(p) image {y|morseNorm(5,y)<D.rm(p)}"
+  },
+  "proof": [
+    "unfold the genuine native basin and choose an actual nonnegative hitting time s",
+    "reverse the actual continuous flow on [0,s] and take the first exit from the open model ball",
+    "use actual F.f_flow_le and index-zero Morse normal form to bound the pre-exit radius by sqrt(2*(g(z)-g(p)))",
+    "this radius is strictly below rm; compactness of its chart image forces the first exit to remain in the open model ball"
+  ],
+  "reference": [
+    {
+      "path": "stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Strip/Substrip.lean",
+      "lines": "99-157"
+    },
+    {
+      "path": "stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Cancellation/Setup/Isolate.lean",
+      "lines": "975-984",
+      "use": "private pure topological first-time helper"
+    },
+    {
+      "path": "stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Cancellation/Setup/Isolate.lean",
+      "lines": "836-843",
+      "use": "inline index-zero normal-form calculation"
+    }
+  ],
+  "limits": [
+    "No Boundaryless or hardcoded reference flow",
+    "No duplicated global basin attraction or radial-ray producer",
+    "No new function, strip, flow, entry certificate, cancellation, product or DET conclusion assumed",
+    "No final restriction/cancellation theorem or original Freedman completion"
+  ],
+  "concrete_defects": []
+}

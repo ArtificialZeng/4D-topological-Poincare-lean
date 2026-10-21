@@ -1,0 +1,25 @@
+AUDIT	_private.NativeIndexZeroBasinLevelEntry.0.Poincare4D.NativeRelativeCriticalSwap.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.NativeIndexZeroBasinLevelEntry.0.Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.exists_first_time	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_modelBall_of_mem_indexZeroBasin	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_modelBall_of_mem_indexZeroBasin._proof_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeIndexZeroBasinLevelEntry	4
+COUNT	4
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_modelBall_of_mem_indexZeroBasin : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {crit : Finset ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b crit}
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D),
+  ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+    ∀ {p : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} {hp : p ∈ crit},
+      (D.chart p hp).k = 0 →
+        ∀ {z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+          z ∈ F.indexZeroBasin p hp →
+            2 * (g z - g p) < D.rm p hp ^ 2 →
+              z ∈
+                ↑(D.chart p hp).χ '' {y | DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 y < D.rm p hp}
+'Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow.mem_modelBall_of_mem_indexZeroBasin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

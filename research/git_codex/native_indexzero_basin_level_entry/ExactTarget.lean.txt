@@ -1,0 +1,6 @@
+theorem mem_modelBall_of_mem_indexZeroBasin
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    {p : CappedCylinder (U:Set P)} {hp : p∈crit} (hk : (D.chart p hp).k=0)
+    {z : CappedCylinder (U:Set P)} (hz : z∈F.indexZeroBasin p hp)
+    (hgz : 2*(g z-g p)<D.rm p hp^2) :
+    z∈(D.chart p hp).χ '' {y | morseNorm 5 y<D.rm p hp}
