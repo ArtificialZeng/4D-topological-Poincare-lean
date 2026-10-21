@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:2:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.NativeBoundaryFlow.TangentToEnds`
+def Poincare4D.NativeRelativeCriticalSwap.toNativeField : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        ((x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+            TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x) →
+          (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+            TangentSpace Poincare4D.NativeComparisonTransport.nativeModel x :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} V x =>
+  (mfderiv% ⇑(Poincare4D.NativeRelativeCriticalSwap.modelChange U).symm x) (V x)
+Poincare4D.NativeBoundaryFlow.exists_capped_global_integralCurve.{u_1} {P : Type u_1} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P)
+  (V :
+    (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+      TangentSpace ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) z)
+  (hV :
+    ContMDiff ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+      ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)).tangent ↑⊤ fun z =>
+      ⟨z, V z⟩)
+  (htan : Poincare4D.NativeFlow.TangentToEnds U V) (hc : IsCompact (tsupport V))
+  (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) : ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ V

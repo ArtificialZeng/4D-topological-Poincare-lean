@@ -1,0 +1,19 @@
+def Poincare4D.BoundaryCompatibleSeed.height.{u} : {P : Type u} →
+  [inst : TopologicalSpace P] → (U : TopologicalSpace.Opens P) → ↑(Poincare4D.BoundaryCompatibleSeed.W U) → ℝ :=
+fun {P} [TopologicalSpace P] U z => ↑(↑z).2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:3:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BoundaryCompatibleSeed.height_bottom`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BoundaryCompatibleSeed.height_top`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BoundaryCompatibleSeed.contMDiff_height`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BoundaryCompatibleSeed.height_contMDiff`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_complete_flow/source/Probe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `IsMIntegralCurve.hasDerivAt`
+HasMFDerivAt.comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''}
+  {f' : TangentSpace I x →L[𝕜] TangentSpace I' (f x)} {g' : TangentSpace I' (f x) →L[𝕜] TangentSpace I'' (g (f x))}
+  (hg : HasMFDerivAt% g (f x) g') (hf : HasMFDerivAt% f x f') : HasMFDerivAt% (g ∘ f) x (g' ∘SL f')
+NormedSpace.fromTangentSpace.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (v : E) : TangentSpace (modelWithCornersSelf 𝕜 E) v ≃L[𝕜] E

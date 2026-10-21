@@ -1,0 +1,28 @@
+def Poincare4D.NativeFlow.TangentToEnds.{u_1} : {P : Type u_1} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      (U : TopologicalSpace.Opens P) →
+        ((z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) →
+            TangentSpace ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1))
+              z) →
+          Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] U V =>
+  ∀ z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U),
+    (NormedSpace.fromTangentSpace (Poincare4D.BoundaryCompatibleSeed.height U z))
+        ((mfderiv% (Poincare4D.BoundaryCompatibleSeed.height U) z) (V z)) =
+      0
+Poincare4D.NativeRelativeCriticalSwap.toNativeField_smooth {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  {U : TopologicalSpace.Opens P}
+  (V :
+    (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x)
+  (hV :
+    ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel Poincare4D.ProperMorseHandleCharts.fiveModel.tangent ↑⊤
+      fun x => ⟨x, V x⟩) :
+  ContMDiff Poincare4D.NativeComparisonTransport.nativeModel Poincare4D.NativeComparisonTransport.nativeModel.tangent ↑⊤
+    fun x => ⟨x, Poincare4D.NativeRelativeCriticalSwap.toNativeField V x⟩
+Poincare4D.NativeRelativeCriticalSwap.toNativeField_compact {P : Type} [TopologicalSpace P]
+  [ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  (V :
+    (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → TangentSpace Poincare4D.ProperMorseHandleCharts.fiveModel x)
+  (hc : IsCompact (tsupport V)) : IsCompact (tsupport (Poincare4D.NativeRelativeCriticalSwap.toNativeField V))

@@ -1,0 +1,37 @@
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.canonical_field_complete	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.complete_of_end_agreement	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	_private.research.git_codex.native_cancel_complete_flow.source.NativeCancelCompleteFlow.0.Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.fiveIsManifold	true	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.old_field_tangent	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	NativeCancelCompleteFlow	4
+COUNT	4
+NATIVE_CANCEL_COMPLETE_FLOW_ALL_OWNED_STD3_SAFETY_PASS
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.old_field_tangent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.complete_of_end_agreement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.canonical_field_complete' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlowAudit.exact_raw_same_field_completeness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.NativeRelativeCriticalSwap.NativeCancelCompleteFlow.canonical_field_complete : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+  {p q : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  (D : DifferentialGeometry.Topology.GradientLikeStrip Poincare4D.ProperMorseHandleCharts.fiveModel g a b {p, q})
+  (F : Poincare4D.NativeRelativeCriticalSwap.RelativeGradientFlow D) (hp : p ∈ {p, q}) (hq : q ∈ {p, q})
+  (hg : ContMDiff Poincare4D.ProperMorseHandleCharts.fiveModel 𝓘(ℝ, ℝ) ∞ g) {ε : ℝ} (hε : 0 < ε)
+  (hchart :
+    ∀ (r : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (hr : r ∈ {p, q}),
+      (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+  (hlt : g p + 2 * ε < g q)
+  (C : Poincare4D.NativeRelativeCriticalSwap.CanonicalCancelConsts.CanonicalFullCancelConsts D F hp hq ε),
+  have k :=
+    Poincare4D.NativeRelativeCriticalSwap.NativeCancelOutsideTargets.canonicalFieldParameters D F hp hq hg hε hchart hlt
+      C;
+  ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), ∃ γ, γ 0 = x ∧ IsMIntegralCurve γ k.field
+NATIVE_CANCEL_COMPLETE_FLOW_EXACT_RAW_CONSUMER_PASS
