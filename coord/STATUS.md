@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T11:03:11.592781+00:00
+Updated: 2026-10-21T11:08:38.882169+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS182 uniqueconstructor fixedfc4bccc7; now actual final two-critical restriction DS183, consumed by Codex q/p assembly. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS183 actuallycompiledc639314d consumed; DS184 actual native buffers/regular-tube/compact-cut-margin supplier next. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-CANCELLATION-TRANSIT | claude | READY | Observe actual existing-session ACK and source activity; no duplicate model. |
+| DS-184-NATIVE-CANCELLATION-BUFFERS | deepseek | READY | Actual new cancellation buffer/regular tube proof, no duplicated isolation. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -923,6 +924,7 @@ External reservation DS-183-NATIVE-ISOLATED-RESTRICTION: EXACT_GUIDED_COMPILER_R
 External reservation development-pull-e7ab5f52a3ed400987dab192943fe099: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-183-native-isolated-restriction/READY_FOR_COMMIT.json'
 External reservation CL-NATIVE-CANCELLATION-TRANSIT: EXACT_SUCCESSOR_READY — 
 External reservation development-pull-ebb7e6941ded4de3aa091a3df981b599: HANDED_OFF — Author compiled c639314d3ff20d5b0069d9997229c05dda49343b
+External reservation DS-184-NATIVE-CANCELLATION-BUFFERS: EXACT_SUCCESSOR_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
