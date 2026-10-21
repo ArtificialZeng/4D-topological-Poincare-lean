@@ -1589212,6 +1589212,13 @@
       "kind": "dsh_host_handoff_blocked",
       "task": "DS-163-ACTUAL-LITERAL-CELL-FRONTIER",
       "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-21T01:18:40.213499+00:00",
+      "kind": "root_exact_compiler_guidance",
+      "task": "DS-163-ACTUAL-LITERAL-CELL-FRONTIER",
+      "root_source_edit": false,
+      "retry_kind": "bounded different precise compiler-repair context"
     }
   ],
   "milestones": [
@@ -1590139,7 +1590146,7 @@
       "deepseek": 5
     }
   },
-  "updated_at": "2026-10-21T01:11:59.640552+00:00",
+  "updated_at": "2026-10-21T01:18:40.213544+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1626645,17 +1626652,17 @@
           "candidate_sha": "afdba958fa4d4b3db584300adac587d58613bb1f"
         }
       ],
-      "state": "BLOCKED",
-      "status": "EXACT_ORIGINAL_CELL_BOUNDARY_COVER_FOR_MARKED_PRODUCT",
+      "state": "READY",
+      "status": "EXACT_FIRST_COMPILER_REPAIR_AFTER_FULL_DRAFT",
       "spec_approved": true,
       "proof_accepted": false,
       "obligation_key": "actual-literal-positive-targetcell-ambient-frontier-equals-full-marked-face-union",
-      "prompt_path": "coord/dispatch/deepseek-actual-literal-cell-frontier/PROMPT.txt",
+      "prompt_path": "coord/dispatch/deepseek-actual-literal-cell-frontier/REPAIR-1.txt",
       "theorem_statement": "# DS163: actual ambient frontier of the ORIGINAL literal target cell\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/. Mathematical author DeepSeek; root handles Git. DS161 and DS162 are completed and consumed; no old task restart or duplicate corner/floor image. Codex currently owns inner/outer 2D marked boundary maps and central edges in separate scopes. Your exact frontier cover is a missing input for their final 3D marked boundary assembly, not a model sphere wrapper.\n\nFrozen dependency afdba958fa4d4b3db584300adac587d58613bb1f. Import ActualMarkedQuadrantFlattening; environment is ready and dependency objects already built. Module ActualLiteralCellFrontier, namespace Poincare4D.ActualLiteralCellFrontier. Open Set, Complex, Metric, Topology, Poincare4D.ActualBoundaryPsi.TorusCore, Poincare4D.ActualBoundaryPsi.TargetWindowProduct, Poincare4D.ActualBoundaryPsi.TargetWindowCell and Poincare4D.ActualBoundaryPsi.TargetWindowGrooveFlattening.\n\nExact terminal: for s:Bool and x:Real x Complex, AMBIENT frontier in Real x Complex,\n  x in frontier (cell s false false) iff\n  x in cell s false false AND\n  (x in floorSurf (xor s true) OR\n   x in windowR s '' floorSurf (xor s true) OR\n   norm x.2 = 8 OR x.2.re = 0 OR x.2.im = 0).\nThis is the existing literal cell targetWindowCoord intersection original positive quadrant, NOT a range-defined replacement; full original floor includes band, not page only. No desired frontier/homeomorphism/disk/cell certificate or extra geometric hypothesis allowed. Prove isClosed_cell plus frontier iff; if a real false claim report exact point. Original theorem remains incomplete.\n\nREAL directly relevant files, no guessed names or whole-project scans:\n/Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_groove_flattening/source/\n- ActualAQuadrantFlattening.lean: cell_iff_afterA_push(s)(x), aPushHomeomorph global ambient homeomorphism inherited from ActualAGroovePush; aPush_fst.\n- ActualTwoGrooveFlattening.lean: quarterCylinder = {z | z.1 in windowInterval AND norm z.2<=8 AND re>=0 AND im>=0}; afterA_iff_bPush_quarterCylinder(x); bPushHomeomorph, bPush, flattenBoth_formula, flattenBoth_outer, flattenBoth_height.\n- ActualMarkedQuadrantFlattening.lean: full_floor_iff, full_ceiling_iff, flattenBoth_full_floor_iff, flattenBoth_full_ceiling_iff, flattenBoth_old_imag_cut_iff, flattenBoth_old_real_cut_iff. These preserve actual face labels, including ribbons; no further face geometry needs reproof.\n- ActualGrooveFaceLaws.lean / ActualWholeFloorRibbon.lean only if directly needed for imported label definitions.\nExisting literal definitions in /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_target_window_cell/source/ActualTargetWindowCell.lean; imported cell_iff_two_grooves is already available.\n\nConcrete short route: define GLOBAL ambient homeomorphism g := aPushHomeomorph.trans bPushHomeomorph. Combine the two existing iff lemmas to prove cell s false false = g preimage quarterCylinder, for ALL ambient x (not only subtype). Derive actual closedness and ambient frontier transport from genuine g. Mathlib/Topology/Homeomorph/Defs.lean:312 actual Homeomorph.preimage_frontier, :315 image_frontier. No new ambient extension assumption is needed: g already exists.\nProve elementary quarterCylinder boundary iff membership AND (theta=thF' OR theta=2*pi+1/4 OR normq=8 OR re=0 OR im=0), using actual closed cylinder/strict interior. Then translate boundary labels BACK using the frozen full-floor/full-ceiling and old-cut laws. Floor/ceiling become flat disk UNION ribbons; old cuts become complementary labeled portions of coordinate planes. Their union covers the cylinder boundary, but never claim each old cut alone is the whole flattened plane. Preserve this distinction. Norm8 transported using outer fixed laws plus inverse/injectivity; do not assume preservation of norm everywhere.\nIf full iff needs more than one bounded call, freeze a compiled useful CP (global ambient cell equivalence + actual closedness/one frontier implication), report exactly missing direction and do NOT turn it into a hypothesis. Begin REPORT/READY by step22 so successful math is not stranded by metadata. At step30 stop adding goals and finish handoff of the actual compiled CP. No model self-retry.\n\nImmediately create real own source and compile python3 environment/build.py ActualLiteralCellFrontier. No scratch probes, whole repo/find/version/auth/model surveys, dependency recompilation, source edits outside own scope, Git/Engine/UI/account/API/security/budget changes, sorry/admit/newaxiom/unsafe/partial/implementedBy. Final ONE all-owned/std3/safety audit and key #print axioms after last math compile. Keep failed receipts and drafts. READY_FOR_COMMIT.json must contain exact project-relative source_files sha256 map, files including source/Audit.lean and final matching receipt+logs, build(successful receipt), next_step; no objects/caches/secrets. Use previous DS162 host-ready JSON only as formatting template. Root handles commits and milestone review, ordinary author-compiled results are immediately usable. No FullProductExists/psi/Casson/DET/Poincare completion claim.\n",
       "mathematical_source": "Exact existing original finite Casson target-window geometry be8526eb4 and full marked ambient groove flattening afdba958f; elementary frontier transport under proved global ambient homeomorphisms. Original floor/ceiling/rho unchanged.",
-      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/READY_FOR_COMMIT.json'",
+      "next_step": "Existing full draft; root compiled and supplied exact three API/orientation repairs. No model or call-counter reset.",
       "created_at": "2026-10-21T01:03:47.357730+00:00",
-      "updated_at": "2026-10-21T01:11:59.640538+00:00",
+      "updated_at": "2026-10-21T01:18:39.986823+00:00",
       "history": [
         {
           "from": "READY",
@@ -1626668,9 +1626675,23 @@
           "to": "BLOCKED",
           "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/READY_FOR_COMMIT.json'",
           "at": "2026-10-21T01:11:59.640544+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "READY",
+          "reason": "Existing full draft; root compiled and supplied exact three API/orientation repairs. No model or call-counter reset.",
+          "at": "2026-10-21T01:18:39.986826+00:00"
         }
       ],
-      "auto_unblock": false
+      "auto_unblock": false,
+      "guided_attempts": [
+        {
+          "at": "2026-10-21T01:18:39.986409+00:00",
+          "previous_runtime": "DS-163-ACTUAL-LITERAL-CELL-FRONTIER-200a146c2d83495e8d7a95f78000bbd4",
+          "actual_root_compile": "ActualLiteralCellFrontier-001 exit1",
+          "kind": "fresh exact compiler repair; full existing source, no mathematical route restart"
+        }
+      ]
     },
     "development-pull-19b2da5f535b40bd8f7512277abc671e": {
       "status": "HANDED_OFF",
