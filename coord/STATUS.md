@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T09:21:31.766116+00:00
+Updated: 2026-10-21T09:22:09.972795+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,8 +43,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-179-NATIVE-POSITIVE-TIME-CHANGE | deepseek | CLAIMED | Development pull claim development-pull-1d4906e147d345f5bd3d8ab1a7bf7967 |
-| CL-NATIVE-RESCALED-STRIP | claude | READY | Actual author execution and source/build ACK required; packet is not active proof. |
+| DS-179-NATIVE-POSITIVE-TIME-CHANGE | deepseek | IN_PROGRESS | Development pull claim development-pull-1d4906e147d345f5bd3d8ab1a7bf7967 |
+| CL-NATIVE-RESCALED-STRIP | claude | IN_PROGRESS | Author constructing native rescaled-strip in exclusive scope; no duplicate CLI and no permission wait observed. |
 | DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING | deepseek | READY |  |
 
 | CLI execution slot | Engineer | Worktree | Active task |
@@ -907,8 +907,8 @@ External reservation DS-178-RAW-BOUNDARY-BASE-PATH: AUTHOR_COMPILED_ALL52_STD3_A
 External reservation development-pull-8d81addf5a1946359d282e7f9476fc7e: HANDED_OFF — Author compiled 328e3e9e5d553365e6b2dd294f413716e6b553d4
 External reservation CL-NATIVE-CUTOFF-RADIUS: AUTHOR_COMPILED_NATIVE_BAND_CUTOFF_ALL8_STD3_ACTUALLY_CONSUMED — 
 External reservation CX-ACTUAL-FINITE-RAW-BOUNDARY-FILLING: AUTHOR_COMPILED_ALL181_STD3_ACTUAL_FINITE_BOUNDARY_FILLING — 
-External reservation DS-179-NATIVE-POSITIVE-TIME-CHANGE: READY_EXACT_NONCONFLICTING_NATIVE_LOWERING_SUPPLIER — 
-External reservation CL-NATIVE-RESCALED-STRIP: READY_EXACT_NONCONFLICTING_NATIVE_LOWERING_SUPPLIER — 
+External reservation DS-179-NATIVE-POSITIVE-TIME-CHANGE: ACTUAL_BOUNDED_CLI_RUNNING — 
+External reservation CL-NATIVE-RESCALED-STRIP: GIT_ACKED_EXISTING_DESKTOP_PROOF_RUNNING — 
 External reservation development-pull-1d4906e147d345f5bd3d8ab1a7bf7967: AWAITING_HANDOFF — Explicit development pull claim
 External reservation DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING: READY_PREQUEUED_REAL_SMOOTH_INVERSE_CONSUMER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
