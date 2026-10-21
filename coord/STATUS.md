@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T01:29:14.070690+00:00
+Updated: 2026-10-21T01:38:10.258788+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -833,7 +833,7 @@ External reservation CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE: AUTHOR_COMPILED �
 External reservation development-pull-fcab3a1ee2224e4685c05c8938ebe3fe: HANDED_OFF — Author compiled ae342af0c6aaaa945efc1687e96881528c98a0cc
 External reservation DS-162-ACTUAL-QUARTER-CORNER-MARKINGS: AUTHOR_COMPILED_ALL3_STD3_METADATA_RECOVERED_NO_MODEL_RETRY — 
 External reservation development-pull-2ac8a8a0b0f947d5813409c16beb99dc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-162-actual-quarter-corner-markings/READY_FOR_COMMIT.json'
-External reservation DS-163-ACTUAL-LITERAL-CELL-FRONTIER: EXACT_FIRST_COMPILER_REPAIR_AFTER_FULL_DRAFT — 
+External reservation DS-163-ACTUAL-LITERAL-CELL-FRONTIER: AUTHOR_COMPILED_ALL30_STD3_ROOT_METADATA_RECOVERY — 
 External reservation development-pull-19b2da5f535b40bd8f7512277abc671e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/READY_FOR_COMMIT.json'
 External reservation CX-ACTUAL-WHOLE-HANDLE-FREE-FRONTIER: AUTHOR_COMPILED_SCOPED_L2_ACCEPTED_FULL_EXCHANGE_MISSING — 
 External reservation development-pull-8609740b34374e94b28ec335dbd66a9d: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-163-actual-literal-cell-frontier/READY_FOR_COMMIT.json'
