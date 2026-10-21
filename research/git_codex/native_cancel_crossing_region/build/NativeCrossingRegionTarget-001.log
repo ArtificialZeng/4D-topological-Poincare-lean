@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_crossing_region/source/NativeCrossingRegionTarget.lean:36:11: warning: Variable name `C` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _C
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_cancel_crossing_region/source/NativeCrossingRegionTarget.lean:39:11: warning: Variable name `C` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _C
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+@nativeCrossingLyapunovAntitoneTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeCrossingRegionTargets.nativeCrossingLyapunovAntitoneTarget : {P :
+    Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ} (hε : 0 < ε)
+    (hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q) (C : CanonicalBufferCone D F hp hq ε) (K : NativeFullCancelConsts C.data C.σ ε)
+    (_G : NativeGood C K hg hε hchart hlt) (ρs : ℝ),
+    C.data.ρA ≤ ρs →
+      ρs < C.data.ρB →
+        (∀ (y : Fin 5 → ℝ), morseNorm 5 y ≤ ρs → 9 / 10 ≤ CancelModel.ψp C.data.ρA C.data.ρB y) →
+          ∀ (Φ : Flow ℝ ↑(CappedCylinder ↑U)),
+            have k := parameters C K hg hε hchart hlt;
+            (∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+              ∀ (x : ↑(CappedCylinder ↑U)) (T : ℝ),
+                (∀ s ∈ Icc 0 T, Φ.toFun s x ∈ crossingRegion C K hg hε hchart hlt ρs) →
+                  AntitoneOn (fun s => lyapunovFunction C K hg hε hchart hlt (Φ.toFun s x)) (Icc 0 T)
+@nativeCrossingRegionHitTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop
+def Poincare4D.NativeRelativeCriticalSwap.NativeCrossingRegionTargets.nativeCrossingRegionHitTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {a b} [T2Space P] =>
+  ∀ {p q : ↑(CappedCylinder ↑U)} (D : GradientLikeStrip fiveModel g a b {p, q}) (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ, ℝ) ∞ g) (hp : p ∈ {p, q}) (hq : q ∈ {p, q}) {ε : ℝ} (hε : 0 < ε)
+    (hchart : ∀ (r : ↑(CappedCylinder ↑U)) (hr : r ∈ {p, q}), (D.chart r hr).r₀ ^ 2 < 2 * ε ∧ 8 * ε < D.rm r hr ^ 2)
+    (hlt : g p + 2 * ε < g q) (C : CanonicalBufferCone D F hp hq ε) (K : NativeFullCancelConsts C.data C.σ ε)
+    (_G : NativeGood C K hg hε hchart hlt) (ρs : ℝ),
+    C.data.ρA ≤ ρs →
+      ρs < C.data.ρB →
+        (∀ (y : Fin 5 → ℝ), morseNorm 5 y ≤ ρs → 9 / 10 ≤ CancelModel.ψp C.data.ρA C.data.ρB y) →
+          ∀ (Φ : Flow ℝ ↑(CappedCylinder ↑U)),
+            have k := parameters C K hg hε hchart hlt;
+            (∀ (z : ↑(CappedCylinder ↑U)), IsMIntegralCurve (fun t => Φ.toFun t z) k.field) →
+              ∀ x ∈ crossingRegion C K hg hε hchart hlt ρs,
+                ∃ t,
+                  0 ≤ t ∧
+                    Φ.toFun t x ∈ crossingExitSet C K hg hε hchart hlt ρs ∧
+                      ∀ s ∈ Icc 0 t, Φ.toFun s x ∈ crossingRegion C K hg hε hchart hlt ρs
