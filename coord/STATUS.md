@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T02:18:38.333875+00:00
+Updated: 2026-10-21T02:21:19.959630+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,13 +44,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION | deepseek | CLAIMED | Development pull claim development-pull-e1faea3320f34629b31f224c837ff5d8 |
 | CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING | codex | IN_PROGRESS | Actual global continuous bijective homeomorphism by four original sign reflections, precise quotient seams and all original terminal markings; parent must discharge H+5laws. |
 | CL-ACTUAL-FINITE-WHOLE-FRAMED | claude | READY | Deliver bounded Git packet to existing author after preserving current MC3; confirm actual send/ACK. No duplicate generic bidisk extension. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -853,7 +852,7 @@ External reservation CX-TARGET-WINDOW-INNER-CUT-PRODUCT: AUTHOR_COMPILED_NEW125_
 External reservation CX-ACTUAL-QUARTER-CYLINDER-CUBE: AUTHOR_COMPILED_ALL82_STD3_WITH10_RADIAL_REUSE — 
 External reservation CX-TARGET-WINDOW-SOURCE-CUT-TRACE: AUTHOR_COMPILED_ALL11_STD3 — 
 External reservation DS-165-ACTUAL-BIDISK-BOUNDARY-EXTENSION: ACTUAL_WHOLE_FINITE_HANDLE_BOUNDARY_EXTENSION_CONSUMER_READY — 
-External reservation development-pull-e1faea3320f34629b31f224c837ff5d8: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-e1faea3320f34629b31f224c837ff5d8: HANDED_OFF — Author compiled b92802081c48f0aa7e569226b6d50900a19c6f8a
 External reservation CX-TARGET-WINDOW-MARKED-CUT-PROVIDERS: FROZEN_AUTHOR_COMPILED_PROVIDERS_ASSEMBLED_GATE_PENDING — 
 External reservation CX-TARGET-WINDOW-CUT-END-PREIMAGES: AUTHOR_COMPILED_ALL12_STD3 — 
 External reservation CX-TARGET-WINDOW-SIGNED-QUADRANT-PASTING: ACTUAL_H_AND5_MARKINGS_RECEIVED_CONSTRUCTING_TRUE_GLOBAL_GLUE — 
