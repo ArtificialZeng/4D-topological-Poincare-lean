@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T17:27:42.127113+00:00
+Updated: 2026-10-21T17:39:58.078411+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
-| claude | AVAILABLE | 2026-10-21T07:57:16.724780+00:00 | Full carrier proof ended; next exact numeric phase published, actual ACK pending |
-| deepseek | AVAILABLE | 2026-10-21T17:21:55.180089+00:00 | Previous writer ended; concrete compiled bridge changes this bounded continuation. |
+| codex | BUSY | 2026-10-21T17:39:57.193943+00:00 | Two active mathematical branches: same-field q rates recovery and actual marked pants boundary relation; p rates completed. |
+| claude | AVAILABLE | 2026-10-21T17:39:57.193930+00:00 | Author handoff completed actual p angular proof; next precise radial sign contract being prepared. |
+| deepseek | AVAILABLE | 2026-10-21T17:39:57.193938+00:00 | Second DS196 worker ended with STEP_LIMIT, not quota/auth. Exact original task transferred to Codex; no unchanged retry. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -17,7 +17,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-HC-NEXT-PRODUCER | codex | IN_PROGRESS | Actual native global regular normalized family5c931b63e now author compiled, original W and both ends with joint compact strip. Local original bounded pair88eaeab3 and full all-real joint native value/pair compiling. Boundary-preserving flow and finite closed-region pasting remain. |
 | CL-LITERAL-LONGITUDE-INTERSECTION | claude | READY | Deliver root concrete reply to existing native session. Do not count old CP2 as refuted by kernel or keep it as ready proof task. |
 | CL-ACTUAL-BOUNDARY-PSI | claude | IN_PROGRESS | Preserve delivered conditional theorem; unconditional discharge after Codex FullProductExists. Author may continue new multi-child lane. |
-| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | Same unchanged DS196 target now has actual compiled q-coordinate bridge and precise two-identity continuation. Parent ACTIVE; no duplicate task. |
+| DS-CONTINUOUS-FREEDMAN | deepseek | IN_PROGRESS | DS196 exact obligation transferred to Codex after stopped second attempt; next distinct strict q-coefficient sign contract requires preparation. No live DS writer or claimed new proof. |
 | CX-PROPER-NATIVE-CRITICAL-ATTACHMENT | codex | IN_PROGRESS |  |
 | CX-ACTUAL-INDEX-TWO-ATTACHING-TUBE-CLEARANCE | codex | IN_PROGRESS |  |
 | CX-ACTUAL-CRITICAL-SURGERY-COMPLEMENT | codex | IN_PROGRESS | Construct SAME-Dq radial-shell field and native chart pushforward, then real exterior/end-tangent patch and protected trajectories. Frozen local map does not cover the whole old belt. |
@@ -43,7 +43,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-NATIVE-PANGULAR-CONTROL | claude | READY | Actual sole original author ACK/source/compiler; produce radius and actual reversal-weight bound for SAME Good K. No waiting for fullGood routine review. |
+| DS-196-NATIVE-QCHART-FLOW-ODE | codex | IN_PROGRESS | Codex independent recovery of unchanged original three-clause target, using only original Target definitions and compiled q bridge, excluding failed DS main. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -989,14 +989,15 @@ External reservation CL-NATIVE-GOOD-CANCEL-CONSTS: LOCAL_ALL14_FIELD_OBJECTIVE_A
 External reservation CL-NATIVE-GOOD-WIDTH-NUMERICS: AUTHOR_COMPILED_EXACT_NUMERICS_AND_FINAL_SHRINK_CARRIER_HELPERS — 
 External reservation CL-NATIVE-GOOD-CANCEL-CONSTS-FINAL: AUTHOR_COMPILED_EXACT_ALL14_NATIVE_GOOD — 
 External reservation CX-NATIVE-OTHERARM-NEWFLOW-ESCAPE: AUTHOR_COMPILED_ACTUAL_NEWFLOW_OPPOSITE_ARM_FINITE_ESCAPE — 
-External reservation DS-196-NATIVE-QCHART-FLOW-ODE: GUIDED_SAME_TARGET_CONTINUATION_WITH_REAL_COMPILED_COORDINATE_BRIDGE — 
+External reservation DS-196-NATIVE-QCHART-FLOW-ODE: TRANSFERRED_EXACT_ORIGINAL_TARGET_AFTER_TWO_BOUNDED_API_STALLS — 
 External reservation development-pull-754e20694bcb412291dc05408b7bdbcc: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-196-native-qchart-flow-ode/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-QCHART-FLOW-BRIDGE: AUTHOR_COMPILED_ACTUAL_SAME_NEW_FIELD_Q_COORDINATE_BRIDGE — 
-External reservation CL-NATIVE-PANGULAR-CONTROL: EXACT_Good_CONTROLLED_P_ANGULAR_CONSUMER_READY — 
+External reservation CL-NATIVE-PANGULAR-CONTROL: AUTHOR_COMPILED_EXACT_PANGULAR_CONTROL — 
 External reservation development-pull-38c7f4f2d0f44714abc6315b8eacea9e: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-196-native-qchart-flow-ode/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-RADIAL-DEFECT-DERIVATIVE: AUTHOR_COMPILED_EXACT_LOCAL_TARGET — 
 External reservation CX-NATIVE-MIDDLE-NEWFLOW-ESCAPE: AUTHOR_COMPILED_EXACT_LOCAL_TARGET — 
 External reservation CX-ACTUAL-SEIFERT-ANNULUS-AND-PANTS-PATHS: AUTHOR_COMPILED_REAL_ANNULUS_CONNECTORS_CP_FINAL_ABNULL_OPEN — 
+External reservation CX-NATIVE-PCHART-FLOW-RATES: AUTHOR_COMPILED_EXACT_SAME_FIELD_P_RATES — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
