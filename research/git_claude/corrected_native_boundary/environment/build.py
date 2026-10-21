@@ -3,6 +3,7 @@
 import datetime,hashlib,json,os,pathlib,subprocess,sys,time
 root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
+if len(sys.argv)==2 and 'Node' in sys.argv[1]: config_path=root/'environment/environment_node.json'
 config=json.loads(config_path.read_text())
 allowed={'CorrectedNativeBoundaryTarget','CorrectedNativeBoundary','AuditCorrectedNativeBoundary','CorrectedNodeBoundaryTarget','CorrectedNodeBoundary','AuditCorrectedNodeBoundary'}
 if len(sys.argv)!=2 or sys.argv[1] not in allowed:

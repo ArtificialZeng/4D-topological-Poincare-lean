@@ -1,0 +1,28 @@
+def Poincare4D.CorrectedNativeBoundary.nodeBoundaryTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) (p : Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)),
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock T d v) p ∈
+      Poincare4D.CorrectedNativeBoundary.compactBoundary
+        (T.kinkCount 0 (Poincare4D.FiniteBranchingPlumbingTower.rootVertex T)) ↔
+    p ∈ Poincare4D.CorrectedNativeBoundary.nodeKeptBoundary T d v
+def Poincare4D.CorrectedNativeBoundary.nodeKeptBoundary : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) → Set (Poincare4D.FiniteKinkPlumbing.Space (T.sign d v)) :=
+fun T d v =>
+  {p |
+    p ∈ Poincare4D.FiniteKinkBoundary.boundarySet (T.sign d v) ∧
+      p ∉ Poincare4D.CorrectedNativeBoundary.outgoingOpen (T.sign d v) ∧
+        (d ≠ 0 → p ∉ Poincare4D.CorrectedNativeBoundary.incomingOpen (T.sign d v))}
+def Poincare4D.CorrectedNativeBoundary.incomingOpen : {n : ℕ} →
+  (sign : Fin n → Bool) → Set (Poincare4D.FiniteKinkPlumbing.Space sign) :=
+fun {n} sign =>
+  Poincare4D.FiniteCorrectedOuterMark.correctedMark sign '' {a | ‖↑a.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius}
+def Poincare4D.CassonDesignRealization.ArbitraryTree.nodeBlock : (T :
+    Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (d : ℕ) →
+    (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T d) →
+      C(Poincare4D.FiniteKinkPlumbing.Space (T.sign d v),
+        Poincare4D.CassonDesignRealization.ArbitraryTree.RootHandle T) :=
+fun T d v =>
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.nodeEmbedding T d v).comp
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.block (T.sign d v))
