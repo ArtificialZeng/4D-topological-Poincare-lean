@@ -1590662,6 +1590662,19 @@
       "peer_commit": "2ccb03d4694dc2fe8fd45a862604d8ab1bce9585",
       "math_modules": 10,
       "one_assembled_gate": true
+    },
+    {
+      "at": "2026-10-21T09:28:55.852599+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-c77f8cd042ee4806810a44a2cc278bc7",
+      "reason": "Author compiled a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946"
+    },
+    {
+      "at": "2026-10-21T09:28:55.852615+00:00",
+      "kind": "author_compiled",
+      "task": "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING",
+      "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+      "record_sha256": "e055f94984d539320c37de6121d285ecd24867d70be34856ccf28c8ce27686d0"
     }
   ],
   "milestones": [
@@ -1591629,7 +1591642,7 @@
       "deepseek": 24
     }
   },
-  "updated_at": "2026-10-21T09:28:29.155117+00:00",
+  "updated_at": "2026-10-21T09:28:55.852649+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1632951,7 +1632964,7 @@
       "worker_slot": "deepseek-4",
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY_PREQUEUED_REAL_SMOOTH_INVERSE_CONSUMER",
       "allowed_paths": [
         "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/"
@@ -1632968,19 +1632981,123 @@
       "proof_accepted": false,
       "obligation_key": "actual-canonical-fulllevel-initial-smoothness",
       "packet_sha": "21ebf68cab96570ec88eff6b3084ca379851b821",
-      "updated_at": "2026-10-21T09:24:37.606189+00:00",
-      "next_step": "Development pull claim development-pull-c77f8cd042ee4806810a44a2cc278bc7",
+      "updated_at": "2026-10-21T09:28:55.852612+00:00",
+      "next_step": "Supply initial smoothness criterion to actual smooth inverse collar face coordinate; no product claim.",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-c77f8cd042ee4806810a44a2cc278bc7",
           "at": "2026-10-21T09:24:37.606193+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+          "at": "2026-10-21T09:28:55.852591+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-21T09:28:55.852613+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING": {
+          "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING",
+            "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+            "base_sha": "bb3d80fcc461a8dbac701fa1bb44774483127b89",
+            "sources": {
+              "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/NativeFullLevelSmoothLifting.lean": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+              "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/Audit.lean": "99a2fdff9cfe904b3cd19ed6724688956d3b5b35e0a28cd0d68c3879ad911019"
+            },
+            "build": {
+              "module": "NativeFullLevelSmoothLifting",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/NativeFullLevelSmoothLifting.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/objects/NativeFullLevelSmoothLifting.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting",
+              "started_at": "2026-10-21T09:27:30.016756+00:00",
+              "finished_at": "2026-10-21T09:27:33.973812+00:00",
+              "exit_code": 0,
+              "source_sha256": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+              "source_sha256_after": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/NativeFullLevelSmoothLifting-001.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/environment/environment.json",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/objects/NativeFullLevelSmoothLifting.olean",
+              "olean_sha256": "40ab01f584fe3c9e17ff8102f362694aa61a11dadd0822df23fa40f93990ed81"
+            },
+            "dependency_pins": [],
+            "record_sha256": "e055f94984d539320c37de6121d285ecd24867d70be34856ccf28c8ce27686d0",
+            "recorded_at": "2026-10-21T09:28:55.852562+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946"
+      },
+      "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+      "base_sha": "bb3d80fcc461a8dbac701fa1bb44774483127b89",
+      "host_commit": {
+        "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+        "base_sha": "bb3d80fcc461a8dbac701fa1bb44774483127b89",
+        "sources": {
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/NativeFullLevelSmoothLifting.lean": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/Audit.lean": "99a2fdff9cfe904b3cd19ed6724688956d3b5b35e0a28cd0d68c3879ad911019"
+        },
+        "build": {
+          "module": "NativeFullLevelSmoothLifting",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/NativeFullLevelSmoothLifting.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/objects/NativeFullLevelSmoothLifting.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting",
+          "started_at": "2026-10-21T09:27:30.016756+00:00",
+          "finished_at": "2026-10-21T09:27:33.973812+00:00",
+          "exit_code": 0,
+          "source_sha256": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+          "source_sha256_after": "8890ed27350e05eed008f5e3361b2f1dc204e6a7c79dedaab496efb3827644a7",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/NativeFullLevelSmoothLifting-001.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/environment/environment.json",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/objects/NativeFullLevelSmoothLifting.olean",
+          "olean_sha256": "40ab01f584fe3c9e17ff8102f362694aa61a11dadd0822df23fa40f93990ed81"
+        },
+        "next_step": "Supply initial smoothness criterion to actual smooth inverse collar face coordinate; no product claim.",
+        "manifest_sha256": "ad9149d588e0e527a2b8f21d959173d0e39b544bea6e7878dfa14c98c8ba33e7",
+        "committed_files": [
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/REPORT.md",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/TASK.md",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/Audit-001.json",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/Audit-001.log",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/NativeFullLevelSmoothLifting-001.json",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/build/NativeFullLevelSmoothLifting-001.log",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/environment/build.py",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/environment/environment.json",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/environment/finalize.py",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/Audit.lean",
+          "research/git_deepseek/DS-180-native-fulllevel-smooth-lifting/source/NativeFullLevelSmoothLifting.lean"
+        ]
+      }
     },
     "development-pull-c77f8cd042ee4806810a44a2cc278bc7": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING"
@@ -1632996,7 +1633113,8 @@
       "lease_token": "8d52bb19ea2645758fac4a25afb08f77",
       "dependency_pins": [],
       "claimed_at": "2026-10-21T09:24:37.606159+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+      "released_at": "2026-10-21T09:28:55.852584+00:00"
     }
   },
   "recovery": {
@@ -1634567,6 +1634685,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "66bb47c99f09a9d52de9349161f566e4178cb3699edc7f87d2dec85f6d6d7151",
       "updated_at": "2026-10-21T09:24:21.835156+00:00"
+    },
+    "actual-canonical-fulllevel-initial-smoothness": {
+      "task_id": "DS-180-NATIVE-FULLLEVEL-SMOOTH-LIFTING",
+      "candidate_sha": "a52ba4eb27edf46186d6fdaf3d099d2cdeb4b946",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "e055f94984d539320c37de6121d285ecd24867d70be34856ccf28c8ce27686d0",
+      "updated_at": "2026-10-21T09:28:55.852577+00:00"
     }
   },
   "dispatch_context_policy": {
