@@ -1589311,6 +1589311,12 @@
       "task": "DS-163-ACTUAL-LITERAL-CELL-FRONTIER",
       "candidate_sha": "9b2b1dab1a6ecbbd6f17e402a56d0cdeb667efa0",
       "all_owned": 30
+    },
+    {
+      "at": "2026-10-21T01:44:10.282476+00:00",
+      "kind": "root_exact_dispatch",
+      "task": "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION",
+      "actual_consumer": "original quarterlift seven-face boundary3D extension"
     }
   ],
   "milestones": [
@@ -1590238,7 +1590244,7 @@
       "deepseek": 6
     }
   },
-  "updated_at": "2026-10-21T01:38:09.144820+00:00",
+  "updated_at": "2026-10-21T01:44:10.282850+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1627300,6 +1627306,39 @@
       "proof_accepted": false,
       "cli_dispatch_allowed": false,
       "next_step": "Existing Desktop author ACK exact dispatch; typecheck original multi-child contract and prove n1 reduction plus actual local interface/radius suppliers; no overlapping CLI."
+    },
+    "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION": {
+      "id": "DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION",
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "state": "READY",
+      "status": "ACTUAL_CUBE_AFFINE_SPHERE_EXTENSION_CONSUMER_READY",
+      "allowed_paths": [
+        "research/git_deepseek/DS-164-actual-cube-boundary-extension/"
+      ],
+      "dependencies": [
+        "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+        "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT"
+      ],
+      "development_dependency_pins": [
+        {
+          "task_id": "CX-ACTUAL-QUARTER-LIFT-RECTANGLE",
+          "candidate_sha": "355012679c6eb5f9478ccb333938a5a12a16b3c1"
+        },
+        {
+          "task_id": "CX-TARGET-WINDOW-OUTER-CUT-PRODUCT",
+          "candidate_sha": "bcdfa7910ba42e3d99220c7170a00ef1a43fc2a3"
+        }
+      ],
+      "prompt_path": "coord/dispatch/deepseek-actual-cube-boundary-extension/PROMPT.txt",
+      "obligation_key": "same-J3-cube-affine-sup-ball-and-boundary-homeomorphism-extension",
+      "theorem_statement": "# DS164: extend an ACTUALLY supplied cube-boundary homeomorphism, in the original source Cube\n\nDS163 is finished and host-committed9b2b1dab1a6ecbbd6f17e402a56d0cdeb667efa0, actual original frontier ALL30/std3. Do NOT redo it or its metadata. New exact consumer: Codex has an actual continuous seven-face map for the original Casson quarterLift x clock. After proving its boundary bijection it needs this 3D cube extension. Root supplies source/target cube models; you supply only generic THREE-dimensional affine cube-ball bridge and existing sphere extension wrapper, not any desired marked-boundary input itself.\n\nOwn ONLY /Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-164-actual-cube-boundary-extension/. Module ActualCubeBoundaryExtension, namespace Poincare4D.ActualCubeBoundaryExtension. Import ActualQuarterRectangleBoundary and UnitSquareBoundaryExtension. Both already built. Source Cube MUST be Poincare4D.ActualQuarterLiftRectangle.Cube = ((J x J) x J), J=Icc(0:Real)1. No alternative source or reordered clock without explicit equivalence. Norm on V=((Real x Real) x Real) is the existing product SUP norm, not Euclidean.\n\nExact outputs (same types, only one supplied genuine boundary homeomorphism f):\n- def boundary : Set Cube := {q | q.1.1.val=0 OR q.1.1.val=1 OR q.1.2.val=0 OR q.1.2.val=1 OR q.2.val=0 OR q.2.val=1}.\n- affine q := ((2*q.1.1.val-1,2*q.1.2.val-1),2*q.2.val-1).\n- cubeBall : Cube homeomorphic to Metric.closedBall (0:V) 1, actual componentwise inverse (x+1)/2.\n- affine_norm_eq_one_iff(q): norm(affine q)=1 iff q in boundary.\n- boundarySphere : boundary homeomorphic to Metric.sphere (0:V) 1, forward EXACT affine(q.val), with boundarySphere_val theorem.\n- extend(f:boundary homeomorphic to boundary): Cube homeomorphic to Cube.\n- extend_boundary(f)(q:boundary): extend f q.val = (f q).val.\nNo homeomorphism of the entire original target cell, frontier certificate, FullProductExists or desired boundary map is a hypothesis except the explicit actual f to be extended. This is the true extension mechanism; Codex independently constructs its difficult f.\n\nFIRST tool should create source/ActualCubeBoundaryExtension.lean from the known 2D template with the explicit extra third coordinate, then compile immediately. Maximum two directly relevant source reads before the first real edit; do not spend a call rediscovering APIs. EXACT read-only template (131 lines) is /Users/zeng/Lean4D-worktrees/codex/research/git_codex/target_window_outer_cut_product/source/UnitSquareBoundaryExtension.lean, frozenbcdfa7910ba42e3d99220c7170a00ef1a43fc2a3. Adapt its affine_mem_ball, squareBall inverse, affine_norm_eq_one_iff, boundarySphere, extend and extend_boundary literally to nested product3 coordinates. The template's entire sphereExtension mechanism is dimension-independent; only affine coordinate proofs add one component and one extra max. Existing actual Cube/J definitions in /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_quarter_lift_rectangle/source/ActualQuarterRectangleBoundary.lean (:Cube and prismHomeomorph). Do not reread its proof.\n\nKnown exact APIs from the already compiled template: DifferentialGeometry.Topology.closedBallHomeomorphExtension, closedBallHomeomorphExtension_apply_sphere; Metric.mem_closedBall,dist_zero_right,Prod.norm_def,max_le_iff,Real.norm_eq_abs,abs_le; mem_sphere_zero_iff_norm,sphere_subset_closedBall. affine_norm equality uses max_lt recursively for interior and max_eq_left/right for six endpoints. No search is needed for these names. Current deprecated push_neg/mem_setOf_eq should be avoided: push Not, Set.mem_ofPred_eq.\n\nCompile python3 environment/build.py ActualCubeBoundaryExtension after the first draft; no probes/version/import/auth/model/whole-repo surveys or dependency builds. Repair actual compiler errors rather than planning indefinitely. Begin REPORT/READY bystep18; after first mainPASS do no more mathematical scope expansion. ONE final Audit scans ALL owned constants/helpers, rejects axioms/unsafe/partial/implementedBy and allows only propext/Classical.choice/Quot.sound; print axioms cubeBall,affine_norm_eq_one_iff,boundarySphere,extend,extend_boundary. Then exact READY_FOR_COMMIT.json source_files/files/build(successful main receipt)/next_step, incl Audit.lean, finalreceipt+log; no objects/caches/secrets. Root owns Git/Engine/UI. No sorry/admit/newaxiom, account/API/security/budget changes. Preserve failed receipts and report missing proof honestly if necessary. No full Phi/psi/Casson/DET/Poincare completion claim. First PASS immediately usable for active Codex 3D assembly, no ordinary review wait.\n",
+      "mathematical_source": "Existing proved DifferentialGeometry.Topology.Homeomorph.SphereExtension; literal dimension3 adaptation of frozen UnitSquareBoundaryExtension, same source Cube3550126.",
+      "spec_approved": true,
+      "proof_accepted": false,
+      "next_step": "Supply actual cube boundary extension for active Codex marked7face assembly; no duplicate target cube model."
     }
   },
   "recovery": {

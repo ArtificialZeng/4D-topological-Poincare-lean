@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T01:38:10.258788+00:00
+Updated: 2026-10-21T01:44:11.470173+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | READY | Existing Desktop author ACK exact dispatch; typecheck original multi-child contract and prove n1 reduction plus actual local interface/radius suppliers; no overlapping CLI. |
+| DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION | deepseek | READY | Supply actual cube boundary extension for active Codex marked7face assembly; no duplicate target cube model. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -841,6 +842,7 @@ External reservation CX-ACTUAL-QUARTER-LIFT-RECTANGLE: AUTHOR_COMPILED_ALL91_STD
 External reservation CX-TARGET-WINDOW-MARKED-CELL-PREFIX: AUTHOR_COMPILED_STABLE_PREFIX_OWNED_AUDIT_AT_FINAL_ASSEMBLY — 
 External reservation CX-TARGET-WINDOW-OUTER-CUT-PRODUCT: AUTHOR_COMPILED_ALL241_STD3_NO_BOUNDARY_CERTIFICATE — 
 External reservation CL-ACTUAL-MULTICHILD-FRAMED: SPECIFICATION_AND_ACTUAL_INTERFACE_PRODUCER_AUTHORIZED_DELIVERY_PENDING — 
+External reservation DS-164-ACTUAL-CUBE-BOUNDARY-EXTENSION: ACTUAL_CUBE_AFFINE_SPHERE_EXTENSION_CONSUMER_READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
