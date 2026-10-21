@@ -1,0 +1,27 @@
+import ActualBoundaryPsiAssembly
+
+open Lean Elab Command
+
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let mods : List Name := [`ActualBoundaryPsi, `ActualBoundaryPsiAnnulusCells, `ActualBoundaryPsiAssembly, `ActualBoundaryPsiCeilCorr, `ActualBoundaryPsiCellMaps, `ActualBoundaryPsiChainA, `ActualBoundaryPsiChainB, `ActualBoundaryPsiChainInst, `ActualBoundaryPsiChainSym, `ActualBoundaryPsiChartH, `ActualBoundaryPsiChi, `ActualBoundaryPsiE1, `ActualBoundaryPsiFloorCorr, `ActualBoundaryPsiForcedBand, `ActualBoundaryPsiFullChart, `ActualBoundaryPsiGlueTools, `ActualBoundaryPsiHLow, `ActualBoundaryPsiHLowMap, `ActualBoundaryPsiHRegion, `ActualBoundaryPsiIsoLift, `ActualBoundaryPsiIsoTools, `ActualBoundaryPsiLamOnto, `ActualBoundaryPsiLambdaN, `ActualBoundaryPsiMonoIso, `ActualBoundaryPsiMoveIsotopy, `ActualBoundaryPsiOChart, `ActualBoundaryPsiOpenBook, `ActualBoundaryPsiOrient, `ActualBoundaryPsiOutsideArcs, `ActualBoundaryPsiOutsideCells, `ActualBoundaryPsiPageHomeo, `ActualBoundaryPsiPantsBuild, `ActualBoundaryPsiPantsModel, `ActualBoundaryPsiPantsSurj, `ActualBoundaryPsiPasteK, `ActualBoundaryPsiPlanar, `ActualBoundaryPsiRectLoop, `ActualBoundaryPsiRelIso, `ActualBoundaryPsiSigmaBand, `ActualBoundaryPsiSigmaCol, `ActualBoundaryPsiSigmaPage, `ActualBoundaryPsiSigmaSurf, `ActualBoundaryPsiSlab, `ActualBoundaryPsiSlabBoundary, `ActualBoundaryPsiSlabMap, `ActualBoundaryPsiSlabTiling, `ActualBoundaryPsiSmallE1, `ActualBoundaryPsiSourceCover, `ActualBoundaryPsiSourceSep, `ActualBoundaryPsiSourceSlab, `ActualBoundaryPsiSourceTau, `ActualBoundaryPsiStripH, `ActualBoundaryPsiTargetCells, `ActualBoundaryPsiTargetCover, `ActualBoundaryPsiTargetLevels, `ActualBoundaryPsiTargetNormal, `ActualBoundaryPsiTargetSeams, `ActualBoundaryPsiTilted, `ActualBoundaryPsiTorusChartBand, `ActualBoundaryPsiTorusChartFloor, `ActualBoundaryPsiTorusChartMid, `ActualBoundaryPsiTorusChartPage, `ActualBoundaryPsiTorusChartQuad, `ActualBoundaryPsiTorusChartSurf, `ActualBoundaryPsiTorusCore, `ActualBoundaryPsiTorusDescent, `ActualBoundaryPsiTorusMaps, `ActualBoundaryPsiTubeSym, `ActualBoundaryPsiTwistBand, `ActualBoundaryPsiTwistConj, `ActualBoundaryPsiTwistIso, `ActualBoundaryPsiTwistTorus, `ActualBoundaryPsiWindowBand, `ActualBoundaryPsiWindowCols, `ActualBoundaryPsiWindowParam]
+  let mut total : Nat := 0
+  let mut bad : Nat := 0
+  let mut missing : List Name := []
+  for m in mods do
+    if env.header.moduleNames.contains m then pure () else missing := m :: missing
+  let names := env.constants.fold (init := #[]) fun acc n _ =>
+    match env.getModuleIdxFor? n with
+    | some idx => if mods.contains env.header.moduleNames[idx.toNat]! then acc.push n else acc
+    | none => acc
+  for n in names do
+    total := total + 1
+    let axs ← Lean.collectAxioms n
+    let ok := axs.all (fun a => a == ``propext || a == ``Classical.choice || a == ``Quot.sound)
+    if !ok then
+      bad := bad + 1
+      logInfo m!"NONSTANDARD {n}: {axs.toList}"
+  logInfo m!"AUDIT-PSI-LANE modules={mods.length} missing_from_closure={missing.length} owned_declarations={total} nonstandard={bad}"
+
+#print axioms Poincare4D.ActualBoundaryPsi.exists_actual_boundary_psi_of_product
+#print axioms Poincare4D.ActualBoundaryPsi.corrected_signed_framed_checkpoint_of_product
