@@ -1,0 +1,130 @@
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_floor_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_floor_parameter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_ceiling_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_ceiling_parameter	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_floor_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_ceiling_iff_floor	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_ceiling_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_floor_iff_ceiling	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_floor_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_ceiling_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_floor_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_ceiling_iff	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	TargetEndSurfaceMirror	4
+MODULE	TargetRealCutFloorPreimages	2
+MODULE	TargetRealCutCeilingPreimages	2
+MODULE	TargetImaginaryCutEndPreimages	4
+COUNT	12
+STD3	#[propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_floor_iff_ceiling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_floor_iff_ceiling (s : Bool) {z : ℝ × ℂ}
+  (hz : z ∈ Poincare4D.ActualBoundaryPsi.TargetWindowCell.cell s false false) :
+  Poincare4D.ActualBoundaryPsi.TargetWindowGrooveFlattening.mirror z ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    z ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true)
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_ceiling_iff_floor' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.mirror_mem_ceiling_iff_floor (s : Bool) {z : ℝ × ℂ}
+  (hz : z ∈ Poincare4D.ActualBoundaryPsi.TargetWindowCell.cell s false false) :
+  Poincare4D.ActualBoundaryPsi.TargetWindowGrooveFlattening.mirror z ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    z ∈ Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true)
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_floor_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_floor_parameter (s : Bool) {z : ℝ × ℂ}
+  (hz : z ∈ Poincare4D.ActualBoundaryPsi.TargetWindowCell.cell s false false)
+  (hf : z ∈ Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true)) :
+  ∃ w,
+    ↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+          (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w)) =
+      z
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_ceiling_parameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.exists_original_ceiling_parameter (s : Bool) {z : ℝ × ℂ}
+  (hz : z ∈ Poincare4D.ActualBoundaryPsi.TargetWindowCell.cell s false false)
+  (hc :
+    z ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true)) :
+  ∃ w,
+    Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s
+        ↑((Poincare4D.ActualBoundaryPsi.TorusCore.floorSurfHomeo (s ^^ true)).symm
+            (Poincare4D.ActualBoundaryPsi.TargetWindowProduct.rhoSurf s
+              (Poincare4D.ActualPuncturedTorusQuadrant.quarterMap w))) =
+      z
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_floor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_floor_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowOuterCut.leftLiftEdge) (t : ↑unitInterval) :
+  ↑↑((Poincare4D.ActualBoundaryPsi.TargetWindowOuterCut.outerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 0
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_floor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_floor_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.innerLiftEdge) (t : ↑unitInterval) :
+  ↑((Poincare4D.ActualBoundaryPsi.TargetWindowInnerCut.innerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 0
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_ceiling_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.outerCutProduct_mem_ceiling_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowOuterCut.leftLiftEdge) (t : ↑unitInterval) :
+  ↑↑((Poincare4D.ActualBoundaryPsi.TargetWindowOuterCut.outerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 1
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_ceiling_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.innerCutProduct_mem_ceiling_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.innerLiftEdge) (t : ↑unitInterval) :
+  ↑((Poincare4D.ActualBoundaryPsi.TargetWindowInnerCut.innerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 1
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_floor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_floor_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imagOuterLiftEdge) (t : ↑unitInterval) :
+  ↑↑((Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imaginaryOuterCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 0
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_ceiling_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryOuterCutProduct_mem_ceiling_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imagOuterLiftEdge) (t : ↑unitInterval) :
+  ↑↑((Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imaginaryOuterCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 1
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_floor_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_floor_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imagInnerLiftEdge) (t : ↑unitInterval) :
+  ↑((Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imaginaryInnerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 0
+'Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_ceiling_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualBoundaryPsi.TargetWindowCutEndPreimages.imaginaryInnerCutProduct_mem_ceiling_iff (s : Bool)
+  (w : ↑Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imagInnerLiftEdge) (t : ↑unitInterval) :
+  ↑((Poincare4D.ActualBoundaryPsi.TargetWindowMarkedCellProduct.imaginaryInnerCutProduct s) (w, t)) ∈
+      Poincare4D.ActualBoundaryPsi.TargetWindowProduct.windowR s ''
+        Poincare4D.ActualBoundaryPsi.TorusCore.floorSurf (s ^^ true) ↔
+    t = 1
