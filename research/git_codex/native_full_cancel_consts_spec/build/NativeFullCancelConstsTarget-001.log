@@ -1,0 +1,16 @@
+@nativeFullCancelConstsTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {a b : ℝ} → [_instT2 : T2Space P] → Prop
+@NativeFullCancelConsts : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              {crit : Finset ↑(CappedCylinder ↑U)} →
+                {D : GradientLikeStrip fiveModel g a b crit} →
+                  {F : RelativeGradientFlow D} →
+                    {p q : ↑(CappedCylinder ↑U)} → {hp : p ∈ crit} → {hq : q ∈ crit} → AxisData D F hp hq → ℝ → ℝ → Type
