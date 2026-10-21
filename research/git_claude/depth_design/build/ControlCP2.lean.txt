@@ -1,0 +1,25 @@
+import DepthPasting
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualDepthDesign
+
+open Set
+open Poincare4D.ActualSignedRamifiedDesignBridge
+open Poincare4D.ActualMultiChildFramed
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+
+/-- CONTROL 1 (must fail): the depth increment claimed to be the identity (no actual node pattern is inserted). -/
+theorem control_increment_trivial (T : LevelTree) (D : ℕ) : increment T D = Homeomorph.refl Parameters :=
+  rfl
+
+/-- CONTROL 2 (must fail): the step claimed supported off the tubes of the NEXT depth instead of depth `D`. -/
+theorem control_support_next (T : LevelTree) (D : ℕ) (y : Parameters) (hy : y ∉ stdTubes T (D + 1)) :
+    designMap T (D + 1) ((designMap T D).symm y) = y :=
+  designMap_support T D y hy
+
+/-- CONTROL 3 (must fail): the depth-`D` map claimed to be a corrected design one level deeper. -/
+theorem control_one_deeper (T : LevelTree) (D : ℕ) : DepthDesign T (D + 1) (designMap T D) :=
+  designMap_design T D
+
+end Poincare4D.ActualDepthDesign
