@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T18:45:59.491144+00:00
+Updated: 2026-10-21T18:46:08.012034+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -44,12 +44,11 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | DS-199-NATIVE-QREGION-GEOMETRY | codex | IN_PROGRESS | Codex geometry_of_numeric actual clean rc0. Only two literal width conclusions pending; DS200 supplies them. No qRegion final proof claimed. |
-| DS-200-NATIVE-QREGION-WIDTH | deepseek | CLAIMED | Development pull claim development-pull-ee4f6d54fac84910b48a0793f8e42a67 |
 | CL-NATIVE-P-AXIAL-ANNULUS-EXIT | claude | READY | Deliver original Claude session and verify ACK/source; READY not running. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-200-NATIVE-QREGION-WIDTH |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1014,7 +1013,7 @@ External reservation CX-NATIVE-P-INNER-ANGULAR-EXIT: AUTHOR_COMPILED_ACTUAL_P_IN
 External reservation CX-ACTUAL-SOURCE-BOUNDARY-ABELIAN-NULL: AUTHOR_COMPILED_ACTUAL_ORIGINAL_SOURCE_BOUNDARY_ABNULL — 
 External reservation CX-NATIVE-P-OUTER-SPHERE-INWARD: AUTHOR_COMPILED_ACTUAL_OUTER_SPHERE_INWARD — 
 External reservation DS-200-NATIVE-QREGION-WIDTH: EXACT_TWO_NUMERIC_QWIDTH_OUTPUTS_READY — 
-External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-ee4f6d54fac84910b48a0793f8e42a67: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-200-native-qregion-width/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-P-AXIAL-ANNULUS-GEOMETRY: AUTHOR_COMPILED_ACTUAL_ANNULUS_GEOMETRY_ALL19 — 
 External reservation CL-NATIVE-P-AXIAL-ANNULUS-EXIT: EXACT_ACTUAL_P_AXIAL_ANNULUS_EXIT_READY — 
 External reservation CX-NATIVE-P-FIRST-AXIAL-ENTRY: AUTHOR_COMPILED_ACTUAL_FIRST_AXIAL_ENTRY_ALL30 — 
