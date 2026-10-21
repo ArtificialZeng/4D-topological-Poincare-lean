@@ -1,13 +1,13 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-21T12:51:36.489177+00:00
+Updated: 2026-10-21T12:56:28.114786+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
 | codex | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual q/p good-pair producers committed0d93bcf0/5e57e9bd; quantitative isolation assembly active. |
 | claude | BUSY | 2026-10-21T07:57:16.724780+00:00 | Actual original CUA message114 sent/emptyinput/running new CL-NATIVE-CANCEL-HDB, not a packet-only dispatch. |
-| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | Old DS186 writer ended; exact concrete implementation guidance1 ready, not auth/quota; preserve all work. |
+| deepseek | AVAILABLE | 2026-10-21T11:41:48.859080+00:00 | DS186 terminal; actual draft preserved and transferred to disjoint Codex repair. Independent actual q-chart consumer next, no repeat idle API retry. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -44,6 +44,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-NATIVE-CANCEL-HDB | claude | IN_PROGRESS | Actual original session read exact contract and committed ACK; developing radial/hdB proof in isolated scope, no permission wait. |
+| CX-DS186-NATIVE-CANCEL-PUSH-RECOVERY | codex | IN_PROGRESS | Complete unchanged full target in isolated scope, actual official435compile and allowned gate. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -936,11 +937,12 @@ External reservation development-pull-5f2b16a3c5d74d268c7a549e2887a748: HANDED_O
 External reservation CL-NATIVE-LEVEL-TRANSITION: AUTHOR_COMPILED — 
 External reservation development-pull-267c298587794879a229bcb29425f490: HANDED_OFF — Author compiled 91a34d54405f058cd0af327a24d957fcdc29b767
 External reservation CX-NATIVE-CANCELLATION-BUFFER-ENTRY: AUTHOR_COMPILED — 
-External reservation DS-186-NATIVE-CANCEL-PUSH: EXACT_CONCRETE_IMPLEMENTATION_RETRY — 
+External reservation DS-186-NATIVE-CANCEL-PUSH: TRANSFERRED_TO_ISOLATED_CODEX_REPAIR — 
 External reservation development-pull-6e8de643dea94a519f6abd87df57eb52: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-186-native-cancel-push/READY_FOR_COMMIT.json'
 External reservation CX-NATIVE-ORIENTED-AXIS-CONE: AUTHOR_COMPILED — 
 External reservation CL-NATIVE-CANCEL-HDB: ACTUAL_GIT_ACK_RUNNING — 
 External reservation development-pull-27fe424790df4143ae6da2447e6fbf3f: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-186-native-cancel-push/READY_FOR_COMMIT.json'
+External reservation CX-DS186-NATIVE-CANCEL-PUSH-RECOVERY: ACTUAL_SCOPED_TAKEOVER — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
