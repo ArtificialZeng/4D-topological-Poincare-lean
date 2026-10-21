@@ -1,0 +1,218 @@
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_symm	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction_mark	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.fixesOuter_trans	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction._proof_4	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_outer	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_trans	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_symm_cap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_symm_block	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_cap	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_outside	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_zero	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.filledFamilyExtension._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.filledFamilyExtension	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_block	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.homeomorph_ext	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendCap_commute	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_range	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.extendFamily_refl	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.filledFamilyExtension_child	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.filledFamilyExtension_parent	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction._proof_2	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction._proof_1	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualCapFamilyExtension	Poincare4D.ActualCapFamilyExtension.familyChildrenAction._proof_3	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualCapFamilyExtension	25
+COUNT	25
+STD3	#[propext, Classical.choice, Quot.sound]
+@familyChildrenAction : {n : ℕ} →
+  (m : Fin n → ℕ) →
+    ((k : Fin n) →
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)) →
+      Poincare4D.ActualCapRelativeExtension.ZeroChildren n ≃ₜ Poincare4D.ActualCapRelativeExtension.ZeroChildren n
+@familyChildrenAction_mark : ∀ {n : ℕ} (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)),
+  (∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) →
+    ∀ (a : Poincare4D.FiniteKinkMarkedAttachment.Trace fun x => 0),
+      (familyChildrenAction m h) (Poincare4D.CoreFramedTubeBridge.correctedChildMark (fun x => Fin.elim0) a) =
+        Poincare4D.CoreFramedTubeBridge.correctedChildMark (fun x => Fin.elim0) a
+@filledFamilyExtension : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (m : Fin n → ℕ) →
+      (h :
+          (k : Fin n) →
+            Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+              Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)) →
+        (∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) →
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryFinite.Filled sign
+@filledFamilyExtension_parent : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+  (filledFamilyExtension sign m h hh) ((Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn sign) p) =
+    (Poincare4D.CassonDesignRealization.ArbitraryFinite.parentIn sign) p
+@filledFamilyExtension_child : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (a : Poincare4D.ActualCapRelativeExtension.ZeroChildren n),
+  (filledFamilyExtension sign m h hh)
+      ((Poincare4D.CoreFramedTubeBridge.childrenInclusion sign (fun x => 0) fun x => Fin.elim0) a) =
+    (Poincare4D.CoreFramedTubeBridge.childrenInclusion sign (fun x => 0) fun x => Fin.elim0)
+      ((familyChildrenAction m h) a)
+@extendFamily : {n : ℕ} →
+  (Fin n → Bool) →
+    (m : Fin n → ℕ) →
+      (h :
+          (k : Fin n) →
+            Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+              Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)) →
+        (∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) →
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n ≃ₜ
+            Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n
+@extendFamily_cap : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) (k : Fin n)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)),
+  (extendFamily sign m h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) x) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) ((h k) x)
+@extendFamily_block : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+  (extendFamily sign m h hh) ((Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p
+@extendFamily_outer : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (a : Poincare4D.FiniteKinkPorts.OuterTorus n),
+  (extendFamily sign m h hh) ↑(Poincare4D.ActualMultiChildFramed.parentOuterN a) =
+    ↑(Poincare4D.ActualMultiChildFramed.parentOuterN a)
+@extendFamily_outside : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)),
+  ∀ x ∉ ⋃ k, Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)),
+    (extendFamily sign m h hh) x = x
+@homeomorph_ext : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (E F :
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n),
+  (∀ (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+      E ((Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p) =
+        F ((Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p)) →
+    (∀ (k : Fin n) (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)),
+        E ((Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) x) =
+          F ((Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) x)) →
+      E = F
+@extendFamily_symm_cap : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) (k : Fin n)
+  (x : Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k)),
+  (extendFamily sign m h hh).symm ((Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) x) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) ((h k).symm x)
+@extendFamily_symm_block : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (p : Poincare4D.FiniteKinkPlumbing.Space sign),
+  (extendFamily sign m h hh).symm ((Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p) =
+    (Poincare4D.CassonDesignRealization.ArbitraryTree.block sign) p
+@extendFamily_symm : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)),
+  (extendFamily sign m h hh).symm = extendFamily sign m (fun k => (h k).symm) ⋯
+@fixesOuter_trans : ∀ {m : ℕ}
+  (h g :
+    Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m ≃ₜ
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m),
+  Poincare4D.ActualCapRelativeExtension.FixesOuter h →
+    Poincare4D.ActualCapRelativeExtension.FixesOuter g → Poincare4D.ActualCapRelativeExtension.FixesOuter (h.trans g)
+@extendFamily_trans : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h g :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k))
+  (hg : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (g k)),
+  (extendFamily sign m h hh).trans (extendFamily sign m g hg) = extendFamily sign m (fun k => (h k).trans (g k)) ⋯
+@extendFamily_refl : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ),
+  extendFamily sign m
+      (fun x => Homeomorph.refl (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m x))) ⋯ =
+    Homeomorph.refl (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle n)
+extendFamily_zero : ∀ (sign : Fin 0 → Bool) (m : Fin 0 → ℕ)
+  (h :
+    (k : Fin 0) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin 0), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)),
+  extendFamily sign m h hh = Homeomorph.refl (Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle 0)
+@extendFamily_range : ∀ {n : ℕ} (sign : Fin n → Bool) (m : Fin n → ℕ)
+  (h :
+    (k : Fin n) →
+      Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k) ≃ₜ
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle (m k))
+  (hh : ∀ (k : Fin n), Poincare4D.ActualCapRelativeExtension.FixesOuter (h k)) (k : Fin n),
+  ⇑(extendFamily sign m h hh) '' Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k)) =
+    Set.range ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.cap sign k (m k))
+@extendCap_commute : ∀ {n : ℕ} (sign : Fin n → Bool) (k l : Fin n),
+  k ≠ l →
+    ∀ (m q : ℕ)
+      (h :
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle m)
+      (g :
+        Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle q ≃ₜ
+          Poincare4D.CassonDesignRealization.ArbitraryFinite.CompactHandle q)
+      (hh : Poincare4D.ActualCapRelativeExtension.FixesOuter h)
+      (hg : Poincare4D.ActualCapRelativeExtension.FixesOuter g),
+      (Poincare4D.ActualCapRelativeExtension.extendCap sign k m h hh).trans
+          (Poincare4D.ActualCapRelativeExtension.extendCap sign l q g hg) =
+        (Poincare4D.ActualCapRelativeExtension.extendCap sign l q g hg).trans
+          (Poincare4D.ActualCapRelativeExtension.extendCap sign k m h hh)
+'Poincare4D.ActualCapFamilyExtension.familyChildrenAction_mark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.filledFamilyExtension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.homeomorph_ext' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_refl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendFamily_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualCapFamilyExtension.extendCap_commute' depends on axioms: [propext, Classical.choice, Quot.sound]

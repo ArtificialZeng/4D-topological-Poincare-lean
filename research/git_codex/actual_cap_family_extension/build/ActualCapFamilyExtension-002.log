@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_cap_family_extension/ActualCapFamilyExtension.lean:237:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (extendCap ?sign ?k ?m ?h ?hh) ((cap ?sign ?k ?m) ?x)
+in the target expression
+  (cap sign l q) (g y) = (extendCap sign k m h hh) ((cap sign l q) (g y))
+
+case pos
+n : ℕ
+sign : Fin n → Bool
+k l : Fin n
+hkl : k ≠ l
+m q : ℕ
+h : CompactHandle m ≃ₜ CompactHandle m
+g : CompactHandle q ≃ₜ CompactHandle q
+hh : FixesOuter h
+hg : FixesOuter g
+y : CompactHandle q
+hk : (cap sign l q) y ∉ range ⇑(cap sign k m)
+⊢ (cap sign l q) (g y) = (extendCap sign k m h hh) ((cap sign l q) (g y))
