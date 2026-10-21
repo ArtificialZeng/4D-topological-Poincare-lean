@@ -1,0 +1,50 @@
+import NativeCancelPairStripCore
+import DifferentialGeometry.Topology.Morse.Strip.Substrip
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairSubstrip
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+open NativeCancelModificationTargets NativeCancelPairStripTargets
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+/-- Native counterpart of `exists_cancel_pair_strip`: a cancellation in an
+inner strip preserves the outer Morse strip and the original critical data
+off that inner strip. The generic substrip lemma has no boundaryless premise. -/
+theorem exists_cancel_pair_substrip
+    (hf : MorseStrip fiveModel g a b) {a' b' : ℝ} (ha : a≤a') (hb : b'≤b)
+    (hreg : ∀ x, g x=a' ∨ g x=b' → ¬ IsCriticalPointAt fiveModel g x)
+    (Hmod : nativeCancelModificationTarget (P:=P) (U:=U) (g:=g) (a:=a') (b:=b'))
+    {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a' b' {p,q}) (F : RelativeGradientFlow D)
+    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}
+    (hε : 0<ε) (hgood : F.nativeGoodPairAt ε p q hp hq)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q) :
+    ∃ g' : CappedCylinder (U:Set P)→ℝ,
+      ModifiedWithin g a' b' g' ∧ ModifiedWithin g a b g' ∧ MorseStrip fiveModel g' a b ∧
+      (∀ x, g x∉Ioo a' b' → g' x=g x ∧
+        (IsCriticalPointAt fiveModel g' x ↔ IsCriticalPointAt fiveModel g x) ∧
+        (IsCriticalPointAt fiveModel g x → morseIndex fiveModel g' x=morseIndex fiveModel g x)) ∧
+      ∀ x, g' x∈Ioo a' b' → ¬ IsCriticalPointAt fiveModel g' x := by
+  obtain ⟨g', hm, hs, _, _, hno⟩ :=
+    NativeCancelPairStripCore.nativeCancelPairStripTarget_of_modification Hmod
+      D F hf.smooth hp hq hε hgood hchart hlt
+  obtain ⟨hsOuter, hoff⟩ := hm.morseStrip_of_substrip hf ha hb hreg hs
+  exact ⟨g', hm, hm.mono ha hb, hsOuter, fun x hx =>
+    ⟨(hoff x hx).1, (hoff x hx).2.1, fun hc => ((hoff x hx).2.2 hc).2⟩, hno⟩
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairSubstrip

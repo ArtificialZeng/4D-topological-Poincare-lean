@@ -1,0 +1,112 @@
+import NativeCancelPairStripFromBottom
+import NativeCancelPairSubstrip
+import Lean
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical RealInnerProductSpace
+namespace Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripAudit
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.GradientLikeStrip
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {a b : ℝ}
+private local instance fiveIsManifold : IsManifold fiveModel ∞ (CappedCylinder (U:Set P)) := by
+  change IsManifold (nativeModel.transContinuousLinearEquiv fiveCoordinates) ∞ _
+  infer_instance
+
+
+theorem exact_raw_from_modification [T2Space P]
+    (H : NativeCancelModificationTargets.nativeCancelModificationTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b)) :
+  ∀ {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}
+    (hε : 0<ε) (hgood : F.nativeGoodPairAt ε p q hp hq)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q),
+    ∃ g' : CappedCylinder (U:Set P)→ℝ,
+      ModifiedWithin g a b g' ∧ MorseStrip fiveModel g' a b ∧
+      ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g' ∧
+      (∀ x, g x∉Ioo a b → g' x=g x) ∧
+      ∀ x, g' x∈Ioo a b → ¬ IsCriticalPointAt fiveModel g' x
+ :=
+  NativeCancelPairStripCore.nativeCancelPairStripTarget_of_modification H
+
+theorem exact_raw_from_bottom [T2Space P]
+    (H : NativeCancelModificationTargets.nativeReachBottomTarget (P:=P) (U:=U) (g:=g) (a:=a) (b:=b)) :
+  ∀ {p q : CappedCylinder (U:Set P)}
+    (D : GradientLikeStrip fiveModel g a b {p,q}) (F : RelativeGradientFlow D)
+    (hg : ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g)
+    (hp : p∈({p,q}:Finset (CappedCylinder (U:Set P))))
+    (hq : q∈({p,q}:Finset (CappedCylinder (U:Set P)))) {ε : ℝ}
+    (hε : 0<ε) (hgood : F.nativeGoodPairAt ε p q hp hq)
+    (hchart : ∀ r hr, (D.chart r hr).r₀^2<2*ε ∧ 8*ε<D.rm r hr^2)
+    (hlt : g p+2*ε<g q),
+    ∃ g' : CappedCylinder (U:Set P)→ℝ,
+      ModifiedWithin g a b g' ∧ MorseStrip fiveModel g' a b ∧
+      ContMDiff fiveModel 𝓘(ℝ,ℝ) ∞ g' ∧
+      (∀ x, g x∉Ioo a b → g' x=g x) ∧
+      ∀ x, g' x∈Ioo a b → ¬ IsCriticalPointAt fiveModel g' x
+ :=
+  NativeCancelPairStripFromBottom.nativeCancelPairStripTarget_of_bottom H
+
+end Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripAudit
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`NativeCancelPairStripTarget, `NativeCancelPairStripCore,
+    `NativeCancelPairSubstrip, `NativeCancelPairStripFromBottom, `AuditNativeCancelPairStrip]
+  for n in #[
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripTargets.nativeCancelPairStripTarget,
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripCore.nativeCancelPairStripTarget_of_modification,
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairSubstrip.exists_cancel_pair_substrip,
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripFromBottom.nativeCancelPairStripTarget_of_bottom,
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripAudit.exact_raw_from_modification,
+    `Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripAudit.exact_raw_from_bottom] do
+    unless (env.find? n).isSome do throwError "Missing exact consumer: {n}"
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut total := 0
+  for (n,ci) in env.constants.toList do
+    let modName := match env.getModuleIdxFor? n with
+      | some idx => env.header.moduleNames[idx.toNat]!
+      | none => `AuditNativeCancelPairStrip
+    if owned.contains modName then
+      if ci.isAxiom then throwError "Owned axiom: {n}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard axioms for {n}: {axs}"
+      liftIO <| IO.println s!"AUDIT\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+      counts := counts.insert modName (counts.getD modName 0+1)
+      total := total+1
+  for m in owned do
+    let count := counts.getD m 0
+    if count==0 then throwError "No audited declarations: {m}"
+    liftIO <| IO.println s!"MODULE\t{m}\t{count}"
+  for (n,m) in #[
+    (`Poincare4D.NativeRelativeCriticalSwap.NativeCancelPairStripTargets.nativeCancelPairStripTarget,
+      `NativeCancelPairStripTarget),
+    (`Poincare4D.NativeRelativeCriticalSwap.NativeCancelModificationTargets.nativeCancelModificationTarget,
+      `NativeCancelModificationTarget),
+    (`Poincare4D.NativeRelativeCriticalSwap.CancelBufferCone.exists_canonical_buffer_cone,
+      `NativeCancelBufferCone),
+    (`Poincare4D.NativeRelativeCriticalSwap.GoodCancelConsts.nativeGoodCancelConstsTarget_holds,
+      `NativeGoodCancelConsts),
+    (`Poincare4D.NativeRelativeCriticalSwap.NativeCancelFlowLaws.exists_canonical_field_flow,
+      `NativeCancelFlowLaws),
+    (`Poincare4D.NativeRelativeCriticalSwap.NativeCancelFromBottom.nativeCancelModificationTarget_of_bottom,
+      `NativeCancelFromBottom)] do
+    let some idx := env.getModuleIdxFor? n | throwError "Missing original producer: {n}"
+    unless env.header.moduleNames[idx.toNat]! == m do throwError "Original producer replaced: {n}"
+  liftIO <| IO.println s!"COUNT\t{total}"
+  liftIO <| IO.println "LEAD013_PAIR_STRIP_ALL_OWNED_STD3_SAFETY_PASS"
+  liftIO <| IO.println "LEAD013_PAIR_STRIP_EXACT_RAW_CONDITIONAL_CONSUMERS_PASS"
