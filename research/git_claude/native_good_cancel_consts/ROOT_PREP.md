@@ -1,0 +1,5 @@
+PREPARED_NOT_LAUNCHED. Minimal same-session Claude proof task. The exact C NativeGood target is imported unchanged; target snapshot is byte identical and has already passed official435 main001. No new proof source was written and no new compilation was run in this L preparation.
+
+Root should commit precisely ALLOWLIST.txt (source/ and objects/ currently empty), append actual Ctarget/full shrink commit identifiers in dispatch, and send the short Git pointer through the existing authorized session. Preserve the original one author/one watcher. All fullcarrier/mζ/DS194 prerequisites are real pinned compiled sources. DS195 is the only not-yet-published raw sign supplier; the task explicitly reserves that geometry to its sole author and allows independent numeric/assembly progress without claiming the final target.
+
+No binaries, objects, caches, active foreign sources, Git/state/UI or model calls are part of this packet. Local existing objects are hashed in PROVENANCE for import binding only. No proof/result/ACK exists for this new L task yet.
