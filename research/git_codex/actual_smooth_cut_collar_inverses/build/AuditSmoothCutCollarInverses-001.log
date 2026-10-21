@@ -1,0 +1,139 @@
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_time	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_time	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperCutOpen	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.nativeInverseFlow_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerCutOpen._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperInverseFullLevel_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_face_value	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_face_value	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerInverseFullLevel_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.upperCutOpen._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.exists_actual_smooth_cut_collar_inverse_coordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_smooth	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	Poincare4D.ActualSmoothCutCollarInverses.lowerCutOpen	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ActualInverseFlowCoordinates	11
+MODULE	ActualSmoothCutCollarInverses	5
+COUNT	16
+STD3	#[propext, Classical.choice, Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.exists_actual_smooth_cut_collar_inverse_coordinates : ∀ {P : Type}
+  [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m),
+  ∃ ε,
+    ∃ (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n),
+      ∃ Bl Bu,
+        (∀ (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+            have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+            have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+            ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+              ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ)) (↑⊤)
+              (Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates R n m hab hε hεab Bl)) ∧
+          ∀ (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+            have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+            have x_1 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+            ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+              ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ)) (↑⊤)
+              (Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates R n m hab hε hεab Bu)
+'Poincare4D.ActualSmoothCutCollarInverses.exists_actual_smooth_cut_collar_inverse_coordinates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.lowerFaceChartedSpace R n m hab;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+    ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ)) (↑⊤)
+    (Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates R n m hab hε hεab B)
+'Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.upperFaceChartedSpace R n m hab;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5
+    ((modelWithCornersEuclideanHalfSpace 4).prod (modelWithCornersSelf ℝ ℝ)) (↑⊤)
+    (Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates R n m hab hε hεab B)
+'Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.lowerInverseFullLevel_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.endpointLevelChartedSpace R n;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5 (modelWithCornersEuclideanHalfSpace 4) ↑⊤ fun z =>
+    (Poincare4D.ActualSmoothCutCollars.lowerFaceFullLevel R n m hab)
+      (Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates R n m hab hε hεab B z).1
+'Poincare4D.ActualSmoothCutCollarInverses.lowerInverseFullLevel_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.upperInverseFullLevel_smooth : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (A : Poincare4D.ActualCompactSlabCorners.FiniteMarkedSlabCornerAtlas R n m),
+  have x := Poincare4D.ActualCompactSlabCorners.finiteSlabChartedSpace A;
+  have x_1 := Poincare4D.ActualSmoothCutCollars.endpointLevelChartedSpace R m;
+  ContMDiff Poincare4D.ActualCompactSlabCorners.cornerModel5 (modelWithCornersEuclideanHalfSpace 4) ↑⊤ fun z =>
+    (Poincare4D.ActualSmoothCutCollars.upperFaceFullLevel R n m hab)
+      (Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates R n m hab hε hεab B z).1
+'Poincare4D.ActualSmoothCutCollarInverses.upperInverseFullLevel_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_face_value : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (z : ↥(Poincare4D.ActualSmoothCutCollarInverses.lowerCutOpen R n m ε)),
+  ↑↑(Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates R n m hab hε hεab B z).1 =
+    B.flow (↑↑z) (R.function ↑↑z - R.inputs.level n)
+@Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_face_value : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (z : ↥(Poincare4D.ActualSmoothCutCollarInverses.upperCutOpen R n m ε)),
+  ↑↑(Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates R n m hab hε hεab B z).1 =
+    B.flow (↑↑z) (R.function ↑↑z - R.inputs.level m)
+@Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates_time : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (z : ↥(Poincare4D.ActualSmoothCutCollarInverses.lowerCutOpen R n m ε)),
+  (Poincare4D.ActualSmoothCutCollarInverses.lowerInverseCoordinates R n m hab hε hεab B z).2 =
+    R.function ↑↑z - R.inputs.level n
+@Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates_time : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (n m : ℕ)
+  (hab : R.inputs.level n < R.inputs.level m) {ε : ℝ} (hε : 0 < ε) (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (z : ↥(Poincare4D.ActualSmoothCutCollarInverses.upperCutOpen R n m ε)),
+  (Poincare4D.ActualSmoothCutCollarInverses.upperInverseCoordinates R n m hab hε hεab B z).2 =
+    R.inputs.level m - R.function ↑↑z

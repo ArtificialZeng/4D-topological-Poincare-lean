@@ -1,0 +1,14 @@
+∀ (R : OriginalRealization U) (n m : ℕ) (hab : R.inputs.level n < R.inputs.level m) (ε : ℝ) (hε : 0 < ε)
+  (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : SmoothRegularFlow U R.function (R.inputs.level n) (R.inputs.level n + ε))
+  (A : FiniteMarkedSlabCornerAtlas R n m),
+  let x := finiteSlabChartedSpace A;
+  let x_1 := lowerFaceChartedSpace R n m hab;
+  ContMDiff cornerModel5 ((𝓡∂ 4).prod 𝓘(ℝ, ℝ)) ∞ (lowerInverseCoordinates R n m hab hε hεab B) : Prop
+∀ (R : OriginalRealization U) (n m : ℕ) (hab : R.inputs.level n < R.inputs.level m) (ε : ℝ) (hε : 0 < ε)
+  (hεab : ε < R.inputs.level m - R.inputs.level n)
+  (B : SmoothRegularFlow U R.function (R.inputs.level m - ε) (R.inputs.level m))
+  (A : FiniteMarkedSlabCornerAtlas R n m),
+  let x := finiteSlabChartedSpace A;
+  let x_1 := upperFaceChartedSpace R n m hab;
+  ContMDiff cornerModel5 ((𝓡∂ 4).prod 𝓘(ℝ, ℝ)) ∞ (upperInverseCoordinates R n m hab hε hεab B) : Prop
