@@ -1,0 +1,17 @@
+# DS174 guided continuation — write actual source NOW
+
+Previous attempt ended STEP_LIMIT41 with ZERO Lean source; journal shows searches for D.f_mem_Ioo, although it was already available through the specified import. This is NOT an authentication failure or mathematical obstruction. Old runtime/accounting preserved. Root has actually compiled RootValidatedAPI.lean in this packet on the exact DS174 environment (exit0): it demonstrates D.f_mem_Ioo and prints the exact DS172 statement/half_r0_ball_subset, and contains a short actually compiled finite-positive-minimum proof. Do not search the whole library or inspect object inventories again.
+
+Read ONLY the existing task PROMPT.md, RootValidatedAPI.lean/log and DS172 NativeFiniteShrinkAll.lean:131-end if exact output destructuring is needed. Then WRITE source/NativeCommonEpsilonSetup.lean first and run the supplied build script. No further grep/find before a concrete compiler error. Context/header and the existing private fiveIsManifold proof are in RootValidatedAPI.lean; copy the header and finite-positive-minimum proof with credit. Endpoint positivity is literally D.f_mem_Ioo p hp, already checked; do not look for its source.
+
+Concrete proof recipe:
+- Use the validated finite-min lemma on crit with min(gp-a,b-gp) -> ra>0.
+- Use it on ((crit×crit).filter(gp<gq)) with gq-gp -> rg>0.
+- Use it on crit.attach with (D.chart p.val p.property).R^2 -> rR>0.
+- Use it on crit.attach with (D.rm p.val p.property)^2 -> rm>0.
+- epsilon=min(min ra rg)(min rR rm)/160. Thus160epsilon<=each bound; endpoint40epsilon and critical40epsilon margins follow by linarith with epsilon>0,2epsilon<=R² and65epsilon<rm² likewise. Empty finite sets handled by the already compiled min lemma, no extra nonempty assumption.
+- Apply NativeFiniteShrinkAll.exists_uniform_shrink_native D hg htan hint (lambda:=epsilon/2) (by positivity). Its printed exact type is in RootValidatedAPI.log. Keep its real E,FE and actual chart/rm/support laws. E.r0²<epsilon/2 is directly returned. r0_new<=r0_old follows E.r0=rho/2, rho>0, rho<=old_r0.
+- E.V=D.V on both physical ends: verbatim DS172 source proof hendV at its tail. From original hint and boundary_eq_ends, boundary x cannot be in a chart ball. GradientLikeStrip.half_r0_ball_subset (exact Unicode name in RootValidatedAPI.lean) makes the half-ball image a subset of that full chartball, so apply the existing support law. No inverse derivative reasoning is necessary. E hint transfers by the returned chi/R' equalities.
+- Middle critical point property: crit1 is filter(morseIndex=1). For m between q,q' in crit1, if old k_m<1, hidx m q contradicts gq<gm. If1<old k_m, hidx q' m contradicts gm<gq'. Therefore k_m=1, via chart.hkidx. No new hmid premise. Original critical injection simply retained.
+
+You MAY bundle the large raw numerical output in an honest OUTPUT structure to keep the proof readable; it must be actually constructed and every exact PROMPT inequality/field must be present. No setup certificate as input, no sorry/admit/axiom or missing existing desired E. One source module and one Audit.lean suffice. Target source written by step3, first real Lean compile by step8. After PASS run one all-owned standard3/safety gate, short REPORT, provided finalizer. No optional negative controls or library build. This is a distinct root-guided continuation, not an unchanged automatic retry; keep old failed runtime and counters. No model/account/payment/API/permission change.
