@@ -1,0 +1,29 @@
+structure OriginalMorseData (U : Opens P) (g : CappedCylinder (U:Set P)→ℝ)
+    (f₀ : P→ℝ) (f₁ : U→ℝ) where
+  smooth : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g
+  proper : IsProperMap g
+  sublevels : ∀a : ℝ, IsCompact {x : CappedCylinder (U:Set P) | g x≤a}
+  morse : ∀x, IsCriticalPointAt nativeModel g x → IsNondegenerateCriticalPointAt nativeModel g x
+  finite : ∀K : Set (CappedCylinder (U:Set P)), IsCompact K →
+    {x | x∈K ∧ IsCriticalPointAt nativeModel g x}.Finite
+  bottom_smooth : ContMDiff 𝓘(ℝ,Euclidean4) 𝓘(ℝ,ℝ) ∞ f₀
+  bottom_proper : IsProperMap f₀
+  bottom_morse : ∀x, IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₀ x →
+    IsNondegenerateCriticalPointAt 𝓘(ℝ,Euclidean4) f₀ x
+  top_smooth : ContMDiff 𝓘(ℝ,Euclidean4) 𝓘(ℝ,ℝ) ∞ f₁
+  top_proper : IsProperMap f₁
+  top_morse : ∀x, IsCriticalPointAt 𝓘(ℝ,Euclidean4) f₁ x →
+    IsNondegenerateCriticalPointAt 𝓘(ℝ,Euclidean4) f₁ x
+  neighborhood : Set (CappedCylinder (U:Set P))
+  neighborhood_open : IsOpen neighborhood
+  boundary_in : nativeModel.boundary (CappedCylinder (U:Set P)) ⊆ neighborhood
+  noncritical : ∀x∈neighborhood, ¬IsCriticalPointAt nativeModel g x
+  bottom_neighborhood : Set (CappedCylinder (U:Set P))
+  top_neighborhood : Set (CappedCylinder (U:Set P))
+  bottom_open : IsOpen bottom_neighborhood
+  top_open : IsOpen top_neighborhood
+  bottom_in : range (bottom (U:Set P)) ⊆ bottom_neighborhood
+  top_in : range (top (U:Set P)) ⊆ top_neighborhood
+  bottom_form : EqOn g (fun z => f₀ z.val.1+(z.val.2:ℝ)) bottom_neighborhood
+  top_form : EqOn g (fun z => if hp:z.val.1∈U then
+    f₁ ⟨z.val.1,hp⟩+(1-(z.val.2:ℝ)) else 0) top_neighborhood
