@@ -1,0 +1,4 @@
+@Poincare4D.Geometric23Cancellation.DomeAbsorption : {B : Type u_1} → [TopologicalSpace B] → (B → ℝ) → Type u_1
+def Poincare4D.Geometric23Cancellation.domeAbsorptionTarget.{u} : Prop :=
+∀ (B : Type u) [inst : TopologicalSpace B] (φ : B → ℝ),
+  Continuous φ → (∀ (z : B), 0 ≤ φ z) → Nonempty (Poincare4D.Geometric23Cancellation.DomeAbsorption φ)
