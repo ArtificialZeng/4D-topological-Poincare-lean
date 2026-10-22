@@ -1,0 +1,38 @@
+'Poincare4D.ManifoldRelativeCompletion.FiniteRangeControl.exists_finite_chart_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ManifoldRelativeCompletion.FiniteRangeControl.chartPath_preserves_finite_constraints' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ManifoldRelativeCompletion.FiniteRangeControl.exact_requested_margin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ManifoldRelativeCompletion.FiniteRangeControl.preserve_future_chart_sources' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ManifoldRelativeCompletion.FiniteRangeControl.preserve_future_chart_sources.{u_1} : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+  {ι : Type u_1} [Fintype ι] (e : PartialDiffeomorph JFour ICoord X Ambient ∞)
+  (future : ι → PartialDiffeomorph JFour ICoord X Ambient ∞) (δ : ℂ → X),
+  Continuous δ →
+    ∀ (B : Set ℂ),
+      IsCompact B →
+        MapsTo δ B e.source →
+          ∀ (A : ι → Set ℂ),
+            (∀ (i : ι), IsCompact (A i)) →
+              (∀ (i : ι), MapsTo δ (A i) (future i).source) →
+                ∃ ε,
+                  0 < ε ∧
+                    ∀ (c g : ℂ → Ambient) (V : Set ℂ),
+                      IsOpen V →
+                        V ⊆ B →
+                          EqOn c (↑e.toPartialEquiv ∘ δ) V →
+                            (∀ z ∈ V, ‖g z - c z‖ < ε) →
+                              (∀ (t : ↑unitInterval), ∀ z ∈ V, coordinateSegment c g (t, z) ∈ e.target) ∧
+                                (∀ (t : ↑unitInterval) (i : ι),
+                                    MapsTo (fun z => chartPath e δ c g V (t, z)) (A i) (future i).source) ∧
+                                  ∀ (i : ι), MapsTo (chartPaste e δ g V) (A i) (future i).source :=
+fun {X} [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] {ι} [Fintype ι]
+    e future δ hδ B hB hchart A hA hfuture =>
+  chartPath_preserves_finite_constraints e δ hδ B hB hchart A (fun i => (future i).source) hA
+    (fun i => (future i).open_source) hfuture

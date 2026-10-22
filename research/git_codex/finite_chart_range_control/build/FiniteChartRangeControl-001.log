@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_chart_range_control/FiniteChartRangeControl.lean:34:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (↑e.toPartialEquiv (δ z))
+in the target expression
+  ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (δ z)) ∈ O
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+e : PartialDiffeomorph JFour ICoord X Ambient ∞
+δ : ℂ → X
+hδ : Continuous[_, inst✝³] δ
+C : Set ℂ
+hC : IsCompact C
+hchart : MapsTo δ C e.source
+O : Set X
+hO : IsOpen[inst✝³] O
+hCO : MapsTo δ C O
+T : Set Ambient := e.target ∩ ↑e.symm.toPartialEquiv ⁻¹' O
+hT : IsOpen T
+heδ : ContinuousOn (↑e.toPartialEquiv ∘ δ) C
+hK : IsCompact (↑e.toPartialEquiv ∘ δ '' C)
+z : ℂ
+hz : z ∈ C
+⊢ ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (δ z)) ∈ O
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_chart_range_control/FiniteChartRangeControl.lean:41:8: error: Type mismatch: After simplification, term
+  LT.lt.le hy
+ has type
+  @LE.le ℝ Real.instPreorder.toLE ‖y - ↑e.toPartialEquiv (δ z)‖ ε
+but is expected to have type
+  @LE.le ℝ Real.instLE ‖y - (↑e.toPartialEquiv ∘ δ) z‖ ε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_chart_range_control/FiniteChartRangeControl.lean:99:4: error: Type mismatch: The rewritten hypothesis
+  H
+has type
+  ‖(↑e.toPartialEquiv ∘ δ) z + ↑t • (g z - (↑e.toPartialEquiv ∘ δ) z) - (↑e.toPartialEquiv ∘ δ) z‖ < ε
+but is expected to have type
+  ‖coordinateSegment c g (t, z) - ↑e.toPartialEquiv (δ z)‖ < ε
