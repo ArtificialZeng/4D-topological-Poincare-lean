@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BottomRatioExcision.lean:39:13: error: Type mismatch
+  Complex.exp ↑(if ↑t ≤ 1 / 2 then alpha (compressedTime τ ε t) else alpha 0) * Complex.I
+has type
+  ℂ
+but is expected to have type
+  Prop
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BottomRatioExcision.lean:37:46: error: unsolved goals
+case neg
+τ ε : ℝ
+h0 : 0 < τ
+h1 : τ < 1
+he : 0 < ε
+hlo : 0 < 1 / 2 - ε * τ
+hhi : 1 / 2 + ε * (1 - τ) < 1
+b : Circle ≃ₜ ↑(frontier rectangle)
+hb : ∀ (z : Circle), ↑(b z) = boundaryPoint τ z
+ell : C(↑I, Punctured)
+rho : C(↑(frontier rectangle), Punctured)
+c : C(Circle, Punctured)
+hell0 : ell 0 = oneP
+hell1 : ell 1 = oneP
+hbot : ∀ (q : ↑(frontier rectangle)) (hq : (↑q).re ∈ Icc 0 1), (↑q).im = 0 → rho q = ell ⟨(↑q).re, hq⟩
+hs : ∀ (q : ↑(frontier rectangle)), (↑q).re = 0 ∨ (↑q).re = 1 ∨ (↑q).im = 2 → rho q = oneP
+hupper :
+  ∀ (z : Circle),
+    0 ≤ (↑z).im → c z = ell (projIcc 0 1 bottomRatioExcisionTarget._proof_2 ((↑(circleTime z) - 1 / 2) / ε + τ))
+hlower : ∀ (z : Circle), (↑z).im ≤ 0 → c z = oneP
+alpha : C(↑I, ℝ) := intervalArgument ell
+halpha : ∀ (t : ↑I), Complex.exp (↑((intervalArgument ell) t) * Complex.I) = normalizedValue (ell t)
+hak0 : compressedTime τ ε halfI = 0
+hak1 : compressedTime τ ε 0 = 1
+hax0 : rectangleX b halfI = 0
+hax1 : rectangleX b 1 = 1
+f : C(↑I, ℝ) :=
+  { toFun := fun t => if ↑t ≤ 1 / 2 then alpha (compressedTime τ ε t) else alpha 0, continuous_toFun := ⋯ }
+g : C(↑I, ℝ) := { toFun := fun t => if ↑t ≤ 1 / 2 then alpha 0 else alpha (rectangleX b t), continuous_toFun := ⋯ }
+t : ↑I
+ht : ¬↑t ≤ 1 / 2
+⊢ Complex.exp (↑(f t) * Complex.I) = normalizedValue (c (sourceCircle t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BottomRatioExcision.lean:12:71: error: unsolved goals
+τ ε : ℝ
+h0 : 0 < τ
+h1 : τ < 1
+he : 0 < ε
+hlo : 0 < 1 / 2 - ε * τ
+hhi : 1 / 2 + ε * (1 - τ) < 1
+b : Circle ≃ₜ ↑(frontier rectangle)
+hb : ∀ (z : Circle), ↑(b z) = boundaryPoint τ z
+ell : C(↑I, Punctured)
+rho : C(↑(frontier rectangle), Punctured)
+c : C(Circle, Punctured)
+hell0 : ell 0 = oneP
+hell1 : ell 1 = oneP
+hbot : ∀ (q : ↑(frontier rectangle)) (hq : (↑q).re ∈ Icc 0 1), (↑q).im = 0 → rho q = ell ⟨(↑q).re, hq⟩
+hs : ∀ (q : ↑(frontier rectangle)), (↑q).re = 0 ∨ (↑q).re = 1 ∨ (↑q).im = 2 → rho q = oneP
+hupper :
+  ∀ (z : Circle),
+    0 ≤ (↑z).im → c z = ell (projIcc 0 1 bottomRatioExcisionTarget._proof_2 ((↑(circleTime z) - 1 / 2) / ε + τ))
+hlower : ∀ (z : Circle), (↑z).im ≤ 0 → c z = oneP
+alpha : C(↑I, ℝ) := intervalArgument ell
+halpha : ∀ (t : ↑I), Complex.exp (↑((intervalArgument ell) t) * Complex.I) = normalizedValue (ell t)
+hak0 : compressedTime τ ε halfI = 0
+hak1 : compressedTime τ ε 0 = 1
+hax0 : rectangleX b halfI = 0
+hax1 : rectangleX b 1 = 1
+f : C(↑I, ℝ) :=
+  { toFun := fun t => if ↑t ≤ 1 / 2 then alpha (compressedTime τ ε t) else alpha 0, continuous_toFun := ⋯ }
+g : C(↑I, ℝ) := { toFun := fun t => if ↑t ≤ 1 / 2 then alpha 0 else alpha (rectangleX b t), continuous_toFun := ⋯ }
+hf : ∀ (t : ↑I), Complex.exp (↑(f t) * Complex.I) = normalizedValue (c (sourceCircle t))
+⊢ integerWinding c = -integerWinding (rho.comp { toFun := ⇑b, continuous_toFun := ⋯ })
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BottomRatioExcision.lean:40:37: error: unexpected token ')'; expected command
+'Poincare4D.ActualOriginalBoundaryRatioExcision.bottomRatioExcisionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

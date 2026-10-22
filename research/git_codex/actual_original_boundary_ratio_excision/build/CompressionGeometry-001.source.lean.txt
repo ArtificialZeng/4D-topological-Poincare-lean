@@ -1,0 +1,23 @@
+import BoundaryGeometry
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Metric Topology unitInterval
+open scoped Classical
+namespace Poincare4D.ActualOriginalBoundaryRatioExcision
+open ActualIntegerFramingObstruction ActualWhitneyCircle
+
+def compressedTime (τ ε : ℝ) (t : I) : I :=
+  projIcc 0 1 zero_le_one (((circleTime (sourceCircle t):ℝ)-1/2)/ε+τ)
+
+theorem circleTime_continuous : Continuous circleTime := by
+  unfold circleTime
+  exact continuous_projIcc.comp ((Complex.continuous_re.comp continuous_subtype_val).add
+    continuous_const |>.div_const 2)
+
+theorem compressedTime_continuous (τ ε : ℝ) : Continuous (compressedTime τ ε) := by
+  unfold compressedTime
+  exact continuous_projIcc.comp (((continuous_subtype_val.comp
+    (circleTime_continuous.comp sourceCircle_continuous)).sub continuous_const).div_const ε
+    |>.add continuous_const)
+
+end Poincare4D.ActualOriginalBoundaryRatioExcision

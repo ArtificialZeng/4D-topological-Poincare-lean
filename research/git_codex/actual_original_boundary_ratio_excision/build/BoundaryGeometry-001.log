@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BoundaryGeometry.lean:14:88: error: unsolved goals
+t : ↑I
+⊢ (Complex.cos (2 * ↑Real.pi * ↑↑t)).re + -(Complex.sin (2 * ↑Real.pi * ↑↑t)).im = Real.cos (2 * Real.pi * ↑t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BoundaryGeometry.lean:16:88: error: unsolved goals
+t : ↑I
+⊢ (Complex.cos (2 * ↑Real.pi * ↑↑t)).im + (Complex.sin (2 * ↑Real.pi * ↑↑t)).re = Real.sin (2 * Real.pi * ↑t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BoundaryGeometry.lean:22:4: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BoundaryGeometry.lean:36:55: error: unsolved goals
+⊢ circleParameter ↑1 = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/BoundaryGeometry.lean:45:2: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```

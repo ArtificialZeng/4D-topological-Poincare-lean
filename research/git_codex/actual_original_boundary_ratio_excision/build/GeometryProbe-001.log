@@ -1,0 +1,22 @@
+def Poincare4D.ActualWhitneyCircle.circleTime : Circle → ↑I :=
+fun z => projIcc 0 1 Poincare4D.ActualWhitneyCircle.circleTime._proof_1 (((↑z).re + 1) / 2)
+Circle.coe_exp (t : ℝ) : ↑(Circle.exp t) = Complex.exp (↑t * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/GeometryProbe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Circle.exp_pi`
+Circle.exp_two_pi : Circle.exp (2 * Real.pi) = 1
+Complex.exp_mul_I (x : ℂ) : Complex.exp (x * Complex.I) = Complex.cos x + Complex.sin x * Complex.I
+Real.sin_nonneg_of_nonneg_of_le_pi {x : ℝ} (h0x : 0 ≤ x) (hxp : x ≤ Real.pi) : 0 ≤ Real.sin x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/GeometryProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Real.sin_nonpos_of_pi_le_of_le_two_pi`
+Continuous.if_le.{u, v, w} {α : Type u} {β : Type v} {γ : Type w} [TopologicalSpace α] [LinearOrder α]
+  [OrderClosedTopology α] {f g : β → α} [TopologicalSpace β] [TopologicalSpace γ] [(x : β) → Decidable (f x ≤ g x)]
+  {f' g' : β → γ} (hf' : Continuous f') (hg' : Continuous g') (hf : Continuous f) (hg : Continuous g)
+  (hfg : ∀ (x : β), f x = g x → f' x = g' x) : Continuous fun x => if f x ≤ g x then f' x else g' x
+Continuous.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} [(a : α) → Decidable (a ∈ s)] (hs : ∀ a ∈ frontier s, f a = g a) (hf : Continuous f) (hg : Continuous g) :
+  Continuous (s.piecewise f g)
+Set.projIcc_of_le_left.{u_1} {α : Type u_1} [LinearOrder α] {a b : α} (h : a ≤ b) {x : α} (hx : x ≤ a) :
+  projIcc a b h x = ⟨a, ⋯⟩
+Set.projIcc_of_right_le.{u_1} {α : Type u_1} [LinearOrder α] {a b : α} (h : a ≤ b) {x : α} (hx : b ≤ x) :
+  projIcc a b h x = ⟨b, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_ratio_excision/source/GeometryProbe.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Set.continuous_projIcc`
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
