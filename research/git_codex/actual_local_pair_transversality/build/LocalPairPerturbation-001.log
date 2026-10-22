@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_local_pair_transversality/source/LocalPairPerturbation.lean:17:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualLocalPairTransversality.patch_relative_replacement`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_local_pair_transversality/source/LocalPairPerturbation.lean:20:13: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_local_pair_transversality/source/LocalPairPerturbation.lean:81:29: error: Ambiguous term
+  eventually_nhds_iff.mp
+Possible interpretations:
+  _root_.eventually_nhds_iff.mp
+    hev : ∃ t,
+    (∀ y ∈ t, y ∈ a.source ∧ ↑φ y.1 = 1 ∧ ↑φ y.2 = 0 ∧ d y.1 ∈ e.source ∧ d y.2 ∈ e.source) ∧ IsOpen t ∧ (x, y) ∈ t
+  
+  Metric.eventually_nhds_iff.mp
+    hev : ∃ ε > 0,
+    ∀ ⦃y_1 : ℂ × ℂ⦄,
+      dist y_1 (x, y) < ε → y_1 ∈ a.source ∧ ↑φ y_1.1 = 1 ∧ ↑φ y_1.2 = 0 ∧ d y_1.1 ∈ e.source ∧ d y_1.2 ∈ e.source
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_local_pair_transversality/source/LocalPairPerturbation.lean:81:9: error: Tactic `rcases` failed: `x✝ : ?m.628` is not an inductive datatype
+'Poincare4D.ActualLocalPairTransversality.localPairTransversalityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
