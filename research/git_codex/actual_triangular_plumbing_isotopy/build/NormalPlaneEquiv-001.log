@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:37: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:41: warning: Unused tactic linter: `field_simp` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:52: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:56: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:41: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:30:56: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:38:46: warning: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalInverse, hτ]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:38:49: warning: This simp argument is unused:
+  hτ
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalInverse, ha]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:38:68: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:38:68: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:67:4: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun p => r p.1 * (↑(a p.1 * p.2.re + s p.1 * p.2.im) + ↑(τ p.1 * p.2.im) * Complex.I)`
+
+Issues:
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ ∞ fun x0 => ↑x0`
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ ∞ fun x => ↑(a x.1 * x.2.re + s x.1 * x.2.im)`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:71:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedSpace ℂ (ℝ × ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:71:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedSpace ℂ ℝ
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/NormalPlaneEquiv.lean:71:23: error: Application type mismatch: The argument
+  ContDiff.comp hr contDiff_fst
+has type
+  ContDiff ℝ ∞ (r ∘ Prod.fst)
+but is expected to have type
+  ContDiff ℂ ?m.638 fun p => r p.1
+in the application
+  ContDiff.div contDiff_snd (ContDiff.comp hr contDiff_fst)
