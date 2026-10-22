@@ -69,6 +69,22 @@ The gate `AuditHalfCollar-001` passes:
 - origin and consumption checks;
 - the exact raw consumer.
 
+**Local-arc crossing chart and integrated atlas** (integration `5cc8b8fad`, `CL-ACTUAL-LOCAL-ARC-CROSSING-CHART`). All
+targets were frozen before proof: `LocalArcCrossingTarget.lean` (fifth freeze line) and
+`LocalArcCrossingAtlasTarget.lean` (sixth).
+
+| Target | Proof | Content |
+|---|---|---|
+| `localArcCrossingTarget` (CP1) | `localArcCrossing_holds` | The crossing chart over the open local arc. It is an open embedding into the ORIGINAL quotient with range in `T₃ − C₁₋₂`. The parent side is the proved half-collar and the child side the EXACT twisted `childCoord`. At depth zero it is the original corrected mark, equal to the parent's `explicitAttachMap`. Each open half has a `C^∞` coordinate map with open image and an explicit `C^∞` inverse |
+| `localArcCollarInjTarget` (CP2 leaf) | `localArcCollarInj_holds` | Global injectivity of the regularized collar over the local arc. Same-child crossing charts preserve the exact `τ`, `ζ`, depth |
+| `localArcAtlasTarget` (CP2) | `localArcAtlas_holds` | ONE `C^∞` atlas on an open `W ⊇ outsideSeamSet ∪` every local-arc corrected seam point. The SAME atlas carries the literal `innerOpenPoint` marked chart, every outside-arc seam chart, every CP3 chart, and a crossing chart at every local-arc centre with its exact formulas |
+
+The gates pass:
+- `AuditLocalArcCrossing-001`: 103 owned declarations;
+- `AuditLocalArcCrossingAtlas-001`: 75 owned declarations.
+
+Both are std3, with origin and consumption checks and an exact raw consumer.
+
 ## The original model used (no replacement)
 
 `ThreeStageLowSpineComplement T = threeStagePrefix T \ lowSpine T ⊆ BlockUnion T`. The quotient is taken by the
@@ -365,6 +381,67 @@ A product neighbourhood `V × (−ε, ε)` inside it supplies `V` and `ε`. Ther
   with matched boundary images).
 - Its compatibility with `osFamily`, and `seamAtlasTarget`.
 
+## Local-arc crossing chart and integrated atlas
+
+**CP1: the crossing chart (`LocalArcCrossing`).** The proved half-collar is unpacked as `HalfCollarData`, and its
+SAME `V`, `ε`, `c₁`, `c₂`, `C` are used throughout. The crossing width is `min ε (1/16)`. On
+`q = (x, ζ)`, `τ = Re x`:
+- `Im x ≥ 0`: the ORIGINAL child outside point at the EXACT twisted `childCoord`.
+- `Im x < 0`: `blockIn` of the half-collar at depth `−Im x`.
+- `Im x = 0`:
+  - the child point is the ORIGINAL `correctedMark (circleCoordinate.symm τ, (normalRadius/δ)ζ)` (`cm_seamA`);
+  - the half-collar's depth-zero clause makes the parent point the ORIGINAL `explicitAttachMap` of the same
+    parameter (`eam_seamA`);
+  - the ORIGINAL `Edge.seam` identifies the two (`cross_seam_agree`).
+
+The outside-arc `childInv` branch is off by one on the local arc. The new branch is `childInvL`, with
+`τ = arg/(2π)`: `C^∞` on the slit plane, a left inverse for `τ ∈ (0, 1/2)`, a right inverse everywhere.
+
+Open embedding:
+- injectivity:
+  - child side: through `childInvL`;
+  - parent side: through the half-collar's injectivity;
+  - across: positive-depth parent points are block-interior, never depth-2 points.
+- openness: the parent part is open by the half-collar's open embedding; the child part via `childInvL`. They are
+  glued by `isOpen_seam_blockUnion`, with matched boundary images from the half-collar boundary clause and the
+  seam identities.
+
+Off the spine:
+- child side: `depth2_mem`;
+- parent side: both realization components are nonzero (radii `≥ normalRadius − d > 0`), so `local_not_core` and
+  `child_mem` apply.
+
+Half-side smoothness:
+- `crossParent` and `crossParentInv`: the negative image is the half-collar's open positive-depth image cut out by
+  its continuous explicit inverse;
+- `childCoord` and `childInvL`.
+
+`collarReal` is not claimed smooth across zero depth.
+
+**CP2 leaf: global injectivity (`LocalArcCrossingInj`).** Suppose `collarReal p = collarReal p'` over the local arc.
+1. The radii give `σ` and `d`.
+2. The phases agree modulo `2π`.
+3. The angle inverse reads back `Im ζ` and forces `l + εk = 0`.
+4. `θ − σ = s + Re ζ/2 + const` in both kink cases. The longitudinal interval has length `≤ π + 1/4`, which forces
+   `k = 0`.
+5. The inverses then recover `p`.
+
+**CP2: one integrated atlas (`LocalArcCrossingAtlas`).** `lasFamily` is `osFamily` plus one crossing chart per child
+and local-arc centre, with data chosen from the proved half-collar. Every ordered transition is proved on the
+ACTUAL overlap:
+- Old–old: the `osFamily` transitions.
+- Parent CP3 and crossing (`par_cross`): they meet only on the negative half, through a disk chart of the same kink.
+  There the CP3 patch coordinates are `crossParent`, via `diskChart_in` and injectivity of `localsInclusion`. The
+  transitions are `crossParentInv ∘ patchCoord` and `patchCoordInv ∘ crossParent`.
+- Child CP3 and crossing (`childcp3_cross`): only on the positive half of the same child, at `childCoord`. The seam
+  point is a boundary corrected mark, so it lies in no interior chart. Siblings are disjoint.
+- Outside-arc seam chart and crossing (`seam_cross_empty`): disjoint.
+- Crossing and crossing:
+  - same child: the IDENTITY (`cross_cross_same`);
+  - siblings: disjoint (`cross_cross_ne`).
+
+The marked chart is the CP4 marking in the same parent disk chart, literally `innerOpenPoint`.
+
 ## Exact remaining obligations (main target and the cap consumer)
 
 Nothing below is proved or claimed.
@@ -377,17 +454,21 @@ Nothing below is proved or claimed.
 - **1a. Local-arc smoothing, depth 1↔2 (PARTLY PROVED).**
   - Done: the parent inward half-collar over every open local-arc point (`localArcHalfCollar_holds`). Its
     regularization treats the graph kinks, the weight kinks and the concave radial corner.
-  - Remaining, open local arc: the crossing chart. It glues this half-collar to the child half (`childCoord`) along
-    the original seam, with open image through `isOpen_seam_blockUnion`. It then needs smooth transitions with
-    every `osMap` chart, and with itself on overlaps.
+  - Done: the crossing chart over the open local arc (`localArcCrossing_holds`). Its compatibility with every
+    `osMap` chart and with itself, and one integrated atlas, are also done (`localArcAtlas_holds`).
   - Remaining, junctions: charts at `τ = 1/2` and `τ = 1 ≡ 0`, where `Path.trans` joins the local arc to the
     outside arc. Speed and tangent mismatch there; `0 ≡ 1` needs a lift across the circle seam.
 - **1b. Compatibility of the seam chart with the CP3 charts (PROVED, outside-seam atlas).** All nine overlap
   kinds are proved, including the CP2 port-disk charts and sibling seams. See the outside-seam section.
-- **1c. `seamAtlasTarget` (OPEN).** The outside-seam atlas already assembles the CP4 `W`, all depth-2 child
-  interiors and the outside-arc seam points in one atlas with the SAME marked chart. Depth-2 openness is
-  available through `A = ∅`. What remains is 1a: charts over the local arc `τ ∈ [0, 1/2]` and both junctions,
-  compatible with this atlas.
+- **1c. `seamAtlasTarget` (OPEN).** `localArcAtlas_holds` already gives one atlas with the SAME marked chart on an
+  open `W` containing:
+  - the CP4 `W`;
+  - all depth-2 child interiors;
+  - every outside-arc seam point;
+  - every local-arc seam point.
+
+  What remains is exactly the seam points over the two junctions `τ = 1/2` and `τ = 0 ≡ 1`. Their charts must be
+  compatible with `lasFamily` on the actual overlaps.
 - **1d. The depth-0↔1 seam (OPEN).** It has the same tube structure, but its tube core circle lies on the spine
   (`attachCylinder` at time 0 is `tubeCore`, which is `explicitAttachMap` at normal zero). The analogues of
   `seamChart_mem` and `isOpen_seam_blockUnion` for `(0, v)` are not yet stated. The coordinate leaves (`SeamCoords`)
@@ -463,7 +544,12 @@ atlas.
 | `7d6e0752d` | Report with the outside-seam section |
 | `e72dab0fd` | Half-collar target and regularized formulas frozen (`HalfCollarTarget`, fourth line of `TARGET_FREEZE.sha256`) |
 | `d88333e54` | Half-collar proof (`HalfCollarAlgebra`, `HalfCollarFormula`, `HalfCollar`); gate over 130 declarations |
-| this commit | This report, with the half-collar section |
+| `3b2b6d13f` | Report with the half-collar section |
+| `034fbbbfd` | Crossing target frozen (`LocalArcCrossingTarget`, fifth freeze line) |
+| `c1d1b2606` | Crossing chart CP1 (`LocalArcCrossingCoords`, `LocalArcCrossing`); gate over 103 declarations |
+| `1f9b310b4` | CP2 targets frozen (`LocalArcCrossingAtlasTarget`, sixth freeze line) |
+| `8079fcfe3` | CP2: injectivity and integrated atlas (`LocalArcCrossingInj`, `LocalArcCrossingAtlas`); gate over 75 declarations |
+| this commit | This report, with the crossing section |
 
 | Receipt | Exit | Notes |
 |---|---|---|
@@ -497,5 +583,14 @@ atlas.
 | `HalfCollarFormula-001` | 0 | |
 | `HalfCollar-001` | 0 | |
 | `AuditHalfCollar-001` | 0 | 130 declarations over 4 modules, std3. Prints `LOCAL_ARC_HALF_COLLAR_PROVED_EXACT_FROZEN_TYPE`, `JUNCTIONS_CROSSING_CHART_SEAM_ATLAS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED`, `HALF_COLLAR_ALL_OWNED_STD3_SAFETY_PASS` and `HALF_COLLAR_EXACT_RAW_CONSUMER_PASS`. |
+
+| `LocalArcCrossingTarget-001` | 0 | Crossing target frozen. |
+| `LocalArcCrossingCoords-001` | 0 | |
+| `LocalArcCrossing-001` | 0 | |
+| `AuditLocalArcCrossing-001` | 0 | 103 declarations over 3 modules, std3. Prints `LOCAL_ARC_CROSSING_CHART_PROVED_EXACT_FROZEN_TYPE` and `LOCAL_ARC_CROSSING_EXACT_RAW_CONSUMER_PASS`. |
+| `LocalArcCrossingAtlasTarget-001` | 0 | CP2 targets frozen. |
+| `LocalArcCrossingInj-001` | 0 | |
+| `LocalArcCrossingAtlas-001` | 0 | |
+| `AuditLocalArcCrossingAtlas-001` | 0 | 75 declarations over 3 modules, std3. Prints `LOCAL_ARC_COLLAR_INJECTIVITY_AND_INTEGRATED_ATLAS_PROVED_EXACT_FROZEN_TYPES`, `JUNCTIONS_SEAM_ATLAS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED` and `LOCAL_ARC_ATLAS_EXACT_RAW_CONSUMER_PASS`. |
 
 Development used a scratch probe with the same Lean binary and `LEAN_PATH`, which produced no receipts.
