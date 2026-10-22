@@ -1,3 +1,10 @@
+# Actual core-chain checkpoint — 2026-10-22T11:57:20.531700+00:00
+
+Original full theorem INCOMPLETE. New proved candidates: Claude original inward localarc half-collar d88333e54/report3b2b6d13f ALL130; Codex actual compact tube isolation a729c10f ALL23 (global singleton input remains); original outside full-port transport45502178 ALL14; actual whole local cut0807200a9 ALL22. Imported candidate bundle9f68fcf8 includes N4c c6ba72716 ALL128 and sheet-only strip2012d905 ALL84. Full actual Whitney framing change, DET, Cassonstandardness and marked cancellation remain open.
+
+Active exact proof ownership: C1 PID63886 endpointflat+actualnormalquotient; Claude Casson actual local-arc crossingchart5cc8b8fad actualnewturn; ClaudeQ fullmarked Γ germb699d15fe actualread/probes; DeepSeekDS207 realqueue65266/bounded65298. C4 completed partial053301b ALL104, minimal actualisotopysupplier port being built before focused continuation; C2 sealed2012d905, next closedpatchspec54d1e59 ready underdispatch. Root directly proves SAMEe fulloutermark; internal author proves actualwholefiniteadjunction. No duplicate writers or modelcount completion measure.
+
+---
 # Freedman 4D orchestration status
 
 Updated: 2026-10-22T11:56:46.876618+00:00
