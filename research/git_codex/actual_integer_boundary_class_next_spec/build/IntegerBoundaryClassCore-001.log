@@ -1,0 +1,187 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:86:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierNativeCurve ?E ?ε (lowerFrontier ?t)
+in the target expression
+  (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if false = true then upperFrontier 0 else lowerFrontier 0)).proj
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 0 else lowerFrontier 0))))
+      (frontierNativeCurve E theta.sign (if false = true then upperFrontier 0 else lowerFrontier 0)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₀.map (cornerAxis false ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 0 else lowerFrontier 0))))
+      (zeroCornerNative E false (cornerOrigin E))
+
+case refine_4.false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+hb : ∀ (p : Frontier), B'.beta ↑(frontierBase p) = B.beta ↑(frontierBase p)
+hc0 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (0, 0))] B.beta
+hc1 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (1, 0))] B.beta
+hn : ∀ (p : Frontier), transportedPrescribedLift B B' theta p = originalCurveAtDisk B' theta.sign p
+⊢ (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if false = true then upperFrontier 0 else lowerFrontier 0)).proj
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 0 else lowerFrontier 0))))
+      (frontierNativeCurve E theta.sign (if false = true then upperFrontier 0 else lowerFrontier 0)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₀.map (cornerAxis false ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 0 else lowerFrontier 0))))
+      (zeroCornerNative E false (cornerOrigin E))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:90:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierNativeCurve ?E ?ε (upperFrontier ?t)
+in the target expression
+  (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if true = true then upperFrontier 0 else lowerFrontier 0)).proj
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 0 else lowerFrontier 0))))
+      (frontierNativeCurve E theta.sign (if true = true then upperFrontier 0 else lowerFrontier 0)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₀.map (cornerAxis true ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 0 else lowerFrontier 0))))
+      (zeroCornerNative E true (cornerOrigin E))
+
+case refine_4.true
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+hb : ∀ (p : Frontier), B'.beta ↑(frontierBase p) = B.beta ↑(frontierBase p)
+hc0 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (0, 0))] B.beta
+hc1 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (1, 0))] B.beta
+hn : ∀ (p : Frontier), transportedPrescribedLift B B' theta p = originalCurveAtDisk B' theta.sign p
+⊢ (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if true = true then upperFrontier 0 else lowerFrontier 0)).proj
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 0 else lowerFrontier 0))))
+      (frontierNativeCurve E theta.sign (if true = true then upperFrontier 0 else lowerFrontier 0)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₀.map (cornerAxis true ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 0 else lowerFrontier 0))))
+      (zeroCornerNative E true (cornerOrigin E))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:96:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierNativeCurve ?E ?ε (lowerFrontier ?t)
+in the target expression
+  (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if false = true then upperFrontier 1 else lowerFrontier 1)).proj
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 1 else lowerFrontier 1))))
+      (frontierNativeCurve E theta.sign (if false = true then upperFrontier 1 else lowerFrontier 1)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₁.map (cornerAxis false ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 1 else lowerFrontier 1))))
+      (oneCornerNative E false (cornerOrigin E))
+
+case refine_5.false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+hb : ∀ (p : Frontier), B'.beta ↑(frontierBase p) = B.beta ↑(frontierBase p)
+hc0 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (0, 0))] B.beta
+hc1 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (1, 0))] B.beta
+hn : ∀ (p : Frontier), transportedPrescribedLift B B' theta p = originalCurveAtDisk B' theta.sign p
+⊢ (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if false = true then upperFrontier 1 else lowerFrontier 1)).proj
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 1 else lowerFrontier 1))))
+      (frontierNativeCurve E theta.sign (if false = true then upperFrontier 1 else lowerFrontier 1)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₁.map (cornerAxis false ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if false = true then upperFrontier 1 else lowerFrontier 1))))
+      (oneCornerNative E false (cornerOrigin E))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:100:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierNativeCurve ?E ?ε (upperFrontier ?t)
+in the target expression
+  (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if true = true then upperFrontier 1 else lowerFrontier 1)).proj
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 1 else lowerFrontier 1))))
+      (frontierNativeCurve E theta.sign (if true = true then upperFrontier 1 else lowerFrontier 1)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₁.map (cornerAxis true ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 1 else lowerFrontier 1))))
+      (oneCornerNative E true (cornerOrigin E))
+
+case refine_5.true
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+hb : ∀ (p : Frontier), B'.beta ↑(frontierBase p) = B.beta ↑(frontierBase p)
+hc0 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (0, 0))] B.beta
+hc1 : B'.beta =ᶠ[𝓝 (planeCoordinates.symm (1, 0))] B.beta
+hn : ∀ (p : Frontier), transportedPrescribedLift B B' theta p = originalCurveAtDisk B' theta.sign p
+⊢ (tangentSpaceCast JFour
+        (frontierNativeCurve E theta.sign (if true = true then upperFrontier 1 else lowerFrontier 1)).proj
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 1 else lowerFrontier 1))))
+      (frontierNativeCurve E theta.sign (if true = true then upperFrontier 1 else lowerFrontier 1)).snd =
+    (tangentSpaceCast JFour (E.edges.F.C₁.map (cornerAxis true ↑(cornerOrigin E)))
+        (B'.beta ↑(frontierBase (if true = true then upperFrontier 1 else lowerFrontier 1))))
+      (oneCornerNative E true (cornerOrigin E))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:103:51: error: typeclass instance problem is stuck
+  IsManifold JFour ∞ ?m.114
+
+Note: Lean will not try to resolve this typeclass instance problem because the tenth, 11th, and 12th type arguments to `IsManifold` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_boundary_class_next_spec/source/IntegerBoundaryClassCore.lean:119:14: error(lean.unknownIdentifier): Unknown constant `integerOriginalBoundaryClassTarget_holds`
