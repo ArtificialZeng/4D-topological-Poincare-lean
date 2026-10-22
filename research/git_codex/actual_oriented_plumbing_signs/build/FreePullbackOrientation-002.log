@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/FreePullbackOrientation.lean:30:9: error: synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized
+  prodChartedSpace ℂ ℂ ℂ ℂ
+inferred
+  chartedSpaceSelf (ℂ × ℂ)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/FreePullbackOrientation.lean:33:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOrientedPlumbingSigns.freeRoom_bijective`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/FreePullbackOrientation.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun x => (Orientation.map (Fin (Module.finrank ℝ Ambient)) ↑(preferredChartTangentEquiv ICoord p ↑x ⋯)) (↑o ↑x)
+in the target expression
+  IsLocallyConstant fun x =>
+    (Orientation.map (Fin (Module.finrank ℝ CoreReembedding.WhitneyGeneralPosition.Ambient))
+        ↑(preferredChartTangentEquiv ICoord p ↑x ⋯))
+      (↑o ↑x)
+
+U : Opens Ambient
+o : SmoothOrientation ICoord ↥U
+p : ↥U
+V : Opens ↥U := { carrier := (chartAt Ambient p).source, is_open' := ⋯ }
+h :
+  IsLocallyConstant fun x =>
+    (Orientation.map (Fin (Module.finrank ℝ CoreReembedding.WhitneyGeneralPosition.Ambient))
+        ↑(preferredChartTangentEquiv ICoord p ↑x ⋯))
+      (↑o ↑x)
+he :
+  (fun x => (Orientation.map (Fin (Module.finrank ℝ Ambient)) ↑(preferredChartTangentEquiv ICoord p ↑x ⋯)) (↑o ↑x)) =
+    fun x => ↑o ↑x
+⊢ IsLocallyConstant fun y => ↑o ↑y
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/FreePullbackOrientation.lean:86:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOrientedPlumbingSigns.freeZeroPoint_continuous`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`

@@ -1,0 +1,11 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/TriangularDeterminant.lean:11:70: error: unsolved goals
+C : TriangularChange
+b : Module.Basis (Fin (2 + 2)) ℝ (ℂ × ℂ) := (Complex.basisOneI.prod Complex.basisOneI).reindex finSumFinEquiv
+hm :
+  (LinearMap.toMatrix b b) ↑↑C.Lambda =
+    !![1, 0, (C.A 1).re, (C.A Complex.I).re;
+      0, 1, (C.A 1).im, (C.A Complex.I).im;
+      0, 0, (C.B 1).re, (C.B Complex.I).re;
+      0, 0, (C.B 1).im, (C.B Complex.I).im]
+⊢ (C.B 1).re * (C.B Complex.I).im + -((C.B Complex.I).re * (C.B 1).im) =
+    (C.B 1).re * (C.B Complex.I).im - (C.B Complex.I).re * (C.B 1).im
