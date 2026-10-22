@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_corner_lower_determinant/source/ZeroCornerDeterminant.lean:84:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Module ℝ (EuclideanSpace ℝ (Fin 4))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_corner_lower_determinant/source/ZeroCornerDeterminant.lean:86:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  N (k • (mfderiv% A.arcs.leftExtension t) 1) = N (u - c • v)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+t : ℝ
+ht : t ∈ Ioo 0 1
+hsmall : t < E.edges.F.width / 8
+htime : t ∈ Ioo (-E.edges.F.width) E.edges.F.width
+z : { z // z ∈ openSquare E.edges.F.C₀.radius } := ⟨(t, 0), ⋯⟩
+u : EuclideanSpace ℝ (Fin 4) := lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t
+v : EuclideanSpace ℝ (Fin 4) :=
+  actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension E.edges.F.C₀.map ⋯ z 1
+av : E2 := firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t
+D : WholeWhitneyCollar.Plane →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% W.collar.map (diam t)
+N : EuclideanSpace ℝ (Fin 4) →L[ℝ] E2 := mfderiv% (ambientNormal Q S) (A.arcs.leftExtension t)
+hcc : t ∈ Icc 0 1
+htC : |t| ≤ E.edges.F.C₀.radius
+hbaseArc : E.edges.F.C₀.map (t, 0) = A.arcs.leftExtension t
+hbase : E.edges.F.C₀.map (t, 0) = normalSlice O T a (γL t)
+hJ : t ∈ Ioo (-2 * E.edges.F.C₀.radius) (2 * E.edges.F.C₀.radius)
+hav : av ≠ 0
+hden : 0 < normalDet av (normalQuarterTurn av)
+hread : N ((mfderiv% A.arcs.leftExtension t) 1) = av
+hvN : N v = normalQuarterTurn av
+huS : u ∈ originalSheetTangent O T a (γL t)
+hvS : v ∈ originalSheetTangent O T a (γL t)
+c : ℝ
+hc : c ≠ 0 ∧ canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hsmall
+hunique : ∀ (y : ℝ), (fun c => c ≠ 0 ∧ canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hsmall) y → y = c
+hq : (↑D).range.mkQ u = c • (↑D).range.mkQ v
+hzero : (↑D).range.mkQ (u - c • v) = 0
+hD : u - c • v ∈ (↑D).range
+hS : u - c • v ∈ originalSheetTangent O T a (γL t)
+hline :
+  (↑(mfderiv% W.collar.map (diam t))).range ⊓ originalSheetTangent O T a (γL t) =
+    ℝ ∙ (mfderiv% A.arcs.leftExtension t) 1
+hspan hspanE : u - c • v ∈ ℝ ∙ (mfderiv% A.arcs.leftExtension t) 1
+k : ℝ
+hk : k • (mfderiv% A.arcs.leftExtension t) 1 = u - c • v
+hnormal : N (k • (mfderiv% A.arcs.leftExtension t) 1) = N (u - c • v)
+⊢ 0 <
+      normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+        (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) ∧
+    ∃! c,
+      c ≠ 0 ∧
+        canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hsmall ∧
+          c =
+              actualLowerDeterminant O T Q S a b A E t /
+                normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+                  (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) ∧
+            (0 < c ↔ 0 < actualLowerDeterminant O T Q S a b A E t)
+'Poincare4D.ActualZeroCornerLowerDeterminant.zeroCornerDeterminantTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
