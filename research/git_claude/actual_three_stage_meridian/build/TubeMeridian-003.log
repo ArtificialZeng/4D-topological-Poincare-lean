@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:66:2: error: unsolved goals
+case e_6.e_6.fst
+T : LevelTree
+v : Vertex T 1
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+z : ↑(sphere 0 1)
+hb :
+  FiniteKinkPlumbing.outerMark (T.sign 1 v) (b, (meridianOutside (T.kinkCount 1 v) z).2) =
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 v)
+      ((FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2))
+key :
+  ∀ (A : FiniteKinkPorts.OuterTorus (T.kinkCount 1 v)),
+    (blockIn T 1 v) (FiniteCorrectedOuterMark.correctedMark (T.sign 1 v) A) =
+      (blockIn T 0 (parentOf T v))
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v)) A)
+ha :
+  (FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2) =
+    (FiniteOuterTorusTwist.outerTwist (T.kinkCount 1 v) (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+      (b, (meridianOutside (T.kinkCount 1 v) z).2)
+⊢ (b, (meridianOutside (T.kinkCount 1 v) z).2).1 =
+    (tubeNormalAt (T.kinkCount 1 v) b
+        (FiniteOuterTorusTwist.phaseCoordinate ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 1 v)) b) ^
+          (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+        z).1

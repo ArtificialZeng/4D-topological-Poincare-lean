@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/CylinderDescentTarget.lean:49:4: error: Type mismatch
+  Continuous.smul continuous_const (Continuous.mul continuous_const continuous_subtype_val)
+has type
+  Continuous[instTopologicalSpaceSubtype, ?m.54] ((fun x => ?m.29) • ((fun x => ?m.44) * Subtype.val))
+but is expected to have type
+  Continuous fun z => meridianRadius • (↑c * ↑z)
+def Poincare4D.ThreeStageMeridian.cylinderDescentTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+  ∃ c,
+    (∀ (z : ↑(Metric.sphere 0 1)),
+        (Poincare4D.ThreeStageMeridian.seamMeridian T v) z =
+          (Poincare4D.ThreeStageMeridian.descendedMeridian T v c 0) z) ∧
+      ∀ (s : ↑unitInterval),
+        ↑s < 1 →
+          ∃ H,
+            (∀ (z : ↑(Metric.sphere 0 1)), ↑(H (0, z)) = (Poincare4D.ThreeStageMeridian.meridianPoint T v) z) ∧
+              ∀ (z : ↑(Metric.sphere 0 1)), ↑(H (1, z)) = (Poincare4D.ThreeStageMeridian.descendedMeridian T v c s) z
