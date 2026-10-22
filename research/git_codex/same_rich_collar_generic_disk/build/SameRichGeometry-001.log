@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:61:24: error(lean.unknownIdentifier): Unknown identifier `ribbon_patches_open`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:65:24: error(lean.unknownIdentifier): Unknown identifier `ribbon_patches_open`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:106:35: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : Plane → X
+p : Plane
+hc : ContMDiffAt planeModel JFour ∞ c p
+hpc : mfderiv% (c ∘ ⇑planeCoordinates) (planeCoordinates.symm p) = mfderiv% c p ∘SL ↑planeCoordinates
+q : TangentSpace planeModel p
+⊢ (mfderiv% c p) (planeCoordinates (planeCoordinates.symm q)) = (mfderiv% c p) q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:120:2: error: Type mismatch: After simplification, term
+  hn.right.right
+ has type
+  @Eq (Submodule ℝ (TangentSpace JFour (B.beta (planeCoordinates.symm p))))
+    (↑(mfderiv% B.beta (planeCoordinates.symm p))).range
+    (Submodule.map
+      (↑↑(tangentSpaceCast JFour (W.collar.map (planeCoordinates (planeCoordinates.symm p)))
+            (B.beta (planeCoordinates.symm p))))
+      (↑(mfderiv% W.collar.map p)).range)
+but is expected to have type
+  @Eq (Submodule ℝ (TangentSpace JFour (B.beta (planeCoordinates.symm p))))
+    (↑(mfderiv% B.beta (planeCoordinates.symm p))).range
+    (Submodule.map (↑↑(tangentSpaceCast JFour (W.collar.map p) (B.beta (planeCoordinates.symm p))))
+      (↑(mfderiv% W.collar.map p)).range)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:131:45: error: Application type mismatch: The argument
+  DL
+has type
+  TangentSpace IPlane (planeCoordinates.symm (WholeWhitneyCollar.diam t)) →L[ℝ]
+    TangentSpace JFour (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))
+but is expected to have type
+  WholeWhitneyCollar.Plane →L[ℝ] VFour
+in the application
+  quotientSheetImage DL
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:133:45: error: Application type mismatch: The argument
+  DU
+has type
+  TangentSpace IPlane (planeCoordinates.symm (upper t)) →L[ℝ]
+    TangentSpace JFour (B.beta (planeCoordinates.symm (upper t)))
+but is expected to have type
+  WholeWhitneyCollar.Plane →L[ℝ] VFour
+in the application
+  quotientSheetImage DU
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:147:64: error: Type mismatch
+  same_beta_native_range B hL
+has type
+  (↑(mfderiv% B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))).range =
+    Submodule.map
+      (↑↑(tangentSpaceCast JFour (W.collar.map (WholeWhitneyCollar.diam t))
+            (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))))
+      (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range
+but is expected to have type
+  (↑(mfderiv% B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))).range =
+    (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:149:65: error: Type mismatch
+  same_beta_native_range B hU
+has type
+  (↑(mfderiv% B.beta (planeCoordinates.symm (upper t)))).range =
+    Submodule.map (↑↑(tangentSpaceCast JFour (W.collar.map (upper t)) (B.beta (planeCoordinates.symm (upper t)))))
+      (↑(mfderiv% W.collar.map (upper t))).range
+but is expected to have type
+  (↑(mfderiv% B.beta (planeCoordinates.symm (upper t)))).range = (↑(mfderiv% W.collar.map (upper t))).range
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:150:14: warning: declaration uses `sorry`
