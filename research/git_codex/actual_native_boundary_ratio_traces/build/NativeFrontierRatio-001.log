@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/NativeFrontierRatio.lean:72:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑(c z) = nativeValue ⋯ D'.diskCoordinates ⟨planeOf ↑_a, ⋯⟩ ClosedBoundaryTwistPatch.e1
+Error: Application type mismatch: The argument
+  hm z
+has type
+  planeOf ↑(b z) ∈ rectangle
+but is expected to have type
+  planeOf ↑_a ∈ rectangle
+in the application
+  ⟨planeOf ↑_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b✝ : NormalBall s
+A : TubeArcData O T Q S a b✝
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b✝ A γL γR
+W : OpenWholeCollar O T Q S a b✝ E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' :
+  ActualIntegerFramingData B'.beta ⋯ ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e)
+    (insertedSigma G e he)
+q : ↑(frontier RectangleRadialExcision.rectangle)
+L : ↑rectangle → ℂ ≃L[ℝ] ℂ
+_hL : L = actualTransition ⋯ D'.diskCoordinates ⋯ ⋯
+_hc : Continuous fun p => (L p.1) p.2
+_hi : Continuous fun p => (L p.1).symm p.2
+_hv :
+  ∀ (q : ↑rectangle) (w : ActualBoundaryTwistStrip.Four),
+    nativeValue ⋯ D'.diskCoordinates q w = (L q) ((modelReading sg ↑q) w)
+b : Circle ≃ₜ ↑(frontier RectangleRadialExcision.rectangle)
+_hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint τ z
+hm : ∀ (z : Circle), planeOf ↑(b z) ∈ rectangle
+c : C(Circle, Punctured)
+hc : ∀ (z : Circle), ↑(c z) = nativeValue ⋯ D'.diskCoordinates ⟨planeOf ↑(b z), ⋯⟩ ClosedBoundaryTwistPatch.e1
+_hw : integerWinding c = orientationSign (L (ActualNativePatchBoundaryIndex.patchCenter τ ⋯ ⋯)) * modelIndex sg
+z : Circle := b.symm q
+hz : b z = q
+hv : ↑(c z) = nativeValue ⋯ D'.diskCoordinates ⟨planeOf ↑(b z), ⋯⟩ ClosedBoundaryTwistPatch.e1
+⊢ nativeReading G D' (frontierRectanglePoint q) ClosedBoundaryTwistPatch.e1 ≠ 0

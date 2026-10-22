@@ -1,0 +1,121 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:54:34: error(lean.unknownIdentifier): Unknown identifier `D'`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:53:95: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D : WholeBoundaryIntegerData B e he theta
+u : ↑unitInterval
+z : Circle
+hz : circleFrontier e he z = lowerFrontier ⟨time τ ε (↑u, 0), ⋯⟩
+⊢ ↑(D.integer.loop z) = (theta.sign / ε) • baselineValue G e he D (bottomRectanglePoint u)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:64:32: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:63:112: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' :
+  ActualIntegerFramingData B'.beta ⋯ ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e)
+    (insertedSigma G e he)
+u : ↑unitInterval
+z : Circle
+hz : circleFrontier e he z = lowerFrontier ⟨time τ ε (↑u, 0), ⋯⟩
+⊢ ↑(D'.loop z) = (theta.sign / ε) • nativeReading G D' (bottomRectanglePoint u) ClosedBoundaryTwistPatch.e1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:84:35: error: Application type mismatch: The argument
+  D
+has type
+  WholeBoundaryIntegerData B e he theta
+but is expected to have type
+  ActualIntegerFramingData B'.beta ⋯ ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e)
+    (insertedSigma G e he)
+in the application
+  new_loop_bottom_value G e he D
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_boundary_ratio_traces/source/BottomLoopRatio.lean:81:77: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D : WholeBoundaryIntegerData B e he theta
+D' :
+  ActualIntegerFramingData B'.beta ⋯ ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e)
+    (insertedSigma G e he)
+u : ↑unitInterval
+z : Circle
+hz : circleFrontier e he z = lowerFrontier ⟨time τ ε (↑u, 0), ⋯⟩
+⊢ ↑(D'.loop z) / ↑(D.integer.loop z) = ↑((nativeBottomRatio G e he D D') u)

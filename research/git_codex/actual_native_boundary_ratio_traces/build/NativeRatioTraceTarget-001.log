@@ -1,0 +1,52 @@
+'Poincare4D.ActualNativeRatioTraceSpec.frontierRectanglePoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRatioTraceSpec.bottomRectanglePoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNativeRatioTraceSpec.relativeGeometryPatchDiskTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeRatioTraceSpec.nativeRatioTraceTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@oldBaselineReading : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : T2Space X] →
+      [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] →
+        [inst_3 : IsManifold JFour ∞ X] →
+          {r s : ℝ} →
+            {O : Opens X} →
+              {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O} →
+                {Q : Opens X} →
+                  {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q} →
+                    {a : NormalBall r} →
+                      {b : NormalBall s} →
+                        {A : TubeArcData O T Q S a b} →
+                          {γL γR : ℝ → CellBoundary 3} →
+                            {E : OpenTwoMatchedEdges O T Q S a b A γL γR} →
+                              {W : OpenWholeCollar O T Q S a b E} →
+                                {F : C(Lens, X)} →
+                                  {N : Set ActualBoundaryTwistStrip.Plane} →
+                                    {B : ProtectedGenericDisk W.collar F N} →
+                                      {B' : InsertedDisk} →
+                                        {theta : WholeBoundarySection B} →
+                                          {room : NativeRoom A E W F N B} →
+                                            {τ ε : ℝ} →
+                                              {sg : Bool} →
+                                                {U : Set X} →
+                                                  {V : Set ActualBoundaryTwistStrip.Plane} →
+                                                    RelativeTwistGeometry B B' theta room τ ε sg U V →
+                                                      (e : Lens ≃ₜ ↑ClosedDisk) →
+                                                        (he : BoundaryComparison e) →
+                                                          WholeBoundaryIntegerData B e he theta →
+                                                            C(↑rectangle, Punctured)
+@ActualNativePatchBoundaryIndex.nativeBoundaryLaws_holds : ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : T2Space X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] [inst_3 : IsManifold JFour ∞ X] {r s : ℝ} {O : Opens X}
+  {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O} {Q : Opens X}
+  {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q} {a : NormalBall r} {b : NormalBall s}
+  {A : TubeArcData O T Q S a b} {γL γR : ℝ → CellBoundary 3} {E : OpenTwoMatchedEdges O T Q S a b A γL γR}
+  {W : OpenWholeCollar O T Q S a b E} {F : C(Lens, X)} {N : Set ActualBoundaryTwistStrip.Plane}
+  {B : ProtectedGenericDisk W.collar F N} (room : NativeRoom A E W F N B) (τ ε : ℝ) (sg : Bool) (d : ℂ → X)
+  (G : PatchDisk room τ ε sg d) (e : Trivialization ℂ TotalSpace.proj) (he : e.baseSet = univ)
+  (hlin : Trivialization.IsLinear ℝ e) (h0 : 1 / 4 < τ) (h1 : τ < 3 / 4),
+  flatTime τ = 1 / 4 →
+    0 < deriv flatTime τ → ActualNativePatchBoundaryIndex.nativeBoundaryLaws room τ ε sg d G e he hlin h0 h1

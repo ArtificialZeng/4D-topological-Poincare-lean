@@ -1,0 +1,9 @@
+
+variable {B' : InsertedDisk (X:=X)} {theta : WholeBoundarySection B}
+  {room : NativeRoom A E W F N B} {τ ε : ℝ} {sg : Bool} {U : Set X}
+  {V : Set ActualBoundaryTwistStrip.Plane}
+variable (G : RelativeTwistGeometry B B' theta room τ ε sg U V)
+    (e : Lens ≃ₜ ClosedDisk) (he : BoundaryComparison e)
+    (D : WholeBoundaryIntegerData B e he theta)
+    (D' : ActualIntegerFramingData B'.beta B'.smooth ActualWholeWhitneyBoundarySection.complexLens
+      (sameSourceDiskHomeo e) (insertedSigma G e he))
