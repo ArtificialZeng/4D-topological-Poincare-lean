@@ -1,0 +1,11 @@
+# Uniform actual convex-jet room — PROVED
+
+Official Lean4.35, ALL14 over3 math modules, private0/generated5, std3/safety and EXACT original frozen raw target PASS. Current target/core/consumers/gate have no warnings. Existing Mathlib open invertible-endomorphism locus and generalized compact tube lemma are genuinely reused, not assumed as new axioms.
+
+Raw F/G are continuous actual derivative fields, agree and are invertible on a genuine compact set K. The proof produces ONE OPEN source room containing K where every convex parameter t∈[0,1] yields an invertible endomorphism. Invertibility of the interpolation is not an input. The original compact set may be empty. The open-source version assumes continuity only on the actual original chart room and derives an ambient open subroom; its metric version produces an actual positive radius.
+
+Consumer `actual_branch_shear_uniform_room` accepts the actual C1 TriangularChange (source-axis preserving invertible shear) and an actual C×C-valued coordinate jet continuous on its real source room, matching that computed shear at the actual center. It derives full convex invertibility throughout ONE positive source ball for all actual source-cutoff values. It does not assume successful annulus rank or replace native target geometry. C1 has already imported `ConvexJetControl` into its actual_global_plumbing_pasting continuation. Native jet continuity and the equality with its actual coordinate jet are supplied by that separate author, not silently discharged by this lemma.
+
+Uniform rank control + exact zero-axis derivative formulas + same-convex-chart image control + native chart supported pasting feed actual finite nonempty plumbing compatibility. That FULL global construction is NOT proved here. No framing zero, disk embedding, Whitney move/DET, same-W product or original theorem follows from this lemma alone.
+
+Artifacts preserve all8 attempts (7 success,1 failure), including a redundant target recompile and a superseded deprecated-API success. Current sources/objects/receipts/logs/environments/wrapper archives are bound in VERIFICATION and selected first-resolved C1 supplier receipts in SOURCE_PINS; no old bank recompile or wholesale audit is claimed. New raw target frozen first; exact final type checked by the all-owned gate.
