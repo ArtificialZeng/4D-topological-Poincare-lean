@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_embedded_collar_generic_disk/source/CompactEmbeddingBuffer.lean:31:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_embedded_collar_generic_disk/source/CompactEmbeddingBuffer.lean:33:62: warning: `ContinuousOn.restrict` has been deprecated: Use `ContinuousOn.domRestrict` instead
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_embedded_collar_generic_disk/source/CompactEmbeddingBuffer.lean:48:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (x, y).1
+in the target expression
+  ε ≤ dist x y
+
+Y : Type
+inst✝¹ : TopologicalSpace Y
+inst✝ : T2Space Y
+f : Plane → Y
+K G : Set Plane
+hK : IsCompact K
+hG : IsOpen G
+hKG : K ⊆ G
+hf : ContinuousOn f G
+hinj : InjOn f K
+hloc : ∀ x ∈ G, ∃ V, IsOpen V ∧ x ∈ V ∧ InjOn f V
+W : Set Plane
+hWo : IsOpen W
+hKW : K ⊆ W
+hWG : closure W ⊆ G
+hWc : IsCompact (closure W)
+D : Set Plane := closure W
+hD : IsCompact D
+V : ↑D → Set Plane
+hVo : ∀ (x : ↑D), IsOpen (V x)
+hxV : ∀ (x : ↑D), ↑x ∈ V x
+hVi : ∀ (x : ↑D), InjOn f (V x)
+hcover : D ⊆ ⋃ x, V x
+ε : ℝ
+hε : ε > 0
+hballs : ∀ x ∈ D, ∃ i, ball x ε ⊆ V i
+hnear : ∀ x ∈ D, ∀ y ∈ D, dist x y < ε → f x = f y → x = y
+this : CompactSpace ↑D := isCompact_iff_compactSpace.mp hD
+C : Set (↑D × ↑D) := {p | ε ≤ dist ↑p.1 ↑p.2 ∧ f ↑p.1 = f ↑p.2}
+hfd : Continuous[_, inst✝¹] fun x => f ↑x
+hCc : IsCompact C
+R : Set (Plane × Plane) := (fun p => (↑p.1, ↑p.2)) '' C
+hR : IsCompact R
+x y : Plane
+hx : (x, y).1 ∈ K
+hy : (x, y).2 ∈ K
+p : ↑D × ↑D
+hp : p ∈ C
+he : (fun p => (↑p.1, ↑p.2)) p = (x, y)
+hpx : ↑p.1 = x
+hpy : ↑p.2 = y
+heq : f x = f y
+hxy : (x, y).1 = (x, y).2
+hdist : ε ≤ dist x y
+⊢ False
