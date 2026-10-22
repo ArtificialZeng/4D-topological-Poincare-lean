@@ -1,0 +1,203 @@
+def Poincare4D.ActualRegularCollarIsotopyExtension.collarExtensionLaws : {E HW W EX HX X : Type} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      [inst_2 : TopologicalSpace HW] →
+        [inst_3 : TopologicalSpace W] →
+          [inst_4 : ChartedSpace HW W] →
+            {I : ModelWithCorners ℝ E HW} →
+              [inst_5 : NormedAddCommGroup EX] →
+                [inst_6 : NormedSpace ℝ EX] →
+                  [inst_7 : TopologicalSpace HX] →
+                    [inst_8 : TopologicalSpace X] →
+                      [inst_9 : ChartedSpace HX X] →
+                        {IX : ModelWithCorners ℝ EX HX} →
+                          {a b : ℝ} →
+                            (O : Opens W) →
+                              ((↥(Poincare4D.ActualRegularCollarIsotopyExtension.collarInterval a b) ×
+                                    X) ≃ₘ⟮𝓘(ℝ, ℝ).prod IX,
+                                  I⟯ ↥O) →
+                                ℝ → Set X → (ℝ → X ≃ₘ⟮IX, IX⟯ X) → ℝ → ℝ → (ℝ → ℝ) → (ℝ → W ≃ₘ⟮I, I⟯ W) → Prop :=
+fun {E HW W EX HX X} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace HW] [TopologicalSpace W]
+    [ChartedSpace HW W] {I} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [TopologicalSpace HX] [TopologicalSpace X]
+    [ChartedSpace HX X] {IX} {a b} O F s K Ψ sMinus sPlus χ H =>
+  a < sMinus ∧
+    sMinus < s ∧
+      s < sPlus ∧
+        sPlus < b ∧
+          ContDiff ℝ ∞ χ ∧
+            (∀ (h : ℝ), 0 ≤ χ h ∧ χ h ≤ 1) ∧
+              (∀ h ∉ Ioo sMinus sPlus, χ h = 0) ∧
+                (∃ ιm ιp, sMinus < ιm ∧ ιm < s ∧ s < ιp ∧ ιp < sPlus ∧ ∀ h ∈ Icc ιm ιp, χ h = 1) ∧
+                  H 0 = Diffeomorph.refl I W ∞ ∧
+                    (ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ fun z => (H z.1) z.2) ∧
+                      (ContMDiff (𝓘(ℝ, ℝ).prod I) I ∞ fun z => (H z.1).symm z.2) ∧
+                        (∀ (t : ℝ) (p : ↥(Poincare4D.ActualRegularCollarIsotopyExtension.collarInterval a b) × X),
+                            (H t) ↑(F p) = ↑(F (p.1, (Ψ (t * χ ↑p.1)) p.2))) ∧
+                          (∀ (t : ℝ) (p : ↥(Poincare4D.ActualRegularCollarIsotopyExtension.collarInterval a b) × X),
+                              (H t).symm ↑(F p) = ↑(F (p.1, (Ψ (t * χ ↑p.1)).symm p.2))) ∧
+                            (∀ (t : ℝ) (p : ↥(Poincare4D.ActualRegularCollarIsotopyExtension.collarInterval a b) × X),
+                                χ ↑p.1 = 1 → (H t) ↑(F p) = ↑(F (p.1, (Ψ t) p.2))) ∧
+                              IsCompact
+                                  (Poincare4D.ActualRegularCollarIsotopyExtension.collarSupport O F sMinus sPlus K) ∧
+                                Poincare4D.ActualRegularCollarIsotopyExtension.collarSupport O F sMinus sPlus K ⊆ ↑O ∧
+                                  (∀ (t : ℝ),
+                                      ∀
+                                        y ∉
+                                          Poincare4D.ActualRegularCollarIsotopyExtension.collarSupport O F sMinus sPlus
+                                            K,
+                                        (H t) y = y ∧ (H t).symm y = y) ∧
+                                    (∀ (t : ℝ) (y : W) (hy : y ∈ O),
+                                        ∃ (hy' : (H t) y ∈ O), (F.symm ⟨(H t) y, hy'⟩).1 = (F.symm ⟨y, hy⟩).1) ∧
+                                      (∀ (t : ℝ) (y : W) (hy : y ∈ O),
+                                          ∃ (hy' : (H t).symm y ∈ O),
+                                            (F.symm ⟨(H t).symm y, hy'⟩).1 = (F.symm ⟨y, hy⟩).1) ∧
+                                        ∀ (Z : Set W),
+                                          Disjoint Z
+                                              (Poincare4D.ActualRegularCollarIsotopyExtension.collarSupport O F sMinus
+                                                sPlus K) →
+                                            ∀ (t : ℝ), ∀ y ∈ Z, (H t) y = y ∧ (H t).symm y = y
+def Poincare4D.ActualRegularCollarIsotopyExtension.collarIsotopyExtensionTarget : Prop :=
+∀ {E HW W EX HX X : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] [inst_2 : TopologicalSpace HW]
+  [inst_3 : TopologicalSpace W] [inst_4 : ChartedSpace HW W] [T2Space W] {I : ModelWithCorners ℝ E HW}
+  [inst_6 : NormedAddCommGroup EX] [inst_7 : NormedSpace ℝ EX] [inst_8 : TopologicalSpace HX]
+  [inst_9 : TopologicalSpace X] [inst_10 : ChartedSpace HX X] {IX : ModelWithCorners ℝ EX HX} {a b : ℝ} (O : Opens W)
+  (F : (↥(Poincare4D.ActualRegularCollarIsotopyExtension.collarInterval a b) × X) ≃ₘ⟮𝓘(ℝ, ℝ).prod IX, I⟯ ↥O),
+  ∀ s ∈ Ioo a b,
+    ∀ (K : Set X),
+      IsCompact K →
+        ∀ (Ψ : ℝ → X ≃ₘ⟮IX, IX⟯ X),
+          Ψ 0 = Diffeomorph.refl IX X ∞ →
+            (ContMDiff (𝓘(ℝ, ℝ).prod IX) IX ∞ fun z => (Ψ z.1) z.2) →
+              (ContMDiff (𝓘(ℝ, ℝ).prod IX) IX ∞ fun z => (Ψ z.1).symm z.2) →
+                (∀ (t : ℝ), ∀ x ∉ K, (Ψ t) x = x ∧ (Ψ t).symm x = x) →
+                  ∃ sMinus sPlus χ H,
+                    Poincare4D.ActualRegularCollarIsotopyExtension.collarExtensionLaws O F s K Ψ sMinus sPlus χ H
+def Poincare4D.ActualRegularCollarIsotopyExtension.collarRawTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ c₃ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c₃ →
+            ∀ (p₂ : Poincare4D.AllStrataCommonCut.InteriorAt c₂) (hk2 : F.interior.k ↑p₂ = 2),
+              c₂ +
+                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                        2 /
+                      2 <
+                  c₃ →
+                ∀ (p₃ : Poincare4D.AllStrataCommonCut.InteriorAt c₃) (hk3 : F.interior.k ↑p₃ = 3) (η₂ : ℝ),
+                  0 < η₂ →
+                    ∀ (η₃ : ℝ),
+                      0 < η₃ →
+                        ∃ C₂ C₃ H₂ lo₃ hi₃,
+                          ∃ (R₃ : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo₃ hi₃),
+                            ∃ B₃ L Θ₂ Θ₃,
+                              ∃ (hs :
+                                c₂ +
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                        2 /
+                                      2 ∈
+                                  Icc lo₃ hi₃),
+                                ∃ Os Ts,
+                                  (∀
+                                      (z :
+                                        Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                          (9 / 8 *
+                                            Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                              (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3))),
+                                      ↑↑(Ts z) =
+                                        B₃.dynamics.flow
+                                          (↑(F.interior.D ↑p₃).χ
+                                            (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint
+                                              Poincare4D.ActualSmoothMorseNormalProducts.three_le_five
+                                              (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+                                          (c₃ - C₃.scales.cut.δ -
+                                            (c₂ +
+                                              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                  2 /
+                                                2))) ∧
+                                    0 <
+                                        Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p₃) *
+                                          (C₃.scales.cut.d (Sum.inl p₃)).s ∧
+                                      Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p₃) *
+                                            (C₃.scales.cut.d (Sum.inl p₃)).s <
+                                          9 / 8 *
+                                            Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                              (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3) ∧
+                                        0 < √(3 * C₂.scales.b / 4) ∧
+                                          √(3 * C₂.scales.b / 4) <
+                                              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ∧
+                                            (∀ (m : DifferentialGeometry.Topology.CellBoundary 3)
+                                                (z : Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                                (hz :
+                                                  z ∈
+                                                    Metric.closedBall 0
+                                                      (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                          (F.interior.D ↑p₃) *
+                                                        (C₃.scales.cut.d (Sum.inl p₃)).s)),
+                                                C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩ ∈
+                                                  C₃.scales.cut.lowerSet) ∧
+                                              (∀ (m : DifferentialGeometry.Topology.CellBoundary 3)
+                                                  (z : Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                                  (hz :
+                                                    z ∈
+                                                      Metric.closedBall 0
+                                                        (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                            (F.interior.D ↑p₃) *
+                                                          (C₃.scales.cut.d (Sum.inl p₃)).s))
+                                                  (hzr :
+                                                    ‖z‖ <
+                                                      9 / 8 *
+                                                        Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                          (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃
+                                                            hk3))
+                                                  (h :
+                                                    C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩ ∈
+                                                      C₃.scales.cut.lowerSet),
+                                                  ↑(H₂ (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑⋯⟩, h⟩)) =
+                                                    ↑↑(Ts (⟨z, hzr⟩, m))) ∧
+                                                (∀ (n : Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                                    (y : DifferentialGeometry.Topology.CellBoundary 3)
+                                                    (hκ : n ∈ Metric.closedBall 0 √(3 * C₂.scales.b / 4))
+                                                    (hn :
+                                                      ‖n‖ <
+                                                        Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2)),
+                                                    ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(Θ₂.symm (⋯, y))⟩)) =
+                                                      ↑↑((Poincare4D.ActualSmoothMorseNormalProducts.actualIndexTwoBeltTubeDiffeomorph
+                                                              U g ⋯
+                                                              (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ⋯
+                                                              ⋯ ⋯)
+                                                            (⟨n, hn⟩, y))) ∧
+                                                  (∀ y ∈ Os,
+                                                      ↑y ∉ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                                        ↑y ∉ range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                                                    (∀
+                                                        y ∈
+                                                          Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g
+                                                            (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2),
+                                                        ↑y ∉ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                                          ↑y ∉ range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                                                      ∃ α β Ocol Fc,
+                                                        lo₃ < α ∧
+                                                          α < c₂ + ⋯ ^ 2 / 2 ∧
+                                                            c₂ + ⋯ / 2 < β ∧
+                                                              β < hi₃ ∧
+                                                                (∀
+                                                                    (y :
+                                                                      ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                                                    ⋯) ∧
+                                                                  ⋯ ∧ ⋯
