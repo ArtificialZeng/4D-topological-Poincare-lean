@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:17:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualComplementaryPlane.chosenComplement_isCompl`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:34:2: error: Type mismatch
+  LinearEquiv.ofFinrankEq ?m.42
+has type
+  (M' : Type ?u.33) →
+    [inst : Semiring ?m.41] →
+      [inst_1 : AddCommMonoid ?m.42] →
+        [inst_2 : Module ?m.41 ?m.42] →
+          [Module.Free ?m.41 ?m.42] →
+            [inst_4 : AddCommMonoid M'] →
+              [inst_5 : Module ?m.41 M'] →
+                [Module.Free ?m.41 M'] →
+                  [StrongRankCondition ?m.41] →
+                    [Module.Finite ?m.41 ?m.42] →
+                      [Module.Finite ?m.41 M'] →
+                        Module.finrank ?m.41 ?m.42 = Module.finrank ?m.41 M' → ?m.42 ≃ₗ[?m.41] M'
+but is expected to have type
+  ℂ ≃ₗ[ℝ] ↥(chosenComplement A)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:34:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Module.finrank ℝ ℂ
+in the target expression
+  Type ?u.34
+
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : FiniteDimensional ℝ V
+hV : Module.finrank ℝ V = 4
+A : ℂ →L[ℝ] V
+hA : Injective ⇑A
+⊢ Type ?u.34
