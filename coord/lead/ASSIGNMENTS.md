@@ -1,3 +1,21 @@
+# Actual hard-chain checkpoint — 2026-10-22T17:04:46.918615+00:00
+
+Full original theorem INCOMPLETE. Actual ±1 prescribed unit twist9ca403f1f ALL15 and bounded review12faa592 PASS. All-integer local geometryc6b3d6d0e ALL56; true winding source powers/compositionc2dc78d1f ALL26. These do not prove arbitrary framing-zero, embedded Whitney disks or DET.
+
+| Author | Current task/state | Actual evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF: integer source powers and actual circle composition; full original prescribed unit twist | Unit ALL15 scoped review12faa592 PASS; source power/composition ALL26 zero warnings/std3/safety. Arbitrary framing zero remains open. |
+| codex_cli1 | RETURNED_success: CX-CODEX1-ACTUAL-INTEGER-FREQUENCY-QUOTIENT | Actual frozen CP1/CP2/full quotient and raw consumer compiled; ALL gate in progress. |
+| codex_cli2 | RUNNING_SOURCE_AND_COMPILER_OBSERVED: CX-CODEX2-ACTUAL-INTEGER-GLOBAL-INSERTION | Actual new exact contract1c22bae read; frozen Target001 exit0; IntegerFitting source and compiler invocation observed. |
+| codex_cli4 | AUTHOR_PARTIAL_ENDED_HOST_COMMITTED: smooth prescribed boundary germs | ALL65 real corner coefficient germs/margin/continuous extension; 14 failed builds retained; full target OPEN. Exact middle scalar germ continuation being frozen; no live duplicate. |
+| claude_casson | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-SEAM-WORKING-NULLITY | Actual ACK1cf24d6 and original definitions read, Target official exit0, freeze commit command in progress; no project permission wait. |
+| claude_w11 | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-OVERLAP-CORNER-COMPRESSION | Actual ACK0f5b785, freeze0f31ae017; generic corner proof probe passed with2 warnings to fix; SAME-W corollary in progress. Not final acceptance. |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS-213 loop ratio winding ALL9 | Already consumed by root actual quotient proof; no invented wrapper task while exact independent consumer absent. |
+
+Internal authors independently prove actual universal boundary reading winding, exact rectangle circle clock and smooth middle-germ successor. Existing exclusivity and WIP preserved. Infinite Casson control, zero prescribed framing, embedded/disjoint Whitney disks, DET and actual marked cancellation/SAME-W product remain OPEN. Observed runtime only; no unmeasured percentage increase.
+
+---
+
 # Actual hard-chain checkpoint — 2026-10-22T16:09:41.870828+00:00
 
 Original theorem INCOMPLETE. Original-source scalar excision a5f39ba43 ALL46 and native old-baseline zero winding fccb08cff ALL15 are proved. Native two-sign crossing08374368 and relative coordinate matchingc8804b42 are proved. The full-V original G assembler was disproved atae630ccb5: root now uses distinct produced Vg inside cutoff plateau, preserving all original types and supportV/D. Never count this refuted assembler as geometry completion.
