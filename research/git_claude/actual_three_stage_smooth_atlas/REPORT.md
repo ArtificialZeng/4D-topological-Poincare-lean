@@ -43,6 +43,19 @@ The gate `AuditSeam-003` passes:
 - two exact raw consumers pass;
 - it prints `SEAM_ATLAS_TARGET_AND_MAIN_ACTUAL_SMOOTH_ATLAS_TARGET_OPEN_NOT_CLAIMED`.
 
+**Outside-seam atlas** (integration `643f0c43a`, `CL-ACTUAL-OUTSIDE-SEAM-ATLAS`). The targets were frozen in
+`OutsideSeamTarget.lean` (third line of `TARGET_FREEZE.sha256`) before any proof.
+
+| Target | Proof | Content |
+|---|---|---|
+| `outsideSeamAtlasTarget` (literal SPEC) | `outsideSeamAtlas_holds` | The footprint `outsideSeamSet T v` (depth-1 interior, depth-2 child interiors, outside-arc seam-chart ranges) is open and carries ONE `C^∞` atlas with every point interior, whose marked chart is literally `innerOpenPoint` |
+| `outsideSeamCompatibleAtlasTarget` | `outsideSeamCompatibleAtlas_holds` | The SAME atlas also carries every concrete `seamChart T w` (source exactly `seamSrc (seamDelta T w) seamEps`), every parent CP3 chart off the spine, and every child CP3 chart, each with its exact original value |
+
+The gate `AuditOutsideSeam-001` passes:
+- 99 owned declarations over 3 modules, std3;
+- origin, consumption and no-global-family checks;
+- the exact raw consumer, which quantifies only `T`, `hT` and `v`.
+
 ## The original model used (no replacement)
 
 `ThreeStageLowSpineComplement T = threeStagePrefix T \ lowSpine T ⊆ BlockUnion T`. The quotient is taken by the
@@ -205,6 +218,73 @@ subspace:
   SAME `a`;
 - the parent half is the original `outsideChart` at `parentCoord`, with a `C^∞` left inverse.
 
+## Outside-seam atlas: one compatible atlas across the proved outside arcs
+
+**Footprint (`outsideSeamSet`, literal from SPEC).** In the ORIGINAL complement, it is `depthOneSet T v` together
+with, for every depth-2 child `w` of `v`:
+- the non-boundary points of block `w`;
+- the range of `seamChart T w`.
+
+It is open (`isOpen_outsideSeamSet`):
+- `depthOneSet` by CP4;
+- the depth-2 interiors by the proved `isOpen_seam_blockUnion` with `A = ∅` (`isOpen_blockIn_two_image`; no new
+  quotient-openness argument);
+- the seam ranges by `isOpenEmbedding_seamChart`.
+
+**Local-overlap producer (`LocalAtlas`).** `SmoothFamily` asks every transition to be smooth on all of `Ambient`.
+The actual seam inverses are not: the parent `Q` comes from the IFT and is smooth only on the parent image, and
+`childInv` uses the slit-plane argument. `LocalFamily` asks only
+
+```
+ContDiffOn ℝ ∞ τ {p | ∃ hp : p ∈ src i, map i ⟨p, hp⟩ ∈ range (map j)}   and   map i p = map j q → q = τ p.
+```
+
+The CP3 charts, the model conversion and the transition formula are repeated. The overlap membership of
+`ambientEquiv.symm (logMap y)` is part of `lTransition_eq` and `lBackward_eq`, so the chain rule is applied
+only on the overlap. `SmoothFamily.toLocal` shows the CP3 families are special cases.
+
+**Charts (`osFamily`).**
+- The CP4 parent charts: CP3 charts of block `v` off the closed spine, with empty sources filtered.
+- Every CP3 chart of every child, through `blockIn T 2 w`. The quotient open embedding again comes from
+  `A = ∅`; `depth2_mem` keeps the values in the complement.
+- One concrete `seamChart T w` per child.
+
+Each chart is an open embedding into the footprint subspace (`isOpenEmbedding_lift`).
+
+**The nine overlap kinds (`os_trans_*`).**
+- *Parent–parent*: the CP4 transitions.
+- *Parent–child*: empty, by `child_not_mem_grandchild_region`.
+- *Child–child*: the CP3 transitions within one child; across children empty, by `disjoint_regions`.
+- *Parent–seam* (`par_seam`). If `Im x ≥ 0` the seam point is a depth-2 point, so a non-boundary parent point
+  cannot equal it. Hence `Im x < 0`, and the block coordinates are exactly `parentCoord`; disk charts go
+  through `diskChart_eq_outsideChart`. Transitions:
+  - parent to seam: `Q`, smooth on the parent image, which contains the overlap;
+  - seam to parent: `parentCoord`.
+- *Child–seam* (`child_seam`). `Im x < 0` gives a non-boundary parent point. `Im x = 0` gives the corrected
+  mark, which is a boundary point and hence in no block-interior chart. So `Im x > 0`, and the coordinates are
+  `childCoord`. Transitions:
+  - child to seam: `childInv`, smooth on the slit plane, which contains `childCoord '' seamSrc`;
+  - seam to child: `childCoord`.
+
+  Across children the overlap is empty.
+- *Seam–seam*. For one chart the transition is the identity, by injectivity. Across siblings the overlap is
+  empty, case by case:
+  - two child halves lie in disjoint regions;
+  - a child half and a parent half are separated as above;
+  - two parent halves: equal outside points give equal bases `4k + gamma(…) = 4k' + gamma(…)`, with
+    `|Re gamma| < 11/8` (`gamma_mem_corridor`). So `k = k'`, and the children coincide (`parent_base_inj`).
+
+  This covers the full collars `|Im x| < 1/16`, not only the seam cores.
+
+**Marked chart (`osMarkedChart`).** The CP4 `markFwd`/`markInv` is followed by the right-port disk chart of kink
+`j`, now as a chart of this atlas. The source annulus is unchanged. The value is literally
+`innerOpenPoint T v j (annulusMark p)` (`gMap_markFwd`).
+
+**Exact raw consumer (`exact_raw_outside_seam_atlas`).** It quantifies only `T`, `hT` and `v`. The footprint is
+written out from the ORIGINAL boundary sets and `seamChart`. One atlas carries:
+- the literal marked chart, with the raw annulus `1/64`;
+- every seam chart on its raw box.
+
 ## Exact remaining obligations (main target and the cap consumer)
 
 Nothing below is proved or claimed.
@@ -218,13 +298,12 @@ Nothing below is proved or claimed.
   junctions `τ = 1/2` and `τ = 1 ≡ 0` are not covered by any chart. There the original tube passes through the PL
   clamp (kinks at `σ = ±gap/2`), the concave-corner `lateralHomeomorph` and the `Path.trans` junctions. An
   explicit collar smoothing is required. The topological space stays fixed; only new charts are allowed.
-- **1b. Compatibility of the seam chart with the CP3 charts (partly available).** On the parent half, the seam
-  chart differs from the original `outsideChart` of `v` by `parentCoord`, which has a proved `C^∞` inverse; on the
-  child half it differs from `outsideChart` of `w` by `childCoord` and `childInv`. These are exactly the frozen
-  transition clauses. The overlaps with the CP2 port-disk charts are not separately proved.
-- **1c. `seamAtlasTarget` (OPEN).** This assembles the CP4 `W`, the depth-2 child interiors and ALL interior seam
-  points of `v` into one `C^∞` atlas with the SAME marked chart. It needs 1a, 1b, and item 3 for depth 2 (quotient
-  openness of the depth-2 block interiors).
+- **1b. Compatibility of the seam chart with the CP3 charts (PROVED, outside-seam atlas).** All nine overlap
+  kinds are proved, including the CP2 port-disk charts and sibling seams. See the outside-seam section.
+- **1c. `seamAtlasTarget` (OPEN).** The outside-seam atlas already assembles the CP4 `W`, all depth-2 child
+  interiors and the outside-arc seam points in one atlas with the SAME marked chart. Depth-2 openness is
+  available through `A = ∅`. What remains is 1a: charts over the local arc `τ ∈ [0, 1/2]` and both junctions,
+  compatible with this atlas.
 - **1d. The depth-0↔1 seam (OPEN).** It has the same tube structure, but its tube core circle lies on the spine
   (`attachCylinder` at time 0 is `tubeCore`, which is `explicitAttachMap` at normal zero). The analogues of
   `seamChart_mem` and `isOpen_seam_blockUnion` for `(0, v)` are not yet stated. The coordinate leaves (`SeamCoords`)
@@ -265,7 +344,8 @@ interior charts away from the corner sets. None of these charts is constructed y
 
 ### 3. Depth-0 and depth-2 block interiors in the quotient
 
-The quotient openness `isOpen_blockIn_image` exists only for depth 1. Depth 0 and depth 2 need the analogue
+Depth 2 is now done: `isOpen_blockIn_two_image` (the seam lemma with `A = ∅`). The rest of this item is the
+earlier description. The quotient openness `isOpen_blockIn_image` exists only for depth 1. Depth 0 and depth 2 need the analogue
 before CP3 can place those blocks in the complement. The root block also carries the depth-0 core and the
 attachment cylinders, which must be removed (the spine is closed, by CP4).
 
@@ -293,7 +373,10 @@ atlas.
 | `bebf0a080` | Seam targets frozen (`SeamTarget`, second line of `TARGET_FREEZE.sha256`) |
 | `5f17a51a7` | Seam leaves: `gammaJacobian_holds`, `outsideArcFormula_holds`; gate over 53 declarations |
 | `beaac312e` | Seam chart (`SeamCoords`, `SeamQuotient`, `SeamChart`): `outsideArcSeamChart_holds`; gate over 159 declarations |
-| this commit | This report, with the seam section and the remaining seam DAG |
+| `9d66c12bd` | Report with the seam section and the remaining seam DAG |
+| `8b521ce9e` | Outside-seam targets frozen (`OutsideSeamTarget`, third line of `TARGET_FREEZE.sha256`) |
+| `f5b2c1cb2` | Outside-seam atlas (`LocalAtlas`, `OutsideSeamAtlas`); gate over 99 declarations |
+| this commit | This report, with the outside-seam section |
 
 | Receipt | Exit | Notes |
 |---|---|---|
@@ -315,5 +398,11 @@ atlas.
 | `SeamChart-001` | 0 | |
 | `AuditSeam-002` | 1 | Failure, kept: the new raw consumer's binders were inferred as `ℂ × ℂ`. The owned-declaration checks had already passed. |
 | `AuditSeam-003` | 0 | 159 declarations over 6 modules, std3. Prints `OUTSIDE_ARC_SEAM_CHART_PROVED_EXACT_FROZEN_TYPE`, `SEAM_ATLAS_TARGET_AND_MAIN_ACTUAL_SMOOTH_ATLAS_TARGET_OPEN_NOT_CLAIMED`, `SEAM_OUTSIDE_FORMULA_EXACT_RAW_CONSUMER_PASS` and `SEAM_CHART_EXACT_RAW_CONSUMER_PASS`. |
+
+| `OutsideSeamTarget-001` | 0 | Outside-seam targets frozen. |
+| `LocalAtlas-001` | 0 | Unused-simp-argument warnings only; kept. |
+| `LocalAtlas-002` | 0 | Clean rebuild. |
+| `OutsideSeamAtlas-001` | 0 | |
+| `AuditOutsideSeam-001` | 0 | 99 declarations over 3 modules, std3. Prints `OUTSIDE_SEAM_ATLAS_AND_COMPATIBLE_ATLAS_PROVED_EXACT_FROZEN_TYPES`, `LOCAL_ARC_JUNCTIONS_SEAM_ATLAS_DEPTH0_CORNERS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED`, `OUTSIDE_SEAM_ALL_OWNED_STD3_SAFETY_PASS` and `OUTSIDE_SEAM_ATLAS_EXACT_RAW_CONSUMER_PASS`. |
 
 Development used a scratch probe with the same Lean binary and `LEAN_PATH`, which produced no receipts.
