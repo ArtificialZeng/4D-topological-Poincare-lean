@@ -1,0 +1,117 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:34:15: error: typeclass instance problem is stuck
+  Module ?m.87 V
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:59:54: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+T : TriangularChange
+alpha : ℂ → ℝ
+p : Ambient
+ha : alpha p.1 = 1
+⊢ ↑c.toPartialEquiv (F.H (x + p.1, p.2)) + (T.Lambda p - ↑c.toPartialEquiv (F.H (x + p.1, p.2))) = T.Lambda p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:60:45: warning: This simp argument is unused:
+  add_sub_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [branchCoordinateMix, ha, one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:74:50: error: Application type mismatch: The argument
+  ContMDiffAt.comp (x, 0) hc hH
+has type
+  ContMDiffAt (IPlane.prod IPlane) ICoord ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+but is expected to have type
+  ContMDiffAt 𝓘(?m.402, ?m.404) 𝓘(?m.402, ?m.407) ?m.410 ?m.411 ?m.412
+in the application
+  ContMDiffAt.contDiffAt (ContMDiffAt.comp (x, 0) hc hH)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:84:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% ?m.701 ?m.702
+in the target expression
+  (have this := mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0);
+    this) =
+    fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+⊢ (have this := mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0);
+    this) =
+    fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0)
+  has type
+    TangentSpace (IPlane.prod IPlane) (x, 0) →L[ℝ] TangentSpace ICoord ((↑c.toPartialEquiv ∘ F.H) (x, 0))
+  but is expected to have type
+    Ambient →L[ℝ] Ambient
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:69:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+hn :
+  (have this := mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0);
+    this) =
+    fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hfd : fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0) = ↑B.change.Lambda
+hnorm : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) ↑B.change.Lambda (x, 0)
+hnorm' : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) (↑B.change.Lambda) ((x, 0) + 0)
+⊢ HasFDerivAt (fun p => ↑c.toPartialEquiv (F.H (x + p.1, p.2))) ↑B.change.Lambda (0, 0)

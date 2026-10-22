@@ -1,0 +1,180 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingBranch.lean:37:39: error: unsolved goals
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+hd : ContMDiff IPlane JFour ∞ d
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+hm : ∀ u ∈ ball 0 r, d (x + u) ∈ c.source
+ha : ∀ u ∈ ball 0 r, ↑c.toPartialEquiv (d (x + u)) = (u, 0)
+hinverse : ∀ u ∈ ball 0 r, ↑c.symm.toPartialEquiv (u, 0) = d (x + u)
+hz : 0 ∈ ball 0 r
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+D : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace ICoord (↑c.toOpenPartialHomeomorph (d x)) := ⋯.mfderiv hs
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d x)
+hb : ∀ (i : Fin 2), b i = Submodule.Quotient.mk (F.v i x)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d x)
+hLH : mfderiv% F.H (x, 0) = ↑L
+hLa : ∀ (a : ℂ), L (a, 0) = (mfderiv% d x) a
+hLw : ∀ (w : ℂ), L (0, w) = (frameColumn fun i => F.v i x) w
+M : Ambient ≃L[ℝ] Ambient := L.trans D
+e_1✝ : (TangentSpace IPlane x →L[ℝ] Ambient) = (ℂ →L[ℝ] Ambient)
+⊢ mfderiv% ↑c.toPartialEquiv (d x) ∘SL mfderiv% d x = mfderiv% ↑c.toPartialEquiv (d (x + 0)) ∘SL mfderiv% d (x + 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingBranch.lean:87:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f 0
+in the target expression
+  MDiffAt ↑c.symm.toPartialEquiv (T.Lambda (0, 0))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+hd : ContMDiff IPlane JFour ∞ d
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+hm : ∀ u ∈ ball 0 r, d (x + u) ∈ c.source
+ha : ∀ u ∈ ball 0 r, ↑c.toPartialEquiv (d (x + u)) = (u, 0)
+hinverse : ∀ u ∈ ball 0 r, ↑c.symm.toPartialEquiv (u, 0) = d (x + u)
+hz : 0 ∈ ball 0 r
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+D : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace ICoord (↑c.toOpenPartialHomeomorph (d x)) := ⋯.mfderiv hs
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d x)
+hb : ∀ (i : Fin 2), b i = Submodule.Quotient.mk (F.v i x)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d x)
+hLH : mfderiv% F.H (x, 0) = ↑L
+hLa : ∀ (a : ℂ), L (a, 0) = (mfderiv% d x) a
+hLw : ∀ (w : ℂ), L (0, w) = (frameColumn fun i => F.v i x) w
+M : Ambient ≃L[ℝ] Ambient := L.trans D
+hder :
+  (have this := mfderiv% ↑c.toPartialEquiv (d x);
+      this) ∘SL
+      mfderiv% d x =
+    ContinuousLinearMap.inl ℝ ℂ ℂ
+hM : ∀ (u : ℂ), M (u, 0) = (u, 0)
+T : TriangularChange
+hTM : T.Lambda = M
+hTA : ∀ (w : ℂ), T.A w = (M (0, w)).1
+hTB : ∀ (w : ℂ), T.B w = (M (0, w)).2
+htarget : 0 ∈ c.target
+hnear : ⇑M ⁻¹' c.target ∈ 𝓝 0
+ε : ℝ
+hε : ε > 0
+hεsub : ball 0 ε ⊆ ⇑M ⁻¹' c.target
+δ : ℝ := min ε (r / 2)
+hδ : 0 < δ
+hδε : δ ≤ ε
+hδr : δ < r
+hmaps : MapsTo (⇑T.Lambda) (ball 0 δ ×ˢ ball 0 δ) c.target
+hsm : ContMDiffOn ICoord JFour ∞ (↑c.symm.toPartialEquiv ∘ ⇑T.Lambda) (ball 0 δ ×ˢ ball 0 δ)
+hinv :
+  (have this := mfderiv% ↑c.symm.toPartialEquiv (0, 0);
+    this) =
+    ↑D.symm
+⊢ MDiffAt ↑c.symm.toPartialEquiv (T.Lambda (0, 0))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingBranch.lean:90:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f 0
+in the target expression
+  mfderiv% ↑c.symm.toPartialEquiv (T.Lambda (0, 0)) ∘SL ↑T.Lambda =
+    ↑(tangentSpaceCast JFour (F.H (x, 0)) (↑c.symm.toPartialEquiv (T.Lambda (0, 0)))) ∘SL mfderiv% F.H (x, 0)
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+hd : ContMDiff IPlane JFour ∞ d
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+hm : ∀ u ∈ ball 0 r, d (x + u) ∈ c.source
+ha : ∀ u ∈ ball 0 r, ↑c.toPartialEquiv (d (x + u)) = (u, 0)
+hinverse : ∀ u ∈ ball 0 r, ↑c.symm.toPartialEquiv (u, 0) = d (x + u)
+hz : 0 ∈ ball 0 r
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+D : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace ICoord (↑c.toOpenPartialHomeomorph (d x)) := ⋯.mfderiv hs
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d x)
+hb : ∀ (i : Fin 2), b i = Submodule.Quotient.mk (F.v i x)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d x)
+hLH : mfderiv% F.H (x, 0) = ↑L
+hLa : ∀ (a : ℂ), L (a, 0) = (mfderiv% d x) a
+hLw : ∀ (w : ℂ), L (0, w) = (frameColumn fun i => F.v i x) w
+M : Ambient ≃L[ℝ] Ambient := L.trans D
+hder :
+  (have this := mfderiv% ↑c.toPartialEquiv (d x);
+      this) ∘SL
+      mfderiv% d x =
+    ContinuousLinearMap.inl ℝ ℂ ℂ
+hM : ∀ (u : ℂ), M (u, 0) = (u, 0)
+T : TriangularChange
+hTM : T.Lambda = M
+hTA : ∀ (w : ℂ), T.A w = (M (0, w)).1
+hTB : ∀ (w : ℂ), T.B w = (M (0, w)).2
+htarget : 0 ∈ c.target
+hnear : ⇑M ⁻¹' c.target ∈ 𝓝 0
+ε : ℝ
+hε : ε > 0
+hεsub : ball 0 ε ⊆ ⇑M ⁻¹' c.target
+δ : ℝ := min ε (r / 2)
+hδ : 0 < δ
+hδε : δ ≤ ε
+hδr : δ < r
+hmaps : MapsTo (⇑T.Lambda) (ball 0 δ ×ˢ ball 0 δ) c.target
+hsm : ContMDiffOn ICoord JFour ∞ (↑c.symm.toPartialEquiv ∘ ⇑T.Lambda) (ball 0 δ ×ˢ ball 0 δ)
+hinv :
+  (have this := mfderiv% ↑c.symm.toPartialEquiv (0, 0);
+    this) =
+    ↑D.symm
+hc : MDiffAt ↑c.symm.toPartialEquiv (T.Lambda (0, 0))
+⊢ mfderiv% ↑c.symm.toPartialEquiv (T.Lambda (0, 0)) ∘SL ↑T.Lambda =
+    ↑(tangentSpaceCast JFour (F.H (x, 0)) (↑c.symm.toPartialEquiv (T.Lambda (0, 0)))) ∘SL mfderiv% F.H (x, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑T.Lambda
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (ℂ × ℂ)
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Prod.normedAddCommGroup.toAddCommMonoid Ambient
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Prod.normedAddCommGroup.toAddCommMonoid
+      Prod.normedSpace.toModule Prod.normedSpace.toModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, ℂ × ℂ) (0, 0)) (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℂ × ℂ) (0, 0))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ℂ × ℂ) (0, 0)).toAddCommMonoid (TangentSpace ICoord (T.Lambda (0, 0)))
+      (instTopologicalSpaceTangentSpace ICoord (T.Lambda (0, 0)))
+      (instAddCommGroupTangentSpace ICoord (T.Lambda (0, 0))).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, ℂ × ℂ) (0, 0)) (instModuleTangentSpace ICoord (T.Lambda (0, 0)))
+  in the application
+    mfderiv% ↑c.symm.toPartialEquiv (T.Lambda (0, 0)) ∘SL ↑T.Lambda
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingBranch.lean:38:75: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

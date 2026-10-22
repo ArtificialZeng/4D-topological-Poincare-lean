@@ -1,0 +1,12 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingLinear.lean:31:4: error: Tactic `rfl` failed: The left-hand side
+  (u, 0) + M (0, w)
+is not definitionally equal to the right-hand side
+  (u + A w, B w)
+
+M : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ
+hM : ∀ (u : ℂ), M (u, 0) = (u, 0)
+A : ℂ →L[ℝ] ℂ := ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL ↑M ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ
+B : ℂ →L[ℝ] ℂ := ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL ↑M ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ
+u w : ℂ
+hsplit : (u, w) = (u, 0) + (0, w)
+⊢ (u, 0) + M (0, w) = (u + A w, B w)

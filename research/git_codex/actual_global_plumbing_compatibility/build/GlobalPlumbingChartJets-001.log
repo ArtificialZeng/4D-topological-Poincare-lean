@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingChartJets.lean:60:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (have this := mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0);
+    this)
+    p
+in the target expression
+  D ((mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0)) p) = B.change.Lambda p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+D : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace ICoord (↑c.toOpenPartialHomeomorph (d x)) := ⋯.mfderiv hs
+htarget : 0 ∈ c.target
+hT0 : B.change.Lambda (0, 0) = (0, 0)
+hc : MDiffAt ↑c.symm.toPartialEquiv (B.change.Lambda (0, 0))
+hinv :
+  (have this := mfderiv% ↑c.symm.toPartialEquiv (0, 0);
+    this) =
+    ↑D.symm
+hchain :
+  mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0) =
+    mfderiv% ↑c.symm.toPartialEquiv (B.change.Lambda (0, 0)) ∘SL mfderiv% ⇑B.change.Lambda (0, 0)
+hpoint : mfderiv% ↑c.symm.toPartialEquiv (B.change.Lambda (0, 0)) = mfderiv% ↑c.symm.toPartialEquiv (0, 0)
+hlin :
+  (have this := mfderiv% ⇑B.change.Lambda (0, 0);
+    this) =
+    ↑B.change.Lambda
+hcomp :
+  (have this := mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0);
+    this) =
+    ↑D.symm ∘SL ↑B.change.Lambda
+p : Ambient
+hnative : (mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0)) p = (mfderiv% F.H (x, 0)) p
+hlocal :
+  (have this := mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0);
+      this)
+      p =
+    (↑D.symm ∘SL ↑B.change.Lambda) p
+⊢ D ((mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0)) p) = B.change.Lambda p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    Ambient
+  but is expected to have type
+    TangentSpace ICoord (0, 0)
+  in the application
+    (mfderiv% (↑c.symm.toPartialEquiv ∘ ⇑B.change.Lambda) (0, 0)) p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingChartJets.lean:74:20: error: Type mismatch: After simplification, term
+  B.change.formula 0 w
+ has type
+  @Eq (ℂ × ℂ) (B.change.Lambda (0, w)) (B.change.A w, B.change.B w)
+but is expected to have type
+  @Eq Ambient (↑B.change.Lambda (0, w)) (B.change.A w, B.change.B w)
