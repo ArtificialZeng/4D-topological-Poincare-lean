@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/ReplacementGeometry.lean:49:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/ReplacementGeometry.lean:49:71: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  negativeCutoff η ((Prod.snd ∘ inverseSource τ ε) w)
+in the target expression
+  ↑room.chart
+      (affine τ ε
+        (straightBaseline (inverseSource τ ε w) +
+          negativeCutoff η (inverseSource τ ε w).2 •
+            (patch sg (inverseSource τ ε w) - straightBaseline (inverseSource τ ε w)))) =
+    nativePatch room τ ε sg (inverseSource τ ε w)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε η : ℝ
+D : Set ActualBoundaryTwistStrip.Plane
+hη : 0 < η
+hD : IsOpen D
+sg : Bool
+z : ℂ
+hd : inverseSource τ ε z ∈ D
+hv : 0 ≤ (inverseSource τ ε z).2
+hi : Continuous (inverseSource τ ε)
+hp : -η / 2 < (inverseSource τ ε z).2
+w : ℂ
+hw : w ∈ inverseSource τ ε ⁻¹' D
+hvw : -η / 2 < (Prod.snd ∘ inverseSource τ ε) w
+⊢ ↑room.chart
+      (affine τ ε
+        (straightBaseline (inverseSource τ ε w) +
+          negativeCutoff η (inverseSource τ ε w).2 •
+            (patch sg (inverseSource τ ε w) - straightBaseline (inverseSource τ ε w)))) =
+    nativePatch room τ ε sg (inverseSource τ ε w)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/ReplacementGeometry.lean:67:8: error: Application type mismatch: The argument
+  ContMDiff.contMDiffAt
+    (ContDiff.contMDiff (ContDiff.comp (affine_smooth τ ε) (ActualNativeTwistFitting.patch_smooth sg)))
+has type
+  ContMDiffAt 𝓘(ℝ, ActualBoundaryTwistStrip.Plane) 𝓘(ℝ, ActualBoundaryTwistStrip.Four) ∞ (affine τ ε ∘ patch sg) ?m.572
+but is expected to have type
+  ContMDiffAt ?m.501 sourceModel ∞ (affine τ ε) (patch sg (inverseSource τ ε z))
+in the application
+  ContMDiffAt.comp (patch sg (inverseSource τ ε z))
+    (ContMDiffWithinAt.contMDiffAt (room.smooth (affine τ ε (patch sg (inverseSource τ ε z))) hs)
+      (IsOpen.mem_nhds room.chart.open_source hs))
+    (ContMDiff.contMDiffAt
+      (ContDiff.contMDiff (ContDiff.comp (affine_smooth τ ε) (ActualNativeTwistFitting.patch_smooth sg))))
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/ReplacementGeometry.lean:95:19: warning: `Set.setOf_and` has been deprecated: Use `Set.ofPred_and` instead
+
+Hint: Replace the deprecated name:
+  S̵e̵t̵.̵s̵e̵t̵O̵f̵_̵a̵n̵d̵o̲f̲P̲r̲e̲d̲_̲a̲n̲d̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/ReplacementGeometry.lean:95:2: error: Type mismatch: After simplification, term
+  IsClosed.inter (IsClosed.inter h1 h2) (IsClosed.inter h3 h4)
+ has type
+  @IsClosed ActualBoundaryTwistStrip.Plane instTopologicalSpaceProd
+    ({p | 0 ≤ p.1} ∩ {p | p.1 ≤ 1} ∩ ({p | 0 ≤ p.2} ∩ {p | p.2 ≤ p.1 * (1 - p.1)}))
+but is expected to have type
+  @IsClosed WholeWhitneyCollar.Plane instTopologicalSpaceProd
+    ({a | a.1 ∈ Icc 0 1} ∩ {a | a.2 ∈ Icc 0 (a.1 * (1 - a.1))})
