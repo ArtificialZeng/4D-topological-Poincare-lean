@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensInteriorImages.lean:25:80: error: linarith failed to find a contradiction
+z : ℂ
+hz : z ∈ interior complexLens
+hx0 : 0 < z.re
+hx1 : z.re < 1
+hy0 : 0 < z.im
+hy1 : z.im < lensQ z.re
+hq : 0 < lensQ z.re
+hs : 0 < √(lensQ z.re)
+hs2 : √(lensQ z.re) ^ 2 = lensQ z.re
+hd0 : 0 < z.im / √(lensQ z.re)
+hd1 : z.im / √(lensQ z.re) < √(lensQ z.re)
+hpoly : (2 * z.re - 1) ^ 2 + 4 * lensQ z.re = 1
+a✝ : 2 * √(lensQ z.re) - (2 * √(lensQ z.re) - 4 * z.im / √(lensQ z.re)) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensInteriorImages.lean:27:80: error: linarith failed to find a contradiction
+z : ℂ
+hz : z ∈ interior complexLens
+hx0 : 0 < z.re
+hx1 : z.re < 1
+hy0 : 0 < z.im
+hy1 : z.im < lensQ z.re
+hq : 0 < lensQ z.re
+hs : 0 < √(lensQ z.re)
+hs2 : √(lensQ z.re) ^ 2 = lensQ z.re
+hd0 : 0 < z.im / √(lensQ z.re)
+hd1 : z.im / √(lensQ z.re) < √(lensQ z.re)
+hpoly : (2 * z.re - 1) ^ 2 + 4 * lensQ z.re = 1
+h1 : 0 < 2 * √(lensQ z.re) - (2 * √(lensQ z.re) - 4 * z.im / √(lensQ z.re))
+a✝ : 2 * √(lensQ z.re) + (2 * √(lensQ z.re) - 4 * z.im / √(lensQ z.re)) ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensInteriorImages.lean:31:4: error: 'change' tactic failed, pattern
+  (2 * z.re - 1) ^ 2 + (2 * √(lensQ z.re) - 4 * z.im / √(lensQ z.re)) ^ 2 < 1
+is not definitionally equal to target
+  Complex.normSq (stripF z) < 1

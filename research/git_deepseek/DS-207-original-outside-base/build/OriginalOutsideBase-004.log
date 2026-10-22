@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/OriginalOutsideBase.lean:35:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star (?r • ?a)
+in the target expression
+  (starRingEnd ℂ) (↑(a / GlobalSelfPlumbing.portRadius) * (starRingEnd ℂ) v) = ↑(a / GlobalSelfPlumbing.portRadius) * v
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket d S
+G : CompatiblePlumbingData d S P
+n : ℕ
+κ : ↑P.representatives ≃ Fin n
+a : ℝ
+ha : CutRadius G a
+h : ↑S ≃ₜ ↑(closedBall 0 (FiniteKinkPorts.outerRadius n))
+hf :
+  ∀ (i : ↑P.representatives) (side : Bool) (u : ℂ) (hu : ‖u‖ ≤ a),
+    ↑(h ⟨ActualPlumbingCutPresentation.center (i, side) + u, ⋯⟩) =
+      FiniteKinkPorts.center (κ i, side) + (GlobalSelfPlumbing.portRadius / a) • star u
+hA_pos : 0 < GlobalSelfPlumbing.portRadius
+ha_pos : 0 < a
+ha_ne : a ≠ 0
+hA_ne : GlobalSelfPlumbing.portRadius ≠ 0
+z : ↑S
+i : ↑P.representatives
+side : Bool
+hzt : dist (↑(h z)) (FiniteKinkPorts.center (κ i, side)) < GlobalSelfPlumbing.portRadius
+v : ℂ := ↑(h z) - FiniteKinkPorts.center (κ i, side)
+u : ℂ := (a / GlobalSelfPlumbing.portRadius) • star v
+⊢ (starRingEnd ℂ) (↑(a / GlobalSelfPlumbing.portRadius) * (starRingEnd ℂ) v) = ↑(a / GlobalSelfPlumbing.portRadius) * v

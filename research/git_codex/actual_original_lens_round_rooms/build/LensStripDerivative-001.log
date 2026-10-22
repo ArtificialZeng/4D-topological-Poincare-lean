@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:7:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.div`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:8:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.inv`
+ContinuousLinearMap.det.{u_1, u_2} {R : Type u_1} [CommRing R] {M : Type u_2} [TopologicalSpace M] [AddCommGroup M]
+  [Module R M] (A : M →L[R] M) : R
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Complex.basisOneI_repr`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:11:7: error(lean.unknownIdentifier): Unknown constant `Complex.basisOneI_repr_apply`
+LinearMap.toMatrix_apply.{u_1, u_3, u_4, u_5, u_6} {R : Type u_1} [CommSemiring R] {m : Type u_3} {n : Type u_4}
+  [Fintype n] [Finite m] [DecidableEq n] {M₁ : Type u_5} {M₂ : Type u_6} [AddCommMonoid M₁] [AddCommMonoid M₂]
+  [Module R M₁] [Module R M₂] (v₁ : Module.Basis n R M₁) (v₂ : Module.Basis m R M₂) (f : M₁ →ₗ[R] M₂) (i : m) (j : n) :
+  (LinearMap.toMatrix v₁ v₂) f i j = (v₂.repr (f (v₁ j))) i
+HasFDerivAt.const_mul.{u_1, u_2, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {x : E} {𝔸 : Type u_4} [NormedRing 𝔸] [NormedAlgebra 𝕜 𝔸] {a : E → 𝔸} {a' : E →L[𝕜] 𝔸}
+  (ha : HasFDerivAt a a' x) (b : 𝔸) : HasFDerivAt (fun y => b * a y) (b • a') x
+HasFDerivAt.prodMk.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f₁ : E → F} {f₁' : E →L[𝕜] F} {x : E} {f₂ : E → G} {f₂' : E →L[𝕜] G} (hf₁ : HasFDerivAt f₁ f₁' x)
+  (hf₂ : HasFDerivAt f₂ f₂' x) : HasFDerivAt (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') x

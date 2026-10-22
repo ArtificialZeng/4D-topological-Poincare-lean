@@ -1,0 +1,25 @@
+# Whole original finite-cut comparison — author-verified
+
+The two unchanged frozen raw targets are proved for the same native ambient space, original disk data, plumbing family `G`, radii `a,r`, and `R : RealizedCut G a r ha`. `wholeFiniteCutTarget_holds` constructs the whole adjunction homeomorphism from genuine component homeomorphisms and their full common-trace squares. `transportedWholeFiniteCutTarget_holds` internally derives these squares from the actual original outside transport and finite signed local comparison; it does not take a whole-cut comparison as an input.
+
+## Actual conclusions
+
+`WholeFiniteCutComparison.equiv` identifies `ActualCutAdjunction G r ha` with `FiniteKinkPlumbing.Space sign`. Both entire component inclusion equations hold, including all closed normal parameters of the common ports. `realizedMap R equiv = R.realization ∘ R.cut ∘ equiv.symm` is a closed embedding into the same original `X`. Its values on the whole outside and local components equal the same `G.H`. The frontier equation applies to every original source-frontier parameter.
+
+The expanded raw consumers reproduce both complete quantified frozen target bodies. `all_original_parameters_realized` additionally gives the realization formula for every original compact parameter using the actual inverse of `R.cut`; `all_original_zero_parameters` specializes it to the original `d`, without replacing the source by a standard disk. `whole_source_frontier_square` preserves the whole frontier square. `realized_outer_mark_of_actual_frontier` is expressly conditional on the component outer-mark equality; root's newly proved original outer-mark producer is a separate supplier and is not silently assumed to have been composed here.
+
+## Proof and provenance
+
+The construction uses the existing `adjunctionHomeomorph`, with the actual `T,L,O` and both full port equalities. Its inverse identities supply the actual realization formulas; closed embedding follows from `R.cut_closed` and the same inverse homeomorphism. The stronger target calls actual `outsideTransportTarget_holds` and `finiteLocalSignedTarget_holds`, then checks their trace coordinates literally, with `κ × Bool`, the full sphere coordinate and the closed normal disk.
+
+Only four directly used supplier modules are pinned in `environment/supplier-bindings.json`: immutable local comparison `6fef98ffffd78583d53d04c8154da395f3c9cc9a`, outside transport `45502178f0e58321a66016022b0021566f539ab4`, realized-cut target `3e2a1d50e3ae9ad38d8df491de16931bdf849dd9`, and the exact inherited adjunction-homeomorphism source/object with original Lake trace evidence. No dependency was rebuilt or whole library rehashed. The inherited Lake evidence is not represented as a new source compilation.
+
+## Executed verification
+
+Official Lean 4.35.0: frozen Target002, Core002, expanded Consumers002, Audit002 all exit 0. The frozen target was compiled and hash-recorded before Core was written. The audit enumerates **all 45 declarations** belonging to the three logical modules by module provenance (28 target, 11 core, 6 consumer), including all 13 internal/generated declarations and zero private declarations. It includes an automatically generated congr-simp declaration in a foreign namespace because its true module is owned; there is no namespace-based exclusion. Both actual final theorem types pass `Meta.isDefEq` against the frozen raw targets. Every owned declaration has axioms contained in `propext`, `Classical.choice`, `Quot.sound`, is safe and nonpartial, has no `implementedBy`, and is not a new axiom. Accepted target/core/audit have zero warnings; accepted Consumers002 has five unused-binder warnings, retained verbatim.
+
+Eight actual attempts comprise six passes and two failures. The first target failed on an absent namespace opening, corrected before freeze; Core001 failed on record-field layout parsing. Failed logs and exact source snapshots are preserved, including unaccepted sorryAx diagnostics from the failed parser elaboration. No failed object/proof is accepted. Live per-process 240-second and 5-GiB guards were active; all attempts exited without watchdog intervention. The recorded maximum sampled per-process RSS is in RECEIPT.json; no aggregate-host-RSS enforcement is claimed.
+
+## Honest remaining boundaries
+
+This is the whole finite-cut adjunction/realization theorem under the stated genuine component producers. The original source-to-standard-base `h`, its whole reflected-room laws, and original outside base `B` remain genuine visible inputs in the stronger raw target; upstream agents are proving them. No arbitrary compact source is called a disk. The actual original outer-mark composition is a successor, not falsely certified here. This result does not prove prescribed Whitney framing, local flatness of an infinite Casson handle, Casson standardness, DET, or the complete four-dimensional topological Poincaré theorem. Independent mathematical review and human expert semantic confirmation have not yet occurred.

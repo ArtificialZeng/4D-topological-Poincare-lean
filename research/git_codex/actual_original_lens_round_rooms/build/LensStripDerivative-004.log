@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:29:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.mul hre (HasFDerivAt.sub (hasFDerivAt_const 1 z) hre)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedCommRing.toCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (⇑Complex.reCLM * ((fun x => 1) - ⇑Complex.reCLM))
+    (z.re • -Complex.reCLM + (1 - z.re) • Complex.reCLM) z
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.instAddCommGroup Semiring.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun w => w.re * (1 - w.re)) (z.re • -Complex.reCLM + (1 - z.re) • Complex.reCLM) z
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensStripDerivative.lean:40:2: error: unsolved goals
+case e'_11.a
+z : ℂ
+hz : z ∈ sourceStrip
+hre : HasFDerivAt (⇑Complex.reCLM) Complex.reCLM z
+him : HasFDerivAt (⇑Complex.imCLM) Complex.imCLM z
+hq : HasFDerivAt (fun w => lensQ w.re) (qDerivative z) z
+hs : HasFDerivAt (fun w => √(lensQ w.re)) (sqrtDerivative z) z
+hsi : HasFDerivAt (fun w => (√(lensQ w.re))⁻¹) (inverseSqrtDerivative z) z
+hp :
+  HasFDerivAt
+    (fun x =>
+      (2 * Complex.reCLM x - 1,
+        ((fun y => 2 * √(lensQ y.re)) - (fun y => 4 * Complex.imCLM y) * fun w => (√(lensQ w.re))⁻¹) x))
+    ((2 • Complex.reCLM).prod
+      (2 • sqrtDerivative z -
+        ((4 * Complex.imCLM z) • inverseSqrtDerivative z + (√(lensQ z.re))⁻¹ • 4 • Complex.imCLM)))
+    z
+hc :
+  HasFDerivAt
+    (⇑Complex.equivRealProdCLM.symm ∘ fun x =>
+      (2 * Complex.reCLM x - 1,
+        ((fun y => 2 * √(lensQ y.re)) - (fun y => 4 * Complex.imCLM y) * fun w => (√(lensQ w.re))⁻¹) x))
+    (↑Complex.equivRealProdCLM.symm ∘SL
+      (2 • Complex.reCLM).prod
+        (2 • sqrtDerivative z -
+          ((4 * Complex.imCLM z) • inverseSqrtDerivative z + (√(lensQ z.re))⁻¹ • 4 • Complex.imCLM)))
+    z
+w : ℂ
+⊢ (√(lensQ w.re))⁻¹ = √(lensQ w.re) * ((√(lensQ w.re))⁻¹ * (√(lensQ w.re))⁻¹) ∨ w.im = 0

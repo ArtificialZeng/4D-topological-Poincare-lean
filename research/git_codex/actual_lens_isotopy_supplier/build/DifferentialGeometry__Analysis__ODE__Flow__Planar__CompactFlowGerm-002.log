@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:91:8: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:93:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  NormedSpace.exp (t • X) * X
+in the target expression
+  ((NormedSpace.exp (t • X) • ContinuousLinearMap.smulRight 1 X) 1) x = (X * NormedSpace.exp (t • X)) x
+
+E : Type u_1
+inst✝² : NormedAddCommGroup E
+inst✝¹ : InnerProductSpace ℝ E
+inst✝ : FiniteDimensional ℝ E
+X : E →L[ℝ] E
+r : ℝ
+hr : 0 < r
+x : E
+t : ℝ
+h1 :
+  HasStrictFDerivAt (fun u => NormedSpace.exp (u • X)) (NormedSpace.exp (t • X) • ContinuousLinearMap.smulRight 1 X) t
+hc :
+  HasFDerivAt (fun u => ((ContinuousLinearMap.apply ℝ E) x) (NormedSpace.exp (u • X)))
+    ((ContinuousLinearMap.apply ℝ E) x ∘SL (NormedSpace.exp (t • X) • ContinuousLinearMap.smulRight 1 X)) t
+⊢ ((NormedSpace.exp (t • X) • ContinuousLinearMap.smulRight 1 X) 1) x = (X * NormedSpace.exp (t • X)) x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:91:8: warning: This simp argument is unused:
+  ContinuousLinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply,
+    ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:91:40: warning: This simp argument is unused:
+  ContinuousLinearMap.smulRight_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    one_apply_eq_self, one_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:92:8: warning: This simp argument is unused:
+  one_apply_eq_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, one_smul, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:92:27: warning: This simp argument is unused:
+  one_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, one_apply_eq_self, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean:92:37: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, ContinuousLinearMap.smul_apply,
+    ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

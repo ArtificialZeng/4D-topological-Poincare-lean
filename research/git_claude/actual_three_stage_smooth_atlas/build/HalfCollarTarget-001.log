@@ -1,0 +1,110 @@
+def Poincare4D.ThreeStageSmoothAtlas.collarReal : Bool → (ℝ × ℂ) × ℝ → Poincare4D.GlobalSelfPlumbing.Ambient :=
+fun negative p =>
+  have b :=
+    Poincare4D.ThreeStageSmoothAtlas.collarBase negative p.2
+      ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+            (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+          (2 * p.1.1),
+        p.1.2.re);
+  have a := Poincare4D.ThreeStageSmoothAtlas.collarAngle negative p.2 (b.1, b.2, p.1.2.im);
+  (Poincare4D.ThreeStageSmoothAtlas.collarRadius1 p.2 a.1 • ↑(Circle.exp a.2.1),
+    Poincare4D.ThreeStageSmoothAtlas.collarRadius2 p.2 a.1 • ↑(Circle.exp a.2.2))
+def Poincare4D.ThreeStageSmoothAtlas.collarInv : Bool → ℝ → ℝ → Poincare4D.GlobalSelfPlumbing.Ambient → (ℝ × ℂ) × ℝ :=
+fun negative c₁ c₂ x =>
+  have r := Poincare4D.ThreeStageSmoothAtlas.collarRadialInv ‖x.1‖ ‖x.2‖;
+  have a :=
+    Poincare4D.ThreeStageSmoothAtlas.collarAngleInv negative r.2
+      (r.1, Poincare4D.ThreeStageSmoothAtlas.argAt c₁ x.1, Poincare4D.ThreeStageSmoothAtlas.argAt c₂ x.2);
+  have b := Poincare4D.ThreeStageSmoothAtlas.collarBaseInv negative r.2 (a.1, a.2.1);
+  (((b.1 - Poincare4D.BoundaryPeriodicLocal.leftParameter negative) /
+          (Poincare4D.BoundaryPeriodicLocal.rightParameter negative -
+            Poincare4D.BoundaryPeriodicLocal.leftParameter negative) /
+        2,
+      { re := b.2, im := a.2.2 }),
+    r.2)
+def Poincare4D.ThreeStageSmoothAtlas.localArcHalfCollarTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (τ₀ : ℝ) (ζ₀ : ℂ),
+  τ₀ ∈ Set.Ioo 0 (1 / 2) →
+    ‖ζ₀‖ < Poincare4D.ThreeStageSmoothAtlas.seamDelta T w →
+      ∃ ε,
+        0 < ε ∧
+          ∃ V,
+            IsOpen V ∧
+              (τ₀, ζ₀) ∈ V ∧
+                V ⊆ Set.Ioo 0 (1 / 2) ×ˢ Metric.ball 0 (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w) ∧
+                  ∃ c₁ c₂ C,
+                    Topology.IsOpenEmbedding C ∧
+                      (∀ (p : ↑(V ×ˢ Set.Ico 0 ε)),
+                          ∃ (h :
+                            Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ↑p ∈
+                              Poincare4D.KinkyPlumbing.closedCrossSet Poincare4D.GlobalSelfPlumbing.normalRadius
+                                Poincare4D.GlobalSelfPlumbing.portRadius),
+                            C p =
+                              Poincare4D.FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst)
+                                ((T.children 1) w).snd
+                                ((Poincare4D.KinkyPlumbing.closedPlumbingHomeomorph
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+                                      Poincare4D.ThreeStageSmoothAtlas.localArcHalfCollarTarget._proof_1).symm
+                                  ⟨Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ↑p,
+                                    h⟩)) ∧
+                        (∀ (p : ↑(V ×ˢ Set.Ico 0 ε)),
+                            (↑p).2 = 0 →
+                              ∃ a,
+                                a.1 =
+                                    (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm
+                                      ↑(↑p).1.1 ∧
+                                  ↑a.2 =
+                                      (Poincare4D.GlobalSelfPlumbing.normalRadius /
+                                          Poincare4D.ThreeStageSmoothAtlas.seamDelta T w) •
+                                        (↑p).1.2 ∧
+                                    C p =
+                                      (Poincare4D.CoreFramedTubeBridge.explicitAttachMap
+                                          (T.sign 1 ((T.children 1) w).fst) (fun x => T.kinkCount 2 w)
+                                          ((T.children 1) w).snd)
+                                        a) ∧
+                          (∀ (p : ↑(V ×ˢ Set.Ico 0 ε)),
+                              C p ∈ Poincare4D.FiniteKinkBoundary.boundarySet (T.sign 1 ((T.children 1) w).fst) ↔
+                                (↑p).2 = 0) ∧
+                            (∀ (p : ↑(V ×ˢ Set.Ico 0 ε)),
+                                0 < (↑p).2 →
+                                  C p ∈
+                                      Poincare4D.ThreeStageSmoothAtlas.blockInterior (T.sign 1 ((T.children 1) w).fst) ∧
+                                    ∃ (h :
+                                      Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                          (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ↑p ∈
+                                        Poincare4D.GlobalPlumbingInteriorCharts.localSource),
+                                      C p =
+                                        Poincare4D.FiniteNormalGerms.localChart (T.sign 1 ((T.children 1) w).fst)
+                                          ((T.children 1) w).snd
+                                          ⟨Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                              (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ↑p,
+                                            h⟩) ∧
+                              (∀ p ∈ V ×ˢ Set.Ico 0 ε,
+                                  Poincare4D.ThreeStageSmoothAtlas.collarInv
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) c₁ c₂
+                                      (Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) p) =
+                                    p) ∧
+                                ContinuousOn
+                                    (Poincare4D.ThreeStageSmoothAtlas.collarInv
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) c₁ c₂)
+                                    (Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ''
+                                      V ×ˢ Set.Ico 0 ε) ∧
+                                  IsOpen
+                                      (Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                          (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ''
+                                        V ×ˢ Set.Ioo 0 ε) ∧
+                                    ContDiffOn ℝ (↑⊤)
+                                        (Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                          (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))
+                                        (V ×ˢ Set.Ioo 0 ε) ∧
+                                      ContDiffOn ℝ (↑⊤)
+                                        (Poincare4D.ThreeStageSmoothAtlas.collarInv
+                                          (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) c₁ c₂)
+                                        (Poincare4D.ThreeStageSmoothAtlas.collarReal
+                                            (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ''
+                                          V ×ˢ Set.Ioo 0 ε)
