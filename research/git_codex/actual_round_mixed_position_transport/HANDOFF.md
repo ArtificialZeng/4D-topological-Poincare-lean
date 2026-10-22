@@ -22,5 +22,8 @@ ALL29/std3/safety, 0 private, 5 generated, zero final warnings. Frozen target
 files remain byte-identical. Diagnostic TransportProbe and every failed or
 warning-bearing development attempt are explicitly retained and not exported.
 
-Proof SHA is recorded in the follow-up handoff after the exact manifest commit.
+Proof/evidence seal: `c00b3a4821f36d7db8d751e3fc68e79e31359f0f` (63 exact files).
+The manifest hashes bind the bytes in that proof commit; this handoff is updated
+in a separate metadata-only follow-up commit. Git index is released to root
+after that follow-up. No push was performed.
 Independent semantic review remains pending; original theorem incomplete.
