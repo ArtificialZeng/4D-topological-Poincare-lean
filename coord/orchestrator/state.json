@@ -1593196,6 +1593196,19 @@
       "evidence": "coord/lead/tasks/CX-CODEX4-ACTUAL-ORIGINAL-REFLECTED-GERMS/RELEASE_ACK-20261022T122632Z.json",
       "supplier_commit": "1e4cddf2193d72342739d2a57e0d895b82db840e",
       "proof_accepted": false
+    },
+    {
+      "at": "2026-10-22T12:30:15.928823+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-74bbc9d9f86a432482178b73d0ae8841",
+      "reason": "Author compiled 3771c944b89c20ef227fce382605b19cc75b5917"
+    },
+    {
+      "at": "2026-10-22T12:30:15.928831+00:00",
+      "kind": "author_compiled",
+      "task": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
+      "candidate_sha": "3771c944b89c20ef227fce382605b19cc75b5917",
+      "record_sha256": "adc6fb3b6e2602a1061cf064b78a792c8ac45c765050ff25f9c77b2a4df897cf"
     }
   ],
   "milestones": [
@@ -1594188,7 +1594201,7 @@
       "deepseek": 3
     }
   },
-  "updated_at": "2026-10-22T12:28:38.618661+00:00",
+  "updated_at": "2026-10-22T12:30:15.928867+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1644018,7 +1644031,7 @@
     "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY": {
       "id": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY",
       "spec_approved": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1644050,21 +1644063,166 @@
         "pins_sha256": "bbc786c034e7ca5054e62aa4482f84ed3b32b4609227da927e99f3621d94f118",
         "explanation": "Actual immutable compiled supplier source/object/receipt, not yet Engine acceptance manifests. Empty scheduler dependencies does not mean no mathematical dependencies."
       },
-      "next_step": "Development pull claim development-pull-74bbc9d9f86a432482178b73d0ae8841",
+      "next_step": "Consume the actual same-G finite marked comparison; original h/reflected-room producer remains C4, then whole original canonical consumer.",
       "created_at": "2026-10-22T12:22:29.506193+00:00",
       "development_dependency_pins": [],
-      "updated_at": "2026-10-22T12:23:27.863226+00:00",
+      "updated_at": "2026-10-22T12:30:15.928827+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-74bbc9d9f86a432482178b73d0ae8841",
           "at": "2026-10-22T12:23:27.863228+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 3771c944b89c20ef227fce382605b19cc75b5917",
+          "at": "2026-10-22T12:30:15.928811+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-22T12:30:15.928829+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY": {
+          "3771c944b89c20ef227fce382605b19cc75b5917": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
+            "candidate_sha": "3771c944b89c20ef227fce382605b19cc75b5917",
+            "base_sha": "0e8c438db2af598db314ce353d43cc8d9b9a6059",
+            "sources": {
+              "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFiniteTarget.lean": "f810c060db739998ccf8396595b4d9cdfa0b67f12f2ea1e363b53553fd014c07",
+              "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFinite.lean": "9c20fbe0b58f47af79fdf70586e6225f1e39db0880519632238da50a5dee7f76",
+              "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFiniteConsumers.lean": "131ac6a1875c8ede51a6a0a5e52a31fd719d987fe2b706ef46b8c0733d5ae3f9",
+              "research/git_deepseek/DS-208-original-marked-finite-assembly/AuditOriginalMarkedFinite.lean": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572"
+            },
+            "build": {
+              "module": "AuditOriginalMarkedFinite",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/AuditOriginalMarkedFinite.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/objects/AuditOriginalMarkedFinite.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly",
+              "started_at": "2026-10-22T12:27:02.338706+00:00",
+              "finished_at": "2026-10-22T12:28:22.445740+00:00",
+              "exit_code": 0,
+              "raw_exit_code": 0,
+              "watchdog_reason": null,
+              "peak_rss_bytes": 4444766208,
+              "timed_out": false,
+              "source_sha256": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+              "source_sha256_after": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.source.lean.txt",
+              "source_snapshot_sha256": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.log",
+              "log_sha256": "b2e9d3b5b743cef903ba44a1540821f28e718191c2a48a06130f29cae85108b0",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/environment.json",
+              "environment_sha256": "03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece",
+              "environment_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/environment/archive/03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece.json",
+              "environment_sha256_after": "03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece",
+              "wrapper_sha256": "1d5dcc12eeb3ba67fa85ba414f70f8d9a069126f925570c12443b88afbac869f",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/objects/AuditOriginalMarkedFinite.olean",
+              "olean_sha256": "d962732917aee57f3f0e6b5f1cddd7725d066e8295c7f34bdffcfefa9208d593",
+              "inherited_commits": [
+                "f04999550e5fd2827adee62353af54b5a5968565",
+                "8f8ad1c838d3ab913e1600fdf07b0bafe83e7331",
+                "72603aad01884b250bde1a4d5f745867aa92deae",
+                "45502178f0e58321a66016022b0021566f539ab4"
+              ]
+            },
+            "dependency_pins": [],
+            "record_sha256": "adc6fb3b6e2602a1061cf064b78a792c8ac45c765050ff25f9c77b2a4df897cf",
+            "recorded_at": "2026-10-22T12:30:15.928777+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY": "3771c944b89c20ef227fce382605b19cc75b5917"
+      },
+      "candidate_sha": "3771c944b89c20ef227fce382605b19cc75b5917",
+      "base_sha": "0e8c438db2af598db314ce353d43cc8d9b9a6059",
+      "host_commit": {
+        "candidate_sha": "3771c944b89c20ef227fce382605b19cc75b5917",
+        "base_sha": "0e8c438db2af598db314ce353d43cc8d9b9a6059",
+        "sources": {
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFiniteTarget.lean": "f810c060db739998ccf8396595b4d9cdfa0b67f12f2ea1e363b53553fd014c07",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFinite.lean": "9c20fbe0b58f47af79fdf70586e6225f1e39db0880519632238da50a5dee7f76",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFiniteConsumers.lean": "131ac6a1875c8ede51a6a0a5e52a31fd719d987fe2b706ef46b8c0733d5ae3f9",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/AuditOriginalMarkedFinite.lean": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572"
+        },
+        "build": {
+          "module": "AuditOriginalMarkedFinite",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/AuditOriginalMarkedFinite.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/objects/AuditOriginalMarkedFinite.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly",
+          "started_at": "2026-10-22T12:27:02.338706+00:00",
+          "finished_at": "2026-10-22T12:28:22.445740+00:00",
+          "exit_code": 0,
+          "raw_exit_code": 0,
+          "watchdog_reason": null,
+          "peak_rss_bytes": 4444766208,
+          "timed_out": false,
+          "source_sha256": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+          "source_sha256_after": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.source.lean.txt",
+          "source_snapshot_sha256": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.log",
+          "log_sha256": "b2e9d3b5b743cef903ba44a1540821f28e718191c2a48a06130f29cae85108b0",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/environment.json",
+          "environment_sha256": "03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece",
+          "environment_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/environment/archive/03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece.json",
+          "environment_sha256_after": "03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece",
+          "wrapper_sha256": "1d5dcc12eeb3ba67fa85ba414f70f8d9a069126f925570c12443b88afbac869f",
+          "error": null,
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/objects/AuditOriginalMarkedFinite.olean",
+          "olean_sha256": "d962732917aee57f3f0e6b5f1cddd7725d066e8295c7f34bdffcfefa9208d593",
+          "inherited_commits": [
+            "f04999550e5fd2827adee62353af54b5a5968565",
+            "8f8ad1c838d3ab913e1600fdf07b0bafe83e7331",
+            "72603aad01884b250bde1a4d5f745867aa92deae",
+            "45502178f0e58321a66016022b0021566f539ab4"
+          ]
+        },
+        "next_step": "Consume the actual same-G finite marked comparison; original h/reflected-room producer remains C4, then whole original canonical consumer.",
+        "manifest_sha256": "2f81287bf85bf1cd315c76dbaf6b935dd5b7f4ab7902e4b5859224d32981e8f6",
+        "committed_files": [
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/FINAL_VERIFICATION.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/HANDOFF.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFinite.lean",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/OriginalMarkedFiniteConsumers.lean",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/REPORT.md",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.log",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/AuditOriginalMarkedFinite-001.source.lean.txt",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFinite-001.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFinite-001.log",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFinite-001.source.lean.txt",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFiniteConsumers-001.json",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFiniteConsumers-001.log",
+          "research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFiniteConsumers-001.source.lean.txt"
+        ]
+      }
     },
     "development-pull-74bbc9d9f86a432482178b73d0ae8841": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY"
@@ -1644080,7 +1644238,8 @@
       "lease_token": "3560f62488f04f13b8514ba2b069a0cb",
       "dependency_pins": [],
       "claimed_at": "2026-10-22T12:23:27.863215+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 3771c944b89c20ef227fce382605b19cc75b5917",
+      "released_at": "2026-10-22T12:30:15.928803+00:00"
     },
     "CX-CODEX1-ACTUAL-NEGATIVE-LOCAL-WINDING": {
       "id": "CX-CODEX1-ACTUAL-NEGATIVE-LOCAL-WINDING",
@@ -1645697,6 +1645856,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "beea3bf5c62c09570d8bd9b1990552a15e2774cc58216b886cf1281b5c892a73",
       "updated_at": "2026-10-22T11:01:26.328535+00:00"
+    },
+    "original-marked-finite-assembly-internally-construct-outside-and-radial": {
+      "task_id": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
+      "candidate_sha": "3771c944b89c20ef227fce382605b19cc75b5917",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "adc6fb3b6e2602a1061cf064b78a792c8ac45c765050ff25f9c77b2a4df897cf",
+      "updated_at": "2026-10-22T12:30:15.928798+00:00"
     }
   },
   "dispatch_context_policy": {

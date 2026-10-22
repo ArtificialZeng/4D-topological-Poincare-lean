@@ -1,6 +1,6 @@
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T12:23:32.161148+00:00
+Updated: 2026-10-22T12:30:16.817131+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -43,14 +43,13 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST | codex | IN_PROGRESS | Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted |
 | CL-ACTUAL-LOCAL-ARC-CROSSING-CHART | claude | IN_PROGRESS |  |
 | CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH | codex | IN_PROGRESS | Actual task/SPEC/C1 mathematical source read, supplier hashes verified, exclusive scope created; new theorem not yet compiled |
-| DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY | deepseek | CLAIMED | Development pull claim development-pull-74bbc9d9f86a432482178b73d0ae8841 |
+| CX-CODEX1-ACTUAL-NEGATIVE-LOCAL-WINDING | codex | IN_PROGRESS | Author ACK plus TASK/SPEC/actual negative-linear winding and derivative remainder API reads succeeded |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1025,14 +1024,15 @@ External reservation CX-NATIVE-QREGION-EXIT: AUTHOR_COMPILED_EXACT_ORIGINAL_QREG
 External reservation CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY: AUTHOR_COMPILED_ORIGINAL_ANNULUS_MIDDLE_FINAL005_ALL25 — 
 External reservation DS-206-RADIAL-THRESHOLD-HOMEOMORPH: READY — 
 External reservation development-pull-290a64d4466146b6bf56c542ac71434d: HANDED_OFF — Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a
-External reservation CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST: AWAITING_HANDOFF — Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted
+External reservation CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST: HANDED_OFF — Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted
 External reservation DS-207-ORIGINAL-OUTSIDE-BASE: SUBMITTED — 
 External reservation development-pull-560bf6dcd4b14bf8a4f9da18468dd70f: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'
 External reservation CL-ACTUAL-LOCAL-ARC-CROSSING-CHART: IN_PROGRESS — 
 External reservation CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH: AWAITING_HANDOFF — Actual task/SPEC/C1 mathematical source read, supplier hashes verified, exclusive scope created; new theorem not yet compiled
-External reservation CX-CODEX4-ACTUAL-ORIGINAL-REFLECTED-GERMS: AWAITING_HANDOFF — Prior processes exited and exact partial manifest sealed; root-authorized single same-session continuation consumes actual released supplier and constructs original maps
+External reservation CX-CODEX4-ACTUAL-ORIGINAL-REFLECTED-GERMS: RUNNING — Prior processes exited and exact partial manifest sealed; root-authorized single same-session continuation consumes actual released supplier and constructs original maps
 External reservation DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY: READY — 
-External reservation development-pull-74bbc9d9f86a432482178b73d0ae8841: AWAITING_HANDOFF — Explicit development pull claim
+External reservation development-pull-74bbc9d9f86a432482178b73d0ae8841: HANDED_OFF — Author compiled 3771c944b89c20ef227fce382605b19cc75b5917
+External reservation CX-CODEX1-ACTUAL-NEGATIVE-LOCAL-WINDING: AWAITING_HANDOFF — Author ACK plus TASK/SPEC/actual negative-linear winding and derivative remainder API reads succeeded
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
