@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatCircle.lean:15:30: error: linarith failed to find a contradiction
+case h1
+z : Circle
+hz : circleValue z = 0
+hr : (↑z).re + -((↑(↑z).im ^ 2).im / 2) = 0
+hi : (↑(↑z).im ^ 2).re = 0
+a✝ : (↑z).im < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatCircle.lean:16:35: error: Application type mismatch: The argument
+  hr
+has type
+  (↑z).re + -((↑(↑z).im ^ 2).im / 2) = 0
+but is expected to have type
+  (↑z).re = Complex.re 0
+in the application
+  Complex.ext hr
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatCircle.lean:44:4: error: linarith failed to find a contradiction
+case neg
+t : ↑I
+z : Circle
+ht : ¬↑t = 0
+hz : circleHomotopyValue t z = 0
+hi : (1 - ↑t) * (↑(↑z).im ^ 2).re / 2 + ↑t = 0
+ht0 : 0 < ↑t
+ht1 : 0 ≤ 1 - ↑t
+hh : 0 ≤ (1 - ↑t) * (↑z).im ^ 2 / 2
+⊢ False
+failed

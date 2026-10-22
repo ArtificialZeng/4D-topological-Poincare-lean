@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:23:22: warning: This simp argument is unused:
+  Matrix.cons_val_fin_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [n1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:23:46: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [n1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_fin_one,
+    Matrix.tail_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:23:63: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [n1, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.cons_val_fin_one,
+    Matrix.head_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:29:40: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:29:40: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:60:18: error: unexpected token ':'; expected ')'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:53:2: error: unsolved goals
+case hp
+p : Plane
+w : Four
+hw : w ∈ (↑(reading p)).ker
+hzero : (reading p) w = 0
+hd :
+  w =
+    w 0 • (fderiv ℝ flatStrip p) (1, 0) +
+      (Real.sin (angle p.1) * w 1 + Real.cos (angle p.1) * w 2) • (fderiv ℝ flatStrip p) (0, 1)
+⊢ (w 0, Real.sin (angle p.1) * w 1 + Real.cos (angle p.1) * w 2) = w 0 • (1, 0)
+
+case mp
+p : Plane
+w : Four
+hw : w ∈ (↑(reading p)).ker
+hzero : (reading p) w = 0
+hd :
+  w =
+    w 0 • (fderiv ℝ flatStrip p) (1, 0) +
+      (Real.sin (angle p.1) * w 1 + Real.cos (angle p.1) * w 2) • (fderiv ℝ flatStrip p) (0, 1)
+hp : (w 0, Real.sin (angle p.1) * w 1 + Real.cos (angle p.1) * w 2) = w 0 • (1, 0)
+⊢ ↑(fderiv ℝ flatStrip p) (w 0, Real.sin (angle p.1) * w 1 + Real.cos (angle p.1) * w 2) = w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:50:85: error: unsolved goals
+case mpr
+p : Plane
+w : Four
+⊢ w ∈ (↑(fderiv ℝ flatStrip p)).range → w ∈ (↑(reading p)).ker
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:89:42: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  Submodule.Quotient.mk_eq_zero
+of type
+  ∀ (p : Submodule ?m.59 ?m.60), Submodule.Quotient.mk ?m.61 = 0 ↔ ?m.61 ∈ p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_endpoint_flat_twist_strip/source/FlatQuotient.lean:88:51: warning: This simp argument is unused:
+  quotientReading_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LinearMap.mem_ker, Submodule.mem_bot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
