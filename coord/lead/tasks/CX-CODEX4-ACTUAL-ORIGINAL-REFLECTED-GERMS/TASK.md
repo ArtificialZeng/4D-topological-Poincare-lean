@@ -1,3 +1,11 @@
+# Current continuation: construct the actual maps now
+
+The just-finished independent-input packet is host committed as **de362070d83002215dff0536daf888a5bbaaaaa9**, ALL158, all prior frozen proof bytes preserved. Its ABSENT supplier observation is historical and superseded. The supplier is ACTUALLY COMPILED and sealed at **1e4cddf2193d72342739d2a57e0d895b82db840e**, ALL735. Read `SUPPLIER_RELEASE.md` and its precise ready JSON NOW, adopt the exact consumer_lean_path in your own archived environment, and record actual import/compile evidence.
+
+Do not redo reflected orientation, disjoint target neighborhoods, original room separation, standard port neighborhoods, Euclidean support transport or finite support-composition lemmas: they are already proved in your ALL158 packet. This bounded continuation must construct the actual first correction endpoints from the released generic theorem, compose them with the actual finite transport, produce the positive port expansion endpoints, and close the unchanged full original reflected-room target and literal expanded consumer if possible. Preserve real partial checkpoints if the finite assembly does not finish, but do not wait for the obsolete ABSENT observation or substitute another conditional-success wrapper. Same scope/session, one bounded run, no model/Git/foreign edits.
+
+---
+
 **Supplier update:** the actual provider is now sealed at `1e4cddf2193d72342739d2a57e0d895b82db840e`. Read `SUPPLIER_RELEASE.md` and the exact ready JSON. The earlier ABSENT check predates release; one fresh check is authorized.
 
 # SAME original lens scope: actual reflected germs and full rooms
