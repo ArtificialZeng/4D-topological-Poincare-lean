@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutLocalPorts.lean:72:35: error: Type mismatch
+  (localPortParameter G ha ⟨l, x⟩).property
+has type
+  ↑(localPortParameter G ha ⟨l, x⟩) ∈ LocalDomain G ⟨l, x⟩.fst.1 a r
+but is expected to have type
+  ?m.245 (portParameter G ha ⟨l, x⟩)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutLocalPorts.lean:73:2: error: Type mismatch
+  Continuous.comp continuous_sigmaMk (Continuous.comp continuous_quotient_mk' hlocal)
+has type
+  Continuous
+    (Sigma.mk ?m.285 ∘
+      Quotient.mk' ∘ fun x =>
+        have this := localPortParameter G ha ⟨l, x⟩;
+        this)
+but is expected to have type
+  Continuous fun a_1 => localPort G ha ⟨l, a_1⟩
