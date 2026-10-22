@@ -67,7 +67,7 @@ files = sorted(x for x in p.rglob('*') if x.is_file()
 assert len(files) + 1 <= 64, (len(files), 'Preserve all attempts; report manifest limit to root')
 manifest = {'source_files': {str((p / (m + '.lean')).relative_to(root)): sha(p / (m + '.lean')) for m in mods},
             'files': [str(x.relative_to(root)) for x in files] + [str((p / 'READY_FOR_COMMIT.json').relative_to(root))],
-            'build': rs[-1][1],
+            'build': {**rs[-1][1], 'inherited_commits': json.loads((p / 'SUPPLIER_PINS.json').read_text())['inherited_commits']},
             'next_step': 'Root composes this exact outside-base restriction with radial normal transport and full trace laws; C4 separately supplies the original lens-room h.'}
 (p / 'READY_FOR_COMMIT.json').write_text(json.dumps(manifest, indent=2) + '\n')
 print('READY', len(files) + 1, 'files ALL', count, 'EXACT STD3 SAFETY')
