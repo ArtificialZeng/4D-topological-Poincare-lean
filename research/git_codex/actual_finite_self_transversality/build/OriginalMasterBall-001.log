@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_finite_self_transversality/source/OriginalMasterBall.lean:63:16: error: Type mismatch
+  ContMDiffAt.of_le (hm0 x) ?m.686
+has type
+  ContMDiffAt (JointModel n) JFour ?m.684 (uncurry (masterFamily e ρ d)) (0, x)
+but is expected to have type
+  ContMDiffAt (𝓘(ℝ, Parameters n).prod IPlane) JFour 1 (uncurry (masterFamily e ρ d)) (0, x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_finite_self_transversality/source/OriginalMasterBall.lean:63:31: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+n : ℕ
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S U : Set ℂ
+hS : IsCompact S
+himm : ∀ z ∈ S, Injective ⇑(mfderiv% d z)
+hint : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+center : Fin n → ℂ × ℂ
+data : (i : Fin n) → PairCoverData d U (center i)
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞ := fun i => nativeInteriorChart (d (center i).1)
+ρ : Fin n → ℂ → ℝ := fun i => (data i).bump
+B : Fin n → Set ℂ := fun i => (data i).sourceBuffer
+hρ : ∀ (i : Fin n), ContDiff ℝ ∞ (ρ i)
+hB : ∀ (i : Fin n), IsCompact (B i)
+hsupp : ∀ (i : Fin n), tsupport (ρ i) ⊆ B i
+hbound : ∀ (i : Fin n) (z : ℂ), ‖ρ i z‖ ≤ 1
+hchart : ∀ (i : Fin n), MapsTo d (B i) (e i).source
+hzero : ∀ (x : ℂ), masterFamily e ρ d 0 x = d x
+_hfixed : ∀ (v : Parameters n), ∀ x ∉ ⋃ i, tsupport (ρ i), masterFamily e ρ d v x = d x
+W : Set (Parameters n)
+hWo : IsOpen W
+h0W : 0 ∈ W
+hsm : ∀ (k : Fin (n + 1)), ContMDiffOn (JointModel n) JFour ∞ (uncurry (prefixFamily e ρ d ↑k)) (W ×ˢ univ)
+_hfuture : ∀ v ∈ W, ∀ (k : Fin (n + 1)) (j : Fin n), MapsTo (prefixFamily e ρ d (↑k) v) (B j) (e j).source
+_htarget :
+  ∀ v ∈ W,
+    ∀ (i : Fin n) (x : ℂ),
+      prefixFamily e ρ d (↑i) v x ∈ (e i).source →
+        ↑(e i).toPartialEquiv (prefixFamily e ρ d (↑i) v x) - ρ i x • v i ∈ (e i).target
+hm : ContMDiffOn (JointModel n) JFour ∞ (uncurry (masterFamily e ρ d)) (W ×ˢ univ)
+hfun : masterFamily e ρ d 0 = d
+hm0 : ∀ (x : ℂ), ContMDiffAt (JointModel n) JFour ∞ (uncurry (masterFamily e ρ d)) (0, x)
+him0 : ∀ z ∈ S, Injective ⇑(mfderiv% (masterFamily e ρ d 0) z)
+x : ℂ
+x✝ : x ∈ S
+⊢ ¬?m.684 = ω
