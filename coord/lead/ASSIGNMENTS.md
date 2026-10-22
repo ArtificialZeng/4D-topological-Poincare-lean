@@ -1,3 +1,19 @@
+# Current actual checkpoint — 2026-10-22T03:37:43.665038+00:00
+
+Original Freedman4D topological Poincare INCOMPLETE. Module/declaration counts do not measure whole-theorem completion.
+
+- **Claude is an actual core author on TWO lanes, observed Opus5.5 Extra.** Casson child-torus line nullity e1a492a58 ALL476 author compiled; full parent-longitude nullity not claimed. Live UI shows actual pushoff-disk probe pasted and boundary-homotopy compiler repair. W11 actual same-chart radial band field/gluing and actual flow remain live; new task7028a983 and precise radial-root handoffs were actually read/ACKed, not only written READY. No permission/quota/auth wait observed.
+- **Codex supplied a REAL missing Claude input:** actual full-cutoff model radial root, uniqueness, actual derivative/norm bounds, and genuine parametric IFT smoothness over closed parameter domain, ALL81 std3/zero warnings. Author sealing, semantic reviewer source/symbol/IFT checks in progress; no native field/S/B/fullTube result inferred.
+- **Original A/D boundary-clean immersed Whitney disk closed as author candidate:** e1be54a4 ALL26, imported9ade9e534. Whole boundary-vs-WHOLE disk source injection, all actual self-pairs interior, fresh actual finite isolated double-point packet. Earlier generic original packet37302f238 has independent scopedPASS2624a1000; no blanket new assembly review claimed.
+- **Actual canonical normal quotient bundle closed/reviewed:** e4e4bcb3d ALL105 importeda6d7cf7a9, independent scopedPASS6a610c8af. Literal native tangent/range fibres, canonical pullback quotient topology, OPEN/continuous q, genuine actual linear atlas/classes. Historical two old algebra receipts lack original object hash; exact consumed bytes pinned. Not global/prescribed frame.
+- **Global real-LINEAR compact-contractible bundle trivialization:** bd8326b414 ALL49 imported7096e4d6e, independent scopedPASSf4b28cf07. **Actual native quotient-section tangent lift:** aa0f3e4f275 ALL35 real finite atlas+PoU, now imported and available. These feed CLI4 global normal frame, not prescribed Whitney framing.
+- **Actual non-unit-speed protected connector:** e1b16f328 ALL143+29 reused, importedb2e82bef5; both frozen targets/expanded consumers passed. New task actually removes normalized-field placement premise via original prescribed local fields; selected-pair connectivity/model-ball retention remain real dependencies.
+
+Current three external Codex CLI tasks (actual PIDs/source ACK in monitoring JSON): prescribed regular-band native fields; genuine smooth normal quotient bundle on an OPEN regular neighborhood; actual global native normal frame and original A/D consumer. Internal exact owners: cutoff root/IFT sealing, native quotient-lift to semantic review, and prescribed Whitney boundary-frame specification. DeepSeek available; no duplicate/filler invocation.
+
+Important remaining: prescribed Whitney boundary framing/twist, embedded/disjoint DET disks and sheet clearing, actual Whitney moves, marked handle cancellation/whole product, full Casson standardness/design/shrinking and required smoothing. No original-theorem completion, no human expert original semantic certification, no public push. All WIP/history/current writers preserved. A bounded CLI timeout is handled from actual terminal state and preserved scope; not misreported as quota/auth failure. Existing bounded recovery polls current state, not a claimed continuous daemon.
+
+---
 # Current actual checkpoint — 2026-10-22T03:07:49.797295+00:00
 
 Original Freedman4D topological Poincare INCOMPLETE. No numerical completion estimate inferred from module/declaration counts.
