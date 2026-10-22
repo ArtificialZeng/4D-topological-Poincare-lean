@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/OriginalOpenEdgeGeometry.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ?m.325 (fun x => (0, id x)) t
+in the target expression
+  (fderiv ℝ i t) 1 = (0, 1)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+f : WholeWhitneyCollar.Plane → X
+A : ℝ → X
+t : ℝ
+hf : ContMDiffAt planeModel (𝓡∂ 4) ∞ f (0, t)
+he : (fun q => f (0, q)) =ᶠ[𝓝 t] A
+i : ℝ → WholeWhitneyCollar.Plane := fun q => (0, q)
+hi : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ i
+⊢ (fderiv ℝ i t) 1 = (0, 1)
+'Poincare4D.ActualOpenEdgeWhitney.actual_join_old_arc_line' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualTubeNormalClass.lean:45:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% (Subtype.val ∘ Prod.fst) z
+in the target expression
+  (mfderiv% (ambientNormal O T) (NormalTubeParallelTransversality.wholeTube O T z) ∘SL ↑(wholeTubeDerivativeAt O T z))
+      (E.symm w, 0) =
+    ((mfderiv% fun q => ↑q.1) z) (E.symm w, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+u : CellBoundary 3
+w : E2
+z : NormalSphereProduct r := (a, u)
+E : TangentSpace 𝓘(ℝ, E2) a ≃L[ℝ] TangentSpace 𝓘(ℝ, E2) ↑a := openInclusionDerivative (normalBallOpen r) a
+hc :
+  (mfderiv% fun q => ↑q.1) z =
+    mfderiv% (ambientNormal O T) (NormalTubeParallelTransversality.wholeTube O T z) ∘SL ↑(wholeTubeDerivativeAt O T z)
+hcomp : ambientNormal O T ∘ NormalTubeParallelTransversality.wholeTube O T = fun q => ↑q.1
+hf :
+  mfderiv% (Subtype.val ∘ Prod.fst) z =
+    mfderiv% Subtype.val z.1 ∘SL ContinuousLinearMap.fst ℝ (TangentSpace 𝓘(ℝ, E2) z.1) (TangentSpace 𝓘(ℝ, E2) z.2)
+he :
+  (mfderiv% (ambientNormal O T) (NormalTubeParallelTransversality.wholeTube O T z) ∘SL ↑(wholeTubeDerivativeAt O T z))
+      (E.symm w, 0) =
+    ((mfderiv% fun q => ↑q.1) z) (E.symm w, 0)
+⊢ (mfderiv% (ambientNormal O T) (normalSlice O T a u)) (tubeCoordinateLift O T a u w) = w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    a
+  has type
+    NormalBall r
+  but is expected to have type
+    ↥(normalBallOpen r)
+  in the application
+    TangentSpace 𝓘(ℝ, E2) a
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualTubeNormalClass.lean:56:36: error: unsolved goals
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+Y : Type
+inst✝ : TopologicalSpace Y
+γ : Y → CellBoundary 3
+hγ : Continuous[inst✝, _] γ
+w : Y → E2
+hw : Continuous[inst✝, _] w
+E : TangentSpace 𝓘(ℝ, E2) a ≃L[ℝ] TangentSpace 𝓘(ℝ, E2) ↑a := openInclusionDerivative (normalBallOpen r) a
+hn : Continuous[inst✝, _] fun t => ⟨a, E.symm (w t)⟩
+hs : Continuous[inst✝, _] (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ)
+hp :
+  Continuous[inst✝, _]
+    (⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+      (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+h :
+  Continuous[inst✝, instTopologicalSpaceTangentBundle]
+    (tangentMap NormalProductModel (𝓡∂ 4) (NormalTubeParallelTransversality.wholeTube O T) ∘
+      ⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+        (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+t : Y
+⊢ (wholeTubeDerivativeAt O T (a, γ t)) (E.symm (w t), 0) =
+    ↑(wholeTubeDerivativeAt O T
+          ((⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+                (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+              t).proj)
+      ((⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+            (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+          t).snd

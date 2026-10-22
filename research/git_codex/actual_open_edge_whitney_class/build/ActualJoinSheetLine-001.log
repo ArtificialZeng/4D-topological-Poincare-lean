@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:19:7: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:19:28: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:19:36: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:32:15: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:33:15: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:34:19: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:98:71: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+last : Bool
+η : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+γ : ℝ → CellBoundary 3
+u v : E2
+P : IntervalBridgeRibbon O T a γ u v
+hw : η ≤ P.width
+f : ℝ → E2
+ν : E2
+J : ActualTubeJoin last η O T a γ P hw sorry sorry f ν
+d : X
+hf : HasDerivAt f ν 0
+hf0 : f 0 = 0
+hν : ν ≠ 0
+t : ℝ
+ht : cornerTime last t ∈ Ioo (-η) η
+hD : Injective ⇑(mfderiv% (joinExtension J d) (0, t))
+D : TangentSpace planeModel (0, t) →L[ℝ] TangentSpace (𝓡∂ 4) (joinExtension J d (0, t)) :=
+  mfderiv% (joinExtension J d) (0, t)
+N : TangentSpace (𝓡∂ 4) (joinExtension J d (0, t)) →L[ℝ]
+  TangentSpace 𝓘(ℝ, E2) (ambientNormal O T (joinExtension J d (0, t))) :=
+  mfderiv% (ambientNormal O T) (joinExtension J d (0, t))
+hn :
+  have D := mfderiv% (joinExtension J d) (0, t);
+  have N := mfderiv% (ambientNormal O T) (joinExtension J d (0, t));
+  N (D (1, 0)) = ν ∧ N (D (0, 1)) = 0
+hker : (↑N).ker = originalSheetTangent O T a (γ t)
+hinter : (↑D).range ⊓ originalSheetTangent O T a (γ t) = ℝ ∙ D (0, 1)
+⊢ Module.finrank ℝ (TangentSpace (𝓡 2) (γ t)) = 2
+'Poincare4D.ActualOpenEdgeWhitney.actual_join_sheet_line' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
