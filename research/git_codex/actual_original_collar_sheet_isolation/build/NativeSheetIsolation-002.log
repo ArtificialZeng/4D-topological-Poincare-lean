@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_collar_sheet_isolation/source/NativeSheetIsolation.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  extendOpen ?U ?f ?d ↑?x
+in the target expression
+  extendOpen (normalRibbonStrip P.width) (fun q => ↑(P.map q)) d z ∈ range (normalSlice O T a) ↔ z.1 = 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+gamma : ℝ → CellBoundary 3
+u v : E2
+P : IntervalBridgeRibbon O T a gamma u v
+d : X
+z : WholeWhitneyCollar.Plane
+hz : z ∈ normalRibbonStrip P.width
+⊢ extendOpen (normalRibbonStrip P.width) (fun q => ↑(P.map q)) d z ∈ range (normalSlice O T a) ↔ z.1 = 0

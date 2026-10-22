@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_collar_sheet_isolation/source/OriginalEdgeIsolation.lean:55:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(edgeRibbonDomain ?m.356 E.edges.F.width)
+in the target expression
+  (0, t) ∈ edgeRibbonDomain E.edges.width E.edges.F.width
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+t : ℝ
+ht : (0, t) ∈ edgeRibbonDomain E.edges.width E.edges.F.width
+hz0 :
+  (↑E.edges.F.C₀.chart.chart (A.arcs.rightExtension 0)).1 = 0 ∧
+    HasDerivAt (fun t => (↑E.edges.F.C₀.chart.chart (A.arcs.rightExtension t)).1)
+        (cornerLowerNormal O T Q S a b E.edges.F.C₀) 0 ∧
+      cornerLowerNormal O T Q S a b E.edges.F.C₀ ≠ 0
+hz1 :
+  (↑E.edges.F.C₁.chart.chart (A.arcs.rightExtension (1 - 0))).1 = 0 ∧
+    HasDerivAt (fun t => (↑E.edges.F.C₁.chart.chart (A.arcs.rightExtension (1 - t))).1)
+        (cornerLowerNormal O T Q S a b E.edges.F.C₁) 0 ∧
+      cornerLowerNormal O T Q S a b E.edges.F.C₁ ≠ 0
+hc : (0, t) ∈ edgeRibbonDomain E.edges.width E.edges.F.width
+⊢ ∀ᶠ (z : Plane) in 𝓝 (0, t), E.edges.lower.map z ∈ range (normalSlice O T a) ↔ z.1 = 0
