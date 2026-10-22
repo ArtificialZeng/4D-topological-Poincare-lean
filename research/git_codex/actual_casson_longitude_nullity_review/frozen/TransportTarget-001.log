@@ -1,0 +1,20 @@
+def Poincare4D.ThreeStageMeridian.transportTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (s : ↑unitInterval),
+  0 < ↑s →
+    ↑s < 1 →
+      ∃ H,
+        (∀ (φ : ℝ),
+            ↑(H (0, ↑φ)) =
+              Poincare4D.ThreeStageMeridian.torusLoopPoint T v s
+                (Poincare4D.ThreeStageMeridian.crossAngles T v +
+                  (Poincare4D.BoundaryPeriodicLocal.epsilon
+                        (T.sign 0 (Poincare4D.ThreeStageMeridian.parentOf T v)
+                          (Poincare4D.ThreeStageMeridian.kinkOf T v)) *
+                      (2 * Real.pi * φ),
+                    0))) ∧
+          (∀ (φ : ℝ),
+              ↑(H (1, ↑φ)) =
+                Poincare4D.ThreeStageMeridian.torusLoopPoint T v s
+                  (Poincare4D.ThreeStageMeridian.crossAngles T v + (0, 2 * Real.pi * φ))) ∧
+            ∀ (τ : ↑unitInterval), ↑(H (τ, 0)) = Poincare4D.ThreeStageMeridian.tubeLongitude T v s τ

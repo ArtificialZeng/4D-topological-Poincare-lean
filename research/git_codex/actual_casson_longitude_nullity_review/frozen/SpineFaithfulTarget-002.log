@@ -1,0 +1,42 @@
+def Poincare4D.ThreeStageMeridian.cp1bTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (∀ (w w' : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t t' : ↑unitInterval)
+      (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)) (z' : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w')),
+      ↑t < 1 →
+        ↑t' < 1 →
+          (Poincare4D.ThreeStageMeridian.attachCylinder T w) (t, z) =
+              (Poincare4D.ThreeStageMeridian.attachCylinder T w') (t', z') →
+            ⟨w, (t, z)⟩ = ⟨w', (t', z')⟩) ∧
+    (∀ (w w' : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+        w ≠ w' →
+          Disjoint (Set.range ⇑(Poincare4D.ThreeStageMeridian.attachCylinder T w))
+            (Set.range ⇑(Poincare4D.ThreeStageMeridian.attachCylinder T w'))) ∧
+      (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t : ↑unitInterval)
+          (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+          (Poincare4D.ThreeStageMeridian.attachCylinder T w) (t, z) ∈ Poincare4D.ThreeStageMeridian.rootCore T ↔
+            ↑t = 1) ∧
+        (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t : ↑unitInterval)
+            (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w))
+            (w' : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+            (Poincare4D.ThreeStageMeridian.attachCylinder T w) (t, z) ∈ Poincare4D.ThreeStageMeridian.coreImage T 1 w' ↔
+              w' = w ∧ ↑t = 0) ∧
+          (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+              Disjoint (Poincare4D.ThreeStageMeridian.rootCore T) (Poincare4D.ThreeStageMeridian.coreImage T 1 w)) ∧
+            (∀ (w w' : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+                w ≠ w' →
+                  Disjoint (Poincare4D.ThreeStageMeridian.coreImage T 1 w)
+                    (Poincare4D.ThreeStageMeridian.coreImage T 1 w')) ∧
+              Topology.IsClosedEmbedding (Poincare4D.ThreeStageMeridian.spineEval T) ∧
+                Set.range (Poincare4D.ThreeStageMeridian.spineEval T) = Poincare4D.ThreeStageMeridian.lowSpine T
+def Poincare4D.ThreeStageMeridian.spineGlue : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.ThreeStageMeridian.Circles T ⊕ Poincare4D.ThreeStageMeridian.Circles T →
+    Poincare4D.ThreeStageMeridian.SpineBase T :=
+fun T x =>
+  match x with
+  | Sum.inl c => Sum.inl ⟨(Poincare4D.ThreeStageMeridian.attachCylinder T c.fst) (1, c.snd), ⋯⟩
+  | Sum.inr c =>
+    Sum.inr
+      ⟨c.fst,
+        ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 c.fst)
+            ((Poincare4D.FiniteKinkCore.coreDisk (T.sign 1 c.fst)) ⟨↑c.snd, ⋯⟩),
+          ⋯⟩⟩
