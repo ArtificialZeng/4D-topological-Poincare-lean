@@ -13,7 +13,7 @@ log = pathlib.Path(g['log_path']).read_text()
 modules = re.findall(r'^MODULE\t([^\t]+)\t\d+$', log, re.M)
 count = int(re.search(r'^COUNT\t(\d+)$', log, re.M)[1])
 assert len(re.findall(r'^AUDIT\t', log, re.M)) == count
-gates = ['AuditPointwiseNormalJet', 'AuditChartMotion', 'AuditJointNormalFamily']
+gates = ['AuditPointwiseNormalJet', 'AuditChartMotion', 'AuditJointNormalFamily', 'AuditAtlasAndWeightedJet', 'AuditRawZeroJet', 'AuditActualImmersedThickening', 'AuditOriginalImmersedThickening']
 modules += gates[:gates.index(gate)+1]
 records = {}
 for module in modules:

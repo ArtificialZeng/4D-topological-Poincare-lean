@@ -1,24 +1,56 @@
-# Actual immersed normal thickening: compiled partial packet
+# Actual immersed normal thickening — raw contract discharged
 
-The frozen full target is OPEN. No theorem asserting `actualImmersedNormalThickeningTarget` or `normalThickeningZeroJetTarget` has been proved. There is no claim of a globally injective tube, prescribed boundary framing, DET, geometric cancellation, or the original theorem.
+The frozen generic `actualImmersedNormalThickeningTarget` and the expanded original A/D target are PROVED. Final official Lean 4.35.0 all-owned kernel/std3/safety gate: ALL100, covering all 30 current owned proof modules, including generated and private declarations. The only transitive axioms are `propext`, `Classical.choice`, and `Quot.sound`.
 
-## Completed kernel leaves
+## Exact result and inputs
 
-- CP1 ALL15: actual free native smooth quotient-frame supplier is consumed internally. The literal quotient basis and actual injective disk derivative produce an actual continuous-linear block equivalence. The raw expanded consumer has exactly the frozen raw inputs, with no frame/complement/local-addition assumption.
-- CP2_PARTIAL_FIRST_JET ALL31: actual native chart translations retain the old parameter derivative. The exact pre-existing finite ordered/master family has parameter derivative equal to the sum of actual inverse-chart velocities. Actual native chart-coordinate parameters realize a given native velocity when the coefficient sum is one. Inactive charts are handled by zero coefficients.
-- The continuation proves supported native chart-coordinate columns globally smooth by composing the actual tangent map inside the chart and using local zero outside the scalar support. `weightedNormalParameters` is a concrete source-varying parameter map built from the SAME native sections, with joint smoothness and zero-section equality proved. It applies each support weight ONCE.
-- `ConstructedNormalFamily` constructs the actual composition `H(z,w) = masterFamily e q d (weightedNormalParameters d v e φ (z,w)) z`, with joint native smoothness on one open Ω containing compact S times a positive uniform normal ball, and H(z,0)=d z. This leaf has explicit finite chart/bump atlas inputs; those inputs have NOT been constructed from the frozen raw data. It assumes no H, local addition, exponential, or desired smooth parameter lift.
+For the same native smooth four-manifold X with boundary and T2 topology, the same globally native-smooth d:ℂ→X, and compact contractible S with injective actual derivative and native-interior image ONLY on S, the proof produces OPEN Ω⊇S, ρ>0, genuine native smooth normal sections v on Ω, and an actual H:ℂ×ℂ→X. H is jointly native C∞ on Ω×ball(0,ρ), H(z,0)=d(z), and its actual differential at (z,0) is a continuous-linear equivalence with horizontal block the actual df_z and vertical block the actual normal columns. Those columns form a basis of the LITERAL normal quotient. The actual derivative is injective everywhere on that product.
 
-The final all-owned gate/checkpoint records the exact compiled status and count. All failed sources, complete failure logs and source-bound official435 receipts remain in build/. Core001 hit the real 240-second watchdog; the successful typed refactor changed source without raising the limit. One downstream attempt ran before its prerequisite compiled and failed on the missing import; its evidence is retained.
+No frame, complement, partition, chart atlas, H, local addition, exponential, global target chart or metric is an extra raw success input. No boundaryless instance on X or W was introduced. This is an immersed neighborhood; global injectivity of H is not proved or claimed.
 
-## Exact remaining DAG
+## Actual construction
 
-1. From the raw compact S, native interior/rank room and internally obtained smooth frame, construct a finite source partition φ_i with compact support inside O ∩ d⁻¹(e_i.source), sum_i φ_i=1 on an OPEN O' containing S, and auxiliary q_i=1 near tsupport φ_i, with compact support inside d⁻¹(e_i.source). No such atlas is a frozen raw success input.
-2. Combine the ALREADY constructed joint parameter map with the SAME master family using cutoffs q. Prove the precise vertical first jet sum_i q_i(z) φ_i(z) N_z = N_z. The existing unweighted fixed-z theorem cannot simply be relabeled: the weights have moved from master cutoffs to parameter columns. Do not accidentally obtain sum φ_i².
-3. Prove the horizontal derivative from the actual zero-section identity on the OPEN room; combine with vertical derivative and the literal quotient basis to identify the full native derivative with CP1's block equivalence.
-4. Prove openness of full four-dimensional native rank near S×{0}; compactness then shrinks source room and uniform radius to retain injectivity everywhere. No full-rank openness/CP3 theorem was added in this packet.
-5. Only after 1–4, discharge the frozen full target and its literal raw consumer, then specialize to original A/D. No original A/D thickening consumer exists yet.
+`SubordinateNativeAtlasCore` builds actual local immersion charts from d and its original rank/interior hypotheses. Compactness gives a finite cover by quarter-radius source balls intersected with the open smooth-frame room. A compact cthickening of S lies in this cover. Mathlib's genuine smooth partition of unity gives φ_i summing to one on an OPEN neighborhood of S, with support inside these chart preimages. The constructed auxiliary q_i equals one on a neighborhood of tsupport φ_i and has compact support in a half-radius ball inside the SAME chart preimage. The empty-S/zero-index branch is explicit.
 
-## Evidence
+`SupportedNormalCoordinates` and `JointNormalParameters` prove genuine global joint smoothness of the supported coordinate parameters. They compose the actual native tangent map in a chart; outside the scalar support the product is locally zero. There is no assertion that a global unweighted chart derivative is smooth.
 
-Use CP1.json, CP2_PARTIAL_FIRST_JET.json and the latest CP2B checkpoint; final verification is VERIFICATION.json. The full raw Target froze before Core. Its first parser failure and whitespace-only repair are preserved. environment/reference-inputs.json pins actual imported sources, objects and matching successful supplier receipts where available; the legacy MapPerturbation object has the predecessor's sealed dependency provenance explicitly recorded. The prior sealed global-normal-frame manifest and all 23,218 entries are verified unchanged. No Git/models/foreign writes were used.
+The actual map is
+
+    H(z,w) = masterFamily charts q d (weightedNormalParameters d v charts φ (z,w)) z.
+
+`WeightedNormalJet` differentiates THIS parameter map and THIS existing finite master family. Each contribution is q_i(z)φ_i(z)N_z, not φ_i(z)²N_z. Since q_i=1 on the support of φ_i and sum φ_i=1 on the open room, the vertical derivative is exactly N_z. `NativeProductJet` differentiates the actual horizontal and vertical restrictions, using the global zero-section identity to identify the horizontal block with df. `NormalThickeningZeroJetCore` combines this with the literal quotient-basis block equivalence, discharging the complete raw CP2 target.
+
+`NativeFullRankRoom` proves openness of full native rank using genuine tangent-coordinate changes and continuity of the C1 derivative in those coordinates. Compactness of S×{0} gives a smaller open source room and one positive normal radius. `ActualImmersedNormalThickeningCore` discharges the ORIGINAL unchanged frozen full raw target.
+
+`OriginalImmersedThickeningCore` applies that result to the SAME original A/D boundary-clean immersed filling β. Contractibility of the literal lens-preimage source is derived from the existing E:Lens≃ₜClosedDisk. The original disk, open collar agreement, boundary-clean laws, isolated pair packet, compact protected collar and relative homotopy are retained.
+
+## Compiled checkpoints and consumers
+
+| Checkpoint | All-owned declarations | Result |
+| --- | ---: | --- |
+| CP1 | 15 | Raw quotient-basis block equivalence |
+| CP2_PARTIAL_FIRST_JET | 31 | Actual ordered/master parameter jet |
+| CP2B_PARTIAL_SMOOTH_FAMILY | 40 | Supported joint parameters and finite smooth composition |
+| CP2C_ACTUAL_ATLAS_WEIGHTED_JET | 84 | Actual raw atlas producer and qφ vertical jet |
+| CP2D_RAW_ZERO_JET | 87 | Complete frozen raw CP2 |
+| CP3_FULL_RAW_IMMERSED_THICKENING | 97 | Complete frozen generic full target |
+| CP4_ORIGINAL_AD_IMMERSED_THICKENING | 100 | Expanded original A/D consumer |
+
+Primary public entry points in namespace `Poincare4D.ActualImmersedNormalThickening`:
+
+- `actualImmersedNormalThickeningFinal` in `source/ActualImmersedThickeningConsumers.lean`.
+- `originalImmersedNormalThickeningFinal` in `source/OriginalImmersedThickeningConsumers.lean`.
+- Literal expanded generic consumer: `source/RawActualImmersedThickeningConsumer.lean`.
+- Literal expanded original A/D consumer: `source/RawOriginalImmersedThickeningConsumer.lean`.
+
+`RECEIPTS.json` indexes the exact successful source/object receipts and checkpoint hashes. The final gate is `build/AuditOriginalImmersedThickening-001.json`. `VERIFICATION.json` confirms all 60 attempt receipts and all 23 failures, including the original actual 240-second watchdog failure, remain source-bound with complete logs and source snapshots. Limits remain 240 seconds and 5 GiB RSS; no unchanged killed attempt was retried. The first downstream missing-import failure is also retained.
+
+The generic full target remains SHA256 `92373c974e90ddd3a83c99ab6e63b6f379dd5678bd7bd2a4717307e43932c097`. The additional atlas and original targets froze and compiled before their Cores. Verification checks literal target/consumer text equality and compile ordering. All 188 files of the previous host-committed ALL40 packet are archived byte-for-byte in `environment/sealed-ALL40/`; its proof sources, objects and failure receipts also remain unchanged in their original locations. The prior global-normal-frame manifest and all 23,218 entries are unchanged. Imported actual suppliers have matching source/object/successful-receipt pins in `environment/reference-inputs.json`; existing library objects are distinguished from locally built supplier receipts.
+
+## Honest residual DAG
+
+No proof obligation remains for the two stated targets in this scope. These results provide a free native immersed normal neighborhood only. They do NOT establish agreement with a prescribed Whitney-boundary framing or remove its relative twist obstruction. They do not make an immersed disk or its thickening globally embedded, prove mutual disjointness of different disks, or supply global compatibility with the separately produced local double-point plumbing. No explicit packaged local inverse is exported; the formal target records actual smoothness and full native derivative rank.
+
+Prescribed boundary-frame control, any required plumbing compatibility, Casson/DET clearing, a framed geometric Whitney move, marked Morse 2/3 cancellation, and the original Freedman/Poincare theorem are not completed or claimed by this packet. Nothing here is an all-pair selection theorem. These are downstream tasks for the leader to allocate; this handoff creates no new dispatch.
+
+No Git, new models, other-author edits, foreign writes or pushes were used. All new proof work stayed in this exact exclusive scope. The original 30-minute bounded continuation was respected.
