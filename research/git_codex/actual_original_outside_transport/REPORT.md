@@ -1,0 +1,5 @@
+# Actual complete outside-port transport
+
+Frozen target879c9929, official4.35.0. `outsideTransportTarget_holds` constructs the same outside and trace homeomorphisms from the explicit two-dimensional base supplier and the actual reflected closed-room formula. It proves BOTH full attaching-port squares for ALL closed normal parameters, including the rim, rather than assuming port coherence. `outsideTransport_expanded` is the literal raw consumer. Reflection in both source and normal coordinates has proved ball-image, conjugation and whole outer-sphere laws.
+
+The original base supplier B and original lens full-room h remain explicit intermediate inputs, owned by DS207 and C4. No full finite original quotient, original outer solid-torus law, prescribed framing-zero, Casson standardness or DET is claimed. This is an assembly component. Two failed builds are preserved; final all-owned/private/generated axiom and unsafe/partial/implementedBy gate passes. Build time guard180s, no live RSS guard claimed. No reference dependency rebuilt.
