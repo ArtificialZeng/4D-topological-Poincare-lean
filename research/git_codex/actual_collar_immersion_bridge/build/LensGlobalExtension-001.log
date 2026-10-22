@@ -1,0 +1,166 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:21:47: error: Application type mismatch: The argument
+  hI
+has type
+  IsOpen[inst✝] I
+but is expected to have type
+  c ⁻¹' ?m.85 ⊆ N
+in the application
+  ContinuousOn.isOpen_preimage hc hN hI
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:39:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (z ∈ lens)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:41:4: error: Tactic `apply` failed: could not unify the conclusion of `@ContinuousOn.if`
+  ContinuousOn (fun a => if ?p a then ?f a else ?g a) ?s
+with the goal
+  ContinuousOn G K
+
+Note: The full type of `@ContinuousOn.if` is
+  ∀ {α : Type ?u.144} {β : Type ?u.143} [inst : TopologicalSpace α] [inst_1 : TopologicalSpace β] {f g : α → β}
+    {s : Set α} {p : α → Prop} [inst_2 : (a : α) → Decidable (p a)],
+    (∀ a ∈ s ∩ frontier {a | p a}, f a = g a) →
+      ContinuousOn f (s ∩ closure {a | p a}) →
+        ContinuousOn g (s ∩ closure {a | ¬p a}) → ContinuousOn (fun a => if p a then f a else g a) s
+
+X : Type u
+inst✝ : TopologicalSpace X
+F : C(Lens, X)
+c : Plane → X
+N : Set Plane
+hN : IsOpen N
+hfront : frontier lens ⊆ N
+hc : ContinuousOn c N
+hag : ∀ (z : Lens), ↑z ∈ N → F z = c ↑z
+I : Set X
+hI : IsOpen[inst✝] I
+hFI : ∀ (z : Lens), F z ∈ I
+M : Set Plane := N ∩ c ⁻¹' I
+hMo : IsOpen M
+hMf : frontier lens ⊆ M
+hcover : lens ⊆ interior lens ∪ M
+ε : ℝ
+hε : 0 < ε
+hεsub : cthickening ε lens ⊆ interior lens ∪ M
+K : Set Plane := cthickening ε lens
+H : Plane → X := fun z => F (lensClamp z)
+hH : Continuous[_, inst✝] H
+G : Plane → X := fun z => sorry
+⊢ ContinuousOn G K
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:58:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+X : Type u
+inst✝ : TopologicalSpace X
+F : C(Lens, X)
+c : Plane → X
+N : Set Plane
+hN : IsOpen N
+hfront : frontier lens ⊆ N
+hc : ContinuousOn c N
+hag : ∀ (z : Lens), ↑z ∈ N → F z = c ↑z
+I : Set X
+hI : IsOpen[inst✝] I
+hFI : ∀ (z : Lens), F z ∈ I
+M : Set Plane := N ∩ c ⁻¹' I
+hMo : IsOpen M
+hMf : frontier lens ⊆ M
+hcover : lens ⊆ interior lens ∪ M
+ε : ℝ
+hε : 0 < ε
+hεsub : cthickening ε lens ⊆ interior lens ∪ M
+K : Set Plane := cthickening ε lens
+H : Plane → X := fun z => F (lensClamp z)
+hH : Continuous[_, inst✝] H
+G : Plane → X := fun z => sorry
+hG : ContinuousOn G K
+z : Plane
+hz : z ∈ N
+⊢ sorry () = c z
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:65:4: error: Tactic `split_ifs` failed: no if-then-else conditions to split
+
+X : Type u
+inst✝ : TopologicalSpace X
+F : C(Lens, X)
+c : Plane → X
+N : Set Plane
+hN : IsOpen N
+hfront : frontier lens ⊆ N
+hc : ContinuousOn c N
+hag : ∀ (z : Lens), ↑z ∈ N → F z = c ↑z
+I : Set X
+hI : IsOpen[inst✝] I
+hFI : ∀ (z : Lens), F z ∈ I
+M : Set Plane := N ∩ c ⁻¹' I
+hMo : IsOpen M
+hMf : frontier lens ⊆ M
+hcover : lens ⊆ interior lens ∪ M
+ε : ℝ
+hε : 0 < ε
+hεsub : cthickening ε lens ⊆ interior lens ∪ M
+K : Set Plane := cthickening ε lens
+H : Plane → X := fun z => F (lensClamp z)
+hH : Continuous[_, inst✝] H
+G : Plane → X := fun z => sorry
+hG : ContinuousOn G K
+hGc : ∀ z ∈ N, G z = c z
+z : Plane
+hz : z ∈ K
+⊢ sorry () ∈ I
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:90:2: error: unsolved goals
+case refine_1
+X : Type u
+inst✝ : TopologicalSpace X
+F : C(Lens, X)
+c : Plane → X
+N : Set Plane
+hN : IsOpen N
+hfront : frontier lens ⊆ N
+hc : ContinuousOn c N
+hag : ∀ (z : Lens), ↑z ∈ N → F z = c ↑z
+I : Set X
+hI : IsOpen[inst✝] I
+hFI : ∀ (z : Lens), F z ∈ I
+M : Set Plane := N ∩ c ⁻¹' I
+hMo : IsOpen M
+hMf : frontier lens ⊆ M
+hcover : lens ⊆ interior lens ∪ M
+ε : ℝ
+hε : 0 < ε
+hεsub : cthickening ε lens ⊆ interior lens ∪ M
+K : Set Plane := cthickening ε lens
+H : Plane → X := fun z => F (lensClamp z)
+hH : Continuous[_, inst✝] H
+G : Plane → X := fun z => sorry
+hG : ContinuousOn G K
+hGc : ∀ z ∈ N, G z = c z
+hGI : ∀ z ∈ K, G z ∈ I
+hδcont : Continuous[_, inst✝] (G ∘ nearRetraction ε ∘ farFold)
+δ : C(Plane, X) := { toFun := G ∘ nearRetraction ε ∘ farFold, continuous_toFun := hδcont }
+W : Set Plane := {z | ‖z - ↑(lensClamp z)‖ < ε}
+hWo : IsOpen W
+V : Set Plane := M ∩ (W ∩ ball 0 2)
+hVo : IsOpen V
+hVf : frontier lens ⊆ V
+z : Lens
+hr : ‖↑z - ↑(lensClamp ↑z)‖ ≤ ε
+⊢ sorry = F z
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:96:17: warning: This simp argument is unused:
+  H
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G, ite_eq_left z.property, lensClamp_eq z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:96:19: warning: This simp argument is unused:
+  ite_eq_left z.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G, H, lensClamp_eq z]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/LensGlobalExtension.lean:96:42: warning: This simp argument is unused:
+  lensClamp_eq z
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [G, H, ite_eq_left z.property]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
