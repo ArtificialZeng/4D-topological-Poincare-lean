@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:34:4: warning: Unused tactic linter: `change L.symm (Q (Q.symm (L p))) = p` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:39:4: warning: Unused tactic linter: `change Q.symm (L (L.symm (Q p))) = p` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:124:41: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+K : Set ℂ
+F : FreeImmersion d K
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+ha : ∀ a ∈ ball 0 r, ↑c.toPartialEquiv (d (x + a)) = (a, 0)
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+J : BranchJet F.H d x ↑c.symm.toPartialEquiv
+H : Ambient → X := centeredH F.H x
+f : Ambient → Ambient := fun p => ↑c.toPartialEquiv (H p)
+T : Set Ambient := F.Omega ×ˢ ball 0 F.rho
+shift : Ambient → Ambient := fun p => (x, 0) + p
+V : Set Ambient := shift ⁻¹' (T ∩ F.H ⁻¹' c.source)
+hT : IsOpen T
+hV : IsOpen V
+h0 : 0 ∈ V
+hshift : ∀ (p : Ambient), shift p = (x + p.1, p.2)
+hfs : ContDiffOn ℝ ∞ f V
+hdf : HasFDerivAt f ↑J.change.Lambda (0, 0)
+P : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+hP0 : 0 ∈ P.source
+hPf : ∀ (z : Ambient), ↑P.toPartialEquiv z = f z
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := restrictCoordinateDiffeomorph P V
+hQ0 : 0 ∈ Q.source
+hQf : ∀ (p : Ambient), ↑Q.toPartialEquiv p = f p
+hQsub : Q.source ⊆ V
+hf0 : f (0, 0) = (0, 0)
+hQzero : ↑Q.toPartialEquiv (0, 0) = (0, 0)
+h0t : 0 ∈ Q.target
+hQinv0 : ↑Q.symm.toPartialEquiv (0, 0) = (0, 0)
+Phi : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := inverseConjugate Q J.change.Lambda
+hPhi0 : 0 ∈ Phi.source
+hinvder : HasFDerivAt ↑Q.symm.toPartialEquiv ↑J.change.Lambda.symm (0, 0)
+⊢ 0 = (0, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:134:35: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

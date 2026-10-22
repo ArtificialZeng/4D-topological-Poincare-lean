@@ -1,0 +1,252 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:35:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.toOpenPartialHomeomorph (↑Q.toOpenPartialHomeomorph.symm (L p))
+in the target expression
+  L.symm (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (L p))) = p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+L : Ambient ≃L[ℝ] Ambient
+p : Ambient
+hp : p ∈ ⇑L ⁻¹' Q.target
+⊢ L.symm (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (L p))) = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:39:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.toOpenPartialHomeomorph.symm (↑Q.toOpenPartialHomeomorph p)
+in the target expression
+  ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv p) = p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+L : Ambient ≃L[ℝ] Ambient
+p : Ambient
+hp : p ∈ Q.source
+⊢ ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv p) = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:43:91: error: Type mismatch
+  mem_univ ?m.480
+has type
+  ?m.480 ∈ univ
+but is expected to have type
+  x✝¹ ∈ ↑Q.toPartialEquiv ⁻¹' ?m.454
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:76:40: error: invalid `▸` notation, expected result type of cast is 
+  (x, 0) ∈ F.H ⁻¹' c.source
+however, the equality 
+  Eq.symm (F.zero x hx)
+of type 
+  d x = F.H (x, 0)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:83:83: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:95:37: error: invalid `▸` notation, expected result type of cast is 
+  0 ∈ Q.target
+however, the equality 
+  hQzero
+of type 
+  ↑Q.toPartialEquiv (0, 0) = (0, 0)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:98:4: error: Type mismatch
+  OpenPartialHomeomorph.left_inv Q.toOpenPartialHomeomorph hQ0
+has type
+  ↑Q.toOpenPartialHomeomorph.symm (↑Q.toOpenPartialHomeomorph 0) = 0
+but is expected to have type
+  ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv (0, 0)) = ↑Q.toPartialEquiv (0, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:100:44: error: 'change' tactic failed, pattern
+  J.change.Lambda 0 ∈ Q.target
+is not definitionally equal to target
+  0 ∈ Phi.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:103:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.symm.toPartialEquiv (0, 0)
+in the target expression
+  HasFDerivAt (↑Q.toOpenPartialHomeomorph) (↑J.change.Lambda) (↑Q.toOpenPartialHomeomorph.symm 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+K : Set ℂ
+F : FreeImmersion d K
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+ha : ∀ a ∈ ball 0 r, ↑c.toPartialEquiv (d (x + a)) = (a, 0)
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+J : BranchJet F.H d x ↑c.symm.toPartialEquiv
+H : Ambient → X := ⋯
+f : Ambient → Ambient := ⋯
+T : Set Ambient := ⋯
+shift : Ambient → Ambient := ⋯
+V : Set Ambient := ⋯
+hT : IsOpen T
+hV : IsOpen V
+h0 : 0 ∈ V
+hshift : ∀ (p : Ambient), shift p = (x + p.1, p.2)
+hfs : ContDiffOn ℝ ∞ f V
+hdf : HasFDerivAt f ↑J.change.Lambda (0, 0)
+P : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+hP0 : 0 ∈ P.source
+hPf : ∀ (z : Ambient), ↑P.toPartialEquiv z = f z
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := ⋯
+hQ0 : 0 ∈ Q.source
+hQf : ∀ (p : Ambient), ↑Q.toPartialEquiv p = f p
+hQsub : Q.source ⊆ V
+hf0 : f (0, 0) = (0, 0)
+hQzero : ↑Q.toPartialEquiv (0, 0) = (0, 0)
+h0t : 0 ∈ Q.target
+hQinv0 : ↑Q.symm.toPartialEquiv (0, 0) = (0, 0)
+Phi : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := ⋯
+hPhi0 : 0 ∈ Phi.source
+⊢ HasFDerivAt (↑Q.toOpenPartialHomeomorph) (↑J.change.Lambda) (↑Q.toOpenPartialHomeomorph.symm 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:108:15: error: Application type mismatch: The argument
+  hinvder
+has type
+  HasFDerivAt ↑Q.symm.toPartialEquiv ↑J.change.Lambda.symm (0, 0)
+but is expected to have type
+  HasFDerivAt ?m.1272 ?m.1273 (J.change.Lambda 0)
+in the application
+  HasFDerivAt.comp 0 hinvder
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:128:4: error: Type mismatch: After simplification, term
+  (hQsub hp).right
+ has type
+  (x + p.1, p.2) ∈ F.H ⁻¹' c.source
+but is expected to have type
+  F.H (x + p.1, p.2) ∈ c.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:131:32: error: Type mismatch
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph ?m.1632
+has type
+  ↑Q.toOpenPartialHomeomorph.symm ?m.1631 ∈ Q.toOpenPartialHomeomorph.source
+but is expected to have type
+  ↑Phi.toPartialEquiv p ∈ Q.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:131:69: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Phi.source
+but is expected to have type
+  ?m.1631 ∈ Q.toOpenPartialHomeomorph.target
+in the application
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph hp
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:137:32: error: Type mismatch
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph ?m.1712
+has type
+  ↑Q.toOpenPartialHomeomorph.symm ?m.1711 ∈ Q.toOpenPartialHomeomorph.source
+but is expected to have type
+  ↑Phi.toPartialEquiv p ∈ Q.source
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:137:69: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Phi.source
+but is expected to have type
+  ?m.1711 ∈ Q.toOpenPartialHomeomorph.target
+in the application
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph hp
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:157:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.toPartialEquiv ?p
+in the target expression
+  ↑Q.toOpenPartialHomeomorph p = ↑Q.toOpenPartialHomeomorph q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+K : Set ℂ
+F : FreeImmersion d K
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+r : ℝ
+hr : 0 < r
+ha : ∀ a ∈ ball 0 r, ↑c.toPartialEquiv (d (x + a)) = (a, 0)
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+J : BranchJet F.H d x ↑c.symm.toPartialEquiv
+H : Ambient → X := ⋯
+f : Ambient → Ambient := ⋯
+T : Set Ambient := ⋯
+shift : Ambient → Ambient := ⋯
+V : Set Ambient := ⋯
+hT : IsOpen T
+hV : IsOpen V
+h0 : 0 ∈ V
+hshift : ∀ (p : Ambient), shift p = (x + p.1, p.2)
+hfs : ContDiffOn ℝ ∞ f V
+hdf : HasFDerivAt f ↑J.change.Lambda (0, 0)
+P : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+hP0 : 0 ∈ P.source
+hPf : ∀ (z : Ambient), ↑P.toPartialEquiv z = f z
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := ⋯
+hQ0 : 0 ∈ Q.source
+hQf : ∀ (p : Ambient), ↑Q.toPartialEquiv p = f p
+hQsub : Q.source ⊆ V
+hf0 : f (0, 0) = (0, 0)
+hQzero : ↑Q.toPartialEquiv (0, 0) = (0, 0)
+h0t : 0 ∈ Q.target
+hQinv0 : ↑Q.symm.toPartialEquiv (0, 0) = (0, 0)
+Phi : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := ⋯
+hPhi0 : 0 ∈ Phi.source
+hinvder : HasFDerivAt ↑Q.symm.toPartialEquiv ↑J.change.Lambda.symm (0, 0)
+hPhider : fderiv ℝ ↑Phi.toPartialEquiv (0, 0) = ContinuousLinearMap.id ℝ Ambient
+hn : Phi.source ∩ Q.source ∈ 𝓝 0
+e : ℝ
+he : e > 0
+heb : ball 0 e ⊆ Phi.source ∩ Q.source
+b : ℝ := ⋯
+hb : 0 < b
+hbe : b ≤ e
+hbr : b < r
+hprod : ball 0 b ×ˢ ball 0 b ⊆ Phi.source ∩ Q.source
+hroom : ∀ p ∈ Q.source, x + p.1 ∈ F.Omega ∧ p.2 ∈ ball 0 F.rho
+hcsource : ∀ p ∈ Q.source, H p ∈ c.source
+hchart : ∀ p ∈ Phi.source, J.change.Lambda p ∈ c.target
+hmatch : ∀ p ∈ Phi.source, H (↑Phi.toPartialEquiv p) = ↑c.symm.toPartialEquiv (J.change.Lambda p)
+hlocal : IsLocalDiffeomorphOn ICoord JFour ∞ H Q.source
+p : Ambient
+hp : p ∈ Q.source
+q : Ambient
+hq : q ∈ Q.source
+heq : H p = H q
+⊢ ↑Q.toOpenPartialHomeomorph p = ↑Q.toOpenPartialHomeomorph q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:160:78: error: Application type mismatch: The argument
+  hopen
+has type
+  IsOpenEmbedding fun (x : ↑Q.source) => H ↑x
+but is expected to have type
+  IsOpenEmbedding fun (p : ↑Phi.target) => centeredH F.H x ↑p
+in the application
+  ⟨hmatch, hopen⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:167:4: error: 'change' tactic failed, pattern
+  ↑Q.symm.toPartialEquiv (J.change.Lambda (a, 0)) = (a, 0)
+is not definitionally equal to target
+  ↑Phi.toPartialEquiv (a, 0) = (a, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:171:18: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph ?m.2183
+has type
+  ↑Q.toOpenPartialHomeomorph.symm ?m.2182 ∈ Q.toOpenPartialHomeomorph.source
+but is expected to have type
+  ↑Phi.toPartialEquiv p ∈ Q.source
+in the application
+  hroom (↑Phi.toPartialEquiv p) (OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph ?m.2183)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:171:56: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ Phi.source
+but is expected to have type
+  ?m.2182 ∈ Q.toOpenPartialHomeomorph.target
+in the application
+  OpenPartialHomeomorph.map_target Q.toOpenPartialHomeomorph hp

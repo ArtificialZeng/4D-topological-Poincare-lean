@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHAdapter.lean:69:38: error: `simp` made no progress
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    TangentSpace (IPlane.prod IPlane) (z, 0)
+  but is expected to have type
+    ℂ × ℂ
+  in the application
+    p.1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHAdapter.lean:70:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (?a, 0)
+in the target expression
+  (mfderiv% Tn.H (z, 0)) (p.1, 0) + (mfderiv% Tn.H (z, 0)) (0, p.2) = ↑L ((p.1, 0) + (0, p.2))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+hi : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+hu : ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨d z, u z⟩) O
+Tn : PrescribedThickening d S O u
+z : ℂ
+hz : z ∈ interior S
+hz' : z ∈ Tn.omega
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d z)
+hb0 : b 0 = Submodule.Quotient.mk (u z)
+hb1 : b 1 = Submodule.Quotient.mk (Tn.second z)
+hb : ∀ (j : Fin 2), b j = Submodule.Quotient.mk (![u, Tn.second] j z)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hLa : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+hLw : ∀ (w : ℂ), L (0, w) = (frameColumn fun j => ![u, Tn.second] j z) w
+p : TangentSpace (IPlane.prod IPlane) (z, 0)
+hp : p = (p.1, 0) + (0, p.2)
+⊢ (mfderiv% Tn.H (z, 0)) (p.1, 0) + (mfderiv% Tn.H (z, 0)) (0, p.2) = ↑L ((p.1, 0) + (0, p.2))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    TangentSpace (IPlane.prod IPlane) (z, 0)
+  but is expected to have type
+    ℂ × ℂ
+  in the application
+    p.1

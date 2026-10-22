@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHAdapter.lean:77:49: error: Tactic `rfl` failed: The left-hand side
+  (mfderiv% d z) p.1 + (p.2.re • ![u, Tn.second] 0 z + p.2.im • ![u, Tn.second] 1 z)
+is not definitionally equal to the right-hand side
+  (mfderiv% d z) p.1 + p.2.re • u z + p.2.im • Tn.second z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+hi : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+hu : ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨d z, u z⟩) O
+Tn : PrescribedThickening d S O u
+z : ℂ
+hz : z ∈ interior S
+hz' : z ∈ Tn.omega
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d z)
+hb0 : b 0 = Submodule.Quotient.mk (u z)
+hb1 : b 1 = Submodule.Quotient.mk (Tn.second z)
+hb : ∀ (j : Fin 2), b j = Submodule.Quotient.mk (![u, Tn.second] j z)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hLa : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+hLw : ∀ (w : ℂ), L (0, w) = (frameColumn fun j => ![u, Tn.second] j z) w
+p : Ambient
+hp : p = (p.1, 0) + (0, p.2)
+⊢ (mfderiv% d z) p.1 + (p.2.re • ![u, Tn.second] 0 z + p.2.im • ![u, Tn.second] 1 z) =
+    (mfderiv% d z) p.1 + p.2.re • u z + p.2.im • Tn.second z

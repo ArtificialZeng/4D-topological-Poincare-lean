@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:35:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.toPartialEquiv (↑Q.symm (L p))
+in the target expression
+  L.symm (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (L p))) = p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+L : Ambient ≃L[ℝ] Ambient
+p : Ambient
+hp : p ∈ ⇑L ⁻¹' Q.target
+⊢ L.symm (↑Q.toPartialEquiv (↑Q.symm.toPartialEquiv (L p))) = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:39:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Q.symm (↑Q.toPartialEquiv p)
+in the target expression
+  ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv p) = p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+Q : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+L : Ambient ≃L[ℝ] Ambient
+p : Ambient
+hp : p ∈ Q.source
+⊢ ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv p) = p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:122:44: error: Type mismatch: After simplification, term
+  hinvder
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd Ambient Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd
+    ↑Q.symm.toPartialEquiv ↑J.change.Lambda.symm (0, 0)
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd Ambient Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd
+    (↑Q.symm.toPartialEquiv) (↑J.change.Lambda.symm) 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:125:92: error: Application type mismatch: The argument
+  p
+has type
+  ℂ
+but is expected to have type
+  ℂ × ℂ
+in the application
+  ContinuousLinearEquiv.symm_apply_apply J.change.Lambda p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:126:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv hd
+ has type
+  @Eq (Ambient →L[ℝ] Ambient) (fderiv ℝ (↑Q.symm.toPartialEquiv ∘ ⇑J.change.Lambda) 0)
+    (ContinuousLinearMap.id ℝ Ambient)
+but is expected to have type
+  @Eq (Ambient →L[ℝ] Ambient) (fderiv ℝ ↑Phi.toPartialEquiv (0, 0)) (ContinuousLinearMap.id ℝ Ambient)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_same_h_nonlinear_plumbing/source/SameHBranchInverse.lean:184:4: error: Type mismatch
+  PartialEquiv.left_inv Q.toPartialEquiv hq
+has type
+  ↑Q.symm (↑Q.toPartialEquiv (a, 0)) = (a, 0)
+but is expected to have type
+  ↑Q.symm.toPartialEquiv (↑Q.toPartialEquiv (a, 0)) = ↑Q.toPartialEquiv (a, 0)
