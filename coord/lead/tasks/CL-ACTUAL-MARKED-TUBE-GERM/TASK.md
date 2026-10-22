@@ -1,0 +1,9 @@
+# N4d.1: actual full marked attaching-tube germ and measured normal frame
+
+Owner SAME existing Claude W11 author, /Users/zeng/Lean4D-worktrees/claude-q, agent/claude-q. NEW exclusive research/git_claude/actual_marked_tube_germ. N4c c6ba72716/reportf6f096daf immediately usable; preserve all previous frozen bytes.
+
+Read SPEC.md and exact named suppliers. Freeze raw original target before proof. Produce real PartialDiffeomorph Γ=c∘Ψ1∘Ts(z,m(n)) on output products, exact original inverse recovering R(m),z, all-time supported-shear readout, full original Θ3 normal-parameter consumer. Derive actual fderiv Γ(n,0) block [[I,A(n)],[0,B(n)]], B invertible and continuous/smooth, sign retained. No desired matching/framing certificate is an input. Use SAME underlying N3/Ts/N4c construction exactly once; convenience raw N4c dropped fields, so do not identify independent existential choices. N5 global uniqueness is NOT needed or proved for this task.
+
+Original mathematical source: coordinate composition of actual native diffeomorphisms and derivative of exact horizontal core identity. Original consumer: N4d full marked 2/3 handle comparison; its later normal framing, old fixed radii, collar reinsertion/other-cell protection/N5/N6 remain OPEN. Do not claim measuredGL2 implies prescribed framing-zero. Optional sign-constancy can follow connectedness, but never assert positive sign without data.
+
+Run official4.35 and owned std3/private/generated safety, exact raw full-normal consumer, source/object/attempt receipts, exact Git commit and handoff. No repeat whole-library build or ordinary review wait. No other worktree/source, new model, publicpush/account/globalsetting. Existing project-local operations are authorized. If bounded limits intervene, seal genuine subproducer without replacing the original target by a supplied success hypothesis.
