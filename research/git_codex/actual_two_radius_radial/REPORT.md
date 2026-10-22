@@ -11,3 +11,7 @@ Exact consumer `exists_original_plumbing_radial` takes the actual normal radius 
 This supplies local radial normalization only. It does not prove global outside-source comparison, whole retained attaching pair, prescribed Whitney framing-zero, Casson standardness/Edwards shrinking, DET or marked cancellation. Full original theorem remains incomplete. No original human semantic certification is claimed.
 
 Actual source/object/receipt bindings, source attempts and all failed logs are preserved. No foreign sources, accounts, global permissions or public remote changed.
+
+## Actual outer-boundary strengthening
+
+New target frozen at719704ddb before proof. `twoRadiusBoundaryTarget_holds` proves the SAME two-radius map additionally satisfies `ψ z = (A/a) • z` at EVERY `‖z‖=a`; exact original-radius consumer `exists_original_plumbing_radial_with_boundary` supplies `A=1/4`, `b=r/2`, `B=1/8`. This pointwise statement is required for exterior pasting and is not inferred from setwise ball images. The original frozen source files are unchanged. New BoundaryTarget/Boundary/BoundaryAudit all first-attempt official4.35 exit0, zero warnings; all6 math modules ALL35 std3/private/generated/unsafe/partial/implementedBy gate and raw target check pass. Sources and receipts in BOUNDARY_RECEIPT.json. No whole exterior map or final Casson/DET claim.
