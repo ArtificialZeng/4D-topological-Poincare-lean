@@ -1,0 +1,142 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_disk_doublepoint_packet/source/ZeroDiskPacketCore.lean:65:81: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_disk_doublepoint_packet/source/ZeroDiskPacketCore.lean:65:10: error: Fields missing: `centers_not_frontier`, `old_pair_set`, `pair_coverage`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_disk_doublepoint_packet/source/ZeroDiskPacketCore.lean:55:74: error: unsolved goals
+case refine_1
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+theta : WholeBoundarySection B
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+Dold : WholeBoundaryIntegerData B e he theta
+room : NativeRoom A E W F N B
+Ui : Set X
+τ ε : ℝ
+m : ℤ
+Z : ZeroPrescribedCorrection B theta e he Dold room Ui τ ε m
+hOldOutside :
+  ∀ p ∈ selfPairs B.beta ActualOriginalDiskIsolation.complexLens,
+    p.1 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle ∧
+      p.2 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle
+hOutside :
+  EqOn Z.disk.beta B.beta
+    (ActualOriginalDiskIsolation.complexLens \ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle)
+hCollision :
+  ∀ q ∈ ClosedBoundaryTwistPatch.rectangle,
+    ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+      Z.disk.beta (sourceMap τ ε q) = B.beta z ↔
+        z = sourceMap τ ε q ∧
+          ActualIntegerFrequencyTwistPatch.multiPatch m q = ClosedBoundaryTwistPatch.straightBaseline q
+hPairSet :
+  selfPairs Z.disk.beta ActualOriginalDiskIsolation.complexLens =
+    selfPairs B.beta ActualOriginalDiskIsolation.complexLens
+hGerms :
+  ∀ p ∈ selfPairs B.beta ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta =ᶠ[𝓝 p.1] B.beta ∧ Z.disk.beta =ᶠ[𝓝 p.2] B.beta
+hTrans : NativeSelfTransverse Z.disk.beta ActualOriginalDiskIsolation.complexLens
+hTriples : selfTriples Z.disk.beta ActualOriginalDiskIsolation.complexLens = ∅
+hPairs : (selfPairs Z.disk.beta ActualOriginalDiskIsolation.complexLens).Finite
+hBoundary :
+  ∀ z ∈ ⇑planeCoordinates ⁻¹' frontier lens,
+    ∀ y ∈ ActualOriginalDiskIsolation.complexLens, Z.disk.beta z = Z.disk.beta y → z = y
+hSheet :
+  ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta z ∈ range (normalSlice O T a) ↔
+      B.beta z ∈ range (normalSlice O T a) ∨ z ∈ sourceMap τ ε '' ActualIntegerFrequencyTwistPatch.addedSource m
+hAdded : ∀ z ∈ sourceMap τ ε '' ActualIntegerFrequencyTwistPatch.addedSource m, B.beta z ∉ range (normalSlice O T a)
+hOther :
+  ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta z ∈ range (normalSlice Q S b) ↔ B.beta z ∈ range (normalSlice Q S b)
+hImages : (doublePointImages Z.disk.beta ActualWholeWhitneyBoundarySection.complexLens).Finite
+P : IsolatedDoublePointPacket Z.disk.beta ActualWholeWhitneyBoundarySection.complexLens
+⊢ ∀ (i : ↑P.representatives),
+    (↑↑i).1 ∈ interior ActualWholeWhitneyBoundarySection.complexLens ∧
+      (↑↑i).2 ∈ interior ActualWholeWhitneyBoundarySection.complexLens
+
+case refine_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+theta : WholeBoundarySection B
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+Dold : WholeBoundaryIntegerData B e he theta
+room : NativeRoom A E W F N B
+Ui : Set X
+τ ε : ℝ
+m : ℤ
+Z : ZeroPrescribedCorrection B theta e he Dold room Ui τ ε m
+hOldOutside :
+  ∀ p ∈ selfPairs B.beta ActualOriginalDiskIsolation.complexLens,
+    p.1 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle ∧
+      p.2 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle
+hOutside :
+  EqOn Z.disk.beta B.beta
+    (ActualOriginalDiskIsolation.complexLens \ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle)
+hCollision :
+  ∀ q ∈ ClosedBoundaryTwistPatch.rectangle,
+    ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+      Z.disk.beta (sourceMap τ ε q) = B.beta z ↔
+        z = sourceMap τ ε q ∧
+          ActualIntegerFrequencyTwistPatch.multiPatch m q = ClosedBoundaryTwistPatch.straightBaseline q
+hPairSet :
+  selfPairs Z.disk.beta ActualOriginalDiskIsolation.complexLens =
+    selfPairs B.beta ActualOriginalDiskIsolation.complexLens
+hGerms :
+  ∀ p ∈ selfPairs B.beta ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta =ᶠ[𝓝 p.1] B.beta ∧ Z.disk.beta =ᶠ[𝓝 p.2] B.beta
+hTrans : NativeSelfTransverse Z.disk.beta ActualOriginalDiskIsolation.complexLens
+hTriples : selfTriples Z.disk.beta ActualOriginalDiskIsolation.complexLens = ∅
+hPairs : (selfPairs Z.disk.beta ActualOriginalDiskIsolation.complexLens).Finite
+hBoundary :
+  ∀ z ∈ ⇑planeCoordinates ⁻¹' frontier lens,
+    ∀ y ∈ ActualOriginalDiskIsolation.complexLens, Z.disk.beta z = Z.disk.beta y → z = y
+hSheet :
+  ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta z ∈ range (normalSlice O T a) ↔
+      B.beta z ∈ range (normalSlice O T a) ∨ z ∈ sourceMap τ ε '' ActualIntegerFrequencyTwistPatch.addedSource m
+hAdded : ∀ z ∈ sourceMap τ ε '' ActualIntegerFrequencyTwistPatch.addedSource m, B.beta z ∉ range (normalSlice O T a)
+hOther :
+  ∀ z ∈ ActualOriginalDiskIsolation.complexLens,
+    Z.disk.beta z ∈ range (normalSlice Q S b) ↔ B.beta z ∈ range (normalSlice Q S b)
+hImages : (doublePointImages Z.disk.beta ActualWholeWhitneyBoundarySection.complexLens).Finite
+P : IsolatedDoublePointPacket Z.disk.beta ActualWholeWhitneyBoundarySection.complexLens
+⊢ ∀ (i : ↑P.representatives),
+    (↑↑i).1 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle ∧
+      (↑↑i).2 ∉ sourceMap τ ε '' ClosedBoundaryTwistPatch.rectangle
+'Poincare4D.ActualZeroDiskDoublePointPacket.zeroDiskDoublePointPacketTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

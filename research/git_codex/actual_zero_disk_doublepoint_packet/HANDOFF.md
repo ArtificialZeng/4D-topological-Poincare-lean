@@ -1,0 +1,5 @@
+# Handoff
+
+Import `ZeroDiskPacketCompatible` for the strongest original raw consumer; import `ZeroDiskPacketCore` for a fixed existing same-Z ledger. Namespace `Poincare4D.ActualZeroDiskDoublePointPacket`. The data witness is `ZeroDiskPacketData ... Z`; use `P.points` as the literal `IsolatedDoublePointPacket Z.disk.beta complexLens`, and `P.centers_interior` as C1 SAME-H local plumbing's original interior-center premise. Full pair coverage and whole compact no-hidden-sheet are already in the actual packet. `P.old_pair_set` preserves the old disk's full pair set. `zero_packet_corner_exclusions` explicitly retains both original corner exclusions.
+
+The successful objects are in this scope's `objects/` and intentionally excluded from Git. Use `environment/environment.json` for exact official toolchain/import resolution and the raw declarations in frozen targets for complete telescopes. Author candidates are immediately usable; no routine independent-review wait is needed. No global embedding or full theorem completion is asserted.

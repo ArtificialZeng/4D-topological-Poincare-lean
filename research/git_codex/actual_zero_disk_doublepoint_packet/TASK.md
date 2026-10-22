@@ -1,0 +1,5 @@
+# Original zero-disk isolated double-point packet
+
+Parent-assigned actual proof task. Own only this scope. Construct a genuine `IsolatedDoublePointPacket` for the **same** selected zero-prescribed correction `Z.disk.beta` on the original compact `complexLens`, from the already proved actual integer post-insertion ledger. Reuse the generic finite packet theorem and preserve full representative coverage, whole-source no-hidden-sheet, source-interior and corner/boundary exclusions. Expose the literal original assembly consumer, and the newer EndpointCompatibility-only consumer with the original prescribed section/coordinates constructed internally.
+
+Acceptance: frozen raw targets before proof; official Lean 4.35 actual compilation; expanded original consumers; all-owned declaration safety/standard-three-axiom gate including private/generated declarations; source/object/receipt bindings; preserved failures. No foreign source edits, dependency rebuild, model spawning or Git until parent grants a window.
