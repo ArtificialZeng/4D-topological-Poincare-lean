@@ -1,0 +1,8 @@
+import RawGlobalNativeConsumer
+
+namespace Poincare4D.ActualGlobalNormalFrame
+
+theorem globalNativeNormalFrameFinal : globalNativeNormalFrameTarget := rawGlobalNativeConsumer
+
+#print axioms globalNativeNormalFrameFinal
+end Poincare4D.ActualGlobalNormalFrame
