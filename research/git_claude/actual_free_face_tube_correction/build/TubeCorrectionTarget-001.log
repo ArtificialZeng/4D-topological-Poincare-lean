@@ -1,0 +1,26 @@
+def Poincare4D.ActualTubeCorrection.tubeCorrectionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  Poincare4D.ActualTubeCorrection.ActualTubeStatement fun F c ρ A x x_1 x_2 x_3 B D₂ ε H p =>
+    Poincare4D.ActualTubeCorrection.ConditionalCorrection F c ρ A B D₂ ε H p
+def Poincare4D.ActualTubeCorrection.fullTubeCorrectionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  Poincare4D.ActualTubeCorrection.ActualTubeStatement fun F c ρ A x x_1 x_2 x_3 B D₂ ε H p =>
+    Poincare4D.ActualTubeCorrection.UnconditionalCorrection F c ρ A B D₂ ε H p
