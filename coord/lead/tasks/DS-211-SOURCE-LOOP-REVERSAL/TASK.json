@@ -1,0 +1,32 @@
+{
+  "id": "DS-211-SOURCE-LOOP-REVERSAL",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-211-source-loop-reversal/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-211-SOURCE-LOOP-REVERSAL/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-211-source-loop-reversal/READY_FOR_COMMIT.json",
+  "obligation_key": "source-circle-inversion-negative-integer-winding",
+  "theorem_statement": "import ConjugateWinding\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Classical unitInterval\nnamespace Poincare4D.ActualSourceLoopReversal\nopen ActualIntegerFramingObstruction\n\n/-- Reverse the SOURCE circle, leaving every target value unaltered. -/\ndef sourceReverseLoop (c : C(Circle,Punctured)) : C(Circle,Punctured) :=\n  c.comp \u27e8fun u : Circle => u\u207b\u00b9,continuous_inv\u27e9\n\n/-- Exact single obligation. This is different from u -> conjugate(c u). -/\ndef sourceReversalTarget : Prop :=\n  \u2200 c : C(Circle,Punctured),integerWinding (sourceReverseLoop c)= -integerWinding c\n\n#print axioms sourceReversalTarget\n#check @realArgument_independent\n#check @realArgument_phase\n#check @realArgument_endpoint\n#check @circleParameter\n#check @AddCircle.homeomorphCircle\n#check @AddCircle.coe_sub\n#check @AddCircle.coe_add\n#check @ContinuousMap.comp\n#check @continuous_inv\n#check @Poincare4D.ActualFramingCoordinateNaturality.integerWinding_conjugateLoop\nend Poincare4D.ActualSourceLoopReversal\n",
+  "mathematical_source": "Degree under source circle inverse, from actual realArgument lift; consumer original physical source-boundary orientation in relative Euler excision.",
+  "proof_accepted": false,
+  "preparation_commit": "14ae30605f971107fe905eb6cd685939db9a6b41",
+  "frozen_target_sha256": "edd4ca01269a6151ce617a871476392bbd183e10695deb6046a1a1997779bee2",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-211-source-loop-reversal/build/SourceReversalTarget-001.json",
+  "target_receipt_sha256": "5a0597f6b6c3ad248509748a0e37f897750656d9bddd0690db8f9e346106e91c",
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-211-source-loop-reversal/SUPPLIER_PINS.json",
+    "pins_sha256": "ecb084061391ab0ee8859bb9b1453b8d3fb3c59087a086a995d8c1750c69c7fd",
+    "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
+  },
+  "next_step": "Actual original physical source-boundary orientation consumer in prescribed relative Euler comparison; source c(u inverse), not target conjugation.",
+  "created_at": "2026-10-22T14:05:05.765322+00:00"
+}

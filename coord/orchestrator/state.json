@@ -1593362,6 +1593362,12 @@
       "at": "2026-10-22T14:01:47.269652+00:00",
       "kind": "whole_prescribed_twist_successor_registered",
       "task": "CX-CODEX1-ACTUAL-TWISTED-WHOLE-PRESCRIBED-SECTION"
+    },
+    {
+      "at": "2026-10-22T14:05:06.583452+00:00",
+      "kind": "source_loop_reversal_ready",
+      "task": "DS-211-SOURCE-LOOP-REVERSAL",
+      "preparation_sha": "14ae30605f971107fe905eb6cd685939db9a6b41"
     }
   ],
   "milestones": [
@@ -1644979,6 +1644985,38 @@
       "session_id": "01a15ff2-bd22-7bc2-94f8-0486edd06cf7",
       "proof_accepted": false,
       "next_step": "True same whole prescribed vector in new disk normal quotient; actual geometric map/germ inputs explicit"
+    },
+    "DS-211-SOURCE-LOOP-REVERSAL": {
+      "id": "DS-211-SOURCE-LOOP-REVERSAL",
+      "owner": "deepseek",
+      "state": "READY",
+      "status": "READY",
+      "spec_approved": true,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-211-source-loop-reversal/"
+      ],
+      "dependencies": [],
+      "sources": [],
+      "prompt_path": "coord/lead/tasks/DS-211-SOURCE-LOOP-REVERSAL/PROMPT.md",
+      "ready_for_commit_path": "research/git_deepseek/DS-211-source-loop-reversal/READY_FOR_COMMIT.json",
+      "obligation_key": "source-circle-inversion-negative-integer-winding",
+      "theorem_statement": "import ConjugateWinding\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Classical unitInterval\nnamespace Poincare4D.ActualSourceLoopReversal\nopen ActualIntegerFramingObstruction\n\n/-- Reverse the SOURCE circle, leaving every target value unaltered. -/\ndef sourceReverseLoop (c : C(Circle,Punctured)) : C(Circle,Punctured) :=\n  c.comp ⟨fun u : Circle => u⁻¹,continuous_inv⟩\n\n/-- Exact single obligation. This is different from u -> conjugate(c u). -/\ndef sourceReversalTarget : Prop :=\n  ∀ c : C(Circle,Punctured),integerWinding (sourceReverseLoop c)= -integerWinding c\n\n#print axioms sourceReversalTarget\n#check @realArgument_independent\n#check @realArgument_phase\n#check @realArgument_endpoint\n#check @circleParameter\n#check @AddCircle.homeomorphCircle\n#check @AddCircle.coe_sub\n#check @AddCircle.coe_add\n#check @ContinuousMap.comp\n#check @continuous_inv\n#check @Poincare4D.ActualFramingCoordinateNaturality.integerWinding_conjugateLoop\nend Poincare4D.ActualSourceLoopReversal\n",
+      "mathematical_source": "Degree under source circle inverse, from actual realArgument lift; consumer original physical source-boundary orientation in relative Euler excision.",
+      "proof_accepted": false,
+      "preparation_commit": "14ae30605f971107fe905eb6cd685939db9a6b41",
+      "frozen_target_sha256": "edd4ca01269a6151ce617a871476392bbd183e10695deb6046a1a1997779bee2",
+      "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-211-source-loop-reversal/build/SourceReversalTarget-001.json",
+      "target_receipt_sha256": "5a0597f6b6c3ad248509748a0e37f897750656d9bddd0690db8f9e346106e91c",
+      "dependency_evidence": {
+        "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-211-source-loop-reversal/SUPPLIER_PINS.json",
+        "pins_sha256": "ecb084061391ab0ee8859bb9b1453b8d3fb3c59087a086a995d8c1750c69c7fd",
+        "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
+      },
+      "next_step": "Actual original physical source-boundary orientation consumer in prescribed relative Euler comparison; source c(u inverse), not target conjugation.",
+      "created_at": "2026-10-22T14:05:05.765322+00:00"
     }
   },
   "recovery": {
@@ -1647537,11 +1647575,10 @@
       "reason": "DS080 CP1-CP3 actually author compiled; host receipt recovered after step budget. Next exact consumer being prepared."
     },
     "deepseek-4": {
-      "status": "RUNNING_OBSERVED",
-      "current_task": "DS-210-RECTANGLE-GAUGE",
-      "pid": 85518,
-      "last_observed_at": "2026-10-22T13:40:33.128342+00:00",
-      "reason": "Actual EngineCLAIMED/child events and task/API reads. Target compiled before dispatch; Core proof not yet observed. DS20940step/no-proof history retained; full excision root takeover."
+      "status": "READY_NOT_YET_RUNNING",
+      "current_task": "DS-211-SOURCE-LOOP-REVERSAL",
+      "last_observed_at": "2026-10-22T14:05:05.765322+00:00",
+      "reason": "DS210 author-compiled39509ad98 and immediately consumed in full local-boundary index. DS211 exact source-loop inverse frozen14ae3060; no active writer; confirm ACK."
     },
     "claude": {
       "status": "RUNNING",
