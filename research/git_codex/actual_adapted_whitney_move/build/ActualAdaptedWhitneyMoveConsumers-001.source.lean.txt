@@ -1,0 +1,5 @@
+import RawActualAdaptedWhitneyMoveConsumer
+namespace Poincare4D.ActualAdaptedWhitneyMove
+theorem actualAdaptedWhitneyMoveFinal : actualAdaptedWhitneyMoveTarget := rawActualAdaptedWhitneyMoveConsumer
+end Poincare4D.ActualAdaptedWhitneyMove
+#print axioms Poincare4D.ActualAdaptedWhitneyMove.actualAdaptedWhitneyMoveFinal
