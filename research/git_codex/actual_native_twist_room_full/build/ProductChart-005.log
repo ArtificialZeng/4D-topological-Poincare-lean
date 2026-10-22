@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room_full/source/ProductChart.lean:64:118: error: unsolved goals
+r : ℝ
+a : NormalBall r
+n : ℝ → E2
+hn : ∀ (t : ℝ), n t ≠ 0
+hs : ContDiff ℝ ∞ n
+γ : ℝ → CellBoundary 3
+R : SphereRoom γ
+hR : ContMDiffOn NormalProductModel planeModel ∞ (fun p => ↑R.chart.symm p.2) (productChart a n hn hs R).target
+hv : ContMDiff NormalProductModel 𝓘(ℝ, E2) ∞ fun p => ↑p.1
+hc :
+  ContMDiffOn NormalProductModel 𝓘(ℝ, WholeWhitneyCollar.Plane × E2) ∞ (fun x => (↑R.chart.symm x.2, ↑x.1))
+    (productChart a n hn hs R).target
+hf : ContMDiffOn 𝓘(ℝ, Plane × E2) sourceModel ∞ (⇑(fullFrame (↑a) n hn hs).symm) univ
+⊢ ↑(productChart a n hn hs R).symm = ⇑(fullFrame (↑a) n hn hs).symm ∘ fun x => (↑R.chart.symm x.2, ↑x.1)

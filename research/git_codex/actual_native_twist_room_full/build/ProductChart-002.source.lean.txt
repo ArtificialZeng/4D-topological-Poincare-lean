@@ -1,0 +1,39 @@
+import VariableFrame
+import OpenInclusions
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTwistRoomFull
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualNativeTwistRoom
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+
+def normalOpen (r : ℝ) : Opens E2 := ⟨{z | ‖z‖<r},isOpen_lt continuous_norm continuous_const⟩
+def ballInclusion {r : ℝ} (a : NormalBall r) : OpenPartialHomeomorph (NormalBall r) E2 :=
+  openInclusion (normalOpen r) ⟨a⟩
+
+def sphereProduct {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) :
+    OpenPartialHomeomorph (Plane × E2) (E2 × CellBoundary 3) :=
+  (Homeomorph.prodComm Plane E2).toOpenPartialHomeomorph.trans ((OpenPartialHomeomorph.refl E2).prod R.chart)
+
+def productChart {r : ℝ} (a : NormalBall r) (n : ℝ → E2) (hn : ∀ t,n t≠0) (hs : ContDiff ℝ ∞ n)
+    {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) : OpenPartialHomeomorph Four (NormalSphereProduct r) :=
+  ((fullFrame a.val n hn hs).toOpenPartialHomeomorph.trans (sphereProduct R)).trans
+    ((ballInclusion a).symm.prod (OpenPartialHomeomorph.refl (CellBoundary 3)))
+
+theorem productChart_source {r : ℝ} (a : NormalBall r) (n : ℝ → E2) (hn : ∀ t,n t≠0) (hs : ContDiff ℝ ∞ n)
+    {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) (q : Four) :
+    q∈(productChart a n hn hs R).source ↔ (q 0,q 1)∈R.chart.source ∧ ‖normalPoint a n q‖<r := by
+  simp [productChart,sphereProduct,ballInclusion,openInclusion,normalOpen,fullFrame,
+    frameHomeomorph,frameForward,fourCoordinatesCL,fourCoordinates,normalPoint,and_comm]
+
+theorem productChart_formula {r : ℝ} (a : NormalBall r) (n : ℝ → E2) (hn : ∀ t,n t≠0) (hs : ContDiff ℝ ∞ n)
+    {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) (q : Four) (hq : q∈(productChart a n hn hs R).source) :
+    ∃ z : NormalBall r, z.val=normalPoint a n q ∧ productChart a n hn hs R q=(z,R.chart (q 0,q 1)) := by
+  have hh := (productChart_source a n hn hs R q).mp hq
+  refine ⟨(ballInclusion a).symm (normalPoint a n q),?_,rfl⟩
+  exact (ballInclusion a).right_inv hh.2
+end Poincare4D.ActualNativeTwistRoomFull

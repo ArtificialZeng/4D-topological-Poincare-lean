@@ -1,0 +1,28 @@
+import VariableFrame
+import OpenInclusions
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option linter.unusedSectionVars false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTwistRoomFull
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualNativeTwistRoom
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+#print NormalBall
+#print NormalProductModel
+
+def normalOpen (r : ℝ) : Opens E2 := ⟨Metric.ball 0 r,Metric.isOpen_ball⟩
+def ballInclusion {r : ℝ} (a : NormalBall r) : OpenPartialHomeomorph (NormalBall r) E2 :=
+  openInclusion (normalOpen r) ⟨a⟩
+
+def sphereProduct {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) :
+    OpenPartialHomeomorph (Plane × E2) (E2 × CellBoundary 3) :=
+  (Homeomorph.prodComm Plane E2).toOpenPartialHomeomorph.trans ((OpenPartialHomeomorph.refl E2).prod R.chart)
+
+def productChart {r : ℝ} (a : NormalBall r) (n : ℝ → E2) (hn : ∀ t,n t≠0) (hs : ContDiff ℝ ∞ n)
+    {γ : ℝ → CellBoundary 3} (R : SphereRoom γ) : OpenPartialHomeomorph Four (NormalSphereProduct r) :=
+  ((fullFrame a.val n hn hs).toOpenPartialHomeomorph.trans (sphereProduct R)).trans
+    ((ballInclusion a).symm.prod (OpenPartialHomeomorph.refl (CellBoundary 3)))
+end Poincare4D.ActualNativeTwistRoomFull
