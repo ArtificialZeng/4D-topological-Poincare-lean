@@ -1,0 +1,19 @@
+# Next consumer of the actual old-radius annular comparison
+
+Status: **actionable frozen specification; target definitions compile, proofs OPEN**. This packet does not independently re-audit ALL254 or claim a new cancellation theorem.
+
+The accepted Claude-Q result (`909ab1e7f`, report `891020dc1`) gives the exact whole-old-radius square on the SAME original W, through `A = B₂⁻¹ ∘ J ∘ Ψ ∘ B₃`. The nonlinear sphere coordinate is literally `R.symm (H.symm ((e₂/κ₂) • N, (e₃/κ₃) • z)).1`. The normal coordinate on the other sphere is literally `ξ.symm (B₀ ((e₃/κ₃) • z))`. Both must survive the next consumer.
+
+The smallest independent handle-level producer identified here is **extension of that z-dependent sphere reparametrization over the whole original index-three handle**. The fixed target contains a local partial-diffeomorphism leaf plus a mandatory adapter deriving every local input from the same accepted N4d.1/N4d.3 package. The proposed time family is `φ(t,N,z)=(t,(H.symm(N,t•z)).1,z)`. Its inverse is explicit, its compact track is controlled by the original η/ρ inequalities, and its z=0 identity follows from the genuine Γ core law. Existing compiled compact-isotopy machinery preserves z and fixes z=0. A radial cone extension then supplies a TOP homeomorphism of the full handle with all normal-disk boundary markings. No global successful extension is a raw input.
+
+`AttachingHandleReparamTarget-001` compiled under official Lean 4.35, exit 0, zero warnings. This verifies only well-typed exact statements, not their proofs. The frozen source and receipt hashes are in `FREEZE.json`; selected supplier source/object first-resolution pins are in `PROVENANCE.json`. No dependencies were recompiled or bank-wide hashes taken.
+
+The exact downstream equation and executable proof steps are in `TASK.md`. In particular, precomposing the moved incoming mark by F converts the annular incidence equation to the product form with source sphere parameter `R.symm ((e₂/κ₂) • N)`, retaining the measured signed B₀ on the belt side. Its complete original handle adapter uses the existing `IncomingParameter` formulas, whose normal coordinate is κ₃ times the standard disk coordinate. The new E uses that same scaling on its entire attaching region.
+
+What remains after this task: normalization/extension of the signed belt-side embedded normal disk; a marked relative comparison between the actual two-cell adjunction and the already proved reference 2/3 model; protection or explicit handling of other cells; and the N5 producer. The original N3 attachment contains all cells at the critical levels, so a selected-pair comparison cannot silently drop the others. The reference `cp3Target_holds` is a product theorem for its explicit model, not a transfer theorem for the actual W. No M3/N6 cancellation is already supplied by the annular square.
+
+The compact support of A is `(K₂ ∪ Q ∪ P) ∪ K₃`. The published result provides conditional fixing of remote sets disjoint from it. It does not prove support avoids every other original cell, nor that A is fixed outside only a belt-tube neighborhood. The new source reparametrization does not repair that ambient support issue.
+
+Source correspondence: Freedman 1982, §10, printed pp. 450–451, local text lines 3885–3906, first uses topological Whitney moves to obtain the prescribed single transverse intersections and then uses TOP Morse cancellation to make each finite cobordism a product. This packet addresses a marked handle-coordinate extension within that conditional cancellation step. It does not supply the Whitney moves, the δ-pairing, proper global product, or full Freedman theorem. A TOP cone extension is appropriate here; claiming a smooth extension at its centre is unnecessary and unsupported.
+
+Full original-expert semantic certification: **NOT_REVIEWED**. This is a bounded source-interface diagnosis and executable next proof contract.
