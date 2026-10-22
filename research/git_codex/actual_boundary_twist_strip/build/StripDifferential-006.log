@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:36:43: error: unsolved goals
+case hr
+p : Plane
+A : ℝ × ℝ →L[ℝ] ℝ := ⋯
+B : ℝ × ℝ →L[ℝ] ℝ := ⋯
+hu : HasFDerivAt (fun q => q.1) A p
+hv : HasFDerivAt (fun q => q.2) B p
+ht : HasFDerivAt (fun y => 2 * Real.pi * y.1) ((2 * Real.pi) • A) p
+hs : HasFDerivAt (fun x => Real.sin (2 * Real.pi * x.1)) (Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+hc : HasFDerivAt (fun x => Real.cos (2 * Real.pi * x.1)) (-Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝¹ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+he✝ : Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+⊢ ((p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ ℝ)
+      1 =
+    ((p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + B.smulRight (Real.sin (2 * Real.pi * p.1))) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ ℝ)
+      1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:43:43: error: unsolved goals
+case hr
+p : Plane
+A : ℝ × ℝ →L[ℝ] ℝ := ⋯
+B : ℝ × ℝ →L[ℝ] ℝ := ⋯
+hu : HasFDerivAt (fun q => q.1) A p
+hv : HasFDerivAt (fun q => q.2) B p
+ht : HasFDerivAt (fun y => 2 * Real.pi * y.1) ((2 * Real.pi) • A) p
+hs : HasFDerivAt (fun x => Real.sin (2 * Real.pi * x.1)) (Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+hc : HasFDerivAt (fun x => Real.cos (2 * Real.pi * x.1)) (-Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+hvs :
+  HasFDerivAt (fun q => q.2 * Real.sin (2 * Real.pi * q.1))
+    (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B) p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝¹ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Real.instAddCommGroup = Real.normedAddCommGroup.toAddCommGroup
+he✝ : Semiring.toModule = RCLike.toInnerProductSpaceReal.toModule
+⊢ ((p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.cos (2 * Real.pi * p.1) • B) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ ℝ)
+      1 =
+    ((p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A + B.smulRight (Real.cos (2 * Real.pi * p.1))) ∘SL
+        ContinuousLinearMap.inr ℝ ℝ ℝ)
+      1
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:64:2: error: unsolved goals
+case e'_12
+p : Plane
+A : ℝ × ℝ →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ
+B : ℝ × ℝ →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
+hu : HasFDerivAt (fun q => q.1) A p
+hv : HasFDerivAt (fun q => q.2) B p
+ht : HasFDerivAt (fun y => 2 * Real.pi * y.1) ((2 * Real.pi) • A) p
+hs : HasFDerivAt (fun x => Real.sin (2 * Real.pi * x.1)) (Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+hc : HasFDerivAt (fun x => Real.cos (2 * Real.pi * x.1)) (-Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A) p
+hvs :
+  HasFDerivAt (fun q => q.2 * Real.sin (2 * Real.pi * q.1))
+    (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B) p
+hvc :
+  HasFDerivAt (fun q => q.2 * Real.cos (2 * Real.pi * q.1))
+    (p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.cos (2 * Real.pi * p.1) • B) p
+hv2 : HasFDerivAt (fun q => q.2 ^ 2) ((2 * p.2) • B) p
+hhalf :
+  HasFDerivAt (fun q => q.2 * Real.sin (2 * Real.pi * q.1) / 2)
+    ((1 / 2) • (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B)) p
+hlast :
+  HasFDerivAt ((fun q => q.2 ^ 2) - fun q => q.2 * Real.sin (2 * Real.pi * q.1) / 2)
+    ((2 * p.2) • B -
+      (1 / 2) • (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B))
+    p
+⊢ ![ContinuousLinearMap.fst ℝ ℝ ℝ,
+        p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+          Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ,
+        p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+          Real.cos (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ,
+        (2 * p.2) • ContinuousLinearMap.snd ℝ ℝ ℝ -
+          (1 / 2) •
+            (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+              Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)]
+      ((fun i => i) ⟨3, ⋯⟩) =
+    (2 * p.2) • B -
+      (1 / 2) • (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • A + Real.sin (2 * Real.pi * p.1) • B)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:66:21: warning: This simp argument is unused:
+  A
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripModel, B, one_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:66:23: warning: This simp argument is unused:
+  B
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripModel, A, one_div]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:66:25: warning: This simp argument is unused:
+  one_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [stripModel, A, B]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

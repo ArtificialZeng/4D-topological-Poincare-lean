@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:50:4: error: Type mismatch: After simplification, term
+  hvs
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedCommRing.toCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun q => q.2) * fun x => Real.sin (2 * Real.pi * x.1))
+    (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => x.2 * Real.sin (2 * Real.pi * x.1))
+    (p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:51:4: error: Type mismatch: After simplification, term
+  hvc
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedCommRing.toCommRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun q => q.2) * fun x => Real.cos (2 * Real.pi * x.1))
+    (p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Real.cos (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => x.2 * Real.cos (2 * Real.pi * x.1))
+    (p.2 • -Real.sin (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+      Real.cos (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)
+    p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_boundary_twist_strip/source/StripDifferential.lean:52:4: error: Type mismatch: After simplification, term
+  hlast
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun q => q.2 ^ 2) - fun q => q.2 * Real.sin (2 * Real.pi * q.1) / 2)
+    ((2 * p.2) • ContinuousLinearMap.snd ℝ ℝ ℝ -
+      (2⁻¹ • p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        2⁻¹ • Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ))
+    p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => x.2 ^ 2 - x.2 * Real.sin (2 * Real.pi * x.1) / 2)
+    ((2 * p.2) • ContinuousLinearMap.snd ℝ ℝ ℝ -
+      (2⁻¹ • p.2 • Real.cos (2 * Real.pi * p.1) • (2 * Real.pi) • ContinuousLinearMap.fst ℝ ℝ ℝ +
+        2⁻¹ • Real.sin (2 * Real.pi * p.1) • ContinuousLinearMap.snd ℝ ℝ ℝ))
+    p
