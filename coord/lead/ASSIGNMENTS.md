@@ -1,3 +1,14 @@
+# Current actual assignments — 2026-10-22T09:56:17.088282+00:00
+
+- CLI4: actual global source K and H′, new exclusive codex-4/research/git_codex/actual_global_source_normalization; PID45723, true source ACK. No other author modifies this scope.
+- CLI1: actual original level orientation sealed af8b35bac; no live process. Exact native-frame-from-thickening successor is being specified before dispatch.
+- Claude Casson: original corrected depth1↔2 seam in existing actual_three_stage_smooth_atlas; actual source/compile running. Preserve work.
+- Claude W11: actual local meridian N4b in actual_meridian_local_normal_form; N4a32fc69c9 just committed and immediately consumed.
+- Root: SAME-H original cut realization3e2a1d50e delivered/reviewed; consumes exact native geometry and integrates candidate receipts.
+- Internal scoped orientation reviewer and normalized-packet spec writer use separate codex-desk scopes. No whole-project review or duplicate K proof.
+- DeepSeek/CLI2/CLI3 available idle suppliers. No unrelated filler task assigned solely to create activity.
+
+---
 # Current ownership — 2026-10-22T08:51:11.374573+00:00
 
 CLI1: SAME actual cut homeomorphism, scope actual_original_plumbing_cut_presentation, PID36727. CLI4: actual supported source-room plumbing normalization, scope actual_supported_plumbing_isotopy, PID34516. Claude Casson: original corrected depth1-to2 seam, SAME actual_three_stage_smooth_atlas scope; old CP2/3/4 sealed. Claude W11: actual cut-level tube/local meridian normal form, NEW actual_meridian_local_normal_form scope. Root: cooriented boundary V2 delivered, exact future standard-pair orientation/finite-point specifications under bounded source audit; no duplicate author. DeepSeek/CLI2/CLI3 idle preserved suppliers. Current Git tasks and monitoring.actual_workers are authoritative.

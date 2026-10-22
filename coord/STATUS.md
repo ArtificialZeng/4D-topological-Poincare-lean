@@ -1,3 +1,15 @@
+# Current actual proof checkpoint — 2026-10-22T09:56:17.088282+00:00
+
+Original Freedman4D TOPOLOGICAL Poincare **INCOMPLETE**. No new module percentage or model share is inferred from declaration counts. Original human expert semantic certification remains NOT_REVIEWED. Older sections below are historical.
+
+- **New independently reviewed Codex proofs:** original cut quotient homeomorphism f3e50009a (ALL153, reviewbb21c33d); SAME-H realized closed embedding of that exact original cut 3e2a1d50e (ALL41, reviewf041ebbf); actual compact-supported source-room isotopies3db263eb (ALL97, review3894f2a9); actual native jet signs and literal signedSwap a87dc1be (ALL170, reviewfb697aca). Accepted style warnings retained; final audits std3/safety. These do not supply a standard finite pair, prescribed framing-zero or DET.
+- **Actual regular level orientation is author-proved:** af8b35bac (32owned+210reference), importedba3edf00; exact same capped W and original smooth level, raw targets and OriginalRealization consumer. Runtime actually ended successfully09:41:41; scoped semantic review active. This supplies genuine oX; it does not assume the desired orientation or simple connectivity of the level. All attempts/failed diagnostics preserved.
+- **Claude has TWO live substantive authors:** Casson5f17a51a proves actual corrected-seam Jacobian and outsidearc formula (ALL53 authorcandidate;40Jacobian stylewarnings). Coordinate inverse/IFT proof compiled and actual quotient-openness proof is running. WHOLE atlas remains OPEN. W11 N4a32fc69c9 proves the exact downward-transported original attaching-sphere cut-level tube (ALL68 std3,zero); N4b actual local meridian IFT proof running. Prior N3/CP2–4 scoped reviews remain recorded.
+- **Real execution:** CLI4 new global source normalization task8c2c4e8c started09:48:21 PID45723; actual task/API reads and new target source confirmed, not merely READY. CLI1 completed orientation; root is preparing its exact independent native-free-frame reconstruction successor. Existing Claude sessions show running tools, no pending permission. No duplicate model or DeepSeek filler invoked. DeepSeek/CLI2/CLI3 are available idle suppliers, not falsely counted as active.
+
+Next geometry: ONE global supported K preserving original axis/frontier, then NEW compatible G′ with actual derivative frame/jets, then same original cut/standard finite-pair comparison. Keep immersion vs embedding, free vs prescribed Whitney frame, setwise vs pointwise markings, and model vs original geometry distinct. Genuine framing-zero, embedded/disjoint Whitney disks/DET, arbitrary Casson/design/shrinking, marked cancellation and whole-W product remain open. Current source/ACK/runtime and precise limits are in monitoring.actual_workers and task contracts.
+
+---
 # Current actual proof checkpoint — 2026-10-22T08:51:11.374573+00:00
 
 Original Freedman4D TOPOLOGICAL Poincare **INCOMPLETE**. No new percentage/model-share is inferred from declaration counts. Full original human semantic certification NOT_REVIEWED.
