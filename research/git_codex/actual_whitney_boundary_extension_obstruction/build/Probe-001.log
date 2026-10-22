@@ -1,0 +1,29 @@
+Circle : Type
+have this := rfl;
+this : Circle = ↑(sphere 0 1)
+Bundle.Trivialization.continuousLinearEquivAt_apply.{u_1, u_2, u_3, u_4} (R : Type u_1) {B : Type u_2} {F : Type u_3}
+  {E : B → Type u_4} [NontriviallyNormedField R] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
+  [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
+  [(x : B) → TopologicalSpace (E x)] [FiberBundle F E] (e : Trivialization F TotalSpace.proj)
+  [Trivialization.IsLinear R e] (b : B) (hb : b ∈ e.baseSet) :
+  ⇑(Trivialization.continuousLinearEquivAt R e b hb) = fun y => (↑e ⟨b, y⟩).2
+Bundle.Trivialization.linearMapAt_apply.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2} {F : Type u_3}
+  {E : B → Type u_4} [Semiring R] [TopologicalSpace F] [TopologicalSpace B] [TopologicalSpace (TotalSpace F E)]
+  [AddCommMonoid F] [Module R F] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module R (E x)]
+  (e : Trivialization F TotalSpace.proj) [Trivialization.IsLinear R e] {b : B} (y : E b) :
+  (Trivialization.linearMapAt R e b) y = if b ∈ e.baseSet then (↑e ⟨b, y⟩).2 else 0
+Bundle.Trivialization.continuousOn.{u_1, u_2, u_3} {B : Type u_1} {F : Type u_2} {E : B → Type u_3} [TopologicalSpace B]
+  [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)] (e' : Trivialization F TotalSpace.proj) :
+  ContinuousOn (↑e') e'.source
+Bundle.Trivialization.symm_apply_eq_mk_continuousLinearEquivAt_symm.{u_1, u_2, u_3, u_4} {R : Type u_1} {B : Type u_2}
+  {F : Type u_3} {E : B → Type u_4} [NontriviallyNormedField R] [(x : B) → AddCommMonoid (E x)]
+  [(x : B) → Module R (E x)] [NormedAddCommGroup F] [NormedSpace R F] [TopologicalSpace B]
+  [TopologicalSpace (TotalSpace F E)] [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+  (e : Trivialization F TotalSpace.proj) [Trivialization.IsLinear R e] (b : B) (hb : b ∈ e.baseSet) (z : F) :
+  ↑e.symm (b, z) = ⟨b, (Trivialization.continuousLinearEquivAt R e b hb).symm z⟩
+Bundle.Trivialization.apply_symm_apply.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2} {Z : Type u_4} [TopologicalSpace B]
+  [TopologicalSpace F] {proj : Z → B} [TopologicalSpace Z] (e : Trivialization F proj) {x : B × F} (hx : x ∈ e.target) :
+  ↑e (↑e.symm x) = x
+Bundle.Trivialization.symm_apply_apply.{u_1, u_2, u_3} {B : Type u_1} {F : Type u_2} {E : B → Type u_3}
+  [TopologicalSpace B] [TopologicalSpace F] [TopologicalSpace (TotalSpace F E)] (e' : Trivialization F TotalSpace.proj)
+  {x : TotalSpace F E} (hx : x ∈ e'.source) : ↑e'.symm (↑e' x) = x
