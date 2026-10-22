@@ -1,0 +1,38 @@
+{
+  "id": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-208-original-marked-finite-assembly/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-208-original-marked-finite-assembly/READY_FOR_COMMIT.json",
+  "obligation_key": "original-marked-finite-assembly-internally-construct-outside-and-radial",
+  "theorem_statement": "import WholeFiniteOuterCore\nimport OriginalOutsideBase\nimport TwoRadiusBoundary\n\nnoncomputable section\nset_option autoImplicit false\nset_option backward.isDefEq.respectTransparency false\nopen Set Function Metric Topology\nopen scoped Manifold ContDiff Classical unitInterval\nnamespace Poincare4D.ActualOriginalMarkedFinite\nopen ManifoldRelativeImmersion ActualImmersionSelfPairs\nopen ActualGlobalPlumbingCompatibility ActualPlumbingCutPresentation\nopen OriginalRawGenericWhitneyFilling ActualLocalSignedQuotient\nopen ActualRealizedPlumbingCut ActualPlumbingCollisionClassification DifferentialGeometry.Topology\nopen WholeWhitneyCollar ActualWhitneyCircle ActualCollarImmersionBridge\nopen ActualWholeWhitneyBoundarySection CollarFillingInsertion\nopen ActualWholeFiniteCutComparison ActualOriginalOuterMark\n\ndef originalMarkedFiniteTarget : Prop :=\n  \u2200 (X : Type) [TopologicalSpace X] [T2Space X]\n    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour \u221e X]\n    (d : \u2102 \u2192 X) (P : IsolatedDoublePointPacket d complexLens)\n    (G : CompatiblePlumbingData d complexLens P) (n : \u2115) (\u03ba : P.representatives \u2243 Fin n)\n    (a r : \u211d) (ha : CutRadius G a) (hr : 0<r) (hra : r/2<a)\n    (h : complexLens \u2243\u209c closedBall (0:\u2102) (FiniteKinkPorts.outerRadius n))\n    (hl : \u2200 t : unitInterval, (h (sourceLensHomeo.symm (lensDiam t))).val =\n      (FiniteKinkPorts.outerRadius n) \u2022 (semicirclePoint t true).val)\n    (hu : \u2200 t : unitInterval, (h (sourceLensHomeo.symm (lensUpper t))).val =\n      (FiniteKinkPorts.outerRadius n) \u2022 (semicirclePoint t false).val)\n    (e : Lens \u2243\u209c ClosedDisk) (he : BoundaryComparison e)\n,\n    (\u2200 (i : P.representatives) (side : Bool) (u : \u2102) (hu : \u2016u\u2016\u2264a),\n      (h \u27e8center (i,side)+u,interior_subset (source_interior_radius G ha (i,side)\n        (by simpa [dist_eq_norm] using hu))\u27e9).val=\n      FiniteKinkPorts.center (\u03ba i,side)+(GlobalSelfPlumbing.portRadius/a) \u2022 star u) \u2192\n    \u2200 (sign : Fin n \u2192 Bool),\n    (\u2200 i, plumbingTransition (G.jets.left i).change (G.jets.right i).change=\n      KinkyPlumbing.signedSwap (sign (\u03ba i))) \u2192\n    \u2200 R : RealizedCut G a r ha,\n    \u2203 (\u03c7 : \u2102 \u2243\u209c \u2102)\n      (hA : \u03c7 '' closedBall (0:\u2102) a=closedBall 0 GlobalSelfPlumbing.portRadius)\n      (hB : \u03c7 '' closedBall (0:\u2102) (r/2)=closedBall 0 GlobalSelfPlumbing.normalRadius),\n      \u03c7 0=0 \u2227\n      (\u2200 z, \u03c7 (Complex.conjCLE z)=Complex.conjCLE (\u03c7 z)) \u2227\n      (\u2200 z, \u2016z\u2016\u2264r/2 \u2192 \u03c7 z=(GlobalSelfPlumbing.normalRadius/(r/2)) \u2022 star z) \u2227\n      (\u2200 z, \u2016z\u2016=a \u2192 \u03c7 z=(GlobalSelfPlumbing.portRadius/a) \u2022 star z) \u2227\n    \u2203 (O : Outside G a r \u2243\u209c FiniteKinkPorts.Outside n)\n      (T : Trace P a r \u2243\u209c FiniteKinkPorts.Trace n)\n      (L : LocalPieces G a r \u2243\u209c FiniteKinkPlumbing.LocalPatches sign),\n      (\u2200 p, (O p).1.val=(h p.1.val).val \u2227 (O p).2.val=\u03c7 p.2.val) \u2227\n      (\u2200 (i : P.representatives) (side : Bool) (u : sphere (0:\u2102) a)\n        (w : closedBall (0:\u2102) (r/2)),\n        T \u27e8(i,side),(u,w)\u27e9=\u27e8(\u03ba i,side),(sphereTransport \u03c7 a _ hA u,setTransport \u03c7 _ _ hB w)\u27e9) \u2227\n      \u2203 C : WholeFiniteCutComparison G a r ha n sign L O R,\n        \u2200 (\u03b8 : Circle) (w : closedBall (0:\u2102) (r/2)),\n          realizedMap R C.equiv (FiniteKinkPlumbing.outerMark sign (standardOuter n \u03c7 hB \u03b8 w))=\n            G.H (boundaryParameter e \u03b8 w).val\n\n\n#check @originalMarkedFiniteTarget\n#print axioms originalMarkedFiniteTarget\nend Poincare4D.ActualOriginalMarkedFinite\n",
+  "mathematical_source": "Actual original marked finite cut; genuine DS207 original base restriction + existing two-radius radial and whole same-G realization, no infinite theorem input.",
+  "proof_accepted": false,
+  "preparation_commit": "0e8c438db2af598db314ce353d43cc8d9b9a6059",
+  "frozen_target_sha256": "f810c060db739998ccf8396595b4d9cdfa0b67f12f2ea1e363b53553fd014c07",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/build/OriginalMarkedFiniteTarget-001.json",
+  "target_receipt_sha256": "3662fbcb49ee5af2f9e1642a483b93b2d59029b4165ccd718aa16a552dfb5a20",
+  "inherited_commits": [
+    "f04999550e5fd2827adee62353af54b5a5968565",
+    "8f8ad1c838d3ab913e1600fdf07b0bafe83e7331",
+    "72603aad01884b250bde1a4d5f745867aa92deae",
+    "45502178f0e58321a66016022b0021566f539ab4"
+  ],
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly/SUPPLIER_PINS.json",
+    "pins_sha256": "bbc786c034e7ca5054e62aa4482f84ed3b32b4609227da927e99f3621d94f118",
+    "explanation": "Actual immutable compiled supplier source/object/receipt, not yet Engine acceptance manifests. Empty scheduler dependencies does not mean no mathematical dependencies."
+  },
+  "next_step": "Prove frozen raw target by actual \u03c8/\u03c7 and B producers, then full exact marked finite comparison; C4 original h remains separately owned.",
+  "created_at": "2026-10-22T12:22:29.506193+00:00"
+}

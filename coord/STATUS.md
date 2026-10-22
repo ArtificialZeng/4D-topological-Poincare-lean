@@ -1,13 +1,6 @@
-# Actual core-chain checkpoint — 2026-10-22T11:57:20.531700+00:00
-
-Original full theorem INCOMPLETE. New proved candidates: Claude original inward localarc half-collar d88333e54/report3b2b6d13f ALL130; Codex actual compact tube isolation a729c10f ALL23 (global singleton input remains); original outside full-port transport45502178 ALL14; actual whole local cut0807200a9 ALL22. Imported candidate bundle9f68fcf8 includes N4c c6ba72716 ALL128 and sheet-only strip2012d905 ALL84. Full actual Whitney framing change, DET, Cassonstandardness and marked cancellation remain open.
-
-Active exact proof ownership: C1 PID63886 endpointflat+actualnormalquotient; Claude Casson actual local-arc crossingchart5cc8b8fad actualnewturn; ClaudeQ fullmarked Γ germb699d15fe actualread/probes; DeepSeekDS207 realqueue65266/bounded65298. C4 completed partial053301b ALL104, minimal actualisotopysupplier port being built before focused continuation; C2 sealed2012d905, next closedpatchspec54d1e59 ready underdispatch. Root directly proves SAMEe fulloutermark; internal author proves actualwholefiniteadjunction. No duplicate writers or modelcount completion measure.
-
----
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T11:56:46.876618+00:00
+Updated: 2026-10-22T12:23:00.195130+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -51,6 +44,10 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST | codex | IN_PROGRESS | Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted |
+| CL-ACTUAL-LOCAL-ARC-CROSSING-CHART | claude | IN_PROGRESS |  |
+| CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH | codex | IN_PROGRESS | Actual task/SPEC/C1 mathematical source read, supplier hashes verified, exclusive scope created; new theorem not yet compiled |
+| CX-CODEX4-ACTUAL-ORIGINAL-REFLECTED-GERMS | codex | IN_PROGRESS | Actually resumed same C4 session via existing bounded runner; no proof acceptance |
+| DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY | deepseek | READY | Prove frozen raw target by actual ψ/χ and B producers, then full exact marked finite comparison; C4 original h remains separately owned. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1030,8 +1027,12 @@ External reservation CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY: AUTHOR_COMPILED_ORIGINAL_
 External reservation DS-206-RADIAL-THRESHOLD-HOMEOMORPH: READY — 
 External reservation development-pull-290a64d4466146b6bf56c542ac71434d: HANDED_OFF — Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a
 External reservation CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST: AWAITING_HANDOFF — Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted
-External reservation DS-207-ORIGINAL-OUTSIDE-BASE: READY — 
+External reservation DS-207-ORIGINAL-OUTSIDE-BASE: SUBMITTED — 
 External reservation development-pull-560bf6dcd4b14bf8a4f9da18468dd70f: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'
+External reservation CL-ACTUAL-LOCAL-ARC-CROSSING-CHART: IN_PROGRESS — 
+External reservation CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH: AWAITING_HANDOFF — Actual task/SPEC/C1 mathematical source read, supplier hashes verified, exclusive scope created; new theorem not yet compiled
+External reservation CX-CODEX4-ACTUAL-ORIGINAL-REFLECTED-GERMS: AWAITING_HANDOFF — Actually resumed same C4 session via existing bounded runner; no proof acceptance
+External reservation DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY: READY — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
