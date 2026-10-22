@@ -1,0 +1,76 @@
+def Poincare4D.TorusNeighborhood.requestedFormulaDefect : Prop :=
+(∀ (u : Circle × Circle) (s : ℝ × ℝ),
+    0 < s.1 →
+      |s.2| < Poincare4D.ThreeStageMeridian.faceRadius - Poincare4D.GlobalSelfPlumbing.normalRadius →
+        Poincare4D.TorusNeighborhood.collarAmbient u s ∉
+          Poincare4D.KinkyPlumbing.closedCrossSet Poincare4D.GlobalSelfPlumbing.normalRadius
+            Poincare4D.GlobalSelfPlumbing.portRadius) ∧
+  ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+    (j : Fin (T.kinkCount 1 v)) (u : Circle × Circle),
+    Poincare4D.FiniteKinkPlumbing.localInclusion (T.sign 1 v) j
+        (Poincare4D.ThreeStageMeridian.circlePatch (T.sign 1 v j) u) ∈
+      Poincare4D.FiniteKinkBoundary.boundarySet (T.sign 1 v)
+def Poincare4D.TorusNeighborhood.collarTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+      Topology.IsClosedEmbedding (Poincare4D.TorusNeighborhood.collarPoint T v j) ∧
+        (∀ (p : (Circle × Circle) × ↑Poincare4D.TorusNeighborhood.halfSquare),
+            Poincare4D.TorusNeighborhood.collarPoint T v j p ∈
+              Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+          ∀ (u : Circle × Circle),
+            Poincare4D.TorusNeighborhood.collarPoint T v j (u, ⟨0, Poincare4D.TorusNeighborhood.zero_mem_halfSquare⟩) =
+              ↑((Poincare4D.ThreeStageMeridian.childTor T v j) u)
+def Poincare4D.TorusNeighborhood.innerProductTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+      Topology.IsClosedEmbedding (Poincare4D.TorusNeighborhood.innerClosedPoint T v j) ∧
+        (∀ (p : (Circle × Circle) × ↑(Metric.closedBall 0 (Poincare4D.TorusNeighborhood.collarWidth / 4))),
+            Poincare4D.TorusNeighborhood.innerClosedPoint T v j p ∈
+              Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+          (∀ (u : Circle × Circle),
+              Poincare4D.TorusNeighborhood.innerClosedPoint T v j
+                  (u, ⟨0, Poincare4D.TorusNeighborhood.innerProductTarget._proof_1⟩) =
+                Poincare4D.TorusNeighborhood.innerTorPoint T v j u) ∧
+            ∃ H,
+              (∀ (p : ↑unitInterval × Circle × Circle),
+                  H p ∈ Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+                (∀ (u : Circle × Circle), H (0, u) = ↑((Poincare4D.ThreeStageMeridian.childTor T v j) u)) ∧
+                  ∀ (u : Circle × Circle), H (1, u) = Poincare4D.TorusNeighborhood.innerTorPoint T v j u
+def Poincare4D.TorusNeighborhood.innerChartTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+      Topology.IsOpenEmbedding (Poincare4D.TorusNeighborhood.innerOpenPoint T v j) ∧
+        (∀ (p : (Circle × Circle) × ↑(Metric.ball 0 (Poincare4D.TorusNeighborhood.collarWidth / 2))),
+            Poincare4D.TorusNeighborhood.innerOpenPoint T v j p ∈
+              Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+          IsOpen (Subtype.val ⁻¹' Set.range (Poincare4D.TorusNeighborhood.innerOpenPoint T v j)) ∧
+            (∃ e,
+                ∀ (p : (Circle × Circle) × ↑(Metric.ball 0 (Poincare4D.TorusNeighborhood.collarWidth / 2))),
+                  ↑(e p) = Poincare4D.TorusNeighborhood.innerOpenPoint T v j p) ∧
+              (∀ (u : Circle × Circle),
+                  Poincare4D.TorusNeighborhood.innerOpenPoint T v j
+                      (u, ⟨0, Poincare4D.TorusNeighborhood.innerChartTarget._proof_1⟩) =
+                    Poincare4D.TorusNeighborhood.innerTorPoint T v j u) ∧
+                ∀ (p : (Circle × Circle) × ↑(Metric.ball 0 (Poincare4D.TorusNeighborhood.collarWidth / 2))),
+                  Poincare4D.TorusNeighborhood.innerReadout
+                      (Poincare4D.TorusNeighborhood.collarAmbient p.1
+                        (Poincare4D.TorusNeighborhood.innerCentre + ↑p.2)) =
+                    ((↑p.1.1, ↑p.1.2), ↑p.2)
+def Poincare4D.TorusNeighborhood.innerPi1ZeroTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v))
+      (γ : C(DifferentialGeometry.Topology.loopCircle, Circle × Circle)),
+      ∃ H,
+        (∀ (p : ↑unitInterval × DifferentialGeometry.Topology.loopCircle),
+            H p ∈ Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+          (∀ (θ : DifferentialGeometry.Topology.loopCircle),
+              H (0, θ) = Poincare4D.TorusNeighborhood.innerTorPoint T v j (γ θ)) ∧
+            ∃ x, ∀ (θ : DifferentialGeometry.Topology.loopCircle), H (1, θ) = x
+def Poincare4D.TorusNeighborhood.torusSurgeryInputTarget : Prop :=
+Poincare4D.TorusNeighborhood.innerProductTarget ∧
+  Poincare4D.TorusNeighborhood.innerChartTarget ∧
+    Poincare4D.TorusNeighborhood.innerPi1ZeroTarget ∧ Poincare4D.DistinguishedTorus.torusPi1ZeroTarget
