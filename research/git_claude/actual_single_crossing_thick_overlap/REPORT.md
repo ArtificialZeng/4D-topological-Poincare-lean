@@ -50,6 +50,35 @@ It yields `0 < δ < min r₂ r₃` and:
 
 The output also includes CP1's face identities at this `δ`, and the chart's coordinate-plane laws for the actual `β` and `α`.
 
+### CP3 — the first-handle trace gap (`source/SingleCrossingTrace.lean`, target frozen `c8b2af910`)
+
+Both theorems are stated for EVERY original Morse chart, generic in `n` and `k`.
+
+`beltGapTarget_holds` proves the precise gap:
+- **Belt tube is outside the handle.** For a belt tube point `(n, v)` with `n ≠ 0`, `(beltTubeMap D (n, v)).val ∉ range (closedHandle D)`. Both model points lie in `χ.source`, so chart injectivity equates them, and positive parts then give `r‖y‖ = √(r² + ‖n‖²) > r`.
+- **Upper level meets the handle only in the belt sphere.** `f (closedHandle D p) = c + r²/2 ↔ x = 0 ∧ ‖y‖ = 1`.
+- **Consequence.** The full belt tube is NOT a face of the original closed handle, and `handleAdjunctionHomeomorph` cannot be applied to it.
+
+`domeLeafTarget_holds` proves the first SAME-original-trace leaf. The domed first handle is `domeHandle D = χ ∘ domeModel D`, with `domeModel (x, y) = recombine (s • x) (√(r² + ‖s x‖²) • y)` and independent negative width `s = 2r`. Width `r` would not contain the old core, whose negative extent is `√3 r`. The proved facts:
+- **Chart bounds.** `morseNorm ≤ 3r < min R smoothRadius`, so the dome lies in the chart source and in the smooth ball.
+- **Embedding.** `IsClosedEmbedding` (for `T2Space`), with independently specified image `range domeHandle = χ '' domeSet`, `domeSet = {‖neg‖ ≤ s, ‖pos‖² ≤ r² + ‖neg‖²}`.
+- **Containment.** `range (closedHandle D) ⊆ range (domeHandle D)`, so the whole old handle, including its core, is a marked subset.
+- **Values.** The exact value formula holds. Every positive-face point (`‖y‖ = 1`) is at the belt level `c + r²/2`.
+- **Belt face.** The positive face carries the literal full belt tube, in both directions: `domeHandle (n/s, v) = beltTubeMap D (n, v)`, and every `‖y‖ = 1, ‖x‖ < 1/2` point is a belt tube point.
+- **Lower cap.** The old-lower set of the dome is EXACTLY the curved cap `-s²‖x‖² + (r² + s²‖x‖²)‖y‖² ≤ -2h`. It is NOT the standard face: points with `‖x‖ = ‖y‖ = 1` are not in it.
+
+### Exact remaining leaf DAG toward the first-handle part of M3 (all OPEN unless marked)
+
+1. **L1, PROVED here.** The domed first handle on the SAME chart (above).
+2. **L2, OPEN, the hard leaf.** A SAME-W relative comparison of `oldLower ∪ range (closedHandle D)` with `oldLower ∪ range (domeHandle D)` plus its actual regular collar. It must preserve the old lower set and the vertical-side marks, and give forward/inverse seam equations.
+   - **L2a.** The dome's old-lower set as a set is `domeHandle '' cap`. This follows from L1's iff and needs only packaging.
+   - **L2b.** The actual collar between the upper boundary of the old handle union and the dome's positive face, inside the chart, as an interval product. The current `CommonCrossing` interface does not provide it. This is the true unprovided realization data.
+   - **L2c.** The marked homeomorphism, relative to the old lower set, that takes the curved cap to the standard attaching face. No such map exists in the code yet.
+3. **L3.** The transported outgoing full tube of the dome face is the SAME `B` band tube. The literal face identity is L1, and `bandBeltTube_apply_val` gives the transport; it still has to be packaged with L2.
+4. **L4, OPEN.** Compatibility with the original `CommonCrossing.homeo` cell copies.
+5. **L5, OPEN.** The meridian reparametrization. It uses CP2's single bidisk as the standard meridian region, toward the reference pair (`ReferencePairModel.cp3Target_holds`, `5d11ed861`).
+6. **L6, INPUT.** Global singleton incidence (Whitney/DET).
+
 ## Receipts
 
 | step | result |
@@ -59,10 +88,13 @@ The output also includes CP1's face identities at this `δ`, and the chart's coo
 | GateSCT-001 | exit 1, kept: the audit passed; the raw consumer lacked the level charted-space instance for `C.chart` |
 | GateSCT-002 | exit 0, kept: one `letI`→`let` linter suggestion |
 | GateSCT-003 | exit 0: Thick 15 + ThickTarget 19 = COUNT 34, std3/safety; three expanded consumers, including the ORIGINAL-data consumer via `cp2Target_holds` |
+| SingleCrossingTraceTarget-001 | exit 0, frozen `c8b2af910` |
+| SingleCrossingTrace-001 | exit 0, clean log; std3 (scratch: one heartbeat-timeout run and elaboration fixes, outside the scope receipts) |
+| GateSCT-004 | exit 0: Thick 15 + ThickTarget 19 + Trace 22 + TraceTarget 10 = COUNT 66, std3/safety; four expanded consumers, including CP3 on the actual index-2 chart of W |
 
 ## Honest scope
 
 This produces the exact single meridian bidisk for one actual transverse crossing of the actual band spheres. It does not provide:
 - **Global singleton incidence**, which is an input (Whitney/DET).
-- **The first-handle trace.** The full belt normal tube is NOT a face of the original `closedHandle D₂`, so its identification with the first-handle-plus-regular-collar free face is a separate marked trace construction; see CP3.
+- **The first-handle trace.** CP3 PROVES that the full belt normal tube is not a face of the original `closedHandle D₂`, and gives the domed leaf L1. Leaves L2–L5 of the trace/M3 DAG above remain OPEN.
 - **Remaining work.** Original-cell (`CommonCrossing.homeo`) compatibility, full M3, Whitney framing/DET, global normalization/product, and the original theorem are all separate.

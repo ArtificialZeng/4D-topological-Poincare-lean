@@ -1,8 +1,9 @@
 import SingleCrossingThick
+import SingleCrossingTrace
 import Lean
 
-/-! Strict all-owned gate for CL-ACTUAL-SINGLE-CROSSING-THICK-OVERLAP (contract `6e65f4bee`, frozen target
-`408671e41`). It audits ALL declarations, including private and generated ones, in the owned modules. It THROWS on a
+/-! Strict all-owned gate for CL-ACTUAL-SINGLE-CROSSING-THICK-OVERLAP (contract `6e65f4bee`, frozen targets
+`408671e41` and `c8b2af910`). It audits ALL declarations, including private and generated ones, in the owned modules. It THROWS on a
 nonstandard axiom dependency, an owned axiom, or an unsafe/partial/implementedBy declaration. The final examples are
 expanded raw consumers. The last one starts from ORIGINAL data alone (Morse data, two adjacent charts, raw gap) and
 uses the common-level transport of `f8a6d8bd8`. Under an actual meeting, GLOBAL singleton incidence and transversality
@@ -11,7 +12,8 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`SingleCrossingThick, `SingleCrossingThickTarget]
+  let owned : Array Name :=
+    #[`SingleCrossingThick, `SingleCrossingThickTarget, `SingleCrossingTrace, `SingleCrossingTraceTarget]
   let moduleNames := env.header.moduleNames
   let mut counts : Std.HashMap Name Nat := {}
   let mut count : Nat := 0
@@ -38,6 +40,10 @@ run_cmd do
 #check @Poincare4D.SingleCrossingThickOverlap.thickOverlapTarget_holds
 #print axioms Poincare4D.SingleCrossingThickOverlap.narrowFaceTarget_holds
 #print axioms Poincare4D.SingleCrossingThickOverlap.thickOverlapTarget_holds
+#check @Poincare4D.SingleCrossingThickOverlap.beltGapTarget_holds
+#check @Poincare4D.SingleCrossingThickOverlap.domeLeafTarget_holds
+#print axioms Poincare4D.SingleCrossingThickOverlap.beltGapTarget_holds
+#print axioms Poincare4D.SingleCrossingThickOverlap.domeLeafTarget_holds
 
 open Set Topology TopologicalSpace Metric
 open scoped Manifold ContDiff
@@ -104,3 +110,14 @@ example {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 
       ((c₂+c₃)/2) hm u v h hsingle htrans
   let _ := bandLevelChartedSpace R A.smooth ((c₂+c₃)/2) hm
   exact ⟨δ, hδ, hδ₃, _, rfl, hrange, C.chart, himage⟩
+
+/-- CP3 on the ACTUAL original index-two chart of `W`: the full belt tube is outside the original closed handle
+off its zero section, and the domed first handle contains the original handle and carries the literal belt tube. -/
+example {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+    {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {c : ℝ} (D₂ : MorseChart 5 2 two_le_five c fiveModel g) :
+    (∀ w : BeltTubeDomain D₂, w.1.val ≠ 0 → (beltTubeMap D₂ w).val ∉ range (closedHandle D₂)) ∧
+    IsClosedEmbedding (domeHandle D₂) ∧ range (closedHandle D₂) ⊆ range (domeHandle D₂) ∧
+    ∀ w : BeltTubeDomain D₂, domeHandle D₂ (domeBeltSource D₂ w) = (beltTubeMap D₂ w).val := by
+  obtain ⟨hgap, -⟩ := beltGapTarget_holds D₂
+  obtain ⟨-, -, hce, -, hsub, -, -, -, hbelt, -, -⟩ := domeLeafTarget_holds D₂
+  exact ⟨hgap, hce inferInstance, hsub, hbelt⟩

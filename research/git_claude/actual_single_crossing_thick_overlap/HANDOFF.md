@@ -1,0 +1,28 @@
+# HANDOFF — CL-ACTUAL-SINGLE-CROSSING-THICK-OVERLAP
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `6e65f4bee`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_single_crossing_thick_overlap/`.
+- **Commits.**
+  - CP1/CP2 target freeze: `408671e41`.
+  - CP1+CP2 proof: `a3a5596ae`.
+  - CP3 target freeze: `c8b2af910`.
+  - CP3 proof and handoff: the commit that adds this file (SHA reported in the session handoff message).
+- **Read first.** `REPORT.md`, `source/SingleCrossingThickTarget.lean`, `source/SingleCrossingTraceTarget.lean`, `build/GateSCT-004.json`.
+- **Proved.** All four use only `propext`, `Classical.choice` and `Quot.sound`:
+  - `Poincare4D.SingleCrossingThickOverlap.narrowFaceTarget_holds` — the whole narrowed original 3-attaching face is the original attaching tube, and its SAME-`B` image is exactly the closed whole tube of radius `δ`;
+  - `thickOverlapTarget_holds` (with `[T2Space P]`) — under an actual meeting, GLOBAL singleton incidence and transversality, the WHOLE closed thick overlap maps exactly onto one closed bidisk under the produced corner chart;
+  - `beltGapTarget_holds` — the full belt tube is outside the original closed handle off the zero section, and the handle meets the upper level only in its belt sphere;
+  - `domeLeafTarget_holds` — the domed first handle in the SAME chart.
+- **Receipts.**
+  - `build/SingleCrossingThick-001.json`.
+  - `build/SingleCrossingTrace-001.json`.
+  - `build/GateSCT-004.json` (COUNT 66).
+  - Kept failures: `GateSCT-001` and `GateSCT-002`.
+- **Raw inputs that remain named obligations.** Global singleton incidence `range β ∩ range α = {β u}`, the actual meeting and transversality (Whitney/DET). For the original-data consumer, also `AdjacentGap`.
+- **Open next leaf (hard M3 leaf L2).** The SAME-W relative comparison of the old union with the dome plus its actual regular collar, mapping the curved cap relative to the old lower set. After it: L3 packaging, L4 `CommonCrossing` compatibility, and L5 meridian reparametrization to the reference pair.
+- **Not claimed.** M3, actual cancellation, Whitney/DET, global normalization/product or Poincaré.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model, session or author started.
+  - The frozen target hashes are unchanged (`TARGET_FREEZE.sha256`).
