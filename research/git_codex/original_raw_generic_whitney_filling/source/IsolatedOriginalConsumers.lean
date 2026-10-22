@@ -1,0 +1,12 @@
+import RawOriginalIsolatedConsumer
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.OriginalRawGenericWhitneyFilling
+
+theorem originalRawIsolatedFinal : originalRawIsolatedWhitneyFillingTarget :=
+  originalRawIsolatedConsumer
+
+end Poincare4D.OriginalRawGenericWhitneyFilling
+
+#print axioms Poincare4D.OriginalRawGenericWhitneyFilling.originalRawIsolatedFinal
