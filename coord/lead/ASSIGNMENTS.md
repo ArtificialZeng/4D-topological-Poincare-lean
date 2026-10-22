@@ -1,3 +1,8 @@
+# Current actual ownership 2026-10-22T05:04:16.191673+00:00
+
+See TOP coord/STATUS.md and current monitoring JSON. Three external Codex and TWO existing Claude author sessions actually started; internal intrinsic sphere/lower Whitney authors separate. Exact new contracts integration4be76998a. No duplicate writer/no routine review wait; preserved old assignments below.
+
+---
 # Actual current execution — 2026-10-22T04:31:28.181371+00:00
 
 Original theorem INCOMPLETE; full original human expert semantics NOT_REVIEWED. These are real checked local results, not a numerical completion estimate.
