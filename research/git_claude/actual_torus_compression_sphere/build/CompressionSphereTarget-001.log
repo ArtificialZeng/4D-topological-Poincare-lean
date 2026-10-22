@@ -1,0 +1,36 @@
+def Poincare4D.CompressionSphere.IsCompressionSphere.{u_1} : {X : Type u_1} →
+  (Circle × Circle → X) →
+    Circle → (↑(Metric.closedBall 0 1) → X) → (DifferentialGeometry.Topology.CellBoundary 3 → X) → Prop :=
+fun {X} tor β F S =>
+  (∀ (u : Circle), F (Poincare4D.CompressionSphere.circleInBall u) = tor (u, β)) ∧
+    (∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+        |Poincare4D.CompressionSphere.sh p| ≤ 1 / 2 →
+          S p = tor (Poincare4D.CompressionSphere.cylDir p, Poincare4D.CompressionSphere.cylPhase β p)) ∧
+      (∀ (p : DifferentialGeometry.Topology.CellBoundary 3) (hp : Poincare4D.CompressionSphere.sh p ≤ -1 / 2),
+          S p = F ⟨Poincare4D.CompressionSphere.capCoord p, ⋯⟩) ∧
+        (∀ (p : DifferentialGeometry.Topology.CellBoundary 3) (hp : 1 / 2 ≤ Poincare4D.CompressionSphere.sh p),
+            S p = F ⟨Poincare4D.CompressionSphere.capCoord p, ⋯⟩) ∧
+          ∀ (u w : Circle),
+            ∃ p,
+              |Poincare4D.CompressionSphere.sh p| ≤ 1 / 2 ∧
+                (w ≠ β → |Poincare4D.CompressionSphere.sh p| < 1 / 2) ∧
+                  Poincare4D.CompressionSphere.cylDir p = u ∧ Poincare4D.CompressionSphere.cylPhase β p = w
+def Poincare4D.CompressionSphere.genericCompressionTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] (tor : C(Circle × Circle, X)) (β : Circle)
+  (F : C(↑(Metric.closedBall 0 1), X)),
+  (∀ (u : Circle), F (Poincare4D.CompressionSphere.circleInBall u) = tor (u, β)) →
+    ∃ S, Poincare4D.CompressionSphere.IsCompressionSphere (⇑tor) β ⇑F ⇑S
+def Poincare4D.CompressionSphere.genericFromNullTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] (tor : C(Circle × Circle, X)) (β : Circle),
+  (Poincare4D.ThreeStageMeridian.lineLoop tor 1 β 1 0).Nullhomotopic →
+    ∃ F S, Poincare4D.CompressionSphere.IsCompressionSphere (⇑tor) β ⇑F ⇑S
+def Poincare4D.CompressionSphere.actualCompressionTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)) (β : Circle),
+      ∃ F S,
+        (Poincare4D.CompressionSphere.IsCompressionSphere (Poincare4D.TorusNeighborhood.innerTorPoint T v j) β
+            (fun z => ↑(F z)) fun p => ↑(S p)) ∧
+          ∀ (p q : DifferentialGeometry.Topology.CellBoundary 3),
+            |Poincare4D.CompressionSphere.sh p| < 1 / 2 →
+              |Poincare4D.CompressionSphere.sh q| < 1 / 2 → S p = S q → p = q
