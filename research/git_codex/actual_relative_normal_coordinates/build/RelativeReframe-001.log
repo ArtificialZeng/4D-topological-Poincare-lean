@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeReframe.lean:93:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeReframe.lean:94:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeReframe.lean:95:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeReframe.lean:102:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => ⟨y, (b y) i⟩
+in the target expression
+  ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S0 : Set ℂ
+C : SmoothNormalCoordinateData d hd S0
+M : ℂ → NormalMatrix
+W : Set ℂ
+hW : IsOpen W
+hSW : S0 ⊆ W
+hM : ∀ z ∈ W, Bijective ⇑(M z)
+hInv : ContMDiffOn IPlane 𝓘(ℝ, NormalMatrix) ∞ (fun z => ContinuousLinearMap.inverse (M z)) W
+Ω : Opens ℂ := { carrier := ↑C.room.omega ∩ W, is_open' := ⋯ }
+R : RegularRoom d S0 := { omega := Ω, contains := ⋯, injective_derivative := ⋯, native_interior := ⋯ }
+L : ↥Ω → ℂ ≃L[ℝ] ℂ := fun z => matrixEquiv (M ↑z) ⋯
+old : (z : ↥Ω) → Module.Basis (Fin 2) ℝ (DiskNormalQuotient d ↑z) := fun z => C.basis ⟨↑z, ⋯⟩
+b : (z : ↥Ω) → Module.Basis (Fin 2) ℝ (DiskNormalQuotient d ↑z) := fun z => reframeBasis (old z) (L z)
+heq : ∀ (z : ↥Ω) (i : Fin 2), (b z) i = Submodule.Quotient.mk (correctedNativeFrame C M i ↑z)
+hv :
+  ∀ (i : Fin 2), ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨d z, correctedNativeFrame C M i z⟩) (↑C.room.omega ∩ W)
+charts : (z : ↥R.omega) → ImmersionChart d ↑z := roomCharts hd R
+this✝¹ : FiberBundle ℂ (NormalFiber d ↑Ω) := normalFiberBundle hd (↑Ω) charts
+this✝ : VectorBundle ℝ ℂ (NormalFiber d ↑Ω) := normalVectorBundle hd (↑Ω) charts
+this : ContMDiffVectorBundle ∞ ℂ (NormalFiber d ↑Ω) IPlane := quotient_contMDiffVectorBundle hd Ω charts
+i : Fin 2
+z : ↑↑Ω
+hb : (fun y => ⟨y, (b y) i⟩) = fun y => ⟨y, Submodule.Quotient.mk (correctedNativeFrame C M i ↑y)⟩
+⊢ ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z

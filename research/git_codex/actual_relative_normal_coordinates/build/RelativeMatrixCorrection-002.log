@@ -1,0 +1,97 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeMatrixCorrection.lean:69:15: error: don't know how to synthesize implicit argument `n`
+  @ContDiffAt.contMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ →L[ℝ] ℂ)
+    ContinuousLinearMap.toNormedAddCommGroup ContinuousLinearMap.toNormedSpace (ℂ →L[ℝ] ℂ)
+    ContinuousLinearMap.toNormedAddCommGroup ContinuousLinearMap.toNormedSpace ?m.546 ContinuousLinearMap.inverse (↑L)
+    (contDiffAt_map_inverse L)
+context:
+K A U : Set ℂ
+hK : IsCompact K
+hA : IsClosed A
+hU : IsOpen U
+hAU : A ⊆ U
+f g : ℂ → NormalMatrix
+hf : Continuous f
+hg : ContMDiffOn IPlane 𝓘(ℝ, NormalMatrix) ∞ g U
+hfg : EqOn f g A
+hfinv : ∀ z ∈ K, Bijective ⇑(f z)
+hopen : IsOpen {M | IsUnit M}
+himage : f '' K ⊆ {M | IsUnit M}
+ε : ℝ
+hε : 0 < ε
+hnear : thickening ε (f '' K) ⊆ {M | IsUnit M}
+h : ℂ → NormalMatrix
+hsmooth : ContMDiff IPlane 𝓘(ℝ, NormalMatrix) ∞ h
+hmatch : EqOn h g A
+hclose : ∀ (z : ℂ), dist (h z) (f z) < ε
+W : Set ℂ := ⋯
+hW : IsOpen W
+hKW : K ⊆ W
+z : ℂ
+hz : z ∈ W
+hbij : Bijective ⇑(h z)
+L : ℂ ≃L[ℝ] ℂ := ⋯
+he : ↑L = h z
+⊢ ℕ∞ω
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeMatrixCorrection.lean:69:16: error: don't know how to synthesize implicit argument `n`
+  @contDiffAt_map_inverse ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup
+    instInnerProductSpaceRealComplex.toNormedSpace ℂ Complex.instNormedAddCommGroup
+    instInnerProductSpaceRealComplex.toNormedSpace ?m.546 Complex.instCompleteSpace L
+context:
+K A U : Set ℂ
+hK : IsCompact K
+hA : IsClosed A
+hU : IsOpen U
+hAU : A ⊆ U
+f g : ℂ → NormalMatrix
+hf : Continuous f
+hg : ContMDiffOn IPlane 𝓘(ℝ, NormalMatrix) ∞ g U
+hfg : EqOn f g A
+hfinv : ∀ z ∈ K, Bijective ⇑(f z)
+hopen : IsOpen {M | IsUnit M}
+himage : f '' K ⊆ {M | IsUnit M}
+ε : ℝ
+hε : 0 < ε
+hnear : thickening ε (f '' K) ⊆ {M | IsUnit M}
+h : ℂ → NormalMatrix
+hsmooth : ContMDiff IPlane 𝓘(ℝ, NormalMatrix) ∞ h
+hmatch : EqOn h g A
+hclose : ∀ (z : ℂ), dist (h z) (f z) < ε
+W : Set ℂ := ⋯
+hW : IsOpen W
+hKW : K ⊆ W
+z : ℂ
+hz : z ∈ W
+hbij : Bijective ⇑(h z)
+L : ℂ ≃L[ℝ] ℂ := ⋯
+he : ↑L = h z
+⊢ ℕ∞ω
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeMatrixCorrection.lean:69:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeMatrixCorrection.lean:49:58: error: unsolved goals
+K A U : Set ℂ
+hK : IsCompact K
+hA : IsClosed A
+hU : IsOpen U
+hAU : A ⊆ U
+f g : ℂ → NormalMatrix
+hf : Continuous f
+hg : ContMDiffOn IPlane 𝓘(ℝ, NormalMatrix) ∞ g U
+hfg : EqOn f g A
+hfinv : ∀ z ∈ K, Bijective ⇑(f z)
+hopen : IsOpen {M | IsUnit M}
+himage : f '' K ⊆ {M | IsUnit M}
+ε : ℝ
+hε : 0 < ε
+hnear : thickening ε (f '' K) ⊆ {M | IsUnit M}
+h : ℂ → NormalMatrix
+hsmooth : ContMDiff IPlane 𝓘(ℝ, NormalMatrix) ∞ h
+hmatch : EqOn h g A
+hclose : ∀ (z : ℂ), dist (h z) (f z) < ε
+W : Set ℂ := {z | IsUnit (h z)}
+hW : IsOpen W
+hKW : K ⊆ W
+z : ℂ
+hz : z ∈ W
+hbij : Bijective ⇑(h z)
+L : ℂ ≃L[ℝ] ℂ := ContinuousLinearEquiv.ofBijective (h z) ⋯ ⋯
+he : ↑L = h z
+⊢ ContMDiffWithinAt IPlane 𝓘(ℝ, NormalMatrix) ∞ (fun z => ContinuousLinearMap.inverse (h z)) W z

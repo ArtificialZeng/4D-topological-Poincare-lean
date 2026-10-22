@@ -1,0 +1,33 @@
+exists_contMDiffSection_forall_mem_convex_of_local.{uE, uH, uM, u_1, u_2} {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) {M : Type uM} [TopologicalSpace M]
+  [ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M] {n : ℕ∞}
+  {F_fiber : Type u_1} [NormedAddCommGroup F_fiber] [NormedSpace ℝ F_fiber] (V : M → Type u_2)
+  [(x : M) → AddCommGroup (V x)] [(x : M) → TopologicalSpace (V x)] [(x : M) → Module ℝ (V x)]
+  [TopologicalSpace (Bundle.TotalSpace F_fiber V)] [FiberBundle F_fiber V] [VectorBundle ℝ F_fiber V]
+  (t : (x : M) → Set (V x)) (ht_conv : ∀ (x : M), Convex ℝ (t x))
+  (Hloc :
+    ∀ (x₀ : M),
+      ∃ U_x₀ ∈ 𝓝 x₀, ∃ s_loc, ContMDiffOn I (I.prod 𝓘(ℝ, F_fiber)) ↑n (T% s_loc) U_x₀ ∧ ∀ y ∈ U_x₀, s_loc y ∈ t y) :
+  ∃ s, ∀ (x : M), s x ∈ t x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:35:7: error(lean.unknownIdentifier): Unknown identifier `exists_contDiff_forall_mem_convex_of_local`
+exists_contMDiffMap_forall_mem_convex_of_local.{uE, uH, uM, uF} {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {F : Type uF} [NormedAddCommGroup F] [NormedSpace ℝ F] {H : Type uH} [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
+  {M : Type uM} [TopologicalSpace M] [ChartedSpace H M] [FiniteDimensional ℝ E] [IsManifold I ∞ M] [SigmaCompactSpace M]
+  [T2Space M] {t : M → Set F} {n : ℕ∞} (ht : ∀ (x : M), Convex ℝ (t x))
+  (Hloc : ∀ (x : M), ∃ U ∈ 𝓝 x, ∃ g, ContMDiffOn I 𝓘(ℝ, F) (↑n) g U ∧ ∀ y ∈ U, g y ∈ t y) : ∃ g, ∀ (x : M), g x ∈ t x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:37:7: error(lean.unknownIdentifier): Unknown identifier `Bundle.contMDiff_snd`
+contMDiff_snd.{u_1, u_2, u_3, u_4, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_8} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {G : Type u_9} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [TopologicalSpace N]
+  [ChartedSpace G N] {n : ℕ∞ω} : ContMDiff (I.prod J) J n Prod.snd
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:39:7: error(lean.unknownIdentifier): Unknown identifier `contDiff_iff_contMDiff`
+ContMDiffSection.contMDiff.{u_1, u_2, u_3, u_4, u_5, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {n : ℕ∞ω} {V : M → Type u_6} [TopologicalSpace (Bundle.TotalSpace F V)] [(x : M) → TopologicalSpace (V x)]
+  [FiberBundle F V] (s : Cₛ^n⟮I; F, V⟯) : ContMDiff I (I.prod 𝓘(𝕜, F)) n fun x => ⟨x, s x⟩
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:41:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffSection.contMDiff_section`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:42:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_setOf_isUnit`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:43:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isOpen_setOf_isInvertible`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_coordinates/source/RelativeAPI.lean:44:7: error(lean.unknownIdentifier): Unknown constant `IsOpen.exists_contDiff_support_subset`
