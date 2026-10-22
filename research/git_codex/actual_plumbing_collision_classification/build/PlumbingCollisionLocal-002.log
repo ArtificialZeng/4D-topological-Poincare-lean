@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionLocal.lean:63:2: error: 'change' tactic failed, pattern
+  (G.jets.left i).change.Lambda 0 ∈ (P.normal_form i).chart.target
+is not definitionally equal to target
+  (G.jets.left i).change.Lambda (branchRelative (↑↑i).1 ((↑↑i).1, 0)) ∈ (P.normal_form i).chart.target
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionLocal.lean:71:2: error: 'change' tactic failed, pattern
+  ((G.jets.right i).change.Lambda 0).swap ∈ (P.normal_form i).chart.target
+is not definitionally equal to target
+  ((G.jets.right i).change.Lambda (branchRelative (↑↑i).2 ((↑↑i).2, 0))).swap ∈ (P.normal_form i).chart.target
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionLocal.lean:89:6: error: Type mismatch: After simplification, term
+  hl
+ has type
+  @Eq X (G.H p) (H0 (P.normal_form i) ((G.jets.left i).change.Lambda (p.1 - (↑↑i).1, p.2)))
+but is expected to have type
+  @Eq X (G.H p) (H0 (P.normal_form i) ((G.jets.left i).change.Lambda (branchRelative (↑↑i).1 p)))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionLocal.lean:91:6: error: Type mismatch: After simplification, term
+  hr
+ has type
+  @Eq X (G.H q) (H1 (P.normal_form i) ((G.jets.right i).change.Lambda (q.1 - (↑↑i).2, q.2)))
+but is expected to have type
+  @Eq X (G.H q) (H1 (P.normal_form i) ((G.jets.right i).change.Lambda (branchRelative (↑↑i).2 q)))

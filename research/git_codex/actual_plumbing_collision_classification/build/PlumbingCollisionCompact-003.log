@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionCompact.lean:67:33: error: Application type mismatch: The argument
+  hcf
+has type
+  ContinuousAt Prod.fst ((x, 0), y, 0)
+but is expected to have type
+  ContinuousAt (Prod.mk x) 0
+in the application
+  ContinuousAt.comp hcontx hcf
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionCompact.lean:67:58: error: Application type mismatch: The argument
+  hcs
+has type
+  ContinuousAt Prod.snd ((x, 0), y, 0)
+but is expected to have type
+  ContinuousAt (Prod.mk y) 0
+in the application
+  ContinuousAt.comp hconty hcs
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification/source/PlumbingCollisionCompact.lean:69:8: error: Type mismatch: After simplification, term
+  hcomp
+ has type
+  ContinuousAt (fun (x_1 : ℂ) => (G.H (x, x_1), G.H (y, x_1))) 0
+but is expected to have type
+  ContinuousAt (fun (pq : Ambient × Ambient) => (G.H pq.1, G.H pq.2)) ((x, 0), y, 0)
