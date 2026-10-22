@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:16:26: error(lean.unknownIdentifier): Unknown identifier `IsolatedDoublePointPacket`
+
+Note: It is not possible to treat `IsolatedDoublePointPacket` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:20:37: warning: Variable name `G` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _G
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:25:2: warning: Unused tactic linter: `have he : Injective (fun l : FiniteKinkPorts.Label n => (ι.symm l.1, l.2)) :=
+  by
+  intro i j h
+  exact Prod.ext (ι.symm.injective (congrArg Prod.fst h)) (congrArg Prod.snd h)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:28:2: warning: Unused tactic linter: `constructor` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:29:2: warning: Unused tactic linter: `·
+  intro i j hij
+  by_contra hn
+  have hn' : (ι.symm i.1, i.2) ≠ (ι.symm j.1, j.2) := fun h => hn (he h)
+  have hdis := actual_source_disjoint G hn'
+  have hmem :
+    ActualPlumbingCutPresentation.center (ι.symm i.1, i.2) ∈
+      Metric.closedBall (ActualPlumbingCutPresentation.center (ι.symm i.1, i.2)) G.delta :=
+    Metric.mem_closedBall_self G.delta_pos.le
+  exact Set.disjoint_left.mp hdis hmem (by rw [← hij]; exact hmem)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:37:2: warning: Unused tactic linter: `·
+  intro l
+  apply
+    source_interior_radius G (a := G.delta / 2) ⟨by linarith [G.delta_pos], by linarith [G.delta_pos]⟩ (ι.symm l.1, l.2)
+  simp only [dist_self]
+  linarith [G.delta_pos]` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:25:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:28:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:29:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:37:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:63:2: warning: Unused tactic linter: `obtain ⟨hp, hpint⟩ := same_G_actual_center_inputs G n ι` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:64:2: warning: Unused tactic linter: `exact actual_original_lens_rooms_with_frontier n _ hp hpint G.delta G.delta_pos` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:63:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:64:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

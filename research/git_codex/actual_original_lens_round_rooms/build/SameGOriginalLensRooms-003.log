@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:29:79: error: Application type mismatch: The argument
+  h
+has type
+  (fun l => (ι.symm l.1, l.2)) i = (fun l => (ι.symm l.1, l.2)) j
+but is expected to have type
+  i = j
+in the application
+  congrArg Prod.snd h
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:38:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun l => ActualPlumbingCutPresentation.center (ι.symm l.1, l.2)) j
+in the target expression
+  ActualPlumbingCutPresentation.center (ι.symm i.1, i.2) ∈
+    Metric.closedBall (ActualPlumbingCutPresentation.center (ι.symm j.1, j.2)) G.delta
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+P : IsolatedDoublePointPacket d complexLens
+G : CompatiblePlumbingData d complexLens P
+n : ℕ
+ι : ↑P.representatives ≃ Fin n
+he : Injective fun l => (ι.symm l.1, l.2)
+i j : FiniteKinkPorts.Label n
+hij :
+  (fun l => ActualPlumbingCutPresentation.center (ι.symm l.1, l.2)) i =
+    (fun l => ActualPlumbingCutPresentation.center (ι.symm l.1, l.2)) j
+hn : ¬i = j
+hn' : (ι.symm i.1, i.2) ≠ (ι.symm j.1, j.2)
+hdis :
+  (fun l k =>
+      Disjoint (Metric.closedBall (ActualPlumbingCutPresentation.center l) G.delta)
+        (Metric.closedBall (ActualPlumbingCutPresentation.center k) G.delta))
+    (ι.symm i.1, i.2) (ι.symm j.1, j.2)
+hmem :
+  ActualPlumbingCutPresentation.center (ι.symm i.1, i.2) ∈
+    Metric.closedBall (ActualPlumbingCutPresentation.center (ι.symm i.1, i.2)) G.delta
+⊢ ActualPlumbingCutPresentation.center (ι.symm i.1, i.2) ∈
+    Metric.closedBall (ActualPlumbingCutPresentation.center (ι.symm j.1, j.2)) G.delta
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/SameGOriginalLensRooms.lean:51:6: warning: Variable name `ha` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ha
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`

@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/ActualFirstReflectedCorrections.lean:41:6: error: Type mismatch: After simplification, term
+  hxi
+ has type
+  dist x (q i) < d
+but is expected to have type
+  dist ?a (euclideanCoordinates (FiniteKinkPorts.outerRadius n • stripF (p i))) < d
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/ActualFirstReflectedCorrections.lean:42:6: error: Type mismatch: After simplification, term
+  hxj
+ has type
+  dist x (q j) < d
+but is expected to have type
+  dist ?a (euclideanCoordinates (FiniteKinkPorts.outerRadius n • stripF (p j))) < d
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/ActualFirstReflectedCorrections.lean:36:93: error: unsolved goals
+case a
+n : ℕ
+p : FiniteKinkPorts.Label n → ℂ
+hp : Injective p
+hpint : ∀ (l : FiniteKinkPorts.Label n), p l ∈ interior complexLens
+R : ℝ := ⋯
+hR : 0 < R
+q : FiniteKinkPorts.Label n → ℂ := ⋯
+d ρ : ℝ
+hd : 0 < d
+hρ : 0 < ρ
+hroom : ∀ (l : FiniteKinkPorts.Label n), Metric.closedBall (p l) ρ ⊆ interior complexLens
+hVU :
+  ∀ (l : FiniteKinkPorts.Label n),
+    Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d ⊆
+      Metric.ball 0 (FiniteKinkPorts.outerRadius n)
+hdis :
+  Pairwise fun i j =>
+    Disjoint (Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) i)) d)
+      (Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) j)) d)
+hinputs :
+  ∀ (l : FiniteKinkPorts.Label n),
+    Metric.closedBall 0 ρ ⊆ (euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).source ∧
+      Metric.closedBall 0 ρ ⊆
+          (euclideanReflectedChart ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).source ∧
+        IsOpen (Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d) ∧
+          ↑(euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).toPartialEquiv '' Metric.closedBall 0 ρ ⊆
+              Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d ∧
+            ↑(euclideanReflectedChart ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).toPartialEquiv ''
+                  Metric.closedBall 0 ρ ⊆
+                Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d ∧
+              (∀ t ∈ Icc 0 1,
+                  (1 - t) • ↑(euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).toPartialEquiv 0 +
+                      t •
+                        ↑(euclideanReflectedChart
+                                ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).toPartialEquiv
+                          0 ∈
+                    Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d) ∧
+                0 <
+                  (fderiv ℝ (↑(euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).toPartialEquiv) 0).det *
+                    (fderiv ℝ
+                        (↑(euclideanReflectedChart
+                              ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).toPartialEquiv)
+                        0).det
+hVUC : ∀ (l : FiniteKinkPorts.Label n), Metric.ball (q l) d ⊆ Metric.ball 0 R
+i j : FiniteKinkPorts.Label n
+hij : i ≠ j
+x : ℂ
+hxi : x ∈ Metric.ball (q i) d
+hxj : x ∈ Metric.ball (q j) d
+⊢ EuclideanSpace ℝ (Fin 2)
