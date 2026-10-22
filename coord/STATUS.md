@@ -1,3 +1,8 @@
+# Actual progress checkpoint — 2026-10-22T21:17:08.903766+00:00
+
+Latest report: coord/milestones/PROGRESS-20261023-051708.md. Full theorem INCOMPLETE. Original signed normalization/global assembly12f7c2ca, same-map actual compatible datafa179917, original native sheet indexba52d2b3 are author-compiled/std3. Finite full-marked-core successor dispatchedaa1f5c96 with real runner66546; first author activity pending. Claude-Q actual UI proofs/probes progressing; no permission wait. DeepSeek no new call. Historical53% planning estimate unchanged; not verified theorem coverage.
+
+---
 # Actual main-chain observation — 2026-10-22T20:59:41.080207+00:00
 
 Author-compiled fixed candidates: genuine source-normal transport0fc8b9587 ALL14; actual global signed collision classificationd6350fa0 ALL20; original incoming immersed cap8af1298f ALL7 consuming Claude4a0dad20c. Embedded caps/Whitney/DET/infinite Casson and actual SAME-W cancellation/product remain OPEN. Root original level internally-oriented signed normalization Core001 passed; new full global consumer in progress, no full scope acceptance yet. C2 exact new original sphere derivative/index Target001 passed and actual source work observed (runner64011); prior orientation not redone. Claude-Q frozen2b8c59692 and actual homogeneous-map source/probe/UI work, no permission wait. C1 previous writer ended and host sealed; DeepSeek no new call. Internal authors construct SAME-F compatible data and genuine compression-sphere next geometry; one scoped semantic review of the substantial global signed-collision milestone. Historical percentages unchanged. Handoff: coord/handoffs/ACTUAL-SIGNED-GEOMETRY-20261022T205941Z.json.
