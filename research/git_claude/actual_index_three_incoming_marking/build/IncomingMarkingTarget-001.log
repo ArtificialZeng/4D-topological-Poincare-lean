@@ -1,0 +1,135 @@
+def Poincare4D.ActualIndexThreeIncomingMarking.IncomingParameter : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    {c ρ : ℝ} →
+                      Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) → F.interior.k ↑p = 3 → ℝ → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F {c ρ} A p hk3 κ =>
+  ∃ Θ,
+    (∀ (q : ↑(Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p)),
+        ↑(Θ q).1 = (Poincare4D.ActualIndexThreeIncomingMarking.negTransport3 hk3) ↑(↑q).1 ∧
+          ↑(Θ q).2 = κ • (Poincare4D.ActualIndexThreeIncomingMarking.posTransport3 hk3) ↑(↑q).2) ∧
+      (∀ (w : DifferentialGeometry.Topology.CellBoundary 3 × ↑(Metric.closedBall 0 κ)),
+          ↑(↑(Θ.symm w)).1 = (Poincare4D.ActualIndexThreeIncomingMarking.negTransport3 hk3).symm ↑w.1 ∧
+            ↑(↑(Θ.symm w)).2 = κ⁻¹ • (Poincare4D.ActualIndexThreeIncomingMarking.posTransport3 hk3).symm ↑w.2) ∧
+        (∀ (q : ↑(Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p)),
+            A.cut.allCellMap ⟨Sum.inl p, ↑q⟩ =
+              ↑(F.interior.D ↑p).χ
+                (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+                  Poincare4D.ActualIndexThreeIncomingMarking.three_le_five (√(‖↑(Θ q).2‖ ^ 2 + A.b / 2) • ↑(Θ q).1)
+                  ↑(Θ q).2)) ∧
+          ∀ (w : DifferentialGeometry.Topology.CellBoundary 3 × ↑(Metric.closedBall 0 κ))
+            (h :
+              ↑(F.interior.D ↑p).χ
+                  (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+                    Poincare4D.ActualIndexThreeIncomingMarking.three_le_five (√(‖↑w.2‖ ^ 2 + A.b / 2) • ↑w.1) ↑w.2) ∈
+                A.cut.lowerSet),
+            A.cut.lowerCopy
+                ⟨↑(F.interior.D ↑p).χ
+                    (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+                      Poincare4D.ActualIndexThreeIncomingMarking.three_le_five (√(‖↑w.2‖ ^ 2 + A.b / 2) • ↑w.1) ↑w.2),
+                  h⟩ =
+              A.cut.cellCopy ⟨Sum.inl p, ↑(Θ.symm w)⟩
+def Poincare4D.ActualIndexThreeIncomingMarking.indexThreeIncomingTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] → [T2Space P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N}
+    [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] [T2Space P] =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ {c₂ : ℝ},
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c →
+            ∀ (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hk3 : F.interior.k ↑p = 3) (η : ℝ),
+              0 < η →
+                ∃ C S,
+                  (∀ (z : C.scales.cut.adjunction),
+                      ↑(C.homeo z) =
+                        S.endpointHomeomorph
+                          ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph C.scales)
+                              ((C.scales.cut.unionHomeomorph ⋯) z))) ∧
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                        g x ≤ c - C.scales.b → S.endpointHomeomorph x = x ∧ S.endpointHomeomorph.symm x = x) ∧
+                      C.ρ ≤ η ∧
+                        C.scales.b ≤ η ∧
+                          C.scales.cut.δ = C.scales.b / 4 ∧
+                            (C.scales.cut.d (Sum.inl p)).δ = C.scales.b / 4 ∧
+                              (C.scales.cut.d (Sum.inl p)).R =
+                                  Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p) ∧
+                                (C.scales.cut.d (Sum.inl p)).e = 1 ∧
+                                  0 <
+                                      Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p) *
+                                        (C.scales.cut.d (Sum.inl p)).s ∧
+                                    (∀ (m : DifferentialGeometry.Topology.Morse.MorseModel 5),
+                                        ↑(C.scales.DI p).χ m = ↑(F.interior.D ↑p).χ m) ∧
+                                      (∀ (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+                                          C.scales.cut.allCellMap ⟨Sum.inl p, q⟩ =
+                                            ↑(F.interior.D ↑p).χ
+                                              (DifferentialGeometry.Topology.Morse.CellAttachment.recombine ⋯
+                                                (√(C.scales.b / 2 +
+                                                      (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                              (F.interior.D ↑p) *
+                                                            (C.scales.cut.d (Sum.inl p)).s) ^
+                                                          2 *
+                                                        ‖↑q.2‖ ^ 2) •
+                                                  ↑q.1)
+                                                ((Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                      (F.interior.D ↑p) *
+                                                    (C.scales.cut.d (Sum.inl p)).s) •
+                                                  ↑q.2))) ∧
+                                        (∀ (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+                                            g (C.scales.cut.allCellMap ⟨Sum.inl p, q⟩) =
+                                              c - C.scales.b / 4 +
+                                                (C.scales.b / 4 +
+                                                    (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                              (F.interior.D ↑p) *
+                                                            (C.scales.cut.d (Sum.inl p)).s) ^
+                                                          2 *
+                                                        ‖↑q.2‖ ^ 2 /
+                                                      2) *
+                                                  (1 - ‖↑q.1‖ ^ 2)) ∧
+                                          (∀ (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+                                              q ∈ Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p ↔
+                                                C.scales.cut.allCellMap ⟨Sum.inl p, q⟩ ∈ C.scales.cut.lowerSet) ∧
+                                            (∀ q ∈ Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p,
+                                                g (C.scales.cut.allCellMap ⟨Sum.inl p, q⟩) = C.lowerCut) ∧
+                                              (∀ q ∈ Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p,
+                                                  ∀
+                                                    (h :
+                                                      C.scales.cut.allCellMap ⟨Sum.inl p, q⟩ ∈ C.scales.cut.lowerSet),
+                                                    C.scales.cut.cellCopy ⟨Sum.inl p, q⟩ =
+                                                      C.scales.cut.lowerCopy
+                                                        ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, h⟩) ∧
+                                                (∀ q ∈ Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p,
+                                                    ∀
+                                                      (h :
+                                                        C.scales.cut.allCellMap ⟨Sum.inl p, q⟩ ∈ C.scales.cut.lowerSet),
+                                                      ↑(C.homeo (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩)) =
+                                                        S.endpointHomeomorph
+                                                          ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph
+                                                                C.scales)
+                                                              ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩)) ∧
+                                                  (∀ q ∈ Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c p,
+                                                      ‖↑q.2‖ = 1 →
+                                                        g ↑(C.homeo (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩)) =
+                                                          C.upperCut) ∧
+                                                    Poincare4D.ActualIndexThreeIncomingMarking.IncomingParameter F
+                                                      C.scales p hk3
+                                                      (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                          (F.interior.D ↑p) *
+                                                        (C.scales.cut.d (Sum.inl p)).s)
