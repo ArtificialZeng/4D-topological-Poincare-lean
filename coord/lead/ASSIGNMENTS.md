@@ -1,3 +1,14 @@
+# 当前实际任务归属 — 2026-10-22T22:19:20.284298+00:00
+
+- Root：actual_fixed_sheet_finite_preparation，精确目标Target001已编译，公共参数球与最终装配在做。
+- C2：actual_fixed_sheet_finite_choice，runner73812实际存活；Main/raw/ALL21成功，交接整理。原圆柱任务已结束提交6dfeefbf4。
+- 内部原环面作者：actual_retained_torus_transverse_meeting，原参数和真实局部diffeo已编译，实际切平面/横截consumer在做。
+- 有限覆盖作者：已提交9040ca494并释放CD index；本轮只读报告差分完成，没有新数学任务。
+- 整球独立审查：31ccd1ce5已完成，原浸入球bounded PASS；不承认embedded/dual。
+- Claude-Q：CL-ACTUAL-REFERENCE-MARKED-FACE-UNION；GitACK76f121f4e，目标冻结eb8ae1479，完整证明仍在进行。
+- Claude-L、C1/C3/C4和DeepSeek旧包：本轮未新调用，不计作活动作者。保留所有成果/WIP和锁。
+
+---
 # Current actual proof ownership — 2026-10-22T21:33:34.988018+00:00
 
 - Root: original same-Z full-marked finite-core313e8a4a proved; scoped milestone review underway; next original geometry/interface work.
