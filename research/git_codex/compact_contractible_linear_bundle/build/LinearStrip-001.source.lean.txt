@@ -1,0 +1,45 @@
+import LinearBundleTarget
+import ClassifyingBundles.NumerableBundle
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Bundle Set Function Filter Topology unitInterval
+namespace Poincare4D.CompactContractibleLinearBundle
+variable {B : Type*} [TopologicalSpace B] (E : B → Type*)
+  [∀ b, AddCommGroup (E b)] [∀ b, Module ℝ (E b)]
+  [∀ b, TopologicalSpace (E b)] [TopologicalSpace (TotalSpace ℂ E)]
+
+/-- A local trivialization with its linearity retained explicitly. -/
+def LinearTrivialOn (u : Set B) : Prop :=
+  ∃ e : Trivialization ℂ (π ℂ E), e.baseSet = u ∧ e.IsLinear ℝ
+
+lemma linear_restr (e : Trivialization ℂ (π ℂ E)) [e.IsLinear ℝ]
+    (u : Set B) (hu : IsOpen u) : (e.restrOpen u hu).IsLinear ℝ := by
+  constructor
+  intro b hb
+  exact e.linear ℝ hb.1
+
+lemma linear_union (e e' : Trivialization ℂ (π ℂ E))
+    [e.IsLinear ℝ] [e'.IsLinear ℝ]
+    (h : (π ℂ E ⁻¹' (e.baseSet ∩ e'.baseSet)).EqOn e e') :
+    (e.union e' h).IsLinear ℝ := by
+  constructor
+  intro b hb
+  by_cases he : b ∈ e.baseSet
+  · convert e.linear ℝ he using 1
+    ext v
+    simp [Trivialization.union, OpenPartialHomeomorph.union, Trivialization.source_eq, he]
+  · have he' : b ∈ e'.baseSet := hb.resolve_left he
+    convert e'.linear ℝ he' using 1
+    ext v
+    simp [Trivialization.union, OpenPartialHomeomorph.union, Trivialization.source_eq, he]
+
+lemma LinearTrivialOn.restrict {u v : Set B} (h : LinearTrivialOn E u)
+    (hv : IsOpen v) (hvu : v ⊆ u) : LinearTrivialOn E v := by
+  obtain ⟨e,he,hl⟩ := h
+  letI := hl
+  exact ⟨e.restrOpen v hv, by simp [Trivialization.restrOpen,he,inter_eq_right.mpr hvu],
+    linear_restr E e v hv⟩
+
+end Poincare4D.CompactContractibleLinearBundle

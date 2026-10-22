@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:30:2: error: unsolved goals
+B : Type u_1
+inst✝⁶ : TopologicalSpace B
+E : B → Type u_2
+inst✝⁵ : (b : B) → AddCommGroup (E b)
+inst✝⁴ : (b : B) → Module ℝ (E b)
+inst✝³ : (b : B) → TopologicalSpace (E b)
+inst✝² : TopologicalSpace (TotalSpace ℂ E)
+e e' : Trivialization ℂ TotalSpace.proj
+inst✝¹ : Trivialization.IsLinear ℝ e
+inst✝ : Trivialization.IsLinear ℝ e'
+h : EqOn (↑e) (↑e') (TotalSpace.proj ⁻¹' (e.baseSet ∩ e'.baseSet))
+b : B
+hb : b ∈ (e.union e' h).baseSet
+he : b ∈ e.baseSet
+v : E b
+⊢ (↑(e.piecewise e'.toPartialEquiv e.source e.target ⋯ ⋯) { proj := b, snd := v }).2 = (↑e { proj := b, snd := v }).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:33:2: error: unsolved goals
+B : Type u_1
+inst✝⁶ : TopologicalSpace B
+E : B → Type u_2
+inst✝⁵ : (b : B) → AddCommGroup (E b)
+inst✝⁴ : (b : B) → Module ℝ (E b)
+inst✝³ : (b : B) → TopologicalSpace (E b)
+inst✝² : TopologicalSpace (TotalSpace ℂ E)
+e e' : Trivialization ℂ TotalSpace.proj
+inst✝¹ : Trivialization.IsLinear ℝ e
+inst✝ : Trivialization.IsLinear ℝ e'
+h : EqOn (↑e) (↑e') (TotalSpace.proj ⁻¹' (e.baseSet ∩ e'.baseSet))
+b : B
+hb : b ∈ (e.union e' h).baseSet
+he : b ∉ e.baseSet
+he' : b ∈ e'.baseSet
+v : E b
+⊢ (↑(e.piecewise e'.toPartialEquiv e.source e.target ⋯ ⋯) { proj := b, snd := v }).2 = (↑e' { proj := b, snd := v }).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:32:87: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Trivialization.union, OpenPartialHomeomorph.union, Trivialization.source_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:36:87: warning: This simp argument is unused:
+  he
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Trivialization.union, OpenPartialHomeomorph.union, Trivialization.source_eq]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`

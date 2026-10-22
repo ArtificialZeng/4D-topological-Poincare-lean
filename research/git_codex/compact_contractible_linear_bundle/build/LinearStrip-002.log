@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:33:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (j : TotalSpace ℂ E) → Decidable (j ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:38:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  (j : TotalSpace ℂ E) → Decidable (j ∈ e.source)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:121:4: error: unsolved goals
+case refine_2.refine_2
+B : Type u_1
+inst✝⁵ : TopologicalSpace B
+E : B × ↑I → Type u_3
+inst✝⁴ : TopologicalSpace (TotalSpace ℂ E)
+inst✝³ : (b : B × ↑I) → AddCommGroup (E b)
+inst✝² : (b : B × ↑I) → Module ℝ (E b)
+inst✝¹ : (b : B × ↑I) → TopologicalSpace (E b)
+inst✝ : IsFiberBundle ℂ E
+u : Set B
+hu : IsOpen[inst✝⁵] u
+hu' : ∀ (t : ↑I), ∃ w ∈ 𝓝 t, IsOpen w ∧ LinearTrivialOn E (u ×ˢ w)
+t t' : ↑I
+ht : t' < t
+v₁ : Set ↑I
+hv₁ : IsOpen v₁
+v₂ : Set ↑I
+hv₂ : IsOpen v₂
+hv₁' : Iic t' ⊆ v₁
+hv₂' : Icc t' t ⊆ v₂
+e₁ : Trivialization ℂ TotalSpace.proj
+he₁ : e₁.baseSet = u ×ˢ v₁
+hl₁ : Trivialization.IsLinear ℝ e₁
+e₂ : Trivialization ℂ TotalSpace.proj
+he₂ : e₂.baseSet = u ×ˢ v₂
+hl₂ : Trivialization.IsLinear ℝ e₂
+this✝ : Trivialization.IsLinear ℝ e₁ := hl₁
+this : Trivialization.IsLinear ℝ e₂ := hl₂
+e₂' : Trivialization ℂ TotalSpace.proj :=
+  { toFun := fun x => Prod.map id (e₂.coordChange e₁ (x.proj.1, min t' x.proj.2)) (↑e₂ x),
+    invFun := fun x => e₂.invFun (Prod.map id (e₁.coordChange e₂ (x.1.1, min t' x.1.2)) x), source := e₂.source,
+    target := e₂.target, map_source' := ⋯, map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯, continuousOn_toFun := ⋯,
+    continuousOn_invFun := ⋯, open_source := ⋯, open_target := ⋯, baseSet := e₂.baseSet, open_baseSet := ⋯,
+    source_eq := ⋯, target_eq := ⋯, proj_toFun := ⋯ }
+x : TotalSpace ℂ E
+hx : x ∈ TotalSpace.proj ⁻¹' u ×ˢ (Iio t' ∩ v₂)
+⊢ (x.proj.1 = (↑e₂' x).1.1 ∧ x.proj.2 = (↑e₂' x).1.2) ∧ (↑e₁ x).2 = (↑e₂' x).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:115:27: warning: This simp argument is unused:
+  mem_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [he₂, he₁] at hb ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:122:6: warning: This simp argument is unused:
+  show x ∈ e₂.source by grind [e₂.source_eq]
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.ext_iff, show x ∈ e₁.source by grind [e₁.source_eq], show x.1.2 ≤ t' by grind,
+    show x.proj ∈ e₂.baseSet by grind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:122:50: warning: This simp argument is unused:
+  show x.1.2 ≤ t' by grind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.ext_iff, show x ∈ e₁.source by grind [e₁.source_eq], show x ∈ e₂.source by grind [e₂.source_eq],
+    show x.proj ∈ e₂.baseSet by grind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearStrip.lean:123:6: warning: This simp argument is unused:
+  show x.proj ∈ e₂.baseSet by grind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.ext_iff, show x ∈ e₁.source by grind [e₁.source_eq], show x ∈ e₂.source by grind [e₂.source_eq],
+    show x.1.2 ≤ t' by grind]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
