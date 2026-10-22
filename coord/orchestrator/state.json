@@ -1593331,6 +1593331,19 @@
       "at": "2026-10-22T13:40:34.042053+00:00",
       "kind": "actual_hard_chain_runtime_checkpoint",
       "observed_at": "2026-10-22T13:40:33.128342+00:00"
+    },
+    {
+      "at": "2026-10-22T13:45:11.924389+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-945a64cc5b174424a3ec04304377dec0",
+      "reason": "Author compiled 39509ad98f056b6c8eae7a11bdf5f487691ea997"
+    },
+    {
+      "at": "2026-10-22T13:45:11.924396+00:00",
+      "kind": "author_compiled",
+      "task": "DS-210-RECTANGLE-GAUGE",
+      "candidate_sha": "39509ad98f056b6c8eae7a11bdf5f487691ea997",
+      "record_sha256": "506b73020a7b374193e3e6e37163d74cf51199ce1391ea5907350d27e5674008"
     }
   ],
   "milestones": [
@@ -1594323,7 +1594336,7 @@
       "deepseek": 5
     }
   },
-  "updated_at": "2026-10-22T13:37:12.393885+00:00",
+  "updated_at": "2026-10-22T13:45:11.924428+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1644664,7 +1644677,7 @@
     "DS-210-RECTANGLE-GAUGE": {
       "id": "DS-210-RECTANGLE-GAUGE",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "status": "READY",
       "spec_approved": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1644690,21 +1644703,159 @@
         "pins_sha256": "205d60fb90a4fe27eb650ef145104a0cac143cbf678a94cae6a3caf59d8b505b",
         "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
       },
-      "next_step": "Development pull claim development-pull-945a64cc5b174424a3ec04304377dec0",
+      "next_step": "Feed the three scalar clauses into the separate DS209 rectangle-frontier/homeomorphism and radial-homotopy continuation; no full excision is claimed here.",
       "created_at": "2026-10-22T13:37:07.137042+00:00",
       "development_dependency_pins": [],
-      "updated_at": "2026-10-22T13:37:10.519885+00:00",
+      "updated_at": "2026-10-22T13:45:11.924393+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-945a64cc5b174424a3ec04304377dec0",
           "at": "2026-10-22T13:37:10.519887+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 39509ad98f056b6c8eae7a11bdf5f487691ea997",
+          "at": "2026-10-22T13:45:11.924383+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-22T13:45:11.924394+00:00"
         }
-      ]
+      ],
+      "development_candidates": {
+        "DS-210-RECTANGLE-GAUGE": {
+          "39509ad98f056b6c8eae7a11bdf5f487691ea997": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-210-RECTANGLE-GAUGE",
+            "candidate_sha": "39509ad98f056b6c8eae7a11bdf5f487691ea997",
+            "base_sha": "93b2bb435e7cf6441de4342cb239748aa3552d5f",
+            "sources": {
+              "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeTarget.lean": "a11ebb309a8eae9e958a501a8b7228f6b2fa7c89aa6baf959294ed0786706370",
+              "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeCore.lean": "1f3b0127bbae8c3a7a52f861b249fc690f8763aedd47727f8295f4074869078e",
+              "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeConsumers.lean": "95eff9714101e769e1355ddc3a7c438ed0d00369a9e5171ab662bc3c8a0ef74d",
+              "research/git_deepseek/DS-210-rectangle-gauge/AuditRectangleGauge.lean": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9"
+            },
+            "build": {
+              "module": "AuditRectangleGauge",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "-DautoImplicit=false",
+                "-DmaxHeartbeats=8000000",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/AuditRectangleGauge.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/objects/AuditRectangleGauge.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge",
+              "started_at": "2026-10-22T13:42:49.717941+00:00",
+              "finished_at": "2026-10-22T13:44:02.250100+00:00",
+              "exit_code": 0,
+              "raw_exit_code": 0,
+              "watchdog_reason": null,
+              "peak_rss_bytes": 4409491456,
+              "timed_out": false,
+              "source_sha256": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+              "source_sha256_after": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.source.lean.txt",
+              "source_snapshot_sha256": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.log",
+              "log_sha256": "9bc948213c19351a48d945c3e04316e9c1b9b3206612186323e95c941868558f",
+              "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/environment.json",
+              "environment_sha256": "7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c",
+              "environment_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/environment/archive/7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c.json",
+              "environment_sha256_after": "7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c",
+              "wrapper_sha256": "1d5dcc12eeb3ba67fa85ba414f70f8d9a069126f925570c12443b88afbac869f",
+              "error": null,
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/objects/AuditRectangleGauge.olean",
+              "olean_sha256": "12b9af1542444dd20d75c1242a476191da8312ac5d8839f27fbcaa80c04a856d",
+              "inherited_commits": [
+                "2a527d57a7b59ba9219b4e94c54355edb6531a13"
+              ]
+            },
+            "dependency_pins": [],
+            "record_sha256": "506b73020a7b374193e3e6e37163d74cf51199ce1391ea5907350d27e5674008",
+            "recorded_at": "2026-10-22T13:45:11.924354+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-210-RECTANGLE-GAUGE": "39509ad98f056b6c8eae7a11bdf5f487691ea997"
+      },
+      "candidate_sha": "39509ad98f056b6c8eae7a11bdf5f487691ea997",
+      "base_sha": "93b2bb435e7cf6441de4342cb239748aa3552d5f",
+      "host_commit": {
+        "candidate_sha": "39509ad98f056b6c8eae7a11bdf5f487691ea997",
+        "base_sha": "93b2bb435e7cf6441de4342cb239748aa3552d5f",
+        "sources": {
+          "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeTarget.lean": "a11ebb309a8eae9e958a501a8b7228f6b2fa7c89aa6baf959294ed0786706370",
+          "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeCore.lean": "1f3b0127bbae8c3a7a52f861b249fc690f8763aedd47727f8295f4074869078e",
+          "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeConsumers.lean": "95eff9714101e769e1355ddc3a7c438ed0d00369a9e5171ab662bc3c8a0ef74d",
+          "research/git_deepseek/DS-210-rectangle-gauge/AuditRectangleGauge.lean": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9"
+        },
+        "build": {
+          "module": "AuditRectangleGauge",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "-DautoImplicit=false",
+            "-DmaxHeartbeats=8000000",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/AuditRectangleGauge.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/objects/AuditRectangleGauge.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge",
+          "started_at": "2026-10-22T13:42:49.717941+00:00",
+          "finished_at": "2026-10-22T13:44:02.250100+00:00",
+          "exit_code": 0,
+          "raw_exit_code": 0,
+          "watchdog_reason": null,
+          "peak_rss_bytes": 4409491456,
+          "timed_out": false,
+          "source_sha256": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+          "source_sha256_after": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.source.lean.txt",
+          "source_snapshot_sha256": "e348d54ab1d2b54dad66c6a23f087a9730ab095874a77ff782e70cd8fe2274e9",
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.log",
+          "log_sha256": "9bc948213c19351a48d945c3e04316e9c1b9b3206612186323e95c941868558f",
+          "environment": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/environment.json",
+          "environment_sha256": "7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c",
+          "environment_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/environment/archive/7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c.json",
+          "environment_sha256_after": "7a6c01a791f995a07ea720270a55b10c254d7600512f65fdd80e7f1085e3d00c",
+          "wrapper_sha256": "1d5dcc12eeb3ba67fa85ba414f70f8d9a069126f925570c12443b88afbac869f",
+          "error": null,
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/objects/AuditRectangleGauge.olean",
+          "olean_sha256": "12b9af1542444dd20d75c1242a476191da8312ac5d8839f27fbcaa80c04a856d",
+          "inherited_commits": [
+            "2a527d57a7b59ba9219b4e94c54355edb6531a13"
+          ]
+        },
+        "next_step": "Feed the three scalar clauses into the separate DS209 rectangle-frontier/homeomorphism and radial-homotopy continuation; no full excision is claimed here.",
+        "manifest_sha256": "0c3a70092012d600cd53a971de170cb34b63fff58a6d484a12ad92661a683fd8",
+        "committed_files": [
+          "research/git_deepseek/DS-210-rectangle-gauge/FINAL_VERIFICATION.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/HANDOFF.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/REPORT.md",
+          "research/git_deepseek/DS-210-rectangle-gauge/RectangleGaugeCore.lean",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.log",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/AuditRectangleGauge-001.source.lean.txt",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeConsumers-001.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeConsumers-001.log",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeConsumers-001.source.lean.txt",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeCore-001.json",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeCore-001.log",
+          "research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeCore-001.source.lean.txt"
+        ]
+      }
     },
     "development-pull-945a64cc5b174424a3ec04304377dec0": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-210-RECTANGLE-GAUGE"
@@ -1644720,7 +1644871,8 @@
       "lease_token": "cfe6b8505a5f4f1e8714e8a9eeb2fa1b",
       "dependency_pins": [],
       "claimed_at": "2026-10-22T13:37:10.519877+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 39509ad98f056b6c8eae7a11bdf5f487691ea997",
+      "released_at": "2026-10-22T13:45:11.924376+00:00"
     }
   },
   "recovery": {
@@ -1646319,6 +1646471,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "adc6fb3b6e2602a1061cf064b78a792c8ac45c765050ff25f9c77b2a4df897cf",
       "updated_at": "2026-10-22T12:30:15.928798+00:00"
+    },
+    "literal-rectangle-gauge-positive-continuous-membership": {
+      "task_id": "DS-210-RECTANGLE-GAUGE",
+      "candidate_sha": "39509ad98f056b6c8eae7a11bdf5f487691ea997",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "506b73020a7b374193e3e6e37163d74cf51199ce1391ea5907350d27e5674008",
+      "updated_at": "2026-10-22T13:45:11.924370+00:00"
     }
   },
   "dispatch_context_policy": {
