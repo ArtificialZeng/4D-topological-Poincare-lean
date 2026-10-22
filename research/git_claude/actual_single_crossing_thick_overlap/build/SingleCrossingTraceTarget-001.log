@@ -1,0 +1,76 @@
+def Poincare4D.SingleCrossingThickOverlap.beltGapTarget.{u_1, u_2} : {n k : ℕ} →
+  {hk : k ≤ n} →
+    {c : ℝ} →
+      {H : Type u_1} →
+        {X : Type u_2} →
+          [inst : TopologicalSpace H] →
+            [inst_1 : TopologicalSpace X] →
+              [ChartedSpace H X] →
+                {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} → {f : X → ℝ} → Prop :=
+fun {n k} {hk} {c} {H} {X} [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X] {I} {f} =>
+  ∀ (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f),
+    (∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D),
+        ↑w.1 ≠ 0 →
+          ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D w) ∉
+            range (Poincare4D.ProperMorseHandleAttachment.closedHandle D)) ∧
+      ∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+        f (Poincare4D.ProperMorseHandleAttachment.closedHandle D p) =
+            c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2 ↔
+          ↑p.1 = 0 ∧ ‖↑p.2‖ = 1
+def Poincare4D.SingleCrossingThickOverlap.domeLeafTarget.{u_1, u_2} : {n k : ℕ} →
+  {hk : k ≤ n} →
+    {c : ℝ} →
+      {H : Type u_1} →
+        {X : Type u_2} →
+          [inst : TopologicalSpace H] →
+            [inst_1 : TopologicalSpace X] →
+              [ChartedSpace H X] →
+                {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} → {f : X → ℝ} → Prop :=
+fun {n k} {hk} {c} {H} {X} [TopologicalSpace H] [TopologicalSpace X] [ChartedSpace H X] {I} {f} =>
+  ∀ (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f),
+    (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+        DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm n
+            (Poincare4D.SingleCrossingThickOverlap.domeModel D p) ≤
+          3 * Poincare4D.ProperMorseHandleAttachment.handleRadius D) ∧
+      (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+          Poincare4D.SingleCrossingThickOverlap.domeModel D p ∈ D.χ.source ∧
+            Poincare4D.SingleCrossingThickOverlap.domeModel D p ∈ ball 0 D.smoothRadius) ∧
+        (T2Space X → IsClosedEmbedding (Poincare4D.SingleCrossingThickOverlap.domeHandle D)) ∧
+          range (Poincare4D.SingleCrossingThickOverlap.domeHandle D) =
+              ↑D.χ '' Poincare4D.SingleCrossingThickOverlap.domeSet D ∧
+            range (Poincare4D.ProperMorseHandleAttachment.closedHandle D) ⊆
+                range (Poincare4D.SingleCrossingThickOverlap.domeHandle D) ∧
+              (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+                  f (Poincare4D.SingleCrossingThickOverlap.domeHandle D p) =
+                    c +
+                      1 / 2 *
+                        ((Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 +
+                              Poincare4D.SingleCrossingThickOverlap.domeWidth D ^ 2 * ‖↑p.1‖ ^ 2) *
+                            ‖↑p.2‖ ^ 2 -
+                          Poincare4D.SingleCrossingThickOverlap.domeWidth D ^ 2 * ‖↑p.1‖ ^ 2)) ∧
+                (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+                    f (Poincare4D.SingleCrossingThickOverlap.domeHandle D p) ≤
+                        c - Poincare4D.ProperMorseHandleAttachment.handleHeight D ↔
+                      -(Poincare4D.SingleCrossingThickOverlap.domeWidth D ^ 2 * ‖↑p.1‖ ^ 2) +
+                          (Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 +
+                              Poincare4D.SingleCrossingThickOverlap.domeWidth D ^ 2 * ‖↑p.1‖ ^ 2) *
+                            ‖↑p.2‖ ^ 2 ≤
+                        -(2 * Poincare4D.ProperMorseHandleAttachment.handleHeight D)) ∧
+                  (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+                      ‖↑p.2‖ = 1 →
+                        f (Poincare4D.SingleCrossingThickOverlap.domeHandle D p) =
+                          c + Poincare4D.ProperMorseHandleAttachment.handleRadius D ^ 2 / 2) ∧
+                    (∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D),
+                        Poincare4D.SingleCrossingThickOverlap.domeHandle D
+                            (Poincare4D.SingleCrossingThickOverlap.domeBeltSource D w) =
+                          ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D w)) ∧
+                      (∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+                          ‖↑p.2‖ = 1 →
+                            ‖↑p.1‖ < 1 / 2 →
+                              Poincare4D.SingleCrossingThickOverlap.domeHandle D p ∈
+                                range fun w => ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D w)) ∧
+                        ∀ (p : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+                          ‖↑p.1‖ = 1 →
+                            ‖↑p.2‖ = 1 →
+                              ¬f (Poincare4D.SingleCrossingThickOverlap.domeHandle D p) ≤
+                                  c - Poincare4D.ProperMorseHandleAttachment.handleHeight D
