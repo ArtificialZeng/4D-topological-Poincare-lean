@@ -1,0 +1,78 @@
+@Poincare4D.ActualSphereCoorientationIndex.actualSphereCoorientationTarget : {X : Type} →
+  [inst : TopologicalSpace.{0} X] →
+    [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X] →
+      {r q : ℝ} →
+        (O : TopologicalSpace.Opens.{0} X) →
+          Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+              (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r)
+              ↥O ↑Top.top.{0} →
+            (Q : TopologicalSpace.Opens.{0} X) →
+              Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                  (modelWithCornersEuclideanHalfSpace 4)
+                  (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct q) ↥Q ↑Top.top.{0} →
+                Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r →
+                  Poincare4D.ActualSmoothMorseNormalProducts.NormalBall q → Prop
+@Poincare4D.ActualSphereCoorientationIndex.actualSphereCoorientationTarget_holds : ∀ {X : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0}) X] {r q : ℝ}
+  (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  (Q : TopologicalSpace.Opens.{0} X)
+  (S :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct q) ↥Q
+      ↑Top.top.{0})
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall q),
+  Poincare4D.ActualSphereCoorientationIndex.actualSphereCoorientationTarget O T Q S a b
+@Poincare4D.ActualTransverseSphereCornerChart.paired_normal_linear_injective : ∀ {X : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X] {r : ℝ}
+  (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0}) X] {s : ℝ}
+  (Q : TopologicalSpace.Opens.{0} X)
+  (S :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q
+      ↑Top.top.{0})
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) (u v : DifferentialGeometry.Topology.CellBoundary 3)
+  (h :
+    Eq.{1} (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b v)),
+  Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+      (Poincare4D.NormalTubeParallelTransversality.normalSlice Q S b) u v h →
+    Function.Injective.{1, 1}
+      ⇑(ContinuousLinearMap.prod.{0, 0, 0, 0}
+          (mfderiv% (Poincare4D.ActualTransverseSphereCornerChart.ambientNormal O T)
+            (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u))
+          (mfderiv% (Poincare4D.ActualTransverseSphereCornerChart.ambientNormal Q S)
+            (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u)))
+@Poincare4D.ActualSphereCoorientationIndex.actualNormalReading_injective_of_pair : ∀ {X : Type}
+  [inst : TopologicalSpace.{0} X] [inst_1 : ChartedSpace.{0, 0} (EuclideanHalfSpace 4) X]
+  [IsManifold.{0, 0, 0, 0} (modelWithCornersEuclideanHalfSpace 4) (↑Top.top.{0}) X] {r q : ℝ}
+  (O : TopologicalSpace.Opens.{0} X)
+  (T :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O
+      ↑Top.top.{0})
+  (Q : TopologicalSpace.Opens.{0} X)
+  (S :
+    Diffeomorph.{0, 0, 0, 0, 0, 0, 0} Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+      (modelWithCornersEuclideanHalfSpace 4) (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct q) ↥Q
+      ↑Top.top.{0})
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) (u : DifferentialGeometry.Topology.CellBoundary 3),
+  Function.Injective.{1, 1}
+      ⇑(ContinuousLinearMap.prod.{0, 0, 0, 0}
+          (mfderiv% (Poincare4D.ActualTransverseSphereCornerChart.ambientNormal O T)
+            (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u))
+          (mfderiv% (Poincare4D.ActualTransverseSphereCornerChart.ambientNormal Q S)
+            (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a u))) →
+    Function.Injective.{1, 1} ⇑(Poincare4D.ActualSphereCoorientationIndex.actualNormalReading O T Q S a u)
