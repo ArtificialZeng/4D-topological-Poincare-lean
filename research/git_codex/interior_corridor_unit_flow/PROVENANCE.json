@@ -1,0 +1,267 @@
+{
+  "task": "CX-CODEX1-INTERIOR-CORRIDOR-UNIT-FLOW",
+  "recorded_at": "2026-10-22T00:34:38.194113+00:00",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow",
+  "status": "TRUE_RAW_INTERIOR_UNIT_FIELD_COMPLETE_FLOW_UNIFORM_TIME_PROVED; ALL83_STD3_SAFETY_PASS",
+  "theorems": {
+    "field": "Poincare4D.InteriorCorridorField.interiorCorridorUnitFieldTarget_holds",
+    "complete_flow": "Poincare4D.InteriorCorridorFlow.exists_complete_corridor_flow",
+    "open_end_stationarity": "Poincare4D.InteriorCorridorFlow.fixed_on_endOpen",
+    "uniform_tube": "Poincare4D.InteriorCorridorUniform.exists_uniform_time_tube",
+    "final": "Poincare4D.InteriorCorridorUniform.interiorCorridorUnitFlowTarget_holds",
+    "expanded_original": "Poincare4D.InteriorCorridorConsumers.expanded_original_corridor_consumer"
+  },
+  "target_freezes": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/TARGET_FREEZE.json",
+      "sha256": "6f626a008581934d88f839f014384e30cbb6be4f876c617ef5b38cc36928083a"
+    }
+  ],
+  "checkpoints": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/CHECKPOINT01.json",
+      "sha256": "14418ca399aba3939b7614d060db694d77ae618ea595878ecf3273efb859e690"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/CHECKPOINT02.json",
+      "sha256": "2c3060196ab25554087f8b76706a1d1d90395169062ef04d45d42ad5e75f04f1"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/CHECKPOINT03.json",
+      "sha256": "512275de0dce456818c938d3e1cf48f1a2b287af604e9bf2368132da5356ba9d"
+    }
+  ],
+  "raw_inputs": [
+    "literal OriginalMorseData",
+    "compact K",
+    "open O containing K",
+    "every point of O actually native-interior and noncritical for g"
+  ],
+  "excluded_raw_inputs": [
+    "desired field/flow/GradientLikeStrip",
+    "all-band regularity",
+    "one chart containing K",
+    "successful long corridor trajectory",
+    "Boundaryless W"
+  ],
+  "empty_K_allowed": true,
+  "remaining_gap_for_frozen_targets": null,
+  "temporary_core_hypotheses": [],
+  "remaining_application_gap": {
+    "status": "OPEN",
+    "description": "protected prescribed long passage/finite hitting with retained original model charts",
+    "full_Lean_type": "∀ x : CappedCylinder (U : Set P), x ∈ Σ → ∃ τ : ℝ, 0 < τ ∧\n  (∀ s ∈ Icc 0 τ, Ψ s x ∈ C) ∧ Ψ τ x ∈ L ∧\n  (∀ s ∈ Ico 0 τ, Ψ s x ∉ L)",
+    "typed_context_and_explanation": "-- Same W := CappedCylinder (U : Set P).\n-- Y : (x : W) -> TangentSpace nativeModel x is the FUTURE field\n-- agreeing with the selected ORIGINAL Morse-chart model pushes.\n-- Psi : Real -> W -> W is its ACTUAL complete flow,\n-- with hPsi : forall x, IsMIntegralCurve (fun t => Psi t x) Y.\n-- Sigma is the chosen original transverse connector section,\n-- C the protected compact corridor including retained model collars,\n-- L the designated old model collar or actual lower-level target.\nforall x : W, x ∈ Sigma -> exists tau : Real, 0 < tau ∧\n  (forall s ∈ Icc 0 tau, Psi s x ∈ C) ∧\n  Psi tau x ∈ L ∧\n  (forall s ∈ Ico 0 tau, Psi s x ∉ L)",
+    "not_a_raw_final_input": true
+  },
+  "outside_scope": [
+    "protected prescribed long passage/finite hitting with retained original model charts",
+    "global relative low/high cancellation and scheduling",
+    "Whitney/DET/M3",
+    "remaining smooth-input, SAME-W proper product and original Poincare theorem"
+  ],
+  "original_apis": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-CODEX1-INTERIOR-CORRIDOR-UNIT-FLOW/TASK.md",
+      "sha256": "24ecb5b7ecbce274dc6a990772db5ed6d6c2ba93fa12c1b861fb05cd56789579",
+      "use": "Exact root contract, read first"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-CODEX1-INTERIOR-CORRIDOR-UNIT-FLOW/SOURCE_ANALYSIS.md",
+      "sha256": "d8464975f9e668a6246a1fab63af9d62ea3ff4db0c12e2397d6691124c7e543c",
+      "use": "Named true APIs; not present at first read, read when supplied during this run"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_local_rate_normalization/source/NativeLocalRateCutoff.lean",
+      "sha256": "9ce42332f35063682f9ab8754e50b790922f805a0b01b86b528b3744d6b524b8",
+      "use": "Sealed compact finite-bump cutoff, directly used twice for a real compact buffer/open unit room"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_spatial_family_field/NativeSpatialFieldAssembly.lean",
+      "sha256": "5183be43dd3f9574a9d73aea329562ca3a2fcf3fd471b21d6855979baacea389",
+      "use": "Actual native interior local right inverse and constrained spatial partition, directly reused"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/NativeSmoothRegularFlow.lean",
+      "sha256": "bc1a6fc39ecc1df14a3e88ecd300343649dc2e54554cf782807582ac3cbf377e",
+      "use": "Actual complete smooth native family with uniqueness-derived stationarity"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeFieldModelTransport.lean",
+      "sha256": "f329e11d5c17c6321dba18f7e91991d711e472faf9963a43a157eb43244df75d",
+      "use": "Same-W native/five field transport and actual derivative identity"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeGradientFlowModel.lean",
+      "sha256": "bf09302bad95423510f3a3990d543dfe1c37b96ee726fa9e696677c4f8228186",
+      "use": "Same-W native/five integral-curve and joint-smooth-flow transport"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_relative_critical_swap/NativeRelativeGradientFlow.lean",
+      "sha256": "7a9104d8c385e74ca7ec974773fd64a77c2b628d64b4a48127e3b9a6df28216d",
+      "use": "Existing full-strip consumer and actual native complete-flow pattern, not instantiated with a false corridor strip"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_pair_restriction/source/NativePairRestrictionCancel.lean",
+      "sha256": "42afb28c7e76c817e9c5afaec62e92ccd5bb2cce46ac20e4b54d40a0531d3edb",
+      "use": "Existing exact cancellation still consumes genuine GradientLikeStrip and actual good pair"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_bridge_producer/NativeBridgeProducer.lean",
+      "sha256": "08ca0c6cc5dc03fcb39270b3c9096c1bddf5df2eb7d450de074bda964f221562",
+      "use": "Read-only exact bounded-path bridge consumer: actual D, tangency, chart interiority, injective/index-ordered heights and real bounded path"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/native_handle_next_leaf/REPORT.md",
+      "sha256": "f63e6f1ead1dc62a88d52379e2b5c777397628685e5d0f414374b25c5e3b585a",
+      "use": "Named bounded next-interface diagnosis; no independent proof claim copied from it"
+    }
+  ],
+  "construction": "Two actual compact cutoffs and a compact buffer; existing native interior joint-field assembly; compact positive unit field; actual native completeness/smoothness/uniqueness; compact continuous uniform tube and native FTC.",
+  "imports": {
+    "AuditCorridor": [
+      "InteriorCorridorConsumers",
+      "Lean"
+    ],
+    "InteriorCorridorConsumers": [
+      "InteriorCorridorUniform"
+    ],
+    "InteriorCorridorField": [
+      "InteriorCorridorTarget"
+    ],
+    "InteriorCorridorFlow": [
+      "InteriorCorridorField"
+    ],
+    "InteriorCorridorTarget": [
+      "NativeLocalRateCutoff",
+      "NativeRelativeGradientFlow",
+      "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus"
+    ],
+    "InteriorCorridorUniform": [
+      "InteriorCorridorFlow"
+    ]
+  },
+  "supplier_binding_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/environment/supplier_bindings.json",
+    "sha256": "72a3f3930ff9a7bc90efd945c50d1efb2b5a418abc9cc33b54addddc5e152ea6",
+    "supplier_count": 8,
+    "source_receipt_bound_count": 7,
+    "inherited_binding_limits": [
+      "CappedNativeCompleteness"
+    ],
+    "status": "PASS_WITH_EXPLICIT_INHERITED_BINDING_LIMITS"
+  },
+  "legacy_binding_note": "Actual current source/object hashes and source-matching old exit-0 receipts where present. Legacy missing historical object/log/snapshot hashes are never invented. Inherited-object limits are explicit. No predecessor rebuild or foreign write.",
+  "official_compiler": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+    "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+    "version_command": [
+      "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "--version"
+    ],
+    "version_output": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+  },
+  "environment": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/environment/environment.json",
+    "sha256": "e003856a2c2547e6d2eee9f095273bce98e1244ed2ff669a50eb37ce4723352b"
+  },
+  "build_wrapper": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/environment/build.py",
+    "sha256": "aefe48a0fc6f3118408156608eb79d5c6d65c2f6ff2d29a33c5601cb2f974f10",
+    "timeout_seconds": 240,
+    "autoImplicit": false,
+    "finite_heartbeats": true
+  },
+  "owned_receipts": {
+    "AuditCorridor": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/AuditCorridor-001.json",
+      "receipt_sha256": "5503bb661b9db50d55f4270674f31d792d39af8875c762d3efcb8a4701589a24",
+      "source_sha256": "8384de34b4b73c7bcc76a56bbdcf95ee462edcdc4aeccada661e6850bb9dfb3f",
+      "olean_sha256": "a55d2246f3d15f914ab91c4ebd6d8230c3be3672cbf609a57a7a0fff1a98815f"
+    },
+    "InteriorCorridorConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorConsumers-001.json",
+      "receipt_sha256": "ff8ab035bb0dbc4a74b2bd14c4b0d0bb3d27611840a1a9aace03eb3112e3aebd",
+      "source_sha256": "5e872cced3a9621aa6a9d5687b0fb81aba933ebf5a4b0656f246bd685a3c90d4",
+      "olean_sha256": "72e55db9f338cee7c4b49674b7b683d6a1aabe312f5696accb5ca390bac03960"
+    },
+    "InteriorCorridorField": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorField-003.json",
+      "receipt_sha256": "0f2f24a3ccc56adb8cc8b65ed548e77e7c031b8d892f5c42b98cf443c2aac426",
+      "source_sha256": "d938a996187fb2e3cca2e17ca9ca5d54d5e0bcea3821b0990387183c0b751410",
+      "olean_sha256": "76af37cf87c515e56b2f823078bb2ebf5df327254fd04d163c8f1685598c9182"
+    },
+    "InteriorCorridorFlow": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorFlow-002.json",
+      "receipt_sha256": "13daa8ba3c34e94dc897b0dc72aec96d2d56bda942134c3b1b326c62abb971b5",
+      "source_sha256": "4ab7b13a14009282df0e8ddda5cf4a7e201bd1c8b723156b2c5b0261e22b7818",
+      "olean_sha256": "7b1a2d9fb6c87d7faa0fe14e8b267bdb4967989d414d64d4b0fe0a1ff93769e9"
+    },
+    "InteriorCorridorTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorTarget-002.json",
+      "receipt_sha256": "b8fbd6f41ccd205f6082ce939328e7992b46bc7a47475caa5f3bbe16e842ebf2",
+      "source_sha256": "5e3141ff9b73f756286c8674cf0af972e59bc0cb93cc78b4cd5e9f5ed4813e84",
+      "olean_sha256": "4aaa2b703ca8cb82e2a4473c93c4b7bd0944831bcb7863bc1bcdb3c2b157bcca"
+    },
+    "InteriorCorridorUniform": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorUniform-001.json",
+      "receipt_sha256": "5f9ad6511eb2a898656642d36159a2ab313cd89cd2e461c644728f09d9396bcd",
+      "source_sha256": "dae5233849788ee8755470abae76259093aebb69ff5936f7c5ae8ae8b472b69f",
+      "olean_sha256": "0f0f457682f4570ad767d154fc0b710bbbaf8138f517b516ec1b490656939794"
+    }
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/verification.json",
+    "sha256": "f2e640a8d5c1efccc422b5a39c98484ce3f79d0aa45d4136b11a9b7173016799",
+    "verifier": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/environment/verify_receipts.py",
+    "verifier_sha256": "7f8d3ec530bc69dbfcbe288978b6539a34b14bf7c9085b84a64a5dcacd4b9fbe"
+  },
+  "audit_counts": {
+    "owned_module_count": 6,
+    "owned_declaration_count": 83,
+    "private_declaration_count": 4,
+    "internal_detail_declaration_count": 12,
+    "module_counts": {
+      "InteriorCorridorConsumers": 4,
+      "InteriorCorridorField": 4,
+      "InteriorCorridorFlow": 3,
+      "InteriorCorridorTarget": 67,
+      "InteriorCorridorUniform": 4,
+      "AuditCorridor": 1
+    }
+  },
+  "compiler_attempts_checked": 10,
+  "failed_compiler_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorField-001.json",
+      "sha256": "19bbe8bbd807acb1b7493c4081da2f5a4c882b4cf4c88c3e3d7b0da416cafbe9"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorField-002.json",
+      "sha256": "3106c92194805d37db30393489f505ea28cb354c7768bc8699768040c4f14188"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorFlow-001.json",
+      "sha256": "e25d9b5fc3284cd199640caf1f69b944bba2f7d440cac6e42df60a634969dda3"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/InteriorCorridorTarget-001.json",
+      "sha256": "08862d7d655ee6d4fffcfbb1655ab558e482cc7821c085d58605d0324f7df307"
+    }
+  ],
+  "packet_metadata_check_failure": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/build/PACKET_CHECK-001.json",
+    "sha256": "7dbc52b8dd580077ac91a2b2afd87b66331b36a66ae5194cbe492a651f990216"
+  },
+  "upstream_commits_user_reported": {
+    "contract": "7520cc05f5d77a316e7b2633a64fc11ad1aaf73b",
+    "prior_boundary_values": "e4b06a9c73c1d7036404e04fec7e6766ad86d2f3"
+  },
+  "commit_sha": null,
+  "commit_policy": "No Git; coordinator commits. Actual consecutive checkpoints completed without ordinary review wait.",
+  "no_models_or_push_or_foreign_writes": true,
+  "report": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/REPORT.md",
+    "sha256": "061d5378946d32b1dfb5c42948de9f60ba4dd9aa3d98ba188bb65cf2aca9d294"
+  }
+}

@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:20:51: error(lean.unknownIdentifier): Unknown identifier `fiveModel`
+
+Note: It is not possible to treat `fiveModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:21:60: error(lean.unknownIdentifier): Unknown identifier `fiveCoordinates`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:38:23: error(lean.unknownIdentifier): Unknown identifier `fiveModel`
+
+Note: It is not possible to treat `fiveModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:46:75: error(lean.unknownIdentifier): Unknown identifier `InteriorField`
+
+Note: It is not possible to treat `InteriorField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:54:38: error(lean.unknownIdentifier): Unknown identifier `fiveModel`
+
+Note: It is not possible to treat `fiveModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:54:49: error(lean.unknownIdentifier): Unknown identifier `fiveModel`
+
+Note: It is not possible to treat `fiveModel` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:60:9: error(lean.unknownIdentifier): Unknown identifier `InteriorField`
+
+Note: It is not possible to treat `InteriorField` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:60:35: error(lean.unknownIdentifier): Unknown identifier `CompleteCorridorFlow`
+
+Note: It is not possible to treat `CompleteCorridorFlow` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:74:14: error(lean.unknownIdentifier): Unknown identifier `InteriorField`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:84:11: error(lean.unknownIdentifier): Unknown identifier `InteriorField`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:84:37: error(lean.unknownIdentifier): Unknown identifier `CompleteCorridorFlow`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:84:69: error(lean.unknownIdentifier): Unknown identifier `UniformCorridor`
+def Poincare4D.InteriorCorridorTargets.interiorCorridorUnitFieldTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (K : Set ↑(CappedCylinder ↑U)),
+    IsCompact K →
+      ∀ (O : Set ↑(CappedCylinder ↑U)),
+        IsOpen O →
+          K ⊆ O →
+            (∀ x ∈ O, nativeModel.IsInteriorPoint x) → (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) → Nonempty sorry
+def Poincare4D.InteriorCorridorTargets.interiorCorridorUnitFlowTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (K : Set ↑(CappedCylinder ↑U)),
+    IsCompact K →
+      ∀ (O : Set ↑(CappedCylinder ↑U)),
+        IsOpen O →
+          K ⊆ O →
+            (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+              (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) → ∃ (_ : sorry) (_ : sorry), ∃ T, sorry
