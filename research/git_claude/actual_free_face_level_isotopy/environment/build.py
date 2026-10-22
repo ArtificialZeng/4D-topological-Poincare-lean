@@ -4,8 +4,8 @@ import datetime,hashlib,json,os,pathlib,re,subprocess,sys,time
 root=pathlib.Path(__file__).resolve().parent.parent
 config_path=root/'environment/environment.json'
 config=json.loads(config_path.read_text())
-if len(sys.argv)!=2 or sys.argv[1] not in {'RadialBandTarget','RadialBand','GateRB'}:
-    raise SystemExit('Build only owned RadialBand* or GateRB modules')
+if len(sys.argv)!=2 or sys.argv[1] not in {'RadialBandTarget','RadialBand','GateRB','RadialSuspensionTarget','RadialSuspension','GateRS','FreeFaceLevelIsotopyTarget','FreeFaceLevelIsotopy','GateFLI'}:
+    raise SystemExit('Build only owned RadialBand*/RadialSuspension*/FreeFaceLevelIsotopy* or Gate modules')
 module=sys.argv[1]; source=root/'source'/(module+'.lean')
 if not source.is_file(): raise SystemExit('Missing actual source: '+str(source))
 ids=[int(p.stem.rsplit('-',1)[1]) for p in (root/'build').glob(module+'-*.json')]
