@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:40:2: error: Type mismatch
+  Iff.symm Prod.ext_iff
+has type
+  And (?m.97.1 = ?m.98.1) (?m.97.2 = ?m.98.2) ↔ ?m.97 = ?m.98
+but is expected to have type
+  And (q.1 = τ) (q.2 = 1 / 4) ↔ q = (τ, 1 / 4)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:56:33: error: unsolved goals
+τ : ℝ
+ht : flatTime τ = 1 / 4
+w : Four
+ha : aCoeff (τ, 1 / 4) = 1
+hb : bCoeff (τ, 1 / 4) = 0
+hd : dCoeff (τ, 1 / 4) = 0
+⊢ aCoeff (τ, 4⁻¹) ^ 2 + bCoeff (τ, 4⁻¹) ^ 2 + dCoeff (τ, 4⁻¹) ^ 2 = 1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:60:2: error: Tactic `apply` failed: could not unify the conclusion of `ContinuousLinearEquiv.injective Complex.equivRealProdCLM.symm`
+  ?a₁ = ?a₂
+with the goal
+  Complex.equivRealProdCLM.symm ((fullMap (τ, 1 / 4)) w 2, -(fullMap (τ, 1 / 4)) w 1) =
+    complexify (w 2 - w 0 * uColumn (τ, 1 / 4) 2, w 3 - w 0 * uColumn (τ, 1 / 4) 3)
+
+Note: The full type of `ContinuousLinearEquiv.injective Complex.equivRealProdCLM.symm` is
+  Injective ⇑Complex.equivRealProdCLM.symm
+
+τ : ℝ
+ht : flatTime τ = 1 / 4
+w : Four
+ha : aCoeff (τ, 1 / 4) = 1
+hb : bCoeff (τ, 1 / 4) = 0
+hd : dCoeff (τ, 1 / 4) = 0
+hn : lengthV (τ, 1 / 4) = 1
+⊢ Complex.equivRealProdCLM.symm ((fullMap (τ, 1 / 4)) w 2, -(fullMap (τ, 1 / 4)) w 1) =
+    complexify (w 2 - w 0 * uColumn (τ, 1 / 4) 2, w 3 - w 0 * uColumn (τ, 1 / 4) 3)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:56:50: warning: This simp argument is unused:
+  ha
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lengthV, hb, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:56:53: warning: This simp argument is unused:
+  hb
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lengthV, ha, hd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchQuotient.lean:56:56: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [lengthV, ha, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

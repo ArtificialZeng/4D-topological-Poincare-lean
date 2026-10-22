@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchReading.lean:68:4: error: unsolved goals
+case mp.«3»
+q : Plane
+hv : 0 ≤ q.2
+w : Four
+hw : w ∈ (↑(globalReading q)).ker
+hz : (fullMap q) w 1 = 0 ∧ (fullMap q) w 2 = 0
+⊢ (fullMap q) w 3 * lengthV q / lengthV q = (fullMap q) w 3
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchReading.lean:81:54: error(lean.invalidField): Invalid field `continuousAt`: The environment does not contain `ContinuousLinearMap.continuousAt`, so it is not possible to project the field `continuousAt` from an expression
+  ContinuousLinearMap.smulRightL ℝ Four Four
+of type
+  StrongDual ℝ Four →L[ℝ] Four →L[ℝ] Four →L[ℝ] Four
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchReading.lean:89:2: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun q =>
+    out ∘SL
+      (ContinuousLinearMap.id ℝ Four -
+          ((1 / (lengthV q * (lengthV q + dCoeff q))) •
+                (aCoeff q • ContinuousLinearMap.proj 1 + bCoeff q • ContinuousLinearMap.proj 2 +
+                  (lengthV q + dCoeff q) • ContinuousLinearMap.proj 3)).smulRight
+            ![0, aCoeff q, bCoeff q, lengthV q + dCoeff q]) ∘SL
+        (ContinuousLinearMap.id ℝ Four - (ContinuousLinearMap.proj 0).smulRight (uColumn q - e0)))
+  q`
+
+Issues:
+  No theorems found for `Poincare4D.ClosedBoundaryTwistPatch.dCoeff` in order to prove `ContinuousAt (fun q => dCoeff q) q`
+  No theorems found for `Poincare4D.ActualWholePatchQuotient.lengthV` in order to prove `ContinuousAt (fun q => lengthV q) q`

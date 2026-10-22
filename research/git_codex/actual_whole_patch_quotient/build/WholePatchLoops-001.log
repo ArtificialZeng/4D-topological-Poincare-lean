@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchLoops.lean:42:6: error: Type mismatch: After simplification, term
+  LE.le.trans_lt hle hrη
+ has type
+  (1 - ↑p.1) * r < η
+but is expected to have type
+  ‖1 - ↑↑p.1‖ * |r| < η
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchLoops.lean:67:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨(transition globalReading _a) ↑(l (1, z).2), ⋯⟩ = ↑(l z)
+Error: Application type mismatch: The argument
+  hn (1, z)
+has type
+  (transition globalReading (contraction τ r (1, z))) ↑(l (1, z).2) ≠ 0
+but is expected to have type
+  (transition globalReading _a) ↑(l (1, z).2) ≠ 0
+in the application
+  ⟨(transition globalReading _a) ↑(l (1, z).2), ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+τ : ℝ
+h0 : 1 / 4 < τ
+h1 : τ < 3 / 4
+ht : flatTime τ = 1 / 4
+hp : 0 < deriv flatTime τ
+_horient : (orientedMatrix (τ, 1 / 4)).det = 1
+_hquot :
+  ∀ (q : Plane) (ha : aCoeff q ≠ 0),
+    (quotientEquiv q ha) (Submodule.Quotient.mk ClosedBoundaryTwistPatch.e1) = sectionReading q
+δ : ℝ
+hδ : 0 < δ
+hloops :
+  ∀ (r : ℝ),
+    0 < r →
+      r < δ →
+        (∀ (z : Circle), smallParameter τ r z ∈ interior rectangle ∧ aCoeff (smallParameter τ r z) ≠ 0) ∧
+          ∃ c, (∀ (z : Circle), ↑(c z) = complexify (sectionReading (smallParameter τ r z))) ∧ integerWinding c = -1
+η : ℝ
+hη : 0 < η
+hroom : ∀ z ∈ ball (ActualNegativeLocalWinding.center τ) η, (z.re, z.im) ∈ interior rectangle ∧ aCoeff (z.re, z.im) ≠ 0
+_hcont : ContinuousOn patchSection (ball (ActualNegativeLocalWinding.center τ) η)
+ε : ℝ := min δ η / 2
+hepos : 0 < ε
+r : ℝ
+hr : 0 < r
+hre : r < ε
+hrd : r < δ
+hrη : r < η
+hcircle : ∀ (z : Circle), smallParameter τ r z ∈ interior rectangle ∧ aCoeff (smallParameter τ r z) ≠ 0
+l : C(Circle, Punctured)
+hl : ∀ (z : Circle), ↑(l z) = complexify (sectionReading (smallParameter τ r z))
+hw : integerWinding l = -1
+hpath : Continuous (contraction τ r)
+hdom : ∀ (p : ↑I × Circle), contraction τ r p ∈ interior rectangle ∧ aCoeff (contraction τ r p) ≠ 0
+hL : Continuous fun p => transition globalReading (contraction τ r p)
+hv : Continuous fun p => (transition globalReading (contraction τ r p)) ↑(l p.2)
+hn : ∀ (p : ↑I × Circle), (transition globalReading (contraction τ r p)) ↑(l p.2) ≠ 0
+c : C(Circle, Punctured) :=
+  { toFun := fun z => ⟨(transition globalReading (contraction τ r (0, z))) ↑(l z), ⋯⟩, continuous_toFun := ⋯ }
+z : Circle
+he : contraction τ r (1, z) = (τ, 1 / 4)
+⊢ ↑⟨(transition globalReading (contraction τ r (1, z))) ↑(l (1, z).2), ⋯⟩ = ↑(l z)

@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:41:71: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:41:75: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:41:75: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:51:63: error: unsolved goals
+q : Plane
+w : Four
+⊢ w 0 = 0 ∨ Matrix.vecHead (uColumn q) - 1 = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:51:81: warning: This simp argument is unused:
+  u_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shear, e0]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:52:74: error: unsolved goals
+q : Plane
+w : Four
+i : Fin 4
+⊢ ![Matrix.vecHead w + w 0 - w 0 * Matrix.vecHead (uColumn q),
+          -(w 0 * Matrix.vecHead (Matrix.vecTail (uColumn q))) + Matrix.vecHead (Matrix.vecTail w),
+          -(w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q)))) +
+            Matrix.vecHead (Matrix.vecTail (Matrix.vecTail w)),
+          -(w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q))))) +
+            Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail w)))]
+        i +
+      ![-Matrix.vecHead w + Matrix.vecHead w * Matrix.vecHead (uColumn q) - w 0 + w 0 * Matrix.vecHead (uColumn q) * 2 -
+            w 0 * Matrix.vecHead (uColumn q) ^ 2,
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (uColumn q)) -
+              w 0 * Matrix.vecHead (uColumn q) * Matrix.vecHead (Matrix.vecTail (uColumn q)) +
+            w 0 * Matrix.vecHead (Matrix.vecTail (uColumn q)),
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))) -
+              w 0 * Matrix.vecHead (uColumn q) * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))) +
+            w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))),
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q)))) -
+              w 0 * Matrix.vecHead (uColumn q) *
+                Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q)))) +
+            w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q))))]
+        i =
+    w i
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:54:25: warning: This simp argument is unused:
+  u_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shear, unshear, e0, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:57:76: error: unsolved goals
+q : Plane
+w : Four
+i : Fin 4
+⊢ ![Matrix.vecHead w - w 0 + w 0 * Matrix.vecHead (uColumn q),
+          w 0 * Matrix.vecHead (Matrix.vecTail (uColumn q)) + Matrix.vecHead (Matrix.vecTail w),
+          w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))) +
+            Matrix.vecHead (Matrix.vecTail (Matrix.vecTail w)),
+          w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q)))) +
+            Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail w)))]
+        i -
+      ![-Matrix.vecHead w + Matrix.vecHead w * Matrix.vecHead (uColumn q) + w 0 - w 0 * Matrix.vecHead (uColumn q) * 2 +
+            w 0 * Matrix.vecHead (uColumn q) ^ 2,
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (uColumn q)) +
+              w 0 * Matrix.vecHead (uColumn q) * Matrix.vecHead (Matrix.vecTail (uColumn q)) -
+            w 0 * Matrix.vecHead (Matrix.vecTail (uColumn q)),
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))) +
+              w 0 * Matrix.vecHead (uColumn q) * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))) -
+            w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (uColumn q))),
+          Matrix.vecHead w * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q)))) +
+              w 0 * Matrix.vecHead (uColumn q) *
+                Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q)))) -
+            w 0 * Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail (uColumn q))))]
+        i =
+    w i
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/HouseholderAlgebra.lean:59:25: warning: This simp argument is unused:
+  u_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [shear, unshear, e0, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

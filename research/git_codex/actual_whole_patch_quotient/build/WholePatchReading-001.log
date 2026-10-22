@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchReading.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fderiv ℝ completePatch ?q) ?w
+in the target expression
+  (fullMap q) (↑(fderiv ℝ completePatch q) (w 0, -(fullMap q) w 3 / lengthV q)) = (fullMap q) w
+
+case mp
+q : Plane
+hv : 0 ≤ q.2
+w : Four
+hw : w ∈ (↑(globalReading q)).ker
+hz : (fullMap q) w 1 = 0 ∧ (fullMap q) w 2 = 0
+⊢ (fullMap q) (↑(fderiv ℝ completePatch q) (w 0, -(fullMap q) w 3 / lengthV q)) = (fullMap q) w
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_whole_patch_quotient/source/WholePatchReading.lean:83:2: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun q =>
+    out ∘SL
+      (ContinuousLinearMap.id ℝ Four -
+          ((1 / (lengthV q * (lengthV q + dCoeff q))) •
+                (aCoeff q • ContinuousLinearMap.proj 1 + bCoeff q • ContinuousLinearMap.proj 2 +
+                  (lengthV q + dCoeff q) • ContinuousLinearMap.proj 3)).smulRight
+            ![0, aCoeff q, bCoeff q, lengthV q + dCoeff q]) ∘SL
+        (ContinuousLinearMap.id ℝ Four - (ContinuousLinearMap.proj 0).smulRight (uColumn q - e0)))
+  q`
+
+Issues:
+  No theorems found for `ContinuousLinearMap.smulRight` in order to prove `ContinuousAt (fun x17x18 => x17x18.1.smulRight x17x18.2)
+  ((1 / (lengthV q * (lengthV q + dCoeff q))) •
+      (aCoeff q • ContinuousLinearMap.proj 1 + bCoeff q • ContinuousLinearMap.proj 2 +
+        (lengthV q + dCoeff q) • ContinuousLinearMap.proj 3),
+    ![0, aCoeff q, bCoeff q, lengthV q + dCoeff q])`
+  No theorems found for `ContinuousLinearMap.smulRight` in order to prove `ContinuousAt
+  (fun x =>
+    ((1 / (lengthV x * (lengthV x + dCoeff x))) •
+          (aCoeff x • ContinuousLinearMap.proj 1 + bCoeff x • ContinuousLinearMap.proj 2 +
+            (lengthV x + dCoeff x) • ContinuousLinearMap.proj 3)).smulRight
+      ![0, aCoeff x, bCoeff x, lengthV x + dCoeff x])
+  q`
+  No theorems found for `ContinuousLinearMap.smulRight` in order to prove `ContinuousAt (fun i17i18 => i17i18.1.smulRight i17i18.2)
+  ((1 / (lengthV q * (lengthV q + dCoeff q))) •
+      (aCoeff q • ContinuousLinearMap.proj 1 + bCoeff q • ContinuousLinearMap.proj 2 +
+        (lengthV q + dCoeff q) • ContinuousLinearMap.proj 3),
+    ![0, aCoeff q, bCoeff q, lengthV q + dCoeff q])`
+  No theorems found for `ContinuousLinearMap.smulRight` in order to prove `ContinuousAt
+  (fun i =>
+    ((1 / (lengthV i * (lengthV i + dCoeff i))) •
+          (aCoeff i • ContinuousLinearMap.proj 1 + bCoeff i • ContinuousLinearMap.proj 2 +
+            (lengthV i + dCoeff i) • ContinuousLinearMap.proj 3)).smulRight
+      ![0, aCoeff i, bCoeff i, lengthV i + dCoeff i])
+  q`
