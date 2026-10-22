@@ -1,0 +1,21 @@
+{
+  "id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+  "owner": "deepseek",
+  "state": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-206-radial-threshold/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-206-RADIAL-THRESHOLD-HOMEOMORPH/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-206-radial-threshold/READY_FOR_COMMIT.json",
+  "obligation_key": "radial-threshold-homeomorphism-general-positive-c-k",
+  "theorem_statement": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Topology.Homeomorph.Defs\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\n/-! DS206 frozen literal threshold map. This is a map of the original complex\nplane, not a supplied radial equivalence. The two-radius assembly is separate. -/\nnoncomputable section\nset_option autoImplicit false\nnamespace Poincare4D.RadialThreshold\n\ndef thresholdMap (c k : \u211d) (z : \u2102) : \u2102 :=\n  (k + (1-k)*c / max c \u2016z\u2016) \u2022 z\n\n/-- Exact original map, inverse, entire fixed disk, outer norm, zero and conjugation.\nThe homeomorphism is an OUTPUT, not a premise. -/\ndef radialThresholdTarget : Prop :=\n  \u2200 (c k : \u211d), 0<c \u2192 0<k \u2192 \u2203 H : \u2102 \u2243\u209c \u2102,\n    (\u2200 z, H z=thresholdMap c k z) \u2227\n    (\u2200 z, H.symm z=thresholdMap c (1/k) z) \u2227\n    (\u2200 z, \u2016z\u2016\u2264c \u2192 H z=z) \u2227\n    (\u2200 z, c\u2264\u2016z\u2016 \u2192 \u2016H z\u2016=c+k*(\u2016z\u2016-c)) \u2227\n    H 0=0 \u2227\n    (\u2200 z, H (star z)=star (H z))\n\n#check @radialThresholdTarget\n#print axioms radialThresholdTarget\nend Poincare4D.RadialThreshold\n",
+  "mathematical_source": "Explicit radial homeomorphism; generalizes existing FiniteSingleRadial.lean, consumed by original signed finite plumbing two-radius comparison.",
+  "proof_accepted": false,
+  "next_step": "Existing single DS queue call proves exact map, inverses, continuity and conj; root assembles two-radius consumer separately."
+}

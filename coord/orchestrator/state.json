@@ -1592983,6 +1592983,12 @@
       "kind": "claude_leadership_checkpoint_created",
       "handoff": "docs/CLAUDE_LEADER_HANDOFF.md",
       "no_new_dispatch": true
+    },
+    {
+      "at": "2026-10-22T10:57:12.051806+00:00",
+      "kind": "task_registered",
+      "task": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+      "reason": "Root explicitly authorized one exact bounded DeepSeek radial supplier, confirmed no current DS PID/lease; raw target actual435pass"
     }
   ],
   "milestones": [
@@ -1593972,7 +1593978,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-21T19:20:52.220885+00:00",
+  "updated_at": "2026-10-22T10:57:12.051808+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643406,6 +1643412,31 @@
       "status": "AUTHOR_COMPILED_ORIGINAL_ANNULUS_MIDDLE_FINAL005_ALL25",
       "candidate_sha": "10101b38d63cb50133b91f4bc9d510d0f86aaff4",
       "next_step": "Claude leader chooses successors. Whole p-ball and global cancellation remain unproved."
+    },
+    "DS-206-RADIAL-THRESHOLD-HOMEOMORPH": {
+      "id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+      "owner": "deepseek",
+      "state": "READY",
+      "spec_approved": true,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-206-radial-threshold/"
+      ],
+      "dependencies": [],
+      "sources": [],
+      "prompt_path": "coord/lead/tasks/DS-206-RADIAL-THRESHOLD-HOMEOMORPH/PROMPT.md",
+      "ready_for_commit_path": "research/git_deepseek/DS-206-radial-threshold/READY_FOR_COMMIT.json",
+      "obligation_key": "radial-threshold-homeomorphism-general-positive-c-k",
+      "theorem_statement": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Topology.Homeomorph.Defs\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\n/-! DS206 frozen literal threshold map. This is a map of the original complex\nplane, not a supplied radial equivalence. The two-radius assembly is separate. -/\nnoncomputable section\nset_option autoImplicit false\nnamespace Poincare4D.RadialThreshold\n\ndef thresholdMap (c k : ℝ) (z : ℂ) : ℂ :=\n  (k + (1-k)*c / max c ‖z‖) • z\n\n/-- Exact original map, inverse, entire fixed disk, outer norm, zero and conjugation.\nThe homeomorphism is an OUTPUT, not a premise. -/\ndef radialThresholdTarget : Prop :=\n  ∀ (c k : ℝ), 0<c → 0<k → ∃ H : ℂ ≃ₜ ℂ,\n    (∀ z, H z=thresholdMap c k z) ∧\n    (∀ z, H.symm z=thresholdMap c (1/k) z) ∧\n    (∀ z, ‖z‖≤c → H z=z) ∧\n    (∀ z, c≤‖z‖ → ‖H z‖=c+k*(‖z‖-c)) ∧\n    H 0=0 ∧\n    (∀ z, H (star z)=star (H z))\n\n#check @radialThresholdTarget\n#print axioms radialThresholdTarget\nend Poincare4D.RadialThreshold\n",
+      "mathematical_source": "Explicit radial homeomorphism; generalizes existing FiniteSingleRadial.lean, consumed by original signed finite plumbing two-radius comparison.",
+      "proof_accepted": false,
+      "next_step": "Existing single DS queue call proves exact map, inverses, continuity and conj; root assembles two-radius consumer separately.",
+      "created_at": "2026-10-22T10:57:12.051800+00:00",
+      "status": "READY",
+      "history": [],
+      "auto_unblock": false
     }
   },
   "recovery": {
