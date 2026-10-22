@@ -1,0 +1,163 @@
+def Poincare4D.ActualPointwiseMarkedCrossing.ParameterIntertwining : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    {c ρ s : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ) →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                          F.interior.k ↑p = 2 → ℝ → A.cut.adjunction ≃ₜ ↑{x | g x ≤ s} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F {c ρ s} A p hk2 κ H =>
+  ∃ Θ,
+    (∀ (q : ↑(Poincare4D.RelativeMarkedTrace.cutFreeFace F c p)),
+        ↑(Θ q).1 = κ • (Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2) ↑(↑q).1 ∧
+          ↑(Θ q).2 = (Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2) ↑(↑q).2) ∧
+      (∀ (w : ↑(Metric.closedBall 0 κ) × DifferentialGeometry.Topology.CellBoundary (5 - 2)),
+          ↑(↑(Θ.symm w)).1 = κ⁻¹ • (Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2).symm ↑w.1 ∧
+            ↑(↑(Θ.symm w)).2 = (Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2).symm ↑w.2) ∧
+        ∀ (q : ↑(Poincare4D.RelativeMarkedTrace.cutFreeFace F c p))
+          (w :
+            Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2)),
+          ↑w.1 = ↑(Θ q).1 →
+            w.2 = (Θ q).2 →
+              ↑(H (A.cut.cellCopy ⟨Sum.inl p, ↑q⟩)) =
+                ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2)
+                    w)
+def Poincare4D.ActualPointwiseMarkedCrossing.pointwiseParameterTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  Poincare4D.ActualTubeCorrection.ActualTubeStatement fun F c ρ A x x_1 x_2 x_3 B D₂ ε H p =>
+    Poincare4D.ActualTubeCorrection.UnconditionalCorrection F c ρ A B D₂ ε H p ∧
+      ∀ (hk2 : F.interior.k ↑p = 2),
+        Poincare4D.ActualPointwiseMarkedCrossing.ParameterIntertwining F A p hk2 (√(3 * A.b / 4)) H
+def Poincare4D.ActualPointwiseMarkedCrossing.pointwiseMarkedCrossingTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ {c₃ : ℝ},
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c c₃ →
+            ∀ (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hk2 : F.interior.k ↑p = 2),
+              c +
+                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                        2 /
+                      2 <
+                  c₃ →
+                ∀ (η : ℝ),
+                  0 < η →
+                    ∃ C S,
+                      (∀ (z : C.scales.cut.adjunction),
+                          ↑(C.homeo z) =
+                            S.endpointHomeomorph
+                              ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph C.scales)
+                                  ((C.scales.cut.unionHomeomorph ⋯) z))) ∧
+                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), g x ≤ c - C.scales.b → x ∉ S.active) ∧
+                          (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                              g x ≤ c - C.scales.b → S.endpointHomeomorph x = x ∧ S.endpointHomeomorph.symm x = x) ∧
+                            C.ρ ≤ η ∧
+                              C.scales.b ≤ η ∧
+                                C.ρ ≤
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                                      2 ∧
+                                  (C.scales.qI p).ε = C.scales.b / 4 ∧
+                                    (C.scales.qI p).r ^ 2 = C.scales.b / 4 ∧
+                                      √(2 * (C.scales.qI p).ε + (C.scales.qI p).r ^ 2) = √(3 * C.scales.b / 4) ∧
+                                        0 < √(3 * C.scales.b / 4) ∧
+                                          √(3 * C.scales.b / 4) <
+                                              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ∧
+                                            (∀ (m : DifferentialGeometry.Topology.Morse.MorseModel 5),
+                                                ↑(C.scales.DI p).χ m =
+                                                  ↑(Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2).χ m) ∧
+                                              (∀ q ∈ Poincare4D.RelativeMarkedTrace.cutFreeFace F c p,
+                                                  ↑(C.homeo (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩)) =
+                                                    ↑(C.scales.DI p).χ
+                                                      (DifferentialGeometry.Topology.Morse.CellAttachment.recombine ⋯
+                                                        (√(3 * C.scales.b / 4) • ↑q.1)
+                                                        (√(3 * C.scales.b / 4 * ‖↑q.1‖ ^ 2 + C.scales.b / 2) • ↑q.2))) ∧
+                                                (∀ q ∈ Poincare4D.RelativeMarkedTrace.cutFreeFace F c p,
+                                                    ↑(C.homeo (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩)) =
+                                                      ↑(Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2).χ
+                                                        (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+                                                          Poincare4D.ActualSmoothMorseNormalProducts.two_le_five
+                                                          (√(3 * C.scales.b / 4) •
+                                                            (Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2)
+                                                              ↑q.1)
+                                                          (√(3 * C.scales.b / 4 * ‖↑q.1‖ ^ 2 + C.scales.b / 2) •
+                                                            (Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2)
+                                                              ↑q.2))) ∧
+                                                  (∀ q ∈ Poincare4D.RelativeMarkedTrace.cutFreeFace F c p,
+                                                      g ↑(C.homeo (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩)) =
+                                                        c + C.scales.b / 4) ∧
+                                                    ∃ (hℓs :
+                                                      c + C.scales.b / 4 <
+                                                        c +
+                                                          Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                                (Poincare4D.ActualTubeCorrection.indexTwoChart F p
+                                                                  hk2) ^
+                                                              2 /
+                                                            2),
+                                                      ∃ lo hi,
+                                                        ∃ (R :
+                                                          Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo hi),
+                                                          ∃ B ε,
+                                                            ∃ (hs :
+                                                              c +
+                                                                  Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F
+                                                                          p hk2) ^
+                                                                      2 /
+                                                                    2 ∈
+                                                                Icc lo hi)
+                                                              (hℓ : c + C.scales.b / 4 ∈ Icc lo hi) (hhi :
+                                                              hi ∈ Icc lo hi) (hε : 0 < ε) (hlo :
+                                                              lo < c + C.scales.b / 4 - ε) (hshi :
+                                                              c +
+                                                                  Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F
+                                                                          p hk2) ^
+                                                                      2 /
+                                                                    2 <
+                                                                hi),
+                                                              Icc lo hi ⊆ Ioo c c₃ ∧
+                                                                c - C.scales.b < c + C.scales.b / 4 - ε ∧
+                                                                  Poincare4D.FramedSphereTransport.HasBandBeltFramedTransport
+                                                                      B
+                                                                      (Poincare4D.ActualTubeCorrection.indexTwoChart F p
+                                                                        hk2)
+                                                                      hs hi hhi ∧
+                                                                    Poincare4D.RelativeMarkedTrace.OpenFaceCollar
+                                                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F
+                                                                          p hk2)
+                                                                        B ⋯ ∧
+                                                                      ∃ ψ H,
+                                                                        Poincare4D.RelativeMarkedTrace.CollarLaws
+                                                                            (Poincare4D.ActualTubeCorrection.indexTwoChart
+                                                                              F p hk2)
+                                                                            B (c + ⋯) ε hs hℓ ψ ∧
+                                                                          (∀ (z : ⋯), ⋯) ∧ ⋯ ∧ ⋯

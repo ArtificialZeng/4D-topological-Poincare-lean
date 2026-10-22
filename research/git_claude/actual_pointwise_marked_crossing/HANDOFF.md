@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-POINTWISE-MARKED-CROSSING
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `4be76998a`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_pointwise_marked_crossing/`.
+- **Commits.**
+  - `ad9218a45`: target freeze (`f9bcd779…`).
+  - `a662acdb6`: CP1 + CP2 proof and GatePC-001.
+  - This report: the commit that adds this file.
+- **Proved.** Std3 only (`propext`, `Classical.choice`, `Quot.sound`).
+  - **`Poincare4D.ActualPointwiseMarkedCrossing.pointwiseParameterTarget_holds`** (CP1): the unchanged `ActualTubeStatement` with the unconditional correction and `ParameterIntertwining`. Its parameter homeomorphism is `freeFaceParameter : cutFreeFace F c p ≃ₜ closedBall (0:ℝ²) κ × S²`, `(x,y) ↦ (κ•T₂x, T₃y)`, and it intertwines `H` pointwise with `beltTubeMap D₂`.
+  - **`Poincare4D.ActualPointwiseMarkedCrossing.pointwiseMarkedCrossingTarget_holds`** (CP2): for every `η > 0`, ONE `CommonCrossing F c η` whose `homeo` is the `E ∘ P ∘ cut` composite of ONE radial suspension `S`.
+    - Bounds: `ρ ≤ η` and `ρ ≤ r(D₂)²`.
+    - Constants: `ε = r² = b/4`, `κ = √(3b/4)`.
+    - The exact pointwise law before absorption, at level `c + b/4`, with positive radius² `3b/4‖x‖² + b/2`, in the original and the index-two chart.
+    - ONE band `B` with `H = ψ ∘ homeo = B.flow(homeo)` equal to `beltTubeMap D₂ (κT₂x, T₃y)`.
+    - The deep cut and both ends are kept, and CP1 and the correction hold for the SAME data.
+- **Reusable.** `negTransport`, `posTransport`, `recombine_transport`, `chart_transport`, `freeFaceParameter`, `belt_intertwining`.
+- **Gate.** GatePC-001: ALL145 over seven owned modules (two new, five predecessors re-audited), std3/safety, zero warnings. It includes the expanded ORIGINAL-data consumer.
+- **Read first.** `REPORT.md` (exact constants table and the N1–N6 DAG), `source/PointwiseCrossingTarget.lean`, `build/GatePC-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N2: the index-3 incoming pointwise law.
+  - N3: two-critical compatibility (one band on `[c₂ + b₂/8, c₃ − b₃/2]`, `η₃ ≤ c₃ − s`).
+  - N4: the meridian reparametrization.
+  - N5: Whitney/DET singleton incidence (an input).
+  - N6: M3 and the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Earlier frozen targets are unchanged.
