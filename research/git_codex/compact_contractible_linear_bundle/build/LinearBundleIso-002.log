@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearBundleIso.lean:50:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ∀ (b : B'), IsLinearMap ℝ (e₁✝ b)
+Error: Application type mismatch: The argument
+  e₁✝
+has type
+  ⇑(H.comp ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))) *ᵖ E ≃ₜᶠ[Equiv.refl B'; ℂ, ℂ]
+    ⇑(H.comp
+          (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+            ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)))) *ᵖ
+      E
+but is expected to have type
+  ⇑_a *ᵖ E ≃ₜᶠ[Equiv.refl B'; ℂ, ℂ]
+    ⇑(H.comp
+          (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+            ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)))) *ᵖ
+      E
+in the application
+  ⇑e₁✝
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+B : Type u_1
+inst✝¹⁰ : TopologicalSpace B
+E : B → Type u_2
+inst✝⁹ : (b : B) → AddCommGroup (E b)
+inst✝⁸ : (b : B) → Module ℝ (E b)
+inst✝⁷ : (b : B) → TopologicalSpace (E b)
+inst✝⁶ : TopologicalSpace (TotalSpace ℂ E)
+inst✝⁵ : FiberBundle ℂ E
+inst✝⁴ : VectorBundle ℝ ℂ E
+B' : Type u_3
+inst✝³ : TopologicalSpace B'
+inst✝² : CompactSpace B'
+inst✝¹ : T2Space B'
+inst✝ : Nonempty B'
+f₁ f₂ : C(B', B)
+H : C(B' × ↑I, B)
+hH₁ : ∀ (b : B'), H (b, 0) = f₁ b
+hH₂ : ∀ (b : B'), H (b, 1) = f₂ b
+this✝¹ : (b : B' × ↑I) → AddCommGroup ((⇑H *ᵖ E) b) :=
+  fun b =>
+    { toAddMonoid := (instAddCommMonoidPullback E (⇑H) b).toAddMonoid, toNeg := linear_pullback_iso._aux_1_3 E H b,
+      toSub := linear_pullback_iso._aux_1_5 E H b, toZSMul := ZSMul.ofSMul, sub_eq_add_neg := ⋯, zsmul_zero' := ⋯,
+      zsmul_succ' := ⋯, zsmul_neg' := ⋯, neg_add_cancel := ⋯, add_comm := ⋯ }
+e : ⇑H *ᵖ E ≃ₜᶠ[Equiv.refl (B' × ↑I); ℂ, ℂ] ⇑((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)) *ᵖ (⇑H *ᵖ E)
+he : ∀ (x : B' × ↑I), IsLinearMap ℝ (e x)
+e₀ : ⇑((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)) *ᵖ (⇑H *ᵖ E) ≃ₜᶠ[Equiv.refl B'; ℂ, ℂ]
+  ⇑((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)) *ᵖ
+    (⇑((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)) *ᵖ (⇑H *ᵖ E)) :=
+  e.pullbackCongr ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))
+    ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)) (Homeomorph.refl B') ⋯
+he₀ : ∀ (b : B'), IsLinearMap ℝ (e₀ b)
+this✝ : CompTriple ⇑(Equiv.refl B').symm ⇑(Equiv.refl B') ⇑(Equiv.refl B')
+this : CompTriple ⇑(Equiv.refl B') ⇑(Equiv.refl B') ⇑(Equiv.refl B')
+e₁✝ : ⇑(H.comp ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))) *ᵖ E ≃ₜᶠ[Equiv.refl B'; ℂ, ℂ]
+  ⇑(H.comp
+        (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+          ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)))) *ᵖ
+    E :=
+  (((ContinuousBundleIso.pullbackPullbackIso H ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))).symm.trans
+            e₀).trans
+        (ContinuousBundleIso.pullbackPullbackIso ((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1))
+          ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)))).trans
+    (ContinuousBundleIso.pullbackPullbackIso H
+      (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+        ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))))
+e₁ :
+  ⇑f₁ *ᵖ E ≃ₜᶠ[Equiv.refl B'; ℂ, ℂ]
+    ⇑(H.comp
+          (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+            ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)))) *ᵖ
+      E
+he₁ : ∀ (b : B'), IsLinearMap ℝ (e₁✝ b)
+hleft : H.comp ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0)) = f₁
+hright :
+  H.comp
+      (((ContinuousMap.id B').prodMap (ContinuousMap.const (↑I) 1)).comp
+        ((ContinuousMap.id B').prodMk (ContinuousMap.const B' 0))) =
+    f₂
+⊢ ∃ e, ∀ (b : B'), IsLinearMap ℝ (e b)

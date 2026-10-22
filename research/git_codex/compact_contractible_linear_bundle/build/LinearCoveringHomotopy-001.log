@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearCoveringHomotopy.lean:53:16: error(lean.unknownIdentifier): Unknown identifier `n`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearCoveringHomotopy.lean:55:64: error(lean.invalidField): Invalid field `comp`: The environment does not contain `IsLinearMap.comp`, so it is not possible to project the field `comp` from an expression
+  hg'
+of type `IsLinearMap ℝ x✝`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/compact_contractible_linear_bundle/source/LinearCoveringHomotopy.lean:51:34: error: unsolved goals
+B : Type u_1
+inst✝⁹ : TopologicalSpace B
+inst✝⁸ : CompactSpace B
+inst✝⁷ : T2Space B
+inst✝⁶ : Nonempty B
+E : B × ↑I → Type u_2
+inst✝⁵ : (b : B × ↑I) → AddCommGroup (E b)
+inst✝⁴ : (b : B × ↑I) → Module ℝ (E b)
+inst✝³ : (b : B × ↑I) → TopologicalSpace (E b)
+inst✝² : TopologicalSpace (TotalSpace ℂ E)
+inst✝¹ : FiberBundle ℂ E
+inst✝ : VectorBundle ℝ ℂ E
+u : ℕ → Set B
+e : ℕ → Trivialization ℂ TotalSpace.proj
+hu : NumerableCover u
+he : ∀ (n : ℕ), (e n).baseSet = u n ×ˢ univ
+hl : ∀ (n : ℕ), Trivialization.IsLinear ℝ (e n)
+n✝ : Trivialization.IsLinear ℝ (e sorry)
+n m : ℕ
+x : B × ↑I
+hx : x ∈ (e n).baseSet
+x' : B × ↑I
+hx' : x' ∈ (e m).baseSet
+⊢ (fun x_1 => (e m).symm x' (↑(e n) { proj := x, snd := x_1 }).2) =
+    ⇑(↑(Trivialization.linearEquivAt ℝ (e m) x' hx').symm ∘ₗ ↑(Trivialization.linearEquivAt ℝ (e n) x hx))
