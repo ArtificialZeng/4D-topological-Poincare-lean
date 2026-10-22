@@ -1,0 +1,428 @@
+{
+  "schema": "actual-free-face-isotopy-next-spec-v1",
+  "date": "2026-10-22",
+  "task_kind": "bounded_read_only_producer_design",
+  "verdict": "MISSING_UNCONDITIONAL_PRODUCER_WITH_CONCRETE_FINITE_ROUTE",
+  "raw_target": "Poincare4D.ActualTubeCorrection.fullTubeCorrectionTarget",
+  "raw_target_source_unchanged": true,
+  "w11_conditional_gate": "PASS_BINDINGS_AND_REPORTED_ALL76",
+  "new_math_compiled": false,
+  "human_full_freedman_semantic_status": "NOT_REVIEWED",
+  "scope_writes": [
+    "REPORT.md",
+    "SPEC.json"
+  ],
+  "actions_not_performed": [
+    "Lean builds",
+    "dependency rebuilds",
+    "Git operations",
+    "new model/agent launches",
+    "foreign source edits"
+  ],
+  "projection_route": {
+    "status": "INVALID_AS_STATED",
+    "exact_obstruction": "At t=0 and |x|=|y|=1, g(chi freeFaceModel)=c-b/4<c; existing B band lies in (c,c3)",
+    "not_a_counterexample_to_raw_target": true,
+    "additional_missing": [
+      "B-flow transversality of every moving face",
+      "one intersection per B orbit",
+      "full spatial E_t inverse/slice adapter"
+    ]
+  },
+  "preferred_route": "Internally choose compatible native fields; compute literal endpoint and band transport; equality permits K_t=id on SAME full level",
+  "model": {
+    "epsilon": "b/4",
+    "r_squared": "b/4",
+    "delta": "b/20",
+    "kappa_squared": "3*b/4",
+    "a": "|u|^2 in [0,3*b/4]",
+    "w": "|v|^2",
+    "C": "smoothCap epsilon r delta a",
+    "Delta": "R1^2-R0^2",
+    "sigma": "smoothTransition((a+w-R0^2)/Delta)",
+    "beta": "C-a+b/2",
+    "F": "(w-((1-t)*C+t*(a+b/2))+(1-t)*beta*sigma)/2",
+    "radial_rate": "w*(1+(1-t)*beta*smoothTransition_deriv((a+w-R0^2)/Delta)/Delta)",
+    "radial_rate_lower": "w >= b/5 on compact corridor",
+    "time_derivative": "(C-a-b/2-beta*sigma)/2 <= -b/8",
+    "root_bounds": "C <= w(t,a) <= a+b/2",
+    "root_endpoints": [
+      "w(0,a)=C",
+      "w(1,a)=a+b/2"
+    ],
+    "chart_bounds": [
+      "a+w<=2*b",
+      "R0^2>=8*b/5",
+      "R1^2>18*b/5>2*b",
+      "R1<R2"
+    ],
+    "height_bounds": "c-b/4 <= g(chi(u,v)) <= c+b/4",
+    "status": "ANALYTIC_DERIVATION_FROM_INSPECTED_SOURCE; new inequalities/root not kernel checked"
+  },
+  "initial_candidate_revision": {
+    "linear_radius_interpolation": "Valid on inner region only; not asserted for general exported A",
+    "R0_squared_equals_2b": "Internal numerical construction, not retained by exported theorem",
+    "preferred_route_avoids_retaining_R0_equality": true,
+    "cutoff_seam_handled_by": "Full radial derivative formula and quantitative positivity, then an actually produced open neighborhood"
+  },
+  "existing_apis": {
+    "S": "GeneralComparisonSuspension: dH(Z)=0, time speed, compactness, ends; no dg positivity/radial law",
+    "B": "SmoothRegularFlow/SmoothTransportFamily: genuine smooth complete band flow and g value law; no link to S",
+    "normalization": "LocalSpatialNormalization.normalizedField_rate and normalizedField_smoothOn",
+    "deep_support": "exists_general_comparison_suspension_in_open and exists_actual_deep_suspension",
+    "band_assembly": "exists_smooth_native_complete_family and transportFamilyOfFlow",
+    "final_correction": "conditionalCorrection_holds for K=id after exact image equality"
+  },
+  "leaves": [
+    {
+      "id": "L1",
+      "name": "full_cutoff_radial_root",
+      "status": "MISSING_NEW_LEMMA",
+      "input": "Existing A and actual index-two p, no successful geometry input",
+      "output": "Exact F formula, positive radial derivative, negative time derivative, unique positive root w(t,a), smoothness and compact chart bounds",
+      "basis": "ModelHandle.fderiv_modelSublevelFamily_direction_pos plus actual ratios/big/transition"
+    },
+    {
+      "id": "L2",
+      "name": "native_controlled_spatial_field",
+      "status": "MISSING_IMPLEMENTATION",
+      "depends_on": [
+        "L1"
+      ],
+      "output": "Genuine SpatialFamilyField matching -dchi(0,v)/spatialRate on compact corridor, globally normalized, compact, end tangent",
+      "must_prove": [
+        "native tangent-bundle smoothness",
+        "open positive-rate neighborhood",
+        "compact bump with actual support inclusion",
+        "smooth extension by zero",
+        "all original strip rates and ends"
+      ]
+    },
+    {
+      "id": "L3",
+      "name": "controlled_deep_suspension_trajectory",
+      "status": "MISSING_IMPLEMENTATION",
+      "depends_on": [
+        "L1",
+        "L2"
+      ],
+      "output": "Actual chosen S, retained normalized field equality, original deep fixing, actual flow/root equality and endpoint same-chart formula",
+      "must_prove": [
+        "all old sublevel and cut laws for same S",
+        "cutoffs equal one on zero graph",
+        "integral-curve identity and uniqueness"
+      ]
+    },
+    {
+      "id": "L4",
+      "name": "same_chart_radial_band_flow",
+      "status": "MISSING_IMPLEMENTATION",
+      "depends_on": [
+        "L1"
+      ],
+      "output": "Genuine B whose actual field is dchi(0,-v/|v|^2) on compact band corridor, with exact flow formula",
+      "must_prove": [
+        "corridor in original smooth chart and native interior",
+        "open support strictly inside lo<g<hi",
+        "global rate bounds and compactness after patching",
+        "actual smooth complete flow and ODE uniqueness"
+      ]
+    },
+    {
+      "id": "L5",
+      "name": "original_unconditional_consumer",
+      "status": "MISSING_ASSEMBLY",
+      "depends_on": [
+        "L3",
+        "L4"
+      ],
+      "output": "freeFaceLevelImage=domeSubtube(sqrt(3b/4)); K=id; W11 CP2 J; unchanged fullTubeCorrectionTarget",
+      "forbidden": [
+        "new isotopy or tube-matching raw premise",
+        "arbitrary tube equivalence assumption",
+        "replacement of original chart",
+        "asserting hidden chosen S/B are radial"
+      ]
+    }
+  ],
+  "suggested_first_delivery": [
+    "L1 exact formula/rate/root with raw expanded consumer",
+    "L2 controlled native field, retaining intermediate failures honestly"
+  ],
+  "remaining_outside_scope": [
+    "common-crossing compatibility",
+    "meridian reparametrization",
+    "prescribed framing/Whitney/DET",
+    "full original theorem"
+  ],
+  "sources": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/TubeCorrectionTarget.lean",
+      "sha256": "17c301cb593af1081f6ec15c132cb2ac6c70c35be3d8ff044b7bdc6464e36437",
+      "line": 57,
+      "role": "Frozen raw model, isotopy, conditional/unconditional and existential targets"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/TubeCorrection.lean",
+      "sha256": "abc03d4825a4104a5684f1f6fa0f9d1ef6afb68705af49381e3bd83f342461b2",
+      "line": 621,
+      "role": "Actual original-data conditional assembly; line 733 fixed-output equivalence"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/GateTC.lean",
+      "sha256": "bba31482aa9640fed974f690e326cdf20dd8d2738428d46c3dd7050605cfab40",
+      "line": 14,
+      "role": "All-owned standard-three and generated/private safety gate with expanded consumers"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelCell.lean",
+      "sha256": "141f8dc30cc291ec0990f8d10c1d234f74ba1722294693f56af1163c493a472b",
+      "line": 2728,
+      "role": "smoothCap; lines 679,2831,3514 normal form, attached function, lower bound"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.lean",
+      "sha256": "6f711e655bfdd35c4beacf42916d6e9be6e8bfe797bf07487b4f36228ff128a5",
+      "line": 3143,
+      "role": "Exact full-cutoff positive-radial derivative; 1555 rounding, 2589 family,2645 transition derivative"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-007/NativeRoundingData.lean",
+      "sha256": "b42fa2db21b22de8597081044dfcd4e15a0ecb0428d6be58b5d525e7a0b035d3",
+      "line": 45,
+      "role": "Numerical RoundingData constraints"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-010/UniformClusterRounding.lean",
+      "sha256": "13831c46c8cf82dee8e5d7d586d463b7e43124241d46590fa7cf9afe90b4789c",
+      "line": 43,
+      "role": "R0=sqrt(2b) internally, omitted from exported exists_roundingData_with_scales at208"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_rounding_contract/ActualJointRoundingContract.lean",
+      "sha256": "4af78e6a132c4f1135428c37228df817c7dc815a6dd86af1622023d312a483f1",
+      "line": 19,
+      "role": "Ratios; same original chart and boundI"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_three_stratum_joint_patch/ActualJointPatch.lean",
+      "sha256": "48299b0781583d675b86b1372ad8bee7ece89a052e4c4135b15574f219a25ca3",
+      "line": 68,
+      "role": "Parameter-uniform selected original correction and derivatives"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_three_stratum_joint_patch/ActualJointCorrections.lean",
+      "sha256": "da82a1bbe06f915ed43a2fbc8bcfc643965b57d9e7e2342aa0cbe32fe89c2bd5",
+      "line": 27,
+      "role": "Original correction; correctionBall subset oldMap"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-075-original-interior-model/InteriorModelOnCore.lean",
+      "sha256": "9cb5c1748615a06d7f92906629b6c946498e6ea6110ae6d06c33421b88ada312",
+      "line": 26,
+      "role": "Original local family equals model on original core"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_global_regular_family/NormalizedRegularFamily.lean",
+      "sha256": "02c59299424d1906fc77e638858979a93f56e8bdc59fa4a339d97283b52a62da",
+      "line": 20,
+      "role": "Actual normalized family and endpoint"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_joint_suspension/GeneralComparisonSuspension.lean",
+      "sha256": "ff15f96650e4fb1436a4ef676d044e14ddc513b73cff8df530b962531b2f4f15",
+      "line": 26,
+      "role": "Actual S type and point formula; no dg positivity or radial law"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/GeneralTimeTracking.lean",
+      "sha256": "4e6defe8a714b343acddec5c6b3642679854c5542fd92f1b29f5390aee817757",
+      "line": 65,
+      "role": "Actual unit time tracking on active strip"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/GeneralEndpointHomeomorph.lean",
+      "sha256": "1c357e05a21e9f7f229e5442464f99f768e0bd92c242f93713fc644e95461984",
+      "line": 51,
+      "role": "Actual endpoint homeomorphism, not a full spatial isotopy export"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_deep_transport/ActualDeepSuspension.lean",
+      "sha256": "05f14d903936a2afaa35519cc7aa1fa5c2fb0606b51923479c94d756c665ee87",
+      "line": 29,
+      "role": "Thin strip above deep cut and support-controlled relative suspension"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_deep_transport/RelativeGeneralSuspension.lean",
+      "sha256": "cba7c78dd08416b90e436160b71c2e77908ed798958c891bc0cab74c2021f0ad",
+      "line": 28,
+      "role": "Constructor explicitly uses normalized:=V but output does not retain equality"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_deep_transport/ActualDeepUpperTransport.lean",
+      "sha256": "93163f1dd98e43f6a6064a64e7c87f791f11246a56018ea91d60274883113c02",
+      "line": 40,
+      "role": "Original-data deep-fixed assembly to adapt internally with controlled field"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/LocalSpatialNormalization.lean",
+      "sha256": "49397971b93b0db4fb860532342e8566c17f3d9c6a62cf5e7030fbe6e6e69c0f",
+      "line": 17,
+      "role": "Actual normalization, rate and smooth-on API"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/NativeSmoothRegularFlow.lean",
+      "sha256": "bc1a6fc39ecc1df14a3e88ecd300343649dc2e54554cf782807582ac3cbf377e",
+      "line": 47,
+      "role": "SmoothRegularFlow and actual native field/completeness producer"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/ActualSmoothLevelTransport.lean",
+      "sha256": "74d0071584e130785a6a8a78c3e675aeba572b2ef57b6eadd62a5f7eeb67b8aa",
+      "line": 27,
+      "role": "Genuine level diffeomorphisms and transportFamilyOfFlow"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_framed_sphere_transport/ActualFramedBandTransport.lean",
+      "sha256": "eab6e0f07e313ab7cc3aa19da608be89be8483bf04f9bf92e4c9c2ae5d77e7ee",
+      "line": 61,
+      "role": "Framed sphere transport for any actual B"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/BeltNormalCoordinates.lean",
+      "sha256": "05f410093a73413220cc972322b68ebd5efbc920142f47b4eaf62eefaad22b4a",
+      "line": 17,
+      "role": "Literal original beltModelPoint and quantitative chart bound"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/ActualBeltProductNeighborhood.lean",
+      "sha256": "4d7ef9af8be6e005821e1a5638e5a26afec50f0249dbc24c2ac30af74aa6c171",
+      "line": 36,
+      "role": "Literal beltTubeMap in same original chart"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/ActualNativeBeltNeighborhood.lean",
+      "sha256": "a4cf8565db149d66a82d3f7aab63b4f64b4e7eaa919f336709483f9aff8e8c1f",
+      "line": 25,
+      "role": "Original joint chart lies in actual native interior"
+    }
+  ],
+  "w11_receipts": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrectionTarget-001.json",
+      "sha256": "a17de4ad4f9fa30729feb872beadd4182431cd6b748af6b190131431c7b3c660",
+      "module": "TubeCorrectionTarget",
+      "exit_code": 0,
+      "bindings": [
+        {
+          "kind": "source",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/TubeCorrectionTarget.lean",
+          "sha256": "17c301cb593af1081f6ec15c132cb2ac6c70c35be3d8ff044b7bdc6464e36437",
+          "matches_receipt": true
+        },
+        {
+          "kind": "snapshot",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrectionTarget-001.source.lean.txt",
+          "sha256": "17c301cb593af1081f6ec15c132cb2ac6c70c35be3d8ff044b7bdc6464e36437",
+          "matches_receipt": true
+        },
+        {
+          "kind": "olean",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/objects/TubeCorrectionTarget.olean",
+          "sha256": "d6536fa519a1f299fc49d63cb99b0a8d33894e356d87e7e98c06c401e8038673",
+          "matches_receipt": true
+        },
+        {
+          "kind": "log",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrectionTarget-001.log",
+          "sha256": "b4a6079508c18c202d098ef7a34d75779a77eb6761e5c64288ad5d12d9ab8228",
+          "matches_receipt": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrection-001.json",
+      "sha256": "26a10a4ab8e28c91ffd60dadeb9a315687620677fdb9f60811d25ecf3aece271",
+      "module": "TubeCorrection",
+      "exit_code": 0,
+      "bindings": [
+        {
+          "kind": "source",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/TubeCorrection.lean",
+          "sha256": "abc03d4825a4104a5684f1f6fa0f9d1ef6afb68705af49381e3bd83f342461b2",
+          "matches_receipt": true
+        },
+        {
+          "kind": "snapshot",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrection-001.source.lean.txt",
+          "sha256": "abc03d4825a4104a5684f1f6fa0f9d1ef6afb68705af49381e3bd83f342461b2",
+          "matches_receipt": true
+        },
+        {
+          "kind": "olean",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/objects/TubeCorrection.olean",
+          "sha256": "41f582bbebddb1a1b6e6b46e99802657992a8f1dbf974423eb4700dd1c3f61d1",
+          "matches_receipt": true
+        },
+        {
+          "kind": "log",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/TubeCorrection-001.log",
+          "sha256": "f8654278a5520478912b857e3339e883a66a5b1906f174de192c87f442025fc0",
+          "matches_receipt": true
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/GateTC-001.json",
+      "sha256": "b9d408730748f5bcfc8f2386b3647c7465609e4387ea59df32a639e4bcfe247a",
+      "module": "GateTC",
+      "exit_code": 0,
+      "bindings": [
+        {
+          "kind": "source",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/source/GateTC.lean",
+          "sha256": "bba31482aa9640fed974f690e326cdf20dd8d2738428d46c3dd7050605cfab40",
+          "matches_receipt": true
+        },
+        {
+          "kind": "snapshot",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/GateTC-001.source.lean.txt",
+          "sha256": "bba31482aa9640fed974f690e326cdf20dd8d2738428d46c3dd7050605cfab40",
+          "matches_receipt": true
+        },
+        {
+          "kind": "olean",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/objects/GateTC.olean",
+          "sha256": "5840de9e8d5332f3cf62b5862d73e6c5ad87c65fb708cccedc6b314b99cccc27",
+          "matches_receipt": true
+        },
+        {
+          "kind": "log",
+          "path": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_tube_correction/build/GateTC-001.log",
+          "sha256": "2611569782f809ba5364c278991ae00d94c03691b5a1987ca09018fbd993d972",
+          "matches_receipt": true
+        }
+      ]
+    }
+  ],
+  "w11_gate": {
+    "owned_modules": {
+      "TubeCorrection": 44,
+      "TubeCorrectionTarget": 32
+    },
+    "count": 76,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "private_and_generated": true,
+    "unsafe_partial_implementedBy_rejected": true,
+    "warning_or_error_lines_found": false
+  },
+  "git_labels_parent_reported_not_independently_verified": [
+    "ade7362e9",
+    "c2f0a34c2"
+  ],
+  "report_sha256": "07e914bc4ce16be7c84f297b1b8e79a45e071fc8da49fbe450a47564e0a2ed82"
+}
