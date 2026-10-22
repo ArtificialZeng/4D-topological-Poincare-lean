@@ -1593062,6 +1593062,18 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-22",
       "daily_calls": 2
+    },
+    {
+      "at": "2026-10-22T11:56:46.007819+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-560bf6dcd4b14bf8a4f9da18468dd70f",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'"
+    },
+    {
+      "at": "2026-10-22T11:56:46.007824+00:00",
+      "kind": "dsh_host_handoff_blocked",
+      "task": "DS-207-ORIGINAL-OUTSIDE-BASE",
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'"
     }
   ],
   "milestones": [
@@ -1594054,7 +1594066,7 @@
       "deepseek": 2
     }
   },
-  "updated_at": "2026-10-22T11:48:44.767697+00:00",
+  "updated_at": "2026-10-22T11:56:46.007826+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643697,7 +1643709,7 @@
     "DS-207-ORIGINAL-OUTSIDE-BASE": {
       "id": "DS-207-ORIGINAL-OUTSIDE-BASE",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "BLOCKED",
       "status": "READY",
       "spec_approved": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
@@ -1643730,21 +1643742,28 @@
         "upstream_engine_task_id": null,
         "explanation": "Compiled inherited baseline with exact source/receipt/first-object pins, not a registered Engine candidate. Empty scheduler dependencies does not mean no Lean imports and conveys no semantic acceptance."
       },
-      "next_step": "Development pull claim development-pull-560bf6dcd4b14bf8a4f9da18468dd70f",
+      "next_step": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'",
       "created_at": "2026-10-22T11:47:22.383685+00:00",
       "development_dependency_pins": [],
-      "updated_at": "2026-10-22T11:48:42.830285+00:00",
+      "updated_at": "2026-10-22T11:56:46.007809+00:00",
       "history": [
         {
           "from": "READY",
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-560bf6dcd4b14bf8a4f9da18468dd70f",
           "at": "2026-10-22T11:48:42.830287+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'",
+          "at": "2026-10-22T11:56:46.007816+00:00"
         }
-      ]
+      ],
+      "auto_unblock": false
     },
     "development-pull-560bf6dcd4b14bf8a4f9da18468dd70f": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-207-ORIGINAL-OUTSIDE-BASE"
@@ -1643760,7 +1643779,8 @@
       "lease_token": "8c318fc274a14de78ce1c62066ae7309",
       "dependency_pins": [],
       "claimed_at": "2026-10-22T11:48:42.830278+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json'",
+      "released_at": "2026-10-22T11:56:46.007784+00:00"
     }
   },
   "recovery": {
