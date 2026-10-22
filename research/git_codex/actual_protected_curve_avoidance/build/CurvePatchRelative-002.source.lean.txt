@@ -1,0 +1,35 @@
+import ProtectedCurveTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Metric Topology
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualProtectedCurveAvoidance
+open ManifoldRelativeImmersion ActualFiniteSelfTransversality CoreReembedding.WhitneyGeneralPosition
+
+theorem curve_patch_fixed_of_zero {X : Type} [TopologicalSpace X]
+    [ChartedSpace (EuclideanHalfSpace 4) X]
+    (e : PartialDiffeomorph JFour ICoord X Ambient ∞) (d : ℂ → X)
+    (ρ : ℂ → ℝ) (v : Ambient) (z : ℂ) (hρ : ρ z=0) : curvePatch e d ρ v z=d z := by
+  exact e.patchMap_eq_self _ _ (by rw [hρ,zero_smul,sub_zero])
+
+/-- Actual compact support germs and radial parameter homotopy for the
+original single-bump chart patch. -/
+theorem curve_patch_relative_replacement {X : Type} [TopologicalSpace X]
+    [ChartedSpace (EuclideanHalfSpace 4) X]
+    (e : PartialDiffeomorph JFour ICoord X Ambient ∞) (d : ℂ → X)
+    (ρ : ℂ → ℝ) (hcompact : HasCompactSupport ρ) (U : Set ℂ) (hU : tsupport ρ⊆U)
+    (δ : ℝ) (hjoint : ContMDiffOn (ICoord.prod IPlane) JFour ∞
+      (uncurry (curvePatch e d ρ)) (ball 0 δ ×ˢ univ))
+    (v : Ambient) (hv : ‖v‖<δ) : RelativeReplacement d (curvePatch e d ρ v) U := by
+  have hjoint' : ContMDiffOn 𝓘(ℝ, Ambient × ℂ) JFour ∞
+      (uncurry (curvePatch e d ρ)) (ball 0 δ ×ˢ univ) := by
+    simpa only [ICoord,IPlane,←modelWithCornersSelf_prod,chartedSpaceSelf_prod] using hjoint
+  apply family_relative_replacement (curvePatch e d ρ) d δ hjoint' ?_
+    (tsupport ρ) U hcompact hU ?_ v hv
+  · intro z
+    exact e.patchMap_eq_self _ _ (by rw [smul_zero,sub_zero])
+  · intro p z hz
+    exact curve_patch_fixed_of_zero e d ρ p z (image_eq_zero_of_notMem_tsupport hz)
+
+end Poincare4D.ActualProtectedCurveAvoidance

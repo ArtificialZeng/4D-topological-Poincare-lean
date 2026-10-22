@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_curve_avoidance/source/CurvePatchRelative.lean:27:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝓘(?m.132, ?m.134).prod 𝓘(?m.132, ?m.137)
+in the target expression
+  ContMDiffOn 𝓘(ℝ, Ambient × ℂ) JFour ∞ (uncurry (curvePatch e d ρ)) (ball 0 δ ×ˢ univ)
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+e : PartialDiffeomorph JFour ICoord X Ambient ∞
+d : ℂ → X
+ρ : ℂ → ℝ
+hcompact : HasCompactSupport ρ
+U : Set ℂ
+hU : tsupport ρ ⊆ U
+δ : ℝ
+hjoint : ContMDiffOn (ICoord.prod IPlane) JFour ∞ (uncurry (curvePatch e d ρ)) (ball 0 δ ×ˢ univ)
+v : Ambient
+hv : ‖v‖ < δ
+⊢ ContMDiffOn 𝓘(ℝ, Ambient × ℂ) JFour ∞ (uncurry (curvePatch e d ρ)) (ball 0 δ ×ˢ univ)
