@@ -1,0 +1,98 @@
+import PlumbingCollisionNative
+import GlobalPlumbingConsumers
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option linter.unusedVariables false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Metric Topology Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualPlumbingCollisionClassification
+open CoreReembedding.WhitneyGeneralPosition ManifoldRelativeImmersion
+open ActualDoublePointNormalForm ActualImmersionNormalFrame ActualImmersionSelfPairs
+open ActualImmersedNormalThickening ActualDoublePointPlumbing
+open ActualFinitePlumbingRooms OriginalRawGenericWhitneyFilling
+
+open ActualGlobalPlumbingCompatibility
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+variable {d : ℂ → X} {S : Set ℂ} {P : IsolatedDoublePointPacket d S}
+
+def allowedPlumbingPair (G : CompatiblePlumbingData d S P) (p q : Ambient) : Prop :=
+  p=q ∨ originalPlumbingStep G p q ∨ originalPlumbingStep G q p
+
+/-- The actual packet orbits supply every off-diagonal zero-pair neighborhood. -/
+theorem zero_pair_good_near (G : CompatiblePlumbingData d S P)
+    (x : ℂ) (hx : x∈S) (y : ℂ) (hy : y∈S) :
+    ∀ᶠ pq : Ambient × Ambient in 𝓝 ((x,0),(y,0)),
+      G.H pq.1=G.H pq.2 → allowedPlumbingPair G pq.1 pq.2 := by
+  by_cases hxy : x=y
+  · subst y
+    obtain ⟨U,hU,hinj⟩ := native_zero_injection_room G x hx
+    filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds hU,
+      continuous_snd.continuousAt.preimage_mem_nhds hU] with pq hp hq
+    intro he
+    exact Or.inl (hinj hp hq he)
+  · by_cases he : d x=d y
+    · let a : selfPairs d S := ⟨(x,y),hx,hy,hxy,he⟩
+      rcases (P.representative_orbits a).1 with hrep | hrep
+      · let i : P.representatives := ⟨a,hrep⟩
+        have hL := (left_collision_room_open G i).mem_nhds (left_collision_room_center G i)
+        have hR := (right_collision_room_open G i).mem_nhds (right_collision_room_center G i)
+        filter_upwards [continuous_fst.continuousAt.preimage_mem_nhds hL,
+          continuous_snd.continuousAt.preimage_mem_nhds hR] with pq hp hq
+        intro heq
+        exact Or.inr (Or.inl ((local_collision_iff G i hp hq).mp heq))
+      · let i : P.representatives := ⟨P.mate a,hrep⟩
+        have hfirst : i.val.val.1=y := congrArg Prod.fst (P.mate_swap a)
+        have hsecond : i.val.val.2=x := congrArg Prod.snd (P.mate_swap a)
+        have hL : leftCollisionRoom G i∈𝓝 (y,0) := by
+          simpa only [hfirst] using (left_collision_room_open G i).mem_nhds (left_collision_room_center G i)
+        have hR : rightCollisionRoom G i∈𝓝 (x,0) := by
+          simpa only [hsecond] using (right_collision_room_open G i).mem_nhds (right_collision_room_center G i)
+        filter_upwards [continuous_snd.continuousAt.preimage_mem_nhds hL,
+          continuous_fst.continuousAt.preimage_mem_nhds hR] with pq hp hq
+        intro heq
+        exact Or.inr (Or.inr ((local_collision_iff G i hp hq).mp heq.symm))
+    · have hcontx := G.smooth.continuousOn.continuousAt
+        ((G.open_Omega.prod isOpen_ball).mem_nhds ⟨G.source_sub hx,mem_ball_self G.rho_pos⟩)
+      have hconty := G.smooth.continuousOn.continuousAt
+        ((G.open_Omega.prod isOpen_ball).mem_nhds ⟨G.source_sub hy,mem_ball_self G.rho_pos⟩)
+      have hn : G.H (x,0)≠G.H (y,0) := by
+        simpa only [G.zero x (G.source_sub hx),G.zero y (G.source_sub hy)] using he
+      have hc : ContinuousAt (fun pq : Ambient × Ambient=>(G.H pq.1,G.H pq.2)) ((x,0),(y,0)) :=
+        (hcontx.comp continuous_fst.continuousAt).prodMk (hconty.comp continuous_snd.continuousAt)
+      have hopen : IsOpen {p : X × X | p.1≠p.2} :=
+        (isClosed_eq continuous_fst continuous_snd).isOpen_compl
+      filter_upwards [hc.preimage_mem_nhds (hopen.mem_nhds hn)] with pq hp
+      exact fun heq=>False.elim (hp heq)
+
+/-- Actual bad-pair closure argument, with prescribed relation instead of InjOn. -/
+theorem compact_actual_collision_room (G : CompatiblePlumbingData d S P) (hS : IsCompact S) :
+    ∃ U : Set Ambient,IsOpen U ∧ S ×ˢ ({0}:Set ℂ)⊆U ∧
+      ∀ p∈U,∀ q∈U,G.H p=G.H q → allowedPlumbingPair G p q := by
+  let K : Set Ambient := S ×ˢ ({0}:Set ℂ)
+  have hK : IsCompact K := hS.prod isCompact_singleton
+  let B : Set (Ambient × Ambient) := {pq | G.H pq.1=G.H pq.2 ∧ ¬allowedPlumbingPair G pq.1 pq.2}
+  have hgood : K ×ˢ K⊆(closure B)ᶜ := by
+    rintro ⟨⟨x,w⟩,⟨y,t⟩⟩ ⟨⟨hx,hw⟩,⟨hy,ht⟩⟩
+    have hw0 : w=0 := mem_singleton_iff.mp hw
+    have ht0 : t=0 := mem_singleton_iff.mp ht
+    subst w
+    subst t
+    have hnear : Bᶜ∈𝓝 ((x,0),(y,0)) := by
+      filter_upwards [zero_pair_good_near G x hx y hy] with pq hp
+      exact fun hb=>hb.2 (hp hb.1)
+    have hh := mem_interior_iff_mem_nhds.mpr hnear
+    simpa only [interior_compl] using hh
+  obtain ⟨U,V,hU,hV,hKU,hKV,hprod⟩ :=
+    generalized_tube_lemma hK hK isClosed_closure.isOpen_compl hgood
+  refine ⟨U∩V,hU.inter hV,(fun p hp=>⟨hKU hp,hKV hp⟩),?_⟩
+  intro p hp q hq he
+  by_contra hn
+  exact hprod (show (p,q)∈U ×ˢ V from ⟨hp.1,hq.2⟩)
+    (subset_closure (show (p,q)∈B from ⟨he,hn⟩))
+
+end Poincare4D.ActualPlumbingCollisionClassification
