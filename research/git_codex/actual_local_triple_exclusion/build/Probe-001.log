@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_triple_exclusion/source/Probe.lean:2:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.refl`
+Module.finrank_pi_fintype.{u, v, w} (R : Type u) [Semiring R] [StrongRankCondition R] {ι : Type v} [Fintype ι]
+  {M : ι → Type w} [(i : ι) → AddCommMonoid (M i)] [(i : ι) → Module R (M i)] [∀ (i : ι), Module.Free R (M i)]
+  [∀ (i : ι), Module.Finite R (M i)] : Module.finrank R ((i : ι) → M i) = ∑ i, Module.finrank R (M i)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_triple_exclusion/source/Probe.lean:4:7: error(lean.unknownIdentifier): Unknown identifier `finrank_pi_fintype`
+Module.finrank_pi.{u, v} (R : Type u) [Semiring R] [StrongRankCondition R] {ι : Type v} [Fintype ι] :
+  Module.finrank R (ι → R) = Fintype.card ι
+LinearMap.finrank_le_finrank_of_surjective.{u, v, u_2} {R : Type u} {M : Type v} [Semiring R] [AddCommMonoid M]
+  [Module R M] [StrongRankCondition R] {M' : Type u_2} [AddCommMonoid M'] [Module R M'] [Module.Finite R M]
+  {f : M →ₗ[R] M'} (hf : Function.Surjective ⇑f) : Module.finrank R M' ≤ Module.finrank R M
+Poincare4D.ManifoldRelativeImmersion.inverse_chart_interior {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (e :
+    PartialDiffeomorph Poincare4D.ManifoldRelativeImmersion.JFour Poincare4D.ManifoldRelativeImmersion.ICoord X
+      Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient ↑⊤)
+  {v : Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient} (hv : v ∈ e.target) :
+  Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (↑e.symm.toPartialEquiv v)
+NormedSpace.fromTangentSpace.{u_1, u_2} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] (v : E) : TangentSpace (modelWithCornersSelf 𝕜 E) v ≃L[𝕜] E
