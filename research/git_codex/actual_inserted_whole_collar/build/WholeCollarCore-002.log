@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:63:66: error: Application type mismatch: The argument
+  hde
+has type
+  δ ≤ e
+but is expected to have type
+  2 * δ ≤ e
+in the application
+  lt_of_lt_of_le hz.left.right hde
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:63:26: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+κ : WholeWhitneyCollar.Plane → WholeWhitneyCollar.Plane
+hc : Continuous κ
+p : WholeWhitneyCollar.Plane
+h0 : κ (0, 0) = p
+M : Set WholeWhitneyCollar.Plane
+hM : IsOpen M
+hp : p ∈ M
+H K : WholeWhitneyCollar.Plane → X
+heq : H =ᶠ[𝓝 p] K
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+ht : Tendsto κ (𝓝 (0, 0)) (𝓝 p)
+hnM : ∀ᶠ (z : WholeWhitneyCollar.Plane) in 𝓝 (0, 0), κ z ∈ M
+hn : ∀ᶠ (x : WholeWhitneyCollar.Plane) in 𝓝 (0, 0), κ x ∈ M ∧ (H ∘ κ) x = (K ∘ κ) x
+e : ℝ
+he : e > 0
+hsub : ball (0, 0) e ⊆ {x | (fun x => κ x ∈ M ∧ (H ∘ κ) x = (K ∘ κ) x) x}
+δ : ℝ := min δ₀ (min e (1 / 8))
+hd : 0 < δ
+hd0 : δ ≤ δ₀
+hde : δ ≤ e
+hd8 : δ ≤ 1 / 8
+z : ℝ × ℝ
+hz : z ∈ openSquare δ
+a✝ : z.1 ≤ -e
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:64:66: error: Application type mismatch: The argument
+  hde
+has type
+  δ ≤ e
+but is expected to have type
+  2 * δ ≤ e
+in the application
+  lt_of_lt_of_le hz.right.right hde
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:64:26: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+κ : WholeWhitneyCollar.Plane → WholeWhitneyCollar.Plane
+hc : Continuous κ
+p : WholeWhitneyCollar.Plane
+h0 : κ (0, 0) = p
+M : Set WholeWhitneyCollar.Plane
+hM : IsOpen M
+hp : p ∈ M
+H K : WholeWhitneyCollar.Plane → X
+heq : H =ᶠ[𝓝 p] K
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+ht : Tendsto κ (𝓝 (0, 0)) (𝓝 p)
+hnM : ∀ᶠ (z : WholeWhitneyCollar.Plane) in 𝓝 (0, 0), κ z ∈ M
+hn : ∀ᶠ (x : WholeWhitneyCollar.Plane) in 𝓝 (0, 0), κ x ∈ M ∧ (H ∘ κ) x = (K ∘ κ) x
+e : ℝ
+he : e > 0
+hsub : ball (0, 0) e ⊆ {x | (fun x => κ x ∈ M ∧ (H ∘ κ) x = (K ∘ κ) x) x}
+δ : ℝ := min δ₀ (min e (1 / 8))
+hd : 0 < δ
+hd0 : δ ≤ δ₀
+hde : δ ≤ e
+hd8 : δ ≤ 1 / 8
+z : ℝ × ℝ
+hz : z ∈ openSquare δ
+a✝ : z.2 ≤ -e
+⊢ False
+failed
+'Poincare4D.ActualInsertedWholeCollar.retain_original_prescribed_corners' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualInsertedWholeCollar.replacement_regular_neighborhood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

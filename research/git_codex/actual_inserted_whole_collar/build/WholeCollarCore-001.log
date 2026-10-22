@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:40:79: error: unexpected token 'open'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:51:13: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  ht (IsOpen.mem_nhds hM hp)
+has type `(𝓝 (0, 0)).1 (κ ⁻¹' M)` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:49:51: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+κ : WholeWhitneyCollar.Plane → WholeWhitneyCollar.Plane
+hc : Continuous κ
+p : WholeWhitneyCollar.Plane
+h0 : κ (0, 0) = p
+M : Set WholeWhitneyCollar.Plane
+hM : IsOpen M
+hp : p ∈ M
+H K : WholeWhitneyCollar.Plane → X
+heq : H =ᶠ[𝓝 p] K
+δ₀ : ℝ
+hδ₀ : 0 < δ₀
+ht : Tendsto κ (𝓝 (0, 0)) (𝓝 p)
+⊢ ∃ δ, 0 < δ ∧ δ ≤ δ₀ ∧ δ ≤ 1 / 8 ∧ ∀ z ∈ openSquare δ, κ z ∈ M ∧ H (κ z) = K (κ z)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_inserted_whole_collar/source/WholeCollarCore.lean:108:35: error(lean.invalidField): Invalid field `contMDiff`: The environment does not contain `ContinuousLinearEquiv.contMDiff`, so it is not possible to project the field `contMDiff` from an expression
+  planeCoordinates.symm
+of type
+  WholeWhitneyCollar.Plane ≃L[ℝ] ℂ
+'Poincare4D.ActualInsertedWholeCollar.retain_original_prescribed_corners' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualInsertedWholeCollar.replacement_regular_neighborhood' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
