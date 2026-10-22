@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_integer_global_boundary_twist_insertion/source/IntegerNativeGeometry.lean:70:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  multiReplacement room τ ε ?m.359 (Membership.mem D) m w
+in the target expression
+  multiReplacement room τ ε η D m w = multiNative room τ ε m (inverseSource τ ε w)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+m : ℤ
+τ ε η : ℝ
+D : Set ActualBoundaryTwistStrip.Plane
+hη : 0 < η
+hD : IsOpen D
+z : ℂ
+hd : inverseSource τ ε z ∈ D
+hp : -η / 2 < (inverseSource τ ε z).2
+hi : Continuous (inverseSource τ ε)
+w : ℂ
+hw : w ∈ inverseSource τ ε ⁻¹' D
+hvw : -η / 2 < (inverseSource τ ε w).2
+⊢ multiReplacement room τ ε η D m w = multiNative room τ ε m (inverseSource τ ε w)
+'Poincare4D.ActualIntegerGlobalInsertion.multi_replacement_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
