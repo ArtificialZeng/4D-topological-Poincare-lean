@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:17:67: error(lean.invalidField): Invalid field `toCompactSpace`: The environment does not contain `Function.toCompactSpace`, so it is not possible to project the field `toCompactSpace` from an expression
+  isCompact_closedBall 0 1
+of type
+  ∀ ⦃f : Filter ℂ⦄ [f.NeBot], f ≤ Filter.principal (closedBall 0 1) → ∃ x ∈ closedBall 0 1, ClusterPt x f
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:17:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:22:42: error: Application type mismatch: The argument
+  he
+has type
+  1 = ‖↑z‖
+but is expected to have type
+  ‖↑z‖ = 1
+in the application
+  hboundary z he
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:27:4: error: linarith failed to find a contradiction
+case pos
+U : Set ↑ClosedDisk
+hU : IsOpen U
+hboundary : ∀ (z : ↑ClosedDisk), ‖↑z‖ = 1 → z ∈ U
+this : CompactSpace ↑ClosedDisk := sorry
+hn : Uᶜ.Nonempty
+z : ↑ClosedDisk
+hz : z ∈ Uᶜ
+hm : IsMaxOn (fun x => ‖↑x‖) Uᶜ z
+hzlt : ‖↑z‖ < 1
+w : ↑ClosedDisk
+hw : (‖↑z‖ + 1) / 2 ≤ ‖↑w‖
+hwU : w ∉ U
+hh : w ∈ {x | (fun x => (fun x => ‖↑x‖) x ≤ (fun x => ‖↑x‖) z) x}
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:73:36: warning: This simp argument is unused:
+  norm_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [innerRadial, max_eq_right hz, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hp),
+    inv_mul_cancel₀ (ne_of_gt hp)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:73:46: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [innerRadial, max_eq_right hz, norm_smul, abs_of_pos (inv_pos.mpr hp), inv_mul_cancel₀ (ne_of_gt hp)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/DiskRadialMaps.lean:74:4: warning: This simp argument is unused:
+  abs_of_pos (inv_pos.mpr hp)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [innerRadial, max_eq_right hz, norm_smul, Real.norm_eq_abs, inv_mul_cancel₀ (ne_of_gt hp)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

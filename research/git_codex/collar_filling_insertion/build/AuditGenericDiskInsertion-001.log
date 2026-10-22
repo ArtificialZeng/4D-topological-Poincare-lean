@@ -1,0 +1,57 @@
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.outerRadial_eq_self	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.outerRadial_annulus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial._simp_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.exists_disk_annulus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawGenericDiskInsertionConsumer	Poincare4D.CollarFillingInsertion.actualGenericDiskInsertionConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.radialScale_nonneg	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.outerRadial._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.outerRadial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.continuous_innerRadial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.outerRadial_at_seam	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.radialScale.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.radialScale_le_one	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CollarInsertionTarget	Poincare4D.CollarFillingInsertion.wholeCollarInsertionTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial.congr_simp	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CollarInsertionTarget	Poincare4D.CollarFillingInsertion.genericDiskInsertionTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.continuous_outerRadial	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.innerRadial_norm	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CollarInsertionTarget	Poincare4D.CollarFillingInsertion.wholeCollarInsertionTarget._proof_1	false	true	#[propext]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.disk_norm_le	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.disk_norm_le._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	GenericDiskInsertion	Poincare4D.CollarFillingInsertion.genericDiskInsertionTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	DiskRadialMaps	Poincare4D.CollarFillingInsertion.radialScale	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CollarInsertionTarget	Poincare4D.CollarFillingInsertion.wholeCollarInsertionTarget._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+MODULE	CollarInsertionTarget	4
+MODULE	DiskRadialMaps	20
+MODULE	GenericDiskInsertion	1
+MODULE	RawGenericDiskInsertionConsumer	1
+COUNT	26
+GATE_CURRENT	AuditGenericDiskInsertion	0
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.CollarFillingInsertion.genericDiskInsertionTarget.{u} : Prop :=
+∀ (X : Type u) [inst : TopologicalSpace X] (D : C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, X))
+  (U : Set ↑Poincare4D.ActualWhitneyCircle.ClosedDisk) (K : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk → X),
+  IsOpen U →
+    ContinuousOn K U →
+      (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → z ∈ U) →
+        (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → K z = D z) →
+          ∃ b F,
+            0 < b ∧
+              b < 1 ∧
+                (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), b ≤ ‖↑z‖ → z ∈ U ∧ F z = K z) ∧
+                  ∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → F z = D z
+Poincare4D.CollarFillingInsertion.actualGenericDiskInsertionConsumer : ∀ (X : Type u_1) [inst : TopologicalSpace X]
+  (D : C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, X)) (U : Set ↑Poincare4D.ActualWhitneyCircle.ClosedDisk)
+  (K : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk → X),
+  IsOpen U →
+    ContinuousOn K U →
+      (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → z ∈ U) →
+        (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → K z = D z) →
+          ∃ b F,
+            0 < b ∧
+              b < 1 ∧
+                (∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), b ≤ ‖↑z‖ → z ∈ U ∧ F z = K z) ∧
+                  ∀ (z : ↑Poincare4D.ActualWhitneyCircle.ClosedDisk), ‖↑z‖ = 1 → F z = D z
