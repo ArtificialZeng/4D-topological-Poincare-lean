@@ -1,0 +1,67 @@
+T1.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `reflection_sub`
+@ContMDiff.codRestrict_sphere : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E]
+  {m : ℕ∞ω} {F : Type u_2} [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℝ F] {H : Type u_3}
+  [inst_4 : TopologicalSpace H] {I : ModelWithCorners ℝ F H} {M : Type u_4} [inst_5 : TopologicalSpace M]
+  [inst_6 : ChartedSpace H M] [IsManifold I m M] {n : ℕ} [inst_8 : Fact (Module.finrank ℝ E = n + 1)] {f : M → E},
+  ContMDiff I 𝓘(ℝ, E) m f → ∀ (hf' : ∀ (x : M), f x ∈ sphere 0 1), ContMDiff I (𝓡 n) m (codRestrict f (sphere 0 1) hf')
+@contMDiffOn_iff_contDiffOn : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3} [inst_3 : NormedAddCommGroup E']
+  [inst_4 : NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {s : Set E},
+  ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s ↔ ContDiffOn 𝕜 n f s
+@contMDiffAt_subtype_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] {E' : Type u_5}
+  [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E'] {H' : Type u_6} [inst_7 : TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [inst_8 : TopologicalSpace M'] [inst_9 : ChartedSpace H M]
+  [inst_10 : ChartedSpace H' M'] {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : ↥U},
+  ContMDiffAt I I' n (fun x => f ↑x) x ↔ ContMDiffAt I I' n f ↑x
+@ContinuousLinearEquiv.equivOfInverse : {R₁ : Type u_1} →
+  {R₂ : Type u_2} →
+    [inst : Semiring R₁] →
+      [inst_1 : Semiring R₂] →
+        {σ₁₂ : R₁ →+* R₂} →
+          {σ₂₁ : R₂ →+* R₁} →
+            [inst_2 : RingHomInvPair σ₁₂ σ₂₁] →
+              [inst_3 : RingHomInvPair σ₂₁ σ₁₂] →
+                {M₁ : Type u_3} →
+                  [inst_4 : TopologicalSpace M₁] →
+                    [inst_5 : AddCommMonoid M₁] →
+                      {M₂ : Type u_4} →
+                        [inst_6 : TopologicalSpace M₂] →
+                          [inst_7 : AddCommMonoid M₂] →
+                            [inst_8 : Module R₁ M₁] →
+                              [inst_9 : Module R₂ M₂] →
+                                (f₁ : M₁ →SL[σ₁₂] M₂) →
+                                  (f₂ : M₂ →SL[σ₂₁] M₁) → LeftInverse ⇑f₂ ⇑f₁ → RightInverse ⇑f₂ ⇑f₁ → M₁ ≃SL[σ₁₂] M₂
+@HasFDerivAt.unique : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : AddCommGroup E]
+  [inst_2 : Module 𝕜 E] [inst_3 : TopologicalSpace E] [ContinuousAdd E] [ContinuousSMul 𝕜 E] {F : Type u_3}
+  [inst_6 : AddCommGroup F] [inst_7 : Module 𝕜 F] [inst_8 : TopologicalSpace F] [ContinuousAdd F] [ContinuousSMul 𝕜 F]
+  {f : E → F} {f' f₁' : E →L[𝕜] F} {x : E} [T2Space F], HasFDerivAt f f' x → HasFDerivAt f f₁' x → f' = f₁'
+@contMDiff_subtype_val : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {n : ℕ∞ω}
+  {U : Opens M}, ContMDiff I I n Subtype.val
+@PartialDiffeomorph.contMDiffOn_toFun : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {H₁ : Type u_4} [inst_5 : TopologicalSpace H₁] {H₂ : Type u_5}
+  [inst_6 : TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H₁ M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace H₂ N] {n : ℕ∞ω} (self : PartialDiffeomorph I J M N n),
+  ContMDiffOn I J n (↑self.toPartialEquiv) self.source
+@ContMDiffAt.comp : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4}
+  [inst_4 : TopologicalSpace M] {E' : Type u_5} [inst_5 : NormedAddCommGroup E'] [inst_6 : NormedSpace 𝕜 E']
+  {H' : Type u_6} [inst_7 : TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [inst_8 : TopologicalSpace M'] {E'' : Type u_8} [inst_9 : NormedAddCommGroup E''] [inst_10 : NormedSpace 𝕜 E'']
+  {H'' : Type u_9} [inst_11 : TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [inst_12 : TopologicalSpace M''] [inst_13 : ChartedSpace H M] [inst_14 : ChartedSpace H' M']
+  [inst_15 : ChartedSpace H'' M''] {f : M → M'} {n : ℕ∞ω} {g : M' → M''} (x : M),
+  ContMDiffAt I' I'' n g (f x) → ContMDiffAt I I' n f x → ContMDiffAt I I'' n (g ∘ f) x
+@contMDiffAt_iff_contDiffAt : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {E' : Type u_3} [inst_3 : NormedAddCommGroup E']
+  [inst_4 : NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {x : E}, ContMDiffAt 𝓘(𝕜, E) 𝓘(𝕜, E') n f x ↔ ContDiffAt 𝕜 n f x
+@LinearIsometryEquiv.norm_map : ∀ {R : Type u_1} {R₂ : Type u_2} {E : Type u_3} {E₂ : Type u_4} [inst : Semiring R]
+  [inst_1 : Semiring R₂] {σ₁₂ : R →+* R₂} {σ₂₁ : R₂ →+* R} [inst_2 : RingHomInvPair σ₁₂ σ₂₁]
+  [inst_3 : RingHomInvPair σ₂₁ σ₁₂] [inst_4 : SeminormedAddCommGroup E] [inst_5 : SeminormedAddCommGroup E₂]
+  [inst_6 : Module R E] [inst_7 : Module R₂ E₂] (e : E ≃ₛₗᵢ[σ₁₂] E₂) (x : E), ‖e x‖ = ‖x‖
+### exit=1 reason=None peak=4.09GB time=13.1s
