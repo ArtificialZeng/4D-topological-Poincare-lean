@@ -1,3 +1,8 @@
+# Actual checkpoint — 2026-10-22T10:30:26.411553+00:00
+
+K and native F/B/G are now independently scoped verified: CLI4 18e401e05 ALL136 review d0a22cb4; CLI1 dda0b1ea4 ALL24 review7966f501. Both bounded workers finished; root directly composes them: CanonicalPlumbingCore001 passed. Raw/native consumers and full assembly gate still running. Claude Casson original seam full target passed author build, gate running; Claude W11 N4c rawtarget/source active. No permission/auth failure. Original theorem INCOMPLETE; standard finite pair, prescribed framing-zero, DET and final product remain OPEN.
+
+---
 # Current meridian milestone and actual authors — 2026-10-22T10:15:29.080579+00:00
 
 Claude N4a/N4b is now **scoped verified and merged**: proof686f421ae, report36b4290e, independent review26e0bfb3. ALL90=79new+11N3, official435/std3/safety, zero officialwarnings. This constructs the actual original cut-level tube and local meridian graph under explicit LOCAL transversality. It does **not** prove global singleton incidence N5 or whole normal/framing matching N4d, cancellation N6, or original Poincare.
