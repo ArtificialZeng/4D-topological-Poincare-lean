@@ -1593406,6 +1593406,12 @@
     {
       "at": "2026-10-22T14:26:31.541196+00:00",
       "kind": "actual_inserted_prescription_and_quotient_transition_registered"
+    },
+    {
+      "at": "2026-10-22T14:30:54.713030+00:00",
+      "kind": "actual_source_orientation_ready",
+      "task": "DS-212-ACTUAL-SOURCE-ORIENTATION",
+      "preparation_sha": "aaf8bdc0d9014630ae6e3803a98d0ec804eba3e5"
     }
   ],
   "milestones": [
@@ -1645288,6 +1645294,38 @@
       "session_id": "01a16050-43ba-7930-9dce-b3751bbb025c",
       "proof_accepted": false,
       "next_step": "# Genuine actual signed-patch normal quotient transition on the WHOLE rectangle"
+    },
+    "DS-212-ACTUAL-SOURCE-ORIENTATION": {
+      "id": "DS-212-ACTUAL-SOURCE-ORIENTATION",
+      "owner": "deepseek",
+      "state": "READY",
+      "status": "READY",
+      "spec_approved": true,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-212-actual-source-orientation/"
+      ],
+      "dependencies": [],
+      "sources": [],
+      "prompt_path": "coord/lead/tasks/DS-212-ACTUAL-SOURCE-ORIENTATION/PROMPT.md",
+      "ready_for_commit_path": "research/git_deepseek/DS-212-actual-source-orientation/READY_FOR_COMMIT.json",
+      "obligation_key": "literal-original-source-determinant-positive",
+      "theorem_statement": "import SourceCore\nimport Mathlib.LinearAlgebra.Basis.Fin\nnoncomputable section\nset_option autoImplicit false\nset_option backward.isDefEq.respectTransparency false\nopen Set Function Filter Metric Topology\nopen scoped Classical ContDiff\nnamespace Poincare4D.ActualSourceOrientation\nopen ActualBoundaryTwistStrip ActualMatchedWhitneyCollar ActualNativeTwistFitting\nopen ActualGlobalBoundaryTwistInsertion\n\n/-- Actual original function, actual fderiv, actual standard-product matrix,\nand actual linear-endomorphism determinant. There is no assumed derivative. -/\ndef actualSourceOrientationTarget : Prop :=\n  ∀ (τ ε : ℝ) (q : ActualBoundaryTwistStrip.Plane),\n    (∀ w : ActualBoundaryTwistStrip.Plane,\n      fderiv ℝ (oldSource τ ε) q w =\n        (ε*w.1,ε^2*q.2*deriv edgeScale (time τ ε q)*w.1+\n          ε*edgeScale (time τ ε q)*w.2)) ∧\n    LinearMap.toMatrix (Module.Basis.finTwoProd ℝ) (Module.Basis.finTwoProd ℝ)\n      (fderiv ℝ (oldSource τ ε) q : ActualBoundaryTwistStrip.Plane→ₗ[ℝ]ActualBoundaryTwistStrip.Plane)=\n      (!![ε,0;ε^2*q.2*deriv edgeScale (time τ ε q),ε*edgeScale (time τ ε q)] :\n        Matrix (Fin 2) (Fin 2) ℝ) ∧\n    LinearMap.det\n      (fderiv ℝ (oldSource τ ε) q : ActualBoundaryTwistStrip.Plane→ₗ[ℝ]ActualBoundaryTwistStrip.Plane)=\n      ε^2*edgeScale (time τ ε q) ∧\n    (0<ε → 0<LinearMap.det\n      (fderiv ℝ (oldSource τ ε) q : ActualBoundaryTwistStrip.Plane→ₗ[ℝ]ActualBoundaryTwistStrip.Plane))\n\n#print axioms actualSourceOrientationTarget\n#check @ActualMatchedWhitneyCollar.edge_scale_smooth\n#check @ActualMatchedWhitneyCollar.edge_scale_pos\n#check @ActualGlobalBoundaryTwistInsertion.sourceMap_smooth\n#check @ActualGlobalBoundaryTwistInsertion.sourceMap_rank\n#check @LinearMap.det_toMatrix\n#check @LinearMap.toMatrix_apply\n#check @Matrix.det_fin_two\n#check @Module.Basis.finTwoProd\n#check @Module.Basis.finTwoProd_zero\n#check @Module.Basis.finTwoProd_one\n#check @Module.Basis.coe_finTwoProd_repr\n#check @HasFDerivAt.prodMk\n#check @HasDerivAt.hasFDerivAt\n#check @DifferentiableAt.hasDerivAt\nend Poincare4D.ActualSourceOrientation\n",
+      "mathematical_source": "Actual oldSource derivative and positive Jacobian in the original local source coordinates; consumer oriented relative Euler excision.",
+      "proof_accepted": false,
+      "preparation_commit": "aaf8bdc0d9014630ae6e3803a98d0ec804eba3e5",
+      "frozen_target_sha256": "0c4ace16a0bcec58b7257f86962ace29caab73c55c8ec60efb5d99b047d8967c",
+      "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/build/SourceOrientationTarget-002.json",
+      "target_receipt_sha256": "970d8eef8be6a77eee813552df08fa5b3c7d746461fa2f589e3354566b640dff",
+      "dependency_evidence": {
+        "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/SUPPLIER_PINS.json",
+        "pins_sha256": "d14e5ce4a7cacc7dbd04326faae446015cca59d9ce6353fa5e092b6dfa5382f7",
+        "explanation": "Immutable source/object receipts for SourceCore, FittingTarget and RibbonSourceCoordinates; no Engine manifest dependency. Not mathematically dependency free."
+      },
+      "next_step": "Actual determinant orientation of the original sourceMap; does not alone prove the global circleFrontier direction.",
+      "created_at": "2026-10-22T14:30:53.886908+00:00"
     }
   },
   "recovery": {
@@ -1647854,9 +1647892,9 @@
     },
     "deepseek-4": {
       "status": "READY_NOT_YET_RUNNING",
-      "current_task": "DS-211-SOURCE-LOOP-REVERSAL",
-      "last_observed_at": "2026-10-22T14:05:05.765322+00:00",
-      "reason": "DS210 author-compiled39509ad98 and immediately consumed in full local-boundary index. DS211 exact source-loop inverse frozen14ae3060; no active writer; confirm ACK."
+      "current_task": "DS-212-ACTUAL-SOURCE-ORIENTATION",
+      "last_observed_at": "2026-10-22T14:30:53.886908+00:00",
+      "reason": "DS211 author-compiled and hostcommitted1a1d149b0; DS212 literal source determinant target frozenaaf8bdc0, no active writer; confirm ACK."
     },
     "claude": {
       "status": "RUNNING",

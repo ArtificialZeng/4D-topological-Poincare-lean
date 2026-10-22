@@ -1,0 +1,32 @@
+{
+  "id": "DS-212-ACTUAL-SOURCE-ORIENTATION",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-212-actual-source-orientation/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-212-ACTUAL-SOURCE-ORIENTATION/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-212-actual-source-orientation/READY_FOR_COMMIT.json",
+  "obligation_key": "literal-original-source-determinant-positive",
+  "theorem_statement": "import SourceCore\nimport Mathlib.LinearAlgebra.Basis.Fin\nnoncomputable section\nset_option autoImplicit false\nset_option backward.isDefEq.respectTransparency false\nopen Set Function Filter Metric Topology\nopen scoped Classical ContDiff\nnamespace Poincare4D.ActualSourceOrientation\nopen ActualBoundaryTwistStrip ActualMatchedWhitneyCollar ActualNativeTwistFitting\nopen ActualGlobalBoundaryTwistInsertion\n\n/-- Actual original function, actual fderiv, actual standard-product matrix,\nand actual linear-endomorphism determinant. There is no assumed derivative. -/\ndef actualSourceOrientationTarget : Prop :=\n  \u2200 (\u03c4 \u03b5 : \u211d) (q : ActualBoundaryTwistStrip.Plane),\n    (\u2200 w : ActualBoundaryTwistStrip.Plane,\n      fderiv \u211d (oldSource \u03c4 \u03b5) q w =\n        (\u03b5*w.1,\u03b5^2*q.2*deriv edgeScale (time \u03c4 \u03b5 q)*w.1+\n          \u03b5*edgeScale (time \u03c4 \u03b5 q)*w.2)) \u2227\n    LinearMap.toMatrix (Module.Basis.finTwoProd \u211d) (Module.Basis.finTwoProd \u211d)\n      (fderiv \u211d (oldSource \u03c4 \u03b5) q : ActualBoundaryTwistStrip.Plane\u2192\u2097[\u211d]ActualBoundaryTwistStrip.Plane)=\n      (!![\u03b5,0;\u03b5^2*q.2*deriv edgeScale (time \u03c4 \u03b5 q),\u03b5*edgeScale (time \u03c4 \u03b5 q)] :\n        Matrix (Fin 2) (Fin 2) \u211d) \u2227\n    LinearMap.det\n      (fderiv \u211d (oldSource \u03c4 \u03b5) q : ActualBoundaryTwistStrip.Plane\u2192\u2097[\u211d]ActualBoundaryTwistStrip.Plane)=\n      \u03b5^2*edgeScale (time \u03c4 \u03b5 q) \u2227\n    (0<\u03b5 \u2192 0<LinearMap.det\n      (fderiv \u211d (oldSource \u03c4 \u03b5) q : ActualBoundaryTwistStrip.Plane\u2192\u2097[\u211d]ActualBoundaryTwistStrip.Plane))\n\n#print axioms actualSourceOrientationTarget\n#check @ActualMatchedWhitneyCollar.edge_scale_smooth\n#check @ActualMatchedWhitneyCollar.edge_scale_pos\n#check @ActualGlobalBoundaryTwistInsertion.sourceMap_smooth\n#check @ActualGlobalBoundaryTwistInsertion.sourceMap_rank\n#check @LinearMap.det_toMatrix\n#check @LinearMap.toMatrix_apply\n#check @Matrix.det_fin_two\n#check @Module.Basis.finTwoProd\n#check @Module.Basis.finTwoProd_zero\n#check @Module.Basis.finTwoProd_one\n#check @Module.Basis.coe_finTwoProd_repr\n#check @HasFDerivAt.prodMk\n#check @HasDerivAt.hasFDerivAt\n#check @DifferentiableAt.hasDerivAt\nend Poincare4D.ActualSourceOrientation\n",
+  "mathematical_source": "Actual oldSource derivative and positive Jacobian in the original local source coordinates; consumer oriented relative Euler excision.",
+  "proof_accepted": false,
+  "preparation_commit": "aaf8bdc0d9014630ae6e3803a98d0ec804eba3e5",
+  "frozen_target_sha256": "0c4ace16a0bcec58b7257f86962ace29caab73c55c8ec60efb5d99b047d8967c",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/build/SourceOrientationTarget-002.json",
+  "target_receipt_sha256": "970d8eef8be6a77eee813552df08fa5b3c7d746461fa2f589e3354566b640dff",
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/SUPPLIER_PINS.json",
+    "pins_sha256": "d14e5ce4a7cacc7dbd04326faae446015cca59d9ce6353fa5e092b6dfa5382f7",
+    "explanation": "Immutable source/object receipts for SourceCore, FittingTarget and RibbonSourceCoordinates; no Engine manifest dependency. Not mathematically dependency free."
+  },
+  "next_step": "Actual determinant orientation of the original sourceMap; does not alone prove the global circleFrontier direction.",
+  "created_at": "2026-10-22T14:30:53.886908+00:00"
+}
