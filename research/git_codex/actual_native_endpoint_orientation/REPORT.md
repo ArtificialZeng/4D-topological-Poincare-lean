@@ -1,169 +1,131 @@
-# Actual native endpoint orientation: genuine partial proof packet
+# Actual native endpoint orientation: full frozen target proved
 
-**The full frozen nativeEndpointOrientationConstancyTarget remains UNPROVED.**
-This packet proves actual second-tube frame construction, native normal-column
-normalization, endpoint block determinant/kappa identification, genuine ambient
-orientation/frame comparison at endpoints, native TOTAL-space continuity of the
-two sphere columns, and the pointwise own-factor endpoint conversion. The
-preferred-chart constancy of the full auxiliary frame sign remains the exact
-missing producer; no successful frame or constancy hypothesis was added to hide it.
+The unchanged `nativeEndpointOrientationConstancyTarget` is now PROVED, with
+literal expanded raw consumer and ALL72 std3/safety across all 16 owned modules.
+No successful frame, continuity, sign constancy or endpoint equality is a raw
+assumption. No input remains open in this frozen target.
 
-Human contract `2a7bf7e63f5b84745cb9198d8dab9bdbc49b0011`.
-Exclusive scope `research/git_codex/actual_native_endpoint_orientation/`.
-Predecessor host seal from the task: `5ff4d7db3d9d0e7a34dfc648294abeecf3bee43f`.
-Spec `aea4d5ceea63482585271f28f63011b390cb805c`.
-No Git, new models/subagents, foreign writes, predecessor rewrites, UI, push,
-network/account/billing changes, supplier recompilation or bank census occurred.
-The coordinator owns host commit. No author commit SHA is claimed.
+Continuation authority: integration `8002dd26da274e20d66ec9b5c32bf29834fdff50`.
+SAME-scope predecessor: host commit `bcb3daeaeb86c03a0a96609ac1346db317ad9831`.
+Original contract and spec are preserved in the prior packet. The Target remains
+byte-for-byte frozen after Target001, SHA256
+`8763b48f4bd5976883f52e09381ff50bbcfd80d92a91e747f556ff4347c6383c`.
+Every prior source, freeze, build attempt, failed log and checkpoint object is
+unchanged. The original ALL63 report, DAG and seals are archived under
+`provenance/prior_ALL63_handoff/`; original root receipts/accounting remain present.
+`CONTINUATION_*` seals describe this completion without rewriting historical seals.
 
-## Frozen target, exact original inputs, and actual new proofs
+## Actual new producers
 
-`source/NativeOrientationTarget.lean` is unchanged from the accepted spec,
-SHA256 `8763b48f4bd5976883f52e09381ff50bbcfd80d92a91e747f556ff4347c6383c`.
-Target-001 passed before TARGET_FREEZE and before ANY new proof attempt; the
-Target was never edited. Its TWO inherited unused explicit E-binder warnings
-are intentionally preserved. All other current proof/consumer/gate builds have
-zero warnings. The Target typechecks; that is not a claim that its theorem is proved.
+1. `ActualFrameNormalContinuity.lean`, successful receipt
+   `build/ActualFrameNormalContinuity-002.json`, proves total tangent-bundle
+   continuity of the actual normal columns at wholeTube Q S (b, γR t).
+   It uses Mathlib's actual smooth product tangent-bundle equivalence, the
+   continuous fixed normal vector at b, the sphere zero section, and the smooth
+   whole-tube tangent map. The source vector is exactly
+   `((ballInclusion b).symm v, 0)`. The true inclusion derivative inverse is retained;
+   it is neither assigned Id nor removed by a native-coordinate continuity claim.
+2. `ActualPreferredChartFrame.lean`, receipt
+   `build/ActualPreferredChartFrame-005.json`, transports continuous TOTAL tangent
+   sections through the genuine tangent trivialization at a fixed ambient chart.
+   The genuine mfderiv-of-extChartAt identity identifies its coordinates with
+   preferredChartTangentEquiv. The actual four-frame is decomposed into its normal
+   column and the already proved sphere velocity/CROSS columns with their literal
+   sourcePair coefficients. A finite native basis reconstruction proves
+   operator-norm continuity of the entire chart-transported CLE. No globally
+   continuous untransported native coordinate vector field is asserted.
+3. `ActualAuxiliaryOrientationConstancy.lean`, receipt
+   `build/ActualAuxiliaryOrientationConstancy-003.json`, applies supplied
+   ambientSmoothOrientation preferred-chart local constancy and the actual
+   continuous coordinate-frame orientation transport variation in the SAME chart.
+   Orientation.map is injective, so comparison after chart transport is exactly
+   the existing computed auxiliaryOrientationSign. Open chart neighborhoods along
+   the original Icc curve yield the exact requested producer:
 
-All new mathematical constants are in `Poincare4D.ActualNativeEndpointOrientation`.
+       IsLocallyConstant
+         (fun t : Icc (0 : ℝ) 1 => auxiliaryOrientationSign oX E t t.property).
 
-1. `ActualSecondTubeFrame.lean` constructs `rightSpherePair` from the SAME γR
-   velocity and the actual `CanonicalSphereArcNormal.canonicalNativeNormal`.
-   Independence is supplied internally by the genuine CROSS-normal theorem,
-   SAME original γR regularity on Icc ONLY, and the actual ribbon smoothness.
-   The normal is not replaced by a coordinate quarter-turn. `rightTubeFrame` is
-   an ACTUAL CLE from E2×E2 to NativeFour at the SAME second-tube point
-   wholeTube Q S (b,γR t), built from its true wholeTubeDerivativeAt.
-   `ballInclusion` retains the ACTUAL open-normal-ball inclusion derivative as
-   a CLE. The true chain-rule theorem `second_tube_normal_derivative` proves
-   DN(dTube v)=ballInclusion(b)(v.1). The normal columns are normalized with that
-   CLE's actual inverse. No inclusion derivative or normalBallValueDerivative
-   was assigned Id. The output reading is PROVED to be exactly v.1.
-   `rightTubeFrame_sphere_columns` proves the other two columns are precisely
-   originalRightDerivative E t. `endpoint_frame_reading` identifies this reading
-   with the old NS only at the TWO actual original meetings, using their real
-   point equality; it makes no such identification along the lower arc elsewhere.
-2. `EndpointFrameBlock.lean` proves the explicit 2+2 block matrix with lower
-   blocks Id and zero, and proves its determinant is the upper-right block's
-   determinant. This explicitly uses the even block-swap parity. Its specialization
-   to the PRODUCED original frame gives the actual equality
+   Generic transport helpers have their ordinary mathematical hypotheses; the
+   original-data producer and full raw consumer internally discharge continuity.
+4. `NativeEndpointOrientationMain.lean`, receipt
+   `build/NativeEndpointOrientationMain-001.json`, proves
+   `Poincare4D.ActualNativeEndpointOrientation.nativeEndpointOrientationConstancyTarget_holds`.
+   Preconnectedness of Icc gives equality of auxiliary signs at 0 and 1. The
+   EXISTING actual endpoint comparison identifies these with corrected factors
+   only at the two original meetings, yielding χ(0)=χ(1). Existing own-factor
+   conversion then gives the full common-χ(0) conversion. Existing ±1 is retained.
+5. `NativeEndpointOrientationRawConsumer.lean`, receipt
+   `build/NativeEndpointOrientationRawConsumer-001.json`, repeats the ENTIRE
+   original frozen X/oX/r/s/O/T/Q/S/a/b/A/γL/γR/E telescope and conclusion literally.
+   Its source is compared byte-for-byte with the expanded frozen Target body.
 
-       originalPairOrientation(E,t) * rightFrameDet(E,t) = originalRightNormalDet(E,t).
+The auxiliary frame lies on the SECOND tube throughout Icc. There is no claim
+that the lower-arc factor is constant at all times. Only the two genuine endpoint
+meetings are used to compare it with the original lower-arc factor. No Boundaryless
+ambient assumption, fake two-dimensional normal, altered matched edges, or extra
+geometric success certificate was introduced.
 
-   All normal/sphere coordinates are the literal old coordinates. Nonzero pair
-   determinant comes from the existing real original endpoint transversality
-   producer. `endpoint_kappa_eq_frame_sign` consequently proves the old κ equals
-   integerSign(rightFrameDet) AT THE ENDPOINTS ONLY. No successful frame is a raw
-   input to this specialized original-data theorem.
-3. `EndpointPointwiseConversion.lean` proves nativeOrientationCorrection squared
-   is one, correctedEndpointFactor squared is one and is ±1 at each endpoint,
-   and the genuine OWN-factor conversion
+## Actual checkpoints, safety and preserved attempts
 
-       correctedEndpointFactor(oX,E,t) * orientedEndpointCoefficient(oX,E,t)
-         = integerSign(endpointDelta(E,t)).
+`CHECKPOINT3_AUTHOR_COMPILED_FRAME.json` binds the normal-total and full preferred-chart
+frame author compiles. Work continued directly to constancy and full assembly.
+`CHECKPOINT4_FULL_TARGET.json` binds all current objects, exact raw consumer and the
+passing `build/AuditEndpointOrientationCompletion-001.json`.
+The old CHECKPOINT1/2 and checkpoint1 object snapshots remain unchanged.
 
-   It actually consumes endpointOrientationFactor_sq and the existing actual
-   endpoint coefficient conversion. This is not the requested common χ(0)
-   conversion: replacing the own factor by χ(0) requires the missing constancy.
-4. `NativeFrameOrientationAlgebra.lean` puts the produced frame into the exact
-   native E4 basis via euclideanCoordinates4 and splitEuclideanEquiv. It proves
-   its linear determinant is the previously computed rightFrameDet, using genuine
-   conjugation invariance, and proves this determinant is nonzero on Icc.
-   `native_orientation_comparison` proves the actual orientation/determinant
-   comparison against the FROZEN literal standardNativeOrientation. It uses the
-   real orientation map/determinant lemmas and the genuine ambientSmoothOrientation
-   derived from the SUPPLIED ManifoldOrientation oX. `auxiliaryOrientationSign`
-   is a computed ambient-versus-frame comparison at the SECOND tube point. It
-   is not defined to be constant. `corrected_endpoint_eq_auxiliary_sign` PROVES
-   χ(t)=this auxiliary sign at t=0 and t=1 only. The native coordinate matrix or
-   ambient orientation's pointwise native values are never asserted continuous.
-5. `ActualFrameSphereContinuity.lean` proves genuine native TOTAL-tangent-bundle
-   continuity of the right velocity and canonical CROSS columns, through the
-   actual tangent maps of γR and normalSlice Q S b. It uses the genuine existing
-   canonicalNativeNormal_continuous theorem. These statements remain valid even
-   though untransported native coordinate vectors need not be continuous. This
-   does not yet prove preferred-chart continuity for the full four-frame.
-6. `NativeOrientationCheckpoint.lean` exports these actual original-data results
-   with the ENTIRE original raw X/oX/r/s/O/T/Q/S/a/b/A/γL/γR/E telescope and no
-   additional geometric success premise. `NativeOrientationConsumer.lean` repeats
-   that full original telescope and the exact PARTIAL conclusion explicitly.
-   The verifier checks their byte-for-byte agreement and their original prefix
-   against the frozen Target. This is an exact raw CHECKPOINT consumer, not a
-   claimed consumer proving the unproved full constancy Target. No theorem called
-   nativeEndpointOrientationConstancyTarget_holds was introduced.
+ALL72 is checked by module origin, with export filtering off, across the entire
+old and new scope: 22 generated/internal declarations and 0 private declarations
+are included, as is the owned `Orientation.congr_simp` outside our namespace.
+Every owned declaration recursively uses only propext, Classical.choice and
+Quot.sound. Owned axiom/unsafe/partial/implementedBy and nonstandard axioms are
+rejected. The gate also walks owned generated proof bodies to verify actual
+supplier edges for normal continuity, all four chart columns, orientation
+variation, constancy, full Main and literal consumer. Imported bank declarations
+are not counted as owned or represented as a fresh full-bank audit.
 
-## Real author checkpoints, kernel safety, and preserved failures
+Cumulative builds: 32 attempts, 16 successful, 16 failed;
+peak observed live RSS 4184784896 bytes. All nine old failures and every continuation
+failure remain source/log/environment/hash-bound. One continuation constancy
+attempt hit the real 240-second watchdog. The next used a lower 200,000-heartbeat
+source limit and diagnostics to locate elaboration: implicit chart-curve inference
+was repeatedly unfolding wholeTube and mfderiv. Explicitly typing the actual
+chart-restricted curve and using the genuine CLE/linear-equivalence composition
+identity resolved it. The accepted constancy source retains that stricter local
+heartbeat limit and harmless diagnostic #checks. No failed proof was repaired by
+adding its desired conclusion as a hypothesis. New normal/chart failures were
+ordinary coercion, finite-basis, product decomposition and scalar inference issues.
 
-`CHECKPOINT1.json`, `build/AuditEndpointFrameCP1-002.json`: actual second-tube
-frame, endpoint κ comparison and own-factor conversion, ALL47 std3/safety.
-All five successful checkpoint objects are copied and hash-bound in
-checkpoint1_objects/. After this author-compiled checkpoint, work continued
-immediately to the actual orientation comparison and sphere-column continuity.
-No routine review wait was requested.
+All attempts use the same official Release Lean 4.35.0 binary, verified by its
+original version receipt and current binary SHA, the same immutable environment,
+8,000,000 command heartbeat cap, 240-second wall watchdog and 5-GiB live RSS cap.
+The accepted constancy file has a stricter 200,000 local heartbeat cap. Current
+proof/consumer/gate builds have zero warnings. The frozen Target's two inherited
+unused E-binder warnings remain unchanged. Suppliers and split object payloads
+were reused read-only without bank recompilation. Existing historical receipt
+limitations for the two legacy normal-reading APIs remain recorded, not repaired
+with invented receipts. New Mathlib source/object pins and actual orientation API
+usage are under provenance/CONTINUATION_*.
 
-`CHECKPOINT2.json`, `build/AuditEndpointOrientationFinal-001.json`: the real
-partial Main/expanded consumer and all proofs, ALL63 across ten modules.
-All owned declarations are checked by MODULE ORIGIN, with export filtering off,
-including declarations outside the author namespace (for example a generated
-Orientation.congr_simp), 0 private and 22 internal/generated entries.
-Only propext, Classical.choice and Quot.sound are allowed recursively. Owned
-axioms, sorryAx, unsafe, partial and implementedBy are rejected. Supplier-edge
-checking traverses OWNED generated proof bodies, because Lean extracted some
-true regularity inputs into generated helper proofs. Imported bank declarations
-are not counted as owned or subjected to a full bank audit.
+## Handoff and honest residual scope
 
-19 actual builds, 10 successful and 9 failed; peak live RSS 4,184,784,896
-bytes. All failed source snapshots/logs/receipts are preserved. Failures concern
-actual namespace/model/binder elaboration, two missing zero-block simplifications,
-redundant tactics, determinant coercions, and an initial gate that checked only
-direct proof edges and missed generated proof-helper edges. The gate was fixed
-to follow those OWNED helper bodies; its failure was not erased. No failure was
-repaired by inserting desired frame/constancy/sign premises or altering Target.
+Run `python3 research/git_codex/actual_native_endpoint_orientation/environment/verify_completion.py`.
+It checks prior seals, freeze preservation, every cumulative attempt, current
+source/object matching, build dependency chronology, exact expanded raw signature,
+ALL72 coverage, named supplier hashes and bounded timing. Completion artifacts:
 
-Every build used official Release Lean 4.35.0, 8,000,000 heartbeats, a 240-second
-watchdog and live 5-GiB RSS cap. Source/environment/log/object hashes and immutable
-snapshots are bound by each receipt. The prepared read-only package-prefix union
-and split payloads were reused; no supplier was rebuilt or written.
-`provenance/DIRECT_SUPPLIERS.json` binds eight named API source/object pairs and,
-where provided, matching successful source/object/log receipts. The two legacy
-parallel/normal-reading source pins had no historical receipt supplied; that
-limitation is explicit. No historical receipt is invented for them. The named
-orientation transport/pullback APIs were read and pinned separately as PENDING
-APIs, not falsely marked as an applied constancy proof.
+- `CONTINUATION_RECEIPT.json`
+- `CONTINUATION_MANIFEST.json`
+- `CONTINUATION_HOST_COMMIT_FILES.json` (exact full-scope host file list)
+- `CUMULATIVE_BUILD_ACCOUNTING.json`
+- `REMAINING_DAG.json`
 
-`environment/verify_delivery.py` verifies freezes, chronological builds and local
-imports, all attempts, current kernel objects, CP1 object snapshots, standard-three
-all-owned coverage, named supplier resolution, the exact expanded checkpoint
-consumer and the honest OPEN full-Target status. It produces immutable
-RECEIPT.json / MANIFEST.json and the exact HOST_COMMIT_FILES.json for coordinator
-commit. Binary objects are local-only and separately hash-bound.
+There is NO missing input in this exact endpoint constancy/common-factor target.
+Original full two-dimensional sheet-germ/parameterization and genuine family-label
+comparisons are separate downstream obligations and were not duplicated here.
+This does not make arbitrary SignedFamilyGeometry labels geometric or prove
+oriented/group-ring vanishing, Whitney/DET, framed plumbing, 2–3 cancellation,
+or the original Poincare theorem. No broader project completion is claimed.
 
-## Exact honest remaining DAG
-
-The missing mathematical producer is
-
-    IsLocallyConstant (fun t : Icc (0:ℝ) 1 => auxiliaryOrientationSign oX E t t.property).
-
-It must be proved for the ACTUAL produced rightTubeFrame and supplied oX, without
-adding a frame-continuity or constancy certificate as a new raw hypothesis.
-The required substep is continuity of the full frame after transporting all four
-columns to ONE genuine preferred chart near each t. The two sphere columns now
-have native total continuity. The normal columns still need their actual
-whole-tube/chart transport argument, with the fixed b inclusion inverse retained.
-Then genuine ambientSmoothOrientation preferred-chart local constancy and the
-existing orientation transport-variation API can give local constancy of the
-auxiliary comparison. Preconnected Icc will give equality at 0 and 1. Combining
-that equality with corrected_endpoint_eq_auxiliary_sign gives χ(0)=χ(1); the own
-factor conversion then yields the frozen common-χ(0) conversion. Neither that
-local-constancy producer nor these final full-Target conclusions is proved here.
-
-In particular: do NOT assert κ or χ along the LOWER arc is constant for every t;
-only compare the auxiliary SECOND-tube sign at the two meetings. No globally
-continuous native coordinate frame or native orientation field is asserted. No
-Boundaryless X assumption was added. The actual original-sphere identification
-supplier recorded by the task at edc0a07b1293da7fce3097d441b37db33af1f24c was not
-duplicated or consumed: full original sheet germs/geometric label comparisons
-are separate from this constancy proof. Arbitrary SignedFamilyGeometry.sign
-labels are not made geometric here. Oriented/group-ring vanishing, Whitney/DET,
-2–3 cancellation, framed plumbing and the original Poincare theorem remain
-separate downstream obligations. This packet claims none of them.
+No Git commands, new models/subagents, other scopes/author writes, supplier
+rebuilds, full-project rescans, UI, network/account/billing changes or push.
+The coordinator owns host commit; no author commit SHA is claimed.
