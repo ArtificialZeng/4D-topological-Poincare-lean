@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:69:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:70:42: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:71:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:71:58: warning: Variable name `hKO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:72:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:73:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:79:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:80:42: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:81:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:81:58: warning: Variable name `hKO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:82:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorTarget.lean:83:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.InteriorCorridorTargets.interiorCorridorUnitFieldTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (K : Set ↑(CappedCylinder ↑U)),
+    IsCompact K →
+      ∀ (O : Set ↑(CappedCylinder ↑U)),
+        IsOpen O →
+          K ⊆ O →
+            (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+              (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) → Nonempty (InteriorField g K O)
+def Poincare4D.InteriorCorridorTargets.interiorCorridorUnitFlowTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (K : Set ↑(CappedCylinder ↑U)),
+    IsCompact K →
+      ∀ (O : Set ↑(CappedCylinder ↑U)),
+        IsOpen O →
+          K ⊆ O →
+            (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+              (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) → ∃ A F T, UniformCorridor A F T

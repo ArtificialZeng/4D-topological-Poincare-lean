@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorField.lean:54:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorField.lean:99:73: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorField.lean:77:81: error: Application type mismatch: The argument
+  hY
+has type
+  ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, Y x⟩
+but is expected to have type
+  ContMDiff nativeModel (nativeModel.prod 𝓘(ℝ, Euclidean4 × ℝ)) ∞ (T% Y)
+in the application
+  ContMDiff.smul_section (ContMDiff.neg hφ) hY
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorField.lean:76:58: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (Bundle.TotalSpace (Euclidean4 × ℝ) fun x => TangentSpace nativeModel x)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/interior_corridor_unit_flow/source/InteriorCorridorField.lean:99:10: error: Fields missing: `N`, `openN`, `contains`, `subset`, `unitNative`, `unitFive`, `endOpen`, `openEnd`, `containsEnds`, `zeroEnds`
+'Poincare4D.InteriorCorridorField.interiorCorridorUnitFieldTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
