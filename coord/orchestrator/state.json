@@ -1593005,6 +1593005,19 @@
       "worker_slot": "deepseek-4",
       "day": "2026-10-22",
       "daily_calls": 1
+    },
+    {
+      "at": "2026-10-22T11:01:26.328554+00:00",
+      "kind": "development_claim_released",
+      "claim_id": "development-pull-290a64d4466146b6bf56c542ac71434d",
+      "reason": "Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a"
+    },
+    {
+      "at": "2026-10-22T11:01:26.328561+00:00",
+      "kind": "author_compiled",
+      "task": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+      "candidate_sha": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+      "record_sha256": "beea3bf5c62c09570d8bd9b1990552a15e2774cc58216b886cf1281b5c892a73"
     }
   ],
   "milestones": [
@@ -1593997,7 +1594010,7 @@
       "deepseek": 1
     }
   },
-  "updated_at": "2026-10-22T10:57:28.313809+00:00",
+  "updated_at": "2026-10-22T11:01:26.328590+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643435,7 +1643448,7 @@
     "DS-206-RADIAL-THRESHOLD-HOMEOMORPH": {
       "id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
       "owner": "deepseek",
-      "state": "CLAIMED",
+      "state": "SUBMITTED",
       "spec_approved": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1643451,7 +1643464,7 @@
       "theorem_statement": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Topology.Homeomorph.Defs\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\n/-! DS206 frozen literal threshold map. This is a map of the original complex\nplane, not a supplied radial equivalence. The two-radius assembly is separate. -/\nnoncomputable section\nset_option autoImplicit false\nnamespace Poincare4D.RadialThreshold\n\ndef thresholdMap (c k : ℝ) (z : ℂ) : ℂ :=\n  (k + (1-k)*c / max c ‖z‖) • z\n\n/-- Exact original map, inverse, entire fixed disk, outer norm, zero and conjugation.\nThe homeomorphism is an OUTPUT, not a premise. -/\ndef radialThresholdTarget : Prop :=\n  ∀ (c k : ℝ), 0<c → 0<k → ∃ H : ℂ ≃ₜ ℂ,\n    (∀ z, H z=thresholdMap c k z) ∧\n    (∀ z, H.symm z=thresholdMap c (1/k) z) ∧\n    (∀ z, ‖z‖≤c → H z=z) ∧\n    (∀ z, c≤‖z‖ → ‖H z‖=c+k*(‖z‖-c)) ∧\n    H 0=0 ∧\n    (∀ z, H (star z)=star (H z))\n\n#check @radialThresholdTarget\n#print axioms radialThresholdTarget\nend Poincare4D.RadialThreshold\n",
       "mathematical_source": "Explicit radial homeomorphism; generalizes existing FiniteSingleRadial.lean, consumed by original signed finite plumbing two-radius comparison.",
       "proof_accepted": false,
-      "next_step": "Development pull claim development-pull-290a64d4466146b6bf56c542ac71434d",
+      "next_step": "Root consumes thresholdHomeomorph in separate exact two-radius original signed plumbing comparison; final theorem and Casson standardness remain incomplete.",
       "created_at": "2026-10-22T10:57:12.051800+00:00",
       "status": "READY",
       "history": [
@@ -1643460,14 +1643473,140 @@
           "to": "CLAIMED",
           "reason": "Development pull claim development-pull-290a64d4466146b6bf56c542ac71434d",
           "at": "2026-10-22T10:57:25.859770+00:00"
+        },
+        {
+          "from": "CLAIMED",
+          "to": "BLOCKED",
+          "reason": "Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+          "at": "2026-10-22T11:01:26.328548+00:00"
+        },
+        {
+          "from": "BLOCKED",
+          "to": "SUBMITTED",
+          "reason": "Author compilation recorded; milestone validation remains pending",
+          "at": "2026-10-22T11:01:26.328559+00:00"
         }
       ],
-      "auto_unblock": false,
       "development_dependency_pins": [],
-      "updated_at": "2026-10-22T10:57:25.859768+00:00"
+      "updated_at": "2026-10-22T11:01:26.328558+00:00",
+      "development_candidates": {
+        "DS-206-RADIAL-THRESHOLD-HOMEOMORPH": {
+          "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a": {
+            "schema": "proof-orchestrator/author-compiled/v1",
+            "task_id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+            "candidate_sha": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+            "base_sha": "a8a0448ac59a4ca12961de7e240638bae0ef5ca3",
+            "sources": {
+              "research/git_deepseek/DS-206-radial-threshold/RadialThresholdTarget.lean": "b3204bb0c509f65a122546fdca28832e3635c897e1f2520c48cd0546b1f8ab44",
+              "research/git_deepseek/DS-206-radial-threshold/RadialThreshold.lean": "5b45f5d0118d72930262c59b2a8c8634321317a445d88cb41692855946b66d6c",
+              "research/git_deepseek/DS-206-radial-threshold/RadialThresholdConsumers.lean": "5d350a99a3d29d530c88daf21ebcb853e7a6175d81b450bd083ba36dcbccf285",
+              "research/git_deepseek/DS-206-radial-threshold/AuditRadialThreshold.lean": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b"
+            },
+            "build": {
+              "module": "AuditRadialThreshold",
+              "command": [
+                "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+                "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/AuditRadialThreshold.lean",
+                "-o",
+                "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/objects/AuditRadialThreshold.olean"
+              ],
+              "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold",
+              "exit_code": 0,
+              "finished_at": "2026-10-22T11:00:40.495568+00:00",
+              "source_sha256": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+              "source_sha256_after": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+              "source_stable": true,
+              "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.source.lean.txt",
+              "source_snapshot_sha256": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+              "seconds": 18.259933292,
+              "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.log",
+              "log_sha256": "3960af73a4f99bb4c1a8de66c21ade37578a8e137625f7a696547075acc139fe",
+              "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/objects/AuditRadialThreshold.olean",
+              "olean_sha256": "f699f3d35d2600cb5c83d7cfdf0d20c5c62402ca61c2c242e5211a5559ee49ec",
+              "environment": "environment.json",
+              "environment_sha256": "15016c3452069edc809a2fd0fe0ce90841170fa609fdc0013e36d9e77627e0ae"
+            },
+            "dependency_pins": [],
+            "record_sha256": "beea3bf5c62c09570d8bd9b1990552a15e2774cc58216b886cf1281b5c892a73",
+            "recorded_at": "2026-10-22T11:01:26.328521+00:00"
+          }
+        }
+      },
+      "development_heads": {
+        "DS-206-RADIAL-THRESHOLD-HOMEOMORPH": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a"
+      },
+      "candidate_sha": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+      "base_sha": "a8a0448ac59a4ca12961de7e240638bae0ef5ca3",
+      "host_commit": {
+        "candidate_sha": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+        "base_sha": "a8a0448ac59a4ca12961de7e240638bae0ef5ca3",
+        "sources": {
+          "research/git_deepseek/DS-206-radial-threshold/RadialThresholdTarget.lean": "b3204bb0c509f65a122546fdca28832e3635c897e1f2520c48cd0546b1f8ab44",
+          "research/git_deepseek/DS-206-radial-threshold/RadialThreshold.lean": "5b45f5d0118d72930262c59b2a8c8634321317a445d88cb41692855946b66d6c",
+          "research/git_deepseek/DS-206-radial-threshold/RadialThresholdConsumers.lean": "5d350a99a3d29d530c88daf21ebcb853e7a6175d81b450bd083ba36dcbccf285",
+          "research/git_deepseek/DS-206-radial-threshold/AuditRadialThreshold.lean": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b"
+        },
+        "build": {
+          "module": "AuditRadialThreshold",
+          "command": [
+            "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+            "--root=/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/AuditRadialThreshold.lean",
+            "-o",
+            "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/objects/AuditRadialThreshold.olean"
+          ],
+          "cwd": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold",
+          "exit_code": 0,
+          "finished_at": "2026-10-22T11:00:40.495568+00:00",
+          "source_sha256": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+          "source_sha256_after": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+          "source_stable": true,
+          "source_snapshot": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.source.lean.txt",
+          "source_snapshot_sha256": "3f23be58f7522d9620388a451bd097eff1766d8e2ca6583866a97ec92984c94b",
+          "seconds": 18.259933292,
+          "log_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.log",
+          "log_sha256": "3960af73a4f99bb4c1a8de66c21ade37578a8e137625f7a696547075acc139fe",
+          "olean_path": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/objects/AuditRadialThreshold.olean",
+          "olean_sha256": "f699f3d35d2600cb5c83d7cfdf0d20c5c62402ca61c2c242e5211a5559ee49ec",
+          "environment": "environment.json",
+          "environment_sha256": "15016c3452069edc809a2fd0fe0ce90841170fa609fdc0013e36d9e77627e0ae"
+        },
+        "next_step": "Root consumes thresholdHomeomorph in separate exact two-radius original signed plumbing comparison; final theorem and Casson standardness remain incomplete.",
+        "manifest_sha256": "90da7939464da2974f3aeb493afc43fa632f7eb63ddb2fa93448f8bfea843d51",
+        "committed_files": [
+          "research/git_deepseek/DS-206-radial-threshold/AuditRadialThreshold.lean",
+          "research/git_deepseek/DS-206-radial-threshold/FINAL_VERIFICATION.json",
+          "research/git_deepseek/DS-206-radial-threshold/HANDOFF.json",
+          "research/git_deepseek/DS-206-radial-threshold/READY_FOR_COMMIT.json",
+          "research/git_deepseek/DS-206-radial-threshold/REPORT.md",
+          "research/git_deepseek/DS-206-radial-threshold/RadialThreshold.lean",
+          "research/git_deepseek/DS-206-radial-threshold/RadialThresholdConsumers.lean",
+          "research/git_deepseek/DS-206-radial-threshold/RadialThresholdTarget.lean",
+          "research/git_deepseek/DS-206-radial-threshold/TARGET_FREEZE.json",
+          "research/git_deepseek/DS-206-radial-threshold/build.py",
+          "research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.json",
+          "research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.log",
+          "research/git_deepseek/DS-206-radial-threshold/build/AuditRadialThreshold-001.source.lean.txt",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThreshold-001.json",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThreshold-001.log",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThreshold-001.source.lean.txt",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdConsumers-001.json",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdConsumers-001.log",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdConsumers-001.source.lean.txt",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-001.json",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-001.log",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-001.source.lean.txt",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-002.json",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-002.log",
+          "research/git_deepseek/DS-206-radial-threshold/build/RadialThresholdTarget-002.source.lean.txt",
+          "research/git_deepseek/DS-206-radial-threshold/environment.json",
+          "research/git_deepseek/DS-206-radial-threshold/finalize.py"
+        ]
+      }
     },
     "development-pull-290a64d4466146b6bf56c542ac71434d": {
-      "status": "AWAITING_HANDOFF",
+      "status": "HANDED_OFF",
       "pull_claim": true,
       "task_ids": [
         "DS-206-RADIAL-THRESHOLD-HOMEOMORPH"
@@ -1643483,7 +1643622,8 @@
       "lease_token": "966ffae54f1445a08cc01ed1b860a570",
       "dependency_pins": [],
       "claimed_at": "2026-10-22T10:57:25.859756+00:00",
-      "reason": "Explicit development pull claim"
+      "reason": "Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+      "released_at": "2026-10-22T11:01:26.328541+00:00"
     }
   },
   "recovery": {
@@ -1645068,6 +1645208,13 @@
       "status": "AUTHOR_COMPILED",
       "record_sha256": "4b5315fea65f981a0dadeb030e6e2ae7b459ccefc4b990fefcc7383ac8f78344",
       "updated_at": "2026-10-21T10:09:10.562967+00:00"
+    },
+    "radial-threshold-homeomorphism-general-positive-c-k": {
+      "task_id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+      "candidate_sha": "08cb7dacc9eabfbd35cbb61986d9028c91c89c5a",
+      "status": "AUTHOR_COMPILED",
+      "record_sha256": "beea3bf5c62c09570d8bd9b1990552a15e2774cc58216b886cf1281b5c892a73",
+      "updated_at": "2026-10-22T11:01:26.328535+00:00"
     }
   },
   "dispatch_context_policy": {
