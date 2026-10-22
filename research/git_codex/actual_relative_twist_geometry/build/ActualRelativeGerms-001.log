@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_twist_geometry/source/ActualRelativeGerms.lean:84:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ActualGlobalBoundaryTwistInsertion.replacement room ?m.217 ?m.218 ?m.219 ?m.220 sg ?m.221
+in the target expression
+  (fun q => ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) q =
+    nativePatch room τ ε sg q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε η : ℝ
+D : Set ActualBoundaryTwistStrip.Plane
+he : 0 < ε
+hη : 0 < η
+sg : Bool
+q : ActualBoundaryTwistStrip.Plane
+hq : q ∈ D ∩ {q | 0 ≤ q.2}
+⊢ (fun q => ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) q =
+    nativePatch room τ ε sg q
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_twist_geometry/source/ActualRelativeGerms.lean:105:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun q => ActualGlobalBoundaryTwistInsertion.replacement room ?m.304 ε η D sg (sourcePoint ?m.304 ε q)) q
+in the target expression
+  (↑room.chart.symm (ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) 2,
+      ↑room.chart.symm (ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) 3) =
+    (ε * patch sg q 2, ε * patch sg q 3)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε η : ℝ
+U : Set X
+V D : Set ActualBoundaryTwistStrip.Plane
+hf : fittingData room U τ ε V
+hη : 0 < η
+hDV : D ⊆ V
+sg : Bool
+q : ActualBoundaryTwistStrip.Plane
+hq : q ∈ D ∩ {q | 0 ≤ q.2}
+⊢ (↑room.chart.symm (ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) 2,
+      ↑room.chart.symm (ActualGlobalBoundaryTwistInsertion.replacement room τ ε η D sg (sourcePoint τ ε q)) 3) =
+    (ε * patch sg q 2, ε * patch sg q 3)
