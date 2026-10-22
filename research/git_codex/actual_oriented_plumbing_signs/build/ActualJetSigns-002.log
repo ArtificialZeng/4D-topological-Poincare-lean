@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/ActualJetSigns.lean:36:4: error: Tactic `rfl` failed: The left-hand side
+  mfderiv% ⇑swap (↑C.chart.toPartialEquiv (d ↑x)) ∘SL mfderiv% ↑C.chart.toPartialEquiv (d ↑x)
+is not definitionally equal to the right-hand side
+  ↑swap ∘SL ↑D
+
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+inst✝ : PreconnectedSpace ↑S
+P : IsolatedDoublePointPacket d S
+J : PlumbingJetData d S P
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+i : ↑P.representatives
+x : ↑S := ⟨(↑↑i).1, ⋯⟩
+y : ↑S := ⟨(↑↑i).2, ⋯⟩
+hp : d ↑x = d ↑y
+C : DoublePointNormalForm d d (↑↑i).1 (↑↑i).2 (d (↑↑i).1) := P.normal_form i
+hs : d ↑x ∈ C.chart.source
+D : EFour ≃L[ℝ] Ambient := ⋯.mfderiv hs
+Bx : Ambient ≃L[ℝ] EFour := freeDerivative J.free (freeZeroPoint J.free x)
+By : Ambient ≃L[ℝ] EFour := freeDerivative J.free (freeZeroPoint J.free y)
+swap : Ambient ≃L[ℝ] Ambient := ContinuousLinearEquiv.prodComm ℝ ℂ ℂ
+⊢ mfderiv% ⇑swap (↑C.chart.toPartialEquiv (d ↑x)) ∘SL mfderiv% ↑C.chart.toPartialEquiv (d ↑x) = ↑swap ∘SL ↑D
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_oriented_plumbing_signs/source/ActualJetSigns.lean:40:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% J.free.H ↑(freeZeroPoint J.free x)
+in the target expression
+  ((have this := mfderiv% ↑(P.normal_form i).chart.toPartialEquiv (d (↑↑i).1);
+      this) ∘SL
+      have this := mfderiv% J.free.H ((↑↑i).1, 0);
+      this) =
+    ↑(J.left i).change.Lambda
+
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+inst✝ : PreconnectedSpace ↑S
+P : IsolatedDoublePointPacket d S
+J : PlumbingJetData d S P
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+i : ↑P.representatives
+x : ↑S := ⟨(↑↑i).1, ⋯⟩
+y : ↑S := ⟨(↑↑i).2, ⋯⟩
+hp : d ↑x = d ↑y
+C : DoublePointNormalForm d d (↑↑i).1 (↑↑i).2 (d (↑↑i).1) := P.normal_form i
+hs : d ↑x ∈ C.chart.source
+D : EFour ≃L[ℝ] Ambient := ⋯.mfderiv hs
+Bx : Ambient ≃L[ℝ] EFour := freeDerivative J.free (freeZeroPoint J.free x)
+By : Ambient ≃L[ℝ] EFour := freeDerivative J.free (freeZeroPoint J.free y)
+swap : Ambient ≃L[ℝ] Ambient := ContinuousLinearEquiv.prodComm ℝ ℂ ℂ
+hswap : mfderiv% ↑(swappedChart C.chart).toPartialEquiv (d ↑y) = ↑swap ∘SL ↑D
+hj :
+  ((have this := mfderiv% ↑(P.normal_form i).chart.toPartialEquiv (d (↑↑i).1);
+        this) ∘SL
+        have this := mfderiv% J.free.H ((↑↑i).1, 0);
+        this) =
+      ↑(J.left i).change.Lambda ∧
+    ((have this := mfderiv% ↑(swappedChart (P.normal_form i).chart).toPartialEquiv (d (↑↑i).2);
+        this) ∘SL
+        have this := mfderiv% J.free.H ((↑↑i).2, 0);
+        this) =
+      ↑(J.right i).change.Lambda
+hL :
+  ((have this := mfderiv% ↑(P.normal_form i).chart.toPartialEquiv (d (↑↑i).1);
+      this) ∘SL
+      have this := mfderiv% J.free.H ((↑↑i).1, 0);
+      this) =
+    ↑(J.left i).change.Lambda
+hR :
+  ((have this := mfderiv% ↑(swappedChart (P.normal_form i).chart).toPartialEquiv (d (↑↑i).2);
+      this) ∘SL
+      have this := mfderiv% J.free.H ((↑↑i).2, 0);
+      this) =
+    ↑(J.right i).change.Lambda
+⊢ 0 < normalDet (J.left i).change * normalDet (J.right i).change
