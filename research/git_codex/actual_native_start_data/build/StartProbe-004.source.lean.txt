@@ -1,0 +1,12 @@
+import OriginalMixedPositionMain
+import ManifoldOrdinaryEndpoint
+noncomputable section
+open scoped Manifold ContDiff
+open Poincare4D.ActualSmoothMorseNormalProducts
+#check ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
+#check EuclideanSpace.equiv
+#print Poincare4D.ActualImmersionSelfPairs.tangentTransport
+#print Poincare4D.ManifoldRelativeImmersion.IPlane
+#check Diffeomorph.isLocalDiffeomorph
+#check LinearMap.range_comp
+#check ContinuousLinearMap.range
