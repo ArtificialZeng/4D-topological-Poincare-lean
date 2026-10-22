@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟦CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockPoint T 1 v
+      (FiniteCorrectedOuterMark.correctedMark (T.sign (0 + 1) v)
+        ((FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2)))⟧
+in the target expression
+  (blockIn T 1 v)
+      (FiniteCorrectedOuterMark.correctedMark (T.sign 1 v)
+        ((FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2))) =
+    (blockIn T 0 (parentOf T v))
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+        (tubeNormalAt (T.kinkCount 1 v) b
+          (FiniteOuterTorusTwist.phaseCoordinate ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 1 v)) b) ^
+            (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+          z))
+
+T : LevelTree
+v : Vertex T 1
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+z : ↑(sphere 0 1)
+hb :
+  FiniteKinkPlumbing.outerMark (T.sign 1 v) (b, (meridianOutside (T.kinkCount 1 v) z).2) =
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 v)
+      ((FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2))
+⊢ (blockIn T 1 v)
+      (FiniteCorrectedOuterMark.correctedMark (T.sign 1 v)
+        ((FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm (b, (meridianOutside (T.kinkCount 1 v) z).2))) =
+    (blockIn T 0 (parentOf T v))
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+        (tubeNormalAt (T.kinkCount 1 v) b
+          (FiniteOuterTorusTwist.phaseCoordinate ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 1 v)) b) ^
+            (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+          z))

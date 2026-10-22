@@ -1,0 +1,212 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:56:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteKinkPlumbing.outerMark (T.sign 1 v) bb
+in the target expression
+  (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+    (blockIn T 0 (parentOf T v))
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+        (tubeNormalAt (T.kinkCount 1 v) b✝
+          (FiniteOuterTorusTwist.phaseCoordinate ((FiniteOuterCoordinates.circleCoordinate m) b) ^
+            (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+          z))
+
+T : LevelTree
+v : Vertex T 1
+b✝ : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+m : ℕ := T.kinkCount 1 v
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius m))
+z : ↑(sphere 0 1)
+bb : FiniteKinkPorts.OuterTorus m := (b, (meridianOutside m z).2)
+a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 v) := (FiniteCorrectedOuterMark.markingTwist (T.sign 1 v)).symm bb
+hb : FiniteKinkPlumbing.outerMark (T.sign 1 v) bb = FiniteCorrectedOuterMark.correctedMark (T.sign 1 v) a
+hseam :
+  (blockIn T 1 v) (FiniteCorrectedOuterMark.correctedMark (T.sign 1 v) a) =
+    (blockIn T 0 (parentOf T v))
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => m) (kinkOf T v)) a)
+⊢ (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+    (blockIn T 0 (parentOf T v))
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+        (tubeNormalAt (T.kinkCount 1 v) b✝
+          (FiniteOuterTorusTwist.phaseCoordinate ((FiniteOuterCoordinates.circleCoordinate m) b) ^
+            (-FiniteCorrectedOuterMark.correction (T.sign 1 v)))
+          z))
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:83:36: error: unsolved goals
+case e_a
+n : ℕ
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+⊢ ↑Real.pi * Complex.exp (↑Real.pi * Complex.I * (1 / 2)) * (1 / 2) = ↑Real.pi * Complex.I * (1 / 2)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:100:98: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑_a * Complex.exp (↑(Complex.arg ↑b) * Complex.I) = ↑b
+Error: Application type mismatch: The argument
+  b
+has type
+  ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+but is expected to have type
+  { x // x ∈ sphere 0 _a }
+in the application
+  ↑b
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n : ℕ
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+hb : ‖↑b‖ = FiniteKinkPorts.outerRadius n
+⊢ ↑(FiniteKinkPorts.outerRadius n) * Complex.exp (↑(Complex.arg ↑b) * Complex.I) = ↑b
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:180:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (descendedAt T v b✝ c 0) z
+in the target expression
+  (descendedAt T v b c 0) z ∈ threeStagePrefix T \ lowSpine T
+
+case pos
+T : LevelTree
+v : Vertex T 1
+b✝ : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+c : Circle
+hc :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (blockIn T 0 (parentOf T v))
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+          (tubeNormalAt (T.kinkCount 1 v) b✝ c z))
+hzero :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (descendedAt T v b✝ c 0) z
+s : ↑I
+hs : ↑s < 1
+H₁ : C(↑I × ↑(sphere 0 1), ThreeStageLowSpineComplement T)
+h0 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (0, z)) = (meridianPoint T v) z
+h1 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (1, z)) = (seamMeridian T v) z
+n : ℕ := T.kinkCount 1 v
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+harc :
+  ∀ (τ : ↑I) (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b τ, (meridianOutside n z).2)) ∈
+      threeStagePrefix T \ lowSpine T
+z : ↑(sphere 0 1)
+ht : ↑0 < 1
+ht0 : ↑0 = 0
+⊢ (descendedAt T v b c 0) z ∈ threeStagePrefix T \ lowSpine T
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:223:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2))
+in the target expression
+  (descendedAt T v b c 0) z = (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b, (meridianOutside n z).2))
+
+T : LevelTree
+v : Vertex T 1
+b✝ : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+c : Circle
+hc :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (blockIn T 0 (parentOf T v))
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+          (tubeNormalAt (T.kinkCount 1 v) b✝ c z))
+hzero :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (descendedAt T v b✝ c 0) z
+s : ↑I
+hs : ↑s < 1
+H₁ : C(↑I × ↑(sphere 0 1), ThreeStageLowSpineComplement T)
+h0 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (0, z)) = (meridianPoint T v) z
+h1 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (1, z)) = (seamMeridian T v) z
+n : ℕ := T.kinkCount 1 v
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+harc :
+  ∀ (τ : ↑I) (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b τ, (meridianOutside n z).2)) ∈
+      threeStagePrefix T \ lowSpine T
+hmem : ∀ (t : ↑I), ↑t < 1 → ∀ (z : ↑(sphere 0 1)), (descendedAt T v b c t) z ∈ threeStagePrefix T \ lowSpine T
+τs : ↑I → ↑I := fun r => ⟨↑r * ↑s, ⋯⟩
+hτc : Continuous τs
+hτ0 : τs 0 = 0
+hτ1 : τs 1 = s
+hτlt : ∀ (r : ↑I), ↑(τs r) < 1
+hcarc :
+  Continuous fun p =>
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b p.1, (meridianOutside n p.2).2))
+f₀ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) := { toFun := fun z => H₁ (0, z), continuous_toFun := ⋯ }
+f₁ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) := { toFun := fun z => H₁ (1, z), continuous_toFun := ⋯ }
+f₂ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) :=
+  {
+    toFun := fun z =>
+      ⟨(blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b 1, (meridianOutside n z).2)), ⋯⟩,
+    continuous_toFun := ⋯ }
+f₃ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) :=
+  { toFun := fun z => ⟨(descendedAt T v b c s) z, ⋯⟩, continuous_toFun := ⋯ }
+F : f₀.Homotopy f₁ := { toFun := ⇑H₁, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+G : f₁.Homotopy f₂ :=
+  {
+    toFun := fun p =>
+      ⟨(blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b p.1, (meridianOutside n p.2).2)), ⋯⟩,
+    continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+z : ↑(sphere 0 1)
+⊢ (descendedAt T v b c 0) z = (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b, (meridianOutside n z).2))
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/TubeMeridian.lean:233:4: error: Tactic `rfl` failed: The left-hand side
+  ↑(f₃ z)
+is not definitionally equal to the right-hand side
+  (descendedAt T v b✝ c s) z
+
+case refine_2
+T : LevelTree
+v : Vertex T 1
+b✝ : ↑(sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount 1 v)))
+c : Circle
+hc :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (blockIn T 0 (parentOf T v))
+        ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 (parentOf T v)) (fun x => T.kinkCount 1 v) (kinkOf T v))
+          (tubeNormalAt (T.kinkCount 1 v) b✝ c z))
+hzero :
+  ∀ (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (b✝, (meridianOutside (T.kinkCount 1 v) z).2)) =
+      (descendedAt T v b✝ c 0) z
+s : ↑I
+hs : ↑s < 1
+H₁ : C(↑I × ↑(sphere 0 1), ThreeStageLowSpineComplement T)
+h0 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (0, z)) = (meridianPoint T v) z
+h1 : ∀ (z : ↑(sphere 0 1)), ↑(H₁ (1, z)) = (seamMeridian T v) z
+n : ℕ := T.kinkCount 1 v
+b : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+harc :
+  ∀ (τ : ↑I) (z : ↑(sphere 0 1)),
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b τ, (meridianOutside n z).2)) ∈
+      threeStagePrefix T \ lowSpine T
+hmem : ∀ (t : ↑I), ↑t < 1 → ∀ (z : ↑(sphere 0 1)), (descendedAt T v b c t) z ∈ threeStagePrefix T \ lowSpine T
+τs : ↑I → ↑I := fun r => ⟨↑r * ↑s, ⋯⟩
+hτc : Continuous τs
+hτ0 : τs 0 = 0
+hτ1 : τs 1 = s
+hτlt : ∀ (r : ↑I), ↑(τs r) < 1
+hcarc :
+  Continuous fun p =>
+    (blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b p.1, (meridianOutside n p.2).2))
+f₀ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) := { toFun := fun z => H₁ (0, z), continuous_toFun := ⋯ }
+f₁ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) := { toFun := fun z => H₁ (1, z), continuous_toFun := ⋯ }
+f₂ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) :=
+  {
+    toFun := fun z =>
+      ⟨(blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b 1, (meridianOutside n z).2)), ⋯⟩,
+    continuous_toFun := ⋯ }
+f₃ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T) :=
+  { toFun := fun z => ⟨(descendedAt T v b c s) z, ⋯⟩, continuous_toFun := ⋯ }
+F : f₀.Homotopy f₁ := { toFun := ⇑H₁, continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+G : f₁.Homotopy f₂ :=
+  {
+    toFun := fun p =>
+      ⟨(blockIn T 1 v) (FiniteKinkPlumbing.outerMark (T.sign 1 v) (outerArc n b p.1, (meridianOutside n p.2).2)), ⋯⟩,
+    continuous_toFun := ⋯, map_zero_left := ⋯, map_one_left := ⋯ }
+K : f₂.Homotopy f₃ :=
+  { toFun := fun p => ⟨(descendedAt T v b c (τs p.1)) p.2, ⋯⟩, continuous_toFun := ⋯, map_zero_left := ⋯,
+    map_one_left := ⋯ }
+z : ↑(sphere 0 1)
+⊢ ↑(f₃ z) = (descendedAt T v b✝ c s) z
