@@ -1,0 +1,446 @@
+{
+  "schema": "actual-cutoff-radial-milestone-independent-review-v1",
+  "reviewed_at": "2026-10-22T03:42:37.247435+00:00",
+  "verdict": "SCOPED_PASS_CP1_CP2_ACTUAL_FULL_CUTOFF_MODEL_ROOT",
+  "material_defects": [],
+  "independent_of_mathematical_author": true,
+  "review_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root",
+  "review_outputs_only": [
+    "REPORT.md",
+    "REVIEW.json"
+  ],
+  "stage_history": {
+    "CP1": {
+      "checkpoint_sha256": "b7b6d4bfe1891a8e71ad5e2d279a4828db2fd38af2e97c614c34b87b83f4ff85",
+      "gate": "AuditCutoffRadial-001",
+      "all_owned": 52,
+      "internal_generated": 15,
+      "private": 0,
+      "receipt_sha256": "e50326fdb6c11b1ce21faf5be48ca9ce718acc8142b69105b7dee86dc23a4100",
+      "snapshot_sha256": "61b4b4728175a0ceb631c6308d3642860741265279e91658d276c45b8a23f25c",
+      "log_sha256": "2c241fe307b080a21cb5ca74b1671b75ef17b9e934e451e17ea4e3655ddcf38d",
+      "historical_object_sha256_in_receipt": "f2a6609fdfbb06cfd0b0a4beb0ce4ed4f563cef78a216c25a7705ccb0b8beb4c",
+      "historical_audit_source_and_object_superseded_by_CP2": true,
+      "historical_snapshot_log_receipt_verified": true
+    },
+    "CP1_plus_CP2": {
+      "checkpoint_sha256": "468f2819d29eb259867400c62ba1a183d0236e3f049605aafacb67424295c0f6",
+      "gate": "AuditCutoffRadial-002",
+      "all_owned": 81,
+      "internal_generated": 27,
+      "private": 0,
+      "CP1_all_52_declarations_and_axiom_sets_retained": true,
+      "receipt_sha256": "f82f4cfce69b39087ab528daa03dd82f0398fe567119c5a30a2a56e2f9506e1d",
+      "source_sha256": "daec48b6a899b19251e5a1455273fdd026b9264368955c3e5020ed7284947bd3",
+      "log_sha256": "3091491c83a7a2de932b5cfcbfd6bdf496fc7c746994642abf688d6ede005ef9",
+      "object_sha256": "226d3af058ffcd6c2940080b739483894ca8e05f85a3cd38c5788466df602ae0"
+    }
+  },
+  "mathematical_checks": {
+    "only_raw_inputs": [
+      "Original D : MorseChart 5 2 (by decide) c I f and q : RoundingData D eta",
+      "0 < b and Ratios q b",
+      "t in Icc 0 1 and norm(u)^2 <= 3*b/4"
+    ],
+    "no_root_smoothness_nonzero_partial_field_flow_or_isotopy_input": true,
+    "literal_full_cutoff_model_identity": "actual_model_eq_scalar, CutoffRadialModel.lean:30; original model definitions unfolded and ring identity proved",
+    "scalar": "F=(w-((1-t)*C+t*(a+2*epsilon))+(1-t)*(C-a+2*epsilon)*smoothTransition((a+w-R0^2)/(R1^2-R0^2)))/2",
+    "scale_checks": [
+      "epsilon=b/4",
+      "r^2=b/4",
+      "delta=b/20",
+      "b/5 <= C <= b/4",
+      "a-b/2 <= C",
+      "beta=C-a+b/2 >= 0"
+    ],
+    "radius_checks": [
+      "R0^2 >= 8*b/5 from q.big",
+      "R1^2-R0^2 > 2*b from q.transition",
+      "R1^2 > 18*b/5 > 2*b",
+      "norm(radialPoint)^2=a+w <= 2*b"
+    ],
+    "R0_squared_equals_2b_used": false,
+    "root_existence": "Intermediate value theorem on [C,a+b/2], with original full-cutoff endpoint signs",
+    "uniqueness": "scalar_strictMono on every real w for t<=1; literal model uniqueness follows from actual_model_eq_scalar and existence of a unit direction in Pos",
+    "endpoints": [
+      "radialRoot at t=0 equals C",
+      "radialRoot at t=1 equals a+b/2"
+    ],
+    "actual_radial_derivative": "D_x F(0,v)=w*(1+(1-t)*beta*smoothTransition_prime/Delta) >= w >= b/5 on selected roots",
+    "actual_time_derivative": "F_t=(C-a-2*epsilon-beta*cutoff)/2 <= -b/8",
+    "cp2_joint_IFT": "jointScalar is jointly smooth in (t,u,w); actual radius partial continuous-linear map is computed, slope>=1/2, and an explicit inverse is internally supplied to ContDiffAt.implicitFunction",
+    "cp2_closed_rim": "Positive ambient local extension at every point of the closed time interval and closed negative disk, solving literal model for every unit direction",
+    "cp2_branch_consistency": "Global scalar strict uniqueness identifies local IFT extension with selected jointRoot on parameterSet; yields jointRoot_contDiffOn",
+    "global_smoothness_of_zero_totalization_claimed": false,
+    "exact_expanded_consumers_match_both_frozen_target_bodies": true
+  },
+  "downstream_sign_check": {
+    "status": "INDEPENDENT_SEMANTIC_CALCULATION_FROM_EXISTING_API_FORMULAS; not a new native flow theorem",
+    "c_normalization": "modelSublevelFamily subtracts c in both summands; actual normalizedFamily=jointFunction-c+(b/4)*(1-2*t) agrees on the selected chart after the original correction formula and epsilon=b/4",
+    "forward_suspension": "For R=(0,v), D=D_xF(R)>0, normalized V=-R/D and spatial suspension F_t*V=-F_t*R/D is outward because F_t<0",
+    "band_flow": "Field -R/w gives dg=-1 and dw/dtau=-2; upward level transport uses tau=ell-s<0. From ell=c+b/4 to s=c+R^2/2 this sends a+b/2 to a+R^2",
+    "native_field_or_flow_construction_verified_as_part_of_this_packet": false
+  },
+  "existing_kernel_evidence_checks": {
+    "reviewer_reran_Lean": false,
+    "official_compiler": {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+      "sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+      "version": "Lean (version 4.35.0, arm64-apple-darwin24.6.0, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)"
+    },
+    "accepted_final_build_count": 10,
+    "accepted_builds_exit_zero_no_watchdog": true,
+    "accepted_sources_snapshots_logs_objects_environment_wrapper_verified": true,
+    "local_import_build_chronology_verified": true,
+    "accepted_warning_count": 0,
+    "all_owned_gate_includes_internal_and_private_names": true,
+    "std3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axiom_unsafe_partial_implementedBy_rejected": true,
+    "historical_attempts_verified": 18,
+    "unsuccessful_attempts_retained": 6,
+    "superseded_warning_bearing_root_success_retained": true,
+    "manifest_all_87_files_excluding_manifest_size_hash_and_inventory_verified": true,
+    "supplier_count_checked": 7,
+    "supplier_source_and_first_resolved_object_hashes_verified_separately": true,
+    "no_new_inherited_supplier_source_to_object_build_certificate_asserted": true
+  },
+  "accepted_receipts": [
+    {
+      "name": "CutoffRadialTarget-001",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialTarget-001.json",
+      "receipt_sha256": "78ada0f721911b74d23c5637ac36a81dc1f1fde2572e2c6fdb4f2fee73f8c794",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialTarget.lean",
+      "source_sha256": "d40c6745f3459d7f4ed8cee495e1ad57627fbb8647110a62bdd3f2048cfdea1d",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialTarget-001.source.lean.txt",
+      "snapshot_sha256": "d40c6745f3459d7f4ed8cee495e1ad57627fbb8647110a62bdd3f2048cfdea1d",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialTarget-001.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialTarget.olean",
+      "object_sha256": "1918f1bc4b36ec655a932ae98b12027d47b3c6b160afd23633255998b8b8462a",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialScalar-004",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialScalar-004.json",
+      "receipt_sha256": "76eafcc260cdc31884440ce3e40967956511e8cc1e901833292f87b1eef7bd35",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean",
+      "source_sha256": "e55c1df41950445c4a8b19e89c8f81e7e7dbc3addca5404272281c094f0177b0",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialScalar-004.source.lean.txt",
+      "snapshot_sha256": "e55c1df41950445c4a8b19e89c8f81e7e7dbc3addca5404272281c094f0177b0",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialScalar-004.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialScalar.olean",
+      "object_sha256": "fc3a1a9461e4605923c2cb7deb7ff1f939705988dcf3758b9ba20b9e3be99377",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialModel-002",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialModel-002.json",
+      "receipt_sha256": "0fb67d7c1cc8387a536bd7e63076184379c01c811187ae399f98497f1980a366",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialModel.lean",
+      "source_sha256": "4cc7291865d8adcc54f53bff961b8109f24bc4e38b5617d6fd8fa1b3679dca50",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialModel-002.source.lean.txt",
+      "snapshot_sha256": "4cc7291865d8adcc54f53bff961b8109f24bc4e38b5617d6fd8fa1b3679dca50",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialModel-002.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialModel.olean",
+      "object_sha256": "dc64ce7b5babbe3ac59f338fb0c15bcf48414307e603da57e62eb2f743c840d0",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialRoot-002",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialRoot-002.json",
+      "receipt_sha256": "0361c9d065c33f8d8b47e87e0f7997bf1a8430801f17b9a115bda625e17ddabc",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialRoot.lean",
+      "source_sha256": "ec93934744c9ae59a8179ca9282c5c454f9ec257ddc1162030dffb3af0a34fee",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialRoot-002.source.lean.txt",
+      "snapshot_sha256": "ec93934744c9ae59a8179ca9282c5c454f9ec257ddc1162030dffb3af0a34fee",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialRoot-002.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialRoot.olean",
+      "object_sha256": "a233497b87caac14eb6a8fd739b9b64eda7876465575ffcafb68953dab79da6a",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialConsumer-001",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialConsumer-001.json",
+      "receipt_sha256": "cdb752d68437670c6670db7f25603d66dd33f53bee869ac387102220f6277cd5",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialConsumer.lean",
+      "source_sha256": "1f9f19797c9f6cf18884ac02dd57e4b9f22cd023b0915d7656f92b9d7b54d591",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialConsumer-001.source.lean.txt",
+      "snapshot_sha256": "1f9f19797c9f6cf18884ac02dd57e4b9f22cd023b0915d7656f92b9d7b54d591",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialConsumer-001.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialConsumer.olean",
+      "object_sha256": "c04791532ad9b6ac755356413618976880f65bc1a9f0006b60baf8f3abcb41c7",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialSmoothTarget-001",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothTarget-001.json",
+      "receipt_sha256": "5fbba45f4f29a9382554c01e5c6bda31df05bb7ec9cdfb07297674532d4b4853",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialSmoothTarget.lean",
+      "source_sha256": "7050310e79d2f570b75c3531e067f19340c3661c13fef6b7deb6f085c7eec021",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothTarget-001.source.lean.txt",
+      "snapshot_sha256": "7050310e79d2f570b75c3531e067f19340c3661c13fef6b7deb6f085c7eec021",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothTarget-001.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialSmoothTarget.olean",
+      "object_sha256": "38a0836791a3473ab2440dbe3520c00fa876e24b1420f2fd2369f94045e927f2",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialDifferential-003",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialDifferential-003.json",
+      "receipt_sha256": "859daea35280e954e697de67bbbdc42d0e417a0516564156a86df00ee825c1ae",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean",
+      "source_sha256": "de4cbe370a76d8ffe8b1ef05bd6e898f036a25fb3d09769a851224eb8a064bb1",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialDifferential-003.source.lean.txt",
+      "snapshot_sha256": "de4cbe370a76d8ffe8b1ef05bd6e898f036a25fb3d09769a851224eb8a064bb1",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialDifferential-003.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialDifferential.olean",
+      "object_sha256": "e01296d97c8ad70a5cfacb225fb9a56cfa65eb5bb48aab71bf84ab731572d518",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialSmooth-001",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmooth-001.json",
+      "receipt_sha256": "88540c88b2e55c43b939d26dce7947a150b67407d867cd3f03d4bc2fa12ec73d",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialSmooth.lean",
+      "source_sha256": "7493485300ed3626b9b81a5cc4b7bffbce7e34d464a0cfaa465952b57280beb5",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmooth-001.source.lean.txt",
+      "snapshot_sha256": "7493485300ed3626b9b81a5cc4b7bffbce7e34d464a0cfaa465952b57280beb5",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmooth-001.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialSmooth.olean",
+      "object_sha256": "585a01a20e77127edb3ba4582a4d3fad88ef90ce21bd66f94b28b56704308667",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "CutoffRadialSmoothConsumer-001",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothConsumer-001.json",
+      "receipt_sha256": "3d879bf1198adfe44ddaf53d9251c9505b3226d3a69c78078d6786e26bbd92c0",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialSmoothConsumer.lean",
+      "source_sha256": "58f8cfd4c1c0f719e629e5131ec16a862fbe0851c22404dd53ab9aa938e9ea2b",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothConsumer-001.source.lean.txt",
+      "snapshot_sha256": "58f8cfd4c1c0f719e629e5131ec16a862fbe0851c22404dd53ab9aa938e9ea2b",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/CutoffRadialSmoothConsumer-001.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/CutoffRadialSmoothConsumer.olean",
+      "object_sha256": "bdbc0a496bbeac9f841ce001355c57725915940f145a0c4b0f07abfca67395f9",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    },
+    {
+      "name": "AuditCutoffRadial-002",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/AuditCutoffRadial-002.json",
+      "receipt_sha256": "f82f4cfce69b39087ab528daa03dd82f0398fe567119c5a30a2a56e2f9506e1d",
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/AuditCutoffRadial.lean",
+      "source_sha256": "daec48b6a899b19251e5a1455273fdd026b9264368955c3e5020ed7284947bd3",
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/AuditCutoffRadial-002.source.lean.txt",
+      "snapshot_sha256": "daec48b6a899b19251e5a1455273fdd026b9264368955c3e5020ed7284947bd3",
+      "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/build/AuditCutoffRadial-002.log",
+      "log_sha256": "3091491c83a7a2de932b5cfcbfd6bdf496fc7c746994642abf688d6ede005ef9",
+      "object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/objects/AuditCutoffRadial.olean",
+      "object_sha256": "226d3af058ffcd6c2940080b739483894ca8e05f85a3cd38c5788466df602ae0",
+      "environment_snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/environment/archive/f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f.json",
+      "environment_sha256": "f6df16d9d351aab88a4d9d6a53c656cd986c92739b9559646b25fe260641254f",
+      "exit_code": 0
+    }
+  ],
+  "metadata_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/CHECKPOINT01.json",
+      "sha256": "b7b6d4bfe1891a8e71ad5e2d279a4828db2fd38af2e97c614c34b87b83f4ff85"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/CHECKPOINT_FINAL.json",
+      "sha256": "468f2819d29eb259867400c62ba1a183d0236e3f049605aafacb67424295c0f6"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/VERIFICATION.json",
+      "sha256": "1f9bd85a02b4529c313d09c99d2c3bcef53f6b3b5435415561fa13d48633b2d6"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/HOST_MANIFEST.json",
+      "sha256": "db6ab1a7c5e7c599360ffd07dcf8aca5d4845302ea7a7f5eb13b4c92ab837d31"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/SUPPLIER_PINS.json",
+      "sha256": "9d1c9eb9f83bee3d544f6a7e4f590f58208670c03170abf3f5aa14ede9933961"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/MANIFEST.json",
+      "sha256": "807f92d549a02afb4f34830de19789ce59d9eb1c04e88e3cedb498d0a1628edc"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/REPORT.md",
+      "sha256": "6a795511aeba663b98f8648fafd2c31f28e786362f921af463cea88f291fd03b"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/HANDOFF.md",
+      "sha256": "9eee82c4c46c8c06203fa6b1acfe3d33a3a82cdac5975e0a14241ccf01fbac32"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/TARGET_FREEZE.sha256",
+      "sha256": "37cc9d221139f5d2a597fb527eee15e8836871d5ca679efedd6243eec4cf1edd"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/SMOOTH_TARGET_FREEZE.sha256",
+      "sha256": "9c7cf13a5635c680c43da05e4e7e065c00aec5132ce9dd24192547ef72579166"
+    }
+  ],
+  "supplier_pins": [
+    {
+      "module": "ActualJointRoundingContract",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_rounding_contract/ActualJointRoundingContract.lean",
+      "source_sha256": "4af78e6a132c4f1135428c37228df817c7dc815a6dd86af1622023d312a483f1",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_rounding_contract/objects/ActualJointRoundingContract.olean",
+      "object_resolved_path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_rounding_contract/objects/ActualJointRoundingContract.olean",
+      "object_sha256": "aa1cd13e966701b76ec4ee897493113be3d13cd94405398d618cddd85b2c85f0",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "NativeRoundingData",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-007/NativeRoundingData.lean",
+      "source_sha256": "b42fa2db21b22de8597081044dfcd4e15a0ecb0428d6be58b5d525e7a0b035d3",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-007/objects/NativeRoundingData.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-007/objects/NativeRoundingData.olean",
+      "object_sha256": "16ebe9ae4c18c1c2da05ec56b4f242abc9abcb14b55418566d628b67d7a2cc20",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "UniformClusterRounding",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-010/UniformClusterRounding.lean",
+      "source_sha256": "13831c46c8cf82dee8e5d7d586d463b7e43124241d46590fa7cf9afe90b4789c",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-010/objects/UniformClusterRounding.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/terminal_codex_wave_20261018/proper_joint_handles/resume-010/objects/UniformClusterRounding.olean",
+      "object_sha256": "342801e40321ef811f5f49191bd61ca5527ccf61ee6c8d4e3b3197bf7079552f",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "DifferentialGeometry.Topology.Morse.Attachment.ModelHandle",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.lean",
+      "source_sha256": "6f711e655bfdd35c4beacf42916d6e9be6e8bfe797bf07487b4f36228ff128a5",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_morse_sphere_levels/dependency_objects/DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/proper_morse_handle_charts/reference-objects/DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.olean",
+      "object_sha256": "e30f8be8854715d7faaf7b71b62b59324522492922a43e239112bf47c5384587",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "DifferentialGeometry.Topology.Morse.Attachment.ModelCell",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelCell.lean",
+      "source_sha256": "141f8dc30cc291ec0990f8d10c1d234f74ba1722294693f56af1163c493a472b",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_morse_sphere_levels/dependency_objects/DifferentialGeometry/Topology/Morse/Attachment/ModelCell.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/proper_morse_handle_charts/reference-objects/DifferentialGeometry/Topology/Morse/Attachment/ModelCell.olean",
+      "object_sha256": "ee6fa9616c659d18ecc20b31aa54859ee37b9e5ac09c82417e8e49c63337d01f",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ImplicitContDiff",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ImplicitContDiff.lean",
+      "source_sha256": "308611fd7f41cbf58cf72a284a5324b27a76088672b2fc148129eec5e064368f",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_countable_morse_decomposition/dependency_objects/Mathlib/Analysis/Calculus/ImplicitContDiff.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ImplicitContDiff.olean",
+      "object_sha256": "ebe14c8c21e693b318433425b2ab1a374101c42f7b78e51357c005cec1ab20f7",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    },
+    {
+      "module": "Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain",
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ImplicitFunction/ProdDomain.lean",
+      "source_sha256": "2cb039c3d15fb9e99cea9d344e823d7f7b023d7dc3d72732b4f0697d912777bf",
+      "object_first_resolved_in_accepted_environment": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_countable_morse_decomposition/dependency_objects/Mathlib/Analysis/Calculus/ImplicitFunction/ProdDomain.olean",
+      "object_resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Analysis/Calculus/ImplicitFunction/ProdDomain.olean",
+      "object_sha256": "d8d716e02a3023846dfc5ab8b80fef7f6e425bfd0ac3df57e641a9fca0355798",
+      "rebuilt_in_this_task": false,
+      "binding_status": "Current named source and inherited resolved object pinned separately; no new supplier source-to-object rebuild certificate asserted."
+    }
+  ],
+  "sign_context_sources": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_global_regular_family/NormalizedRegularFamily.lean",
+      "sha256": "02c59299424d1906fc77e638858979a93f56e8bdc59fa4a339d97283b52a62da",
+      "line": 20,
+      "role": "literal normalizedFamily and moving c shift"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_three_stratum_joint_patch/ActualJointPatch.lean",
+      "sha256": "48299b0781583d675b86b1372ad8bee7ece89a052e4c4135b15574f219a25ca3",
+      "line": 68,
+      "role": "selected correction on a uniform actual-chart neighborhood"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/deepseek/research/git_deepseek/DS-075-original-interior-model/InteriorModelOnCore.lean",
+      "sha256": "9cb5c1748615a06d7f92906629b6c946498e6ea6110ae6d06c33421b88ada312",
+      "line": 47,
+      "role": "actual interior correction relative to model family"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/local_spatial_field_normalization/LocalSpatialNormalization.lean",
+      "sha256": "49397971b93b0db4fb860532342e8566c17f3d9c6a62cf5e7030fbe6e6e69c0f",
+      "line": 17,
+      "role": "negative spatial normalization"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_joint_suspension/GeneralComparisonSuspension.lean",
+      "sha256": "ff15f96650e4fb1436a4ef676d044e14ddc513b73cff8df530b962531b2f4f15",
+      "line": 45,
+      "role": "parameterDerivative times normalized spatial field"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/NativeSmoothRegularFlow.lean",
+      "sha256": "bc1a6fc39ecc1df14a3e88ecd300343649dc2e54554cf782807582ac3cbf377e",
+      "line": 57,
+      "role": "band flow g-value law g(flow x time)=g x-time"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/ActualSmoothLevelTransport.lean",
+      "sha256": "74d0071584e130785a6a8a78c3e675aeba572b2ef57b6eadd62a5f7eeb67b8aa",
+      "line": 36,
+      "role": "upward level map uses sourceHeight-targetHeight"
+    }
+  ],
+  "not_accepted_here": [
+    "Native radial field construction and global patching",
+    "Actual chosen S/B trajectory matching and ODE uniqueness",
+    "Original unconditional fullTubeCorrectionTarget",
+    "Prescribed Whitney boundary framing, DET, and the full original Freedman theorem"
+  ],
+  "human_full_original_theorem_semantic_acceptance": "NOT_REVIEWED",
+  "actions_not_performed": [
+    "Lean compilation or dependency rebuild",
+    "Git operations",
+    "New models or agents",
+    "Author/source/object/environment edits",
+    "Native S/B/fullTube/DET review"
+  ],
+  "report_sha256": "9062c1d9faffc3d0231ef4ff2e71ef6b81c16747b0af7d5d374471e9867b4b8b"
+}
