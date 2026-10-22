@@ -124,7 +124,7 @@ The gate prints std3 for:
 
 **Probes** (`build/probes/`). No official build failed.
 - `000` (environment closure) and `001` (cutoff and family) passed.
-- `001a`–`005` are the failing iterations, kept with their logs:
+- `001a`–`005` are the failing iterations. **Correction (N4d.4a):** `003`, `004` and `005` are copies of the ORIGINAL failing runs (source and log). `001a` and `002` are RECONSTRUCTIONS: their original logs were overwritten, so the sources were rebuilt by reverting the fix and re-run once afterwards, with the same errors:
   - `001a`: `LipschitzWith.const_smul` does not exist.
   - `002`: `convert` then `ext` hit a stuck `Module ?m` instance.
   - `003`: a `(0, 0)` rewrite pattern, an over-deep `ext` on `Diffeomorph`, and a dependent `-` that cleared `hxξ`.

@@ -97,7 +97,7 @@ GateGerm-001 per-module counts:
 
 **Probes** (`build/probes/`). No official build failed.
 - `001` (tube map) and `002` (frame) are exploratory and passed.
-- `003`–`005` are the failing iterations of the generic proof, kept with their logs (14 → 4 → 2 errors):
+- `003`–`005` are the three failing iterations of the generic proof (14 → 4 → 2 errors). **Correction (N4d.4a):** these `.lean`/`.log` files are RECONSTRUCTIONS, not the original executions. The original scratch logs had been overwritten, so the earlier sources were rebuilt by reverting each fix and re-run once after the proof was done; those re-runs reproduced the same error counts:
   - `003`: `set` after `obtain` shadowed `R` and `hσ`.
   - `004`: dependent-pattern `-` and the `(n, z).2` versus `z` syntactic forms.
   - `005`: `PartialEquiv.symm` versus `PartialDiffeomorph.symm` coercions in `rw`, fixed by the helper `pd_symm_apply_apply`.
