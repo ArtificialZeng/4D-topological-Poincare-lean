@@ -1,0 +1,76 @@
+{
+  "scope_status": "AUTHOR_VERIFIED_INTERMEDIATE_CONSUMER",
+  "nodes": [
+    {
+      "id": "original_collar_isolation",
+      "status": "EXISTING_SUPPLIER",
+      "theorem": "Poincare4D.ActualOriginalCollarSheetIsolation.collarIsolationTarget_holds"
+    },
+    {
+      "id": "actual_compact_residual_allowed_region",
+      "status": "PROVED_THIS_SCOPE",
+      "theorem": "Poincare4D.ActualProtectedDiskReplacement.prepare_original_mixed_region",
+      "depends_on": [
+        "original_collar_isolation"
+      ]
+    },
+    {
+      "id": "same_family_no_triples_rank_and_self_transversality",
+      "status": "EXISTING_SUPPLIER",
+      "theorem": "Poincare4D.ActualGenericMasterStability.genericMasterStabilityTarget_holds",
+      "honest_input": "old B.no_triples and actual finite family data"
+    },
+    {
+      "id": "same_family_boundary_clean_ball",
+      "status": "PROVED_THIS_SCOPE",
+      "theorem": "Poincare4D.ActualProtectedDiskReplacement.boundary_clean_common_ball",
+      "depends_on": [
+        "same_family_no_triples_rank_and_self_transversality"
+      ],
+      "honest_input": "old B.boundary_clean; same family at zero; compact A subset S; same uniform separation epsilon"
+    },
+    {
+      "id": "fixed_sheet_finite_preparation_enhanced",
+      "status": "PARENT_SCOPE_COMPOSITION",
+      "depends_on": [
+        "actual_compact_residual_allowed_region",
+        "same_family_boundary_clean_ball",
+        "same_family_no_triples_rank_and_self_transversality"
+      ],
+      "counted_as_proved_here": false
+    },
+    {
+      "id": "compact_thin_embedded_collar",
+      "status": "PROVED_THIS_SCOPE",
+      "theorem": "Poincare4D.ActualProtectedDiskReplacement.shrink_protected_collar"
+    },
+    {
+      "id": "same_beta_same_W_collar_F_N_protected_disk",
+      "status": "PROVED_THIS_SCOPE_CONDITIONAL_CONSUMER",
+      "theorem": "Poincare4D.ActualProtectedDiskReplacement.protected_disk_of_actual_replacement",
+      "depends_on": [
+        "compact_thin_embedded_collar",
+        "fixed_sheet_finite_preparation_enhanced"
+      ],
+      "honest_inputs": [
+        "actual beta smooth/rank/interior/self-transverse/no-triples/boundary-clean",
+        "actual RelativeReplacement relative to prescribed open frontier germ"
+      ]
+    },
+    {
+      "id": "mixed_disk_disk_sheet_triples",
+      "status": "OPEN",
+      "required_output": "each interior fixed-sheet hit of the same beta has a unique disk preimage on the entire source lens",
+      "not_implied_by": "disk selfTriples=empty"
+    },
+    {
+      "id": "originalRelativeMixedPositionTarget",
+      "status": "OPEN",
+      "depends_on": [
+        "same_beta_same_W_collar_F_N_protected_disk",
+        "mixed_disk_disk_sheet_triples"
+      ],
+      "counted_as_proved_here": false
+    }
+  ]
+}

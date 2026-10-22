@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_disk_replacement_consumer/source/BoundaryCleanStability.lean:34:6: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst continuousAt_snd)
+has type
+  ContinuousAt.{max (max ?u.207 ?u.208) ?u.206, max ?u.208 ?u.206} (fun x => (x.1, x.2.1)) ?m.222
+but is expected to have type
+  ContinuousAt.{0, u_1} (Prod.mk 0) q.1
+in the application
+  ContinuousAt.comp (hf q.1 (hAS hq.left.left))
+    (ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst continuousAt_snd))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_disk_replacement_consumer/source/BoundaryCleanStability.lean:35:28: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_fst (ContinuousAt.snd continuousAt_snd)
+has type
+  ContinuousAt.{max (max ?u.225 ?u.226) ?u.224, max ?u.225 ?u.224} (fun x => (x.1, x.2.2)) ?m.273
+but is expected to have type
+  ContinuousAt.{0, u_1} (Prod.mk 0) q.2
+in the application
+  ContinuousAt.comp (hf q.2 hq.left.right) (ContinuousAt.prodMk continuousAt_fst (ContinuousAt.snd continuousAt_snd))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_disk_replacement_consumer/source/BoundaryCleanStability.lean:42:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  q.1
+in the target expression
+  q ∈ {q | ε ≤ dist q.1 q.2}
+
+P : Type u_1
+X : Type u_2
+inst✝² : NormedAddCommGroup P
+inst✝¹ : TopologicalSpace X
+inst✝ : T2Space X
+f : P → ℂ → X
+A S : Set ℂ
+hA : IsCompact A
+hS : IsCompact S
+hAS : A ⊆ S
+hf : ∀ z ∈ S, ContinuousAt (uncurry f) (0, z)
+hclean : ∀ x ∈ A, ∀ y ∈ S, f 0 x = f 0 y → x = y
+η ε : ℝ
+hη : 0 < η
+hε : 0 < ε
+hsep : ∀ (v : P), ‖v‖ < η → ∀ x ∈ S, ∀ y ∈ S, dist x y < ε → f v x = f v y → x = y
+K : Set (ℂ × ℂ) := A ×ˢ S ∩ {q | ε ≤ dist q.1 q.2}
+hK : IsCompact K
+G : P × ℂ × ℂ → X × X := fun p => (f p.1 p.2.1, f p.1 p.2.2)
+hG : ∀ q ∈ K, ContinuousAt G (0, q)
+hO : IsOpen[instTopologicalSpaceProd] {q | q.1 ≠ q.2}
+q : ℂ × ℂ
+hq : q ∈ K
+he : (G (0, q)).1 = (G (0, q)).2
+hxy : q.1 = q.2
+hd : q ∈ {q | ε ≤ dist q.1 q.2}
+⊢ False
+'Poincare4D.ActualProtectedDiskReplacement.boundary_clean_common_ball' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
