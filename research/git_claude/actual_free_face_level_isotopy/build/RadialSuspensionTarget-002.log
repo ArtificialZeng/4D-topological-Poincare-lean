@@ -1,0 +1,45 @@
+def Poincare4D.ActualFreeFaceLevelIsotopy.radialSuspensionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  ∀ (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ (η : ℝ),
+          0 < η →
+            ContMDiff Poincare4D.NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g →
+              (∀ (a : ℝ), IsCompact {x | g x ≤ a}) →
+                (∀ (x : P), g ((Poincare4D.ProperCobordism.bottom ↑U) x) = f₀ x) →
+                  (∀ (x : ↥U), g ((Poincare4D.ProperCobordism.top ↑U) x) = f₁ x) →
+                    ∀ (p : Poincare4D.AllStrataCommonCut.InteriorAt c),
+                      F.interior.k ↑p = 2 →
+                        ∃ ρ,
+                          0 < ρ ∧
+                            ρ ≤ η ∧
+                              ∃ A,
+                                ContMDiff (Poincare4D.NativeComparisonTransport.nativeModel.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ, ℝ) ∞
+                                    (Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A) ∧
+                                  (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                      Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily A (x, 1) =
+                                        g x - c - A.b / 4) ∧
+                                    ∃ S,
+                                      (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                          g x ≤ c - A.b → x ∉ S.active) ∧
+                                        (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+                                            g x ≤ c - A.b →
+                                              S.endpointHomeomorph x = x ∧ S.endpointHomeomorph.symm x = x) ∧
+                                          ∀ q ∈ Poincare4D.RelativeMarkedTrace.cutFreeFace F c p,
+                                            S.endpointHomeomorph
+                                                (↑(A.DI p).χ (Poincare4D.ActualTubeCorrection.freeFaceModel A p q)) =
+                                              ↑(A.DI p).χ
+                                                (DifferentialGeometry.Topology.Morse.CellAttachment.recombine ⋯
+                                                  (√(2 * (A.qI p).ε + (A.qI p).r ^ 2) • ↑q.1)
+                                                  (√((2 * (A.qI p).ε + (A.qI p).r ^ 2) * ‖↑q.1‖ ^ 2 + 2 * (A.qI p).ε) •
+                                                    ↑q.2))
