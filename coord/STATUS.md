@@ -1,3 +1,20 @@
+# Actual current checkpoint — 2026-10-22T02:20:29.177597+00:00
+
+Full original Freedman4D topological Poincare INCOMPLETE. Three concrete scoped milestones now independently PASS and imported into integration:
+
+|Actual module|Author / review|Kernel/axioms|Scope limitation|
+|---|---|---|---|
+|Original smooth+continuous finite native self-transversality|Codex internal/root; fd9164144 /096a062ef|ALL38, std3/safety|No prescribed framing/DET|
+|Original generic whole OPEN boundary collar and continuous filling|Codex CLI3;6c1a99d31 /5e3924efd|ALL275, std3/safety|No interior global disk framing/embedding|
+|Actual global no-triple perturbation incl original continuous input|Codex support/root/pball;75cfbff08 /9f07ff867|ALL167 +root7 +fixedStep9, std3/safety|No triple on compact S only; no DET|
+
+Additional author-compiled imported candidates: actual double-point simultaneous normal form ac9d71996 ALL57; actual embedded protected collar/generic disk80b7186e ALL22; both original open endpoint germs dbbe4dbd5 ALL112; actual level-path monotone connector1bb1084b0 ALL84. Harmless linter warnings and failed attempts are preserved, never called proof failures or hidden.
+
+Current actual writers: CLI1 smooth reference-level path from a CONTINUOUS path (Target/source actual ACK), CLI3 genuine local normal frame from injective derivative (Target001 exit0), CLI4 original A/D no-triple generic filling then isolated double-point neighborhoods (source/core actual ACK). Root internal complementary-plane producer serves CLI3; prior internal call hit model capacity before ANY write and transferred, not quota/auth. Claude TWO existing Opus5.5 Extra sessions actually running: Casson L4a transport after59b3cae00 ALL280, and actual free-face normal correction afterc249aeac3 ALL18. UI showed source/probe tools and Stop/running, no pending permission.
+
+Existing five-minute recovery uses actual runtime/PID/ACK in coord/monitoring/deepseek.json; it is not continuous daemon execution. No duplicate DeepSeek task or new account/API call invented. Human full original-theorem semantic certification remains NOT_REVIEWED. Framing obstruction, immersed-to-embedded Whitney disks/DET, actual Whitney moves and marked handle cancellation/global product/Casson standardness remain real work. Latest source/evidence SHAs are traceable in author branches and integration; no public push.
+
+---
 # Actual current proof work — 2026-10-22T02:07:09.200351+00:00
 
 Full original Freedman topological Poincare remains INCOMPLETE.
