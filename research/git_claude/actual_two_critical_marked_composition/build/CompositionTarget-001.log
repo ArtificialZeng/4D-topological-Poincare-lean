@@ -1,0 +1,71 @@
+def Poincare4D.ActualTwoCriticalComposition.twoCriticalMarkedCompositionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ c₃ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c₃ →
+            ∀ (p₂ : Poincare4D.AllStrataCommonCut.InteriorAt c₂) (hk2 : F.interior.k ↑p₂ = 2),
+              c₂ +
+                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                        2 /
+                      2 <
+                  c₃ →
+                ∀ (p₃ : Poincare4D.AllStrataCommonCut.InteriorAt c₃) (hk3 : F.interior.k ↑p₃ = 3) (η₂ : ℝ),
+                  0 < η₂ →
+                    ∀ (η₃ : ℝ),
+                      0 < η₃ →
+                        ∃ C₂ S₂ C₃ S₃ lo₂ hi₂,
+                          ∃ (R₂ : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo₂ hi₂),
+                            ∃ B₂ ε₂ H₂ lo₃ hi₃,
+                              ∃ (R₃ : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo₃ hi₃),
+                                ∃ B₃ ε₃ L Φ Θ₂ Θ₃,
+                                  C₃.ρ ≤ η₃ ∧
+                                    C₃.scales.b ≤
+                                        c₃ -
+                                          (c₂ +
+                                            Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                  (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                2 /
+                                              2) ∧
+                                      c₂ +
+                                            Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                  (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                2 /
+                                              2 <
+                                          C₃.lowerCut ∧
+                                        c₂ +
+                                              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                  2 /
+                                                2 ≤
+                                            c₃ - C₃.scales.b ∧
+                                          (∀ (z : C₂.scales.cut.adjunction),
+                                              ↑(C₂.homeo z) =
+                                                S₂.endpointHomeomorph
+                                                  ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph
+                                                        C₂.scales)
+                                                      ((C₂.scales.cut.unionHomeomorph ⋯) z))) ∧
+                                            Icc lo₂ hi₂ ⊆ Ioo c₂ c₃ ∧
+                                              0 < ε₂ ∧
+                                                (∀ (z : C₂.scales.cut.adjunction),
+                                                    ↑(H₂ z) =
+                                                      B₂.dynamics.flow (↑(C₂.homeo z))
+                                                        (g ↑⋯ -
+                                                          Poincare4D.RelativeMarkedTrace.collarLift (c₂ + ⋯) ε₂ (c₂ + ⋯)
+                                                            (g ⋯))) ∧
+                                                  (∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - ⋯.b → ↑(H₂ ⋯) = ↑x) ∧
+                                                    (∀ (z : C₃.scales.cut.adjunction),
+                                                        ↑(⋯ z) = S₃.endpointHomeomorph ↑⋯) ∧
+                                                      Icc lo₃ hi₃ ⊆ Ioo c₂ c₃ ∧ 0 < ε₃ ∧ lo₃ < ⋯ ∧ ⋯ ∧ ⋯
