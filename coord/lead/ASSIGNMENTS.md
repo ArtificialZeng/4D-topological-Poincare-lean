@@ -1,3 +1,20 @@
+# Actual hard-chain ownership — 2026-10-22T14:42:30.682925+00:00
+
+Original theorem INCOMPLETE. New substantive results: SAME finite original core with all original outer marks; actual global smooth both-sign insertion (scoped reviewed); exact patch/entire old disk collision and whole-other-sheet isolation. Full relative prescribed Euler change, framed embedded Whitney/DET, infinite Casson/design/shrinking, actual marked cancellation and SAME-W product remain OPEN. No percentage inferred from declarations. Observation is timestamped, not a continuously running status guarantee.
+
+| Author | Current task | Actual evidence |
+|---|---|---|
+| codex_cli1 | CX-CODEX1-ACTUAL-INSERTED-PRESCRIBED-INTEGER / RUNNING_OBSERVED | Actual same global maps/open germs/whole prescribed quotient and integer records compiled ALL122, FINAL_VERIFICATION14:38:34; author final delivery still active, not integer difference proof. |
+| codex_cli2 | CX-CODEX2-ACTUAL-TWIST-INCIDENCE-LEDGER / AUTHOR_COMPILED_SUBMITTED | Author returned14:33:47; host-sealed7cc575d676 ALL16/7 zero warnings; mixed patch/entire old disk collision iff and whole other sheet exclusion. Exact global-map selfpair successor being frozen, no idle duplicate writer. |
+| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION / RUNNING_OBSERVED | Actual Target003 compile and ongoing real native quotient transition proofs. Actual GL2 family over entire patch, no assumed coordinate matching or Euler value. |
+| claude_casson | CL-ACTUAL-SEAM-JUNCTION-ATLAS / RUNNING_OBSERVED | Actual Desktop UI14:43 acknowledges9629 geometry guidance; source polar/collar/parent identities and face laws compiled, local four slice derivatives done, outside tau derivative running. Full junction atlas not yet proved. |
+| claude_w11 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT / RUNNING_OBSERVED | Actual Desktop14:42: original kappa2<r2 derived from rounding data, actual toIndexTwo radius identity compiled; belt-tube end-avoidance probe running. Contract ACK genuine; full radial isotopy/new target not complete. |
+| deepseek4 | DS-212-ACTUAL-SOURCE-ORIENTATION / RUNNING_OBSERVED | Actual boundedrunner/child and Lean scratch compile; exact original oldSource derivative/determinant, not abstract reparametrization. Existing provider/bounds maintained. |
+| codex_root | HARD_CHAIN_DIRECT_PROOF_AND_INTEGRATION / PROOF_AND_INTEGRATION | SAME finite original core and all original outer parameters proof bdfb2af8 accepted scoped c167b82e; actual global insertion19634bfa scoped PASS d5a8ae91. Actual lens complement retraction and nonduplicative global incidence consumer now active internal authors. |
+
+Exclusive author scopes preserved. Ordinary candidates do not wait for repeated review; compiled does not mean final theorem.
+
+---
 # Actual hard-chain ownership — 2026-10-22T13:40:33.128342+00:00
 
 Original theorem INCOMPLETE. Work concentrated on actual Casson/core, prescribed Whitney framing and marked handle cancellation. Finite core identification and genuine signed local twist candidates are author-compiled and imported; full native room and compact fitting now compiled. Full prescribed integer change, embedded/disjoint DET, infinite Casson standardness, actual marked cancellation/SAME-W product remain OPEN. Entries below distinguish real PID/author source observations from queued contracts; no numerical completion change inferred.
