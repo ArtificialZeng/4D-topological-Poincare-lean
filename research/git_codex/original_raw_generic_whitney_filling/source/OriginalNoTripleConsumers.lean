@@ -1,0 +1,12 @@
+import RawOriginalNoTripleConsumer
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.OriginalRawGenericWhitneyFilling
+
+theorem originalRawNoTripleFinal : originalRawNoTripleWhitneyFillingTarget :=
+  originalRawNoTripleConsumer
+
+end Poincare4D.OriginalRawGenericWhitneyFilling
+
+#print axioms Poincare4D.OriginalRawGenericWhitneyFilling.originalRawNoTripleFinal

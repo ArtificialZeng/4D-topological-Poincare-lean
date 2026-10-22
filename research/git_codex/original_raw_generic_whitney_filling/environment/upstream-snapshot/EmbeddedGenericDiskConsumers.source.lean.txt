@@ -1,0 +1,19 @@
+import RawGenericDiskConsumer
+import RawInteriorImmersionConsumer
+import RawEmbeddedCollarConsumer
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualEmbeddedCollarGenericDisk
+
+theorem embeddedCollarFinal : embeddedCollarTarget := embeddedCollarConsumer
+
+theorem originalInteriorImmersionFinal : interiorImmersionTarget := interiorImmersionConsumer
+
+theorem actualGenericDiskFinal : actualGenericDiskTarget := actualGenericDiskConsumer
+
+end Poincare4D.ActualEmbeddedCollarGenericDisk
+
+#print axioms Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarFinal
+#print axioms Poincare4D.ActualEmbeddedCollarGenericDisk.originalInteriorImmersionFinal
+#print axioms Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskFinal
