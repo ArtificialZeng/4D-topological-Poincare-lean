@@ -1,0 +1,8 @@
+# Actual time-dependent relative spatial-family patch
+Owner internal Codex, exclusive codex-desk/research/git_codex/actual_relative_spatial_family_patch/. Exact real source CappedComparisonFamilyField.SpatialFamilyField stores NORMALIZED V with df_t(V)=-1 on original workingregion, global df bounds[-1,0], smooth time-zero tangent lift, uniform compact spatial support, physical-end tangency/nonzero. Actual S spatial field is parameterDerivative(F) smul V, not V itself.
+
+Prove relative adapter for SAME original record: old genuine V; compactK in native-interior open G; genuine local C-infinity normalized Vloc on G with df_tVloc=-1. Internally choose smooth compact cutoff=1 on OPEN K-neighborhood, tsupport subsetG; extend cutoff*(Vloc-Vold) by zero and construct original genuine SpatialFamilyField preserving all old laws, equalVloc on actualOPENK andVold outsideG. Local df=-1 and oldglobalratebounds implybounds onwholeactualspace; boundary/end unchanged becauseG nativeinterior. Preserve uniform compact spatialsupport. Derive actualY matching by parameterDerivative scaling. No finalflow/desiredmatchingcertificate rawinput.
+
+Purpose Claude W11 L2/L3 fullTube actual S construction. Claude ownscanonicalchartfield/nativeODE, Codex1 autonomous regular band is separate. Reuse existing compactcutoff/glue_compact_fields_with_prescribed_local_field only if its weaker A-intersectK matching truly sufficient; no fake outsideG/neighborhood retention. Affine time-dependent Y patch may be a useful sublemma, but final actualrecordadapter must not be replaced by unrelated Y record.
+
+Freeze faithful raw target, real Lean435/exact consumers/ALLowned std3+safety/sourceobject receipts/failures/manifest. No model/Git/foreignwrites.
