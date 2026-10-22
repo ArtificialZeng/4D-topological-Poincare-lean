@@ -20,5 +20,8 @@ private0/generated1, zero final warnings. Target freeze and all Lean bytes are
 unchanged. Two failed development attempts remain recorded. Administrative
 seal only: no new build, mathematical edit, independent review or old-bank audit.
 
-The exact proof/evidence SHA is recorded in the separate follow-up handoff.
+Exact proof/evidence seal: `6b6cd30208831943336505655dbbb01ef3982864` (37 exact files).
+Manifest hashes bind the proof-commit bytes; this handoff is updated in a
+separate metadata-only commit. Git index is released to root after that commit.
+No push was performed.
 ExitData and clearing are not concluded; original Freedman theorem incomplete.
