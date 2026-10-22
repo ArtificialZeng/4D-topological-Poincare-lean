@@ -1,0 +1,13 @@
+# Continue SAME actual plumbing source — complete the exact old target
+
+Author predecessor e07048ffe8f21212158af72e6c52e74ad1f05739, import2523c7143ba83574a6b36adc04b4de0df45b69b6. Your real ALL89 checkpoint is preserved and immediately usable; no review wait. SAME CLI1 session/worktree and SAME exclusive actual_global_plumbing_pasting scope; do not overwrite sealed predecessor source bytes or failed attempts. Continue in NEW modules within that scope. Existing full Target is unchanged. No Git/new models/foreign writes/push.
+
+## Exact remaining assembly, not another generic wrapper
+1. Transport your ACTUAL SupportedBranchPiece from branch variable u to original source z using u=z-center, including full native joint smoothness, original zero, exact plateau jet and off-support laws.
+2. Instantiate your already-proved finiteDisjointPaste with the actual finite labels (representative, side). Actual disjoint source cylinders come from the original source rooms; closed supports are the translated smaller closed polydisks. Use BOTH original branches of EVERY representative, including nonempty P. Prove original H native joint smoothness, H(z,0)=d z, full zero-section derivative rank and both exact plateau formulas. Do not assume successful pasted H as input.
+3. Obtain actual positive finite minimum radii retaining the old jet/source/normal/interior-S rooms. Consume the existing uniform_native_full_rank_room for this SAME pasted H to get ONE source neighbourhood Omega of compact S and uniform normal radius. The desired old CompatiblePlumbingData fields are those of the original GlobalPlumbingTarget only; do not invent a further free global frame output.
+4. Prove actualGlobalPlumbingCompatibilityTarget at EXACT original frozen raw d/S/P type, then original A/D expanded consumer if time. Full raw target is priority. No empty-P-only substitute.
+
+Only reread your REPORT remaining DAG, SupportedBranchPiece/native paste and original Target field list plus directly necessary true APIs. Root ConvexJetControl and native chart-supported pasting are sealed and were already consumed; do not reprove them. Actual original theta ALL198 is also now available at codex-3/actual_whole_whitney_boundary_section but is not needed for this proof; avoid context expansion.
+
+This is a further bounded30min continuation justified by the actual new89-declaration proof checkpoint, not an unchanged retry or removal of limits. Freeze exact new alias/raw consumers, compile official435, all-owned/private/generated std3+safety and receipt/failure preservation. Report actual exact remaining leaf if a genuine obstruction appears. The original geometric framing-zero/embedded disk/DET/move/product are still OPEN.
