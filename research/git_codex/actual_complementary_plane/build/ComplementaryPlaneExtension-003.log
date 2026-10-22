@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:35:30: error: Application type mismatch: The argument
+  chosenComplement A
+has type
+  Submodule ℝ V
+of sort `Type u_1` but is expected to have type
+  Module.finrank ?m.41 ℝ = Module.finrank ?m.41 ℂ
+of sort `Prop` in the application
+  LinearEquiv.ofFinrankEq ℝ ℂ (chosenComplement A)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:35:59: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Module.finrank ℝ ℂ
+in the target expression
+  ℝ
+
+V : Type u_1
+inst✝² : NormedAddCommGroup V
+inst✝¹ : NormedSpace ℝ V
+inst✝ : FiniteDimensional ℝ V
+hV : Module.finrank ℝ V = 4
+A : ℂ →L[ℝ] V
+hA : Injective ⇑A
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:45:8: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualComplementaryPlane.productExtension_left`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_complementary_plane/source/ComplementaryPlaneExtension.lean:55:8: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualComplementaryPlane.productExtension_right`:
+  [FiniteDimensional ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [FiniteDimensional ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
