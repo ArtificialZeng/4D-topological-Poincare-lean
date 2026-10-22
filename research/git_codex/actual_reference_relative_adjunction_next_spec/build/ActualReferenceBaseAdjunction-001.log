@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reference_relative_adjunction_next_spec/source/ActualReferenceBaseAdjunction.lean:37:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (C ?x)
+in the target expression
+  C ↑x ∈ {x | g x ≤ s}
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+g : X → ℝ
+s : ℝ
+C : X ≃ₜ X
+hC : ∀ (x : X), g (C x) = g x
+x : ↑{x | g x ≤ s}
+⊢ C ↑x ∈ {x | g x ≤ s}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reference_relative_adjunction_next_spec/source/ActualReferenceBaseAdjunction.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (C.symm ↑x)
+in the target expression
+  C.symm ↑x ∈ {x | g x ≤ s}
+
+X : Type u_1
+inst✝ : TopologicalSpace X
+g : X → ℝ
+s : ℝ
+C : X ≃ₜ X
+hC : ∀ (x : X), g (C x) = g x
+x : ↑{x | g x ≤ s}
+h : g ↑x = g (C.symm ↑x)
+⊢ C.symm ↑x ∈ {x | g x ≤ s}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reference_relative_adjunction_next_spec/source/ActualReferenceBaseAdjunction.lean:79:13: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reference_relative_adjunction_next_spec/source/ActualReferenceBaseAdjunction.lean:51:8: warning: declaration uses `sorry`
+'Poincare4D.ActualReferenceRelativeAdjunction.sameActualBaseAdjunction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

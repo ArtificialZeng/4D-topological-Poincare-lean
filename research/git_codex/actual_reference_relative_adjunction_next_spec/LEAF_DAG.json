@@ -1,0 +1,75 @@
+{
+  "scope": "Original signed reference-relative adjunction after 96d2cc560",
+  "original_theorem_complete": false,
+  "nodes": [
+    {
+      "id": "CAPS",
+      "status": "PROVED_SUPPLIER",
+      "producer": "ActualSignedReferenceCapProof.signedReferencePairRawTarget_holds",
+      "result": "Same original W witnesses; fixed-cap source maps; exact full marked cross incidence",
+      "explicit_external_condition": "N5 global singleton"
+    },
+    {
+      "id": "ACTUAL_BASE_SQUARE",
+      "status": "PROVED_HERE",
+      "producer": "ActualReferenceRelativeAdjunction.originalBaseAdjunctionTarget_holds",
+      "depends_on": ["CAPS"],
+      "result": "B = H2^-1 Hc|sublevel H2; same actual C3 inclusion/cells; quotient homeomorphism to original upper sublevel with every cell/lower formula",
+      "not_claimed": "Fixed-reference relative extension or remote-cell fixedness"
+    },
+    {
+      "id": "ACTUAL_MARKED_FACE_UNION",
+      "status": "FROZEN_COMPILED_OPEN",
+      "target": "ActualReferenceRelativeAdjunction.originalReferenceFaceUnionTarget",
+      "depends_on": ["CAPS"],
+      "remaining_work": [
+        "Actual continuous whole-face maps from original Theta2/Theta3 and same Hc",
+        "Original same-side injectivity and exact cross-fibre law",
+        "Compact-to-Hausdorff quotient map on actual two-face union",
+        "Use existing adjunctionHomeomorphOfFibers; retain both whole pointwise markings"
+      ]
+    },
+    {
+      "id": "ACTUAL_REFERENCE_FOOTPRINT",
+      "status": "OPEN_GEOMETRY",
+      "depends_on": ["ACTUAL_MARKED_FACE_UNION", "ACTUAL_BASE_SQUARE"],
+      "result_needed": "A local collared reference footprint in the same actual two-stage trace; construct its lower, vertical, and complete base/attachment squares as outputs",
+      "squares": {
+        "lower": "Pointwise actual Morse lower-face inclusion, not merely physical bottom/top preservation",
+        "vertical": "Whole actual side collar and corners with original parameters",
+        "base": "One common actual base-footprint map compatible with both full source handles, original C2 lower attaching map, and B L^-1 C3.attaching including outside the Theta2 overlap"
+      },
+      "forbidden_shortcuts": [
+        "Assume successful relative adjunction/ambient isotopy/product",
+        "Identify arbitrary whole original lowerSet with Euclidean model slab",
+        "Treat source attaching-region setwise preservation as pointwise ambient compatibility"
+      ]
+    },
+    {
+      "id": "REMOTE_PROTECTION",
+      "status": "OPEN_SEPARATE",
+      "result_needed": "Actual footprint/support avoids protected remote cells and retains their original attaching data",
+      "not_implied_by": ["CAPS", "ACTUAL_BASE_SQUARE", "ACTUAL_MARKED_FACE_UNION"]
+    },
+    {
+      "id": "FULL_RELATIVE_ADJUNCTION",
+      "status": "OPEN_APPLICATION",
+      "depends_on": ["ACTUAL_REFERENCE_FOOTPRINT", "REMOTE_PROTECTION"],
+      "existing_consumer": "DifferentialGeometry.Topology.adjunctionHomeomorph",
+      "result_needed": "Actual relative pair equivalence, with lower/vertical/base and both original handles and other-cell data"
+    },
+    {
+      "id": "ACTUAL_CANCELLATION_TRANSFER",
+      "status": "OPEN_APPLICATION",
+      "depends_on": ["FULL_RELATIVE_ADJUNCTION"],
+      "existing_model_consumer": "Geometric23Cancellation.ReferencePair.cp3Target_holds",
+      "result_needed": "Transfer actual finite relative product, then M3/N6 and the separately controlled SAME-W assembly"
+    },
+    {
+      "id": "N5_PRODUCER",
+      "status": "OPEN_EXTERNAL_WHITNEY_DET",
+      "result_needed": "Produce genuine global singleton condition from original geometry",
+      "note": "Every raw theorem here retains N5 as an explicit implication; no vanishing or singleton conclusion is silently asserted"
+    }
+  ]
+}
