@@ -1,3 +1,19 @@
+# Current actual core proof allocation — 2026-10-22T01:10:22.565424+00:00
+
+Full original Freedman topological Poincare theorem INCOMPLETE. Author candidates below do not discharge DET/framing/embedded-disjoint disks, full M3, same-W global product, or original human semantic correspondence.
+
+- Claude Casson (existing Opus5.5 Extra): CP1b actual spine faithfulness79a46b775/c36e60cbb has scoped independent PASS5918ab440; cylinder descent c9204f5b6 ALL165 is proved for every time s<1. Author ACTUALLY continues L3; no duplicate agent.
+- Claude W11: preceding actual relative marked trace9e85e98b4 ALL82 committed; NEW exact crossing free-face task1286bddc9 ACTUALLY sent/read; real source formulas under study, no permission wait.
+- Codex CLI1: original old-level product1f8d89bfd ALL56 closed. NEW actual monotone connector task LIVE with Target002 compiler ACK. This still takes a genuine g-monotone source curve; does not claim global good-pair selection.
+- Codex CLI3: current actual four-join full-collar core LIVE. Previous e8a1e438e ALL278 is precursor geometry, both whole raw targets still OPEN there. Raw two-corner producer0b8cb046f ALL16 now available, no all-real extra premises; see SUPPLIERS.md.
+- Codex CLI4: actual collar-to-global-immersion bridgefae1d6ebe ALL49 closed, honest wholeCollar/interiorF upstream inputs. NEW relative interior-filling task LIVE; target-boundary image hypothesis to remove, no duplicated immersion proof.
+- Codex C2 CLI stopped on model CAPACITY, not math/auth/quota; transferred a23814692. Internal separate authors actually proved local Sard perturbation and finite relative pair-cover cores, gates in progress. Actual selfpairs4745e8827 ALL37 host committed; finite selfpairs conditional on true native transversality.
+- Root/internal: parametric uniform near-diagonal exclusion ALL9 compiled; finite master patch family and native compact C1 rank stability under actual proof. This is genuine finite self-transversality producer path, not DET claim.
+- DeepSeek available; no invented duplicate task and no new call solely to populate activity.
+
+Detailed actual PIDs, scopes, exact SHAs and UI/tool ACK are in coord/monitoring/deepseek.json. Existing authors/WIP/limits/account preserved; no public push. No unchanged daily whole-library re-audit or routine peer wait.
+
+---
 # Latest completion and immediate successor — 2026-10-22T00:33:14.176966+00:00
 
 Codex4 actual whole-collar insertion completed and HOST COMMITTED `0e0bac38f` ALL36/std3: continuous filling equals the SAME actual collar map on an OPEN Plane neighbourhood of the COMPLETE frontier. Its WholeCollar remains an explicit input. It immediately began `CX-CODEX4-ACTUAL-COLLAR-IMMERSION-BRIDGE` (`0f90fb0f3`), new scope `codex-4/research/git_codex/actual_collar_immersion_bridge/`; current runtime/PID/tool ACK in monitoring JSON. This constructs the real lens-to-global-domain bridge to C2, with original interior-image assumption EXPLICIT, not silently inferred from whole-component nullity. A large constant-outside extension cannot be fed to full rank-on-S target; task correctly splits finite smoothing on large compact from finite immersion on original lens.
