@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:107:4: error: unsolved goals
+case pos
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+e : PartialDiffeomorph JFour ICoord X Ambient ∞
+d : ℂ → X
+ρ η : ℂ → ℝ
+p : TripleParameters
+hdisj : Disjoint (tsupport ρ) (tsupport η)
+x : ℂ
+hx : x ∉ tsupport ρ
+hρ : ρ x = 0
+hf : e.patchMap d (fun t => ↑e.toPartialEquiv (d t) - ρ t • p 0) x = d x
+hdx : d x ∈ e.source
+⊢ (if ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (d x)) ∈ e.source then
+      ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (↑e.symm.toPartialEquiv (↑e.toPartialEquiv (d x))) - η x • p 1)
+    else ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (d x))) =
+    ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (d x) - η x • p 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:107:52: warning: This simp argument is unused:
+  e.left_inv hdx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hρ, zero_smul, sub_zero, hdx, ite_true]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:137:44: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+v : Parameters (n * 2)
+i : Fin n
+p : TripleParameters
+hv : ∀ (j : Fin (n * 2)), 2 * ↑i ≤ ↑j → v j = 0
+e : Fin (n * 2) → PartialDiffeomorph JFour ICoord X Ambient ∞ := packetCharts D
+ρ : Fin (n * 2) → ℂ → ℝ := packetBumps D
+htail : ∀ (j : Fin (n * 2)), ↑(rightIndex i) + 1 ≤ ↑j → updateTwo v i p j = 0
+hpre : prefixFamily e ρ d (↑(leftIndex i)) (updateTwo v i p) = prefixFamily e ρ d (↑(leftIndex i)) v
+hval : ↑(rightIndex i) = ↑(leftIndex i) + 1
+hlr : leftIndex i ≠ rightIndex i
+⊢ (D (packetIndex (leftIndex i))).chart = (D i).chart
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:138:45: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+v : Parameters (n * 2)
+i : Fin n
+p : TripleParameters
+hv : ∀ (j : Fin (n * 2)), 2 * ↑i ≤ ↑j → v j = 0
+e : Fin (n * 2) → PartialDiffeomorph JFour ICoord X Ambient ∞ := packetCharts D
+ρ : Fin (n * 2) → ℂ → ℝ := packetBumps D
+htail : ∀ (j : Fin (n * 2)), ↑(rightIndex i) + 1 ≤ ↑j → updateTwo v i p j = 0
+hpre : prefixFamily e ρ d (↑(leftIndex i)) (updateTwo v i p) = prefixFamily e ρ d (↑(leftIndex i)) v
+hval : ↑(rightIndex i) = ↑(leftIndex i) + 1
+hlr : leftIndex i ≠ rightIndex i
+he0 : e (leftIndex i) = (D i).chart
+⊢ (D (packetIndex (rightIndex i))).chart = (D i).chart
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:137:73: warning: This simp argument is unused:
+  packetIndex_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [e, packetCharts]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:138:74: warning: This simp argument is unused:
+  packetIndex_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [e, packetCharts]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

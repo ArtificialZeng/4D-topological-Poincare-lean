@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:43:50: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+i : Fin n
+hm : ↑(leftIndex i) % 2 = 0
+⊢ (D (packetIndex (leftIndex i))).leftBump = (D i).leftBump
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:44:25: warning: This simp argument is unused:
+  packetIndex_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [packetBumps]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:49:52: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+i : Fin n
+hm : ¬↑(rightIndex i) % 2 = 0
+⊢ (D (packetIndex (rightIndex i))).rightBump = (D i).rightBump
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:50:25: warning: This simp argument is unused:
+  packetIndex_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [packetBumps]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:63:38: error: Application type mismatch: The argument
+  Eq.symm hl
+has type
+  0 = v (leftIndex i)
+but is expected to have type
+  0 = update v (leftIndex i) 0 (rightIndex i)
+in the application
+  update_eq_self_iff.mpr (Eq.symm hl)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:98:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  η x
+in the target expression
+  (fun t => ↑e.toPartialEquiv (d t) - ρ t • p 0) = fun x => ↑e.toPartialEquiv (d x) - ρ x • p 0 - η x • p 1
+
+case pos.e_g
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+e : PartialDiffeomorph JFour ICoord X Ambient ∞
+d : ℂ → X
+ρ η : ℂ → ℝ
+p : TripleParameters
+hdisj : Disjoint (tsupport ρ) (tsupport η)
+x : ℂ
+hx : x ∈ tsupport ρ
+hη : η x = 0
+⊢ (fun t => ↑e.toPartialEquiv (d t) - ρ t • p 0) = fun x => ↑e.toPartialEquiv (d x) - ρ x • p 0 - η x • p 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:103:11: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.PartialDiffeomorph.patchMap`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:136:8: error: typeclass instance problem is stuck
+  ChartedSpace (EuclideanHalfSpace 4) ?m.321
+
+Note: Lean will not try to resolve this typeclass instance problem because the third and fourth type arguments to `ChartedSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:133:40: warning: This simp argument is unused:
+  packetIndex_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_right, packetBumps_left, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:133:57: warning: This simp argument is unused:
+  packetIndex_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetBumps_left, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:134:4: warning: This simp argument is unused:
+  packetBumps_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetIndex_right, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:135:4: warning: This simp argument is unused:
+  Function.update_of_ne hlr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetIndex_right, packetBumps_left,
+    packetBumps_right, updateTwo, Function.update_self, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

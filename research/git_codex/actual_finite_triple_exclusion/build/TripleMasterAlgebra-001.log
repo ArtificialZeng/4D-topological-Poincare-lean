@@ -1,0 +1,131 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:45:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:45:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.27 then ?m.31 else ?m.32
+in the target expression
+  (if 2 * ↑i % 2 = 0 then (D (packetIndex ⟨2 * ↑i, ⋯⟩)).leftBump else (D (packetIndex ⟨2 * ↑i, ⋯⟩)).rightBump) =
+    (D i).leftBump
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+i : Fin n
+⊢ (if 2 * ↑i % 2 = 0 then (D (packetIndex ⟨2 * ↑i, ⋯⟩)).leftBump else (D (packetIndex ⟨2 * ↑i, ⋯⟩)).rightBump) =
+    (D i).leftBump
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqNat (↑(leftIndex i) % 2) 0
+  has type
+    Decidable (↑(leftIndex i) % 2 = 0)
+  but is expected to have type
+    Decidable (2 * ↑i % 2 = 0)
+  in the application
+    @ite (ℂ → ℝ) (2 * ↑i % 2 = 0) (instDecidableEqNat (↑(leftIndex i) % 2) 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:44:25: warning: This simp argument is unused:
+  packetIndex_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [packetBumps, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:50:6: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:50:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.27 then ?m.31 else ?m.32
+in the target expression
+  (if (2 * ↑i + 1) % 2 = 0 then (D (packetIndex ⟨2 * ↑i + 1, ⋯⟩)).leftBump
+    else (D (packetIndex ⟨2 * ↑i + 1, ⋯⟩)).rightBump) =
+    (D i).rightBump
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+d : ℂ → X
+U : Set ℂ
+center : Fin n → Triple
+D : (i : Fin n) → TripleCoverData d U (center i)
+i : Fin n
+⊢ (if (2 * ↑i + 1) % 2 = 0 then (D (packetIndex ⟨2 * ↑i + 1, ⋯⟩)).leftBump
+    else (D (packetIndex ⟨2 * ↑i + 1, ⋯⟩)).rightBump) =
+    (D i).rightBump
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instDecidableEqNat (↑(rightIndex i) % 2) 0
+  has type
+    Decidable (↑(rightIndex i) % 2 = 0)
+  but is expected to have type
+    Decidable ((2 * ↑i + 1) % 2 = 0)
+  in the application
+    @ite (ℂ → ℝ) ((2 * ↑i + 1) % 2 = 0) (instDecidableEqNat (↑(rightIndex i) % 2) 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:49:25: warning: This simp argument is unused:
+  packetIndex_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [packetBumps, rightIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:56:62: error: unsolved goals
+n : ℕ
+v : Parameters (n * 2)
+i : Fin n
+hv : ∀ (j : Fin (n * 2)), 2 * ↑i ≤ ↑j → v j = 0
+hl : v (leftIndex i) = 0
+hr : v (rightIndex i) = 0
+⊢ update v (rightIndex i) (v (leftIndex i)) = v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:59:65: warning: This simp argument is unused:
+  ← hr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [updateTwo, Pi.zero_apply, ← hl, Function.update_eq_self]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:84:38: error: unexpected token '('; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:132:8: error(lean.unknownIdentifier): Unknown identifier `two_patch_eq_sum`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:129:40: warning: This simp argument is unused:
+  packetIndex_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_right, packetBumps_left, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:129:57: warning: This simp argument is unused:
+  packetIndex_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetBumps_left, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:130:4: warning: This simp argument is unused:
+  packetBumps_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetIndex_right, packetBumps_right, updateTwo,
+    Function.update_self, Function.update_of_ne hlr, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleMasterAlgebra.lean:131:4: warning: This simp argument is unused:
+  Function.update_of_ne hlr
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchStep, e, ρ, packetCharts, packetIndex_left, packetIndex_right, packetBumps_left,
+    packetBumps_right, updateTwo, Function.update_self, leftIndex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

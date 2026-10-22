@@ -1,0 +1,33 @@
+def PartialDiffeomorph.patchMap.{u_1, u_2, u_3, u_5, u_6, u_8, u_9, u_10} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      {F : Type u_3} →
+        {H : Type u_5} →
+          {G : Type u_6} →
+            {M : Type u_8} →
+              {N : Type u_9} →
+                {P : Type u_10} →
+                  [inst_1 : NormedAddCommGroup E] →
+                    [inst_2 : NormedSpace 𝕜 E] →
+                      [inst_3 : NormedAddCommGroup F] →
+                        [inst_4 : NormedSpace 𝕜 F] →
+                          [inst_5 : TopologicalSpace H] →
+                            [inst_6 : TopologicalSpace G] →
+                              {I : ModelWithCorners 𝕜 E H} →
+                                {J : ModelWithCorners 𝕜 F G} →
+                                  [inst_7 : TopologicalSpace M] →
+                                    [inst_8 : ChartedSpace H M] →
+                                      [inst_9 : TopologicalSpace N] →
+                                        [inst_10 : ChartedSpace G N] →
+                                          {n : WithTop ℕ∞} → PartialDiffeomorph I J M N n → (P → M) → (P → N) → P → M :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} {F} {H} {G} {M} {N} {P} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+    [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H] [TopologicalSpace G] {I} {J} [TopologicalSpace M]
+    [ChartedSpace H M] [TopologicalSpace N] [ChartedSpace G N] {n} e f g x =>
+  if f x ∈ e.source then ↑e.symm.toPartialEquiv (g x) else f x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/ProbePatch.lean:3:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.patchMap_congr`
+PartialDiffeomorph.patchMap_of_mem.{u_1, u_2, u_3, u_5, u_6, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {F : Type u_3} {H : Type u_5} {G : Type u_6} {M : Type u_8} {N : Type u_9} {P : Type u_10}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace H]
+  [TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {J : ModelWithCorners 𝕜 F G} [TopologicalSpace M] [ChartedSpace H M]
+  [TopologicalSpace N] [ChartedSpace G N] {n : WithTop ℕ∞} (e : PartialDiffeomorph I J M N n) (f : P → M) (g : P → N)
+  {x : P} (hx : f x ∈ e.source) : e.patchMap f g x = ↑e.symm.toPartialEquiv (g x)
