@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:18:42: error: `fun_prop` was unable to prove `Continuous[?m.69, ?m.34] ?m.30`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:19:39: error: `fun_prop` was unable to prove `Continuous[?m.69, ?m.52] ?m.48`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:20:40: error: `fun_prop` was unable to prove `Continuous[?m.69, ?m.70] ?m.66`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:61:4: error: Type mismatch: After simplification, term
+  hA i
+ has type
+  @IsCompact Triple instTopologicalSpaceProd (A i)
+but is expected to have type
+  @IsCompact Triple instTopologicalSpaceProd {q | q ∈ A i}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:62:27: warning: `Set.setOf_false` has been deprecated: Use `Set.ofPred_false` instead
+
+Hint: Replace the deprecated name:
+  s̵e̵t̵O̵f̵_̵f̵a̵l̵s̵e̵o̲f̲P̲r̲e̲d̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:66:61: warning: `Set.setOf_false` has been deprecated: Use `Set.ofPred_false` instead
+
+Hint: Replace the deprecated name:
+  s̵e̵t̵O̵f̵_̵f̵a̵l̵s̵e̵o̲f̲P̲r̲e̲d̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:77:17: error: Application type mismatch: The argument
+  ↑j
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Type ?u.25
+of sort `Type (?u.25 + 1)` in the application
+  @PrincipalSeg ↑j
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:77:24: error(lean.invalidDottedIdent): Invalid dotted identifier notation: Not supported on type universe
+  Type ?u.24
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:79:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+  a ≥ 0
+  a - b ≥ 1
+  a - c ≤ -1
+where
+ a := ↑↑i
+ b := ↑↑j
+ c := ↑n
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:113:20: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst continuousAt_snd)
+has type
+  ContinuousAt (fun x => (x.1, x.2.1)) ?m.237
+but is expected to have type
+  ContinuousAt (Prod.mk 0) q.1
+in the application
+  ContinuousAt.comp h.left (ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst continuousAt_snd))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:114:19: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst (ContinuousAt.snd continuousAt_snd))
+has type
+  ContinuousAt (fun x => (x.1, x.2.2.1)) ?m.294
+but is expected to have type
+  ContinuousAt (Prod.mk 0) q.2.1
+in the application
+  ContinuousAt.comp h.right.left
+    (ContinuousAt.prodMk continuousAt_fst (ContinuousAt.fst (ContinuousAt.snd continuousAt_snd)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/source/TripleResidualStability.lean:115:20: error: Application type mismatch: The argument
+  ContinuousAt.prodMk continuousAt_fst (ContinuousAt.snd (ContinuousAt.snd continuousAt_snd))
+has type
+  ContinuousAt (fun x => (x.1, x.2.2.2)) ?m.351
+but is expected to have type
+  ContinuousAt (Prod.mk 0) q.2.2
+in the application
+  ContinuousAt.comp h.right.right
+    (ContinuousAt.prodMk continuousAt_fst (ContinuousAt.snd (ContinuousAt.snd continuousAt_snd)))
