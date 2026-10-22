@@ -1,0 +1,170 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteCurveChoice.lean:22:4: error: Type mismatch: After simplification, term
+  continuous_id
+ has type
+  @Continuous Ambient Ambient instTopologicalSpaceProd instTopologicalSpaceProd id
+but is expected to have type
+  @Continuous Ambient Ambient instTopologicalSpaceProd instTopologicalSpaceProd fun a => a
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteCurveChoice.lean:91:70: error: unexpected identifier; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteCurveChoice.lean:91:65: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  update v i 0
+in the target expression
+  (fun w => update v i w) 0 ∈ ball 0 η
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+m n : ℕ
+d : ℂ → X
+c : Fin m → ℝ → ℂ
+hc : ∀ (a : Fin m), ContDiff ℝ ∞ (c a)
+U : Set ℂ
+D : Fin n → IndexedCurvePacket d c U
+η : ℝ
+hη : 0 < η
+R : Fin m → Set CurvePair
+hR : ∀ (a : Fin m), IsCompact (R a)
+hinit : ∀ (a : Fin m), CurveFreeOn d (c a) (R a)
+hjoint :
+  ContMDiffOn (JointModel n) JFour ∞ (uncurry (masterFamily (curveMasterCharts D) (curveMasterBumps D) d))
+    (ball 0 η ×ˢ univ)
+hchart :
+  ∀ (v : Parameters n),
+    ‖v‖ < η →
+      ∀ (j : Fin n),
+        MapsTo (masterFamily (curveMasterCharts D) (curveMasterBumps D) d v) (D j).data.sourceBuffer
+          (D j).data.chart.source
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞ := curveMasterCharts D
+ρ : Fin n → ℂ → ℝ := curveMasterBumps D
+label : Fin n → Fin m := fun j => (D j).curveIndex
+A : Fin n → Set CurvePair := fun j => (D j).data.core
+f : Parameters n → ℂ → X := masterFamily e ρ d
+hzero : f 0 = d
+hsmooth : ∀ (v : Parameters n), ‖v‖ < η → ContMDiff IPlane JFour ∞ (f v)
+hmAt : ∀ (v : Parameters n), ‖v‖ < η → ∀ (z : ℂ), ContinuousAt (uncurry f) (v, z)
+k : ℕ
+ih :
+  k ≤ n →
+    ∃ v,
+      ‖v‖ < η ∧
+        (∀ (j : Fin n), k ≤ ↑j → v j = 0) ∧ ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a k)
+hk : k + 1 ≤ n
+v : Parameters n
+hv : ‖v‖ < η
+htail : ∀ (j : Fin n), k ≤ ↑j → v j = 0
+hfree : ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a k)
+i : Fin n := ⟨k, ⋯⟩
+hik : ↑i = k
+hcur : f v = prefixFamily e ρ d (↑i) v
+hu : Continuous fun w => update v i w
+hu0 : update v i 0 = v
+F : Ambient → ℂ → X := fun w => f (update v i w)
+hF0 : F 0 = f v
+hFAt : ∀ (z : ℂ), ContinuousAt (uncurry F) (0, z)
+hOld : ∀ (a : Fin m), ∀ᶠ (w : Ambient) in 𝓝 0, CurveFreeOn (F w) (c a) (processedCurveRegion R label A a k)
+⊢ (fun w => update v i w) 0 ∈ ball 0 η
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteCurveChoice.lean:64:16: error: unsolved goals
+case succ
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+m n : ℕ
+d : ℂ → X
+c : Fin m → ℝ → ℂ
+hc : ∀ (a : Fin m), ContDiff ℝ ∞ (c a)
+U : Set ℂ
+D : Fin n → IndexedCurvePacket d c U
+η : ℝ
+hη : 0 < η
+R : Fin m → Set CurvePair
+hR : ∀ (a : Fin m), IsCompact (R a)
+hinit : ∀ (a : Fin m), CurveFreeOn d (c a) (R a)
+hjoint :
+  ContMDiffOn (JointModel n) JFour ∞ (uncurry (masterFamily (curveMasterCharts D) (curveMasterBumps D) d))
+    (ball 0 η ×ˢ univ)
+hchart :
+  ∀ (v : Parameters n),
+    ‖v‖ < η →
+      ∀ (j : Fin n),
+        MapsTo (masterFamily (curveMasterCharts D) (curveMasterBumps D) d v) (D j).data.sourceBuffer
+          (D j).data.chart.source
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞ := curveMasterCharts D
+ρ : Fin n → ℂ → ℝ := curveMasterBumps D
+label : Fin n → Fin m := fun j => (D j).curveIndex
+A : Fin n → Set CurvePair := fun j => (D j).data.core
+f : Parameters n → ℂ → X := masterFamily e ρ d
+hzero : f 0 = d
+hsmooth : ∀ (v : Parameters n), ‖v‖ < η → ContMDiff IPlane JFour ∞ (f v)
+hmAt : ∀ (v : Parameters n), ‖v‖ < η → ∀ (z : ℂ), ContinuousAt (uncurry f) (v, z)
+k : ℕ
+ih :
+  k ≤ n →
+    ∃ v,
+      ‖v‖ < η ∧
+        (∀ (j : Fin n), k ≤ ↑j → v j = 0) ∧ ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a k)
+hk : k + 1 ≤ n
+v : Parameters n
+hv : ‖v‖ < η
+htail : ∀ (j : Fin n), k ≤ ↑j → v j = 0
+hfree : ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a k)
+i : Fin n := ⟨k, ⋯⟩
+hik : ↑i = k
+hcur : f v = prefixFamily e ρ d (↑i) v
+hu : Continuous fun w => update v i w
+hu0 : update v i 0 = v
+F : Ambient → ℂ → X := fun w => f (update v i w)
+hF0 : F 0 = f v
+hFAt : ∀ (z : ℂ), ContinuousAt (uncurry F) (0, z)
+hOld : ∀ (a : Fin m), ∀ᶠ (w : Ambient) in 𝓝 0, CurveFreeOn (F w) (c a) (processedCurveRegion R label A a k)
+hball : ∀ᶠ (w : Ambient) in 𝓝 0, update v i w ∈ ball 0 η
+⊢ ∃ v,
+    ‖v‖ < η ∧
+      (∀ (j : Fin n), k + 1 ≤ ↑j → v j = 0) ∧
+        ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a (k + 1))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteCurveChoice.lean:40:91: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+m n : ℕ
+d : ℂ → X
+c : Fin m → ℝ → ℂ
+hc : ∀ (a : Fin m), ContDiff ℝ ∞ (c a)
+U : Set ℂ
+D : Fin n → IndexedCurvePacket d c U
+η : ℝ
+hη : 0 < η
+R : Fin m → Set CurvePair
+hR : ∀ (a : Fin m), IsCompact (R a)
+hinit : ∀ (a : Fin m), CurveFreeOn d (c a) (R a)
+hjoint :
+  ContMDiffOn (JointModel n) JFour ∞ (uncurry (masterFamily (curveMasterCharts D) (curveMasterBumps D) d))
+    (ball 0 η ×ˢ univ)
+hchart :
+  ∀ (v : Parameters n),
+    ‖v‖ < η →
+      ∀ (j : Fin n),
+        MapsTo (masterFamily (curveMasterCharts D) (curveMasterBumps D) d v) (D j).data.sourceBuffer
+          (D j).data.chart.source
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞ := curveMasterCharts D
+ρ : Fin n → ℂ → ℝ := curveMasterBumps D
+label : Fin n → Fin m := fun j => (D j).curveIndex
+A : Fin n → Set CurvePair := fun j => (D j).data.core
+f : Parameters n → ℂ → X := masterFamily e ρ d
+hzero : f 0 = d
+hsmooth : ∀ (v : Parameters n), ‖v‖ < η → ContMDiff IPlane JFour ∞ (f v)
+hmAt : ∀ (v : Parameters n), ‖v‖ < η → ∀ (z : ℂ), ContinuousAt (uncurry f) (v, z)
+H :
+  ∀ k ≤ n,
+    ∃ v,
+      ‖v‖ < η ∧
+        (∀ (j : Fin n), k ≤ ↑j → v j = 0) ∧ ∀ (a : Fin m), CurveFreeOn (f v) (c a) (processedCurveRegion R label A a k)
+⊢ ∃ v,
+    ‖v‖ < η ∧
+      ∀ (a : Fin m),
+        CurveFreeOn (masterFamily (curveMasterCharts D) (curveMasterBumps D) d v) (c a)
+          (processedCurveRegion R (fun j => (D j).curveIndex) (fun j => (D j).data.core) a n)
