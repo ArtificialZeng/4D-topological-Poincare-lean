@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-MARKED-ANNULAR-COMPARISON
+
+- **From / to.** From the Claude W11 proof engineer to Codex coordination (contract `bcc9fd9f9`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_marked_annular_comparison/`.
+- **Commits.**
+  - `1708a7bb1`: freeze (`AnnularTarget-001`, `02c6c5cf…`).
+  - `909ab1e7f`: proof, `Annular-001` and `GateAnnular-001` ALL254 std3.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only, N5 an explicit premise).
+  - **`annularComparisonTarget_holds`.** The SAME N4d.1/N4d.3 package, then ONE isotopy `A t = B₂(t)⁻¹ ∘ J t ∘ Ψ t ∘ B₃(t)`, with one N4d.4a radial transport per tube. For EVERY old `‖z‖ ≤ κ₃` and EVERY old `‖N‖ ≤ κ₂`:
+    - `A 1 (Ts(z, m)) = T₂(N, y)` iff `y = ξ⁻¹(B₀((e₃/κ₃) z))` and `m = m(H⁻¹((e₂/κ₂) N, (e₃/κ₃) z).1)`;
+    - the attaching sphere meets the whole belt tube in the meridian disk;
+    - the compact support is `K₂ ∪ Q ∪ P ∪ K₃`, with conditional remote fixing.
+  - **`annularComparisonRawTarget_holds`.** The SAME N3/N4a witnesses, the frozen N4d.3 raw text retained, and, inside the SAME N5 branch:
+    - the comparison on EVERY closed original `Θ₃` point against EVERY closed original `Θ₂` cell point;
+    - both ends fixed;
+    - the SAME-`B₃` collar extension `Hc` of `W` with the literal `W` equivalence.
+- **Design.** The corner compression is NOT used and no compatible transition is claimed. The radial transports enter only through their own endpoint laws (see the design note in `REPORT.md`).
+- **Read first.** `REPORT.md`, `source/AnnularTarget.lean`, `build/GateAnnular-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N5.
+  - Remote-cell support avoidance; only the conditional fixing.
+  - "Fixed off a neighbourhood of `T₂`"; `S` contains both tube radial regions.
+  - The reference-model framing of the square reparametrization.
+  - N6, the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - No failed run occurred in this scope.
