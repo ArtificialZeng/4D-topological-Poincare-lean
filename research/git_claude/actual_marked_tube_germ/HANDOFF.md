@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-MARKED-TUBE-GERM (N4d.1)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `b699d15fe`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_marked_tube_germ/`.
+- **Commits.**
+  - `98363ff76`: target freeze (`GermTarget-001`).
+  - `3114e6a68`: proof and GateGerm-001 ALL175.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`markedTubeGermTarget_holds`** (generic). From ONE call of the generic N4c producer, with all its laws retained (gate audit: `Iff.rfl`), it gives:
+    - the actual `Γ = c ∘ Ψ 1 ∘ Ts(z, m(n))` as a C∞ `PartialDiffeomorph` on its exact natural domain;
+    - the output product `B̄(a₁) × B̄(δ)` and the target ball `B̄(ε)`;
+    - the exact inverse `Γ⁻¹ w = (R(m), z)`;
+    - the all-time readout `c(Ψ t A) = (N, Y − t q N)`, and `Γ(n, 0) = (n, 0)`;
+    - the measured frame `DΓ(n, 0) = [[I, A₁], [0, B]]`, with `B` invertible (explicit inverse), `det B ≠ 0` and constant sign, and `B` C∞.
+  - **`markedTubeGermRawTarget_holds`** (SAME N3/N4a witnesses). It gives:
+    - the full `Θ₃` readout at nonzero normal parameters (lower-set membership proved);
+    - the `Θ₂` belt reading;
+    - at every transverse meeting, `Ψ 1` maps `Θ₃⁻¹(m(n), z)` to `Θ₂⁻¹(Γ(n, z).1, ξ⁻¹ Γ(n, z).2)`, both read through `H₂`.
+- **Reuse for successors.** `measuredFrame` is generic. `tubeMap`, `transition` and their exact laws are reusable for N4d.3.
+- **Read first.** `REPORT.md`, `source/GermTarget.lean`, `build/GateGerm-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - Positivity or identity of `B`, and any framing comparison (N4d.3).
+  - Old fixed radii, collar reinsertion and other cells (N4d.4).
+  - N5 and N6.
+  - N4d.2 is Codex's separate proved leaf; it was not used or duplicated here.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.

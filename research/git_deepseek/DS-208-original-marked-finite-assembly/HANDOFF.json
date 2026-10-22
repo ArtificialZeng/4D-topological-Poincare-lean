@@ -1,0 +1,155 @@
+{
+  "task": "DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY",
+  "owner": "DeepSeek",
+  "branch": "agent/deepseek-4",
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "scope": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-208-original-marked-finite-assembly",
+  "status": "AUTHOR_COMPILED_EXACT_STD3_SAFETY",
+  "finalize": {
+    "status": "PASS",
+    "manifest_files": 27,
+    "manifest_limit": 64,
+    "final_verification": "FINAL_VERIFICATION.json",
+    "ready_for_commit": "READY_FOR_COMMIT.json"
+  },
+  "frozen_target": {
+    "source": "OriginalMarkedFiniteTarget.lean",
+    "source_sha256": "f810c060db739998ccf8396595b4d9cdfa0b67f12f2ea1e363b53553fd014c07",
+    "receipt": "build/OriginalMarkedFiniteTarget-001.json",
+    "receipt_sha256": "3662fbcb49ee5af2f9e1642a483b93b2d59029b4165ccd718aa16a552dfb5a20",
+    "object": "objects/OriginalMarkedFiniteTarget.olean",
+    "object_sha256": "c9fb6e36417ef8f4e6dc903e56ed8ff6ab6bc826622b6d47f54055a65a4cccaa",
+    "official_lean": "4.35.0",
+    "target_exit_code": 0,
+    "preparation_commit": "0e8c438db2af598db314ce353d43cc8d9b9a6059"
+  },
+  "environment_sha256": "03a88a016266f27f90560e8f8c0d4ac18f109261e9aa372d0094579e2e581ece",
+  "supplier_pins_verified": [
+    {
+      "module": "WholeFiniteOuterCore",
+      "author_commit": "f04999550e5fd2827adee62353af54b5a5968565",
+      "source_sha256": "2a6f2362766e5c06b05fdd755c9ade3c2b6848f5e6d542fa145f7b6d11e8316f",
+      "object_sha256": "d12d308ad2c686958ef7eb1e52617c4bb543abbe7e4c2fe57fa4cc333df09efd",
+      "receipt_sha256": "5e8863730edf86e55e4d2994544cf491e16d7546a00ca97b49b0c5fe6949699c"
+    },
+    {
+      "module": "OriginalOutsideBase",
+      "author_commit": "8f8ad1c838d3ab913e1600fdf07b0bafe83e7331",
+      "source_sha256": "92cd9d6a8de5ad1beb18bf07c22f29322f0cdbc86d60388741fd191d7afcbff3",
+      "object_sha256": "b234da5ccb94f037aab61777276c0c0f6a5547989e6a478a1bd87ef5dc62a053",
+      "receipt_sha256": "a02d3f7bf9a202df120f47c8d79acb20ee911d9da63c98dd32e04b9bee322407"
+    },
+    {
+      "module": "TwoRadiusBoundary",
+      "author_commit": "72603aad01884b250bde1a4d5f745867aa92deae",
+      "source_sha256": "252042a29b6a1f6653d16f3dcfc38feb569b46f900b125c1af9e5c4d861afa9c",
+      "object_sha256": "ca431518ca4dd5dd236029187408ae84dd07a3687e276b95036b7ceeceb7d3ca",
+      "receipt_sha256": "ff7bb2d30fe412ba135ad930c8b21ceeacd8b12d9aa63912718cd9cf492e8e64"
+    },
+    {
+      "module": "OutsideTransport",
+      "author_commit": "45502178f0e58321a66016022b0021566f539ab4",
+      "source_sha256": "1903bc8e25bf50244ade143568734afabebee1da5f2fbb8e8317eaff1cf9c40a",
+      "object_sha256": "136512dd14c35dafc298fb5c4768be09f9a568c43796f1a82567b4e05d04ff13",
+      "receipt_sha256": "ba9a3135c706e58b6bb6848b743e3e40338f4dc6b23903ab34ea9f09da30f0e3"
+    }
+  ],
+  "modules": {
+    "OriginalMarkedFinite": {
+      "theorem": "Poincare4D.ActualOriginalMarkedFinite.originalMarkedFiniteTarget_holds",
+      "type": "Poincare4D.ActualOriginalMarkedFinite.originalMarkedFiniteTarget",
+      "source_sha256": "9c20fbe0b58f47af79fdf70586e6225f1e39db0880519632238da50a5dee7f76",
+      "object": "objects/OriginalMarkedFinite.olean",
+      "object_sha256": "b632752d8beef2cd85271c89697712ad69a9b94c97095df84b0b45af3b17e3d0",
+      "receipt": "build/OriginalMarkedFinite-001.json",
+      "exit_code": 0,
+      "raw_exit_code": 0,
+      "watchdog_reason": null,
+      "peak_rss_bytes": 4138516480,
+      "warnings": 0,
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "OriginalMarkedFiniteConsumers": {
+      "theorem": "Poincare4D.ActualOriginalMarkedFinite.originalMarkedFiniteTarget_expanded",
+      "type": "literal full forall telescope/output of originalMarkedFiniteTarget",
+      "source_sha256": "131ac6a1875c8ede51a6a0a5e52a31fd719d987fe2b706ef46b8c0733d5ae3f9",
+      "object": "objects/OriginalMarkedFiniteConsumers.olean",
+      "object_sha256": "326e721a44125ff82a6215bfb7ff7b79271fea6a1f1f945610c978c8c8badd7d",
+      "receipt": "build/OriginalMarkedFiniteConsumers-001.json",
+      "exit_code": 0,
+      "raw_exit_code": 0,
+      "watchdog_reason": null,
+      "peak_rss_bytes": 4132438016,
+      "warnings": 5,
+      "warning_kind": "unused-variable linter on literal telescope binders hr, hra, hl, hu, he; no errors",
+      "axioms": ["propext", "Classical.choice", "Quot.sound"]
+    },
+    "AuditOriginalMarkedFinite": {
+      "source_sha256": "6fbdeaed9450564215a85740e392a6d8dc1b2ea9fb14fea2aea0220d1237b572",
+      "object": "objects/AuditOriginalMarkedFinite.olean",
+      "object_sha256": "d962732917aee57f3f0e6b5f1cddd7725d066e8295c7f34bdffcfefa9208d593",
+      "receipt": "build/AuditOriginalMarkedFinite-001.json",
+      "exit_code": 0,
+      "raw_exit_code": 0,
+      "watchdog_reason": null,
+      "peak_rss_bytes": 4444766208,
+      "warnings": 0
+    }
+  },
+  "audit": {
+    "all_owned": 6,
+    "audit_owned_declarations": 0,
+    "private_count": 0,
+    "internal_generated_count": 3,
+    "owned_modules": {
+      "OriginalMarkedFiniteTarget": 4,
+      "OriginalMarkedFinite": 1,
+      "OriginalMarkedFiniteConsumers": 1
+    },
+    "gates": [
+      "EXACT_FROZEN_MAIN_AND_EXPANDED_TYPES_PASS",
+      "UNIQUE_ALL_OWNED_PRIVATE_GENERATED_STD3_SAFETY_PASS",
+      "AUDIT_ZERO_DECLARATIONS"
+    ]
+  },
+  "construction": {
+    "radial_supplier": "Poincare4D.TwoRadiusRadial.exists_original_plumbing_radial_with_boundary",
+    "chi": "Poincare4D.ActualOriginalOutsideTransport.reflected psi",
+    "chi_apply": "chi z = psi (star z)",
+    "outside_base": "second conjunct of Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget_holds",
+    "outer_mark_assembly": "Poincare4D.ActualWholeFiniteOuterMark.wholeFiniteOuterTarget_holds",
+    "supplied_data_removed": [
+      "caller-provided B/hBmap",
+      "caller-provided chi with all radial laws"
+    ],
+    "no_supplied_certificates": [
+      "desired full equivalence",
+      "outerMark equation",
+      "coordinate-existence certificate"
+    ]
+  },
+  "residuals": [
+    "The actual original-source homeomorphism h and its original lower/upper branch and reflected-room laws are genuine inputs; this task does not construct h.",
+    "The actual producer of h/reflected-room geometry remains upstream C4.",
+    "No infinite Casson standardness, DET, or original Poincare completion is proved.",
+    "formal_original_poincare_complete is false; human semantic review is NOT_REVIEWED.",
+    "Scheduler dependency lists are empty because these are immutable inherited compiled baselines, not Engine acceptance manifests; the four mathematical supplier dependencies are real.",
+    "The consumer module's five unused-variable warnings come from spelling out the literal frozen telescope and are non-fatal.",
+    "Compiled objects are local-only and excluded from the commit manifest; the manifest limit is 64 files and the generated manifest has 27."
+  ],
+  "not_claimed": [
+    "construction of h",
+    "solving infinite Casson standardness",
+    "solving DET",
+    "solving the original Poincare conjecture",
+    "re-proving the four inherited supplier theorems"
+  ],
+  "lean_files_in_scope": [
+    "OriginalMarkedFiniteTarget.lean",
+    "OriginalMarkedFinite.lean",
+    "OriginalMarkedFiniteConsumers.lean",
+    "AuditOriginalMarkedFinite.lean"
+  ],
+  "scratch_lean_files_in_scope": 0,
+  "host_commit": "Host commits the exact READY_FOR_COMMIT.json manifest after this handoff."
+}

@@ -3,11 +3,11 @@ root=pathlib.Path(__file__).resolve().parent.parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 load=lambda p:json.loads(p.read_text())
 subprocess.run([sys.executable,str(root/'environment/verify.py')],check=True)
-v=load(root/'VERIFICATION.json');task=load(root/'environment/continuation-task.json')
+v=load(root/'VERIFICATION.json');task=load(root/'environment/endpoint-task.json')
 now=datetime.datetime.now(datetime.timezone.utc)
 attempts=[dict(receipt=str(p),receipt_sha256=sha(p),**load(p)) for p in sorted((root/'build').glob('*.json'))]
 cps={p.stem:dict(path=str(p),sha256=sha(p),**load(p)) for p in sorted(root.glob('CP*.json'))}
-r=dict(at=now.isoformat(),status='CONTINUATION_COMPILED_INDEPENDENT_REFLECTED_INPUTS_PRIMARY_TARGET_OPEN',
+r=dict(at=now.isoformat(),status='COMPILED_UNCHANGED_FULL_ORIGINAL_LENS_ROOMS_AND_SAME_G_CONSUMERS',
  scope=str(root),reported_dispatch=task['reported_dispatch'],
  bounded_deadline_utc=task['bounded_deadline_utc'],
  finished_within_bounded_run=now<=datetime.datetime.fromisoformat(task['bounded_deadline_utc']),
@@ -15,26 +15,30 @@ r=dict(at=now.isoformat(),status='CONTINUATION_COMPILED_INDEPENDENT_REFLECTED_IN
  toolchain=load(root/'environment/toolchain.json'),
  predecessor_preservation=load(root/'environment/predecessor-preservation.json'),
  preceding_lens_preservation=load(root/'environment/continuation-preservation.json'),
- supplier_observation=load(root/'environment/supplier-observation-001.json'),
+ endpoint_preservation=load(root/'environment/endpoint-preservation.json'),
+ supplier_observation=load(root/'environment/supplier-observation-002.json'),
+ receipt_integrity_exceptions=load(root/'environment/receipt-integrity-exceptions.json'),
  frozen_target=load(root/'environment/target-freeze.json'),checkpoints=cps,attempts=attempts,
  success_count=v['successes'],failure_count=v['failures'],watchdog_failure_count=v['watchdog_failures'],
  heartbeat_failure_count=v['heartbeat_failures'],maximum_peak_rss_bytes=v['maximum_peak_rss_bytes'],
  all_owned_declarations=v['all_owned_declarations'],
- raw_target_proved=False,full_raw_room_consumer_produced=False,
+ raw_target_proved=True,full_raw_room_consumer_produced=True,
+ same_G_raw_room_consumer_produced=True,accepted_success_count=v['accepted_successes'],
+ receipt_integrity_quarantine_count=v['receipt_integrity_quarantines'],
  continuation_attempt_count=v['continuation_attempts'],continuation_success_count=v['continuation_successes'],
  continuation_failure_count=v['continuation_failures'],
- residual=dict(reflected_chart_inverse_derivative_negative_det='PROVED',
- both_chart_full_ball_source_and_image_bounds='PROVED',
- actual_positive_common_radii_and_disjoint_source_target_rooms='PROVED',
- finite_disjoint_supported_composition_and_inverse_room_laws='PROVED',
- whole_outer_circle_fixed_by_compositions='PROVED',
- actual_positive_port_expansion_chart_inputs='PROVED',
- real_isometry_support_and_entire_ball_action_transport='PROVED',
- external_isotopy_supplier='NOT_CONSUMED; RELEASE_ABSENT_AT_RECORDED_CHECK',
- actual_first_correction_endpoints='OPEN',reflected_original_germs_after_finite_transport='OPEN',
- actual_expansion_endpoints='OPEN',full_frozen_room_target_and_literal_consumer='OPEN',
- same_G_full_room_consumer='OPEN',radial_outer_strengthening='ROOT_ALLOCATION',
- complete_outside_trace_assembly='ROOT_ALLOCATION',whole_corrected_framing='OPEN',DET='OPEN',
+ residual=dict(assigned_frozen_original_room_target='PROVED',
+ actual_first_reflected_correction_endpoints='PROVED',
+ actual_reflected_original_formulas_after_finite_transport='PROVED',
+ common_radius_after_actual_maps_and_germs='PROVED',actual_port_expansion_endpoints='PROVED',
+ literal_expanded_full_raw_room_consumer='PROVED',
+ same_selected_e_entire_frontier_including_vertices='PROVED',
+ same_G_original_center_inputs_and_actual_CutRadius_output='PROVED',
+ literal_expanded_SAME_G_consumer='PROVED',
+ radial_outer_strengthening='ROOT_ALLOCATION_NOT_DUPLICATED',
+ complete_outside_trace_adjunction='ROOT_ALLOCATION_NOT_PRODUCED_HERE',
+ original_corrected_whole_attaching_framing='OPEN',prescribed_Whitney_zero_obstruction='OPEN',
+ embedded_disjoint_Whitney_disks='OPEN',full_Casson_standardness='NOT_PROVED',DET='OPEN',
  geometric_cancellation='NOT_PRODUCED',same_W_product='NOT_PRODUCED',original_theorem='NOT_COMPLETE'),
  activity=dict(git_used=False,models_dispatched=False,foreign_writes=False,
  whole_dependency_bank_rebuilt_or_hashed=False,host_commit_claimed=False))
@@ -51,7 +55,7 @@ h=dict(scope=str(root),files=files,regular_files=files,
  excluded_directories=['objects','dependency_objects'],objects_excluded=True,
  namespace_replay='environment/recreate_namespace.py',
  policy='Only these exact owned regular source/evidence files. No object files or symlink targets. MANIFEST.json binds every entry other than itself.',
- writer_complete=True,mathematical_task_complete=False,host_commit_claimed=False)
+ writer_complete=True,mathematical_task_complete=True,original_theorem_complete=False,host_commit_claimed=False)
 (root/'host_commit_files.json').write_text(json.dumps(h,indent=2)+'\n')
 manifest={str(p.relative_to(root)):sha(p) for p in sorted(root.rglob('*')) if include(p) and p!=root/'MANIFEST.json'}
 (root/'MANIFEST.json').write_text(json.dumps(manifest,indent=2)+'\n')

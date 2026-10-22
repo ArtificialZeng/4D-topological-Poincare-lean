@@ -1,0 +1,2643 @@
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:410:22: error(lean.unknownIdentifier): Unknown identifier `hc`
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:431:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tubeMap Os Ts D R hOs hb hD).symm.toPartialEquiv ((Ψ 1).symm (↑(patch O₂ T₂ ⊤ ξ hO hb₂).symm.toPartialEquiv w))
+in the target expression
+  ↑A.toPartialEquiv (↑A.symm ((Ψ 1).symm (↑c.symm.toPartialEquiv w))) = (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+w : E2 × E2
+hw : w ∈ Γ.target
+hs : ↑Γ.symm w ∈ Γ.source
+hAs : ↑Γ.symm w ∈ (tubeMap Os Ts D R hOs hb hD).source
+hz : ‖(↑Γ.symm w).2‖ < r₃
+hn : (↑Γ.symm w).1 ∈ R.target
+hAt : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ A.target
+e : ↑A.toPartialEquiv (↑A.symm ((Ψ 1).symm (↑c.symm.toPartialEquiv w))) = (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+⊢ ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+    (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:435:36: error: Type mismatch
+  hball (Metric.mem_closedBall_self (LT.lt.le ha0))
+has type
+  0 ∈ R✝.target
+but is expected to have type
+  0 ∈ R.target
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:441:51: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(↑R✝.symm.toPartialEquiv 0)
+in the target expression
+  ↑(Ts (⟨0, h03⟩, ↑(↑R.symm.toPartialEquiv 0))) = σ m₀
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+⊢ ↑(Ts (⟨0, h03⟩, ↑(↑R.symm.toPartialEquiv 0))) = σ m₀
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:454:6: error: Type mismatch
+  ContinuousOn.continuousAt (ContMDiffOn.continuousOn hsmh) ?m.2965
+has type
+  ContinuousAt (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) ?m.2939
+but is expected to have type
+  ContinuousAt (meridianGraph O₂ T₂ σ hσ R) 0
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:454:37: error: Application type mismatch: The argument
+  IsOpen.mem_nhds R.open_target h0T
+has type
+  R.target ∈ 𝓝 0
+but is expected to have type
+  R✝.target ∈ 𝓝 ?m.2939
+in the application
+  ContinuousOn.continuousAt (ContMDiffOn.continuousOn hsmh) (IsOpen.mem_nhds R.open_target h0T)
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:458:74: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0
+in the target expression
+  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R 0) = 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+hA0 : ↑A.toPartialEquiv (0, 0) = σ m₀
+hA0s : (0, 0) ∈ A.source
+Λ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ := A.trans c
+hΛ0 : (0, 0) ∈ Λ.source
+hΛv : ↑Λ.toPartialEquiv (0, 0) = (0, 0)
+hΛc : ContinuousAt ↑Λ.toPartialEquiv (0, 0)
+hqc : ContinuousAt q 0
+⊢ ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R 0) = 0
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:505:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tubeMap Os Ts D R hOs hb hD).toPartialEquiv (n, z)
+in the target expression
+  ↑A.toOpenPartialHomeomorph.symm.symm (n, z) ∈ c.toOpenPartialHomeomorph.source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht✝ : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+hA0 : ↑A.toPartialEquiv (0, 0) = σ m₀
+hA0s : (0, 0) ∈ A.source
+Λ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ := A.trans c
+hΛ0 : (0, 0) ∈ Λ.source
+hΛv : ↑Λ.toPartialEquiv (0, 0) = (0, 0)
+hΛc : ContinuousAt ↑Λ.toPartialEquiv (0, 0)
+hqc : ContinuousAt q 0
+hq0 : q 0 = 0
+hGc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).1) (0, 0)
+hFc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).2 - q (↑Λ.toPartialEquiv p).1) (0, 0)
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hF :
+  ∀ ⦃x : E2 × E2⦄,
+    dist x (0, 0) < δ₁ →
+      dist ((↑Λ.toPartialEquiv x).2 - q (↑Λ.toPartialEquiv x).1)
+          ((↑Λ.toPartialEquiv (0, 0)).2 - q (↑Λ.toPartialEquiv (0, 0)).1) <
+        b
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hG : ∀ ⦃x : E2 × E2⦄, dist x (0, 0) < δ₂ → dist (↑Λ.toPartialEquiv x).1 (↑Λ.toPartialEquiv (0, 0)).1 < a
+δ₃ : ℝ
+hδ₃ : δ₃ > 0
+hΛball : Metric.ball (0, 0) δ₃ ⊆ Λ.source
+ρ : ℝ := min δ₁ (min δ₂ δ₃)
+hρ : ρ = min δ₁ (min δ₂ δ₃)
+hρ0 : 0 < ρ
+a₁ : ℝ := min (ρ / 2) (a / 2)
+ha₁ : a₁ = min (ρ / 2) (a / 2)
+δ : ℝ := min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+hδ : δ = min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+ha₁0 : 0 < a₁
+hδ0 : 0 < δ
+ha₁a : a₁ < a
+hδκ : δ < κ₃
+hδr : δ < r₃
+hnear : ∀ (n z : E2), ‖n‖ ≤ a₁ → ‖z‖ ≤ δ → dist (n, z) (0, 0) < δ₁ ∧ dist (n, z) (0, 0) < δ₂ ∧ dist (n, z) (0, 0) < δ₃
+n z : E2
+t : ℝ
+hn : ‖n‖ ≤ a₁
+hz : ‖z‖ ≤ δ
+ht : t ∈ Icc 0 1
+hd1 : dist (n, z) (0, 0) < δ₁
+hd2 : dist (n, z) (0, 0) < δ₂
+hd3 : dist (n, z) (0, 0) < δ₃
+hAs : (n, z) ∈ A.toOpenPartialHomeomorph.symm.target
+hAc : (n, z) ∈ ↑A.toOpenPartialHomeomorph.symm.symm ⁻¹' c.toOpenPartialHomeomorph.source
+hzr : ‖(n, z).2‖ < r₃
+hnR : (n, z).1 ∈ R.target
+this : ↑A.toOpenPartialHomeomorph.symm.symm (n, z) ∈ c.toOpenPartialHomeomorph.source
+⊢ ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ c.source
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:531:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R N) + (Y - q N)
+in the target expression
+  (Ψ t)
+      ↑(T₂
+          (⟨N, hNr⟩,
+            ↑ξ.symm.toPartialEquiv
+              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ N) + (Y - q N)))) =
+    ↑(T₂
+        (⟨N, hNr⟩,
+          ↑ξ.symm.toPartialEquiv
+            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ N) + (Y - q N))))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht✝ : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+hA0 : ↑A.toPartialEquiv (0, 0) = σ m₀
+hA0s : (0, 0) ∈ A.source
+Λ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ := A.trans c
+hΛ0 : (0, 0) ∈ Λ.source
+hΛv : ↑Λ.toPartialEquiv (0, 0) = (0, 0)
+hΛc : ContinuousAt ↑Λ.toPartialEquiv (0, 0)
+hqc : ContinuousAt q 0
+hq0 : q 0 = 0
+hGc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).1) (0, 0)
+hFc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).2 - q (↑Λ.toPartialEquiv p).1) (0, 0)
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hF :
+  ∀ ⦃x : E2 × E2⦄,
+    dist x (0, 0) < δ₁ →
+      dist ((↑Λ.toPartialEquiv x).2 - q (↑Λ.toPartialEquiv x).1)
+          ((↑Λ.toPartialEquiv (0, 0)).2 - q (↑Λ.toPartialEquiv (0, 0)).1) <
+        b
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hG : ∀ ⦃x : E2 × E2⦄, dist x (0, 0) < δ₂ → dist (↑Λ.toPartialEquiv x).1 (↑Λ.toPartialEquiv (0, 0)).1 < a
+δ₃ : ℝ
+hδ₃ : δ₃ > 0
+hΛball : Metric.ball (0, 0) δ₃ ⊆ Λ.source
+ρ : ℝ := min δ₁ (min δ₂ δ₃)
+hρ : ρ = min δ₁ (min δ₂ δ₃)
+hρ0 : 0 < ρ
+a₁ : ℝ := min (ρ / 2) (a / 2)
+ha₁ : a₁ = min (ρ / 2) (a / 2)
+δ : ℝ := min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+hδ : δ = min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+ha₁0 : 0 < a₁
+hδ0 : 0 < δ
+ha₁a : a₁ < a
+hδκ : δ < κ₃
+hδr : δ < r₃
+hnear : ∀ (n z : E2), ‖n‖ ≤ a₁ → ‖z‖ ≤ δ → dist (n, z) (0, 0) < δ₁ ∧ dist (n, z) (0, 0) < δ₂ ∧ dist (n, z) (0, 0) < δ₃
+n z : E2
+t : ℝ
+hn : ‖n‖ ≤ a₁
+hz : ‖z‖ ≤ δ
+ht : t ∈ Icc 0 1
+hd1 : dist (n, z) (0, 0) < δ₁
+hd2 : dist (n, z) (0, 0) < δ₂
+hd3 : dist (n, z) (0, 0) < δ₃
+hAs : (n, z) ∈ A.toOpenPartialHomeomorph.symm.target
+hAc : (n, z) ∈ ↑A.toOpenPartialHomeomorph.symm.symm ⁻¹' c.toOpenPartialHomeomorph.source
+hzr : ‖(n, z).2‖ < r₃
+hnR : (n, z).1 ∈ R.target
+hA✝ : ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ O₂
+hξA : (T₂.symm ⟨↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))), hA✝⟩).2 ∈ ξ.source
+x : X := ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n)))
+hAc' : x ∈ c.source
+hA : x ∈ O₂
+hx : x = ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n)))
+N : E2 := ↑(T₂.symm ⟨x, hA⟩).1
+hN : N = ↑(T₂.symm ⟨x, hA⟩).1
+Y : E2 := ↑ξ.toPartialEquiv (T₂.symm ⟨x, hA⟩).2
+hY : Y = ↑ξ.toPartialEquiv (T₂.symm ⟨x, hA⟩).2
+hNr : ‖N‖ < r₂
+hΛnz : ↑Λ.toPartialEquiv (n, z) = (N, Y)
+hNa : ‖N‖ < a
+hYb : ‖Y - q N‖ < b
+hxT : x = ↑(T₂ (⟨N, hNr⟩, ↑ξ.symm.toPartialEquiv Y))
+hmemt : (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ N) + (Y - q N) ∈ ξ.target
+hΨt :
+  (Ψ t)
+      ↑(T₂
+          (⟨N, hNr⟩,
+            ↑ξ.symm.toPartialEquiv
+              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ N) + (Y - q N)))) =
+    ↑(T₂
+        (⟨N, hNr⟩,
+          ↑ξ.symm.toPartialEquiv
+            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ N) + (Y - q N))))
+e1 : ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R N) + (Y - q N) = Y
+e2 : (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R N) + (Y - q N) = Y - t • q N
+⊢ ∃ (hz : ‖z‖ < r₃) (hA : ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ O₂),
+    n ∈ R.target ∧
+      (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 ∈ ξ.source ∧
+        ‖↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1‖ ≤ a ∧
+          ‖↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                  ↑ξ.toPartialEquiv
+                    (meridianGraph O₂ T₂ σ hσ R ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)‖ ≤
+              b ∧
+            (Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ c.source ∧
+              ↑c.toPartialEquiv ((Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n)))) =
+                  (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                    ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                      t •
+                        ↑ξ.toPartialEquiv
+                          (meridianGraph O₂ T₂ σ hσ R
+                            ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)) ∧
+                ↑Γ.toPartialEquiv (n, z) =
+                  (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                    ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                      ↑ξ.toPartialEquiv
+                        (meridianGraph O₂ T₂ σ hσ R ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1))
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:561:24: error: Application type mismatch: The argument
+  hnR
+has type
+  n ∈ R.target
+but is expected to have type
+  n ∈ R✝.target
+in the application
+  hgraph n hnR
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:564:20: error: Application type mismatch: The argument
+  Eq.symm hg
+has type
+  ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) =
+    ↑(T₂ (⟨n, hnr⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n))
+but is expected to have type
+  ↑⟨↑(Ts (⟨0, hzr⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩ = ↑(T₂ (⟨n, hnr⟩, meridianGraph O₂ T₂ σ hσ R n))
+in the application
+  Subtype.ext (Eq.symm hg)
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:573:18: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+hA0 : ↑A.toPartialEquiv (0, 0) = σ m₀
+hA0s : (0, 0) ∈ A.source
+Λ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ := A.trans c
+hΛ0 : (0, 0) ∈ Λ.source
+hΛv : ↑Λ.toPartialEquiv (0, 0) = (0, 0)
+hΛc : ContinuousAt ↑Λ.toPartialEquiv (0, 0)
+hqc : ContinuousAt q 0
+hq0 : q 0 = 0
+hGc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).1) (0, 0)
+hFc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).2 - q (↑Λ.toPartialEquiv p).1) (0, 0)
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hF :
+  ∀ ⦃x : E2 × E2⦄,
+    dist x (0, 0) < δ₁ →
+      dist ((↑Λ.toPartialEquiv x).2 - q (↑Λ.toPartialEquiv x).1)
+          ((↑Λ.toPartialEquiv (0, 0)).2 - q (↑Λ.toPartialEquiv (0, 0)).1) <
+        b
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hG : ∀ ⦃x : E2 × E2⦄, dist x (0, 0) < δ₂ → dist (↑Λ.toPartialEquiv x).1 (↑Λ.toPartialEquiv (0, 0)).1 < a
+δ₃ : ℝ
+hδ₃ : δ₃ > 0
+hΛball : Metric.ball (0, 0) δ₃ ⊆ Λ.source
+ρ : ℝ := min δ₁ (min δ₂ δ₃)
+hρ : ρ = min δ₁ (min δ₂ δ₃)
+hρ0 : 0 < ρ
+a₁ : ℝ := min (ρ / 2) (a / 2)
+ha₁ : a₁ = min (ρ / 2) (a / 2)
+δ : ℝ := min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+hδ : δ = min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+ha₁0 : 0 < a₁
+hδ0 : 0 < δ
+ha₁a : a₁ < a
+hδκ : δ < κ₃
+hδr : δ < r₃
+hnear : ∀ (n z : E2), ‖n‖ ≤ a₁ → ‖z‖ ≤ δ → dist (n, z) (0, 0) < δ₁ ∧ dist (n, z) (0, 0) < δ₂ ∧ dist (n, z) (0, 0) < δ₃
+htrack :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a₁ →
+      ‖z‖ ≤ δ →
+        t ∈ Icc 0 1 →
+          ∃ (hz : ‖z‖ < r₃) (hA : ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ O₂),
+            n ∈ R.target ∧
+              (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 ∈ ξ.source ∧
+                ‖↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1‖ ≤ a ∧
+                  ‖↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                          ↑ξ.toPartialEquiv
+                            (meridianGraph O₂ T₂ σ hσ R
+                              ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)‖ ≤
+                      b ∧
+                    (Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ c.source ∧
+                      ↑c.toPartialEquiv ((Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n)))) =
+                          (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                            ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                              t •
+                                ↑ξ.toPartialEquiv
+                                  (meridianGraph O₂ T₂ σ hσ R
+                                    ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)) ∧
+                        ↑Γ.toPartialEquiv (n, z) =
+                          (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                            ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                              ↑ξ.toPartialEquiv
+                                (meridianGraph O₂ T₂ σ hσ R
+                                  ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1))
+hprod : Metric.closedBall 0 a₁ ×ˢ Metric.closedBall 0 δ ⊆ Γ.source
+hcore : ∀ (n : E2), ‖n‖ ≤ a₁ → ↑Γ.toPartialEquiv (n, 0) = (n, 0)
+h00 : (0, 0) ∈ Γ.source
+h : ↑Γ.toPartialEquiv (0, 0) ∈ Γ.target
+⊢ 0 ≤ a₁
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:582:52: error: Application type mismatch: The argument
+  hlaws
+has type
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+but is expected to have type
+  straighteningLaws O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ Os h0 y₀ m₀ κ₂ hv₀ R ξ a b Ψ Q
+in the application
+  And.intro hlaws
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/n4d/fail0.lean:597:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.symm (↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n)))))
+in the target expression
+  (Ψ 1) ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))) =
+    ↑c.symm.toPartialEquiv (↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨(n, z).2, hzr⟩, ↑(↑R.symm.toPartialEquiv (n, z).1)))))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+inst✝ : T2Space X
+r₂ r₃ : ℝ
+O₂ : Opens X
+T₂ : NormalSphereProduct r₂ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O₂
+Os : Opens X
+Ts : NormalSphereProduct r₃ ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < r₂
+h03 : ‖0‖ < r₃
+hσ✝ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h03⟩, m))
+y₀ m₀ : CellBoundary 3
+h₀ : normalSlice O₂ T₂ ⟨0, h0⟩ y₀ = ↑(Ts (⟨0, h03⟩, m₀))
+κ₂ κ₃ : ℝ
+hκ₂ : 0 < κ₂
+hκ₃ : 0 < κ₃
+ht : MeetTransverseAt (normalSlice O₂ T₂ ⟨0, h0⟩) (fun m => ↑(Ts (⟨0, h03⟩, m))) y₀ m₀ h₀
+hr₂ : 0 < r₂
+hr₃ : 0 < r₃
+hv₀ : ↑(Ts (⟨0, h03⟩, m₀)) ∈ O₂
+R✝ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥(normalDomain O₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+a b : ℝ
+Ψ : ℝ → X ≃ₘ⟮𝓡∂ 4, 𝓡∂ 4⟯ X
+Q : Set X
+hlaws :
+  ⟨m₀, hv₀⟩ ∈ R✝.source ∧
+    (∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) ∧
+      ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+        (∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n) ∧
+          (∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v) ∧
+            (∀ n ∈ R✝.target,
+                ∀ (hn : ‖n‖ < r₂),
+                  ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+                    ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+              ↑(↑R✝.symm.toPartialEquiv 0) = m₀ ∧
+                meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀ ∧
+                  ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target ∧
+                    ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝)
+                        R✝.target ∧
+                      y₀ ∈ ξ.source ∧
+                        ↑ξ.toPartialEquiv y₀ = 0 ∧
+                          0 < a ∧
+                            a < κ₂ ∧
+                              a < r₂ ∧
+                                0 < b ∧
+                                  Metric.closedBall 0 a ⊆ R✝.target ∧
+                                    (∀ n ∈ Metric.closedBall 0 a,
+                                        meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source) ∧
+                                      Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                        (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                          (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2) ∧
+                                            IsCompact Q ∧
+                                              Q ⊆ ↑O₂ ∧
+                                                Q ⊆ ↑Os ∧
+                                                  (∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x) ∧
+                                                    (∀ (t : ℝ) (y : CellBoundary 3),
+                                                        (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+                                                          (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) =
+                                                            normalSlice O₂ T₂ ⟨0, h0⟩ y) ∧
+                                                      (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                          ∃ (hx' : (Ψ t) x ∈ O₂),
+                                                            (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                        (∀ (t : ℝ) (x : X) (hx : x ∈ O₂),
+                                                            ∃ (hx' : (Ψ t).symm x ∈ O₂),
+                                                              (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1) ∧
+                                                          (∀ (n z : E2) (t : ℝ),
+                                                              ‖n‖ ≤ a →
+                                                                ‖z‖ ≤ b →
+                                                                  t ∈ Icc 0 1 →
+                                                                    ∀ (hn : ‖n‖ < r₂),
+                                                                      ↑ξ.toPartialEquiv
+                                                                              (meridianGraph O₂ T₂
+                                                                                (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝
+                                                                                n) +
+                                                                            z ∈
+                                                                          ξ.target ∧
+                                                                        (1 - t) •
+                                                                                ↑ξ.toPartialEquiv
+                                                                                  (meridianGraph O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    R✝ n) +
+                                                                              z ∈
+                                                                            ξ.target ∧
+                                                                          (Ψ t)
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        (↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      ((1 - t) •
+                                                                                          ↑ξ.toPartialEquiv
+                                                                                            (meridianGraph O₂ T₂
+                                                                                              (fun m => ↑(Ts (⋯, m)))
+                                                                                              hσ✝ R✝ n) +
+                                                                                        z))) ∧
+                                                                            (Ψ t).symm
+                                                                                ↑(T₂
+                                                                                    (⟨n, hn⟩,
+                                                                                      ↑ξ.symm.toPartialEquiv
+                                                                                        ((1 - t) •
+                                                                                            ↑ξ.toPartialEquiv
+                                                                                              (meridianGraph O₂ T₂
+                                                                                                (fun m => ↑(Ts ⋯)) hσ✝
+                                                                                                R✝ n) +
+                                                                                          z))) =
+                                                                              ↑(T₂
+                                                                                  (⟨n, hn⟩,
+                                                                                    ↑ξ.symm.toPartialEquiv
+                                                                                      (↑ξ.toPartialEquiv
+                                                                                          (meridianGraph O₂ T₂
+                                                                                            (fun m =>
+                                                                                              ↑(Ts (⟨⋯, h03⟩, m)))
+                                                                                            hσ✝ R✝ n) +
+                                                                                        z)))) ∧
+                                                            (∀ (n : E2),
+                                                                ‖n‖ ≤ a →
+                                                                  ∀ (hn : ‖n‖ < r₂),
+                                                                    (Ψ 1)
+                                                                          ↑(Ts
+                                                                              (⟨0, h03⟩,
+                                                                                ↑(↑R✝.symm.toPartialEquiv n))) =
+                                                                        ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+                                                                      (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) =
+                                                                        ↑(Ts
+                                                                            (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))) ∧
+                                                              ∀ v ∈ R✝.source,
+                                                                ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                        v‖ ≤
+                                                                    a →
+                                                                  ∀
+                                                                    (hn :
+                                                                      ‖normalReading O₂ T₂
+                                                                            (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ <
+                                                                        r₂),
+                                                                    (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) =
+                                                                        ↑(T₂
+                                                                            (⟨normalReading O₂ T₂
+                                                                                  (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v,
+                                                                                hn⟩,
+                                                                              y₀)) ∧
+                                                                      (Ψ 1).symm
+                                                                          ↑(T₂
+                                                                              (⟨normalReading O₂ T₂
+                                                                                    (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝
+                                                                                    v,
+                                                                                  hn⟩,
+                                                                                y₀)) =
+                                                                        ↑(Ts (⟨0, h03⟩, ↑v))
+hsrc : ⟨m₀, hv₀⟩ ∈ R✝.source
+hR : ∀ v ∈ R✝.source, ↑R✝.toPartialEquiv v = normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v
+hRa : ↑R✝.toPartialEquiv ⟨m₀, hv₀⟩ = 0
+hrt : ∀ n ∈ R✝.target, normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ (↑R✝.symm.toPartialEquiv n) = n
+hlt : ∀ v ∈ R✝.source, ↑R✝.symm.toPartialEquiv (normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v) = v
+hgraph :
+  ∀ n ∈ R✝.target,
+    ∀ (hn : ‖n‖ < r₂),
+      ↑(T₂ (⟨n, hn⟩, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n)) =
+        ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hm0 : ↑(↑R✝.symm.toPartialEquiv 0) = m₀
+hy0 : meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ 0 = y₀
+hsmm : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (fun n => ↑(↑R✝.symm.toPartialEquiv n)) R✝.target
+hsmh : ContMDiffOn 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝) R✝.target
+hy₀ξ : y₀ ∈ ξ.source
+hξ0 : ↑ξ.toPartialEquiv y₀ = 0
+ha0 : 0 < a
+haκ : a < κ₂
+har : a < r₂
+hb0 : 0 < b
+hball : Metric.closedBall 0 a ⊆ R✝.target
+hballξ : ∀ n ∈ Metric.closedBall 0 a, meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n ∈ ξ.source
+hΨ0 : Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞
+hΨs : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2
+hΨis : ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1).symm z.2
+hQc : IsCompact Q
+hQO : Q ⊆ ↑O₂
+hQOs : Q ⊆ ↑Os
+hQfix : ∀ (t : ℝ), ∀ x ∉ Q, (Ψ t) x = x ∧ (Ψ t).symm x = x
+hbelt :
+  ∀ (t : ℝ) (y : CellBoundary 3),
+    (Ψ t) (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y ∧
+      (Ψ t).symm (normalSlice O₂ T₂ ⟨0, h0⟩ y) = normalSlice O₂ T₂ ⟨0, h0⟩ y
+hOpres : ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t) x ∈ O₂), (T₂.symm ⟨(Ψ t) x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hOpres' :
+  ∀ (t : ℝ) (x : X) (hx : x ∈ O₂), ∃ (hx' : (Ψ t).symm x ∈ O₂), (T₂.symm ⟨(Ψ t).symm x, hx'⟩).1 = (T₂.symm ⟨x, hx⟩).1
+hstr :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a →
+      ‖z‖ ≤ b →
+        t ∈ Icc 0 1 →
+          ∀ (hn : ‖n‖ < r₂),
+            ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+              (1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z ∈ ξ.target ∧
+                (Ψ t)
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            ((1 - t) • ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                              z))) ∧
+                  (Ψ t).symm
+                      ↑(T₂
+                          (⟨n, hn⟩,
+                            ↑ξ.symm.toPartialEquiv
+                              ((1 - t) •
+                                  ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) +
+                                z))) =
+                    ↑(T₂
+                        (⟨n, hn⟩,
+                          ↑ξ.symm.toPartialEquiv
+                            (↑ξ.toPartialEquiv (meridianGraph O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ R✝ n) + z)))
+hstrσ :
+  ∀ (n : E2),
+    ‖n‖ ≤ a →
+      ∀ (hn : ‖n‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n))) = ↑(T₂ (⟨n, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨n, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑(↑R✝.symm.toPartialEquiv n)))
+hstrv :
+  ∀ v ∈ R✝.source,
+    ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ ≤ a →
+      ∀ (hn : ‖normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v‖ < r₂),
+        (Ψ 1) ↑(Ts (⟨0, h03⟩, ↑v)) = ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) ∧
+          (Ψ 1).symm ↑(T₂ (⟨normalReading O₂ T₂ (fun m => ↑(Ts (⟨0, h03⟩, m))) hσ✝ v, hn⟩, y₀)) = ↑(Ts (⟨0, h03⟩, ↑v))
+σ : CellBoundary 3 → X := fun m => ↑(Ts (⟨0, h03⟩, m))
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ σ
+hσdef : σ = fun m => ↑(Ts (⟨0, h03⟩, m))
+D : Opens (CellBoundary 3) := normalDomain O₂ σ hσ
+R : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (↥D) E2 ∞
+hDdef : D = normalDomain O₂ σ hσ
+hOs : Nonempty ↥Os
+hb : Nonempty ↥(normalBallOpen r₃)
+hD : Nonempty ↥D
+hO : Nonempty ↥O₂
+hb₂ : Nonempty ↥(normalBallOpen r₂)
+c : PartialDiffeomorph (𝓡∂ 4) 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞ := patch O₂ T₂ ⊤ ξ hO hb₂
+hcdef : c = patch O₂ T₂ ⊤ ξ hO hb₂
+A : PartialDiffeomorph 𝓘(ℝ, E2 × E2) (𝓡∂ 4) (E2 × E2) X ∞ := tubeMap Os Ts D R hOs hb hD
+hAdef : A = tubeMap Os Ts D R hOs hb hD
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ :=
+  transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+hΓdef : Γ = transition O₂ T₂ Os Ts D R ξ (Ψ 1) hOs hb hD hO hb₂
+q : E2 → E2 := fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hqdef : q = fun n => ↑ξ.toPartialEquiv (meridianGraph O₂ T₂ σ hσ R n)
+hcsrc : ∀ (x : X), x ∈ c.source ↔ ∃ (hx : x ∈ O₂), (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source
+hcapp :
+  ∀ (x : X) (hx : x ∈ O₂),
+    (T₂.symm ⟨x, hx⟩).2 ∈ ξ.source → ↑c.toPartialEquiv x = (↑(T₂.symm ⟨x, hx⟩).1, ↑ξ.toPartialEquiv (T₂.symm ⟨x, hx⟩).2)
+hcsymm : ∀ (N Y : E2) (hN : ‖N‖ < r₂), ↑c.symm.toPartialEquiv (N, Y) = ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv Y))
+hcT :
+  ∀ (N : E2) (hN : ‖N‖ < r₂),
+    ∀ w ∈ ξ.target,
+      ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) ∈ c.source ∧
+        ↑c.toPartialEquiv ↑(T₂ (⟨N, hN⟩, ↑ξ.symm.toPartialEquiv w)) = (N, w)
+hctgt : ∀ (N Y : E2), (N, Y) ∈ c.target ↔ ‖N‖ < r₂ ∧ Y ∈ ξ.target
+hΓsrc :
+  ∀ (p : E2 × E2),
+    p ∈ Γ.source ↔
+      ∃ (hz : ‖p.2‖ < r₃), p.1 ∈ R.target ∧ (Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1))) ∈ c.source
+hΓapp :
+  ∀ p ∈ Γ.source,
+    ∀ (hz : ‖p.2‖ < r₃),
+      ↑Γ.toPartialEquiv p = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))) ∧
+        (Ψ 1).symm (↑c.symm.toPartialEquiv (↑Γ.toPartialEquiv p)) = ↑(Ts (⟨p.2, hz⟩, ↑(↑R.symm.toPartialEquiv p.1)))
+hΓtgt :
+  ∀ (w : E2 × E2),
+    w ∈ Γ.target ↔
+      w ∈ c.target ∧
+        ∃ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os) (hm :
+          (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+          ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩ ∈ R.source
+hΓsymm :
+  ∀ w ∈ Γ.target,
+    ∀ (hx : (Ψ 1).symm (↑c.symm.toPartialEquiv w) ∈ Os)
+      (hm : (Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2 ∈ D),
+      ↑Γ.symm.toPartialEquiv w =
+        (↑R.toPartialEquiv ⟨(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).2, hm⟩,
+          ↑(Ts.symm ⟨(Ψ 1).symm (↑c.symm.toPartialEquiv w), hx⟩).1)
+hΓsymm2 :
+  ∀ w ∈ Γ.target,
+    ∃ (hz : ‖(↑Γ.symm.toPartialEquiv w).2‖ < r₃),
+      (↑Γ.symm.toPartialEquiv w).1 ∈ R.target ∧
+        ↑(Ts (⟨(↑Γ.symm.toPartialEquiv w).2, hz⟩, ↑(↑R.symm.toPartialEquiv (↑Γ.symm.toPartialEquiv w).1))) =
+          (Ψ 1).symm (↑c.symm.toPartialEquiv w)
+h0T : 0 ∈ R.target
+hTx₀ : T₂.symm ⟨σ m₀, hv₀⟩ = (⟨0, h0⟩, y₀)
+hσc : σ m₀ ∈ c.source
+hA0 : ↑A.toPartialEquiv (0, 0) = σ m₀
+hA0s : (0, 0) ∈ A.source
+Λ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞ := A.trans c
+hΛ0 : (0, 0) ∈ Λ.source
+hΛv : ↑Λ.toPartialEquiv (0, 0) = (0, 0)
+hΛc : ContinuousAt ↑Λ.toPartialEquiv (0, 0)
+hqc : ContinuousAt q 0
+hq0 : q 0 = 0
+hGc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).1) (0, 0)
+hFc : ContinuousAt (fun p => (↑Λ.toPartialEquiv p).2 - q (↑Λ.toPartialEquiv p).1) (0, 0)
+δ₁ : ℝ
+hδ₁ : δ₁ > 0
+hF :
+  ∀ ⦃x : E2 × E2⦄,
+    dist x (0, 0) < δ₁ →
+      dist ((↑Λ.toPartialEquiv x).2 - q (↑Λ.toPartialEquiv x).1)
+          ((↑Λ.toPartialEquiv (0, 0)).2 - q (↑Λ.toPartialEquiv (0, 0)).1) <
+        b
+δ₂ : ℝ
+hδ₂ : δ₂ > 0
+hG : ∀ ⦃x : E2 × E2⦄, dist x (0, 0) < δ₂ → dist (↑Λ.toPartialEquiv x).1 (↑Λ.toPartialEquiv (0, 0)).1 < a
+δ₃ : ℝ
+hδ₃ : δ₃ > 0
+hΛball : Metric.ball (0, 0) δ₃ ⊆ Λ.source
+ρ : ℝ := min δ₁ (min δ₂ δ₃)
+hρ : ρ = min δ₁ (min δ₂ δ₃)
+hρ0 : 0 < ρ
+a₁ : ℝ := min (ρ / 2) (a / 2)
+ha₁ : a₁ = min (ρ / 2) (a / 2)
+δ : ℝ := min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+hδ : δ = min (ρ / 2) (min (κ₃ / 2) (r₃ / 2))
+ha₁0 : 0 < a₁
+hδ0 : 0 < δ
+ha₁a : a₁ < a
+hδκ : δ < κ₃
+hδr : δ < r₃
+hnear : ∀ (n z : E2), ‖n‖ ≤ a₁ → ‖z‖ ≤ δ → dist (n, z) (0, 0) < δ₁ ∧ dist (n, z) (0, 0) < δ₂ ∧ dist (n, z) (0, 0) < δ₃
+htrack :
+  ∀ (n z : E2) (t : ℝ),
+    ‖n‖ ≤ a₁ →
+      ‖z‖ ≤ δ →
+        t ∈ Icc 0 1 →
+          ∃ (hz : ‖z‖ < r₃) (hA : ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ O₂),
+            n ∈ R.target ∧
+              (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 ∈ ξ.source ∧
+                ‖↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1‖ ≤ a ∧
+                  ‖↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                          ↑ξ.toPartialEquiv
+                            (meridianGraph O₂ T₂ σ hσ R
+                              ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)‖ ≤
+                      b ∧
+                    (Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ c.source ∧
+                      ↑c.toPartialEquiv ((Ψ t) ↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n)))) =
+                          (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                            ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                              t •
+                                ↑ξ.toPartialEquiv
+                                  (meridianGraph O₂ T₂ σ hσ R
+                                    ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1)) ∧
+                        ↑Γ.toPartialEquiv (n, z) =
+                          (↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1,
+                            ↑ξ.toPartialEquiv (T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).2 -
+                              ↑ξ.toPartialEquiv
+                                (meridianGraph O₂ T₂ σ hσ R
+                                  ↑(T₂.symm ⟨↑(Ts (⟨z, hz⟩, ↑(↑R.symm.toPartialEquiv n))), hA⟩).1))
+hprod : Metric.closedBall 0 a₁ ×ˢ Metric.closedBall 0 δ ⊆ Γ.source
+hcore : ∀ (n : E2), ‖n‖ ≤ a₁ → ↑Γ.toPartialEquiv (n, 0) = (n, 0)
+h00 : (0, 0) ∈ Γ.source
+h00t : (0, 0) ∈ Γ.target
+ε₀ : ℝ
+hε₀ : ε₀ > 0
+hεball : Metric.ball (0, 0) ε₀ ⊆ Γ.target
+hεsub : Metric.closedBall 0 (ε₀ / 2) ⊆ Γ.target
+hfr :
+  ∀ (n : E2),
+    ‖n‖ < a₁ →
+      DifferentiableAt ℝ ↑Γ.toPartialEquiv (n, 0) ∧
+        DifferentiableAt ℝ ↑Γ.symm.toPartialEquiv (n, 0) ∧
+          fderiv ℝ ↑Γ.toPartialEquiv (n, 0) ∘SL fderiv ℝ ↑Γ.symm.toPartialEquiv (n, 0) =
+              ContinuousLinearMap.id ℝ (E2 × E2) ∧
+            fderiv ℝ ↑Γ.symm.toPartialEquiv (n, 0) ∘SL fderiv ℝ ↑Γ.toPartialEquiv (n, 0) =
+                ContinuousLinearMap.id ℝ (E2 × E2) ∧
+              (fderiv ℝ ↑Γ.toPartialEquiv (n, 0)).IsInvertible ∧
+                (∀ (u v : E2),
+                    (fderiv ℝ ↑Γ.toPartialEquiv (n, 0)) (u, v) =
+                      (u + (couplingBlock (↑Γ.toPartialEquiv) n) v, (normalBlock (↑Γ.toPartialEquiv) n) v)) ∧
+                  (∀ (u v : E2),
+                      (fderiv ℝ ↑Γ.symm.toPartialEquiv (n, 0)) (u, v) =
+                        (u + (couplingBlock (↑Γ.symm.toPartialEquiv) n) v,
+                          (normalBlock (↑Γ.symm.toPartialEquiv) n) v)) ∧
+                    normalBlock (↑Γ.toPartialEquiv) n ∘SL normalBlock (↑Γ.symm.toPartialEquiv) n =
+                        ContinuousLinearMap.id ℝ E2 ∧
+                      normalBlock (↑Γ.symm.toPartialEquiv) n ∘SL normalBlock (↑Γ.toPartialEquiv) n =
+                          ContinuousLinearMap.id ℝ E2 ∧
+                        (normalBlock (↑Γ.toPartialEquiv) n).IsInvertible ∧
+                          LinearMap.det ↑(normalBlock (↑Γ.toPartialEquiv) n) ≠ 0 ∧
+                            0 <
+                              LinearMap.det ↑(normalBlock (↑Γ.toPartialEquiv) n) *
+                                LinearMap.det ↑(normalBlock (↑Γ.toPartialEquiv) 0)
+hBs : ContDiffOn ℝ ∞ (normalBlock ↑Γ.toPartialEquiv) (Metric.ball 0 a₁)
+hAs : ContDiffOn ℝ ∞ (couplingBlock ↑Γ.toPartialEquiv) (Metric.ball 0 a₁)
+n z : E2
+hn : ‖n‖ ≤ a₁
+hz : ‖z‖ ≤ δ
+hzr : ‖z‖ < r₃
+hcs : (Ψ 1) ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))) ∈ c.source
+hp : (n, z) ∈ Γ.source
+hΓe : ↑Γ.toPartialEquiv (n, z) = ↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨(n, z).2, hzr⟩, ↑(↑R.symm.toPartialEquiv (n, z).1))))
+hct : ↑Γ.toPartialEquiv (n, z) ∈ c.target
+hct' : ((↑Γ.toPartialEquiv (n, z)).1, (↑Γ.toPartialEquiv (n, z)).2) ∈ c.target
+hN : ‖(↑Γ.toPartialEquiv (n, z)).1‖ < r₂
+⊢ (Ψ 1) ↑(Ts (⟨z, hzr⟩, ↑(↑R.symm.toPartialEquiv n))) =
+    ↑c.symm.toPartialEquiv (↑c.toPartialEquiv ((Ψ 1) ↑(Ts (⟨(n, z).2, hzr⟩, ↑(↑R.symm.toPartialEquiv (n, z).1)))))

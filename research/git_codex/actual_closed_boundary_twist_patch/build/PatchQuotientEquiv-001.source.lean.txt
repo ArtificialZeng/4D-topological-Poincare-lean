@@ -1,0 +1,31 @@
+import PatchQuotient
+import Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient
+import Mathlib.LinearAlgebra.Isomorphisms
+import Mathlib.Topology.Algebra.Module.FiniteDimension
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology
+open scoped ContDiff Classical
+namespace Poincare4D.ClosedBoundaryTwistPatch
+open ActualBoundaryTwistStrip EndpointFlatTwistStrip
+
+theorem quotient_coordinates (q : Plane) (ha : aCoeff q≠0) :
+    ∃ E : Q q ≃L[ℝ] Plane,
+      (∀ w, E (Submodule.Quotient.mk w)=reading q w) ∧
+      E (Submodule.Quotient.mk e2)=(1,0) ∧
+      E (Submodule.Quotient.mk e3)=(0,1) ∧
+      E (Submodule.Quotient.mk e1)=sectionReading q := by
+  letI : IsClosed ((fderiv ℝ completePatch q).range : Set Four) :=
+    (fderiv ℝ completePatch q).range.closed_of_finiteDimensional
+  have hk := (reading_kernel q ha).symm
+  let L := (Submodule.quotEquivOfEq _ _ hk).trans
+    ((reading q).toLinearMap.quotKerEquivOfSurjective (reading_surjective q))
+  let E : Q q ≃L[ℝ] Plane := L.toContinuousLinearEquiv
+  have he (w : Four) : E (Submodule.Quotient.mk w)=reading q w := by
+    exact LinearMap.quotKerEquivOfSurjective_apply_mk _ _ _
+  refine ⟨E,he,?_,?_,?_⟩
+  · rw [he]; exact reading_e2 q
+  · rw [he]; exact reading_e3 q
+  · rw [he]; exact reading_e1 q
+end Poincare4D.ClosedBoundaryTwistPatch

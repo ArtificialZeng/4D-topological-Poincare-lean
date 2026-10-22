@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:23:2: error: 'change' tactic failed, pattern
+  -(n.ofLp 1 * n.ofLp 0) + n.ofLp 0 * n.ofLp 1 = 0
+is not definitionally equal to target
+  (normalQuarterTurn n).ofLp ⬝ᵥ star n.ofLp = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:30:73: error: Tactic `rfl` failed: The left-hand side
+  (normalQuarterTurn 0).ofLp ((fun i => i) ⟨0, ⋯⟩)
+is not definitionally equal to the right-hand side
+  WithLp.ofLp 0 ((fun i => i) ⟨0, ⋯⟩)
+
+case «0»
+n : E2
+hn : n ≠ 0
+he : normalQuarterTurn n = 0
+hh : normalQuarterTurn (normalQuarterTurn n) = normalQuarterTurn 0
+⊢ (normalQuarterTurn 0).ofLp ((fun i => i) ⟨0, ⋯⟩) = WithLp.ofLp 0 ((fun i => i) ⟨0, ⋯⟩)
