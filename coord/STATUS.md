@@ -1,3 +1,16 @@
+# Current actual checkpoint - 2026-10-22T07:02:55.638133+00:00
+
+Original Freedman4D TOPOLOGICAL Poincare INCOMPLETE. Full human semantics NOT_REVIEWED; no complete original clean build/submission. Current report docs/PROGRESS_20261022_1500.md and JSON: workload53% rough30-60, confidence15% rough8-25; model82/10/8 HISTORICAL NOT RECOUNTED.
+
+New integrated proofs: whole SAME Whitney theta c81a9ad3306/import392c0ce748 ALL198 (actual endpoint sign compatibility remains); same-sigma signed coordinate naturality a3e38f8384/import27fcc3452 ALL96 (zero obstruction not proved); intrinsic local sphere coorientation8ad48932/import5068b7bc ALL35; prescribed framed neighborhood b85b863c/importd1f538e95 ALL26 (genuine core injection still required for embedding). Embedded neighborhood independent scopedPASS7f3d11534/importf9b8f84bf, 28 style warnings disclosed.
+
+Claude CP1/CP2 actual pointwise marking a662acdb6/import4bd47353d; literal-collar native immersed cap77d5c990f/reportd49aed5ff/import028f6ec46 ALL55. Actual Casson smooth chart, working-open nullity, cap separation, immersed sphere/algebraic dual remain OPEN. W11 actual N2 incoming-face source research observed in current UI, no target success claimed.
+
+CLI1 actual finite plumbing checkpointe07048ffe/import2523c7143 ALL89 continues SAME full target under b80bcefc7/PID21518; actual contract read confirmed. CLI3 and CLI4 completed their current packets, no longer reported live. Root integer adapter loader error preserved, not accepted. DeepSeek no current live writer. All WIP, counters, source provenance preserved; no public push.
+
+Original global sign compatibility, framing zero, embedded/disjoint Whitney disks/DET/moves/marked2/3 cancellation, arbitrary Casson/design/Edwards, same-W proper product and final identification remain unclosed.
+
+---
 # Actual current proof checkpoint — 2026-10-22T05:45:37.768035+00:00
 
 Original Freedman4D TOPOLOGICAL Poincare INCOMPLETE. No numerical completion estimate from line/declaration counts. Full original human expert semantics NOT_REVIEWED.
