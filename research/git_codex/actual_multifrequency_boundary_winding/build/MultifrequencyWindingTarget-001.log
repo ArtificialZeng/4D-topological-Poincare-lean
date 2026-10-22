@@ -1,0 +1,15 @@
+def Poincare4D.ActualMultifrequencyBoundaryWinding.multifrequencyBoundaryWindingTarget : Prop :=
+(∀ (z : Circle),
+    0 < Poincare4D.ActualMultifrequencyBoundaryWinding.denominator z ∧
+      Poincare4D.ActualMultifrequencyBoundaryWinding.reading z ≠ 0) ∧
+  Continuous Poincare4D.ActualMultifrequencyBoundaryWinding.reading ∧
+    ∃ R,
+      (∀ (z : Circle), ↑(R z) = Poincare4D.ActualMultifrequencyBoundaryWinding.reading z) ∧
+        Poincare4D.ActualIntegerFramingObstruction.integerWinding R = -1 ∧
+          (∀ (m : ℤ),
+              Poincare4D.ActualIntegerFramingObstruction.integerWinding
+                  (R.comp (Poincare4D.ActualWindingSourcePower.sourcePower m)) =
+                -m) ∧
+            ∀ (m : ℤ) (u : ℝ),
+              ↑(R (Circle.exp (2 * Real.pi * Poincare4D.EndpointFlatTwistStrip.flatTime u) ^ m)) =
+                Poincare4D.ActualIntegerFrequencyQuotient.bottomReading m u
