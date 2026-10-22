@@ -1,0 +1,19 @@
+rectangleGaugeTarget : Prop
+'Poincare4D.RectangleRadialExcision.rectangleGaugeTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+max_le_iff.{u_1} {α : Type u_1} [LinearOrder α] {a b c : α} : max a b ≤ c ↔ a ≤ c ∧ b ≤ c
+le_max_left.{u_1} {α : Type u_1} [LinearOrder α] (a b : α) : a ≤ max a b
+le_max_right.{u_1} {α : Type u_1} [LinearOrder α] (a b : α) : b ≤ max a b
+div_le_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  b / c ≤ a ↔ b ≤ a * c
+le_div_iff₀.{u_3} {G₀ : Type u_3} [GroupWithZero G₀] [PartialOrder G₀] [MulPosReflectLT G₀] {a b c : G₀} (hc : 0 < c) :
+  a ≤ b / c ↔ a * c ≤ b
+mul_le_mul_of_nonneg_left.{u_1} {α : Type u_1} [Mul α] [Zero α] [Preorder α] {a b c : α} [PosMulMono α] (hbc : b ≤ c)
+  (ha : 0 ≤ a) : a * b ≤ a * c
+Continuous.max.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  {f g : β → α} [TopologicalSpace β] (hf : Continuous f) (hg : Continuous g) : Continuous fun b => max (f b) (g b)
+Continuous.inv₀.{u_1, u_3} {α : Type u_1} {G₀ : Type u_3} [Zero G₀] [Inv G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
+  {f : α → G₀} [TopologicalSpace α] (hf : Continuous f) (h0 : ∀ (x : α), f x ≠ 0) : Continuous f⁻¹
+continuous_subtype_val.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : Continuous Subtype.val
+Complex.continuous_re : Continuous Complex.re
+Complex.continuous_im : Continuous Complex.im
+Circle.coe_ne_zero (z : Circle) : ↑z ≠ 0
