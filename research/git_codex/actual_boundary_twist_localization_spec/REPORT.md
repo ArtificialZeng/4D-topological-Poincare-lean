@@ -47,6 +47,36 @@ Global injectivity and rank retain the original proof's recovery: first coordina
 
 Optional after the geometry: the bottom nonzero normal-to-SHEET path is the existing ellipse with time h(u). The explicit endpoint-relative homotopy uses time `(1-s)*h(u)+s*u`. It does not create an arbitrary circle section or identify this sheet loop with the actual Whitney normal obstruction. Do not delay the genuine open side-germ checkpoint for optional winding packaging.
 
+### Required alongside flattening: the ACTUAL quotient block
+
+Use zero-based `Fin 4` indices throughout: `e₀=(1,0,0,0)` is the boundary tangent, `e₁=(0,1,0,0)` is the prescribed fixed-SHEET tangent transverse to it, and `e₃=(0,0,0,1)`. This `e₁` must not be confused with either component of the auxiliary normal-to-sheet ellipse.
+
+Let `Q p := Four ⧸ (fderiv ℝ flatStrip p).range`, `θ(u)=2π*h(u)`, `s=sinθ`, `c=cosθ`, `dθ=2π*deriv h(u)`. Define the actual continuous linear reading on an ambient vector `w` by
+
+```
+reading p w =
+  (c*w₁ − s*w₂ − v*dθ*w₀,
+   w₃ + v*dθ*c*w₀/2 − (2*v−s/2)*(s*w₁+c*w₂)).
+```
+
+The C1 contract should additionally prove, from the SAME explicit map, `ker(reading p)=range(fderiv flatStrip p)` and surjectivity, then OUTPUT a genuine quotient `E p : Q p ≃L[ℝ] Plane` with `E p (Quotient.mk w)=reading p w`. It must not assume a successful quotient frame. The actual frame columns are `n₁(p)=(0,c,−s,0)` and `n₂=e₃`; verify `E p [n₁]=(1,0)`, `E p [n₂]=(0,1)`, and
+
+```
+E (u,v) [e₁] = (cos θ(u), sin² θ(u)/2 − 2*v*sin θ(u)).
+```
+
+The exact decomposition `w=F_u*w₀+F_v*(s*w₁+c*w₂)+n₁*(reading p w).1+n₂*(reading p w).2` gives the kernel and span facts directly. Because the coefficients are smooth in p, these readings are coherent actual coordinates, not independently chosen pointwise bases. No native bundle/topology replacement is authorized.
+
+At bottom v=0 the actual prescribed-sheet-tangent quotient path is `(cosθ,sin²θ/2)`. Prove the explicit null-homotopy to `(0,1)`:
+
+```
+H(t,u)=((1−t)*cos θ(u), (1−t)*sin² θ(u)/2+t),   0≤t≤1.
+```
+
+For t>0 the second coordinate is positive; at t=0 the two coordinates cannot vanish together by sin²+cos²=1. For u=0 and u=1 the endpoint values agree for every t. Equivalently the circle map `z↦Re z + I*(Im z)^2/2` has this same nonzero homotopy to constant +i. Existing winding homotopy/constant-loop APIs may then record its winding zero; this is NOT a −1 change of the actual Whitney obstruction.
+
+The current strip therefore **cannot supply the intended canonical ±1 consumer by treating its SHEET ellipse as the prescribed DISK-normal class**. Flattening repairs one genuine seam problem but does not cure this semantic failure. A correct full outer closure or a revised geometric model must separately produce the complete prescribed boundary-section comparison. Do not relabel that missing proof as a corollary of the ellipse.
+
 ## 2. Top closure is a distinct actual geometric gap
 
 Endpoint flattening does **not** fix the top. At `(τ,1)` the second coordinate is 1 while baseline's is 0. It therefore cannot yet be inserted into an unchanged original disk along all three non-bottom sides.
