@@ -1,0 +1,193 @@
+def Poincare4D.ThreeStageSmoothAtlas.localArcCollarInjTarget : Prop :=
+∀ (negative : Bool) (p p' : (ℝ × ℂ) × ℝ),
+  p.1.1 ∈ Set.Ioo 0 (1 / 2) →
+    p'.1.1 ∈ Set.Ioo 0 (1 / 2) →
+      |p.1.2.re| < 1 / 16 →
+        |p.1.2.im| < 1 / 16 →
+          |p'.1.2.re| < 1 / 16 →
+            |p'.1.2.im| < 1 / 16 →
+              0 ≤ p.2 →
+                p.2 < 1 / 16 →
+                  0 ≤ p'.2 →
+                    p'.2 < 1 / 16 →
+                      Poincare4D.ThreeStageSmoothAtlas.collarReal negative p =
+                          Poincare4D.ThreeStageSmoothAtlas.collarReal negative p' →
+                        p = p'
+def Poincare4D.ThreeStageSmoothAtlas.localArcSeamSet : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1 →
+    Set (Poincare4D.ThreeStageMeridian.ThreeStageLowSpineComplement T) :=
+fun T v =>
+  {x |
+    ∃ w,
+      ((T.children 1) w).fst = v ∧
+        ∃ a,
+          ‖↑a.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius ∧
+            (∃ τ ∈ Set.Ioo 0 (1 / 2),
+                a.1 = (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ) ∧
+              ↑x =
+                (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+                  (Poincare4D.FiniteCorrectedOuterMark.correctedMark (T.sign 2 w) a)}
+def Poincare4D.ThreeStageSmoothAtlas.localArcAtlasTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+      ∃ W,
+        IsOpen W ∧
+          Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v ⊆ W ∧
+            Poincare4D.ThreeStageSmoothAtlas.localArcSeamSet T v ⊆ W ∧
+              ∃ A,
+                IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑W ∧
+                  (∀ (x : ↑W), (modelWithCornersEuclideanHalfSpace 4).IsInteriorPoint x) ∧
+                    (∀ (j : Fin (T.kinkCount 1 v)),
+                        ∃ c,
+                          Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆
+                              c.source ∧
+                            ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                              (hp :
+                                p ∈
+                                  Poincare4D.ThreeStageSmoothAtlas.annulus
+                                    (Poincare4D.TorusNeighborhood.collarWidth / 2)),
+                              ↑↑(↑c.toPartialEquiv p) =
+                                Poincare4D.TorusNeighborhood.innerOpenPoint T v j
+                                  (Poincare4D.ThreeStageSmoothAtlas.annulusMark p hp)) ∧
+                      (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+                          ((T.children 1) w).fst = v →
+                            ∃ c,
+                              c.source =
+                                  Poincare4D.ThreeStageSmoothAtlas.seamSrc
+                                    (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w)
+                                    Poincare4D.ThreeStageSmoothAtlas.seamEps ∧
+                                ∀ (q : Poincare4D.GlobalSelfPlumbing.Ambient)
+                                  (hq :
+                                    q ∈
+                                      Poincare4D.ThreeStageSmoothAtlas.seamSrc
+                                        (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w)
+                                        Poincare4D.ThreeStageSmoothAtlas.seamEps),
+                                  ↑↑(↑c.toPartialEquiv q) = Poincare4D.ThreeStageSmoothAtlas.seamChart T w ⟨q, hq⟩) ∧
+                        (∀ (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount 1 v))),
+                            (Poincare4D.ThreeStageSmoothAtlas.wSrc T v i).Nonempty →
+                              ∃ c,
+                                c.source = Poincare4D.ThreeStageSmoothAtlas.wSrc T v i ∧
+                                  ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                                    (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.wSrc T v i),
+                                    ↑↑(↑c.toPartialEquiv p) =
+                                      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v)
+                                        ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign 1 v) i ⟨p, ⋯⟩)) ∧
+                          (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+                              ((T.children 1) w).fst = v →
+                                ∀ (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount 2 w))),
+                                  ∃ c,
+                                    c.source = Poincare4D.ThreeStageSmoothAtlas.blockSrc i ∧
+                                      ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                                        (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+                                        ↑↑(↑c.toPartialEquiv p) =
+                                          (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T
+                                              2 w)
+                                            ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign 2 w) i ⟨p, hp⟩)) ∧
+                            ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+                              ((T.children 1) w).fst = v →
+                                ∀ (τ₀ : ℝ) (ζ₀ : ℂ),
+                                  τ₀ ∈ Set.Ioo 0 (1 / 2) →
+                                    ‖ζ₀‖ < Poincare4D.ThreeStageSmoothAtlas.seamDelta T w →
+                                      ∃ ε,
+                                        0 < ε ∧
+                                          ∃ V,
+                                            IsOpen V ∧
+                                              (τ₀, ζ₀) ∈ V ∧
+                                                V ⊆
+                                                    Set.Ioo 0 (1 / 2) ×ˢ
+                                                      Metric.ball 0 (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w) ∧
+                                                  ∃ c,
+                                                    c.source = Poincare4D.ThreeStageSmoothAtlas.crossSrc V ε ∧
+                                                      (∀ q ∈ Poincare4D.ThreeStageSmoothAtlas.crossSrc V ε,
+                                                          q.1.im = 0 →
+                                                            ∃ a,
+                                                              a.1 =
+                                                                  (Poincare4D.FiniteOuterCoordinates.circleCoordinate
+                                                                        (T.kinkCount 2 w)).symm
+                                                                    ↑q.1.re ∧
+                                                                ↑a.2 =
+                                                                    (Poincare4D.GlobalSelfPlumbing.normalRadius /
+                                                                        Poincare4D.ThreeStageSmoothAtlas.seamDelta T
+                                                                          w) •
+                                                                      q.2 ∧
+                                                                  ↑↑(↑c.toPartialEquiv q) =
+                                                                      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn
+                                                                          T 2 w)
+                                                                        (Poincare4D.FiniteCorrectedOuterMark.correctedMark
+                                                                          (T.sign 2 w) a) ∧
+                                                                    ↑↑(↑c.toPartialEquiv q) =
+                                                                      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn
+                                                                          T 1 ((T.children 1) w).fst)
+                                                                        ((Poincare4D.CoreFramedTubeBridge.explicitAttachMap
+                                                                            (T.sign 1 ((T.children 1) w).fst)
+                                                                            (fun x => T.kinkCount 2 w)
+                                                                            ((T.children 1) w).snd)
+                                                                          a)) ∧
+                                                        (∀ q ∈ Poincare4D.ThreeStageSmoothAtlas.crossSrc V ε,
+                                                            0 < q.1.im →
+                                                              ∃ (h :
+                                                                Poincare4D.ThreeStageSmoothAtlas.childCoord
+                                                                    (T.kinkCount 2 w)
+                                                                    (Poincare4D.FiniteCorrectedOuterMark.correction
+                                                                      (T.sign 2 w))
+                                                                    (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w) q ∈
+                                                                  Poincare4D.FiniteNormalGerms.outsideSource
+                                                                    (T.kinkCount 2 w)),
+                                                                ↑↑(↑c.toPartialEquiv q) =
+                                                                  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn
+                                                                      T 2 w)
+                                                                    (Poincare4D.FiniteNormalGerms.outsideChart
+                                                                      (T.sign 2 w)
+                                                                      ⟨Poincare4D.ThreeStageSmoothAtlas.childCoord
+                                                                          (T.kinkCount 2 w)
+                                                                          (Poincare4D.FiniteCorrectedOuterMark.correction
+                                                                            (T.sign 2 w))
+                                                                          (Poincare4D.ThreeStageSmoothAtlas.seamDelta T
+                                                                            w)
+                                                                          q,
+                                                                        h⟩)) ∧
+                                                          (∀ q ∈ Poincare4D.ThreeStageSmoothAtlas.crossSrc V ε,
+                                                              q.1.im ≤ 0 →
+                                                                ∃ (h :
+                                                                  Poincare4D.ThreeStageSmoothAtlas.crossParent
+                                                                      (T.sign 1 ((T.children 1) w).fst
+                                                                        ((T.children 1) w).snd)
+                                                                      q ∈
+                                                                    Poincare4D.KinkyPlumbing.closedCrossSet
+                                                                      Poincare4D.GlobalSelfPlumbing.normalRadius
+                                                                      Poincare4D.GlobalSelfPlumbing.portRadius),
+                                                                  ↑↑(↑c.toPartialEquiv q) =
+                                                                    (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn
+                                                                        T 1 ((T.children 1) w).fst)
+                                                                      (Poincare4D.FiniteKinkPlumbing.localInclusion
+                                                                        (T.sign 1 ((T.children 1) w).fst)
+                                                                        ((T.children 1) w).snd
+                                                                        ((Poincare4D.KinkyPlumbing.closedPlumbingHomeomorph
+                                                                              (T.sign 1 ((T.children 1) w).fst
+                                                                                ((T.children 1) w).snd)
+                                                                              Poincare4D.ThreeStageSmoothAtlas.localArcAtlasTarget._proof_2).symm
+                                                                          ⟨Poincare4D.ThreeStageSmoothAtlas.crossParent
+                                                                              (T.sign 1 ((T.children 1) w).fst
+                                                                                ((T.children 1) w).snd)
+                                                                              q,
+                                                                            h⟩))) ∧
+                                                            ∀ q ∈ Poincare4D.ThreeStageSmoothAtlas.crossSrc V ε,
+                                                              q.1.im < 0 →
+                                                                ∃ (h :
+                                                                  Poincare4D.ThreeStageSmoothAtlas.crossParent
+                                                                      (T.sign 1 ((T.children 1) w).fst
+                                                                        ((T.children 1) w).snd)
+                                                                      q ∈
+                                                                    Poincare4D.GlobalPlumbingInteriorCharts.localSource),
+                                                                  ↑↑(↑c.toPartialEquiv q) =
+                                                                    (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn
+                                                                        T 1 ((T.children 1) w).fst)
+                                                                      (Poincare4D.FiniteNormalGerms.localChart
+                                                                        (T.sign 1 ((T.children 1) w).fst)
+                                                                        ((T.children 1) w).snd
+                                                                        ⟨Poincare4D.ThreeStageSmoothAtlas.crossParent
+                                                                            (T.sign 1 ((T.children 1) w).fst
+                                                                              ((T.children 1) w).snd)
+                                                                            q,
+                                                                          h⟩)
