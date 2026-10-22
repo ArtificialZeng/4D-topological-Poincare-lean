@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:13:66: error: unsolved goals
+case «0»
+τ ε : ℝ
+x : Four
+⊢ x 0 = Matrix.vecHead x ∨ ε = 0
+
+case «1»
+τ ε : ℝ
+x : Four
+⊢ x 1 = Matrix.vecHead (Matrix.vecTail x) ∨ ε = 0
+
+case «2»
+τ ε : ℝ
+x : Four
+⊢ x 2 = Matrix.vecHead (Matrix.vecTail (Matrix.vecTail x)) ∨ ε = 0
+
+case «3»
+τ ε : ℝ
+x : Four
+⊢ x 3 = Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail x))) ∨ ε = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:19:27: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q => ![q.1, 0, q.2, 0]`
+
+Issues:
+  No theorems found for `Matrix.vecCons` in order to prove `ContDiff ℝ ∞ fun q2q3 => Matrix.vecCons q2q3.1 q2q3.2`
+  No theorems found for `Matrix.vecCons` in order to prove `ContDiff ℝ ∞ fun q => ![q.1, 0, q.2, 0]`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:28:28: error: Application type mismatch: The argument
+  hs
+has type
+  x - offset τ = y - offset τ
+but is expected to have type
+  (fun a => ?m.79 - a) x = (fun a => ?m.79 - a) y
+in the application
+  sub_right_injective hs
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:69:30: error: unexpected token '+'; expected term
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:65:56: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:69:14: error: Function expected at
+  ‖x - offset τ‖
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  M
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:69:9: error: Missing cases:
+_
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:66:39: error: unsolved goals
+τ : ℝ
+H : Set Four
+hH : IsOpen H
+hc : ActualNativeTwistRoom.center ∈ H
+hk : IsCompact rectangle
+K : Set Four := straightBaseline '' rectangle ∪ patch false '' rectangle ∪ patch true '' rectangle
+hK : IsCompact K
+hD : Continuous fun x => x - offset τ
+M : ℝ
+hM : (fun x => x - offset τ) '' K ⊆ ball 0 M
+d : ℝ
+hd : d > 0
+hball : ball ActualNativeTwistRoom.center d ⊆ H
+ε : ℝ := d / (2 * (|M| + 1))
+he : 0 < ε
+heq : ε * (|M| + 1) = d / 2
+x : Four
+hx : x ∈ K
+hxM : x - offset τ ∈ ball 0 M
+hn : sorry
+⊢ affine τ ε x ∈ H
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_twist_fitting/source/AffineCore.lean:55:84: error: unsolved goals
+τ : ℝ
+H : Set Four
+hH : IsOpen H
+hc : ActualNativeTwistRoom.center ∈ H
+hk : IsCompact rectangle
+K : Set Four := straightBaseline '' rectangle ∪ patch false '' rectangle ∪ patch true '' rectangle
+hK : IsCompact K
+hD : Continuous fun x => x - offset τ
+M : ℝ
+hM : (fun x => x - offset τ) '' K ⊆ ball 0 M
+d : ℝ
+hd : d > 0
+hball : ball ActualNativeTwistRoom.center d ⊆ H
+ε : ℝ := d / (2 * (|M| + 1))
+he : 0 < ε
+heq : ε * (|M| + 1) = d / 2
+hfit : ∀ x ∈ K, affine τ ε x ∈ H
+⊢ ∃ ε,
+    0 < ε ∧
+      ∃ V,
+        IsOpen V ∧
+          rectangle ⊆ V ∧ ∀ q ∈ V, affine τ ε (straightBaseline q) ∈ H ∧ ∀ (sg : Bool), affine τ ε (patch sg q) ∈ H

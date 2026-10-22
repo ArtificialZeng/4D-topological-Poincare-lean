@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_prescribed_lower_section/source/TwistedNativeBottom.lean:55:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualTwistedPrescribedLowerSection.fiber_trans`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_prescribed_lower_section/source/TwistedNativeBottom.lean:58:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualTwistedPrescribedLowerSection.fiber_symm_cancel`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_prescribed_lower_section/source/TwistedNativeBottom.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualTwistedPrescribedLowerSection.chart_vector_transport`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_prescribed_lower_section/source/TwistedNativeBottom.lean:76:77: error: unsolved goals
+case h
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+ε τ : ℝ
+σ : Bool
+u : ℝ
+_hu : u ∈ Icc 0 1
+hfit : |1 / 2 + ε * (u - τ) - 1 / 2| < room.delta
+t : ℝ := 1 / 2 + ε * (u - τ)
+hx : affine ε τ (modelPatch σ (u, 0)) = ![t, 0, 0, 0]
+haxis : ↑room.chart ![t, 0, 0, 0] = normalSlice O T a (γL t)
+hcanonical : haxis ▸ (mfderiv% ↑room.chart ![t, 0, 0, 0]) ![0, 1, 0, 0] = lowerNativeLift O T a γL room.sphere.normal t
+hpoint : nativePatch room ε τ σ (u, 0) = normalSlice O T a (γL t)
+v : TangentSpace JFour (nativePatch room ε τ σ (u, 0)) :=
+  (mfderiv% ↑room.chart (affine ε τ (modelPatch σ (u, 0)))) ClosedBoundaryTwistPatch.e1
+⊢ ↑room.chart (affine ε τ (modelPatch σ (u, 0))) = ↑room.chart ![t, 0, 0, 0]

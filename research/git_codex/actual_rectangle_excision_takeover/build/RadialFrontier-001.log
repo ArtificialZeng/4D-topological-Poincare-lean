@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:15:40: error: Type mismatch
+  boundaryPoint_mem S z
+has type
+  boundaryPoint τ z ∈ rectangle
+but is expected to have type
+  boundaryPoint τ z ∈ closure (closure rectangle)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:14:46: error: unsolved goals
+τ : ℝ
+S : ScalarInput τ
+z : Circle
+hi : boundaryPoint τ z ∈ interior rectangle
+hc : Continuous fun s => RectangleRadialExcision.center τ + ↑s * ↑z
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:46:34: error: unexpected token ')'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:68:31: error: invalid `▸` notation, failed to compute motive for the substitution
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:75:13: error(lean.unknownIdentifier): Unknown identifier `ray_lt_interior`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialFrontier.lean:62:81: error: unsolved goals
+τ : ℝ
+h0 : 0 < τ
+h1 : τ < 1
+S : ScalarInput τ
+q : ↑(frontier rectangle)
+hq : ↑q ≠ RectangleRadialExcision.center τ
+hn : 0 < ‖↑q - RectangleRadialExcision.center τ‖
+hm : ↑q ∈ rectangle
+hle : ‖↑q - RectangleRadialExcision.center τ‖ ≤ radius τ (direction τ (↑q) hq)
+hnle : ¬radius τ (direction τ (↑q) hq) ≤ ‖↑q - RectangleRadialExcision.center τ‖
+hlt : ‖↑q - RectangleRadialExcision.center τ‖ < radius τ (direction τ (↑q) hq)
+⊢ False

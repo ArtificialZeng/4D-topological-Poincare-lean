@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:18:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Type ?u.33) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Type ?u.33
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:18:7: error(lean.unknownIdentifier): Unknown identifier `nterpolatedRadius`
+
+Note: It is not possible to treat `nterpolatedRadius` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:25:4: error: linarith failed to find a contradiction
+case mem_range_iff_rel'
+τ r : ℝ
+S : ScalarInput τ
+hr : 0 < r
+hτ : r < τ
+h1 : r < 1 - τ
+hq : r < 1 / 4
+t : ↑I
+z : Circle
+hle : r ≤ radius τ z
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:26:4: error: linarith failed to find a contradiction
+case toRelEmbedding
+τ r : ℝ
+S : ScalarInput τ
+hr : 0 < r
+hτ : r < τ
+h1 : r < 1 - τ
+hq : r < 1 / 4
+t : ↑I
+z : Circle
+hle : r ≤ radius τ z
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:18:78: error: unsolved goals
+case top
+τ r : ℝ
+S : ScalarInput τ
+hr : 0 < r
+hτ : r < τ
+h1 : r < 1 - τ
+hq : r < 1 / 4
+t : ↑I
+z : Circle
+hle : r ≤ radius τ z
+ht0 : 0 ≤ ↑t
+ht1 : ↑t ≤ 1
+⊢ sorry ()
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:28:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:28:8: error: (kernel) unknown constant 'Poincare4D.RectangleExcisionTakeover.interpolated_bounds'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:34:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:62:80: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:62:26: error: Fields missing: `map_one_left`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_excision_takeover/source/RadialHomotopy.lean:47:57: error: unsolved goals
+hscalar : ∀ (τ : ℝ), 0 < τ → τ < 1 → ScalarInput τ
+τ : ℝ
+h0 : 0 < τ
+h1 : τ < 1
+S : ScalarInput τ := hscalar τ h0 h1
+b : Circle ≃ₜ ↑(frontier rectangle) := rectangleBoundaryHomeomorph h0 h1 S
+f : ℂ → ℂ
+r : ℝ
+hf : ContinuousOn f rectangle
+hzero : ∀ q ∈ rectangle, f q = 0 ↔ q = RectangleRadialExcision.center τ
+hr : 0 < r
+hτ : r < τ
+hR : r < 1 - τ
+hq : r < 1 / 4
+hn : ∀ (p : ↑I × Circle), f (radialTrack τ r p) ≠ 0
+E : C(↑I × Circle, Punctured) := { toFun := fun p => ⟨f (radialTrack τ r p), ⋯⟩, continuous_toFun := ⋯ }
+c : C(Circle, Punctured) := E.comp { toFun := fun z => (0, z), continuous_toFun := ⋯ }
+d : C(Circle, Punctured) := E.comp { toFun := fun z => (1, z), continuous_toFun := ⋯ }
+H : c.Homotopy d := { toContinuousMap := E, map_zero_left := ⋯, map_one_left := ⋯ }
+⊢ ∃ c d,
+    (∀ (z : Circle), ↑(c z) = f (RectangleRadialExcision.center τ + ↑r * ↑z)) ∧
+      (∀ (z : Circle), ↑(d z) = f ↑(b z)) ∧
+        (∃ H,
+            ∀ (t : ↑I) (z : Circle),
+              ↑(H (t, z)) = f (RectangleRadialExcision.center τ + ↑((1 - ↑t) * r + ↑t * radius τ z) * ↑z)) ∧
+          integerWinding d = integerWinding c
+'Poincare4D.RectangleExcisionTakeover.scalarToFullTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ radialTrack_mem]

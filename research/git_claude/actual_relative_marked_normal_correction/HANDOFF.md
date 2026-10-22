@@ -1,0 +1,31 @@
+# HANDOFF — CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION (N4d.3)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `ad24908a4`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_relative_marked_normal_correction/`.
+- **Commits.**
+  - `f67c85a4c`: target freeze (`CorrectionTarget-001`).
+  - `e2a527ca4`: proof and GateCorr-001 ALL203.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`normalCorrectionTarget_holds`** (generic). The SAME N4d.1 package is retained. For every open room `W₀ ∋ x₀` it gives:
+    - a native `J` supported in `V ⊆ W₀ ∩ c.source ∩ Os`, fixing the whole straightened core pointwise and keeping the belt sphere only as a set, with `J 1 = c⁻¹ K c` near `0`;
+    - the endpoint law `J 1 Ψ 1 Ts(z, m(n)) = T₂(Γ(n, z).1, ξ⁻¹(B₀ z))`;
+    - `H` with `H(n, z) = (Γ(n, z).1, z)` and `(H⁻¹(N, z)).2 = z`;
+    - under the explicit N5 premise, the whole small-tube overlap IFF.
+  - **`normalCorrectionRawTarget_holds`** (SAME N3/N4a witnesses). All N4d.1 marks are retained, plus:
+    - `J` fixes both ends;
+    - the local corrected `Θ₃ → Θ₂` equation;
+    - under N5, `J₁ Ψ₁ [H₂(L⁻¹⟨allCellMap(Θ₃⁻¹(m, z))⟩)] = H₂(cellCopy(Θ₂⁻¹(N, ξ⁻¹(B₀ z))))` with `m = m((H⁻¹(N, z)).1)`.
+- **Reuse.** `exists_small_cutoff_smul` (relative cutoff with `ψ` exported, any finite-dimensional normed space) and `exists_correction_family` are generic. The prescribed room `W₀` is ready for N4d.4 other-cell protection.
+- **Environment.** Own objects, then N4d.1 objects, then Codex isolation objects, then `dg-objects` (N4c view + 3 lens objects), then the EXACT N4c path. The byte-consistency check is in `build/environment-consistency.json`; rebuild `dg-objects` from `environment/dg-view.json` if it is absent.
+- **Read first.** `REPORT.md`, `source/CorrectionTarget.lean`, `build/GateCorr-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N5.
+  - Positivity of `det B₀`, framing extension or obstruction zero.
+  - Old fixed radii and old-handle resizing.
+  - Protection of other cells by `Ψ`.
+  - `W` reinsertion, cancellation, the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
