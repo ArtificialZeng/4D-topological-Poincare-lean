@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_quotient_transition/source/InverseContinuity.lean:27:4: error: linarith failed to find a contradiction
+case a.h1
+A : ℂ ≃L[ℝ] ℂ
+z : ℂ
+h : (A.symm z).re • A 1 + (A.symm z).im • A Complex.I = z
+hr : (A.symm z).re * (A 1).re + (A.symm z).im * (A Complex.I).re = z.re
+hi : (A.symm z).re * (A 1).im + (A.symm z).im * (A Complex.I).im = z.im
+a✝ :
+  (A.symm z).re * ((A 1).re * (A Complex.I).im - (A Complex.I).re * (A 1).im) <
+    z.re * (A Complex.I).im - (A Complex.I).re * z.im
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_quotient_transition/source/InverseContinuity.lean:31:4: error: Tactic `apply` failed: could not unify the conclusion of `(eq_div_iff (real_det_ne_zero A)).mpr`
+  ?m.210 = ?m.208 / LinearMap.det ↑↑A
+with the goal
+  (A.symm z).im = ((A 1).re * z.im - z.re * (A 1).im) / LinearMap.det ↑↑A + 0
+
+Note: The full type of `(eq_div_iff (real_det_ne_zero A)).mpr` is
+  ?m.210 * LinearMap.det ↑↑A = ?m.208 → ?m.210 = ?m.208 / LinearMap.det ↑↑A
+
+case a
+A : ℂ ≃L[ℝ] ℂ
+z : ℂ
+h : (A.symm z).re • A 1 + (A.symm z).im • A Complex.I = z
+hr : (A.symm z).re * (A 1).re + (A.symm z).im * (A Complex.I).re = z.re
+hi : (A.symm z).re * (A 1).im + (A.symm z).im * (A Complex.I).im = z.im
+⊢ (A.symm z).im = ((A 1).re * z.im - z.re * (A 1).im) / LinearMap.det ↑↑A + 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_quotient_transition/source/InverseContinuity.lean:36:48: error: unexpected token '=>'; expected term
