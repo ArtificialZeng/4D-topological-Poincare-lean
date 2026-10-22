@@ -1,3 +1,8 @@
+# Current — 2026-10-22T10:38:21.034269+00:00
+
+Latest progress report docs/PROGRESS_20261022_1840.md/json; original incomplete. Root canonical original native level realization f5b0db800 AUTHORALL21/std3/exact3target PASS, independent scoped review active. C1 nativeframe and C4 globalK scoped verified. CLI4 actual finite round-room task PID52841 real TASK/API read. Claude actual seam beaac312e/report9d66c12bd ALL159 author complete, exact successor preparing; W11N4c source proof running. Historical53% and model82/10/8 not remeasured.
+
+---
 # Actual checkpoint — 2026-10-22T10:30:26.411553+00:00
 
 K and native F/B/G are now independently scoped verified: CLI4 18e401e05 ALL136 review d0a22cb4; CLI1 dda0b1ea4 ALL24 review7966f501. Both bounded workers finished; root directly composes them: CanonicalPlumbingCore001 passed. Raw/native consumers and full assembly gate still running. Claude Casson original seam full target passed author build, gate running; Claude W11 N4c rawtarget/source active. No permission/auth failure. Original theorem INCOMPLETE; standard finite pair, prescribed framing-zero, DET and final product remain OPEN.
