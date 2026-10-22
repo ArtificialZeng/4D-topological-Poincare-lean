@@ -1,3 +1,17 @@
+# Current actual checkpoint — 2026-10-22T03:07:49.797295+00:00
+
+Original Freedman4D topological Poincare INCOMPLETE. No numerical completion estimate inferred from module/declaration counts.
+
+- **New L2 reviewed/merged:** original A/D -> actual generic immersed Whitney disk, no triples, finite actual double points with simultaneous coordinate-axis branches and compact WHOLE-source no-hidden-sheet exclusion. Author37302f238, integration97493e592, independent scoped PASS2624a1000/11b0fae66, ALL76 std3/private/generated/safety. Source-interiority and prescribed framing still separate; three harmless lints recorded.
+- **Genuine LINEAR bundle result:** compact Hausdorff contractible base +real vectorbundle -> global actual fibre-LINEAR trivialization, ALL49, bd8326b414 integrated7096e4d6e. Substantive independent review active; not merely plain fibre homeomorphism and not prescribed Whitney framing.
+- **Actual normal infrastructure:** local rank-only immersed charts/quotient bases ALL130 ffd9bd2b integrated92c3b1e0b; actual normal-coordinate transitions ALL32 5fa6e4db; canonical quotient continuous-linear coordinates ALL23 631c42c1; all imported. Actual normal VectorBundle and ambient global tangent lifts are ACTIVE separate producers.
+- **Boundary-clean step actually compiled:** arbitrary finite protected source curves vs WHOLE disk, all actual rank/interior/selftrans/noTriple/relative homotopy invariants retained, ALL86 9d05d4130. Root fixed-family all-invariants commonball804bf40ec ALL6 supplies it. Codex4 immediately consumes for ORIGINAL A/D lens boundary, no ordinary review wait.
+- **Claude TWO actual proof lanes:** Casson L4a actual meridian transport96f149c68 ALL391 closed; L4b/c longitude-nullity real source tools/probe active. W11 actual CP1 free-face coordinates+conditional collar correctionade7362e9 ALL76 closed; new unconditional level-isotopy contract7028a983 actually sent, input cleared, responding/source reads confirmed. Exact geometric method issue at original rim sent via Git6ca349a25; its queued message was unread at last UI, not falsely counted ACK. Both existing Opus5.5 Extra; no permission/quota/auth fault or paid API.
+- **Codex CLI current:** variable-rate protected connector (preserves actual non-unit endpoint germs), canonical topology of actual normal quotient bundle, and original boundary-clean Whitney filling. Actual live PIDs and source/compiler ACK in coord/monitoring/deepseek.json. DeepSeek available; no invented duplicate/filler task.
+
+Next real dependencies: source-boundary avoidance integration; actual normal global framing and specified-boundary obstruction; immersed-to-embedded DET/disjointness; actual Whitney moves/marked geometric handle cancellation; whole product and Casson standardness/design/shrinking/smoothing as recorded in Proof DAG. Author gate != original human semantic certification (NOT_REVIEWED). All WIP/private Git preserved, no public push. Existing5min recovery is bounded periodic checking, not a claimed continuous daemon.
+
+---
 # Actual current checkpoint — 2026-10-22T02:20:29.177597+00:00
 
 Full original Freedman4D topological Poincare INCOMPLETE. Three concrete scoped milestones now independently PASS and imported into integration:
