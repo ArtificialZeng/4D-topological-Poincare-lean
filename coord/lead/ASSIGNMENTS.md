@@ -1,3 +1,14 @@
+# Core-chain checkpoint — 2026-10-22T10:59:00.175779+00:00
+
+Original theorem INCOMPLETE. All actual work targets original Casson/plumbing, specified framing/Whitney/DET or marked cancellation; no line-count progress update.
+
+Codex canonical SAME-original-level normalized Gprime and realized-cut proof f5b0db800 has scoped implementation PASS abb2d1d6b (reviewer previously proposed the consumer signature, so specification-independent review NOT claimed). CLI4 now author-compiled and committed finite smooth round-room transport c2bb11a54, ALL114 official435/std3; exact full sphere/product and outer fixed neighborhood, no successful-map input. Source/receipt import is a development candidate, not a final whole-original proof.
+
+Actual running: CLI1 local signed quotient, LocalSignedUnscaled-001 exit0, CP2 full-port transport; root actual two-radius radial supplier (target ac195b2ea); existing Claude Casson new outside-seam atlas target8b521ce9e and clean LocalAtlas-002; existing Claude W11 N4c native patch probes compiled, supported shear assembly; DS206 genuinely claimed existing queue56652/bounded56675/dsh56676, raw435 target compiled and source ACK pending. No overlapping writer/permission/auth fault or paidAPI/account change.
+
+Full finite outside/attaching pair, actual4D controlled sixstage design/Edwards, true prescribed framing-zero geometric correction and new incidence ledger, embedded/disjoint DET disks, N5 singleton, marked2/3 cancellation/SAME-W product remain OPEN. Boundary twist must retain the actual prescribed full-corner homotopy class; arbitrary WholeBoundarySection cannot be used to manufacture zero obstruction. Plain 3D finite residual quotients do not yet produce the actual4D design. Historical percentages unchanged.
+
+---
 # Current — 2026-10-22T10:38:21.034269+00:00
 
 Root canonical assembly deliveredf5b0db800; reviewer scoped. CLI4 actual_finite_round_room_transport runningPID52841. CLI1 previouspacketcomplete available. Claude Casson originalseam delivered, exact partial-atlas successor spec in progress; ClaudeW11 N4c native supportedshear active. DS/CLI2/CLI3 idle preserved. No duplicate writers.
