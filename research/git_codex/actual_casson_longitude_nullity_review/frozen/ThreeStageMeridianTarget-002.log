@@ -1,0 +1,52 @@
+def Poincare4D.ThreeStageMeridian.cp1Target : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+      (Poincare4D.ThreeStageMeridian.attachCylinder T w) (0, z) =
+        (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 w)
+          ((Poincare4D.FiniteKinkCore.coreDisk (T.sign 1 w)) ⟨↑z, ⋯⟩)) ∧
+    (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+        (Poincare4D.ThreeStageMeridian.attachCylinder T w) (1, z) ∈
+          Poincare4D.ThreeStageMeridian.coreImage T 0 (Poincare4D.ThreeStageMeridian.parentOf T w)) ∧
+      (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t : ↑unitInterval)
+          (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+          ↑t < 1 →
+            Poincare4D.ThreeStageMeridian.attachTrack T w (t, z) ∉
+              Set.range ⇑(Poincare4D.FiniteKinkCore.coreDisk (T.sign 0 (Poincare4D.ThreeStageMeridian.parentOf T w)))) ∧
+        (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t : ↑unitInterval)
+            (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+            0 < ↑t →
+              Poincare4D.ThreeStageMeridian.attachTrack T w (t, z) ∉
+                Poincare4D.FiniteKinkBoundary.boundarySet (T.sign 0 (Poincare4D.ThreeStageMeridian.parentOf T w))) ∧
+          (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (t : ↑unitInterval)
+              (z : ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w)),
+              0 < ↑t →
+                ∀ (w' : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+                  (q : Poincare4D.FiniteKinkPlumbing.Space (T.sign 1 w')),
+                  (Poincare4D.ThreeStageMeridian.attachCylinder T w) (t, z) ≠
+                    (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 w') q) ∧
+            Poincare4D.ThreeStageMeridian.lowSpine T ⊆ Poincare4D.ThreeStageMeridian.threeStagePrefix T ∧
+              ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (z : ↑(Metric.sphere 0 1)),
+                (Poincare4D.ThreeStageMeridian.meridianPoint T v) z ∈
+                  Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T
+def Poincare4D.ThreeStageMeridian.lowSpine : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Set (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T) :=
+fun T =>
+  ((⋃ u, Poincare4D.ThreeStageMeridian.coreImage T 0 u) ∪ ⋃ v, Poincare4D.ThreeStageMeridian.coreImage T 1 v) ∪
+    ⋃ w, Set.range ⇑(Poincare4D.ThreeStageMeridian.attachCylinder T w)
+def Poincare4D.ThreeStageMeridian.attachTrack : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) →
+    ↑unitInterval × ↑(Poincare4D.ThreeStageMeridian.ChildCircle T w) →
+      Poincare4D.FiniteKinkPlumbing.Space (T.sign 0 (Poincare4D.ThreeStageMeridian.parentOf T w)) :=
+fun T w p =>
+  Poincare4D.FiniteKinkRetraction.homotopyFun (T.sign 0 (Poincare4D.ThreeStageMeridian.parentOf T w))
+    (p.1, Poincare4D.ThreeStageMeridian.tubeCore T w p.2)
+def Poincare4D.ThreeStageMeridian.meridianPoint : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1 →
+    C(↑(Metric.sphere 0 1), Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T) :=
+fun T v =>
+  {
+    toFun := fun z =>
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v)
+        (Poincare4D.FiniteKinkPlumbing.outsideInclusion (T.sign 1 v)
+          (Poincare4D.ThreeStageMeridian.meridianOutside (T.kinkCount 1 v) z)),
+    continuous_toFun := ⋯ }
