@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:112:4: error: 'change' tactic failed, pattern
+  Injective ⇑(mfderiv% ↑c.toPartialEquiv (f z))
+is not definitionally equal to target
+  Injective ⇑(mfderiv% ↑c.toPartialEquiv (f z) ∘SL mfderiv% f z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:121:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% f z
+in the target expression
+  Injective fun x => x
+
+case refine_2
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph ICoord JFour Ambient X ∞
+R ε : ℝ
+hR : 0 < R
+hε : 0 < ε
+hεR : ε < R
+hsmall : ε < 1 / 4
+hsrc : NativeImmersedCap.annulus R ⊆ c.source
+β : Circle
+d : ℂ → X
+t : ℝ
+z : ℂ
+hz : |‖z‖ - 1| < ε
+f : ℂ → Ambient := fun w => turnedArgument ε β (t, w)
+hf : ContDiff ℝ ∞ f
+hfn : ContMDiffAt IPlane ICoord ∞ f z
+hc : ContMDiffAt ICoord JFour ∞ (↑c.toPartialEquiv) (f z)
+heq : (fun w => jointCap c d ε β (t, w)) =ᶠ[𝓝 z] ↑c.toPartialEquiv ∘ f
+e :
+  TangentSpace ICoord (turnedArgument ε β (t, z)) ≃L[ℝ]
+    TangentSpace JFour (↑c.toPartialEquiv (turnedArgument ε β (t, z)))
+he : ↑e = mfderiv% ↑c.toPartialEquiv (turnedArgument ε β (t, z))
+hsec : DifferentiableAt ℝ (fun w => (turnedArgument ε β (t, w)).2) z
+hdf : mfderiv% f z = (ContinuousLinearMap.id ℝ ℂ).prod (fderiv ℝ (fun w => (turnedArgument ε β (t, w)).2) z)
+⊢ Injective fun x => x

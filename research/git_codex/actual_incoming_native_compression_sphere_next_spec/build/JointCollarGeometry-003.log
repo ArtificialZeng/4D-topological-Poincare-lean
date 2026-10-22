@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:29:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualIncomingJointCollar.turnedArgument_mem`:
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:33:23: warning: This simp argument is unused:
+  Complex.norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [turnedArgument, Circle.norm_coe, phase_norm, hR]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:33:40: warning: This simp argument is unused:
+  Circle.norm_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [turnedArgument, Complex.norm_mul, phase_norm, hR]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:35:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualIncomingJointCollar.jointCap_inside_germ`:
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:43:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualIncomingJointCollar.jointCap_fixed`:
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:65:6: error: Type mismatch
+  ContMDiff.contMDiffAt (ContDiff.contMDiff (turnedArgument_smooth hε hsmall β))
+has type
+  ContMDiffAt 𝓘(ℝ, ℝ × ℂ) 𝓘(ℝ, Ambient) ∞ (turnedArgument ε β) ?m.249
+but is expected to have type
+  ContMDiffAt (𝓘(ℝ, ℝ).prod IPlane) ICoord ∞ (turnedArgument ε β) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:75:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualIncomingJointCollar.jointCap_initial`:
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:82:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualIncomingJointCollar.jointCap_plateau`:
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:106:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑(?h ∘SL ?f)
+in the target expression
+  Injective ⇑(mfderiv% ↑c.toPartialEquiv (f z) ∘SL mfderiv% f z)
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph ICoord JFour Ambient X ∞
+R ε : ℝ
+hR : 0 < R
+hε : 0 < ε
+hεR : ε < R
+hsmall : ε < 1 / 4
+hsrc : NativeImmersedCap.annulus R ⊆ c.source
+β : Circle
+d : ℂ → X
+hcol : ∀ (z : ℂ), |‖z‖ - 1| < ε → d z = ↑c.toPartialEquiv (z, ↑β)
+t : ℝ
+z : ℂ
+hz : |‖z‖ - 1| < ε
+f : ℂ → Ambient := fun w => turnedArgument ε β (t, w)
+hf : ContDiff ℝ ∞ f
+hfn : ContMDiffAt IPlane ICoord ∞ f z
+hc : ContMDiffAt ICoord JFour ∞ (↑c.toPartialEquiv) (f z)
+heq : (fun w => jointCap c d ε β (t, w)) =ᶠ[𝓝 z] ↑c.toPartialEquiv ∘ f
+⊢ Injective ⇑(mfderiv% ↑c.toPartialEquiv (f z) ∘SL mfderiv% f z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarGeometry.lean:128:59: error: Application type mismatch: The argument
+  t
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  ∀ (z : ℂ), |‖z‖ - 1| < ε → d z = ↑c.toPartialEquiv (z, ↑β)
+of sort `Prop` in the application
+  jointCap_rank_inside c hR hε hεR hsmall hsrc β d t

@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarSeparation.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  jointCap c d ε β (t, z)
+in the target expression
+  (fun z => jointCap c d ε β (t, z)) z = (fun z => jointCap c d ε β (t, z)) w
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph ICoord JFour Ambient X ∞
+R ε : ℝ
+hR : 0 < R
+hε : 0 < ε
+hεR : ε < R
+hsrc : NativeImmersedCap.annulus R ⊆ c.source
+β : Circle
+d : ℂ → X
+t : ℝ
+z : ℂ
+hz : z ∈ compactSourceCollar (ε / 4)
+w : ℂ
+hw : w ∈ compactSourceCollar (ε / 4)
+hzw : (fun z => jointCap c d ε β (t, z)) z = (fun z => jointCap c d ε β (t, z)) w
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_native_compression_sphere_next_spec/source/JointCollarSeparation.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  jointCap c d ε β (δ, z)
+in the target expression
+  (fun z => jointCap c d ε β (2 * Real.pi - δ, z)) w = (fun z => jointCap c d ε β (δ, z)) z
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph ICoord JFour Ambient X ∞
+R ε : ℝ
+hR : 0 < R
+hε : 0 < ε
+hεR : ε < R
+hsrc : NativeImmersedCap.annulus R ⊆ c.source
+β : Circle
+d : ℂ → X
+δ : ℝ
+hδ : 0 < δ
+hδπ : δ < Real.pi
+z : ℂ
+hz : z ∈ compactSourceCollar (ε / 4)
+w : ℂ
+hw : w ∈ compactSourceCollar (ε / 4)
+hwe : (fun z => jointCap c d ε β (2 * Real.pi - δ, z)) w = (fun z => jointCap c d ε β (δ, z)) z
+⊢ False
+'Poincare4D.ActualIncomingJointCollar.jointCollarTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
