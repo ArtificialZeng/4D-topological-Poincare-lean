@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT (N4d.4a)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `c43c1c46e`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_marked_tube_radius_transport/`.
+- **Commits.**
+  - `1ed5a6a72`: target freeze (`RadiusTarget-001`).
+  - `77458680c`: proof and GateRad-001 ALL187.
+  - This report: the commit that adds this file.
+  - `0dac96d4a` (separately) corrects the probe-provenance wording in the N4d.1 and N4d.3 reports.
+- **Proved** (std3 only).
+  - **`radialTransportTarget_holds`.** For every `0 < e < κ < r`, a C∞ radial isotopy of `E2` with:
+    - jointly C∞ inverse, `Φ 0 = id`, and `0` fixed;
+    - support in the compact `B̄(Rr) ⊆ B(r)`;
+    - a positive scaling at all times;
+    - `Φ 1 = (e/κ)•` on `B̄(κ)`, onto `B̄(e)`.
+  - **`nativeRadiusTransportTarget_holds`.** For ANY genuine native tube `T`, the lift `Ψ t (T(n, y)) = T(Φ t n, y)`:
+    - compact support `T(B̄(Rr) × S²) ⊆ O`;
+    - the entire zero sphere fixed, and the sphere factor preserved;
+    - the whole closed-`κ`-tube endpoint and image, and the inverse on the `e`-tube.
+  - **`radiusTransportRawTarget_holds`.** The SAME N3/N4a witnesses, with all N4d.1 marks retained; `κ₂ < r₂` derived; the belt tube avoids the ends. Each tube is transported by its own construction, with both ends fixed and the exact old `Θ₃` and old `Θ₂` readings, in both directions.
+- **Reuse.** `exists_radialFamily` and `tubeFamily` are generic, as are `kappa_two_lt_handleRadius` and `beltTube_avoids_ends`.
+- **Read first.** `REPORT.md`, `source/RadiusTarget.lean`, `build/GateRad-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - Simultaneous transport of both tubes, the joint overlap, and the annular comparison.
+  - Other-cell protection.
+  - N5, reinsertion, cancellation, the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
