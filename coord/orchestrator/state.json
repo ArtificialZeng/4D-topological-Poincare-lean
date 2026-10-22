@@ -1592989,6 +1592989,13 @@
       "kind": "task_registered",
       "task": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
       "reason": "Root explicitly authorized one exact bounded DeepSeek radial supplier, confirmed no current DS PID/lease; raw target actual435pass"
+    },
+    {
+      "at": "2026-10-22T10:57:25.859773+00:00",
+      "kind": "development_claimed",
+      "task": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+      "claim_id": "development-pull-290a64d4466146b6bf56c542ac71434d",
+      "worker_slot": "deepseek-4"
     }
   ],
   "milestones": [
@@ -1593978,7 +1593985,7 @@
       "deepseek": 52
     }
   },
-  "updated_at": "2026-10-22T10:57:12.051808+00:00",
+  "updated_at": "2026-10-22T10:57:25.859829+00:00",
   "intake_receipts": {
     "6022516b70c26195fee3ef1c3dda742db4c1cdd63b67f34bb41d1262372ce379": {
       "at": "2026-10-18T04:18:57.939562+00:00",
@@ -1643416,7 +1643423,7 @@
     "DS-206-RADIAL-THRESHOLD-HOMEOMORPH": {
       "id": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
       "owner": "deepseek",
-      "state": "READY",
+      "state": "CLAIMED",
       "spec_approved": true,
       "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
       "branch": "agent/deepseek-4",
@@ -1643432,11 +1643439,39 @@
       "theorem_statement": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.Topology.Homeomorph.Defs\nimport Mathlib.Tactic.FieldSimp\nimport Mathlib.Tactic.Linarith\nimport Mathlib.Tactic.NormNum\nimport Mathlib.Tactic.Ring\n\n/-! DS206 frozen literal threshold map. This is a map of the original complex\nplane, not a supplied radial equivalence. The two-radius assembly is separate. -/\nnoncomputable section\nset_option autoImplicit false\nnamespace Poincare4D.RadialThreshold\n\ndef thresholdMap (c k : ℝ) (z : ℂ) : ℂ :=\n  (k + (1-k)*c / max c ‖z‖) • z\n\n/-- Exact original map, inverse, entire fixed disk, outer norm, zero and conjugation.\nThe homeomorphism is an OUTPUT, not a premise. -/\ndef radialThresholdTarget : Prop :=\n  ∀ (c k : ℝ), 0<c → 0<k → ∃ H : ℂ ≃ₜ ℂ,\n    (∀ z, H z=thresholdMap c k z) ∧\n    (∀ z, H.symm z=thresholdMap c (1/k) z) ∧\n    (∀ z, ‖z‖≤c → H z=z) ∧\n    (∀ z, c≤‖z‖ → ‖H z‖=c+k*(‖z‖-c)) ∧\n    H 0=0 ∧\n    (∀ z, H (star z)=star (H z))\n\n#check @radialThresholdTarget\n#print axioms radialThresholdTarget\nend Poincare4D.RadialThreshold\n",
       "mathematical_source": "Explicit radial homeomorphism; generalizes existing FiniteSingleRadial.lean, consumed by original signed finite plumbing two-radius comparison.",
       "proof_accepted": false,
-      "next_step": "Existing single DS queue call proves exact map, inverses, continuity and conj; root assembles two-radius consumer separately.",
+      "next_step": "Development pull claim development-pull-290a64d4466146b6bf56c542ac71434d",
       "created_at": "2026-10-22T10:57:12.051800+00:00",
       "status": "READY",
-      "history": [],
-      "auto_unblock": false
+      "history": [
+        {
+          "from": "READY",
+          "to": "CLAIMED",
+          "reason": "Development pull claim development-pull-290a64d4466146b6bf56c542ac71434d",
+          "at": "2026-10-22T10:57:25.859770+00:00"
+        }
+      ],
+      "auto_unblock": false,
+      "development_dependency_pins": [],
+      "updated_at": "2026-10-22T10:57:25.859768+00:00"
+    },
+    "development-pull-290a64d4466146b6bf56c542ac71434d": {
+      "status": "AWAITING_HANDOFF",
+      "pull_claim": true,
+      "task_ids": [
+        "DS-206-RADIAL-THRESHOLD-HOMEOMORPH"
+      ],
+      "obligation_key": "radial-threshold-homeomorphism-general-positive-c-k",
+      "allowed_paths": [
+        "research/git_deepseek/DS-206-radial-threshold/"
+      ],
+      "owner": "deepseek",
+      "worker_slot": "deepseek-4",
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "lease_token": "966ffae54f1445a08cc01ed1b860a570",
+      "dependency_pins": [],
+      "claimed_at": "2026-10-22T10:57:25.859756+00:00",
+      "reason": "Explicit development pull claim"
     }
   },
   "recovery": {
