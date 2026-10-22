@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_level_path_monotone_connector/source/LevelPathPlacement.lean:36:58: error: unsolved goals
+case e'_8
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+l h : ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+B : SmoothRegularFlow U g l h
+x : ↑(CappedCylinder ↑U)
+hx : g x ∈ Ioo l h
+he : (fun s => g (B.flow x s)) =ᶠ[𝓝 0] fun s => g x - s
+hd : HasDerivAt (g ∘ B.flow x) ((mfderiv% g (B.flow x 0)) (B.field (B.flow x 0))) 0
+⊢ (fun s => g x - s) = (fun x_1 => g x) - id
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_level_path_monotone_connector/source/LevelPathPlacement.lean:39:2: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (mfderiv% g (B.flow x 0)) (B.field (B.flow x 0)) = -1
+but is expected to have type
+  (mfderiv% g x) (B.field x) = -1
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_level_path_monotone_connector/source/LevelPathPlacement.lean:119:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT (TangentSpace 𝓘(ℝ, ℝ) (g x))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_level_path_monotone_connector/source/LevelPathPlacement.lean:124:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  LT (TangentSpace 𝓘(ℝ, ℝ) (g x))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Poincare4D.LevelPathPlacement.derive_endpoint_germs' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
