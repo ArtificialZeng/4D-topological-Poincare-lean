@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelMain.lean:62:48: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+K O : Set ↑(CappedCylinder ↑U)
+D₀ : OriginalMorseData U g f₀ f₁
+A : InteriorField g K O
+F : CompleteCorridorFlow A
+T : ℝ
+h : UniformCorridor A F T
+a : ℝ
+hLevel : ∀ x ∈ K, g x = a
+tau : ℝ := T / 2
+hp : 0 < tau
+V : Set ↑(CappedCylinder ↑U) := centralRoom A F T
+hVo : IsOpen[instTopologicalSpaceSubtype] V
+hKV : K ⊆ V
+hVN : V ⊆ A.N
+hheight : ∀ x ∈ V, ∀ (t : ℝ), |t| < tau → g (F.flow t x) = g x + t
+hinv : ∀ (x : ↑(CappedCylinder ↑U)) (t : ℝ), F.flow (-t) (F.flow t x) = x
+hinv' : ∀ (x : ↑(CappedCylinder ↑U)) (t : ℝ), F.flow t (F.flow (-t) x) = x
+Y : Set ↑(CappedCylinder ↑U) := {y | |g y - a| < tau ∧ F.flow (-(g y - a)) y ∈ V}
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+hb : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] fun y => F.flow (-(g y - a)) y
+hYo : IsOpen[instTopologicalSpaceSubtype] Y
+hKY : K ⊆ Y
+hbacklevel : ∀ y ∈ Y, g (F.flow (-(g y - a)) y) = a
+y : ↑(CappedCylinder ↑U)
+hy : y ∈ Y
+a✝ : T < |g y - a|
+⊢ False
+failed
+'Poincare4D.InteriorLevelMain.actualInteriorLevelProductTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
