@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_germ_plumbing_consumer/source/AmbientRelativeGerm.lean:58:4: error: 'change' tactic failed, pattern
+  ambientEuclidean.symm ((E 0) (ambientEuclidean x)) = x
+is not definitionally equal to target
+  ((D 0) x).1 = ((Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞) x).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_germ_plumbing_consumer/source/AmbientRelativeGerm.lean:63:6: error: Type mismatch: After simplification, term
+  Continuous.continuousAt (ContinuousLinearEquiv.continuous ambientEuclidean)
+ has type
+  ContinuousAt (⇑ambientEuclidean) 0
+but is expected to have type
+  Tendsto (⇑ambientEuclidean) (𝓝 0) (𝓝 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_germ_plumbing_consumer/source/AmbientRelativeGerm.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (⇑(E 1) ∘ ⇑ambientEuclidean) x
+in the target expression
+  ambientEuclidean.symm ((E 1) (ambientEuclidean x)) = f x
+
+f : Ambient → Ambient
+U : Set Ambient
+hU : IsOpen U
+h0U : 0 ∈ U
+hf : ContDiffOn ℝ ∞ f U
+hf0 : f 0 = 0
+hdf : fderiv ℝ f 0 = ContinuousLinearMap.id ℝ Ambient
+haxis : ∀ x ∈ U, x ∈ zeroAxis → f x = x
+hf' : ContDiffOn ℝ ∞ (euclideanTransport f) (⇑ambientEuclidean '' U)
+h0' : 0 ∈ ⇑ambientEuclidean '' U
+hU' : IsOpen (⇑ambientEuclidean '' U)
+hder : fderiv ℝ (euclideanTransport f) 0 = ContinuousLinearMap.id ℝ E4
+hd : HasFDerivAt (euclideanTransport f) (ContinuousLinearMap.id ℝ E4) 0
+E : ℝ → E4 ≃ₘ[ℝ] E4
+hE : ContDiff ℝ ∞ fun q => (E q.1) q.2
+hEinv : ContDiff ℝ ∞ fun q => (E q.1).symm q.2
+hE0 : E 0 = Diffeomorph.refl 𝓘(ℝ, E4) E4 ∞
+hEg : ⇑(E 1) =ᶠ[𝓝 0] euclideanTransport f
+_hEz : ∀ (p : ℝ), (E p) 0 = 0
+hEa : ∀ (p : ℝ), ∀ x ∈ euclideanZeroAxis, (E p) x = x ∧ (E p).symm x = x
+K : Set E4
+hK : IsCompact K
+hKU : K ⊆ ⇑ambientEuclidean '' U
+hKo : ∀ (p : ℝ), ∀ x ∉ K, (E p) x = x ∧ (E p).symm x = x
+D : ℝ → Ambient ≃ₘ[ℝ] Ambient := fun t => pullbackDiffeomorph (E t)
+hDs : ContDiff ℝ ∞ fun q => (D q.1) q.2
+hDsi : ContDiff ℝ ∞ fun q => (D q.1).symm q.2
+hD0 : D 0 = Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞
+he0 : Tendsto (⇑ambientEuclidean) (𝓝 0) (𝓝 0)
+x : Ambient
+hx : (⇑(E 1) ∘ ⇑ambientEuclidean) x = (euclideanTransport f ∘ ⇑ambientEuclidean) x
+⊢ ambientEuclidean.symm ((E 1) (ambientEuclidean x)) = f x
