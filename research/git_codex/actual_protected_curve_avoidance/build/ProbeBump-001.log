@@ -1,0 +1,15 @@
+PartialDiffeomorph.exists_pos_contMDiffOn_patchMap_bump.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {E : Type u_1}
+  {F : Type u_2} {EP : Type u_3} {H : Type u_4} {HP : Type u_5} {M : Type u_6} {P : Type u_7} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup EP] [NormedSpace ℝ EP]
+  [TopologicalSpace H] [TopologicalSpace HP] {I : ModelWithCorners ℝ E H} {IP : ModelWithCorners ℝ EP HP}
+  [TopologicalSpace M] [ChartedSpace H M] [TopologicalSpace P] [ChartedSpace HP P] {n : WithTop ℕ∞}
+  (e : PartialDiffeomorph I (modelWithCornersSelf ℝ F) M F n) {f : P → M} {ρ : P → ℝ} {S : Set P}
+  (hf : ContMDiffOn IP I n f S) (hρ : ContMDiffOn IP (modelWithCornersSelf ℝ ℝ) n ρ S)
+  (hcompact : IsCompact (S ∩ tsupport ρ)) (hsupport : S ∩ tsupport ρ ⊆ f ⁻¹' e.source) (hbound : ∀ (x : P), ‖ρ x‖ ≤ 1) :
+  ∃ δ > 0,
+    ContMDiffOn ((modelWithCornersSelf ℝ F).prod IP) I n
+        (fun q => e.patchMap f (fun x => ↑e.toPartialEquiv (f x) - ρ x • q.1) q.2) (Metric.ball 0 δ ×ˢ S) ∧
+      (∀ (v : F), ‖v‖ < δ → ∀ x ∈ S, f x ∈ e.source → ↑e.toPartialEquiv (f x) - ρ x • v ∈ e.target) ∧
+        (∀ (v : F), ∀ x ∉ tsupport ρ, e.patchMap f (fun y => ↑e.toPartialEquiv (f y) - ρ y • v) x = f x) ∧
+          (∀ (x : P), e.patchMap f (fun y => ↑e.toPartialEquiv (f y) - ρ y • 0) x = f x) ∧
+            ∀ (v : F) (x : P), ‖↑e.toPartialEquiv (f x) - ρ x • v - ↑e.toPartialEquiv (f x)‖ ≤ ‖v‖
