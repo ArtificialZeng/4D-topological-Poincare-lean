@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/source/LocalSelfPairGeometry.lean:75:50: error: expected no space before
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/source/LocalSelfPairGeometry.lean:75:46: error: Application type mismatch: The argument
+  ℂ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Set ℝ
+of sort `Type` in the application
+  Complex.reProdIm ℂ
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/source/LocalSelfPairGeometry.lean:75:50: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddGroup (Set ℝ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/source/LocalSelfPairGeometry.lean:73:33: error: unsolved goals
+case heq
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S : Set ℂ
+hS : IsCompact S
+himm : ∀ x ∈ S, Injective ⇑(mfderiv% d x)
+hinterior : ∀ x ∈ S, JFour.IsInteriorPoint (d x)
+ε : ℝ
+hε : 0 < ε
+hsep : ∀ x ∈ S, ∀ y ∈ S, dist x y < ε → d x = d y → x = y
+⊢ selfPairs d S = S ×ˢ S ∩ ofPred sorry
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S : Set ℂ
+hS : IsCompact S
+himm : ∀ x ∈ S, Injective ⇑(mfderiv% d x)
+hinterior : ∀ x ∈ S, JFour.IsInteriorPoint (d x)
+ε : ℝ
+hε : 0 < ε
+hsep : ∀ x ∈ S, ∀ y ∈ S, dist x y < ε → d x = d y → x = y
+heq : selfPairs d S = S ×ˢ S ∩ ofPred sorry
+⊢ IsCompact (selfPairs d S)
+'Poincare4D.ActualImmersionSelfPairs.exists_open_injOn_of_native_rank' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualImmersionSelfPairs.uniformSeparationTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualImmersionSelfPairs.selfPairs_compact' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualImmersionSelfPairs.compactSelfPairsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
