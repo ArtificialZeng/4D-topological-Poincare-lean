@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_global_postinsertion_ledger/source/WholeSheetLedgers.lean:39:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B.beta (planeCoordinates.symm (oldSource τ ε q))
+in the target expression
+  B.beta (sourceMap τ ε q) ∈ range (normalSlice O T a) ↔ q.2 = 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+U : Set X
+τ ε : ℝ
+V : Set ActualBoundaryTwistStrip.Plane
+hf : fittingData room U τ ε V
+hn : nativeLaws room τ ε V
+q : ActualBoundaryTwistStrip.Plane
+hq : q ∈ rectangle
+⊢ B.beta (sourceMap τ ε q) ∈ range (normalSlice O T a) ↔ q.2 = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_global_postinsertion_ledger/source/WholeSheetLedgers.lean:86:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B.beta (planeCoordinates.symm (oldSource τ ε q))
+in the target expression
+  B.beta (sourceMap τ ε q) ∉ range (normalSlice Q S b)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+U : Set X
+τ ε η : ℝ
+V D : Set ActualBoundaryTwistStrip.Plane
+hf : fittingData room U τ ε V
+hn : nativeLaws room τ ε V
+hg : originalGermLaws room τ ε V
+hOther : Disjoint U (range (normalSlice Q S b))
+h0 : 1 / 4 < τ
+h1 : τ < 3 / 4
+hη : 0 < η
+hDV : D ⊆ V
+hrect : rectangle ⊆ D
+sg : Bool
+hc : (τ, 1 / 2) ∈ rectangle
+q : ActualBoundaryTwistStrip.Plane
+hq : q ∈ rectangle
+hz : sourceMap τ ε q ∈ complexLens
+hnew : nativePatch room τ ε sg q ∉ range (normalSlice Q S b)
+⊢ B.beta (sourceMap τ ε q) ∉ range (normalSlice Q S b)
