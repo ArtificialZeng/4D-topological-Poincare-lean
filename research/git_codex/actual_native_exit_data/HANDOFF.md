@@ -1,6 +1,6 @@
 # Native ExitData handoff
 
-Status: both frozen targets author-proved; actual ALL 20 std3/safety and both exact literal gates PASS, 196 receipt/source checks PASS; commit identifier to be recorded after the parent's exclusive index window. The exact actual gate and receipt results are in VERIFICATION.json. No shared Git index was used during proof development.
+Status: both frozen targets author-proved; actual ALL 20 std3/safety and both exact literal gates PASS, 196 receipt/source checks PASS; proof commit `2944e275b999fdb6c9de3f1b85288e1587a144a3` (exact 90-file manifest). The exact actual gate and receipt results are in VERIFICATION.json. No shared Git index was used during proof development.
 
 ## Consumer APIs
 
