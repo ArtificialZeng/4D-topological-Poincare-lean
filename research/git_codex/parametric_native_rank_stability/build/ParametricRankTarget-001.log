@@ -1,0 +1,10 @@
+def Poincare4D.ParametricNativeRank.parametricRankStabilityTarget : {F : Type} →
+  [inst : NormedAddCommGroup F] →
+    [NormedSpace ℝ F] → {X : Type} → [inst : TopologicalSpace X] → [ChartedSpace (EuclideanHalfSpace 4) X] → Prop :=
+fun {F} [NormedAddCommGroup F] [NormedSpace ℝ F] {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] =>
+  ∀ (β : F → ℂ → X) (S : Set ℂ),
+    IsCompact S →
+      (∀ x ∈ S,
+          ContMDiffAt (𝓘(ℝ, F).prod Poincare4D.ManifoldRelativeImmersion.IPlane)
+            Poincare4D.ManifoldRelativeImmersion.JFour 1 (uncurry β) (0, x)) →
+        (∀ x ∈ S, Injective ⇑(mfderiv% (β 0) x)) → ∀ᶠ (v : F) in 𝓝 0, ∀ x ∈ S, Injective ⇑(mfderiv% (β v) x)
