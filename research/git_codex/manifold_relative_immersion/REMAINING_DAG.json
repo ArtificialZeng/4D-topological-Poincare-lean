@@ -1,0 +1,85 @@
+{
+  "task": "CX-CODEX2-MANIFOLD-RELATIVE-IMMERSION",
+  "status": "PARTIAL_FULL_RAW_TARGET_OPEN",
+  "nodes": [
+    {
+      "id": "N1",
+      "status": "OPEN",
+      "formal_target": "nativeInteriorChartTarget",
+      "statement": "At each genuine interior x of actual halfspace4-manifold X, construct e : PartialDiffeomorph JFour ICoord X (complex x complex) infinity with x in e.source. Restrict native chart to interior and prove the real dimension-four linear identification; never add Boundaryless X."
+    },
+    {
+      "id": "N2",
+      "status": "PASS",
+      "theorems": [
+        "finite_native_chart_cover",
+        "original_raw_finite_cover",
+        "nested_source_balls"
+      ],
+      "statement": "Original continuous delta, compact N, N subset open U and genuine interior image give finite source balls, compact radius-three patches subordinate to native chart sources and interior, including N empty."
+    },
+    {
+      "id": "N3",
+      "status": "OPEN",
+      "statement": "Refine the chosen source cover using N1 into local Euclidean charts with fixed compact buffers and choose quantitative smallness preserving every remaining chart-domain condition. The current local range margin protects its own inverse chart only; it does not prove all future chart constraints."
+    },
+    {
+      "id": "N4",
+      "status": "OPEN",
+      "formal_target": "finiteManifoldSmoothingTarget",
+      "depends_on": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "suppliers": [
+        "chart_patch_smoothing",
+        "chartPath_interior",
+        "finite_chain_replacement"
+      ],
+      "statement": "Execute the actual finite smoothing induction, retain every processed smooth core and original smooth points, and keep the working image interior. No local successful-output certificate is a raw hypothesis."
+    },
+    {
+      "id": "N5",
+      "status": "OPEN",
+      "statement": "For the smooth output, prove the native rank-failure locus in compact S is compact and contained in U. Derive a compact protected old immersed region and a finite compact new-core cover; compactness of S intersect U is not automatic."
+    },
+    {
+      "id": "N6",
+      "status": "OPEN",
+      "formal_target": "finiteManifoldImmersionTarget",
+      "depends_on": [
+        "N1",
+        "N3",
+        "N5"
+      ],
+      "suppliers": [
+        "chartSupportedImmersionTarget_holds",
+        "euclidean_repair_preserving_compact",
+        "chartPath_interior",
+        "finite_chain_replacement"
+      ],
+      "statement": "Execute finite rank repair, preserve all old compact immersed cores by the actual C1 estimate, and maintain future chart ranges. Choose a final actual globally smooth map with native injective derivative on all S."
+    },
+    {
+      "id": "N7",
+      "status": "OPEN",
+      "formal_target": "manifoldRelativeImmersionTarget",
+      "depends_on": [
+        "N4",
+        "N6"
+      ],
+      "suppliers": [
+        "relativeReplacement_trans",
+        "relativeReplacement_mono"
+      ],
+      "statement": "Assemble the two real finite inductions, supports and homotopies; preserve original collar rank using the proved fixed germs outside U; expose the full raw expanded consumer. No theorem of this full target is claimed."
+    }
+  ],
+  "external_geometric_inputs_not_closed": [
+    "C3 whole two-corner collar and actual source transfer",
+    "C4 signed smooth geometry",
+    "Actual Whitney section/framing and boundary twists",
+    "Generic transverse self-pairs, locally flat embedded disks, DET/moves, geometric 2/3 cancellation, full Poincare"
+  ]
+}
