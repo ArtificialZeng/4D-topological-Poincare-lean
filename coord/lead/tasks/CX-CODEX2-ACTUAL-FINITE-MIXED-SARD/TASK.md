@@ -1,5 +1,7 @@
 # Root dispatch: actual finite mixed Sard parameter
 
+Dispatch Git commit: 9d176f341. The runner prompt accidentally named c35efab as the dispatch pin; that is an administrative typo, not a supplier. Read this actual contract and the exact frozen spec d4f9db2ca and source SHA below. The mathematical scope and author lease are unchanged.
+
 Previous C2 assigned cylinder packet completed and host committed 6dfeefbf4f494e889eca8b64dde42e79a367a1f4. Existing prior bounded runner returned success; no live writer is being replaced.
 
 Owner: same codex-2 session. NEW exclusive scope /Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_fixed_sheet_finite_choice/. Root prepared only target/environment; you now own all proof edits here. No Git/new models/foreign writes/public push/account/security changes.
