@@ -1,4 +1,4 @@
-import ActualCompression
+import ChartReadout
 import Lean
 open Lean Elab Command in
 run_cmd do
@@ -11,6 +11,7 @@ run_cmd do
     (`Poincare4D.TorusNeighborhood.innerTorPoint, `TorusNeighborhoodTarget),
     (`Poincare4D.TorusNeighborhood.innerPi1Zero_holds, `SurgeryInput),
     (`Poincare4D.TorusNeighborhood.collarPoint_injective, `TorusCollar),
+    (`Poincare4D.TorusNeighborhood.innerChart_holds, `InnerChart),
     (`Poincare4D.ThreeStageMeridian.ThreeStageLowSpineComplement, `ThreeStageMeridianTarget),
     (`DifferentialGeometry.Topology.exists_continuous_closedBall_of_nullhomotopic,
       `DifferentialGeometry.Topology.Homotopy.SphereFilling),
@@ -19,13 +20,14 @@ run_cmd do
     unless env.header.moduleNames[idx.toNat]! == m do
       throwError "Original target/consumed declaration replaced: {n}"
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`CompressionSphereTarget, `CompressionSphere, `ActualCompression]
+  let owned : Array Name := #[`CompressionSphereTarget, `CompressionSphere, `ActualCompression, `ChartReadout]
   let required : Array Name := #[`Poincare4D.CompressionSphere.compressionSphere,
     `Poincare4D.CompressionSphere.capCoord_seam, `Poincare4D.CompressionSphere.cylPhase_seam,
     `Poincare4D.CompressionSphere.seam_value, `Poincare4D.CompressionSphere.cylinder_cover,
     `Poincare4D.CompressionSphere.genericCompression_holds, `Poincare4D.CompressionSphere.genericFromNull_holds,
     `Poincare4D.CompressionSphere.cutLoop_null, `Poincare4D.CompressionSphere.cylinder_injective,
-    `Poincare4D.CompressionSphere.actualCompression_holds]
+    `Poincare4D.CompressionSphere.actualCompression_holds,
+    `Poincare4D.CompressionSphere.cylinder_chart_readout]
   let mut counts : Std.HashMap Name Nat := {}
   let mut count := 0
   for (n,ci) in env.constants.toList do
