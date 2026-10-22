@@ -1,0 +1,37 @@
+ContMDiff.contDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f → ContDiff 𝕜 n f
+contMDiff_iff_contDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f ↔ ContDiff 𝕜 n f
+ContDiff.clm_apply.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} {G : Type u_4}
+  [NontriviallyNormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [NormedAddCommGroup G] [NormedSpace 𝕜 G] {n : ℕ∞ω} {f : E → F →L[𝕜] G} {g : E → F} (hf : ContDiff 𝕜 n f)
+  (hg : ContDiff 𝕜 n g) : ContDiff 𝕜 n fun x => (f x) (g x)
+HasDerivAt.sqrt {f : ℝ → ℝ} {f' x : ℝ} (hf : HasDerivAt f f' x) (hx : f x ≠ 0) :
+  HasDerivAt (fun y => √(f y)) (f' / (2 * √(f x))) x
+ContDiff.sqrt.{u_1} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : E → ℝ} {n : ℕ∞ω} (hf : ContDiff ℝ n f)
+  (h : ∀ (x : E), f x ≠ 0) : ContDiff ℝ n fun y => √(f y)
+Submodule.mem_orthogonal_singleton_iff_inner_right.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 u v = 0
+Submodule.mem_orthogonal_singleton_iff_inner_left.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜]
+  [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] {u v : E} : v ∈ (𝕜 ∙ u)ᗮ ↔ inner 𝕜 v u = 0
+LinearIndependent.pair_iff.{u_2, u_4} {R : Type u_2} {M : Type u_4} [Ring R] [AddCommGroup M] [Module R M] {x y : M} :
+  LinearIndependent R ![x, y] ↔ ∀ (s t : R), s • x + t • y = 0 → s = 0 ∧ t = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/canonical_sphere_arc_normal/source/SphereNormalProbe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `linearIndependent_pair`
+LinearIndependent.of_comp.{u', u_2, u_4, u_5} {ι : Type u'} {R : Type u_2} {M : Type u_4} {M' : Type u_5} {v : ι → M}
+  [Semiring R] [AddCommMonoid M] [AddCommMonoid M'] [Module R M] [Module R M'] (f : M →ₗ[R] M')
+  (hfv : LinearIndependent R (⇑f ∘ v)) : LinearIndependent R v
+inner_self_eq_norm_sq_to_K.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [SeminormedAddCommGroup E]
+  [InnerProductSpace 𝕜 E] (x : E) : inner 𝕜 x x = ↑‖x‖ ^ 2
+norm_smul.{u_1, u_2} {α : Type u_1} {β : Type u_2} [Norm α] [Norm β] [SMul α β] [NormSMulClass α β] (r : α) (x : β) :
+  ‖r • x‖ = ‖r‖ * ‖x‖
+PiLp.contDiff_toLp.{u_1, u_2, u_3} {𝕜 : Type u_1} {ι : Type u_2} {E : ι → Type u_3} [NontriviallyNormedField 𝕜]
+  [(i : ι) → NormedAddCommGroup (E i)] [(i : ι) → NormedSpace 𝕜 (E i)] [Fintype ι] {p : ENNReal} [Fact (1 ≤ p)]
+  {n : ℕ∞ω} : ContDiff 𝕜 n (WithLp.toLp p)
+PiLp.contDiff_ofLp.{u_1, u_2, u_3} {𝕜 : Type u_1} {ι : Type u_2} {E : ι → Type u_3} [NontriviallyNormedField 𝕜]
+  [(i : ι) → NormedAddCommGroup (E i)] [(i : ι) → NormedSpace 𝕜 (E i)] [Fintype ι] {p : ENNReal} [Fact (1 ≤ p)]
+  {n : ℕ∞ω} : ContDiff 𝕜 n WithLp.ofLp
+contDiff_pi.{uE, u_1, u_3, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {n : ℕ∞ω} {ι : Type u_3} [Fintype ι] {F' : ι → Type u_5} [(i : ι) → NormedAddCommGroup (F' i)]
+  [(i : ι) → NormedSpace 𝕜 (F' i)] {Φ : E → (i : ι) → F' i} : ContDiff 𝕜 n Φ ↔ ∀ (i : ι), ContDiff 𝕜 n fun x => Φ x i
