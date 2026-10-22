@@ -1,3 +1,14 @@
+# Current actual proof ownership — 2026-10-22T21:33:34.988018+00:00
+
+- Root: original same-Z full-marked finite-core313e8a4a proved; scoped milestone review underway; next original geometry/interface work.
+- C1: same-G full-marked-core7ca77260 completed, no current live author.
+- C2: actual original hemisphere projection differential rank, runner68198, exact contract091078c9; source/compiler activity observed.
+- Internal rounded sphere: actual_incoming_rounded_compression_sphere; profiles proved, whole sphere in progress; hemisphere leaf exclusively C2.
+- Internal native dual clearing: exact original mixed-position producer investigation; no same-disk genericity shortcut.
+- Claude-Q: original signed reference caps; actual probe proofs and official gate work, no permission wait.
+- Claude-L/DeepSeek: prior outputs preserved/consumed, no new call currently.
+
+---
 # Actual main-chain observation — 2026-10-22T20:59:41.080207+00:00
 
 Author-compiled fixed candidates: genuine source-normal transport0fc8b9587 ALL14; actual global signed collision classificationd6350fa0 ALL20; original incoming immersed cap8af1298f ALL7 consuming Claude4a0dad20c. Embedded caps/Whitney/DET/infinite Casson and actual SAME-W cancellation/product remain OPEN. Root original level internally-oriented signed normalization Core001 passed; new full global consumer in progress, no full scope acceptance yet. C2 exact new original sphere derivative/index Target001 passed and actual source work observed (runner64011); prior orientation not redone. Claude-Q frozen2b8c59692 and actual homogeneous-map source/probe/UI work, no permission wait. C1 previous writer ended and host sealed; DeepSeek no new call. Internal authors construct SAME-F compatible data and genuine compression-sphere next geometry; one scoped semantic review of the substantial global signed-collision milestone. Historical percentages unchanged. Handoff: coord/handoffs/ACTUAL-SIGNED-GEOMETRY-20261022T205941Z.json.

@@ -1,3 +1,8 @@
+# Actual original marked-core milestone candidate — 2026-10-22T21:33:34.988018+00:00
+
+Root313e8a4a: all four original same-Z full-marked finite-core targets, actual-level orientation internally supplied, exact raw consumers, ALL35/std3/safety/0warnings. C1 same-G consumer7ca77260 ALL21 complete. Fresh scoped semantic review underway; no final theorem acceptance. C2 new hemisphere-rank task091078c9 actually launched and source/compiler observed (runner68198); internal rounded-sphere author has actual profile/margin proofs. Claude-Q reference-cap actual probe/gate work healthy. Finite→Casson necessary target1035d583 is only a specification, not reembedding proof. Full infinite Casson/embedded Whitney/DET/actual cancellation remain OPEN. Handoff coord/handoffs/ACTUAL-ORIGINAL-MARKED-CORE-20261023.json.
+
+---
 # Actual progress checkpoint — 2026-10-22T21:17:08.903766+00:00
 
 Latest report: coord/milestones/PROGRESS-20261023-051708.md. Full theorem INCOMPLETE. Original signed normalization/global assembly12f7c2ca, same-map actual compatible datafa179917, original native sheet indexba52d2b3 are author-compiled/std3. Finite full-marked-core successor dispatchedaa1f5c96 with real runner66546; first author activity pending. Claude-Q actual UI proofs/probes progressing; no permission wait. DeepSeek no new call. Historical53% planning estimate unchanged; not verified theorem coverage.
