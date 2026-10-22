@@ -8,8 +8,8 @@ Author: Claude proof engineer (LEAD-011 Casson lane), on branch `agent/claude`, 
 - **CP1b is proved (Final):** the low spine is homeomorphic to the standard two-stage core/mapping-cylinder
   spine, by the original map on every piece (`cp1b`, `spineHomeomorph`). See the CP1b section.
 - The CP2 targets are frozen.
-- The CP2 leaves L1 (seam slide), L2 (cylinder descent) and L2b (descent at any tube parameter) are
-  proved (Final).
+- The CP2 leaves L1 (seam slide), L2 (cylinder descent), L2b (descent at any tube parameter) and L3
+  (torus commutator) are proved (Final).
 - **The CP2 disk target `lemma41_meridian_filling_target` is NOT proved.** The gate checks
   syntactically that no owned declaration claims it.
 - Nothing has been independently reviewed.
@@ -37,7 +37,9 @@ i.e. printed pp. 385–388 and 391–393.
 | `c36e60cbb` | Overclaiming wording corrected (CP1 docstrings, this report); rebuilt chain |
 | `f8c631a27`, `c9204f5b6` | L2 frozen, then proved (`cylinderDescent_holds`); gate over 165 declarations |
 | `98f9efbb9`, `3bf64e776` | L2b frozen, then proved (`tubeMeridian_holds`); gate over 182 declarations |
-| this commit | Report: L2/L2b and the refined L3–L5 route |
+| `1e8e0df6a` | Report: L2/L2b and the refined L3–L5 route |
+| `b48dad377`, `59b3cae00` | L3 frozen, then proved (`torusCommutator_holds`); gate over 280 declarations |
+| this commit | Report: L3 and the L4–L5 plan |
 
 ## CP1: the actual geometry (`ThreeStageMeridianTarget.lean`, proofs in `ThreeStageMeridian.lean`)
 
@@ -182,6 +184,31 @@ once around one point:
 
 The SDR descent keeps the angles and shrinks the radii to `((1−s)nR, (1−s)nR + (1+s)gap/2)`.
 
+## L3: the descended meridian is a torus square (`TorusCommutator*.lean`)
+
+**Setting.** The face-B torus of the root kink `k` is `(nR e^{i a₁}, (nR + gap/2) e^{i a₂})` in the
+root's local coordinates. Its points are root boundary points.
+- **`coreCircle_face`.** The generator core curve meets it only at `P`. On the local half, the second
+  radius forces `σ = -gap/2`, hence `ℓ = ℓ_B` and the angles `P`. On the outside half a coincidence
+  would be a port point, which has a coordinate of norm `pR`.
+- **`face_track_cylinder` and `torusLoopPoint_mem`.** The SDR image at time `0 < s < 1` of a face-B
+  point off `P` avoids `C₁₋₂`. For cylinders this follows from CP1b `track_injective` together with
+  block disjointness.
+- **`explicitAttach_face`.** The parent's explicit attaching map at the crossing, with normal `w`, is
+  the face-B point at `P + shear((δ/nR)w)`:
+  - positive sign: `shear(u, v) = (u/2 + v, −u/2)`;
+  - negative sign: `shear(u, v) = (u/2 − v, u/2)`.
+
+**`torusCommutator_holds`.** For any phase `c` and `0 < s < 1`, the descended tube meridian at the
+crossing is freely homotopic in `T₃ − C₁₋₂` to the boundary of the square of half-side `π` around
+`P`. The homotopy has three steps:
+1. rotate the phase;
+2. deform the shear to the identity (determinant `(1−τ+2τ²)/2 > 0`);
+3. push radially.
+
+Development of this leaf used a scratch probe with the same Lean binary and `LEAN_PATH`. It produced no
+receipts. The official build is `TorusCommutator-001`.
+
 ## Receipts
 
 All builds used official Lean 4.35.0 via `environment/build.py`, under the self-watchdog. Failures are
@@ -247,6 +274,29 @@ differ. `X = T₃ − C₁₋₂`, and `k` is the root kink of `v`.
      step.
 5. **L5, assembly (M).** Free homotopy → based commutator `[m_W, λ⁻¹ m_W^{±1} λ]` with `λ` null →
    trivial → a disk, i.e. `lemma41_meridian_filling_target`.
+
+**Concrete plan after L3 (the transport is done on the root's physical boundary, then descended).**
+- **L4a.** Unroll the tube longitude from the face-B crossing `θ_B`. The core-meridian family has four
+  pieces:
+  - on `[θ_B, 1/2]` (weight 1) it is the periodic family `v ↦ periodicFamily(θ, (u, v))`, a z-rotation
+    at port true;
+  - on the outside half it is the normal circle;
+  - on `[0, θ_A]` (weight 0) it is a w-rotation;
+  - from `θ_A` back through the corner to `θ_B` it is an explicit w-rotation of the local
+    coordinates.
+  Every loop misses the generator core curve, because the transverse `u ≠ 0` keeps the relevant angle
+  off the core angles. The SDR at depth `s` carries the family into `X`. Then
+  `basedCircleHomotopyTrack_commutes` gives `[λ][m_Z] = [m_W]^{±1}[λ]`.
+- **L4b + L4c.** `λ` is freely null in `X`.
+  - The SDR ascent identifies `λ` with the child's corrected parallel.
+  - In the child's outside chart (a product), that parallel is the outer circle times `N^correction`.
+  - The constant-normal pushoff disk `FiniteNormalPushOff.pushOff` bounds the outer circle and meets
+    the child core only at the `2n` hole centres.
+  - Each hole loop is `N^{±1}` up to conjugation by base loops (central with `N` in the product) and
+    by generator loops (null through the depth-2 cores).
+  - The exponent sum cancels `correction = −2 Σ ε_j`.
+- **L5.** Chain the free homotopies L1 → L2b → L3, convert to based loops on `loopCircle`, use the
+  `π₁` relations, and conclude with `exists_continuous_closedBall_of_nullhomotopic`.
 
 **Original DAG (kept for the record).**
 
