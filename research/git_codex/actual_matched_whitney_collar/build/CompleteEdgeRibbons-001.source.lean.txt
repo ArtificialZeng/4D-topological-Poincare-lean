@@ -1,0 +1,87 @@
+import RegularJoinedStrips
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualMatchedWhitneyCollar
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar NormalTubeParallelTransversality ActualMorseSphereNormalFraming
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X]
+
+/-- Actual open gluing preserves rank by literal local equality, rather
+than by averaging maps or asserting smoothness implies immersion. -/
+theorem glue_open_immersions (U V : Set Plane) (hU : IsOpen U) (hV : IsOpen V)
+    (f g : Plane→X)
+    (hf : ContMDiffOn planeModel (𝓡∂ 4) ∞ f U)
+    (hg : ContMDiffOn planeModel (𝓡∂ 4) ∞ g V)
+    (hrf : ∀ z∈U,Injective (mfderiv planeModel (𝓡∂ 4) f z))
+    (hrg : ∀ z∈V,Injective (mfderiv planeModel (𝓡∂ 4) g z))
+    (he : EqOn f g (U∩V)) :
+    ∃ F : Plane→X,EqOn F f U ∧ EqOn F g V ∧
+      ContMDiffOn planeModel (𝓡∂ 4) ∞ F (U∪V) ∧
+      ∀ z∈U∪V,Injective (mfderiv planeModel (𝓡∂ 4) F z) := by
+  let F : Plane→X := fun z=>if z∈U then f z else g z
+  have hFf : EqOn F f U := fun z hz=>ite_eq_left hz
+  have hFg : EqOn F g V := by
+    intro z hz
+    by_cases hzu : z∈U
+    · exact (ite_eq_left hzu).trans (he ⟨hzu,hz⟩)
+    · exact ite_eq_right hzu
+  have hlocaleq (W : Set Plane) (hW : IsOpen W) (k : Plane→X) (hFk : EqOn F k W)
+      {z : Plane} (hz : z∈W) : F =ᶠ[𝓝 z] k := by
+    filter_upwards [hW.mem_nhds hz] with y hy
+    exact hFk hy
+  refine ⟨F,hFf,hFg,?_,?_⟩
+  · intro z hz
+    rcases hz with hz|hz
+    · exact (((hf z hz).contMDiffAt (hU.mem_nhds hz)).congr_of_eventuallyEq
+        (hlocaleq U hU f hFf hz)).contMDiffWithinAt
+    · exact (((hg z hz).contMDiffAt (hV.mem_nhds hz)).congr_of_eventuallyEq
+        (hlocaleq V hV g hFg hz)).contMDiffWithinAt
+  · intro z hz
+    rcases hz with hz|hz
+    · rw [(hlocaleq U hU f hFf hz).mfderiv_eq]; exact hrf z hz
+    · rw [(hlocaleq V hV g hFg hz).mfderiv_eq]; exact hrg z hz
+
+theorem extend_open_rank (U : Opens Plane) (f : U→X) (d : X)
+    (hf : ContMDiff planeModel (𝓡∂ 4) ∞ f)
+    (hr : ∀ z,Injective (mfderiv planeModel (𝓡∂ 4) f z))
+    {x : Plane} (hx : x∈U) : Injective (mfderiv planeModel (𝓡∂ 4) (extendOpen U f d) x) := by
+  let z : U := ⟨x,hx⟩
+  have hFs := ((extend_open_smooth U f d hf) x hx).contMDiffAt (U.isOpen.mem_nhds hx)
+  have hd := mfderiv_comp z (hFs.mdifferentiableAt (by simp))
+    ((contMDiff_subtype_val (I:=planeModel) (U:=U) (n:=∞)).mdifferentiableAt (by simp))
+  have he : extendOpen U f d ∘ (Subtype.val : U→Plane)=f := funext (extend_open_apply U f d)
+  rw [he] at hd
+  let E := openInclusionDerivative (I:=planeModel) U z
+  intro u v huv
+  have hpre : E.symm u=E.symm v := by
+    apply hr z
+    rw [hd]
+    change mfderiv planeModel (𝓡∂ 4) (extendOpen U f d) x (E (E.symm u))=
+      mfderiv planeModel (𝓡∂ 4) (extendOpen U f d) x (E (E.symm v))
+    rw [E.apply_symm_apply,E.apply_symm_apply]
+    exact huv
+  exact E.symm.injective hpre
+
+def edgeRibbonDomain (δ η : ℝ) : Opens Plane :=
+  ⟨Ioo (-δ) δ ×ˢ Ioo (η/16) (1-η/16),isOpen_Ioo.prod isOpen_Ioo⟩
+
+/-- A complete trimmed edge map, with the old actual nonlinear corners
+on both endpoint plateaus, before transfer to the polynomial lens. -/
+structure CompleteEdgeRibbon {r : ℝ} (η δ : ℝ) (O : Opens X)
+    (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel,𝓡∂ 4⟯ O)
+    (a : NormalBall r) (γ : ℝ→CellBoundary 3)
+    (K₀ K₁ : Plane→X) (params₀ params₁ : Plane→Plane) where
+  map : Plane→X
+  smooth : ContMDiffOn planeModel (𝓡∂ 4) ∞ map (edgeRibbonDomain δ η)
+  rank : ∀ z∈edgeRibbonDomain δ η,Injective (mfderiv planeModel (𝓡∂ 4) map z)
+  edge : ∀ t∈Ioo (η/16) (1-η/16),map (0,t)=normalSlice O T a (γ t)
+  zero : ∀ z∈edgeRibbonDomain δ η,z.2≤η/4 → map z=K₀ (params₀ z)
+  one : ∀ z∈edgeRibbonDomain δ η,1-z.2≤η/4 → map z=K₁ (params₁ z)
+
+end Poincare4D.ActualMatchedWhitneyCollar

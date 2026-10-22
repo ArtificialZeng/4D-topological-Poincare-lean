@@ -1,0 +1,74 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_matched_whitney_collar/source/IntervalCornerRank.lean:70:2: error: unsolved goals
+case left
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+A B : ℝ → X
+src : Plane → Plane
+C : CornerPiece O T Q S a b p A B src
+t : ℝ
+ht : |t| < C.radius
+hA : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ fun q => (q, 0)
+hB : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ fun q => (0, q)
+hn : ∀ᶠ (q : ℝ) in 𝓝 t, |q| < C.radius
+h0 : 0 ∈ Ioo (-2 * C.radius) (2 * C.radius)
+hts : t ∈ Ioo (-2 * C.radius) (2 * C.radius)
+hdA : Injective ⇑((mfderiv% fun q => (q, 0)) t)
+hdB : Injective ⇑((mfderiv% fun q => (0, q)) t)
+heA : (C.map ∘ fun q => (q, 0)) =ᶠ[𝓝 t] A
+heB : (C.map ∘ fun q => (0, q)) =ᶠ[𝓝 t] B
+hU : IsOpen (openSquare C.radius)
+hKs : ∀ z ∈ openSquare C.radius, MDiffAt C.map z
+hrA : Injective ⇑(↑(tangentSpaceCast (𝓡∂ 4) (A t) ((C.map ∘ fun q => (q, 0)) t)) ∘SL mfderiv% A t)
+hrB : Injective ⇑(↑(tangentSpaceCast (𝓡∂ 4) (B t) ((C.map ∘ fun q => (0, q)) t)) ∘SL mfderiv% B t)
+u v : TangentSpace 𝓘(ℝ, ℝ) t
+huv : (mfderiv% A t) u = (mfderiv% A t) v
+⊢ (tangentSpaceCast (𝓡∂ 4) (A t) ((C.map ∘ fun q => (q, 0)) t)) ((mfderiv% A t) v) =
+    (↑(tangentSpaceCast (𝓡∂ 4) (A t) ((C.map ∘ fun q => (q, 0)) t)) ∘SL mfderiv% A t) v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_matched_whitney_collar/source/IntervalCornerRank.lean:75:2: error: unsolved goals
+case right
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+A B : ℝ → X
+src : Plane → Plane
+C : CornerPiece O T Q S a b p A B src
+t : ℝ
+ht : |t| < C.radius
+hA : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ fun q => (q, 0)
+hB : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ fun q => (0, q)
+hn : ∀ᶠ (q : ℝ) in 𝓝 t, |q| < C.radius
+h0 : 0 ∈ Ioo (-2 * C.radius) (2 * C.radius)
+hts : t ∈ Ioo (-2 * C.radius) (2 * C.radius)
+hdA : Injective ⇑((mfderiv% fun q => (q, 0)) t)
+hdB : Injective ⇑((mfderiv% fun q => (0, q)) t)
+heA : (C.map ∘ fun q => (q, 0)) =ᶠ[𝓝 t] A
+heB : (C.map ∘ fun q => (0, q)) =ᶠ[𝓝 t] B
+hU : IsOpen (openSquare C.radius)
+hKs : ∀ z ∈ openSquare C.radius, MDiffAt C.map z
+hrA : Injective ⇑(↑(tangentSpaceCast (𝓡∂ 4) (A t) ((C.map ∘ fun q => (q, 0)) t)) ∘SL mfderiv% A t)
+hrB : Injective ⇑(↑(tangentSpaceCast (𝓡∂ 4) (B t) ((C.map ∘ fun q => (0, q)) t)) ∘SL mfderiv% B t)
+u v : TangentSpace 𝓘(ℝ, ℝ) t
+huv : (mfderiv% B t) u = (mfderiv% B t) v
+⊢ (tangentSpaceCast (𝓡∂ 4) (B t) ((C.map ∘ fun q => (0, q)) t)) ((mfderiv% B t) v) =
+    (↑(tangentSpaceCast (𝓡∂ 4) (B t) ((C.map ∘ fun q => (0, q)) t)) ∘SL mfderiv% B t) v
