@@ -1,0 +1,5 @@
+import EndpointIntersectionConsumer
+set_option pp.universes true
+set_option pp.explicit true
+#check @Poincare4D.ActualEndpointIntersectionCoefficients.originalEndpointIntersectionTarget
+#check @Poincare4D.ActualEndpointIntersectionCoefficients.originalEndpointIntersectionTarget_holds
