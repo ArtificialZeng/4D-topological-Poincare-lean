@@ -1,0 +1,88 @@
+AUDIT	IsolationAudit	Poincare4D.ActualCompactTubeIsolation.auditDescription	false	false	#[]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_2	false	true	#[propext]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationTarget	Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_10	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_7	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_5	false	true	#[propext]
+AUDIT	IsolationTarget	Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_8	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_6	false	true	#[propext]
+AUDIT	IsolationCore	Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationTarget	Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_1	false	true	#[propext]
+AUDIT	IsolationCore	Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationCore	Poincare4D.ActualCompactTubeIsolation.compact_parameter_isolation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_13	false	true	#[propext]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_9	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRaw	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationTarget	Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_11	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_4	false	true	#[propext]
+AUDIT	IsolationRawTarget	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget._proof_12	false	true	#[propext]
+MODULE	IsolationTarget	4
+MODULE	IsolationCore	3
+MODULE	IsolationRawTarget	14
+MODULE	IsolationRaw	1
+MODULE	IsolationAudit	1
+EXACT_CONSUMER	Poincare4D.ActualCompactTubeIsolation.compact_parameter_isolation
+EXACT_CONSUMER	Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget_holds
+EXACT_CONSUMER	Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget_holds
+EXACT_CONSUMER	Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget_holds
+COUNT	23
+PRIVATE	0
+GENERATED	15
+ISOLATION_ALL_OWNED_PRIVATE_GENERATED_STD3_SAFETY_PASS
+ORIGINAL_N3_N4A_ALL_INCOMING_MARKS_RETAINED
+N5_SINGLETON_STILL_INPUT_OLD_FIXED_RADII_FRAMING_CANCELLATION_OPEN
+'Poincare4D.ActualCompactTubeIsolation.compact_parameter_isolation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P],
+  Poincare4D.ActualCompactTubeIsolation.cutTubeIsolationRawTarget :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N}
+    [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [T2Space P] A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2
+    hdome p₃ hk3 η₂ hη₂ η₃ hη₃ =>
+  Exists.casesOn
+    (Poincare4D.ActualMeridianLocalNormalForm.cutTubeRawTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂
+      hη₂ η₃ hη₃)
+    fun C₂ h =>
+    Exists.casesOn h fun C₃ h =>
+      Exists.casesOn h fun H₂ h =>
+        Exists.casesOn h fun lo₃ h =>
+          Exists.casesOn h fun hi₃ h =>
+            Exists.casesOn h fun R₃ h =>
+              Exists.casesOn h fun B₃ h =>
+                Exists.casesOn h fun L h =>
+                  Exists.casesOn h fun Θ₃ h =>
+                    Exists.casesOn h fun hτ h =>
+                      Exists.casesOn h fun hs h =>
+                        And.casesOn h fun hΘ right =>
+                          And.casesOn right fun hχ right =>
+                            And.casesOn right fun hRad right =>
+                              And.casesOn right fun hκ hrest =>
+                                Exists.casesOn hrest fun Oτ h =>
+                                  Exists.casesOn h fun Tτ h =>
+                                    Exists.casesOn h fun Os h =>
+                                      Exists.casesOn h fun Ts h =>
+                                        And.casesOn h fun hTf right =>
+                                          And.casesOn right fun hTs right =>
+                                            And.casesOn right fun hInv hMark =>
+                                              Exists.intro C₂
+                                                (Exists.intro C₃
+                                                  (Exists.intro H₂
+                                                    (Exists.intro lo₃ (Exists.intro hi₃ (Exists.intro R₃ ⋯)))))
