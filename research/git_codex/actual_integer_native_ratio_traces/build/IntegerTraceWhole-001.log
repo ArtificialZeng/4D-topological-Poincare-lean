@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:63:22: error(lean.unknownIdentifier): Unknown identifier `hsigma`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:70:8: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.418` is a value of type
+  ?m.417
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:70:37: error(lean.unknownIdentifier): Unknown identifier `hsigma`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:79:40: error(lean.unknownIdentifier): Unknown identifier `hsigma`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:110:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.413` is a value of type
+  ?m.412
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:121:6: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `?m.391` is a value of type
+  ?m.390
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:142:40: error(lean.unknownIdentifier): Unknown identifier `hsigma`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_ratio_traces/source/IntegerTraceWhole.lean:139:77: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε η : ℝ
+m : ℤ
+U : Set X
+V D0 Vg : Set ActualBoundaryTwistStrip.Plane
+G : Input B' theta room τ ε η m U V D0 Vg
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D : WholeBoundaryIntegerData B e he theta
+sigma : ActualBoundarySection B'.beta ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e)
+D' : ActualIntegerFramingData B'.beta ⋯ ActualWholeWhitneyBoundarySection.complexLens (sameSourceDiskHomeo e) sigma
+u : ↑unitInterval
+z : Circle
+hz : circleFrontier e he z = lowerFrontier ⟨time τ ε (↑u, 0), ⋯⟩
+⊢ ↑(D'.loop z) / ↑(D.integer.loop z) = ↑((nativeBottomRatio G e he D D') u)
