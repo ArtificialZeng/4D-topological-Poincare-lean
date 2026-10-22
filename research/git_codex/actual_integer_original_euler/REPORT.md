@@ -1,0 +1,11 @@
+# Actual original allinteger prescribed Euler change
+
+Official Lean4.35: frozen Target003, Core004, Main001, fully expanded original raw Consumer001 and Audit001 passed. ALL10 declarations across4 mathematical modules,5 generated,0private; current0warnings, std3/safety. All failed attempts preserved. The frozen target remains byte-identical2c0fa77747bf2a8cc6b5cfbaa8bbd3a9d22335817c9230171104d1ce5697f86b.
+
+The real original prescribed NEW-minus-OLD integer is exactly the actual native quotient orientation sign times the integer insertion frequency. Literal arbitrary integer actual patch, actual whole disk Bprime, original theta and same e/he are retained. The explicit input coordinate agreement is genuine ALL-vector old/new agreement over the whole untouched complement, not the desired winding change. Its producer is C1 general matching317b3b6265df28a1e371a8cadbc01f66eebb47c3.
+
+Core consumes real actual traces and main discharges them using bd1cf2f6e3e4e40b105eae51d1687ed6e32b1d61. Native boundary wind is minus orientationSign*m (bec9df8aff2ed4550a3d1880f69540b31297d9cc); the original lower-source excision reverses that rectangle traversal, hence final plus sign. The old baseline reading extends over the entire original rectangle and therefore has winding zero, using RectangleZeroCore. The actual original new/old loop quotient gives integer difference by DeepSeek DS213 4fe45cc35a726fd1194f5ddb4f8e7184d9d1c413. No successful Euler or winding hypothesis is introduced.
+
+This closes integer comparison for arbitrary frequency. Common allm signc4495963 and original uniformparameter producercb27dfff plus produced section9eb2f6c22 and actual matching yield the separate original zero assembly. This theorem alone is not zero framing, a smooth full normal framing, embedded Whitney disks, DET or Poincare. Root actualPatch is a proved geometry adapter, not an abstract certificate assumed from a model.
+
+Selected source/object/receipt/log bindings are in OBJECT_BINDINGS.json; no dependency rebuild. Frozen target compile preceded Core; TARGET_FREEZE administrative record was written after Core work began and states that fact. Scope author is Codex root; an independent bounded semantic review of the whole original zero assembly is separate.
