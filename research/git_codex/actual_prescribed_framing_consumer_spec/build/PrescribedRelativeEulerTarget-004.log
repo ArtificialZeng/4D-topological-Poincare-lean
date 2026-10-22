@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_framing_consumer_spec/source/PrescribedRelativeEulerTarget.lean:132:22: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+⊢ (fun u =>
+      ⟨boundaryBase (sameSourceDiskHomeo e) u,
+        Submodule.Quotient.mk (transportedPrescribedLift B B' theta (circleFrontier e he u))⟩) =
+    (fun p => ⟨frontierBase p, Submodule.Quotient.mk (transportedPrescribedLift B B' theta p)⟩) ∘ circleFrontier e he
+'Poincare4D.ActualPrescribedFramingConsumerSpec.relativeCoordinateMatchingTarget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPrescribedFramingConsumerSpec.prescribedRelativeEulerTarget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
