@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_regular_band/source/PrescribedBandPatch.lean:82:108: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+y : ↑(CappedCylinder ↑U)
+X : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x
+O : Set ↑(CappedCylinder ↑U)
+A : NormalizedPatch g y X O
+hpos : ∀ x ∈ O, 0 < modelSpeed g X x
+x : ↑(CappedCylinder ↑U)
+hx : x ∈ tsupport A.p
+⊢ (NormedSpace.fromTangentSpace (g x)) ((mfderiv% g x) (X x)) = (mfderiv% g x) (X x)
+'Poincare4D.PrescribedBandPatch.exists_normalized_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.PrescribedBandPatch.normalized_rate' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
