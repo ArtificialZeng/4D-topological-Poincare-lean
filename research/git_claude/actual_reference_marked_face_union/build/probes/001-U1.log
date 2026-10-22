@@ -1,0 +1,33 @@
+U1.lean:39:12: error(lean.unknownIdentifier): Unknown identifier `adjunctionHomeomorphOfFibers`
+U1.lean:38:60: error: unsolved goals
+L : Type u_1
+R : Type u_2
+A : Type u_3
+X : Type u_4
+Y : Type u_5
+inst✝⁷ : TopologicalSpace L
+inst✝⁶ : TopologicalSpace R
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : TopologicalSpace Y
+inst✝³ : CompactSpace L
+inst✝² : CompactSpace R
+inst✝¹ : T2Space X
+inst✝ : T2Space Y
+l : A → L
+r : A → R
+a₂ : L → X
+a₃ : R → X
+b₂ : L → Y
+b₃ : R → Y
+ha₂ : Continuous[inst✝⁷, inst✝⁵] a₂
+ha₃ : Continuous[inst✝⁶, inst✝⁵] a₃
+hb₂ : Continuous[inst✝⁷, inst✝⁴] b₂
+hb₃ : Continuous[inst✝⁶, inst✝⁴] b₃
+ia₂ : Injective a₂
+ia₃ : Injective a₃
+ib₂ : Injective b₂
+ib₃ : Injective b₃
+ca : ∀ (x : L) (y : R), a₂ x = a₃ y ↔ ∃ z, l z = x ∧ r z = y
+cb : ∀ (x : L) (y : R), b₂ x = b₃ y ↔ ∃ z, l z = x ∧ r z = y
+⊢ ∃ Q, ∀ (s : L ⊕ R), Q (toUnion a₂ a₃ s) = toUnion b₂ b₃ s
+### exit=1 reason=None peak=4.10GB time=13.6s

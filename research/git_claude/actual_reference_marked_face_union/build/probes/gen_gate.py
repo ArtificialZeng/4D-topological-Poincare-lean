@@ -1,0 +1,11 @@
+S='/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_reference_marked_face_union'
+t=open(S+'/source/OriginalReferenceAdjunctionTarget.lean').read().split('\n')
+pre='\n'.join(t[5:28])
+assert t[138].strip().startswith('∀ {P : Type}') and t[187].strip().startswith('(Ec₂ : StandardHandle 2 3')
+tele='\n'.join(t[138:188])
+assert t[200].strip().startswith('(∀ (Nn : ClosedCell 2)') and t[210].strip().endswith('a₃ (m,w) = Hc 1 (H₂ (L.symm ⟨_,h⟩)).val) ∧')
+f2='\n'.join(t[200:204]); f3='\n'.join(t[204:211])
+body=open(__file__.replace('gen_gate.py','gate_body.txt')).read()
+gate=body.replace('@@PRE@@',pre).replace('@@TELE@@',tele).replace('@@F2@@',f2).replace('@@F3@@',f3)
+open(__file__.replace('gen_gate.py','Gate.lean'),'w').write(gate)
+print('ok')

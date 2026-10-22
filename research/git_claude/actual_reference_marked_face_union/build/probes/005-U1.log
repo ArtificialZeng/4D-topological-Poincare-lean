@@ -1,0 +1,24 @@
+U1.lean:110:4: error: Type mismatch
+  Continuous.prodMk
+    (Continuous.subtype_mk (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_fst))
+      ?m.341)
+    (Continuous.comp (Homeomorph.continuous Kb.symm) continuous_snd)
+[Error pretty printing: (deterministic) timeout at `whnf`, maximum number of heartbeats (300000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+U1.lean:157:4: error: Type mismatch
+  Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd)
+has type
+  Continuous[instTopologicalSpaceProd, ?m.424] ((fun x => ?m.405) • Subtype.val ∘ Prod.snd)
+but is expected to have type
+  Continuous fun p => (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2
+U1.lean:190:36: error: Application type mismatch: The argument
+  Homeomorph.injective Fh hm
+has type
+  (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w) =
+    (m', (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)
+but is expected to have type
+  (m, w) = (m', w)
+in the application
+  congrArg Prod.fst (Homeomorph.injective Fh hm)
+### exit=1 reason=None peak=4.15GB time=19.8s

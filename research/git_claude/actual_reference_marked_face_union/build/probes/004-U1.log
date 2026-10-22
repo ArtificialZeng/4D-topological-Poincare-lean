@@ -1,0 +1,63 @@
+U1.lean:77:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualReferenceFaceUnionProof.kappa₂_pos`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+U1.lean:80:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualReferenceFaceUnionProof.kappa₃_pos`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+U1.lean:85:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualReferenceFaceUnionProof.cellCopy_injective`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+U1.lean:109:4: error: Type mismatch
+  Continuous.prodMk
+    (Continuous.subtype_mk (Continuous.const_smul (Continuous.comp continuous_subtype_val continuous_fst) ?m.328)
+      ?m.335)
+    (Continuous.comp (Homeomorph.continuous Kb.symm) continuous_snd)
+[Error pretty printing: (deterministic) timeout at `whnf`, maximum number of heartbeats (300000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+U1.lean:129:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualReferenceFaceUnionProof.inFace_lower`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+U1.lean:156:4: error: Type mismatch
+  Continuous.const_smul (Continuous.comp continuous_subtype_val continuous_snd) ?m.424
+has type
+  Continuous[instTopologicalSpaceProd, ?m.419] (?m.424 • Subtype.val ∘ Prod.snd)
+but is expected to have type
+  Continuous fun p => (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2
+U1.lean:177:48: error: Application type mismatch: The argument
+  congrArg Subtype.val h1
+has type
+  ↑⟨C₃.scales.cut.allCellMap
+          ⟨Sum.inl p₃,
+            ↑(Θ₃.symm
+                ((Fh ((m, w).1, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑(m, w).2)).1,
+                  ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑(m, w).2, ⋯⟩))⟩,
+        ⋯⟩ =
+    ↑⟨C₃.scales.cut.allCellMap
+          ⟨Sum.inl p₃,
+            ↑(Θ₃.symm
+                ((Fh
+                      ((m', w').1,
+                        (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑(m', w').2)).1,
+                  ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑(m', w').2, ⋯⟩))⟩,
+        ⋯⟩
+but is expected to have type
+  C₃.scales.cut.allCellMap ?m.405 = C₃.scales.cut.allCellMap ?m.406
+in the application
+  CutFamily.allCellMap_injective C₃.scales.cut (congrArg Subtype.val h1)
+### exit=1 reason=None peak=4.14GB time=22.4s
