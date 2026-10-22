@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/source/ActualCornerSmooth.lean:87:25: error: Invalid projection: Type of
+  hz
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/source/ActualCornerSmooth.lean:84:91: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+p : X
+C : ActualCornerChart O T Q S a b p
+α β : ℝ → X
+hα : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ α
+hβ : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ β
+δ : ℝ
+f : ℝ × ℝ → X
+hf : PrescribedPatchData O T Q S a b C α β δ f
+i : Fin 2
+⊢ ContDiffOn ℝ ∞ (fun z => coordinateNormalVector O T Q S a b C α β z i) (openSquare δ)

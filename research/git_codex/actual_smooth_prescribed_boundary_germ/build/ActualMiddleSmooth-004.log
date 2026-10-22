@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/source/ActualMiddleSmooth.lean:75:31: error(lean.invalidField): Invalid field `contMDiffAt`: The environment does not contain `Exists.contMDiffAt`, so it is not possible to project the field `contMDiffAt` from an expression
+  ContDiff.comp (ContinuousLinearMap.contDiff M) hw
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ (⇑M ∘ w) p
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/source/ActualMiddleSmooth.lean:64:99: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+a : NormalBall r
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+w : ℝ → E2
+hw : ContDiff ℝ ∞ w
+L : TangentSpace 𝓘(ℝ, E2) a ≃L[ℝ] TangentSpace 𝓘(ℝ, E2) ↑a := openInclusionDerivative (normalBallOpen r) a
+hn : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2).tangent ∞ fun t => ⟨a, L.symm (w t)⟩
+⊢ ContMDiff 𝓘(ℝ, ℝ) JFour.tangent ∞ fun t => ⟨normalSlice O T a (γ t), tubeCoordinateLift O T a (γ t) (w t)⟩
