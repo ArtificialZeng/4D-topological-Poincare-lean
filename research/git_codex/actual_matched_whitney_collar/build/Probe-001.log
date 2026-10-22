@@ -1,0 +1,59 @@
+Poincare4D.NormalTubeParallelTransversality.normalSlice_smooth {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct r) ↥O ↑⊤)
+  (a : NormalBall r) :
+  ContMDiff (modelWithCornersSelf ℝ E2) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) (normalSlice O T a)
+Poincare4D.NormalTubeParallelTransversality.normalSlice {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct r) ↥O ↑⊤)
+  (a : NormalBall r) (u : DifferentialGeometry.Topology.CellBoundary 3) : X
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_matched_whitney_collar/source/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown identifier `normalSliceSmooth`
+Poincare4D.ActualMatchedWhitneyCollar.regular_neighborhood_in_actual_chart {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ}
+  (O : TopologicalSpace.Opens X)
+  (T : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct s) ↥Q ↑⊤)
+  (a : NormalBall r) (b : NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p)
+  (F : Poincare4D.ActualMatchedWhitneyCollar.Plane → X) {U : Set Poincare4D.ActualMatchedWhitneyCollar.Plane}
+  (hU : IsOpen U)
+  (hF : ContMDiffOn Poincare4D.WholeWhitneyCollar.planeModel (modelWithCornersEuclideanHalfSpace 4) (↑⊤) F U)
+  {x : Poincare4D.ActualMatchedWhitneyCollar.Plane} (hx : x ∈ U) (hCx : F x ∈ C.chart.source)
+  (hr : Function.Injective ⇑(mfderiv% F x)) :
+  ∃ V, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, Function.Injective ⇑(mfderiv% F y)
+Poincare4D.WholeWhitneyCollar.CornerPiece.patch {X : Type} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S : Diffeomorph NormalProductModel (modelWithCornersEuclideanHalfSpace 4) (NormalSphereProduct s) ↥Q ↑⊤}
+  {a : NormalBall r} {b : NormalBall s} {p : X} {A B : ℝ → X}
+  {source : Poincare4D.WholeWhitneyCollar.Plane → Poincare4D.WholeWhitneyCollar.Plane}
+  (self : Poincare4D.WholeWhitneyCollar.CornerPiece O T Q S a b p A B source) :
+  Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b self.chart A B self.radius self.map
+ContMDiff.subtypeVal_comp_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] [ChartedSpace H M] [ChartedSpace H' M'] (U : TopologicalSpace.Opens M') (f : M → ↥U) :
+  ContMDiff I I' (↑⊤) (Subtype.val ∘ f) ↔ ContMDiff I I' (↑⊤) f
+ContMDiff.prodMk.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_11, u_12, u_13} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_12} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_13} [TopologicalSpace N']
+  [ChartedSpace G' N'] {n : WithTop ℕ∞} {f : M → M'} {g : M → N'} (hf : ContMDiff I I' n f) (hg : ContMDiff I J' n g) :
+  ContMDiff I (I'.prod J') n fun x => (f x, g x)
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_matched_whitney_collar/source/Probe.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `mfderiv_congr_of_eventuallyEq`
+ContinuousLinearMap.isOpen_injective.{u, v, w} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type v}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type w} [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace 𝕜]
+  [FiniteDimensional 𝕜 E] : IsOpen {L | Function.Injective ⇑L}

@@ -1,0 +1,7 @@
+import GenericMatchedCollar
+#check Poincare4D.ActualMatchedWhitneyCollar.actualMatchedCollarTarget_holds
+#check Poincare4D.ActualMatchedWhitneyCollar.actualMatchedFillingTarget_holds
+#check Poincare4D.ActualMatchedWhitneyCollar.wholeWhitneyCollarTarget_holds
+#check Poincare4D.ActualMatchedWhitneyCollar.wholeWhitneyFillingTarget_holds
+#check Poincare4D.ActualMatchedWhitneyCollar.original_raw_whole_collar
+#check Poincare4D.ActualMatchedWhitneyCollar.original_raw_whole_filling
