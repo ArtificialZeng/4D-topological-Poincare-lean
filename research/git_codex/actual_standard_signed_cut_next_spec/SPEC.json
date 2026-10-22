@@ -1,0 +1,541 @@
+{
+  "schema_version": 1,
+  "status": "SPEC_READY_NOT_PROVED",
+  "purpose": "Exact next proof consumer, no active-author review or route/progress changes",
+  "author_role": "Codex bounded source-interface audit under parent dispatch",
+  "owned_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_standard_signed_cut_next_spec",
+  "recommended_proof_scope": "research/git_codex/actual_finite_round_room_transport",
+  "dispatch_priority": "Prove finite round translation germs first; do not require a full isotopy or circular-to-PL library",
+  "raw_target": {
+    "suggested_name": "actualFiniteRoundRoomTransportTarget",
+    "suggested_namespace": "Poincare4D.ActualFiniteRoundRoomTransport",
+    "lean_shape_uncompiled": "∀ (m : ℕ) (R amax : ℝ), 0 < R → 0 < amax →\n  ∀ (p q : Fin m → ℂ), Function.Injective p → Function.Injective q →\n  (∀ i, p i ∈ Metric.ball 0 R) → (∀ i, q i ∈ Metric.ball 0 R) →\n  ∃ (a : ℝ) (f : ℂ ≃ₘ[ℝ] ℂ) (J : Set ℂ),\n    0 < a ∧ a < amax ∧ IsCompact J ∧ J ⊆ Metric.ball 0 R ∧\n    Set.EqOn f id Jᶜ ∧ Set.EqOn f.symm id Jᶜ ∧\n    (∀ i u, ‖u‖ ≤ a → f (p i + u) = q i + u) ∧\n    (∀ i, Metric.closedBall (p i) a ⊆ Metric.ball 0 R) ∧\n    (∀ i, Metric.closedBall (q i) a ⊆ Metric.ball 0 R) ∧\n    Pairwise (fun i j => Disjoint (Metric.closedBall (p i) a) (Metric.closedBall (p j) a)) ∧\n    Pairwise (fun i j => Disjoint (Metric.closedBall (q i) a) (Metric.closedBall (q j) a))",
+    "must_freeze_before_proof": true,
+    "no_success_input": [
+      "room maps",
+      "desired diffeomorphism",
+      "path transport certificate",
+      "isotopy certificate",
+      "standard plumbing homeomorphism"
+    ],
+    "output_radius_chosen_after_maps": true,
+    "empty_configuration": "identity map, any sufficiently small positive output radius"
+  },
+  "primary_existing_supplier": {
+    "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/Translation.lean",
+    "name": "Diffeomorph.exists_isotopy_translation_in_open",
+    "namespace_source_line": 75,
+    "raw_inputs": [
+      "finite-dimensional real normed E",
+      "compact K",
+      "open U",
+      "v:E",
+      "every x+t*v with x in K and t in [0,1] lies in U"
+    ],
+    "actual_outputs": [
+      "jointly smooth H and inverse",
+      "H 0=id",
+      "H t x=x+t*v on [0,1] x K",
+      "common compact support J subset U",
+      "both maps identity on complement of J"
+    ]
+  },
+  "bounded_proof_recipe": [
+    "Prove local exact round translation using existing Translation supplier and a short-segment estimate; no path-success raw input.",
+    "Prove compact-supported exact-translation germ point transport on an open preconnected planar region via the existing AmbientPointMove open/closed reachability pattern, or a proved finite path subdivision.",
+    "Derive finite-punctured-ball connectedness from Mathlib countable-complement rank>1 theorem transported by plane-to-ball homeomorphism; this is an internal adapter, not a final raw premise.",
+    "Choose finitely many distinct parking points in the ball disjoint from all source/target points. Handle Fin 0 explicitly.",
+    "Move original points to parking points one at a time, with support avoiding all other currently occupied points. Each untouched point has a neighborhood fixed since support is compact and excludes it.",
+    "Move parking points to targets one at a time, again protecting all other currently occupied points. Targets overlapping original sources are now harmless.",
+    "Compose only finitely many actual diffeomorphisms; union supports remains compact inside ball. Preserve eventual literal translation germs and then choose one positive radius below all germ/room/separation bounds and amax."
+  ],
+  "exact_round_consumers": [
+    "image of each closed source ball of output radius a is the corresponding closed target ball",
+    "every sphere parameter u of norm a obeys f(p_i+u)=q_i+u",
+    "product with identity normal disk retains every (u,w) trace parameter",
+    "entire outer circle and a neighborhood fixed"
+  ],
+  "original_cut_comparison": {
+    "root_commit": "3e2a1d50e3ae9ad38d8df491de16931bdf849dd9",
+    "existing_same_r_realization": "PROVED_UPSTREAM; not recompiled here",
+    "same_packet_rule": "Call prescribed realized-cut consumer on exact normalized Gprime, not another existential G",
+    "source_disk": "Generic compact or contractible S is not a disk; original A/D retains actual complex lens and same e",
+    "required_homeomorphism": "ActualCutAdjunction Gprime r ha ≃ₜ FiniteKinkPlumbing.Space sign",
+    "actual_embedding": "R.realization ∘ R.cut ∘ Qstd.symm",
+    "normal_radius": "r/2, not r",
+    "marks": "all full closed normal-disk parameters, including rim"
+  },
+  "remaining_adapter_leaves": [
+    {
+      "id": "source_boundary_germ",
+      "status": "MISSING",
+      "contract": "SAME lens/e boundary-preserving disk comparison with controlled round local germs at finite original centers; local reflection must be derived and tracked, not selected as identity without proof"
+    },
+    {
+      "id": "radial_conjugacy",
+      "status": "MISSING",
+      "contract": "Common plane homeomorphism psi maps both b=r/2 to 1/8 and a to 1/4; commutes with conjugation so psi×psi commutes with signedSwap; do not use incompatible independent linear scalings"
+    },
+    {
+      "id": "local_original_quotient",
+      "status": "MISSING",
+      "contract": "Actual stepAt/EqvGen local quotient equals signed closed-port quotient in both directions; exact left/right generator equations"
+    },
+    {
+      "id": "full_marked_cut",
+      "status": "MISSING",
+      "contract": "Outside and local homeomorphisms commute with the SAME full trace equivalence; use existing adjunctionHomeomorph; full original frontier law"
+    },
+    {
+      "id": "old_H_retention",
+      "status": "AWAIT_SEPARATE_SUPPLIER",
+      "contract": "For original pre-normalization H marking, consume actual K identity on every frontier base × closed normal disk point"
+    },
+    {
+      "id": "corrected_attachment",
+      "status": "MISSING_ORIGINAL_GEOMETRIC_COMPARISON",
+      "contract": "Raw outerMark versus correctedMark differs by explicit whole solid-torus phase twist; no zero-framing inferred from center/range equality"
+    },
+    {
+      "id": "filled_pair",
+      "status": "EXISTING_MODEL_ONLY",
+      "contract": "ArbitraryFinite finitePair theorem applies to actual Filled sign with zero-kink children, not bare FiniteKinkPlumbing.Space sign; original child-map matching still required"
+    }
+  ],
+  "corrected_mark": {
+    "correction": "(-2:Z) * sum_k (if sign k then -1 else 1)",
+    "definition": "correctedMark sign = outerMark sign ∘ markingTwist sign",
+    "normal_formula": "phase(circleCoordinate z)^(correction sign) * w",
+    "required_parameter_transfer": "omega.symm ∘ markingTwist sign",
+    "existing_attachment_reparameterization": "raw child with parent explicitAttachMap ∘ markingTwist.symm; fixes pieces pointwise"
+  },
+  "reuse_limits": {
+    "PL_family": "existing finite IsPLBall room relocation and positive inner-boundary extension; no claim literal round balls/lens satisfy IsPLBall",
+    "localized_standard_blocks": "only existing standard block placement, not arbitrary original-source transport",
+    "source_search": "bounded named APIs only; not a global nonexistence census"
+  },
+  "validation": {
+    "lean_compiles_run": 0,
+    "proof_objects_rebuilt": 0,
+    "dependency_banks_hashed": 0,
+    "selected_source_hashes": 29,
+    "root_source_frozen_comparison": true,
+    "active_author_sources_read": false,
+    "author_sources_edited": false,
+    "models_launched": 0,
+    "global_freedman_expert_semantics": "NOT_REVIEWED",
+    "full_theorem": "INCOMPLETE"
+  },
+  "snapshot": {
+    "recorded_utc": "2026-10-22T10:31:44.824490+00:00",
+    "cd_head_at_record": "86e8075a51eab50ab51e89063bd5be8f01115908",
+    "integration_head_at_record": "7d7afed62c4ceaa30e41686c17166ac6c353124d"
+  },
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_normalized_packet_spec/REPORT.md",
+      "sha256": "5eb3b50c1cc72492583a1d3e060683b86fdfd0f76a2e480b2f64c4b83479d63e",
+      "bytes": 16206,
+      "declaration_lines": {
+        "Leaf F": [
+          3,
+          13
+        ],
+        "Leaf B": [
+          87
+        ],
+        "Leaf G": [
+          121
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_realized_plumbing_cut/source/RealizedCutTarget.lean",
+      "sha256": "b27c15097a868b913c25629c30400b3458c88f9c0c75f182e0afd7725d4382df",
+      "bytes": 3019,
+      "declaration_lines": {
+        "structure RealizedCut": [
+          19
+        ],
+        "def actualRealizedCutTarget": [
+          34
+        ]
+      },
+      "frozen_commit": "3e2a1d50e3ae9ad38d8df491de16931bdf849dd9",
+      "matches_frozen_commit": true
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_realized_plumbing_cut/source/RealizedCutCore.lean",
+      "sha256": "8e4d3855aad6718dca65a22ecf5a31f9f96146e2c19cda2be58239e39a7aff7f",
+      "bytes": 3836,
+      "declaration_lines": {
+        "theorem actualRealizedCutTarget_holds": [
+          18
+        ]
+      },
+      "frozen_commit": "3e2a1d50e3ae9ad38d8df491de16931bdf849dd9",
+      "matches_frozen_commit": true
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_realized_plumbing_cut/source/RealizedCutADTarget.lean",
+      "sha256": "dd2ad09285e8f794c2c498d73cf55174adea908d84f43fca0b4592f0d1516071",
+      "bytes": 3505,
+      "declaration_lines": {
+        "def originalADRealizedCutTarget": [
+          27
+        ]
+      },
+      "frozen_commit": "3e2a1d50e3ae9ad38d8df491de16931bdf849dd9",
+      "matches_frozen_commit": true
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_realized_plumbing_cut/source/RealizedCutADConsumer.lean",
+      "sha256": "9ac68918352b73c30d9ecbcaa5f983e1cb68eebce999912f543207b19e404be5",
+      "bytes": 4193,
+      "declaration_lines": {
+        "theorem originalADRealizedCutTarget_holds": [
+          28
+        ],
+        "theorem expanded_original_AD_realized_cut_consumer": [
+          37
+        ]
+      },
+      "frozen_commit": "3e2a1d50e3ae9ad38d8df491de16931bdf849dd9",
+      "matches_frozen_commit": true
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutDefinitions.lean",
+      "sha256": "84d2ec6d47ff9d0aa375a578444260cc36234b1a6735d90a2d27e3e8b4db80ac",
+      "bytes": 6468,
+      "declaration_lines": {
+        "def stepAt": [
+          29
+        ],
+        "structure CutRadius": [
+          35
+        ],
+        "def OutsideBase": [
+          39
+        ],
+        "def originalBoundaryOutside": [
+          125
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutConfinement.lean",
+      "sha256": "52d8484964ae48a9581b6d2317cfe39fc29da0a4cc2f2b0c7a88286232d6e01f",
+      "bytes": 5963,
+      "declaration_lines": {
+        "theorem actual_finite_confinement": [
+          85
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutHomeomorphism.lean",
+      "sha256": "2a467602c5011f8374d872fc8f905390cac32e9831ba17dd69838ddbb8c390de",
+      "bytes": 4120,
+      "declaration_lines": {
+        "def actualCutHomeomorph": [
+          65
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionConsumers.lean",
+      "sha256": "c57bc6be2a66d86d79ef9953f8115512ee584dca063750f33418bbf22ddc16c0",
+      "bytes": 8439,
+      "declaration_lines": {
+        "theorem comparison_inverse_frontier": [
+          34
+        ],
+        "def sourceLensHomeo": [
+          58
+        ],
+        "def sameSourceDiskHomeo": [
+          72
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whole_boundary_integer/source/WholeBoundaryParameter.lean",
+      "sha256": "c10d3128e181b891b09f794b407b424d8fe1d6934878919ae865b05cca5e0987",
+      "bytes": 3305,
+      "declaration_lines": {
+        "theorem circleFrontier_surjective": [
+          20
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/Translation.lean",
+      "sha256": "945aa7547d705b476e707fa629fb5af30ef097052ff2025d36a2e38272db92d3",
+      "bytes": 12565,
+      "declaration_lines": {
+        "theorem exists_isotopy_translation_in_open": [
+          75
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PiecewiseLinear/AmbientPointMove.lean",
+      "sha256": "f64fc0721871eb7294c0ca110d72d0496d782143b84c1a5c84fc14173d6dc51f",
+      "bytes": 7641,
+      "declaration_lines": {
+        "theorem exists_isPLHomeomorphOn_map_point_eqOn_compl": [
+          41
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PiecewiseLinear/ManifoldPointTransport.lean",
+      "sha256": "a7e12b7474c5ecb70ef556fa0570a2f5c7adf8233358c9e41e04e79c6f91accf",
+      "bytes": 5346,
+      "declaration_lines": {
+        "theorem exists_isPL_homeomorph_map_point_eqOn_compl": [
+          57
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Connected.lean",
+      "sha256": "5a6b8cdfb0ec0a182f1b664343a144f1ec55f0f61adcd112913466c8b9f43638",
+      "bytes": 11832,
+      "declaration_lines": {
+        "theorem Set.Countable.isPathConnected_compl_of_one_lt_rank": [
+          45
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Ball/Homeomorph.lean",
+      "sha256": "dde56c5efee4fcbd100796b74d7526da05809c434b960d3405929a832c61c5cf",
+      "bytes": 6538,
+      "declaration_lines": {
+        "def Homeomorph.unitBall": [
+          98
+        ],
+        "def univBall": [
+          125
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/PlanarGermIsotopy.lean",
+      "sha256": "39032c3f6f771d52339dbb0c1e10e993c4a49df908913d2362597fedd987aa4e",
+      "bytes": 6096,
+      "declaration_lines": {
+        "theorem exists_isotopy_linearizing_germ_in_ball": [
+          40
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PiecewiseLinear/PlanarDiskFamilyMove.lean",
+      "sha256": "2f605a2dba67ee582f68cb79a1f1a2273d36b882b098bc44cf515bcad23e634b",
+      "bytes": 9547,
+      "declaration_lines": {
+        "theorem exists_isPLHomeomorphOn_map_disk_family_eqOn_compl": [
+          63
+        ],
+        "theorem exists_isPLHomeomorphOn_holed_disk_eqOn_outer_boundary": [
+          133
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PiecewiseLinear/HoledDiskBoundaryExtension.lean",
+      "sha256": "09fe0a6d4791def9b89365606bc2f8cf66a6fbd2d608447348bea1d098ff3101",
+      "bytes": 6630,
+      "declaration_lines": {
+        "theorem exists_isPLHomeomorphOn_holed_disk_with_boundary_extension": [
+          93
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Attachment/Homeomorph.lean",
+      "sha256": "84fa6fa56d6cdb3d72aac1ee1ea9d9d80db0990b48749196de0392b46829fea2",
+      "bytes": 3997,
+      "declaration_lines": {
+        "def adjunctionHomeomorph": [
+          38
+        ],
+        "theorem adjunctionHomeomorph_lower": [
+          79
+        ],
+        "theorem adjunctionHomeomorph_cell": [
+          87
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/KinkyPlumbing.lean",
+      "sha256": "a27ea9f99dc9930df7c2024710f1d8cc06b59a7ed13743c7baf4a2c8045c979e",
+      "bytes": 24016,
+      "declaration_lines": {
+        "def planeTwist": [
+          39
+        ],
+        "def signedSwap": [
+          51
+        ],
+        "def closedPlumbingHomeomorph": [
+          406
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/GlobalSelfPlumbing.lean",
+      "sha256": "039f61af984a68891184bae6e1f515849907ffe84e97b02307f2895a3521a0d2",
+      "bytes": 13857,
+      "declaration_lines": {
+        "abbrev LocalPatch": [
+          115
+        ],
+        "def localPorts": [
+          163
+        ],
+        "abbrev portRadius": [
+          26
+        ],
+        "abbrev normalRadius": [
+          27
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkPorts.lean",
+      "sha256": "599bb099df03ed4703cdd8fcc95a4d6c173ba41d4a651f9796fa346948bff983",
+      "bytes": 7810,
+      "declaration_lines": {
+        "def centerReal": [
+          13
+        ],
+        "def outerRadius": [
+          15
+        ],
+        "def outerMark": [
+          160
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkQuotient.lean",
+      "sha256": "edc9dd33334377078a6994b6f84d542ef0be8a764ea0e5f23ef6b97037b65712",
+      "bytes": 7013,
+      "declaration_lines": {
+        "abbrev Space": [
+          42
+        ],
+        "def outerMark": [
+          92
+        ],
+        "theorem port_coherence": [
+          76
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkMarkedAttachment.lean",
+      "sha256": "2a8e7320e40dd1700290a01e705547c651da80206fd6612e096926392d886ca3",
+      "bytes": 8581,
+      "declaration_lines": {
+        "abbrev Space": [
+          45
+        ],
+        "theorem coherence": [
+          59
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteCorrectedOuterMark.lean",
+      "sha256": "8ae0493e990f10491274320f73e159c322aa349a8915bcd3420c85394d826bc9",
+      "bytes": 8320,
+      "declaration_lines": {
+        "def correction": [
+          21
+        ],
+        "def markingTwist": [
+          32
+        ],
+        "def correctedMark": [
+          61
+        ],
+        "theorem correctedMark_product_formula": [
+          68
+        ],
+        "theorem correctedMark_center": [
+          76
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/Freedman/Casson/FiniteCancellation/ExplicitCorrectedAttachment.lean",
+      "sha256": "a5ec2926b80a6ca83f09ec6cd2ca964dd7cd0451f21e79c161f4a0acf9a88b39",
+      "bytes": 14558,
+      "declaration_lines": {
+        "def explicitAttachMap": [
+          19
+        ],
+        "def inverseTwistedAttachMap": [
+          84
+        ],
+        "abbrev CorrectedNext": [
+          91
+        ],
+        "theorem corrected_coherence": [
+          147
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/Freedman/Casson/FiniteCancellation/FiniteMarkedPairBase.lean",
+      "sha256": "425d39484330974cd20efff1bee8a7d236102c805be3a69278f71110137220f9",
+      "bytes": 4438,
+      "declaration_lines": {
+        "abbrev Filled": [
+          15
+        ],
+        "def outerIn": [
+          25
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/Freedman/Casson/FiniteCancellation/FiniteMarkedPair.lean",
+      "sha256": "3eab4c6bd1097bdcafe4eb9ad69dfe974fa270c68f84739fda403dbbbd935d3e",
+      "bytes": 15908,
+      "declaration_lines": {
+        "theorem finitePair_outer": [
+          309
+        ],
+        "theorem exists_actual_finite_marked_pair": [
+          321
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/Freedman/Casson/FiniteCancellation/LocalizedKinkBlocks.lean",
+      "sha256": "7261ea654fb829470b6f99144f70da76a2bdaf46d46a3051b29784d1225f4e25",
+      "bytes": 9814,
+      "declaration_lines": {
+        "def blockBase": [
+          98
+        ],
+        "def blockOutside": [
+          187
+        ],
+        "theorem blockOutside_port": [
+          195
+        ]
+      }
+    }
+  ],
+  "artifact_manifest": {
+    "REPORT.md": "ef801ef8e4e044454693fa0f98243c5a58314aa4cbca75e7241a050ce1d9807e",
+    "SPEC.json": "SELF_EXCLUDED; exact bytes bound by scoped Git commit"
+  }
+}
