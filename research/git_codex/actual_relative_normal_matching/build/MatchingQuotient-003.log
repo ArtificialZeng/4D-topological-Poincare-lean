@@ -1,0 +1,10 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:50:2: error: Type mismatch: After simplification, term
+  Submodule.quotEquivOfEq_mk (↑(mfderiv% d1 z)).range (↑(mfderiv% d0 z)).range hP v
+ has type
+  @Eq (TangentSpace JFour (d1 z) ⧸ (↑(mfderiv% d0 z)).range)
+    (((↑(mfderiv% d1 z)).range.quotEquivOfEq (↑(mfderiv% d0 z)).range hP) (Submodule.Quotient.mk v))
+    (Submodule.Quotient.mk v)
+but is expected to have type
+  @Eq (DiskNormalQuotient d0 z)
+    ((id (fun hd => (↑(mfderiv% d1 z)).range.quotEquivOfEq (↑(mfderiv% d0 z)).range ⋯) ⋯) (Submodule.Quotient.mk v))
+    (Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) v))

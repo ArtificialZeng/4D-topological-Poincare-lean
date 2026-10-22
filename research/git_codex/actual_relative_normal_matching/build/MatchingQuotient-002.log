@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:48:39: error: don't know how to synthesize placeholder for argument `h`
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+z : ℂ
+hg : d1 =ᶠ[𝓝 z] d0
+v : TangentSpace JFour (d1 z)
+⊢ (↑(mfderiv% d1 z)).range = (↑(mfderiv% d0 z)).range
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:46:72: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+z : ℂ
+hg : d1 =ᶠ[𝓝 z] d0
+v : TangentSpace JFour (d1 z)
+⊢ (have hd := ⋯;
+      id (fun hd => (↑(mfderiv% d1 z)).range.quotEquivOfEq (↑(mfderiv% d0 z)).range ⋯) hd)
+      (Submodule.Quotient.mk v) =
+    Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) v)

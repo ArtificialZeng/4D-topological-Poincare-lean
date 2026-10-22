@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingSmooth.lean:72:2: error: Tactic `apply` failed: could not unify the conclusion of `contMDiffAt_subtype_iff.mp`
+  ContMDiffAt ?m.578 ?m.586 ?m.591 ?m.605 ↑?m.606
+with the goal
+  ContMDiffAt IPlane IPlane ∞ (comparisonColumn C0 C1 i) z
+
+Note: The full type of `contMDiffAt_subtype_iff.mp` is
+  ContMDiffAt ?m.578 ?m.586 ?m.591 (fun x => ?m.605 ↑x) ?m.606 → ContMDiffAt ?m.578 ?m.586 ?m.591 ?m.605 ↑?m.606
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+hd0 : ContMDiff IPlane JFour ∞ d0
+hd1 : ContMDiff IPlane JFour ∞ d1
+K : Set ℂ
+C0 : SmoothNormalCoordinateData d0 hd0 K
+C1 : SmoothNormalCoordinateData d1 hd1 K
+i : Fin 2
+z : ℂ
+hz : z ∈ equalityRoom C0 C1
+w : (y : ℂ) → TangentSpace JFour (d0 y) := fun y => (tangentSpaceCast JFour (d1 y) (d0 y)) (C1.frame i y)
+hw : ContMDiffAt IPlane JFour.tangent ∞ (fun y => ⟨d0 y, (tangentSpaceCast JFour (d1 y) (d0 y)) (C1.frame i y)⟩) z
+this✝² : ChartedSpace ℂ ↑↑C0.room.omega := openRoomChartedSpace C0.room.omega
+this✝¹ : FiberBundle ℂ (NormalFiber d0 ↑C0.room.omega) := normalFiberBundle hd0 (↑C0.room.omega) C0.charts
+this✝ : VectorBundle ℝ ℂ (NormalFiber d0 ↑C0.room.omega) := normalVectorBundle hd0 (↑C0.room.omega) C0.charts
+this : ContMDiffVectorBundle ∞ ℂ (NormalFiber d0 ↑C0.room.omega) IPlane :=
+  quotient_contMDiffVectorBundle hd0 C0.room.omega C0.charts
+hq : ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun y => ⟨y, Submodule.Quotient.mk (w ↑y)⟩) ⟨z, ⋯⟩
+hh : ContMDiffAt IPlane IPlane ∞ (fun y => (basisCoordinate (C0.basis y)) (Submodule.Quotient.mk (w ↑y))) ⟨z, ⋯⟩
+⊢ ContMDiffAt IPlane IPlane ∞ (comparisonColumn C0 C1 i) z

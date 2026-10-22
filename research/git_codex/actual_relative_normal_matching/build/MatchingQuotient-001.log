@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:41:46: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.range`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:47:39: error: don't know how to synthesize placeholder for argument `h`
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+z : ℂ
+hg : d1 =ᶠ[𝓝 z] d0
+v : TangentSpace JFour (d1 z)
+⊢ (↑(mfderiv% d1 z)).range = (↑(mfderiv% d0 z)).range
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:46:72: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+z : ℂ
+hg : d1 =ᶠ[𝓝 z] d0
+v : TangentSpace JFour (d1 z)
+⊢ (germQuotientEquiv z hg) (Submodule.Quotient.mk v) = Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) v)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:78:30: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:71:63: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+hd0 : ContMDiff IPlane JFour ∞ d0
+hd1 : ContMDiff IPlane JFour ∞ d1
+K : Set ℂ
+C0 : SmoothNormalCoordinateData d0 hd0 K
+C1 : SmoothNormalCoordinateData d1 hd1 K
+z : ℂ
+hz : z ∈ equalityRoom C0 C1
+c : ℂ
+⊢ ((c.re •
+        if h : z ∈ C0.room.omega then
+          (basisCoordinate (C0.basis ⟨z, ⋯⟩))
+            (Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) (C1.frame 0 z)))
+        else 0) +
+      c.im •
+        if h : z ∈ C0.room.omega then
+          (basisCoordinate (C0.basis ⟨z, ⋯⟩))
+            (Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) (C1.frame 1 z)))
+        else 0) =
+    c.re •
+        (basisCoordinate (C0.basis ⟨z, ⋯⟩))
+          (Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) (C1.frame 0 z))) +
+      c.im •
+        (basisCoordinate (C0.basis ⟨z, ⋯⟩))
+          (Submodule.Quotient.mk ((tangentSpaceCast JFour (d1 z) (d0 z)) (C1.frame 1 z)))
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:78:30: warning: This simp argument is unused:
+  dif_pos hz.1.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [comparisonColumn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_normal_matching/source/MatchingQuotient.lean:94:73: error: unsolved goals
+case hz
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d0 d1 : ℂ → X
+hd0 : ContMDiff IPlane JFour ∞ d0
+hd1 : ContMDiff IPlane JFour ∞ d1
+K : Set ℂ
+C0 : SmoothNormalCoordinateData d0 hd0 K
+C1 : SmoothNormalCoordinateData d1 hd1 K
+z : ℂ
+hz : z ∈ equalityRoom C0 C1
+v : TangentSpace JFour (d0 z)
+⊢ z ∈ equalityRoom C0 C1
