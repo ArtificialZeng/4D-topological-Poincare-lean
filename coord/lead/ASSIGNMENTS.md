@@ -1,3 +1,8 @@
+# Current ownership — 2026-10-22T08:51:11.374573+00:00
+
+CLI1: SAME actual cut homeomorphism, scope actual_original_plumbing_cut_presentation, PID36727. CLI4: actual supported source-room plumbing normalization, scope actual_supported_plumbing_isotopy, PID34516. Claude Casson: original corrected depth1-to2 seam, SAME actual_three_stage_smooth_atlas scope; old CP2/3/4 sealed. Claude W11: actual cut-level tube/local meridian normal form, NEW actual_meridian_local_normal_form scope. Root: cooriented boundary V2 delivered, exact future standard-pair orientation/finite-point specifications under bounded source audit; no duplicate author. DeepSeek/CLI2/CLI3 idle preserved suppliers. Current Git tasks and monitoring.actual_workers are authoritative.
+
+---
 # Actual live assignments — 2026-10-22T07:55:45.460154+00:00
 
 - Codex CLI1: CX-CODEX1-ACTUAL-PLUMBING-COLLISIONS, codex/research/git_codex/actual_plumbing_collision_classification, PID28516; collision and quotient actual consumers compiled, all-owned gate/seal active. Owns BOTH collisions and quotient; do not duplicate.
