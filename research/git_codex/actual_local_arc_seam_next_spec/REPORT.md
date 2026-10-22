@@ -4,9 +4,27 @@ Bounded successor specification, not a re-review or proof. Existing outside-seam
 
 ## Immediate coherent task
 
-Continue in the SAME author's `actual_three_stage_smooth_atlas` scope, preserving every frozen old file. Construct genuine crossing charts over the ORIGINAL local arc `0 < tau < 1/2`, using an explicit inward regularization of the original parent coordinates. Carry them into the already constructed outside-seam atlas using its `LocalFamily` machinery. Then handle both original path junctions, `tau=1/2` and `tau=0=1`, and discharge the existing `seamAtlasTarget` below.
+Continue in the SAME author's `actual_three_stage_smooth_atlas` scope, preserving every frozen old file. **This immediate packet is ONLY the actual parent half-collar below.** The original local-arc crossing charts, their assembly into `LocalFamily`, both path junctions and `seamAtlasTarget` are named successors, not acceptance requirements for this bounded packet.
 
-The first bounded geometric producer is **the explicit parent inward collar over the actual local arc, including its exact zero-depth formula, inverse, and positive-depth smoothness**. It is not another abstract atlas. No ready collar smoothing or smooth attaching-map premise is allowed. If this first producer is sealed before the junctions, hand it off as a real partial result and continue; do not claim the full seam target early.
+The bounded geometric producer is **the explicit parent inward collar over the actual local arc, including its exact zero-depth formula, open embedding, inverse, and positive-depth smoothness**. It is not another abstract atlas. No ready collar smoothing or smooth attaching-map premise is allowed. Seal and hand off this producer before moving on; do not claim the full seam target early.
+
+### Immediate half-collar target, to freeze first
+
+For every original `T,w`, every `tau0 in (0,1/2)` and `norm zeta0 < seamDelta T w`, produce `eps>0`, an open neighborhood `V` of `(tau0,zeta0)` in `Real x Complex`, contained in `(0,1/2) x ball 0 delta`, and
+
+```
+C : V x [0,eps) -> FiniteKinkPlumbing.Space (T.sign 1 (T.children 1 w).1)
+```
+
+with the following exact outputs:
+
+1. `IsOpenEmbedding C` into the ORIGINAL parent block, including its physical boundary with the inherited subspace topology. This is not yet an open embedding into the whole inter-block quotient.
+2. At every depth-zero point `(tau,zeta,0)`, C equals the ORIGINAL `explicitAttachMap` at `circleCoordinate.symm tau` and normal `(normalRadius/delta)*zeta`, pointwise for the whole V.
+3. At every strictly positive depth, C belongs to the ORIGINAL `blockInterior` and equals the original parent `localInclusion` of the explicitly regularized realization coordinates specified below. The coordinate formula is part of the theorem, not an existential unrelated collar.
+4. C is continuous up to d=0, and its inverse on its OPEN image is proved continuous by the explicit radial/base/angle/phase inverse. For d>0, both forward and inverse coordinate expressions are jointly `ContDiffOn` on their actual domains, measured against CP3. Prove the positive radii, strict upper bounds, phase windows and all image membership used by the inverses.
+5. The depth-zero slice is exactly the boundary portion of this image; positive depth contributes no additional physical-boundary points. This is the concrete matching condition later needed by `isOpen_seam_blockUnion`.
+
+This target has original model parameters and center-point inequalities only. The regularized formula, inverse, embedding, openness and smoothness are all outputs to prove. Do not assume inverse validity merely because an expression is printed in this report. A later packet glues C to the existing child half-collar and proves the local seam chart; full junction coverage is explicitly outside this packet.
 
 ## Exact original data and missing formula
 
