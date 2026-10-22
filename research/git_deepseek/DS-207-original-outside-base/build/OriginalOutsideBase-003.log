@@ -1,0 +1,957 @@
+def Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace.{0} X] [inst_1 : @T2Space.{0} X inst]
+  [inst_2 :
+    @ChartedSpace.{0, 0}
+      (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget._proof_1)
+      (@instTopologicalSpaceEuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget._proof_1)
+      X inst]
+  [inst_3 :
+    @IsManifold.{0, 0, 0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)
+      (EuclideanSpace.{0, 0} Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))))
+      (@PiLp.normedAddCommGroup.{0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real.normedAddCommGroup)
+      (@PiLp.normedSpace.{0, 0, 0}
+        (@OfNat.ofNat.{0} ENNReal (nat_lit 2)
+          (@instOfNatAtLeastTwo.{0} ENNReal (nat_lit 2)
+            (@AddMonoidWithOne.toNatCast.{0} ENNReal
+              (@AddCommMonoidWithOne.toAddMonoidWithOne.{0} ENNReal ENNReal.instAddCommMonoidWithOne))
+            PiLp.innerProductSpace._proof_1))
+        Real (Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (fun (x : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) => Real) fact_one_le_two_ennreal
+        (Fin.fintype (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4))))
+        (@NontriviallyNormedField.toNormedField.{0} Real
+          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))
+        (fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+          @NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+        fun (i : Fin (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))) =>
+        @InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike
+          (@NonUnitalSeminormedRing.toSeminormedAddCommGroup.{0} Real
+            (@NonUnitalSeminormedCommRing.toNonUnitalSeminormedRing.{0} Real
+              (@SeminormedCommRing.toNonUnitalSeminormedCommRing.{0} Real
+                (@NormedCommRing.toSeminormedCommRing.{0} Real Real.normedCommRing))))
+          (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))
+      (@EuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget._proof_1)
+      (@instTopologicalSpaceEuclideanHalfSpace (@OfNat.ofNat.{0} Nat (nat_lit 4) (instOfNatNat (nat_lit 4)))
+        Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget._proof_1)
+      Poincare4D.ManifoldRelativeImmersion.JFour (@WithTop.some.{0} ENat (@Top.top.{0} ENat instTopENat)) X inst inst_2]
+  (d : Complex → X) (S : Set.{0} Complex)
+  (P : @Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket X inst inst_1 inst_2 inst_3 d S)
+  (G : @Poincare4D.ActualGlobalPlumbingCompatibility.CompatiblePlumbingData X inst inst_1 inst_2 inst_3 d S P) (n : Nat)
+  (κ :
+    Equiv.{1, 1}
+      (@Set.Elem.{0}
+        (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+        (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst inst_1 inst_2
+          inst_3 d S P))
+      (Fin n))
+  (a : Real) (ha : @Poincare4D.ActualPlumbingCutPresentation.CutRadius X inst inst_1 inst_2 inst_3 d S P G a)
+  (h :
+    @Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+      (@Set.Elem.{0} Complex
+        (@Metric.closedBall.{0} Complex
+          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+          (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+          (Poincare4D.FiniteKinkPorts.outerRadius n)))
+      (@instTopologicalSpaceSubtype.{0} Complex
+        (fun (x : Complex) => @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+      (@instTopologicalSpaceSubtype.{0} Complex
+        (fun (x : Complex) =>
+          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+            (@Metric.closedBall.{0} Complex
+              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+              (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+              (Poincare4D.FiniteKinkPorts.outerRadius n))
+            x)
+        (@UniformSpace.toTopologicalSpace.{0} Complex
+          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))),
+  (∀
+      (i :
+        @Set.Elem.{0}
+          (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+          (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst inst_1 inst_2
+            inst_3 d S P))
+      (side : Bool) (u : Complex) (hu : @LE.le.{0} Real Real.instLE (@Norm.norm.{0} Complex Complex.instNorm u) a),
+      @Eq.{1} Complex
+        (@Subtype.val.{1} Complex
+          (fun (x : Complex) =>
+            @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+              (@Metric.closedBall.{0} Complex
+                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                (Poincare4D.FiniteKinkPorts.outerRadius n))
+              x)
+          (@DFunLike.coe.{1, 1, 1}
+            (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+              (@Set.Elem.{0} Complex
+                (@Metric.closedBall.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                  (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                  (Poincare4D.FiniteKinkPorts.outerRadius n)))
+              (@instTopologicalSpaceSubtype.{0} Complex
+                (fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+              (@instTopologicalSpaceSubtype.{0} Complex
+                (fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                    (@Metric.closedBall.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                      (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                      (Poincare4D.FiniteKinkPorts.outerRadius n))
+                    x)
+                (@UniformSpace.toTopologicalSpace.{0} Complex
+                  (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+            (@Set.Elem.{0} Complex S)
+            (fun (x : @Set.Elem.{0} Complex S) =>
+              @Set.Elem.{0} Complex
+                (@Metric.closedBall.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                  (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                  (Poincare4D.FiniteKinkPorts.outerRadius n)))
+            (@EquivLike.toFunLike.{1, 1, 1}
+              (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+                (@Set.Elem.{0} Complex
+                  (@Metric.closedBall.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                    (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                (@instTopologicalSpaceSubtype.{0} Complex
+                  (fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                (@instTopologicalSpaceSubtype.{0} Complex
+                  (fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n))
+                      x)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (@Set.Elem.{0} Complex S)
+              (@Set.Elem.{0} Complex
+                (@Metric.closedBall.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                  (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                  (Poincare4D.FiniteKinkPorts.outerRadius n)))
+              (@Homeomorph.instEquivLike.{0, 0} (@Set.Elem.{0} Complex S)
+                (@Set.Elem.{0} Complex
+                  (@Metric.closedBall.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                    (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                (@instTopologicalSpaceSubtype.{0} Complex
+                  (fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                (@instTopologicalSpaceSubtype.{0} Complex
+                  (fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n))
+                      x)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))))
+            h
+            (@Subtype.mk.{1} Complex
+              (fun (x : Complex) =>
+                @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+              (@HAdd.hAdd.{0, 0, 0} Complex Complex Complex (@instHAdd.{0} Complex Complex.instAdd)
+                (@Poincare4D.ActualPlumbingCutPresentation.center X inst inst_1 inst_2 inst_3 d S P
+                  (@Prod.mk.{0, 0}
+                    (@Set.Elem.{0}
+                      (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                        (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                      (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                        inst_1 inst_2 inst_3 d S P))
+                    Bool i side))
+                u)
+              (@Poincare4D.ActualOriginalOutsideBase.actualOutsideBaseTarget._proof_2 X inst inst_1 inst_2 inst_3 d S P
+                G a ha i side u hu))))
+        (@HAdd.hAdd.{0, 0, 0} Poincare4D.GlobalSelfPlumbing.Plane Complex Poincare4D.GlobalSelfPlumbing.Plane
+          (@instHAdd.{0} Poincare4D.GlobalSelfPlumbing.Plane Complex.instAdd)
+          (@Poincare4D.FiniteKinkPorts.center n
+            (@Prod.mk.{0, 0} (Fin n) Bool
+              (@DFunLike.coe.{1, 1, 1}
+                (Equiv.{1, 1}
+                  (@Set.Elem.{0}
+                    (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                    (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                      inst_1 inst_2 inst_3 d S P))
+                  (Fin n))
+                (@Set.Elem.{0}
+                  (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                  (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst inst_1
+                    inst_2 inst_3 d S P))
+                (fun
+                    (x :
+                      @Set.Elem.{0}
+                        (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                          (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                        (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                          inst_1 inst_2 inst_3 d S P)) =>
+                  Fin n)
+                (@EquivLike.toFunLike.{1, 1, 1}
+                  (Equiv.{1, 1}
+                    (@Set.Elem.{0}
+                      (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                        (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                      (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                        inst_1 inst_2 inst_3 d S P))
+                    (Fin n))
+                  (@Set.Elem.{0}
+                    (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                    (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                      inst_1 inst_2 inst_3 d S P))
+                  (Fin n)
+                  (@Equiv.instEquivLike.{1, 1}
+                    (@Set.Elem.{0}
+                      (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                        (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                      (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                        inst_1 inst_2 inst_3 d S P))
+                    (Fin n)))
+                κ i)
+              side))
+          (@HSMul.hSMul.{0, 0, 0} Real Complex Complex
+            (@instHSMul.{0, 0} Real Complex
+              (@Algebra.toSMul.{0, 0} Real Complex
+                (@Semifield.toCommSemiring.{0} Real
+                  (@Field.toSemifield.{0} Real (@NormedField.toField.{0} Real Real.normedField)))
+                (@Ring.toSemiring.{0} Complex
+                  (@SeminormedRing.toRing.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+                (@NormedAlgebra.toAlgebra.{0, 0} Real Complex Real.normedField
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))
+                  (@RCLike.toNormedAlgebra.{0} Complex Complex.instRCLike))))
+            (@HDiv.hDiv.{0, 0, 0} Real Real Real
+              (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))
+              Poincare4D.GlobalSelfPlumbing.portRadius a)
+            (@Star.star.{0} Complex
+              (@InvolutiveStar.toStar.{0} Complex
+                (@StarAddMonoid.toInvolutiveStar.{0} Complex
+                  (@AddCommMonoid.toAddMonoid.{0} Complex
+                    (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Complex
+                      (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                        (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                          (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))))
+                  (@StarRing.toStarAddMonoid.{0} Complex
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Complex
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Complex
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Complex Complex.instNonUnitalCommRing)))
+                    Complex.instStarRing)))
+              u)))) →
+    And
+      (∀ (z : @Set.Elem.{0} Complex S)
+        (i :
+          @Set.Elem.{0}
+            (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+            (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst inst_1 inst_2
+              inst_3 d S P))
+        (side : Bool),
+        Iff
+          (@LT.lt.{0} Real Real.instLT
+            (@Dist.dist.{0} Complex
+              (@PseudoMetricSpace.toDist.{0} Complex
+                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+              (@Subtype.val.{1} Complex
+                (fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                    (@Metric.closedBall.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                      (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                      (Poincare4D.FiniteKinkPorts.outerRadius n))
+                    x)
+                (@DFunLike.coe.{1, 1, 1}
+                  (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+                    (@Set.Elem.{0} Complex
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                          (@Metric.closedBall.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                            (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                            (Poincare4D.FiniteKinkPorts.outerRadius n))
+                          x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                  (@Set.Elem.{0} Complex S)
+                  (fun (x : @Set.Elem.{0} Complex S) =>
+                    @Set.Elem.{0} Complex
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                  (@EquivLike.toFunLike.{1, 1, 1}
+                    (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+                      (@Set.Elem.{0} Complex
+                        (@Metric.closedBall.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                          (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                          (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                            (@Metric.closedBall.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                              (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                              (Poincare4D.FiniteKinkPorts.outerRadius n))
+                            x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                    (@Set.Elem.{0} Complex S)
+                    (@Set.Elem.{0} Complex
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                    (@Homeomorph.instEquivLike.{0, 0} (@Set.Elem.{0} Complex S)
+                      (@Set.Elem.{0} Complex
+                        (@Metric.closedBall.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                          (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                          (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                            (@Metric.closedBall.{0} Complex
+                              (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                                (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                  (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                    (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                              (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                              (Poincare4D.FiniteKinkPorts.outerRadius n))
+                            x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))))
+                  h z))
+              (@Poincare4D.FiniteKinkPorts.center n
+                (@Prod.mk.{0, 0} (Fin n) Bool
+                  (@DFunLike.coe.{1, 1, 1}
+                    (Equiv.{1, 1}
+                      (@Set.Elem.{0}
+                        (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                          (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                        (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                          inst_1 inst_2 inst_3 d S P))
+                      (Fin n))
+                    (@Set.Elem.{0}
+                      (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                        (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                      (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                        inst_1 inst_2 inst_3 d S P))
+                    (fun
+                        (x :
+                          @Set.Elem.{0}
+                            (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                              (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                            (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X
+                              inst inst_1 inst_2 inst_3 d S P)) =>
+                      Fin n)
+                    (@EquivLike.toFunLike.{1, 1, 1}
+                      (Equiv.{1, 1}
+                        (@Set.Elem.{0}
+                          (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                            (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                          (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                            inst_1 inst_2 inst_3 d S P))
+                        (Fin n))
+                      (@Set.Elem.{0}
+                        (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                          (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                        (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                          inst_1 inst_2 inst_3 d S P))
+                      (Fin n)
+                      (@Equiv.instEquivLike.{1, 1}
+                        (@Set.Elem.{0}
+                          (@Set.Elem.{0} (Prod.{0, 0} Complex Complex)
+                            (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                          (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                            inst_1 inst_2 inst_3 d S P))
+                        (Fin n)))
+                    κ i)
+                  side)))
+            Poincare4D.GlobalSelfPlumbing.portRadius)
+          (@LT.lt.{0} Real Real.instLT
+            (@Dist.dist.{0} Complex
+              (@PseudoMetricSpace.toDist.{0} Complex
+                (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                  (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                    (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                      (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))
+              (@Subtype.val.{1} Complex
+                (fun (x : Complex) =>
+                  @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                z)
+              (@Poincare4D.ActualPlumbingCutPresentation.center X inst inst_1 inst_2 inst_3 d S P
+                (@Prod.mk.{0, 0}
+                  (@Set.Elem.{0}
+                    (@Set.Elem.{0} (Prod.{0, 0} Complex Complex) (@Poincare4D.ActualImmersionSelfPairs.selfPairs X d S))
+                    (@Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket.representatives X inst
+                      inst_1 inst_2 inst_3 d S P))
+                  Bool i side)))
+            a))
+      (@Exists.{1}
+        (@Homeomorph.{0, 0}
+          (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+            (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+          (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+          (@instTopologicalSpaceSubtype.{0} (@Set.Elem.{0} Complex S)
+            (fun (x : @Set.Elem.{0} Complex S) =>
+              @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a) x)
+            (@instTopologicalSpaceSubtype.{0} Complex
+              (fun (x : Complex) =>
+                @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+              (@UniformSpace.toTopologicalSpace.{0} Complex
+                (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                  (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                    (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                      (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                        (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+          (@instTopologicalSpaceSubtype.{0} Poincare4D.GlobalSelfPlumbing.Plane
+            (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+              @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane) (Poincare4D.FiniteKinkPorts.Base n) x)
+            (@UniformSpace.toTopologicalSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+              (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                (@SeminormedRing.toPseudoMetricSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                  (@SeminormedCommRing.toSeminormedRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                    (@NormedCommRing.toSeminormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                      (@NormedField.toNormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                        Complex.instNormedField))))))))
+        fun
+          (O :
+            @Homeomorph.{0, 0}
+              (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+              (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+              (@instTopologicalSpaceSubtype.{0} (@Set.Elem.{0} Complex S)
+                (fun (x : @Set.Elem.{0} Complex S) =>
+                  @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                    (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                    (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a) x)
+                (@instTopologicalSpaceSubtype.{0} Complex
+                  (fun (x : Complex) =>
+                    @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                  (@UniformSpace.toTopologicalSpace.{0} Complex
+                    (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+              (@instTopologicalSpaceSubtype.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+                  @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane
+                    (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                    (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane) (Poincare4D.FiniteKinkPorts.Base n) x)
+                (@UniformSpace.toTopologicalSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                  (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                      (@SeminormedCommRing.toSeminormedRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                        (@NormedCommRing.toSeminormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (@NormedField.toNormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                            Complex.instNormedField)))))))) =>
+        ∀
+          (z :
+            @Set.Elem.{0} (@Set.Elem.{0} Complex S)
+              (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a)),
+          @Eq.{1} Poincare4D.GlobalSelfPlumbing.Plane
+            (@Subtype.val.{1} Poincare4D.GlobalSelfPlumbing.Plane
+              (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+                @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                  (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane) (Poincare4D.FiniteKinkPorts.Base n) x)
+              (@DFunLike.coe.{1, 1, 1}
+                (@Homeomorph.{0, 0}
+                  (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                    (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+                  (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+                  (@instTopologicalSpaceSubtype.{0} (@Set.Elem.{0} Complex S)
+                    (fun (x : @Set.Elem.{0} Complex S) =>
+                      @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                        (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                        (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a) x)
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                  (@instTopologicalSpaceSubtype.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                    (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+                      @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane
+                        (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                        (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                        (Poincare4D.FiniteKinkPorts.Base n) x)
+                    (@UniformSpace.toTopologicalSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                      (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (@SeminormedCommRing.toSeminormedRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                            (@NormedCommRing.toSeminormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                              (@NormedField.toNormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                                Complex.instNormedField))))))))
+                (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                  (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+                (fun
+                    (x :
+                      @Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                        (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G
+                          a)) =>
+                  @Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+                (@EquivLike.toFunLike.{1, 1, 1}
+                  (@Homeomorph.{0, 0}
+                    (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                      (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+                    (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+                    (@instTopologicalSpaceSubtype.{0} (@Set.Elem.{0} Complex S)
+                      (fun (x : @Set.Elem.{0} Complex S) =>
+                        @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                          (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                          (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a)
+                          x)
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                    (@instTopologicalSpaceSubtype.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                      (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+                        @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                          (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                          (Poincare4D.FiniteKinkPorts.Base n) x)
+                      (@UniformSpace.toTopologicalSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                        (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                            (@SeminormedCommRing.toSeminormedRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                              (@NormedCommRing.toSeminormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                                (@NormedField.toNormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                                  Complex.instNormedField))))))))
+                  (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                    (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+                  (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+                  (@Homeomorph.instEquivLike.{0, 0}
+                    (@Set.Elem.{0} (@Set.Elem.{0} Complex S)
+                      (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a))
+                    (@Set.Elem.{0} Poincare4D.GlobalSelfPlumbing.Plane (Poincare4D.FiniteKinkPorts.Base n))
+                    (@instTopologicalSpaceSubtype.{0} (@Set.Elem.{0} Complex S)
+                      (fun (x : @Set.Elem.{0} Complex S) =>
+                        @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                          (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                          (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a)
+                          x)
+                      (@instTopologicalSpaceSubtype.{0} Complex
+                        (fun (x : Complex) =>
+                          @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                        (@UniformSpace.toTopologicalSpace.{0} Complex
+                          (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                    (@instTopologicalSpaceSubtype.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                      (fun (x : Poincare4D.GlobalSelfPlumbing.Plane) =>
+                        @Membership.mem.{0, 0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (Set.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                          (@Set.instMembership.{0} Poincare4D.GlobalSelfPlumbing.Plane)
+                          (Poincare4D.FiniteKinkPorts.Base n) x)
+                      (@UniformSpace.toTopologicalSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                        (@PseudoMetricSpace.toUniformSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                            (@SeminormedCommRing.toSeminormedRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                              (@NormedCommRing.toSeminormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                                (@NormedField.toNormedCommRing.{0} Poincare4D.GlobalSelfPlumbing.Plane
+                                  Complex.instNormedField)))))))))
+                O z))
+            (@Subtype.val.{1} Complex
+              (fun (x : Complex) =>
+                @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                  (@Metric.closedBall.{0} Complex
+                    (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                      (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                        (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                          (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                    (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                    (Poincare4D.FiniteKinkPorts.outerRadius n))
+                  x)
+              (@DFunLike.coe.{1, 1, 1}
+                (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+                  (@Set.Elem.{0} Complex
+                    (@Metric.closedBall.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                      (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                      (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                  (@instTopologicalSpaceSubtype.{0} Complex
+                    (fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                  (@instTopologicalSpaceSubtype.{0} Complex
+                    (fun (x : Complex) =>
+                      @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                        (@Metric.closedBall.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                          (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                          (Poincare4D.FiniteKinkPorts.outerRadius n))
+                        x)
+                    (@UniformSpace.toTopologicalSpace.{0} Complex
+                      (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                (@Set.Elem.{0} Complex S)
+                (fun (x : @Set.Elem.{0} Complex S) =>
+                  @Set.Elem.{0} Complex
+                    (@Metric.closedBall.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                      (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                      (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                (@EquivLike.toFunLike.{1, 1, 1}
+                  (@Homeomorph.{0, 0} (@Set.Elem.{0} Complex S)
+                    (@Set.Elem.{0} Complex
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                          (@Metric.closedBall.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                            (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                            (Poincare4D.FiniteKinkPorts.outerRadius n))
+                          x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))))))
+                  (@Set.Elem.{0} Complex S)
+                  (@Set.Elem.{0} Complex
+                    (@Metric.closedBall.{0} Complex
+                      (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                        (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                          (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                            (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                      (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                      (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                  (@Homeomorph.instEquivLike.{0, 0} (@Set.Elem.{0} Complex S)
+                    (@Set.Elem.{0} Complex
+                      (@Metric.closedBall.{0} Complex
+                        (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                          (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                            (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                              (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                        (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                        (Poincare4D.FiniteKinkPorts.outerRadius n)))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex) S x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))
+                    (@instTopologicalSpaceSubtype.{0} Complex
+                      (fun (x : Complex) =>
+                        @Membership.mem.{0, 0} Complex (Set.{0} Complex) (@Set.instMembership.{0} Complex)
+                          (@Metric.closedBall.{0} Complex
+                            (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                              (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                                (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                  (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField))))
+                            (@OfNat.ofNat.{0} Complex (nat_lit 0) (@Zero.toOfNat0.{0} Complex Complex.instZero))
+                            (Poincare4D.FiniteKinkPorts.outerRadius n))
+                          x)
+                      (@UniformSpace.toTopologicalSpace.{0} Complex
+                        (@PseudoMetricSpace.toUniformSpace.{0} Complex
+                          (@SeminormedRing.toPseudoMetricSpace.{0} Complex
+                            (@SeminormedCommRing.toSeminormedRing.{0} Complex
+                              (@NormedCommRing.toSeminormedCommRing.{0} Complex
+                                (@NormedField.toNormedCommRing.{0} Complex Complex.instNormedField)))))))))
+                h
+                (@Subtype.val.{1} (@Set.Elem.{0} Complex S)
+                  (fun (x : @Set.Elem.{0} Complex S) =>
+                    @Membership.mem.{0, 0} (@Set.Elem.{0} Complex S) (Set.{0} (@Set.Elem.{0} Complex S))
+                      (@Set.instMembership.{0} (@Set.Elem.{0} Complex S))
+                      (@Poincare4D.ActualPlumbingCutPresentation.OutsideBase X inst inst_1 inst_2 inst_3 d S P G a) x)
+                  z))))
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/OriginalOutsideBase.lean:38:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star (?r • ?a)
+in the target expression
+  (starRingEnd ℂ) (SMul.smul (a / GlobalSelfPlumbing.portRadius) ((starRingEnd ℂ) v)) =
+    SMul.smul (a / GlobalSelfPlumbing.portRadius) v
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket d S
+G : CompatiblePlumbingData d S P
+n : ℕ
+κ : ↑P.representatives ≃ Fin n
+a : ℝ
+ha : CutRadius G a
+h : ↑S ≃ₜ ↑(closedBall 0 (FiniteKinkPorts.outerRadius n))
+hf :
+  ∀ (i : ↑P.representatives) (side : Bool) (u : ℂ) (hu : ‖u‖ ≤ a),
+    ↑(h ⟨ActualPlumbingCutPresentation.center (i, side) + u, ⋯⟩) =
+      FiniteKinkPorts.center (κ i, side) + (GlobalSelfPlumbing.portRadius / a) • star u
+hA_pos : 0 < GlobalSelfPlumbing.portRadius
+ha_pos : 0 < a
+ha_ne : a ≠ 0
+hA_ne : GlobalSelfPlumbing.portRadius ≠ 0
+z : ↑S
+i : ↑P.representatives
+side : Bool
+hzt : dist (↑(h z)) (FiniteKinkPorts.center (κ i, side)) < GlobalSelfPlumbing.portRadius
+v : ℂ := ↑(h z) - FiniteKinkPorts.center (κ i, side)
+u : ℂ := SMul.smul (a / GlobalSelfPlumbing.portRadius) (star v)
+⊢ (starRingEnd ℂ) (SMul.smul (a / GlobalSelfPlumbing.portRadius) ((starRingEnd ℂ) v)) =
+    SMul.smul (a / GlobalSelfPlumbing.portRadius) v
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/OriginalOutsideBase.lean:61:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  FiniteKinkPorts.center (κ i, side) +
+      (GlobalSelfPlumbing.portRadius / a) • SMul.smul (a / GlobalSelfPlumbing.portRadius) v =
+    ↑(h z)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket d S
+G : CompatiblePlumbingData d S P
+n : ℕ
+κ : ↑P.representatives ≃ Fin n
+a : ℝ
+ha : CutRadius G a
+h : ↑S ≃ₜ ↑(closedBall 0 (FiniteKinkPorts.outerRadius n))
+hf :
+  ∀ (i : ↑P.representatives) (side : Bool) (u : ℂ) (hu : ‖u‖ ≤ a),
+    ↑(h ⟨ActualPlumbingCutPresentation.center (i, side) + u, ⋯⟩) =
+      FiniteKinkPorts.center (κ i, side) + (GlobalSelfPlumbing.portRadius / a) • star u
+hA_pos : 0 < GlobalSelfPlumbing.portRadius
+ha_pos : 0 < a
+ha_ne : a ≠ 0
+hA_ne : GlobalSelfPlumbing.portRadius ≠ 0
+z : ↑S
+i : ↑P.representatives
+side : Bool
+hzt : dist (↑(h z)) (FiniteKinkPorts.center (κ i, side)) < GlobalSelfPlumbing.portRadius
+v : ℂ := ↑(h z) - FiniteKinkPorts.center (κ i, side)
+u : ℂ := SMul.smul (a / GlobalSelfPlumbing.portRadius) (star v)
+hstar_u : star u = SMul.smul (a / GlobalSelfPlumbing.portRadius) v
+hu_lt : ‖u‖ < a
+hform :
+  ↑(h ⟨ActualPlumbingCutPresentation.center (i, side) + u, ⋯⟩) =
+    FiniteKinkPorts.center (κ i, side) + (GlobalSelfPlumbing.portRadius / a) • star u
+⊢ FiniteKinkPorts.center (κ i, side) +
+      (GlobalSelfPlumbing.portRadius / a) • SMul.smul (a / GlobalSelfPlumbing.portRadius) v =
+    ↑(h z)
