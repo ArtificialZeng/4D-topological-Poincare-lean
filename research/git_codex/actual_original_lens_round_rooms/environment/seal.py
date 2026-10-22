@@ -3,29 +3,37 @@ root=pathlib.Path(__file__).resolve().parent.parent
 sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
 load=lambda p:json.loads(p.read_text())
 subprocess.run([sys.executable,str(root/'environment/verify.py')],check=True)
-v=load(root/'VERIFICATION.json');task=load(root/'environment/task.json')
+v=load(root/'VERIFICATION.json');task=load(root/'environment/continuation-task.json')
 now=datetime.datetime.now(datetime.timezone.utc)
 attempts=[dict(receipt=str(p),receipt_sha256=sha(p),**load(p)) for p in sorted((root/'build').glob('*.json'))]
 cps={p.stem:dict(path=str(p),sha256=sha(p),**load(p)) for p in sorted(root.glob('CP*.json'))}
-r=dict(at=now.isoformat(),status='ACTUAL_COMPILED_PARTIAL_PRIMARY_NONEMPTY_ROOM_TARGET_OPEN',
+r=dict(at=now.isoformat(),status='CONTINUATION_COMPILED_INDEPENDENT_REFLECTED_INPUTS_PRIMARY_TARGET_OPEN',
  scope=str(root),reported_dispatch=task['reported_dispatch'],
  bounded_deadline_utc=task['bounded_deadline_utc'],
  finished_within_bounded_run=now<=datetime.datetime.fromisoformat(task['bounded_deadline_utc']),
  verification=dict(path=str(root/'VERIFICATION.json'),sha256=sha(root/'VERIFICATION.json')),
  toolchain=load(root/'environment/toolchain.json'),
  predecessor_preservation=load(root/'environment/predecessor-preservation.json'),
+ preceding_lens_preservation=load(root/'environment/continuation-preservation.json'),
+ supplier_observation=load(root/'environment/supplier-observation-001.json'),
  frozen_target=load(root/'environment/target-freeze.json'),checkpoints=cps,attempts=attempts,
  success_count=v['successes'],failure_count=v['failures'],watchdog_failure_count=v['watchdog_failures'],
  heartbeat_failure_count=v['heartbeat_failures'],maximum_peak_rss_bytes=v['maximum_peak_rss_bytes'],
  all_owned_declarations=v['all_owned_declarations'],
  raw_target_proved=False,full_raw_room_consumer_produced=False,
- residual=dict(actual_strip_analytic_CP1='PROVED',same_original_square_and_entire_boundary='PROVED',
- actual_Euclidean_chart_negative_orientation='PROVED',empty_original_room_case='PROVED',
- finite_center_placement_preserving_selected_boundary='PROVED',
- original_nonempty_reflected_germ_rectification='OPEN',finite_disjoint_supported_corrections='OPEN',
- actual_common_original_room_radius_and_port_expansion='OPEN',
- full_frozen_room_target_and_literal_consumer='OPEN',same_G_full_room_consumer='OPEN',
- pending_DG_isotopy_closure=v['pending_DG_closure_modules'],radial_outer_strengthening='ROOT_ALLOCATION',
+ continuation_attempt_count=v['continuation_attempts'],continuation_success_count=v['continuation_successes'],
+ continuation_failure_count=v['continuation_failures'],
+ residual=dict(reflected_chart_inverse_derivative_negative_det='PROVED',
+ both_chart_full_ball_source_and_image_bounds='PROVED',
+ actual_positive_common_radii_and_disjoint_source_target_rooms='PROVED',
+ finite_disjoint_supported_composition_and_inverse_room_laws='PROVED',
+ whole_outer_circle_fixed_by_compositions='PROVED',
+ actual_positive_port_expansion_chart_inputs='PROVED',
+ real_isometry_support_and_entire_ball_action_transport='PROVED',
+ external_isotopy_supplier='NOT_CONSUMED; RELEASE_ABSENT_AT_RECORDED_CHECK',
+ actual_first_correction_endpoints='OPEN',reflected_original_germs_after_finite_transport='OPEN',
+ actual_expansion_endpoints='OPEN',full_frozen_room_target_and_literal_consumer='OPEN',
+ same_G_full_room_consumer='OPEN',radial_outer_strengthening='ROOT_ALLOCATION',
  complete_outside_trace_assembly='ROOT_ALLOCATION',whole_corrected_framing='OPEN',DET='OPEN',
  geometric_cancellation='NOT_PRODUCED',same_W_product='NOT_PRODUCED',original_theorem='NOT_COMPLETE'),
  activity=dict(git_used=False,models_dispatched=False,foreign_writes=False,

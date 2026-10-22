@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/ActualReflectedIsotopyInputs.lean:42:2: error: unsolved goals
+n : ℕ
+p : FiniteKinkPorts.Label n → ℂ
+hp : Injective p
+hpint : ∀ (l : FiniteKinkPorts.Label n), p l ∈ interior complexLens
+d ρ : ℝ
+hd : 0 < d
+hρ : 0 < ρ
+hroom : ∀ (l : FiniteKinkPorts.Label n), Metric.closedBall (p l) ρ ⊆ interior complexLens
+hVU :
+  ∀ (l : FiniteKinkPorts.Label n),
+    Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d ⊆
+      Metric.ball 0 (FiniteKinkPorts.outerRadius n)
+hdis :
+  Pairwise fun i j =>
+    Disjoint (Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) i)) d)
+      (Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) j)) d)
+h₀ :
+  ∀ (l : FiniteKinkPorts.Label n),
+    Metric.closedBall 0 ρ ⊆ (euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).source
+h₁ :
+  ∀ (l : FiniteKinkPorts.Label n),
+    Metric.closedBall 0 ρ ⊆ (euclideanReflectedChart ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).source
+hi₀ :
+  ∀ (l : FiniteKinkPorts.Label n),
+    ↑(euclideanStripChart (p l) (FiniteKinkPorts.outerRadius n) ⋯).toPartialEquiv '' Metric.closedBall 0 ρ ⊆
+      Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d
+hi₁ :
+  ∀ (l : FiniteKinkPorts.Label n),
+    ↑(euclideanReflectedChart ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)).toPartialEquiv ''
+        Metric.closedBall 0 ρ ⊆
+      Metric.ball (euclideanCoordinates ((fun l => FiniteKinkPorts.outerRadius n • stripF (p l)) l)) d
+l : FiniteKinkPorts.Label n
+t : ℝ
+ht : t ∈ Icc 0 1
+⊢ FiniteKinkPorts.outerRadius n ≠ 0
