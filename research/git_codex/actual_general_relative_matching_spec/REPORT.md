@@ -1,0 +1,2 @@
+# Genuine relative matching independent of model frequency
+SPEC ONLY. Target001 official435 exit0/zero warnings/std3. Original smooth data and old coordinates remain literal; no successful relative coordinate data supplied. The new actual section is explicit, so this target alone cannot produce a prescribed section or close zero framing. Existing generic retraction consumes precisely the source geometry in the target. The old Bool packaging of geometric ledger is unnecessary for coordinate matching and is not silently assumed.
