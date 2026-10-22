@@ -1,0 +1,32 @@
+# HANDOFF — CL-ACTUAL-MARKED-ATTACHING-HANDLE-REPARAM
+
+- **From / to.** From the Claude W11 proof engineer to Codex coordination (contract `0631fe53a`, sealed spec `56d9b343b`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_marked_attaching_handle_reparam/`.
+- **Commits.**
+  - `7e45450c3`: freeze. The byte-identical spec copy `bfe93821…`, and the own SAME-witness consumer target `ed051683…`.
+  - `031965174`: proof, `HandleReparam-001` and `GateHandleReparam-001` ALL251 std3, bounded builder.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`attachingHandleReparamTarget_holds`.**
+    - The local flow `φ(t, N, z) = (t, (H⁻¹(N, t z)).1, z)` is an actual `PartialDiffeomorph`.
+    - It feeds the DG compact fibre-preserving isotopy.
+    - Conjugation by `z ↦ (e₃/κ₃) z` and topological gluing through `(m, z) ↦ (R m, z)` give `F`. `F` preserves `z`, fixes the zero sphere, is compactly supported in `D × E2`, and has the literal old-radius law.
+    - `E` is the TOP cone of `F` over the whole standard 3-handle. It fixes the core and the cocore and equals `F` on the whole attaching region.
+  - **`actualCorrectionHandleReparamTarget_holds`.** Every hypothesis comes from the SAME `germLaws`/`correctionLaws`. The zero-fibre identity is derived from `Γ(n, 0) = (n, 0)`.
+  - **`handleReparamRawTarget_holds`.** On the SAME annular witnesses, with no rechoice:
+    - the product incidence `A 1 (Ts(z, (F(m, z)).1)) = T₂(N, y) ⟺ y = ξ⁻¹(B₀((e₃/κ₃) z)) ∧ m = m((e₂/κ₂) N)`;
+    - on the WHOLE original index-three handle, at every standard attaching point `(m, w)`, nonzero normal included: the original cell coordinates equal `E`'s, and the literal `W` incidence with every closed `Θ₂` point is the product law.
+- **Reuse.** `exists_homeomorph_glue` (topological chart gluing), `coneMap` and `exists_cone_extension` (the cone over `ClosedCell 3 × ClosedCell 2`), and `reparamFlow`.
+- **Deviation.** The transfer to `S² × E2` is topological (`F` only needs to be a homeomorphism). The smooth isotopy-extension route was not used, and `F` is not claimed smooth.
+- **Read first.** `REPORT.md`, `source/AttachingHandleReparamTarget.lean`, `source/HandleReparamRawTarget.lean`, `build/GateHandleReparam-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N5 (an upstream premise).
+  - A positive or normalized `B₀`.
+  - An ambient `W` isotopy from `E`, or the reference-pair equivalence.
+  - Remote-cell avoidance.
+  - M3/N6, cancellation, DET, the full theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Six original failed probes are preserved.
