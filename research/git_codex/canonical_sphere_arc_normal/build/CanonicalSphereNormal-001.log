@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/canonical_sphere_arc_normal/source/CanonicalSphereNormal.lean:20:85: error: unsolved goals
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+hi : Continuous fun t => ⟨(t, 0), (0, 1)⟩
+h : Continuous (tangentMap 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2) (sphereVariation γ) ∘ fun t => ⟨(t, 0), (0, 1)⟩)
+t : ℝ
+⊢ ⟨γ t, ⋯ ▸ (mfderiv% (sphereVariation γ) (t, 0)) (0, 1)⟩ =
+    ⟨sphereVariation γ (t, 0), (mfderiv% (sphereVariation γ) (t, 0)) (0, 1)⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/canonical_sphere_arc_normal/source/CanonicalSphereNormal.lean:28:66: warning: This simp argument is unused:
+  sphereVariation_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_apply, tangentMap, canonicalNativeNormal]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/canonical_sphere_arc_normal/source/CanonicalSphereNormal.lean:47:79: error: unsolved goals
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+t : ℝ
+H : ℝ × ℝ → CellBoundary 3 := sphereVariation γ
+G : ℝ × ℝ → E3 := Subtype.val ∘ H
+i : ℝ → ℝ × ℝ := fun s => (t, s)
+hH : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2) ∞ (sphereVariation γ)
+hG : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E3) ∞ G
+hi : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ i
+hdi : (mfderiv% i 0) 1 = (0, 1)
+hh : HasDerivAt (G ∘ i) (canonicalAmbientNormal γ t) 0
+⊢ (NormedSpace.fromTangentSpace 0) 1 • (NormedSpace.fromTangentSpace (G (i 0))).symm (canonicalAmbientNormal γ t) =
+    canonicalAmbientNormal γ t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/canonical_sphere_arc_normal/source/CanonicalSphereNormal.lean:67:2: error: 'change' tactic failed, pattern
+  (mfderiv% Subtype.val (γ t)) ((mfderiv% H (t, 0)) (0, 1)) = ?m.937
+is not definitionally equal to target
+  (mfderiv% Subtype.val (γ t)) (canonicalNativeNormal γ t) = canonicalAmbientNormal γ t
+'Poincare4D.CanonicalSphereArcNormal.canonicalSphereArcNormalTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
