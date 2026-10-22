@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_rounded_compression_sphere/source/CompressionCapChain.lean:32:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun x => (θ q.2, (capScale • Prod.fst) x)) q
+in the target expression
+  (deriv θ q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).prod
+      ((ell ∘ Prod.snd) q • ContinuousLinearMap.fst ℝ ℂ ℝ +
+        (deriv ell q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).smulRight q.1) =
+    fderiv ℝ (fun x => (θ q.2, capScale • x.1)) q
+
+θ ell : ℝ → ℝ
+hθ : ContDiff ℝ ∞ θ
+hl : ContDiff ℝ ∞ ell
+q : ℂ × ℝ
+ht : deriv θ q.2 = 0
+he : deriv ell q.2 = 0
+hv : ell q.2 = capScale
+hdθ : HasDerivAt θ (deriv θ q.2) q.2
+hdl : HasDerivAt ell (deriv ell q.2) q.2
+hS : HasFDerivAt Prod.snd (ContinuousLinearMap.snd ℝ ℂ ℝ) q
+hF : HasFDerivAt Prod.fst (ContinuousLinearMap.fst ℝ ℂ ℝ) q
+hconst :
+  HasFDerivAt (fun x => (θ q.2, (capScale • Prod.fst) x))
+    (ContinuousLinearMap.prod 0 (capScale • ContinuousLinearMap.fst ℝ ℂ ℝ)) q
+hprod :
+  HasFDerivAt (parameterGraph θ ell)
+    ((deriv θ q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).prod
+      ((ell ∘ Prod.snd) q • ContinuousLinearMap.fst ℝ ℂ ℝ +
+        (deriv ell q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).smulRight q.1))
+    q
+⊢ (deriv θ q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).prod
+      ((ell ∘ Prod.snd) q • ContinuousLinearMap.fst ℝ ℂ ℝ +
+        (deriv ell q.2 • ContinuousLinearMap.snd ℝ ℂ ℝ).smulRight q.1) =
+    fderiv ℝ (fun x => (θ q.2, capScale • x.1)) q
