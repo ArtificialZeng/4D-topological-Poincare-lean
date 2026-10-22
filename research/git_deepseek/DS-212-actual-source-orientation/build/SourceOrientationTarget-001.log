@@ -1,0 +1,27 @@
+'Poincare4D.ActualSourceOrientation.actualSourceOrientationTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+edge_scale_smooth : ContDiff ℝ ∞ edgeScale
+edge_scale_pos : ∀ (t : ℝ), 0 < edgeScale t
+sourceMap_smooth : ∀ (τ ε : ℝ), ContDiff ℝ ∞ (sourceMap τ ε)
+@sourceMap_rank : ∀ {τ ε : ℝ}, 0 < ε → ∀ (q : ActualBoundaryTwistStrip.Plane), Injective ⇑(fderiv ℝ (sourceMap τ ε) q)
+@LinearMap.det_toMatrix : ∀ {M : Type u_1} [inst : AddCommGroup M] {ι : Type u_2} [inst_1 : DecidableEq ι]
+  [inst_2 : Fintype ι] {A : Type u_3} [inst_3 : CommRing A] [inst_4 : Module A M] (b : Module.Basis ι A M)
+  (f : M →ₗ[A] M), ((LinearMap.toMatrix b b) f).det = LinearMap.det f
+@LinearMap.toMatrix_apply : ∀ {R : Type u_1} [inst : CommSemiring R] {m : Type u_2} {n : Type u_3} [inst_1 : Fintype n]
+  [inst_2 : Finite m] [inst_3 : DecidableEq n] {M₁ : Type u_4} {M₂ : Type u_5} [inst_4 : AddCommMonoid M₁]
+  [inst_5 : AddCommMonoid M₂] [inst_6 : Module R M₁] [inst_7 : Module R M₂] (v₁ : Module.Basis n R M₁)
+  (v₂ : Module.Basis m R M₂) (f : M₁ →ₗ[R] M₂) (i : m) (j : n),
+  (LinearMap.toMatrix v₁ v₂) f i j = (v₂.repr (f (v₁ j))) i
+@Matrix.det_fin_two : ∀ {R : Type u_1} [inst : CommRing R] (A : Matrix (Fin 2) (Fin 2) R),
+  A.det = A 0 0 * A 1 1 - A 0 1 * A 1 0
+Module.Basis.finTwoProd : (R : Type u_1) → [inst : Semiring R] → Module.Basis (Fin 2) R (R × R)
+Module.Basis.finTwoProd_zero : ∀ (R : Type u_1) [inst : Semiring R], (Module.Basis.finTwoProd R) 0 = (1, 0)
+Module.Basis.finTwoProd_one : ∀ (R : Type u_1) [inst : Semiring R], (Module.Basis.finTwoProd R) 1 = (0, 1)
+@Module.Basis.coe_finTwoProd_repr : ∀ {R : Type u_1} [inst : Semiring R] (x : R × R),
+  ⇑((Module.Basis.finTwoProd R).repr x) = ![x.1, x.2]
+@HasFDerivAt.prodMk : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E]
+  [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F] [inst_4 : NormedSpace 𝕜 F] {G : Type u_4}
+  [inst_5 : NormedAddCommGroup G] [inst_6 : NormedSpace 𝕜 G] {f₁ : E → F} {f₁' : E →L[𝕜] F} {x : E} {f₂ : E → G}
+  {f₂' : E →L[𝕜] G}, HasFDerivAt f₁ f₁' x → HasFDerivAt f₂ f₂' x → HasFDerivAt (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') x
+/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/SourceOrientationTarget.lean:43:8: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.fderiv`
