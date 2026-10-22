@@ -1,0 +1,17 @@
+# Actual FOUR corner germs of SAME rich whole collar and joins
+Owner Codex CLI1. NEW /Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/. Preceding relative_smooth_nonzero_normal_section HOST8ca07781e0abb4020f3403e2066dd69445e2872f ALL32/std3 complete; no routine review wait. No sealed/foreign writes, Git or new models. Official435 frozen raw Target/exact original consumers/allowned private-generated std3/safety and source-bound receipts, preserve all attempts.
+
+## Precise real consumer (internal author waiting only on this helper)
+Internal codex-desk/actual_open_edge_whitney_class has ACTUALLY proved join/middle actual sheet-line/uppernormal quotient classes and source-homeomorphism derivative RANGE transport. Root assigned C3 to retain SIX OPEN edge EqOn and FOUR wholepaste EqOn in actual_open_eqon structures. That packet's actual OpenEqOnWhole003 already compiled, final consumers/gate sealing. You prove only the FOUR very-near-corner EVENTUAL-EQUALITY helpers; internal author owns final whole-open-edge/frame-class assembly and is NOT duplicating your germs.
+
+## Exact inputs/output
+Read C3 /Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/open_eqon_whitney_collar/source/{OpenEqOnTarget,OpenEqOnWhole,OpenEqOnRestrictions}.lean, namespace Poincare4D.OpenEqOnWhitneyCollar. Inputs actual O/T/Q/S/a/b, original TubeArcData A, gammaL/R, E:OpenTwoMatchedEdges O T Q S a b A gammaL gammaR, W:OpenWholeCollar O T Q S a b E. Its actual four joins are E.edges.F.zeroLower/oneLower/zeroUpper/oneUpper; eta=E.edges.F.width, default d=A.arcs.leftExtension 0. Four desired germs on source Plane at (0,t):
+- 0<t<eta/8: (fun z=>W.collar.map(lowerRibbonSource z)) =eventually[nhds(0,t)] joinExtension E.edges.F.zeroLower d.
+- 0<1-t<eta/8: same lower =eventually joinExtension E.edges.F.oneLower d.
+- 0<t<eta/8: (fun z=>W.collar.map(upperRibbonSource z)) =eventually joinExtension E.edges.F.zeroUpper d.
+- 0<1-t<eta/8: same upper =eventually joinExtension E.edges.F.oneUpper d.
+Prove native mfderiv equality after correct basepoint equality transport as direct consumer if feasible; exact eventualEq alone already immediately consumed by internal author. Do NOT add desired open-germ/equality/regularity conditions as raw success inputs. Derive all relevant source domain membership from the actual F widths/ActualTubeJoin/corner producer and true inequalities. Endpoint time0/1 itself not included by these open-edge hypotheses. Freeze target and nonvacuity source point check before proof.
+
+## Proof route and nonduplication
+W.zero/W.one assert SAME whole C equals C0/C1 map after sourceCornerHomeo inverse on genuine OPEN cornerPatch. At source(0,t), small t or1-t enters that real patch. Actual join corner plateau gives SAME C0/C1 map with actual join params on an OPEN neighborhood; use strict small-time bound to make ≤eta/4 stable and actual joinOpen membership. Prove actual source map identities with lower/upperRibbonSource and corner params. Thus both composites agree locally, including transverse directions. Edge-only values cannot justify it. W.lower/W.upper valid only central strip eta/32<t<1-eta/32 and are insufficient very near corners; do not misuse them.
+No rebuilding prior general smoothing/rank gluing, no new canonical frame or zero-obstruction assumption. Root will relay exact further type details from consuming author if needed. Purpose: real prescribed Whitney boundary normal LINE on WHOLE open lower and upper arcs, not free-frame substitution/DET/global theorem.
