@@ -1,0 +1,29 @@
+# HANDOFF — CL-ACTUAL-INDEXTHREE-INCOMING-MARKING (N2)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `d59f79b22`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_index_three_incoming_marking/`.
+- **Commits.**
+  - `5bd5dc3ff`: target freeze (`38aeda71…`).
+  - `fc48d59b0`: N2 proof and GateIM-001.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only): **`Poincare4D.ActualIndexThreeIncomingMarking.indexThreeIncomingTarget_holds`**. For `k(p) = 3` and any `η > 0`, ONE `CommonCrossing C₃` built from ONE suspension `S`, with `ρ ≤ η` and its ends re-derived for this `S`. It also gives:
+  - the literal ORIGINAL cut cell `allCellMap(x, y) = D.χ(√(b/2 + κᵢₙ²‖y‖²)·x, κᵢₙ·y)` and its level;
+  - the incoming face (`onFace`) at exactly `C₃.lowerCut = c − b/4`;
+  - the gluing trace `cellCopy = lowerCopy`, and the SAME `homeo` through the lower representative;
+  - the corner flag (upper cut);
+  - `IncomingParameter`: `Θ₃ : incomingFace ≃ₜ S² × closedBall 0 κᵢₙ` with forward, inverse, readout and inverse-gluing laws.
+- **Constant correction.** `κᵢₙ = handleRadius(D)·s` is the ORIGINAL cut-cell radius, not `√(3b/4)`. The lower-cut law lives in the SOURCE of `C₃`; after `homeo`, the closed face reaches the upper cut at its corner (proved).
+- **Reusable.** `negTransport3`, `posTransport3`, `recombine_transport3`, `incoming_readout`, `cut_cell_point`, `cut_cell_level`, `incoming_glue`, `incomingParameter`.
+- **Gate.** GateIM-001: ALL83 (four owned modules; the two N1 modules re-audited), std3/safety, zero warnings. It includes the expanded ORIGINAL-data consumer.
+- **Read first.** `REPORT.md` (source table, constants, flag, N3–N6 DAG), `source/IncomingMarkingTarget.lean`, `build/GateIM-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N3: two-critical composition (`η₃ < 4(c₃ − s)`, one band to `C₃.lowerCut`).
+  - N4: meridian reparametrization.
+  - N5: Whitney/DET singleton incidence (an input).
+  - N6: M3 and the original theorem.
+  - A closed formula for `E ∘ P` on the incoming face after `homeo`.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Earlier frozen targets are unchanged.
