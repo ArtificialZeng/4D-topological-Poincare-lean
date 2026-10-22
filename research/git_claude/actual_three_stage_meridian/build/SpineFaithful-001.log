@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:226:9: error: unsolved goals
+case true
+negative : Bool
+q : GlobalSelfPlumbing.LocalPatch negative
+hb : q ∈ GlobalPlumbingBoundaryDefs.localBoundary negative
+t : ↑I
+x : KinkyPlumbing.Ambient := KinkyPlumbing.closedRealization negative ⋯ q
+hn : normalRadius ≤ ‖x.1‖ ∧ normalRadius ≤ ‖x.2‖
+hx : x = KinkyPlumbing.closedRealization negative ⋯ q
+hf : ‖x.1‖ ≤ portRadius ∧ ‖x.2‖ = normalRadius ∨ ‖x.1‖ = normalRadius ∧ ‖x.2‖ ≤ portRadius
+hpR : portRadius = 2 * normalRadius
+hnR : 0 < normalRadius
+t0 : 0 ≤ ↑t
+s : ↑(sphere 0 portRadius)
+v : ↑(closedBall 0 normalRadius)
+h : GlobalSelfPlumbing.localPorts negative (true, s, v) = GlobalPlumbingRetraction.localHomotopy negative (t, q)
+hs : ‖↑(true, s, v).2.1‖ = portRadius
+hr :
+  ((KinkyPlumbing.planeTwist negative) ↑v, (KinkyPlumbing.planeTwist negative) ↑s) =
+    LocalPlumbingRetraction.homotopyAmbient GlobalPlumbingRetraction.C (t, x)
+e : portRadius = (1 + ↑t) * ‖x.2‖ - 2 * ↑t * normalRadius
+hw : ‖x.2‖ = portRadius
+hz : ‖x.1‖ = normalRadius
+⊢ KinkyPlumbing.closedRealization negative ⋯ q = (x.1, x.2)
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:273:44: error: Application type mismatch: The argument
+  he
+has type
+  FiniteKinkRetraction.outsideHomotopy n (t, o) = FiniteKinkRetraction.outsideHomotopy n (t', o')
+but is expected to have type
+  o = o'
+in the application
+  congrArg Prod.fst he
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:422:38: error(lean.unknownIdentifier): Unknown identifier `u`
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:545:56: error: invalid `▸` notation, expected result type of cast is 
+  (attachCylinder T w) (t, z) ∈ rootCore T
+however, the equality 
+  h
+of type 
+  spineRep T (Sum.inr (Sum.inl r)) = spineRep T (Sum.inl ⟨w, (t, z)⟩)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:547:62: error: invalid `▸` notation, expected result type of cast is 
+  (attachCylinder T w) (t, z) ∈ coreImage T 1 w'
+however, the equality 
+  h
+of type 
+  spineRep T (Sum.inr (Sum.inr ⟨w', c⟩)) = spineRep T (Sum.inl ⟨w, (t, z)⟩)
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:554:66: error: invalid `▸` notation, expected result type of cast is 
+  ↑r ∈ coreImage T 1 w'
+however, the equality 
+  h
+of type 
+  spineRep T (Sum.inr (Sum.inl r)) = spineRep T (Sum.inr (Sum.inr ⟨w', c'⟩))
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:555:66: error: invalid `▸` notation, expected result type of cast is 
+  ↑r' ∈ coreImage T 1 w
+however, the equality 
+  Eq.symm h
+of type 
+  spineRep T (Sum.inr (Sum.inl r')) = spineRep T (Sum.inr (Sum.inr ⟨w, c⟩))
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:558:39: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:558:6: error: Type mismatch
+  congrArg (fun c => Sum.inr ?m.141) (Subtype.ext h)
+has type
+  Sum.inr (?m.142 ⟨w, c⟩.snd) = Sum.inr (?m.142 ⟨w, c'⟩.snd)
+but is expected to have type
+  Sum.inr ⟨w, c⟩ = Sum.inr ⟨w, c'⟩
+/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/SpineFaithful.lean:559:68: error: invalid `▸` notation, expected result type of cast is 
+  ↑c ∈ coreImage T 1 w'
+however, the equality 
+  h
+of type 
+  spineRep T (Sum.inr (Sum.inr ⟨w, c⟩)) = spineRep T (Sum.inr (Sum.inr ⟨w', c'⟩))
+does not contain the expected result type on either the left or the right hand side
