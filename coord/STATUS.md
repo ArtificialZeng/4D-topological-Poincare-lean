@@ -1,3 +1,12 @@
+# Latest actual proof and dispatch — 2026-10-22T09:59:46.161115+00:00
+
+Original theorem **INCOMPLETE**. New actual regular-level orientation af8b35bac has now passed independent scoped review18c29ce9 (import12ce0dc1): same native capped W/level atlas, genuine normal derivative split and correct original W→P connectivity;32owned including auditstring +210reference,3acceptedstylewarnings,finalstd3/safety0. It is now L2, not merely author-submitted.
+
+**TWO Codex CLI proof authors and TWO existing Claude Desktop proof authors are actually active.** CLI1 new native frame extraction contract78da4097, PID47049, actual TASK read/response confirmed09:58; CLI4 globalK PID45723, actual target source09:51 and native domain/rank proof activity. Their scopes are disjoint and LeafF does not wait for K. Claude Casson actual seam openness and W11 N4b meridian work were observed running; N4a32fc69c9 is already compiled/committed/imported. No permission/auth/quota blocker observed. DeepSeek/CLI2/CLI3 idle available, no fictitious activity.
+
+Accepted realized-cut/homeomorphism/supported-isotopy/sign milestones and precise remaining gaps are below. No revised progress percentage or full-Poincare claim. Current observations are persisted in monitoring.actual_workers; historical PID/status lists below are archival.
+
+---
 # Current actual proof checkpoint — 2026-10-22T09:56:17.088282+00:00
 
 Original Freedman4D TOPOLOGICAL Poincare **INCOMPLETE**. No new module percentage or model share is inferred from declaration counts. Original human expert semantic certification remains NOT_REVIEWED. Older sections below are historical.

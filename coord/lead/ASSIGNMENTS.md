@@ -1,3 +1,8 @@
+# Actual current authors — 2026-10-22T09:59:46.161115+00:00
+
+CLI1 actual frame-from-thickening, codex/research/git_codex/actual_frame_from_thickening, PID47049, contract78da4097, real read/response ACK. CLI4 global source K, codex-4/research/git_codex/actual_global_source_normalization, PID45723, actual new source and proof activity. Claude Casson corrected seam in existing atlas scope; Claude W11 N4b actual local meridian in existing meridian scope. Four real proof writers, disjoint scopes; root integration/direct-proof checkpoint and next Gprime assembly. Internal reviewer/spec tasks have completed. No DeepSeek/CLI2/CLI3 task currently active. Preserve all author WIP.
+
+---
 # Current actual assignments — 2026-10-22T09:56:17.088282+00:00
 
 - CLI4: actual global source K and H′, new exclusive codex-4/research/git_codex/actual_global_source_normalization; PID45723, true source ACK. No other author modifies this scope.
