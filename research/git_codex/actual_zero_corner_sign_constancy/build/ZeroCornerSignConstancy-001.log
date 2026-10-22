@@ -1,0 +1,18 @@
+IsPreconnected.intermediate_value.{u, v} {X : Type u} {α : Type v} [TopologicalSpace X] [LinearOrder α]
+  [TopologicalSpace α] [OrderClosedTopology α] {s : Set X} (hs : IsPreconnected s) {a b : X} (ha : a ∈ s) (hb : b ∈ s)
+  {f : X → α} (hf : ContinuousOn f s) : Icc (f a) (f b) ⊆ f '' s
+IsPreconnected.intermediate_value₂.{u, v} {X : Type u} {α : Type v} [TopologicalSpace X] [LinearOrder α]
+  [TopologicalSpace α] [OrderClosedTopology α] {s : Set X} (hs : IsPreconnected s) {a b : X} (ha : a ∈ s) (hb : b ∈ s)
+  {f g : X → α} (hf : ContinuousOn f s) (hg : ContinuousOn g s) (ha' : f a ≤ g a) (hb' : g b ≤ f b) : ∃ x ∈ s, f x = g x
+isPreconnected_Ioo.{u} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {a b : α} : IsPreconnected (Ioo a b)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_corner_sign_constancy/source/ZeroCornerSignConstancy.lean:27:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.intermediate_value_Icc`
+intermediate_value_Icc.{u, u_1} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α] [OrderTopology α]
+  [DenselyOrdered α] {δ : Type u_1} [LinearOrder δ] [TopologicalSpace δ] [OrderClosedTopology δ] {a b : α} (hab : a ≤ b)
+  {f : α → δ} (hf : ContinuousOn f (Icc a b)) : Icc (f a) (f b) ⊆ f '' Icc a b
+IsPreconnected.image.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [TopologicalSpace β] {s : Set α}
+  (H : IsPreconnected s) (f : α → β) (hf : ContinuousOn f s) : IsPreconnected (f '' s)
+IsPreconnected.ordConnected.{v} {α : Type v} [LinearOrder α] [TopologicalSpace α] [OrderClosedTopology α] {s : Set α}
+  (h : IsPreconnected s) : s.OrdConnected
+isPreconnected_iff_ordConnected.{u} {α : Type u} [TopologicalSpace α] [ConditionallyCompleteLinearOrder α]
+  [OrderTopology α] [DenselyOrdered α] {s : Set α} : IsPreconnected s ↔ s.OrdConnected
