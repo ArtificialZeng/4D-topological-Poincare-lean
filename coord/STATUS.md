@@ -1,3 +1,21 @@
+# Actual hard-chain checkpoint — 2026-10-22T16:09:41.870828+00:00
+
+Original theorem INCOMPLETE. Original-source scalar excision a5f39ba43 ALL46 and native old-baseline zero winding fccb08cff ALL15 are proved. Native two-sign crossing08374368 and relative coordinate matchingc8804b42 are proved. The full-V original G assembler was disproved atae630ccb5: root now uses distinct produced Vg inside cutoff plateau, preserving all original types and supportV/D. Never count this refuted assembler as geometry completion.
+
+| Author | Actual current state | Evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF: actual original source scalar excision; actual old-baseline winding zero; assembled prescribedRelativeEulerTarget native supplier discharge compiling | Direct proof source/receipts |
+| codex_cli1 | STARTING: CX-CODEX1-ACTUAL-RELATIVE-TWIST-GEOMETRY | New distinct Vg continuation actual read of 8ea088111; old impossible full-V target preserved ae630ccb5 |
+| codex_cli2 | STARTING: CX-CODEX2-ACTUAL-INSERTED-WHOLE-COLLAR | New WholeCollar original corner/regular-room source read; no old collar success |
+| codex_cli4 | STARTING: CX-CODEX4-ACTUAL-NATIVE-BOUNDARY-RATIO-TRACES | NativeRatioTraceFinal002 exit0, CP2 ALL69; final all-owned gate in progress |
+| claude_casson | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-SEAM-JUNCTION-ATLAS | UI junction CP1 e780433da official build passed; actual seamAtlas assembly commands running; no permission wait |
+| claude_w11 | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-REGULAR-COLLAR-ISOTOPY-EXTENSION | UI frozen target c16ceec84 and actual Collar.lean 236 lines; ordinary compiler repair running, no permission wait |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS-213 loop ratio winding ALL9 | Await exact nonduplicative mathematical consumer; root directly reused quotient theorem |
+
+Infinite Casson control, zero prescribed framing, embedded/disjoint Whitney disks, DET and actual marked cancellation/SAME-W product remain OPEN. This is a timestamped observation, not a constant-running guarantee. Historical rows below are not current author assignments.
+
+---
+
 # Latest actual proof checkpoint
 
 Observed at: 2026-10-22T14:58:15.041533+00:00
