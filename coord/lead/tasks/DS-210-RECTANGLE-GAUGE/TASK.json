@@ -1,0 +1,32 @@
+{
+  "id": "DS-210-RECTANGLE-GAUGE",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-210-rectangle-gauge/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-210-RECTANGLE-GAUGE/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-210-rectangle-gauge/READY_FOR_COMMIT.json",
+  "obligation_key": "literal-rectangle-gauge-positive-continuous-membership",
+  "theorem_statement": "import RectangleRadialTarget\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Classical\nnamespace Poincare4D.RectangleRadialExcision\n\n/-- Only the three scalar gauge clauses. All geometry uses the unchanged DS209 definitions. -/\ndef rectangleGaugeTarget : Prop :=\n  \u2200 (\u03c4 : \u211d), 0 < \u03c4 \u2192 \u03c4 < 1 \u2192\n    (\u2200 z : Circle, 0 < gauge \u03c4 z) \u2227\n    Continuous (radius \u03c4) \u2227\n    (\u2200 (z : Circle) (s : \u211d), 0 \u2264 s \u2192\n      center \u03c4 + (s : \u2102) * (z : \u2102) \u2208 rectangle \u2194 s * gauge \u03c4 z \u2264 1)\n\n#check @rectangleGaugeTarget\n#print axioms rectangleGaugeTarget\n-- These exact imported elementary APIs are checked with the frozen target.\n#check max_le_iff\n#check le_max_left\n#check le_max_right\n#check div_le_iff\u2080\n#check le_div_iff\u2080\n#check mul_le_mul_of_nonneg_left\n#check Continuous.max\n#check Continuous.inv\u2080\n#check continuous_subtype_val\n#check Complex.continuous_re\n#check Complex.continuous_im\n#check Circle.coe_ne_zero\nend Poincare4D.RectangleRadialExcision\n",
+  "mathematical_source": "Explicit star-shaped rectangle radial homeomorphism and homotopy invariance; consumer original patch normal quotient, not full prescribed Whitney index yet.",
+  "proof_accepted": false,
+  "preparation_commit": "93b2bb435e7cf6441de4342cb239748aa3552d5f",
+  "frozen_target_sha256": "a11ebb309a8eae9e958a501a8b7228f6b2fa7c89aa6baf959294ed0786706370",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/build/RectangleGaugeTarget-001.json",
+  "target_receipt_sha256": "beb86e75b99a7f9624ab1fccaed80bf9764c9a826deda5fa99e26d77da8d3d6c",
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-210-rectangle-gauge/SUPPLIER_PINS.json",
+    "pins_sha256": "205d60fb90a4fe27eb650ef145104a0cac143cbf678a94cae6a3caf59d8b505b",
+    "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
+  },
+  "next_step": "Exactly three scalar clauses consumed by root actual_rectangle_excision_takeover; full target reassigned away from DS209 after no-proof step limit.",
+  "created_at": "2026-10-22T13:37:07.137042+00:00"
+}
