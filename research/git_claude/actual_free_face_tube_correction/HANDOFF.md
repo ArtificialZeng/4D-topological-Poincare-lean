@@ -1,0 +1,23 @@
+# HANDOFF — CL-ACTUAL-FREE-FACE-TUBE-CORRECTION
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `26c7fa755`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_free_face_tube_correction/`.
+- **Commits.**
+  - Target freeze: `c6fe32ba7`, with the hash recorded in `4366fd77d`.
+  - Proof and gate: `ade7362e9`.
+  - Report and handoff: the commit that adds this file.
+- **Read first.** `REPORT.md`, `source/TubeCorrectionTarget.lean`, `source/TubeCorrection.lean`, `build/GateTC-001.json`.
+- **Proved.** All use only `propext`, `Classical.choice` and `Quot.sound`:
+  - `Poincare4D.ActualTubeCorrection.tubeCorrectionTarget_holds`, at the ACTUAL index-two point. It gives CP1 (actual free-face normal coordinates, `P = χ ∘ freeFaceModel`, explicit `H`, inverse coordinates, closed embedding in the level) and CP2 (the conditional relative correction).
+  - `collarCorrection` and `correctionLaws_holds`: the deep-fixed collar correction along the SAME `B`, from ANY level isotopy, with forward/inverse formulas.
+  - `conditionalCorrection_holds`: gives `FreeFaceTubeCorrection`.
+  - `unconditional_iff_leaf`.
+  - Point producers: `comparisonCell_free_point`, `coneRound_free_point`, `actualCut_free_point`, `pasting_free_face_point`, `smoothCap_pos`, `freeFaceModel_coords`.
+- **Exact open leaf.** `LevelTubeIsotopy (freeFaceLevelImage A H p) (domeSubtube D₂ κ)`, which needs tubular uniqueness plus isotopy extension in the regular level. The unconditional `fullTubeCorrectionTarget` is equivalent to it and is NOT claimed.
+- **Not claimed.** The unconditional L2c-ii, `CommonCrossing` compatibility, the meridian reparametrization, M3, cancellation, Whitney/DET and the original theorem.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model or session started.
+  - Earlier scopes are imported only.
+  - The frozen target hash is unchanged (`shasum -c` OK).
