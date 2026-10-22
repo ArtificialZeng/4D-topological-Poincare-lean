@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/WindingTwists.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(?x - ?y)
+in the target expression
+  ↑(L (s, 1)) - ↑(L (s, 0)) = 0
+
+g h : C(Turns, Turns)
+H : g.Homotopy h
+F : C(↑I × ↑I, Turns) := { toFun := fun p => H (p.1, ↑↑p.2), continuous_toFun := ⋯ }
+hF0 : ∀ (t : ↑I), F (0, t) = ↑((turnLift g) t)
+L : C(↑I × ↑I, ℝ) := ⋯.liftHomotopy F (turnLift g) hF0
+hL : ∀ (s t : ↑I), ↑(L (s, t)) = H (s, ↑↑t)
+D : ↑I → ℝ := fun s => L (s, 1) - L (s, 0)
+hD : Continuous D
+s : ↑I
+⊢ ↑(L (s, 1)) - ↑(L (s, 0)) = 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/WindingTwists.lean:76:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(turnWinding ?g)
+in the target expression
+  ↑(integerWinding (standardTwist n)) = ↑n
+
+n : ℤ
+f : C(↑I, ℝ) := ⋯
+hf : ∀ (t : ↑I), ↑(f t) = (phaseTurns (standardTwist n)) ↑↑t
+⊢ ↑(integerWinding (standardTwist n)) = ↑n

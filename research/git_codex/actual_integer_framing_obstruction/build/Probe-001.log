@@ -1,0 +1,36 @@
+DifferentialGeometry.Topology.pathToCircle_nullhomotopic_iff.{u_1} {X : Type u_1} [TopologicalSpace X] {x : X}
+  (p : Path x x) : ContinuousMap.Nullhomotopic (pathToCircle p) ↔ p.Homotopic (Path.refl x)
+DifferentialGeometry.Topology.pathToCircle_coe.{u_1} {Q : Type u_1} [TopologicalSpace Q] {q : Q} (p : Path q q)
+  (t : ↑I) : (pathToCircle p) ↑↑t = p t
+DifferentialGeometry.Topology.unitInterval_to_loopCircle_surjective : Surjective fun t => ↑↑t
+ContinuousMap.Nullhomotopic.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (f : C(X, Y)) : Prop
+ContinuousMap.Nullhomotopic.comp_left.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] {f : C(Y, Z)} (hf : f.Nullhomotopic) (g : C(X, Y)) :
+  (f.comp g).Nullhomotopic
+ContinuousMap.Nullhomotopic.comp_right.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] {f : C(X, Y)} (hf : f.Nullhomotopic) (g : C(Y, Z)) :
+  (g.comp f).Nullhomotopic
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/Probe.lean:28:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.Homotopic.comp_continuousMap`
+IsCoveringMap.eq_of_comp_eq.{u_1, u_2, u_3} {E : Type u_1} {X : Type u_2} [TopologicalSpace E] [TopologicalSpace X]
+  {f : E → X} (hf : IsCoveringMap f) {A : Type u_3} [TopologicalSpace A] {g₁ g₂ : A → E} [PreconnectedSpace A]
+  (h₁ : Continuous g₁) (h₂ : Continuous g₂) (he : f ∘ g₁ = f ∘ g₂) (a : A) (ha : g₁ a = g₂ a) : g₁ = g₂
+AddCircle.coe_add.{u_1} {𝕜 : Type u_1} [AddCommGroup 𝕜] (p x y : 𝕜) : ↑(x + y) = ↑x + ↑y
+AddCircle.coe_sub.{u_1} {𝕜 : Type u_1} [AddCommGroup 𝕜] (p x y : 𝕜) : ↑(x - y) = ↑x - ↑y
+Int.floor_intCast.{u_2} {R : Type u_2} [Ring R] [LinearOrder R] [FloorRing R] (z : ℤ) : ⌊↑z⌋ = z
+SimplyConnectedSpace.paths_homotopic.{u_3} {X : Type u_3} [TopologicalSpace X] [SimplyConnectedSpace X] {x y : X}
+  (p₁ p₂ : Path x y) : p₁.Homotopic p₂
+Path.Homotopy.{u} {X : Type u} [TopologicalSpace X] {x₀ x₁ : X} (p₀ p₁ : Path x₀ x₁) : Type u
+@[reducible] def Path.Homotopy.{u} : {X : Type u} →
+  [inst : TopologicalSpace X] → {x₀ x₁ : X} → Path x₀ x₁ → Path x₀ x₁ → Type (max 0 u) :=
+fun {X} [TopologicalSpace X] {x₀ x₁} p₀ p₁ => p₀.HomotopyRel p₁.toContinuousMap {0, 1}
+FiberBundle.continuousAt_totalSpace.{u_2, u_3, u_4, u_5} {B : Type u_2} (F : Type u_3) {X : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F] {E : B → Type u_5} [TopologicalSpace (TotalSpace F E)]
+  [(b : B) → TopologicalSpace (E b)] [FiberBundle F E] (f : X → TotalSpace F E) {x₀ : X} :
+  ContinuousAt f x₀ ↔
+    ContinuousAt (fun x => (f x).proj) x₀ ∧ ContinuousAt (fun x => (↑(trivializationAt F E (f x₀).proj) (f x)).2) x₀
+Homeomorph.contractibleSpace.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [ContractibleSpace Y] (e : X ≃ₜ Y) : ContractibleSpace X
+Convex.contractibleSpace.{u_1} {E : Type u_1} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
+  [ContinuousSMul ℝ E] {s : Set E} (hs : Convex ℝ s) (hne : s.Nonempty) : ContractibleSpace ↑s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/Probe.lean:39:7: error(lean.unknownIdentifier): Unknown constant `Complex.continuousAt_sign`
