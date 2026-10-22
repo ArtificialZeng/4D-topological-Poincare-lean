@@ -1,0 +1,26 @@
+Topology.IsClosedEmbedding.isProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] {f : X → Y} (hf : Topology.IsClosedEmbedding f) : IsProperMap f
+Poincare4D.NormalTubeParallelTransversality.normalSlice_closedEmbedding {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] {r : ℝ} (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  [T2Space X] (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r) :
+  Topology.IsClosedEmbedding (Poincare4D.NormalTubeParallelTransversality.normalSlice O T a)
+Poincare4D.ActualNativeStartData.smooth_complex_model.{u_1, u_2, u_3, u_4} {N : Type u_1} [TopologicalSpace N]
+  [ChartedSpace Poincare4D.ActualSmoothMorseNormalProducts.E2 N] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type u_3} {M : Type u_4} [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M]
+  {J : ModelWithCorners ℝ E H} {f : N → M}
+  (hf : ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2) J (↑⊤) f) :
+  ContMDiff Poincare4D.ActualNativeStartData.sphereComplexModel J (↑⊤) f
+Poincare4D.ActualNativeStartData.injective_mfderiv_complex_model.{u_1, u_2, u_3, u_4} {N : Type u_1}
+  [TopologicalSpace N] [ChartedSpace Poincare4D.ActualSmoothMorseNormalProducts.E2 N] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace ℝ E] {H : Type u_3} {M : Type u_4} [TopologicalSpace H] [TopologicalSpace M]
+  [ChartedSpace H M] {J : ModelWithCorners ℝ E H} {f : N → M}
+  (hf : ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2) J (↑⊤) f) (x : N)
+  (hinj : Function.Injective ⇑(mfderiv% f x)) : Function.Injective ⇑(mfderiv% f x)
+ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional.{u_7, u_8, u_9} {𝕜 : Type u_7}
+  [NontriviallyNormedField 𝕜] {E : Type u_8} {F : Type u_9} [TopologicalSpace E] [AddCommGroup E] [Module 𝕜 E]
+  [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] [TopologicalSpace F] [AddCommGroup F] [Module 𝕜 F]
+  [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [T2Space F] {f : E →L[𝕜] F} [CompleteSpace 𝕜] [FiniteDimensional 𝕜 F]
+  (hf : Function.Injective ⇑f) : f.HasLeftInverse

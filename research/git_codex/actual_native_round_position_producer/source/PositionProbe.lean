@@ -1,0 +1,7 @@
+import NativeRoundPositionTarget
+open Set
+#check Topology.IsClosedEmbedding.isProperMap
+#check Poincare4D.NormalTubeParallelTransversality.normalSlice_closedEmbedding
+#check Poincare4D.ActualNativeStartData.smooth_complex_model
+#check Poincare4D.ActualNativeStartData.injective_mfderiv_complex_model
+#check ContinuousLinearMap.HasLeftInverse.of_injective_of_finiteDimensional
