@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:15:0: warning: Definition `Poincare4D.ActualNormalQuotientBundle.normalFiberBundle` of class type is semireducible. Most type class instances should be instance-reducible, so consider marking this
+definition with `@[instance_reducible]`. If it is intentionally semireducible, this warning can be disabled with `set_option warn.classDefReducibility false`.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:28:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:38:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:39:6: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:55:4: error: unsolved goals
+case refine_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S : Set ℂ
+C : (x : ↑S) → ImmersionChart d ↑x
+x z : ↑S
+hz : ↑z - ↑x ∈ ball 0 (C x).radius
+a : ℂ
+⊢ (z,
+      (quotientCoordinates (mfderiv% d ↑z) (patchSplitting (C x) (↑z) hz) ⋯)
+        (Submodule.Quotient.mk ((patchSplitting (C x) (↑z) hz) (0, a)))) =
+    (z, a)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:62:34: warning: This simp argument is unused:
+  quotientCoordinates_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchCoordinates, ContinuousLinearEquiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:62:57: warning: This simp argument is unused:
+  ContinuousLinearEquiv.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [patchCoordinates, quotientCoordinates_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:77:12: error: Tactic `assumption` failed
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S : Set ℂ
+hS : IsCompact S
+himm : ∀ z ∈ S, Injective ⇑(mfderiv% d z)
+hint : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+A : CompactImmersionNormalAtlas d S
+B : ActualNormalBundle d S
+z : ℂ
+x : ↑S
+⊢ z ∈ S
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleConsumers.lean:84:2: error: Type mismatch: After simplification, term
+  hball
+ has type
+  ‖z - ↑x‖ < (A.chartAt x).radius
+but is expected to have type
+  ‖z - ↑x - 0‖ < (A.chartAt x).radius
+'Poincare4D.ActualNormalQuotientBundle.actualNormalBundleTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNormalQuotientBundle.exact_compact_native_quotient_bundle_consumer' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

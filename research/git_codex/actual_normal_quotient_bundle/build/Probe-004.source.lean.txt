@@ -1,0 +1,10 @@
+import NormalBundleConsumers
+import NormalOverlap
+
+#check Poincare4D.ActualNormalQuotientBundle.actualNormalBundleTarget_holds
+#check Poincare4D.ActualNormalQuotientBundle.exact_local_native_quotient_consumer
+#check Poincare4D.ActualNormalQuotientBundle.exact_compact_native_quotient_bundle_consumer
+#check Poincare4D.ActualNormalQuotientBundle.normalTrivialization_change
+#check Poincare4D.ActualNormalQuotientBundle.normalChange_continuousOn
+#check Poincare4D.ActualNormalQuotientBundle.nativeQuotient_open
+#check Poincare4D.ActualNormalQuotientBundle.normalMk_isInducing

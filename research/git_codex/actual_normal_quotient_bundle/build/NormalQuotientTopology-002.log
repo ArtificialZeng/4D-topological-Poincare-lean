@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:28:4: error: Application type mismatch: The argument
+  ContinuousAt.comp (Continuous.continuousAt hs) (Continuous.continuousAt (FiberBundle.continuous_proj F E))
+has type
+  ContinuousAt.{max u_1 u_3, max u_1 u_3} ((fun b => ⟨b, s b⟩) ∘ TotalSpace.proj) ?m.172
+but is expected to have type
+  ContinuousAt.{u_3, max u_1 u_3} (TotalSpace.mk p.proj) (s p.proj)
+in the application
+  ContinuousAt.comp
+    (OpenPartialHomeomorph.continuousAt e.toOpenPartialHomeomorph
+      ((Trivialization.mem_source e).mpr (mem_baseSet_trivializationAt F E p.proj)))
+    (ContinuousAt.comp (Continuous.continuousAt hs) (Continuous.continuousAt (FiberBundle.continuous_proj F E)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:31:30: error: Application type mismatch: The argument
+  ContinuousAt.snd hscoord
+has type
+  ContinuousAt.{u_3, u_2} (fun x => ((↑e.toOpenPartialHomeomorph ∘ TotalSpace.mk p.proj) x).2) (s p.proj)
+but is expected to have type
+  ContinuousAt.{max u_1 u_3, u_2} ?m.220 p
+in the application
+  ContinuousAt.add (ContinuousAt.snd hcoord) (ContinuousAt.snd hscoord)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:82:111: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommGroup (((fun z => d ↑z) *ᵖ (TangentSpace JFour)) p.proj)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:97:67: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommGroup (((fun z => d ↑z) *ᵖ (TangentSpace JFour)) p.proj)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Poincare4D.ActualNormalQuotientBundle.nativeQuotient_open' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

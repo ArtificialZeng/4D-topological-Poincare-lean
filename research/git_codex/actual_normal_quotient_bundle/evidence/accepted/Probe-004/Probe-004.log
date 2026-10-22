@@ -1,0 +1,68 @@
+Poincare4D.ActualNormalQuotientBundle.actualNormalBundleTarget_holds :
+  Poincare4D.ActualNormalQuotientBundle.actualNormalBundleTarget
+Poincare4D.ActualNormalQuotientBundle.exact_local_native_quotient_consumer {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d) (x : ℂ)
+  (himm : Function.Injective ⇑(mfderiv% d x)) (hint : Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d x))
+  (S : Set ℂ) :
+  ∃ C e,
+    e.baseSet = Poincare4D.ActualNormalQuotientBundle.normalPatch C S ∧
+      Bundle.Trivialization.IsLinear ℝ e ∧
+        Continuous (Poincare4D.ActualNormalQuotientBundle.nativeQuotient d S) ∧
+          IsOpenMap (Poincare4D.ActualNormalQuotientBundle.nativeQuotient d S) ∧
+            Continuous (Poincare4D.ActualNormalQuotientBundle.patchNormalLift C S) ∧
+              ∀ (z : ↑S),
+                ↑z - x ∈ Metric.ball 0 C.radius →
+                  ∀ (v : TangentSpace Poincare4D.ManifoldRelativeImmersion.JFour (d ↑z)),
+                    (↑e ⟨z, Submodule.Quotient.mk v⟩).2 = ((mfderiv% ↑C.chart.toPartialEquiv (d ↑z)) v).2
+Poincare4D.ActualNormalQuotientBundle.exact_compact_native_quotient_bundle_consumer {X : Type} [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (S : Set ℂ) (hS : IsCompact S) (himm : ∀ z ∈ S, Function.Injective ⇑(mfderiv% d z))
+  (hint : ∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) :
+  ∃ A B,
+    (∀ (x : ↑S),
+        Poincare4D.ActualNormalQuotientBundle.normalTrivialization hd (A.chartAt x).toImmersionChart S ∈
+          trivializationAtlas ℂ (Poincare4D.ActualNormalQuotientBundle.NormalFiber d S)) ∧
+      ∀ (z : ℂ) (hz : z ∈ S),
+        ∃ x ∈ A.centers,
+          ⟨z, hz⟩ ∈
+            (Poincare4D.ActualNormalQuotientBundle.normalTrivialization hd (A.chartAt x).toImmersionChart S).baseSet
+Poincare4D.ActualNormalQuotientBundle.normalTrivialization_change {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {x y : ℂ}
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x)
+  (F : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d y) (S : Set ℂ) (z : ↑S)
+  (hz : ↑z - x ∈ Metric.ball 0 C.radius) (hw : ↑z - y ∈ Metric.ball 0 F.radius) (a : ℂ) :
+  (Bundle.Trivialization.coordChangeL ℝ (Poincare4D.ActualNormalQuotientBundle.normalTrivialization hd C S)
+        (Poincare4D.ActualNormalQuotientBundle.normalTrivialization hd F S) z)
+      a =
+    (Poincare4D.ActualNormalTransition.normalChange
+        (Poincare4D.ActualNormalQuotientBundle.coordinateSplitting C (↑z) hz)
+        (Poincare4D.ActualNormalQuotientBundle.coordinateSplitting F (↑z) hw))
+      a
+Poincare4D.ActualNormalQuotientBundle.normalChange_continuousOn {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {x y : ℂ}
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x)
+  (F : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d y) (S : Set ℂ) :
+  ContinuousOn
+    (fun z =>
+      if h : ↑z - x ∈ Metric.ball 0 C.radius ∧ ↑z - y ∈ Metric.ball 0 F.radius then
+        Poincare4D.ActualNormalTransition.normalChange
+          (Poincare4D.ActualNormalQuotientBundle.coordinateSplitting C ↑z ⋯)
+          (Poincare4D.ActualNormalQuotientBundle.coordinateSplitting F ↑z ⋯)
+      else 0)
+    (Poincare4D.ActualNormalQuotientBundle.normalPatch C S ∩ Poincare4D.ActualNormalQuotientBundle.normalPatch F S)
+Poincare4D.ActualNormalQuotientBundle.nativeQuotient_open {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (S : Set ℂ) : IsOpenMap (Poincare4D.ActualNormalQuotientBundle.nativeQuotient d S)
+Poincare4D.ActualNormalQuotientBundle.normalMk_isInducing {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  {x : ℂ} (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) (S : Set ℂ) (z : ↑S)
+  (hz : ↑z - x ∈ Metric.ball 0 C.radius) : Topology.IsInducing (Bundle.TotalSpace.mk z)

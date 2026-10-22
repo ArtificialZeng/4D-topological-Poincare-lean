@@ -1,0 +1,31 @@
+@ContinuousAt.comp : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : X → Y} {x : X} {g : Y → Z},
+  ContinuousAt g (f x) → ContinuousAt f x → ContinuousAt (g ∘ f) x
+@ContinuousAt.comp_of_eq : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] {f : X → Y} {x : X} {y : Y} {g : Y → Z},
+  ContinuousAt g y → ContinuousAt f x → f x = y → ContinuousAt (g ∘ f) x
+@Submodule.Quotient.mk_eq_zero : ∀ {R : Type u_1} {M : Type u_2} {x : M} [inst : Ring R] [inst_1 : AddCommGroup M]
+  [inst_2 : Module R M] (p : Submodule R M), Submodule.Quotient.mk x = 0 ↔ x ∈ p
+@Bundle.TotalSpace.mk.injEq : ∀ {B : Type u_1} {F : Type u_2} {E : B → Type u_3} (proj : B) (snd : E proj) (proj_1 : B)
+  (snd_1 : E proj_1), (⟨proj, snd⟩ = ⟨proj_1, snd_1⟩) = (proj = proj_1 ∧ snd ≍ snd_1)
+@Bundle.TotalSpace.ext : ∀ {B : Type u_1} {F : Type u_2} {E : B → Type u_3} {x y : Bundle.TotalSpace F E},
+  x.proj = y.proj → x.snd ≍ y.snd → x = y
+FiberBundle.continuousAt_totalSpace.{u_2, u_3, u_4, u_5} {B : Type u_2} (F : Type u_3) {X : Type u_4}
+  [TopologicalSpace X] [TopologicalSpace B] [TopologicalSpace F] {E : B → Type u_5}
+  [TopologicalSpace (Bundle.TotalSpace F E)] [(b : B) → TopologicalSpace (E b)] [FiberBundle F E]
+  (f : X → Bundle.TotalSpace F E) {x₀ : X} :
+  ContinuousAt f x₀ ↔
+    ContinuousAt (fun x => (f x).proj) x₀ ∧ ContinuousAt (fun x => (↑(trivializationAt F E (f x₀).proj) (f x)).2) x₀
+FiberBundle.mem_trivializationAt_proj_source.{u_2, u_3, u_5} {B : Type u_2} {F : Type u_3} [TopologicalSpace B]
+  [TopologicalSpace F] {E : B → Type u_5} [TopologicalSpace (Bundle.TotalSpace F E)] [(b : B) → TopologicalSpace (E b)]
+  [FiberBundle F E] {x : Bundle.TotalSpace F E} : x ∈ (trivializationAt F E x.proj).source
+VectorBundle.pullback.{u_2, u_3, u_4, u_5, u_6, u_7} (𝕜 : Type u_2) {B : Type u_3} {F : Type u_4} {E : B → Type u_5}
+  {B' : Type u_6} [TopologicalSpace B'] [TopologicalSpace (Bundle.TotalSpace F E)] [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] [TopologicalSpace B] [(x : B) → AddCommMonoid (E x)]
+  [(x : B) → Module 𝕜 (E x)] {K : Type u_7} [FunLike K B' B] [ContinuousMapClass K B' B]
+  [(x : B) → TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E] (f : K) : VectorBundle 𝕜 F (⇑f *ᵖ E)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Bundle.Pretrivialization.toTrivialization`
+IsOpenQuotientMap.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop
+IsOpenQuotientMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} (h : IsOpenQuotientMap f) : Topology.IsQuotientMap f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.isOpen_preimage`
