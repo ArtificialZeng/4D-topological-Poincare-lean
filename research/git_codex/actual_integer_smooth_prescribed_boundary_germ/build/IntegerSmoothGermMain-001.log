@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_integer_smooth_prescribed_boundary_germ/source/IntegerSmoothGermMain.lean:52:81: error: Application type mismatch: The argument
+  D'
+has type
+  IntegerPrescribedData B B' theta
+of sort `Prop` but is expected to have type
+  ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo ?m.188) (insertedSigma G ?m.188 ?m.189)
+of sort `Type` in the application
+  actual_relative_smooth_coefficient G D'
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_integer_smooth_prescribed_boundary_germ/source/IntegerSmoothGermMain.lean:53:14: error(lean.invalidField): Invalid field `coordinates`: The environment does not contain `Poincare4D.ActualIntegerPrescribedSection.IntegerPrescribedData.coordinates`, so it is not possible to project the field `coordinates` from an expression
+  D'
+of type
+  IntegerPrescribedData B B' theta
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_integer_smooth_prescribed_boundary_germ/source/IntegerSmoothGermMain.lean:49:84: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+room : NativeRoom A E W F N B
+U : Set X
+τ ε η : ℝ
+m : ℤ
+V D Vg : Set ActualBoundaryTwistStrip.Plane
+hf : multiFittingLaws room U τ ε m V
+hil : multiInsertionLaws room U τ ε η m V D Vg
+hbeta : B'.beta = multiReplacement room τ ε η D m
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : IntegerPrescribedData B B' theta := producedSection B B' theta hlit room U τ ε η m V D Vg hf hil hbeta
+G : IntegerGermGeometry B B' theta room τ ε m U V := geometryOfRaw B B' theta hlit room U τ ε η m V D Vg hf hil hbeta
+h : ℂ → ℂ
+hh : ContMDiff IPlane IPlane ∞ h
+hfix : ∀ (p : Frontier), prescribedAnchor E p → h ↑(frontierBase p) = prescribedCoefficient G sorry p
+δ : ℝ
+hδ : 0 < δ
+hmargin : ∀ (p : Frontier), 2 * δ ≤ ‖prescribedCoefficient G sorry p‖
+hclose : ∀ (p : Frontier), dist (h ↑(frontierBase p)) (prescribedCoefficient G sorry p) < δ
+⊢ ∀ (_D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (integerInsertedSigma D' e he)),
+    ∃ Ω,
+      IsOpen Ω ∧
+        (∀ (p : Frontier), ↑(frontierBase p) ∈ Ω) ∧
+          ∃ u,
+            ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨B'.beta z, u z⟩) Ω ∧
+              (∀ z ∈ Ω, Submodule.Quotient.mk (u z) ≠ 0) ∧
+                ∃ H,
+                  (Continuous[_, normalTotalTopology B'.beta complexLens] fun q => ⟨frontierBase q.2, H q.1 q.2⟩) ∧
+                    (∀ (t : ↑I) (p : Frontier), H t p ≠ 0) ∧
+                      (∀ (p : Frontier), H 0 p = Submodule.Quotient.mk (transportedPrescribedLift B B' theta p)) ∧
+                        (∀ (p : Frontier), H 1 p = Submodule.Quotient.mk (u ↑(frontierBase p))) ∧
+                          ∀ (p : Frontier),
+                            prescribedAnchor E p →
+                              ∀ (t : ↑I), H t p = Submodule.Quotient.mk (transportedPrescribedLift B B' theta p)
+'Poincare4D.ActualIntegerSmoothPrescribedBoundaryGerm.integerSmoothPrescribedBoundaryGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
