@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateClock.lean:33:37: error(lean.invalidField): Invalid field `inv₀`: The environment does not contain `Exists.inv₀`, so it is not possible to project the field `inv₀` from an expression
+  hs
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ v p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateClock.lean:53:39: error: Application type mismatch: The argument
+  Tendsto.sub_const tendsto_id a
+has type
+  Tendsto (fun x => id x - a) (𝓝 ?m.398) (𝓝 (?m.398 - a))
+but is expected to have type
+  Tendsto ?m.407 atTop atTop
+in the application
+  Tendsto.const_mul_atTop (inv_pos.mpr hM) (Tendsto.sub_const tendsto_id a)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateClock.lean:59:39: error: Application type mismatch: The argument
+  Tendsto.sub_const tendsto_id a
+has type
+  Tendsto (fun x => id x - a) (𝓝 ?m.441) (𝓝 (?m.441 - a))
+but is expected to have type
+  Tendsto ?m.450 atBot atBot
+in the application
+  Tendsto.const_mul_atBot (inv_pos.mpr hM) (Tendsto.sub_const tendsto_id a)
+'Poincare4D.VariableRateClock.exists_integral_clock' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

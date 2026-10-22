@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateProfile.lean:20:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.VariableRateProfile.modelSpeed_smooth`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateProfile.lean:62:50: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+l h a b c delta0 : ℝ
+B : SmoothRegularFlow U g l h
+alpha : ℝ → ↑(CappedCylinder ↑U)
+x0 x1 : ↑(CappedCylinder ↑U)
+D : DerivedConnector B a b c delta0 alpha x0 x1
+X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x
+H0 H1 : Set ↑(CappedCylinder ↑U)
+hp : RatePlacement B a b c x0 x1 X0 X1 H0 H1
+gamma0 : ℝ → ↑(CappedCylinder ↑U) := connectorCurve B a b c alpha
+r0 : ℝ → ℝ := fun u => modelSpeed g X0 (gamma0 u)
+r1 : ℝ → ℝ := fun u => modelSpeed g X1 (gamma0 u)
+hr0 : ContDiff ℝ ∞ r0
+hr1 : ContDiff ℝ ∞ r1
+L0 : Set ℝ := gamma0 ⁻¹' H0 ∩ r0 ⁻¹' Ioi 0 ∩ Iio (a + plateauWidth a b)
+L1 : Set ℝ := gamma0 ⁻¹' H1 ∩ r1 ⁻¹' Ioi 0 ∩ Ioi (b - plateauWidth a b)
+ho0 : IsOpen L0
+ho1 : IsOpen L1
+haH : gamma0 a ∈ H0
+hbH : gamma0 b ∈ H1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateProfile.lean:63:50: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+l h a b c delta0 : ℝ
+B : SmoothRegularFlow U g l h
+alpha : ℝ → ↑(CappedCylinder ↑U)
+x0 x1 : ↑(CappedCylinder ↑U)
+D : DerivedConnector B a b c delta0 alpha x0 x1
+X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x
+H0 H1 : Set ↑(CappedCylinder ↑U)
+hp : RatePlacement B a b c x0 x1 X0 X1 H0 H1
+gamma0 : ℝ → ↑(CappedCylinder ↑U) := connectorCurve B a b c alpha
+r0 : ℝ → ℝ := fun u => modelSpeed g X0 (gamma0 u)
+r1 : ℝ → ℝ := fun u => modelSpeed g X1 (gamma0 u)
+hr0 : ContDiff ℝ ∞ r0
+hr1 : ContDiff ℝ ∞ r1
+L0 : Set ℝ := gamma0 ⁻¹' H0 ∩ r0 ⁻¹' Ioi 0 ∩ Iio (a + plateauWidth a b)
+L1 : Set ℝ := gamma0 ⁻¹' H1 ∩ r1 ⁻¹' Ioi 0 ∩ Ioi (b - plateauWidth a b)
+ho0 : IsOpen L0
+ho1 : IsOpen L1
+haH : gamma0 a ∈ H0
+hbH : gamma0 b ∈ H1
+haL : a ∈ L0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateProfile.lean:70:53: error: overloaded, errors 
+  failed to synthesize instance of type class
+    Singleton ℝ (Set ↑(CappedCylinder ↑?m.862))
+  
+  Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+  
+  invalid {...} notation, expected type is not of the form (C ...)
+    Set ↑(CappedCylinder ↑?m.862)
+'Poincare4D.VariableRateProfile.exists_speed_profile' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
