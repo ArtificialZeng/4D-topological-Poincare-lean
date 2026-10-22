@@ -1,0 +1,217 @@
+AUDIT	LocalCollarInjection	Poincare4D.ActualEmbeddedCollarGenericDisk.exists_open_injOn_of_native_rank_at	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskTarget	Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorImmersionBridge	Poincare4D.ActualEmbeddedCollarGenericDisk.interior_filling_immersion._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalFrontierInjection	Poincare4D.ActualEmbeddedCollarGenericDisk.original_frontier_injOn	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorImmersionBridge	Poincare4D.ActualEmbeddedCollarGenericDisk.interior_filling_immersion	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskTarget	Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawGenericDiskConsumer	Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskConsumers	Poincare4D.ActualEmbeddedCollarGenericDisk.originalInteriorImmersionFinal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskTarget	Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarTarget._proof_1	false	true	#[propext]
+AUDIT	ActualEmbeddedCollar	Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskConsumers	Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarFinal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskTarget	Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawInteriorImmersionConsumer	Poincare4D.ActualEmbeddedCollarGenericDisk.interiorImmersionConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	OriginalInteriorImmersion	Poincare4D.ActualEmbeddedCollarGenericDisk.interiorImmersionTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	LocalCollarInjection	Poincare4D.ActualEmbeddedCollarGenericDisk.exists_open_injOn_plane	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactEmbeddingBuffer	Poincare4D.ActualEmbeddedCollarGenericDisk.compact_injective_buffer._simp_1_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskTarget	Poincare4D.ActualEmbeddedCollarGenericDisk.interiorImmersionTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactEmbeddingBuffer	Poincare4D.ActualEmbeddedCollarGenericDisk.compact_injective_buffer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	InteriorImmersionBridge	Poincare4D.ActualEmbeddedCollarGenericDisk.interior_filling_immersion._simp_1_2	false	true	#[propext]
+AUDIT	ActualGenericDisk	Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawEmbeddedCollarConsumer	Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedGenericDiskConsumers	Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskFinal	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	EmbeddedGenericDiskTarget	5
+MODULE	OriginalFrontierInjection	1
+MODULE	LocalCollarInjection	2
+MODULE	CompactEmbeddingBuffer	2
+MODULE	ActualEmbeddedCollar	1
+MODULE	RawEmbeddedCollarConsumer	1
+MODULE	InteriorImmersionBridge	3
+MODULE	OriginalInteriorImmersion	1
+MODULE	RawInteriorImmersionConsumer	1
+MODULE	ActualGenericDisk	1
+MODULE	RawGenericDiskConsumer	1
+MODULE	EmbeddedGenericDiskConsumers	3
+GATE_IMPORTED	AuditEmbeddedCollar	0
+GATE_IMPORTED	AuditOriginalGeneric	0
+COUNT	22
+GATE_CURRENT	AuditGenericDisk	0
+STD3	#[propext, Classical.choice, Quot.sound]
+def Poincare4D.ActualEmbeddedCollarGenericDisk.embeddedCollarTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (r s : ℝ) (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b)
+  (C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A) (N : Set Poincare4D.WholeWhitneyCollar.Plane),
+  IsOpen N →
+    frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N →
+      Set.InjOn C.map (frontier Poincare4D.WholeWhitneyCollar.lens) ∧
+        ∃ V K,
+          IsOpen V ∧
+            frontier Poincare4D.WholeWhitneyCollar.lens ⊆ V ∧
+              V ⊆ interior K ∧
+                IsCompact K ∧
+                  K ⊆ N ∩ C.neighborhood ∧
+                    ContinuousOn C.map K ∧
+                      Set.InjOn C.map K ∧
+                        (Topology.IsClosedEmbedding fun z => C.map ↑z) ∧
+                          (Topology.IsEmbedding fun z => C.map ↑z) ∧
+                            ∀ z ∈ K, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (C.map z)
+def Poincare4D.ActualEmbeddedCollarGenericDisk.interiorImmersionTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (r s : ℝ) (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b)
+  (C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A) (F : C(Poincare4D.WholeWhitneyCollar.Lens, X))
+  (N : Set Poincare4D.WholeWhitneyCollar.Plane),
+  IsOpen N →
+    frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N →
+      N ⊆ C.neighborhood →
+        (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = C.map ↑z) →
+          ∃ d,
+            ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d ∧
+              (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource, Function.Injective ⇑(mfderiv% d z)) ∧
+                (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource,
+                    Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) ∧
+                  ∃ V,
+                    IsOpen V ∧
+                      frontier Poincare4D.WholeWhitneyCollar.lens ⊆ V ∧
+                        V ⊆ N ∧
+                          (∀ z ∈ V, d (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z) ∧
+                            ∃ H,
+                              (∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                  H (0, z) = F z ∧
+                                    H (1, z) = d (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm ↑z)) ∧
+                                ∀ (t : ↑unitInterval) (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ V → H (t, z) = F z
+def Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (r s : ℝ) (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b)
+  (C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A) (F : C(Poincare4D.WholeWhitneyCollar.Lens, X))
+  (N : Set Poincare4D.WholeWhitneyCollar.Plane),
+  IsOpen N →
+    frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N →
+      N ⊆ C.neighborhood →
+        (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = C.map ↑z) →
+          ∃ β,
+            ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) β ∧
+              (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource, Function.Injective ⇑(mfderiv% β z)) ∧
+                (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource,
+                    Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)) ∧
+                  Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse β
+                      Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource ∧
+                    (Poincare4D.ActualImmersionSelfPairs.selfPairs β
+                          Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource).Finite ∧
+                      Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution β
+                          Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource ∧
+                        (Poincare4D.ActualImmersionSelfPairs.doublePointImages β
+                              Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource).Finite ∧
+                          ∃ K,
+                            IsCompact K ∧
+                              frontier Poincare4D.WholeWhitneyCollar.lens ⊆ interior K ∧
+                                K ⊆ N ∩ C.neighborhood ∧
+                                  (Topology.IsClosedEmbedding fun z => C.map ↑z) ∧
+                                    (∀ z ∈ K,
+                                        β (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z) ∧
+                                      (∀ (t : ↑unitInterval),
+                                          β
+                                              (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+                                            A.arcs.leftExtension ↑t) ∧
+                                        (∀ (t : ↑unitInterval),
+                                            β
+                                                (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                  (Poincare4D.WholeWhitneyCollar.upper ↑t)) =
+                                              A.arcs.rightExtension ↑t) ∧
+                                          ∃ H,
+                                            (∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                H (0, z) = F z ∧
+                                                  H (1, z) =
+                                                    β
+                                                      (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                        ↑z)) ∧
+                                              ∀ (t : ↑unitInterval) (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                ↑z ∈ interior K → H (t, z) = F z
+Poincare4D.ActualEmbeddedCollarGenericDisk.actualGenericDiskConsumer : ∀ (X : Type) [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (r s : ℝ) (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b)
+  (C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A) (F : C(Poincare4D.WholeWhitneyCollar.Lens, X))
+  (N : Set Poincare4D.WholeWhitneyCollar.Plane),
+  IsOpen N →
+    frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N →
+      N ⊆ C.neighborhood →
+        (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = C.map ↑z) →
+          ∃ β,
+            ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) β ∧
+              (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource, Function.Injective ⇑(mfderiv% β z)) ∧
+                (∀ z ∈ Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource,
+                    Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)) ∧
+                  Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse β
+                      Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource ∧
+                    (Poincare4D.ActualImmersionSelfPairs.selfPairs β
+                          Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource).Finite ∧
+                      Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution β
+                          Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource ∧
+                        (Poincare4D.ActualImmersionSelfPairs.doublePointImages β
+                              Poincare4D.ActualEmbeddedCollarGenericDisk.smallSource).Finite ∧
+                          ∃ K,
+                            IsCompact K ∧
+                              frontier Poincare4D.WholeWhitneyCollar.lens ⊆ interior K ∧
+                                K ⊆ N ∩ C.neighborhood ∧
+                                  (Topology.IsClosedEmbedding fun z => C.map ↑z) ∧
+                                    (∀ z ∈ K,
+                                        β (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z) ∧
+                                      (∀ (t : ↑unitInterval),
+                                          β
+                                              (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+                                            A.arcs.leftExtension ↑t) ∧
+                                        (∀ (t : ↑unitInterval),
+                                            β
+                                                (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                  (Poincare4D.WholeWhitneyCollar.upper ↑t)) =
+                                              A.arcs.rightExtension ↑t) ∧
+                                          ∃ H,
+                                            (∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                H (0, z) = F z ∧
+                                                  H (1, z) =
+                                                    β
+                                                      (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                        ↑z)) ∧
+                                              ∀ (t : ↑unitInterval) (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                ↑z ∈ interior K → H (t, z) = F z
