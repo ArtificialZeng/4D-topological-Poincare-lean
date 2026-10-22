@@ -1,0 +1,21 @@
+'Poincare4D.ActualSourceLoopReversal.sourceReversalTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+realArgument_independent : ∀ (c : C(Circle, Punctured)) (f : C(↑I, ℝ)),
+  (∀ (t : ↑I), Complex.exp (↑(f t) * Complex.I) = normalizedValue (c (circleParameter ↑↑t))) →
+    f 1 - f 0 = (realArgument c) 1 - (realArgument c) 0
+realArgument_phase : ∀ (c : C(Circle, Punctured)) (t : ↑I),
+  Complex.exp (↑((realArgument c) t) * Complex.I) = normalizedValue (c (circleParameter ↑↑t))
+realArgument_endpoint : ∀ (c : C(Circle, Punctured)),
+  (realArgument c) 1 - (realArgument c) 0 = 2 * Real.pi * ↑(integerWinding c)
+circleParameter : Turns ≃ₜ Circle
+@AddCircle.homeomorphCircle : {T : ℝ} → T ≠ 0 → AddCircle T ≃ₜ Circle
+@AddCircle.coe_sub : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p x y : 𝕜), ↑(x - y) = ↑x - ↑y
+@AddCircle.coe_add : ∀ {𝕜 : Type u_1} [inst : AddCommGroup 𝕜] (p x y : 𝕜), ↑(x + y) = ↑x + ↑y
+@ContinuousMap.comp : {α : Type u_1} →
+  {β : Type u_2} →
+    {γ : Type u_3} →
+      [inst : TopologicalSpace α] →
+        [inst_1 : TopologicalSpace β] → [inst_2 : TopologicalSpace γ] → C(β, γ) → C(α, β) → C(α, γ)
+@continuous_inv : ∀ {G : Type u_1} {inst : TopologicalSpace G} {inst_1 : Inv G} [self : ContinuousInv G],
+  Continuous fun a => a⁻¹
+ActualFramingCoordinateNaturality.integerWinding_conjugateLoop : ∀ (c : C(Circle, Punctured)),
+  integerWinding (ActualFramingCoordinateNaturality.conjugateLoop c) = -integerWinding c
