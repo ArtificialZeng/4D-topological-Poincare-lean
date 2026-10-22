@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_one_corner_lower_coefficient/source/OneCornerReflectedReadings.lean:35:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.sub (hasFDerivAt_const 1 (1 - t)) (hasFDerivAt_id (1 - t))
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun x => 1) - id) (-ContinuousLinearMap.id ℝ ℝ) (1 - t)
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace f (-ContinuousLinearMap.id ℝ ℝ) (1 - t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_one_corner_lower_coefficient/source/OneCornerReflectedReadings.lean:64:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)) 1
+in the target expression
+  (mfderiv% (ambientNormal Q S) (A.arcs.leftExtension t))
+      (((mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)) 1) =
+    firstCoordinateVelocity O T Q S a b F.C₁.chart (fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+F : FourCornerJoins O T Q S a b A γL γR
+t : ℝ
+htime : 1 - t ∈ Ioo (-F.width) F.width
+hs : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 4) ∞ fun σ => A.arcs.leftExtension (1 - σ)
+hz : (1 - t, 0) ∈ openSquare F.C₁.radius
+hJ : 1 - t ∈ Ioo (-2 * F.C₁.radius) (2 * F.C₁.radius)
+h :
+  (mfderiv% (ambientNormal Q S) (A.arcs.leftExtension t))
+      (((mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)) 1) =
+    firstCoordinateVelocity O T Q S a b F.C₁.chart (fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)
+hv : ((mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)) 1 = -(mfderiv% A.arcs.leftExtension t) 1
+⊢ (mfderiv% (ambientNormal Q S) (A.arcs.leftExtension t)) ((mfderiv% A.arcs.leftExtension t) 1) =
+    -firstCoordinateVelocity O T Q S a b F.C₁.chart (fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t)
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, ℝ) (1 - t)) (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (1 - t))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (1 - t)).toAddCommMonoid
+      (TangentSpace (𝓡∂ 4) (A.arcs.leftExtension (1 - (1 - t))))
+      (instTopologicalSpaceTangentSpace (𝓡∂ 4) (A.arcs.leftExtension (1 - (1 - t))))
+      (instAddCommGroupTangentSpace (𝓡∂ 4) (A.arcs.leftExtension (1 - (1 - t)))).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, ℝ) (1 - t)) (instModuleTangentSpace (𝓡∂ 4) (A.arcs.leftExtension (1 - (1 - t))))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, ℝ) (1 - t)) (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℝ) (1 - t))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ℝ) (1 - t)).toAddCommMonoid (TangentSpace (𝓡∂ 4) (A.arcs.leftExtension t))
+      (instTopologicalSpaceTangentSpace (𝓡∂ 4) (A.arcs.leftExtension t))
+      (instAddCommGroupTangentSpace (𝓡∂ 4) (A.arcs.leftExtension t)).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, ℝ) (1 - t)) (instModuleTangentSpace (𝓡∂ 4) (A.arcs.leftExtension t))
+  in the application
+    ⇑((mfderiv% fun σ => A.arcs.leftExtension (1 - σ)) (1 - t))
+'Poincare4D.ActualOneCornerLowerCoefficient.actual_one_corner_forward_reading' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
