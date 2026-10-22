@@ -1,0 +1,9 @@
+# Frozen actual mixed-triple geometric cover
+
+Prove exactly mixedTripleFiniteCoverTarget from original maps and old hypotheses. This supplies original geometric packets to the new fixedMixedTriplePatchTarget_holds, whose third factor is the fixed sphere; no third disk/order substitution.
+
+Use the prior finiteTripleExclusion OriginalTriplePacket and ActualTripleBumps only as actual geometric APIs, not as a theorem on the wrong source. Construct two disjoint compact bumps near distinct movable disk points, native interior chart at their common value, an actual mixed source chart, precompact core/buffer and compact source buffer including both bump supports and first/second buffer projections. The fixed sphere image is controlled by continuity, not by a third zero bump. Ensure the entire core lies in pairChart.source.
+
+Original mixed triples need not be finite when g has non-discrete fibres. They ARE compact here: actual selfPairs d S is finite from old compact immersion/self-transversality. Under the associating homeomorphism, mixedTriples is a closed coincidence subset of (selfPairs d S) times the compact sphere. Then use finite subcover of core interiors, allowing n=0. Residual at every positive epsilon is compact and old-zero-free. Do not assume g injective/immersed or finiteness of mixed triples; do not change target. Relevant source: CD actual_finite_triple_exclusion/source/OriginalTriplePacket.lean and OriginalTripleGeometry.lean; CD actual_fixed_sheet_finite_cover/source/FixedSheetCoverLocal.lean/FixedSheetFiniteCoverCore.lean; mixed Sard local is a distinct author.
+
+Real consumer: finite mixed-triple avoidance on SAME original protected disk and unchanged sphere, then originalRelativeMixedPositionTarget. This cover is not avoidance and must not be reported as DET/Casson/embedded Whitney or the full theorem.
