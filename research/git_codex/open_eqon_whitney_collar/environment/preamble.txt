@@ -1,0 +1,17 @@
+import WholeMatchedCollar
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 400000
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.OpenEqOnWhitneyCollar
+open ActualMatchedWhitneyCollar
+open SmoothSignedWhitneyBoundaries
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar NormalTubeParallelTransversality ActualMorseSphereNormalFraming
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X]
+
