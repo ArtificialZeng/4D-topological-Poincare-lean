@@ -1,0 +1,42 @@
+Poincare4D.ActualSmoothNormalQuotientBundle.actualSmoothNormalQuotientTarget_holds :
+  Poincare4D.ActualSmoothNormalQuotientBundle.actualSmoothNormalQuotientTarget
+Poincare4D.ActualSmoothNormalQuotientBundle.exact_raw_smooth_normal_quotient_consumer {X : Type} [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (S : Set ℂ) (hS : IsCompact S) (himm : ∀ z ∈ S, Function.Injective ⇑(mfderiv% d z))
+  (hint : ∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) :
+  ∃ Ω,
+    ∃ (_ : S ⊆ ↑Ω) (_ : ∀ z ∈ Ω, Function.Injective ⇑(mfderiv% d z)) (_ :
+      ∀ z ∈ Ω, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)),
+      ∃ C,
+        ContMDiffVectorBundle ↑⊤ ℂ (Poincare4D.ActualNormalQuotientBundle.NormalFiber d ↑Ω)
+            Poincare4D.ManifoldRelativeImmersion.IPlane ∧
+          Continuous (Poincare4D.ActualNormalQuotientBundle.nativeQuotient d ↑Ω) ∧
+            IsOpenMap (Poincare4D.ActualNormalQuotientBundle.nativeQuotient d ↑Ω)
+Poincare4D.ActualSmoothNormalQuotientBundle.actualSmoothNativeQuotientTarget_holds :
+  Poincare4D.ActualSmoothNormalQuotientBundle.actualSmoothNativeQuotientTarget
+Poincare4D.ActualSmoothNormalQuotientBundle.nativeQuotient_contMDiff {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (Ω : TopologicalSpace.Opens ℂ) (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : (z : ↥Ω) → Poincare4D.ActualImmersionNormalFrame.ImmersionChart d ↑z) :
+  Poincare4D.ActualSmoothNormalQuotientBundle.nativeQuotientSmoothProperty Ω d hd C
+Poincare4D.ActualSmoothNormalQuotientBundle.localNormalLift_contMDiffOn {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (Ω : TopologicalSpace.Opens ℂ) {d : ℂ → X} {x : ℂ}
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) :
+  ContMDiffOn (Poincare4D.ManifoldRelativeImmersion.IPlane.prod Poincare4D.ManifoldRelativeImmersion.IPlane)
+    Poincare4D.ManifoldRelativeImmersion.JFour.tangent (↑⊤)
+    (Poincare4D.ActualSmoothNormalQuotientBundle.localNormalLift Ω C)
+    (Poincare4D.ActualNormalQuotientBundle.normalPatch C ↑Ω ×ˢ Set.univ)
+Poincare4D.ActualSmoothNormalQuotientBundle.localNormalLift_quotient_coordinates {X : Type} [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (Ω : TopologicalSpace.Opens ℂ) {d : ℂ → X} {x : ℂ}
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) (p : ↑↑Ω × ℂ)
+  (hp : p ∈ Poincare4D.ActualNormalQuotientBundle.normalPatch C ↑Ω ×ˢ Set.univ) :
+  ↑(Poincare4D.ActualNormalQuotientBundle.normalTrivialization hd C ↑Ω)
+      ⟨p.1, Submodule.Quotient.mk (Poincare4D.ActualSmoothNormalQuotientBundle.localNormalVector Ω C p)⟩ =
+    p
