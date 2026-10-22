@@ -1,0 +1,13 @@
+import RawIntervalCornerTarget
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+#check HasStrictDerivAt.hasStrictFDerivAt_equiv
+#check HasStrictFDerivAt.eventually_left_inverse
+#check HasFDerivAt.hasDerivAt
+#check InnerProductSpace.toDual
+#check ContDiffAt.continuousAt_deriv
+#check ContDiffAt.continuousAt_fderiv
+#check ContinuousLinearMap.hasFDerivAt
+#check ContDiffAt.eventually
+#check eventually_mem_nhds_iff
+#check inner_self_ne_zero

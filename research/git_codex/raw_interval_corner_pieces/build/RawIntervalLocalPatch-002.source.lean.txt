@@ -1,0 +1,42 @@
+import RawIntervalCornerTarget
+import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
+import Mathlib.Analysis.Calculus.ContDiff.RCLike
+import Mathlib.Analysis.InnerProductSpace.LinearMap
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.RawIntervalCorner
+
+/-- A nonzero real curve derivative gives two-sided LOCAL injectivity and
+nonzero velocity; no global extension embedding is inferred. -/
+theorem curve_local_injective_velocity
+    {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+    (f : ℝ → E) (hf : ContDiffAt ℝ ∞ f 0)
+    (hv : fderiv ℝ f 0 (1:ℝ) ≠ 0) :
+    ∃ U : Set ℝ, U ∈ 𝓝 (0:ℝ) ∧ InjOn f U ∧
+      ∀ t∈U, fderiv ℝ f t (1:ℝ) ≠ 0 := by
+  let v := fderiv ℝ f 0 (1:ℝ)
+  let l : E →L[ℝ] ℝ := innerSL ℝ v
+  let g : ℝ → ℝ := l ∘ f
+  have hgs : ContDiffAt ℝ ∞ g 0 := l.contDiff.contDiffAt.comp 0 hf
+  have hgd : HasDerivAt g (l v) 0 :=
+    (l.hasFDerivAt.comp 0 (hf.differentiableAt (by simp)).hasFDerivAt).hasDerivAt
+  have hgn : l v ≠ 0 := by
+    exact inner_self_ne_zero.mpr hv
+  have hstrict := hgs.hasStrictDerivAt' hgd (by simp)
+  have hinv := (hstrict.hasStrictFDerivAt_equiv hgn).eventually_left_inverse
+  have hvel : ContinuousAt (fun t : ℝ => fderiv ℝ f t (1:ℝ)) 0 :=
+    (hf.continuousAt_fderiv (by simp)).clm_apply continuousAt_const
+  have hn : ∀ᶠ t in 𝓝 (0:ℝ), fderiv ℝ f t (1:ℝ) ≠ 0 :=
+    hvel.eventually_ne hv
+  obtain ⟨U,hU,hsub⟩ := Filter.eventually_iff_exists_mem.mp (hinv.and hn)
+  refine ⟨U,hU,?_,fun t ht=>(hsub t ht).2⟩
+  intro x hx y hy he
+  have hh := congrArg ((hstrict.hasStrictFDerivAt_equiv hgn).localInverse g _ 0) (congrArg l he)
+  change (hstrict.hasStrictFDerivAt_equiv hgn).localInverse g _ 0 (g x) =
+    (hstrict.hasStrictFDerivAt_equiv hgn).localInverse g _ 0 (g y) at hh
+  exact ((hsub x hx).1).symm.trans (hh.trans (hsub y hy).1)
+
+end Poincare4D.RawIntervalCorner
