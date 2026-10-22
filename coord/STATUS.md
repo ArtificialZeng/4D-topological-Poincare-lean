@@ -1,15 +1,6 @@
-# Actual core-chain checkpoint — 2026-10-22T11:25:43.221354+00:00
-
-Full original theorem INCOMPLETE. Actual completed and imported candidates: local signed quotient6fef98fff ALL117; root common two-radius plus full outer-sphere law72603aad0 ALL35, consuming DeepSeek threshold08cb7dacc ALL22; strict-cut bridgec2e85b6f; Claude outside-seam compatible atlasf5b2c1cb2 ALL99. Import27a53c899. Original SAME-G/canonicalGprime/FullLevel local-cut assemblyb2c807718 ALL22 now sealed. These do not prove whole finite outside pair, full Casson standardness or DET.
-
-Actual authors: CLI4 PID59606 original lens full-boundary/reflected rooms (task0886a00fd); CLI2 PID57421 actual twist strip and unique incidence/winding, sealing; SAME Claude Casson receivedb44d67a3c and actually began original localarc half-collar; Claude W11 N4c supported meridian straightening committedc6ba72716/GateStr128, exact next full tube-germ specification in progress. C1 and DS previous real packets finished; no overlapping calls while their precise next consumers are prepared.
-
-Prescribed Whitney framing-zero still requires genuine geometric alteration and its actual quotient normal class; auxiliary sheet winding is not that conclusion. N4c fixes whole belt ZERO section and actual physical ends on the same level; full fixed-radius attaching markings, N5 singleton, 2/3 cancellation and same-W product remain OPEN. No new numerical completion estimate is inferred from theorem count.
-
----
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T11:01:27.216366+00:00
+Updated: 2026-10-22T11:48:43.718232+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -52,10 +43,12 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
+| CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST | codex | IN_PROGRESS | Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted |
+| DS-207-ORIGINAL-OUTSIDE-BASE | deepseek | CLAIMED | Development pull claim development-pull-560bf6dcd4b14bf8a4f9da18468dd70f |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-207-ORIGINAL-OUTSIDE-BASE |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1030,6 +1023,9 @@ External reservation CX-NATIVE-QREGION-EXIT: AUTHOR_COMPILED_EXACT_ORIGINAL_QREG
 External reservation CX-NATIVE-P-ANNULUS-MIDDLE-ENTRY: AUTHOR_COMPILED_ORIGINAL_ANNULUS_MIDDLE_FINAL005_ALL25 — 
 External reservation DS-206-RADIAL-THRESHOLD-HOMEOMORPH: READY — 
 External reservation development-pull-290a64d4466146b6bf56c542ac71434d: HANDED_OFF — Author compiled 08cb7dacc9eabfbd35cbb61986d9028c91c89c5a
+External reservation CX-CODEX1-ACTUAL-ENDPOINT-FLAT-TWIST: AWAITING_HANDOFF — Actually resumed existing C1 session; task and named mathematical source commands succeeded; no proof completion asserted
+External reservation DS-207-ORIGINAL-OUTSIDE-BASE: READY — 
+External reservation development-pull-560bf6dcd4b14bf8a4f9da18468dd70f: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
