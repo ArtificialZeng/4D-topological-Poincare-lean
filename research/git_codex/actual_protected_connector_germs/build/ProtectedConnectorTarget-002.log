@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:109:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:110:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:111:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:112:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:114:5: warning: Variable name `hArc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hArc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:117:5: warning: Variable name `hGerms` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGerms
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:121:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:122:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:123:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:124:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:126:5: warning: Variable name `hArc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hArc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_protected_connector_germs/source/ProtectedConnectorTarget.lean:129:5: warning: Variable name `hGerms` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGerms
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.ProtectedConnectorTargets.actualProtectedConnectorFieldTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (O : Set ↑(CappedCylinder ↑U)),
+    IsOpen O →
+      (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+        (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) →
+          ∀ (a b delta : ℝ) (gamma : ℝ → ↑(CappedCylinder ↑U)),
+            MonotoneArc g O a b delta gamma →
+              ∀ (X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x) (U0 U1 : Set ↑(CappedCylinder ↑U))
+                (eta : ℝ),
+                OriginalEndpointGerms g O a b eta gamma X0 X1 U0 U1 →
+                  Nonempty (ProtectedField g O a b eta gamma X0 X1 U0 U1)
+def Poincare4D.ProtectedConnectorTargets.actualProtectedConnectorTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (O : Set ↑(CappedCylinder ↑U)),
+    IsOpen O →
+      (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+        (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) →
+          ∀ (a b delta : ℝ) (gamma : ℝ → ↑(CappedCylinder ↑U)),
+            MonotoneArc g O a b delta gamma →
+              ∀ (X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x) (U0 U1 : Set ↑(CappedCylinder ↑U))
+                (eta : ℝ), OriginalEndpointGerms g O a b eta gamma X0 X1 U0 U1 → ∃ A F, ProtectedPassage A F
