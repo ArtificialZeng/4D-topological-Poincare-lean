@@ -1,0 +1,207 @@
+def Poincare4D.ActualMeridianLocalNormalForm.cutLevelTubeTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+            ContMDiff Poincare4D.NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    hg =>
+  ∀ {c : ℝ}
+    (D :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 3
+        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (δ : ℝ),
+    0 < δ →
+      δ < Poincare4D.ProperMorseHandleAttachment.handleHeight D / 2 →
+        (∀ y ∈ D.χ.source, Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint (↑D.χ y)) →
+          ∀ {lo hi : ℝ} (R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo hi)
+            (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg lo hi R) (hτ : c - δ ∈ Icc lo hi)
+            (s : ℝ) (hs : s ∈ Icc lo hi),
+            Poincare4D.ProperMorseHandleAttachment.handleRadius D <
+                9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D ∧
+              ∃ Oτ Tτ Os Ts,
+                (∀
+                    (z :
+                      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                        (9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D)),
+                    ↑↑(Tτ z) =
+                      ↑D.χ
+                        (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint
+                          Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (√(2 * δ)) (↑z.1) z.2)) ∧
+                  (∀ (x : ↥Oτ),
+                      ↑(Tτ.symm x).1 =
+                          DifferentialGeometry.Topology.Morse.CellAttachment.posPart
+                            Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (↑D.χ.symm ↑↑x) ∧
+                        ↑(Tτ.symm x).2 =
+                          (√(2 * δ +
+                                  ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart
+                                        Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (↑D.χ.symm ↑↑x)‖ ^
+                                    2))⁻¹ •
+                            DifferentialGeometry.Topology.Morse.CellAttachment.negPart
+                              Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (↑D.χ.symm ↑↑x)) ∧
+                    (∀ (x : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g (c - δ)),
+                        x ∈ Oτ ↔
+                          ↑x ∈ D.χ.target ∧
+                            DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm 5 (↑D.χ.symm ↑x) <
+                                min D.R D.smoothRadius / 2 ∧
+                              ‖DifferentialGeometry.Topology.Morse.CellAttachment.posPart
+                                    Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (↑D.χ.symm ↑x)‖ <
+                                9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D) ∧
+                      (∀ (y : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g s),
+                          y ∈ Os ↔ (Diffeomorph.symm (B.maps (c - δ) hτ s hs)) y ∈ Oτ) ∧
+                        (∀
+                            (z :
+                              Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                (9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D)),
+                            ↑(Ts z) = (B.maps (c - δ) hτ s hs) ↑(Tτ z)) ∧
+                          (∀
+                              (z :
+                                Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                  (9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D)),
+                              ↑↑(Ts z) =
+                                B.dynamics.flow
+                                  (↑D.χ
+                                    (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint
+                                      Poincare4D.ActualSmoothMorseNormalProducts.three_le_five (√(2 * δ)) (↑z.1) z.2))
+                                  (c - δ - s)) ∧
+                            (∀ (y : ↥Os) (x : ↥Oτ),
+                                ↑x = (Diffeomorph.symm (B.maps (c - δ) hτ s hs)) ↑y → Ts.symm y = Tτ.symm x) ∧
+                              (∀ (h0 : ‖0‖ < 9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D),
+                                  (ContMDiff 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) (𝓡∂ 4) ∞ fun m =>
+                                      ↑(Ts (⟨0, h0⟩, m))) ∧
+                                    IsClosedEmbedding fun m => ↑(Ts (⟨0, h0⟩, m))) ∧
+                                (∀
+                                    (z :
+                                      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                        (9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D)),
+                                    Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑↑(Tτ z) ∧
+                                      ↑↑(Tτ z) ∉ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                        ↑↑(Tτ z) ∉ range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                                  ∀
+                                    (z :
+                                      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                        (9 / 8 * Poincare4D.ProperMorseHandleAttachment.handleRadius D)),
+                                    (↑↑(Ts z) ∈ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                        ↑↑(Tτ z) ∈ range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) ∧
+                                      (↑↑(Ts z) ∈ range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                        ↑↑(Tτ z) ∈ range ⇑(Poincare4D.ProperCobordism.top ↑U))
+def Poincare4D.ActualMeridianLocalNormalForm.cutTubeRawTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N}
+    [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ c₃ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c₃ →
+            ∀ (p₂ : Poincare4D.AllStrataCommonCut.InteriorAt c₂) (hk2 : F.interior.k ↑p₂ = 2),
+              c₂ +
+                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                        2 /
+                      2 <
+                  c₃ →
+                ∀ (p₃ : Poincare4D.AllStrataCommonCut.InteriorAt c₃) (hk3 : F.interior.k ↑p₃ = 3) (η₂ : ℝ),
+                  0 < η₂ →
+                    ∀ (η₃ : ℝ),
+                      0 < η₃ →
+                        ∃ C₂ C₃ H₂ lo₃ hi₃,
+                          ∃ (R₃ : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo₃ hi₃),
+                            ∃ B₃ L Θ₃,
+                              ∃ (hτ : c₃ - C₃.scales.cut.δ ∈ Icc lo₃ hi₃) (hs :
+                                c₂ +
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                        2 /
+                                      2 ∈
+                                  Icc lo₃ hi₃),
+                                (∀ (q : ↑(Poincare4D.ActualIndexThreeIncomingMarking.incomingFace F c₃ p₃)),
+                                    ↑(Θ₃ q).1 = (Poincare4D.ActualIndexThreeIncomingMarking.negTransport3 hk3) ↑(↑q).1 ∧
+                                      ↑(Θ₃ q).2 =
+                                        (Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p₃) *
+                                            (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                          (Poincare4D.ActualIndexThreeIncomingMarking.posTransport3 hk3) ↑(↑q).2) ∧
+                                  (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3).χ =
+                                      (F.interior.D ↑p₃).χ ∧
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3) =
+                                        Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p₃) ∧
+                                      Poincare4D.ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p₃) *
+                                            (C₃.scales.cut.d (Sum.inl p₃)).s <
+                                          9 / 8 *
+                                            Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                              (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3) ∧
+                                        ∃ Oτ Tτ Os Ts,
+                                          (∀
+                                              (z :
+                                                Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                                  (9 / 8 *
+                                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                      (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃
+                                                        hk3))),
+                                              ↑↑(Tτ z) =
+                                                ↑(F.interior.D ↑p₃).χ
+                                                  (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint
+                                                    Poincare4D.ActualSmoothMorseNormalProducts.three_le_five
+                                                    (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2)) ∧
+                                            (∀
+                                                (z :
+                                                  Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                                    (9 / 8 *
+                                                      Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                        (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃
+                                                          hk3))),
+                                                ↑(Ts z) =
+                                                  (B₃.maps (c₃ - C₃.scales.cut.δ) hτ
+                                                      (c₂ +
+                                                        Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                              (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                            2 /
+                                                          2)
+                                                      hs)
+                                                    ↑(Tτ z)) ∧
+                                              (∀ (y : ↥Os) (x : ↥Oτ),
+                                                  ↑x =
+                                                      (Diffeomorph.symm
+                                                          (B₃.maps (c₃ - C₃.scales.cut.δ) hτ
+                                                            (c₂ +
+                                                              Poincare4D.ProperMorseHandleAttachment.handleRadius ⋯ ^
+                                                                  2 /
+                                                                2)
+                                                            hs))
+                                                        ↑y →
+                                                    Ts.symm y = Tτ.symm x) ∧
+                                                ∀
+                                                  (w₃ :
+                                                    DifferentialGeometry.Topology.CellBoundary 3 ×
+                                                      ↑(Metric.closedBall 0
+                                                          (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                              (F.interior.D ↑p₃) *
+                                                            (C₃.scales.cut.d (Sum.inl p₃)).s)))
+                                                  (hn :
+                                                    ‖↑w₃.2‖ <
+                                                      9 / 8 *
+                                                        Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                          (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃
+                                                            hk3))
+                                                  (h :
+                                                    C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm w₃)⟩ ∈
+                                                      C₃.scales.cut.lowerSet),
+                                                  ↑(H₂ (L.symm ⟨⋯.cut.allCellMap ⟨Sum.inl p₃, ⋯⟩, h⟩)) =
+                                                      ↑↑(Ts (⟨↑⋯, hn⟩, w₃.1)) ∧
+                                                    DifferentialGeometry.Topology.adjunctionCell C₃.scales.cut.inclusion
+                                                        (⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                        ⟨Sum.inl p₃, ↑(Θ₃.symm w₃)⟩ =
+                                                      DifferentialGeometry.Topology.adjunctionLower
+                                                        (⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                        (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑⋯⟩, h⟩)
