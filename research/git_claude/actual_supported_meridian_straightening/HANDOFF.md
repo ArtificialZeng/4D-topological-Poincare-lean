@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-SUPPORTED-MERIDIAN-STRAIGHTENING (N4c)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `21a2392f3`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_supported_meridian_straightening/`.
+- **Commits.**
+  - `a45302ce3`: target freeze, plus the 7 DG dependency receipts.
+  - `c6ba72716`: proof and GateStr-001 ALL128.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`supportedStraighteningTarget_holds`** (generic). From an explicit LOCAL transverse meeting:
+    - N4b's `R` retained, a centered S² chart `ξ`, and proved output radii `a < min(κ, r)` and `b`;
+    - ONE all-real C∞ isotopy `Ψ` of the native level (with boundary), with C∞ inverse and `Ψ 0 = id`;
+    - one compact support `Q ⊆ O ∩ Os`;
+    - the whole belt zero slice fixed, and the normal reading preserved;
+    - exact straightening `Ψ t T(n, ξ⁻¹(ξ h n + z)) = T(n, ξ⁻¹((1−t) ξ h n + z))` with its inverse, and `Ψ 1 σ(m(n)) = T(n, y₀)`.
+  - **`supportedStraighteningRawTarget_holds`** (SAME N3/N4a witnesses).
+    - The SAME `Ts` and its `B₃` law; the N3 readout of `σ`; `Os` avoids both ends.
+    - `Ψ` fixes both physical ends; `a < κ₂`.
+    - The N3-form straightening.
+- **Supplier note.** The DG `CompactLocalIsotopy`/`IsotopyExtension` (+5 dependencies) were not compiled anywhere. They are compiled in scope from byte-identical stable435 sources (`dependency_sources/`, `environment/build_dep.py`, gitignored `dg-objects/` view). Rebuild the view with the snippet logic recorded in `environment/dg-view.json` if `dg-objects/` is absent.
+- **Read first.** `REPORT.md`, `source/StraighteningTarget.lean`, `build/GateStr-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - The attaching-tube germ formula (pre-authorized next step).
+  - N4d (whole fixed-radius matching, framing, other cells, reinsertion).
+  - N5 (global singleton).
+  - N6 and the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.

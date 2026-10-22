@@ -1,0 +1,41 @@
+def Poincare4D.ActualCompactTubeIsolation.compactTubeIsolationTarget : Prop :=
+∀ {E F Y Z X : Type} [inst : NormedAddCommGroup E] [inst_1 : NormedAddCommGroup F] [inst_2 : TopologicalSpace Y]
+  [inst_3 : TopologicalSpace Z] [CompactSpace Y] [CompactSpace Z] [inst_6 : TopologicalSpace X] [T2Space X] (r₂ r₃ : ℝ)
+  (hr₂ : 0 < r₂) (hr₃ : 0 < r₃) (T₂ : { n // ‖n‖ < r₂ } × Y → X) (T₃ : { n // ‖n‖ < r₃ } × Z → X),
+  Continuous T₂ →
+    Continuous T₃ →
+      ∀ (V₂ : Set Y) (V₃ : Set Z),
+        IsOpen V₂ →
+          IsOpen V₃ →
+            (∀ (y : Y) (m : Z), T₂ (⟨0, ⋯⟩, y) = T₃ (⟨0, ⋯⟩, m) → y ∈ V₂ ∧ m ∈ V₃) →
+              ∃ e₂ e₃,
+                0 < e₂ ∧
+                  e₂ < r₂ ∧
+                    0 < e₃ ∧
+                      e₃ < r₃ ∧
+                        ∀ (n₂ : { n // ‖n‖ < r₂ }) (y : Y) (n₃ : { n // ‖n‖ < r₃ }) (m : Z),
+                          ‖↑n₂‖ ≤ e₂ → ‖↑n₃‖ ≤ e₃ → T₂ (n₂, y) = T₃ (n₃, m) → y ∈ V₂ ∧ m ∈ V₃
+def Poincare4D.ActualCompactTubeIsolation.nativeTubeIsolationTarget : Prop :=
+∀ {X : Type} [inst : TopologicalSpace X] [T2Space X] (r₂ r₃ : ℝ) (hr₂ : 0 < r₂) (hr₃ : 0 < r₃)
+  (T₂ : Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r₂ → X)
+  (T₃ : Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r₃ → X),
+  Continuous T₂ →
+    Continuous T₃ →
+      ∀ (y₀ m₀ : DifferentialGeometry.Topology.CellBoundary 3)
+        (V₂ V₃ : Set (DifferentialGeometry.Topology.CellBoundary 3)),
+        IsOpen V₂ →
+          IsOpen V₃ →
+            y₀ ∈ V₂ →
+              m₀ ∈ V₃ →
+                (∀ (y m : DifferentialGeometry.Topology.CellBoundary 3),
+                    T₂ (⟨0, ⋯⟩, y) = T₃ (⟨0, ⋯⟩, m) → y = y₀ ∧ m = m₀) →
+                  ∃ e₂ e₃,
+                    0 < e₂ ∧
+                      e₂ < r₂ ∧
+                        0 < e₃ ∧
+                          e₃ < r₃ ∧
+                            ∀ (n₂ : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r₂)
+                              (y : DifferentialGeometry.Topology.CellBoundary 3)
+                              (n₃ : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r₃)
+                              (m : DifferentialGeometry.Topology.CellBoundary 3),
+                              ‖↑n₂‖ ≤ e₂ → ‖↑n₃‖ ≤ e₃ → T₂ (n₂, y) = T₃ (n₃, m) → y ∈ V₂ ∧ m ∈ V₃

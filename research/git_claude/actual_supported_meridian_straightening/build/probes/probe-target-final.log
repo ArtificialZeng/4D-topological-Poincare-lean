@@ -1,0 +1,168 @@
+def Poincare4D.ActualSupportedMeridianStraightening.supportedStraighteningTarget : Prop :=
+∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X]
+  [T2Space X] {r : ℝ} (O : Opens X)
+  (T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥O)
+  (σ : DifferentialGeometry.Topology.CellBoundary 3 → X)
+  (hσ : ContMDiff 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) (𝓡∂ 4) ∞ σ) (Os : Opens X) (h0 : ‖0‖ < r)
+  (y₀ m₀ : DifferentialGeometry.Topology.CellBoundary 3)
+  (h₀ : Poincare4D.NormalTubeParallelTransversality.normalSlice O T ⟨0, h0⟩ y₀ = σ m₀),
+  σ m₀ ∈ Os →
+    ∀ (κ : ℝ),
+      0 < κ →
+        Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+            (Poincare4D.NormalTubeParallelTransversality.normalSlice O T ⟨0, h0⟩) σ y₀ m₀ h₀ →
+          ∃ (hv₀ : σ m₀ ∈ O),
+            ∃ R ξ a b Ψ Q,
+              ⟨m₀, hv₀⟩ ∈ R.source ∧
+                (∀ v ∈ R.source,
+                    ↑R.toPartialEquiv v = Poincare4D.NormalTubeParallelTransversality.normalReading O T σ hσ v) ∧
+                  ↑R.toPartialEquiv ⟨m₀, hv₀⟩ = 0 ∧
+                    (∀ n ∈ R.target,
+                        Poincare4D.NormalTubeParallelTransversality.normalReading O T σ hσ (↑R.symm.toPartialEquiv n) =
+                          n) ∧
+                      (∀ v ∈ R.source,
+                          ↑R.symm.toPartialEquiv
+                              (Poincare4D.NormalTubeParallelTransversality.normalReading O T σ hσ v) =
+                            v) ∧
+                        (∀ n ∈ R.target,
+                            ∀ (hn : ‖n‖ < r),
+                              ↑(T
+                                    (⟨n, hn⟩,
+                                      Poincare4D.ActualSupportedMeridianStraightening.meridianGraph O T σ hσ R n)) =
+                                σ ↑(↑R.symm.toPartialEquiv n)) ∧
+                          ↑(↑R.symm.toPartialEquiv 0) = m₀ ∧
+                            Poincare4D.ActualSupportedMeridianStraightening.meridianGraph O T σ hσ R 0 = y₀ ∧
+                              ContMDiffOn 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                  𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) ∞
+                                  (fun n => ↑(↑R.symm.toPartialEquiv n)) R.target ∧
+                                ContMDiffOn 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                    𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) ∞
+                                    (Poincare4D.ActualSupportedMeridianStraightening.meridianGraph O T σ hσ R)
+                                    R.target ∧
+                                  y₀ ∈ ξ.source ∧
+                                    ↑ξ.toPartialEquiv y₀ = 0 ∧
+                                      0 < a ∧
+                                        a < κ ∧
+                                          a < r ∧
+                                            0 < b ∧
+                                              Metric.closedBall 0 a ⊆ R.target ∧
+                                                (∀ n ∈ Metric.closedBall 0 a,
+                                                    Poincare4D.ActualSupportedMeridianStraightening.meridianGraph O T σ
+                                                        hσ R n ∈
+                                                      ξ.source) ∧
+                                                  Ψ 0 = Diffeomorph.refl (𝓡∂ 4) X ∞ ∧
+                                                    (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z => (Ψ z.1) z.2) ∧
+                                                      (ContMDiff (𝓘(ℝ, ℝ).prod (𝓡∂ 4)) (𝓡∂ 4) ∞ fun z =>
+                                                          (Ψ z.1).symm z.2) ∧
+                                                        IsCompact Q ∧ Q ⊆ ↑O ∧ Q ⊆ ↑Os ∧ (∀ (t : ℝ), ⋯) ∧ ⋯ ∧ ⋯
+def Poincare4D.ActualSupportedMeridianStraightening.supportedStraighteningRawTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c₂ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ c₃ ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c₂ c₃ →
+            ∀ (p₂ : Poincare4D.AllStrataCommonCut.InteriorAt c₂) (hk2 : F.interior.k ↑p₂ = 2),
+              c₂ +
+                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                        2 /
+                      2 <
+                  c₃ →
+                ∀ (p₃ : Poincare4D.AllStrataCommonCut.InteriorAt c₃) (hk3 : F.interior.k ↑p₃ = 3) (η₂ : ℝ),
+                  0 < η₂ →
+                    ∀ (η₃ : ℝ),
+                      0 < η₃ →
+                        ∃ C₂ C₃ H₂ lo₃ hi₃,
+                          ∃ (R₃ : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo₃ hi₃),
+                            ∃ B₃ L Θ₃,
+                              ∃ (hs :
+                                c₂ +
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                        2 /
+                                      2 ∈
+                                  Icc lo₃ hi₃),
+                                ∃ Os Ts,
+                                  ∃ (h0 :
+                                    ‖0‖ <
+                                      9 / 8 *
+                                        Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3))
+                                    (h02 :
+                                    ‖0‖ <
+                                      Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2))
+                                    (hσ :
+                                    ContMDiff 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) (𝓡∂ 4) ∞ fun m =>
+                                      ↑(Ts (⟨0, h0⟩, m))),
+                                    (∀
+                                        (z :
+                                          Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+                                            (9 / 8 *
+                                              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                (Poincare4D.ActualMeridianLocalNormalForm.indexThreeChart F p₃ hk3))),
+                                        ↑↑(Ts z) =
+                                          B₃.dynamics.flow
+                                            (↑(F.interior.D ↑p₃).χ
+                                              (Poincare4D.ActualMorseLevelSpheres.attachingModelPoint
+                                                Poincare4D.ActualSmoothMorseNormalProducts.three_le_five
+                                                (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+                                            (c₃ - C₃.scales.cut.δ -
+                                              (c₂ +
+                                                Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                      (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ^
+                                                    2 /
+                                                  2))) ∧
+                                      (∀ (m : DifferentialGeometry.Topology.CellBoundary 3)
+                                          (hz :
+                                            0 ∈
+                                              Metric.closedBall 0
+                                                (Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                                    (F.interior.D ↑p₃) *
+                                                  (C₃.scales.cut.d (Sum.inl p₃)).s))
+                                          (h :
+                                            C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨0, hz⟩))⟩ ∈
+                                              C₃.scales.cut.lowerSet),
+                                          ↑(H₂
+                                                (L.symm
+                                                  ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨0, hz⟩))⟩,
+                                                    h⟩)) =
+                                            ↑↑(Ts (⟨0, h0⟩, m))) ∧
+                                        (∀ y ∈ Os,
+                                            ↑y ∉ range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧
+                                              ↑y ∉ range ⇑(Poincare4D.ProperCobordism.top ↑U)) ∧
+                                          ∀ (y₀ m₀ : DifferentialGeometry.Topology.CellBoundary 3)
+                                            (h₀ :
+                                              Poincare4D.NormalTubeParallelTransversality.normalSlice
+                                                  (Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g
+                                                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2))
+                                                  (Poincare4D.ActualSmoothMorseNormalProducts.actualIndexTwoBeltTubeDiffeomorph
+                                                    U g ⋯ (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ⋯ ⋯
+                                                    ⋯)
+                                                  ⟨0, h02⟩ y₀ =
+                                                ↑(Ts (⟨0, h0⟩, m₀))),
+                                            Poincare4D.TransverseSphereIntersections.MeetTransverseAt
+                                                (Poincare4D.NormalTubeParallelTransversality.normalSlice
+                                                  (Poincare4D.ActualSmoothMorseNormalProducts.beltTubeOpen U g
+                                                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2))
+                                                  (Poincare4D.ActualSmoothMorseNormalProducts.actualIndexTwoBeltTubeDiffeomorph
+                                                    U g ⋯ (Poincare4D.ActualTubeCorrection.indexTwoChart F p₂ hk2) ⋯ ⋯
+                                                    ⋯)
+                                                  ⟨0, h02⟩)
+                                                (fun m => ↑(Ts (⟨0, h0⟩, m))) y₀ m₀ h₀ →
+                                              ∃ R ξ a b Ψ Q,
+                                                ↑(↑R.symm.toPartialEquiv 0) = m₀ ∧
+                                                  y₀ ∈ ξ.source ∧ ↑ξ.toPartialEquiv y₀ = 0 ∧ 0 < a ∧ a < ⋯ ∧ ⋯ ∧ ⋯
