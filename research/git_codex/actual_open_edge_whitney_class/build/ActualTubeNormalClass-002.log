@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualTubeNormalClass.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOpenEdgeWhitney.tubeCoordinateLift_reading`:
+  [T2Space X]
+  [IsManifold (𝓡∂ 4) ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold (𝓡∂ 4) ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualTubeNormalClass.lean:59:36: error: unsolved goals
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+Y : Type
+inst✝ : TopologicalSpace Y
+γ : Y → CellBoundary 3
+hγ : Continuous[inst✝, _] γ
+w : Y → E2
+hw : Continuous[inst✝, _] w
+E : TangentSpace 𝓘(ℝ, E2) a ≃L[ℝ] TangentSpace 𝓘(ℝ, E2) ↑a := openInclusionDerivative (normalBallOpen r) a
+hn : Continuous[inst✝, _] fun t => ⟨a, E.symm (w t)⟩
+hs : Continuous[inst✝, _] (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ)
+hp :
+  Continuous[inst✝, _]
+    (⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+      (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+h :
+  Continuous[inst✝, instTopologicalSpaceTangentBundle]
+    (tangentMap NormalProductModel (𝓡∂ 4) (NormalTubeParallelTransversality.wholeTube O T) ∘
+      ⇑(equivTangentBundleProd 𝓘(ℝ, E2) (NormalBall r) 𝓘(ℝ, E2) (CellBoundary 3)).symm ∘ fun x =>
+        (⟨a, E.symm (w x)⟩, (Bundle.zeroSection E2 (TangentSpace 𝓘(ℝ, E2)) ∘ γ) x))
+t : Y
+⊢ (wholeTubeDerivativeAt O T (a, γ t)) (E.symm (w t), 0) = ↑(wholeTubeDerivativeAt O T (a, γ t)) (E.symm (w t), 0)

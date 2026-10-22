@@ -1,0 +1,104 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  joinExtension J d (0, t)
+in the target expression
+  F (0, t) ∈ O
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+last : Bool
+η : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+γ : ℝ → CellBoundary 3
+u v : E2
+P : IntervalBridgeRibbon O T a γ u v
+hw : η ≤ P.width
+K : WholeWhitneyCollar.Plane → X
+params : WholeWhitneyCollar.Plane → WholeWhitneyCollar.Plane
+f : ℝ → E2
+ν : E2
+J : ActualTubeJoin last η O T a γ P hw K params f ν
+d : X
+hf : HasDerivAt f ν 0
+hf0 : f 0 = 0
+t : ℝ
+ht : cornerTime last t ∈ Ioo (-η) η
+F : ActualMatchedWhitneyCollar.Plane → X := ⋯
+G : X → E2 := ⋯
+iσ : ℝ → WholeWhitneyCollar.Plane := ⋯
+iτ : ℝ → WholeWhitneyCollar.Plane := ⋯
+Lσ : ℝ →L[ℝ] WholeWhitneyCollar.Plane := ⋯
+Lτ : ℝ →L[ℝ] WholeWhitneyCollar.Plane := ⋯
+hs : HasFDerivAt iσ Lσ 0
+hτD : HasFDerivAt iτ Lτ t
+hsmooth : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ iσ
+htsmooth : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ iτ
+hsD : mfderiv% iσ 0 = Lσ
+htD : mfderiv% iτ t = Lτ
+hF : ContMDiffAt planeModel (𝓡∂ 4) ∞ (joinExtension J d) (0, t)
+⊢ F (0, t) ∈ O
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  joinExtension J d (0, q)
+in the target expression
+  G (F (0, q)) = ↑a
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r : ℝ
+last : Bool
+η : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+a : NormalBall r
+γ : ℝ → CellBoundary 3
+u v : E2
+P : IntervalBridgeRibbon O T a γ u v
+hw : η ≤ P.width
+K : WholeWhitneyCollar.Plane → X
+params : WholeWhitneyCollar.Plane → WholeWhitneyCollar.Plane
+f : ℝ → E2
+ν : E2
+J : ActualTubeJoin last η O T a γ P hw K params f ν
+d : X
+hf : HasDerivAt f ν 0
+hf0 : f 0 = 0
+t : ℝ
+ht : cornerTime last t ∈ Ioo (-η) η
+F : ActualMatchedWhitneyCollar.Plane → X := joinExtension J d
+G : X → E2 := ambientNormal O T
+iσ : ℝ → WholeWhitneyCollar.Plane := fun σ => (σ, t)
+iτ : ℝ → WholeWhitneyCollar.Plane := fun q => (0, q)
+Lσ : ℝ →L[ℝ] WholeWhitneyCollar.Plane := (ContinuousLinearMap.id ℝ ℝ).prod 0
+Lτ : ℝ →L[ℝ] WholeWhitneyCollar.Plane := ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ ℝ)
+hs : HasFDerivAt iσ Lσ 0
+hτD : HasFDerivAt iτ Lτ t
+hsmooth : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ iσ
+htsmooth : ContMDiff 𝓘(ℝ, ℝ) planeModel ∞ iτ
+hsD : mfderiv% iσ 0 = Lσ
+htD : mfderiv% iτ t = Lτ
+hF : ContMDiffAt planeModel (𝓡∂ 4) ∞ (joinExtension J d) (0, t)
+hG : ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, E2) ∞ G (F (0, t))
+hGF : ContMDiffAt planeModel 𝓘(ℝ, E2) ∞ (G ∘ F) (0, t)
+hns : ((mfderiv% G (F (0, t)) ∘SL mfderiv% F (0, t)) ∘SL Lσ) 1 = ν
+hlocal : ∀ᶠ (q : ℝ) in 𝓝 t, cornerTime last q ∈ Ioo (-η) η
+q : ℝ
+hq : cornerTime last q ∈ Ioo (-η) η
+⊢ G (F (0, q)) = ↑a
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_open_edge_whitney_class/source/ActualJoinSheetLine.lean:105:37: error: Type mismatch
+  hD (Eq.trans h (Eq.symm (map_zero D)))
+has type
+  (0, (1 : ℝ)) = 0
+but is expected to have type
+  (0, (1 : ℕ)) = (0, 0)
+'Poincare4D.ActualOpenEdgeWhitney.actual_join_sheet_line' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
