@@ -1,0 +1,32 @@
+{
+  "id": "DS-213-LOOP-RATIO-WINDING",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-213-loop-ratio-winding/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-213-LOOP-RATIO-WINDING/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-213-loop-ratio-winding/READY_FOR_COMMIT.json",
+  "obligation_key": "literal-new-old-loop-quotient-winding-difference",
+  "theorem_statement": "import LoopMultiplication\nimport ConjugateWinding\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Classical unitInterval\nnamespace Poincare4D.ActualLoopRatioWinding\nopen ActualIntegerFramingObstruction ActualWindingTwistAdditivity\n\n/-- Literal NEW/OLD division of the original nonzero complex-valued loops. -/\ndef loopQuotient (c' c : C(Circle,Punctured)) : C(Circle,Punctured) :=\n  ⟨fun u => ⟨(c' u).val/(c u).val,div_ne_zero (c' u).property (c u).property⟩,\n    ((continuous_subtype_val.comp c'.continuous).div\n      (continuous_subtype_val.comp c.continuous) (fun u => (c u).property)).subtype_mk _⟩\n\ndef unitLoop : C(Circle,Punctured) := ContinuousMap.const Circle ⟨1,one_ne_zero⟩\n\n/-- No winding-success premise or new winding definition. The constant clause\nmust REUSE the existing exact constant-loop theorem, not reprove covering lifts. -/\ndef loopRatioWindingTarget : Prop :=\n  (∀ (c' c : C(Circle,Punctured)) (u : Circle),\n    (loopQuotient c' c u).val=(c' u).val/(c u).val) ∧\n  (∀ c' c : C(Circle,Punctured),\n    integerWinding (loopQuotient c' c)=integerWinding c'-integerWinding c) ∧\n  (∀ c : C(Circle,Punctured),loopQuotient c c=unitLoop) ∧\n  (∀ a : Punctured,integerWinding (ContinuousMap.const Circle a)=0) ∧\n  (∀ (c' c : C(Circle,Punctured)) (u : Circle),\n    c' u=c u → (loopQuotient c' c u).val=1)\n\n#print axioms loopRatioWindingTarget\n#check @integerWinding_loopProduct\n#check @Poincare4D.ActualFramingCoordinateNaturality.integerWinding_const\n#check @loopProduct_value\n#check @div_mul_cancel₀\n#check @ContinuousMap.ext\nend Poincare4D.ActualLoopRatioWinding\n",
+  "mathematical_source": "Pointwise nonzero complex-loop division and additive chosen-lift winding; direct consumer original prescribed whole-boundary relative Euler/excision, not its geometric identification.",
+  "proof_accepted": false,
+  "preparation_commit": "30e7d3778a3bb9ce93b5ec90c548721ee809d5ec",
+  "frozen_target_sha256": "195b85f7c6d8c236dabbe6c98541f6f723a75d1b2a7ee45313ec6df2a8c8c7c9",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-213-loop-ratio-winding/build/LoopRatioTarget-001.json",
+  "target_receipt_sha256": "ef017885212d6b6bc91b52fc0d7a272bfe811ba5f9df9ad387d2dff5fa12427f",
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-213-loop-ratio-winding/SUPPLIER_PINS.json",
+    "pins_sha256": "65e778f4ac4c83b9b39bf06e70a60d020dbba70238f7c9ce2a2784eb2ba77cae",
+    "explanation": "Immutable LoopMultiplication/ConjugateWinding/PuncturedWinding source-object-successful receipts, inherited commits. No Engine dependency node declared; not mathematically dependency free."
+  },
+  "next_step": "Root consumes the literal NEW/OLD quotient as winding difference and actual ratio=1 on unchanged boundary values; original relative Euler geometry/excision remains separate.",
+  "created_at": "2026-10-22T15:26:41.846368+00:00"
+}
