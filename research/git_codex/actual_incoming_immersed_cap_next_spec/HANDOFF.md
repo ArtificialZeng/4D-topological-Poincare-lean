@@ -1,0 +1,5 @@
+Actual producer COMPLETE, not merely a next-spec proposition. Import IncomingImmersedCapCore; use Poincare4D.ActualIncomingImmersedCap.actualIncomingImmersedCapTarget_holds (or exact expanded consumer). Target002/Core001/Consumer001/Audit001 are all actual official435 successes; ALL7/3 mathematical modules/2generated/0private,3 style warnings honestly retained.
+
+Same ieSet/ieFamily/ieMarkedChart, literal original cut circle, globally smooth d, rank on full closed unit disk AND full compact collar, actual injective compact collar/image, collar-fixed homotopy all in ieSet. All raw analytic/topological success assumptions discharged. Do not claim a globally embedded disk, a smooth compression sphere, separation/framing/algebraic dual, DET or original theorem.
+
+The directory name is retained from root's requested spec scope. Generic native analytic supplier77d5c990f and actual new nullity4a0dad20c close this single-cap producer; do not dispatch its repetition. Root may prepare actual second-cap/rounded compression sphere consumer separately. Source pins/diagnostics remain preserved.
