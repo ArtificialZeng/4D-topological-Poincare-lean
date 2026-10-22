@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffOn.continuousOn_tangentMap`
+ContMDiffAt.continuousAt_tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {n : WithTop ℕ∞} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] {x₀ : TangentBundle I M} (hf : ContMDiffAt I I' n f x₀.proj) (hn : 1 ≤ n) :
+  ContinuousAt (tangentMap I I' f) x₀
+ContMDiffAt.contMDiffAt_tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : WithTop ℕ∞} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] {X : TangentBundle I M} (hf : ContMDiffAt I I' n f X.proj) (hmn : m + 1 ≤ n) :
+  ContMDiffAt I.tangent I'.tangent m (tangentMap I I' f) X
+ContMDiff.continuous_tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {n : WithTop ℕ∞} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} [Is : IsManifold I 1 M]
+  [I's : IsManifold I' 1 M'] (hf : ContMDiff I I' n f) (hn : 1 ≤ n) : Continuous (tangentMap I I' f)
+OpenPartialHomeomorph.MDifferentiable.mfderiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M']
+  {e : OpenPartialHomeomorph M M'} (he : OpenPartialHomeomorph.MDifferentiable I I' e) {x : M} (hx : x ∈ e.source) :
+  TangentSpace I x ≃L[𝕜] TangentSpace I' (↑e x)
+tangentMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H)
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] (I' : ModelWithCorners 𝕜 E' H') {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] (f : M → M') : TangentBundle I M → TangentBundle I' M'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/Probe.lean:19:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_tangentMap`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/Probe.lean:20:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffAt_tangentMap`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/Probe.lean:21:7: error(lean.unknownIdentifier): Unknown identifier `tangentMap_vectorSpace`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/Probe.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_into_tangentBundle`

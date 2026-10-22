@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:20:0: warning: Definition `chartMDifferentiable` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:55:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:57:45: error: Application type mismatch: The argument
+  EventuallyEq.symm heq
+has type
+  (fun t => (t, 0)) =ᶠ[𝓝 ↑u] fun t => ↑C.chart.toPartialEquiv (d (x + t))
+but is expected to have type
+  (fun t => ↑C.chart.toPartialEquiv (d (x + t))) =ᶠ[𝓝 ↑u] fun t => (t, 0)
+in the application
+  HasFDerivAt.congr_of_eventuallyEq hlin (EventuallyEq.symm heq)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:82:4: error: 'change' tactic failed, pattern
+  D (D.symm (v, 0)) = (v, 0)
+is not definitionally equal to target
+  D ((tangentPart (frameDerivative C u)) v) = (v, 0)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:92:76: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+x : ℂ
+C : ImmersionChart d x
+u : ↑(ball 0 C.radius)
+i : Fin 2
+⊢ (have this := mfderiv% ↑C.chart.symm.toPartialEquiv (↑u, 0);
+      this)
+      (verticalColumn i) =
+    (mfderiv% ↑C.chart.symm.toPartialEquiv (↑u, 0)) (verticalColumn i)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ChartDerivativeFrame.lean:158:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% d (x + ↑p);
+  this
+in the target expression
+  Injective
+    (have this := mfderiv% d (x + u);
+    ⇑this)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+x : ℂ
+hd : ContMDiff IPlane JFour ∞ d
+C : ImmersionChart d x
+u : ℂ
+hu : u ∈ ball 0 C.radius
+p : ↑(ball 0 C.radius) := ⟨u, hu⟩
+hD :
+  (have this := mfderiv% d (x + ↑p);
+    this) =
+    tangentPart (frameDerivative C p)
+hi : Injective ⇑(tangentPart (frameDerivative C p))
+⊢ Injective
+    (have this := mfderiv% d (x + u);
+    ⇑this)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    mfderiv% d (x + u)
+  has type
+    TangentSpace IPlane (x + u) →L[ℝ] TangentSpace JFour (d (x + u))
+  but is expected to have type
+    ℂ →L[ℝ] TangentSpace JFour (d (x + u))

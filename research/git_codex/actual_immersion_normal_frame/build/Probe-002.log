@@ -1,0 +1,27 @@
+Poincare4D.ActualImmersionNormalFrame.immersionNormalFrameTarget_holds :
+  Poincare4D.ActualImmersionNormalFrame.immersionNormalFrameTarget
+Poincare4D.ActualImmersionNormalFrame.frame_vector_formula {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {d : ℂ → X}
+  {x : ℂ} (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) (u : ↑(Metric.ball 0 C.radius)) (i : Fin 2) :
+  Poincare4D.ActualMorseSphereNormalFraming.normalFrameVector
+      (Poincare4D.ActualImmersionNormalFrame.frameDerivative C u) i =
+    (Poincare4D.ActualImmersionSelfPairs.tangentTransport ⋯)
+      ((mfderiv% ↑C.chart.symm.toPartialEquiv (↑u, 0)) (Poincare4D.ActualImmersionNormalFrame.verticalColumn i))
+Poincare4D.ActualImmersionNormalFrame.diskQuotientBasis_apply {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {d : ℂ → X}
+  {x : ℂ} (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour ∞ d)
+  (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) (u : ↑(Metric.ball 0 C.radius)) (i : Fin 2) :
+  (Poincare4D.ActualImmersionNormalFrame.diskQuotientBasis hd C u) i =
+    Submodule.Quotient.mk
+      (Poincare4D.ActualMorseSphereNormalFraming.normalFrameVector
+        (Poincare4D.ActualImmersionNormalFrame.frameDerivative C u) i)
+Poincare4D.ActualImmersionNormalFrame.frame_vectors_continuous {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {d : ℂ → X}
+  {x : ℂ} (C : Poincare4D.ActualImmersionNormalFrame.ImmersionChart d x) (i : Fin 2) :
+  Continuous fun u =>
+    ⟨d (x + ↑u),
+      Poincare4D.ActualMorseSphereNormalFraming.normalFrameVector
+        (Poincare4D.ActualImmersionNormalFrame.frameDerivative C u) i⟩
+'Poincare4D.ActualImmersionNormalFrame.immersionNormalFrameTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

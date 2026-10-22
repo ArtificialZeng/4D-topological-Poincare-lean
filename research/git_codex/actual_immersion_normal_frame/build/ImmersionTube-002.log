@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_immersion_normal_frame/source/ImmersionTube.lean:59:4: error: Tactic `rfl` failed: The left-hand side
+  E ((z.1, 0) + (0, z.2))
+is not definitionally equal to the right-hand side
+  E z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+x : ℂ
+hint : JFour.IsInteriorPoint (d x)
+E : Ambient ≃L[ℝ] Ambient
+hE : ∀ (u : ℂ), E (u, 0) = (fderiv ℝ (↑(nativeInteriorChart (d x)).toPartialEquiv ∘ d) x) u
+e : PartialDiffeomorph JFour ICoord X Ambient ∞ := nativeInteriorChart (d x)
+F : Ambient → Ambient := immersionTube d x E
+V : Set Ambient := {z | d (x + z.1) ∈ e.source}
+he : d x ∈ e.source
+hleft : ContMDiff ICoord JFour ∞ fun z => d (x + z.1)
+hVo : IsOpen V
+hV0 : 0 ∈ V
+hF0 : F 0 = ↑e.toPartialEquiv (d x)
+hFs : ContDiffOn ℝ ∞ F V
+ha : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ d) x
+A : ℂ →L[ℝ] Ambient := fderiv ℝ (↑e.toPartialEquiv ∘ d) x
+had : HasFDerivAt (fun z => ↑e.toPartialEquiv (d (x + z.1))) (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+hbd : HasFDerivAt (fun z => E (0, z.2)) (↑E ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+z : ℂ × ℂ
+⊢ E ((z.1, 0) + (0, z.2)) = E z

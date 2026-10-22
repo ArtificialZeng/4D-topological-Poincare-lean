@@ -1,0 +1,102 @@
+FOUND Poincare4D.ActualCollarImmersionBridge.isCompact_lens._simp_1_1: forall {α : Type.{u}} [inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.1390266476._hygCtx._hyg.6 : PseudoMetricSpace.{u} α] {x : α} {y : α} {ε : Real}, Eq.{1} Prop (Membership.mem.{u, u} α (Set.{u} α) (Set.instMembership.{u} α) (Metric.closedBall.{u} α inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.1390266476._hygCtx._hyg.6 x ε) y) (LE.le.{0} Real Real.instLE (Dist.dist.{u} α (PseudoMetricSpace.toDist.{u} α inst._@.Mathlib.Topology.MetricSpace.Pseudo.Defs.1390266476._hygCtx._hyg.6) y x) ε)
+FOUND Poincare4D.ActualCollarImmersionBridge.isCompact_lens: IsCompact.{0} Poincare4D.WholeWhitneyCollar.Plane (instTopologicalSpaceProd.{0, 0} Real Real (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))) Poincare4D.WholeWhitneyCollar.lens
+FOUND Poincare4D.WholeWhitneyCollar.lensCompactSpace: CompactSpace.{0} Poincare4D.WholeWhitneyCollar.Lens (instTopologicalSpaceSubtype.{0} Poincare4D.WholeWhitneyCollar.Plane (fun (x : Poincare4D.WholeWhitneyCollar.Plane) => Membership.mem.{0, 0} Poincare4D.WholeWhitneyCollar.Plane (Set.{0} Poincare4D.WholeWhitneyCollar.Plane) (Set.instMembership.{0} Poincare4D.WholeWhitneyCollar.Plane) Poincare4D.WholeWhitneyCollar.lens x) (instTopologicalSpaceProd.{0, 0} Real Real (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))
+'Poincare4D.ActualImmersionNormalFrame.immersionNormalFrameTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.OriginalRawGenericWhitneyFilling.originalRawNoTripleConsumer (X : Type) [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (r s : ℝ)
+  (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b) (D : C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, X)) :
+  (∀ (z : Circle), D ⟨↑z, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A.arcs.pair) z) →
+    ∃ C E,
+      Poincare4D.WholeWhitneyCollar.BoundaryComparison E ∧
+        ∃ F,
+          (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensDiam t) = A.arcs.leftExtension ↑t) ∧
+            (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensUpper t) = A.arcs.rightExtension ↑t) ∧
+              ∃ N,
+                IsOpen N ∧
+                  frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N ∧
+                    N ⊆ C.neighborhood ∧
+                      (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = C.map ↑z) ∧
+                        ∃ β,
+                          ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane
+                              Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) β ∧
+                            (∀
+                                z ∈
+                                  ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                    Poincare4D.WholeWhitneyCollar.lens,
+                                Function.Injective ⇑(mfderiv% β z)) ∧
+                              (∀
+                                  z ∈
+                                    ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                      Poincare4D.WholeWhitneyCollar.lens,
+                                  Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)) ∧
+                                Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse β
+                                    (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                      Poincare4D.WholeWhitneyCollar.lens) ∧
+                                  Poincare4D.ActualFiniteTripleExclusion.selfTriples β
+                                        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                          Poincare4D.WholeWhitneyCollar.lens) =
+                                      ∅ ∧
+                                    (∀
+                                        x ∈
+                                          ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                            Poincare4D.WholeWhitneyCollar.lens,
+                                        ∀
+                                          y ∈
+                                            ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                              Poincare4D.WholeWhitneyCollar.lens,
+                                          ∀
+                                            z ∈
+                                              ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                                Poincare4D.WholeWhitneyCollar.lens,
+                                            β x = β y → β x = β z → x = y ∨ x = z ∨ y = z) ∧
+                                      (Poincare4D.ActualImmersionSelfPairs.selfPairs β
+                                            (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                              Poincare4D.WholeWhitneyCollar.lens)).Finite ∧
+                                        Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution β
+                                            (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                              Poincare4D.WholeWhitneyCollar.lens) ∧
+                                          (Poincare4D.ActualImmersionSelfPairs.doublePointImages β
+                                                (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹'
+                                                  Poincare4D.WholeWhitneyCollar.lens)).Finite ∧
+                                            ∃ K,
+                                              IsCompact K ∧
+                                                frontier Poincare4D.WholeWhitneyCollar.lens ⊆ interior K ∧
+                                                  K ⊆ N ∩ C.neighborhood ∧
+                                                    (Topology.IsClosedEmbedding fun z => C.map ↑z) ∧
+                                                      (∀ z ∈ K,
+                                                          β
+                                                              (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                                z) =
+                                                            C.map z) ∧
+                                                        (∀ (t : ↑unitInterval),
+                                                            β
+                                                                (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                                  (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+                                                              A.arcs.leftExtension ↑t) ∧
+                                                          (∀ (t : ↑unitInterval),
+                                                              β
+                                                                  (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                                    (Poincare4D.WholeWhitneyCollar.upper ↑t)) =
+                                                                A.arcs.rightExtension ↑t) ∧
+                                                            ∃ H,
+                                                              (∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                                  H (0, z) = F z ∧
+                                                                    H (1, z) =
+                                                                      β
+                                                                        (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm
+                                                                          ↑z)) ∧
+                                                                ∀ (t : ↑unitInterval)
+                                                                  (z : Poincare4D.WholeWhitneyCollar.Lens),
+                                                                  ↑z ∈ interior K → H (t, z) = F z
