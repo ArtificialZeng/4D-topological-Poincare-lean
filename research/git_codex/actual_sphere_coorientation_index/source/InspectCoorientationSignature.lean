@@ -1,0 +1,9 @@
+import SphereCoorientationConsumer
+set_option pp.universes true in
+#check @Poincare4D.ActualSphereCoorientationIndex.actualSphereCoorientationTarget
+set_option pp.universes true in
+#check @Poincare4D.ActualSphereCoorientationIndex.actualSphereCoorientationTarget_holds
+set_option pp.universes true in
+#check @Poincare4D.ActualTransverseSphereCornerChart.paired_normal_linear_injective
+set_option pp.universes true in
+#check @Poincare4D.ActualSphereCoorientationIndex.actualNormalReading_injective_of_pair
