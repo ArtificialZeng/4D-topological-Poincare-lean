@@ -1,0 +1,16 @@
+'Poincare4D.ActualPureMarkedCutNextSpec.originalHoleNullityInSeamTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPureMarkedCutNextSpec.originalCorrectedParallelIncomingNullityTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPureMarkedCutNextSpec.originalLongitudeIncomingNullityTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+interiorChildLineNullity_holds : interiorChildLineNullityTarget
+ActualSeamAtlasNullityDispatch.pushOffInterior_holds : ActualSeamAtlasNullityDispatch.pushOffInteriorTarget
+longitudeAt_zero : ∀ (T : LevelTree) (v : Vertex T 1) (θ : loopCircle),
+  longitudeAt T v 0 θ = ↑((correctedParallelLoop T v (faceTheta (T.sign 0 (parentOf T v) (kinkOf T v)))) θ)
+longitudeAt_mem : ∀ (T : LevelTree) (v : Vertex T 1) (t : ↑I),
+  ↑t < 1 → ∀ (θ : loopCircle), longitudeAt T v t θ ∈ threeStagePrefix T \ lowSpine T
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_pure_marked_cut_next_spec/source/PureMarkedCutNextTarget.lean:60:8: error(lean.unknownIdentifier): Unknown identifier `FiniteKinkRetraction.track_props`
