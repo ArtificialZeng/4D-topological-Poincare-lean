@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:23:88: error: unsolved goals
+case e'_8
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+f : X → ℝ
+c η : ℝ
+D : MorseChart 5 2 ⋯ c I f
+q : RoundingData D η
+t a w : ℝ
+hd :
+  HasDerivAt Real.smoothTransition (deriv Real.smoothTransition ((a + w - q.R₀ ^ 2) / (q.R₁ ^ 2 - q.R₀ ^ 2)))
+    ((a + w - q.R₀ ^ 2) / (q.R₁ ^ 2 - q.R₀ ^ 2))
+hi :
+  HasDerivAt (fun x => (((fun x => a) + id) x - q.R₀ ^ 2) / (q.R₁ ^ 2 - q.R₀ ^ 2)) ((0 + 1) / (q.R₁ ^ 2 - q.R₀ ^ 2)) w
+⊢ cutoff q a = Real.smoothTransition ∘ fun x => (a + x - q.R₀ ^ 2) * (q.R₁ ^ 2 - q.R₀ ^ 2)⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:28:43: warning: This simp argument is unused:
+  cutoff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_mul_inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:52:52: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z => ‖z.1.2‖ ^ 2`
+
+Issues:
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun z2 => ‖z2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun z => ‖z.1.2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x2 => ‖x2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x => ‖x.1.2‖`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:54:2: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z =>
+  (z.2 - ((1 - z.1.1) * cap q (‖z.1.2‖ ^ 2) + z.1.1 * (‖z.1.2‖ ^ 2 + 2 * q.ε)) +
+      (1 - z.1.1) * (cap q (‖z.1.2‖ ^ 2) - ‖z.1.2‖ ^ 2 + 2 * q.ε) *
+        ((‖z.1.2‖ ^ 2 + z.2 - q.R₀ ^ 2) / (q.R₁ ^ 2 - q.R₀ ^ 2)).smoothTransition) /
+    2`
+
+Issues:
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x2 => ‖x2‖`
+  No theorems found for `Norm.norm` in order to prove `ContDiff ℝ ∞ fun x => ‖x.1.2‖`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:74:8: warning: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:75:16: error(lean.unknownIdentifier): Unknown identifier `x`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:75:21: error(lean.unknownIdentifier): Unknown identifier `x`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:77:8: warning: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:78:16: error(lean.unknownIdentifier): Unknown identifier `x`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialDifferential.lean:78:21: error(lean.unknownIdentifier): Unknown identifier `x`
