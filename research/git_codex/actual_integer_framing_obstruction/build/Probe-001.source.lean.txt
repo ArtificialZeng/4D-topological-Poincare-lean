@@ -1,0 +1,40 @@
+import SmoothCoordinatesConsumers
+import BoundaryExtension
+import Mathlib.Topology.Covering.AddCircle
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import DifferentialGeometry.Topology.Homotopy.FreeLoopNullhomotopy
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 600000
+set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Metric Bundle Topology TopologicalSpace unitInterval
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualIntegerFramingObstruction
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualNormalQuotientBundle
+open ActualSmoothNormalQuotientBundle ActualSmoothNormalTrivialization
+open ActualWhitneyBoundaryFraming ActualWhitneyBoundaryExtension ActualWhitneyCircle
+open DifferentialGeometry.Topology
+
+#check pathToCircle_nullhomotopic_iff
+#check pathToCircle_coe
+#check unitInterval_to_loopCircle_surjective
+#check ContinuousMap.Nullhomotopic
+#check ContinuousMap.Nullhomotopic.comp_left
+#check ContinuousMap.Nullhomotopic.comp_right
+#check ContinuousMap.Homotopic.comp_continuousMap
+#check IsCoveringMap.eq_of_comp_eq
+#check AddCircle.coe_add
+#check AddCircle.coe_sub
+#check Int.floor_intCast
+#check SimplyConnectedSpace.paths_homotopic
+#check Path.Homotopy
+#print Path.Homotopy
+#check FiberBundle.continuousAt_totalSpace
+#check Homeomorph.contractibleSpace
+#check Convex.contractibleSpace
+#check Complex.continuousAt_sign
+end Poincare4D.ActualIntegerFramingObstruction
