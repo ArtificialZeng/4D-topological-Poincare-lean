@@ -19,7 +19,7 @@ This is a timestamped observation, not a live process claim. Historical schedule
 
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T14:10:36.361439+00:00
+Updated: 2026-10-22T14:30:58.268612+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -63,14 +63,15 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-ACTUAL-SEAM-JUNCTION-ATLAS | claude | IN_PROGRESS | At13:30UTC original session after one specific stalled-round stop/compaction actually ran6 source commands locating BoundaryPeriodicLocal. No new junction theorem claimed; existing CP2 c78eda91c ALL75. |
-| CX-CODEX2-ACTUAL-ORIGINAL-DISK-ISOLATION | codex | CLAIMED | Exact original isolated fitting |
-| CX-CODEX4-ACTUAL-GLOBAL-BOUNDARY-TWIST-INSERTION | codex | CLAIMED | Actual GLOBAL beta insertion with genuine negative-v smooth extension |
 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT | claude | READY | Same existing finished W11 session delivery; actual ACK must be observed |
-| CX-CODEX1-ACTUAL-TWISTED-WHOLE-PRESCRIBED-SECTION | codex | CLAIMED | True same whole prescribed vector in new disk normal quotient; actual geometric map/germ inputs explicit |
+| CX-CODEX2-ACTUAL-TWIST-INCIDENCE-LEDGER | codex | CLAIMED | Actual all-original-disk signed collision classification and whole other sphere avoidance |
+| CX-CODEX1-ACTUAL-INSERTED-PRESCRIBED-INTEGER | codex | CLAIMED | # Produce actual inserted prescribed whole-boundary integer data |
+| CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION | codex | CLAIMED | # Genuine actual signed-patch normal quotient transition on the WHOLE rectangle |
+| DS-212-ACTUAL-SOURCE-ORIENTATION | deepseek | CLAIMED | Development pull claim development-pull-dec203a937d14285a6f77cddd39c8795 |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
-| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | Idle |
+| deepseek-4 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-4 | DS-212-ACTUAL-SOURCE-ORIENTATION |
 | deepseek-5 | deepseek | /Users/zeng/Lean4D-worktrees/deepseek-5 | Idle |
 | codex | codex | /Users/zeng/Lean4D-worktrees/auto-codex | Idle |
 | codex-2 | codex | /Users/zeng/Lean4D-worktrees/auto-codex-2 | Idle |
@@ -1066,12 +1067,17 @@ External reservation CX-CODEX4-ACTUAL-NATIVE-TWIST-FITTING: SUBMITTED —
 External reservation CX-CODEX1-ACTUAL-TWISTED-PRESCRIBED-LOWER-SECTION: SUBMITTED — 
 External reservation DS-210-RECTANGLE-GAUGE: READY — 
 External reservation development-pull-945a64cc5b174424a3ec04304377dec0: HANDED_OFF — Author compiled 39509ad98f056b6c8eae7a11bdf5f487691ea997
-External reservation CX-CODEX2-ACTUAL-ORIGINAL-DISK-ISOLATION: CLAIMED — 
-External reservation CX-CODEX4-ACTUAL-GLOBAL-BOUNDARY-TWIST-INSERTION: CLAIMED — 
+External reservation CX-CODEX2-ACTUAL-ORIGINAL-DISK-ISOLATION: SUBMITTED — 
+External reservation CX-CODEX4-ACTUAL-GLOBAL-BOUNDARY-TWIST-INSERTION: SUBMITTED — 
 External reservation CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT: READY — 
-External reservation CX-CODEX1-ACTUAL-TWISTED-WHOLE-PRESCRIBED-SECTION: CLAIMED — 
+External reservation CX-CODEX1-ACTUAL-TWISTED-WHOLE-PRESCRIBED-SECTION: SUBMITTED — 
 External reservation DS-211-SOURCE-LOOP-REVERSAL: READY — 
 External reservation development-pull-e3aeceac573f4c06a18b58b9d6330a8e: HANDED_OFF — Author compiled 1a1d149b0a2b4922eb3a1a02106a73dcc5ce486f
+External reservation CX-CODEX2-ACTUAL-TWIST-INCIDENCE-LEDGER: CLAIMED — 
+External reservation CX-CODEX1-ACTUAL-INSERTED-PRESCRIBED-INTEGER: CLAIMED — 
+External reservation CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: CLAIMED — 
+External reservation DS-212-ACTUAL-SOURCE-ORIENTATION: READY — 
+External reservation development-pull-dec203a937d14285a6f77cddd39c8795: AWAITING_HANDOFF — Explicit development pull claim
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
