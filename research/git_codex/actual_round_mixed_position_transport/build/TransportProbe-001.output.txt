@@ -1,0 +1,39 @@
+Set.Finite.of_injOn.{u, v} {α : Type u} {β : Type v} {f : α → β} {s : Set α} {t : Set β} (hm : MapsTo f s t)
+  (hi : InjOn f s) (ht : t.Finite) : s.Finite
+Set.Finite.preimage.{u, v} {α : Type u} {β : Type v} {f : α → β} {s : Set β} (I : InjOn f (f ⁻¹' s)) (h : s.Finite) :
+  (f ⁻¹' s).Finite
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_round_mixed_position_transport/source/TransportProbe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Set.Finite.preimage_of_injOn`
+Set.Finite.image.{u, v} {α : Type u} {β : Type v} {s : Set α} (f : α → β) (hs : s.Finite) : (f '' s).Finite
+Set.InjOn.prodMap.{u_6, u_7, u_8, u_9} {α₁ : Type u_6} {α₂ : Type u_7} {β₁ : Type u_8} {β₂ : Type u_9} {s₁ : Set α₁}
+  {s₂ : Set α₂} {f₁ : α₁ → β₁} {f₂ : α₂ → β₂} (h₁ : InjOn f₁ s₁) (h₂ : InjOn f₂ s₂) :
+  InjOn (fun x => (f₁ x.1, f₂ x.2)) (s₁ ×ˢ s₂)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_round_mixed_position_transport/source/TransportProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Set.Finite.fst`
+Set.Finite.union.{u} {α : Type u} {s t : Set α} (hs : s.Finite) (ht : t.Finite) : (s ∪ t).Finite
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+contMDiffOn_iff_contDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : WithTop ℕ∞}
+  {f : E → E'} {s : Set E} :
+  ContMDiffOn (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E') n f s ↔ ContDiffOn 𝕜 n f s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_round_mixed_position_transport/source/TransportProbe.lean:14:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.range_comp`
+LinearMap.range_comp.{u_1, u_2, u_3, u_5, u_6, u_7} {R : Type u_1} {R₂ : Type u_2} {R₃ : Type u_3} {M : Type u_5}
+  {M₂ : Type u_6} {M₃ : Type u_7} [Semiring R] [Semiring R₂] [Semiring R₃] [AddCommMonoid M] [AddCommMonoid M₂]
+  [AddCommMonoid M₃] [Module R M] [Module R₂ M₂] [Module R₃ M₃] {τ₁₂ : R →+* R₂} {τ₂₃ : R₂ →+* R₃} {τ₁₃ : R →+* R₃}
+  [RingHomCompTriple τ₁₂ τ₂₃ τ₁₃] [RingHomSurjective τ₁₂] [RingHomSurjective τ₂₃] [RingHomSurjective τ₁₃]
+  (f : M →ₛₗ[τ₁₂] M₂) (g : M₂ →ₛₗ[τ₂₃] M₃) : (g ∘ₛₗ f).range = Submodule.map g f.range
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_round_mixed_position_transport/source/TransportProbe.lean:16:7: error(lean.unknownIdentifier): Unknown constant `FiniteDimensional.injective_iff_surjective`
+ContinuousLinearEquiv.contDiff.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} (f : E ≃L[𝕜] F) :
+  ContDiff 𝕜 n ⇑f
+ContinuousLinearEquiv.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {x : E}
+  (iso : E ≃L[𝕜] F) : HasFDerivAt (⇑iso) (↑iso) x
+Set.finite_singleton.{u} {α : Type u} (a : α) : {a}.Finite
+def Poincare4D.ActualCollarImmersionBridge.planeCoordinates : ℂ ≃L[ℝ] WholeWhitneyCollar.Plane :=
+Complex.equivRealProdCLM
