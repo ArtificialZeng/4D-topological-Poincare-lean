@@ -1,0 +1,80 @@
+def Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1 →
+    Set (Poincare4D.ThreeStageMeridian.ThreeStageLowSpineComplement T) :=
+fun T v =>
+  Poincare4D.ThreeStageSmoothAtlas.depthOneSet T v ∪
+    {x |
+      ∃ w,
+        ((T.children 1) w).fst = v ∧
+          (↑x ∈
+              ⇑(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w) ''
+                Poincare4D.ThreeStageSmoothAtlas.blockInterior (T.sign 2 w) ∨
+            ↑x ∈ Set.range (Poincare4D.ThreeStageSmoothAtlas.seamChart T w))}
+def Poincare4D.ThreeStageSmoothAtlas.outsideSeamAtlasTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+      IsOpen (Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v) ∧
+        ∃ A,
+          IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v) ∧
+            (∀ (x : ↑(Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v)),
+                (modelWithCornersEuclideanHalfSpace 4).IsInteriorPoint x) ∧
+              ∀ (j : Fin (T.kinkCount 1 v)),
+                ∃ c,
+                  Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆ c.source ∧
+                    ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                      (hp :
+                        p ∈ Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2)),
+                      ↑↑(↑c.toPartialEquiv p) =
+                        Poincare4D.TorusNeighborhood.innerOpenPoint T v j
+                          (Poincare4D.ThreeStageSmoothAtlas.annulusMark p hp)
+def Poincare4D.ThreeStageSmoothAtlas.outsideSeamCompatibleAtlasTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+      IsOpen (Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v) ∧
+        ∃ A,
+          IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v) ∧
+            (∀ (x : ↑(Poincare4D.ThreeStageSmoothAtlas.outsideSeamSet T v)),
+                (modelWithCornersEuclideanHalfSpace 4).IsInteriorPoint x) ∧
+              (∀ (j : Fin (T.kinkCount 1 v)),
+                  ∃ c,
+                    Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆ c.source ∧
+                      ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                        (hp :
+                          p ∈ Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2)),
+                        ↑↑(↑c.toPartialEquiv p) =
+                          Poincare4D.TorusNeighborhood.innerOpenPoint T v j
+                            (Poincare4D.ThreeStageSmoothAtlas.annulusMark p hp)) ∧
+                (∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+                    ((T.children 1) w).fst = v →
+                      ∃ c,
+                        c.source =
+                            Poincare4D.ThreeStageSmoothAtlas.seamSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w)
+                              Poincare4D.ThreeStageSmoothAtlas.seamEps ∧
+                          ∀ (q : Poincare4D.GlobalSelfPlumbing.Ambient)
+                            (hq :
+                              q ∈
+                                Poincare4D.ThreeStageSmoothAtlas.seamSrc
+                                  (Poincare4D.ThreeStageSmoothAtlas.seamDelta T w)
+                                  Poincare4D.ThreeStageSmoothAtlas.seamEps),
+                            ↑↑(↑c.toPartialEquiv q) = Poincare4D.ThreeStageSmoothAtlas.seamChart T w ⟨q, hq⟩) ∧
+                  (∀ (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount 1 v))),
+                      (Poincare4D.ThreeStageSmoothAtlas.wSrc T v i).Nonempty →
+                        ∃ c,
+                          c.source = Poincare4D.ThreeStageSmoothAtlas.wSrc T v i ∧
+                            ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                              (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.wSrc T v i),
+                              ↑↑(↑c.toPartialEquiv p) =
+                                (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v)
+                                  ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign 1 v) i ⟨p, ⋯⟩)) ∧
+                    ∀ (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+                      ((T.children 1) w).fst = v →
+                        ∀ (i : Option (Poincare4D.FiniteKinkPorts.Label (T.kinkCount 2 w))),
+                          ∃ c,
+                            c.source = Poincare4D.ThreeStageSmoothAtlas.blockSrc i ∧
+                              ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                                (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.blockSrc i),
+                                ↑↑(↑c.toPartialEquiv p) =
+                                  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+                                    ↑(Poincare4D.ThreeStageSmoothAtlas.blockMap (T.sign 2 w) i ⟨p, hp⟩)
