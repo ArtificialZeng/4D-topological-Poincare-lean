@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:18:55: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  HasFDerivAt.add (hasFDerivAt_const 1 z) hre
+of type
+  HasFDerivAtFilter ((fun x => 1) + Complex.re) (0 + Complex.reCLM) (𝓝 z ×ˢ pure z)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:13:47: error: unsolved goals
+z : ℂ
+ht : 0 < sourceDenom z
+hre : HasFDerivAt Complex.re Complex.reCLM z
+him : HasFDerivAt Complex.im Complex.imCLM z
+hd : HasFDerivAt ((fun x => 1) - fun x => x.re ^ 2) (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) z
+hsqrt :
+  HasFDerivAt (fun y => √(((fun x => 1) - fun x => x.re ^ 2) y))
+    ((1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM)) z
+⊢ Injective ⇑(fderiv ℝ roundLensFormula z)

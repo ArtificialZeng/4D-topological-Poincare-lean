@@ -1,0 +1,91 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:39:18: error: unexpected token ':='; expected term
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:39:15: error: Application type mismatch: The argument
+  b
+has type
+  ℝ
+but is expected to have type
+  Graph ?m.370 ?m.371
+in the application
+  Graph.IsSpanningSubgraph b
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:31:2: error: unsolved goals
+case hb2
+p : Plane
+hx0 : 0 ≤ p.1
+hx1 : p.1 ≤ 1
+hy0 : 0 ≤ p.2
+hy1 : p.2 ≤ p.1 * (1 - p.1)
+x : ℝ := 2 * p.1 - 1
+t : ℝ := 1 - x ^ 2
+ht : 0 ≤ t
+ht0 : ¬t = 0
+htp : 0 < t
+s : ℝ := √t
+hs : 0 < s
+hsq : s ^ 2 = t
+b : ℝ := (8 * p.2 - t) / s
+hb1 : -s ≤ b
+⊢ sorry ≤s sorry
+
+case neg
+p : Plane
+hx0 : 0 ≤ p.1
+hx1 : p.1 ≤ 1
+hy0 : 0 ≤ p.2
+hy1 : p.2 ≤ p.1 * (1 - p.1)
+x : ℝ := 2 * p.1 - 1
+t : ℝ := 1 - x ^ 2
+ht : 0 ≤ t
+ht0 : ¬t = 0
+htp : 0 < t
+s : ℝ := √t
+hs : 0 < s
+hsq : s ^ 2 = t
+b : ℝ := (8 * p.2 - t) / s
+hb1 : -s ≤ b
+hb2 : sorry ≤s sorry
+⊢ ∃ z ∈ closedBall 0 1, roundLensFormula z = p
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:80:15: error: linarith failed to find a contradiction
+p : Plane
+hp : 0 < p.2 ∧ p.2 < p.1 * (1 - p.1)
+O : Set Plane := {q | 0 < q.2 ∧ q.2 < q.1 * (1 - q.1)}
+hO : IsOpen O
+q : Plane
+hq : q ∈ O
+a✝ : q.1 < 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:80:44: error: linarith failed to find a contradiction
+p : Plane
+hp : 0 < p.2 ∧ p.2 < p.1 * (1 - p.1)
+O : Set Plane := {q | 0 < q.2 ∧ q.2 < q.1 * (1 - q.1)}
+hO : IsOpen O
+q : Plane
+hq : q ∈ O
+a✝ : 1 < q.1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:88:16: error: unexpected token ':='; expected term
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:88:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  OfNat (Graph ?m.92 ?m.93) 0
+numerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is
+  Graph ?m.92 ?m.93
+due to the absence of the instance above
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensHomeomorph.lean:83:57: error: unsolved goals
+case hs0
+z : ℂ
+hz : z ∈ closedBall 0 1
+hb : z.re ^ 2 + z.im ^ 2 ≤ 1
+s : ℝ := √(1 - z.re ^ 2)
+ht : 0 ≤ 1 - z.re ^ 2
+⊢ sorry ≤s sorry
+
+z : ℂ
+hz : z ∈ closedBall 0 1
+hb : z.re ^ 2 + z.im ^ 2 ≤ 1
+s : ℝ := √(1 - z.re ^ 2)
+ht : 0 ≤ 1 - z.re ^ 2
+hs0 : sorry ≤s sorry
+⊢ z.re ^ 2 + z.im ^ 2 < 1 ↔
+    0 < (roundLensFormula z).2 ∧ (roundLensFormula z).2 < (roundLensFormula z).1 * (1 - (roundLensFormula z).1)

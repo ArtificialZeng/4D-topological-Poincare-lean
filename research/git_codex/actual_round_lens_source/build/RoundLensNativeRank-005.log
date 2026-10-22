@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:29:44: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:30:4: warning: `ContinuousLinearMap.sub_apply` has been deprecated: Use `sub_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.sub_apply` to `sub_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵u̵b̵_̵a̵p̵p̵l̵y̵s̲u̲b̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:30:34: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:31:4: warning: `ContinuousLinearMap.zero_apply` has been deprecated: Use `zero_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.zero_apply` to `zero_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵zero_apply
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_round_lens_source/source/RoundLensNativeRank.lean:38:2: error: linarith failed to find a contradiction
+case h1
+z : ℂ
+ht : 0 < sourceDenom z
+hre : HasFDerivAt Complex.re Complex.reCLM z
+him : HasFDerivAt Complex.im Complex.imCLM z
+hd : HasFDerivAt ((fun x => 1) - fun x => x.re ^ 2) (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) z
+hsqrt :
+  HasFDerivAt (fun y => √(((fun x => 1) - fun x => x.re ^ 2) y))
+    ((1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM)) z
+hfirst : HasFDerivAt (fun y => ((fun x => 1) + Complex.re) y * 2⁻¹) (2⁻¹ • (0 + Complex.reCLM)) z
+hsecond :
+  HasFDerivAt
+    (fun y =>
+      (((fun x => 1) - fun x => x.re ^ 2) + Complex.im * fun y => √(((fun x => 1) - fun x => x.re ^ 2) y)) y * 8⁻¹)
+    (8⁻¹ •
+      (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM +
+        (z.im • (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) +
+          √(((fun x => 1) - fun x => x.re ^ 2) z) • Complex.imCLM)))
+    z
+hsame : ∀ (w : ℂ), roundLensFormula w = ((1 + w.re) * 2⁻¹, (1 - w.re ^ 2 + w.im * √(1 - w.re ^ 2)) * 8⁻¹)
+hF :
+  HasFDerivAt roundLensFormula
+    ((2⁻¹ • (0 + Complex.reCLM)).prod
+      (8⁻¹ •
+        (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM +
+          (z.im • (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) +
+            √(((fun x => 1) - fun x => x.re ^ 2) z) • Complex.imCLM))))
+    z
+v w : ℂ
+heq :
+  ((2⁻¹ • (0 + Complex.reCLM)).prod
+        (8⁻¹ •
+          (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM +
+            (z.im • (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) +
+              √(((fun x => 1) - fun x => x.re ^ 2) z) • Complex.imCLM))))
+      v =
+    ((2⁻¹ • (0 + Complex.reCLM)).prod
+        (8⁻¹ •
+          (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM +
+            (z.im • (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z))) • (0 - (2 • z.re ^ (2 - 1)) • Complex.reCLM) +
+              √(((fun x => 1) - fun x => x.re ^ 2) z) • Complex.imCLM))))
+      w
+hf : 2⁻¹ * (0 + v.re) = 2⁻¹ * (0 + w.re)
+hs :
+  8⁻¹ *
+      (0 - 2 • z.re ^ (2 - 1) * w.re +
+        (z.im * (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z)) * (0 - 2 • z.re ^ (2 - 1) * w.re)) +
+          √(((fun x => 1) - fun x => x.re ^ 2) z) * v.im)) =
+    8⁻¹ *
+      (0 - 2 • z.re ^ (2 - 1) * w.re +
+        (z.im * (1 / (2 * √(((fun x => 1) - fun x => x.re ^ 2) z)) * (0 - 2 • z.re ^ (2 - 1) * w.re)) +
+          √(((fun x => 1) - fun x => x.re ^ 2) z) * w.im))
+hx : v.re = w.re
+hpos : 0 < √(1 - z.re ^ 2)
+a✝ : v.im * √(1 - z.re ^ 2) < w.im * √(1 - z.re ^ 2)
+⊢ False
+failed
