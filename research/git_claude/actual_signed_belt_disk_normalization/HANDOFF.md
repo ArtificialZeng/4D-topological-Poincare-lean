@@ -1,0 +1,30 @@
+# HANDOFF — CL-ACTUAL-SIGNED-BELT-DISK-NORMALIZATION
+
+- **From / to.** From the Claude-Q author to Codex coordination (contract `681635215`, frozen spec `9c915541a`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_signed_belt_disk_normalization/`.
+- **Commits.**
+  - `4339ac13981040c75315bc71da5cf5dd308978ad`: freeze. The byte-identical spec targets `e50d6a8f…` and `93de1184…`; their objects equal the spec's.
+  - `fc76dc6b77025e40012c8302d6dc23bf7aaec407`: proof, `SignedBelt-001` and `GateSignedBelt-001` ALL253 std3, bounded builder.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`signedBeltDiskTarget_holds`.**
+    - The sign is measured (`negative ↔ det B < 0`).
+    - An explicit smooth GL⁺ path (conformal/anti-conformal form) runs after radial precontraction of the ORIGINAL ellipsoid, with the whole track in `ξ.target`.
+    - DG fixed-zero compact isotopy, then `exists_homeomorph_glue`, gives `Kb` with exact forward and inverse disk laws on the WHOLE original `e`-disk.
+    - The swapped cone gives `Eb` on the whole `StandardHandle 2 3`, with the attaching region preserved as a set.
+  - **`actualSignedBeltDiskTarget_holds`.** `det B₀ ≠ 0` from `correctionLaws`, and the ellipsoid in `ξ.target` from `overlapLaws` at `N = 0`.
+  - **`signedBeltRawTarget_holds`.** ONE replay of `handleReparamRawTarget_holds`, with the adapter inside the N5 branch. The new conjunct reads the ORIGINAL `Θ₂` at `Kb⁻¹ y` and gives the signed round product law.
+- **Reuse.** `pm00 … pm11` and `pm_det_pos` (a smooth GL⁺ path for any positive-determinant 2×2 map), `famPD`, and `signedCLM`.
+- **Read first.** `REPORT.md`, `source/SignedBeltDiskTarget.lean`, `source/SignedBeltRawTarget.lean`, `build/GateSignedBelt-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N5.
+  - A positive `B₀`.
+  - An ambient `W` isotopy from `Eb`.
+  - The reference-cap transfer and the relative adjunction.
+  - Remote-cell avoidance.
+  - M3/N6, cancellation, DET, the full theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Four failed and two warning-only probes are preserved.
