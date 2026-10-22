@@ -1,6 +1,12 @@
 # Handoff to root
 
-Ready for scoped host seal; no Git index changes by this author.
+Proof and existing evidence sealed at `268fc73b8c31a3bdf5f209545a5e0f918de140c4`.
+
+Root granted an exclusive Git-index window for this exact scope. The seal staged
+only the 42 manifest-listed files plus the manifest itself, without recompilation
+or mathematical edits. The no-index statements in the original report record
+the earlier proof-development phase; this authorized seal supersedes that state.
+Independent semantic review remains pending.
 
 - Import `NativeStartMain` for the exact pointwise adapter.
 - Import `NativeStartRaw` for the complete original raw-geometry consumer.
