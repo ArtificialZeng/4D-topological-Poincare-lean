@@ -1,0 +1,51 @@
+AUDIT	QuotientChartContinuity	Poincare4D.ActualGlobalNormalFrame.quotient_section_continuous_in_every_chart	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalNormalFrameTarget	Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalNormalFrameTarget	Poincare4D.ActualGlobalNormalFrame.globalQuotientBasisTarget._proof_1	false	true	#[propext]
+AUDIT	GlobalNormalFrameTarget	Poincare4D.ActualGlobalNormalFrame.globalChartContinuousBasisTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalQuotientConsumers	Poincare4D.ActualGlobalNormalFrame.globalQuotientBasisFinal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalQuotientBasis	Poincare4D.ActualGlobalNormalFrame.globalQuotientBasisTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalChartCore	Poincare4D.ActualGlobalNormalFrame.globalChartContinuousBasisTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawGlobalQuotientConsumer	Poincare4D.ActualGlobalNormalFrame.rawGlobalQuotientConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalNormalFrameTarget	Poincare4D.ActualGlobalNormalFrame.globalNativeNormalFrameTarget._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	QuotientChartContinuity	Poincare4D.ActualGlobalNormalFrame.patchCoordinates_eq_chartQuotientCoordinates	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawGlobalChartConsumer	Poincare4D.ActualGlobalNormalFrame.rawGlobalChartConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalQuotientBasis	Poincare4D.ActualGlobalNormalFrame.continuous_basis_from_global_trivialization	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalChartConsumers	Poincare4D.ActualGlobalNormalFrame.globalChartContinuousBasisFinal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GlobalNormalFrameTarget	Poincare4D.ActualGlobalNormalFrame.globalQuotientBasisTarget	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	GlobalNormalFrameTarget	5
+MODULE	GlobalQuotientBasis	2
+MODULE	RawGlobalQuotientConsumer	1
+MODULE	GlobalQuotientConsumers	1
+MODULE	QuotientChartContinuity	2
+MODULE	GlobalChartCore	1
+MODULE	RawGlobalChartConsumer	1
+MODULE	GlobalChartConsumers	1
+GATE_IMPORTED	AuditGlobalQuotient	0
+COUNT	14
+GATE_CURRENT	AuditGlobalChart	0
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ActualGlobalNormalFrame.globalChartContinuousBasisFinal : Poincare4D.ActualGlobalNormalFrame.globalChartContinuousBasisTarget
+Poincare4D.ActualGlobalNormalFrame.rawGlobalChartConsumer : ∀ (X : Type) [inst : TopologicalSpace X]
+  [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X)
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (S : Set ℂ),
+  IsCompact S →
+    ∀ [ContractibleSpace ↑S],
+      (∀ z ∈ S, Function.Injective ⇑(mfderiv% d z)) →
+        (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) →
+          ∃ B e,
+            e.baseSet = Set.univ ∧
+              Bundle.Trivialization.IsLinear ℝ e ∧
+                ∃ b,
+                  (∀ (z : ↑S) (i : Fin 2), ↑e ⟨z, (b z) i⟩ = (z, Complex.basisOneI i)) ∧
+                    (∀ (i : Fin 2), Continuous fun z => ⟨z, (b z) i⟩) ∧
+                      ∀ (i : Fin 2),
+                        Poincare4D.ActualQuotientSectionLifting.QuotientSectionContinuousInCharts d hd S fun z =>
+                          (b z) i
+@Poincare4D.ActualGlobalNormalFrame.quotient_section_continuous_in_every_chart : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X}
+  (hd : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d)
+  (S : Set ℂ) (σ : (z : ↑S) → Poincare4D.ActualImmersionNormalFrame.DiskNormalQuotient d ↑z),
+  (Continuous fun z => ⟨z, σ z⟩) → Poincare4D.ActualQuotientSectionLifting.QuotientSectionContinuousInCharts d hd S σ

@@ -1,0 +1,8 @@
+import RawGlobalChartConsumer
+
+namespace Poincare4D.ActualGlobalNormalFrame
+
+theorem globalChartContinuousBasisFinal : globalChartContinuousBasisTarget := rawGlobalChartConsumer
+
+#print axioms globalChartContinuousBasisFinal
+end Poincare4D.ActualGlobalNormalFrame

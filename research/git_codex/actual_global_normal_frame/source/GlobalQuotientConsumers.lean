@@ -1,0 +1,8 @@
+import RawGlobalQuotientConsumer
+
+namespace Poincare4D.ActualGlobalNormalFrame
+
+theorem globalQuotientBasisFinal : globalQuotientBasisTarget := rawGlobalQuotientConsumer
+
+#print axioms globalQuotientBasisFinal
+end Poincare4D.ActualGlobalNormalFrame
