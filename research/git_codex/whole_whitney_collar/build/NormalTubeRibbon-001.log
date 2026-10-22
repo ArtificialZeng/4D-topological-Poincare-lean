@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/NormalTubeRibbon.lean:40:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.add (hasFDerivAt_const (↑a) s) (ContinuousLinearMap.hasFDerivAt A)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace E2
+    (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommGroup (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ((fun x => ↑a) + ⇑A) A s
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace E2 (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i))
+    (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (PiLp.topologicalSpace 2 fun x => ℝ) (fun s => ↑a + s • n) A
+    s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/NormalTubeRibbon.lean:77:50: error: Ambiguous term
+  wholeTube
+Possible interpretations:
+  ActualMorseSphereNormalFraming.wholeTube O T : NormalSphereProduct r → X
+  
+  NormalTubeParallelTransversality.wholeTube O T : NormalSphereProduct r → X

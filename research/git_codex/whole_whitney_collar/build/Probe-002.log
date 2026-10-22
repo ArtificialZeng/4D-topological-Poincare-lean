@@ -1,0 +1,47 @@
+exists_norm_eq.{u_1} (E : Type u_1) [SeminormedAddCommGroup E] [NormedSpace ℝ E] [NontrivialTopology E] {c : ℝ}
+  (hc : 0 ≤ c) : ∃ x, ‖x‖ = c
+ContinuousLinearMap.toSpanSingleton.{u_1, u_4} (R₁ : Type u_1) [Semiring R₁] {M₁ : Type u_4} [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] [TopologicalSpace R₁] [ContinuousSMul R₁ M₁] (x : M₁) : R₁ →L[R₁] M₁
+ContinuousLinearMap.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) {x : E} : HasFDerivAt (⇑f) f x
+ContDiff.contMDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContDiff 𝕜 n f → ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f
+contMDiff_subtype_val.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {n : ℕ∞ω} {U : TopologicalSpace.Opens M} :
+  ContMDiff I I n Subtype.val
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+mfderiv_prodMap.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_11, u_12, u_13, u_14, u_15, u_16} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H']
+  {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F : Type u_11}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_12} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G}
+  {N : Type u_13} [TopologicalSpace N] [ChartedSpace G N] {F' : Type u_14} [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
+  {G' : Type u_15} [TopologicalSpace G'] {J' : ModelWithCorners 𝕜 F' G'} {N' : Type u_16} [TopologicalSpace N']
+  [ChartedSpace G' N'] {p : M × M'} {f : M → N} {g : M' → N'} (hf : MDiffAt f p.1) (hg : MDiffAt g p.2) :
+  mfderiv% (Prod.map f g) p = (mfderiv% f p.1).prodMap (mfderiv% g p.2)
+Continuous.isClosedMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X → Y} (h : Continuous f) : IsClosedMap f
+IsClosedMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
+  (hcl : IsClosedMap f) (hcont : Continuous f) (hsurj : Function.Surjective f) : Topology.IsQuotientMap f
+Continuous.homeoOfEquivCompactToT2.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  [CompactSpace X] [T2Space Y] {f : X ≃ Y} (hf : Continuous ⇑f) : X ≃ₜ Y
+Topology.IsQuotientMap.continuous_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y}
+  {g : Y → Z} [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : Topology.IsQuotientMap f) :
+  Continuous g ↔ Continuous (g ∘ f)
+Function.surjInv.{u, v} {α : Sort u} {β : Sort v} {f : α → β} (h : Function.Surjective f) (b : β) : α
+Function.surjInv_eq.{u, v} {α : Sort u} {β : Sort v} {f : α → β} (h : Function.Surjective f) (b : β) :
+  f (Function.surjInv h b) = b
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/Probe.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `Metric.mem_closedBall_zero_iff`
+mul_right_cancel₀.{u_1} {M₀ : Type u_1} [Mul M₀] [Zero M₀] [IsRightCancelMulZero M₀] {a b c : M₀} (hb : b ≠ 0)
+  (h : a * b = c * b) : a = c

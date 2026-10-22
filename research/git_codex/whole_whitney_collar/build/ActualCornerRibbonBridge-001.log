@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/ActualCornerRibbonBridge.lean:112:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalSlice O T a (cellBoundary3Sphere.symm ?u)
+in the target expression
+  normalSlice O T a ((⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) t) = A.arcs.leftExtension t
+
+case refine_1
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+Idx Jdx : Type
+f g : C(↑CleanSphereArcs.SphereTwo, X)
+e : Idx ⊕ Idx → X
+d : Jdx ⊕ Jdx → X
+L : LiftedSheetNetwork Idx f e
+R : LiftedSheetNetwork Jdx g d
+hf : ContMDiff (𝓡 2) (𝓡∂ 4) ∞ ⇑f
+hg : ContMDiff (𝓡 2) (𝓡∂ 4) ∞ ⇑g
+hfactual : ∀ (u : ↑CleanSphereArcs.SphereTwo), f u = normalSlice O T a (cellBoundary3Sphere.symm u)
+hgactual : ∀ (u : ↑CleanSphereArcs.SphereTwo), g u = normalSlice Q S b (cellBoundary3Sphere.symm u)
+i : Idx
+j : Jdx
+A : TubeArcData O T Q S a b
+hL : A.arcs.leftExtension = L.network.extension i
+hR : A.arcs.rightExtension = R.network.extension j
+C₀ : CornerPiece O T Q S a b (normalSlice O T a A.u₀) A.arcs.leftExtension A.arcs.rightExtension cornerSourceZero
+C₁ :
+  CornerPiece O T Q S a b (normalSlice O T a A.u₁) (fun t => A.arcs.leftExtension (1 - t))
+    (fun t => A.arcs.rightExtension (1 - t)) cornerSourceOne
+hLr : ∀ (t : ℝ), Injective ⇑(mfderiv% A.arcs.leftExtension t)
+hRr : ∀ (t : ℝ), Injective ⇑(mfderiv% A.arcs.rightExtension t)
+h₀ :
+  (fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.rightExtension t)).1) 0) 1 ≠ 0 ∧
+    (fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.leftExtension t)).2) 0) 1 ≠ 0
+h₁ :
+  (fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.rightExtension (1 - t))).1) 0) 1 ≠ 0 ∧
+    (fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.leftExtension (1 - t))).2) 0) 1 ≠ 0
+hγL :
+  have x := equalSetChartedSpace cellBoundary3_set_eq_sphere;
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) ∧
+    ∀ (t : ℝ), Injective ⇑(mfderiv% (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) t)
+hγR :
+  have x := equalSetChartedSpace cellBoundary3_set_eq_sphere;
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) ∧
+    ∀ (t : ℝ), Injective ⇑(mfderiv% (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) t)
+P :
+  NormalBridgeRibbon O T a (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i)
+    ((fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.rightExtension t)).1) 0) 1)
+    ((fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.rightExtension (1 - t))).1) 0) 1)
+V :
+  NormalBridgeRibbon Q S b (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j)
+    ((fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.leftExtension t)).2) 0) 1)
+    ((fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.leftExtension (1 - t))).2) 0) 1)
+t : ℝ
+⊢ normalSlice O T a ((⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) t) = A.arcs.leftExtension t
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/ActualCornerRibbonBridge.lean:115:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalSlice Q S b (cellBoundary3Sphere.symm ?u)
+in the target expression
+  normalSlice Q S b ((⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) t) = A.arcs.rightExtension t
+
+case refine_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+Idx Jdx : Type
+f g : C(↑CleanSphereArcs.SphereTwo, X)
+e : Idx ⊕ Idx → X
+d : Jdx ⊕ Jdx → X
+L : LiftedSheetNetwork Idx f e
+R : LiftedSheetNetwork Jdx g d
+hf : ContMDiff (𝓡 2) (𝓡∂ 4) ∞ ⇑f
+hg : ContMDiff (𝓡 2) (𝓡∂ 4) ∞ ⇑g
+hfactual : ∀ (u : ↑CleanSphereArcs.SphereTwo), f u = normalSlice O T a (cellBoundary3Sphere.symm u)
+hgactual : ∀ (u : ↑CleanSphereArcs.SphereTwo), g u = normalSlice Q S b (cellBoundary3Sphere.symm u)
+i : Idx
+j : Jdx
+A : TubeArcData O T Q S a b
+hL : A.arcs.leftExtension = L.network.extension i
+hR : A.arcs.rightExtension = R.network.extension j
+C₀ : CornerPiece O T Q S a b (normalSlice O T a A.u₀) A.arcs.leftExtension A.arcs.rightExtension cornerSourceZero
+C₁ :
+  CornerPiece O T Q S a b (normalSlice O T a A.u₁) (fun t => A.arcs.leftExtension (1 - t))
+    (fun t => A.arcs.rightExtension (1 - t)) cornerSourceOne
+hLr : ∀ (t : ℝ), Injective ⇑(mfderiv% A.arcs.leftExtension t)
+hRr : ∀ (t : ℝ), Injective ⇑(mfderiv% A.arcs.rightExtension t)
+h₀ :
+  (fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.rightExtension t)).1) 0) 1 ≠ 0 ∧
+    (fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.leftExtension t)).2) 0) 1 ≠ 0
+h₁ :
+  (fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.rightExtension (1 - t))).1) 0) 1 ≠ 0 ∧
+    (fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.leftExtension (1 - t))).2) 0) 1 ≠ 0
+hγL :
+  have x := equalSetChartedSpace cellBoundary3_set_eq_sphere;
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) ∧
+    ∀ (t : ℝ), Injective ⇑(mfderiv% (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i) t)
+hγR :
+  have x := equalSetChartedSpace cellBoundary3_set_eq_sphere;
+  ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) ∧
+    ∀ (t : ℝ), Injective ⇑(mfderiv% (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) t)
+P :
+  NormalBridgeRibbon O T a (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ L.source i)
+    ((fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.rightExtension t)).1) 0) 1)
+    ((fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.rightExtension (1 - t))).1) 0) 1)
+V :
+  NormalBridgeRibbon Q S b (⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j)
+    ((fderiv ℝ (fun t => (↑C₀.chart.chart (A.arcs.leftExtension t)).2) 0) 1)
+    ((fderiv ℝ (fun t => (↑C₁.chart.chart (A.arcs.leftExtension (1 - t))).2) 0) 1)
+t : ℝ
+⊢ normalSlice Q S b ((⇑(Homeomorph.setCongr cellBoundary3_set_eq_sphere).symm ∘ R.source j) t) = A.arcs.rightExtension t
