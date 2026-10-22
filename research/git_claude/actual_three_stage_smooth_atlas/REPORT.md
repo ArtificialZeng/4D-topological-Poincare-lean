@@ -56,6 +56,19 @@ The gate `AuditOutsideSeam-001` passes:
 - origin, consumption and no-global-family checks;
 - the exact raw consumer, which quantifies only `T`, `hT` and `v`.
 
+**Local-arc parent half-collar** (integration `b44d67a3c`, `CL-ACTUAL-LOCAL-ARC-HALF-COLLAR`). The target and the
+regularized formulas were frozen in `HalfCollarTarget.lean` (fourth line of `TARGET_FREEZE.sha256`) before any
+proof.
+
+| Target | Proof | Content |
+|---|---|---|
+| `localArcHalfCollarTarget` | `localArcHalfCollar_holds` | Over every open local-arc centre, an open half-collar `V × [0, ε)` into the ORIGINAL parent block. It is the ORIGINAL attaching map at depth 0, boundary exactly at depth 0, interior and equal to the CP3 `localChart` at positive depth, with an explicit continuous inverse and `C^∞` forward and inverse maps at positive depth |
+
+The gate `AuditHalfCollar-001` passes:
+- 130 owned declarations over 4 modules, std3;
+- origin and consumption checks;
+- the exact raw consumer.
+
 ## The original model used (no replacement)
 
 `ThreeStageLowSpineComplement T = threeStagePrefix T \ lowSpine T ⊆ BlockUnion T`. The quotient is taken by the
@@ -285,6 +298,73 @@ written out from the ORIGINAL boundary sets and `seamChart`. One atlas carries:
 - the literal marked chart, with the raw annulus `1/64`;
 - every seam chart on its raw box.
 
+## Local-arc parent half-collar
+
+**The original local arc.** For `τ ∈ [0, 1/2]` the original tube is the local family at time `2τ`. In realization
+coordinates it is
+
+```
+polarMap (localCoordinates negative (lineMap L R (2τ), Re ζ, Im ζ)).
+```
+
+This is proved for the WHOLE closed normal disk (`localArcFormula`). The proof goes through:
+- `ExplicitProtectedTube.tube_apply`;
+- the `Path.trans` formula (`periodicFamily_local`);
+- the original `localFamily` and its sigma bound;
+- injectivity of `oldMap` with `oldMap_local`, then `actualMap_local`, into the ORIGINAL block.
+
+**The four non-smooth loci of the original formula.**
+- The `graph` max-kinks at `π/2` and `3π/2`, inside `negativeBaseMap`.
+- The PL `weight` kinks at `σ = ±gap/2`.
+- The radii `normalRadius + max (±σ) 0`, with the concave corner at `σ = 0`.
+- The `Path.trans` junctions. These are NOT treated here.
+
+**Regularization at inward depth `d`** (`HalfCollarTarget`):
+- `smoothMax d t = (t + √(t² + d²))/2`, and `smoothGraph` built from it;
+- `smoothWeight d σ = 1/2 + (√((σ − gap/2)² + d²) − √((σ + gap/2)² + d²))/(2 gap)`;
+- `collarRadius1/2 = normalRadius + (±σ + √(σ² + d²))/2 − d`.
+
+At `d = 0` each is proved equal to the original (`HalfCollarAlgebra`). `collarReal` composes them with the
+original affine longitudinal map.
+
+**Explicit inverse (`collarInv`).**
+- Radii: `σ = ρ₁ − ρ₂`, `d = (−2m + √(m² + 3σ²))/3` with `m = ρ₁ + ρ₂ − 2 normalRadius`. The radial map is a
+  bijection of `ℝ²`. The recovered `d` is `≥ 0` exactly when `min ρ ≤ normalRadius`, that is on the closed cross.
+- Phases: read through `argAt cᵢ` in the windows `(cᵢ − π, cᵢ + π)`, where `cᵢ` are the centre phases.
+- Then the regularized angle inverse, the regularized base inverse, and the affine longitudinal inverse.
+
+`collarInv` is a right inverse on ALL of `Ambient`, and a left inverse wherever both radii are positive and the
+phases lie in their windows.
+
+**The neighbourhood.** Around `((τ₀, ζ₀), 0)` the good region requires:
+- `|σ| < gap`. At the centre this is strict, from the original graph cases (`centre_sigma`);
+- `|d| < normalRadius/2`;
+- both phases in their windows.
+
+A product neighbourhood `V × (−ε, ε)` inside it supplies `V` and `ε`. There, at `d ≥ 0`:
+- the radii lie in `(0, portRadius)`, and one is `≤ normalRadius − d/2`;
+- the point lies in the closed cross and in the phase domain.
+
+**Open embedding into the ORIGINAL parent block** (`isOpenEmbedding_halfCollar`). `V × [0, ε)` is homeomorphic to
+`cross ∩ phaseDom ∩ collarInv⁻¹(V × (−ε, ε))`, which is open in the cross. The map continues through:
+- `closedPlumbingHomeomorph.symm`;
+- `Sigma.mk k`;
+- the ORIGINAL `AdjunctionOffTrace.isOpenEmbedding_cellAwayMap`. No point is a port point, since both realization
+  norms are `< portRadius`.
+
+**Boundary and smoothness.**
+- `C p` is a physical-boundary point iff `d = 0`: at `d = 0` both radii are `≥ normalRadius`.
+- At `d > 0`, `C p` is a block-interior point in the open cross, equal to the CP3 `localChart`.
+- On `d > 0` the forward map `collarReal` is `C^∞`. So is `collarInv` on the open positive-depth image, as the
+  algebraic core composed with windowed polar coordinates. The radicand `m² + 3σ² = (2√(σ² + d²) − d)²` is
+  positive there.
+
+**What this does NOT give.**
+- Charts over the junctions `τ = 1/2` and `τ = 0 ≡ 1`.
+- The crossing chart gluing this half-collar to the child half across the local-arc seam (`isOpen_seam_blockUnion`
+  with matched boundary images).
+- Its compatibility with `osFamily`, and `seamAtlasTarget`.
+
 ## Exact remaining obligations (main target and the cap consumer)
 
 Nothing below is proved or claimed.
@@ -294,10 +374,14 @@ Nothing below is proved or claimed.
 **Status after the seam continuation.** For every depth-1↔2 seam, the crossing chart over the open outside arc
 `τ ∈ (1/2, 1)` is proved (`outsideArcSeamChart_holds`). The remaining seam DAG, in dependency order:
 
-- **1a. Local-arc smoothing, depth 1↔2 (OPEN).** The seam points over `τ ∈ [0, 1/2]` and the two path
-  junctions `τ = 1/2` and `τ = 1 ≡ 0` are not covered by any chart. There the original tube passes through the PL
-  clamp (kinks at `σ = ±gap/2`), the concave-corner `lateralHomeomorph` and the `Path.trans` junctions. An
-  explicit collar smoothing is required. The topological space stays fixed; only new charts are allowed.
+- **1a. Local-arc smoothing, depth 1↔2 (PARTLY PROVED).**
+  - Done: the parent inward half-collar over every open local-arc point (`localArcHalfCollar_holds`). Its
+    regularization treats the graph kinks, the weight kinks and the concave radial corner.
+  - Remaining, open local arc: the crossing chart. It glues this half-collar to the child half (`childCoord`) along
+    the original seam, with open image through `isOpen_seam_blockUnion`. It then needs smooth transitions with
+    every `osMap` chart, and with itself on overlaps.
+  - Remaining, junctions: charts at `τ = 1/2` and `τ = 1 ≡ 0`, where `Path.trans` joins the local arc to the
+    outside arc. Speed and tangent mismatch there; `0 ≡ 1` needs a lift across the circle seam.
 - **1b. Compatibility of the seam chart with the CP3 charts (PROVED, outside-seam atlas).** All nine overlap
   kinds are proved, including the CP2 port-disk charts and sibling seams. See the outside-seam section.
 - **1c. `seamAtlasTarget` (OPEN).** The outside-seam atlas already assembles the CP4 `W`, all depth-2 child
@@ -376,7 +460,10 @@ atlas.
 | `9d66c12bd` | Report with the seam section and the remaining seam DAG |
 | `8b521ce9e` | Outside-seam targets frozen (`OutsideSeamTarget`, third line of `TARGET_FREEZE.sha256`) |
 | `f5b2c1cb2` | Outside-seam atlas (`LocalAtlas`, `OutsideSeamAtlas`); gate over 99 declarations |
-| this commit | This report, with the outside-seam section |
+| `7d6e0752d` | Report with the outside-seam section |
+| `e72dab0fd` | Half-collar target and regularized formulas frozen (`HalfCollarTarget`, fourth line of `TARGET_FREEZE.sha256`) |
+| `d88333e54` | Half-collar proof (`HalfCollarAlgebra`, `HalfCollarFormula`, `HalfCollar`); gate over 130 declarations |
+| this commit | This report, with the half-collar section |
 
 | Receipt | Exit | Notes |
 |---|---|---|
@@ -404,5 +491,11 @@ atlas.
 | `LocalAtlas-002` | 0 | Clean rebuild. |
 | `OutsideSeamAtlas-001` | 0 | |
 | `AuditOutsideSeam-001` | 0 | 99 declarations over 3 modules, std3. Prints `OUTSIDE_SEAM_ATLAS_AND_COMPATIBLE_ATLAS_PROVED_EXACT_FROZEN_TYPES`, `LOCAL_ARC_JUNCTIONS_SEAM_ATLAS_DEPTH0_CORNERS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED`, `OUTSIDE_SEAM_ALL_OWNED_STD3_SAFETY_PASS` and `OUTSIDE_SEAM_ATLAS_EXACT_RAW_CONSUMER_PASS`. |
+
+| `HalfCollarTarget-001` | 0 | Half-collar target frozen. |
+| `HalfCollarAlgebra-001` | 0 | |
+| `HalfCollarFormula-001` | 0 | |
+| `HalfCollar-001` | 0 | |
+| `AuditHalfCollar-001` | 0 | 130 declarations over 4 modules, std3. Prints `LOCAL_ARC_HALF_COLLAR_PROVED_EXACT_FROZEN_TYPE`, `JUNCTIONS_CROSSING_CHART_SEAM_ATLAS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED`, `HALF_COLLAR_ALL_OWNED_STD3_SAFETY_PASS` and `HALF_COLLAR_EXACT_RAW_CONSUMER_PASS`. |
 
 Development used a scratch probe with the same Lean binary and `LEAN_PATH`, which produced no receipts.
