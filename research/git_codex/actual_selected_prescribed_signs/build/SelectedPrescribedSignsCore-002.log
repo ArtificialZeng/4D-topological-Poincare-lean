@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_prescribed_signs/source/SelectedPrescribedSignsCore.lean:36:33: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_prescribed_signs/source/SelectedPrescribedSignsCore.lean:36:31: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S O : Set ℂ
+u : (z : ℂ) → TangentSpace JFour (d z)
+hd : ContMDiff IPlane JFour ∞ d
+hi : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+hu : ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨d z, u z⟩) O
+Tn : PrescribedThickening d S O u
+V : Set ℂ := Tn.omega ∩ d ⁻¹' ModelWithCorners.interior X
+hv : IsOpen V
+hsv : S ⊆ V
+T : PrescribedThickening d V O u :=
+  { omega := Tn.omega, omega_open := ⋯, contains := ⋯, subset := ⋯, second := Tn.second, second_smooth := ⋯,
+    normal_basis := ⋯, radius := Tn.radius, radius_pos := ⋯, H := Tn.H, smooth := ⋯, zero := ⋯, jet := ⋯, first := ⋯,
+    rank := ⋯ }
+F : FreeImmersion d (interior V) := prescribedFreeImmersion ⋯ hu T
+⊢ S ⊆ F.Omega
+'Poincare4D.ActualSelectedPrescribedSigns.selectedPrescribedSignsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
