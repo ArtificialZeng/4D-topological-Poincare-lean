@@ -1,0 +1,88 @@
+{
+  "status": "AUTHOR_VERIFIED_EXACT_ORIGINAL_MIXED_POSITION",
+  "target": "Poincare4D.ActualNativeDualClearingNext.originalRelativeMixedPositionTarget",
+  "nodes": [
+    {
+      "id": "actual_original_isolation",
+      "status": "REUSED_PROVED",
+      "supplier": "ActualOriginalCollarSheetIsolation.collarIsolationTarget_holds"
+    },
+    {
+      "id": "Cwork_U_Afront_from_original_B",
+      "status": "PROVED_IN_ASSEMBLY",
+      "depends_on": [
+        "actual_original_isolation"
+      ],
+      "supplier_commit": "5a9448e66a199c34796fdcfaa13725cdec46cf21"
+    },
+    {
+      "id": "first_protected_preparation",
+      "status": "ACTUAL_PRODUCER_CONSUMED",
+      "commit": "b18486ebf665d6ced57ac22383cfcfc5760d887c",
+      "depends_on": [
+        "Cwork_U_Afront_from_original_B"
+      ]
+    },
+    {
+      "id": "both_old_mixed_triple_points_movable",
+      "status": "PROVED_THIS_SCOPE",
+      "theorem": "Poincare4D.ActualOriginalMixedPositionAssembly.original_replacement_mixed_triples_movable",
+      "depends_on": [
+        "first_protected_preparation",
+        "actual_original_isolation"
+      ]
+    },
+    {
+      "id": "protected_mixed_triple_exclusion",
+      "status": "ACTUAL_PRODUCER_CONSUMED",
+      "commit": "248274fa66fab6cbc0d98093c76f0c905d6b1df8",
+      "depends_on": [
+        "both_old_mixed_triple_points_movable"
+      ]
+    },
+    {
+      "id": "total_relative_replacement_and_original_hit_containment",
+      "status": "PROVED_IN_ASSEMBLY",
+      "depends_on": [
+        "first_protected_preparation",
+        "protected_mixed_triple_exclusion",
+        "Cwork_U_Afront_from_original_B"
+      ]
+    },
+    {
+      "id": "finite_native_complementary_hits_unique_on_entire_original_lens",
+      "status": "PROVED_IN_ASSEMBLY",
+      "depends_on": [
+        "protected_mixed_triple_exclusion",
+        "total_relative_replacement_and_original_hit_containment"
+      ]
+    },
+    {
+      "id": "same_beta_same_W_collar_F_N_Bnew",
+      "status": "ACTUAL_CONSUMER_APPLIED",
+      "supplier_commit": "5a9448e66a199c34796fdcfaa13725cdec46cf21",
+      "depends_on": [
+        "total_relative_replacement_and_original_hit_containment"
+      ]
+    },
+    {
+      "id": "original_target",
+      "status": "PROVED_WITH_NO_ADDITIONAL_PREMISES",
+      "theorem": "Poincare4D.ActualOriginalMixedPositionAssembly.originalRelativeMixedPositionTarget_holds",
+      "depends_on": [
+        "finite_native_complementary_hits_unique_on_entire_original_lens",
+        "same_beta_same_W_collar_F_N_Bnew"
+      ]
+    }
+  ],
+  "excluded_claims": [
+    "embedded disk/sphere",
+    "geometric dual",
+    "Whitney move",
+    "DET",
+    "arbitrary Casson standardness",
+    "actual handle cancellation",
+    "SAME-W ambient product",
+    "full Freedman4D"
+  ]
+}

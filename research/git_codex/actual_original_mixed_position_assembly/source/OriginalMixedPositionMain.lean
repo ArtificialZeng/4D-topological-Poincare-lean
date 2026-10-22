@@ -1,0 +1,17 @@
+import OriginalMixedAssembly
+import ProtectedPreparationMain
+import ProtectedMixedTripleCore
+
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalMixedPositionAssembly
+
+/-- The unchanged original mixed-position target, with both intermediate
+producer parameters discharged by their actual proved theorems. -/
+theorem originalRelativeMixedPositionTarget_holds :
+    ActualNativeDualClearingNext.originalRelativeMixedPositionTarget :=
+  originalRelativeMixedPositionTarget_of_producers
+    ActualFixedSheetProtectedPreparation.fixedSheetProtectedPreparationTarget_holds
+    ActualProtectedMixedTripleExclusion.protectedMixedTripleExclusionTarget_holds
+
+end Poincare4D.ActualOriginalMixedPositionAssembly
+#print axioms Poincare4D.ActualOriginalMixedPositionAssembly.originalRelativeMixedPositionTarget_holds
