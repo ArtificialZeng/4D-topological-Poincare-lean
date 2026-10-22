@@ -1,0 +1,154 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:16:17: error: Type mismatch
+  hx
+has type
+  x ∈ R
+but is expected to have type
+  f (f x) ∈ R
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:48:41: error: unsolved goals
+C : TriangularChange
+R : Set Ambient
+hR : IsOpen R
+h0 : 0 ∈ R
+U : Set (ℂ × ℂ) := ⇑C.Lambda '' R
+hU : IsOpen U
+hU0 : 0 ∈ U
+ε : ℝ
+hε : ε > 0
+htrack : ∀ t ∈ Icc 0 1, ∀ x ∈ closedPolydisk ε, (triangularPath C t) x ∈ U
+hK : IsCompact (closedPolydisk ε)
+V : Set Ambient
+hV : IsOpen V
+hKV : closedPolydisk ε ⊆ V
+Φ : ℝ → Ambient ≃ₘ[ℝ] Ambient
+hΦ : ContDiff ℝ ∞ fun p => (Φ p.1) p.2
+hΦi : ContDiff ℝ ∞ fun p => (Φ p.1).symm p.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞
+heq : ∀ t ∈ Icc 0 1, ∀ x ∈ V, (Φ t) (C.Lambda x) = (triangularPath C t) x
+haxis : ∀ (t : ℝ) (u : ℂ), (Φ t) (u, 0) = (u, 0) ∧ (Φ t).symm (u, 0) = (u, 0)
+Q : Set Ambient
+hQ : IsCompact Q
+hQU : Q ⊆ U
+houtside : ∀ (t : ℝ), EqOn (⇑(Φ t)) id Qᶜ ∧ EqOn (⇑(Φ t).symm) id Qᶜ
+hKR : closedPolydisk ε ⊆ R
+Q' : Set (ℂ × ℂ) := ⇑C.Lambda ⁻¹' Q
+x : ℂ × ℂ
+⊢ C.Lambda x ∈ Q ↔ ∃ a b, (a, b) ∈ Q ∧ C.Lambda.symm (a, b) = x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:58:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Lambda.symm (C.Lambda ?b)
+in the target expression
+  C.Lambda.symm (id (C.Lambda x)) = id x
+
+case left
+C : TriangularChange
+R : Set Ambient
+hR : IsOpen R
+h0 : 0 ∈ R
+U : Set (ℂ × ℂ) := ⇑C.Lambda '' R
+hU : IsOpen U
+hU0 : 0 ∈ U
+ε : ℝ
+hε : ε > 0
+htrack : ∀ t ∈ Icc 0 1, ∀ x ∈ closedPolydisk ε, (triangularPath C t) x ∈ U
+hK : IsCompact (closedPolydisk ε)
+V : Set Ambient
+hV : IsOpen V
+hKV : closedPolydisk ε ⊆ V
+Φ : ℝ → Ambient ≃ₘ[ℝ] Ambient
+hΦ : ContDiff ℝ ∞ fun p => (Φ p.1) p.2
+hΦi : ContDiff ℝ ∞ fun p => (Φ p.1).symm p.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞
+heq : ∀ t ∈ Icc 0 1, ∀ x ∈ V, (Φ t) (C.Lambda x) = (triangularPath C t) x
+haxis : ∀ (t : ℝ) (u : ℂ), (Φ t) (u, 0) = (u, 0) ∧ (Φ t).symm (u, 0) = (u, 0)
+Q : Set Ambient
+hQ : IsCompact Q
+hQU : Q ⊆ U
+houtside : ∀ (t : ℝ), EqOn (⇑(Φ t)) id Qᶜ ∧ EqOn (⇑(Φ t).symm) id Qᶜ
+hKR : closedPolydisk ε ⊆ R
+Q' : Set (ℂ × ℂ) := ⇑C.Lambda ⁻¹' Q
+hQ' : IsCompact Q'
+hQR : Q' ⊆ R
+t : ℝ
+x : Ambient
+hx : x ∈ Q'ᶜ
+⊢ C.Lambda.symm (id (C.Lambda x)) = id x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:60:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  C.Lambda.symm (C.Lambda ?b)
+in the target expression
+  C.Lambda.symm (id (C.Lambda x)) = id x
+
+case right
+C : TriangularChange
+R : Set Ambient
+hR : IsOpen R
+h0 : 0 ∈ R
+U : Set (ℂ × ℂ) := ⇑C.Lambda '' R
+hU : IsOpen U
+hU0 : 0 ∈ U
+ε : ℝ
+hε : ε > 0
+htrack : ∀ t ∈ Icc 0 1, ∀ x ∈ closedPolydisk ε, (triangularPath C t) x ∈ U
+hK : IsCompact (closedPolydisk ε)
+V : Set Ambient
+hV : IsOpen V
+hKV : closedPolydisk ε ⊆ V
+Φ : ℝ → Ambient ≃ₘ[ℝ] Ambient
+hΦ : ContDiff ℝ ∞ fun p => (Φ p.1) p.2
+hΦi : ContDiff ℝ ∞ fun p => (Φ p.1).symm p.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞
+heq : ∀ t ∈ Icc 0 1, ∀ x ∈ V, (Φ t) (C.Lambda x) = (triangularPath C t) x
+haxis : ∀ (t : ℝ) (u : ℂ), (Φ t) (u, 0) = (u, 0) ∧ (Φ t).symm (u, 0) = (u, 0)
+Q : Set Ambient
+hQ : IsCompact Q
+hQU : Q ⊆ U
+houtside : ∀ (t : ℝ), EqOn (⇑(Φ t)) id Qᶜ ∧ EqOn (⇑(Φ t).symm) id Qᶜ
+hKR : closedPolydisk ε ⊆ R
+Q' : Set (ℂ × ℂ) := ⇑C.Lambda ⁻¹' Q
+hQ' : IsCompact Q'
+hQR : Q' ⊆ R
+t : ℝ
+x : Ambient
+hx : x ∈ Q'ᶜ
+⊢ C.Lambda.symm (id (C.Lambda x)) = id x
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:71:57: error: unsolved goals
+C : TriangularChange
+R : Set Ambient
+hR : IsOpen R
+h0 : 0 ∈ R
+U : Set (ℂ × ℂ) := ⇑C.Lambda '' R
+hU : IsOpen U
+hU0 : 0 ∈ U
+ε : ℝ
+hε : ε > 0
+htrack : ∀ t ∈ Icc 0 1, ∀ x ∈ closedPolydisk ε, (triangularPath C t) x ∈ U
+hK : IsCompact (closedPolydisk ε)
+V : Set Ambient
+hV : IsOpen V
+hKV : closedPolydisk ε ⊆ V
+Φ : ℝ → Ambient ≃ₘ[ℝ] Ambient
+hΦ : ContDiff ℝ ∞ fun p => (Φ p.1) p.2
+hΦi : ContDiff ℝ ∞ fun p => (Φ p.1).symm p.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞
+heq : ∀ t ∈ Icc 0 1, ∀ x ∈ V, (Φ t) (C.Lambda x) = (triangularPath C t) x
+haxis : ∀ (t : ℝ) (u : ℂ), (Φ t) (u, 0) = (u, 0) ∧ (Φ t).symm (u, 0) = (u, 0)
+Q : Set Ambient
+hQ : IsCompact Q
+hQU : Q ⊆ U
+houtside : ∀ (t : ℝ), EqOn (⇑(Φ t)) id Qᶜ ∧ EqOn (⇑(Φ t).symm) id Qᶜ
+hKR : closedPolydisk ε ⊆ R
+Q' : Set (ℂ × ℂ) := ⇑C.Lambda ⁻¹' Q
+hQ' : IsCompact Q'
+hQR : Q' ⊆ R
+houtside' : ∀ (t : ℝ), EqOn (⇑(conjugate C Φ t)) id Q'ᶜ ∧ EqOn (⇑(conjugate C Φ t).symm) id Q'ᶜ
+hpre : ContDiff ℝ ∞ fun p => (p.1, C.Lambda p.2)
+hs : ContDiff ℝ ∞ fun p => (conjugate C Φ p.1) p.2
+hsi : ContDiff ℝ ∞ fun p => (conjugate C Φ p.1).symm p.2
+hLambda : ∀ (u : ℂ), C.Lambda (u, 0) = (u, 0)
+u : ℂ
+⊢ (u, 0) = C.Lambda (u, 0)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean:81:4: error: Type mismatch
+  ContinuousLinearEquiv.symm_apply_apply C.Lambda x
+has type
+  C.Lambda.symm (C.Lambda x) = x
+but is expected to have type
+  (C.Lambda.symm ((Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞) (C.Lambda x))).1 =
+    ((Diffeomorph.refl 𝓘(ℝ, Ambient) Ambient ∞) x).1
