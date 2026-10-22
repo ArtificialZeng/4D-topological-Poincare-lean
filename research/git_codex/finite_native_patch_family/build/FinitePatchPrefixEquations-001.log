@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:21:40: error: Application type mismatch: The argument
+  k
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Type ?u.39
+of sort `Type (?u.39 + 1)` in the application
+  @InitialSeg k
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:21:43: error(lean.invalidDottedIdent): Invalid dotted identifier notation: Not supported on type universe
+  Type ?u.38
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:22:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+n k : ℕ
+i : Fin n
+hi : i ∈ List.drop k (List.finRange n)
+x✝ : ∃ j, ∃ (hm : j + k < (List.finRange n).length), (List.finRange n)[k + j] = i
+⊢ InitialSeg (fun x1 x2 => sorry) fun x1 x2 => sorry
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:31:49: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:36:13: error: Application type mismatch: The argument
+  k
+has type
+  ℕ
+of sort `Type` but is expected to have type
+  Type ?u.37
+of sort `Type (?u.37 + 1)` in the application
+  @InitialSeg k
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:36:16: error(lean.invalidDottedIdent): Invalid dotted identifier notation: Not supported on type universe
+  Sort ?u.38
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/finite_native_patch_family/source/FinitePatchPrefixEquations.lean:60:65: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+n : ℕ
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞
+ρ : Fin n → ℂ → ℝ
+d : ℂ → X
+i : Fin n
+v : Parameters n
+w : Ambient
+hfuture : ∀ (j : Fin n), ↑i < ↑j → v j = 0
+htail : ∀ (j : Fin n), ↑i + 1 ≤ ↑j → update v i w j = 0
+⊢ masterFamily e ρ d (update v i w) =
+    (e i).patchMap (prefixFamily e ρ d (↑i) v) fun x => ↑(e i).toPartialEquiv (prefixFamily e ρ d (↑i) v x) - ρ i x • w
