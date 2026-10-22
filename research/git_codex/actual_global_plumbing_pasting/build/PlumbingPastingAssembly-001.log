@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingAssembly.lean:34:62: error: `fun_prop` was unable to prove `Continuous (relativeSource (branchCenter k))`
+
+Issues:
+  No theorems found for `Poincare4D.ActualGlobalPlumbingPasting.relativeSource` in order to prove `Continuous fun p => relativeSource (branchCenter k) p`
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingAssembly.lean:93:28: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket d S
+W : SupportedFamily d S P
+this : Fintype ↑P.representatives := ⋯.fintype
+hdis : Pairwise fun k l => Disjoint (branchCylinder W k) (branchCylinder W l)
+k : BranchLabel P
+u : ℂ
+hu : u ∈ ball 0 ((originalBranch W k).radius / 4)
+w : ℂ
+hw : w ∈ ball 0 ((originalBranch W k).radius / 4)
+he : -branchCenter k + (branchCenter k + u) = u
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingAssembly.lean:93:21: error: Application type mismatch: The argument
+  hu
+has type
+  u ∈ ball 0 ((originalBranch W k).radius / 4)
+but is expected to have type
+  ?m.533 < ?m.534
+in the application
+  lt_trans hu

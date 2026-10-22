@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingUniform.lean:63:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket d S
+A : AssembledFamily d S P
+hS : IsCompact S
+hcenters : ∀ (i : ↑P.representatives), (↑↑i).1 ∈ interior S ∧ (↑↑i).2 ∈ interior S
+W : SupportedFamily d S P := A.W
+this : Fintype ↑P.representatives := ⋯.fintype
+hc : ∀ (k : BranchLabel P), branchCenter k ∈ interior S
+a : BranchLabel P → ℝ
+ha : ∀ (k : BranchLabel P), 0 < a k
+hroom : ∀ (k : BranchLabel P), sourceClosedBall (branchCenter k) (a k) ⊆ interior S
+x✝ : ∃ r, 0 < r ∧ ∀ (i : BranchLabel P), r ≤ a i
+⊢ CompatiblePlumbingData d S P
