@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_orientation/source/RegularLevelOrientationConsumers.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRegularLevelOrientation.original_bottom_regular`:
+  [T2Space P]
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_orientation/source/RegularLevelOrientationConsumers.lean:78:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun x => g ((top ↑U) x)
+in the target expression
+  ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun x => g ((top ↑U) x)) p
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : T2Space P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+ht : ∀ (p : ↑↑U), g ((top ↑U) p) = f₁ p
+c : ℝ
+hr : RegularAt c
+p : ↥U
+hp : g ((top ↑U) p) = c
+⊢ ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun x => g ((top ↑U) x)) p
