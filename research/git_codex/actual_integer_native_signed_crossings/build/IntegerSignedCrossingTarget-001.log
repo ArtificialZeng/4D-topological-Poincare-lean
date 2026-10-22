@@ -1,0 +1,19 @@
+'Poincare4D.ActualIntegerSignedCrossing.nativeSignedIntegerSheetCrossingTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntegerSignedCrossing.nativeSignedIntegerLedgerTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ActualSourceOrientation.actualSourceOrientationTarget_holds : ActualSourceOrientation.actualSourceOrientationTarget
+@nativeIntegerSheetCrossingTarget_holds : ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : T2Space X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] [inst_3 : IsManifold JFour ∞ X] {r s : ℝ} {O : Opens X}
+  {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O} {Q : Opens X}
+  {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q} {a : NormalBall r} {b : NormalBall s}
+  {A : TubeArcData O T Q S a b} {γL γR : ℝ → CellBoundary 3} {E : OpenTwoMatchedEdges O T Q S a b A γL γR}
+  {W : OpenWholeCollar O T Q S a b E} {F : C(Lens, X)} {N : Set ActualBoundaryTwistStrip.Plane}
+  {B : ProtectedGenericDisk W.collar F N}, nativeIntegerSheetCrossingTarget
+integerFrequencyIncidenceTarget_holds : integerFrequencyIncidenceTarget
+@normal_quarter_turn_det_pos : ∀ {u : E2}, u ≠ 0 → 0 < normalDet u (normalQuarterTurn u)
+@ambientNormal_wholeTube : ∀ {X : Type} [inst : TopologicalSpace X] [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  {r : ℝ} (O : Opens X) (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O) (w : NormalSphereProduct r),
+  ambientNormal O T (wholeTube O T w) = ↑w.1

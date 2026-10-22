@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_integer_native_signed_crossings/source/NativeNormalJet.lean:79:2: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, E2) (ambientNormal O T (↑room.chart x)))
+    ((mfderiv% (ambientNormal O T) (↑room.chart x) ∘SL mfderiv% ↑room.chart x) v)
+    ((↑(NormedSpace.fromTangentSpace (ambientNormal O T (↑room.chart x))).symm ∘SL
+          (ContinuousLinearMap.proj 2).smulRight (E.edges.F.P.normal (x 0)) ∘SL ↑(NormedSpace.fromTangentSpace x) +
+        ↑(NormedSpace.fromTangentSpace (ambientNormal O T (↑room.chart x))).symm ∘SL
+          (ContinuousLinearMap.proj 3).smulRight (normalQuarterTurn (E.edges.F.P.normal (x 0))) ∘SL
+            ↑(NormedSpace.fromTangentSpace x))
+      v)
+but is expected to have type
+  @Eq (TangentSpace 𝓘(ℝ, E2) (ambientNormal O T (↑room.chart x)))
+    ((mfderiv% (ambientNormal O T) (↑room.chart x)) ((mfderiv% ↑room.chart x) v))
+    (v 2 • E.edges.F.P.normal (x 0) + v 3 • normalQuarterTurn (E.edges.F.P.normal (x 0)))
+'Poincare4D.ActualIntegerSignedCrossing.room_normal_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
