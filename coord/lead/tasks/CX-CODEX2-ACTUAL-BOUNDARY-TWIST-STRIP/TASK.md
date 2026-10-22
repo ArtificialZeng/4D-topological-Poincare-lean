@@ -1,0 +1,11 @@
+# Actual boundary-twist local strip geometry
+
+Owner existing Codex CLI2, worktree /Users/zeng/Lean4D-worktrees/codex-2, NEW exclusive research/git_codex/actual_boundary_twist_strip/. First verify old writer absent (host holds per-worktree lock). Read SPEC.md and exact mathematical imports only, not entire project. The explicit formula was proposed by root and algebraically checked by another Codex engineer; it is not yet Lean proved or attributed verbatim to literature.
+
+PRIORITY CP1: construct f(u,v)=(u, v*sin(2*pi*u), v*cos(2*pi*u), v^2-v*sin(2*pi*u)/2), fixed sheet x3=x4=0. Freeze fully expanded raw Prop BEFORE proof. Prove smoothness, actual global differential, global injectivity and injectivity of differential, closed-unit-square exact sheet incidence iff v=0 OR (u=1/4,v=1/2), actual unique transverse point with normal derivative (-pi*a,b/2), boundary and end formulas. The exact formulas and consumer in SPEC govern. No immersion/incidence certificate as input. Use Fin4 real functions or two real pairs with explicit ordered coordinate equivalence; do not weaken from closed square to generic existence.
+
+CP2 if CP1 closes: genuine boundary normal-to-SHEET loop ellipse, explicit nonzero homotopy to negative standard twist, existing winding API gives -1. Do NOT identify this with the original prescribed Whitney normal-to-DISK integer. Optional explicit sheet-fixing Psi and reflection consumers are preauthorized. ROOT will own smooth localization/new original collar/comparison; you do not modify original disk source or assume its old whole-boundary eq_open survives.
+
+Vertical edge VALUES match curved baseline but derivatives do NOT. Top edge is NOT fixed. This is an honest local model only; no compact support/full boundary twist/framing-zero/DET/cancellation conclusion. Preserve those exact limits in report.
+
+Reuse official4.35 mathlib environment and all-owned std3/private/generated safety. Compile exact raw consumer. New scoped deps only if genuinely missing; no full rebuild, no othermodels/Git/push/accounts. Actual percompile240s/8m heartbeats; preserve failures and source/object/receipt pins. Provide sealed host_commit_files.json/REPORT/RECEIPT and exact remaining leaves. Host commits after writer exit. Bounded1800s; completed CP1 can be sealed without waiting for CP2, but no placeholder axioms/sorry or hidden success inputs.
