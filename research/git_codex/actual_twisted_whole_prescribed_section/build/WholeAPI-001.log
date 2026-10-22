@@ -1,0 +1,54 @@
+Filter.EventuallyEq.mfderiv_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} (hL : f₁ =ᶠ[𝓝 x] f) :
+  mfderiv% f₁ x = ↑(tangentSpaceCast I' (f x) (f₁ x)) ∘SL mfderiv% f x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:29:7: error(lean.unknownIdentifier): Unknown identifier `mfderiv_congr_of_eventuallyEq`
+mfderiv_congr.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {x : M} {f' : M → M'} (h : f = f') : mfderiv% f x = mfderiv% f' x
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+Poincare4D.CanonicalSphereArcNormal.cell_sphere_inclusion_injective (u : CellBoundary 3) :
+  Injective ⇑(mfderiv% Subtype.val u)
+def Poincare4D.ActualMatchedWhitneyCollar.lowerRibbonSource : ActualMatchedWhitneyCollar.Plane ≃ₜ
+  ActualMatchedWhitneyCollar.Plane :=
+{ toFun := fun z => (z.2, edgeScale z.2 * z.1), invFun := fun z => (z.2 / edgeScale z.1, z.1),
+  left_inv := lowerRibbonSource._proof_1, right_inv := lowerRibbonSource._proof_2,
+  continuous_toFun := lowerRibbonSource._proof_3, continuous_invFun := lowerRibbonSource._proof_4 }
+def tangentSpaceCast.{u_1, u_2, u_3, u_4} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              (I : ModelWithCorners 𝕜 E H) →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [inst_5 : ChartedSpace H M] → (x y : M) → TangentSpace I x ≃L[𝕜] TangentSpace I y :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H} [TopologicalSpace H] I {M}
+    [TopologicalSpace M] [ChartedSpace H M] x y =>
+  { toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+ContDiff.contMDiff.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} :
+  ContDiff 𝕜 n f → ContMDiff 𝓘(𝕜, E) 𝓘(𝕜, E') n f
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:36:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffOn.mdifferentiableAt`
+ContMDiffAt.mdifferentiableAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {x : M} {n : ℕ∞ω}
+  (hf : ContMDiffAt I I' n f x) (hn : n ≠ 0) : MDiffAt f x
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:38:7: error(lean.unknownIdentifier): Unknown identifier `tangentSpaceCast_self`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:39:7: error(lean.unknownIdentifier): Unknown constant `Filter.EventuallyEq.mfderiv`

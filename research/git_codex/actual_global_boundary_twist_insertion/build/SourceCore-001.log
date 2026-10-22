@@ -1,0 +1,105 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:12:33: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:20:49: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:30:23: warning: This simp argument is unused:
+  he.ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [time]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:30:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:30:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:33:44: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:41:51: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:50:49: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:60:49: error: Tactic `unfold` failed to unfold `negativeCutoff` in
+  ContDiff ℝ ∞ fun v => 2 * (v + η) / η
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:76:62: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:77:51: error: unsolved goals
+η : ℝ
+hη : 0 < η
+sg : Bool
+q : sorry
+hq : 0 ≤ sorry
+⊢ straightBaseline sorry + negativeCutoff η sorry.2 • (patch sg sorry - straightBaseline sorry) = patch sg sorry
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:81:65: error: Ambiguous term
+  Plane
+Possible interpretations:
+  ActualBoundaryTwistStrip.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:84:2: error: unsolved goals
+case pos
+η : ℝ
+hη : 0 < η
+sg : Bool
+q : sorry
+hq : ¬sorry
+hg : sorry < 1 / 4 ∨ 3 / 4 < sorry ∨ 1 < sorry
+⊢ negativeCutoff η (sorry ()).2 = 0 ∨ patch sg (sorry ()) - straightBaseline (sorry ()) = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:85:46: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_boundary_twist_insertion/source/SourceCore.lean:85:2: error: unsolved goals
+case neg
+η : ℝ
+hη : 0 < η
+sg : Bool
+q : sorry
+hq : ¬sorry
+hg : ¬(sorry < 1 / 4 ∨ 3 / 4 < sorry ∨ 1 < sorry)
+hu : 1 / 4 ≤ sorry ∧ sorry ≤ 3 / 4 ∧ sorry ≤ 1
+hv : sorry < -η
+⊢ negativeCutoff η (sorry ()).2 = 0 ∨ patch sg (sorry ()) - straightBaseline (sorry ()) = 0

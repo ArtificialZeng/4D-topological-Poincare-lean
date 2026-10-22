@@ -1,0 +1,95 @@
+{
+  "task": "DS-211-SOURCE-LOOP-REVERSAL",
+  "scope": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-211-source-loop-reversal",
+  "writer": "DeepSeek Engine slot deepseek-4",
+  "branch": "agent/deepseek-4",
+  "status": "AUTHOR_COMPILED_CORE_CONSUMERS_AUDIT_EXIT0_FINALIZE_PENDING",
+  "frozen_target": {
+    "theorem": "Poincare4D.ActualSourceLoopReversal.sourceReversalTarget_holds",
+    "target": "Poincare4D.ActualSourceLoopReversal.sourceReversalTarget",
+    "source": "SourceReversalTarget.lean",
+    "source_sha256": "edd4ca01269a6151ce617a871476392bbd183e10695deb6046a1a1997779bee2",
+    "frozen_receipt": "build/SourceReversalTarget-001.json",
+    "frozen_receipt_sha256": "5a0597f6b6c3ad248509748a0e37f897750656d9bddd0690db8f9e346106e91c"
+  },
+  "proved_sources": {
+    "SourceReversalCore.lean": "efb5c4d20d373ac06eeea15ee7125dd4eeaa5d44c2792f0f23e6129ec6264d83",
+    "SourceReversalConsumers.lean": "bbec362ed52e655a23003f47443a8319c7e1ec5e2b4d38558dbcaf3653414ed3",
+    "AuditSourceReversal.lean": "28c1235bda51a3a69b48a99986cfca6cf1ed0810341d4747d8d00a78635bfa2e"
+  },
+  "actual_builds_in_required_order": [
+    {
+      "module": "SourceReversalCore",
+      "receipt": "build/SourceReversalCore-002.json",
+      "receipt_sha256": "38e386744cdc84d6c82195a33f1c7ac2849590370e6a593beb1cf3357d5bc3cf",
+      "exit_code": 0,
+      "watchdog_reason": null,
+      "source_sha256": "efb5c4d20d373ac06eeea15ee7125dd4eeaa5d44c2792f0f23e6129ec6264d83"
+    },
+    {
+      "module": "SourceReversalConsumers",
+      "receipt": "build/SourceReversalConsumers-001.json",
+      "receipt_sha256": "baa48d3ff64aa76264895f44bab2d593939b65cf36d6205d2a6777ee248a928d",
+      "exit_code": 0,
+      "watchdog_reason": null,
+      "source_sha256": "bbec362ed52e655a23003f47443a8319c7e1ec5e2b4d38558dbcaf3653414ed3"
+    },
+    {
+      "module": "AuditSourceReversal",
+      "receipt": "build/AuditSourceReversal-001.json",
+      "receipt_sha256": "861f5ba14388f23fa85f9e41820fac43371b865fb406021583fbd51b4f7f7ec9",
+      "exit_code": 0,
+      "watchdog_reason": null,
+      "source_sha256": "28c1235bda51a3a69b48a99986cfca6cf1ed0810341d4747d8d00a78635bfa2e"
+    }
+  ],
+  "audit_summary": {
+    "count": 13,
+    "modules": {
+      "SourceReversalTarget": 3,
+      "SourceReversalCore": 9,
+      "SourceReversalConsumers": 1
+    },
+    "allowed_transitive_axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "owned_unsafe_partial_implementedBy": 0,
+    "audit_added_declarations": 0,
+    "markers": [
+      "EXACT_FROZEN_MAIN_AND_EXPANDED_TYPES_PASS",
+      "UNIQUE_ALL_OWNED_PRIVATE_GENERATED_STD3_SAFETY_PASS",
+      "AUDIT_ZERO_DECLARATIONS"
+    ],
+    "main_axioms_observed": ["propext", "Classical.choice", "Quot.sound"]
+  },
+  "proof_route": [
+    "rev : C(I,I) is 1 - t with genuine I-membership (rev_mem), rev_zero and rev_one.",
+    "circleParameter_rev proves circleParameter ((1 - t) : Turns) = (circleParameter (t : Turns))^-1 using AddCircle.coe_sub, (1 : Turns) = 0, circleParameter_coe and Circle.exp_neg.",
+    "f = (realArgument c).comp rev; realArgument_phase and circleParameter_rev show f lifts the normalized phase of sourceReverseLoop c.",
+    "realArgument_independent compares f with the chosen lift; f 1 - f 0 is the negative original displacement.",
+    "realArgument_endpoint on both loops, cancellation of 2*pi != 0, Int.cast_neg and Int.cast_injective close the exact target."
+  ],
+  "history": {
+    "preserved_failed_attempt": "build/SourceReversalCore-001.json",
+    "failure": "exit 1: linarith could not close the I-membership goals generated inside Continuous.subtype_mk; fixed by factoring rev_mem and reusing it. No sorry/axiom/unsafe/partial/implementedBy fallback; the failed attempt was preserved and not retried unchanged."
+  },
+  "honest_limits": [
+    "Proves only the source-loop reversal sign for the ORIGINAL integerWinding and Punctured.",
+    "Does not prove sourceFrontier geometric orientation, a global twist insertion, a new Whitney collar, same prescribed theta transport, relative Euler excision, zero Whitney framing, Casson standardness, DET or the original Poincare theorem.",
+    "Assumes none of the unproved downstream claims.",
+    "integerWinding_conjugateLoop is a separate target-value result; it was not reproved or used as a premise."
+  ],
+  "boundaries_respected": {
+    "git_operations": false,
+    "foreign_writes": false,
+    "other_models_or_ui": false,
+    "dependency_rebuild": false,
+    "account_or_provider_changes": false,
+    "extra_lean_sources": false,
+    "author_writable_files_only": [
+      "SourceReversalCore.lean",
+      "REPORT.md",
+      "HANDOFF.json"
+    ]
+  },
+  "next_step": "Run the frozen finalize.py gate in this scope. FINAL_VERIFICATION.json and READY_FOR_COMMIT.json are its generated evidence; only source/metadata are for the host commit and local objects are excluded.",
+  "attribution": "Codex froze the target, exact expanded consumer and administrative harness; DeepSeek authored only the source-loop reversal main proof in SourceReversalCore.lean."
+}

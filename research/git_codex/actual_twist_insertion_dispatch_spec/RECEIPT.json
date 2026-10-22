@@ -1,0 +1,83 @@
+{
+  "status": "PASS_EXACT_RETAINED_FAMILY_CONSUMERS_ONLY",
+  "checked_at": "2026-10-22T14:03:27.514239+00:00",
+  "accepted": [
+    {
+      "module": "RetainedFamilyTarget",
+      "receipt": "build/RetainedFamilyTarget-002.json",
+      "receipt_sha256": "a752d1bb16c7012541bbce38a8f5b3f25309aeab38c0441f89aa2aa46700eed3",
+      "source_sha256": "f5171871ff01a6ef6df0c47ab6918cf7dc19a3d50aa0e77249bbd8abf53346a4",
+      "object_sha256": "e20dad169f93a1bdfb0d38ee2a05028cb2f85d106d80d1b7e62c9f1321238b17",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0,
+      "peak_live_rss_bytes": 4111548416,
+      "exit_code": 0
+    },
+    {
+      "module": "RetainedFamilyMidpoint",
+      "receipt": "build/RetainedFamilyMidpoint-001.json",
+      "receipt_sha256": "4bc706879a4907e0a10e4efb53eada3de5be5beb64e16b6684d672dc03b00da3",
+      "source_sha256": "e0340d7935aced8ee133585e027cbe5d4cf8d036f62b5a79a51b75449183ee47",
+      "object_sha256": "4080c56934138b52e6524d23183d518d9b177dc9a70685985422590bf6560eb0",
+      "log_sha256": "7a501162b601f258fb3e7c727d8fde18f723fa059c484a8ada1622ec2b0fb1e5",
+      "warnings": 1,
+      "peak_live_rss_bytes": 4096393216,
+      "exit_code": 0
+    },
+    {
+      "module": "RetainedFamilyConsumer",
+      "receipt": "build/RetainedFamilyConsumer-001.json",
+      "receipt_sha256": "ba73d982aa54b172ddf44e876e0bf574c25c8eb06a0f7737264b4d203da1d8d5",
+      "source_sha256": "63947dffc1b4d9eee4487e56fabc010236fc60233078ec6f20ec032394fd7193",
+      "object_sha256": "e4e90e5ab0f89aa1169ac365b4c504ec31b20e893205d3f6ee0284e7bf32a2dd",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "warnings": 0,
+      "peak_live_rss_bytes": 4084793344,
+      "exit_code": 0
+    },
+    {
+      "module": "AuditRetainedFamily",
+      "receipt": "build/AuditRetainedFamily-001.json",
+      "receipt_sha256": "6746119e4abd8b202d5b17598c1bf871ed68b9fdc1749f44315fe04d0853a69d",
+      "source_sha256": "c78eb72cd6d399dc15af5ccc27d57adc3ee08d3cd00abc183e3d7418ceaacb79",
+      "object_sha256": "3467505c2faf8d77c5a02c5c579cb45f6eb22ee7da3b4528bf6c72721fbee383",
+      "log_sha256": "75575b6ecc23d61e2fad71a11bc67b764dcf3dd7827421417ca086dac9da1d3e",
+      "warnings": 0,
+      "peak_live_rss_bytes": 4425678848,
+      "exit_code": 0
+    }
+  ],
+  "all_owned_declarations": 9,
+  "math_modules": 3,
+  "private_declarations": 0,
+  "internal_declarations": 2,
+  "audit_module_declarations": 0,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety_checks": [
+    "all owned declarations, including private/generated, traversed by module ownership",
+    "no owned axioms",
+    "no unsafe",
+    "no partial",
+    "no implementedBy override"
+  ],
+  "exact_target_checks": [
+    "retainedSphereMidpointExpandedConsumer : retainedSphereMidpointTarget",
+    "retainedSignedMidpointExpandedConsumer : retainedSignedMidpointTarget"
+  ],
+  "accepted_warning_count": 1,
+  "warning_detail": "One unusedSectionVars warning on generic helper (T2Space / IsManifold); the two frozen targets retain explicit native manifold quantifiers.",
+  "failed_receipts": [
+    "build/RetainedFamilyTarget-001.json"
+  ],
+  "failure_detail": "Namespace JFour and ambiguous SphereTwo, corrected before proof; original attempt and original freeze preserved.",
+  "proof_scope": "Derive literal midpoint hOther from actual retained SAME-family geometry and tube identification; not an insertion/isolation or whole-framing proof.",
+  "direct_supplier_bindings": "SOURCE_PINS.json",
+  "dependency_recompilation": false,
+  "new_model_calls": false,
+  "foreign_source_writes": false,
+  "object_bank_hashing": false
+}

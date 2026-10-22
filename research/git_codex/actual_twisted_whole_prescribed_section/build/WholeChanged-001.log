@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeChanged.lean:47:13: error: Function expected at
+  ContMDiff.mdifferentiableAt (ContDiff.contMDiff (inverseSource_smooth ε τ)) ?m.572
+but this term has type
+  MDiffAt (inverseSource ε τ) ?m.570
+
+Note: Expected a function because this term is being applied to the argument
+  z
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeChanged.lean:37:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+ε τ : ℝ
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+sg : Bool
+beta : ℂ → X
+G : TwistGeometry room ε τ sg beta
+u : ℝ
+hu : u ∈ Icc 0 1
+t : ↑unitInterval
+ht : ↑t = physicalTime ε τ u
+h0 : endpointRoom E ≤ ↑t
+h1 : ↑t ≤ 1 - endpointRoom E
+hfit : |physicalTime ε τ u - 1 / 2| < room.delta
+hp : ↑(frontierBase (lowerFrontier t)) ∈ G.changed
+hcoord : inverseSource ε τ ↑(frontierBase (lowerFrontier t)) = (u, 0)
+z : ℂ := ↑(frontierBase (lowerFrontier t))
+f : ℝ × ℝ → X := nativePatch room ε τ sg
+k : ℂ → ActualBoundaryTwistStrip.Plane := inverseSource ε τ
+hsource : inverseSource ε τ z ∈ patchSource room ε τ sg
+hopen : IsOpen (patchSource room ε τ sg)
+hf : MDiffAt (nativePatch room ε τ sg) (inverseSource ε τ z)
+⊢ Submodule.Quotient.mk (transportedLift theta beta (lowerFrontier t)) ≠ 0
