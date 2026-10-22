@@ -5,9 +5,9 @@ import ThreeStageMeridianTarget
 
 We prove the frozen `cp1Target`.
 
-**The SDR track is a genuinely attached mapping cylinder** (`track_props`). The parent generator
-core is a physical-boundary point that is not on the outer torus. Under the parent's actual strong
-deformation retraction there are two cases.
+**Contact laws of the actual SDR track** (`track_props`). The parent generator core is a
+physical-boundary point that is not on the outer torus. Under the parent's actual strong deformation
+retraction there are two cases.
 * Outside representative `(b, w)`, with `‖w‖ = normalRadius`. The track is `(b, (1 - t) • w)`.
 * Local representative with realization `(z, w)`, where `normalRadius ≤ ‖z‖, ‖w‖`. The track is the
   straight line to the axis retraction, `((1 - t + t c₁) • z, (1 - t + t c₂) • w)`. The coefficient of
@@ -20,6 +20,10 @@ off the physical boundary for `t > 0`. Together with the corrected seam and
 - its bottom in the parent core;
 - no other contact with the parent core or boundary;
 - contact with second-stage blocks exactly along its top (`adjacent_block_equal_iff`).
+
+These are endpoint, avoidance and containment facts only. They do NOT by themselves identify the
+track image with a mapping cylinder. That identification (joint injectivity, disjointness of distinct
+cylinders and the exact fibre law) is the separate checkpoint CP1b, `SpineFaithful.cp1b`.
 
 **The meridian.** It is the normal circle of radius `normalRadius / 2` over the base `2i`, which lies at
 distance ≥ 2 from every port. It lies:
@@ -230,7 +234,7 @@ theorem outside_track_props (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside
       have : (1 - (t : ℝ)) * normalRadius < normalRadius := by nlinarith [normalRadius_pos]
       linarith
 
-/-- **Mapping-cylinder track.** The track of a physical-boundary point off the outer torus is off the
+/-- **Contact law of the track.** The track of a physical-boundary point off the outer torus is off the
 core before time one and off the physical boundary after time zero. -/
 theorem track_props (sign : Fin n → Bool) (p : FiniteKinkPlumbing.Space sign)
     (hb : p ∈ FiniteKinkBoundary.boundarySet sign)

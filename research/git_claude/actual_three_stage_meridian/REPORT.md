@@ -5,6 +5,8 @@ Author: Claude proof engineer (LEAD-011 Casson lane), on branch `agent/claude`, 
 
 **Status**
 - CP1 is proved (Final).
+- **CP1b is proved (Final):** the low spine is homeomorphic to the standard two-stage core/mapping-cylinder
+  spine, by the original map on every piece (`cp1b`, `spineHomeomorph`). See the CP1b section.
 - The CP2 targets are frozen.
 - The first CP2 leaf is proved (Final).
 - **The CP2 disk target `lemma41_meridian_filling_target` is NOT proved.** The gate checks
@@ -28,7 +30,10 @@ i.e. printed pp. 385–388 and 391–393.
 | `fc2b4231c` | CP1 geometry and Target frozen (`ThreeStageMeridianTarget`, sha256 in `TARGET_FREEZE.sha256`) |
 | `5c5c460f3` | CP1 proved: `cp1 : cp1Target`, with the gate (65 declarations) |
 | `4edab1984` | CP2 Target (verbatim dispatch statement) and first leaf `seamSlideTarget` frozen (`MeridianFillingTarget`) |
-| this commit | First leaf proved (`seamSlide_holds`); combined gate; this report |
+| `4e0b93ed5` | First leaf proved (`seamSlide_holds`); combined gate; first report |
+| `e3c2f501a` | CP1b Target frozen (`SpineFaithfulTarget`, sha256 appended to `TARGET_FREEZE.sha256`) |
+| `79a46b775` | CP1b proved (`cp1b`, `spineHomeomorph`); gate over 152 declarations |
+| this commit | Overclaiming wording corrected (CP1 docstrings, this report); rebuilt chain; report |
 
 ## CP1: the actual geometry (`ThreeStageMeridianTarget.lean`, proofs in `ThreeStageMeridian.lean`)
 
@@ -39,15 +44,21 @@ i.e. printed pp. 385–388 and 391–393.
 - `tubeCore T w z` is the parent's explicit attaching map at normal zero, i.e. the generator core.
 - `attachTrack T w (t, z) = FiniteKinkRetraction.homotopyFun _ (t, tubeCore T w z)` is the parent's
   ACTUAL SDR track. `attachCylinder T w` is its image in the quotient.
-- `lowSpine T = C₁₋₂` consists of the depth-0 and depth-1 cores together with ALL depth-1 attachment
-  cylinders.
+- `lowSpine T` is the image set of the depth-0 and depth-1 cores together with ALL depth-1 SDR-track
+  cylinders. CP1 alone does NOT identify it with Freedman's `C₁₋₂`; CP1b does.
 - `ThreeStageLowSpineComplement T = ↥(threeStagePrefix T \ lowSpine T)`.
 - `meridianPoint T v` is the normal circle of radius `normalRadius/2` over the outside-chart base
   `2i` of block `(1, v)`. The base is at distance ≥ 2 from every port center (which lie on the real
   axis), and it is chosen independently of any filling.
 
-**Proved (`cp1`).** These properties make the SDR track a genuinely attached mapping cylinder, not
-an assumed one.
+**Proved (`cp1`).** These are endpoint, avoidance and containment facts ONLY.
+- Spec `d5b298f2b` and review `239bb994f` correctly pointed out that they do not make the track
+  image a mapping cylinder.
+- An earlier version of this report, and the docstrings of `ThreeStageMeridian.lean`, said
+  "genuinely attached mapping cylinder". That overclaimed what `cp1` proves. The docstrings are now
+  corrected.
+- The docstring of the frozen `cp1Target` (`fc2b4231c`) still contains the phrase. The frozen file is
+  left unchanged. The phrase is superseded by CP1b, which proves the identification separately.
 - **Top.** `attachCylinder T w (0, z) = blockIn T 1 w (coreDisk ⟨z,_⟩)`: the child core boundary,
   via the corrected `Edge.seam`, `markingTwist_center` and `core_outerCircle`.
 - **Bottom.** `attachCylinder T w (1, z) ∈ coreImage T 0 (parent)`, via `homotopyFun_one_mem_core`.
@@ -68,9 +79,50 @@ torus (`explicitAttach_ne_outerMark`, via `block_mem_cap_iff` and `outer_not_mem
   coefficient `0` (`coefficient_eq_zero`).
 - Ports reach a local axis only at normal zero (`port_normal_eq_zero_of_axes`).
 
-**Not proved: injectivity of the SDR track for `t < 1`.** Freedman's mapping cylinder is the
-mapping cylinder of a map and need not be embedded at its bottom. The spine here is the image set, so
-this does not affect the target. I record it rather than claim it.
+## CP1b: the low spine is the standard two-stage spine (`SpineFaithfulTarget.lean`, `SpineFaithful.lean`)
+
+**The model.** `SpineModel T` is defined independently of the evaluation map. It is the adjunction space
+of the cylinders `Σ w, I × S¹_w` onto the base `rootCore ⊔ Σ w, coreImage T 1 w` along two ORIGINAL
+maps:
+- the bottom `(w, 1, z)` goes to the SDR endpoint `p_w z` in the WHOLE root core (the mapping-cylinder
+  relation of `p_w`);
+- the top `(w, 0, z)` goes to the second-stage core boundary point `blockIn T 1 w (coreDisk z)`.
+
+The relation is the standard attaching relation, NOT the kernel of the output map. `spineEval`
+evaluates every piece by its original map.
+
+**Frozen `cp1bTarget`, all proved.**
+1. Joint injectivity before the bottom, over ALL depth-1 vertices: equal cylinder points with
+   `t, t' < 1` have equal `⟨w, (t, z)⟩ : Σ w, I × S¹_w`. All depth-1 vertices share the single root
+   parent (`width 0 = 1`), so there is no distinct-parent case at this depth.
+2. Cylinders of distinct vertices are disjoint, bottoms included.
+3. A cylinder point is in the root core iff `t = 1`.
+4. A cylinder point is in the second-stage core of `w'` iff `w' = w` and `t = 0`.
+5. The root core is disjoint from every second-stage core, and distinct second-stage cores are
+   disjoint.
+6. `spineEval` is a closed embedding with range exactly `lowSpine`. Hence
+   `spineHomeomorph : SpineModel T ≃ₜ lowSpine T` is the original map on every piece.
+
+**The mathematics.**
+- **`track_injective`.** The parent's actual SDR `H` is jointly injective on
+  `[0,1) × (physical boundary − outer torus)`.
+  - Outside, `H(t, (b, v)) = (b, (1-t) v)` with `‖v‖ = nR`.
+  - Locally, a boundary point lies on a face (`‖w‖ = nR ≤ ‖z‖ ≤ pR` or the symmetric one). With
+    `C = 2` the coefficient law gives `c₁ ‖z‖ = 2(‖z‖ - nR)`. So `‖Hᵢ‖ = (1+t)‖xᵢ‖ - 2t·nR` for both
+    coordinates.
+  - The smaller coordinate norm is `(1-t) nR`, which recovers `t`; the norms and the positive factors
+    then recover `x`.
+  - A local track that reaches a port has a coordinate norm `pR = 2nR`, which forces `‖xᵢ‖ = pR`. So it
+    started on a port, and the outside case applies.
+- **Distinct vertices.** Every generator tube point of kink `k` lies in the compact single-plumbing
+  block `ArbitraryFinite.block sign k` (`block_tube`). The SDR preserves that block for every
+  `t ∈ [0, 1]`, and distinct blocks are disjoint.
+- **The SDR bottom.** The SDR endpoint `p_w` need not be injective. The model glues the cylinder bottom
+  along `p_w` into the whole root core, exactly as a mapping cylinder does, so no injectivity at `t = 1`
+  is needed or claimed.
+
+**Raw / corrected gap.** Everything here is in the corrected quotient `InfiniteCorrected.BlockUnion`,
+with corrected outer marks. Nothing is asserted about the raw `CandidateTargets` model.
 
 ## CP2: frozen targets (`MeridianFillingTarget.lean`)
 
@@ -115,6 +167,12 @@ kept.
 | `MeridianFilling-004` | 0 | Empty log. |
 | `AuditMeridianFilling-001` | 1 | The gate correctly rejected a `sorryAx` consumer (wrong lemma namespace). |
 | `AuditMeridianFilling-002` | 0 | See below. |
+| `SpineFaithfulTarget-001` | 1 | `TopologicalSpace (SpineModel T)`: instance size limit. Fixed with `synthInstance.maxSize`. |
+| `SpineFaithfulTarget-002` | 0 | Frozen. |
+| `SpineFaithful-001`, `-002` | 1 | Elaboration errors, then a heartbeat timeout from a `▸` cast. The cast was replaced by `rw ... at`. |
+| `SpineFaithful-003` | 0 | Empty log. |
+| `AuditSpineFaithful-001` | 0 | 152 declarations over 6 modules, all std3. `SPINE_FAITHFUL_EXACT_RAW_CONSUMER_PASS`. |
+| `ThreeStageMeridian-003`, `MeridianFilling-005`, `SpineFaithful-004`, `AuditSpineFaithful-002` | 0 | Rebuilt after the docstring-only correction. Same gate output. |
 
 `AuditMeridianFilling-002` prints:
 - `THREE_STAGE_MERIDIAN_CP1_LEAF1_ALL_OWNED_STD3_SAFETY_PASS`. It covers 94 owned declarations over 4
