@@ -1,0 +1,78 @@
+AUDIT	NativeAdaptedTransport	Poincare4D.ActualAdaptedWhitneyMove.mapsTo_of_fix_compl	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AdaptedWhitneyMoveTarget	Poincare4D.ActualAdaptedWhitneyMove.Standard	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	NativeAdaptedTransport	Poincare4D.ActualAdaptedWhitneyMove.native_transport	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_points_in_domain	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	AdaptedWhitneyMoveTarget	Poincare4D.ActualAdaptedWhitneyMove.actualAdaptedWhitneyMoveTarget._proof_1	false	true	#[propext]
+AUDIT	AdaptedWhitneyMoveTarget	Poincare4D.ActualAdaptedWhitneyMove.actualAdaptedWhitneyMoveTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_A_iff._proof_1_2	false	true	#[propext, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_A_iff._proof_1_1	false	true	#[propext, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ReferenceWhitneyIsotopy.whitneyPt.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_B_iff._proof_1_2	false	true	#[propext, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_A_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_points_distinct	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_intersection	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_B_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StandardIntersection	Poincare4D.ActualAdaptedWhitneyMove.standard_B_iff._proof_1_1	false	true	#[propext, Quot.sound]
+MODULE	AdaptedWhitneyMoveTarget	3
+MODULE	StandardIntersection	10
+MODULE	NativeAdaptedTransport	2
+GATE_IMPORTED	AuditStandardIntersection	0
+GATE_IMPORTED	AuditStandardIntersection	0
+COUNT	15
+GATE_CURRENT	AuditNativeAdaptedTransport	0
+STD3	#[propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_adapted_whitney_move/source/AuditNativeAdaptedTransport.lean:10:6: warning: Variable name `priorGates` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _priorGates
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Poincare4D.ActualAdaptedWhitneyMove.actualAdaptedWhitneyMoveTarget : Prop
+Poincare4D.ActualAdaptedWhitneyMove.standard_intersection : Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2 ∩
+    Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2 =
+  {Poincare4D.ReferenceWhitneyIsotopy.whitneyPt 4 (-1), Poincare4D.ReferenceWhitneyIsotopy.whitneyPt 4 1}
+'Poincare4D.CoreReembedding.WhitneyIsotopyDiffeomorph.exists_whitney_diffeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.CoreReembedding.WhitneyChartTransport.exists_move' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'DifferentialGeometry.Topology.Manifold.exists_diffeomorph_extension_of_partial_chart_family' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@Poincare4D.ActualAdaptedWhitneyMove.native_transport : ∀ {X : Type} [inst : TopologicalSpace X] [T2Space X]
+  [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (η : ℝ),
+  0 < η →
+    ∀ (c : OpenPartialHomeomorph Poincare4D.ActualAdaptedWhitneyMove.Standard X),
+      ContMDiffOn (modelWithCornersSelf ℝ Poincare4D.ActualAdaptedWhitneyMove.Standard)
+          Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) (↑c) c.source →
+        ContMDiffOn Poincare4D.ManifoldRelativeImmersion.JFour
+            (modelWithCornersSelf ℝ Poincare4D.ActualAdaptedWhitneyMove.Standard) (↑⊤) (↑c.symm) c.target →
+          Poincare4D.ReferenceWhitneyIsotopy.whitneyDom 4 η ⊆ c.source →
+            ∃ C,
+              IsCompact C ∧
+                C ⊆ c.target ∧
+                  C ⊆ ↑c '' Poincare4D.ReferenceWhitneyIsotopy.whitneyDom 4 η ∧
+                    ∃ D,
+                      (ContDiff ℝ ↑⊤ fun q => (D q.1) q.2) ∧
+                        (ContDiff ℝ ↑⊤ fun q => (D q.1).symm q.2) ∧
+                          (∀ y ∈ Poincare4D.ReferenceWhitneyIsotopy.whitneyA 4 2,
+                              (D 1) y ∉ Poincare4D.ReferenceWhitneyIsotopy.whitneyB 4 2) ∧
+                            (∀ (t : ℝ), Set.MapsTo (⇑(D t)) c.source c.source) ∧
+                              (∀ (t : ℝ), Set.MapsTo (⇑(D t).symm) c.source c.source) ∧
+                                ∃ Φ,
+                                  (ContMDiff
+                                      ((modelWithCornersSelf ℝ ℝ).prod Poincare4D.ManifoldRelativeImmersion.JFour)
+                                      Poincare4D.ManifoldRelativeImmersion.JFour ↑⊤ fun q => (Φ q.1) q.2) ∧
+                                    (ContMDiff
+                                        ((modelWithCornersSelf ℝ ℝ).prod Poincare4D.ManifoldRelativeImmersion.JFour)
+                                        Poincare4D.ManifoldRelativeImmersion.JFour ↑⊤ fun q => (Φ q.1).symm q.2) ∧
+                                      (∀ (t : ℝ), ∀ x ∉ C, (Φ t) x = x ∧ (Φ t).symm x = x) ∧
+                                        (∀ t ≤ 0, ∀ (x : X), (Φ t) x = x) ∧
+                                          (∀ (t : ℝ), 1 ≤ t → ∀ (x : X), (Φ t) x = (Φ 1) x) ∧
+                                            (∀ (t : ℝ), ⇑(Φ t) '' c.target = c.target) ∧
+                                              (∀ (t : ℝ), ⇑(Φ t).symm '' c.target = c.target) ∧
+                                                ∀ (t : ℝ),
+                                                  ∀ y ∈ c.source,
+                                                    (Φ t) (↑c y) = ↑c ((D t) y) ∧ (Φ t).symm (↑c y) = ↑c ((D t).symm y)
