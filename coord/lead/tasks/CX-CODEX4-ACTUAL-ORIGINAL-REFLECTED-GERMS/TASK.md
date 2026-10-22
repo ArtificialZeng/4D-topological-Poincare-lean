@@ -1,3 +1,5 @@
+**Supplier update:** the actual provider is now sealed at `1e4cddf2193d72342739d2a57e0d895b82db840e`. Read `SUPPLIER_RELEASE.md` and the exact ready JSON. The earlier ABSENT check predates release; one fresh check is authorized.
+
 # SAME original lens scope: actual reflected germs and full rooms
 
 This is an explicit SAME-SCOPE continuation, despite the runner's generic "NEW scope" phrase. Resume session 01a16050-43ba-7930-9dce-b3751bbb025c. Exclusive writer remains `/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/`. The preceding partial ALL104 packet is host committed as 053301b853ac6417e83196f6431b6e93d60c7fb3 (190 exact files, all 189 manifest hashes matched). It is immediately usable, but the original full-room target remains OPEN. Preserve its frozen target bytes, all historical snapshots/receipts and true counts. No Git, other models, foreign source changes, dependency-bank rebuild, permission/account changes or false completion claim.
