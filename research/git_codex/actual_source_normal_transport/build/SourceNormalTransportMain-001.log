@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_source_normal_transport/source/SourceNormalTransportMain.lean:57:80: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (0, ?w)
+in the target expression
+  (↑(tangentSpaceCast JFour (F.H (z, 0)) ((F.H ∘ ⇑K) (z, 0))) ∘SL ↑L) (0, Complex.basisOneI j) = F.v j z
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+K : Diff
+Q : Set (ℂ × ℂ)
+hQ : IsCompact Q
+hsub : Q ⊆ F.Omega ×ˢ ball 0 F.rho ∩ interior S ×ˢ univ
+hout : ∀ p ∉ Q, K p = p ∧ (Diffeomorph.symm K) p = p
+haxis : ∀ (z : ℂ), K (z, 0) = (z, 0)
+hsmooth : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (F.H ∘ ⇑K) (F.Omega ×ˢ ball 0 F.rho)
+hzero : ∀ z ∈ F.Omega, (F.H ∘ ⇑K) (z, 0) = d z
+hrank : ∀ p ∈ F.Omega ×ˢ ball 0 F.rho, Injective ⇑(mfderiv% (F.H ∘ ⇑K) p)
+F' : FreeImmersion d S
+hH : F'.H = F.H ∘ ⇑K
+hΩ : F'.Omega = F.Omega
+hρ : F'.rho = F.rho
+hcols :
+  ∀ (i : Fin 2) (z : ℂ) (hz : z ∈ F.Omega),
+    F'.v i z = (tangentTransport ⋯) ((mfderiv% (F.H ∘ ⇑K) (z, 0)) (0, Complex.basisOneI i))
+hc : ∀ (j : Fin 2), ∀ z ∈ F.Omega, F'.v j z = (mfderiv% (F.H ∘ ⇑K) (z, 0)) (0, Complex.basisOneI j)
+V : Set ℂ
+hV : IsOpen V
+hfront : frontier S ∩ F.Omega ⊆ V
+hVF : V ⊆ F.Omega
+hid : ∀ z ∈ V, ∀ (w : ℂ), K (z, w) = (z, w) ∧ (Diffeomorph.symm K) (z, w) = (z, w)
+heq : ∀ z ∈ V, ∀ (w : ℂ), (F.H ∘ ⇑K) (z, w) = F.H (z, w)
+j : Fin 2
+z : ℂ
+hz : z ∈ V
+hnear : F.H ∘ ⇑K =ᶠ[𝓝 (z, 0)] F.H
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient d z)
+hb : ∀ (i : Fin 2), b i = Submodule.Quotient.mk (F.v i z)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hL : mfderiv% F.H (z, 0) = ↑L
+ha : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+hw : ∀ (w : ℂ), L (0, w) = (frameColumn fun i => F.v i z) w
+⊢ (↑(tangentSpaceCast JFour (F.H (z, 0)) ((F.H ∘ ⇑K) (z, 0))) ∘SL ↑L) (0, Complex.basisOneI j) = F.v j z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑L
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (ℂ × ℂ) instTopologicalSpaceProd
+      Prod.instAddCommMonoid (TangentSpace JFour (d z)) (instTopologicalSpaceTangentSpace JFour (d z))
+      (instAddCommGroupTangentSpace JFour (d z)).toAddCommMonoid Prod.instModule (instModuleTangentSpace JFour (d z))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace (IPlane.prod IPlane) (z, 0)) (instTopologicalSpaceTangentSpace (IPlane.prod IPlane) (z, 0))
+      (instAddCommGroupTangentSpace (IPlane.prod IPlane) (z, 0)).toAddCommMonoid (TangentSpace JFour (F.H (z, 0)))
+      (instTopologicalSpaceTangentSpace JFour (F.H (z, 0)))
+      (instAddCommGroupTangentSpace JFour (F.H (z, 0))).toAddCommMonoid
+      (instModuleTangentSpace (IPlane.prod IPlane) (z, 0)) (instModuleTangentSpace JFour (F.H (z, 0)))
+  in the application
+    ↑(tangentSpaceCast JFour (F.H (z, 0)) ((F.H ∘ ⇑K) (z, 0))) ∘SL ↑L
+'Poincare4D.ActualSourceNormalTransport.sourceNormalTransportTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

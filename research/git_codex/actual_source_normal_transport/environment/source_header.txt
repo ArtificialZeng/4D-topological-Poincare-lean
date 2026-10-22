@@ -1,0 +1,26 @@
+import SourceNormalTransportTarget
+import NativeSourceAdapter
+import FrameThickeningColumns
+import FrameThickeningQuotient
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Metric Topology Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualSourceNormalTransport
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualImmersionSelfPairs
+open ActualGlobalPlumbingCompatibility OriginalRawGenericWhitneyFilling
+open ActualSupportedPlumbingIsotopy ActualSelectedPrescribedSigns
+open ActualRelativeGermFinite ActualGlobalSourceNormalization ActualDoublePointPlumbing
+
+
+open ActualSourceNormalTransportSpec ActualFrameFromThickening ActualDoublePointNormalForm
+open CoreReembedding.WhitneyGeneralPosition ActualImmersedNormalThickening
+set_option linter.style.haveILetI false
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+  {d : ℂ→X} {S : Set ℂ}
+
