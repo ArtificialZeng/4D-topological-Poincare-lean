@@ -1,0 +1,57 @@
+def Poincare4D.RelativeMarkedTrace.cutCellDomeTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  ∀ (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) (c ε : ℝ)
+    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (p : Poincare4D.AllStrataCommonCut.InteriorAt c)
+    (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+    T.cellMap (Sum.inl p) q ∈ range (Poincare4D.SingleCrossingThickOverlap.domeHandle (F.interior.D ↑p)) ∧
+      T.cellMap (Sum.inl p) q ∈ range (Poincare4D.ProperMorseHandleAttachment.closedHandle (F.interior.D ↑p))
+def Poincare4D.RelativeMarkedTrace.CrossingFreeFaceLevel : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    (c ρ : ℝ) →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ) →
+                        ↑(A.cut.lowerSet ∪ range A.cut.allCellMap) ≃ₜ ↑{x | g x ≤ c + A.b / 4} →
+                          Poincare4D.AllStrataCommonCut.InteriorAt c → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c ρ A e p =>
+  ∀ q ∈ Poincare4D.RelativeMarkedTrace.cutFreeFace F c p, g ↑(e ⟨A.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩) = c + A.b / 4
+def Poincare4D.RelativeMarkedTrace.FreeFaceTubeCorrection : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    (c ρ : ℝ) →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ) →
+                        {c' : ℝ} →
+                          (D₂ :
+                              DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+                                Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c'
+                                Poincare4D.ProperMorseHandleCharts.fiveModel g) →
+                            ℝ →
+                              A.cut.adjunction ≃ₜ
+                                  ↑{x | g x ≤ c' + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2} →
+                                Poincare4D.AllStrataCommonCut.InteriorAt c → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c ρ A {c'} D₂ ε H p =>
+  ∃ J κ,
+    0 < κ ∧
+      κ < Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ∧
+        (∀ (y : ↑{x | g x ≤ c' + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2}),
+            g ↑y ≤ c + A.b / 4 - ε → J y = y) ∧
+          (fun q => ↑(J (H (A.cut.cellCopy ⟨Sum.inl p, q⟩)))) '' Poincare4D.RelativeMarkedTrace.cutFreeFace F c p =
+            (fun w => ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂ w)) '' {w | ‖↑w.1‖ ≤ κ}
