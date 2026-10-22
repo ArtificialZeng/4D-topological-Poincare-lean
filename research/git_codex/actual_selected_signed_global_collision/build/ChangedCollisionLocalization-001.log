@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:34:4: error: Type mismatch: After simplification, term
+  have this := ⟨mem_ball_self hε, mem_ball_self hε⟩;
+  this
+ has type
+  @Membership.mem (ℂ × ℂ) (Set ActualRelativeGermPlumbing.Ambient) Set.instMembership (branchRoom ε ε) (0, 0)
+but is expected to have type
+  @Membership.mem (ℂ × ℂ) (Set (ℂ × ℂ)) Set.instMembership (ball 0 ε ×ˢ ball 0 ε) (0, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:70:42: error: Type mismatch: After simplification, term
+  hq
+ has type
+  pq ∈ Prod.snd ⁻¹' {x | centeredCore y ε x}
+but is expected to have type
+  centeredCore y ε pq.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:71:13: error: Type mismatch: After simplification, term
+  hp
+ has type
+  pq ∈ Prod.fst ⁻¹' {x_1 | centeredCore x ε x_1}
+but is expected to have type
+  centeredCore x ε pq.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:90:27: error: Application type mismatch: The argument
+  hcf
+has type
+  ContinuousAt Prod.fst ((x, 0), y, 0)
+but is expected to have type
+  ContinuousAt (Prod.mk x) 0
+in the application
+  ContinuousAt.comp hcx hcf
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:90:49: error: Application type mismatch: The argument
+  hcs
+has type
+  ContinuousAt Prod.snd ((x, 0), y, 0)
+but is expected to have type
+  ContinuousAt (Prod.mk y) 0
+in the application
+  ContinuousAt.comp hcy hcs
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_signed_global_collision/source/ChangedCollisionLocalization.lean:93:22: error: Application type mismatch: The argument
+  ContinuousAt.preimage_mem_nhds hc (IsOpen.mem_nhds hopen hn)
+has type
+  (fun x_1 => (((fun p => Tn.H (C p)) ∘ Prod.mk x) x_1, ((fun p => Tn.H (C p)) ∘ Prod.mk y) x_1)) ⁻¹' {p | p.1 ≠ p.2} ∈
+    𝓝 0
+but is expected to have type
+  ?m.1041 ∈ 𝓝 ((x, 0), y, 0)
+in the application
+  mp_mem (ContinuousAt.preimage_mem_nhds hc (IsOpen.mem_nhds hopen hn))
+'Poincare4D.ActualSelectedSignedGlobalCollision.compact_changed_collision_core' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
