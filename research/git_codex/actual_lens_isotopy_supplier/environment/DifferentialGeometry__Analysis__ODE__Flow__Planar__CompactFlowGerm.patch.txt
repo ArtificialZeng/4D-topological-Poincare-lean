@@ -1,0 +1,14 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean
++++ /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/CompactFlowGerm.lean
+@@ -87,8 +87,9 @@
+     have hval : (((ContinuousLinearMap.apply ℝ E) x) ∘SL
+         (NormedSpace.exp (t • X) • (1 : ℝ →L[ℝ] ℝ).smulRight X)) 1 =
+         X (NormedSpace.exp (t • X) x) := by
+-      simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.apply_apply, smul_apply,
+-        ContinuousLinearMap.smulRight_apply, one_apply_eq_self, one_smul, smul_eq_mul]
++      change (NormedSpace.exp (t • X) • ((1 : ℝ) • X)) x =
++        X (NormedSpace.exp (t • X) x)
++      simp only [one_smul, smul_eq_mul]
+       rw [← mul_apply_eq_comp, ((Commute.refl X).smul_left t).exp_left.eq, mul_apply_eq_comp]
+     have hd := hc.hasDerivAt
+     rw [hval] at hd

@@ -1,0 +1,18 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Analysis/ODE/Flow/Planar/LinearGermRealization.lean
++++ /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_isotopy_supplier/dependency_sources/DifferentialGeometry/Analysis/ODE/Flow/Planar/LinearGermRealization.lean
+@@ -27,9 +27,12 @@
+   refine RealizesGerm.congr ?_ (realizesGerm_matEnd_planeFlip hij)
+   funext x
+   rw [planeFlipM_eq_one_sub_two_smul_planeProjM hij, matEnd_sub, matEnd_one, matEnd_smul]
+-  simp only [sub_apply, add_apply, one_apply_eq_self, two_smul]
+-
+-def signPairs {α : Type*} : List α → List (α × α)
++  simp only [sub_apply, one_apply_eq_self, two_smul]
++  change x - (matEnd (planeProjM i j) x + matEnd (planeProjM i j) x) =
++    x - ((2 : ℝ) • matEnd (planeProjM i j) x)
++  rw [two_smul]
++
++noncomputable def signPairs {α : Type*} : List α → List (α × α)
+   | [] => []
+   | [_] => []
+   | a :: b :: l => (a, b) :: signPairs l
