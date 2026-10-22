@@ -1,0 +1,18 @@
+# Actual relative smooth source saturation
+
+Task ID: CX-CODEX2-RELATIVE-SMOOTH-SOURCE-SATURATION.
+Owner: SAME Codex C2 subscription session and /Users/zeng/Lean4D-worktrees/codex-2.
+NEW exclusive scope research/git_codex/relative_smooth_source_saturation/.
+Predecessor actual_round_lens_source is host committed0d80b748c2fcff692c7b88079ed5c31b8b0818d9; old runner79369 returned success. Do not modify or repeat it. No Git or other worktree writes/new models/public push; root will host seal exact manifest.
+
+Prove Poincare4D.NativeInteriorWorkingRegion.sourceSaturationTarget from the immutable SourceSaturationTarget.lean in THIS Git packet. SHA256543966e4b24730f15ee53cb17b654c2fc558441586ee2e00efd511eda2b91b6f; original SourceSaturationTarget-003 genuinely compiled. Export sourceSaturationTarget_holds and literal expanded raw theorem. First copy unchanged Target and build/freeze before proof. Never assume a successful sigma, radial cutoff with all desired conclusions, a supplied diffeomorphism or false global injectivity.
+
+Exact objective: for every real R>1, construct an actual globally C-infinity sigma:Complex→Complex with |sigma z|<R everywhere, identity on an open disk of radius1+epsilon for epsilon>0, and |z|>1 implies |sigma z|>1. No global embedding/properness or derivative rank outside the original disk is requested. It fixes EVERY original closed-unit-disk point and its open germ, and cannot create new corner preimages outside that disk.
+
+Actual consumer: root's prepared round disk (proofc00b3a4821f36d7db8d751e3fc68e79e31359f0f) has whole closed-disk image in intrinsicInterior from ProtectedGenericDisk.interior_target plus RoundTransportGeometry.source_mem. The interior-workspace author proves continuity gives an R>1 margin. Composing with your sigma puts the ENTIRE auxiliary plane map in that genuine boundaryless working region while keeping the original disk, boundary, tangent data, finite exceptional set and Start/Exit germs. This is the concrete missing full-domain input to NoncompactFiniteRegularClearing, shared by actual Whitney/Casson finite moves. Do not implement its atlas/lift/geometry; another author owns it.
+
+Viable construction (not an extra premise): choose1<a<b<R². Let smooth chi(s) be0 for s≤a,1 for s≥b, values[0,1]. For s=|z|² set sigma z = sqrt(1-chi(s)+chi(s)*a/s) times z, with its locally constant extension coefficient1 near0. Its norm² is (1-chi(s))*s+chi(s)*a. For s≥b this is a; for1<s<b it stays strictly between1 andR². Coefficient is positive, globally smooth because cutoff vanishes near0. Use actual Mathlib cutoff APIs or a simpler faithful construction. Smoothness of norm² may use re²+im². No global injectivity is needed. Read only direct smooth-cutoff/sqrt/norm APIs and this statement, not project history.
+
+Reuse your existing official435 actual_round_lens_source environment/build.py into the new scope, set actual scope/purpose and prepend only new objects. Target imports only Mathlib; don't rebuild dependencies. All runs retain original source snapshots and logs, 240-second/5GiB per-build watchdog; task bounded1800seconds. Existing subscription/proxy only, no paid API/account/security changes.
+
+Checkpoints: actual smooth bounded radial primitive; identity on a specified open disk and outside-unit norm lower bound; full frozen target + literal raw consumer + all-owned generated/private std3/safety. If useful also prove exact corner preimage equality as consumer, but only after the full target. Deliver true source/receipts/report/handoff/precise manifest, no object/cache bulk. Ordinary failed proofs are not auth faults; no sorry/admit/newaxiom/unsafe success. Original theorem not claimed completed.
