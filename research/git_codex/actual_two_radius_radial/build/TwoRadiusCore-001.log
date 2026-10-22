@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:14:23: error: Type mismatch
+  Continuous.smul continuous_const continuous_id
+has type
+  Continuous ((fun x => ?m.47) • id)
+but is expected to have type
+  Continuous fun z => s⁻¹ • z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:11:32: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne_of_gt hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:12:33: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [ne_of_gt hs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:18:2: error: 'change' tactic failed, pattern
+  ‖s • z‖ = ?m.23
+is not definitionally equal to target
+  ‖(scaleHomeomorph s hs) z‖ = s * ‖z‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:50:4: error: 'change' tactic failed, pattern
+  T (scale b B • 0) = 0
+is not definitionally equal to target
+  ψ 0 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:61:4: error: 'change' tactic failed, pattern
+  T (scale b B • star z) = star (T (scale b B • z))
+is not definitionally equal to target
+  ψ (star z) = star (ψ z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:67:6: error: Tactic `rfl` failed: The left-hand side
+  L z
+is not definitionally equal to the right-hand side
+  scale b B • z
+
+case refine_5
+hT : RadialThreshold.radialThresholdTarget
+b a B A : ℝ
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+hs : 0 < scale b B
+hk : 0 < slope b a B A
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B (slope b a B A) z
+hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / slope b a B A) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + slope b a B A * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := scaleHomeomorph (scale b B) hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+z : ℂ
+hz : ‖z‖ ≤ b
+⊢ L z = scale b B • z

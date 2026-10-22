@@ -1,0 +1,86 @@
+{
+  "task": "DS-206-RADIAL-THRESHOLD-HOMEOMORPH",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY",
+  "theorem": "Poincare4D.RadialThreshold.radialThresholdTarget_holds",
+  "frozen_target": {
+    "source": "RadialThresholdTarget.lean",
+    "sha256": "b3204bb0c509f65a122546fdca28832e3635c897e1f2520c48cd0546b1f8ab44",
+    "unchanged": true,
+    "successful_receipt": "build/RadialThresholdTarget-002.json",
+    "retained_failed_receipt": "build/RadialThresholdTarget-001.json"
+  },
+  "modules": [
+    "RadialThresholdTarget",
+    "RadialThreshold",
+    "RadialThresholdConsumers",
+    "AuditRadialThreshold"
+  ],
+  "construction": {
+    "map": "thresholdMap c k z = (k + (1-k)*c / max c ‖z‖) • z",
+    "inverse": "thresholdMap c (1/k)",
+    "homeomorphism": "Poincare4D.RadialThreshold.thresholdHomeomorph",
+    "exact_inverse_laws": [
+      "thresholdMap_leftInverse",
+      "thresholdMap_rightInverse"
+    ]
+  },
+  "public_api": [
+    "thresholdHomeomorph",
+    "thresholdHomeomorph_apply",
+    "thresholdHomeomorph_symm_apply",
+    "thresholdHomeomorph_fixed",
+    "thresholdHomeomorph_outer_norm",
+    "thresholdHomeomorph_zero",
+    "thresholdHomeomorph_commutes_conj"
+  ],
+  "consumer": {
+    "source": "RadialThresholdConsumers.lean",
+    "theorem": "radialThresholdTarget_expanded",
+    "copies_original_forall_body": true,
+    "uses_main_alias_only": false
+  },
+  "verification": {
+    "environment": "official Lean 4.35.0 via build.py and environment.json",
+    "successful_receipts": {
+      "RadialThresholdTarget": "build/RadialThresholdTarget-002.json",
+      "RadialThreshold": "build/RadialThreshold-001.json",
+      "RadialThresholdConsumers": "build/RadialThresholdConsumers-001.json",
+      "AuditRadialThreshold": "build/AuditRadialThreshold-001.json"
+    },
+    "audit": {
+      "count": 22,
+      "modules": {
+        "RadialThresholdTarget": 2,
+        "RadialThreshold": 19,
+        "RadialThresholdConsumers": 1
+      },
+      "marker": "UNIQUE_ALL_OWNED_PRIVATE_GENERATED_STD3_SAFETY_PASS"
+    },
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "sorry_free": true,
+    "new_mathematical_axioms": false
+  },
+  "remaining_work": {
+    "two_radius_psi_assembly": false,
+    "original_signed_plumbing_comparison": false,
+    "plumbing_sources_altered": false,
+    "original_four_dimensional_poincare_complete": false,
+    "human_semantic_review": "NOT_REVIEWED"
+  },
+  "constraints_observed": {
+    "git_actions": "none",
+    "model_or_provider_actions": "none",
+    "reference_imports_or_rebuilds": "none",
+    "scope": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-206-radial-threshold/",
+    "scratch_lean_in_scope": false
+  },
+  "next_step": "Root consumes thresholdHomeomorph in the separate exact two-radius original signed plumbing comparison; final four-dimensional theorem and Casson standardness remain incomplete.",
+  "finalization": {
+    "command": "python3 finalize.py",
+    "output": "READY_FOR_COMMIT.json"
+  }
+}
