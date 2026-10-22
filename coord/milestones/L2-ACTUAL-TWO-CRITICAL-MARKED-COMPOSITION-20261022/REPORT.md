@@ -1,0 +1,13 @@
+# N3 same-W marked composition: independent scoped PASS
+
+Codex root reviewed Claude author source snapshot47b356333 (proof f63b51e00), candidate importd3d942d1c. Read complete CompositionTarget187lines and Composition170lines, expanded consumer/gate, selected official435 receipts, original OriginalMorseData fields and named supplier signatures.
+
+- SAME W=CappedCylinder U, g and JointFamily F retained. Original smooth proper Morse/regular-end data, indices2/3, actual AdjacentGap and dome placement s<c3 remain explicit. This theorem does not produce those global original-theorem inputs. No successful crossing, flow, meridian, singleton or cancellation input is hidden.
+- N1/N2 genuinely produce C2/C3. The positive min(eta3,c3-s) width gives b3<=c3-s, s<lowerCut and s<=c3-b3, exactly the later C3 deep-cut condition.
+- B3 is newly produced inside the actual gap; its vector field/flow is never equated to independently chosen B2. L is the actual composition H2.trans(collarHomeo B3), with genuine inverse, both end laws and identity below s-epsilon. The lift/drop formulas have the correct time signs.
+- The iterated adjunction retains ALL C3 cells and original C2 attachment space, using C3.attaching transported by L.symm. Generic adjunctionHomeoOfLowerEquiv has the right lower and cell generator equations. Incoming gluing is the actual quotient relation, not an assumed injection.
+- BOTH full Theta2/Theta3 forward/inverse parameter markings survive. Actual incoming radius is R3*cut.s3, not outgoing sqrt(3b2/4). Source incoming face sits at lowerCut; corners after the full crossing sit at upperCut. Neither target nor proof confuses these. Forward B3 time is s-lowerCut and return time lowerCut-s in the descending-flow convention.
+
+Target001/Composition001/GateTC2-001 all match exact source, Git snapshot, source-snapshot/log/environment/output hashes, exit0 and zero warnings/errors. Gate reads private/generated declarations and rejects nonstd axioms, owned axioms, unsafe, partial and implementedBy. ALL94=11new+83reused; not94 new results. Eight named direct consumed objects match first LEAN_PATH resolution and author hashes. Inherited source-receipt history is not re-audited here; no fresh compile or bank rehash was performed. Kernel evidence is author official build, with independent semantic review.
+
+Accepted ONLY the exact conditional original-data N3 assembly. N5 singleton incidence, N4 full-tube meridian normalization, N6 cancellation, SAME-W product and Freedman Poincare remain OPEN. Older attaching tubes at c3-handleHeight must not be substituted for the actual N3 incoming tube at c3-b3/4. Full original human expert semantic certification NOT_REVIEWED.
