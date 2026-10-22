@@ -1,0 +1,28 @@
+# HANDOFF — CL-ACTUAL-TWO-CRITICAL-MARKED-COMPOSITION (N3)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `ff6bf3283`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_two_critical_marked_composition/`.
+- **Commits.**
+  - `38e674107`: target freeze (`814ac24b…`).
+  - `f63b51e00`: N3 proof and GateTC2-001.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only): **`Poincare4D.ActualTwoCriticalComposition.twoCriticalMarkedCompositionTarget_holds`**. From original data at adjacent `c₂ < c₃`, with `p₂` (index 2, `s < c₃`), `p₃` (index 3) and any widths:
+  - the N1 crossing `C₂` with its own band `B₂` and trace `H₂`;
+  - the N2 crossing `C₃` at width `min η₃ (c₃ − s)`, so `s < C₃.lowerCut` and `s ≤ c₃ − b₃`;
+  - a separately chosen band `B₃` in the same gap;
+  - `L = (B₃ collar) ∘ H₂ : C₂.adjunction ≃ₜ C₃.lowerSet`;
+  - the iterated adjunction `AdjunctionSpace C₃.inclusion (L.symm ∘ C₃.attaching)`, with ALL `C₃` cells, and `Φ` onto `{g ≤ C₃.upperCut}` through `adjunctionHomeoOfLowerEquiv` and `C₃.homeo`;
+  - the deep, ends and low-part laws;
+  - marking 1 (N1 belt tube) and marking 2 (N2 attaching tube), pointwise through `Θ₂`, `Θ₃`;
+  - the corner caution.
+- **Gate.** GateTC2-001: ALL94 over six owned modules (N2 and N1 re-audited), std3/safety, zero warnings. It includes the expanded ORIGINAL-data consumer.
+- **Read first.** `REPORT.md` (construction table, laws, N4/N5/N6 statements), `source/CompositionTarget.lean`, `build/GateTC2-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N5: Whitney/DET singleton incidence (an input).
+  - N4: the meridian reparametrization at level `s` (depends on N5).
+  - N6: M3 and the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Earlier frozen targets are unchanged.
