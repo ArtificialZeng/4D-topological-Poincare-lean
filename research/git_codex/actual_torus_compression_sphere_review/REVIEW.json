@@ -1,0 +1,153 @@
+{
+  "schema": "bounded-independent-module-review-v1",
+  "reviewed_at": "2026-10-22T06:01:45.538228+00:00",
+  "verdict": "SCOPED_PASS_ACTUAL_CONTINUOUS_TORUS_COMPRESSION_SPHERE",
+  "independent_of_mathematical_author": true,
+  "author_scope": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere",
+  "review_write_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_torus_compression_sphere_review",
+  "reported_author_commit": "ac7a34d72",
+  "reported_contract_integration": "6b53e1519",
+  "git_queried": false,
+  "material_defects": [],
+  "frozen_target_sha256": "f6f88ffb066821c79f1aecf9e81e01e1d00cedd95d285a197a3a725d1481b002",
+  "targets": [
+    "Poincare4D.CompressionSphere.genericCompressionTarget",
+    "Poincare4D.CompressionSphere.genericFromNullTarget",
+    "Poincare4D.CompressionSphere.actualCompressionTarget"
+  ],
+  "proofs_at_exact_frozen_types": [
+    "Poincare4D.CompressionSphere.genericCompression_holds",
+    "Poincare4D.CompressionSphere.genericFromNull_holds",
+    "Poincare4D.CompressionSphere.actualCompression_holds"
+  ],
+  "raw_inputs": [
+    "SAME original T",
+    "NoTerminalVertices T",
+    "SAME v",
+    "SAME j",
+    "arbitrary chosen beta:Circle"
+  ],
+  "desired_cap_sphere_nullity_extension_raw_input": false,
+  "semantic_checks": {
+    "same_actual_innerTorPoint_and_beta": "PASS",
+    "actual_complement_and_whole_homotopy_range": "PASS_RELATIVE_TO_EXACT_UPSTREAM_TYPE",
+    "all_loop_pi1_applied_internally_to_actual_cut_generator": "PASS_RELATIVE_TO_EXACT_UPSTREAM_TYPE",
+    "genuine_cap_exact_boundary_from_SphereFilling": "PASS",
+    "source_is_existing_unit_sphere_R3": "PASS",
+    "cap_closed_disk_bounds_poles_included": "PASS",
+    "normalization_nonzero_on_closed_cylinder": "PASS",
+    "finite_closed_cover_all_seams": "PASS",
+    "both_poles_and_both_cap_equations": "PASS",
+    "full_torus_cylinder_coverage": "PASS",
+    "strict_open_cylinder_coverage_off_beta": "PASS",
+    "actual_open_cylinder_injection": "PASS_RELATIVE_TO_EXACT_UPSTREAM_COLLAR_INJECTION",
+    "nonconstant_map": "CONSEQUENCE_OF_INJECTION_ON_DISTINCT_EQUATORIAL_POINTS",
+    "same_innerOpenPoint_zero_section": "PASS_RELATIVE_TO_EXACT_UPSTREAM_CHART_TYPE",
+    "topological_chart_implies_smooth": "NOT_CLAIMED"
+  },
+  "evidence": {
+    "selected_receipts": [
+      "CompressionSphereTarget-001",
+      "CompressionSphere-001",
+      "ActualCompression-001",
+      "ChartReadout-001",
+      "AuditCompressionSphere-002"
+    ],
+    "final_gate_receipt": {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere/build/AuditCompressionSphere-002.json",
+      "sha256": "f376f2ee7fd6f273a655cde4261b217b60c3568c5e177d0ff9afe237421f8679",
+      "size": 2024
+    },
+    "final_gate_source": {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere/source/AuditCompressionSphere.lean",
+      "sha256": "e96df09493bb1a41cb613447e89c243fed65980fdb0deaf0c0b861c4ea590184",
+      "size": 6660
+    },
+    "final_gate_log": {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere/build/AuditCompressionSphere-002.log",
+      "sha256": "84306ff36bd80fe1b571bbeee8c693705cdf5660919d8d5912b7ee78b2182ce6",
+      "size": 8240
+    },
+    "final_gate_object": {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere/objects/AuditCompressionSphere.olean",
+      "sha256": "d430bce9a4b06abdf97a1a30e4c0d5bdfd23493f8f520bb4a98bf19461321c44",
+      "size": 109792
+    },
+    "all_owned_count": 76,
+    "module_counts": {
+      "CompressionSphereTarget": 24,
+      "CompressionSphere": 43,
+      "ActualCompression": 8,
+      "ChartReadout": 1
+    },
+    "private_count": 0,
+    "generated_internal_count": 28,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "raw_consumer": "Poincare4D.CompressionSphereAudit.exact_raw_compression_sphere",
+    "raw_consumer_separately_std3_safety_checked": true,
+    "raw_consumer_counted_in_ALL76": false,
+    "selected_warning_count": 1,
+    "warnings": [
+      {
+        "receipt": "CompressionSphere-001",
+        "text": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_torus_compression_sphere/source/CompressionSphere.lean:133:57: warning: Variable name `p` is not explicitly referenced."
+      }
+    ],
+    "final_gate_warning_count": 0,
+    "receipted_attempt_count": 6,
+    "receipted_failure_count": 0,
+    "historical_Audit001_object_superseded": true,
+    "unreceipted_probe_certified": false,
+    "source_snapshot_log_current_object_environment_bindings": "PASS",
+    "local_build_chronology": "PASS"
+  },
+  "provenance_qualifications": [
+    "Legacy receipts do not archive environment or wrapper snapshots/hashes",
+    "Compiler pathname is recorded historically; binary hash is a current review-time pin",
+    "Current environment hashes agree with every selected receipt",
+    "Audit001 old same-named object superseded normally by Audit002; old object bytes not claimed present",
+    "Unreceipted scratch probe reported by author is not certified",
+    "No author final manifest or supplier-pins inventory present"
+  ],
+  "upstream_review_boundary": {
+    "product110_semantic_proof": "NOT_REVIEWED",
+    "interior_torus_pi1_transport_semantic_proof": "NOT_REVIEWED",
+    "scope": "Exact relied types and selected source/object/receipt bindings only",
+    "first_resolutions": 9,
+    "matching_source_object_supplier_receipts": 6
+  },
+  "important_nonclaims": [
+    "Both poles map to same F(0)",
+    "Both caps are same map F, not separated parallel copies",
+    "No full-sphere embedding, immersion or orientation",
+    "No nonzero pi2 class or algebraic dual"
+  ],
+  "remaining_geometry": [
+    "compatible oriented smooth ambient four-manifold structure",
+    "relative cap smoothing and generic immersion with seam compatibility",
+    "normal framing and separated parallel caps",
+    "actual immersed surface d and one transverse torus incidence",
+    "signed intersection and Whitney-pairing algebraic-dual argument"
+  ],
+  "actions_not_performed": [
+    "Lean compilation",
+    "dependency rebuild",
+    "full bank hashes",
+    "Git",
+    "new models or agents",
+    "foreign writes"
+  ],
+  "outputs_only": [
+    "REPORT.md",
+    "REVIEW.json",
+    "SOURCE_BINDINGS.json",
+    "MANIFEST.json"
+  ],
+  "source_bindings_sha256": "229c07e9b7dcd38541a8134d079c66f0754b25d7f672bc92601923023754d7ee",
+  "report_sha256": "521213293014d2f417bb76177a85f86a7c25fa023a7bde3e0ea3d8cdb9f433e5",
+  "human_full_original_theorem_semantics": "NOT_REVIEWED"
+}
