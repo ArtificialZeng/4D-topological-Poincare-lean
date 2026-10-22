@@ -1,0 +1,66 @@
+{
+  "task": "DS-213-LOOP-RATIO-WINDING",
+  "status": "AUTHOR_COMPILED_EXACT_STD3_SAFETY",
+  "mathematical_author": "DeepSeek",
+  "target_frozen_by": "Codex",
+  "theorem": "Poincare4D.ActualLoopRatioWinding.loopRatioWindingTarget_holds",
+  "frozen_target": "Poincare4D.ActualLoopRatioWinding.loopRatioWindingTarget",
+  "authored_files": [
+    "LoopRatioCore.lean",
+    "REPORT.md",
+    "HANDOFF.json"
+  ],
+  "successful_receipts": [
+    "build/LoopRatioCore-001.json",
+    "build/LoopRatioConsumers-001.json",
+    "build/AuditLoopRatio-001.json"
+  ],
+  "inherited_target_receipt": "build/LoopRatioTarget-001.json",
+  "target_receipt_sha256": "ef017885212d6b6bc91b52fc0d7a272bfe811ba5f9df9ad387d2dff5fa12427f",
+  "target_recompiled_or_modified": false,
+  "all_owned": 9,
+  "owned_modules": {
+    "LoopRatioTarget": 6,
+    "LoopRatioCore": 1,
+    "LoopRatioConsumers": 2
+  },
+  "audit_owned_declarations": 0,
+  "private_count": 0,
+  "internal_generated_count": 3,
+  "accepted_receipt_warning_count": 0,
+  "axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "forbidden_declarations_present": false,
+  "sorry_free": true,
+  "exact_frozen_main_and_expanded_types": true,
+  "compiled_source_sha256": {
+    "LoopRatioTarget.lean": "195b85f7c6d8c236dabbe6c98541f6f723a75d1b2a7ee45313ec6df2a8c8c7c9",
+    "LoopRatioCore.lean": "f73b34ca5f5acd55cee85f249b7dd3f64a2e6c0182863fda2a997853e48552b8",
+    "LoopRatioConsumers.lean": "5c5126f4fe4f210f6bd1395d835e83c468edfcd4e7a4a9febbc789a540efb7f2",
+    "AuditLoopRatio.lean": "0cf0d11143a3e04d6eae096c0190981443061e108443e45eaa4aeb8d6b74aaee"
+  },
+  "environment_sha256": "75a7df14b503df834aab26d54ca8dcfb2137f6c3833e6259228021158f1fe24e",
+  "proof_route": [
+    "The value clause is definitional rfl for the literal pointwise NEW/OLD division.",
+    "ContinuousMap.ext and Subtype.ext prove loopProduct (loopQuotient c' c) c = c' pointwise using div_mul_cancel₀ _ (c u).property.",
+    "The existing integerWinding_loopProduct theorem is applied to those exact loops and rewritten by that equality; integer subtraction gives the winding difference.",
+    "Equal loops give div_self (c u).property pointwise, hence loopQuotient c c = unitLoop.",
+    "The nonzero constant-loop clause reuses ActualFramingCoordinateNaturality.integerWinding_const.",
+    "Pointwise equal loops give quotient value 1 by congrArg Subtype.val and div_self."
+  ],
+  "limits": [
+    "Only literal quotient-loop winding algebra is proved here.",
+    "No original geometric coordinate identification is claimed.",
+    "No prescribed section comparison, relative Euler excision, or global framing comparison is claimed.",
+    "No Casson standardness, DET, handle cancellation, or original Poincare completion is claimed."
+  ],
+  "original_poincare_complete": false,
+  "human_semantic_review": "NOT_REVIEWED",
+  "commit_sha": null,
+  "commit_sha_note": "No commit SHA is fabricated. The existing finalize.py writes READY_FOR_COMMIT.json with the source/object/receipt manifest after this handoff.",
+  "finalization": "Run python3 finalize.py from this directory after this handoff; FINAL_VERIFICATION.json and READY_FOR_COMMIT.json are authoritative.",
+  "attribution": "Codex froze the immutable target, expanded consumer, audit and harness; DeepSeek authored only the literal New/Old quotient-loop winding proof and this report/handoff."
+}
