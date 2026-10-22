@@ -1,3 +1,12 @@
+# Actual checkpoint — 2026-10-22T18:43:49.495593+00:00
+
+Original theorem INCOMPLETE. Root original same-Z prescribed normal thickening assembly ea89240a5 passed exact target/raw and ALL10 std3/safety; scoped review98682c14e with author-overlap disclosure. Same disk carries the original zero correction, full incidence ledger, genuine collar, canonical boundary class and actual prescribed normal tube. Embedded/disjoint disks, DET, infinite Casson standardness and same-W cancellation/product remain unproved.
+
+C1 actually running SAME-H nonlinear plumbing PID45161; C2 actually running original native signed crossings PID45162, both gpt-6.1-sol. Target/source activity observed, not mere READY. Claude Casson incoming seam atlas has actual compilation; Claude-q marked whole-handle reparam has real source and target commit7e45450c3. C4 previous packet finished. DeepSeek DS213 is consumed, no active model call. Exact scopes in current task contracts; preserve existing writers.
+
+Historical percentages are unchanged planning estimates, not a new census. Detailed report: coord/milestones/PROGRESS-20261023-0242.md. No full-bank rebuild or original-theorem completion claim.
+
+---
 # Actual hard-chain checkpoint — 2026-10-22T18:00:52.459653+00:00
 
 Full original theorem INCOMPLETE. New original prescribed obstruction zero producer8aceb56e and Euler17dcf5d are actual compiled proofs, not assumed zero. Output is continuous nonzero quotient extension on the full original disk/physicalfrontier. Smooth full prescribed frame, embedded/disjoint Whitney disks, DET, infinite Casson standardness and actual cancellation/SAMEWproduct remain OPEN.
