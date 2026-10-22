@@ -1,0 +1,11 @@
+import NativeExitMain
+import OriginalExitTarget
+open scoped Manifold ContDiff
+#check IsDiffImmersionAt.comp
+#check IsDiffImmersionAt.comp_isLocalDiffeomorphAt_right
+#check ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_right
+#check Submodule.map_eq_bot_iff
+#check Submodule.ker_mkQ
+#check Poincare4D.ActualLowerWhitneyRepresentative.same_original_left_gamma_regular
+#check Poincare4D.ActualNativeStartData.sphereModelChange
+#check Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.left

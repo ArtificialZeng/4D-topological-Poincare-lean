@@ -1,0 +1,247 @@
+IsDiffImmersionAt.comp.{u, u_1, u_2, u_3, u_6, u_7, u_8, u_10, u_11, u_12} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {F : Type u_3} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_6} [TopologicalSpace H] {H' : Type u_7}
+  [TopologicalSpace H'] {G : Type u_8} [TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
+  {J : ModelWithCorners 𝕜 F G} {M : Type u_10} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_12} [TopologicalSpace N] [ChartedSpace G N] {f : M → M'}
+  {x : M} {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImmersionAt I I' f x) :
+  IsDiffImmersionAt I J (g ∘ f) x
+IsDiffImmersionAt.comp_isLocalDiffeomorphAt_right.{u, u_1, u_2, u_3, u_6, u_7, u_8, u_10, u_11, u_12} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_6}
+  [TopologicalSpace H] {H' : Type u_7} [TopologicalSpace H'] {G : Type u_8} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'} {J : ModelWithCorners 𝕜 F G} {M : Type u_10}
+  [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11} [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_12}
+  [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω} {f : M → M'} {x : M} (hf : IsDiffImmersionAt I I' f x) {g : M' → N}
+  (hg : IsLocalDiffeomorphAt I' J n g (f x)) (hn : n ≠ 0) : IsDiffImmersionAt I J (g ∘ f) x
+ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_right.{u_1, u_2, u_3, u_4, u_5, u_6, u_9, u_10}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_5}
+  [TopologicalSpace H] {H' : Type u_6} [TopologicalSpace H'] {I : ModelWithCorners 𝕜 E H}
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_9} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_10}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {n : ℕ∞ω} (e : E ≃L[𝕜] F) {f : M' → M} :
+  ContMDiff I' (I.transContinuousLinearEquiv e) n f ↔ ContMDiff I' I n f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_exit_data/source/ExitProbe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `HasDerivAt.fderiv`
+Submodule.map_eq_bot_iff.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {p : Submodule R M}
+  [RingHomSurjective σ₁₂] {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {e : M ≃ₛₗ[σ₁₂] M₂} :
+  Submodule.map (↑e) p = ⊥ ↔ p = ⊥
+Submodule.ker_mkQ.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] (p : Submodule R M) :
+  p.mkQ.ker = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_exit_data/source/ExitProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Submodule.finrank_bot`
+Poincare4D.ActualLowerWhitneyRepresentative.same_original_left_gamma_regular {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥O}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥Q}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b) {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  (E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR) (t : ℝ) :
+  t ∈ Set.Icc 0 1 → Function.Injective ⇑(mfderiv% γL t)
+Poincare4D.ActualNativeStartData.sphereModelChange.{u_1} {N : Type u_1} [TopologicalSpace N]
+  [ChartedSpace Poincare4D.ActualSmoothMorseNormalProducts.E2 N] :
+  N ≃ₘ⟮𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2), Poincare4D.ActualNativeStartData.sphereComplexModel⟯ N
+Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.left {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥O}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥Q}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b}
+  {C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.SameRichCollarGenericDisk.Plane}
+  (self : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk C F N) (t : ↑unitInterval) :
+  self.beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+    A.arcs.leftExtension ↑t
+structure Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥O}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥Q}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b}
+  (C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A) (F : C(Poincare4D.WholeWhitneyCollar.Lens, X))
+  (N : Set Poincare4D.SameRichCollarGenericDisk.Plane) : Type
+number of parameters: 17
+fields:
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.beta : ℂ → X
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.smooth : ContMDiff
+      Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour ∞ self.beta
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.rank : ∀
+      z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+      Function.Injective ⇑(mfderiv% self.beta z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.interior_target : ∀
+      z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+      Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (self.beta z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.transverse : Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse
+      self.beta (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.no_triples : Poincare4D.ActualFiniteTripleExclusion.selfTriples
+        self.beta (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) =
+      ∅
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pairs_finite : (Poincare4D.ActualImmersionSelfPairs.selfPairs
+        self.beta
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)).Finite
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pair_swap : Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution
+      self.beta (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.images_finite : (Poincare4D.ActualImmersionSelfPairs.doublePointImages
+        self.beta
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)).Finite
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.boundary_clean : ∀
+      z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' frontier Poincare4D.WholeWhitneyCollar.lens,
+      ∀ y ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+        self.beta z = self.beta y → z = y
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pairs_interior : Poincare4D.ActualImmersionSelfPairs.selfPairs
+        self.beta (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) ⊆
+      (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior Poincare4D.WholeWhitneyCollar.lens) ×ˢ
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior Poincare4D.WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.points : Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket
+      self.beta (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.centers_interior : ∀ (i : ↑self.points.representatives),
+      (↑↑i).1 ∈
+          interior (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) ∧
+        (↑↑i).2 ∈
+          interior (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.K : Set Poincare4D.SameRichCollarGenericDisk.Plane
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.compact_K : IsCompact self.K
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.frontier_K : frontier Poincare4D.WholeWhitneyCollar.lens ⊆
+      interior self.K
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.K_sub : self.K ⊆ N ∩ C.neighborhood
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.embedded_K : Topology.IsClosedEmbedding fun z => C.map ↑z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.eq_K : ∀ z ∈ self.K,
+      self.beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.eq_open : Set.EqOn
+      (self.beta ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm) C.map (interior self.K)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.left : ∀ (t : ↑unitInterval),
+      self.beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+        A.arcs.leftExtension ↑t
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.right : ∀ (t : ↑unitInterval),
+      self.beta
+          (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.upper ↑t)) =
+        A.arcs.rightExtension ↑t
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy : C(↑unitInterval ×
+        Poincare4D.WholeWhitneyCollar.Lens,
+      X)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy_ends : ∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+      self.homotopy (0, z) = F z ∧
+        self.homotopy (1, z) = self.beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm ↑z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy_fixed : ∀ (t : ↑unitInterval)
+      (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ interior self.K → self.homotopy (t, z) = F z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.native_plane : ∀ p ∈ interior self.K,
+      Poincare4D.SameRichCollarGenericDisk.NativeComparison
+        (self.beta ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm) C.map p
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.native_complex : ∀ p ∈ interior self.K,
+      Poincare4D.SameRichCollarGenericDisk.NativeComparison self.beta
+        (C.map ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates)
+        (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm p)
+constructor:
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.mk {X : Type} [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {r s : ℝ}
+    {O : TopologicalSpace.Opens X}
+    {T :
+      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+          r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+        Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥O}
+    {Q : TopologicalSpace.Opens X}
+    {S :
+      Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+          s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+        Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥Q}
+    {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+    {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+    {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b}
+    {C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+    {N : Set Poincare4D.SameRichCollarGenericDisk.Plane} (beta : ℂ → X)
+    (smooth : ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour ∞ beta)
+    (rank :
+      ∀ z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+        Function.Injective ⇑(mfderiv% beta z))
+    (interior_target :
+      ∀ z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+        Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (beta z))
+    (transverse :
+      Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse beta
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens))
+    (no_triples :
+      Poincare4D.ActualFiniteTripleExclusion.selfTriples beta
+          (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) =
+        ∅)
+    (pairs_finite :
+      (Poincare4D.ActualImmersionSelfPairs.selfPairs beta
+          (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)).Finite)
+    (pair_swap :
+      Poincare4D.ActualImmersionSelfPairs.ActualPairInvolution beta
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens))
+    (images_finite :
+      (Poincare4D.ActualImmersionSelfPairs.doublePointImages beta
+          (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens)).Finite)
+    (boundary_clean :
+      ∀ z ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' frontier Poincare4D.WholeWhitneyCollar.lens,
+        ∀ y ∈ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens,
+          beta z = beta y → z = y)
+    (pairs_interior :
+      Poincare4D.ActualImmersionSelfPairs.selfPairs beta
+          (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) ⊆
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior Poincare4D.WholeWhitneyCollar.lens) ×ˢ
+          (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior Poincare4D.WholeWhitneyCollar.lens))
+    (points :
+      Poincare4D.OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket beta
+        (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens))
+    (centers_interior :
+      ∀ (i : ↑points.representatives),
+        (↑↑i).1 ∈
+            interior (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens) ∧
+          (↑↑i).2 ∈
+            interior (⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates ⁻¹' Poincare4D.WholeWhitneyCollar.lens))
+    (K : Set Poincare4D.SameRichCollarGenericDisk.Plane) (compact_K : IsCompact K)
+    (frontier_K : frontier Poincare4D.WholeWhitneyCollar.lens ⊆ interior K) (K_sub : K ⊆ N ∩ C.neighborhood)
+    (embedded_K : Topology.IsClosedEmbedding fun z => C.map ↑z)
+    (eq_K : ∀ z ∈ K, beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z)
+    (eq_open : Set.EqOn (beta ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm) C.map (interior K))
+    (left :
+      ∀ (t : ↑unitInterval),
+        beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+          A.arcs.leftExtension ↑t)
+    (right :
+      ∀ (t : ↑unitInterval),
+        beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.upper ↑t)) =
+          A.arcs.rightExtension ↑t)
+    (homotopy : C(↑unitInterval × Poincare4D.WholeWhitneyCollar.Lens, X))
+    (homotopy_ends :
+      ∀ (z : Poincare4D.WholeWhitneyCollar.Lens),
+        homotopy (0, z) = F z ∧
+          homotopy (1, z) = beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm ↑z))
+    (homotopy_fixed :
+      ∀ (t : ↑unitInterval) (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ interior K → homotopy (t, z) = F z)
+    (native_plane :
+      ∀ p ∈ interior K,
+        Poincare4D.SameRichCollarGenericDisk.NativeComparison
+          (beta ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm) C.map p)
+    (native_complex :
+      ∀ p ∈ interior K,
+        Poincare4D.SameRichCollarGenericDisk.NativeComparison beta
+          (C.map ∘ ⇑Poincare4D.ActualCollarImmersionBridge.planeCoordinates)
+          (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm p)) :
+    Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk C F N

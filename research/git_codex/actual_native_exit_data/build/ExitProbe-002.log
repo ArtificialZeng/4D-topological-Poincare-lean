@@ -1,0 +1,68 @@
+IsDiffImmersionAt.comp.{u, u_1, u_2, u_3, u_6, u_7, u_8, u_10, u_11, u_12} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {F : Type u_3} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_6} [TopologicalSpace H] {H' : Type u_7}
+  [TopologicalSpace H'] {G : Type u_8} [TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
+  {J : ModelWithCorners 𝕜 F G} {M : Type u_10} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_12} [TopologicalSpace N] [ChartedSpace G N] {f : M → M'}
+  {x : M} {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImmersionAt I I' f x) :
+  IsDiffImmersionAt I J (g ∘ f) x
+IsDiffImmersionAt.comp_isLocalDiffeomorphAt_right.{u, u_1, u_2, u_3, u_6, u_7, u_8, u_10, u_11, u_12} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} {F : Type u_3} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_6}
+  [TopologicalSpace H] {H' : Type u_7} [TopologicalSpace H'] {G : Type u_8} [TopologicalSpace G]
+  {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'} {J : ModelWithCorners 𝕜 F G} {M : Type u_10}
+  [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11} [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_12}
+  [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω} {f : M → M'} {x : M} (hf : IsDiffImmersionAt I I' f x) {g : M' → N}
+  (hg : IsLocalDiffeomorphAt I' J n g (f x)) (hn : n ≠ 0) : IsDiffImmersionAt I J (g ∘ f) x
+ContinuousLinearEquiv.contMDiff_transContinuousLinearEquiv_right.{u_1, u_2, u_3, u_4, u_5, u_6, u_9, u_10}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_5}
+  [TopologicalSpace H] {H' : Type u_6} [TopologicalSpace H'] {I : ModelWithCorners 𝕜 E H}
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_9} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_10}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {n : ℕ∞ω} (e : E ≃L[𝕜] F) {f : M' → M} :
+  ContMDiff I' (I.transContinuousLinearEquiv e) n f ↔ ContMDiff I' I n f
+Submodule.map_eq_bot_iff.{u_1, u_2, u_4, u_5} {R : Type u_1} {R₂ : Type u_2} {M : Type u_4} {M₂ : Type u_5} [Semiring R]
+  [Semiring R₂] [AddCommMonoid M] [AddCommMonoid M₂] [Module R M] [Module R₂ M₂] {σ₁₂ : R →+* R₂} {p : Submodule R M}
+  [RingHomSurjective σ₁₂] {σ₂₁ : R₂ →+* R} [RingHomInvPair σ₁₂ σ₂₁] [RingHomInvPair σ₂₁ σ₁₂] {e : M ≃ₛₗ[σ₁₂] M₂} :
+  Submodule.map (↑e) p = ⊥ ↔ p = ⊥
+Submodule.ker_mkQ.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Ring R] [AddCommGroup M] [Module R M] (p : Submodule R M) :
+  p.mkQ.ker = p
+Poincare4D.ActualLowerWhitneyRepresentative.same_original_left_gamma_regular {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (𝓡∂ 4) ∞ X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥O}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥Q}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b) {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  (E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR) (t : ℝ) :
+  t ∈ Set.Icc 0 1 → Function.Injective ⇑(mfderiv% γL t)
+Poincare4D.ActualNativeStartData.sphereModelChange.{u_1} {N : Type u_1} [TopologicalSpace N]
+  [ChartedSpace Poincare4D.ActualSmoothMorseNormalProducts.E2 N] :
+  N ≃ₘ⟮𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2), Poincare4D.ActualNativeStartData.sphereComplexModel⟯ N
+Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.left {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour ∞ X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        r ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥O}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct
+        s ≃ₘ⟮Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel,
+      Poincare4D.ManifoldRelativeImmersion.JFour⟯ ↥Q}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b}
+  {C : Poincare4D.WholeWhitneyCollar.WholeCollar O T Q S a b A} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.SameRichCollarGenericDisk.Plane}
+  (self : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk C F N) (t : ↑unitInterval) :
+  self.beta (Poincare4D.ActualCollarImmersionBridge.planeCoordinates.symm (Poincare4D.WholeWhitneyCollar.diam ↑t)) =
+    A.arcs.leftExtension ↑t
