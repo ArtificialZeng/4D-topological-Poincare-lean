@@ -1593260,6 +1593260,12 @@
       "at": "2026-10-22T13:12:24.860341+00:00",
       "kind": "native_room_full_successor_registered",
       "task": "CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM-FULL"
+    },
+    {
+      "at": "2026-10-22T13:16:08.035680+00:00",
+      "kind": "rectangle_excision_ready",
+      "task": "DS-209-RECTANGLE-RADIAL-EXCISION",
+      "preparation_sha": "2a527d57a7b59ba9219b4e94c54355edb6531a13"
     }
   ],
   "milestones": [
@@ -1644464,6 +1644470,38 @@
       "proof_accepted": false,
       "actual_ack": false,
       "next": "Unchanged original full NativeRoom via variable product inverse and actual canonical lift"
+    },
+    "DS-209-RECTANGLE-RADIAL-EXCISION": {
+      "id": "DS-209-RECTANGLE-RADIAL-EXCISION",
+      "owner": "deepseek",
+      "state": "READY",
+      "status": "READY",
+      "spec_approved": true,
+      "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+      "branch": "agent/deepseek-4",
+      "worker_slot": "deepseek-4",
+      "allowed_paths": [
+        "research/git_deepseek/DS-209-rectangle-radial-excision/"
+      ],
+      "dependencies": [],
+      "sources": [],
+      "prompt_path": "coord/lead/tasks/DS-209-RECTANGLE-RADIAL-EXCISION/PROMPT.md",
+      "ready_for_commit_path": "research/git_deepseek/DS-209-rectangle-radial-excision/READY_FOR_COMMIT.json",
+      "obligation_key": "literal-rectangle-radial-boundary-excision-full-patch-quotient",
+      "theorem_statement": "import WindingTwists\nimport Mathlib.Topology.Homotopy.Basic\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology unitInterval\nopen scoped Classical\nnamespace Poincare4D.RectangleRadialExcision\nopen ActualIntegerFramingObstruction\n\ndef rectangle : Set ℂ := {q | 0 ≤ q.re ∧ q.re ≤ 1 ∧ 0 ≤ q.im ∧ q.im ≤ 2}\ndef center (τ : ℝ) : ℂ := ⟨τ,1/4⟩\ndef gauge (τ : ℝ) (z : Circle) : ℝ :=\n  max (max ((z : ℂ).re / (1-τ)) (-((z : ℂ).re) / τ))\n    (max ((4/7 : ℝ)*(z : ℂ).im) (-4*(z : ℂ).im))\ndef radius (τ : ℝ) (z : Circle) : ℝ := (gauge τ z)⁻¹\ndef boundaryPoint (τ : ℝ) (z : Circle) : ℂ := center τ + (radius τ z : ℂ)*(z : ℂ)\n\ndef rectangleRadialExcisionTarget : Prop :=\n  ∀ (τ : ℝ), 0<τ → τ<1 →\n    (∀ z : Circle, 0<gauge τ z) ∧\n    ∃ b : Circle ≃ₜ frontier rectangle,\n      (∀ z : Circle, (b z).val=boundaryPoint τ z) ∧\n      ∀ (f : ℂ→ℂ) (r : ℝ), ContinuousOn f rectangle →\n        (∀ q∈rectangle, f q=0 ↔ q=center τ) →\n        0<r → r<τ → r<1-τ → r<(1/4 : ℝ) →\n        ∃ c d : C(Circle,Punctured),\n          (∀ z : Circle, (c z).val=f (center τ+(r:ℂ)*(z:ℂ))) ∧\n          (∀ z : Circle, (d z).val=f (b z).val) ∧\n          (∃ H : c.Homotopy d, ∀ (t : I) (z : Circle),\n            (H (t,z)).val=f (center τ+(((1-(t:ℝ))*r+(t:ℝ)*radius τ z : ℝ):ℂ)*(z:ℂ))) ∧\n          integerWinding d=integerWinding c\n\n#check @rectangleRadialExcisionTarget\n#print axioms rectangleRadialExcisionTarget\nend Poincare4D.RectangleRadialExcision\n",
+      "mathematical_source": "Explicit star-shaped rectangle radial homeomorphism and homotopy invariance; consumer original patch normal quotient, not full prescribed Whitney index yet.",
+      "proof_accepted": false,
+      "preparation_commit": "2a527d57a7b59ba9219b4e94c54355edb6531a13",
+      "frozen_target_sha256": "3319c8602ae744ab4f7b8e63fac83868291c9c7ec000dd45eff0792e992548a3",
+      "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-209-rectangle-radial-excision/build/RectangleRadialTarget-001.json",
+      "target_receipt_sha256": "13a0e0f1d4233adea5cedea296f01c541cf9fd3953161e7d1c2b878fc76f91e7",
+      "dependency_evidence": {
+        "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-209-rectangle-radial-excision/SUPPLIER_PINS.json",
+        "pins_sha256": "821fee6fe20aec04234e57382a1fb104db2ce03293c1e1d73ffcc0161dba35d0",
+        "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
+      },
+      "next_step": "Full rectangle boundary winding for C1 actual whole patch quotient; preserve real geometry scope separation.",
+      "created_at": "2026-10-22T13:16:07.242979+00:00"
     }
   },
   "recovery": {
@@ -1647015,10 +1647053,10 @@
       "reason": "DS080 CP1-CP3 actually author compiled; host receipt recovered after step budget. Next exact consumer being prepared."
     },
     "deepseek-4": {
-      "status": "AWAITING_PRECISE_ROOT_REPAIR",
-      "current_task": "DS-196-NATIVE-QCHART-FLOW-ODE",
-      "last_observed_at": "2026-10-21T17:07:57.903513+00:00",
-      "reason": "Preserve uncompiled2862-byte draft and its sorry, not accepted as proof. Root independently proves actual SAME-field q-coordinate chain-rule bridge in owned Codex scope, then reassign SAME unchanged three-clause target with bridge as actual input and bounded concrete algebra repair. No unchanged retry."
+      "status": "READY_NOT_YET_RUNNING",
+      "current_task": "DS-209-RECTANGLE-RADIAL-EXCISION",
+      "last_observed_at": "2026-10-22T13:16:07.242979+00:00",
+      "reason": "DS208 hostcommitted3771c944; DS209 frozen exact consumer prepared2a527d57; no active lease. Launch and ACK must be observed."
     },
     "claude": {
       "status": "RUNNING",

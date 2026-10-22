@@ -1,0 +1,32 @@
+{
+  "id": "DS-209-RECTANGLE-RADIAL-EXCISION",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-209-rectangle-radial-excision/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-209-RECTANGLE-RADIAL-EXCISION/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-209-rectangle-radial-excision/READY_FOR_COMMIT.json",
+  "obligation_key": "literal-rectangle-radial-boundary-excision-full-patch-quotient",
+  "theorem_statement": "import WindingTwists\nimport Mathlib.Topology.Homotopy.Basic\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology unitInterval\nopen scoped Classical\nnamespace Poincare4D.RectangleRadialExcision\nopen ActualIntegerFramingObstruction\n\ndef rectangle : Set \u2102 := {q | 0 \u2264 q.re \u2227 q.re \u2264 1 \u2227 0 \u2264 q.im \u2227 q.im \u2264 2}\ndef center (\u03c4 : \u211d) : \u2102 := \u27e8\u03c4,1/4\u27e9\ndef gauge (\u03c4 : \u211d) (z : Circle) : \u211d :=\n  max (max ((z : \u2102).re / (1-\u03c4)) (-((z : \u2102).re) / \u03c4))\n    (max ((4/7 : \u211d)*(z : \u2102).im) (-4*(z : \u2102).im))\ndef radius (\u03c4 : \u211d) (z : Circle) : \u211d := (gauge \u03c4 z)\u207b\u00b9\ndef boundaryPoint (\u03c4 : \u211d) (z : Circle) : \u2102 := center \u03c4 + (radius \u03c4 z : \u2102)*(z : \u2102)\n\ndef rectangleRadialExcisionTarget : Prop :=\n  \u2200 (\u03c4 : \u211d), 0<\u03c4 \u2192 \u03c4<1 \u2192\n    (\u2200 z : Circle, 0<gauge \u03c4 z) \u2227\n    \u2203 b : Circle \u2243\u209c frontier rectangle,\n      (\u2200 z : Circle, (b z).val=boundaryPoint \u03c4 z) \u2227\n      \u2200 (f : \u2102\u2192\u2102) (r : \u211d), ContinuousOn f rectangle \u2192\n        (\u2200 q\u2208rectangle, f q=0 \u2194 q=center \u03c4) \u2192\n        0<r \u2192 r<\u03c4 \u2192 r<1-\u03c4 \u2192 r<(1/4 : \u211d) \u2192\n        \u2203 c d : C(Circle,Punctured),\n          (\u2200 z : Circle, (c z).val=f (center \u03c4+(r:\u2102)*(z:\u2102))) \u2227\n          (\u2200 z : Circle, (d z).val=f (b z).val) \u2227\n          (\u2203 H : c.Homotopy d, \u2200 (t : I) (z : Circle),\n            (H (t,z)).val=f (center \u03c4+(((1-(t:\u211d))*r+(t:\u211d)*radius \u03c4 z : \u211d):\u2102)*(z:\u2102))) \u2227\n          integerWinding d=integerWinding c\n\n#check @rectangleRadialExcisionTarget\n#print axioms rectangleRadialExcisionTarget\nend Poincare4D.RectangleRadialExcision\n",
+  "mathematical_source": "Explicit star-shaped rectangle radial homeomorphism and homotopy invariance; consumer original patch normal quotient, not full prescribed Whitney index yet.",
+  "proof_accepted": false,
+  "preparation_commit": "2a527d57a7b59ba9219b4e94c54355edb6531a13",
+  "frozen_target_sha256": "3319c8602ae744ab4f7b8e63fac83868291c9c7ec000dd45eff0792e992548a3",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-209-rectangle-radial-excision/build/RectangleRadialTarget-001.json",
+  "target_receipt_sha256": "13a0e0f1d4233adea5cedea296f01c541cf9fd3953161e7d1c2b878fc76f91e7",
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-209-rectangle-radial-excision/SUPPLIER_PINS.json",
+    "pins_sha256": "821fee6fe20aec04234e57382a1fb104db2ce03293c1e1d73ffcc0161dba35d0",
+    "explanation": "Immutable inherited actual compiled WindingTwists/negative-patch supplier baseline; no Engine manifest dependency. Not mathematically dependency free."
+  },
+  "next_step": "Full rectangle boundary winding for C1 actual whole patch quotient; preserve real geometry scope separation.",
+  "created_at": "2026-10-22T13:16:07.242979+00:00"
+}
