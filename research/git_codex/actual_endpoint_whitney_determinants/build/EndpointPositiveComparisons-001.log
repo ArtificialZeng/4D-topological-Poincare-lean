@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_whitney_determinants/source/EndpointPositiveComparisons.lean:47:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ∃ d,
+    0 < d ∧
+      ?m.299 • canonicalLowerClass W t ht =
+        d •
+          Submodule.Quotient.mk
+            ((tangentSpaceCast (𝓡∂ 4) (E.edges.F.C₀.map (t, 0)) (W.collar.map (diam t)))
+              (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                E.edges.F.C₀.map ⋯ ⟨(t, 0), ⋯⟩ 1))
+in the target expression
+  (∃ c, 0 < c ∧ σ • canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hs) ↔ 0 < σ * endpointDelta E t
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+σ t : ℝ
+ht : t ∈ Ioo 0 1
+hs : t < E.edges.F.width / 8
+hden :
+  0 <
+    normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+      (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t))
+c : ℝ
+hc :
+  c ≠ 0 ∧
+    canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hs ∧
+      c =
+          actualLowerDeterminant O T Q S a b A E t /
+            normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+              (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) ∧
+        (0 < c ↔ 0 < actualLowerDeterminant O T Q S a b A E t)
+right✝ :
+  ∀ (y : ℝ),
+    (fun c =>
+          c ≠ 0 ∧
+            canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hs ∧
+              c =
+                  actualLowerDeterminant O T Q S a b A E t /
+                    normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+                      (normalQuarterTurn
+                        (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) ∧
+                (0 < c ↔ 0 < actualLowerDeterminant O T Q S a b A E t))
+        y →
+      y = c
+hv :
+  have htime := ⋯;
+  Submodule.Quotient.mk
+      ((tangentSpaceCast (𝓡∂ 4) (E.edges.F.C₀.map (t, 0)) (W.collar.map (diam t)))
+        (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension E.edges.F.C₀.map ⋯
+          ⟨(t, 0), ⋯⟩ 1)) ≠
+    0
+⊢ (∃ c, 0 < c ∧ σ • canonicalLowerClass W t ht = c • zeroCornerLowerClass W t ht hs) ↔ 0 < σ * endpointDelta E t
+'Poincare4D.ActualEndpointWhitneyDeterminants.actual_single_sign_iff_opposite_endpoint_determinants' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_whitney_determinants/source/EndpointDeterminantGeometry.lean:70:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑↑(NS ∘SL L) ∘ ![(mfderiv% γL t) 1, CanonicalSphereArcNormal.canonicalNativeNormal γL t]
+in the target expression
+  LinearIndependent ℝ (⇑↑(NS ∘SL L) ∘ ![(mfderiv% γL t) 1, CanonicalSphereArcNormal.canonicalNativeNormal γL t])
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+t : ℝ
+ht : t ∈ Icc 0 1
+hp :
+  Injective
+    ⇑((mfderiv% (ambientNormal O T) (normalSlice O T a (γL t))).prod
+        (mfderiv% (ambientNormal Q S) (normalSlice O T a (γL t))))
+L : E2 →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% (normalSlice O T a) (γL t)
+NT : EuclideanSpace ℝ (Fin 4) →L[ℝ] E2 := mfderiv% (ambientNormal O T) (normalSlice O T a (γL t))
+NS : EuclideanSpace ℝ (Fin 4) →L[ℝ] E2 := mfderiv% (ambientNormal Q S) (normalSlice O T a (γL t))
+hzero : ∀ (v : E2), NT (L v) = 0
+hNS : Injective ⇑(NS ∘SL L)
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γL
+hi : LinearIndependent ℝ ![(mfderiv% γL t) 1, CanonicalSphereArcNormal.canonicalNativeNormal γL t]
+hmap : LinearIndependent ℝ (⇑↑(NS ∘SL L) ∘ ![(mfderiv% γL t) 1, CanonicalSphereArcNormal.canonicalNativeNormal γL t])
+hfirst : NS (L ((mfderiv% γL t) 1)) = forwardNormalReading E t
+hsecond : NS (L (CanonicalSphereArcNormal.canonicalNativeNormal γL t)) = canonicalSecondNormalReading E t
+he :
+  ⇑↑(NS ∘SL L) ∘ ![(mfderiv% γL t) 1, CanonicalSphereArcNormal.canonicalNativeNormal γL t] =
+    ![forwardNormalReading E t, canonicalSecondNormalReading E t]
+⊢ endpointDelta E t ≠ 0
+'Poincare4D.ActualEndpointWhitneyDeterminants.actual_endpoint_determinants_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
