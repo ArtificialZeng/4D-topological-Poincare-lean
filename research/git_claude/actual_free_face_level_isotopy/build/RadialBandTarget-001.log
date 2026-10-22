@@ -1,0 +1,66 @@
+def Poincare4D.ActualFreeFaceLevelIsotopy.radialBandTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) (c : ℝ)
+    (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (hk2 : F.interior.k ↑p = 2) (lo hi h₀ κ : ℝ)
+    (hreg :
+      ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Icc lo hi →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g x)
+    (hB :
+      ∀ (x : P),
+        f₀ x ∈ Icc lo hi → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₀ x)
+    (hT :
+      ∀ (x : ↥U),
+        f₁ x ∈ Icc lo hi → ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt 𝓘(ℝ, Poincare4D.Euclidean4) f₁ x),
+    c < lo →
+      lo < h₀ →
+        h₀ ≤
+            c +
+              Poincare4D.ProperMorseHandleAttachment.handleRadius
+                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                  2 /
+                2 →
+          c +
+                Poincare4D.ProperMorseHandleAttachment.handleRadius
+                      (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                    2 /
+                  2 <
+              hi →
+            0 < κ →
+              κ <
+                  Poincare4D.ProperMorseHandleAttachment.handleRadius
+                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) →
+                ∃ B,
+                  ∀ (n : EuclideanSpace ℝ (Fin 2)) (y : EuclideanSpace ℝ (Fin (5 - 2))),
+                    ‖n‖ ≤ κ →
+                      ‖y‖ = 1 →
+                        ∀ (h τ : ℝ),
+                          h ∈
+                              Icc h₀
+                                (c +
+                                  Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                        (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                                      2 /
+                                    2) →
+                            h - τ ∈
+                                Icc h₀
+                                  (c +
+                                    Poincare4D.ProperMorseHandleAttachment.handleRadius
+                                          (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) ^
+                                        2 /
+                                      2) →
+                              B.dynamics.flow
+                                  (Poincare4D.ActualFreeFaceLevelIsotopy.radialBandPoint
+                                    (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) n y h)
+                                  τ =
+                                Poincare4D.ActualFreeFaceLevelIsotopy.radialBandPoint
+                                  (Poincare4D.ActualTubeCorrection.indexTwoChart F p hk2) n y (h - τ)
