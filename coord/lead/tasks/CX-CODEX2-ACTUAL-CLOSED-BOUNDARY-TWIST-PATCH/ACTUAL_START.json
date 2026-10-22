@@ -1,8 +1,8 @@
 {
   "task": "CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH",
-  "at": "2026-10-22T12:00:43.791260+00:00",
+  "at": "2026-10-22T12:01:52.247288+00:00",
   "dispatch_commit": "e6cae1123286d531b4ac72091e5d10cc249733da",
-  "state": "ACTUAL_EXISTING_SESSION_RUNNING_WITH_TASK_ACK",
+  "state": "ACTUAL_EXISTING_SESSION_RUNNING_WITH_TASK_AND_MATH_SOURCE_ACK",
   "runner_pid": 67190,
   "node_pid": 67191,
   "native_codex_pid": 67192,
@@ -12,13 +12,17 @@
   "session_id": "01a16008-e3cb-7502-8630-32d31e119dc2",
   "runtime": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH-20261022T115827Z",
   "stderr_log": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/runs/CX-CODEX2-ACTUAL-CLOSED-BOUNDARY-TWIST-PATCH-20261022T115827Z/logs/stderr.log",
-  "stderr_prefix_bytes": 139743,
-  "stderr_prefix_sha256": "c368ded75dfe5e46a88d1d32e4bcd72c82eb616892e32b47c48526f2c4fbb811",
+  "stderr_prefix_bytes": 159261,
+  "stderr_prefix_sha256": "32d0090f6b9e3b33cb7b8ab31f07e9d0d1d835722fe1d453ac1056b4ebee5e0f",
   "evidence_lines": {
     "model": 56,
     "reasoning": 60,
     "actual_TASK_read": 69,
-    "TASK_read_succeeded": 70
+    "TASK_read_succeeded": 70,
+    "SPEC_and_pins_read": 101,
+    "actual_C1_mathematical_source_read": 329,
+    "actual_exclusive_scope_creation": 674,
+    "actual_verified_pin_and_scope_success": 693
   },
   "actual_model": "gpt-6.1-sol",
   "actual_reasoning_effort": "ultra",
@@ -30,6 +34,8 @@
   "old_slot_lock_free_before_launch": true,
   "bounded_worker_seconds": 1800,
   "proof_accepted": false,
-  "new_source_or_compilation_observed": false,
-  "current_proof_stage": "Exact task read succeeded; mathematical supplier read/edit/compile still to observe; no failure/stall inferred"
+  "new_source_or_compilation_observed": true,
+  "current_proof_stage": "Exact SPEC/C1 FlatScalar/EndpointFlatTarget read succeeded; author verified supplier hashes and created exclusive new scope/build environment. No new Lean theorem compiled yet.",
+  "actual_new_scope": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch",
+  "author_scope_start_receipt": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch/provenance/START.json"
 }
