@@ -1,0 +1,92 @@
+--- sealed-original/HandleReparamRawTarget.lean
++++ frozen-next/SignedBeltRawTarget.lean
+@@ -1,33 +1,17 @@
+-import AttachingHandleReparamTarget
+-
+-/-!
+-# CL-ACTUAL-MARKED-ATTACHING-HANDLE-REPARAM: the frozen SAME-witness original consumer
+-
+-`handleReparamRawTarget` is the frozen annular raw target `annularComparisonRawTarget` (`1708a7bb1`), copied word for
+-word, with exactly two additions.
+-
+-1. **One RETAINED N3/N2 conjunct.** The inverse coordinates of the ORIGINAL `Θ₃`: these are the `IncomingParameter`
+-   equations `Θ₃⁻¹(m, n) = (T₃⁻¹ m, κ₃⁻¹ • T₂⁻¹ n)`.
+-2. **Inside the SAME collar scope (same `A`, same `Hc`):**
+-   - the sealed spec `handleReparamLaws` for `R, H, κ₂, κ₃, e₂, e₃` of the SAME N4d.1/N4d.3/annular package;
+-   - the F-reparametrized PRODUCT incidence:
+-     `A 1 (Ts(z, (F(m, z)).1)) = T₂(N, y) ↔ y = ξ⁻¹(B₀((e₃/κ₃) z)) ∧ m = m((e₂/κ₂) N)`;
+-   - the WHOLE ORIGINAL index-three handle. At EVERY standard attaching point `(m, w)`, `w` in the closed unit disk
+-     (nonzero normal included), the reparametrized ORIGINAL cell point `Θ₃⁻¹((F(m, κ₃ w)).1, κ₃ w)` has EXACTLY the
+-     `E`-moved standard handle coordinates. Its incidence in `W` with EVERY closed ORIGINAL `Θ₂` cell point is the
+-     product law.
+-
+-N5 stays an explicit premise of the upstream branch. `B₀` keeps either determinant sign. The support of `A` still
+-contains both tube radial regions, and remote cells are fixed only conditionally. `E` is a source reparametrization of
+-the handle, not an ambient isotopy of `W` and not the reference-pair equivalence.
+--/
++import SignedBeltDiskTarget
++
++/-! Frozen SAME-original-W consumer. This retains the prior raw statement in full
++and adds ONE signed-belt conjunct inside the SAME Fh/Eh/Hc witness scope.
++The actual Θ₂ point is evaluated at Kb.symm y, explicitly recording its source
++reparametrization. The old Θ₃ law remains verbatim. The desired reference-pair
++transfer is NOT assumed or asserted; N5 remains an explicit upstream premise. -/
+ 
+ noncomputable section
+ set_option autoImplicit false
+ open Set Function Topology TopologicalSpace
+ open scoped Manifold ContDiff Classical
+ 
+-namespace Poincare4D.ActualMarkedAttachingHandleReparam
++namespace Poincare4D.ActualSignedBeltDiskRaw
+ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+ open DifferentialGeometry.Topology.Morse.CellAttachment DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+ open ProperCobordism NativeComparisonTransport CountableMorseSupplier RegularLevelSmoothTransport
+@@ -48,6 +32,7 @@
+ open ActualRelativeMarkedNormalCorrection ActualRegularCollarIsotopyExtension ActualMarkedTubeRadiusTransport
+ 
+ open Poincare4D.ActualAttachingHandleReparam Poincare4D.ActualMarkedAnnularComparison
++open Poincare4D.ActualSignedBeltDisk
+ open DifferentialGeometry.Topology.Handle
+ 
+ variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+@@ -59,7 +44,7 @@
+ /-- **The SAME-witness original consumer.** The frozen annular raw text word for word, with ONE retained N3 conjunct
+ (the `Θ₃` inverse coordinates) and ONE added conjunct inside the SAME collar scope (the attaching-handle reparametrization
+ of the ORIGINAL index-three handle). -/
+-def handleReparamRawTarget : Prop :=
++def signedBeltRawTarget : Prop :=
+   ∀ (A₀ : OriginalMorseData U g f₀ f₁) (F : JointFamily U g f₀ f₁ u v N)
+     (_ : RegularEndpoints (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) (u:=u) (v:=v))
+     (c₂ : ℝ) (_ : c₂ ∈ allCriticalValues F) (c₃ : ℝ) (_ : c₃ ∈ allCriticalValues F)
+@@ -283,6 +268,20 @@
+                           (A 1 (Ts (⟨z, hz⟩, (Fh (m, z)).1)).val = ((actualIndexTwoBeltTubeDiffeomorph U g A₀.smooth (indexTwoChart F p₂ hk2)
+                             (bandInteriorRegular R₃ _ hs) (bandBottomRegular R₃ _ hs) (bandTopRegular R₃ _ hs)) (⟨N', hN⟩, y)).val ↔
+                             y = ξ.symm (normalBlock Γ 0 ((e₃ / (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s)) • z)) ∧ m = (R.symm ((e₂ / (Real.sqrt (3*C₂.scales.b/4))) • N')).val)) ∧
++                      -- NEW, in THIS SAME Fh/Eh and Hc package: signed belt normalization.
++                      -- N5 is still the original explicit implication above.
++                      (∃ (negative : Bool) (ell : ℝ) (Kb : CellBoundary 3 ≃ₜ CellBoundary 3)
++                        (Eb : StandardHandle 2 3 ≃ₜ StandardHandle 2 3),
++                        signedBeltDiskLaws ξ (normalBlock Γ 0) e₃ negative ell Kb Eb ∧
++                        ∀ (m : CellBoundary 3) (w : ClosedCell 2),
++                          ∃ (hw : (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2) ∈ Metric.closedBall (0:E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s))
++                            (h : C₃.scales.cut.allCellMap ⟨.inl p₃,
++                              (Θ₃.symm ((Fh (m, (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2))).1, ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2), hw⟩)).val⟩ ∈ C₃.scales.cut.lowerSet),
++                            ∀ (N' : E2) (y : CellBoundary 3)
++                              (hκ : N' ∈ Metric.closedBall (0:E2) (Real.sqrt (3*C₂.scales.b/4))),
++                              ((Hc 1 (H₂ (L.symm ⟨_, h⟩)).val) = (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂, (Θ₂.symm (⟨N', hκ⟩, Kb.symm y)).val⟩)).val ↔
++                                y = ξ.symm (ell • signedParameter negative (w : E2)) ∧
++                                m = (R.symm ((e₂ / (Real.sqrt (3*C₂.scales.b/4))) • N')).val)) ∧
+                         -- the WHOLE ORIGINAL index-three handle: EVERY standard attaching point `(m, w)`, nonzero normal included
+                         ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                           ∃ (hw : (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2) ∈ Metric.closedBall (0 : E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s))
+@@ -302,6 +301,6 @@
+                                 y = ξ.symm (normalBlock Γ 0 ((e₃ / (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s)) • ((handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2)))) ∧
+                                 m = (R.symm ((e₂ / (Real.sqrt (3*C₂.scales.b/4))) • N')).val))
+ 
+-end Poincare4D.ActualMarkedAttachingHandleReparam
+-
+-#print axioms Poincare4D.ActualMarkedAttachingHandleReparam.handleReparamRawTarget
++end Poincare4D.ActualSignedBeltDiskRaw
++
++#print axioms Poincare4D.ActualSignedBeltDiskRaw.signedBeltRawTarget
