@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_old_baseline_normal_reading/source/BaselineGeometry.lean:52:2: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [baselineLinear_apply, straightBaseline, ClosedBoundaryTwistPatch.e1] at h
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_old_baseline_normal_reading/source/BaselineGeometry.lean:91:67: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε : ℝ
+q : P2
+hs : affine τ ε (straightBaseline q) ∈ room.chart.source
+hi : ContDiff ℝ ∞ (affine τ ε ∘ straightBaseline)
+⊢ mfderiv% ↑room.chart ((affine τ ε ∘ straightBaseline) q) ∘SL
+      ↑(NormedSpace.fromTangentSpace ((affine τ ε ∘ straightBaseline) q)).symm ∘SL
+        ((ε • ContinuousLinearMap.id ℝ ActualBoundaryTwistStrip.Four) ∘SL baselineLinear) ∘SL
+          ↑(NormedSpace.fromTangentSpace q) =
+    mfderiv% ↑room.chart (affine τ ε (straightBaseline q)) ∘SL (ε • ContinuousLinearMap.id ℝ V4) ∘SL baselineLinear
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_old_baseline_normal_reading/source/BaselineGeometry.lean:109:35: error: Ambiguous term
+  baseline_smooth
+Possible interpretations:
+  ActualBoundaryTwistStrip.baseline_smooth : ContDiff ℝ ∞ baseline
+  
+  ActualNativeTwistFitting.baseline_smooth : ContDiff ℝ ∞ straightBaseline
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_old_baseline_normal_reading/source/BaselineGeometry.lean:107:4: error: Type mismatch
+  ContMDiffAt.comp (straightBaseline ↑q)
+    (ContMDiffWithinAt.contMDiffAt (room.smooth (affine τ ε (straightBaseline ↑q)) (baseline_chart_mem G q))
+      (IsOpen.mem_nhds room.chart.open_source (baseline_chart_mem G q)))
+    ?m.583
+has type
+  ContMDiffAt ?m.510 JFour ∞ (↑room.chart ∘ affine τ ε) (straightBaseline ↑q)
+but is expected to have type
+  ContMDiffAt planeModel JFour ∞ (nativeBaseline room τ ε) ↑q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_old_baseline_normal_reading/source/BaselineGeometry.lean:121:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Submodule.Quotient.mk ?m.261 = 0
+in the target expression
+  Submodule.Quotient.mk ((baselinePush G q) ClosedBoundaryTwistPatch.e1) ≠ 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set P2
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+q : ↑rectangle
+⊢ Submodule.Quotient.mk ((baselinePush G q) ClosedBoundaryTwistPatch.e1) ≠ 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (baselinePush G q) ClosedBoundaryTwistPatch.e1
+  has type
+    @TangentSpace ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+      (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+      (instTopologicalSpaceEuclideanHalfSpace 4) JFour X inst✝³ inst✝¹ (B.beta (sourcePoint τ ε ↑q))
+  but is expected to have type
+    @TangentSpace ℝ DenselyNormedField.toNontriviallyNormedField (EuclideanSpace ℝ (Fin 4))
+      (PiLp.normedAddCommGroup 2 fun x => ℝ) (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4)
+      (instTopologicalSpaceEuclideanHalfSpace 4) JFour X inst✝³ inst✝¹ (B.beta ↑(baselineBase G q))
+  in the application
+    Submodule.Quotient.mk ((baselinePush G q) ClosedBoundaryTwistPatch.e1)
