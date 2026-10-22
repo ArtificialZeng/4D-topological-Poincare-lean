@@ -1,0 +1,6 @@
+import RawOriginalImmersedThickeningConsumer
+namespace Poincare4D.ActualImmersedNormalThickening
+ theorem originalImmersedNormalThickeningFinal : originalImmersedNormalThickeningTarget :=
+   rawOriginalImmersedNormalThickeningConsumer
+end Poincare4D.ActualImmersedNormalThickening
+#print axioms Poincare4D.ActualImmersedNormalThickening.originalImmersedNormalThickeningFinal

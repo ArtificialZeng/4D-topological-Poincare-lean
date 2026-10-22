@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeFullRankRoom.lean:32:42: error: unsolved goals
+case hr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+H : ℂ × ℂ → X
+p : ℂ × ℂ
+hH : ContMDiffAt (IPlane.prod IPlane) JFour 1 H p
+hi : Injective ⇑(mfderiv% H p)
+I : ModelWithCorners ℝ (ℂ × ℂ) (ModelProd ℂ ℂ) := IPlane.prod IPlane
+A : ℂ × ℂ → ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := inTangentCoordinates I JFour id H (fun q => mfderiv% H q) p
+hA : ContinuousAt A p
+v : ℂ
+⊢ ((ContinuousLinearMap.id ℝ (TangentSpace JFour (H p)) ∘SL
+          mfderiv% H p ∘SL ContinuousLinearMap.id ℝ (TangentSpace 𝓘(ℝ, ℂ × ℂ) (↑(extChartAt I (id p)) (id p)))) ∘SL
+        ContinuousLinearMap.inr ℝ ℂ ℂ)
+      v =
+    (mfderiv% H p ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) v
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeFullRankRoom.lean:54:36: error: unsolved goals
+case hr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+H : ℂ × ℂ → X
+p : ℂ × ℂ
+hH : ContMDiffAt (IPlane.prod IPlane) JFour 1 H p
+hi : Injective ⇑(mfderiv% H p)
+I : ModelWithCorners ℝ (ℂ × ℂ) (ModelProd ℂ ℂ) := IPlane.prod IPlane
+A : ℂ × ℂ → ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := inTangentCoordinates I JFour id H (fun q => mfderiv% H q) p
+hA : ContinuousAt A p
+hA0 : A p = mfderiv% H p
+hnear : ∀ᶠ (q : ℂ × ℂ) in 𝓝 p, Injective ⇑(A q)
+hsource : ∀ᶠ (q : ℂ × ℂ) in 𝓝 p, q ∈ (chartAt (ModelProd ℂ ℂ) p).source
+htarget : ∀ᶠ (q : ℂ × ℂ) in 𝓝 p, H q ∈ (chartAt (EuclideanHalfSpace 4) (H p)).source
+q : ℂ × ℂ
+hq : Injective ⇑(A q)
+hqs : q ∈ (chartAt (ModelProd ℂ ℂ) p).source
+hqt : H q ∈ (chartAt (EuclideanHalfSpace 4) (H p)).source
+v : ℂ
+i✝ : Fin 4
+⊢ (((d% ↑(extChartAt JFour (H p)) (H q) ∘SL
+              mfderiv% H q ∘SL
+                mfderiv[range ↑I] ↑(extChartAt I (id p)).symm (↑(extChartAt I (id p)) (id q)) ∘SL
+                  ↑(NormedSpace.fromTangentSpace (↑(extChartAt I (id p)) (id q))).symm) ∘SL
+            ContinuousLinearMap.inr ℝ ℂ ℂ)
+          v).ofLp
+      i✝ =
+    (((mfderiv% ↑(extChartAt JFour (H p)) (H q) ∘SL
+              mfderiv% H q ∘SL mfderiv[range ↑I] ↑(extChartAt I p).symm (↑(extChartAt I p) q)) ∘SL
+            ContinuousLinearMap.inr ℝ ℂ ℂ)
+          v).ofLp
+      i✝
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeFullRankRoom.lean:74:8: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hT hp
+has type `(𝓝 p).1 T` which does not have the necessary form.
