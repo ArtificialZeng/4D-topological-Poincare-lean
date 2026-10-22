@@ -1,0 +1,43 @@
+def Poincare4D.ActualSeamAtlasNullityDispatch.depthTwoRadial : (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) →
+  Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2 →
+    ↑unitInterval × DifferentialGeometry.Topology.loopCircle →
+      Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T :=
+fun T u p =>
+  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 u)
+    ((Poincare4D.FiniteNormalPushOff.jointPush (T.sign 2 u))
+      (Poincare4D.ThreeStageMeridian.shrinkSource (T.kinkCount 2 u) p.1
+          ⟨↑(Poincare4D.ThreeStageMeridian.depthTwoMark T u p.2).1, ⋯⟩,
+        Poincare4D.ThreeStageMeridian.shrinkNormal p.1 (Poincare4D.ThreeStageMeridian.depthTwoMark T u p.2).2))
+def Poincare4D.ActualSeamAtlasNullityDispatch.pushOffInteriorTarget : Prop :=
+∀ (n : ℕ) (sign : Fin n → Bool) (x : ↑(Poincare4D.FiniteKinkCore.SourceDisk n))
+  (w : ↑Poincare4D.GlobalPlumbingPushOff.NormalDisk),
+  ‖↑x‖ < Poincare4D.FiniteKinkPorts.outerRadius n →
+    ‖↑w‖ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+      (Poincare4D.FiniteNormalPushOff.jointPush sign) (x, w) ∈ Poincare4D.ThreeStageSmoothAtlas.blockInterior sign
+def Poincare4D.ActualSeamAtlasNullityDispatch.depthTwoContractionInSeamTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (u : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  ((T.children 1) u).fst = v →
+    (∀ (p : ↑unitInterval × DifferentialGeometry.Topology.loopCircle),
+        ∃ (hp :
+          Poincare4D.ActualSeamAtlasNullityDispatch.depthTwoRadial T u p ∈
+            Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T),
+          ⟨Poincare4D.ActualSeamAtlasNullityDispatch.depthTwoRadial T u p, hp⟩ ∈
+            Poincare4D.ThreeStageSmoothAtlas.saSet T v) ∧
+      ∃ F,
+        (∀ (p : ↑unitInterval × DifferentialGeometry.Topology.loopCircle),
+            Poincare4D.ThreeStageSmoothAtlas.saVal T v (F p) =
+              Poincare4D.ActualSeamAtlasNullityDispatch.depthTwoRadial T u p) ∧
+          (∀ (θ : DifferentialGeometry.Topology.loopCircle),
+              Poincare4D.ThreeStageSmoothAtlas.saVal T v (F (0, θ)) =
+                ↑((Poincare4D.ThreeStageMeridian.depthTwoLoop T u) θ)) ∧
+            ∀ (θ : DifferentialGeometry.Topology.loopCircle), F (1, θ) = F (1, 0)
+def Poincare4D.ActualSeamAtlasNullityDispatch.originalMarkedCutNullityGoal : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)) (β : Circle),
+      ∃ H,
+        (∀ (z : Circle),
+            Poincare4D.ThreeStageSmoothAtlas.saVal T v (H (0, z)) =
+              Poincare4D.TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+          ∀ (z : Circle), H (1, z) = H (1, 1)

@@ -1,0 +1,9 @@
+def Poincare4D.ActualSeamAtlasNullityDispatch.nativeCutNullityGoal : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+  ∃ (hsrc :
+    Poincare4D.NativeImmersedCap.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆
+      (Poincare4D.ThreeStageSmoothAtlas.saMarkedChart T v hT j).source),
+    ∀ (β : Circle),
+      (Poincare4D.NativeImmersedCap.cutLoop ⊤ (Poincare4D.ThreeStageSmoothAtlas.saMarkedChart T v hT j)
+          Poincare4D.ActualSeamAtlasNullityDispatch.nativeCutNullityGoal._proof_3 hsrc ⋯ β).Nullhomotopic
