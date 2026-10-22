@@ -1,0 +1,492 @@
+[Elab.async] [0.054234] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.054229] ✅️ running linters
+    [Elab.lint] [0.031564] ✅️ running linter: Mathlib.Linter.DocPrime.docPrimeLinter✝
+[Elab.async] [0.051750] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.051741] ✅️ running linters
+    [Elab.lint] [0.029252] ✅️ running linter: Mathlib.Linter.DocPrime.docPrimeLinter✝
+[Elab.async] [0.054137] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.054133] ✅️ running linters
+    [Elab.lint] [0.030722] ✅️ running linter: Mathlib.Linter.DocPrime.docPrimeLinter✝
+[Elab.async] [0.053628] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.053624] ✅️ running linters
+    [Elab.lint] [0.031396] ✅️ running linter: Mathlib.Linter.Style.deprecatedSyntaxLinter✝
+[Elab.async] [0.053598] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.053594] ✅️ running linters
+    [Elab.lint] [0.028922] ✅️ running linter: Mathlib.Linter.Style.deprecatedSyntaxLinter✝
+[Elab.async] [0.053210] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.053207] ✅️ running linters
+    [Elab.lint] [0.024532] ✅️ running linter: Mathlib.Linter.Style.docStringLinter✝
+[Elab.async] [0.052812] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.052805] ✅️ running linters
+    [Elab.lint] [0.032394] ✅️ running linter: Mathlib.Linter.declTypeLinter
+[Elab.async] [0.052367] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.052362] ✅️ running linters
+    [Elab.lint] [0.030640] ✅️ running linter: Mathlib.Linter.declTypeLinter
+[Elab.async] [0.051847] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.051836] ✅️ running linters
+    [Elab.lint] [0.032307] ✅️ running linter: Mathlib.Linter.declTypeLinter
+[Elab.async] [0.051589] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.051583] ✅️ running linters
+    [Elab.lint] [0.030853] ✅️ running linter: Mathlib.Linter.declTypeLinter
+[Elab.async] [0.051797] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.051792] ✅️ running linters
+    [Elab.lint] [0.032114] ✅️ running linter: Mathlib.Linter.AuxLemma.auxLemmaLinter✝
+[Elab.command] [0.052452] ✅️ variable {X : Type} [TopologicalSpace X] [T2Space X]
+      [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+  [Elab.step] [0.050270] ✅️ expected type: Prop, term
+      IsManifold JFour ∞ X
+    [Elab.app.args] [0.050152] ✅️ elabAppArgs (3 args) `@IsManifold`
+      [Elab.step] [0.035340] ✅️ expected type: ℕ∞ω, term
+          ∞
+[Elab.command] [0.023616] ✅️ variable {d : ℂ → X} {hd : ContMDiff IPlane JFour ∞ d} {S : Set ℂ} {E : S ≃ₜ ClosedDisk}
+      {sigma : ActualBoundarySection d S E}
+[Elab.command] [0.030397] ✅️ /-- Actual joint continuity on S×ℂ, using the SAME canonical quotient topology
+    and the two genuine original trivialization inverses. No GL-continuity
+    certificate is supplied as input. -/
+    theorem actualCoordinateTransition_continuous (D D' : ActualIntegerFramingData d hd S E sigma) :
+        Continuous (fun p : S × ℂ => actualCoordinateTransition D D' p.1 p.2) :=
+      by
+      letI := D.disk_linear
+      letI := D'.disk_linear
+      have hz (z : S) : z ∈ D.diskCoordinates.baseSet := by rw [D.disk_baseSet]; trivial
+      have hz' (z : S) : z ∈ D'.diskCoordinates.baseSet := by rw [D'.disk_baseSet]; trivial
+      have hinv : Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+        D.diskCoordinates.continuousOn_symm.comp_continuous (continuous_id : Continuous (fun p : S × ℂ => p))
+          (fun p => ⟨hz p.1, mem_univ _⟩)
+      have hcomp : Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+        (D'.diskCoordinates.continuousOn.comp_continuous hinv (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd
+      apply hcomp.congr
+      intro p
+      change
+        (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2 =
+          (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _)) ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+      rw [D'.diskCoordinates.linearEquivAt_apply, D.diskCoordinates.linearEquivAt_symm_apply]
+[Elab.async] [0.138205] ✅️ elaborating proof of Poincare4D.ActualFramingCoordinateNaturality.actualCoordinateTransition_continuous
+  [Elab.definition.value] [0.135332] ✅️ Poincare4D.ActualFramingCoordinateNaturality.actualCoordinateTransition_continuous
+    [Elab.step] [0.134484] ✅️ 
+          letI := D.disk_linear
+          letI := D'.disk_linear
+          have hz (z : S) : z ∈ D.diskCoordinates.baseSet := by rw [D.disk_baseSet]; trivial
+          have hz' (z : S) : z ∈ D'.diskCoordinates.baseSet := by rw [D'.disk_baseSet]; trivial
+          have hinv : Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+            D.diskCoordinates.continuousOn_symm.comp_continuous (continuous_id : Continuous (fun p : S × ℂ => p))
+              (fun p => ⟨hz p.1, mem_univ _⟩)
+          have hcomp : Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+            (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd
+          apply hcomp.congr
+          intro p
+          change
+            (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2 =
+              (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _)) ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+          rw [D'.diskCoordinates.linearEquivAt_apply, D.diskCoordinates.linearEquivAt_symm_apply]
+      [Elab.step] [0.134468] ✅️ 
+            letI := D.disk_linear
+            letI := D'.disk_linear
+            have hz (z : S) : z ∈ D.diskCoordinates.baseSet := by rw [D.disk_baseSet]; trivial
+            have hz' (z : S) : z ∈ D'.diskCoordinates.baseSet := by rw [D'.disk_baseSet]; trivial
+            have hinv : Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+              D.diskCoordinates.continuousOn_symm.comp_continuous (continuous_id : Continuous (fun p : S × ℂ => p))
+                (fun p => ⟨hz p.1, mem_univ _⟩)
+            have hcomp : Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+              (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                  (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd
+            apply hcomp.congr
+            intro p
+            change
+              (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2 =
+                (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                  ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+            rw [D'.diskCoordinates.linearEquivAt_apply, D.diskCoordinates.linearEquivAt_symm_apply]
+        [Elab.step] [0.025771] ✅️ have hinv :
+              Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+              D.diskCoordinates.continuousOn_symm.comp_continuous (continuous_id : Continuous (fun p : S × ℂ => p))
+                (fun p => ⟨hz p.1, mem_univ _⟩)
+          [Elab.step] [0.025758] ✅️ refine_lift
+                have hinv : Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                  D.diskCoordinates.continuousOn_symm.comp_continuous (continuous_id : Continuous (fun p : S × ℂ => p))
+                    (fun p => ⟨hz p.1, mem_univ _⟩);
+                ?_
+            [Elab.step] [0.025754] ✅️ focus
+                  (refine
+                      no_implicit_lambda%
+                        (have hinv :
+                          Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                          D.diskCoordinates.continuousOn_symm.comp_continuous
+                            (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                        ?_);
+                    rotate_right)
+              [Elab.step] [0.025750] ✅️ (refine
+                        no_implicit_lambda%
+                          (have hinv :
+                            Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                            D.diskCoordinates.continuousOn_symm.comp_continuous
+                              (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                          ?_);
+                      rotate_right)
+                [Elab.step] [0.025748] ✅️ (refine
+                          no_implicit_lambda%
+                            (have hinv :
+                              Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                              D.diskCoordinates.continuousOn_symm.comp_continuous
+                                (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                            ?_);
+                        rotate_right)
+                  [Elab.step] [0.025745] ✅️ (refine
+                          no_implicit_lambda%
+                            (have hinv :
+                              Continuous (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                              D.diskCoordinates.continuousOn_symm.comp_continuous
+                                (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                            ?_);
+                        rotate_right)
+                    [Elab.step] [0.025742] ✅️ refine
+                            no_implicit_lambda%
+                              (have hinv :
+                                Continuous
+                                  (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                                D.diskCoordinates.continuousOn_symm.comp_continuous
+                                  (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                              ?_);
+                          rotate_right
+                      [Elab.step] [0.025739] ✅️ refine
+                              no_implicit_lambda%
+                                (have hinv :
+                                  Continuous
+                                    (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                                  D.diskCoordinates.continuousOn_symm.comp_continuous
+                                    (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                                ?_);
+                            rotate_right
+                        [Elab.step] [0.025718] ✅️ refine
+                              no_implicit_lambda%
+                                (have hinv :
+                                  Continuous
+                                    (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                                  D.diskCoordinates.continuousOn_symm.comp_continuous
+                                    (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                                ?_)
+                          [Elab.step] [0.025657] ✅️ expected type: Continuous fun p =>
+                                (actualCoordinateTransition D D' p.1) p.2, term
+                              no_implicit_lambda%
+                                (have hinv :
+                                  Continuous
+                                    (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                                  D.diskCoordinates.continuousOn_symm.comp_continuous
+                                    (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                                ?_)
+                            [Elab.step] [0.025613] ✅️ expected type: Continuous fun p =>
+                                  (actualCoordinateTransition D D' p.1) p.2, term
+                                have hinv :
+                                  Continuous
+                                    (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)) :=
+                                  D.diskCoordinates.continuousOn_symm.comp_continuous
+                                    (continuous_id : Continuous (fun p : S × ℂ => p)) (fun p => ⟨hz p.1, mem_univ _⟩);
+                                ?_
+                              [Elab.step] [0.020284] ✅️ expected type: Prop, term
+                                  Continuous
+                                    (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S))
+                                [Elab.app.args] [0.020172] ✅️ elabAppArgs (1 args) `@Continuous`
+                                  [Elab.step] [0.019164] ✅️ expected type: ↑S × ℂ → TotalSpace ℂ (NormalFiber d S), term
+                                      (fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S))
+                                    [Elab.step] [0.019133] ✅️ expected type: ↑S × ℂ →
+                                          TotalSpace ℂ (NormalFiber d S), term
+                                        fun p : S × ℂ => (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)
+                                      [Elab.step] [0.019094] ✅️ expected type: ↑S × ℂ →
+                                            TotalSpace ℂ (NormalFiber d S), term
+                                          failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+                                        [Elab.step] [0.017359] ✅️ expected type: ?m.173, term
+                                            (⟨p.1, D.diskCoordinates.symm p.1 p.2⟩ : NormalTotal d S)
+                                          [Elab.step] [0.017040] ✅️ expected type: NormalTotal d S, term
+                                              ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩
+                                            [Elab.step] [0.016998] ✅️ expected type: NormalTotal d S, term
+                                                Bundle.TotalSpace.mk✝ p.1 (D.diskCoordinates.symm p.1 p.2)
+                                              [Elab.app.args] [0.016818] ✅️ elabAppArgs (2 args) `@TotalSpace.mk`
+                                                [Elab.step] [0.016673] ✅️ expected type: NormalFiber d S p.1, term
+                                                    D.diskCoordinates.symm p.1 p.2
+                                                  [Elab.app.args] [0.016097] ✅️ elabAppArgs (3 args) `@Trivialization.symm`
+                                                    [Meta.synthInstance] [0.014677] ✅️ ∀ (x : ↑S),
+                                                          Nonempty (NormalFiber d S x)
+                                                      [Meta.synthInstance.apply] [0.012943] ✅️ apply @Submodule.Quotient.instInhabitedQuotient to (x :
+                                                              ↑S) →
+                                                            Inhabited (NormalFiber d S x)
+                                                        [Meta.synthInstance.tryResolve] [0.012880] ✅️ Inhabited
+                                                              (NormalFiber d S
+                                                                x) ≟ Inhabited
+                                                              (TangentSpace JFour (d ↑x) ⧸ (↑(mfderiv% d ↑x)).range)
+                                                          [Meta.isDefEq] [0.012848] ✅️ Inhabited
+                                                                (NormalFiber d S x) =?= Inhabited (?m.207 x ⧸ ?m.211 x)
+                                                            [Meta.isDefEq] [0.012825] ✅️ NormalFiber d S
+                                                                  x =?= ?m.207 x ⧸ ?m.211 x
+                                                              [Meta.isDefEq] [0.012815] ✅️ DiskNormalQuotient d
+                                                                    ↑x =?= ?m.207 x ⧸ ?m.211 x
+                                                                [Meta.isDefEq] [0.012804] ✅️ TangentSpace JFour (d ↑x) ⧸
+                                                                      (↑(mfderiv% d ↑x)).range =?= ?m.207 x ⧸ ?m.211 x
+                                                                  [Meta.isDefEq] [0.012382] ✅️ (↑(mfderiv% d
+                                                                            ↑x)).range =?= ?m.211 x
+                                                                    [Meta.isDefEq.assign] [0.012381] ✅️ ?m.211
+                                                                          x := (↑(mfderiv% d ↑x)).range
+                                                                      [Meta.isDefEq.assign.checkTypes] [0.012372] ✅️ (?m.211 : (x :
+                                                                              ↑S) →
+                                                                            Submodule (?m.206 x)
+                                                                              (TangentSpace JFour
+                                                                                (d
+                                                                                  ↑x))) := (fun x =>
+                                                                            (↑(mfderiv% d
+                                                                                  ↑x)).range : (x : ↑S) →
+                                                                            Submodule ℝ (TangentSpace JFour (d ↑x)))
+                                                                        [Meta.isDefEq] [0.012369] ✅️ (x : ↑S) →
+                                                                              Submodule (?m.206 x)
+                                                                                (TangentSpace JFour
+                                                                                  (d
+                                                                                    ↑x)) =?= (x : ↑S) →
+                                                                              Submodule ℝ (TangentSpace JFour (d ↑x))
+                                                                          [Meta.isDefEq] [0.012361] ✅️ Submodule
+                                                                                (?m.206 x)
+                                                                                (TangentSpace JFour
+                                                                                  (d
+                                                                                    ↑x)) =?= Submodule ℝ
+                                                                                (TangentSpace JFour (d ↑x))
+        [Elab.step] [0.023224] ✅️ have hcomp :
+              Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+              (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                  (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd
+          [Elab.step] [0.022736] ✅️ refine_lift
+                have hcomp :
+                  Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                  (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                      (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                ?_
+            [Elab.step] [0.022729] ✅️ focus
+                  (refine
+                      no_implicit_lambda%
+                        (have hcomp :
+                          Continuous (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                          (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                              (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                        ?_);
+                    rotate_right)
+              [Elab.step] [0.022722] ✅️ (refine
+                        no_implicit_lambda%
+                          (have hcomp :
+                            Continuous
+                              (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                            (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                          ?_);
+                      rotate_right)
+                [Elab.step] [0.022717] ✅️ (refine
+                          no_implicit_lambda%
+                            (have hcomp :
+                              Continuous
+                                (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                              (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                  (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                            ?_);
+                        rotate_right)
+                  [Elab.step] [0.022713] ✅️ (refine
+                          no_implicit_lambda%
+                            (have hcomp :
+                              Continuous
+                                (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                              (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                  (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                            ?_);
+                        rotate_right)
+                    [Elab.step] [0.022710] ✅️ refine
+                            no_implicit_lambda%
+                              (have hcomp :
+                                Continuous
+                                  (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                                (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                    (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                              ?_);
+                          rotate_right
+                      [Elab.step] [0.022707] ✅️ refine
+                              no_implicit_lambda%
+                                (have hcomp :
+                                  Continuous
+                                    (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                                  (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                      (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                                ?_);
+                            rotate_right
+                        [Elab.step] [0.022684] ✅️ refine
+                              no_implicit_lambda%
+                                (have hcomp :
+                                  Continuous
+                                    (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                                  (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                      (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                                ?_)
+                          [Elab.step] [0.022597] ✅️ expected type: Continuous fun p =>
+                                (actualCoordinateTransition D D' p.1) p.2, term
+                              no_implicit_lambda%
+                                (have hcomp :
+                                  Continuous
+                                    (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                                  (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                      (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                                ?_)
+                            [Elab.step] [0.022507] ✅️ expected type: Continuous fun p =>
+                                  (actualCoordinateTransition D D' p.1) p.2, term
+                                have hcomp :
+                                  Continuous
+                                    (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2) :=
+                                  (D'.diskCoordinates.continuousOn.comp_continuous hinv
+                                      (fun p => D'.diskCoordinates.mem_source.mpr (hz' _))).snd;
+                                ?_
+                              [Elab.step] [0.018826] ✅️ expected type: Prop, term
+                                  Continuous
+                                    (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2)
+                                [Elab.app.args] [0.018737] ✅️ elabAppArgs (1 args) `@Continuous`
+                                  [Elab.step] [0.017920] ✅️ expected type: ↑S × ℂ → ℂ, term
+                                      (fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2)
+                                    [Elab.step] [0.017890] ✅️ expected type: ↑S × ℂ → ℂ, term
+                                        fun p : S × ℂ => (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2
+                                      [Elab.step] [0.017853] ✅️ expected type: ↑S × ℂ → ℂ, term
+                                          failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+                                        [Elab.step] [0.016301] ✅️ expected type: ℂ, term
+                                            (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2
+                                          [Elab.step] [0.016196] ✅️ expected type: <not-available>, term
+                                              (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩)
+                                            [Elab.step] [0.016185] ✅️ expected type: <not-available>, term
+                                                D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩
+                                              [Elab.app.args] [0.016080] ✅️ elabAppArgs (1 args) (1 namedArgs)
+                                                    @ActualIntegerFramingData.diskCoordinates
+                                                [Elab.step] [0.015528] ✅️ expected type: TotalSpace ℂ
+                                                      (NormalFiber d S), term
+                                                    ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩
+                                                  [Elab.step] [0.015508] ✅️ expected type: TotalSpace ℂ
+                                                        (NormalFiber d S), term
+                                                      Bundle.TotalSpace.mk✝ p.1 (D.diskCoordinates.symm p.1 p.2)
+                                                    [Elab.app.args] [0.015319] ✅️ elabAppArgs (2 args) `@TotalSpace.mk`
+                                                      [Elab.step] [0.015179] ✅️ expected type: NormalFiber d S p.1, term
+                                                          D.diskCoordinates.symm p.1 p.2
+                                                        [Elab.app.args] [0.014516] ✅️ elabAppArgs (3 args) `@Trivialization.symm`
+                                                          [Meta.synthInstance] [0.012643] ✅️ ∀ (x : ↑S),
+                                                                Nonempty (NormalFiber d S x)
+                                                            [Meta.synthInstance.apply] [0.010963] ✅️ apply @Submodule.Quotient.instInhabitedQuotient to (x :
+                                                                    ↑S) →
+                                                                  Inhabited (NormalFiber d S x)
+                                                              [Meta.synthInstance.tryResolve] [0.010898] ✅️ Inhabited
+                                                                    (NormalFiber d S
+                                                                      x) ≟ Inhabited
+                                                                    (TangentSpace JFour (d ↑x) ⧸
+                                                                      (↑(mfderiv% d ↑x)).range)
+                                                                [Meta.isDefEq] [0.010868] ✅️ Inhabited
+                                                                      (NormalFiber d S
+                                                                        x) =?= Inhabited (?m.289 x ⧸ ?m.293 x)
+                                                                  [Meta.isDefEq] [0.010855] ✅️ NormalFiber d S
+                                                                        x =?= ?m.289 x ⧸ ?m.293 x
+                                                                    [Meta.isDefEq] [0.010846] ✅️ DiskNormalQuotient d
+                                                                          ↑x =?= ?m.289 x ⧸ ?m.293 x
+                                                                      [Meta.isDefEq] [0.010835] ✅️ TangentSpace JFour
+                                                                              (d ↑x) ⧸
+                                                                            (↑(mfderiv% d
+                                                                                  ↑x)).range =?= ?m.289 x ⧸ ?m.293 x
+                                                                        [Meta.isDefEq] [0.010481] ✅️ (↑(mfderiv% d
+                                                                                  ↑x)).range =?= ?m.293 x
+                                                                          [Meta.isDefEq.assign] [0.010479] ✅️ ?m.293
+                                                                                x := (↑(mfderiv% d ↑x)).range
+                                                                            [Meta.isDefEq.assign.checkTypes] [0.010470] ✅️ (?m.293 : (x :
+                                                                                    ↑S) →
+                                                                                  Submodule (?m.288 x)
+                                                                                    (TangentSpace JFour
+                                                                                      (d
+                                                                                        ↑x))) := (fun x =>
+                                                                                  (↑(mfderiv% d
+                                                                                        ↑x)).range : (x : ↑S) →
+                                                                                  Submodule ℝ
+                                                                                    (TangentSpace JFour (d ↑x)))
+                                                                              [Meta.isDefEq] [0.010468] ✅️ (x : ↑S) →
+                                                                                    Submodule (?m.288 x)
+                                                                                      (TangentSpace JFour
+                                                                                        (d
+                                                                                          ↑x)) =?= (x : ↑S) →
+                                                                                    Submodule ℝ
+                                                                                      (TangentSpace JFour (d ↑x))
+                                                                                [Meta.isDefEq] [0.010460] ✅️ Submodule
+                                                                                      (?m.288 x)
+                                                                                      (TangentSpace JFour
+                                                                                        (d
+                                                                                          ↑x)) =?= Submodule ℝ
+                                                                                      (TangentSpace JFour (d ↑x))
+        [Elab.step] [0.042565] ✅️ change
+              (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2 =
+                (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                  ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+          [Elab.step] [0.039878] ✅️ expected type: Prop, term
+              (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2 =
+                (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                  ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+            [Elab.step] [0.039812] ✅️ expected type: Prop, term
+                binrel% Eq✝ (D'.diskCoordinates ⟨p.1, D.diskCoordinates.symm p.1 p.2⟩).2
+                  ((D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                    ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2))
+              [Elab.step] [0.037544] ✅️ expected type: <not-available>, term
+                  (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                    ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+                [Elab.step] [0.024045] ✅️ expected type: <not-available>, term
+                    (D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _))
+                  [Elab.step] [0.024030] ✅️ expected type: <not-available>, term
+                      D'.diskCoordinates.linearEquivAt ℝ p.1 (hz' _)
+                    [Elab.app.args] [0.023581] ✅️ elabAppArgs (4 args) `Trivialization.linearEquivAt`
+                      [Elab.app.finalize] [0.022982] ✅️ Trivialization.linearEquivAt ℝ D'.diskCoordinates p.1
+                            ⋯ : NormalFiber d S p.1 ≃ₗ[ℝ] ℂ
+                        [Meta.synthInstance] [0.012785] ✅️ (x : ↑S) → AddCommMonoid (NormalFiber d S x)
+                          [Meta.synthInstance.apply] [0.011151] ✅️ apply @Submodule.Quotient.addCommMonoid to (x : ↑S) →
+                                AddCommMonoid (NormalFiber d S x)
+                            [Meta.synthInstance.tryResolve] [0.011081] ✅️ AddCommMonoid
+                                  (NormalFiber d S
+                                    x) ≟ AddCommMonoid (TangentSpace JFour (d ↑x) ⧸ (↑(mfderiv% d ↑x)).range)
+                              [Meta.isDefEq] [0.011054] ✅️ AddCommMonoid
+                                    (NormalFiber d S x) =?= AddCommMonoid (?m.420 x ⧸ ?m.424 x)
+                                [Meta.isDefEq] [0.011041] ✅️ NormalFiber d S x =?= ?m.420 x ⧸ ?m.424 x
+                                  [Meta.isDefEq] [0.011031] ✅️ DiskNormalQuotient d ↑x =?= ?m.420 x ⧸ ?m.424 x
+                                    [Meta.isDefEq] [0.011017] ✅️ TangentSpace JFour (d ↑x) ⧸
+                                          (↑(mfderiv% d ↑x)).range =?= ?m.420 x ⧸ ?m.424 x
+                                      [Meta.isDefEq] [0.010623] ✅️ (↑(mfderiv% d ↑x)).range =?= ?m.424 x
+                                        [Meta.isDefEq.assign] [0.010622] ✅️ ?m.424 x := (↑(mfderiv% d ↑x)).range
+                                          [Meta.isDefEq.assign.checkTypes] [0.010593] ✅️ (?m.424 : (x : ↑S) →
+                                                Submodule (?m.419 x)
+                                                  (TangentSpace JFour
+                                                    (d
+                                                      ↑x))) := (fun x =>
+                                                (↑(mfderiv% d
+                                                      ↑x)).range : (x : ↑S) → Submodule ℝ (TangentSpace JFour (d ↑x)))
+                                            [Meta.isDefEq] [0.010591] ✅️ (x : ↑S) →
+                                                  Submodule (?m.419 x)
+                                                    (TangentSpace JFour
+                                                      (d ↑x)) =?= (x : ↑S) → Submodule ℝ (TangentSpace JFour (d ↑x))
+                                              [Meta.isDefEq] [0.010581] ✅️ Submodule (?m.419 x)
+                                                    (TangentSpace JFour
+                                                      (d ↑x)) =?= Submodule ℝ (TangentSpace JFour (d ↑x))
+                [Elab.app.args] [0.013396] ✅️ elabAppArgs (1 args)
+                      Trivialization.linearEquivAt ℝ D'.diskCoordinates p.1 ⋯
+                  [Elab.step] [0.010707] ✅️ expected type: NormalFiber d S p.1, term
+                      ((D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2)
+                    [Elab.step] [0.010665] ✅️ expected type: NormalFiber d S p.1, term
+                        (D.diskCoordinates.linearEquivAt ℝ p.1 (hz _)).symm p.2
+        [Elab.step] [0.032229] ✅️ rw [D'.diskCoordinates.linearEquivAt_apply,
+              D.diskCoordinates.linearEquivAt_symm_apply]
+          [Elab.step] [0.031470] ✅️ (rewrite [D'.diskCoordinates.linearEquivAt_apply,
+                  D.diskCoordinates.linearEquivAt_symm_apply];
+                with_annotate_state"]" (try (with_reducible rfl)))
+            [Elab.step] [0.031464] ✅️ rewrite [D'.diskCoordinates.linearEquivAt_apply,
+                    D.diskCoordinates.linearEquivAt_symm_apply];
+                  with_annotate_state"]" (try (with_reducible rfl))
+              [Elab.step] [0.031458] ✅️ rewrite [D'.diskCoordinates.linearEquivAt_apply,
+                      D.diskCoordinates.linearEquivAt_symm_apply];
+                    with_annotate_state"]" (try (with_reducible rfl))
+                [Elab.step] [0.030061] ✅️ rewrite [D'.diskCoordinates.linearEquivAt_apply,
+                      D.diskCoordinates.linearEquivAt_symm_apply]
+[Elab.async] [0.013936] ✅️ _private.Lean.AddDecl.0.Lean.addDeclCore
+  [Kernel] [0.013842] ✅️ typechecking declarations [Poincare4D.ActualFramingCoordinateNaturality.actualCoordinateTransition_continuous]
+[Elab.async] [0.011837] ✅️ Lean.Elab.Command.runLintersAsync
+  [Elab.lint] [0.011826] ✅️ running linters
+'Poincare4D.ActualFramingCoordinateNaturality.actualCoordinateTransition_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+[Elab.command] [0.151957] ✅️ #print axioms
+      Poincare4D.ActualFramingCoordinateNaturality.actualCoordinateTransition_continuous
