@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_winding_source_power/source/SourcePowerCore.lean:12:17: error: unexpected token '('; expected ')'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_winding_source_power/source/SourcePowerCore.lean:39:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_winding_source_power/source/SourcePowerCore.lean:30:62: error: unsolved goals
+g : C(Turns, Turns)
+m : ℤ
+f : C(ℝ, ℝ)
+hf : ∀ (t : ℝ), ↑(f t) = g ↑t
+hs : ∀ (t : ℝ), f (t + 1) = f t + ↑(turnWinding g)
+fm : C(↑I, ℝ) := { toFun := fun t => f (↑m * ↑t), continuous_toFun := ⋯ }
+hm : ∀ (t : ↑I), ↑(fm t) = (g.comp (turnsMultiple m)) ↑↑t
+hd : fm 1 - fm 0 = ↑(turnWinding (g.comp (turnsMultiple m)))
+⊢ turnWinding (g.comp (turnsMultiple m)) = m * turnWinding g
+'Poincare4D.ActualWindingSourcePower.sourcePowerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

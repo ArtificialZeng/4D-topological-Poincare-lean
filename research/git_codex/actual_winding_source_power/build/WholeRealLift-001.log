@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_winding_source_power/source/WholeRealLift.lean:31:49: error: Type mismatch: After simplification, term
+  sub_eq_iff_eq_add.mp hn
+ has type
+  f 1 = ↑(turnWinding g) + f 0
+but is expected to have type
+  (⇑f ∘ (id + fun x => 1)) 0 = (⇑f + fun x => ↑(turnWinding g)) 0
+protected theorem Int.induction_on : ∀ {motive : ℤ → Prop} (i : ℤ),
+  motive 0 → (∀ (i : ℕ), motive ↑i → motive (↑i + 1)) → (∀ (i : ℕ), motive (-↑i) → motive (-↑i - 1)) → motive i :=
+fun {motive} i zero succ pred =>
+  Int.casesOn (motive := fun t => i = t → motive i) i
+    (fun i_1 h => Eq.symm h ▸ Nat.recAux zero (fun i ih => succ i ih) i_1)
+    (fun i_1 h =>
+      Eq.symm h ▸
+        have this := fun n => Nat.recAux zero (fun n ih => Eq.mpr (id (congrArg motive Int.neg_add)) (pred n ih)) n;
+        this (i_1 + 1))
+    (Eq.refl i)
+'Poincare4D.ActualWindingSourcePower.exists_whole_lift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
