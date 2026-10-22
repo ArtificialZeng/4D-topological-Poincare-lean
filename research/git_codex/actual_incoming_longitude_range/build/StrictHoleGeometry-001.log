@@ -1,0 +1,191 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:74:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+      ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+        ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+            (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+          ⋯⟩))
+in the target expression
+  ‖(KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+            ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+              ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+                  (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+                ⋯⟩)).1‖ <
+      normalRadius ∨
+    ‖(KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+            ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+              ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+                  (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+                ⋯⟩)).2‖ <
+      normalRadius
+
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+p : ↑I × loopCircle
+hr :
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)) =
+    ↑⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+          (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+        ⋯⟩
+⊢ ‖(KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+            ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+              ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+                  (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+                ⋯⟩)).1‖ <
+      normalRadius ∨
+    ‖(KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+            ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+              ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+                  (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+                ⋯⟩)).2‖ <
+      normalRadius
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:93:50: error: Application type mismatch: The argument
+  Eq.symm hn
+has type
+  (interiorHoleRadii (j, b).2 ↑p.1).1 = 0
+but is expected to have type
+  0 = (interiorHoleRadii b ↑p.1).1
+in the application
+  LT.lt.ne (interiorHoleRadii_bounds b p.1).left.left (Eq.symm hn)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:98:50: error: Application type mismatch: The argument
+  Eq.symm hn
+has type
+  (interiorHoleRadii (j, b).2 ↑p.1).2 = 0
+but is expected to have type
+  0 = (interiorHoleRadii b ↑p.1).2
+in the application
+  LT.lt.ne (interiorHoleRadii_bounds b p.1).left.right (Eq.symm hn)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:100:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+      ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+        ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+            (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+          ⋯⟩))
+in the target expression
+  (KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)).1 ≠
+    0
+
+case hy1
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+p : ↑I × loopCircle
+hr :
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)) =
+    ↑⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+          (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+        ⋯⟩
+hz : (strictHoleCoords (T.sign 1 v) (j, b) p).1 ≠ 0
+hw : (strictHoleCoords (T.sign 1 v) (j, b) p).2 ≠ 0
+⊢ (KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)).1 ≠
+    0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:100:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+      ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+        ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+            (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+          ⋯⟩))
+in the target expression
+  (KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)).2 ≠
+    0
+
+case hy2
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+p : ↑I × loopCircle
+hr :
+  ↑((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯)
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) ⋯).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)) =
+    ↑⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+          (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+        ⋯⟩
+hz : (strictHoleCoords (T.sign 1 v) (j, b) p).1 ≠ 0
+hw : (strictHoleCoords (T.sign 1 v) (j, b) p).2 ≠ 0
+⊢ (KinkyPlumbing.closedRealization (T.sign 1 v j) ⋯
+        ((KinkyPlumbing.closedPlumbingHomeomorph (T.sign 1 v j) strictHoleLocal._proof_1).symm
+          ⟨sheetAmbient (T.sign 1 v j) b (strictHoleCoords (T.sign 1 v) (j, b) p).1
+              (strictHoleCoords (T.sign 1 v) (j, b) p).2,
+            ⋯⟩)).2 ≠
+    0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:114:4: error: don't know how to synthesize implicit argument `f`
+  @Continuous.subtype_mk { x // x ∈ threeStagePrefix T \ lowSpine T } (↑I × loopCircle) instTopologicalSpaceSubtype
+    instTopologicalSpaceProd (fun x => x ∈ saSet T v)
+    (fun x =>
+      ⟨(sheetPoint T v j b ∘ fun x => ⟨strictHoleCoords (T.sign 1 v) (j, b) x, ?m.44 T v j b x⟩) x,
+        child_mem T v (strictHoleLocal T v j b x) (strictHoleLocal_not_core T v j b x)⟩)
+    (Continuous.subtype_mk
+      (Continuous.comp (continuous_sheetPoint T v j b)
+        (Continuous.subtype_mk (continuous_strictHoleCoords (T.sign 1 v) (j, b)) (?m.44 T v j b)))
+      fun p => child_mem T v (strictHoleLocal T v j b p) (strictHoleLocal_not_core T v j b p))
+    fun p =>
+    toSa._proof_1 T v (strictHoleLocal T v j b p) (strictHoleLocal_not_core T v j b p)
+      (strictHoleLocal_interior T v j b p)
+context:
+n : ℕ
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+⊢ ↑I × loopCircle → { x // x ∈ threeStagePrefix T \ lowSpine T }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:114:5: error: don't know how to synthesize implicit argument `f`
+  @Continuous.subtype_mk (BlockUnion T) (↑I × loopCircle) instTopologicalSpaceQuotient instTopologicalSpaceProd
+    (fun x => x ∈ threeStagePrefix T \ lowSpine T)
+    (sheetPoint T v j b ∘ fun x => ⟨strictHoleCoords (T.sign 1 v) (j, b) x, ?m.44 T v j b x⟩)
+    (Continuous.comp (continuous_sheetPoint T v j b)
+      (Continuous.subtype_mk (continuous_strictHoleCoords (T.sign 1 v) (j, b)) (?m.44 T v j b)))
+    fun p => child_mem T v (strictHoleLocal T v j b p) (strictHoleLocal_not_core T v j b p)
+context:
+n : ℕ
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+⊢ ↑I × loopCircle → BlockUnion T
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:114:6: error: don't know how to synthesize implicit argument `f`
+  @Continuous.comp (↑I × loopCircle) { q // CrossR q.1 q.2 } (BlockUnion T) instTopologicalSpaceProd
+    instTopologicalSpaceSubtype instTopologicalSpaceQuotient
+    (fun x => ⟨strictHoleCoords (T.sign 1 v) (j, b) x, ?m.44 T v j b x⟩) (sheetPoint T v j b)
+    (continuous_sheetPoint T v j b)
+    (Continuous.subtype_mk (continuous_strictHoleCoords (T.sign 1 v) (j, b)) (?m.44 T v j b))
+context:
+n : ℕ
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+⊢ ↑I × loopCircle → { q // CrossR q.1 q.2 }
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_incoming_longitude_range/source/StrictHoleGeometry.lean:114:89: error: don't know how to synthesize placeholder for argument `hp`
+context:
+n : ℕ
+T : LevelTree
+v : Vertex T 1
+j : Fin (T.kinkCount 1 v)
+b : Bool
+⊢ ∀ (x : ↑I × loopCircle), CrossR (strictHoleCoords (T.sign 1 v) (j, b) x).1 (strictHoleCoords (T.sign 1 v) (j, b) x).2

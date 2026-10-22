@@ -1,0 +1,21 @@
+'Poincare4D.ActualPureMarkedCutNextSpec.originalHoleNullityInSeamTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPureMarkedCutNextSpec.originalCorrectedParallelIncomingNullityTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPureMarkedCutNextSpec.originalLongitudeIncomingNullityTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+interiorChildLineNullity_holds : interiorChildLineNullityTarget
+ActualSeamAtlasNullityDispatch.pushOffInterior_holds : ActualSeamAtlasNullityDispatch.pushOffInteriorTarget
+longitudeAt_zero : ∀ (T : LevelTree) (v : Vertex T 1) (θ : loopCircle),
+  longitudeAt T v 0 θ = ↑((correctedParallelLoop T v (faceTheta (T.sign 0 (parentOf T v) (kinkOf T v)))) θ)
+longitudeAt_mem : ∀ (T : LevelTree) (v : Vertex T 1) (t : ↑I),
+  ↑t < 1 → ∀ (θ : loopCircle), longitudeAt T v t θ ∈ threeStagePrefix T \ lowSpine T
+@track_props : ∀ {n : ℕ} (sign : Fin n → Bool),
+  ∀ p ∈ FiniteKinkBoundary.boundarySet sign,
+    (∀ (a : FiniteKinkPorts.OuterTorus n), p ≠ FiniteKinkPlumbing.outerMark sign a) →
+      ∀ (t : ↑I),
+        (↑t < 1 → FiniteKinkRetraction.homotopyFun sign (t, p) ∉ FiniteKinkRetraction.coreSet sign) ∧
+          (0 < ↑t → FiniteKinkRetraction.homotopyFun sign (t, p) ∉ FiniteKinkBoundary.boundarySet sign)
