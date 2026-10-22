@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_protected_curve_avoidance/source/FiniteProtectedCurveFinal.lean:34:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(D j).data.bump z‖
+in the target expression
+  ‖ρ j z‖ ≤ 1
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+S U : Set ℂ
+hS : IsCompact S
+hU : IsOpen U
+himm : ∀ z ∈ S, Injective ⇑(mfderiv% d z)
+hint : ∀ z ∈ S, JFour.IsInteriorPoint (d z)
+htrans : NativeSelfTransverse d S
+hno : selfTriples d S = ∅
+hprotected : InjOn d (S \ U)
+m : ℕ
+c : Fin m → ℝ → ℂ
+hc : ∀ (i : Fin m), ContDiff ℝ ∞ (c i)
+hcurve : ∀ (i : Fin m), MapsTo (c i) (Icc 0 1) (S \ U)
+n : ℕ
+D : Fin n → IndexedCurvePacket d c U
+_hcenters : ∀ (j : Fin n), (D j).center ∈ originalCurvePairs d (c (D j).curveIndex) S
+hcover : ∀ (i : Fin m), originalCurvePairs d (c i) S ⊆ ⋃ j, {q | (D j).curveIndex = i ∧ q ∈ interior (D j).data.core}
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞ := curveMasterCharts D
+ρ : Fin n → ℂ → ℝ := curveMasterBumps D
+B : Fin n → Set ℂ := curveMasterBuffers D
+label : Fin n → Fin m := fun j => (D j).curveIndex
+A : Fin n → Set CurvePair := fun j => (D j).data.core
+f : Parameters n → ℂ → X := masterFamily e ρ d
+hρ : ∀ (j : Fin n), ContDiff ℝ ∞ (ρ j)
+hB : ∀ (j : Fin n), IsCompact (B j)
+hsupp : ∀ (j : Fin n), tsupport (ρ j) ⊆ B j
+j : Fin n
+z : ℂ
+⊢ ‖ρ j z‖ ≤ 1
+'Poincare4D.ActualFiniteProtectedCurveAvoidance.finiteProtectedCurveAvoidanceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
