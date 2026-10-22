@@ -1,0 +1,24 @@
+# Handoff
+
+Import `OriginalRoundStartRaw` and use
+`Poincare4D.ActualOriginalRoundStartAssembly.actual_original_round_start_data`.
+Exact main: `originalRoundStartDataTarget_holds`.
+Pointwise actual round-disk consumer: `actual_round_start_data`.
+
+The final original telescope retains ProtectedGenericDisk/RichBoundaryGeometry
+and original sphere/arc conditions. Every actual fixed-sphere interior hit gains
+the unchanged StartData structure, with `d.chart.symm 0 = x`. The actual δ/beta
+value and derivative-range equalities are supplied internally by the round
+composition and `round_disk_range`; source membership uses `source_interior`.
+
+Suppliers: round transport `c00b3a4821f36d7db8d751e3fc68e79e31359f0f`, native
+StartData `268fc73b8c31a3bdf5f209545a5e0f918de140c4`, C2 round source
+`0d80b748c2fcff692c7b88079ed5c31b8b0818d9`.
+
+Existing Target002/Core002/Main001/Raw001/Audit001 all succeeded; ALL5/std3/safety,
+private0/generated1, zero final warnings. Target freeze and all Lean bytes are
+unchanged. Two failed development attempts remain recorded. Administrative
+seal only: no new build, mathematical edit, independent review or old-bank audit.
+
+The exact proof/evidence SHA is recorded in the separate follow-up handoff.
+ExitData and clearing are not concluded; original Freedman theorem incomplete.
