@@ -1,3 +1,19 @@
+# Actual current proof work — 2026-10-22T02:07:09.200351+00:00
+
+Full original Freedman topological Poincare remains INCOMPLETE.
+
+- Claude Opus5.5 Extra has TWO genuine proof lanes. Casson L3 closed and actual L4a transport target frozen ce7e4d07d; W11 actual whole E.P free-face outgoing level c249aeac3 ALL18 closed, new normal-correction contract26c7fa755 actually sent/input cleared/responding/source read. No claim that missing exported isotopy is a proved mathematical obstruction.
+- Exact analytic milestone: original smooth AND continuous native self-transverse filling, finite actual double pairs, ALL38/11 modules, fd9164144 integrated31c531a1a, independent mathematical PASS096a062ef. Framing/triples/embedded disks/DET are separate.
+- Exact collar milestone: unchanged original generic and retained-network whole OPEN boundary collar/filling, real four-map nonlinear gluing, ALL275, 6c1a99d31 integrated78ac56045, independent scoped PASS report written. Harmless warnings are reported; failed/unstable attempts preserved/excluded.
+- Codex1 both original full OPEN endpoint germs with complete actual flow and first hitting dbbe4dbd5 ALL112 closed; next actual reference-level-path to monotone-curve producer dispatched. Its initial resume had remote compaction warnings; require actual source/tool ACK before claiming proof execution.
+- Codex3 actual transverse double-point simultaneous coordinate-axis normal form LIVE source/compiler. No local straightening certificate supplied as input.
+- Codex4 embedded protected collar and native generic disk80b7186e ALL22 closed; next full ORIGINAL A/D consumer removes WholeCollar input, then uses actual no-triple and local normal-form suppliers once proved.
+- Root/support actual global triple exclusion: genuine finite original triple packets, fixed-family two-coordinate selector and compact residual compiled. Root directly proves common parameter ball preserving all actual native transversality; separate fixed double-bump step ALL9 sealed.
+- DeepSeek available; no duplicate/filler call. Exact actual PIDs/ACK and source/tool timestamps live in coord/monitoring/deepseek.json.
+
+No original completion or human expert semantic acceptance inferred from these milestones. Existing WIP/history/accounts/runtime protections preserved; no public push.
+
+---
 # Current actual core proof allocation — 2026-10-22T01:10:22.565424+00:00
 
 Full original Freedman topological Poincare theorem INCOMPLETE. Author candidates below do not discharge DET/framing/embedded-disjoint disks, full M3, same-W global product, or original human semantic correspondence.
