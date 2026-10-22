@@ -8,7 +8,8 @@ Author: Claude proof engineer (LEAD-011 Casson lane), on branch `agent/claude`, 
 - **CP1b is proved (Final):** the low spine is homeomorphic to the standard two-stage core/mapping-cylinder
   spine, by the original map on every piece (`cp1b`, `spineHomeomorph`). See the CP1b section.
 - The CP2 targets are frozen.
-- The first CP2 leaf is proved (Final).
+- The CP2 leaves L1 (seam slide), L2 (cylinder descent) and L2b (descent at any tube parameter) are
+  proved (Final).
 - **The CP2 disk target `lemma41_meridian_filling_target` is NOT proved.** The gate checks
   syntactically that no owned declaration claims it.
 - Nothing has been independently reviewed.
@@ -33,7 +34,10 @@ i.e. printed pp. 385–388 and 391–393.
 | `4e0b93ed5` | First leaf proved (`seamSlide_holds`); combined gate; first report |
 | `e3c2f501a` | CP1b Target frozen (`SpineFaithfulTarget`, sha256 appended to `TARGET_FREEZE.sha256`) |
 | `79a46b775` | CP1b proved (`cp1b`, `spineHomeomorph`); gate over 152 declarations |
-| this commit | Overclaiming wording corrected (CP1 docstrings, this report); rebuilt chain; report |
+| `c36e60cbb` | Overclaiming wording corrected (CP1 docstrings, this report); rebuilt chain |
+| `f8c631a27`, `c9204f5b6` | L2 frozen, then proved (`cylinderDescent_holds`); gate over 165 declarations |
+| `98f9efbb9`, `3bf64e776` | L2b frozen, then proved (`tubeMeridian_holds`); gate over 182 declarations |
+| this commit | Report: L2/L2b and the refined L3–L5 route |
 
 ## CP1: the actual geometry (`ThreeStageMeridianTarget.lean`, proofs in `ThreeStageMeridian.lean`)
 
@@ -148,6 +152,36 @@ ALL of `C₁₋₂`. Two cases make this work:
   `seamPoint` with normal `meridianRadius • (c·z)`, where `c = phase(θ₀)^(−correction)`. This is a full
   normal circle at the attachment-cylinder top.
 
+## L2 and L2b: down the attachment cylinder (`CylinderDescent*.lean`, `TubeMeridian*.lean`)
+
+**L2 (`cylinderDescent_holds`).** For every `s < 1`, the second-core meridian is freely homotopic in
+`T₃ − C₁₋₂` to the seam tube normal circle pushed for time `s` along the parent's ACTUAL SDR. The
+descended circle avoids the spine for `0 < s < 1`:
+- the root core, by `track_props`;
+- the second-stage cores, because it is off the physical boundary;
+- every cylinder, by `tubeTrack_eq` (the CP1b injectivity plus block disjointness) and its nonzero
+  tube normal.
+
+**L2b (`tubeMeridian_holds`).** The same holds at ANY point `b` of the child's outer circle.
+- The child normal circle first slides along the outer circle. Outer marks with nonzero normal avoid
+  the child core (`outerMark_not_mem_core`).
+- The corrected seam at `b` has phase `c = phase(θ_b)^(-correction)`.
+
+**Why L2b is needed.** `seamPoint` is tube parameter `1/4`, the middle of the LOCAL arc of the
+generator. There the local geometry depends on the sign of the root kink. On the right part of the
+local arc (local longitudinal `ℓ_B`, with `σ = -gap/2`) both signs look alike:
+- positive sign: `ℓ_B = gap/2`, `localCoordinates = (−ℓ, π/2 + u/2 + v, π/2 − u/2)`;
+- negative sign: `ℓ_B = 3π/2 + gap/2`, `localCoordinates = (σ, 3π/2 + u/2 − v, 3π/2 + u/2)`.
+
+In both cases the tube normal circle lies on the single torus of radii `(nR, nR + gap/2)` and winds
+once around one point:
+- `(π/2, π/2)` (positive) or `(3π/2, 3π/2)` (negative);
+- this point is where the cylinder meets the torus;
+- it is a single point because cylinder points at unequal radii lie only on the constant-angle face
+  pieces.
+
+The SDR descent keeps the angles and shrinks the radii to `((1−s)nR, (1−s)nR + (1+s)gap/2)`.
+
 ## Receipts
 
 All builds used official Lean 4.35.0 via `environment/build.py`, under the self-watchdog. Failures are
@@ -185,6 +219,36 @@ The environment is the `corrected_native_boundary` node path (`compile-bt.sh` li
 `core_casson_target/evidence` appended for `CandidateTargets`.
 
 ## Honest remaining leaf DAG for the CP2 disk (Freedman's mechanism, pp. 388, 391)
+
+**Refined route (current plan, after L2b).** This supersedes the original L2–L5 list below where they
+differ. `X = T₃ − C₁₋₂`, and `k` is the root kink of `v`.
+1. **L3, torus commutator (M).** At the face-B parameter `b_B`, the descended tube meridian lies on a
+   local torus of kink `k` with one cylinder puncture. Within that punctured torus it is freely
+   homotopic to the boundary of the fundamental square: the commutator of the two torus generators
+   `m_Z` (z-rotation, a sheet-B meridian of the root core) and `m_W` (w-rotation, a sheet-A meridian),
+   based at the opposite corner.
+2. **L4a, transport along the tube longitude (L).** The descended tube longitude `λ_s`
+   (`θ ↦ H(s, explicitAttachMap(θ, p))`, with `p` real and nonzero) carries `m_Z` to `m_W^{±1}`. The
+   family of core meridians along `λ_s` avoids the cylinder:
+   - z-rotations on face B;
+   - normal circles in the outside chart;
+   - w-rotations on face A.
+   The conjugating loop IS the tube longitude, so no framing is computed by hand.
+3. **L4b (S–M).** `λ_s` is homotopic in `X` to the child's corrected parallel, by SDR ascent as in L2.
+4. **L4c, the child's corrected parallel is null in `X` (L).**
+   - In the child's outside chart (a product), the corrected parallel is (outer boundary loop) times
+     `N^correction`, where `N` is the child normal circle, i.e. the C₂ meridian.
+   - The outer boundary is the product of the hole loops.
+   - Each hole loop is a conjugate of `N^{±1}` through the child's local patch.
+   - `N` commutes with the child's generator loops, because each one is the attaching curve of a
+     depth-2 core. This is where `NoTerminalVertices` enters.
+   - The exponent sum is zero because `correction = −2 Σ ε_j`. This is where the zero framing enters.
+   - The existing `FiniteCorrectedPushOff` / `FinitePeripheralHomotopy` machinery may shorten this
+     step.
+5. **L5, assembly (M).** Free homotopy → based commutator `[m_W, λ⁻¹ m_W^{±1} λ]` with `λ` null →
+   trivial → a disk, i.e. `lemma41_meridian_filling_target`.
+
+**Original DAG (kept for the record).**
 
 The meridian is now at the cylinder top. Freedman's 4.2 proof says this circle is `[a₁, γ⁻¹a₁γ]`.
 That is null exactly when the conjugating loop `γ`, the zero-framed pushoff of `∂C₂`, is null in the
