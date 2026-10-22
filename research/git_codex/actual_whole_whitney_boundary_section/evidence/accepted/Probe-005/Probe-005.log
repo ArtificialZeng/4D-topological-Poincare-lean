@@ -1,0 +1,113 @@
+Poincare4D.ActualWholeWhitneyBoundarySection.actualWholeBoundarySectionTarget_holds :
+  Poincare4D.ActualWholeWhitneyBoundarySection.actualWholeBoundarySectionTarget
+Poincare4D.ActualWholeWhitneyBoundarySection.same_beta_whole_section_consumer {X : Type} [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  {W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.WholeWhitneyCollar.Plane}
+  (B : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk W.collar F N)
+  (e : Poincare4D.WholeWhitneyCollar.Lens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk)
+  (he : Poincare4D.WholeWhitneyCollar.BoundaryComparison e)
+  (hcompat : Poincare4D.ActualWholeWhitneyBoundarySection.EndpointCompatibility E) :
+  ∃ θ sec,
+    ∀ (u : Circle),
+      sec.value u = Submodule.Quotient.mk (θ.lift (Poincare4D.ActualWholeWhitneyBoundarySection.circleFrontier e he u))
+Poincare4D.ActualWholeWhitneyBoundarySection.original_actual_whole_boundary_section (X : Type) [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X]
+  (r s : ℝ) (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s)
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b) (D : C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, X))
+  (hD : ∀ (u : Circle), D ⟨↑u, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A.arcs.pair) u) :
+  ∃ γL γR E W,
+    Poincare4D.SameRichCollarGenericDisk.RichBoundaryGeometry W ∧
+      ∃ e,
+        Poincare4D.WholeWhitneyCollar.BoundaryComparison e ∧
+          ∃ F,
+            (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensDiam t) = A.arcs.leftExtension ↑t) ∧
+              (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensUpper t) = A.arcs.rightExtension ↑t) ∧
+                ∃ N,
+                  IsOpen N ∧
+                    frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N ∧
+                      N ⊆ W.collar.neighborhood ∧
+                        (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = W.collar.map ↑z) ∧
+                          ∃ B,
+                            Poincare4D.SameRichCollarGenericDisk.FinalBoundaryGeometry B ∧
+                              Poincare4D.SameRichCollarGenericDisk.TenSameBetaIdentities B ∧
+                                (Poincare4D.ActualWholeWhitneyBoundarySection.forwardNormalDeterminant E
+                                        (Poincare4D.ActualWholeWhitneyBoundarySection.endpointRoom E / 2) *
+                                      Poincare4D.ActualWholeWhitneyBoundarySection.forwardNormalDeterminant E
+                                        (1 - Poincare4D.ActualWholeWhitneyBoundarySection.endpointRoom E / 2) <
+                                    0 →
+                                  ∃ θ sec,
+                                    ∃ (he' : Poincare4D.WholeWhitneyCollar.BoundaryComparison e),
+                                      ∀ (u : Circle),
+                                        sec.value u =
+                                          Submodule.Quotient.mk
+                                            (θ.lift
+                                              (Poincare4D.ActualWholeWhitneyBoundarySection.circleFrontier e he' u)))
+Poincare4D.ActualWholeWhitneyBoundarySection.prescribedActualBoundarySection {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  {W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.WholeWhitneyCollar.Plane}
+  (B : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk W.collar F N)
+  (e : Poincare4D.WholeWhitneyCollar.Lens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk)
+  (he : Poincare4D.WholeWhitneyCollar.BoundaryComparison e)
+  (θ : Poincare4D.ActualWholeWhitneyBoundarySection.WholeBoundarySection B) :
+  Poincare4D.ActualWhitneyBoundaryFraming.ActualBoundarySection B.beta
+    Poincare4D.ActualWholeWhitneyBoundarySection.complexLens
+    (Poincare4D.ActualWholeWhitneyBoundarySection.sameSourceDiskHomeo e)
+Poincare4D.ActualWholeWhitneyBoundarySection.sameSourceDiskHomeo
+  (e : Poincare4D.WholeWhitneyCollar.Lens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk) :
+  ↑Poincare4D.ActualWholeWhitneyBoundarySection.complexLens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk
+Poincare4D.ActualWholeWhitneyBoundarySection.actual_edge_curves_nonzero {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  {W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E} {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.WholeWhitneyCollar.Plane}
+  (B : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk W.collar F N)
+  (hcompat : Poincare4D.ActualWholeWhitneyBoundarySection.EndpointCompatibility E) :
+  ∃ ε,
+    (ε = 1 ∨ ε = -1) ∧
+      ∀ (side : Bool) (t : ↑unitInterval), Poincare4D.ActualWholeWhitneyBoundarySection.edgeCurveClass B ε side t ≠ 0

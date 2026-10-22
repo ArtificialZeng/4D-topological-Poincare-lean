@@ -1,0 +1,671 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:50:47: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:50:47: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:62:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:62:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:79:20: warning: unused name: h1
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:88:29: error: Tactic `rfl` failed: The left-hand side
+  Submodule.Quotient.mk
+    ((tangentSpaceCast JFour
+        (if ↑t ≤ endpointRoom E / 2 then
+            ⟨edgeBase E false ↑t,
+              (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E false ⟨↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) ↑t • middleNative E ε false ↑t⟩
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε false (reverseTime t)
+            else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).proj
+        (B.beta (planeCoordinates.symm (edgePoint false ↑t))))
+      (if ↑t ≤ endpointRoom E / 2 then
+          ⟨edgeBase E false ↑t,
+            (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E false ⟨↑t, ⋯⟩ +
+              cornerCutoff (endpointRoom E) ↑t • middleNative E ε false ↑t⟩
+        else
+          if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε false (reverseTime t)
+          else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).snd)
+is not definitionally equal to the right-hand side
+  Submodule.Quotient.mk
+    ((1 - cornerCutoff (endpointRoom E) ↑t) •
+        (tangentSpaceCast JFour (E.edges.F.C₀.map ↑⟨(↑t, 0), ⋯⟩)
+            (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+          (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension E.edges.F.C₀.map
+            ⋯ ⟨(↑t, 0), ⋯⟩ 1) +
+      cornerCutoff (endpointRoom E) ↑t •
+        ε •
+          (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+              (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t))
+
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ↑t ≤ endpointRoom E / 2
+hroom : ↑t ∈ Ioo 0 (endpointRoom E)
+hq : clippedCornerTime E t = ⟨↑t, ⋯⟩
+hh :
+  have z := ⟨(↑t, 0), ⋯⟩;
+  Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) ↑t) •
+          (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z) (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+              E.edges.F.C₀.map ⋯ z 1) +
+        cornerCutoff (endpointRoom E) ↑t •
+          ε •
+            (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+                (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+              (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t)) ≠
+    0
+⊢ Submodule.Quotient.mk
+      ((tangentSpaceCast JFour
+          (if ↑t ≤ endpointRoom E / 2 then
+              ⟨edgeBase E false ↑t,
+                (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E false ⟨↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) ↑t • middleNative E ε false ↑t⟩
+            else
+              if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε false (reverseTime t)
+              else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).proj
+          (B.beta (planeCoordinates.symm (edgePoint false ↑t))))
+        (if ↑t ≤ endpointRoom E / 2 then
+            ⟨edgeBase E false ↑t,
+              (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E false ⟨↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) ↑t • middleNative E ε false ↑t⟩
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε false (reverseTime t)
+            else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).snd) =
+    Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) ↑t) •
+          (tangentSpaceCast JFour (E.edges.F.C₀.map ↑⟨(↑t, 0), ⋯⟩)
+              (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+              E.edges.F.C₀.map ⋯ ⟨(↑t, 0), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) ↑t •
+          ε •
+            (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+                (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+              (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:90:29: error: Tactic `rfl` failed: The left-hand side
+  Submodule.Quotient.mk
+    ((tangentSpaceCast JFour
+        (if ↑t ≤ endpointRoom E / 2 then
+            ⟨edgeBase E true ↑t,
+              (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E true ⟨↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) ↑t • middleNative E ε true ↑t⟩
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε true (reverseTime t)
+            else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).proj
+        (B.beta (planeCoordinates.symm (edgePoint true ↑t))))
+      (if ↑t ≤ endpointRoom E / 2 then
+          ⟨edgeBase E true ↑t,
+            (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E true ⟨↑t, ⋯⟩ +
+              cornerCutoff (endpointRoom E) ↑t • middleNative E ε true ↑t⟩
+        else
+          if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε true (reverseTime t)
+          else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).snd)
+is not definitionally equal to the right-hand side
+  Submodule.Quotient.mk
+    ((1 - cornerCutoff (endpointRoom E) ↑t) •
+        (tangentSpaceCast JFour (E.edges.F.C₀.map (0, ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+          (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension E.edges.F.C₀.map
+            ⋯ ⟨(0, ↑t), ⋯⟩ 1) +
+      cornerCutoff (endpointRoom E) ↑t •
+        (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+          (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t))))
+
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ↑t ≤ endpointRoom E / 2
+hroom : ↑t ∈ Ioo 0 (endpointRoom E)
+hq : clippedCornerTime E t = ⟨↑t, ⋯⟩
+hh :
+  have htime := ⋯;
+  Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) ↑t) •
+          (tangentSpaceCast JFour (E.edges.F.C₀.map (0, ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+              E.edges.F.C₀.map ⋯ ⟨(0, ↑t), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) ↑t •
+          (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t)))) ≠
+    0
+⊢ Submodule.Quotient.mk
+      ((tangentSpaceCast JFour
+          (if ↑t ≤ endpointRoom E / 2 then
+              ⟨edgeBase E true ↑t,
+                (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E true ⟨↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) ↑t • middleNative E ε true ↑t⟩
+            else
+              if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε true (reverseTime t)
+              else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).proj
+          (B.beta (planeCoordinates.symm (edgePoint true ↑t))))
+        (if ↑t ≤ endpointRoom E / 2 then
+            ⟨edgeBase E true ↑t,
+              (1 - cornerCutoff (endpointRoom E) ↑t) • zeroNativeOnEdge E true ⟨↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) ↑t • middleNative E ε true ↑t⟩
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then oneBlendCurve E ε true (reverseTime t)
+            else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).snd) =
+    Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) ↑t) •
+          (tangentSpaceCast JFour (E.edges.F.C₀.map (0, ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+              E.edges.F.C₀.map ⋯ ⟨(0, ↑t), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) ↑t •
+          (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t))))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:92:16: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+side : Bool
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ¬↑t ≤ endpointRoom E / 2
+a✝ : ↑t ≤ 1 - endpointRoom E
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:95:70: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+side : Bool
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ¬↑t ≤ endpointRoom E / 2
+hroom : ↑t ∈ Ioo (1 - endpointRoom E) 1
+a✝ : endpointRoom E / 2 < 1 - ↑t
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:102:29: error: Tactic `rfl` failed: The left-hand side
+  Submodule.Quotient.mk
+    ((tangentSpaceCast JFour
+        (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε false t
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then
+              ⟨edgeBase E false ↑t,
+                (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E false ⟨1 - ↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε false ↑t⟩
+            else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).proj
+        (B.beta (planeCoordinates.symm (edgePoint false ↑t))))
+      (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε false t
+        else
+          if 1 - endpointRoom E / 2 ≤ ↑t then
+            ⟨edgeBase E false ↑t,
+              (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E false ⟨1 - ↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε false ↑t⟩
+          else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).snd)
+is not definitionally equal to the right-hand side
+  Submodule.Quotient.mk
+    ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+        (tangentSpaceCast JFour (E.edges.F.C₁.map ↑⟨(1 - ↑t, 0), ⋯⟩)
+            (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+          (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+            (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ ⟨(1 - ↑t, 0), ⋯⟩ 1) +
+      cornerCutoff (endpointRoom E) (1 - ↑t) •
+        ε •
+          (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+              (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t))
+
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ¬↑t ≤ endpointRoom E / 2
+hroom : ↑t ∈ Ioo (1 - endpointRoom E) 1
+hq : clippedCornerTime E (reverseTime t) = ⟨1 - ↑t, ⋯⟩
+hh :
+  have z := ⟨(1 - ↑t, 0), ⋯⟩;
+  Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+          (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z) (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+              (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+        cornerCutoff (endpointRoom E) (1 - ↑t) •
+          ε •
+            (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+                (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+              (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t)) ≠
+    0
+⊢ Submodule.Quotient.mk
+      ((tangentSpaceCast JFour
+          (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε false t
+            else
+              if 1 - endpointRoom E / 2 ≤ ↑t then
+                ⟨edgeBase E false ↑t,
+                  (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E false ⟨1 - ↑t, ⋯⟩ +
+                    cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε false ↑t⟩
+              else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).proj
+          (B.beta (planeCoordinates.symm (edgePoint false ↑t))))
+        (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε false t
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then
+              ⟨edgeBase E false ↑t,
+                (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E false ⟨1 - ↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε false ↑t⟩
+            else ⟨edgeBase E false ↑t, middleNative E ε false ↑t⟩).snd) =
+    Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+          (tangentSpaceCast JFour (E.edges.F.C₁.map ↑⟨(1 - ↑t, 0), ⋯⟩)
+              (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+              (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ ⟨(1 - ↑t, 0), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) (1 - ↑t) •
+          ε •
+            (tangentSpaceCast JFour (normalSlice O T a (γL ↑t))
+                (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam ↑t))))
+              (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) ↑t))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:104:29: error: Tactic `rfl` failed: The left-hand side
+  Submodule.Quotient.mk
+    ((tangentSpaceCast JFour
+        (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε true t
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then
+              ⟨edgeBase E true ↑t,
+                (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E true ⟨1 - ↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε true ↑t⟩
+            else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).proj
+        (B.beta (planeCoordinates.symm (edgePoint true ↑t))))
+      (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε true t
+        else
+          if 1 - endpointRoom E / 2 ≤ ↑t then
+            ⟨edgeBase E true ↑t,
+              (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E true ⟨1 - ↑t, ⋯⟩ +
+                cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε true ↑t⟩
+          else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).snd)
+is not definitionally equal to the right-hand side
+  Submodule.Quotient.mk
+    ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+        (tangentSpaceCast JFour (E.edges.F.C₁.map (0, 1 - ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+          (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+            (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ ⟨(0, 1 - ↑t), ⋯⟩ 1) +
+      cornerCutoff (endpointRoom E) (1 - ↑t) •
+        (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+          (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t))))
+
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hcompat : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+hL0 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo 0 (endpointRoom E)),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₀.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension
+                  E.edges.F.C₀.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+hL1 :
+  ∀ (t : ℝ) (ht : t ∈ Ioo (1 - endpointRoom E) 1),
+    ∀ u ∈ Icc 0 1,
+      have z := ⟨(1 - t, 0), ⋯⟩;
+      Submodule.Quotient.mk
+          ((1 - u) •
+              (tangentSpaceCast JFour (E.edges.F.C₁.map ↑z)
+                  (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+                  (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ z 1) +
+            u •
+              ε •
+                (tangentSpaceCast JFour (normalSlice O T a (γL t))
+                    (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))))
+                  (lowerNativeLift O T a γL (CanonicalSphereArcNormal.canonicalNativeNormal γL) t)) ≠
+        0
+t : ↑I
+hz : ¬t = 0
+ho : ¬t = 1
+ht : ↑t ∈ Ioo 0 1
+h0 : ¬↑t ≤ endpointRoom E / 2
+hroom : ↑t ∈ Ioo (1 - endpointRoom E) 1
+hq : clippedCornerTime E (reverseTime t) = ⟨1 - ↑t, ⋯⟩
+hh :
+  have htime := ⋯;
+  Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+          (tangentSpaceCast JFour (E.edges.F.C₁.map (0, 1 - ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+              (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ ⟨(0, 1 - ↑t), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) (1 - ↑t) •
+          (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t)))) ≠
+    0
+⊢ Submodule.Quotient.mk
+      ((tangentSpaceCast JFour
+          (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε true t
+            else
+              if 1 - endpointRoom E / 2 ≤ ↑t then
+                ⟨edgeBase E true ↑t,
+                  (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E true ⟨1 - ↑t, ⋯⟩ +
+                    cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε true ↑t⟩
+              else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).proj
+          (B.beta (planeCoordinates.symm (edgePoint true ↑t))))
+        (if ↑t ≤ endpointRoom E / 2 then zeroBlendCurve E ε true t
+          else
+            if 1 - endpointRoom E / 2 ≤ ↑t then
+              ⟨edgeBase E true ↑t,
+                (1 - cornerCutoff (endpointRoom E) (1 - ↑t)) • oneNativeOnEdge E true ⟨1 - ↑t, ⋯⟩ +
+                  cornerCutoff (endpointRoom E) (1 - ↑t) • middleNative E ε true ↑t⟩
+            else ⟨edgeBase E true ↑t, middleNative E ε true ↑t⟩).snd) =
+    Submodule.Quotient.mk
+      ((1 - cornerCutoff (endpointRoom E) (1 - ↑t)) •
+          (tangentSpaceCast JFour (E.edges.F.C₁.map (0, 1 - ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (actualNormalVector O T Q S a b E.edges.F.C₁.chart (fun q => A.arcs.leftExtension (1 - q))
+              (fun q => A.arcs.rightExtension (1 - q)) E.edges.F.C₁.map ⋯ ⟨(0, 1 - ↑t), ⋯⟩ 1) +
+        cornerCutoff (endpointRoom E) (1 - ↑t) •
+          (tangentSpaceCast JFour (normalSlice Q S b (γR ↑t)) (B.beta (planeCoordinates.symm (upper ↑t))))
+            (tubeCoordinateLift Q S b (γR ↑t) (normalQuarterTurn (E.edges.F.V.normal ↑t))))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionFinal.lean:105:2: error: No goals to be solved
+'Poincare4D.ActualWholeWhitneyBoundarySection.actual_edge_curves_nonzero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.actualWholeBoundarySectionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,21 @@
+ContinuousOn.piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s t : Set α} [(a : α) → Decidable (a ∈ t)] (ht : ∀ a ∈ s ∩ frontier t, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure t)) (hg : ContinuousOn g (s ∩ closure tᶜ)) : ContinuousOn (t.piecewise f g) s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.dite`
+continuous_piecewise.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} [(a : α) → Decidable (a ∈ s)] (hs : ∀ a ∈ frontier s, f a = g a) (hf : ContinuousOn f (closure s))
+  (hg : ContinuousOn g (closure sᶜ)) : Continuous (s.piecewise f g)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown identifier `continuousOn_piecewise`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `ContinuousMap.piecewise`
+Set.piecewise.{u, v} {α : Type u} {β : α → Sort v} (s : Set α) (f g : (i : α) → β i) [(j : α) → Decidable (j ∈ s)]
+  (i : α) : β i
+ContinuousOn.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ s ∩ frontier {a | p a}, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure {a | p a})) (hg : ContinuousOn g (s ∩ closure {a | ¬p a})) :
+  ContinuousOn (fun a => if p a then f a else g a) s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.dif`
+IsClosedMap.isQuotientMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} {f : X → Y} [TopologicalSpace X] [TopologicalSpace Y]
+  (hcl : IsClosedMap f) (hcont : Continuous f) (hsurj : Function.Surjective f) : Topology.IsQuotientMap f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:11:7: error(lean.unknownIdentifier): Unknown identifier `IsQuotientMap.lift`
+continuousOn_iff_continuous_restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {f : α → β} {s : Set α} : ContinuousOn f s ↔ Continuous (s.domRestrict f)

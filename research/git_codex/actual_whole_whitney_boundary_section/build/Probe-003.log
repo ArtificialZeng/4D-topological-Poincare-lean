@@ -1,0 +1,13 @@
+frontier_subset_closure.{u} {X : Type u} [TopologicalSpace X] {s : Set X} : frontier s ⊆ closure s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/Probe.lean:3:7: error(lean.unknownIdentifier): Unknown identifier `frontier_subset_closure_compl`
+closure_minimal.{u} {X : Type u} [TopologicalSpace X] {s t : Set X} (h₁ : s ⊆ t) (h₂ : IsClosed t) : closure s ⊆ t
+IsClosed.closure_eq.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (h : IsClosed s) : closure s = s
+isClosed_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] {f g : Y → X}
+  (hf : Continuous f) (hg : Continuous g) : IsClosed {y | f y = g y}
+Continuous.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ frontier {x | p x}, f a = g a) (hf : Continuous f)
+  (hg : Continuous g) : Continuous fun a => if p a then f a else g a
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+Poincare4D.CollarFillingInsertion.lens_frontier_iff (z : Poincare4D.WholeWhitneyCollar.Lens) :
+  ↑z ∈ frontier Poincare4D.WholeWhitneyCollar.lens ↔ (↑z).2 = 0 ∨ (↑z).2 = (↑z).1 * (1 - (↑z).1)

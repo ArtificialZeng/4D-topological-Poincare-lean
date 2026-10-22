@@ -1,0 +1,61 @@
+import SameBetaNormalTransport
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualWholeWhitneyBoundarySection
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualNormalQuotientBundle
+open ActualCollarImmersionBridge
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+/-- Genuine native bundle continuity of linear combinations over a shared
+base. The proof uses the ACTUAL tangent-bundle charts and their fibrewise
+linearity, never continuity of the unbundled E4 values. -/
+theorem native_linear_combination_continuous {Y : Type*} [TopologicalSpace Y]
+    (b : Y → X) (v w : ∀ y, TangentSpace JFour (b y)) (a c : Y → ℝ)
+    (hv : Continuous (fun y => (⟨b y,v y⟩ : TangentBundle JFour X)))
+    (hw : Continuous (fun y => (⟨b y,w y⟩ : TangentBundle JFour X)))
+    (ha : Continuous a) (hc : Continuous c) :
+    Continuous (fun y => (⟨b y,a y • v y + c y • w y⟩ : TangentBundle JFour X)) := by
+  have hb : Continuous b := (FiberBundle.continuous_proj
+    (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour)).comp hv
+  apply continuous_iff_continuousAt.mpr
+  intro y
+  let e := trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (b y)
+  have he : b y ∈ e.baseSet := mem_baseSet_trivializationAt _ _ _
+  have hvc := (e.continuousAt (e.mem_source.mpr he)).comp hv.continuousAt
+  have hwc := (e.continuousAt (e.mem_source.mpr he)).comp hw.continuousAt
+  apply (FiberBundle.continuousAt_totalSpace (EuclideanSpace ℝ (Fin 4)) _).mpr
+  refine ⟨hb.continuousAt,?_⟩
+  have hh := (ha.continuousAt.smul hvc.snd).add (hc.continuousAt.smul hwc.snd)
+  apply hh.congr_of_eventuallyEq
+  filter_upwards [hb.continuousAt.preimage_mem_nhds (e.open_baseSet.mem_nhds he)] with z hz
+  exact ((e.linear ℝ hz).map_add _ _).trans
+    (congrArg₂ (· + ·) ((e.linear ℝ hz).map_smul (a z) (v z))
+      ((e.linear ℝ hz).map_smul (c z) (w z)))
+
+/-- An actual continuous native lift gives a continuous section in the
+canonical coinduced quotient topology on the ORIGINAL complex lens. -/
+theorem native_frontier_quotient_continuous (d : ℂ → X)
+    (v : ∀ p : Frontier, TangentSpace JFour (d (frontierBase p)))
+    (hv : Continuous (fun p : Frontier =>
+      (⟨d (frontierBase p),v p⟩ : TangentBundle JFour X))) :
+    Continuous (fun p : Frontier =>
+      (⟨frontierBase p,Submodule.Quotient.mk (v p)⟩ : NormalTotal d complexLens)) := by
+  have hb : Continuous frontierBase := by
+    apply Continuous.subtype_mk
+    exact planeCoordinates.symm.continuous.comp continuous_subtype_val
+  have hp : Continuous (fun p : Frontier =>
+      (⟨frontierBase p,v p⟩ : NativePullback d complexLens)) := by
+    apply (inducing_pullbackTotalSpaceEmbedding (EuclideanSpace ℝ (Fin 4))
+      (TangentSpace JFour) (fun z : complexLens => d z)).continuous_iff.mpr
+    exact hb.prodMk hv
+  exact (nativeQuotient_continuous d complexLens).comp hp
+
+end Poincare4D.ActualWholeWhitneyBoundarySection
+#print axioms Poincare4D.ActualWholeWhitneyBoundarySection.native_linear_combination_continuous
+#print axioms Poincare4D.ActualWholeWhitneyBoundarySection.native_frontier_quotient_continuous
