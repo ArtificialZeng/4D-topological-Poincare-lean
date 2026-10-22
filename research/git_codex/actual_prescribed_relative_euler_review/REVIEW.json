@@ -1,0 +1,137 @@
+{
+  "reviewed_at": "2026-10-22T16:17:01.993053+00:00",
+  "verdict": "PASS_SCOPED_CONDITIONAL_RELATIVE_EULER_TARGET",
+  "semantic_target": "Poincare4D.ActualPrescribedFramingConsumerSpec.prescribedRelativeEulerTarget",
+  "producer": "Poincare4D.ActualPrescribedRelativeEulerAssembly.prescribedRelativeEulerTarget_holds",
+  "raw_consumer": "Poincare4D.ActualPrescribedRelativeEulerAssembly.prescribedRelativeEuler_raw_consumer",
+  "original_target_source_sha256": "f2f934626dfce14864992132c2bfba38fc763f452108efcf3809c40312c7a628",
+  "author_compile_status": "Main001 and raw Consumer002 current-byte success; AuditEulerFinal001 ALL6/4 math modules,2 generated,0private,std3/safety,zero accepted warnings",
+  "native_trace_supplier_author_commit": "39f3b87e0e479231e3d045d307d3a79e449a5e92",
+  "reviewer_compiled": false,
+  "foreign_files_modified": false,
+  "git_or_index_modified": false,
+  "review_scope": "implementation-independent assembly semantics only; not an independent reconstruction or full-bank certification",
+  "prior_involvement": "Reviewer authored original RelativeTwistGeometry/prescribedRelativeEulerTarget specification and native trace interface/conditional scalar consumer; reviewer did not author root AssemblyCore/Main/Consumer, scalar proof or C4 native geometric trace proofs.",
+  "hidden_new_winding_success_premise_found": false,
+  "hidden_new_nonzero_success_premise_found": false,
+  "hidden_extension_or_framing_zero_premise_found": false,
+  "original_explicit_inputs_retained": [
+    "G:RelativeTwistGeometry including original prescribed lift admissibility, open local equalities and explicit new quotient continuity/nonzero",
+    "actual old/new normal quotient coordinates D/Dprime and explicit RelativeCoordinateAgreement",
+    "original BoundaryComparison e, same source lens and same beta maps"
+  ],
+  "original_data_G_producer_complete": false,
+  "full_geometric_prescribed_framing_complete": false,
+  "full_original_poincare_complete": false,
+  "concrete_defects": [],
+  "checks": [
+    {
+      "interface": "unchanged exact prescribedRelativeEulerTarget and literal original consumer",
+      "status": "PASS",
+      "evidence": [
+        "PrescribedRelativeEulerTarget",
+        "PrescribedEulerMain",
+        "PrescribedEulerConsumer"
+      ]
+    },
+    {
+      "interface": "actual G open new_patch to same native PatchDisk/derivative",
+      "status": "PASS",
+      "evidence": [
+        "GeometryPatchDisk"
+      ]
+    },
+    {
+      "interface": "nativeValue/reading share original sourcePoint, q, beta, diskCoordinates and tangent-base casts",
+      "status": "PASS",
+      "evidence": [
+        "GeometryPatchDisk",
+        "NativeBoundaryFinal",
+        "AssemblyCore"
+      ]
+    },
+    {
+      "interface": "original prescribed theta lift, literal NEW/OLD quotient and real-scaling cancellation",
+      "status": "PASS",
+      "evidence": [
+        "WholeLoopCoordinates",
+        "BottomLoopRatio",
+        "NativeFrontierRatio",
+        "LoopRatioCore"
+      ]
+    },
+    {
+      "interface": "actual original source-circle orientation reversal, including both vertices",
+      "status": "PASS",
+      "evidence": [
+        "PhysicalSourceGeometry",
+        "BottomRatioExcision"
+      ]
+    },
+    {
+      "interface": "actual OLD denominator zero winding from nonzero extension on rectangle",
+      "status": "PASS",
+      "evidence": [
+        "BaselineZeroCore",
+        "RectangleZeroCore"
+      ]
+    },
+    {
+      "interface": "actual local transition orientationSign retained; integer difference arithmetic",
+      "status": "PASS",
+      "evidence": [
+        "NativeBoundaryFinal",
+        "AssemblyCore"
+      ]
+    },
+    {
+      "interface": "two local producer function arguments eliminated in final Main",
+      "status": "PASS",
+      "evidence": [
+        "PrescribedEulerMain",
+        "NativeRatioTraceFinal",
+        "GeometryPatchDisk"
+      ]
+    },
+    {
+      "interface": "original-data production of admissible RelativeTwistGeometry using separate Vg",
+      "status": "MISSING",
+      "evidence": [
+        "original full-V producer refuted at ae630ccb530ba7ed9037cb49537069bd4659e33e; repair in separate active C1 scope"
+      ]
+    },
+    {
+      "interface": "new geometrically prescribed wide Whitney collar and canonical section correspondence",
+      "status": "MISSING",
+      "evidence": [
+        "explicit original raw target is an integer comparison for insertedSigma, not this geometric producer"
+      ]
+    },
+    {
+      "interface": "opposite signed native changes in common orientation / iteration to framing zero",
+      "status": "MISSING",
+      "evidence": [
+        "modelIndex Bool +/- and coordinate orientationSign are retained, not globally identified across candidates"
+      ]
+    },
+    {
+      "interface": "framed Whitney move / DET / Casson standardness / full Poincare",
+      "status": "MISSING",
+      "evidence": [
+        "outside this reviewed conditional theorem"
+      ]
+    }
+  ],
+  "accepted_pins_file": "SOURCE_PINS.json",
+  "source_pin_count": 18,
+  "source_stability_at_finish": true,
+  "review_completed_at": "2026-10-22T16:20:42.488458+00:00",
+  "selected_source_object_receipt_log_recheck": "All 18 selected pin rows still match; no build or Git action.",
+  "post_snapshot_external_producer_notice": {
+    "commit_prefix": "869680c8",
+    "reported_by": "root",
+    "reported_gate": "ALL52",
+    "independently_reviewed_here": false,
+    "meaning": "The G producer was pending at review snapshot; a later genuine producer is now reported, not audited in this scoped assembly review."
+  }
+}
