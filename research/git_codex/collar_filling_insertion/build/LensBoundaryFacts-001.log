@@ -1,0 +1,321 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:18:93: error: Invalid simp theorem: Expected a proposition, but found
+  ℝ → Plane
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:18:45: error: unsolved goals
+E : Lens ≃ₜ ↑ClosedDisk
+he : ∀ (p : Square), E (squareLens p) = squareDisk p
+t : ↑I
+⊢ (↑t, 0) = WholeWhitneyCollar.diam ↑t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:44:45: error: Application type mismatch: The argument
+  hn1
+has type
+  ¬(↑z).2 = (↑z).1 * (1 - (↑z).1)
+but is expected to have type
+  (↑z).1 * (1 - (↑z).1) ≠ (↑z).2
+in the application
+  Ne.symm hn1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:68:58: error: unsolved goals
+z : Lens
+ε : ℝ
+hε : ε > 0
+hz : (↑z).2 = 0
+⊢ 0 ≤ ε / 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:71:8: error: Type mismatch: After simplification, term
+  have this :=
+    lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (ε ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                    (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 2))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 2))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 2 + 0))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 1))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 1))))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero ε (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt hε)
+            (Eq.mp
+              (congrArg (fun _a => _a ≤ 0)
+                (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                  (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                    (Mathlib.Meta.NormNum.isNat_eq_true
+                      (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                                (Eq.refl (Nat.mul 2 1)) (Eq.refl 2))))))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Meta.NormNum.isNat_eq_true
+                      (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))))
+              (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))))));
+  this
+ has type
+  0 < ε
+but is expected to have type
+  dist ↑z ((↑z).1, (↑z).2 - ε / 2) < ε
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:77:58: error: unsolved goals
+z : Lens
+ε : ℝ
+hε : ε > 0
+hz : (↑z).2 = (↑z).1 * (1 - (↑z).1)
+⊢ 0 ≤ ε / 2
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:80:8: error: Type mismatch: After simplification, term
+  have this :=
+    lt_of_not_ge fun a =>
+      Mathlib.Tactic.Linarith.lt_irrefl
+        (Eq.mp
+          (congrArg (fun _a => _a < 0)
+            (Mathlib.Tactic.Ring.of_eq
+              (Mathlib.Tactic.Ring.Common.add_congr
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+                  (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                    (Eq.mpr
+                      (id
+                        (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a) (Eq.symm rfl)))
+                      (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_zero_add (ε ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+                (Mathlib.Tactic.Ring.Common.sub_congr
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                    (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 2))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 2))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 2 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 2 + 0))))
+                  (Mathlib.Tactic.Ring.Common.mul_congr
+                    (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Tactic.Ring.Common.atom_pf ε rfl
+                      (Eq.mpr
+                        (id
+                          (congrArg (fun _a => ε ^ Nat.rawCast 1 * Nat.rawCast 1 = ε ^ Nat.rawCast 1 * _a)
+                            (Eq.symm rfl)))
+                        (Eq.refl (ε ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                    (Mathlib.Tactic.Ring.Common.add_mul
+                      (Mathlib.Tactic.Ring.Common.mul_add
+                        (Mathlib.Tactic.Ring.Common.mul_pf_right ε (Nat.rawCast 1)
+                          (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                            (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul) (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1)
+                              (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1) (Eq.refl 1))))
+                        (Mathlib.Tactic.Ring.Common.mul_zero (Nat.rawCast 1))
+                        (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0)))
+                      (Mathlib.Tactic.Ring.Common.zero_mul (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_zero (ε ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                  (Mathlib.Tactic.Ring.Common.sub_pf
+                    (Mathlib.Tactic.Ring.Common.neg_add
+                      (Mathlib.Tactic.Ring.Common.neg_mul ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                          (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.negOfNat 1)))))
+                      Mathlib.Tactic.Ring.Common.neg_zero)
+                    (Mathlib.Tactic.Ring.Common.add_pf_add_overlap
+                      (Mathlib.Tactic.Ring.Common.add_overlap_pf ε (Nat.rawCast 1)
+                        (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                          (Mathlib.Meta.NormNum.IsInt.to_isNat
+                            (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 2))
+                              (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 1))))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0))))
+                (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                  (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero ε (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_isNat
+                      (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                        (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.ofNat 0)))))
+                  (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+          (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (Mathlib.Tactic.Linarith.sub_neg_of_lt hε)
+            (Eq.mp
+              (congrArg (fun _a => _a ≤ 0)
+                (Mathlib.Tactic.CancelDenoms.sub_subst rfl
+                  (Mathlib.Tactic.CancelDenoms.div_subst rfl
+                    (Mathlib.Meta.NormNum.isNat_eq_true
+                      (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                        (Mathlib.Meta.NormNum.isNNRat_div
+                          (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                            (Mathlib.Meta.NormNum.IsNNRat.to_isNat
+                              (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+                                (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+                                (Mathlib.Meta.NormNum.isNNRat_inv_pos
+                                  (Mathlib.Meta.NormNum.IsNat.to_isNNRat
+                                    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))
+                                (Eq.refl (Nat.mul 2 1)) (Eq.refl 2))))))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                    (Mathlib.Meta.NormNum.isNat_eq_true
+                      (Mathlib.Meta.NormNum.isNat_mul (Eq.refl HMul.hMul)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one)
+                        (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl 2))
+                      (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2))))))
+              (Mathlib.Tactic.Linarith.mul_nonpos (Mathlib.Tactic.Linarith.sub_nonpos_of_le a)
+                (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)) (Eq.refl false))))));
+  this
+ has type
+  0 < ε
+but is expected to have type
+  dist ↑z ((↑z).1, (↑z).2 + ε / 2) < ε
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:69:29: warning: This simp argument is unused:
+  Real.dist_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, show z.val.2 - ε / 2 - z.val.2 = -ε / 2 by ring, abs_div, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:69:42: warning: This simp argument is unused:
+  show z.val.2 - ε / 2 - z.val.2 = -ε / 2 by ring
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, Real.dist_eq, abs_div, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:70:12: warning: This simp argument is unused:
+  abs_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, Real.dist_eq, show z.val.2 - ε / 2 - z.val.2 = -ε / 2 by ring, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:78:29: warning: This simp argument is unused:
+  Real.dist_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, show z.val.2 + ε / 2 - z.val.2 = ε / 2 by ring, abs_div, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:78:42: warning: This simp argument is unused:
+  show z.val.2 + ε / 2 - z.val.2 = ε / 2 by ring
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, Real.dist_eq, abs_div, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:79:12: warning: This simp argument is unused:
+  abs_div
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Prod.dist_eq, Real.dist_eq, show z.val.2 + ε / 2 - z.val.2 = ε / 2 by ring, abs_of_pos hε]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:104:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (2 * ↑p.1 - 1) * (2 * ↑p.1 - 1) +
+      (1 - 2 * ↑p.2) * √(1 - (2 * ↑p.1 - 1) ^ 2) * ((1 - 2 * ↑p.2) * √(1 - (2 * ↑p.1 - 1) ^ 2)) =
+    1
+but is expected to have type
+  x ^ 2 + ((1 - 2 * ↑p.2) * k) ^ 2 = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:134:4: error: Type mismatch: After simplification, term
+  w.property
+ has type
+  ↑w ∈ Submonoid.unitSphere ℂ
+but is expected to have type
+  ‖↑w‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean:138:4: error: Type mismatch: After simplification, term
+  w.property
+ has type
+  ↑w ∈ Submonoid.unitSphere ℂ
+but is expected to have type
+  ‖↑w‖ = 1
