@@ -1,0 +1,293 @@
+{
+  "schema_version": 1,
+  "status": "READY_TO_DISPATCH_SPEC_NOT_COMPILED",
+  "proof_scope_suggestion": "research/git_codex/actual_local_signed_quotient",
+  "owner": "CLI1; root separately owns radial homeomorphism producer",
+  "inputs": {
+    "native": "Explicit forall X [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour infinity X]",
+    "original": [
+      "d:C→X",
+      "S:Set C",
+      "P:IsolatedDoublePointPacket d S",
+      "SAME G:CompatiblePlumbingData d S P",
+      "i:P.representatives"
+    ],
+    "radii": [
+      "a r:R",
+      "ha:CutRadius G a",
+      "0<r",
+      "r/2<a"
+    ],
+    "canonical": "plumbingTransition (G.jets.left i).change (G.jets.right i).change = KinkyPlumbing.signedSwap sigma as CLE equality",
+    "radial": [
+      "psi:C ≃ₜ C",
+      "psi 0=0",
+      "psi image closedBall 0 a = closedBall 0 GlobalSelfPlumbing.portRadius",
+      "psi image closedBall 0 (r/2) = closedBall 0 GlobalSelfPlumbing.normalRadius",
+      "forall z, psi(conj z)=conj(psi z)"
+    ],
+    "not_inputs": [
+      "desired quotient equivalence",
+      "successful local plumbing certificate",
+      "global disk map",
+      "IsPLBall S",
+      "whole finite pair",
+      "framing certificate",
+      "generic Confined success"
+    ],
+    "global_compactness": "Not necessary for suggested minimal target: local compactness follows from two compact tubes"
+  },
+  "checkpoint_1": {
+    "name_suggestion": "originalLocalSignedHomeomorph",
+    "output": "LocalPiece G i a r ≃ₜ KinkyPlumbing.ClosedPlumbing sigma (show r/2 <= a from hba.le)",
+    "no_radial_input": true,
+    "left_equation": "leftParameter(u,w) quotient goes to standard adjunctionLower(u,w)",
+    "right_equation": "rightParameter(u,w) quotient goes to standard adjunctionCell(u,w)",
+    "proof_route": [
+      "derive two actual translated source tubes from source_interior_radius",
+      "derive their disjointness from actual_source_disjoint on distinct Boolean labels",
+      "homeomorphism of disjoint union of compact tubes to actual LocalDomain",
+      "continuous physical F: left→(u,w), right→signedSwap sigma(u,w)",
+      "prove exact EqvGen kernel using four branch cases and actual delta source membership",
+      "continuous bijection local quotient→closedCrossSet, then compose closedPlumbingHomeomorph.symm"
+    ]
+  },
+  "checkpoint_2": {
+    "output": "LocalPiece G i a r ≃ₜ GlobalSelfPlumbing.LocalPatch sigma",
+    "method": "Restrict psi×psi to both tube legs and to closedPort; derive signedSwap commutation; use existing adjunctionHomeomorph; compose CP1",
+    "sphere_restriction": "derive from image closedBall, homeomorphism image_frontier and positivity",
+    "left_generator": "adjunctionLower(tubePsi z)",
+    "right_generator": "adjunctionCell(tubePsi z)"
+  },
+  "full_port_consumers": {
+    "left": "equiv (Quotient.mk _ (localPortParameter G ha <(i,false),(u,w)>)) = GlobalSelfPlumbing.leftOuter sigma (spherePsi u,diskPsi w)",
+    "right": "equiv (Quotient.mk _ (localPortParameter G ha <(i,true),(u,w)>)) = GlobalSelfPlumbing.rightOuter sigma (spherePsi u,diskPsi w)",
+    "quantifiers": "forall u:sphere 0 a, forall w:closedBall 0 (r/2), including normal rim",
+    "zero_axes": "retained by actual psi0 and full generator laws"
+  },
+  "finite_consumer": {
+    "optional_after_single_piece": "Lstd : LocalPieces G a r ≃ₜ FiniteKinkPlumbing.LocalPatches sign",
+    "reindex": "kappa:P.representatives≃Fin n; sign=sigma∘kappa.symm",
+    "equation": "Lstd(localPort G ha <(i,side),(u,w)>) = FiniteKinkPlumbing.localPorts sign <(kappa i,side),(spherePsi u,diskPsi w)>",
+    "needs_global_disk_map": false
+  },
+  "semantic_traps": [
+    "left original branch is standard lower, right is standard cell",
+    "actual normal radius is r/2",
+    "signedSwap applies conjugation to both swapped complex factors when sigma=true",
+    "same psi must act on both variables; independent scalings generally do not commute with swap",
+    "prove EqvGen kernel converse, not only descent",
+    "original source room inclusion and separated centers derive from G",
+    "no Confined<a/2 premise required for b<a local proof",
+    "full ports mean all closed normal-disk parameters, not center or range equality"
+  ],
+  "acceptance": [
+    "freeze exact explicit quantified target first",
+    "official435 exact raw and full-port consumers",
+    "scoped all-owned std3/private/generated/safety",
+    "source/object/receipt pins and preserve failed attempts"
+  ],
+  "excluded": [
+    "outside source disk homeomorphism",
+    "whole finite cut equivalence",
+    "outer attaching marking comparison",
+    "correctedMark twist elimination",
+    "ambient isotopy",
+    "smooth corner equivalence",
+    "prescribed Whitney framing zero",
+    "DET",
+    "Casson standardness/shrinking completion",
+    "actual cancellation completion"
+  ],
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingTarget.lean",
+      "sha256": "b3771ab911617a79637a14a96d304b395bb89fc68f8dd938538b13d5d7c7521a",
+      "bytes": 7335,
+      "declaration_lines": {
+        "def plumbingTransition": [
+          27
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutDefinitions.lean",
+      "sha256": "84d2ec6d47ff9d0aa375a578444260cc36234b1a6735d90a2d27e3e8b4db80ac",
+      "bytes": 6468,
+      "declaration_lines": {
+        "def stepAt": [
+          29
+        ],
+        "structure CutRadius": [
+          35
+        ],
+        "def localDomainSet": [
+          43
+        ],
+        "def localSetoid": [
+          48
+        ],
+        "abbrev LocalPiece ": [
+          51
+        ],
+        "theorem source_interior_radius": [
+          63
+        ],
+        "theorem actual_source_disjoint": [
+          71
+        ],
+        "def localPortParameter": [
+          109
+        ],
+        "def localPort ": [
+          119
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutLocalPorts.lean",
+      "sha256": "773e7b236de46e7a4ea7aac59f7ec5b96583cae4d0ea9d04dae6f07dc065a99c",
+      "bytes": 5675,
+      "declaration_lines": {
+        "abbrev Confined": [
+          24
+        ],
+        "theorem local_port_untouched": [
+          50
+        ],
+        "theorem continuous_local_port": [
+          62
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutGeometry.lean",
+      "sha256": "e62d4f11a654bfdf1f0fefad670d41e843f480d12c9fa811415bbbc6a117ce4a",
+      "bytes": 6577,
+      "declaration_lines": {
+        "theorem compact_local_domain": [
+          40
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/KinkyPlumbing.lean",
+      "sha256": "a27ea9f99dc9930df7c2024710f1d8cc06b59a7ed13743c7baf4a2c8045c979e",
+      "bytes": 24016,
+      "declaration_lines": {
+        "def signedSwap": [
+          51
+        ],
+        "def closedTube": [
+          363
+        ],
+        "def closedPort ": [
+          364
+        ],
+        "def closedPortInclusion": [
+          377
+        ],
+        "def closedPortTransition": [
+          380
+        ],
+        "def closedPlumbingHomeomorph": [
+          406
+        ],
+        "theorem closedRealization_left": [
+          427
+        ],
+        "theorem closedRealization_right": [
+          433
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/GlobalSelfPlumbing.lean",
+      "sha256": "039f61af984a68891184bae6e1f515849907ffe84e97b02307f2895a3521a0d2",
+      "bytes": 13857,
+      "declaration_lines": {
+        "abbrev portRadius": [
+          26
+        ],
+        "abbrev normalRadius": [
+          27
+        ],
+        "abbrev LocalPatch": [
+          115
+        ],
+        "def leftOuter": [
+          126
+        ],
+        "def rightOuter": [
+          129
+        ],
+        "def localPorts": [
+          163
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkQuotient.lean",
+      "sha256": "edc9dd33334377078a6994b6f84d542ef0be8a764ea0e5f23ef6b97037b65712",
+      "bytes": 7013,
+      "declaration_lines": {
+        "abbrev LocalPatches": [
+          14
+        ],
+        "def localPorts": [
+          16
+        ],
+        "abbrev Space": [
+          42
+        ],
+        "theorem port_coherence": [
+          76
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkPorts.lean",
+      "sha256": "599bb099df03ed4703cdd8fcc95a4d6c173ba41d4a651f9796fa346948bff983",
+      "bytes": 7810,
+      "declaration_lines": {
+        "abbrev Label": [
+          11
+        ],
+        "def centerReal": [
+          13
+        ],
+        "def outsidePort": [
+          101
+        ]
+      }
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Attachment/Homeomorph.lean",
+      "sha256": "84fa6fa56d6cdb3d72aac1ee1ea9d9d80db0990b48749196de0392b46829fea2",
+      "bytes": 3997,
+      "declaration_lines": {
+        "def adjunctionHomeomorph": [
+          38
+        ],
+        "theorem adjunctionHomeomorph_lower": [
+          79
+        ],
+        "theorem adjunctionHomeomorph_cell": [
+          87
+        ]
+      }
+    }
+  ],
+  "provenance": {
+    "created_utc": "2026-10-22T10:47:55.040339+00:00",
+    "integration_head": "47a791eca7ca11a926254dced081642629b72452",
+    "compiles_run": 0,
+    "foreign_writes": 0,
+    "new_models": 0,
+    "proof_status": "NO_NEW_PROOF"
+  },
+  "artifact_manifest": {
+    "REPORT.md": "617691f8761236349fd2c14fbdc9ed8dfd788f6ce3c3d5aaa7d901bde41f20ae",
+    "SPEC.json": "SELF_EXCLUDED; exact bytes in scoped commit"
+  }
+}
