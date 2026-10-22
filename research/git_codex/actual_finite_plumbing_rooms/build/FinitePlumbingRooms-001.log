@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_plumbing_rooms/source/FinitePlumbingRooms.lean:42:14: error: invalid `▸` notation, expected result type of cast is 
+  z - (↑↑i).1 ∈ closedBall 0 r
+however, the equality 
+  he
+of type 
+  p.1 = (z - (↑↑i).1, 0).1
+does not contain the expected result type on either the left or the right hand side
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_plumbing_rooms/source/FinitePlumbingRooms.lean:46:14: error: invalid `▸` notation, expected result type of cast is 
+  z - (↑↑i).2 ∈ closedBall 0 r
+however, the equality 
+  he
+of type 
+  p.2 = (0, z - (↑↑i).2).2
+does not contain the expected result type on either the left or the right hand side
+Try this:
+  [apply] abel_nf
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_plumbing_rooms/source/FinitePlumbingRooms.lean:58:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_plumbing_rooms/source/FinitePlumbingRooms.lean:94:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(P.normal_form i).chart.toOpenPartialHomeomorph (↑(P.normal_form i).chart.toOpenPartialHomeomorph.symm p)
+in the target expression
+  ↑(P.normal_form i).chart.toPartialEquiv (↑(P.normal_form i).chart.symm.toPartialEquiv p) ∈ closedPolydisk r
+
+case refine_1.mp
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+hd : ContMDiff IPlane JFour ∞ d
+P : IsolatedDoublePointPacket d S
+this : Fintype ↑P.representatives := ⋯.fintype
+ε : ↑P.representatives → ℝ
+hε : ∀ (i : ↑P.representatives), 0 < ε i
+hgood :
+  ∀ (i : ↑P.representatives) (r : ℝ),
+    0 < r →
+      r < ε i →
+        r < (P.normal_form i).radius ∧
+          closedPolydisk r ⊆ (P.normal_form i).chart.target ∧
+            closedRoom P i r ⊆ P.target i ∧
+              sourceClosedBall (↑↑i).1 r ⊆ P.source_left i ∧ sourceClosedBall (↑↑i).2 r ⊆ P.source_right i
+r : ℝ
+hr : 0 < r
+hrs : ∀ (i : ↑P.representatives), r < ε i
+hrc : ∀ (i : ↑P.representatives), r < (P.normal_form i).radius
+hchart : ∀ (i : ↑P.representatives), closedPolydisk r ⊆ (P.normal_form i).chart.target
+hroom : ∀ (i : ↑P.representatives), closedRoom P i r ⊆ P.target i
+hl : ∀ (i : ↑P.representatives), sourceClosedBall (↑↑i).1 r ⊆ P.source_left i
+hr' : ∀ (i : ↑P.representatives), sourceClosedBall (↑↑i).2 r ⊆ P.source_right i
+L : (i : ↑P.representatives) → LocalPlumbing d d (↑↑i).1 (↑↑i).2 (d (↑↑i).1) :=
+  fun i => sameChartPlumbing hd hd (P.normal_form i) r hr ⋯ ⋯
+hzero : 0 ∈ closedBall 0 r
+i : ↑P.representatives
+p : Ambient
+hp : p ∈ closedPolydisk r
+⊢ ↑(P.normal_form i).chart.toPartialEquiv (↑(P.normal_form i).chart.symm.toPartialEquiv p) ∈ closedPolydisk r
