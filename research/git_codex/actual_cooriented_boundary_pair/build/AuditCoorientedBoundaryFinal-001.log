@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cooriented_boundary_pair/source/AuditCoorientedBoundaryFinal.lean:41:6: error: Type mismatch
+  liftIO (IO.println (toString "EXACT_V2_TYPE\t" ++ toString n))
+has type
+  CommandElabM Unit
+but is expected to have type
+  TermElabM Unit
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cooriented_boundary_pair/source/AuditCoorientedBoundaryFinal.lean:48:4: error: Type mismatch
+  liftIO (IO.println "V1_NO_T2_UNIVERSAL_CLOSURE_NOT_DISCHARGED")
+has type
+  CommandElabM Unit
+but is expected to have type
+  TermElabM Unit
+@Poincare4D.ActualCoorientedBoundaryPair.whole_frontier_integer_of_cooriented_pair : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  (W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E) {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.WholeWhitneyCollar.Plane}
+  (B : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk W.collar F N)
+  (e : Poincare4D.WholeWhitneyCollar.Lens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk)
+  (he : Poincare4D.WholeWhitneyCollar.BoundaryComparison e),
+  Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a γL 0 +
+        Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a γL 1 =
+      0 →
+    ∃ theta, Nonempty (Poincare4D.ActualWholeBoundaryInteger.WholeBoundaryIntegerData B e he theta)
+@Poincare4D.ActualCoorientedBoundaryPair.whole_frontier_integer_of_independent_arc_pair : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  (W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E) {F : C(Poincare4D.WholeWhitneyCollar.Lens, X)}
+  {N : Set Poincare4D.WholeWhitneyCollar.Plane}
+  (B : Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk W.collar F N)
+  (e : Poincare4D.WholeWhitneyCollar.Lens ≃ₜ ↑Poincare4D.ActualWhitneyCircle.ClosedDisk)
+  (he : Poincare4D.WholeWhitneyCollar.BoundaryComparison e)
+  (eta0 eta1 : ℝ → DifferentialGeometry.Topology.CellBoundary 3) (t0 t1 : ℝ),
+  ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2) (↑⊤)
+      eta0 →
+    ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2) (↑⊤)
+        eta1 →
+      γL 0 = eta0 t0 →
+        γL 1 = eta1 t1 →
+          Function.Injective ⇑(mfderiv% eta0 t0) →
+            Function.Injective ⇑(mfderiv% eta1 t1) →
+              Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a eta0 t0 +
+                    Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a eta1 t1 =
+                  0 →
+                ∃ theta, Nonempty (Poincare4D.ActualWholeBoundaryInteger.WholeBoundaryIntegerData B e he theta)
+@Poincare4D.ActualCoorientedBoundaryPair.original_AD_cooriented_whole_boundary_integer : ∀ {X : Type}
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  (A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b) (D : C(↑Poincare4D.ActualWhitneyCircle.ClosedDisk, X)),
+  (∀ (u : Circle), D ⟨↑u, ⋯⟩ = (Poincare4D.ActualWhitneyCircle.circleMap A.arcs.pair) u) →
+    ∃ γL γR E W,
+      Poincare4D.SameRichCollarGenericDisk.RichBoundaryGeometry W ∧
+        ∃ e,
+          ∃ (he : Poincare4D.WholeWhitneyCollar.BoundaryComparison e),
+            ∃ F,
+              (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensDiam t) = A.arcs.leftExtension ↑t) ∧
+                (∀ (t : ↑unitInterval), F (Poincare4D.WholeWhitneyCollar.lensUpper t) = A.arcs.rightExtension ↑t) ∧
+                  ∃ N,
+                    IsOpen N ∧
+                      frontier Poincare4D.WholeWhitneyCollar.lens ⊆ N ∧
+                        N ⊆ W.collar.neighborhood ∧
+                          (∀ (z : Poincare4D.WholeWhitneyCollar.Lens), ↑z ∈ N → F z = W.collar.map ↑z) ∧
+                            ∃ B,
+                              Poincare4D.SameRichCollarGenericDisk.FinalBoundaryGeometry B ∧
+                                Poincare4D.SameRichCollarGenericDisk.TenSameBetaIdentities B ∧
+                                  (Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a γL 0 +
+                                        Poincare4D.ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a γL
+                                          1 =
+                                      0 →
+                                    ∃ theta,
+                                      Nonempty
+                                        (Poincare4D.ActualWholeBoundaryInteger.WholeBoundaryIntegerData B e he theta))
