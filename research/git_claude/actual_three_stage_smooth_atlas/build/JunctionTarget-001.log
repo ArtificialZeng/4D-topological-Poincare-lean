@@ -1,0 +1,169 @@
+def Poincare4D.ThreeStageSmoothAtlas.jLocal : Bool → Bool → ℂ × ℂ → ℂ × ℂ :=
+fun negative j q =>
+  have d := -q.1.im;
+  have b :=
+    Poincare4D.ThreeStageSmoothAtlas.collarBase negative d
+      ((AffineMap.lineMap (Poincare4D.BoundaryPeriodicLocal.leftParameter negative)
+            (Poincare4D.BoundaryPeriodicLocal.rightParameter negative))
+          (2 * q.1.re),
+        q.2.re);
+  if j = true then
+    ({ re := Poincare4D.ThreeStageSmoothAtlas.collarRadius2 d b.1,
+        im := Poincare4D.ThreeStageSmoothAtlas.collarRadius1 d b.1 },
+      {
+        re :=
+          -b.2 +
+                Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                  Poincare4D.BoundaryPeriodicLocal.phaseConstant negative +
+              Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+                  (1 - Poincare4D.ThreeStageSmoothAtlas.smoothWeight d b.1) *
+                q.2.im +
+            if negative = true then 2 * Real.pi else 0,
+        im := q.2.im })
+  else
+    ({ re := Poincare4D.ThreeStageSmoothAtlas.collarRadius1 d b.1,
+        im := Poincare4D.ThreeStageSmoothAtlas.collarRadius2 d b.1 },
+      {
+        re :=
+          b.2 +
+            Poincare4D.BoundaryPeriodicLocal.epsilon negative * Poincare4D.ThreeStageSmoothAtlas.smoothWeight d b.1 *
+              q.2.im,
+        im := q.2.im })
+def Poincare4D.ThreeStageSmoothAtlas.jOut : Bool → Bool → ℂ × ℂ → ℂ × ℂ :=
+fun negative j q =>
+  ({
+      re :=
+        ‖Poincare4D.BoundaryPeriodicOutside.gamma (Poincare4D.ThreeStageSmoothAtlas.jOutT j q) q.2.re -
+            Poincare4D.ThreeStageSmoothAtlas.jShift j‖,
+      im := Poincare4D.GlobalSelfPlumbing.normalRadius + q.1.im },
+    {
+      re :=
+        Poincare4D.ThreeStageSmoothAtlas.argAt (Real.pi / 2)
+          (Poincare4D.BoundaryPeriodicOutside.gamma (Poincare4D.ThreeStageSmoothAtlas.jOutT j q) q.2.re -
+            Poincare4D.ThreeStageSmoothAtlas.jShift j),
+      im :=
+        Poincare4D.BoundaryPeriodicFamily.normalAngle negative (Poincare4D.ThreeStageSmoothAtlas.jOutT j q) q.2.re
+              q.2.im +
+            Poincare4D.BoundaryPeriodicLocal.epsilon negative *
+              Poincare4D.ThreeStageSmoothAtlas.argAt (Real.pi / 2)
+                (Poincare4D.BoundaryPeriodicOutside.gamma (Poincare4D.ThreeStageSmoothAtlas.jOutT j q) q.2.re -
+                  Poincare4D.ThreeStageSmoothAtlas.jShift j) -
+          Poincare4D.BoundaryPeriodicLocal.phaseConstant negative })
+def Poincare4D.ThreeStageSmoothAtlas.jPolar : Bool → Bool → ℂ × ℂ → ℂ × ℂ :=
+fun negative j q =>
+  Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q +
+    Poincare4D.ThreeStageSmoothAtlas.jWeight j q •
+      (Poincare4D.ThreeStageSmoothAtlas.jOut negative j q - Poincare4D.ThreeStageSmoothAtlas.jLocal negative j q)
+def Poincare4D.ThreeStageSmoothAtlas.seamJunctionTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (w : Poincare4D.ThreeStageSmoothAtlas.ChildOf T v) (j : Bool),
+  ∃ η,
+    0 < η ∧
+      ∃ Ψ,
+        Topology.IsOpenEmbedding Ψ ∧
+          (∀ (q : ↑(Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j)),
+              Ψ q ∈ Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T) ∧
+            (∀ (q : ↑(Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j)),
+                (↑q).1.im < 0 →
+                  ∃ (h :
+                    Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j ↑q ∈
+                      Poincare4D.ThreeStageSmoothAtlas.diskSource (((T.children 1) ↑w).snd, j)),
+                    Ψ q =
+                      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1
+                          ((T.children 1) ↑w).fst)
+                        (Poincare4D.ThreeStageSmoothAtlas.diskChart (T.sign 1 ((T.children 1) ↑w).fst)
+                          (((T.children 1) ↑w).snd, j) ⟨Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j ↑q, h⟩)) ∧
+              (∀ (q : ↑(Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j)),
+                  0 < (↑q).1.im →
+                    ∃ (h :
+                      Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                          (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                          (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) ↑q ∈
+                        Poincare4D.FiniteNormalGerms.outsideSource (T.kinkCount 2 ↑w)),
+                      Ψ q =
+                        (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 ↑w)
+                          (Poincare4D.FiniteNormalGerms.outsideChart (T.sign 2 ↑w)
+                            ⟨Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                                (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                                (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) ↑q,
+                              h⟩)) ∧
+                (∀ (q : ↑(Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j)),
+                    (↑q).1.im = 0 →
+                      ∃ a,
+                        a.1 = (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 ↑w)).symm ↑(↑q).1.re ∧
+                          ↑a.2 =
+                              (Poincare4D.GlobalSelfPlumbing.normalRadius /
+                                  Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) •
+                                (↑q).2 ∧
+                            Ψ q =
+                              (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 ↑w)
+                                (Poincare4D.FiniteCorrectedOuterMark.correctedMark (T.sign 2 ↑w) a)) ∧
+                  (∀ (a : Poincare4D.FiniteKinkPorts.OuterTorus (T.kinkCount 2 ↑w)),
+                      ‖↑a.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+                        a.1 =
+                            (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 ↑w)).symm
+                              ↑(Poincare4D.ThreeStageSmoothAtlas.jTau j) →
+                          (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 ↑w)
+                              (Poincare4D.FiniteCorrectedOuterMark.correctedMark (T.sign 2 ↑w) a) ∈
+                            Set.range Ψ) ∧
+                    ContDiffOn ℝ (↑⊤) (Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j)
+                        (Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                          {q | q.1.im < 0}) ∧
+                      (∃ Q,
+                          IsOpen
+                              (Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j ''
+                                (Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w)
+                                    η j ∩
+                                  {q | q.1.im < 0})) ∧
+                            ContDiffOn ℝ (↑⊤) Q
+                                (Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j ''
+                                  (Poincare4D.ThreeStageSmoothAtlas.jSrc
+                                      (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                                    {q | q.1.im < 0})) ∧
+                              ∀
+                                q ∈
+                                  Poincare4D.ThreeStageSmoothAtlas.jSrc
+                                      (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                                    {q | q.1.im < 0},
+                                Q (Poincare4D.ThreeStageSmoothAtlas.jParent T (↑w) j q) = q) ∧
+                        ContDiffOn ℝ (↑⊤)
+                            (Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                              (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                              (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w))
+                            (Poincare4D.ThreeStageSmoothAtlas.jSrc (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η
+                                j ∩
+                              {q | 0 < q.1.im}) ∧
+                          (∃ Q,
+                              IsOpen
+                                  (Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                                      (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                                      (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) ''
+                                    (Poincare4D.ThreeStageSmoothAtlas.jSrc
+                                        (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                                      {q | 0 < q.1.im})) ∧
+                                ContDiffOn ℝ (↑⊤) Q
+                                    (Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                                        (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                                        (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) ''
+                                      (Poincare4D.ThreeStageSmoothAtlas.jSrc
+                                          (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                                        {q | 0 < q.1.im})) ∧
+                                  ∀
+                                    q ∈
+                                      Poincare4D.ThreeStageSmoothAtlas.jSrc
+                                          (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) η j ∩
+                                        {q | 0 < q.1.im},
+                                    Q
+                                        (Poincare4D.ThreeStageSmoothAtlas.childCoord (T.kinkCount 2 ↑w)
+                                          (Poincare4D.FiniteCorrectedOuterMark.correction (T.sign 2 ↑w))
+                                          (Poincare4D.ThreeStageSmoothAtlas.seamDelta T ↑w) q) =
+                                      q) ∧
+                            ∀ (i : Poincare4D.ThreeStageSmoothAtlas.LIndex T v),
+                              Poincare4D.ThreeStageSmoothAtlas.compatOn
+                                  (fun p =>
+                                    Poincare4D.ThreeStageSmoothAtlas.lasVal T v
+                                      (Poincare4D.ThreeStageSmoothAtlas.lasMap T v i p))
+                                  Ψ ∧
+                                Poincare4D.ThreeStageSmoothAtlas.compatOn Ψ fun p =>
+                                  Poincare4D.ThreeStageSmoothAtlas.lasVal T v
+                                    (Poincare4D.ThreeStageSmoothAtlas.lasMap T v i p)
