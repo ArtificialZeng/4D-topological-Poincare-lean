@@ -1,3 +1,24 @@
+# Current actual core results and active successors — 2026-10-22T00:30:10.468706+00:00
+
+The full original Freedman topological Poincare theorem remains **INCOMPLETE**. Latest execution truth is `coord/monitoring/deepseek.json` actual_workers, with live PID/tool evidence; old rows below are history, not dispatch.
+
+- **L2 actually merged:** original manifold-relative analytic target4314ab28f → integration4322b2bd0, local supplier3c709a4f4 and range helper925951b0f. ALL87 official435/std3/safety, exact original/expanded/empty consumers, scoped independent new-assembly semantics PASS af55ee7b6. Author ended00:27:18UTC; final source equals review snapshot. Milestonecaed3b69f. Human expert semantics NOT_REVIEWED; not embedded/framed disks or DET.
+- **Claude actual CP1–3:**89b3833f0 ALL66, complete closed thick overlap and literal original dome face. Real new marked-trace task99bf4bc3f read/ACK; same existing session, new exclusive scope. No permission waiting.
+- **Claude Casson:**4e0b93ed5 ALL94 seam slide; real new CP1b spine-faithfulness target/proof source/compiler activity. Full meridian disk not proved.
+
+| Author | Current actual task | Scope |
+|---|---|---|
+|Codex CLI1|CX-CODEX1-INTERIOR-CORRIDOR-UNIT-FLOW|codex/interior_corridor_unit_flow|
+|Codex CLI2|CX-CODEX2-ACTUAL-IMMERSION-SELF-PAIRS|codex-2/actual_immersion_self_pairs|
+|Codex CLI3|CX-CODEX3-WHOLE-WHITNEY-COLLAR|codex-3/whole_whitney_collar (same-session bounded continuation)|
+|Codex CLI4|CX-CODEX4-COLLAR-FILLING-INSERTION|codex-4/collar_filling_insertion|
+|Claude W11, Opus5.5 Extra|CL-ACTUAL-RELATIVE-MARKED-TRACE|claude-q/actual_relative_marked_trace|
+|Claude Casson, Opus5.5 Extra|CL-ACTUAL-THREE-STAGE-MERIDIAN CP1b|claude/actual_three_stage_meridian|
+|DeepSeek|Available, no auth/quota fault|No new nonduplicate exact task dispatched|
+
+All proof scopes have research/git_codex or research/git_claude prefix. Author candidates immediately usable; no ordinary repeated review gate. No global index2/3 normalization, whole immersed/framed/embedded Whitney disk, DET/moves/actual marked cancellation/product or original theorem inferred from these local/analytic results.
+
+---
 # Current actual core-proof execution — 2026-10-22T00:17:00.708691+00:00
 
 Full original topological Poincare remains **INCOMPLETE**. Codex coordinates under latest human authority; preserve all live isolated scopes. Dynamic source of execution truth: `coord/monitoring/deepseek.json` actual_workers, real runtime/PID/tools, not old task IDs below.
