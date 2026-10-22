@@ -1,0 +1,13 @@
+# Actual finite fixed-sheet preparation from original maps
+
+The frozen `Poincare4D.ActualFixedSheetFinitePreparation.fixedSheetPreparationTarget` is proved, with the literal expanded `original_fixed_sheet_preparation`. Original maps d/g, old compact native rank/interiority/self-transversality, compact residual C inside S and permitted open source U are the inputs. Every old mixed coincidence on C must have its disk point in U; this actual movability condition remains to be derived from the original collar in the full consumer.
+
+The proof produces the real finite cover (9040ca494), a common parameter ball preserving rank/interiority/self-transversality and uniform near-diagonal injectivity, and one actual finite Sard parameter (fb8080b57). It proves every mixed coincidence on C times the unchanged original sphere transverse. Compactness gives finitely many actual mixed pairs; native derivative algebra supplies actual complementary tangent ranges with equality-based transport. The straight-line master-parameter homotopy has compact support in U and proves RelativeReplacement. Neither a successful new parameter nor the cover/common ball/new transverse map is assumed in the final target. The empty finite index case is covered.
+
+## Validation
+
+Official Lean4.35.0: five builds, all attempt001, zero warnings. All7 owned declarations across target/helper/Main/consumer (three generated, zero private) pass recursive standard-three-axiom and safety checks. The gate follows actual proof-body edges to cover/common-ball/choice/relative/finiteness/complementarity suppliers. No sorryAx, owned axiom, unsafe, partial or implementedBy. Source/object and direct import receipts are bound in SOURCE_OBJECT_BINDINGS.json and DIRECT_SUPPLIERS.json. No supplier or whole-bank rebuild. Target compiled before the accepted helper and final Main; TARGET_FREEZE.json is explicitly a later record of that earlier compile, not a fabricated earlier timestamp.
+
+## Remaining exact consumer
+
+This is not the full originalRelativeMixedPositionTarget. New boundary cleanliness, no self-triples, no mixed triples and the entire new ProtectedGenericDisk are not claimed. Stronger stability is supplied next by existing GenericMasterStability and the new boundary_clean_common_ball; mixed triples need the separate genuine two-bump six-to-eight-dimensional step. Do not apply full mixed transversality on the prescribed boundary, which continuously meets the original first sphere. No embedded/disjoint Whitney disk, DET, infinite Casson standardness, actual handle cancellation or original Poincare theorem is proved by this packet.
