@@ -1,0 +1,49 @@
+{
+  "contract": "c9155cb3fec23398f8dd524b498ac310bff3c78b",
+  "exclusive_scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_integer_frequency_quotient",
+  "task_snapshot": "references/TASK.md",
+  "task_sha256": "224b7845b8ec4ec28cc38f34d8f0e7cafb4b384b4ff927c261e8da495d435814",
+  "spec_author": "949beb1743e76689fb9f4f873a768f7fc97fbd6a",
+  "actual_C2_author": "c6b3d6d0e370b839de1005112d30f224dda52c78",
+  "primary_target": "Poincare4D.ActualIntegerFrequencyQuotient.integerFrequencyFullQuotientTarget",
+  "primary_status": "PROVED",
+  "exports": [
+    "integerFrequencyQuotientTarget_holds",
+    "integerFrequencyBoundaryTarget_holds",
+    "integerFrequencyFullQuotientTarget_holds",
+    "integer_frequency_expanded_raw_consumer"
+  ],
+  "target_freeze": "TARGET_FREEZE.json",
+  "spec_acceptance": "SPEC_ACCEPTANCE.json",
+  "direct_pins": "DIRECT_SUPPLIER_PINS.json",
+  "proof_correspondence": [
+    "FrequencyColumns derives actual u/v columns and coefficients directly from C2 multi_fderiv. C2 multi_vertical_column_nonzero yields strictly positive actual length. The south-pole exclusion follows from the actual coefficient formulas, trig identity and original nonnegative amplitude.",
+    "FrequencyHouseholder adapts specialized shear arguments to the actual columns and consumes only the old generic reflect_involutive/reflect_vertical/reflect_zero/reflect_e0 and out identities. The resulting kernel is the actual fderiv(multiPatch m) range; the explicit frozen right inverse composes to id.",
+    "IntegerFrequencyQuotientMain constructs the actual quotient lift and CLE by the actual kernel and explicit right inverse, with its all-vector mk formula. Actual C2 multi_smooth gives coefficient/column continuity; positive denominator gives both whole-rectangle operator continuity assertions.",
+    "FrequencyBottomReading computes the frozen reading on actual e1, derives exact bottom coefficients/length/positive denominator and the requested complex formula. Nonvanishing follows from actual e1 not belonging to the actual bottom derivative range, transported through the proved kernel equality.",
+    "IntegerFrequencyBoundaryMain evaluates the actual aCoeff on all three other entire edges using the same clock, C2 integer_phase and the unchanged amplitude. The actual reading there is -I. Closed-rectangle frontier membership includes all vertices; bottom and other edge formulas give nonzero on its entire frontier.",
+    "All statements quantify over every integer m, including zero and negative frequencies. No successful rank, coordinate, kernel, surjectivity, frame or homotopy premise is introduced."
+  ],
+  "not_used": [
+    "old unique-zero theorem",
+    "old one-zero excision",
+    "multiSheetReading as a normal-quotient substitute",
+    "auxiliary ellipse"
+  ],
+  "not_claimed": [
+    "boundary winding = -m",
+    "native integer/Euler difference",
+    "zero framing",
+    "new global insertion or ledger",
+    "iteration",
+    "DET/Freedman/Poincare"
+  ],
+  "new_models": false,
+  "git_used": false,
+  "foreign_writes": false,
+  "dependency_rebuild": false,
+  "network_or_account_changes": false,
+  "all_failures_preserved": true,
+  "objects_local_only": true,
+  "new_commit_sha": null
+}
