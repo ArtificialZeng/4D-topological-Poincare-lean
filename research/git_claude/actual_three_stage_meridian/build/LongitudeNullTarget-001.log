@@ -1,0 +1,9 @@
+def Poincare4D.ThreeStageMeridian.longitudeNullTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (s : ↑unitInterval),
+  0 < ↑s →
+    ↑s < 1 →
+      ∃ H,
+        (∀ (θ : DifferentialGeometry.Topology.loopCircle),
+            ↑(H (0, θ)) = (Poincare4D.ThreeStageMeridian.tubeLongitudeLoop T v s) θ) ∧
+          ∃ x, ∀ (θ : DifferentialGeometry.Topology.loopCircle), H (1, θ) = x
