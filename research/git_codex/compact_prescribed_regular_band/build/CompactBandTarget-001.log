@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/compact_prescribed_regular_band/source/CompactBandTarget.lean:70:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/compact_prescribed_regular_band/source/CompactBandTarget.lean:71:5: warning: Variable name `R` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _R
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.CompactBandTargets.compactPrescribedBandFieldTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (lo hi : ℝ),
+    lo < hi →
+      RegularBand U g lo hi →
+        ∀ (K0 K1 : Set ↑(CappedCylinder ↑U)) (X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x)
+          (O0 O1 : Set ↑(CappedCylinder ↑U)),
+          CompactRooms g lo hi K0 K1 X0 X1 O0 O1 → Nonempty (CompactPlacement g lo hi K0 K1 X0 X1 O0 O1)
+def Poincare4D.CompactBandTargets.compactPrescribedRegularBandTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (lo hi : ℝ),
+    lo < hi →
+      ∀ (R : RegularBand U g lo hi) (K0 K1 : Set ↑(CappedCylinder ↑U))
+        (X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x) (O0 O1 : Set ↑(CappedCylinder ↑U)),
+        CompactRooms g lo hi K0 K1 X0 X1 O0 O1 → ∃ A B, B.dynamics.field = A.new.V
