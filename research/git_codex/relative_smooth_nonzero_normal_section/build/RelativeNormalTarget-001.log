@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalTarget.lean:16:15: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalTarget.lean:39:15: warning: Variable name `hd` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hd
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.RelativeNormalTargets.relativeSmoothNonzeroOnCompactTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold JFour ∞ X] (d : ℂ → X),
+  ContMDiff IPlane JFour ∞ d →
+    ∀ (S : Set ℂ),
+      IsCompact S →
+        ∀ [ContractibleSpace ↑S],
+          (∀ z ∈ S, Injective ⇑(mfderiv% d z)) →
+            (∀ z ∈ S, JFour.IsInteriorPoint (d z)) →
+              ∀ (sigma : (z : ↑S) → DiskNormalQuotient d ↑z),
+                (Continuous fun z => ⟨z, sigma z⟩) →
+                  (∀ (z : ↑S), sigma z ≠ 0) →
+                    ∀ (a : (z : ℂ) → TangentSpace JFour (d z)) (O : Set ℂ),
+                      IsOpen O →
+                        ContMDiffOn IPlane (JFour.prod (𝓡 4)) ∞ (fun z => ⟨d z, a z⟩) O →
+                          (∀ (z : ↑S), ↑z ∈ O → Submodule.Quotient.mk (a ↑z) = sigma z) →
+                            ∀ (K : Set ℂ),
+                              IsCompact K →
+                                K ⊆ S ∩ O →
+                                  ∃ v,
+                                    (ContMDiff IPlane (JFour.prod (𝓡 4)) ∞ fun z => ⟨d z, v z⟩) ∧
+                                      (∀ z ∈ S, Submodule.Quotient.mk (v z) ≠ 0) ∧
+                                        ∃ N, IsOpen N ∧ K ⊆ N ∧ N ⊆ O ∧ ∀ z ∈ N, v z = a z
+def Poincare4D.RelativeNormalTargets.relativeSmoothNonzeroNormalTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold JFour ∞ X] (d : ℂ → X),
+  ContMDiff IPlane JFour ∞ d →
+    ∀ (S : Set ℂ),
+      IsCompact S →
+        ∀ [ContractibleSpace ↑S],
+          (∀ z ∈ S, Injective ⇑(mfderiv% d z)) →
+            (∀ z ∈ S, JFour.IsInteriorPoint (d z)) →
+              ∀ (sigma : (z : ↑S) → DiskNormalQuotient d ↑z),
+                (Continuous fun z => ⟨z, sigma z⟩) →
+                  (∀ (z : ↑S), sigma z ≠ 0) →
+                    ∀ (a : (z : ℂ) → TangentSpace JFour (d z)) (O : Set ℂ),
+                      IsOpen O →
+                        ContMDiffOn IPlane (JFour.prod (𝓡 4)) ∞ (fun z => ⟨d z, a z⟩) O →
+                          (∀ (z : ↑S), ↑z ∈ O → Submodule.Quotient.mk (a ↑z) = sigma z) →
+                            ∀ (K : Set ℂ),
+                              IsCompact K →
+                                K ⊆ S ∩ O →
+                                  ∃ Omega,
+                                    IsOpen Omega ∧
+                                      S ⊆ Omega ∧
+                                        (∀ z ∈ Omega, Injective ⇑(mfderiv% d z)) ∧
+                                          (∀ z ∈ Omega, JFour.IsInteriorPoint (d z)) ∧
+                                            ∃ v,
+                                              ContMDiffOn IPlane (JFour.prod (𝓡 4)) ∞ (fun z => ⟨d z, v z⟩) Omega ∧
+                                                (∀ z ∈ Omega, Submodule.Quotient.mk (v z) ≠ 0) ∧
+                                                  ∃ N, IsOpen N ∧ K ⊆ N ∧ N ⊆ O ∩ Omega ∧ ∀ z ∈ N, v z = a z

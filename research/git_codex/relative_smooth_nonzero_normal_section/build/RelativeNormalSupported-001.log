@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalSupported.lean:15:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.RelativeNormalSupported.pullback_smoothOn_of_native`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalSupported.lean:40:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (TangentSpace JFour (d z)) (diskTangent d hd z) ?m.218
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalSupported.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalSupported.lean:40:74: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+a : (z : ℂ) → TangentSpace JFour (d z)
+O : Set ℂ
+hO : IsOpen O
+ha : ContMDiffOn IPlane (JFour.prod (𝓡 4)) ∞ (fun z => ⟨d z, a z⟩) O
+p : ℂ → ℝ
+hp : ContMDiff IPlane 𝓘(ℝ, ℝ) ∞ p
+hps : tsupport p ⊆ O
+s : Cₛ^∞⟮IPlane; EuclideanSpace ℝ (Fin 4), diskTangent d hd⟯
+this : (z : ℂ) → AddCommGroup (diskTangent d hd z) :=
+  fun z =>
+    { toAddMonoid := (instAddCommMonoidPullback (TangentSpace JFour) (⇑(diskMap d hd)) z).toAddMonoid,
+      toNeg := smooth_supported_blend._aux_1_1 d hd z, toSub := smooth_supported_blend._aux_1_3 d hd z,
+      toZSMul := ZSMul.ofSMul, sub_eq_add_neg := ⋯, zsmul_zero' := ⋯, zsmul_succ' := ⋯, zsmul_neg' := ⋯,
+      neg_add_cancel := ⋯, add_comm := ⋯ }
+hA : ContMDiffOn IPlane (IPlane.prod (𝓡 4)) ∞ (fun z => ⟨z, a z⟩) O
+hpa : ContMDiff IPlane (IPlane.prod (𝓡 4)) ∞ fun x => ⟨x, (p • a) x⟩
+⊢ ContMDiff IPlane (JFour.prod (𝓡 4)) ∞ fun z => ⟨d z, sorry⟩
+'Poincare4D.RelativeNormalSupported.pullback_smoothOn_of_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RelativeNormalSupported.smooth_supported_blend' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

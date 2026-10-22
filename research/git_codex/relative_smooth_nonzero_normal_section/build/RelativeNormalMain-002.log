@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalMain.lean:38:42: error: Application type mismatch: The argument
+  ℝ
+has type
+  Type
+but is expected to have type
+  Trivialization ?m.270 TotalSpace.proj
+in the application
+  @Trivialization.linearEquivAt_apply ?m.268 ?m.269 ?m.270 ?m.271 ?m.272 ?m.273 ?m.274 ?m.275 ?m.276 ?m.277 ?m.278
+    ?m.279 ℝ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalMain.lean:21:26: error: unsolved goals
+B : Type u_1
+F : Type u_2
+inst✝⁸ : TopologicalSpace B
+inst✝⁷ : NormedAddCommGroup F
+inst✝⁶ : NormedSpace ℝ F
+V : B → Type u_3
+inst✝⁵ : (x : B) → AddCommGroup (V x)
+inst✝⁴ : (x : B) → TopologicalSpace (V x)
+inst✝³ : (x : B) → Module ℝ (V x)
+inst✝² : TopologicalSpace (TotalSpace F V)
+inst✝¹ : FiberBundle F V
+inst✝ : VectorBundle ℝ F V
+s : (x : B) → V x
+hs : Continuous[inst✝⁸, inst✝²] fun x => ⟨x, s x⟩
+x : B
+hx : x ∈ {x | s x ≠ 0}
+e : Trivialization F TotalSpace.proj := ⋯
+he : x ∈ e.baseSet
+hc : ContinuousAt (fun y => (↑e ⟨y, s y⟩).2) x
+hn : (↑e ⟨x, s x⟩).2 ≠ 0
+hnear : ∀ᶠ (z : B) in 𝓝 x, (↑e ⟨z, s z⟩).2 ≠ 0
+y : B
+hy : y ∈ e.baseSet
+hny : (↑e ⟨y, s y⟩).2 ≠ 0
+hz : s y = 0
+⊢ (↑e ⟨y, s y⟩).2 = 0
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalMain.lean:51:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/relative_smooth_nonzero_normal_section/source/RelativeNormalMain.lean:52:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Poincare4D.RelativeNormalMain.isOpen_nonzero_section' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.RelativeNormalMain.relativeSmoothNonzeroNormalTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
