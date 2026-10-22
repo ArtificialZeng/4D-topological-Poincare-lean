@@ -1,0 +1,3 @@
+# Root original lens-cut bridge
+
+Owner Codex root; exclusive this scope. Consumer of the C4 originalLensRoundRoomsTarget and the already-proved strict realized cut. The C4 geometric target remains an explicit undischarged function parameter until its author proves it. Do not assume a successful same-G cut, disjoint actual centers, whole-room image law or realization. Derive genuine center data and choose a before r, preserving the actual labels, sameG.H and all original branch laws. No Casson/DET completion claimed. Source definitions: OriginalCutDefinitions, OriginalLensRoomsTarget, StrictCutCore.
