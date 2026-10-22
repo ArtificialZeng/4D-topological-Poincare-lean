@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/DoublePointConsumers.lean:21:64: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+ht : NativeSelfTransverse d S
+x y : ℂ
+hx : x ∈ S
+hy : y ∈ S
+hne : x ≠ y
+heq : d x = d y
+A : TangentSpace IPlane x →ₗ[ℝ] TangentSpace JFour (d x) := ↑(mfderiv% d x)
+B : TangentSpace IPlane y →ₗ[ℝ] TangentSpace JFour (d x) := ↑(↑(tangentTransport ⋯) ∘SL mfderiv% d y)
+hc : A.range ⊔ B.range = ⊤
+w : TangentSpace JFour (d x)
+hw : w ∈ A.range ⊔ B.range
+u : TangentSpace IPlane x
+ha : A u ∈ A.range
+v : TangentSpace IPlane y
+hb : B v ∈ B.range
+hab : A u + B v = w
+⊢ (mfderiv% d x) ((ContinuousLinearMap.fst ℝ ℂ ℂ) (u, -v)) - (mfderiv% d y) ((ContinuousLinearMap.snd ℝ ℂ ℂ) (u, -v)) =
+    (mfderiv% d x) u + (mfderiv% d y) v
+'Poincare4D.ActualDoublePointNormalForm.doublePointTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualDoublePointNormalForm.continuous_finite_generic_disk_with_normal_forms' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

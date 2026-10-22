@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/DoublePointDerivative.lean:113:96: error: unsolved goals
+case e'_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+hf : ContMDiff IPlane JFour ∞ f
+hg : ContMDiff IPlane JFour ∞ g
+x y : ℂ
+q : X
+hx : f x = q
+hy : g y = q
+hint : JFour.IsInteriorPoint q
+ht : Surjective ⇑(nativeDifference f g x y q hx hy)
+e : PartialDiffeomorph JFour ICoord X Ambient ∞ := nativeInteriorChart q
+he : q ∈ (nativeInteriorChart q).source
+ha : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ f) x
+hb : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ g) y
+A : ℂ →L[ℝ] Ambient := fderiv ℝ (↑e.toPartialEquiv ∘ f) x
+B : ℂ →L[ℝ] Ambient := fderiv ℝ (↑e.toPartialEquiv ∘ g) y
+had : HasFDerivAt (fun z => ↑e.toPartialEquiv (f (x + z.1))) (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) 0
+hbd : HasFDerivAt (fun z => ↑e.toPartialEquiv (g (y + z.2))) (B ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+hd :
+  HasFDerivAt
+    (fun x_1 =>
+      ((fun z => ↑e.toPartialEquiv (f (x + z.1))) + fun z => ↑e.toPartialEquiv (g (y + z.2))) x_1 - ↑e.toPartialEquiv q)
+    (A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ + B ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) 0
+hder : fderiv ℝ (branchSum f g x y q) 0 = A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ + B ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ
+C0 : TangentSpace JFour q ≃L[ℝ] TangentSpace ICoord (↑e.toPartialEquiv q)
+hC0 : ↑C0 = mfderiv% ↑e.toPartialEquiv q
+C : EuclideanSpace ℝ (Fin 4) ≃L[ℝ] Ambient := C0
+hC :
+  ↑C =
+    have this := mfderiv% ↑e.toPartialEquiv q;
+    this
+w v : Ambient
+hv : (nativeDifference f g x y q hx hy) v = C.symm w
+hA :
+  (fderiv ℝ (↑(nativeInteriorChart q).toPartialEquiv ∘ f) x) v.1 =
+    (have this := mfderiv% ↑(nativeInteriorChart q).toPartialEquiv q;
+      this)
+      ((have this := mfderiv% f x;
+        this)
+        v.1)
+hB :
+  (fderiv ℝ (↑(nativeInteriorChart q).toPartialEquiv ∘ g) y) v.2 =
+    (have this := mfderiv% ↑(nativeInteriorChart q).toPartialEquiv q;
+      this)
+      ((have this := mfderiv% g y;
+        this)
+        v.2)
+e_1✝ : EuclideanSpace ℝ (Fin 4) = TangentSpace JFour q
+⊢ (mfderiv% f x) v.1 - (mfderiv% g y) v.2 =
+    (mfderiv% f x) ((ContinuousLinearMap.fst ℝ ℂ ℂ) v) - (mfderiv% g y) ((ContinuousLinearMap.snd ℝ ℂ ℂ) v)

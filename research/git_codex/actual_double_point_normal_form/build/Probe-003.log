@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:4:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.prod_mk`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.prodMk_left`
+isEmbedding_graph.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  (hf : Continuous f) : IsEmbedding fun x => (x, f x)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `isEmbedding_id`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `isEmbedding_subtype_val`
+Topology.IsEmbedding.subtypeVal.{u} {X : Type u} [TopologicalSpace X] {p : X → Prop} : IsEmbedding Subtype.val
+ContinuousOn.restrict.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f : α → β}
+  {s : Set α} : ContinuousOn f s → Continuous (s.domRestrict f)
+Continuous.subtype_mk.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {p : X → Prop}
+  {f : Y → X} (h : Continuous f) (hp : ∀ (x : Y), p (f x)) : Continuous fun x => ⟨f x, ⋯⟩
+Topology.IsEmbedding.comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) (hf : IsEmbedding f) :
+  IsEmbedding (g ∘ f)
+def tangentSpaceCastModel.{u_1, u_2, u_3, u_4} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              (I : ModelWithCorners 𝕜 E H) →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] → [inst_5 : ChartedSpace H M] → (x : M) → TangentSpace I x ≃L[𝕜] E :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H} [TopologicalSpace H] I {M}
+    [TopologicalSpace M] [ChartedSpace H M] x =>
+  { toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+OpenPartialHomeomorph.toHomeomorphSourceTarget.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X]
+  [TopologicalSpace Y] (e : OpenPartialHomeomorph X Y) : ↑e.source ≃ₜ ↑e.target
+Topology.IsEmbedding.of_leftInverse.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} {g : Y → X} (h : LeftInverse f g) (hf : Continuous f) (hg : Continuous g) : IsEmbedding g
+Function.LeftInverse.isEmbedding.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  {f : X → Y} {g : Y → X} (h : LeftInverse f g) (hf : Continuous f) (hg : Continuous g) : IsEmbedding g
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:17:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.prod_mk_left`
+Topology.IsInducing.of_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace Y] [TopologicalSpace X] [TopologicalSpace Z] (hf : Continuous f) (hg : Continuous g)
+  (hgf : IsInducing (g ∘ f)) : IsInducing f
