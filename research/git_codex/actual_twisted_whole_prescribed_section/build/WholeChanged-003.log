@@ -1,0 +1,67 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeChanged.lean:51:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ∃ (h : nativePatch room ε τ sg (u, 0) = normalSlice O T a (γL _a)),
+      h ▸ (mfderiv% ↑room.chart (affine ε τ (modelPatch sg (u, 0)))) ClosedBoundaryTwistPatch.e1 =
+          lowerNativeLift O T a γL room.sphere.normal _a ∧
+        Submodule.Quotient.mk (⋯ ▸ lowerNativeLift O T a γL room.sphere.normal _a) ≠ 0
+Error: Application type mismatch: The argument
+  h
+has type
+  nativePatch room ε τ sg (u, 0) = normalSlice O T a (γL _a)
+but is expected to have type
+  nativePatch room ε τ sg (u, 0) = normalSlice O T a (γL (1 / 2 + ε * (u - τ)))
+in the application
+  BottomOutput._proof_1 room ε τ sg u h
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+ε τ : ℝ
+theta : WholeBoundarySection B
+hlit : LiteralTheta theta
+sg : Bool
+beta : ℂ → X
+G : TwistGeometry room ε τ sg beta
+u : ℝ
+hu : u ∈ Icc 0 1
+t : ↑unitInterval
+ht : ↑t = 1 / 2 + ε * (u - τ)
+h0 : endpointRoom E ≤ ↑t
+h1 : ↑t ≤ 1 - endpointRoom E
+hfit : |physicalTime ε τ u - 1 / 2| < room.delta
+hp : ↑(frontierBase (lowerFrontier t)) ∈ G.changed
+hcoord : inverseSource ε τ ↑(frontierBase (lowerFrontier t)) = (u, 0)
+z : ℂ := ↑(frontierBase (lowerFrontier t))
+f : ℝ × ℝ → X := nativePatch room ε τ sg
+k : ℂ → ActualBoundaryTwistStrip.Plane := inverseSource ε τ
+hsource : inverseSource ε τ z ∈ patchSource room ε τ sg
+hopen : IsOpen (patchSource room ε τ sg)
+hf : MDiffAt (nativePatch room ε τ sg) (inverseSource ε τ z)
+hk : MDiffAt k z
+hbottom :
+  ∃ (h : nativePatch room ε τ sg (u, 0) = normalSlice O T a (γL (1 / 2 + ε * (u - τ)))),
+    h ▸ (mfderiv% ↑room.chart (affine ε τ (modelPatch sg (u, 0)))) ClosedBoundaryTwistPatch.e1 =
+        lowerNativeLift O T a γL room.sphere.normal (1 / 2 + ε * (u - τ)) ∧
+      Submodule.Quotient.mk (⋯ ▸ lowerNativeLift O T a γL room.sphere.normal (1 / 2 + ε * (u - τ))) ≠ 0
+⊢ Submodule.Quotient.mk (transportedLift theta beta (lowerFrontier t)) ≠ 0

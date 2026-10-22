@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:29:7: error(lean.unknownIdentifier): Unknown identifier `lowerRibbonSource_smooth`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:30:7: error(lean.unknownIdentifier): Unknown identifier `lowerRibbonSource_symm_smooth`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:31:7: error(lean.unknownIdentifier): Unknown identifier `lowerRibbonSource_inv_smooth`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:32:7: error(lean.unknownIdentifier): Unknown identifier `lowerRibbonSource_contDiff`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:33:7: error(lean.unknownIdentifier): Unknown identifier `edgeScale_smooth`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_twisted_whole_prescribed_section/source/WholeAPI.lean:34:7: error(lean.unknownIdentifier): Unknown identifier `edgeScale_ne_zero`
+ContinuousLinearEquiv.contDiff planeCoordinates : ContDiff ℝ ?m.120 ⇑planeCoordinates
+ContMDiffOn.contMDiffAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {x : M} {n : ℕ∞ω} (h : ContMDiffOn I I' n f s) (hx : s ∈ 𝓝 x) :
+  ContMDiffAt I I' n f x
+Poincare4D.CanonicalSphereArcNormal.cell_sphere_inclusion_injective (u : CellBoundary 3) :
+  Injective ⇑(mfderiv% Subtype.val u)
+def Poincare4D.CanonicalSphereArcNormal.canonicalAmbientNormal : (ℝ → CellBoundary 3) → ℝ → E3 :=
+fun γ t => WithLp.toLp 2 ((crossProduct (↑(γ t)).ofLp) (ambientVelocity γ t).ofLp)
+contDiff_fst.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} : ContDiff 𝕜 n Prod.fst
+ContDiff.div_const.{uE, u_1, u_6} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {𝕜' : Type u_6} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {f : E → 𝕜'} {n : ℕ∞ω} (hf : ContDiff 𝕜 n f)
+  (c : 𝕜') : ContDiff 𝕜 n fun x => f x / c
