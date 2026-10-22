@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:50:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:51:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:52:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:53:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:55:5: warning: Variable name `hArc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hArc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:65:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:66:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:67:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:68:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:70:5: warning: Variable name `hArc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hArc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorTarget.lean:70:54: warning: Variable name `ht` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ht
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.MonotoneConnectorTargets.actualMonotoneConnectorTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (O : Set ↑(CappedCylinder ↑U)),
+    IsOpen O →
+      (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+        (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) →
+          ∀ (a b delta : ℝ) (gamma : ℝ → ↑(CappedCylinder ↑U)),
+            MonotoneArc g O a b delta gamma →
+              ∃ A F,
+                (∀ t ∈ Icc a b, A.V (gamma t) = (mfderiv% gamma t) 1) ∧
+                  (∀ s ∈ Icc a b, ∀ t ∈ Icc a b, F.flow (t - s) (gamma s) = gamma t) ∧
+                    (∀ s ∈ Icc a b,
+                        ∀ t ∈ Icc a b, ∀ r ∈ uIcc 0 (t - s), s + r ∈ Icc a b ∧ F.flow r (gamma s) = gamma (s + r)) ∧
+                      ∀ x ∈ A.endOpen, ∀ (r : ℝ), F.flow r x = x
+def Poincare4D.MonotoneConnectorTargets.actualLocalVelocityExtensionTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (O : Set ↑(CappedCylinder ↑U)),
+    IsOpen O →
+      (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+        (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) →
+          ∀ (a b delta : ℝ) (gamma : ℝ → ↑(CappedCylinder ↑U)),
+            MonotoneArc g O a b delta gamma → ∀ t ∈ Icc a b, Nonempty (LocalVelocityExtension O a b gamma t)

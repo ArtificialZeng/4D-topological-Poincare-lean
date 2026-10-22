@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/source/MonotoneConnectorMain.lean:80:82: error: Tactic `rfl` failed: The left-hand side
+  (mfderiv% gamma t) r
+is not definitionally equal to the right-hand side
+  (mfderiv% gamma t) (r • 1)
+
+case e'_2
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+D₀ : OriginalMorseData U g f₀ f₁
+O : Set ↑(CappedCylinder ↑U)
+hO : IsOpen[instTopologicalSpaceSubtype] O
+hInt : ∀ x ∈ O, nativeModel.IsInteriorPoint x
+hReg : ∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x
+a b delta : ℝ
+gamma : ℝ → ↑(CappedCylinder ↑U)
+hArc : MonotoneArc g O a b delta gamma
+hsub : Icc (a - delta / 2 - delta / 2) (b + delta / 2 + delta / 2) ⊆ Icc (a - delta) (b + delta)
+hArc' : MonotoneArc g O (a - delta / 2) (b + delta / 2) (delta / 2) gamma
+A' : InteriorField g (gamma '' Icc (a - delta / 2) (b + delta / 2)) O
+hm : ∀ t ∈ Icc (a - delta / 2) (b + delta / 2), A'.V (gamma t) = (mfderiv% gamma t) 1
+hcentral : Icc a b ⊆ Ioo (a - delta / 2) (b + delta / 2)
+A : InteriorField g (gamma '' Icc a b) O :=
+  { V := A'.V, smooth := ⋯, compact := ⋯, support := ⋯, N := A'.N, openN := ⋯, contains := ⋯, subset := ⋯,
+    unitNative := ⋯, unitFive := ⋯, endOpen := A'.endOpen, openEnd := ⋯, containsEnds := ⋯, zeroEnds := ⋯ }
+F : CompleteCorridorFlow A
+t : ℝ
+ht : t ∈ Ioo (a - delta / 2) (b + delta / 2)
+htc : t ∈ Icc (a - delta / 2) (b + delta / 2)
+hd : HasMFDerivAt% gamma t (mfderiv% gamma t)
+r : TangentSpace 𝓘(ℝ, ℝ) t
+⊢ (mfderiv% gamma t) r = (mfderiv% gamma t) (r • 1)
+'Poincare4D.MonotoneConnectorMain.actualMonotoneConnectorTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,147 @@
+{
+  "task": "CX-CODEX1-ACTUAL-MONOTONE-CONNECTOR",
+  "scope": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector",
+  "status": "TRUE_RAW_ACTUAL_MONOTONE_CONNECTOR_PROVED; ALL61_STD3_SAFETY_PASS",
+  "theorems": {
+    "raw_full": "Poincare4D.MonotoneConnectorMain.actualMonotoneConnectorTarget_holds",
+    "raw_local": "Poincare4D.MonotoneConnectorLocal.actualLocalVelocityExtensionTarget_holds",
+    "velocity_rate": "Poincare4D.MonotoneConnectorArc.velocity_unit_rate",
+    "prescribed_partition": "Poincare4D.MonotoneConnectorField.exists_prescribed_negative_seed",
+    "actual_compact_unit_field": "Poincare4D.MonotoneConnectorNormalize.exists_prescribed_interior_field",
+    "exact_full_consumer": "Poincare4D.MonotoneConnectorConsumers.exact_raw_connector_target",
+    "expanded_original_consumer": "Poincare4D.MonotoneConnectorConsumers.expanded_original_monotone_connector_consumer",
+    "provided_arc_first_hit": "Poincare4D.MonotoneConnectorConsumers.provided_arc_descent_first_hit"
+  },
+  "target_freeze": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/TARGET_FREEZE.json",
+    "sha256": "845f0d386d43cb318e21bd48db4d46993c4959adc4e96e080627f47202a2b3a3"
+  },
+  "checkpoints": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/CHECKPOINT01.json",
+      "sha256": "b130823676796169a9f0d74893c28072cc8c1aa13601a304f40537145cafe91a"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/CHECKPOINT02.json",
+      "sha256": "3fd9677c351761c3aea0b08058faec9cdf5613cba0c97fdfe07c4d3b320e3ca0"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/CHECKPOINT03.json",
+      "sha256": "dbf263ec59b6500a9377405a63a53202968bd74bc726796c028b5a810e16a6ff"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/CHECKPOINT04.json",
+      "sha256": "1937fc56f027c07a253a04ad48d7838a2c816c8d405c2d1e818707e33222ede3"
+    }
+  ],
+  "raw_inputs": [
+    "SAME OriginalMorseData with compact sublevels",
+    "open actual interior/noncritical O",
+    "a<b and positive delta",
+    "original gamma smooth on an open neighbourhood of [a-delta,b+delta]",
+    "gamma lies in O and g(gamma(t))=t on enlarged interval"
+  ],
+  "excluded_raw_inputs": [
+    "successful field/flow/orbit",
+    "local extension/flowbox",
+    "Boundaryless W",
+    "all-wide-band end regularity"
+  ],
+  "remaining_gap_for_frozen_targets": null,
+  "temporary_core_hypotheses": [],
+  "remaining_application_gap": {
+    "status": "OPEN",
+    "not_a_raw_final_input": true,
+    "first_missing_consumer": "Produce an actual original-g monotone connector gamma between the selected ORIGINAL model collars, with the required endpoint markings and jets/velocities matching the retained local model pushes. Assemble this field with those retained model fields and supply the family/basin/good-pair data required by the intended cancellation consumer.",
+    "why_not_closed": "The given honest monotone curve is an input here. No theorem produces it for the selected global good pair, identifies its endpoints with actual model collars, or makes the new field agree with all old model fields on protected collar neighbourhoods. One prescribed orbit does not by itself supply an entire protected family or basin."
+  },
+  "outside_scope": [
+    "existence/marking of the original monotone connector between selected model collars",
+    "retention/gluing of old local model pushes and protected collar data",
+    "family/basin/good-pair selection and its cancellation interface",
+    "global normalization/relative low-high cancellation/proper scheduling",
+    "Whitney framing/DET/M3",
+    "SAME-W global proper product and original topological Poincare theorem"
+  ],
+  "owned_receipts": {
+    "AuditMonotoneConnector": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/AuditMonotoneConnector-001.json",
+      "receipt_sha256": "756d4bf350deb77aeb5547016cb62f0f9404a571880053f397b77576a5dafb6d",
+      "source_sha256": "a449851e31160d8d1240e7bc6f41687124806eec37926653bc3b7d411f3c1212",
+      "olean_sha256": "9b05c54fa451d5adaecd7d07b1ca59ab07dcb5d9c2e11e4cb6052a55e8cd7f55"
+    },
+    "MonotoneConnectorArc": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorArc-002.json",
+      "receipt_sha256": "1fe921cbf9f7397c4a2c3d535eb765022aafffc749cc0d9a887dcad691c1cb6a",
+      "source_sha256": "93b203d9dce485bad4cd826df87c8c65fd2fff4811e71042b6e68141c8e2ead1",
+      "olean_sha256": "7df5993cb7ecd1f10b4702c9add945d79a63bd7a46ca1c42a2859adf6e550e62"
+    },
+    "MonotoneConnectorConsumers": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorConsumers-001.json",
+      "receipt_sha256": "624161fac35ceee33eceb358bd3b0c75935e83284ec60e3a4d6edb1ce7951bb1",
+      "source_sha256": "8e31bf2750ddb31a561aa3ec2b854cf9b8c65c690a9327aabb6a53ff1ef94169",
+      "olean_sha256": "8097f6d80dc7795f3f25a0c4e1946a192ed4fcdab6addb53d5b54957122de657"
+    },
+    "MonotoneConnectorField": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorField-002.json",
+      "receipt_sha256": "8463b89bf7a78e7dd0bf9735757bdfa72107c4080752ac308c52e94df5f10bc4",
+      "source_sha256": "ef31e5f93d575a251547c5e118ce178334e5217b69f07e5c00ad1c27b20a50a4",
+      "olean_sha256": "457774185155a7e813f797a710afe88258bca38e8056e11a52b6a833ccc77e26"
+    },
+    "MonotoneConnectorLocal": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorLocal-002.json",
+      "receipt_sha256": "d1942139c5af2a521879f0e89935981b2597e60e855c3516536200fab5782577",
+      "source_sha256": "71cd2c7f032b3843013491a12c108b351704e210e5dead369e0ae29f539dcd41",
+      "olean_sha256": "093fda10c10c46f24ba2f1d9c73b7d69d912ae097ac85c9124472dc16ae9406b"
+    },
+    "MonotoneConnectorMain": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorMain-005.json",
+      "receipt_sha256": "1a8635b066de9477099b1d8a26ef9a6df42afcef1bcb03fc420874915923ab15",
+      "source_sha256": "4e29effc4bb25ac03c253b3c07fabddc7cd72809883a77058c6d2821add314e5",
+      "olean_sha256": "befea5e9c7940bd038082ca8a55b4e55e3d21e21a8c7fc73efd9a2c5815500f1"
+    },
+    "MonotoneConnectorNormalize": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorNormalize-002.json",
+      "receipt_sha256": "4c69f4ca029bff53d4f32903b9a555822f450294c1797d045889fe06c885e630",
+      "source_sha256": "78e85281fb7c82b3b88543b533be31642df6b957687a5ceb8ca1097588a13449",
+      "olean_sha256": "2f5384d84ad305e99cfd38571c2a644ee990a855e0dfdbe336c8cb94fb9f8333"
+    },
+    "MonotoneConnectorTarget": {
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/MonotoneConnectorTarget-002.json",
+      "receipt_sha256": "ec0bb098346c0b6fec8c0d9123cd1607672be24125c43facbe6ed2c2dace73db",
+      "source_sha256": "5f8dd27acb013b141ba80729480aa9a4b34d36601c3dd5eca79d0783a4d54bc0",
+      "olean_sha256": "435946cba7fe6090210b395bb7cca583f860f2534fe8f3ff8a2b4643654b09db"
+    }
+  },
+  "verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/build/verification.json",
+    "sha256": "a9bfa239a0c11f45a6f30b629ce5c0cf2ac3dd49a53e4107704fca5e952206a4"
+  },
+  "audit_counts": {
+    "owned_module_count": 8,
+    "owned_declaration_count": 61,
+    "private_declaration_count": 7,
+    "internal_detail_declaration_count": 12,
+    "module_counts": {
+      "MonotoneConnectorConsumers": 5,
+      "MonotoneConnectorArc": 7,
+      "MonotoneConnectorLocal": 3,
+      "MonotoneConnectorField": 2,
+      "MonotoneConnectorNormalize": 2,
+      "MonotoneConnectorMain": 3,
+      "MonotoneConnectorTarget": 38,
+      "AuditMonotoneConnector": 1
+    }
+  },
+  "report": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/REPORT.md",
+    "sha256": "59c8844c0321b6aeb6eefcb52d5f7950722139e712fe72e353e630d7e9a010a4"
+  },
+  "commit_sha": null,
+  "commit_policy": "No Git; coordinator commits; authorized consecutive actual checkpoints completed without ordinary review wait.",
+  "provenance": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/PROVENANCE.json",
+    "sha256": "f1d705efb035a790eb2a673b74bf35c23372c74eff534a3afabd2985d2e9bd2d"
+  },
+  "final_manifest": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_monotone_connector/ARTIFACTS.json"
+}
