@@ -19,7 +19,7 @@ This is a timestamped observation, not a live process claim. Historical schedule
 
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T14:05:10.396905+00:00
+Updated: 2026-10-22T14:05:12.248757+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
