@@ -1,0 +1,98 @@
+@Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      [inst_2 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] →
+        {r s : ℝ} →
+          {O : TopologicalSpace.Opens X} →
+            {T :
+                Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                  Poincare4D.ManifoldRelativeImmersion.JFour
+                  (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤} →
+              {Q : TopologicalSpace.Opens X} →
+                {S :
+                    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+                      Poincare4D.ManifoldRelativeImmersion.JFour
+                      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤} →
+                  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r} →
+                    {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s} →
+                      {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} →
+                        {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3} →
+                          {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR} →
+                            Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E → Prop
+@Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget_holds : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  (W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E),
+  Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget W
+@Poincare4D.ActualCoorientedBoundaryPair.exact_raw_cooriented_boundary_consumer : ∀ {X : Type}
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ} {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel Poincare4D.ManifoldRelativeImmersion.JFour
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r}
+  {b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b} {γL γR : ℝ → DifferentialGeometry.Topology.CellBoundary 3}
+  {E : Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR}
+  (W : Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E),
+  Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget W
+TELESCOPE Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget: 17 binders
+BINDER X: Type
+BINDER inst._@.CoorientedBoundaryTarget.437811161._hygCtx._hyg.3: TopologicalSpace X
+BINDER inst._@.CoorientedBoundaryTarget.437811161._hygCtx._hyg.9: ChartedSpace (EuclideanHalfSpace 4) X
+BINDER inst._@.CoorientedBoundaryTarget.437811161._hygCtx._hyg.16: IsManifold Poincare4D.ManifoldRelativeImmersion.JFour
+  (↑⊤) X
+BINDER r: ℝ
+BINDER s: ℝ
+BINDER O: TopologicalSpace.Opens X
+BINDER T: Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+  Poincare4D.ManifoldRelativeImmersion.JFour (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤
+BINDER Q: TopologicalSpace.Opens X
+BINDER S: Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+  Poincare4D.ManifoldRelativeImmersion.JFour (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤
+BINDER a: Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r
+BINDER b: Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s
+BINDER A: Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b
+BINDER γL: ℝ → DifferentialGeometry.Topology.CellBoundary 3
+BINDER γR: ℝ → DifferentialGeometry.Topology.CellBoundary 3
+BINDER E: Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR
+BINDER _W: Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E
+BODY Prop
+TELESCOPE Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget_holds: 18 binders
+BINDER X: Type
+BINDER inst._@.CoorientedBoundaryCore.3934703969._hygCtx._hyg.3: TopologicalSpace X
+BINDER inst._@.CoorientedBoundaryCore.3934703969._hygCtx._hyg.6: T2Space X
+BINDER inst._@.CoorientedBoundaryCore.3934703969._hygCtx._hyg.9: ChartedSpace (EuclideanHalfSpace 4) X
+BINDER inst._@.CoorientedBoundaryCore.3934703969._hygCtx._hyg.16: IsManifold Poincare4D.ManifoldRelativeImmersion.JFour
+  (↑⊤) X
+BINDER r: ℝ
+BINDER s: ℝ
+BINDER O: TopologicalSpace.Opens X
+BINDER T: Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+  Poincare4D.ManifoldRelativeImmersion.JFour (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤
+BINDER Q: TopologicalSpace.Opens X
+BINDER S: Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel
+  Poincare4D.ManifoldRelativeImmersion.JFour (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤
+BINDER a: Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r
+BINDER b: Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s
+BINDER A: Poincare4D.WholeWhitneyCollar.TubeArcData O T Q S a b
+BINDER γL: ℝ → DifferentialGeometry.Topology.CellBoundary 3
+BINDER γR: ℝ → DifferentialGeometry.Topology.CellBoundary 3
+BINDER E: Poincare4D.OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR
+BINDER W: Poincare4D.OpenEqOnWhitneyCollar.OpenWholeCollar O T Q S a b E
+BODY Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTarget W
