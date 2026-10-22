@@ -1,0 +1,49 @@
+--- /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Analysis/Calculus/Cutoff/SmallGermCutoff.lean
++++ research/git_codex/actual_relative_identity_germ/source/RelativeSmallGermCutoff.lean
+@@ -6,17 +6,19 @@
+ open Set Metric Filter Topology
+ open scoped ContDiff NNReal
+ 
+-namespace DifferentialGeometry.Analysis
++namespace Poincare4D.ActualRelativeIdentityGerm
++open DifferentialGeometry.Analysis
+ 
+ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
+   [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
+ 
+-theorem exists_small_compact_extension_of_zero_derivative
++/-- Source: DG SmallGermCutoff; the actual scalar cutoff also preserves every zero. -/
++theorem exists_small_compact_extension_preserving_zeros
+     {f : E → F} {U : Set E} (hU : IsOpen U) (h0U : (0 : E) ∈ U)
+     (hf : ContDiffOn ℝ ∞ f U) (hf0 : f 0 = 0) (hdf0 : fderiv ℝ f 0 = 0)
+     (c : ℝ≥0) (hc : 0 < c) :
+     ∃ g : E → F, ContDiff ℝ ∞ g ∧ HasCompactSupport g ∧
+-      tsupport g ⊆ U ∧ g =ᶠ[𝓝 0] f ∧ LipschitzWith c g := by
++      tsupport g ⊆ U ∧ g =ᶠ[𝓝 0] f ∧ (∀ x, f x = 0 → g x = 0) ∧ LipschitzWith c g := by
+   let b : ContDiffBump (0 : E) := ⟨1 / 2, 1, by norm_num, by norm_num⟩
+   obtain ⟨B, hB⟩ := ContDiff.lipschitzWith_of_hasCompactSupport b.hasCompactSupport
+     (b.contDiff : ContDiff ℝ ∞ (b : E → ℝ)) (by simp)
+@@ -82,12 +84,15 @@
+     change b ((r : ℝ)⁻¹ • x) = 1 at hx
+     change b ((r : ℝ)⁻¹ • x) • f x = f x
+     rw [hx, one_smul]
+-  refine ⟨g, hgsmooth, hgcompact, hgsupport.trans (fun x hx ↦ (hball x hx).1), hgerm, ?_⟩
+-  have hbound := lipschitzWith_cutoff_smul hψlip hψnorm hψout hflip hf0
+-  have hrn : r ≠ 0 := by exact_mod_cast hr.ne'
+-  have heq : δ * (1 + B * r⁻¹ * r) = c := by
+-    rw [mul_assoc B, inv_mul_cancel₀ hrn, mul_one]
+-    exact div_mul_cancel₀ c (by positivity)
+-  exact heq ▸ hbound
++  refine ⟨g, hgsmooth, hgcompact, hgsupport.trans (fun x hx ↦ (hball x hx).1), hgerm, ?_, ?_⟩
++  · intro x hx
++    change ψ x • f x = 0
++    rw [hx, smul_zero]
++  · have hbound := lipschitzWith_cutoff_smul hψlip hψnorm hψout hflip hf0
++    have hrn : r ≠ 0 := by exact_mod_cast hr.ne'
++    have heq : δ * (1 + B * r⁻¹ * r) = c := by
++      rw [mul_assoc B, inv_mul_cancel₀ hrn, mul_one]
++      exact div_mul_cancel₀ c (by positivity)
++    exact heq ▸ hbound
+ 
+-end DifferentialGeometry.Analysis
++end Poincare4D.ActualRelativeIdentityGerm
