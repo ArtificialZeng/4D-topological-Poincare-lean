@@ -1,0 +1,21 @@
+# HANDOFF — CL-ACTUAL-CROSSING-FREE-FACE
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `1286bddc9`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_crossing_free_face/`.
+- **Commits.**
+  - Target freeze: `6a11f7c51`.
+  - Proof and handoff: the commit that adds this file (SHA reported in the session handoff message).
+- **Read first.** `REPORT.md`, `source/CrossingFreeFaceTarget.lean`, `source/CrossingFreeFace.lean`, `build/GateCFF-001.json`.
+- **Proved.** All use only `propext`, `Classical.choice` and `Quot.sound`:
+  - `Poincare4D.CrossingFreeFace.crossingFreeFaceTarget_holds` — L2c-i for the ACTUAL original-data crossing;
+  - intermediate producers: `endpoint_level`, `comparisonCell_free`, `coneRound_free_level`, `actualCut_free_level`, `pasting_free_face_level`.
+- **Discharged.** The previously frozen `RelativeMarkedTrace.CrossingFreeFaceLevel` (`8db01e054`), at every interior critical point. The raw-original consumer is in `GateCFF`.
+- **Spec finding.** `cutFreeFace` (`‖q.2‖ = 1`, rim and corners included) is correct for the actual map. No counterexample.
+- **Next leaf.** `FreeFaceTubeCorrection` (L2c-ii), the relative normal-coordinate correction, with a forward/inverse open-collar formula.
+- **Not claimed.** L2c-ii, `CommonCrossing` compatibility, meridian reparametrization, M3, cancellation, Whitney/DET or the original theorem.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model or session started.
+  - Earlier scopes are imported only.
+  - The frozen target hash is unchanged.
