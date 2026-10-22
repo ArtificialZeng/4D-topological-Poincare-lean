@@ -1,0 +1,96 @@
+def Poincare4D.ThreeStageSmoothAtlas.kinkPlumbingTarget : Prop :=
+∀ (n : ℕ) (sign : Fin n → Bool),
+  (∀ (a : Poincare4D.FiniteKinkPorts.Label n),
+      Topology.IsOpenEmbedding (Poincare4D.ThreeStageSmoothAtlas.diskChart sign a)) ∧
+    (∀ (a : Poincare4D.FiniteKinkPorts.Label n) (p : ↑(Poincare4D.ThreeStageSmoothAtlas.diskSource a))
+        (hp : ↑p ∈ Poincare4D.FiniteNormalGerms.outsideSource n),
+        Poincare4D.ThreeStageSmoothAtlas.diskChart sign a p = Poincare4D.FiniteNormalGerms.outsideChart sign ⟨↑p, hp⟩) ∧
+      (∀ (a : Poincare4D.FiniteKinkPorts.Label n) (p : ↑(Poincare4D.ThreeStageSmoothAtlas.diskSource a))
+          (q : ↑(Poincare4D.FiniteNormalGerms.outsideSource n)),
+          Poincare4D.ThreeStageSmoothAtlas.diskChart sign a p = Poincare4D.FiniteNormalGerms.outsideChart sign q →
+            ↑p = ↑q) ∧
+        (∀ (a : Poincare4D.FiniteKinkPorts.Label n) (p : ↑(Poincare4D.ThreeStageSmoothAtlas.diskSource a))
+            (hp :
+              Poincare4D.ThreeStageSmoothAtlas.patchCoord sign a ↑p ∈
+                Poincare4D.GlobalPlumbingInteriorCharts.localSource),
+            dist (↑p).1 (Poincare4D.FiniteKinkPorts.center a) < Poincare4D.GlobalSelfPlumbing.portRadius →
+              Poincare4D.ThreeStageSmoothAtlas.diskChart sign a p =
+                Poincare4D.FiniteNormalGerms.localChart sign a.1
+                  ⟨Poincare4D.ThreeStageSmoothAtlas.patchCoord sign a ↑p, hp⟩) ∧
+          (∀ (k : Fin n) (p : ↑(Poincare4D.ThreeStageSmoothAtlas.diskSource (k, false)))
+              (q : ↑(Poincare4D.ThreeStageSmoothAtlas.diskSource (k, true))),
+              Poincare4D.ThreeStageSmoothAtlas.diskChart sign (k, false) p =
+                  Poincare4D.ThreeStageSmoothAtlas.diskChart sign (k, true) q ↔
+                dist (↑p).1 (Poincare4D.FiniteKinkPorts.center (k, false)) <
+                    Poincare4D.GlobalSelfPlumbing.normalRadius ∧
+                  ↑q = Poincare4D.ThreeStageSmoothAtlas.plumbSwap sign k ↑p) ∧
+            (∀ (k : Fin n),
+                ∀ p ∈ Poincare4D.ThreeStageSmoothAtlas.diskSource (k, false),
+                  dist p.1 (Poincare4D.FiniteKinkPorts.center (k, false)) < Poincare4D.GlobalSelfPlumbing.normalRadius →
+                    Poincare4D.ThreeStageSmoothAtlas.plumbSwap sign k p ∈
+                      Poincare4D.ThreeStageSmoothAtlas.diskSource (k, true)) ∧
+              (∀ (a b : Poincare4D.FiniteKinkPorts.Label n),
+                  a.1 ≠ b.1 →
+                    Disjoint (Set.range (Poincare4D.ThreeStageSmoothAtlas.diskChart sign a))
+                      (Set.range (Poincare4D.ThreeStageSmoothAtlas.diskChart sign b))) ∧
+                ∀ (k : Fin n),
+                  ContDiff ℝ (↑⊤) (Poincare4D.ThreeStageSmoothAtlas.plumbSwap sign k) ∧
+                    ContDiff ℝ (↑⊤) (Poincare4D.ThreeStageSmoothAtlas.plumbSwapInv sign k) ∧
+                      Function.LeftInverse (Poincare4D.ThreeStageSmoothAtlas.plumbSwapInv sign k)
+                          (Poincare4D.ThreeStageSmoothAtlas.plumbSwap sign k) ∧
+                        Function.RightInverse (Poincare4D.ThreeStageSmoothAtlas.plumbSwapInv sign k)
+                          (Poincare4D.ThreeStageSmoothAtlas.plumbSwap sign k)
+def Poincare4D.ThreeStageSmoothAtlas.blockAtlasTarget : Prop :=
+∀ (n : ℕ) (sign : Fin n → Bool),
+  ∃ A,
+    IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(Poincare4D.ThreeStageSmoothAtlas.blockInterior sign) ∧
+      (∀ (x : ↑(Poincare4D.ThreeStageSmoothAtlas.blockInterior sign)),
+          (modelWithCornersEuclideanHalfSpace 4).IsInteriorPoint x) ∧
+        (∀ (a : Poincare4D.FiniteKinkPorts.Label n),
+            ∃ φ,
+              φ.source = Poincare4D.ThreeStageSmoothAtlas.diskSource a ∧
+                ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.diskSource a),
+                  ↑(↑φ.toPartialEquiv p) = Poincare4D.ThreeStageSmoothAtlas.diskChart sign a ⟨p, hp⟩) ∧
+          ∃ φ,
+            φ.source = Poincare4D.FiniteNormalGerms.outsideSource n ∧
+              ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient) (hp : p ∈ Poincare4D.FiniteNormalGerms.outsideSource n),
+                ↑(↑φ.toPartialEquiv p) = Poincare4D.FiniteNormalGerms.outsideChart sign ⟨p, hp⟩
+def Poincare4D.ThreeStageSmoothAtlas.depthOneMarkedAtlasTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1),
+      ∃ W,
+        IsOpen W ∧
+          (∀ p ∈ Poincare4D.ThreeStageSmoothAtlas.blockInterior (T.sign 1 v),
+              ∀
+                (h :
+                  (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) p ∈
+                    Poincare4D.ThreeStageMeridian.threeStagePrefix T \ Poincare4D.ThreeStageMeridian.lowSpine T),
+                ⟨(Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) p, h⟩ ∈ W) ∧
+            ∃ A,
+              IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑W ∧
+                (∀ (x : ↑W), (modelWithCornersEuclideanHalfSpace 4).IsInteriorPoint x) ∧
+                  ∀ (j : Fin (T.kinkCount 1 v)),
+                    ∃ c,
+                      Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆
+                          c.source ∧
+                        ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                          (hp :
+                            p ∈
+                              Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2)),
+                          ↑↑(↑c.toPartialEquiv p) =
+                            Poincare4D.TorusNeighborhood.innerOpenPoint T v j
+                              (Poincare4D.ThreeStageSmoothAtlas.annulusMark p hp)
+def Poincare4D.ThreeStageSmoothAtlas.actualSmoothAtlasTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∃ A,
+      IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤)
+          (Poincare4D.ThreeStageMeridian.ThreeStageLowSpineComplement T) ∧
+        ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+          ∃ c,
+            Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2) ⊆ c.source ∧
+              ∀ (p : Poincare4D.GlobalSelfPlumbing.Ambient)
+                (hp : p ∈ Poincare4D.ThreeStageSmoothAtlas.annulus (Poincare4D.TorusNeighborhood.collarWidth / 2)),
+                ↑(↑c.toPartialEquiv p) =
+                  Poincare4D.TorusNeighborhood.innerOpenPoint T v j (Poincare4D.ThreeStageSmoothAtlas.annulusMark p hp)
