@@ -85,6 +85,22 @@ The gates pass:
 
 Both are std3, with origin and consumption checks and an exact raw consumer.
 
+**Seam junctions and the seam atlas** (integration `ad24908a4`, `CL-ACTUAL-SEAM-JUNCTION-ATLAS`). The junction target
+was frozen in `JunctionTarget.lean` (seventh freeze line, commit `b3cc49d35`) before any proof. The terminal is the
+UNCHANGED `seamAtlasTarget` of `SeamTarget.lean` (second freeze line); both hashes still verify.
+
+| Target | Proof | Content |
+|---|---|---|
+| `seamJunctionTarget` (CP1) | `seamJunction_holds` | At BOTH concatenation junctions `τ = 1/2` and `τ = 0 ≡ 1` of every child: an open embedding into the ORIGINAL quotient on an explicit box (`‖ζ‖ < seamDelta`), range in `T₃ − C₁₋₂`. The parent half is the ORIGINAL port disk chart at `jParent`, the child half the ORIGINAL outside chart at the EXACT `childCoord`. The depth-zero value is the UNCHANGED `correctedMark` at `Re x`, and every corrected mark over `τ_j` is a value. The parent and child coordinate maps are `C^∞` with open images and `C^∞` inverses, and the transitions with EVERY `lasFamily` chart are smooth on the ACTUAL overlaps |
+| `seamAtlasTarget` (CP2, terminal) | `seamAtlas_holds` | ONE open `W` of the ORIGINAL complement. It contains the parent interior off the spine, ALL child interiors, and EVERY corrected seam point with `‖n‖ < normalRadius` over the FULL circle. `W` carries ONE `C^∞` half-space atlas with every point interior and the SAME `innerOpenPoint` marked chart |
+
+The gate `AuditSeamAtlas-002` passes:
+- 473 owned declarations over the ten new modules, std3, none unsafe, partial or implementedBy;
+- origin and consumption checks, and no global-transition family;
+- two literal raw consumers.
+
+`AuditSeamAtlas-001` is a kept failure: the gate caught a consumer elaboration error as `sorryAx`.
+
 ## The original model used (no replacement)
 
 `ThreeStageLowSpineComplement T = threeStagePrefix T \ lowSpine T ⊆ BlockUnion T`. The quotient is taken by the
@@ -442,6 +458,73 @@ ACTUAL overlap:
 
 The marked chart is the CP4 marking in the same parent disk chart, literally `innerOpenPoint`.
 
+## Seam junctions and the seam atlas
+
+**The defect, diagnosed, not assumed away.** At `τ = 1/2` and `τ = 0 ≡ 1` the original attaching map is the
+`Path.trans` of the local and outside arcs. In port polar coordinates around the port centre `(k, j)`, the two collars
+have different slice derivatives (`JunctionDeriv`):
+- local: `m_A Δ = (⟨−s·2(R−L)Δ₁ + Δ₂, Δ₂⟩, ⟨sΔ₃/2, Δ₄⟩)`;
+- outside: `m_B Δ = (⟨−s(3/2)Δ₁, Δ₂⟩, ⟨sΔ₃/2, Δ₄⟩)`.
+
+So the original concatenation is only `C⁰` across the junction, and no chart can make both old collars smooth there at
+once. The frozen target never asks for that: it asks for a NEW chart compatible with the old ones on ACTUAL overlaps.
+The integration guidance `9629f073d` agrees. Its warning about the radial slope `−(2π + 1/2)` of the negative sign at
+`0 ≡ 1` is covered, because the construction below never compares slopes. It interpolates only inside a cone and is
+EXACTLY an old collar outside it.
+
+**The junction chart** (`JunctionFormula` … `JunctionChart`). On `q = (x, ζ)` near `x = τ_j`, with
+`X = s_j (Re x − τ_j)` and depth `H = −Im x`:
+- `Im x ≥ 0`: the ORIGINAL child outside point at the EXACT `childCoord`. At `0 ≡ 1` the lift is `x + 1`, where `eArg`
+  is periodic.
+- `Im x < 0`: the ORIGINAL port disk point (`cdisk`) of the cone-smoothed polar point
+  `jPolar = jLocal + jWeight • (jOut − jLocal)`, where `jWeight = 1 − smoothTransition(2X/H)`. It is EXACTLY the old
+  outside collar `parentCoord` for `X ≤ 0` and EXACTLY the old local collar for `X ≥ H/2`; it blends only in the cone
+  `0 < X < H/2`.
+- `Im x = 0`: the UNCHANGED `correctedMark`. The ORIGINAL `Edge.seam` identifies it with the parent's
+  `explicitAttachMap` (`jSeam_agree`, `eam_jPoint`).
+
+The parent half is strongly monotone in a pairing (`JunctionBlend`). This gives injectivity and an invertible
+derivative, and the IFT gives `C^∞` inverses on open images (`jParent_inverse`, `jChild_inverse`).
+
+**Open embedding** (`JunctionOpen`, `JunctionDisk`, `JunctionChartOpen`):
+- injectivity and range in `T₃ − C₁₋₂` (`injective_jChart`, `jChart_mem`);
+- openness point by point:
+  - interiors: the original quotient criteria;
+  - off the slice: the chart IS the old seam chart (`jChart_eq_seamChart`, `X < 0`, lifted parameter) or the old
+    crossing chart (`jChart_eq_crossChart`, exact-collar cone);
+  - on the junction slice: half-ball surjectivity of the closed polar map (`halfball`), glued by the ORIGINAL
+    `isOpen_seam_blockUnion`.
+
+**Transitions on actual overlaps** (`JunctionCompat`). `compatOn_of_local`: a transition is smooth on the actual
+overlap as soon as, near each overlap point, every partner is given by one function smooth there.
+- Parent CP3 charts: the ORIGINAL `blockFamily` transition composed with `jParent` or its IFT inverse.
+- Child CP3 charts: `childCoord` and the windowed inverse `childInvJ`.
+- Outside seam chart of the same child:
+  - on the parent half, the IFT inverses of `parentCoord` and `jParent`;
+  - off it, the partner is EXACTLY `q + jLift j` (`seam_j_child`, by the circle-window inverse);
+  - at seam points the overlap lies at `X < 0`, where the junction chart IS the old seam chart on a neighbourhood.
+- Crossing charts of the same child:
+  - on the parent half, `crossParentInv ∘ patchCoord ∘ jParent` and `Q ∘ patchCoordInv ∘ crossParent`;
+  - off it, the partner is the SAME point;
+  - at seam points the overlap lies in the exact-collar cone.
+- Siblings: no overlap (`jChart_ne_child`, `seam_j_ne` via the base separation `jBase_sep`, `cross_j_ne` via
+  `sigma_eq_of_local`/`outside_ne_local`).
+
+**One atlas** (`SeamAtlas`). `saSet = lasSet ∪` the ranges of both junction charts of every child, and
+`saFamily : LocalFamily` over `LIndex T v ⊕ (ChildOf T v × Bool)`:
+- old–old: `lasFamily.trans`, unchanged;
+- old–junction: `compat_las`;
+- junction–junction (`compat_jj`): the identity on one chart. Distinct junction charts meet only on the parent half
+  (`jj_child` with the `π/2` window, `jSW_disj`), where the transition is the ORIGINAL `blockFamily` transition between
+  the two port disk charts.
+
+Full circle coverage (`seam_mem_saSet`), by the circle parameter `τ ∈ [0, 1)` (`AddCircle.equivIco`):
+- `(0, 1/2)`: crossing charts;
+- `(1/2, 1)`: the outside seam chart;
+- `0 ≡ 1` and `1/2`: the junction charts.
+
+The marked chart is built exactly as before.
+
 ## Exact remaining obligations (main target and the cap consumer)
 
 Nothing below is proved or claimed.
@@ -456,19 +539,14 @@ Nothing below is proved or claimed.
     regularization treats the graph kinks, the weight kinks and the concave radial corner.
   - Done: the crossing chart over the open local arc (`localArcCrossing_holds`). Its compatibility with every
     `osMap` chart and with itself, and one integrated atlas, are also done (`localArcAtlas_holds`).
-  - Remaining, junctions: charts at `τ = 1/2` and `τ = 1 ≡ 0`, where `Path.trans` joins the local arc to the
-    outside arc. Speed and tangent mismatch there; `0 ≡ 1` needs a lift across the circle seam.
+  - Done (`CL-ACTUAL-SEAM-JUNCTION-ATLAS`): the junction charts at `τ = 1/2` and `τ = 0 ≡ 1`
+    (`seamJunction_holds`), with the kink resolved by the exact-collar cone smoothing and the circle seam by the lift
+    `x + 1`. See the junction section.
 - **1b. Compatibility of the seam chart with the CP3 charts (PROVED, outside-seam atlas).** All nine overlap
   kinds are proved, including the CP2 port-disk charts and sibling seams. See the outside-seam section.
-- **1c. `seamAtlasTarget` (OPEN).** `localArcAtlas_holds` already gives one atlas with the SAME marked chart on an
-  open `W` containing:
-  - the CP4 `W`;
-  - all depth-2 child interiors;
-  - every outside-arc seam point;
-  - every local-arc seam point.
-
-  What remains is exactly the seam points over the two junctions `τ = 1/2` and `τ = 0 ≡ 1`. Their charts must be
-  compatible with `lasFamily` on the actual overlaps.
+- **1c. `seamAtlasTarget` (PROVED, `seamAtlas_holds`).** One atlas with the SAME marked chart on an open `W`
+  containing the parent interior, all depth-2 child interiors and every depth-1↔2 corrected seam point of `v` over the
+  full circle.
 - **1d. The depth-0↔1 seam (OPEN).** It has the same tube structure, but its tube core circle lies on the spine
   (`attachCylinder` at time 0 is `tubeCore`, which is `explicitAttachMap` at normal zero). The analogues of
   `seamChart_mem` and `isOpen_seam_blockUnion` for `(0, v)` are not yet stated. The coordinate leaves (`SeamCoords`)
@@ -521,10 +599,23 @@ a meridian of the second-sheet core of block `v`.
 - It is expected NOT to be null in `W`, since it links that core. This is a heuristic and is not formalized.
 - Its null homotopy (`innerPi1Zero_holds`) passes into the depth-2 blocks.
 
-So `Y` must contain the depth-1↔2 seams over full longitudes, both arcs included. This requires 1a and 1c; the
-outside-arc chart alone does not carry a full longitude. Only then can `immersedCap_holds` be consumed for
-the original `T`. Pair separation, sphere surgery, the algebraic dual, DET and Poincaré do not follow from an
-atlas.
+So `Y` must contain the depth-1↔2 seams over full longitudes, both arcs included. 1a and 1c are now proved, so
+`saSet T v` contains every such seam point. What remains before `immersedCap_holds` (frozen
+`immersedCapTarget`, `native_torus_generator_immersed_cap`) can be consumed with `X := saSet T v`, `Y := ⊤`,
+`c := saMarkedChart`, nothing of which is claimed:
+- **4a. Nullity in `W`.** A null homotopy of `cutLoop ⊤ c … β` with image inside `saSet T v`. The proved nullity
+  (`innerPi1Zero_holds`) is not known to stay inside `W`. It may cross:
+  - the physical boundary faces `‖w‖ = normalRadius` and corners of the depth-1/2 blocks (item 2);
+  - the free attaching regions of the depth-2 blocks;
+  - the depth-0 block (item 3, seam 1d).
+
+  Either push it into `W`, or enlarge `W` by those charts first.
+- **4b. Model identification at consumption.** The consumer's `JFour`/`ICoord` and `NativeImmersedCap.annulus` must
+  be matched with `𝓡∂ 4`, `𝓘(ℝ, Ambient)` and `ThreeStageSmoothAtlas.annulus`; the two annulus definitions are
+  textually identical. `T2Space (saSet T v)` is found by instance inference (scratch check, not in a receipt).
+- **4c.** Pair separation, sphere surgery, the algebraic dual, DET and Poincaré do not follow from an atlas.
+
+No depth-0 seam chart, physical corner chart, global atlas or infinite Casson/DET statement is claimed.
 
 ## Commits and receipts
 
@@ -549,7 +640,18 @@ atlas.
 | `c1d1b2606` | Crossing chart CP1 (`LocalArcCrossingCoords`, `LocalArcCrossing`); gate over 103 declarations |
 | `1f9b310b4` | CP2 targets frozen (`LocalArcCrossingAtlasTarget`, sixth freeze line) |
 | `8079fcfe3` | CP2: injectivity and integrated atlas (`LocalArcCrossingInj`, `LocalArcCrossingAtlas`); gate over 75 declarations |
-| this commit | This report, with the crossing section |
+| `c78eda91c` | Report with the crossing section |
+| `b3cc49d35` | Junction target frozen (`JunctionTarget`, seventh freeze line) |
+| `50dac0e91` | Junction formulas and slice derivatives (`JunctionFormula`, `JunctionDeriv`) |
+| `cadc4dc84` | Cone smoothing: strong monotonicity and invertible derivative (`JunctionBlend`) |
+| `9f0412874` | Closed parent half and half-ball surjectivity (`JunctionOpen`) |
+| `ed3069f5f` | Closed port disk point and port polar inverse (`JunctionDisk`) |
+| `2fc749c19` | The junction chart in the original quotient (`JunctionChart`) |
+| `63a3f1bbd` | The junction chart is an open embedding (`JunctionChartOpen`) |
+| `e780433da` | CP1: transitions with every `lasFamily` chart, `seamJunction_holds` (`JunctionCompat`) |
+| `7106263cd` | CP2: one seam atlas, full circle coverage, `seamAtlas_holds` (`SeamAtlas`) |
+| `1e295f3f9` | Gate `AuditSeamAtlas` over 473 declarations; two raw consumers |
+| this commit | This report, with the junction section |
 
 | Receipt | Exit | Notes |
 |---|---|---|
@@ -592,5 +694,12 @@ atlas.
 | `LocalArcCrossingInj-001` | 0 | |
 | `LocalArcCrossingAtlas-001` | 0 | |
 | `AuditLocalArcCrossingAtlas-001` | 0 | 75 declarations over 3 modules, std3. Prints `LOCAL_ARC_COLLAR_INJECTIVITY_AND_INTEGRATED_ATLAS_PROVED_EXACT_FROZEN_TYPES`, `JUNCTIONS_SEAM_ATLAS_NULLITY_MAIN_TARGET_OPEN_NOT_CLAIMED` and `LOCAL_ARC_ATLAS_EXACT_RAW_CONSUMER_PASS`. |
+
+| `JunctionTarget-001` | 0 | Junction target frozen. |
+| `JunctionFormula-001`, `JunctionDeriv-001`, `JunctionBlend-001`, `JunctionOpen-001`, `JunctionDisk-001`, `JunctionChart-001`, `JunctionChartOpen-001` | 0 | |
+| `JunctionCompat-001` | 0 | |
+| `SeamAtlas-001` | 0 | |
+| `AuditSeamAtlas-001` | 1 | Failure, kept: the junction raw consumer had an implicit binder type and a missing `open Topology`. The gate caught the resulting `sorryAx`; the owned-declaration checks had already passed. |
+| `AuditSeamAtlas-002` | 0 | 473 declarations over 10 modules, std3. Prints `SEAM_JUNCTION_AND_SEAM_ATLAS_PROVED_EXACT_FROZEN_TYPES`, `WORKING_INTERIOR_NULLITY_IMMERSED_CAP_DEPTH0_CORNERS_GLOBAL_ATLAS_DET_MAIN_TARGET_OPEN_NOT_CLAIMED`, `SEAM_ATLAS_ALL_OWNED_STD3_SAFETY_PASS` and `SEAM_ATLAS_EXACT_RAW_CONSUMER_PASS`. |
 
 Development used a scratch probe with the same Lean binary and `LEAN_PATH`, which produced no receipts.
