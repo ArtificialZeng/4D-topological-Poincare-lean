@@ -1,0 +1,35 @@
+def Poincare4D.NativeImmersedCap.cutLoop : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      (Y : TopologicalSpace.Opens X) →
+        (c :
+            PartialDiffeomorph Poincare4D.ManifoldRelativeImmersion.ICoord Poincare4D.ManifoldRelativeImmersion.JFour
+              Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient X ↑⊤) →
+          {ε : ℝ} →
+            0 < ε →
+              Poincare4D.NativeImmersedCap.annulus ε ⊆ c.source →
+                (∀ p ∈ Poincare4D.NativeImmersedCap.annulus ε, ↑c.toPartialEquiv p ∈ Y) → Circle → C(Circle, ↥Y) :=
+fun {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] Y c {ε} hε hsrc himg β =>
+  { toFun := fun u => ⟨↑c.toPartialEquiv (↑u, ↑β), ⋯⟩, continuous_toFun := ⋯ }
+def Poincare4D.NativeImmersedCap.immersedCapTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (Y : TopologicalSpace.Opens X),
+  (∀ x ∈ Y, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint x) →
+    ∀
+      (c :
+        PartialDiffeomorph Poincare4D.ManifoldRelativeImmersion.ICoord Poincare4D.ManifoldRelativeImmersion.JFour
+          Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient X ↑⊤)
+      (ε : ℝ) (hε : 0 < ε) (hsrc : Poincare4D.NativeImmersedCap.annulus ε ⊆ c.source)
+      (himg : ∀ p ∈ Poincare4D.NativeImmersedCap.annulus ε, ↑c.toPartialEquiv p ∈ Y) (β : Circle),
+      (Poincare4D.NativeImmersedCap.cutLoop Y c hε hsrc himg β).Nullhomotopic →
+        ∃ d,
+          ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d ∧
+            (∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% d z)) ∧
+              ∃ ε',
+                0 < ε' ∧
+                  ε' < ε ∧
+                    (∀ (z : ℂ), |‖z‖ - 1| < ε' → d z = ↑c.toPartialEquiv (z, ↑β)) ∧
+                      ∃ H,
+                        (∀ (z : ℂ), H (1, z) = d z) ∧
+                          (∀ z ∈ Metric.closedBall 0 1, H (0, z) ∈ Y) ∧
+                            ∀ (t : ↑unitInterval) (z : ℂ), |‖z‖ - 1| < ε' → H (t, z) = ↑c.toPartialEquiv (z, ↑β)
