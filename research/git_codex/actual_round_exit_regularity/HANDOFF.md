@@ -17,4 +17,8 @@ no q-clean or embedded-disk premise is added. ExitData remains owned separately.
 Target001/Core001/Main001/Raw001/Audit001 all passed with zero warnings and
 no failed attempts. ALL8/std3/safety, private0/generated1; final source-bound
 receipts and provenance passed verify_evidence.py and are in VERIFICATION.json.
-No index mutation until an explicit root window. Independent review pending.
+Proof/evidence seal: `1131272f2d3546f76b3f54b23992c08cebaa9dcb` (32 exact manifest files).
+Root explicitly granted this isolated index window. Manifest hashes bind the
+proof-commit bytes; this handoff is updated separately in a metadata-only commit.
+No mathematical content changed and no new build or push was performed.
+Index is released to root after the handoff-only commit. Independent review pending.
