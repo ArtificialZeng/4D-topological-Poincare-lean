@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutLocalPorts.lean:71:85: error: Type mismatch
+  Continuous.subtype_mk hp ?m.220
+has type
+  Continuous fun x => ⟨portParameter G ha ⟨l, x⟩, ⋯⟩
+but is expected to have type
+  Continuous[_, ?m.191] fun x => ?m.212
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutLocalPorts.lean:103:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Quotient.mk s ⁻¹' (fun a => ⟦f a⟧) '' T
+in the target expression
+  IsClosed[inst✝¹] (Quotient.mk' ⁻¹' (fun a => ⟦f a⟧) '' T)
+
+case h₃
+A Z : Type
+inst✝³ : TopologicalSpace A
+inst✝² : CompactSpace A
+inst✝¹ : TopologicalSpace Z
+inst✝ : T2Space Z
+s : Setoid Z
+f : A → Z
+hf : Continuous[inst✝³, inst✝¹] f
+hi : Injective f
+hu : ∀ (a : A) (z : Z), s (f a) z → f a = z
+hc : Continuous[inst✝³, instTopologicalSpaceQuotient] fun a => ⟦f a⟧
+T : Set A
+hT : IsClosed[inst✝³] T
+hpre : Quotient.mk s ⁻¹' (fun a => ⟦f a⟧) '' T = f '' T
+⊢ IsClosed[inst✝¹] (Quotient.mk' ⁻¹' (fun a => ⟦f a⟧) '' T)
