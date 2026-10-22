@@ -1,6 +1,6 @@
 # Round exit germ handoff
 
-Status: AUTHOR_VERIFIED_EXACT_SOURCE_GERM; proof commit recorded separately after commit.
+Status: AUTHOR_VERIFIED_EXACT_SOURCE_GERM. Exact proof/evidence commit: `5d8418130edfe6e690ffe5edecf9467fc90efd64`. This subsequent handoff records the actual existing commit; no self-referential SHA is used.
 
 Import `RoundExitGermRaw` from this scope's objects in the inherited bounded environment. The namespace is `Poincare4D.ActualRoundExitGerm`.
 
