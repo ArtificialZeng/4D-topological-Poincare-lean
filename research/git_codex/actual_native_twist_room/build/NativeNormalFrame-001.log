@@ -1,0 +1,81 @@
+def Poincare4D.WholeWhitneyCollar.normalQuarterTurn : E2 → E2 :=
+fun u => !₂[-u.ofLp 1, u.ofLp 0]
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:22:79: error: unsolved goals
+n : E2
+⊢ -(n.ofLp 1 * Matrix.vecHead n.ofLp) + n.ofLp 0 * Matrix.vecHead (Matrix.vecTail n.ofLp) = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:24:26: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [normalQuarterTurn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:33:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  -n = !₂[0, 0]
+but is expected to have type
+  n = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:41:72: error: Application type mismatch: The argument
+  hx
+has type
+  z.1 * ‖n‖ ^ 2 + z.2 * ⟪normalQuarterTurn n, n⟫_ℝ = w.1 * ‖n‖ ^ 2 + w.2 * ⟪normalQuarterTurn n, n⟫_ℝ
+but is expected to have type
+  z.1 * ‖n‖ ^ 2 = w.1 * ‖n‖ ^ 2
+in the application
+  mul_right_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hn)) hx
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:42:72: error: Application type mismatch: The argument
+  hy
+has type
+  z.1 * ⟪normalQuarterTurn n, n⟫_ℝ + z.2 * ‖normalQuarterTurn n‖ ^ 2 =
+    w.1 * ⟪normalQuarterTurn n, n⟫_ℝ + w.2 * ‖normalQuarterTurn n‖ ^ 2
+but is expected to have type
+  z.2 * ‖normalQuarterTurn n‖ ^ 2 = w.2 * ‖normalQuarterTurn n‖ ^ 2
+in the application
+  mul_right_cancel₀ (pow_ne_zero 2 (norm_ne_zero_iff.mpr hJ)) hy
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:37:71: warning: This simp argument is unused:
+  normalQuarterTurn_orthogonal
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalColumns_apply, inner_add_right, real_inner_smul_right, inner_zero_right, mul_zero, add_zero,
+    zero_add, real_inner_self_eq_norm_sq, real_inner_comm (normalQuarterTurn n) n] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:38:4: warning: This simp argument is unused:
+  inner_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalColumns_apply, inner_add_right, real_inner_smul_right, normalQuarterTurn_orthogonal,
+    mul_zero, add_zero, zero_add, real_inner_self_eq_norm_sq, real_inner_comm (normalQuarterTurn n) n] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:38:21: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalColumns_apply, inner_add_right, real_inner_smul_right, normalQuarterTurn_orthogonal,
+    inner_zero_right, add_zero, zero_add, real_inner_self_eq_norm_sq, real_inner_comm (normalQuarterTurn n) n] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:38:30: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalColumns_apply, inner_add_right, real_inner_smul_right, normalQuarterTurn_orthogonal,
+    inner_zero_right, mul_zero, zero_add, real_inner_self_eq_norm_sq, real_inner_comm (normalQuarterTurn n) n] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/source/NativeNormalFrame.lean:38:39: warning: This simp argument is unused:
+  zero_add
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [normalColumns_apply, inner_add_right, real_inner_smul_right, normalQuarterTurn_orthogonal,
+    inner_zero_right, mul_zero, add_zero, real_inner_self_eq_norm_sq, real_inner_comm (normalQuarterTurn n) n] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
