@@ -1,0 +1,11 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_boundary_clock/source/ClockCore.lean:48:6: error(lean.unknownIdentifier): Unknown identifier `continuous_iff_continuousOn_univ`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_rectangle_boundary_clock/source/ClockCore.lean:27:52: error: unsolved goals
+B : Set ↑(frontier rectangle) := {q | (↑q).im = 0}
+S : Set ↑(frontier rectangle) := {q | (↑q).re = 0 ∨ (↑q).re = 1 ∨ (↑q).im = 2}
+hB : IsClosed B
+hS : IsClosed S
+hc : Continuous fun q => Circle.exp (2 * Real.pi * flatTime (↑q).re)
+hcB : ContinuousOn clockValue B
+hcS : ContinuousOn clockValue S
+hu : B ∪ S = univ
+⊢ Continuous clockValue
