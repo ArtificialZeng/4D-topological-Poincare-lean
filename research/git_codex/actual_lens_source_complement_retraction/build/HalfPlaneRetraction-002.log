@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/HalfPlaneRetraction.lean:70:40: error: unsolved goals
+A : Set ↑HalfPlane := {q | ↑q ∈ Rectangle}
+B : Set ↑HalfPlane := {q | ↑q ∈ outside}
+hA : IsClosed A
+hB : IsClosed B
+hc : A ∪ B = univ
+q : { x // x ∈ HalfPlane }
+hq : q ∈ A
+⊢ (if ↑q ∈ Rectangle then innerPoint ↑q else ↑q) = innerPoint ↑q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/HalfPlaneRetraction.lean:73:26: warning: This simp argument is unused:
+  ite_eq_left hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [halfPoint, Function.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

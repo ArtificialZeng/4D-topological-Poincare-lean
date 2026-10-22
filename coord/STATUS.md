@@ -1,16 +1,16 @@
 # Latest actual proof checkpoint
 
-Observed at: 2026-10-22T14:42:30.682925+00:00
-Original theorem INCOMPLETE. New substantive results: SAME finite original core with all original outer marks; actual global smooth both-sign insertion (scoped reviewed); exact patch/entire old disk collision and whole-other-sheet isolation. Full relative prescribed Euler change, framed embedded Whitney/DET, infinite Casson/design/shrinking, actual marked cancellation and SAME-W product remain OPEN. No percentage inferred from declarations. Observation is timestamped, not a continuously running status guarantee.
+Observed at: 2026-10-22T14:58:15.041533+00:00
+原题未完成；新增实际全插入规定截面/整数数据91772、native连续可逆法向商过渡cb7、同原lens补空间回缩7cad和DeepSeek源Jacobian e943。工程估计仍53%历史粗估；核心整数差/归零、无限Casson/DET/实际消去未闭合。
 
 | Actual author | Observed task/state | Evidence |
 |---|---|---|
-| codex_cli1 | CX-CODEX1-ACTUAL-INSERTED-PRESCRIBED-INTEGER: RUNNING_OBSERVED | Actual same global maps/open germs/whole prescribed quotient and integer records compiled ALL122, FINAL_VERIFICATION14:38:34; author final delivery still active, not integer difference proof. |
-| codex_cli2 | CX-CODEX2-ACTUAL-TWIST-INCIDENCE-LEDGER: AUTHOR_COMPILED_SUBMITTED | Author returned14:33:47; host-sealed7cc575d676 ALL16/7 zero warnings; mixed patch/entire old disk collision iff and whole other sheet exclusion. Exact global-map selfpair successor being frozen, no idle duplicate writer. |
-| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: RUNNING_OBSERVED | Actual Target003 compile and ongoing real native quotient transition proofs. Actual GL2 family over entire patch, no assumed coordinate matching or Euler value. |
+| codex_cli1 | CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES: RUNNING_ACTUAL_ACTIVITY_OBSERVED | 目标已冻结；实际relative smooth approximation/matrix correction源码与编译，不是仅READY。 |
+| codex_cli2 | CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER: RUNNING_ACTUAL_ACTIVITY_OBSERVED | 已结束旧作者后独占新scope，实际读取冻结target与supplier；目标全局selfPairs/完整两sheet交点账。 |
+| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: COMPLETED_HOST_COMMITTED | 14:53:46UTC正式结束；cb7baa143 ALL92；SAMEτ的native边界绕数后继规格准备中，未算启动。 |
 | claude_casson | CL-ACTUAL-SEAM-JUNCTION-ATLAS: RUNNING_OBSERVED | Actual Desktop UI14:43 acknowledges9629 geometry guidance; source polar/collar/parent identities and face laws compiled, local four slice derivatives done, outside tau derivative running. Full junction atlas not yet proved. |
 | claude_w11 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT: RUNNING_OBSERVED | Actual Desktop14:42: original kappa2<r2 derived from rounding data, actual toIndexTwo radius identity compiled; belt-tube end-avoidance probe running. Contract ACK genuine; full radial isotopy/new target not complete. |
-| deepseek4 | DS-212-ACTUAL-SOURCE-ORIENTATION: RUNNING_OBSERVED | Actual boundedrunner/child and Lean scratch compile; exact original oldSource derivative/determinant, not abstract reparametrization. Existing provider/bounds maintained. |
+| deepseek4 | DS-212-ACTUAL-SOURCE-ORIENTATION: COMPLETED_HOST_COMMITTED | ALL7证明/consumer/audit全通过后STEP_LIMIT；root保留源码和计数，仅补行政handoff，e943e8f99。真正native crossing横截后继在做规格，已排除重复model derivative任务。 |
 | codex_root | HARD_CHAIN_DIRECT_PROOF_AND_INTEGRATION: PROOF_AND_INTEGRATION | SAME finite original core and all original outer parameters proof bdfb2af8 accepted scoped c167b82e; actual global insertion19634bfa scoped PASS d5a8ae91. Actual lens complement retraction and nonduplicative global incidence consumer now active internal authors. |
 
 This is a timestamped observation, not a live process claim. Historical scheduler records below may retain superseded tasks.
@@ -19,7 +19,7 @@ This is a timestamped observation, not a live process claim. Historical schedule
 
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T14:50:54.424020+00:00
+Updated: 2026-10-22T14:58:24.090101+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -64,8 +64,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
 | CL-ACTUAL-SEAM-JUNCTION-ATLAS | claude | IN_PROGRESS | Actual Desktop UI14:43 acknowledges9629 geometry guidance; source polar/collar/parent identities and face laws compiled, local four slice derivatives done, outside tau derivative running. Full junction atlas not yet proved. |
 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT | claude | IN_PROGRESS | Actual Desktop14:42: original kappa2<r2 derived from rounding data, actual toIndexTwo radius identity compiled; belt-tube end-avoidance probe running. Contract ACK genuine; full radial isotopy/new target not complete. |
-| CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION | codex | IN_PROGRESS | Actual Target003 compile and ongoing real native quotient transition proofs. Actual GL2 family over entire patch, no assumed coordinate matching or Euler value. |
-| CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES | codex | CLAIMED | Prove unchanged relativeCoordinateMatchingTarget, including real smooth coordinate requirements. |
+| CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES | codex | IN_PROGRESS | Prove unchanged relativeCoordinateMatchingTarget, including real smooth coordinate requirements. |
+| CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER | codex | IN_PROGRESS | Exact actual full selfpair preservation/germs and whole sphere ledgers on same original replacement. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1073,10 +1073,11 @@ External reservation DS-211-SOURCE-LOOP-REVERSAL: READY —
 External reservation development-pull-e3aeceac573f4c06a18b58b9d6330a8e: HANDED_OFF — Author compiled 1a1d149b0a2b4922eb3a1a02106a73dcc5ce486f
 External reservation CX-CODEX2-ACTUAL-TWIST-INCIDENCE-LEDGER: SUBMITTED — 
 External reservation CX-CODEX1-ACTUAL-INSERTED-PRESCRIBED-INTEGER: SUBMITTED — 
-External reservation CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: IN_PROGRESS — 
+External reservation CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: SUBMITTED — 
 External reservation DS-212-ACTUAL-SOURCE-ORIENTATION: SUBMITTED — 
 External reservation development-pull-dec203a937d14285a6f77cddd39c8795: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/READY_FOR_COMMIT.json'
-External reservation CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES: CLAIMED — 
+External reservation CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES: IN_PROGRESS — 
+External reservation CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.

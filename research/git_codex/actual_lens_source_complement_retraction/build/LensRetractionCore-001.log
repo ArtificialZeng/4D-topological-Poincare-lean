@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:49:28: error: don't know how to synthesize implicit argument `τ`
+  @lensHalf (?m.9 lensPoint he z) ε ⋯ z
+context:
+τ ε : ℝ
+he : 0 < ε
+z : ↑complexLens
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:53:24: error: don't know how to synthesize implicit argument `τ`
+  @lensPoint (?m.18 he hr z) ε ⋯ z
+context:
+τ ε : ℝ
+he : 0 < ε
+hr : ∀ q ∈ ClosedBoundaryTwistPatch.rectangle, sourceMap τ ε q ∈ complexLens
+z : ↑complexLens
+⊢ ℝ
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:60:4: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:68:2: error: 'change' tactic failed, pattern
+  inverseSource τ ε (sourceMap τ ε (halfPoint (lensHalf he z))) ∈ outside
+is not definitionally equal to target
+  inverseSource τ ε ↑(lensResult he hr z) ∈ outside
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:77:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:82:2: warning: Unused tactic linter: `exact
+  (sourceMap_smooth τ ε).continuous.comp (continuous_halfPoint.comp (continuous_lensHalf he))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lens_source_complement_retraction/source/LensRetractionCore.lean:89:2: error: 'change' tactic failed, pattern
+  sourceMap τ ε (halfPoint (lensHalf he ↑z)) = ↑↑z
+is not definitionally equal to target
+  ↑↑(lensRetract he hr ↑z) = ↑↑z

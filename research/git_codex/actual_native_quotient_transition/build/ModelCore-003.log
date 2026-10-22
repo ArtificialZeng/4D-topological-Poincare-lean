@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_quotient_transition/source/ModelCore.lean:66:12: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun q =>
+    (ContinuousLinearMap.id ℝ Four + (ContinuousLinearMap.proj 0).smulRight (uColumn ↑q - e0)) ∘SL
+      (ContinuousLinearMap.id ℝ Four -
+          ((1 / (lengthV ↑q * (lengthV ↑q + dCoeff ↑q))) •
+                (aCoeff ↑q • ContinuousLinearMap.proj 1 + bCoeff ↑q • ContinuousLinearMap.proj 2 +
+                  (lengthV ↑q + dCoeff ↑q) • ContinuousLinearMap.proj 3)).smulRight
+            ![0, aCoeff ↑q, bCoeff ↑q, lengthV ↑q + dCoeff ↑q]) ∘SL
+        outLift)
+  q`
+
+Issues:
+  No theorems found for `Poincare4D.ClosedBoundaryTwistPatch.uColumn` in order to prove `ContinuousAt (fun i0 => uColumn i0) ↑q`
+  No theorems found for `Poincare4D.ClosedBoundaryTwistPatch.uColumn` in order to prove `ContinuousAt (fun i => uColumn ↑i) q`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_native_quotient_transition/source/ModelCore.lean:66:12: error: `fun_prop` was unable to prove `ContinuousAt
+  (fun q =>
+    T ∘SL
+      ((ContinuousLinearMap.id ℝ Four + (ContinuousLinearMap.proj 0).smulRight (uColumn ↑q - e0)) ∘SL
+          (ContinuousLinearMap.id ℝ Four -
+              ((1 / (lengthV ↑q * (lengthV ↑q + dCoeff ↑q))) •
+                    (aCoeff ↑q • ContinuousLinearMap.proj 1 + bCoeff ↑q • ContinuousLinearMap.proj 2 +
+                      (lengthV ↑q + dCoeff ↑q) • ContinuousLinearMap.proj 3)).smulRight
+                ![0, aCoeff ↑q, bCoeff ↑q, lengthV ↑q + dCoeff ↑q]) ∘SL
+            outLift) ∘SL
+        flipComplex)
+  q`
+
+Issues:
+  No theorems found for `Poincare4D.ClosedBoundaryTwistPatch.uColumn` in order to prove `ContinuousAt (fun i0 => uColumn i0) ↑q`
+  No theorems found for `Poincare4D.ClosedBoundaryTwistPatch.uColumn` in order to prove `ContinuousAt (fun i => uColumn ↑i) q`
