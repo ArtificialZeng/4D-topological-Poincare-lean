@@ -1,0 +1,25 @@
+# CX-CODEX1-INTERIOR-CORRIDOR-UNIT-FLOW
+
+Owner existing Codex CLI1 / codex / agent/codex. Preceding boundary-separated values packet e4b06a9c73c1d7036404e04fec7e6766ad86d2f3 is HOST COMMITTED ALL85, original frozen targets complete. Preserve all sealed previous scopes. NEW exclusive `research/git_codex/interior_corridor_unit_flow/`. No Git/new models/foreign-source writes/push. Continue real compiled checkpoints without ordinary review wait.
+
+## Why this is the actual new gap, not another all-band wrapper
+
+Root bounded source lookup found actual one-critical TOPOLOGICAL attachment and actual countable same-W collar/cell decomposition ALREADY proved (ControlledAllStrataAttachment, AllStrataCommonCut, ActualMorseDecomposition). Also native_bridge_producer already constructs actual GoodPair from original data plus honest strip/path conditions. Do not reprove them. Existing selected cancellation/native local rate normalization STILL starts from a genuine global GradientLikeStrip, whose wide band excludes all boundary critical values. Contractibility of W or one common regular UPPER endpoint does not supply that wide-band boundary regularity; singleton interior event windows cannot by themselves contain an arbitrary cancelling pair. Localizing the dynamics to a genuinely INTERIOR corridor avoids demanding impossible unit height flow at boundary critical points. This packet supplies a genuine missing local flow producer, NOT full global cancellation or index0/1 removal.
+
+## Freeze actual raw producer
+
+Use the SAME original W=CappedCylinder(U:Set P), nativeModel/fiveModel and original g/f0/f1 from OriginalMorseData. Raw inputs: actual OriginalMorseData D, a compact K⊆W, an open O⊆W containing K, every point of O genuinely native-interior and NOT native-critical for g. Do not take a desired vector field, normalized flow, GradientLikeStrip, all-band regularity, chart containing all K, or successful corridor trajectory as an input.
+
+Output internally constructs actual smooth vector field V on W and one actual COMPLETE flow F for it, compact support contained in O (or a proved compact C⊆O), and an actual open N with K⊆N⊆O and dg(V)=1 at every point of N. V=0 on an open neighbourhood of BOTH whole physical ends, hence F fixes every end point for ALL real times (actual flow uniqueness theorem, not declared). Additionally derive ONE T>0 such that every x∈K and |t|≤T has its WHOLE intermediate trajectory in N, with exact g(F t x)=g x+t. Flow completeness, smoothness/continuous action and same-W values must be actual supplied constructions. Handle empty K. Do not require W globally Boundaryless. If native model forces split type casts, prove the actual manifold equation, not an unrelated Euclidean substitute.
+
+## Real existing ingredients — reuse narrowly
+
+Your `native_local_rate_normalization/source/NativeLocalRateCutoff.lean` has compact finite-bump `exists_compact_cutoff` with no global sigma compact assumption. To have one on an OPEN neighbourhood of K, first choose nested compact buffer/open room inside O rather than infer open equality from pointwise value1 on K. Actual local-spatial field suppliers in the native relative gradient-flow infrastructure permit boundary conditions only on K, vacuous for interior compact sets; use them to obtain genuine dg-positive field near compact buffer, then normalize only inside the verified region with a compact cutoff. Existing native compact-field completeness/flow machinery supplies a complete flow. Localized support makes boundary tangency automatic, no global end-critical exclusion needed. The exact names/paths will also be supplied in SOURCE_ANALYSIS.md shortly; do not start a whole-project census.
+
+For actual uniform time: continuous complete F, compact K and open N containing F(0,K)=K give a uniform product time tube about {0}×K. Shrink T so all intermediate times stay in N; integrate the actual height derivative1 for each trajectory. This does NOT assert K or N invariant for all time, or that a desired long connecting path stays inside. No false inference from dgV=1 alone to arbitrary trajectory confinement.
+
+## After actual leaf, bounded next-interface diagnosis
+
+Compare exact existing native cancellation consumers with this actual local flow. Identify the FIRST genuine remaining required trajectory/corridor condition and its full Lean type in REPORT. Do not silently strengthen raw Final to a supplied successful corridor; do not refactor all cancellation source into this packet or claim full low-index elimination. If a genuine compact protected tube consumer can be discharged from the already-proved original geometrical data, do so as a separate pre-proof frozen exact target. Otherwise preserve honest gap and no fabricated global conclusion.
+
+Acceptance: official435 frozen Target before Main, exact expanded ORIGINAL raw consumer, all-owned/private/generated std3+safety, preserved failures and source-bound receipts, REPORT/HANDOFF/MANIFEST. No whole dependency rebuild or routine audit of another author. Smooth-input, actual global relative low/high cancellation, Whitney/DET/M3/product/Poincare still remain.
