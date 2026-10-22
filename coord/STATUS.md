@@ -7,7 +7,7 @@ Observed at: 2026-10-22T14:58:15.041533+00:00
 |---|---|---|
 | codex_cli1 | CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES: RUNNING_ACTUAL_ACTIVITY_OBSERVED | 目标已冻结；实际relative smooth approximation/matrix correction源码与编译，不是仅READY。 |
 | codex_cli2 | CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER: RUNNING_ACTUAL_ACTIVITY_OBSERVED | 已结束旧作者后独占新scope，实际读取冻结target与supplier；目标全局selfPairs/完整两sheet交点账。 |
-| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-QUOTIENT-TRANSITION: COMPLETED_HOST_COMMITTED | 14:53:46UTC正式结束；cb7baa143 ALL92；SAMEτ的native边界绕数后继规格准备中，未算启动。 |
+| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-PATCH-BOUNDARY-INDEX: RUNNING_ACTUAL_CONTRACT_READ | 14:59:36UTC actual new bounded writer, real current contract read in stderr log; previouscb7baa143 ALL92 host committed. New core not yet compiled. |
 | claude_casson | CL-ACTUAL-SEAM-JUNCTION-ATLAS: RUNNING_OBSERVED | Actual Desktop UI14:43 acknowledges9629 geometry guidance; source polar/collar/parent identities and face laws compiled, local four slice derivatives done, outside tau derivative running. Full junction atlas not yet proved. |
 | claude_w11 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT: RUNNING_OBSERVED | Actual Desktop14:42: original kappa2<r2 derived from rounding data, actual toIndexTwo radius identity compiled; belt-tube end-avoidance probe running. Contract ACK genuine; full radial isotopy/new target not complete. |
 | deepseek4 | DS-212-ACTUAL-SOURCE-ORIENTATION: COMPLETED_HOST_COMMITTED | ALL7证明/consumer/audit全通过后STEP_LIMIT；root保留源码和计数，仅补行政handoff，e943e8f99。真正native crossing横截后继在做规格，已排除重复model derivative任务。 |
@@ -19,7 +19,7 @@ This is a timestamped observation, not a live process claim. Historical schedule
 
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T14:58:24.090101+00:00
+Updated: 2026-10-22T15:00:30.789680+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
@@ -66,6 +66,7 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CL-ACTUAL-MARKED-TUBE-RADIUS-TRANSPORT | claude | IN_PROGRESS | Actual Desktop14:42: original kappa2<r2 derived from rounding data, actual toIndexTwo radius identity compiled; belt-tube end-avoidance probe running. Contract ACK genuine; full radial isotopy/new target not complete. |
 | CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES | codex | IN_PROGRESS | Prove unchanged relativeCoordinateMatchingTarget, including real smooth coordinate requirements. |
 | CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER | codex | IN_PROGRESS | Exact actual full selfpair preservation/germs and whole sphere ledgers on same original replacement. |
+| CX-CODEX4-ACTUAL-NATIVE-PATCH-BOUNDARY-INDEX | codex | IN_PROGRESS | Actual native full boundary loop index on SAME tau; no supplied L or desired index. |
 
 | CLI execution slot | Engineer | Worktree | Active task |
 |---|---|---|---|
@@ -1078,6 +1079,7 @@ External reservation DS-212-ACTUAL-SOURCE-ORIENTATION: SUBMITTED —
 External reservation development-pull-dec203a937d14285a6f77cddd39c8795: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-212-actual-source-orientation/READY_FOR_COMMIT.json'
 External reservation CX-CODEX1-ACTUAL-RELATIVE-NORMAL-COORDINATES: IN_PROGRESS — 
 External reservation CX-CODEX2-ACTUAL-GLOBAL-POSTINSERTION-LEDGER: IN_PROGRESS — 
+External reservation CX-CODEX4-ACTUAL-NATIVE-PATCH-BOUNDARY-INDEX: IN_PROGRESS — 
 - B: CL-003-RELNULL — All six registered source hashes match; inherited modules match the accepted dependency candidates byte-for-byte. The stated Lean implications are mathematically sound on inspection: disjoint supports preserve previous shrinking, composition preserves fixation of A, and the defining-sequence proof controls both fibres and quotient displacement. However, the exact specification misidentifies the interface for Lemma 8.1. Fresh Lean verification remains the orchestrator's separate gate. No files were modified.
 - B: CL-005-STATEMENTS — Reviewed the immutable contract, source, proof body and relevant inherited definitions; verified submitted source hashes. The transport argument is valid composition of closed embeddings. K0 is mathematically false as specified, and the proposed H6 target uses seven layers. No files changed. Fresh Lean verification remains with the orchestrator.
 - B: CL-005-STATEMENTS-2 — Reviewed the immutable contract, source, proof body, inherited definitions and Freedman passages. Both submitted source hashes match intake; inspected canonical dependencies match the declared base and integration. The transport proof is valid, and reparametrization, noTriple and Stage T 5 address the previous objections. However, K0Statement remains mathematically false under its ambient assumptions. Exact specification acceptance is withheld. No files changed; fresh Lean verification remains the orchestrator's separate gate.
