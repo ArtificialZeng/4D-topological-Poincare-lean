@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/same_rich_collar_generic_disk/source/SameRichGeometry.lean:177:2: error: Type mismatch: After simplification, term
+  hG.right.right.right t ht
+ has type
+  (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range ⊓ originalSheetTangent O T a (γL t) =
+      ℝ ∙ (mfderiv% A.arcs.leftExtension t) 1 ∧
+    Module.finrank ℝ
+          { x : VFour ⧸ (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range //
+            x ∈
+              Submodule.map (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range.mkQ
+                (originalSheetTangent O T a (γL t)) } =
+        1 ∧
+      (↑(mfderiv% W.collar.map (upper t))).range ⊓ originalSheetTangent Q S b (γR t) =
+          ℝ ∙ (mfderiv% A.arcs.rightExtension t) 1 ∧
+        Module.finrank ℝ
+              ↥(Submodule.map (↑(mfderiv% W.collar.map (upper t))).range.mkQ (originalSheetTangent Q S b (γR t))) =
+            1 ∧
+          Submodule.Quotient.mk
+              ((tangentSpaceCast (𝓡∂ 4) (normalSlice Q S b (γR t)) (W.collar.map (upper t)))
+                (tubeCoordinateLift Q S b (γR t) (normalQuarterTurn (E.edges.F.V.normal t)))) ≠
+            0
+but is expected to have type
+  (↑(mfderiv% W.collar.map (WholeWhitneyCollar.diam t))).range ⊓ originalSheetTangent O T a (γL t) =
+      ℝ ∙ (mfderiv% A.arcs.leftExtension t) 1 ∧
+    Module.finrank ℝ
+          { x :
+            TangentSpace JFour (B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t))) ⧸
+              (↑(mfderiv% B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))).range //
+            x ∈
+              Submodule.map (↑(mfderiv% B.beta (planeCoordinates.symm (WholeWhitneyCollar.diam t)))).range.mkQ
+                (originalSheetTangent O T a (γL t)) } =
+        1 ∧
+      (↑(mfderiv% W.collar.map (upper t))).range ⊓ originalSheetTangent Q S b (γR t) =
+          ℝ ∙ (mfderiv% A.arcs.rightExtension t) 1 ∧
+        Module.finrank ℝ
+              ↥(Submodule.map (↑(mfderiv% B.beta (planeCoordinates.symm (upper t)))).range.mkQ
+                  (originalSheetTangent Q S b (γR t))) =
+            1 ∧
+          Submodule.Quotient.mk
+              ((tangentSpaceCast (𝓡∂ 4) (normalSlice Q S b (γR t)) (B.beta (planeCoordinates.symm (upper t))))
+                (tubeCoordinateLift Q S b (γR t) (normalQuarterTurn (E.edges.F.V.normal t)))) ≠
+            0
