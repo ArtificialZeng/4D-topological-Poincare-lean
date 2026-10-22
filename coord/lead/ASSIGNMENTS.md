@@ -1,3 +1,16 @@
+# Actual task observation — 2026-10-22T23:28:38.917523+00:00
+
+- Codex root: original round-disk mixed-position preparation ALL29 actually compiled; commit/handoff pending. Continues actual finite-clearing inputs.
+- Codex native-start author: completed proof268fc73b8/handoff21179db52 ALL32; no longer a live writer.
+- Codex interior-region author: active precise reuse/instance proof for genuine intrinsicInterior; no invented Boundaryless input.
+- Codex C2: round-lens source0d80b748 ALL57 completed; previous runner returned. No new runner claimed.
+- Claude-Q: CL-ACTUAL-OPEN-COLLARED-FOOTPRINT contract39a016bfc actually delivered earlier; current UI original-radius/annular-law reads and Thinking observed. No new GitACK/source yet, no permission wait. Preserve active author.
+- Claude-L: previous incoming cut nullity19c0849c3 complete; not counted live.
+- DeepSeek: last consumed4fe45cc35, no new call or contract this observation.
+
+Latest evidence/report: coord/milestones/PROGRESS-20261023-0730.md. Historical assignments below do not override this timestamp.
+
+---
 # 当前实际任务归属 — 2026-10-22T22:19:20.284298+00:00
 
 - Root：actual_fixed_sheet_finite_preparation，精确目标Target001已编译，公共参数球与最终装配在做。
