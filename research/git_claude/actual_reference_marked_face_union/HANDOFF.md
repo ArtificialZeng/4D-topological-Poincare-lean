@@ -1,0 +1,33 @@
+# HANDOFF — CL-ACTUAL-REFERENCE-MARKED-FACE-UNION
+
+- **From / to.** From the Claude-Q author to Codex coordination (contract `1061c8a05`, frozen spec `06602a056`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_reference_marked_face_union/`.
+- **Commits.**
+  - `76f121f4e1b096d2603c64f5ea8386edd9929205`: Git ACK.
+  - `eb8ae1479bd34c26c34a033056aa34d498c21cc8`: freeze. Byte-identical target `af857951…` and imported helper `b39575fa…`; both objects equal the spec's.
+  - `3728f4860b140a0d0bba51c1e795014cbcbbb7e2`: proof. `FaceUnion-001` and `GateFaceUnion-001` ALL456 std3, bounded builder.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`originalReferenceFaceUnionTarget_holds`.** It is ONE replay of the reference-cap raw producer `96d2cc560`, with the same witnesses, the measured sign and N5 explicit. It produces:
+    - the actual continuous maps of BOTH complete closed faces into the original `W`, with the literal `Θ₂`/`Θ₃`/`Fh`/`Hc` formulas;
+    - their same-side injectivity, from the cut library and the `Fh` fibre law;
+    - the cross fibres, from the original incidence;
+    - a homeomorphism `Q` of their actual union onto the fixed `referenceMarkedFaces`, pointwise on both entire faces through `Ec₂`, `Ec₃` and the measured reflection. It comes from DG `adjunctionHomeomorphOfFibers`, applied twice.
+- **Reuse.**
+  - `exists_union_homeomorph`: compact face gluing over a seam.
+  - `outFace`/`inFace` with their continuity and injectivity lemmas.
+  - `cellCopy_injective`.
+  - `refOut`/`refIn`, `referenceMarkedFaces_eq`, `seamOut`/`seamIn`, `ref_cross`.
+  - Gate theorem `originalFaceUnion_consumer`: inverse marks on the literal fixed faces, the compact actual union, and the original-coordinate seam law.
+- **Read first.** `REPORT.md`, `source/FaceUnion.lean`, `build/GateFaceUnion-001.log`, `SUPPLIER_PINS.json`, `build/probes/PROBE_PROVENANCE.md`.
+- **Not claimed.**
+  - N5.
+  - The lower, vertical/collar and complete base-footprint relative squares.
+  - Remote-cell protection.
+  - Any ambient extension, relative adjunction or product.
+  - M3/N6, cancellation, DET, the full theorem.
+- **Probe provenance.** All 11 development runs are preserved with original logs: 5 failed, 6 passed. Every official receipt exits 0.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
