@@ -1,0 +1,40 @@
+def Poincare4D.NormalTubeParallelTransversality.normalSlice : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      {r : ℝ} →
+        (O : Opens X) → (NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O) → NormalBall r → CellBoundary 3 → X :=
+fun {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] {r} O T a u => wholeTube O T (a, u)
+def Poincare4D.NormalTubeParallelTransversality.wholeTube : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      {r : ℝ} → (O : Opens X) → (NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O) → NormalSphereProduct r → X :=
+fun {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] {r} O T w => ↑(T w)
+structure Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.{u, v, w} {E : Type u} [NormedAddCommGroup E]
+  [NormedSpace ℝ E] {H : Type v} [TopologicalSpace H] (J : ModelWithCorners ℝ E H) (V : Type w) [TopologicalSpace V]
+  [ChartedSpace H V] : Type w
+number of parameters: 9
+fields:
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.pair : CleanArcPair V
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.leftExtension : ℝ → V
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.rightExtension : ℝ → V
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.left_smooth : ContMDiff 𝓘(ℝ, ℝ) J ∞ self.leftExtension
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.right_smooth : ContMDiff 𝓘(ℝ, ℝ) J ∞ self.rightExtension
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.left_regular : ∀ t ∈ Icc 0 1,
+      Injective ⇑(mfderiv% self.leftExtension t)
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.right_regular : ∀ t ∈ Icc 0 1,
+      Injective ⇑(mfderiv% self.rightExtension t)
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.left_agrees : ∀ (t : ↑I),
+      self.pair.left t = self.leftExtension ↑t
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.right_agrees : ∀ (t : ↑I),
+      self.pair.right t = self.rightExtension ↑t
+constructor:
+  Poincare4D.SmoothDisjointSphereArcs.SmoothCleanArcPair.mk.{u, v, w} {E : Type u} [NormedAddCommGroup E]
+    [NormedSpace ℝ E] {H : Type v} [TopologicalSpace H] {J : ModelWithCorners ℝ E H} {V : Type w} [TopologicalSpace V]
+    [ChartedSpace H V] (pair : CleanArcPair V) (leftExtension rightExtension : ℝ → V)
+    (left_smooth : ContMDiff 𝓘(ℝ, ℝ) J ∞ leftExtension) (right_smooth : ContMDiff 𝓘(ℝ, ℝ) J ∞ rightExtension)
+    (left_regular : ∀ t ∈ Icc 0 1, Injective ⇑(mfderiv% leftExtension t))
+    (right_regular : ∀ t ∈ Icc 0 1, Injective ⇑(mfderiv% rightExtension t))
+    (left_agrees : ∀ (t : ↑I), pair.left t = leftExtension ↑t)
+    (right_agrees : ∀ (t : ↑I), pair.right t = rightExtension ↑t) : SmoothCleanArcPair J V
+Poincare4D.ActualCoorientedBoundaryPair.actualBoundaryCoorientedPairTargetV2_holds :
+  actualBoundaryCoorientedPairTargetV2

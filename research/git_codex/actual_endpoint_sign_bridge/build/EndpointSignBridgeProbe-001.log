@@ -1,0 +1,30 @@
+def Poincare4D.NormalTubeParallelTransversality.normalSlice : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X] →
+      {r : ℝ} →
+        (O : Opens X) →
+          (ActualSmoothMorseNormalProducts.NormalSphereProduct
+                r ≃ₘ^↑⊤⟮ActualSmoothMorseNormalProducts.NormalProductModel,
+              𝓡∂ 4⟯ ↥O) →
+            ActualSmoothMorseNormalProducts.NormalBall r → CellBoundary 3 → X :=
+fun {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] {r} O T a u => wholeTube O T (a, u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_sign_bridge/source/EndpointSignBridgeProbe.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `normalSlice_injective`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_sign_bridge/source/EndpointSignBridgeProbe.lean:8:7: error(lean.unknownIdentifier): Unknown identifier `normalSlice_isEmbedding`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_sign_bridge/source/EndpointSignBridgeProbe.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `normalSlice_inj`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_endpoint_sign_bridge/source/EndpointSignBridgeProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `SmoothCleanArcPair`
+Poincare4D.ActualSphereCoorientationIndex.original_endpoint_index_independent {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] {r q : ℝ} {O : Opens X}
+  {T :
+    ActualSmoothMorseNormalProducts.NormalSphereProduct r ≃ₘ^↑⊤⟮ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥O}
+  {Q : Opens X}
+  {S :
+    ActualSmoothMorseNormalProducts.NormalSphereProduct q ≃ₘ^↑⊤⟮ActualSmoothMorseNormalProducts.NormalProductModel,
+      𝓡∂ 4⟯ ↥Q}
+  {a : ActualSmoothMorseNormalProducts.NormalBall r} {b : ActualSmoothMorseNormalProducts.NormalBall q}
+  [IsManifold (𝓡∂ 4) (↑⊤) X] {A : TubeArcData O T Q S a b} {γL γR : ℝ → CellBoundary 3}
+  (E : OpenEqOnWhitneyCollar.OpenTwoMatchedEdges O T Q S a b A γL γR) (s : ℝ) (hs : s = 0 ∨ s = 1)
+  (η : ℝ → CellBoundary 3) (t : ℝ) (hη : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) (↑⊤) η)
+  (hp : γL s = η t) (hrη : Injective ⇑(mfderiv% η t)) :
+  ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a η t =
+    ActualEndpointIntersectionCoefficients.integerSign (ActualEndpointWhitneyDeterminants.endpointDelta E s)

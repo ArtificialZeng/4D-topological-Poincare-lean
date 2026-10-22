@@ -1,0 +1,25 @@
+import CoorientedBoundaryFinal
+import SmoothSignedBoundaryTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff Classical unitInterval
+
+namespace Poincare4D.ActualEndpointSignBridge
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualMatchedWhitneyCollar OpenEqOnWhitneyCollar
+open ManifoldRelativeImmersion ActualImmersionNormalFrame NormalTubeParallelTransversality
+open ActualWholeWhitneyBoundarySection ActualEndpointWhitneyDeterminants
+open ActualEndpointIntersectionCoefficients ActualSphereCoorientationIndex
+open ActualCoorientedBoundaryPair
+open CleanSphereArcs ActualWhitneyCircle SmoothDisjointSphereArcs
+open SmoothSignedWhitneyBoundaries SignedWhitneyFillings
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+
+
+#print normalSlice
+#print wholeTube
+#print SmoothCleanArcPair
+#check actualBoundaryCoorientedPairTargetV2_holds
+end Poincare4D.ActualEndpointSignBridge
