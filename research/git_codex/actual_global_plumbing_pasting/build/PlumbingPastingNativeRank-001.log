@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingNativeRank.lean:26:41: error: Application type mismatch: The argument
+  hasMFDerivAt_fst
+has type
+  ∀ (x : ?m.125 × ?m.134),
+    HasMFDerivAt% Prod.fst x (ContinuousLinearMap.fst ?m.117 (TangentSpace ?m.124 x.1) (TangentSpace ?m.133 x.2))
+but is expected to have type
+  HasMFDerivAt% ?m.114 p ?m.116
+in the application
+  HasMFDerivAt.add (hasMFDerivAt_const x p) hasMFDerivAt_fst
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingNativeRank.lean:25:77: error: unsolved goals
+case e'_23
+x : ℂ
+p : Ambient
+he✝¹ : IPlane.prod IPlane = 𝓘(ℝ, ℂ).prod IPlane
+e_19✝ : instTopologicalSpaceProd = instTopologicalSpaceProd
+he✝ : prodChartedSpace ℂ ℂ ℂ ℂ = prodChartedSpace ℂ ℂ ℂ ℂ
+e_21✝ : (fun q => (x + q.1, q.2)) = fun y => (((fun x_1 => x) + Prod.fst) y, y.2)
+a b : ℂ
+⊢ (a, b) = (ContinuousLinearMap.prod ?convert_2 ?convert_23) (a, b)
+
+case convert_2
+x : ℂ
+p : Ambient
+⊢ TangentSpace (IPlane.prod IPlane) p →L[ℝ] ℂ
+
+case convert_23
+x : ℂ
+p : Ambient
+⊢ TangentSpace (IPlane.prod IPlane) p →L[ℝ] TangentSpace IPlane p.2
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingNativeRank.lean:64:52: error: Application type mismatch: The argument
+  mem_ball_self F.rho_pos
+has type
+  ?m.873 ∈ ball ?m.873 F.rho
+but is expected to have type
+  ?m.866.2 ∈ ball 0 F.rho
+in the application
+  ⟨?m.870, mem_ball_self F.rho_pos⟩
