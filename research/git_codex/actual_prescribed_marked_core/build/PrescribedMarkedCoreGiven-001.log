@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_marked_core/source/PrescribedMarkedCoreGiven.lean:48:85: error: Application type mismatch: The argument
+  rmax
+has type
+  Fin n → Bool
+but is expected to have type
+  ℝ
+in the application
+  originalLensCutBridgeTarget_holds originalLensRoundRoomsTarget_holds X d P G n κ rmax
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_marked_core/source/PrescribedMarkedCoreGiven.lean:55:9: error: Invalid `⟨...⟩` notation: The expected type
+  0 < hrmax →
+    ∃ a,
+      ∃ (ha : CutRadius G a),
+        ∃ r,
+          0 < r ∧
+            r < min hrmax G.rho ∧
+              r / 2 < a ∧
+                a < GlobalSelfPlumbing.portRadius ∧
+                  ∃ h,
+                    (∀ (t : ↑I),
+                        ↑(h (sourceLensHomeo.symm (lensDiam t))) =
+                          FiniteKinkPorts.outerRadius n • ↑(semicirclePoint t true)) ∧
+                      (∀ (t : ↑I),
+                          ↑(h (sourceLensHomeo.symm (lensUpper t))) =
+                            FiniteKinkPorts.outerRadius n • ↑(semicirclePoint t false)) ∧
+                        (∀ (i : ↑P.representatives) (side : Bool) (z : ℂ) (hz : ‖z‖ ≤ a),
+                            ↑(h ⟨ActualPlumbingCutPresentation.center (i, side) + z, ⋯⟩) =
+                              FiniteKinkPorts.center (κ i, side) + (GlobalSelfPlumbing.portRadius / a) • star z) ∧
+                          ∃ χ,
+                            ∃ (hA : ⇑χ '' closedBall 0 a = closedBall 0 GlobalSelfPlumbing.portRadius) (hB :
+                              ⇑χ '' closedBall 0 (r / 2) = closedBall 0 GlobalSelfPlumbing.normalRadius),
+                              χ 0 = 0 ∧
+                                (∀ (z : ℂ), χ (Complex.conjCLE z) = Complex.conjCLE (χ z)) ∧
+                                  (∀ (z : ℂ),
+                                      ‖z‖ ≤ r / 2 → χ z = (GlobalSelfPlumbing.normalRadius / (r / 2)) • star z) ∧
+                                    (∀ (z : ℂ), ‖z‖ = a → χ z = (GlobalSelfPlumbing.portRadius / a) • star z) ∧
+                                      ∃ Out Tr Loc,
+                                        (∀ (p : Outside G a r), ↑(Out p).1 = ↑(h ↑p.1) ∧ ↑(Out p).2 = χ ↑p.2) ∧
+                                          (∀ (i : ↑P.representatives) (side : Bool) (z : ↑(sphere 0 a))
+                                              (w : ↑(closedBall 0 (r / 2))),
+                                              Tr ⟨(i, side), (z, w)⟩ =
+                                                ⟨(κ i, side),
+                                                  ((sphereTransport χ a GlobalSelfPlumbing.portRadius hA) z,
+                                                    (setTransport χ (closedBall 0 (r / 2))
+                                                        (closedBall 0 GlobalSelfPlumbing.normalRadius) hB)
+                                                      w)⟩) ∧
+                                            ∃ R F,
+                                              ActualFiniteCoreIdentification.CoreIdentification G κ a r ha h χ rmax R
+                                                  F ∧
+                                                IsClosedEmbedding (realizedMap R F.equiv) ∧
+                                                  (range fun z =>
+                                                        realizedMap R F.equiv ((FiniteKinkCore.coreDisk rmax) z)) =
+                                                      d '' complexLens ∧
+                                                    (∀ (p : ↑(CompactParameters complexLens r)),
+                                                        realizedMap R F.equiv (F.equiv (R.cut.symm ⟦p⟧)) =
+                                                          Tn.H (C ↑p)) ∧
+                                                      ∀ (θ : Circle) (w : ↑(closedBall 0 (r / 2))),
+                                                        realizedMap R F.equiv
+                                                            (FiniteKinkPlumbing.outerMark rmax
+                                                              (standardOuter n χ hB θ w)) =
+                                                          Tn.H ↑(boundaryParameter e θ w)
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_prescribed_marked_core/source/PrescribedMarkedCoreGiven.lean:57:2: error: No goals to be solved
+'Poincare4D.ActualPrescribedMarkedCore.givenCompatibleMarkedCoreTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
