@@ -1,6 +1,6 @@
 # Native round Position consumer handoff
 
-Status: main and literal raw consumer actually compiled; exact type and ALL 11 std3/safety gates PASS, 84 recorded-evidence checks PASS, current modules zero warnings. Proof commit to be recorded after the parent's exclusive Git index window.
+Status: main and literal raw consumer actually compiled; exact type and ALL 11 std3/safety gates PASS, 84 recorded-evidence checks PASS, current modules zero warnings. Proof commit: `2bc87266721f6c3ddb92ace50bb4defb24e9800b` (exact 36-file manifest).
 
 Import `NativeRoundPositionMain` or `NativeRoundPositionRaw`. Namespace: `Poincare4D.ActualNativeRoundPositionProducer`.
 
