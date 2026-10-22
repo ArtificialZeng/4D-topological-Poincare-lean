@@ -1,0 +1,5 @@
+import RawSignedPlumbingTransitionConsumer
+import TriangularNormalizationConsumers
+namespace Poincare4D.ActualTriangularPlumbingIsotopy
+theorem signedPlumbingTransitionFinal : signedPlumbingTransitionTarget := rawSignedPlumbingTransitionConsumer
+end Poincare4D.ActualTriangularPlumbingIsotopy

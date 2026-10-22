@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/ActualDeterminant.lean:19:2: error: Tactic `rfl` failed: The left-hand side
+  (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 0 0 *
+      (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 1 1 -
+    (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 0 1 *
+      (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 1 0
+is not definitionally equal to the right-hand side
+  (B 1).re * (B Complex.I).im - (B Complex.I).re * (B 1).im
+
+B : ℂ ≃L[ℝ] ℂ
+⊢ (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 0 0 *
+        (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 1 1 -
+      (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 0 1 *
+        (LinearMap.toMatrix Complex.basisOneI Complex.basisOneI) (↑↑B) 1 0 =
+    (B 1).re * (B Complex.I).im - (B Complex.I).re * (B 1).im
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/ActualDeterminant.lean:28:2: error: Type mismatch
+  ContinuousLinearEquiv.symm_apply_apply (reflection C) z
+has type
+  (reflection C).symm ((reflection C) z) = z
+but is expected to have type
+  (reflection C).symm ((reflection C).symm z) = z
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/ActualDeterminant.lean:31:53: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/ActualDeterminant.lean:34:38: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲

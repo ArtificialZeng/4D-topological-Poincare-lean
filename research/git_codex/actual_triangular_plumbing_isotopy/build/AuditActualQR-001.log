@@ -1,0 +1,43 @@
+AUDIT	TriangularIsotopyTarget	Poincare4D.ActualTriangularPlumbingIsotopy.signedPlumbingTransitionTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TriangularIsotopyTarget	Poincare4D.ActualTriangularPlumbingIsotopy.triangularNormalizationTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrA_positive	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrRotation.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrAngle.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrT_negative_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qr_second_column	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrA	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.reflection_involution	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrS	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrRotation_unit	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TriangularIsotopyTarget	Poincare4D.ActualTriangularPlumbingIsotopy.normalDet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrRotation	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrT_positive_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.complex_det_formula	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.normal_det_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrA.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrT	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.reflection_negative	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrQ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrAngle	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrT_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qr_first_column	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	TriangularIsotopyTarget	Poincare4D.ActualTriangularPlumbingIsotopy.reflection	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.reflection_symm	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.determinant_qr	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualQR	Poincare4D.ActualTriangularPlumbingIsotopy.qrRotation_ne_zero	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ActualDeterminant	Poincare4D.ActualTriangularPlumbingIsotopy.reflection_positive	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	TriangularIsotopyTarget	4
+MODULE	ActualDeterminant	6
+MODULE	ActualQR	18
+COUNT	28
+GATE_CURRENT	AuditActualQR	0
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ActualTriangularPlumbingIsotopy.complex_det_formula : ∀ (B : ℂ ≃L[ℝ] ℂ),
+  LinearMap.det ↑↑B = (B 1).re * (B Complex.I).im - (B Complex.I).re * (B 1).im
+Poincare4D.ActualTriangularPlumbingIsotopy.determinant_qr : ∀
+  (C : Poincare4D.ActualGlobalPlumbingCompatibility.TriangularChange),
+  Poincare4D.ActualTriangularPlumbingIsotopy.normalDet C =
+    Poincare4D.ActualTriangularPlumbingIsotopy.qrA C * Poincare4D.ActualTriangularPlumbingIsotopy.qrT C
+Poincare4D.ActualTriangularPlumbingIsotopy.qrT_positive_iff : ∀
+  (C : Poincare4D.ActualGlobalPlumbingCompatibility.TriangularChange),
+  0 < Poincare4D.ActualTriangularPlumbingIsotopy.qrT C ↔ 0 < Poincare4D.ActualTriangularPlumbingIsotopy.normalDet C

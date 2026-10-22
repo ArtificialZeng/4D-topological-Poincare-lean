@@ -1,0 +1,4 @@
+import RawTriangularNormalizationConsumer
+namespace Poincare4D.ActualTriangularPlumbingIsotopy
+theorem triangularNormalizationFinal : triangularNormalizationTarget := rawTriangularNormalizationConsumer
+end Poincare4D.ActualTriangularPlumbingIsotopy
