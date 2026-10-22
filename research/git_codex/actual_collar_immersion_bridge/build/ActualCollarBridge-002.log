@@ -1,0 +1,234 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/ActualCollarBridge.lean:146:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d ↑(lensDiam t)
+in the target expression
+  d (WholeWhitneyCollar.diam ↑t) = A.arcs.leftExtension ↑t
+
+case refine_2
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct r ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct s ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥Q
+a : ActualSmoothMorseNormalProducts.NormalBall r
+b : ActualSmoothMorseNormalProducts.NormalBall s
+A : TubeArcData O T Q S a b
+C : WholeCollar O T Q S a b A
+F : C(Lens, X)
+N : Set Plane
+hNo : IsOpen N
+hNf : frontier lens ⊆ N
+hNC : N ⊆ C.neighborhood
+hag : ∀ (z : Lens), ↑z ∈ N → F z = C.map ↑z
+hinterior : ∀ (z : Lens), JFour.IsInteriorPoint (F z)
+δ : C(Plane, X)
+V : Set Plane
+R : ℝ
+hVo : IsOpen V
+hVf : frontier lens ⊆ V
+hVN : V ⊆ N
+hR : 0 < R
+hLR : lens ⊆ ball 0 R
+hδF : ∀ (z : Lens), δ ↑z = F z
+hδC : ∀ z ∈ V, δ z = C.map z
+hδI : ∀ (z : Plane), JFour.IsInteriorPoint (δ z)
+hfar : ∃ x₀, ∀ (z : Plane), R < ‖z‖ → δ z = x₀
+hsmooth : ∀ (z : Plane), z ∈ V ∨ R < ‖z‖ → ContMDiffAt planeModel JFour ∞ (⇑δ) z
+f : ℂ → X := ⇑δ ∘ ⇑planeCoordinates
+hf : Continuous[_, inst✝³] f
+B : Set ℂ := ⇑planeCoordinates ⁻¹' frontier lens
+hfrontcompact : IsCompact (frontier lens)
+hB : IsCompact B
+Vc : Set ℂ := ⇑planeCoordinates ⁻¹' V
+hVco : IsOpen Vc
+hBV : B ⊆ Vc
+ε : ℝ
+hε : 0 < ε
+hεV : cthickening ε B ⊆ Vc
+P : Set ℂ := thickening ε B
+K : Set ℂ := cthickening (ε / 2) B
+hKP : K ⊆ P
+hPV : P ⊆ Vc
+Big : Set ℂ := ⇑planeCoordinates ⁻¹' closedBall 0 (R + 1)
+Bad : Set ℂ := ⇑planeCoordinates ⁻¹' closedBall 0 R \ P
+U : Set ℂ := ⇑planeCoordinates ⁻¹' ball 0 (R + 1) \ K
+hBig : IsCompact Big
+hBad : IsCompact Bad
+hU : IsOpen U
+hBadU : Bad ⊆ U
+hUBig : U ⊆ Big
+hfSmooth : ∀ z ∉ Bad, ContMDiffAt IPlane JFour ∞ f z
+a₁ : ℂ → X
+ha₁ : ContMDiff IPlane JFour ∞ a₁
+ha₁I : ∀ z ∈ Big, JFour.IsInteriorPoint (a₁ z)
+hrep₁ : RelativeReplacement f a₁ U
+left✝⁴ : Continuous[_, inst✝³] a₁
+C₁ : Set ℂ
+hC₁ : IsCompact C₁
+hC₁U : C₁ ⊆ U
+hfix₁ : ∀ z ∉ C₁, a₁ =ᶠ[𝓝 z] f
+right✝ : ∃ H, (∀ (z : ℂ), H (0, z) = f z ∧ H (1, z) = a₁ z) ∧ ∀ (t : ↑I), ∀ z ∉ U, H (t, z) = f z
+Qc : Set ℂ := Vc \ C₁
+hQc : IsOpen Qc
+hBQ : B ⊆ Qc
+hRankQ : ∀ z ∈ Qc, Injective ⇑(mfderiv% a₁ z)
+η : ℝ
+hη : 0 < η
+hηQ : cthickening η B ⊆ Qc
+K₂ : Set ℂ := cthickening η B
+Small : Set ℂ := ⇑planeCoordinates ⁻¹' lens
+U₂ : Set ℂ := ⇑planeCoordinates ⁻¹' interior lens \ K₂
+hSmall : IsCompact Small
+hU₂ : IsOpen U₂
+hU₂Small : U₂ ⊆ Small
+hSmallBig : Small ⊆ Big
+hOldRank : ∀ z ∈ Small, z ∉ U₂ → Injective ⇑(mfderiv% a₁ z)
+d₁ : ℂ → X
+hd₁ : ContMDiff IPlane JFour ∞ d₁
+hrank : ∀ z ∈ Small, Injective ⇑(mfderiv% d₁ z)
+hrep₂ : RelativeReplacement a₁ d₁ U₂
+left✝³ : Continuous[_, inst✝³] d₁
+w✝ : Set ℂ
+left✝² : IsCompact w✝
+left✝¹ : w✝ ⊆ U ∪ U₂
+left✝ : ∀ z ∉ w✝, d₁ =ᶠ[𝓝 z] f
+H : C(↑I × ℂ, X)
+hEnd : ∀ (z : ℂ), H (0, z) = f z ∧ H (1, z) = d₁ z
+hHfix : ∀ (t : ↑I), ∀ z ∉ U ∪ U₂, H (t, z) = f z
+Z : Set ℂ := Vc ∩ (interior K ∩ interior K₂)
+hZo : IsOpen Z
+hBZ : B ⊆ Z
+hZfix : ∀ z ∈ Z, z ∉ U ∪ U₂
+W : Set Plane := ⇑planeCoordinates.symm ⁻¹' Z
+hWo : IsOpen W
+hWf : frontier lens ⊆ W
+hWV : W ⊆ V
+d : Plane → X := d₁ ∘ ⇑planeCoordinates.symm
+hdC : ∀ z ∈ W, d z = C.map z
+t : ↑I
+⊢ d (WholeWhitneyCollar.diam ↑t) = A.arcs.leftExtension ↑t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_collar_immersion_bridge/source/ActualCollarBridge.lean:149:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  d ↑(lensUpper t)
+in the target expression
+  d (upper ↑t) = A.arcs.rightExtension ↑t
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct r ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct s ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥Q
+a : ActualSmoothMorseNormalProducts.NormalBall r
+b : ActualSmoothMorseNormalProducts.NormalBall s
+A : TubeArcData O T Q S a b
+C : WholeCollar O T Q S a b A
+F : C(Lens, X)
+N : Set Plane
+hNo : IsOpen N
+hNf : frontier lens ⊆ N
+hNC : N ⊆ C.neighborhood
+hag : ∀ (z : Lens), ↑z ∈ N → F z = C.map ↑z
+hinterior : ∀ (z : Lens), JFour.IsInteriorPoint (F z)
+δ : C(Plane, X)
+V : Set Plane
+R : ℝ
+hVo : IsOpen V
+hVf : frontier lens ⊆ V
+hVN : V ⊆ N
+hR : 0 < R
+hLR : lens ⊆ ball 0 R
+hδF : ∀ (z : Lens), δ ↑z = F z
+hδC : ∀ z ∈ V, δ z = C.map z
+hδI : ∀ (z : Plane), JFour.IsInteriorPoint (δ z)
+hfar : ∃ x₀, ∀ (z : Plane), R < ‖z‖ → δ z = x₀
+hsmooth : ∀ (z : Plane), z ∈ V ∨ R < ‖z‖ → ContMDiffAt planeModel JFour ∞ (⇑δ) z
+f : ℂ → X := ⇑δ ∘ ⇑planeCoordinates
+hf : Continuous[_, inst✝³] f
+B : Set ℂ := ⇑planeCoordinates ⁻¹' frontier lens
+hfrontcompact : IsCompact (frontier lens)
+hB : IsCompact B
+Vc : Set ℂ := ⇑planeCoordinates ⁻¹' V
+hVco : IsOpen Vc
+hBV : B ⊆ Vc
+ε : ℝ
+hε : 0 < ε
+hεV : cthickening ε B ⊆ Vc
+P : Set ℂ := thickening ε B
+K : Set ℂ := cthickening (ε / 2) B
+hKP : K ⊆ P
+hPV : P ⊆ Vc
+Big : Set ℂ := ⇑planeCoordinates ⁻¹' closedBall 0 (R + 1)
+Bad : Set ℂ := ⇑planeCoordinates ⁻¹' closedBall 0 R \ P
+U : Set ℂ := ⇑planeCoordinates ⁻¹' ball 0 (R + 1) \ K
+hBig : IsCompact Big
+hBad : IsCompact Bad
+hU : IsOpen U
+hBadU : Bad ⊆ U
+hUBig : U ⊆ Big
+hfSmooth : ∀ z ∉ Bad, ContMDiffAt IPlane JFour ∞ f z
+a₁ : ℂ → X
+ha₁ : ContMDiff IPlane JFour ∞ a₁
+ha₁I : ∀ z ∈ Big, JFour.IsInteriorPoint (a₁ z)
+hrep₁ : RelativeReplacement f a₁ U
+left✝⁴ : Continuous[_, inst✝³] a₁
+C₁ : Set ℂ
+hC₁ : IsCompact C₁
+hC₁U : C₁ ⊆ U
+hfix₁ : ∀ z ∉ C₁, a₁ =ᶠ[𝓝 z] f
+right✝ : ∃ H, (∀ (z : ℂ), H (0, z) = f z ∧ H (1, z) = a₁ z) ∧ ∀ (t : ↑I), ∀ z ∉ U, H (t, z) = f z
+Qc : Set ℂ := Vc \ C₁
+hQc : IsOpen Qc
+hBQ : B ⊆ Qc
+hRankQ : ∀ z ∈ Qc, Injective ⇑(mfderiv% a₁ z)
+η : ℝ
+hη : 0 < η
+hηQ : cthickening η B ⊆ Qc
+K₂ : Set ℂ := cthickening η B
+Small : Set ℂ := ⇑planeCoordinates ⁻¹' lens
+U₂ : Set ℂ := ⇑planeCoordinates ⁻¹' interior lens \ K₂
+hSmall : IsCompact Small
+hU₂ : IsOpen U₂
+hU₂Small : U₂ ⊆ Small
+hSmallBig : Small ⊆ Big
+hOldRank : ∀ z ∈ Small, z ∉ U₂ → Injective ⇑(mfderiv% a₁ z)
+d₁ : ℂ → X
+hd₁ : ContMDiff IPlane JFour ∞ d₁
+hrank : ∀ z ∈ Small, Injective ⇑(mfderiv% d₁ z)
+hrep₂ : RelativeReplacement a₁ d₁ U₂
+left✝³ : Continuous[_, inst✝³] d₁
+w✝ : Set ℂ
+left✝² : IsCompact w✝
+left✝¹ : w✝ ⊆ U ∪ U₂
+left✝ : ∀ z ∉ w✝, d₁ =ᶠ[𝓝 z] f
+H : C(↑I × ℂ, X)
+hEnd : ∀ (z : ℂ), H (0, z) = f z ∧ H (1, z) = d₁ z
+hHfix : ∀ (t : ↑I), ∀ z ∉ U ∪ U₂, H (t, z) = f z
+Z : Set ℂ := Vc ∩ (interior K ∩ interior K₂)
+hZo : IsOpen Z
+hBZ : B ⊆ Z
+hZfix : ∀ z ∈ Z, z ∉ U ∪ U₂
+W : Set Plane := ⇑planeCoordinates.symm ⁻¹' Z
+hWo : IsOpen W
+hWf : frontier lens ⊆ W
+hWV : W ⊆ V
+d : Plane → X := d₁ ∘ ⇑planeCoordinates.symm
+hdC : ∀ z ∈ W, d z = C.map z
+t : ↑I
+⊢ d (upper ↑t) = A.arcs.rightExtension ↑t
+'Poincare4D.ActualCollarImmersionBridge.actualCollarImmersionBridgeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
