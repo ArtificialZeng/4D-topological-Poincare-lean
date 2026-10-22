@@ -1,0 +1,20 @@
+def Poincare4D.DistinguishedTorus.coordinateLoopsTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)) (α β : Circle),
+      (Poincare4D.ThreeStageMeridian.lineLoop (Poincare4D.ThreeStageMeridian.childTor T v j) α β 1 0).Nullhomotopic ∧
+        (Poincare4D.ThreeStageMeridian.lineLoop (Poincare4D.ThreeStageMeridian.childTor T v j) α β 0 1).Nullhomotopic
+def Poincare4D.DistinguishedTorus.torusPi1ZeroTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v))
+      (γ : C(DifferentialGeometry.Topology.loopCircle, Circle × Circle)),
+      ((Poincare4D.ThreeStageMeridian.childTor T v j).comp γ).Nullhomotopic
+def Poincare4D.DistinguishedTorus.basedPi1ZeroTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree),
+  Poincare4D.CoreCassonTarget.NoTerminalVertices T →
+    ∀ (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)) (x : Circle × Circle)
+      (p : Path x x), (p.map ⋯).Homotopic (Path.refl ((Poincare4D.ThreeStageMeridian.childTor T v j) x))
+def Poincare4D.DistinguishedTorus.childTorEmbeddingTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (j : Fin (T.kinkCount 1 v)), Topology.IsEmbedding ⇑(Poincare4D.ThreeStageMeridian.childTor T v j)
