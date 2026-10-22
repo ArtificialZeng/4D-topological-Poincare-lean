@@ -1,0 +1,19 @@
+# Actual original whole finite outer marking
+
+This successor consumes the sealed whole finite-cut theorem `950314ad4c17e3d572e64d73dd10bd9c27f01877` and root's original outer-mark theorem `c22a88f91c0b5a20f3943a9a053ebaba05c3cfdf`. It preserves their mathematical source bytes. The precise raw target was compiled and frozen before the Core was written.
+
+`Poincare4D.ActualWholeFiniteOuterMark.wholeFiniteOuterTarget_holds` retains the original native ambient `X`, actual original `d` on the literal `complexLens`, the same isolated packet, `G`, chosen `a,r`, strict cut conditions, index/sign/room coordinates, and the same actual `R : RealizedCut G a r ha`. Original base homeomorphism `h`, pointwise original outside-base homeomorphism `B`, reflected-room laws, original lower/upper boundary laws, radial map laws, and the actual signed transitions remain visible input data. It does not take an outside outer-mark equality, component comparison, or whole equivalence as a successful input.
+
+Internally it calls the sealed whole finite-cut producer, obtaining actual `O,T,L,C`, both full port laws, and the same closed realization `J = R.realization ∘ R.cut ∘ C.equiv.symm`. It derives the actual `O` pointwise equation from `B` and its existing pointwise law. Root's actual original outer-mark producer then supplies the frontier membership and component mark at each original parameter. The full frontier equation of `C` proves
+
+`∀ θ w, J (FiniteKinkPlumbing.outerMark sign (standardOuter n χ hB θ w)) = G.H (boundaryParameter e θ w).val`.
+
+Here `e` is the identical arbitrary selected comparison with its actual `BoundaryComparison`; both vertices and every closed normal parameter are included. No independent preferred comparison is substituted. The expanded raw consumer repeats the literal complete target body. This produces the exact standard marked outer-torus realization under the still-visible genuine original base geometry. It does not assert that those remaining source/base producers are already closed, does not remove the actual selected signed-transition assumption, and does not prove prescribed Whitney framing, infinite Casson standardness, DET, or the complete Poincaré theorem.
+
+Official compilation, all-owned declaration provenance, standard-three-axiom and safety checks are recorded in RECEIPT.json. Every attempt/snapshot/log is retained. No dependency recompiled. No outside mathematical source modified. Independent mathematical review and human expert semantics are distinct and pending.
+
+## Executed final verification
+
+Target001, Core001, expanded Consumer001 and Audit001 each exited 0 on official Lean 4.35.0. The unchanged raw target was frozen before Core creation. All **6 owned declarations** in three mathematical modules were enumerated by module provenance, including 3 generated/internal declarations and zero private declarations. Every dependency is contained in `propext`, `Classical.choice`, `Quot.sound`; all owned declarations are safe, nonpartial, have no `implementedBy`, and are not new axioms. The audit itself introduces no declarations. It also checks actual proof type against the frozen raw target with `Meta.isDefEq`. The expanded consumer's literal full binder/output body matches the frozen target token-for-token.
+
+There were four actual compiler attempts, all successful. Target/Core/Audit have no warnings; expanded Consumer001 has eight ordinary unused-binder warning headers, retained. No linter suppression or proof weakening. All logs/source/environment snapshots are preserved. Live per-process 240-second/5-GiB monitoring was active; no watchdog intervention. Exact maximum sampled RSS and hashes are in RECEIPT.json. Both direct imported supplier objects were checked against actual first resolution and immutable source/receipt pins. Previously sealed ALL45 mathematical bytes are unchanged.
