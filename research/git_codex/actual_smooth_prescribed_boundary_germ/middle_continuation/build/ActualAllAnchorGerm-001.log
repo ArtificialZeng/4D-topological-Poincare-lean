@@ -1,0 +1,467 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:94:110: error: linarith failed to find a contradiction
+case inl.false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Rz : Set ℂ
+hRz : IsOpen Rz
+hfz : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (zeroSourceField E B'.beta)) Rz
+hcz : ∀ (side : Bool) (t : ↑I), ↑t ≤ endpointRoom E / 8 → ↑(frontierBase (physicalEdge side t)) ∈ Rz
+Ro : Set ℂ
+hRo : IsOpen Ro
+hfo : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (oneSourceField E B'.beta)) Ro
+hco : ∀ (side : Bool) (t : ↑I), 1 - endpointRoom E / 8 ≤ ↑t → ↑(frontierBase (physicalEdge side t)) ∈ Ro
+Rl : Set ℂ
+hRl : IsOpen Rl
+hcl : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource false ↑t ∈ Rl
+hfl : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false) Rl
+hvl :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false ↑(frontierBase (physicalEdge false t)) =
+          prescribedCoefficient G D' (physicalEdge false t)
+Ru : Set ℂ
+hRu : IsOpen Ru
+hcu : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource true ↑t ∈ Ru
+hfu : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true) Ru
+hvu :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true ↑(frontierBase (physicalEdge true t)) =
+          prescribedCoefficient G D' (physicalEdge true t)
+ρ : ℝ := endpointRoom E
+raw : Fin 4 → Set ℂ := ![Rz, Ro, Rl, Ru]
+R : Fin 4 → Set ℂ := fun i => raw i ∩ anchorWindows ρ i
+f : Fin 4 → ℂ → ℂ :=
+  ![originalCoefficient D'.coordinates (zeroSourceField E B'.beta),
+    originalCoefficient D'.coordinates (oneSourceField E B'.beta),
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false,
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true]
+ho : ∀ (i : Fin 4), IsOpen (R i)
+hd : Pairwise fun i j => Disjoint (R i) (R j)
+hf : ∀ (i : Fin 4), ContMDiffOn IPlane IPlane ∞ (f i) (R i)
+hsm : ContMDiffOn IPlane IPlane ∞ (selectScalar R f) (⋃ i, R i)
+hval : ∀ (i : Fin 4), ∀ z ∈ R i, selectScalar R f z = f i z
+t : ↑I
+hp : 0 < ρ
+hq : ρ ≤ 1 / 4
+hz : ↑t ≤ ρ / 8
+a✝ : ρ / 4 ≤ (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:98:110: error: linarith failed to find a contradiction
+case inr.inl.false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Rz : Set ℂ
+hRz : IsOpen Rz
+hfz : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (zeroSourceField E B'.beta)) Rz
+hcz : ∀ (side : Bool) (t : ↑I), ↑t ≤ endpointRoom E / 8 → ↑(frontierBase (physicalEdge side t)) ∈ Rz
+Ro : Set ℂ
+hRo : IsOpen Ro
+hfo : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (oneSourceField E B'.beta)) Ro
+hco : ∀ (side : Bool) (t : ↑I), 1 - endpointRoom E / 8 ≤ ↑t → ↑(frontierBase (physicalEdge side t)) ∈ Ro
+Rl : Set ℂ
+hRl : IsOpen Rl
+hcl : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource false ↑t ∈ Rl
+hfl : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false) Rl
+hvl :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false ↑(frontierBase (physicalEdge false t)) =
+          prescribedCoefficient G D' (physicalEdge false t)
+Ru : Set ℂ
+hRu : IsOpen Ru
+hcu : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource true ↑t ∈ Ru
+hfu : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true) Ru
+hvu :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true ↑(frontierBase (physicalEdge true t)) =
+          prescribedCoefficient G D' (physicalEdge true t)
+ρ : ℝ := endpointRoom E
+raw : Fin 4 → Set ℂ := ![Rz, Ro, Rl, Ru]
+R : Fin 4 → Set ℂ := fun i => raw i ∩ anchorWindows ρ i
+f : Fin 4 → ℂ → ℂ :=
+  ![originalCoefficient D'.coordinates (zeroSourceField E B'.beta),
+    originalCoefficient D'.coordinates (oneSourceField E B'.beta),
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false,
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true]
+ho✝ : ∀ (i : Fin 4), IsOpen (R i)
+hd : Pairwise fun i j => Disjoint (R i) (R j)
+hf : ∀ (i : Fin 4), ContMDiffOn IPlane IPlane ∞ (f i) (R i)
+hsm : ContMDiffOn IPlane IPlane ∞ (selectScalar R f) (⋃ i, R i)
+hval : ∀ (i : Fin 4), ∀ z ∈ R i, selectScalar R f z = f i z
+t : ↑I
+hp : 0 < ρ
+hq : ρ ≤ 1 / 4
+ho : 1 - ρ / 8 ≤ ↑t
+a✝ : (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1 ≤ 1 - ρ / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:111:20: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Rz : Set ℂ
+hRz : IsOpen Rz
+hfz : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (zeroSourceField E B'.beta)) Rz
+hcz : ∀ (side : Bool) (t : ↑I), ↑t ≤ endpointRoom E / 8 → ↑(frontierBase (physicalEdge side t)) ∈ Rz
+Ro : Set ℂ
+hRo : IsOpen Ro
+hfo : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (oneSourceField E B'.beta)) Ro
+hco : ∀ (side : Bool) (t : ↑I), 1 - endpointRoom E / 8 ≤ ↑t → ↑(frontierBase (physicalEdge side t)) ∈ Ro
+Rl : Set ℂ
+hRl : IsOpen Rl
+hcl : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource false ↑t ∈ Rl
+hfl : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false) Rl
+hvl :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false ↑(frontierBase (physicalEdge false t)) =
+          prescribedCoefficient G D' (physicalEdge false t)
+Ru : Set ℂ
+hRu : IsOpen Ru
+hcu : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource true ↑t ∈ Ru
+hfu : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true) Ru
+hvu :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true ↑(frontierBase (physicalEdge true t)) =
+          prescribedCoefficient G D' (physicalEdge true t)
+ρ : ℝ := endpointRoom E
+raw : Fin 4 → Set ℂ := ![Rz, Ro, Rl, Ru]
+R : Fin 4 → Set ℂ := fun i => raw i ∩ anchorWindows ρ i
+f : Fin 4 → ℂ → ℂ :=
+  ![originalCoefficient D'.coordinates (zeroSourceField E B'.beta),
+    originalCoefficient D'.coordinates (oneSourceField E B'.beta),
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false,
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true]
+ho : ∀ (i : Fin 4), IsOpen (R i)
+hd : Pairwise fun i j => Disjoint (R i) (R j)
+hf : ∀ (i : Fin 4), ContMDiffOn IPlane IPlane ∞ (f i) (R i)
+hsm : ContMDiffOn IPlane IPlane ∞ (selectScalar R f) (⋃ i, R i)
+hval : ∀ (i : Fin 4), ∀ z ∈ R i, selectScalar R f z = f i z
+t : ↑I
+hp : 0 < ρ
+hq : ρ ≤ 1 / 4
+hm0 : ρ ≤ ↑t
+hm1 : ↑t ≤ 1 - ρ
+a✝ : (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1 ≤ ρ / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:111:32: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Rz : Set ℂ
+hRz : IsOpen Rz
+hfz : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (zeroSourceField E B'.beta)) Rz
+hcz : ∀ (side : Bool) (t : ↑I), ↑t ≤ endpointRoom E / 8 → ↑(frontierBase (physicalEdge side t)) ∈ Rz
+Ro : Set ℂ
+hRo : IsOpen Ro
+hfo : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (oneSourceField E B'.beta)) Ro
+hco : ∀ (side : Bool) (t : ↑I), 1 - endpointRoom E / 8 ≤ ↑t → ↑(frontierBase (physicalEdge side t)) ∈ Ro
+Rl : Set ℂ
+hRl : IsOpen Rl
+hcl : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource false ↑t ∈ Rl
+hfl : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false) Rl
+hvl :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false ↑(frontierBase (physicalEdge false t)) =
+          prescribedCoefficient G D' (physicalEdge false t)
+Ru : Set ℂ
+hRu : IsOpen Ru
+hcu : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource true ↑t ∈ Ru
+hfu : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true) Ru
+hvu :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true ↑(frontierBase (physicalEdge true t)) =
+          prescribedCoefficient G D' (physicalEdge true t)
+ρ : ℝ := endpointRoom E
+raw : Fin 4 → Set ℂ := ![Rz, Ro, Rl, Ru]
+R : Fin 4 → Set ℂ := fun i => raw i ∩ anchorWindows ρ i
+f : Fin 4 → ℂ → ℂ :=
+  ![originalCoefficient D'.coordinates (zeroSourceField E B'.beta),
+    originalCoefficient D'.coordinates (oneSourceField E B'.beta),
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false,
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true]
+ho : ∀ (i : Fin 4), IsOpen (R i)
+hd : Pairwise fun i j => Disjoint (R i) (R j)
+hf : ∀ (i : Fin 4), ContMDiffOn IPlane IPlane ∞ (f i) (R i)
+hsm : ContMDiffOn IPlane IPlane ∞ (selectScalar R f) (⋃ i, R i)
+hval : ∀ (i : Fin 4), ∀ z ∈ R i, selectScalar R f z = f i z
+t : ↑I
+hp : 0 < ρ
+hq : ρ ≤ 1 / 4
+hm0 : ρ ≤ ↑t
+hm1 : ↑t ≤ 1 - ρ
+a✝ : 1 - ρ / 2 ≤ (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:111:44: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Rz : Set ℂ
+hRz : IsOpen Rz
+hfz : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (zeroSourceField E B'.beta)) Rz
+hcz : ∀ (side : Bool) (t : ↑I), ↑t ≤ endpointRoom E / 8 → ↑(frontierBase (physicalEdge side t)) ∈ Rz
+Ro : Set ℂ
+hRo : IsOpen Ro
+hfo : ContMDiffOn IPlane IPlane ∞ (originalCoefficient D'.coordinates (oneSourceField E B'.beta)) Ro
+hco : ∀ (side : Bool) (t : ↑I), 1 - endpointRoom E / 8 ≤ ↑t → ↑(frontierBase (physicalEdge side t)) ∈ Ro
+Rl : Set ℂ
+hRl : IsOpen Rl
+hcl : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource false ↑t ∈ Rl
+hfl : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false) Rl
+hvl :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false ↑(frontierBase (physicalEdge false t)) =
+          prescribedCoefficient G D' (physicalEdge false t)
+Ru : Set ℂ
+hRu : IsOpen Ru
+hcu : ∀ (t : ↑I), endpointRoom E ≤ ↑t → ↑t ≤ 1 - endpointRoom E → edgeSource true ↑t ∈ Ru
+hfu : ContMDiffOn IPlane IPlane ∞ (middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true) Ru
+hvu :
+  ∀ (t : ↑I),
+    endpointRoom E ≤ ↑t →
+      ↑t ≤ 1 - endpointRoom E →
+        middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true ↑(frontierBase (physicalEdge true t)) =
+          prescribedCoefficient G D' (physicalEdge true t)
+ρ : ℝ := endpointRoom E
+raw : Fin 4 → Set ℂ := ![Rz, Ro, Rl, Ru]
+R : Fin 4 → Set ℂ := fun i => raw i ∩ anchorWindows ρ i
+f : Fin 4 → ℂ → ℂ :=
+  ![originalCoefficient D'.coordinates (zeroSourceField E B'.beta),
+    originalCoefficient D'.coordinates (oneSourceField E B'.beta),
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign false,
+    middleStripCoefficient E B'.beta ⋯ D'.coordinates theta.sign true]
+ho : ∀ (i : Fin 4), IsOpen (R i)
+hd : Pairwise fun i j => Disjoint (R i) (R j)
+hf : ∀ (i : Fin 4), ContMDiffOn IPlane IPlane ∞ (f i) (R i)
+hsm : ContMDiffOn IPlane IPlane ∞ (selectScalar R f) (⋃ i, R i)
+hval : ∀ (i : Fin 4), ∀ z ∈ R i, selectScalar R f z = f i z
+t : ↑I
+hp : 0 < ρ
+hq : ρ ≤ 1 / 4
+hm0 : ρ ≤ ↑t
+hm1 : ↑t ≤ 1 - ρ
+a✝ :
+  (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1 *
+        (1 - (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).1) /
+      3 ≤
+    (if false = true then (↑t, ↑t * (1 - ↑t)) else (↑t, 0)).2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:94:52: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, planeCoordinates.apply_symm_apply, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:94:96: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, ite_false, planeCoordinates.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:98:52: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, planeCoordinates.apply_symm_apply, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:98:96: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, ite_false, planeCoordinates.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:109:32: warning: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, planeCoordinates.apply_symm_apply, Prod.fst, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:109:76: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_false, planeCoordinates.apply_symm_apply, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:109:85: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_false, planeCoordinates.apply_symm_apply, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:121:75: warning: This simp argument is unused:
+  Prod.fst
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, planeCoordinates.apply_symm_apply, Prod.snd]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualAllAnchorGerm.lean:121:84: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [edgeSource, ite_true, planeCoordinates.apply_symm_apply, Prod.fst]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualMiddleScalarStrips.lean:59:82: error: unsolved goals
+case false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Ω : Set ℂ := {z | (planeCoordinates z).1 ∈ Ioo 0 1}
+hx : ContMDiff IPlane 𝓘(ℝ, ℝ) ∞ fun z => (planeCoordinates z).1
+t : ↑I
+h0 : endpointRoom E ≤ ↑t
+h1 : ↑t ≤ 1 - endpointRoom E
+⊢ (↑(lensDiam t)).1 = ↑t
+
+case true
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+B' : InsertedDisk
+theta : WholeBoundarySection B
+room : NativeRoom A E W F N B
+τ ε : ℝ
+sg : Bool
+U : Set X
+V : Set ActualBoundaryTwistStrip.Plane
+G : RelativeTwistGeometry B B' theta room τ ε sg U V
+e : Lens ≃ₜ ↑ClosedDisk
+he : BoundaryComparison e
+D' : ActualIntegerFramingData B'.beta ⋯ complexLens (sameSourceDiskHomeo e) (insertedSigma G e he)
+Ω : Set ℂ := {z | (planeCoordinates z).1 ∈ Ioo 0 1}
+hx : ContMDiff IPlane 𝓘(ℝ, ℝ) ∞ fun z => (planeCoordinates z).1
+t : ↑I
+h0 : endpointRoom E ≤ ↑t
+h1 : ↑t ≤ 1 - endpointRoom E
+⊢ (↑(lensUpper t)).1 = ↑t
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualMiddleScalarStrips.lean:61:8: warning: This simp argument is unused:
+  WholeWhitneyCollar.diam
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [physicalEdge, frontierBase, lowerFrontier, upperFrontier, WholeWhitneyCollar.upper]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_smooth_prescribed_boundary_germ/middle_continuation/source/ActualMiddleScalarStrips.lean:61:32: warning: This simp argument is unused:
+  WholeWhitneyCollar.upper
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [physicalEdge, frontierBase, lowerFrontier, upperFrontier, WholeWhitneyCollar.diam]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
