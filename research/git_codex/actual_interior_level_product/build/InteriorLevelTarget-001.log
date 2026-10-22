@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:52:5: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:53:42: warning: Variable name `hK` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hK
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:54:42: warning: Variable name `hO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:54:58: warning: Variable name `hKO` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hKO
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:55:5: warning: Variable name `hInt` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hInt
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:56:5: warning: Variable name `hReg` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hReg
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_interior_level_product/source/InteriorLevelTarget.lean:57:13: warning: Variable name `hLevel` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLevel
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.InteriorLevelTargets.actualInteriorLevelProductTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (K : Set ↑(CappedCylinder ↑U)),
+    IsCompact K →
+      ∀ (O : Set ↑(CappedCylinder ↑U)),
+        IsOpen O →
+          K ⊆ O →
+            (∀ x ∈ O, nativeModel.IsInteriorPoint x) →
+              (∀ x ∈ O, ¬IsCriticalPointAt nativeModel g x) →
+                ∀ (a : ℝ), (∀ x ∈ K, g x = a) → ∃ A F, Nonempty (InteriorLevelProduct A F a)
