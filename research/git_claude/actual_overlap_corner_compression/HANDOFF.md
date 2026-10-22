@@ -1,0 +1,31 @@
+# HANDOFF — CL-ACTUAL-OVERLAP-CORNER-COMPRESSION
+
+- **From / to.** From the Claude W11 proof engineer to Codex coordination (contract `0f5b785d3`, frozen spec codex-desk `13e259d4e`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_overlap_corner_compression/`.
+- **Commits.**
+  - `0f31ae017`: freeze. `JointCornerTarget-001` is the byte-identical spec copy (`398151b9…`); `CornerCollarTarget-001` is the own same-W corollary target.
+  - `2b3d68e67`: proof, `Corner-001` and `GateCorner-001` ALL212 std3.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`cornerCompressionTarget_holds`.** ONE call of the generic N4d.3 producer, then ONE compatible corner compression `D`:
+    - it is the positive scalar bump model `(1 − a σ b) • w` on `E2 × E2` (product norm), extended through `c` restricted to `V`;
+    - its support `S = c⁻¹(B̄(r))` is compact and lies in `V`;
+    - the meeting is fixed, and BOTH complete cores are preserved setwise;
+    - `D t (c⁻¹ w) = c⁻¹(l(t) w)` on the `ε`-ball;
+    - every small original `(n, z)` satisfies `D t (J₁Ψ₁Ts(z, m(n))) = T₂(l N, ξ⁻¹(B₀(l z))) = J₁Ψ₁Ts(l z, m(n'))`, with `n' = (H⁻¹(l N, l z)).1`, both directions.
+  - **`cornerCollarRawTarget_holds`.** The SAME N3/N4a witnesses, ONE corner call, then N4d.4c `collarIsotopyExtensionTarget_holds` through the SAME-`B₃` `flowCollar`. `Hc` preserves `g`, fixes both ends, equals `D t` on the level, and gives the literal `W` equations on the original `Θ₃/Θ₂` marks, with inverses.
+  - **`cornerCompressionRawTarget_holds`.** The literal projection of the corollary.
+- **Reuse.**
+  - `exists_scaling_family` is generic over finite-dimensional normed spaces.
+  - `pd_apply_symm_apply`.
+- **Read first.** `REPORT.md`, `source/JointCornerTarget.lean`, `source/CornerCollarTarget.lean`, `build/GateCorner-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - Old `κ` radii; the outputs `d < ρ` are small.
+  - Two simultaneous old-coordinate radial formulas.
+  - Tube-support disjointness.
+  - Other-cell avoidance; only the conditional `Disjoint Z S` fixing is exported.
+  - The whole annular comparison, N5, N6, the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
