@@ -1,0 +1,25 @@
+HasStrictDerivAt.hasStrictFDerivAt_equiv.{u} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {f : 𝕜 → 𝕜} {f' x : 𝕜}
+  (hf : HasStrictDerivAt f f' x) (hf' : f' ≠ 0) :
+  HasStrictFDerivAt f (↑((ContinuousLinearEquiv.unitsEquivAut 𝕜) (Units.mk0 f' hf'))) x
+HasStrictFDerivAt.eventually_left_inverse.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F}
+  {f' : E ≃L[𝕜] F} {a : E} [CompleteSpace E] (hf : HasStrictFDerivAt f (↑f') a) :
+  ∀ᶠ (x : E) in nhds a, HasStrictFDerivAt.localInverse f f' a hf (f x) = x
+HasFDerivAt.hasDerivAt.{u, v} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {F : Type v} [AddCommGroup F] [Module 𝕜 F]
+  [TopologicalSpace F] {f : 𝕜 → F} {x : 𝕜} [ContinuousSMul 𝕜 F] {f' : 𝕜 →L[𝕜] F} :
+  HasFDerivAt f f' x → HasDerivAt f (f' 1) x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/raw_interval_corner_pieces/source/Probe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `InnerProductSpace.toDual`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/raw_interval_corner_pieces/source/Probe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ContDiffAt.continuousAt_deriv`
+ContDiffAt.continuousAt_fderiv.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) : ContinuousAt (fderiv 𝕜 f) x
+ContinuousLinearMap.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) {x : E} : HasFDerivAt (⇑f) f x
+ContDiffAt.eventually.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : WithTop ℕ∞}
+  (h : ContDiffAt 𝕜 n f x) (h' : n ≠ ↑⊤) : ∀ᶠ (y : E) in nhds x, ContDiffAt 𝕜 n f y
+eventually_mem_nhds_iff.{u} {X : Type u} [TopologicalSpace X] {x : X} {s : Set X} :
+  (∀ᶠ (x' : X) in nhds x, s ∈ nhds x') ↔ s ∈ nhds x
+inner_self_ne_zero.{u_1, u_2} {𝕜 : Type u_1} {E : Type u_2} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
+  {x : E} : inner 𝕜 x x ≠ 0 ↔ x ≠ 0
