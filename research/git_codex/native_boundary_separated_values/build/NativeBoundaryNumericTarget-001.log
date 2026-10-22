@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_boundary_separated_values/source/NativeBoundaryNumericTarget.lean:31:30: warning: Variable name `D₀` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D₀
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_boundary_separated_values/source/NativeBoundaryNumericTarget.lean:32:40: warning: Variable name `Dh` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Dh
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.NativeBoundaryNumericTargets.nativeBoundaryNumericWindowsTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} =>
+  ∀ [_resident : Nonempty P] (D₀ : OriginalMorseData U g f₀ f₁),
+    ∃ h Dh,
+      Preservation g h ∧
+        (∀ (x : ↑(CappedCylinder ↑U)), |h x - g x| < 1 / 2) ∧
+          InjOn h (criticalSet g) ∧ EndSeparated g h f₀ f₁ ∧ Nonempty (NumericWindows h f₀ f₁)

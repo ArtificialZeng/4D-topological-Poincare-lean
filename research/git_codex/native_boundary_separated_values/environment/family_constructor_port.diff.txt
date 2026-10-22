@@ -1,0 +1,186 @@
+--- /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_distinct_critical_values/source/NativeDistinctFamily.lean
++++ /Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_boundary_separated_values/source/NativeBoundaryFamily.lean
+@@ -1,4 +1,7 @@
+-import NativeDistinctFamilyTarget
++/- Provenance: a local port of NativeDistinctFamily's constructor/encoded
++recursion, adding only finite end-value avoidance. The sealed PointPacket,
++countability and all spatial assembly/preservation theory are reused. -/
++import NativeBoundaryShift
+ 
+ noncomputable section
+ set_option autoImplicit false
+@@ -6,34 +9,29 @@
+ set_option backward.isDefEq.respectTransparency false
+ open Set Function Filter Topology TopologicalSpace
+ open scoped Manifold ContDiff Classical
+-namespace Poincare4D.NativeDistinctFamily
++namespace Poincare4D.NativeBoundaryFamily
+ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+ open ProperCobordism NativeComparisonTransport CountableMorseSupplier
+-open NativeDistinctTargets NativeDistinctShift NativeDistinctCountable NativeDistinctFamilyTargets
++open NativeDistinctTargets NativeDistinctCountable NativeDistinctFamilyTargets NativeDistinctFamily
++open NativeBoundaryTargets NativeBoundaryShift
+ attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+   TopologicalSpace.Opens.instChartedSpace
+ variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+   [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+ variable {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ}
+ 
+-structure PointPacket (D₀ : OriginalMorseData U g f₀ f₁) (p : criticalSet g) where
+-  ε : ℝ
+-  O : Set (CappedCylinder (U:Set P))
+-  h : CappedCylinder (U:Set P)→ℝ
+-  data : OriginalMorseData U h f₀ f₁
+-  K : Set (CappedCylinder (U:Set P))
+-  result : ShiftResult D₀ p.val O (1/2) ε h data K
+-  centre : p.val∈K
++structure BoundaryPacket (D₀ : OriginalMorseData U g f₀ f₁) (p : criticalSet g)
++    extends PointPacket D₀ p where
++  noEnd : h p.val∉endValues f₀ f₁
+ 
+ section RecursiveConstruction
+ variable (D₀ : OriginalMorseData U g f₀ f₁) [Encodable (criticalSet g)]
+ 
+-/-- Each stage has only finitely many earlier encoded critical points.
+-Previous supports contain no other old critical point, so the new centre is
+-in their open complement even when old critical heights coincide. -/
+-theorem exists_next_packet (p : criticalSet g)
+-    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→PointPacket D₀ q) :
+-    ∃ A : PointPacket D₀ p,∀ q hq,
++/-- Only the necessary constructor is strengthened: add the finite set
++of original end-event values in the actual local new-value band. -/
++theorem exists_next (p : criticalSet g)
++    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→BoundaryPacket D₀ q) :
++    ∃ A : BoundaryPacket D₀ p,∀ q hq,
+       Disjoint A.K (prev q hq).K ∧ A.h p.val≠(prev q hq).h q.val := by
+   let J := {q : criticalSet g // Encodable.encode q<Encodable.encode p}
+   have hfin : {q : criticalSet g | Encodable.encode q<Encodable.encode p}.Finite :=
+@@ -50,51 +48,43 @@
+     have hh := j.property
+     rw [←he'] at hh
+     exact Nat.lt_irrefl _ hh
+-  let B : Set ℝ := insert 0 ((fun j : J=>(prev j.val j.property).h j.val.val-g p.val) '' univ)
+-  have hB : B.Finite := ((Set.finite_univ (α:=J)).image _).insert 0
+-  have hev := eventually_supported_shift D₀ p.val p.property O hL.isClosed.isOpen_compl hpO (1/2) (by norm_num)
+-  obtain ⟨ε,⟨h,Dh,K,R⟩,havoid⟩ :=
+-    ((hev.filter_mono nhdsWithin_le_nhds).and (eventually_avoid_finite hB)).exists
+-  have hε : ε≠0 := fun he=>havoid (Or.inl he)
+-  have hpK : p.val∈K := by
+-    by_contra hn
+-    have he := R.outside hn
+-    rw [R.value] at he
+-    exact hε (by linarith)
+-  refine ⟨⟨ε,O,h,Dh,K,R,hpK⟩,?_⟩
++  let F : Set ℝ := ((fun j : J=>(prev j.val j.property).h j.val.val) '' univ) ∪
++    (endValues f₀ f₁∩Icc (g p.val-1/4) (g p.val+1/4))
++  have hF : F.Finite := ((Set.finite_univ (α:=J)).image _).union
++    (endValues_finite_band D₀ _ _)
++  obtain ⟨A,hAO,hband,havoid⟩ := nativeFiniteForbiddenShiftTarget_holds D₀ p O
++    hL.isClosed.isOpen_compl hpO F hF
++  have hnoEnd : A.h p.val∉endValues f₀ f₁ := by
++    intro he
++    exact havoid (Or.inr ⟨he,Ioo_subset_Icc_self hband⟩)
++  refine ⟨{toPointPacket:=A,noEnd:=hnoEnd},?_⟩
+   intro q hq
+   refine ⟨Set.disjoint_left.mpr ?_,?_⟩
+   · intro x hx hxq
+-    exact (R.subset hx) (mem_iUnion.mpr ⟨⟨q,hq⟩,hxq⟩)
++    exact (hAO hx) (mem_iUnion.mpr ⟨⟨q,hq⟩,hxq⟩)
+   · intro he
+-    change h p.val=(prev q hq).h q.val at he
+-    apply havoid
+-    exact Or.inr ⟨⟨q,hq⟩,mem_univ _,by dsimp;rw [R.value] at he;linarith⟩
++    change A.h p.val=(prev q hq).h q.val at he
++    exact havoid (Or.inl ⟨⟨q,hq⟩,mem_univ _,he.symm⟩)
+ 
+-def nextPacket (p : criticalSet g)
+-    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→PointPacket D₀ q) :
+-    PointPacket D₀ p := (exists_next_packet D₀ p prev).choose
++def next (p : criticalSet g)
++    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→BoundaryPacket D₀ q) :
++    BoundaryPacket D₀ p := (exists_next D₀ p prev).choose
+ 
+-theorem nextPacket_spec (p : criticalSet g)
+-    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→PointPacket D₀ q) :
+-    ∀ q hq,Disjoint (nextPacket D₀ p prev).K (prev q hq).K ∧
+-      (nextPacket D₀ p prev).h p.val≠(prev q hq).h q.val :=
+-  (exists_next_packet D₀ p prev).choose_spec
++theorem next_spec (p : criticalSet g)
++    (prev : ∀ q : criticalSet g,Encodable.encode q<Encodable.encode p→BoundaryPacket D₀ q) :
++    ∀ q hq,Disjoint (next D₀ p prev).K (prev q hq).K ∧
++      (next D₀ p prev).h p.val≠(prev q hq).h q.val := (exists_next D₀ p prev).choose_spec
+ 
+-/-- Actual well-founded choice on the encoded countable critical set.
+-It also works for finite or empty critical sets; no enumeration surjectivity
+-or infinitude is assumed. -/
+-def packets : ∀ p : criticalSet g,PointPacket D₀ p :=
+-  (measure (fun p : criticalSet g=>Encodable.encode p)).wf.fix (nextPacket D₀)
++def packets : ∀ p : criticalSet g,BoundaryPacket D₀ p :=
++  (measure (fun p : criticalSet g=>Encodable.encode p)).wf.fix (next D₀)
+ 
+-theorem packets_eq (p : criticalSet g) :
+-    packets D₀ p=nextPacket D₀ p (fun q _=>packets D₀ q) :=
++theorem packets_eq (p : criticalSet g) : packets D₀ p=next D₀ p (fun q _=>packets D₀ q) :=
+   WellFounded.fix_eq _ _ p
+ 
+ theorem packets_prior (p q : criticalSet g) (hq : Encodable.encode q<Encodable.encode p) :
+     Disjoint (packets D₀ p).K (packets D₀ q).K ∧
+       (packets D₀ p).h p.val≠(packets D₀ q).h q.val := by
+-  have H := nextPacket_spec D₀ p (fun q _=>packets D₀ q) q hq
++  have H := next_spec D₀ p (fun q _=>packets D₀ q) q hq
+   rw [←packets_eq D₀ p] at H
+   exact H
+ 
+@@ -113,8 +103,6 @@
+   · exact (packets_prior D₀ q p hh).2 he.symm
+   · exact (packets_prior D₀ p q hh).2 he
+ 
+-/-- Local finiteness is supplied by support HEIGHT containment, not by a
+-false disjointness assertion for numerical windows with coincident heights. -/
+ theorem packets_locally_finite : LocallyFinite (fun p : criticalSet g=>(packets D₀ p).K) := by
+   intro x
+   let O := g ⁻¹' Iio (g x+1)
+@@ -127,19 +115,21 @@
+   linarith [hb.1]
+ end RecursiveConstruction
+ 
+-/-- TRUE CP2: actual original-data spatial family, including disjoint
+-compact interior supports, local finiteness, and pairwise distinct NEW values. -/
+-theorem nativeSpatialFamilyTarget_holds :
+-    nativeSpatialFamilyTarget (P:=P) (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) := by
+-  intro D₀
++/-- Actual internally constructed family, ready for the SAME sealed spatial
++assembly and OriginalMorseData helpers. No h-output certificate is an input. -/
++theorem exists_separated_family (D₀ : OriginalMorseData U g f₀ f₁) :
++    ∃ A : SpatialFamily D₀,∀ p,A.h p p.val∉endValues f₀ f₁ := by
+   letI : Encodable (criticalSet g) := (critical_countable D₀).toEncodable
+-  refine ⟨{
++  let A : SpatialFamily D₀ := {
+     h := fun p=>(packets D₀ p).h
+     data := fun p=>(packets D₀ p).data
+     K := fun p=>(packets D₀ p).K
+     compact := fun p=>(packets D₀ p).result.compact
+     interior := fun p=>(packets D₀ p).result.interior
+-    band := ?_
++    band := by
++      intro p x hx
++      have H := (packets D₀ p).result.band hx
++      exact ⟨by linarith [H.1],by linarith [H.2]⟩
+     centre := fun p=>(packets D₀ p).centre
+     unique := fun p=>(packets D₀ p).result.unique
+     outside := fun p=>(packets D₀ p).result.outside
+@@ -147,10 +137,8 @@
+     small := fun p=>(packets D₀ p).result.small
+     disjoint := packets_disjoint D₀
+     locallyFinite := packets_locally_finite D₀
+-    values := packets_values D₀ }⟩
+-  intro p x hx
+-  have hh := (packets D₀ p).result.band hx
+-  exact ⟨by linarith [hh.1],by linarith [hh.2]⟩
++    values := packets_values D₀ }
++  exact ⟨A,fun p=>(packets D₀ p).noEnd⟩
+ 
+-#print axioms nativeSpatialFamilyTarget_holds
+-end Poincare4D.NativeDistinctFamily
++#print axioms exists_separated_family
++end Poincare4D.NativeBoundaryFamily
