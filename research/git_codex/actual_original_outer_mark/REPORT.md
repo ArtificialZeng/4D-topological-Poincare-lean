@@ -1,0 +1,7 @@
+# SAME original whole outer solid-torus marking
+
+`originalOuterMarkTarget_holds` is proved at its frozen literal type. For ANY SAME chosen lens comparison e with its original two boundary equations, the actual inverse of each circle parameter lies on the literal original lens frontier. The original h lower/upper branch laws force h to agree with the scaled SAME e on the ENTIRE frontier, including both vertices. Together with the already-proved pointwise outside transport, this proves the exact standard outer marking for EVERY circle point and EVERY closed normal parameter. No input outerMark equality or guessed frontier invariance is used.
+
+Actual official Lean4.35 builds: core001, expandedconsumer001, ownedaudit001; ALL13 std3/private/generated/safety, no customaxiom/sorryAx/unsafe/partial/implementedBy. Three failed target elaborations (import path, missing CrossProduct object precedence, missing namespace) preserved; environment corrected before target freeze. No successful proof was rebuilt to conceal warnings. No whole dependency rebuild.
+
+This is the genuine full marking transport component. The actual full-room lens map h and two-dimensional base map are separate upstream producers; it does not construct them, prove corrected attaching framing equality, Casson standardness, DET or originalPoincare. Original H realization on the finite quotient is supplied by actual_whole_finite_cut_comparison and may consume this law.
