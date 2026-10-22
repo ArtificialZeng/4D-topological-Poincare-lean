@@ -1,0 +1,91 @@
+def Poincare4D.RelativeMarkedTrace.relativeCollarTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        {U : Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel 𝓘(ℝ, ℝ) ∞ g} →
+              {lo hi : ℝ} → {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo hi} → {c₂ : ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] {U} {g}
+    {hg} {lo hi} {R} {c₂} =>
+  ∀
+    (D₂ :
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+        Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c₂ Poincare4D.ProperMorseHandleCharts.fiveModel g)
+    (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg lo hi R) (ℓ ε : ℝ)
+    (hs : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Icc lo hi) (hℓ : ℓ ∈ Icc lo hi)
+    (hε : 0 < ε) (hlo : lo < ℓ - ε) (hℓs : ℓ < c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2)
+    (hshi : c₂ + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 < hi),
+    (∃ ψ, Poincare4D.RelativeMarkedTrace.CollarLaws D₂ B ℓ ε hs hℓ ψ) ∧
+      Poincare4D.RelativeMarkedTrace.OpenFaceCollar D₂ B ⋯
+def Poincare4D.RelativeMarkedTrace.relativeMarkedTraceTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P] →
+        [T2Space P] →
+          {U : Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold 𝓘(ℝ, Poincare4D.Euclidean4) ∞ P]
+    [T2Space P] {U} {g} {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : Poincare4D.CountableMorseSupplier.OriginalMorseData U g f₀ f₁)
+    (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N),
+    Poincare4D.HCAllStrataCriticalValueContract.RegularEndpoints →
+      ∀ c ∈ Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues F,
+        ∀ {c₃ : ℝ}
+          (D₂ :
+            DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+              Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g),
+          Poincare4D.ActualCommonLevelPair.AdjacentGap U g f₀ f₁ c c₃ →
+            c + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 < c₃ →
+              ∃ ρ A E e a,
+                0 < ρ ∧
+                  (∀ (x : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap)),
+                      ↑(e x) =
+                        E ↑((Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph A) x)) ∧
+                    (∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)), g x ≤ c - A.b → E x = x ∧ E.symm x = x) ∧
+                      (∀ (z : A.cut.adjunction), ↑(a z) = ↑(e ((A.cut.unionHomeomorph ⋯) z))) ∧
+                        (∀ (x : ↑A.cut.lowerSet), g ↑x ≤ c - A.b → ↑(a (A.cut.lowerCopy x)) = ↑x) ∧
+                          (∀ (q : A.cut.cells), ↑(a (A.cut.cellCopy q)) = ↑(e ⟨A.cut.allCellMap q, ⋯⟩)) ∧
+                            ∃ (hℓs : c + A.b / 4 < c + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2),
+                              ∃ lo hi,
+                                ∃ (R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo hi),
+                                  ∃ B ε,
+                                    ∃ (hs :
+                                      c + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 ∈ Icc lo hi)
+                                      (hℓ : c + A.b / 4 ∈ Icc lo hi) (hhi : hi ∈ Icc lo hi) (hε : 0 < ε) (hlo :
+                                      lo < c + A.b / 4 - ε) (hshi :
+                                      c + Poincare4D.ProperMorseHandleAttachment.handleRadius D₂ ^ 2 / 2 < hi),
+                                      Icc lo hi ⊆ Ioo c c₃ ∧
+                                        c - A.b < c + A.b / 4 - ε ∧
+                                          Poincare4D.FramedSphereTransport.HasBandBeltFramedTransport B D₂ hs hi hhi ∧
+                                            Poincare4D.RelativeMarkedTrace.OpenFaceCollar D₂ B ⋯ ∧
+                                              ∃ ψ H,
+                                                Poincare4D.RelativeMarkedTrace.CollarLaws D₂ B (c + A.b / 4) ε hs hℓ ψ ∧
+                                                  (∀ (z : A.cut.adjunction), ↑(H z) = ↑(ψ (a z))) ∧
+                                                    (∀ (x : ↑A.cut.lowerSet),
+                                                        g ↑x ≤ c - A.b → ↑(H (A.cut.lowerCopy x)) = ↑x) ∧
+                                                      (∀ (q : A.cut.cells),
+                                                          ↑(H (A.cut.cellCopy q)) = ↑(ψ (e ⟨A.cut.allCellMap q, ⋯⟩))) ∧
+                                                        (∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D₂),
+                                                            H (a.symm ⟨↑(⋯ ⋯), ⋯⟩) =
+                                                              ⟨↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂ w),
+                                                                ⋯⟩) ∧
+                                                          (∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D₂),
+                                                              H.symm
+                                                                  ⟨↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂
+                                                                        w),
+                                                                    ⋯⟩ =
+                                                                a.symm ⟨↑(⋯ ⋯), ⋯⟩) ∧
+                                                            (∀
+                                                                (w :
+                                                                  Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D₂),
+                                                                Poincare4D.SingleCrossingThickOverlap.domeHandle D₂
+                                                                    (Poincare4D.SingleCrossingThickOverlap.domeBeltSource
+                                                                      D₂ w) =
+                                                                  ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂
+                                                                      w)) ∧
+                                                              ∀ (z : A.cut.adjunction),
+                                                                (↑⋯ ∈ range ⋯ ↔ ↑⋯ ∈ range ⋯) ∧
+                                                                  (↑⋯ ∈ range ⋯ ↔ ↑⋯ ∈ range ⋯)
