@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/OriginalFiniteCenters.lean:19:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f x
+in the target expression
+  False
+
+f : ℂ ≃ₘ[ℝ] ℂ
+R : ℝ
+J : Set ℂ
+hJ : J ⊆ Metric.ball 0 R
+hinv : EqOn (⇑f.symm) id Jᶜ
+x : ℂ
+hx : x ∈ Metric.closedBall 0 R
+hn : f x ∉ Metric.closedBall 0 R
+hnot : f x ∉ J
+h : f.symm (f x) = id (f x)
+he : x = f x
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/OriginalFiniteCenters.lean:25:75: error: Type mismatch: After simplification, term
+  hout
+ has type
+  @EqOn ℂ ℂ (⇑f) id Jᶜ
+but is expected to have type
+  @EqOn ℂ ℂ (⇑f.symm.symm) id Jᶜ

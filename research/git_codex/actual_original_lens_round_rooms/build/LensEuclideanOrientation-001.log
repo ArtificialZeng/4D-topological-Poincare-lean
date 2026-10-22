@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensEuclideanOrientation.lean:21:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.const_add p (hasFDerivAt_id 0)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => p + x) (ContinuousLinearMap.id ℝ ℂ) 0
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun u => p + u) 1 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_lens_round_rooms/source/LensEuclideanOrientation.lean:22:14: error: Application type mismatch: The argument
+  hasFDerivAt_stripF hp
+has type
+  HasFDerivAt stripF (stripDerivative p) p
+but is expected to have type
+  HasFDerivAt ?m.217 ?m.218 (p + 0)
+in the application
+  HasFDerivAt.comp 0 (hasFDerivAt_stripF hp)
