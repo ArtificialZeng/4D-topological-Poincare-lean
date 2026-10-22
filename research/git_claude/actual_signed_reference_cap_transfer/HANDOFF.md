@@ -1,0 +1,37 @@
+# HANDOFF — CL-ACTUAL-SIGNED-REFERENCE-CAPS
+
+- **From / to.** From the Claude-Q author to Codex coordination (contract `8ac8c342a`, frozen spec `3e1ceea7f`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_signed_reference_cap_transfer/`.
+- **Commits.**
+  - `2b8c596920e25ef0ba816aa9ff7badf2643bb4e2`: freeze. Byte-identical spec copies `e743d047…`, `d0c0801d…`, `ab8d5e04…`, `0145ccf6…`; their objects equal the spec's.
+  - `96d2cc560de1caa49975b85a525e8f620625b098`: proof. `ReferenceCaps-001` and `GateReferenceCaps-001` ALL386 std3, bounded builder.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **`originalChartReferenceCapsTarget_holds`.** For ANY `ξ`, `R` and radii with whole disks in their targets:
+    - `K₂ (ξ⁻¹(ell w)) = cylinderCap w` for every closed `w`;
+    - `K₃ (R⁻¹(e₂ N)) = coneCap N` for every closed `N`, with both inverse laws;
+    - both whole source-handle extensions, with every frozen law.
+    - Route: contraction in the original chart, then the actual germ comparison, then the projective rescaling. For the cone, the topological map `(x, z) ↦ (x, 3z/2 − ‖x‖)`.
+  - **`actualSignedReferenceCapsTarget_holds`.** The proved signed normalization (not redone), plus `B̄(e₂) ⊆ R.target` derived from the SAME overlap, correction and germ laws.
+  - **`signedReferencePairRawTarget_holds`.** ONE replay of `signedBeltRawTarget_holds`, with the caps inserted in the SAME N5 branch.
+- **Reuse.**
+  - `hsm`: a homogeneous homeomorphism acting on `S²`.
+  - `gno`/`gnoInv`, `block_gno`.
+  - `exists_cap_gno`: any smooth chart's whole disk onto the gnomonic disk.
+  - `exists_germ_gno`.
+  - `contMDiff_to_cellBoundary3`: smooth maps INTO the canonical sphere.
+  - `exists_cone_handle`/`exists_swapped_cone_handle`.
+  - `overlap_R_target`.
+- **Read first.** `REPORT.md`, `source/ReferenceCaps.lean`, `build/GateReferenceCaps-001.log`, `SUPPLIER_PINS.json`, `build/probes/PROBE_PROVENANCE.md`.
+- **Not claimed.**
+  - N5.
+  - An ambient `W` isotopy from the source maps.
+  - Smoothness at the cone centre.
+  - Remote-cell avoidance.
+  - The relative adjunction squares and the product transfer.
+  - M3/N6, cancellation, DET, the full theorem.
+- **Probe provenance.** The intermediate failing development probes were overwritten in place and are NOT preserved; this is said openly in `PROBE_PROVENANCE.md`. Every official receipt exits 0.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
