@@ -1,0 +1,2 @@
+# Exact parameter correction
+Claude correctly checked the coordinator illustrative constant against the real source: rounding (A.qI p).epsilon = A.b/4, NOT b/8. The old quoted example in TASK is corrected before a new frozen proof target; source FreeFaceLevelIsotopy.lean:221 / RadialSuspension.lean:844. Thus 2epsilon=b/2. kappa^2=3b/4 remains correct. Distinct collar width in old proof is b/16. This does not change the geometric task or any accepted mathematical source. The author should independently derive every equality and freeze faithful types.
