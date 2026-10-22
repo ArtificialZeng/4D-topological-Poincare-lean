@@ -1,3 +1,12 @@
+# Current meridian milestone and actual authors — 2026-10-22T10:15:29.080579+00:00
+
+Claude N4a/N4b is now **scoped verified and merged**: proof686f421ae, report36b4290e, independent review26e0bfb3. ALL90=79new+11N3, official435/std3/safety, zero officialwarnings. This constructs the actual original cut-level tube and local meridian graph under explicit LOCAL transversality. It does **not** prove global singleton incidence N5 or whole normal/framing matching N4d, cancellation N6, or original Poincare.
+
+W11 author has ALREADY received exact next N4c contract21a2392f in the same existing session, input cleared and actual task/supplier read observed. NEW exclusive scope actual_supported_meridian_straightening; vector-valued compact shear with genuine track/domain bounds, wholebeltzero/normalreading/physicalend protection and originalgraph marks. No daily reviewwait. Casson author remains on original seam openness. CLI1 actual derivative frame and branch jet; CLI4 actualglobalK/Hprime have new successful builds and remain live; finalsealed receipts/commits not yet claimed. No duplicate writer, permission/auth/quota block or accountchange.
+
+Original theorem **INCOMPLETE**. Earlier scoped milestones, limitations and live runtime paths below/in monitoring.actual_workers. Percentages not re-estimated from line/declaration counts.
+
+---
 # Latest actual proof and dispatch — 2026-10-22T09:59:46.161115+00:00
 
 Original theorem **INCOMPLETE**. New actual regular-level orientation af8b35bac has now passed independent scoped review18c29ce9 (import12ce0dc1): same native capped W/level atlas, genuine normal derivative split and correct original W→P connectivity;32owned including auditstring +210reference,3acceptedstylewarnings,finalstd3/safety0. It is now L2, not merely author-submitted.

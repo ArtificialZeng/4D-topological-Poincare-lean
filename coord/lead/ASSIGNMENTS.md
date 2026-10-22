@@ -1,3 +1,8 @@
+# Current actual ownership — 2026-10-22T10:15:29.080579+00:00
+
+ClaudeW11: N4c actual supportedmeridian straightening, NEW claude-q/research/git_claude/actual_supported_meridian_straightening, contract21a2392f, received and actually read. Predecessor N4a/N4b sealed/scopedPASS. ClaudeCasson: same original corrected seam, unchanged scope. CLI1PID47049: actual_frame_from_thickening F/B proof; CLI4PID45723: actual_global_source_normalization K/Hprime proof/seal. Both stay isolated; no duplicate dispatch. Internal exact standardfinitepair consumer spec only; no active re-review. Root retains direct actualcut proof/assembly responsibility. DeepSeek/CLI2/CLI3 idle available, not counted as active.
+
+---
 # Actual current authors — 2026-10-22T09:59:46.161115+00:00
 
 CLI1 actual frame-from-thickening, codex/research/git_codex/actual_frame_from_thickening, PID47049, contract78da4097, real read/response ACK. CLI4 global source K, codex-4/research/git_codex/actual_global_source_normalization, PID45723, actual new source and proof activity. Claude Casson corrected seam in existing atlas scope; Claude W11 N4b actual local meridian in existing meridian scope. Four real proof writers, disjoint scopes; root integration/direct-proof checkpoint and next Gprime assembly. Internal reviewer/spec tasks have completed. No DeepSeek/CLI2/CLI3 task currently active. Preserve all author WIP.
