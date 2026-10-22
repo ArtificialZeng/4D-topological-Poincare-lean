@@ -1,3 +1,5 @@
+Dispatch provenance correction: the actual committed task is fa7d8c5f63c1bcf59383d0b8b5cd540409d689a8. The launch prompt accidentally printed 8368bad; that is a root administrative typo, not a source pin. Use this exact file and SOURCE_PINS.json; no task or mathematical hypothesis changes.
+
 # Produce the orientation of the SAME actual proper Morse regular level
 
 Owner CLI1 in /Users/zeng/Lean4D-worktrees/codex, existing session01a15ff2-bd22-7bc2-94f8-0486edd06cf7. NEW exclusive research/git_codex/actual_regular_level_orientation/. Your old full original cut homeomorphism host authorf3e50009a905c34e54af37c8415e7b4fa6578cf0 has independentPASSbb21c33dc (ALL153,28 stylewarnings; no need wait). Preserve sealed old bytes. No Git/foreign writes/new models. Root host commits exact manifest.
