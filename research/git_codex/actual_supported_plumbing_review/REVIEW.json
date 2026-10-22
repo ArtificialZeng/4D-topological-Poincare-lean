@@ -1,0 +1,625 @@
+{
+  "schema": "freedman4d/independent-supported-plumbing-review/v1",
+  "reviewed_at": "2026-10-22T09:15:07.927Z",
+  "verdict": "SCOPED_PASS",
+  "author_commit": "3db263ebafd80b21cf2cd2a11e0aaca20695f27a",
+  "author_scope": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy",
+  "reviewer": "Codex independent review engineer /root/finite_generic_milestone_review; not CLI4 source author",
+  "scope": [
+    "supportedPathTarget and its literal consumer",
+    "sourceRoomTarget with internally constructed positive small-track radius",
+    "actualGSupportedTarget for the same supplied CompatiblePlumbingData G, both actual branches and one common finite radius",
+    "actualGSignedCoreConsumer with separate original determinant signs"
+  ],
+  "semantic_findings": [
+    {
+      "status": "PASS",
+      "source": "source/SupportedPath.lean:14",
+      "finding": "Actual compact local isotopy supplier starts at H_0 = Lambda. The proved open-germ equation is Phi_t(Lambda x) = triangularPath C t x."
+    },
+    {
+      "status": "PASS",
+      "source": "source/SourceRoom.lean:19",
+      "finding": "Psi_t = Lambda^-1 o Phi_t o Lambda; inverse has the same conjugation order with Phi_t^-1. Thus Psi_t p = Lambda^-1(triangularPath C t p) on the open germ."
+    },
+    {
+      "status": "PASS",
+      "source": "dependency_sources/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.lean:31",
+      "finding": "A genuine spacetime cutoff is one on the compact track; its spatially projected compact support lies inside U. The complete time-dependent flow and its inverse fix the complement for every real time. The fixed-axis condition is enforced through a zero vector field, not by an assumed successful normalization."
+    },
+    {
+      "status": "PASS",
+      "source": "source/TrackTube.lean:9",
+      "finding": "Joint continuity, compact Icc time, and the actual zero track produce a positive radius internally; the product max norm bounds the closed polydisk."
+    },
+    {
+      "status": "PASS",
+      "source": "source/SourceRoom.lean:31",
+      "finding": "U = Lambda '' R; Q' = Lambda^-1(Q) is compact inside R; injectivity plus identity off Q' proves both maps preserve R. V intersect R is still an open neighborhood of the selected closed polydisk."
+    },
+    {
+      "status": "PASS",
+      "source": "source/FiniteRooms.lean:10",
+      "finding": "Positive finite minimum handles the empty family by epsilon = 1. Shrinking only core_sub preserves the already built diffeomorphisms, open germs, and support."
+    },
+    {
+      "status": "PASS",
+      "source": "source/ActualGSupported.lean:13",
+      "finding": "Family P.representatives x Bool gives one epsilon for both branches. Actual room membership is proved using preserves before G.left_matches/G.right_matches; G.H, centers, normal forms, changes, delta and rho are unchanged."
+    },
+    {
+      "status": "PASS",
+      "source": "source/ActualSignedCoreConsumer.lean:18",
+      "finding": "Endpoint reflections use each original real normal determinant separately; there is no same-sign assumption and no claimed pair of ambient-X isotopies."
+    },
+    {
+      "status": "PASS",
+      "source": "source/RawSupportedConsumers.lean:11",
+      "finding": "All three expanded consumer types have token streams equal to their frozen raw definitions. Frozen target compilations precede their relevant first core attempts."
+    }
+  ],
+  "evidence": {
+    "author_commit": "3db263ebafd80b21cf2cd2a11e0aaca20695f27a",
+    "selected_records": [
+      {
+        "module": "DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__TimeDependentFlow-001.json",
+        "receipt_sha256": "0f66e17bfb803a1d834e880ba4977930cc0aef533b5d8545f40087a5ca4520ad",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.lean",
+        "source_sha256": "4eec7b539a3d93df35ec2e46b4f2a39c2887bffc6994aaa249e9e7f91ad25ce8",
+        "olean_sha256": "ea70fc5d3bada16cfbed028e05684af8796d847a49e3f29a13cb1550eb9b3f71",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__TimeDependentFlow-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.olean",
+        "warnings": [],
+        "peak_rss_bytes": 2876997632,
+        "exit_code": 0
+      },
+      {
+        "module": "DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__LocalFlowExtension-001.json",
+        "receipt_sha256": "340f3b2d8786cab36d99070d30b5487f7fa41d96d2cf47571f2efe0007727b8e",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.lean",
+        "source_sha256": "8e880f045b4ca462155085c0f1deb084fa7beb178baa756f1416e86c7935f423",
+        "olean_sha256": "38a0261253a525219024cb376da68496113dfbc2a870da142815fc08fb8adf99",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__LocalFlowExtension-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.olean",
+        "warnings": [],
+        "peak_rss_bytes": 2868707328,
+        "exit_code": 0
+      },
+      {
+        "module": "DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__CompactLocalIsotopy-001.json",
+        "receipt_sha256": "067a682d5cfca0bd1e37c5943063b0a665c6299660f8786e98827069325b0577",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.lean",
+        "source_sha256": "14dbf3d68325f5af439ef2fd1e5e2e4545db9c56e469c2baab581e53f3370844",
+        "olean_sha256": "bd6fdc88374fe617ac8ce21c4d0352f8945aeeb0c538fc329862244a97831cf4",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/DifferentialGeometry__Topology__Diffeomorph__CompactLocalIsotopy-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.olean",
+        "warnings": [],
+        "peak_rss_bytes": 2872819712,
+        "exit_code": 0
+      },
+      {
+        "module": "SupportedPlumbingTarget",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SupportedPlumbingTarget-002.json",
+        "receipt_sha256": "c5c8ccf0c3ffbc66dad16cf91f747c271e242d6014ebbe2d14f78fe47f0df8b1",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SupportedPlumbingTarget.lean",
+        "source_sha256": "1baa3c2271d410b90fc35f18e6f963a20bc7b23683825e7bc1888dac14f8312c",
+        "olean_sha256": "d93fa265278a174cb3bab8c97ca63a467f136668e4c219c2c4b162546b5a2956",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPlumbingTarget.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SupportedPlumbingTarget-002.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPlumbingTarget.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4094197760,
+        "exit_code": 0
+      },
+      {
+        "module": "SupportedPath",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SupportedPath-002.json",
+        "receipt_sha256": "f78b4fa43d17e4a279164ab4bd346fa5efb2bac4405ba7f6d9f453222e6d72c4",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SupportedPath.lean",
+        "source_sha256": "97221330e660d01896bbda5d0ae9ec4671af3c7972d23a51a74114d91e9c848c",
+        "olean_sha256": "2e445f7139d7892ba342522fb0401c4771d5b47fb7a42a3aab5b8df527849453",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPath.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SupportedPath-002.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPath.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4114235392,
+        "exit_code": 0
+      },
+      {
+        "module": "TrackTube",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/TrackTube-004.json",
+        "receipt_sha256": "434580e81a89a28ae819491a87f2ab3b1ad59c517030426d9efed87938eb6c0d",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/TrackTube.lean",
+        "source_sha256": "0b8d74e4fcd67bba63813be47c1a4ad344e0a4e5ff1b64deb28bb95c71f41aad",
+        "olean_sha256": "98e65d131fcc4c00efc035573df4d43092a3d0876150bb2e29469d16b8a57694",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/TrackTube.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/TrackTube-004.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/TrackTube.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4120985600,
+        "exit_code": 0
+      },
+      {
+        "module": "SourceRoom",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SourceRoom-002.json",
+        "receipt_sha256": "d346ad5cb539fc4919f26ebf420538c33c1971d3a9669e98bf5f4e262f8f48a7",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/SourceRoom.lean",
+        "source_sha256": "a520462f5ba490f7f772854d90ca0a6f2cb29e8888636ec8584c40cb6476014a",
+        "olean_sha256": "b4584999fca5c07fd4210bffbdd0e3d98505d97a0d0ffcc38c2b8a31333e7476",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SourceRoom.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/SourceRoom-002.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/SourceRoom.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4119969792,
+        "exit_code": 0
+      },
+      {
+        "module": "ActualGSupportedTarget",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualGSupportedTarget-001.json",
+        "receipt_sha256": "1c03336a6d5edaeb45d03b9c4e7e01d5250ee0f2494ba2795b800d8471055d2d",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/ActualGSupportedTarget.lean",
+        "source_sha256": "047d9afa0d022df439e6f88f567ad50453653b6cf60650dc336c8473b372c6dd",
+        "olean_sha256": "28d209bb5e95b03ebdad2db392a906cb3a304706f1b0d24e4420e0289f51cc2e",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupportedTarget.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualGSupportedTarget-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupportedTarget.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4101799936,
+        "exit_code": 0
+      },
+      {
+        "module": "FiniteRooms",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/FiniteRooms-001.json",
+        "receipt_sha256": "063a11472fc7f78d0603fbcbc564896b3a9b6f4a20372909eaa73861ba9d83a8",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/FiniteRooms.lean",
+        "source_sha256": "536ab1dd3435c2dd66e30d661a34c2ab8f775c8d240c95317dc99604d6febc42",
+        "olean_sha256": "e0397c6ea77cc1caaa3545fde21b380766496d40e47614f81949f3f91b81a9eb",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/FiniteRooms.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/FiniteRooms-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/FiniteRooms.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4104962048,
+        "exit_code": 0
+      },
+      {
+        "module": "ActualGSupported",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualGSupported-001.json",
+        "receipt_sha256": "e9b15943486e3afdcacc3ca05a8b4b4e94cdd670751fecd6868c527b50cb1310",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/ActualGSupported.lean",
+        "source_sha256": "13a34eedbed2666e5962e7a42d0bd82c1cdb61d168c77d265402c44057424635",
+        "olean_sha256": "9227ec76b7e4babb74db5c133a9d188db050b16fe53db2620d4ba1df8ad9bc68",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupported.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualGSupported-001.log",
+        "log_sha256": "dfa4fb36a5f90ffcb37f879e9f9e6754a8d0a85a8474b2d933a203c5fbc0e942",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupported.olean",
+        "warnings": [
+          "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/ActualGSupported.lean:16:2: warning: Try this: "
+        ],
+        "peak_rss_bytes": 4090773504,
+        "exit_code": 0
+      },
+      {
+        "module": "RawSupportedConsumers",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/RawSupportedConsumers-001.json",
+        "receipt_sha256": "3c8973a4534ee871f8c238884a55f5583552ca652f957aee976b06dd7ac46d59",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/RawSupportedConsumers.lean",
+        "source_sha256": "40dfba8e74a3b73f8907e04d28a9bb8b490d69d6271a6fbe9b6be0743932086a",
+        "olean_sha256": "e3cf7114434d26227f42f1577023135813f658914864d9690a2ebac10f67b51e",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/RawSupportedConsumers.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/RawSupportedConsumers-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/RawSupportedConsumers.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4077551616,
+        "exit_code": 0
+      },
+      {
+        "module": "ActualSignedCoreConsumer",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualSignedCoreConsumer-001.json",
+        "receipt_sha256": "ffaa129c6d2556b76e00391473dd608417036843f3811a8755403e50457a5486",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/ActualSignedCoreConsumer.lean",
+        "source_sha256": "4aa39cb87bb8ef8621a8cebb16b00ca078abed95ca0bd261750b9e5974084a35",
+        "olean_sha256": "6f8c4615fb9a7b774101785e1b26a4bb1f47b35a60c1872113df1d39ec8e71ce",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualSignedCoreConsumer.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/ActualSignedCoreConsumer-001.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/ActualSignedCoreConsumer.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4090871808,
+        "exit_code": 0
+      },
+      {
+        "module": "AuditSourceRoom",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditSourceRoom-001.json",
+        "receipt_sha256": "90783725483fc630259f95024e02774a090f4e266c79d21d92828b880f281969",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/AuditSourceRoom.lean",
+        "source_sha256": "9fc1b0a4ec13c1aa2e63fd4f45296900c54bbe114757605e7c245a5a2f6965d1",
+        "olean_sha256": "52dae38051d1e59ef26a66f6ae8919a58fe048bbaeedc9b5d7d7ff3384339c8f",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSourceRoom.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditSourceRoom-001.log",
+        "log_sha256": "c97b8855a4477d2f7d9a3852ea024e7615e95e378046cf09e7436ced84d20545",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSourceRoom.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4420075520,
+        "exit_code": 0
+      },
+      {
+        "module": "AuditSupportedPath",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditSupportedPath-001.json",
+        "receipt_sha256": "1a71ad0ec2d51c12a1f0088e1f1cb86aee1b880840489d68e88a9c8a652c4029",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/AuditSupportedPath.lean",
+        "source_sha256": "7421f3f9660a9cc73a0aedd70349a9d7ad85bf7b18964ccc7d3cf279ece4664e",
+        "olean_sha256": "ebbb0dbc9538f840fb7a51868814db969c725b9925af6a23a4b02c0f72fc144e",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSupportedPath.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditSupportedPath-001.log",
+        "log_sha256": "cd686dc7f56e844e7ce9ec173e1dc4aa4fc4c69629d987f0a5a7cc18da9eab52",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSupportedPath.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4419796992,
+        "exit_code": 0
+      },
+      {
+        "module": "AuditActualSupportedRooms",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditActualSupportedRooms-001.json",
+        "receipt_sha256": "72fac8a90b29e67f1e1be28050edb054e5bb79705b5ffa594fb93303fcc17c34",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/source/AuditActualSupportedRooms.lean",
+        "source_sha256": "cc1858b952f1371cdb8ac8648b673678ed3a5e66a09aeaa6ce1c2253c8a5b87a",
+        "olean_sha256": "930510b50e475da0099ecad8d73e560b394afd8ae466c2a93c2196af31569297",
+        "object": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditActualSupportedRooms.olean",
+        "log": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/build/AuditActualSupportedRooms-001.log",
+        "log_sha256": "25ff7a9b83ffc0c6080f2521e58c8dd96f8f2b1fa689ed773aa43f6df12f4783",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/objects/AuditActualSupportedRooms.olean",
+        "warnings": [],
+        "peak_rss_bytes": 4418093056,
+        "exit_code": 0
+      }
+    ],
+    "direct_suppliers": [
+      {
+        "module": "TriangularPath",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/TriangularPath.lean",
+        "source_sha256": "f315fb70671bee3543203da200952d0bfdeab04dae6402da67e1faf8feaf0d31",
+        "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularPath-source.lean",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/build/TriangularPath-002.json",
+        "receipt_sha256": "e973876819c43a78e33c781c3bf223e7f059337a90b25c62934c405412e31a93",
+        "receipt_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularPath-receipt.json",
+        "olean": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/objects/TriangularPath.olean",
+        "olean_sha256": "8cdab157a779eda531247bfd97d9221bf4e34d328c9d978013ffbe0deb0104f9",
+        "olean_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularPath-olean.olean",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/objects/TriangularPath.olean"
+      },
+      {
+        "module": "TriangularIsotopyTarget",
+        "source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/source/TriangularIsotopyTarget.lean",
+        "source_sha256": "9e644fb5b8e86dfeb37b11bc468e4083fc5452732741ea888c7fcf1e9dc7de29",
+        "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularIsotopyTarget-source.lean",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/build/TriangularIsotopyTarget-001.json",
+        "receipt_sha256": "15833c27deaf1875d012348877a4e999c003b22741e4410b2ba9e379e5bbb23a",
+        "receipt_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularIsotopyTarget-receipt.json",
+        "olean": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/objects/TriangularIsotopyTarget.olean",
+        "olean_sha256": "0caa616e574d4637e6b67c6730bb5418f43956deec65fbd7101c792f84dcce1d",
+        "olean_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularIsotopyTarget-olean.olean",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_triangular_plumbing_isotopy/objects/TriangularIsotopyTarget.olean"
+      },
+      {
+        "module": "GlobalPlumbingTarget",
+        "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingTarget.lean",
+        "source_sha256": "b3771ab911617a79637a14a96d304b395bb89fc68f8dd938538b13d5d7c7521a",
+        "source_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/GlobalPlumbingTarget-source.lean",
+        "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/build/GlobalPlumbingTarget-002.json",
+        "receipt_sha256": "f5b9013530762789a1cb08f77cd26f9f1f091b9fab5efa92c60d7d5ffdfff0c9",
+        "receipt_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/GlobalPlumbingTarget-receipt.json",
+        "olean": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/objects/GlobalPlumbingTarget.olean",
+        "olean_sha256": "6fb9173d3d77fb15773e86db46da28d4e23ab065a460a6ee02ab09d31b38ded8",
+        "olean_snapshot": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/GlobalPlumbingTarget-olean.olean",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/objects/GlobalPlumbingTarget.olean"
+      }
+    ],
+    "unchanged_DG_sources": [
+      {
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.lean",
+        "sha256": "14dbf3d68325f5af439ef2fd1e5e2e4545db9c56e469c2baab581e53f3370844",
+        "compiled_source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.lean"
+      },
+      {
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.lean",
+        "sha256": "8e880f045b4ca462155085c0f1deb084fa7beb178baa756f1416e86c7935f423",
+        "compiled_source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.lean"
+      },
+      {
+        "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.lean",
+        "sha256": "4eec7b539a3d93df35ec2e46b4f2a39c2887bffc6994aaa249e9e7f91ad25ce8",
+        "compiled_source": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_sources/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.lean"
+      }
+    ],
+    "literal_consumers": [
+      [
+        "supportedPathTarget",
+        "rawSupportedPathConsumer"
+      ],
+      [
+        "sourceRoomTarget",
+        "rawSourceRoomConsumer"
+      ],
+      [
+        "actualGSupportedTarget",
+        "rawActualGSupportedConsumer"
+      ]
+    ],
+    "audit": {
+      "count": 97,
+      "private": 4,
+      "internal": 18,
+      "module_counts": {
+        "DifferentialGeometry.Topology.Diffeomorph.TimeDependentFlow": 27,
+        "DifferentialGeometry.Topology.Diffeomorph.LocalFlowExtension": 3,
+        "DifferentialGeometry.Topology.Diffeomorph.CompactLocalIsotopy": 4,
+        "SupportedPlumbingTarget": 36,
+        "SupportedPath": 3,
+        "TrackTube": 4,
+        "SourceRoom": 5,
+        "ActualGSupportedTarget": 2,
+        "FiniteRooms": 7,
+        "ActualGSupported": 1,
+        "RawSupportedConsumers": 3,
+        "ActualSignedCoreConsumer": 2
+      }
+    },
+    "selected_warnings": 1,
+    "git_bound_files": 83,
+    "selected_uncommitted_files": [
+      "research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/LocalFlowExtension.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Topology/Diffeomorph/TimeDependentFlow.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/GlobalPlumbingTarget-olean.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularIsotopyTarget-olean.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularPath-olean.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupported.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/ActualGSupportedTarget.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/ActualSignedCoreConsumer.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/AuditActualSupportedRooms.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSourceRoom.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/AuditSupportedPath.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/FiniteRooms.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/RawSupportedConsumers.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/SourceRoom.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPath.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/SupportedPlumbingTarget.olean",
+      "research/git_codex/actual_supported_plumbing_isotopy/objects/TrackTube.olean"
+    ],
+    "selected_metadata": {
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/archive/750950a7aee36c3c37609d776911e0e1a9e64cf99d1fdc18c8316bc24cebe66f.json": "750950a7aee36c3c37609d776911e0e1a9e64cf99d1fdc18c8316bc24cebe66f",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularPath-receipt.json": "e973876819c43a78e33c781c3bf223e7f059337a90b25c62934c405412e31a93",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/TriangularIsotopyTarget-receipt.json": "15833c27deaf1875d012348877a4e999c003b22741e4410b2ba9e379e5bbb23a",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/GlobalPlumbingTarget-receipt.json": "f5b9013530762789a1cb08f77cd26f9f1f091b9fab5efa92c60d7d5ffdfff0c9",
+      "research/git_codex/actual_supported_plumbing_isotopy/VERIFICATION.json": "f21eafffe209aa4a46e770f12c0bb5267a9f6bd1f68731bb85f26b2e7d069c91",
+      "research/git_codex/actual_supported_plumbing_isotopy/RECEIPTS.json": "26e3592de452ae63e33511aa78d4fe1b34d3fd48517f81ca51281d139f97dbfa",
+      "research/git_codex/actual_supported_plumbing_isotopy/CP1_SUPPORTED_PATH.json": "3b72d3c53c10c918e68a1b958ef6ab3dc80bb147434b019a54dcfc96f46035d3",
+      "research/git_codex/actual_supported_plumbing_isotopy/CP2_SOURCE_ROOM.json": "2e142f5a9d5d717a7755139bca005f6d3119308dc432dc0af5b4b0e188986be4",
+      "research/git_codex/actual_supported_plumbing_isotopy/CP3_ACTUAL_FINITE_G.json": "75e606a6bbd9e0f34f6de32cde2331c270305978b960c2b11adb36d0c644b2b4",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/frozen-target.json": "7c3c48d6a59c2836b075ba9a8d2bb42324208da76bf6b0111501439bdbc9e9a8",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/frozen-g-target.json": "03cf5bea68d0f8b7ba022a084a83cb0e7ed28ad1752286326336a0782b2b0290",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/toolchain.json": "b4cc3ba0cabe842a1cb921567e6b621d630f9d2269960c542cb1f94a059a513c",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/reference-inputs.json": "43ce41d9fc90f9fc19c87930842c92fb1d30b4de2d2d96d836c8b4dfb7f178e3",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/upstream-snapshot/SOURCE_PINS.json": "a217464f55fa7fe8132230188cca5945c2dfa7b2e9a95c4110867b36a99dc1c5",
+      "research/git_codex/actual_supported_plumbing_isotopy/environment/dependency-namespace-view.json": "b6ac09de6be5a151bd549cd72caf7f455430d2a16fecc0685d1a01ccaa12a1be"
+    },
+    "history": [
+      {
+        "receipt": "ActualGSupported-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 1
+      },
+      {
+        "receipt": "ActualGSupportedTarget-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "ActualSignedCoreConsumer-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "AuditActualSupportedRooms-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "AuditSourceRoom-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "AuditSupportedPath-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "DifferentialGeometry.Topology.Diffeomorph.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "DifferentialGeometry__Topology__Diffeomorph__CompactLocalIsotopy-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "DifferentialGeometry__Topology__Diffeomorph__LocalFlowExtension-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "DifferentialGeometry__Topology__Diffeomorph__TimeDependentFlow-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "FiniteRooms-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "RawSupportedConsumers-001.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SourceRoom-001.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SourceRoom-002.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SupportedPath-001.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SupportedPath-002.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SupportedPlumbingTarget-001.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "SupportedPlumbingTarget-002.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "TrackTube-001.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "TrackTube-002.json",
+        "exit_code": 1,
+        "watchdog": null,
+        "warnings": 0
+      },
+      {
+        "receipt": "TrackTube-003.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 6
+      },
+      {
+        "receipt": "TrackTube-004.json",
+        "exit_code": 0,
+        "watchdog": null,
+        "warnings": 0
+      }
+    ],
+    "freezes": [
+      {
+        "freeze": "frozen-target.json",
+        "compiled_at": "2026-10-22T08:36:49.556071+00:00",
+        "frozen_at": "2026-10-22T08:37:30.165319+00:00",
+        "first_core_attempt": "2026-10-22T08:37:30.208358+00:00"
+      },
+      {
+        "freeze": "frozen-g-target.json",
+        "compiled_at": "2026-10-22T08:48:11.604463+00:00",
+        "frozen_at": "2026-10-22T08:48:11.638801+00:00",
+        "first_core_attempt": "2026-10-22T08:49:02.363795+00:00"
+      }
+    ],
+    "lower_DG_first_resolution": [
+      {
+        "module": "DifferentialGeometry.Analysis.ODE.Flow.CompactSupport",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Analysis/ODE/Flow/CompactSupport.olean",
+        "namespace_alias": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Analysis",
+        "namespace_alias_target": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_normal_frame/dependency_objects/DifferentialGeometry/Analysis",
+        "resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/research/parallel_codex/proper_morse_handle_charts/reference-objects/DifferentialGeometry/Analysis/ODE/Flow/CompactSupport.olean",
+        "object_sha256": "bbbd34d1b3afa2da47b71051a8a50dca3ac6a2aa87c06028aacfc1d94089f034"
+      },
+      {
+        "module": "DifferentialGeometry.Analysis.Calculus.Cutoff.Compact",
+        "first_resolution": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Analysis/Calculus/Cutoff/Compact.olean",
+        "namespace_alias": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_supported_plumbing_isotopy/dependency_objects/DifferentialGeometry/Analysis",
+        "namespace_alias_target": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_global_normal_frame/dependency_objects/DifferentialGeometry/Analysis",
+        "resolved_path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/.lake/build/lib/lean/DifferentialGeometry/Analysis/Calculus/Cutoff/Compact.olean",
+        "object_sha256": "7976c670f679af6cf0b57ef431df76a48fe92c976613d301b7077fce77222401"
+      }
+    ],
+    "history_totals": {
+      "attempts": 22,
+      "successes": 16,
+      "failures": 6,
+      "watchdog_kills": 0
+    },
+    "standard_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "safety_rejections_checked": [
+      "owned axiom",
+      "unsafe",
+      "partial",
+      "implementedBy"
+    ],
+    "audit_modules_introduce_declarations": 0,
+    "objects_storage_note": "18 selected local object/snapshot files are excluded from the Git tree. Their existing bytes were verified against Git-bound receipt/manifest hashes. This is source/evidence Git binding plus current object-byte verification, not a claim that binary banks were committed.",
+    "all_bank_hash_or_recompile": false,
+    "fresh_Lean_invocations": 0
+  },
+  "administrative_note": "The author's phrase 'Dispatch reported by the human' is inaccurate: root Codex dispatched under user authority. This correction has no mathematical effect and does not change author source.",
+  "limitations": [
+    "Requires the exact existing original CompatiblePlumbingData G; does not construct that prior packet in this scope.",
+    "No coherent global source/quotient assembly or complete relative original outer-port collar comparison is proved here.",
+    "No equivalence of arbitrary left/right signs, global smooth dependence on the parameter C, or two independent ambient-X isotopies is inferred.",
+    "Standard FiniteKinkPorts positions, marked rounded block comparison, genuine framing-zero, embedded/disjoint Whitney/DET, cancellation, and full original theorem remain open.",
+    "Existing lower dependency library is reused; only selected source/object/receipt bindings and first-resolution paths were checked."
+  ],
+  "human_full_original_semantics": "NOT_REVIEWED",
+  "original_theorem_complete": false,
+  "mathematical_defects_found": [],
+  "writes": [
+    "REPORT.md",
+    "REVIEW.json"
+  ]
+}
