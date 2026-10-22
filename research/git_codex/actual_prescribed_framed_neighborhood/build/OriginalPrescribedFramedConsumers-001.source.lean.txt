@@ -1,0 +1,6 @@
+import RawOriginalPrescribedFramedConsumer
+namespace Poincare4D.ActualPrescribedFramedNeighborhood
+theorem originalPrescribedFramedConditionalFinal : originalPrescribedFramedConditionalTarget :=
+  rawOriginalPrescribedFramedConditionalConsumer
+end Poincare4D.ActualPrescribedFramedNeighborhood
+#print axioms Poincare4D.ActualPrescribedFramedNeighborhood.originalPrescribedFramedConditionalFinal

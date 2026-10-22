@@ -1,0 +1,5 @@
+import RawPrescribedFramedEmbeddedConsumer
+namespace Poincare4D.ActualPrescribedFramedNeighborhood
+theorem prescribedFramedEmbeddedFinal : prescribedFramedEmbeddedTarget := rawPrescribedFramedEmbeddedConsumer
+end Poincare4D.ActualPrescribedFramedNeighborhood
+#print axioms Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedEmbeddedFinal

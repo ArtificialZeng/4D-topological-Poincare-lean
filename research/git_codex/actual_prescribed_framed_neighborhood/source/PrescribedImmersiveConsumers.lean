@@ -1,0 +1,5 @@
+import RawPrescribedFramedImmersiveConsumer
+namespace Poincare4D.ActualPrescribedFramedNeighborhood
+theorem prescribedFramedImmersiveFinal : prescribedFramedImmersiveTarget := rawPrescribedFramedImmersiveConsumer
+end Poincare4D.ActualPrescribedFramedNeighborhood
+#print axioms Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveFinal
