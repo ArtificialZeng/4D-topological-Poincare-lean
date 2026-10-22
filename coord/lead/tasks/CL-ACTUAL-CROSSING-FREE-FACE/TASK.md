@@ -1,0 +1,17 @@
+# Actual crossing free-face level from its real formula
+
+Owner Claude W11 existing Desktop session, worktree /Users/zeng/Lean4D-worktrees/claude-q branch agent/claude-q. NEW exclusive scope research/git_claude/actual_crossing_free_face/. Previous actual_relative_marked_trace at9e85e98b4 ALL82 complete; preserve whole scope. Existing Casson author in claude is separate/live.
+
+## Exact first unresolved consumer
+Your frozen CrossingFreeFaceLevel in actual_relative_marked_trace/source/RelativeMarkedFaceTarget.lean names the real L2c-i gap. Prove it for the ACTUAL e=E∘controlledAllStrataPastingHomeomorph A chosen by the existing original-data producer, and actual interior index2 p. Retain SAME OriginalMorseData/F/hends/g/sublevels/bottom-top identities/c/c' and η choice from your preceding raw producer. Output actual ρ,A,E,e,a with all old producer equations/deep/physical-end laws AND full outgoing level on EVERY q in cutFreeFace F c p. Do not claim arbitrary e has this property. If useful first prove exact local rounded-initial value of P on the original cut-cell free face, then actual suspension E transports that value to c+A.b/4. Target freeze/actual compilation before Core.
+
+## Bounded precise source list
+1. Your RelativeMarkedFaceTarget/RelativeMarkedTraceTarget/report and all real source inputs at9e85e98b4/855cd1050.
+2. /Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/{ControlledInteriorFace,ControlledInteriorLiteralPair,ControlledAllLocalPairs,ControlledAllPasting,ActualRelativeAllCellAttachment}.lean. Actual exports ALREADY include controlledInteriorLiteralPair_apply and controlledAllStrataPastingHomeomorph_on_region: use explicit composite, not an abstract claim no chart law exists.
+3. ActualNativeInteriorPair/OriginalInteriorCell.lean and all_strata_common_cut_attachment/InteriorCommonCut.lean for SAME interiorParameters, interiorCellPhysical. Follow only named directly-needed imports for actualCutPhysicalHomeomorph, actualCutHomeomorph and actualJointUpperTransportFixingDeep. Inspect actual value law through E and actual source free-face coordinates.
+
+## Critical semantic requirements
+No invariance-of-domain oracle, no desired face/trace/normal correction certificate as premise, no definition of source marking via output inverse. Do not change old frozen Targets. If raw cutFreeFace was misidentified (e.g. its rim/source scaling does not land in actual outgoing frontier), produce exact counterexample or derivation for this ORIGINAL map; a concrete invalid spec is progress and must be recorded. Do not strengthen hypotheses to assume the desired equality. Normal-coordinate correction (L2c-ii) is NEXT only after actual level confinement, then full forward/inverse open collar formula rather than set-only assertion. No demand to fix entire old lower/handle; only actual deep cut.
+
+## Standard workflow / autonomy
+You are a core proof engineer. Independently design the proof within this exact consumer. Do not pause for routine root acceptance; commit actual Target then compiled nontrivial Core with official435 and all-owned/private/generated std3/safety, expanded original consumer, source/log/object receipts and failures. Ordinary project operations already authorized, no global security changes/paidAPI/push/new models/foreign edits. No M3/Whitney/DET/product/original theorem completion claimed. If genuine false-spec defect, seal precise evidence and handoff, not an unsourced impossibility claim. Root handles other lanes, no need rescan whole repo.
