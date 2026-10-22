@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:22:28: error(lean.unknownIdentifier): Unknown identifier `mem_trivializationAt_proj_source`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:25:27: error(lean.unknownIdentifier): Unknown identifier `continuous_proj`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:24:18: error: Application type mismatch: The argument
+  OpenPartialHomeomorph.continuousAt e.toOpenPartialHomeomorph
+    ((Trivialization.mem_source e).mpr (mem_baseSet_trivializationAt F E p.proj))
+has type
+  ContinuousAt (↑e.toOpenPartialHomeomorph) p
+but is expected to have type
+  ContinuousAt ?m.127 (((fun b => ⟨b, s b⟩) ∘ ?m.141) ?m.142)
+in the application
+  ContinuousAt.comp
+    (OpenPartialHomeomorph.continuousAt e.toOpenPartialHomeomorph
+      ((Trivialization.mem_source e).mpr (mem_baseSet_trivializationAt F E p.proj)))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:38:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNormalQuotientBundle.nativeQuotient_continuous`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:41:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNormalQuotientBundle.nativeQuotient_surjective`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:53:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (((fun z => d ↑z) *ᵖ (TangentSpace JFour)) p.proj) (TangentSpace JFour (d ↑p.proj)) ?m.57
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:55:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNormalQuotientBundle.tangentSection_continuous`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:69:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:72:26: error: Application type mismatch: The argument
+  f
+has type
+  C(↑S, X)
+of sort `Type` but is expected to have type
+  Type ?u.98
+of sort `Type (?u.98 + 1)` in the application
+  @VectorBundle.pullback f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:71:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:73:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (TotalSpace (EuclideanSpace ℝ (Fin 4)) fun z => TangentSpace JFour (d ↑z))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:78:2: error: Tactic `apply` failed: could not unify the conclusion of `TotalSpace.ext rfl`
+  ?m.35 = ?m.35
+with the goal
+  nativeQuotient d S (tangentTranslate d S a p) = nativeQuotient d S p
+
+Note: The full type of `TotalSpace.ext rfl` is
+  TotalSpace.snd ?m.35 ≍ TotalSpace.snd ?m.35 → ?m.35 = ?m.35
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+a : ℂ
+p : NativePullback d S
+⊢ nativeQuotient d S (tangentTranslate d S a p) = nativeQuotient d S p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:94:67: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  AddCommGroup (((fun z => d ↑z) *ᵖ (TangentSpace JFour)) p.proj)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:97:41: error(lean.invalidField): Invalid field `mp`: The environment does not contain `Function.mp`, so it is not possible to project the field `mp` from an expression
+  Submodule.Quotient.eq
+of type
+  ∀ (p : Submodule ?m.203 ?m.204) {x y : ?m.204}, Submodule.Quotient.mk x = Submodule.Quotient.mk y ↔ x - y ∈ p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalQuotientTopology.lean:83:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNormalQuotientBundle.nativeQuotient_open`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualNormalQuotientBundle.nativeQuotient_open' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

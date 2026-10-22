@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:91:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (300000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:108:4: error: (kernel) unknown constant 'Poincare4D.ActualNormalQuotientBundle.normalPretrivialization_symm_continuous'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:108:4: error: (kernel) unknown constant 'Poincare4D.ActualNormalQuotientBundle.normalPretrivialization_symm_continuous'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:122:9: error: (kernel) application type mismatch
+  { linear := Pretrivialization.IsLinear.linear }
+argument has type
+  ∀ b ∈ (normalPretrivialization hd C S).baseSet,
+    IsLinearMap ℝ fun x_1 => (↑(normalPretrivialization hd C S) ⟨b, x_1⟩).2
+but function has type
+  (∀ b ∈ (normalTrivialization hd C S).baseSet, IsLinearMap ℝ fun x_1 => (↑(normalTrivialization hd C S) ⟨b, x_1⟩).2) →
+    Trivialization.IsLinear ℝ (normalTrivialization hd C S)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:134:8: error: (kernel) let-declaration type mismatch 'hm'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:168:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (z, a)
+in the target expression
+  (fun z => ↑e.symm (z, a)) z ∈ f.source
+
+X : Type
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : T2Space X
+inst✝³ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝² : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+e f : Trivialization ℂ TotalSpace.proj
+inst✝¹ : Trivialization.IsLinear ℝ e
+inst✝ : Trivialization.IsLinear ℝ f
+a : ℂ
+hi : ContinuousOn (fun z => ↑e.symm (z, a)) e.baseSet
+z : ↑S
+hz : z ∈ e.baseSet ∩ f.baseSet
+⊢ (fun z => ↑e.symm (z, a)) z ∈ f.source
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/NormalBundleAtlas.lean:172:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (z, a)
+in the target expression
+  (fun x => ↑(Trivialization.coordChangeL ℝ e f x) a) z = (fun x => (↑f (↑e.symm (x, a))).2) z
+
+X : Type
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : T2Space X
+inst✝³ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝² : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+e f : Trivialization ℂ TotalSpace.proj
+inst✝¹ : Trivialization.IsLinear ℝ e
+inst✝ : Trivialization.IsLinear ℝ f
+a : ℂ
+hi : ContinuousOn (fun z => ↑e.symm (z, a)) e.baseSet
+hh : ContinuousOn (fun z => ↑f (↑e.symm (z, a))) (e.baseSet ∩ f.baseSet)
+z : ↑S
+hz : z ∈ e.baseSet ∩ f.baseSet
+⊢ (fun x => ↑(Trivialization.coordChangeL ℝ e f x) a) z = (fun x => (↑f (↑e.symm (x, a))).2) z

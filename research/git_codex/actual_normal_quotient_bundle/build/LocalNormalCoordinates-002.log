@@ -1,0 +1,118 @@
+PHASE quotientCoordinates
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:25:8: error: Type mismatch
+  fun a => Submodule.Quotient.mk ((normalColumn E) a)
+has type
+  (a : ℂ) → V ⧸ ?m.160 a
+but is expected to have type
+  ℂ ≃ₗ[ℝ] V ⧸ (↑A).range
+PHASE quotientCoordinates done
+PHASE pointwise algebra done
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:75:2: error: Type mismatch
+  Eq.symm (congrArg (fun L => L a) heq)
+has type
+  (ContinuousLinearMap.inl ℝ ℂ ℂ) a =
+    (mfderiv% ↑C.chart.toPartialEquiv (d (x + (z - x))) ∘SL mfderiv% d (x + (z - x))) a
+but is expected to have type
+  (a, 0) = D ((mfderiv% d z) a)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:74:13: warning: This simp argument is unused:
+  add_sub_cancel
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only at heq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:80:2: error: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+PHASE patch splitting done
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:89:67: error(lean.unknownIdentifier): Unknown identifier `patchCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:89:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (↑p.proj - x ∈ ball 0 C.radius)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:90:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (↑p.1 - x ∈ ball 0 C.radius)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:90:63: error(lean.unknownIdentifier): Unknown identifier `patchCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:98:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:99:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:95:15: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+x : ℂ
+hd : ContMDiff IPlane JFour ∞ d
+C : ImmersionChart d x
+S : Set ℂ
+p : TotalSpace ℂ (NormalFiber d S)
+hp : ↑p.proj - x ∈ ball 0 C.radius
+⊢ ⟨p.proj, sorry⟩ = p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:102:27: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:103:15: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:100:16: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+x : ℂ
+hd : ContMDiff IPlane JFour ∞ d
+C : ImmersionChart d x
+S : Set ℂ
+z : ↑S
+a : ℂ
+hp : ↑z - x ∈ ball 0 C.radius ∧ a ∈ univ
+⊢ (z, sorry) = (z, a)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:99:15: warning: This simp argument is unused:
+  dif_pos hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearEquiv.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:99:26: warning: This simp argument is unused:
+  ContinuousLinearEquiv.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dif_pos hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:103:15: warning: This simp argument is unused:
+  dif_pos hp.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearEquiv.apply_symm_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:103:28: warning: This simp argument is unused:
+  ContinuousLinearEquiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [dif_pos hp.1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:115:65: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:116:7: error(lean.unknownIdentifier): Unknown identifier `patchCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_normal_quotient_bundle/source/LocalNormalCoordinates.lean:115:16: warning: declaration uses `sorry`
