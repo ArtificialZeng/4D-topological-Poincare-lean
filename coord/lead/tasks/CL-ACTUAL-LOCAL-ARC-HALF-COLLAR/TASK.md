@@ -1,0 +1,9 @@
+# Actual original local-arc inward half-collar
+
+Owner: SAME existing Claude Casson author; worktree /Users/zeng/Lean4D-worktrees/claude, agent/claude. Continue ONLY new modules in research/git_claude/actual_three_stage_smooth_atlas. Preserve all frozen/sealed sources and existing author WIP. Previous outside-seam atlas f5b2c1cb2/report7d6e0752d is immediately usable.
+
+Read SPEC.md. Immediate packet ONLY actual parent half-collar over any original interior local-arc point, with the full SAME attaching map at depth zero, actual original-parent open embedding, interior positive-depth formula, and proved continuous inverse/smooth positive-depth coordinate expressions. Freeze the precise raw Lean statement before proof. Do not assume a collar, inverse validity, smoothness, or successful chart. Printed regularization formulas are candidates requiring proof. Treat all graph/max kinks, actual domain/phase bounds, and the SAME full normal coordinate. Full seam gluing, junctions and global atlas are successors, not conditions to finish this packet.
+
+Mathematical source: explicit collar regularization of the existing finite Casson attaching quotient, with each exact existing definition and formula in SPEC.md. Consumer: the unchanged frozen seamAtlasTarget and the genuine three-stage immersed-cap route. No embedded cap/DET/wholePoincare claim.
+
+Actual official4.35 compilation; all owned std3/private/generated safety and exact raw consumer, original datum/no-success-premise audit, source/object and attempt receipts. Preserve failed attempts. Commit exact owned paths with final handoff. No full-library rebuild or ordinary review wait. No other author worktrees, no public push, no account/permission settings. If a formula/spec has a real defect, record the exact defect and repair the producer geometry without weakening the target or adding the desired conclusion as input.
