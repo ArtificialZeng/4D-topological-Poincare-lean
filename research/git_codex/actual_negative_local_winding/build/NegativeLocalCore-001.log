@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_negative_local_winding/source/NegativeLocalCore.lean:36:4: error: Type mismatch: After simplification, term
+  hrR
+ has type
+  r < R
+but is expected to have type
+  |r| < R
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_negative_local_winding/source/NegativeLocalCore.lean:59:24: error: unsolved goals
+f : ℂ → ℂ
+p : ℂ
+R : ℝ
+A : ℂ ≃L[ℝ] ℂ
+hR : 0 < R
+hcont : ContinuousOn f (ball p R)
+hz : f p = 0
+hd : HasFDerivAt f (↑A) p
+hdet : LinearMap.det ↑↑A < 0
+δ : ℝ
+hδ : 0 < δ
+herr : ∀ (v : ℂ), 0 < ‖v‖ → ‖v‖ < δ → ‖f (p + v) - A v‖ < ‖A v‖
+ε : ℝ := ⋯
+hmR : min R δ ≤ R
+hmδ : min R δ ≤ δ
+hmpos : 0 < min R δ
+hepos : 0 < ε
+heR : ε < R
+r : ℝ
+hr : 0 < r
+hre : r < ε
+hrR : r < R
+hrδ : r < δ
+g : Circle → ℂ := ⋯
+hg : Continuous g
+hgR : ∀ (z : Circle), g z ∈ ball p R
+hfc : Continuous fun z => f (g z)
+he : ∀ (z : Circle), ‖f (g z) - A (↑r * ↑z)‖ < ‖A (↑r * ↑z)‖
+hfn : ∀ (z : Circle), f (g z) ≠ 0
+hAn : ∀ (z : Circle), A (↑r * ↑z) ≠ 0
+c : C(Circle, Punctured) := ⋯
+l : C(Circle, Punctured) := ⋯
+⊢ Continuous fun x => (1 - ↑x.1) • (f (g x.2) - A (↑r * ↑x.2)) + A (↑r * ↑x.2)
