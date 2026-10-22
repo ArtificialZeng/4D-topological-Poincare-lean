@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/NativeFrameOrientationAlgebra.lean:28:72: error(lean.invalidField): Invalid field `ne_zero`: The environment does not contain `Function.ne_zero`, so it is not possible to project the field `ne_zero` from an expression
+  LinearEquiv.isUnit_det ↑D
+of type
+  ∀ (v v' : Module.Basis ?m.144 ℝ NativeFour), IsUnit ((LinearMap.toMatrix v v') ↑↑D).det
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/NativeFrameOrientationAlgebra.lean:61:86: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+t : ℝ
+ht : t ∈ Icc 0 1
+hc :
+  LinearMap.det (↑↑euclideanCoordinates4 ∘ₗ ↑↑(rightNativeFrame E t ht) ∘ₗ ↑(↑euclideanCoordinates4).symm) =
+    LinearMap.det ↑↑(rightNativeFrame E t ht)
+v : R4
+⊢ euclideanCoordinates4 (WithLp.toLp 2 v) = v
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/NativeFrameOrientationAlgebra.lean:66:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑euclideanCoordinates4 ∘ₗ ↑↑(rightNativeFrame E t ht) ∘ₗ ↑↑euclideanCoordinates4.symm
+in the target expression
+  LinearMap.det (↑↑euclideanCoordinates4 ∘ₗ ↑↑(rightNativeFrame E t ht) ∘ₗ ↑(↑euclideanCoordinates4).symm) =
+    LinearMap.det ↑↑(rightNativeFrame E t ht)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+t : ℝ
+ht : t ∈ Icc 0 1
+hc :
+  LinearMap.det (↑↑euclideanCoordinates4 ∘ₗ ↑↑(rightNativeFrame E t ht) ∘ₗ ↑(↑euclideanCoordinates4).symm) =
+    LinearMap.det ↑↑(rightNativeFrame E t ht)
+he :
+  ↑↑euclideanCoordinates4 ∘ₗ ↑↑(rightNativeFrame E t ht) ∘ₗ ↑↑euclideanCoordinates4.symm =
+    ↑(frameCoordinates ↑(rightTubeFrame E t ht))
+⊢ LinearMap.det ↑↑(rightNativeFrame E t ht) = rightFrameDet E t ht
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/NativeFrameOrientationAlgebra.lean:72:59: error(lean.invalidField): Invalid field `ne_zero`: The environment does not contain `Function.ne_zero`, so it is not possible to project the field `ne_zero` from an expression
+  LinearEquiv.isUnit_det ↑(rightNativeFrame E t ht)
+of type
+  ∀ (v v' : Module.Basis ?m.155 ℝ NativeFour), IsUnit ((LinearMap.toMatrix v v') ↑↑(rightNativeFrame E t ht)).det
+'Poincare4D.ActualNativeEndpointOrientation.corrected_endpoint_eq_auxiliary_sign' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
