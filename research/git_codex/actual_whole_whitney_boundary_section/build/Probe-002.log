@@ -1,0 +1,55 @@
+frontier_le_subset_eq.{u, v} {α : Type u} {β : Type v} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α]
+  {f g : β → α} [TopologicalSpace β] (hf : Continuous f) (hg : Continuous g) :
+  frontier {b | f b ≤ g b} ⊆ {b | f b = g b}
+frontier_Iic.{u_1} {α : Type u_1} [TopologicalSpace α] [LinearOrder α] [OrderTopology α] [DenselyOrdered α]
+  [NoMaxOrder α] {a : α} : frontier (Set.Iic a) = {a}
+frontier_Ici.{u_1} {α : Type u_1} [TopologicalSpace α] [LinearOrder α] [OrderTopology α] [DenselyOrdered α]
+  [NoMinOrder α] {a : α} : frontier (Set.Ici a) = {a}
+Continuous.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ frontier {x | p x}, f a = g a) (hf : Continuous f)
+  (hg : Continuous g) : Continuous fun a => if p a then f a else g a
+ContinuousOn.if.{u_1, u_2} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β] {f g : α → β}
+  {s : Set α} {p : α → Prop} [(a : α) → Decidable (p a)] (hp : ∀ a ∈ s ∩ frontier {a | p a}, f a = g a)
+  (hf : ContinuousOn f (s ∩ closure {a | p a})) (hg : ContinuousOn g (s ∩ closure {a | ¬p a})) :
+  ContinuousOn (fun a => if p a then f a else g a) s
+continuous_min.{u} {α : Type u} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α] :
+  Continuous fun p => min p.1 p.2
+continuous_max.{u} {α : Type u} [TopologicalSpace α] [LinearOrder α] [OrderClosedTopology α] :
+  Continuous fun p => max p.1 p.2
+min_le_iff.{u_1} {α : Type u_1} [LinearOrder α] {a b c : α} : min a b ≤ c ↔ a ≤ c ∨ b ≤ c
+Continuous.if_le.{u, v, w} {α : Type u} {β : Type v} {γ : Type w} [TopologicalSpace α] [LinearOrder α]
+  [OrderClosedTopology α] {f g : β → α} [TopologicalSpace β] [TopologicalSpace γ] [(x : β) → Decidable (f x ≤ g x)]
+  {f' g' : β → γ} (hf' : Continuous f') (hg' : Continuous g') (hf : Continuous f) (hg : Continuous g)
+  (hfg : ∀ (x : β), f x = g x → f' x = g' x) : Continuous fun x => if f x ≤ g x then f' x else g' x
+ContinuousMap.liftCover.{u_1, u_2, u_5} {α : Type u_1} {β : Type u_2} [TopologicalSpace α] [TopologicalSpace β]
+  {ι : Type u_5} (S : ι → Set α) (φ : (i : ι) → C(↑(S i), β))
+  (hφ : ∀ (i j : ι) (x : α) (hxi : x ∈ S i) (hxj : x ∈ S j), (φ i) ⟨x, hxi⟩ = (φ j) ⟨x, hxj⟩)
+  (hS : ∀ (x : α), ∃ i, S i ∈ nhds x) : C(α, β)
+Bundle.TotalSpace.ext.{u_1, u_4, u_5} {B : Type u_1} {F : Type u_4} {E : B → Type u_5} {x y : Bundle.TotalSpace F E}
+  (proj : x.proj = y.proj) (snd : x.snd ≍ y.snd) : x = y
+Poincare4D.RawIntervalCorner.actualPrescribedCornerNormalFrame_local {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] {r s : ℝ}
+  (O : TopologicalSpace.Opens X)
+  (T :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤)
+  (Q : TopologicalSpace.Opens X)
+  (S :
+    Diffeomorph Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤)
+  (a : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall r)
+  (b : Poincare4D.ActualSmoothMorseNormalProducts.NormalBall s) {p : X}
+  (C : Poincare4D.ActualTransverseSphereCornerChart.ActualCornerChart O T Q S a b p) (A B : ℝ → X)
+  (hA : ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) A)
+  (hB : ContMDiff (modelWithCornersSelf ℝ ℝ) (modelWithCornersEuclideanHalfSpace 4) (↑⊤) B) {ε : ℝ} (H : ℝ × ℝ → X)
+  (hH : Poincare4D.PrescribedLocalCornerPatch.PrescribedPatchData O T Q S a b C A B ε H)
+  (hAv :
+    ∀ t ∈ Set.Ioo (-2 * ε) (2 * ε),
+      Poincare4D.PrescribedCornerNormalFrame.firstCoordinateVelocity O T Q S a b C A t ≠ 0)
+  (hBv :
+    ∀ t ∈ Set.Ioo (-2 * ε) (2 * ε),
+      Poincare4D.PrescribedCornerNormalFrame.secondCoordinateVelocity O T Q S a b C B t ≠ 0) :
+  Poincare4D.PrescribedCornerNormalFrame.ContinuousNormalFrameOn H (Poincare4D.PrescribedLocalCornerPatch.openSquare ε)
+Poincare4D.PrescribedCornerNormalFrame.ContinuousNormalFrameOn {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold (modelWithCornersEuclideanHalfSpace 4) (↑⊤) X] (H : ℝ × ℝ → X)
+  (W : Set (ℝ × ℝ)) : Type

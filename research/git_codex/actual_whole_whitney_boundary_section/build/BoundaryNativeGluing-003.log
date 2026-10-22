@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryNativeGluing.lean:97:26: error(lean.unknownIdentifier): Unknown identifier `frontier_subset_closure_compl`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryNativeGluing.lean:101:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierTime p
+in the target expression
+  (⇑lower ∘ frontierTime) p = (⇑upper ∘ frontierTime) p
+
+case inl
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+lower upper : C(↑unitInterval, Y)
+h0 : lower 0 = upper 0
+h1 : lower 1 = upper 1
+L : Set Frontier := {p | (↑p).2 = 0}
+U : Set Frontier := {p | (↑p).2 = (↑p).1 * (1 - (↑p).1)}
+hL : IsClosed L
+hU : IsClosed U
+hsub : Lᶜ ⊆ U
+hcl : closure Lᶜ ⊆ U
+p : Frontier
+hp : p ∈ frontier {x | (↑x).2 = 0}
+hl : p ∈ L
+hu : p ∈ U
+hz : (↑p).1 * (1 - (↑p).1) = 0
+he : (↑p).1 = 0
+ht : frontierTime p = 0
+⊢ (⇑lower ∘ frontierTime) p = (⇑upper ∘ frontierTime) p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryNativeGluing.lean:103:50: error: linarith failed to find a contradiction
+case h1
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+lower upper : C(↑unitInterval, Y)
+h0 : lower 0 = upper 0
+h1 : lower 1 = upper 1
+L : Set Frontier := {p | (↑p).2 = 0}
+U : Set Frontier := {p | (↑p).2 = (↑p).1 * (1 - (↑p).1)}
+hL : IsClosed L
+hU : IsClosed U
+hsub : Lᶜ ⊆ U
+hcl : closure Lᶜ ⊆ U
+p : Frontier
+hp : p ∈ frontier {x | (↑x).2 = 0}
+hl : p ∈ L
+hu : p ∈ U
+hz : (↑p).1 * (1 - (↑p).1) = 0
+he : 1 - (↑p).1 = 0
+a✝ : ↑(frontierTime p) < ↑1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryNativeGluing.lean:104:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontierTime p
+in the target expression
+  (⇑lower ∘ frontierTime) p = (⇑upper ∘ frontierTime) p
+
+case inr
+Y : Type u_1
+inst✝ : TopologicalSpace Y
+lower upper : C(↑unitInterval, Y)
+h0 : lower 0 = upper 0
+h1 : lower 1 = upper 1
+L : Set Frontier := {p | (↑p).2 = 0}
+U : Set Frontier := {p | (↑p).2 = (↑p).1 * (1 - (↑p).1)}
+hL : IsClosed L
+hU : IsClosed U
+hsub : Lᶜ ⊆ U
+hcl : closure Lᶜ ⊆ U
+p : Frontier
+hp : p ∈ frontier {x | (↑x).2 = 0}
+hl : p ∈ L
+hu : p ∈ U
+hz : (↑p).1 * (1 - (↑p).1) = 0
+he : 1 - (↑p).1 = 0
+ht : frontierTime p = 1
+⊢ (⇑lower ∘ frontierTime) p = (⇑upper ∘ frontierTime) p
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryNativeGluing.lean:123:39: error: linarith failed to find a contradiction
+case h1
+Y : Type u_1
+lower upper : ↑unitInterval → Y
+h0 : lower 0 = upper 0
+h1 : lower 1 = upper 1
+t : ↑unitInterval
+ht : frontierTime (upperFrontier t) = t
+h : ↑t * (1 - ↑t) = 0
+ho : 1 - ↑t = 0
+a✝ : ↑t < ↑1
+⊢ False
+failed
+'Poincare4D.ActualWholeWhitneyBoundarySection.native_linear_combination_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.native_frontier_quotient_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.pasteFrontierCurves_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.pasteFrontierCurves_lower' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.pasteFrontierCurves_upper' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

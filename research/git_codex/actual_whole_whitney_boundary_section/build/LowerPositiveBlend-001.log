@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/LowerPositiveBlend.lean:53:2: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+h : EndpointCompatibility E
+ε : ℝ
+hε : ε = 1 ∨ ε = -1
+h0 : ∀ t ∈ Ioo 0 (endpointRoom E), 0 < ε * zeroRatio E t
+h1 : ∀ t ∈ Ioo (1 - endpointRoom E) 1, 0 < ε * oneCornerDeterminantRatio E t
+t : ℝ
+ht : t ∈ Ioo 0 (endpointRoom E)
+u : ℝ
+hu : u ∈ Icc 0 1
+hq : zeroRatio E t ≠ 0 ∧ canonicalLowerClass W t ⋯ = zeroRatio E t • zeroCornerLowerClass W t ⋯ ⋯
+⊢ (ε * zeroRatio E t) • zeroCornerLowerClass W t ⋯ ⋯ =
+    (ε * zeroRatio E t) •
+      Submodule.Quotient.mk
+        ((tangentSpaceCast (𝓡∂ 4) (E.edges.F.C₀.map (t, 0)) (W.collar.map (WholeWhitneyCollar.diam t)))
+          (actualNormalVector O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension A.arcs.rightExtension E.edges.F.C₀.map
+            ⋯ ⟨(t, 0), ⋯⟩ 1))
+'Poincare4D.ActualWholeWhitneyBoundarySection.actual_two_lower_positive_blends' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

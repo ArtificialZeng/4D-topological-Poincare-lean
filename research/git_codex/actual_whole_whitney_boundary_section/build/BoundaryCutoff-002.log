@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryCutoff.lean:60:43: error: Type mismatch: After simplification, term
+  div_lt_iff₀ hden
+ has type
+  ?m.306 /
+        normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+          (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) <
+      ?m.305 ↔
+    ?m.306 <
+      ?m.305 *
+        normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+          (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t))
+but is expected to have type
+  forwardNormalDeterminant E t /
+        normalDet (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)
+          (normalQuarterTurn (firstCoordinateVelocity O T Q S a b E.edges.F.C₀.chart A.arcs.leftExtension t)) <
+      0 ↔
+    forwardNormalDeterminant E t < 0
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/BoundaryCutoff.lean:82:14: error: Type mismatch: After simplification, term
+  div_lt_iff₀ hd
+ has type
+  ?m.802 / normalDet (oneCornerVelocity E t) (normalQuarterTurn (oneCornerVelocity E t)) < ?m.801 ↔
+    ?m.802 < ?m.801 * normalDet (oneCornerVelocity E t) (normalQuarterTurn (oneCornerVelocity E t))
+but is expected to have type
+  oneCornerDeterminantRatio E t < 0 ↔ normalDet (oneCornerVelocity E t) (canonicalSecondNormalReading E t) < 0
+'Poincare4D.ActualWholeWhitneyBoundarySection.endpointCompatibility_iff_forward_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWholeWhitneyBoundarySection.cornerCutoff_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
