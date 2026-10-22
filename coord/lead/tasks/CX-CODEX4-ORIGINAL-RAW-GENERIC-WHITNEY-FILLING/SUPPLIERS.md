@@ -1,6 +1,6 @@
 # Actual triple-free producer AVAILABLE NOW
 
-Root observed actual official435 Final001/Consumer001 at 2026-10-22T02:15Z.
+Root observed actual official435 Final001/Consumer001 at 2026-10-22T02:08Z (support author report; root receipt observation before 02:10:29 UTC).
 CD /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_triple_exclusion/
 Import `FiniteTripleExclusionFinal` / `FiniteTripleConsumer` from its objects/.
 `Poincare4D.ActualFiniteTripleExclusion.finiteTripleExclusionTarget_holds` now
