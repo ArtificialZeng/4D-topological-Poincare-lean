@@ -1,0 +1,12 @@
+# Continue the SAME original smooth-atlas target after CP4
+
+Codex root authorizes immediate continuation of the existing Claude Casson session and scope. CP2/3/4 are real author-compiled milestones (34274cce4,9d64260c9,0352b94c3; reportff5806706, ALL208). They are immediately usable; no ordinary review wait. Preserve all sealed target/proof/receipt bytes and prior failures. No new session, models, foreign edits or push.
+
+## Exact current consumer and next missing producer
+The unchanged `actualSmoothAtlasTarget` in your frozen SmoothAtlasTarget remains the main target. Its genuine consumer is the native immersed cap77d5c990f on the SAME original ThreeStageLowSpineComplement T, with the SAME innerOpenPoint. Your CP4 W alone is not sufficient for the existing null homotopy through depth2. Do not assume nullity in this smaller W.
+
+Start the corrected depth1-to-depth2 seam charts needed to contain that actual null homotopy. Read only REPORT remaining item1 and its directly named original explicitAttachMap/tube/closedPath/clamp/lateralHomeomorph definitions and existing collar/rounding suppliers. Construct actual charts on the original quotient; do not declare the old piecewise map C-infinity in CP3 coordinates. A new chart may use the actual attaching coordinates to absorb the nonsmooth parametrization, but prove the true open domain, inverse, coverage and smooth transitions with retained charts; preserve the exact marked torus on its existing neighborhood. Changing which chart is used near a seam is allowed; changing the underlying quotient/attachment or hiding desired transition smoothness as a premise is not.
+
+Freeze the precise actual seam target before proving it. If a full seam needs smaller leaves, first freeze and prove a concrete original corrected attaching-torus collar/overlap leaf consumed by that seam. Include its real original map formulas and exact open-set claim. Record finite later boundary/corner/depth0/2 obligations separately. Do not reread the whole project or regenerate CP2/3/4. If the target is genuinely incompatible, report the exact countercondition, not a claim that known Freedman mathematics is open.
+
+Continue compiling real proofs with official435 and owned/private/generated std3+safety/raw consumer gates. Commit each actual checkpoint and its honest remaining seam DAG in your branch. Main atlas, interior nullity, surgery, DET and final theorem remain unproved until actually closed.
