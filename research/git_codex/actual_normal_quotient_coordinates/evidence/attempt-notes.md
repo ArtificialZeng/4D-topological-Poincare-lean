@@ -1,0 +1,1 @@
+NormalQuotientCoordinates-001 failed only at the transition extensionality proof: ContinuousLinearEquiv.ext produces equality of functions, requiring funext rather than intro. Attempt002 corrects that proof, adds direct inverse/cocycle reuse, and succeeds. Every attempted source snapshot, log and receipt remains under build.
