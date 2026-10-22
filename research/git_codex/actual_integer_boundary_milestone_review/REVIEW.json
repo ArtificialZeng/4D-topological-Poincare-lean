@@ -1,0 +1,96 @@
+{
+  "reviewed_at": "2026-10-22T17:20:52.509166+00:00",
+  "verdict": "PASS_SCOPED_MODEL_AND_NATIVE_INTEGER_BOUNDARY_INDEX",
+  "model_target": "Poincare4D.ActualIntegerWholeBoundaryIndex.integerWholeBoundaryIndexTarget",
+  "native_target": "Poincare4D.ActualIntegerNativeBoundaryIndex.integerNativeBoundaryIndexTarget",
+  "concrete_defects": [],
+  "reviewer_recompiled": false,
+  "git_or_index_modified": false,
+  "foreign_files_modified": false,
+  "prior_involvement": "Reviewer authored the all-integer quotient SPEC, including explicit Householder coordinates/right inverse/bottom formula, and reviewed earlier unit Euler assembly. Reviewer did not author C1 quotient implementation/native-transition proofs, root whole/native boundary proofs, universal readout/winding, source power/composition, or clock proof. This is implementation/assembly-independent, not fully specification-independent.",
+  "model_author": "bea7b2575bd797fc79d4372af77643ade75b0d03",
+  "model_gate": {
+    "status": "PASS",
+    "declarations": 8,
+    "modules": 3,
+    "generated": 1,
+    "private": 0,
+    "accepted_warnings": 0
+  },
+  "native_gate": {
+    "status": "PASS",
+    "receipt": "AuditIntegerNativeBoundary-002",
+    "accepted_core": "IntegerNativeBoundaryCore-002",
+    "accepted_raw_consumer": "IntegerNativeBoundaryConsumer-001",
+    "declarations": 6,
+    "modules": 3,
+    "generated": 2,
+    "private": 0,
+    "accepted_warnings": 0,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "all_owned_safety": true,
+    "exact_full_polymorphic_raw_type_check": true,
+    "preserved_failed_gate": "AuditIntegerNativeBoundary-001: verifier target-comparison failure, not accepted"
+  },
+  "all_integer_source_power": true,
+  "same_radial_b_selected_before_all_m": true,
+  "model_quotient_winding": "-m",
+  "native_quotient_winding": "-orientationSign(actualTransition at fixed originalCorner)*m",
+  "fixed_original_corner": [
+    0,
+    0
+  ],
+  "any_given_actual_real_linear_normal_trivialization": true,
+  "hidden_desired_winding_input_found": false,
+  "original_arbitrary_frequency_global_geometry_proved_here": false,
+  "whole_prescribed_relative_integer_change_proved_here": false,
+  "zero_framing_proved": false,
+  "full_poincare_proved": false,
+  "selected_pin_count": 20,
+  "source_pins": "SOURCE_PINS.json",
+  "native_transition_supplier_author": "71db597a7aaf36b9c725c96d8736526684e6dc7a",
+  "source_stability_at_finish": true,
+  "completed_at": "2026-10-22T17:24:06.992692+00:00",
+  "checks": [
+    {
+      "interface": "one literal radial b chosen before all m",
+      "status": "PASS"
+    },
+    {
+      "interface": "actual derivative quotient rather than sheet projection",
+      "status": "PASS"
+    },
+    {
+      "interface": "whole boundary including all3 constant edges and vertices",
+      "status": "PASS"
+    },
+    {
+      "interface": "model winding -m for all positive/zero/negative integers",
+      "status": "PASS"
+    },
+    {
+      "interface": "real native derivative, original inverse source and actual normal quotient kernel",
+      "status": "PASS"
+    },
+    {
+      "interface": "ANY given real-linear actual e; actual GL continuity over full rectangle",
+      "status": "PASS"
+    },
+    {
+      "interface": "fixed originalCorner(0,0) native winding -orientationSign(Lcorner)*m",
+      "status": "PASS"
+    },
+    {
+      "interface": "exact raw consumers and all-owned std3/safety successful evidence",
+      "status": "PASS"
+    },
+    {
+      "interface": "original-data arbitrary-m G / prescribed full relative integer / zero framing",
+      "status": "MISSING_IN_REVIEWED_SCOPES"
+    }
+  ]
+}

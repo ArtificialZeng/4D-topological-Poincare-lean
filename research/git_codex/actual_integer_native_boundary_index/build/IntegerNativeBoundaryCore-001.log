@@ -1,0 +1,107 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_boundary_index/source/IntegerNativeBoundaryCore.lean:43:66: error: unexpected token '=>'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_boundary_index/source/IntegerNativeBoundaryCore.lean:43:30: error: Application type mismatch: The argument
+  rectangle
+has type
+  Set ActualBoundaryTwistStrip.Plane
+but is expected to have type
+  Set ℝ
+in the application
+  Complex.reProdIm rectangle
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_integer_native_boundary_index/source/IntegerNativeBoundaryCore.lean:38:92: error: unsolved goals
+case hc
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b✝ : NormalBall s
+A : TubeArcData O T Q S a b✝
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b✝ A γL γR
+W : OpenWholeCollar O T Q S a b✝ E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε : ℝ
+m : ℤ
+d : ℂ → X
+G : PatchDisk room τ ε m d
+e : Trivialization ℂ TotalSpace.proj
+he : e.baseSet = univ
+hlin : Trivialization.IsLinear ℝ e
+h0 : 0 < τ
+h1 : τ < 1
+b : Circle ≃ₜ ↑(frontier RectangleRadialExcision.rectangle)
+hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint τ z
+hmodels :
+  ∀ (m : ℤ),
+    ∃ c,
+      (∀ (z : Circle),
+          ↑(c z) = (ActualIntegerFrequencyQuotient.multiReading m (planeOf ↑(b z))) ClosedBoundaryTwistPatch.e1) ∧
+        integerWinding c = -m
+cm : C(Circle, Punctured)
+hm :
+  ∀ (z : Circle), ↑(cm z) = (ActualIntegerFrequencyQuotient.multiReading m (planeOf ↑(b z))) ClosedBoundaryTwistPatch.e1
+hw : integerWinding cm = -m
+L : ↑rectangle → ℂ ≃L[ℝ] ℂ := actualTransition G e he hlin
+⊢ Continuous[_, ?m.221] fun p => sorry
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b✝ : NormalBall s
+A : TubeArcData O T Q S a b✝
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b✝ A γL γR
+W : OpenWholeCollar O T Q S a b✝ E
+F : C(Lens, X)
+N : Set ActualBoundaryTwistStrip.Plane
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+τ ε : ℝ
+m : ℤ
+d : ℂ → X
+G : PatchDisk room τ ε m d
+e : Trivialization ℂ TotalSpace.proj
+he : e.baseSet = univ
+hlin : Trivialization.IsLinear ℝ e
+h0 : 0 < τ
+h1 : τ < 1
+b : Circle ≃ₜ ↑(frontier RectangleRadialExcision.rectangle)
+hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint τ z
+hmodels :
+  ∀ (m : ℤ),
+    ∃ c,
+      (∀ (z : Circle),
+          ↑(c z) = (ActualIntegerFrequencyQuotient.multiReading m (planeOf ↑(b z))) ClosedBoundaryTwistPatch.e1) ∧
+        integerWinding c = -m
+cm : C(Circle, Punctured)
+hm :
+  ∀ (z : Circle), ↑(cm z) = (ActualIntegerFrequencyQuotient.multiReading m (planeOf ↑(b z))) ClosedBoundaryTwistPatch.e1
+hw : integerWinding cm = -m
+L : ↑rectangle → ℂ ≃L[ℝ] ℂ := actualTransition G e he hlin
+hc : Continuous[_, ?m.221] fun p => sorry
+⊢ ∃ b,
+    (∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint τ z) ∧
+      ∃ c,
+        (∀ (z : Circle), ↑(c z) = nativeValue G e ((boundaryBase b) z) ClosedBoundaryTwistPatch.e1) ∧
+          integerWinding c = -orientationSign (actualTransition G e he hlin originalCorner) * m
+'Poincare4D.ActualIntegerNativeBoundaryIndex.integerNativeBoundaryIndexTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
