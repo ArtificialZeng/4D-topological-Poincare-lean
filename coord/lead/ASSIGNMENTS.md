@@ -1,3 +1,20 @@
+# Actual hard-chain ownership — 2026-10-22T13:40:33.128342+00:00
+
+Original theorem INCOMPLETE. Work concentrated on actual Casson/core, prescribed Whitney framing and marked handle cancellation. Finite core identification and genuine signed local twist candidates are author-compiled and imported; full native room and compact fitting now compiled. Full prescribed integer change, embedded/disjoint DET, infinite Casson standardness, actual marked cancellation/SAME-W product remain OPEN. Entries below distinguish real PID/author source observations from queued contracts; no numerical completion change inferred.
+
+| Author | Exact current task | Evidence / scope |
+|---|---|---|
+| codex_cli1 | CX-CODEX1-ACTUAL-TWISTED-PRESCRIBED-LOWER-SECTION / RUNNING | Actual ACK and TwistedAffine-001 compile; prescribed lowerNativeLift in actual twisted normal quotient, not arbitrary e1. |
+| codex_cli2 | CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM-FULL / AUTHOR_COMPILED_ENDED_HOST_SEAL_PENDING | Actual runner returned success13:38:25Z; unchanged full NativeRoom and expanded consumer ALL96/9 std3/safety zero warnings. Host immutable commit next. |
+| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-TWIST-FITTING / AUTHOR_ENDED_HOST_SEAL_PENDING | Actual FINAL_VERIFICATION13:36:36Z ALL63/7 PASS; both signs in same original NativeRoom; NativeRoom still explicit until C2 combined. |
+| claude_casson | CL-ACTUAL-SEAM-JUNCTION-ATLAS / DESKTOP_RECOVERED_ACTUAL_TOOLS_OBSERVED | At13:30UTC original session after one specific stalled-round stop/compaction actually ran6 source commands locating BoundaryPeriodicLocal. No new junction theorem claimed; existing CP2 c78eda91c ALL75. |
+| claude_w11 | CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION / DESKTOP_PROOF_SOURCE_ACTIVE_OBSERVED | At13:30UTC actual Correction.lean written, analytic cutoff/small-family and first-half room/K-derivative/germ compiled; second-half native J/H and conditional N5 overlap open. |
+| deepseek4 | DS-210-RECTANGLE-GAUGE / RUNNING | Actual EngineCLAIMED/child events and task/API reads. Target compiled before dispatch; Core proof not yet observed. DS20940step/no-proof history retained; full excision root takeover. |
+| codex_root | HARD_CHAIN_DIRECT_PROOF_AND_INTEGRATION / DIRECT_PROOF_ASSEMBLY | Finite same-original core image e4ade12c ALL22/6 now imported57a95d0; full rectangle scalar-to-excision ALL50/7 compiled by internal author; exact prescribed-framing consumer specification and scoped core review active. Global framed disk/DET/Casson/marked cancellation remain OPEN. |
+
+Isolated author scopes remain exclusive. Never restart an already live author or treat historical assignments below as new authorization.
+
+---
 # Actual core-chain checkpoint — 2026-10-22T11:57:20.531700+00:00
 
 Original full theorem INCOMPLETE. New proved candidates: Claude original inward localarc half-collar d88333e54/report3b2b6d13f ALL130; Codex actual compact tube isolation a729c10f ALL23 (global singleton input remains); original outside full-port transport45502178 ALL14; actual whole local cut0807200a9 ALL22. Imported candidate bundle9f68fcf8 includes N4c c6ba72716 ALL128 and sheet-only strip2012d905 ALL84. Full actual Whitney framing change, DET, Cassonstandardness and marked cancellation remain open.

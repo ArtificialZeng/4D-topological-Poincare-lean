@@ -1,13 +1,32 @@
+# Latest actual proof checkpoint
+
+Observed at: 2026-10-22T13:40:33.128342+00:00
+Original theorem INCOMPLETE. Work concentrated on actual Casson/core, prescribed Whitney framing and marked handle cancellation. Finite core identification and genuine signed local twist candidates are author-compiled and imported; full native room and compact fitting now compiled. Full prescribed integer change, embedded/disjoint DET, infinite Casson standardness, actual marked cancellation/SAME-W product remain OPEN. Entries below distinguish real PID/author source observations from queued contracts; no numerical completion change inferred.
+
+| Actual author | Observed task/state | Evidence |
+|---|---|---|
+| codex_cli1 | CX-CODEX1-ACTUAL-TWISTED-PRESCRIBED-LOWER-SECTION: RUNNING | Actual ACK and TwistedAffine-001 compile; prescribed lowerNativeLift in actual twisted normal quotient, not arbitrary e1. |
+| codex_cli2 | CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM-FULL: AUTHOR_COMPILED_ENDED_HOST_SEAL_PENDING | Actual runner returned success13:38:25Z; unchanged full NativeRoom and expanded consumer ALL96/9 std3/safety zero warnings. Host immutable commit next. |
+| codex_cli4 | CX-CODEX4-ACTUAL-NATIVE-TWIST-FITTING: AUTHOR_ENDED_HOST_SEAL_PENDING | Actual FINAL_VERIFICATION13:36:36Z ALL63/7 PASS; both signs in same original NativeRoom; NativeRoom still explicit until C2 combined. |
+| claude_casson | CL-ACTUAL-SEAM-JUNCTION-ATLAS: DESKTOP_RECOVERED_ACTUAL_TOOLS_OBSERVED | At13:30UTC original session after one specific stalled-round stop/compaction actually ran6 source commands locating BoundaryPeriodicLocal. No new junction theorem claimed; existing CP2 c78eda91c ALL75. |
+| claude_w11 | CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION: DESKTOP_PROOF_SOURCE_ACTIVE_OBSERVED | At13:30UTC actual Correction.lean written, analytic cutoff/small-family and first-half room/K-derivative/germ compiled; second-half native J/H and conditional N5 overlap open. |
+| deepseek4 | DS-210-RECTANGLE-GAUGE: RUNNING | Actual EngineCLAIMED/child events and task/API reads. Target compiled before dispatch; Core proof not yet observed. DS20940step/no-proof history retained; full excision root takeover. |
+| codex_root | HARD_CHAIN_DIRECT_PROOF_AND_INTEGRATION: DIRECT_PROOF_ASSEMBLY | Finite same-original core image e4ade12c ALL22/6 now imported57a95d0; full rectangle scalar-to-excision ALL50/7 compiled by internal author; exact prescribed-framing consumer specification and scoped core review active. Global framed disk/DET/Casson/marked cancellation remain OPEN. |
+
+This is a timestamped observation, not a live process claim. Historical scheduler records below may retain superseded tasks.
+
+---
+
 # Freedman 4D orchestration status
 
-Updated: 2026-10-22T13:37:13.220298+00:00
+Updated: 2026-10-22T13:40:34.922273+00:00
 Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|
-| codex | BUSY | 2026-10-21T17:39:57.193943+00:00 | Two active mathematical branches: same-field q rates recovery and actual marked pants boundary relation; p rates completed. |
-| claude | AVAILABLE | 2026-10-21T18:10:24.261863+00:00 | Actual radial sign completed; exact normalized derivative successor prepared for actual delivery |
-| deepseek | AVAILABLE | 2026-10-21T18:16:47.858272+00:00 | DS198 actual author-compiled host commit; next exact same-field Q geometry ready |
+| codex | BUSY | 2026-10-22T13:40:33.128342+00:00 | See timestamped actual_runtime_observation; historical task table is not a live process census. |
+| claude | AVAILABLE | 2026-10-22T13:40:33.128342+00:00 | See timestamped actual_runtime_observation; historical task table is not a live process census. |
+| deepseek | AVAILABLE | 2026-10-22T13:40:33.128342+00:00 | See timestamped actual_runtime_observation; historical task table is not a live process census. |
 
 Desktop and collaboration tasks are separate from the CLI slots below. An idle CLI slot does not imply its engineer is idle. Recorded activity is an observation, not a live process check.
 
@@ -43,8 +62,8 @@ Desktop and collaboration tasks are separate from the CLI slots below. An idle C
 | CX-ACTUAL-RELATIVE-HANDLE-TRACE | codex | IN_PROGRESS | Same original wholefreefrontier iff normalboxboundary or roof; actualothercut/fullrelativeexchange remainmissing |
 | CX-ACTUAL-PUNCTURED-TORUS-QUARTER-IMAGE | codex | IN_PROGRESS | Actual fullfloorhomeomorphism/image proved, consumedTargetMarkedCellCeiling; markedboundaryrectification stillmissing. |
 | CL-ACTUAL-MULTICHILD-FRAMED | claude | IN_PROGRESS | Fresh bounded mathematical semantics and one necessary all-owned safety supplement, because author audit only logged nonstandard count and did not enforce unsafe/partial/implementedBy checks. FullProductExists still open. |
-| CL-ACTUAL-SEAM-JUNCTION-ATLAS | claude | READY |  |
-| CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION | claude | READY |  |
+| CL-ACTUAL-SEAM-JUNCTION-ATLAS | claude | IN_PROGRESS | At13:30UTC original session after one specific stalled-round stop/compaction actually ran6 source commands locating BoundaryPeriodicLocal. No new junction theorem claimed; existing CP2 c78eda91c ALL75. |
+| CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION | claude | IN_PROGRESS | At13:30UTC actual Correction.lean written, analytic cutoff/small-family and first-half room/K-derivative/germ compiled; second-half native J/H and conditional N5 overlap open. |
 | CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM-FULL | codex | CLAIMED |  |
 | CX-CODEX4-ACTUAL-NATIVE-TWIST-FITTING | codex | CLAIMED |  |
 | CX-CODEX1-ACTUAL-TWISTED-PRESCRIBED-LOWER-SECTION | codex | CLAIMED |  |
@@ -1037,10 +1056,10 @@ External reservation DS-208-ORIGINAL-MARKED-FINITE-ASSEMBLY: READY —
 External reservation development-pull-74bbc9d9f86a432482178b73d0ae8841: HANDED_OFF — Author compiled 3771c944b89c20ef227fce382605b19cc75b5917
 External reservation CX-CODEX1-ACTUAL-NEGATIVE-LOCAL-WINDING: HANDED_OFF — Author ACK plus TASK/SPEC/actual negative-linear winding and derivative remainder API reads succeeded
 External reservation CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM: HANDED_OFF_PARTIAL — Exact task/SPEC plus original beta/ribbon/canonical field/IFT source reads and supplier pin checks succeeded
-External reservation CL-ACTUAL-SEAM-JUNCTION-ATLAS: READY — 
-External reservation CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION: READY — 
-External reservation CX-CODEX1-ACTUAL-WHOLE-PATCH-QUOTIENT: HANDED_OFF — Freeze and construct actual WHOLE-patch quotient readings, exact normalization and real local index consumer
-External reservation CX-CODEX4-ACTUAL-POSITIVE-BOUNDARY-TWIST: HANDED_OFF — 
+External reservation CL-ACTUAL-SEAM-JUNCTION-ATLAS: IN_PROGRESS — 
+External reservation CL-ACTUAL-RELATIVE-MARKED-NORMAL-CORRECTION: IN_PROGRESS — 
+External reservation CX-CODEX1-ACTUAL-WHOLE-PATCH-QUOTIENT: SUBMITTED — Freeze and construct actual WHOLE-patch quotient readings, exact normalization and real local index consumer
+External reservation CX-CODEX4-ACTUAL-POSITIVE-BOUNDARY-TWIST: SUBMITTED — 
 External reservation CX-CODEX2-ACTUAL-NATIVE-TWIST-ROOM-FULL: CLAIMED — 
 External reservation DS-209-RECTANGLE-RADIAL-EXCISION: READY — 
 External reservation development-pull-6265a28782324c289901c29008d59e8c: HANDED_OFF — Host handoff blocked; WIP preserved: [Errno 2] No such file or directory: '/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-209-rectangle-radial-excision/READY_FOR_COMMIT.json'

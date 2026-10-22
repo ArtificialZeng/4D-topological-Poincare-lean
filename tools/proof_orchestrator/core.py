@@ -342,6 +342,23 @@ class Engine:
                      "Author, peer, kernel and integration statuses are separate. Original Poincaré theorem remains incomplete.\n")
         self.changed=True
     def write_status(self):
+        # Persist the coordinator's timestamped actual-runtime observation across
+        # automatic queue saves. Historical task leases are not a process census.
+        observed = self.state.get('actual_runtime_observation', {})
+        prefix = []
+        if observed:
+            prefix = ['# Latest actual proof checkpoint', '',
+                      'Observed at: ' + observed.get('at', 'unknown'),
+                      observed.get('summary', ''), '',
+                      '| Actual author | Observed task/state | Evidence |',
+                      '|---|---|---|']
+            for name, item in observed.get('workers', {}).items():
+                clean = lambda value: str(value).replace('|', '/').replace('\n', ' ')
+                prefix.append('| ' + clean(name) + ' | ' +
+                              clean(item.get('task', '') + ': ' + item.get('state', 'UNKNOWN')) +
+                              ' | ' + clean(item.get('evidence', '')) + ' |')
+            prefix += ['', 'This is a timestamped observation, not a live process claim. '
+                       'Historical scheduler records below may retain superseded tasks.', '', '---', '']
         rows=['# Freedman 4D orchestration status','',f'Updated: {now()}',
               f"Scheduler enabled: {self.state['enabled']}. Original theorem complete: **false**.",'',
               '| Worker | Availability | Last observation | Reason |','|---|---|---|---|']
@@ -384,7 +401,7 @@ class Engine:
         for ident,lease in self.state.get('external_reservations',{}).items():
             rows.append(f"External reservation {ident}: {lease.get('status')} — {lease.get('reason','')}")
         rows += [f"- {r['category']}: {r['subject']} — {r['detail']}" for r in self.state['human_reports'] if r['status']=='OPEN'] or ['- None.']
-        (self.root/'coord/STATUS.md').write_text('\n'.join(rows)+'\n')
+        (self.root/'coord/STATUS.md').write_text('\n'.join(prefix + rows)+'\n')
     def _task_schema(self,t,registration=True):
         if not isinstance(t,dict): raise ValueError('Task must be an object')
         t=copy.deepcopy(t)
