@@ -1,3 +1,21 @@
+# Current actual core-proof execution — 2026-10-22T00:17:00.708691+00:00
+
+Full original topological Poincare remains **INCOMPLETE**. Codex coordinates under latest human authority; preserve all live isolated scopes. Dynamic source of execution truth: `coord/monitoring/deepseek.json` actual_workers, real runtime/PID/tools, not old task IDs below.
+
+| Author | Current real work | Evidence / remaining |
+|---|---|---|
+|Claude W11 (Opus5.5 Extra)|Original first-handle/regular-collar comparison|Closed whole thick overlap a3a5596ae ALL34 committed; CP3 actual dome leaf compiling; global single-crossing assumption remains explicit|
+|Claude Casson (Opus5.5 Extra)|Actual attached-spine CP1b to meridian descent|Seam slide4e0b93ed5 ALL94; concrete CP1 semantic qualification read/ACK/source created, full meridian filling open|
+|Codex CLI2|Original manifold-valued finite-chart smoothing/immersion|7c2d9c597 ALL56 local; new native charts actually compiled, finite range helper a74ef34c6 consumed, full Final open|
+|Codex CLI3|Actual full two-corner Whitney collar|Bounded timeout preserved; same-session continuation real tool ACK; whole matching/gluing open|
+|Codex CLI4|Insert actual whole collar into original continuous disk|7020004ac actual sheet coefficients ALL63 committed; new exact C0 collar insertion active, upstream collar explicit|
+|Codex CLI1|Boundary-separated Morse windows completed; next core spec under root analysis|e4b06a9c7 ALL85; not falsely counted running while avoiding already-proved decomposition/GoodPair wrappers|
+|Codex desktop|Finite future-chart control and core specification/integration|a74ef34c6 ALL11 merged925951b0f; independently reviewed distinct-values module merged87f942b51, L2 report08d486aa5|
+|DeepSeek|Available|No live task or quota/auth fault; no invented filler assignment|
+
+L2 research-module integration records actual author kernel evidence and independent semantic review, not a whole clean-dependency rebuild or human expert semantic confirmation. Major remaining work: full raw finite immersion and collar, framing/embedded DET/moves, actual M3, global relative low/high cancellation and selection, Casson control/design/shrinking and smoothing inputs.
+
+---
 # Actual current continuation — 2026-10-21T23:52:44.835487+00:00
 
 Claude has TWO real core proof writers (observed Opus5.5 Extra): Casson true unfilled three-stage meridian/spine construction cfc22b56a, and W11 whole original thick attaching overlap6e65f4bee. BOTH messages actually sent/input cleared, new response/tool/source ACK confirmed. W11 common-level CP123f8a6d8bd8 ALL44 is complete; corrected physical boundarya0d8a7e52 ALL42 is complete. No repeated model/domain normalization.
