@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:19:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualImmersedNormalThickening.native_chart_motion_zero`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:36:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (TangentSpace 𝓘(ℝ, E) 0 →L[ℝ] TangentSpace JFour (f 0)) (E →L[ℝ] TangentSpace JFour (f 0)) ?m.237
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:45:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (TangentSpace 𝓘(ℝ, E) 0 →L[ℝ] TangentSpace ICoord (↑e.toOpenPartialHomeomorph (f 0))) (E →L[ℝ] Ambient) ?m.501
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:50:4: error: Type mismatch: After simplification, term
+  MDifferentiableAt.hasMFDerivAt heinv
+ has type
+  HasMFDerivAt% (↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (f 0))
+    (mfderiv% ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (f 0)))
+but is expected to have type
+  HasMFDerivAt% (↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (f 0) + T 0) ↑D.symm
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:58:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (TangentSpace 𝓘(ℝ, E) 0 →L[ℝ] TangentSpace ICoord (↑e.toOpenPartialHomeomorph (f 0))) (E →L[ℝ] Ambient) ?m.1083
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/NativeChartMotionJet.lean:59:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HAdd (TangentSpace 𝓘(ℝ, E) 0 →L[ℝ] TangentSpace JFour (f 0)) (E →L[ℝ] TangentSpace JFour (f 0)) ?m.1164
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.

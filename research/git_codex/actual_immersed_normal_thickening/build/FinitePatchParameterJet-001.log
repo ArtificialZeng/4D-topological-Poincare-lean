@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/FinitePatchParameterJet.lean:44:44: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+n : ℕ
+e : Fin n → PartialDiffeomorph JFour ICoord X Ambient ∞
+ρ : Fin n → ℂ → ℝ
+d : ℂ → X
+z : ℂ
+hchart : ∀ (i : Fin n), ρ i z ≠ 0 → d z ∈ (e i).source
+l : List (Fin n)
+i : Fin n
+ih : HasMFDerivAt% (fun v => orderedFamily e ρ d l v z) 0 (List.map (patchParameterVelocity e ρ d z) l).sum
+f : Parameters n → X := fun v => orderedFamily e ρ d l v z
+hzero : f 0 = d z
+T : Parameters n →L[ℝ] Ambient := -ρ i z • ContinuousLinearMap.proj i
+h : f 0 ∉ (e i).source
+hr : ρ i z = 0
+⊢ 0 • ContinuousLinearMap.proj i = 0
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/FinitePatchParameterJet.lean:61:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/FinitePatchParameterJet.lean:60:4: error: Type mismatch: After simplification, term
+  hstep
+ has type
+  HasMFDerivAt%
+    ((e i).patchMap (fun v => orderedFamily e ρ d l v z) fun p =>
+      ↑(e i).toPartialEquiv (orderedFamily e ρ d l p z) + (-ρ i z • ContinuousLinearMap.proj i) p)
+    0 ((List.map (patchParameterVelocity e ρ d z) l).sum + patchParameterVelocity e ρ d z i)
+but is expected to have type
+  HasMFDerivAt% (fun v => orderedFamily e ρ d (l ++ [i]) v z) 0
+    ((List.map (patchParameterVelocity e ρ d z) l).sum + patchParameterVelocity e ρ d z i)
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening/source/FinitePatchParameterJet.lean:49:34: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [T, hr, neg_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

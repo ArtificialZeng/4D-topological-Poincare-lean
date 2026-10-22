@@ -1,0 +1,8 @@
+import RawPointwiseNormalJetConsumer
+
+namespace Poincare4D.ActualImmersedNormalThickening
+
+theorem pointwiseNormalJetFinal : pointwiseNormalJetTarget := rawPointwiseNormalJetConsumer
+
+#print axioms pointwiseNormalJetFinal
+end Poincare4D.ActualImmersedNormalThickening
