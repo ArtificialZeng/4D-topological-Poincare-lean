@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:28:4: error: Type mismatch: After simplification, term
+  h q hq heq
+ has type
+  @Surjective (ℂ × ℂ) (EuclideanSpace ℝ (Fin 4)) ⇑(mfderiv% (β ∘ pairLeft false) q - mfderiv% (β ∘ pairRight false) q)
+but is expected to have type
+  @Surjective (ℂ × ℂ) (EuclideanSpace ℝ (Fin 4)) ⇑(mfderiv% (β ∘ Prod.fst) q - mfderiv% (β ∘ Prod.snd) q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:33:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour ((β ∘ Prod.fst) q)) (TangentSpace JFour ((β ∘ Prod.snd) q)) ?m.267
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:62:4: error: Type mismatch: After simplification, term
+  hcompact
+ has type
+  HasCompactSupport ρ
+but is expected to have type
+  IsCompact (tsupport ρ)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:80:10: error: Type mismatch: After simplification, term
+  himm
+ has type
+  ∀ z ∈ S, Injective ⇑(mfderiv% d z)
+but is expected to have type
+  ∀ x ∈ S, Injective ⇑(mfderiv% (F 0) x)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:94:4: error: Type mismatch: After simplification, term
+  hold
+ has type
+  NativePairSurjectiveOn d L
+but is expected to have type
+  ∀ q ∈ L, d q.1 = d q.2 → Surjective ⇑(mfderiv% (F 0 ∘ Prod.fst) q - mfderiv% (F 0 ∘ Prod.snd) q)
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_rank_transverse_step/source/RankTransverseStep.lean:143:4: error: Type mismatch: After simplification, term
+  hvRank
+ has type
+  ∀ z ∈ S, Injective ⇑(mfderiv% (F v) z)
+but is expected to have type
+  ∀ z ∈ S, Injective ⇑(mfderiv% β z)
+'Poincare4D.ActualRankTransverseStep.rankTransverseStepTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
