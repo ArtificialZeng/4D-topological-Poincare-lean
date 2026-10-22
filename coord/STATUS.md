@@ -1,3 +1,10 @@
+# Latest completion and immediate successor — 2026-10-22T00:33:14.176966+00:00
+
+Codex4 actual whole-collar insertion completed and HOST COMMITTED `0e0bac38f` ALL36/std3: continuous filling equals the SAME actual collar map on an OPEN Plane neighbourhood of the COMPLETE frontier. Its WholeCollar remains an explicit input. It immediately began `CX-CODEX4-ACTUAL-COLLAR-IMMERSION-BRIDGE` (`0f90fb0f3`), new scope `codex-4/research/git_codex/actual_collar_immersion_bridge/`; current runtime/PID/tool ACK in monitoring JSON. This constructs the real lens-to-global-domain bridge to C2, with original interior-image assumption EXPLICIT, not silently inferred from whole-component nullity. A large constant-outside extension cannot be fed to full rank-on-S target; task correctly splits finite smoothing on large compact from finite immersion on original lens.
+
+Four Codex workers and two existing Claude core authors have current isolated task contracts. Original full theorem remains INCOMPLETE; snapshots/author gates are not final Poincare evidence. Other current tasks and new L2 below.
+
+---
 # Current actual core results and active successors — 2026-10-22T00:30:10.468706+00:00
 
 The full original Freedman topological Poincare theorem remains **INCOMPLETE**. Latest execution truth is `coord/monitoring/deepseek.json` actual_workers, with live PID/tool evidence; old rows below are history, not dispatch.
