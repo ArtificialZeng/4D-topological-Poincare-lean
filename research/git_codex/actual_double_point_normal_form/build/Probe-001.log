@@ -1,0 +1,86 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:5:43: error: unknown namespace `CoreReembedding.WhitneyGeneralPosition`
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+ContMDiffAt.contDiffAt.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {x : E} :
+  ContMDiffAt 𝓘(𝕜, E) 𝓘(𝕜, E') n f x → ContDiffAt 𝕜 n f x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:9:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isOpen_setOf_isInvertible`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isOpen_isInvertible`
+ContinuousLinearMap.IsInvertible.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] (f : M →L[R] M₂) :
+  Prop
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:12:7: error(lean.unknownIdentifier): Unknown identifier `isOpen_setOf_isUnit`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isUnit_iff_isInvertible`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:14:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isInvertible_iff_isUnit`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:15:7: error(lean.unknownIdentifier): Unknown constant `ContDiffOn.continuousOn_fderiv`
+ContDiffAt.continuousAt_fderiv.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {x : E} {n : ℕ∞ω}
+  (hf : ContDiffAt 𝕜 n f x) (hn : n ≠ 0) : ContinuousAt (fderiv 𝕜 f) x
+ContinuousLinearEquiv.ofBijective.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} {𝕜' : Type u_2} [NontriviallyNormedField 𝕜]
+  [NontriviallyNormedField 𝕜'] {σ : 𝕜 →+* 𝕜'} {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_4}
+  [NormedAddCommGroup F] [NormedSpace 𝕜' F] {σ' : 𝕜' →+* 𝕜} [RingHomInvPair σ σ'] [RingHomIsometric σ]
+  [RingHomIsometric σ'] [CompleteSpace F] [CompleteSpace E] [RingHomInvPair σ' σ] (f : E →SL[σ] F) (hinj : (↑f).ker = ⊥)
+  (hsurj : (↑f).range = ⊤) : E ≃SL[σ] F
+LinearMap.injective_iff_surjective_of_finrank_eq_finrank.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K]
+  [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V]
+  [FiniteDimensional K V₂] (H : Module.finrank K V = Module.finrank K V₂) {f : V →ₗ[K] V₂} :
+  Injective ⇑f ↔ Surjective ⇑f
+OpenPartialHomeomorph.contDiffAt_symm.{uE, uF, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω}
+  [CompleteSpace E] (f : OpenPartialHomeomorph E F) {f₀' : E ≃L[𝕜] F} {a : F} (ha : a ∈ f.target)
+  (hf₀' : HasFDerivAt (↑f) (↑f₀') (↑f.symm a)) (hf : ContDiffAt 𝕜 n (↑f) (↑f.symm a)) : ContDiffAt 𝕜 n (↑f.symm) a
+OpenPartialHomeomorph.restr.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : OpenPartialHomeomorph X Y) (s : Set X) : OpenPartialHomeomorph X Y
+Topology.IsEmbedding.of_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : Continuous f) (hg : Continuous g)
+  (hgf : IsEmbedding (g ∘ f)) : IsEmbedding f
+Topology.IsEmbedding.of_comp_iff.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hg : IsEmbedding g) :
+  IsEmbedding (g ∘ f) ↔ IsEmbedding f
+Topology.IsEmbedding.of_comp.{u_1, u_2, u_3} {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] (hf : Continuous f) (hg : Continuous g)
+  (hgf : IsEmbedding (g ∘ f)) : IsEmbedding f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:24:7: error(lean.unknownIdentifier): Unknown constant `Topology.IsEmbedding.prodMk`
+Topology.IsEmbedding.prodMap.{u, v, u_1, u_2} {X : Type u} {Y : Type v} {W : Type u_1} {Z : Type u_2}
+  [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace Z] [TopologicalSpace W] {f : X → Y} {g : Z → W}
+  (hf : IsEmbedding f) (hg : IsEmbedding g) : IsEmbedding (Prod.map f g)
+DifferentialGeometry.VectorField.isInvertible_mfderiv_partialDiffeomorph.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_6} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω}
+  (f : PartialDiffeomorph I J M N n) (hn : n ≠ 0) {x : M} (hx : x ∈ f.source) :
+  (mfderiv% ↑f.toPartialEquiv x).IsInvertible
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:27:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.of_fderiv`
+contDiffAt_fst.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} {p : E × F} :
+  ContDiffAt 𝕜 n Prod.fst p
+ContMDiffAt.mfderiv.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {m n : ℕ∞ω} {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {F : Type u_8} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {G : Type u_9} [TopologicalSpace G] {J : ModelWithCorners 𝕜 F G} {N : Type u_10} [TopologicalSpace N]
+  [ChartedSpace G N] [Js : IsManifold J 1 N] [Is : IsManifold I 1 M] [I's : IsManifold I' 1 M'] {x₀ : N}
+  (f : N → M → M') (g : N → M) (hf : ContMDiffAt (J.prod I) I' n (uncurry f) (x₀, g x₀)) (hg : ContMDiffAt J I m g x₀)
+  (hmn : m + 1 ≤ n) :
+  ContMDiffAt J 𝓘(𝕜, E →L[𝕜] E') m (inTangentCoordinates I I' g (fun x => f x (g x)) (fun x => mfderiv% (f x) (g x)) x₀)
+    x₀
+ContinuousLinearMap.IsInvertible.surjective.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3}
+  [TopologicalSpace M] [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
+  [Module R M₂] {f : M →L[R] M₂} (hf : f.IsInvertible) : Surjective ⇑f
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:31:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.isInvertible_iff_bijective`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:32:7: error(lean.unknownIdentifier): Unknown constant `ContDiffOn.eventually_contDiffAt`
+Submodule.mem_sup.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {x : M}
+  {p p' : Submodule R M} : x ∈ p ⊔ p' ↔ ∃ y ∈ p, ∃ z ∈ p', y + z = x
+Submodule.mem_sup'.{u_1, u_2} {R : Type u_1} {M : Type u_2} [Semiring R] [AddCommMonoid M] [Module R M] {x : M}
+  {p p' : Submodule R M} : x ∈ p ⊔ p' ↔ ∃ y z, ↑y + ↑z = x

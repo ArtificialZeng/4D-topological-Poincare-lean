@@ -1,0 +1,23 @@
+def NormedSpace.fromTangentSpace.{u_1, u_2} : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] → [inst_2 : NormedSpace 𝕜 E] → (v : E) → TangentSpace 𝓘(𝕜, E) v ≃L[𝕜] E :=
+fun {𝕜} [NontriviallyNormedField 𝕜] {E} [NormedAddCommGroup E] [NormedSpace 𝕜 E] v => tangentSpaceCastModel 𝓘(𝕜, E) v
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:5:7: error(lean.unknownIdentifier): Unknown constant `NormedSpace.fromTangentSpace_apply`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `NormedSpace.fromTangentSpace_symm_apply`
+hasFDerivAt_const.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] (c : F) (x : E) :
+  HasFDerivAt (fun x => c) 0 x
+contDiff_fst.{u_1, u_2, u_3} {𝕜 : Type u_1} {E : Type u_2} {F : Type u_3} [NontriviallyNormedField 𝕜]
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} : ContDiff 𝕜 n Prod.fst
+ContDiffOn.contMDiffOn.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {n : ℕ∞ω} {f : E → E'} {s : Set E} :
+  ContDiffOn 𝕜 n f s → ContMDiffOn 𝓘(𝕜, E) 𝓘(𝕜, E') n f s
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `ContDiffWithinAt.differentiableAt`
+ContDiffWithinAt.differentiableWithinAt.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E}
+  {f : E → F} {x : E} {n : ℕ∞ω} (h : ContDiffWithinAt 𝕜 n f s x) (hn : n ≠ 0) : DifferentiableWithinAt 𝕜 f s x
+ContinuousLinearEquiv.nhds.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace E]
+  (e : E ≃L[𝕜] F) : range ContinuousLinearEquiv.toContinuousLinearMap ∈ 𝓝 ↑e
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/Probe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.toContinuousLinearMap_injective`
