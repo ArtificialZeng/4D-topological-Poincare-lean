@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean:62:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  star (scale b B) • star z
+in the target expression
+  T (scale b B • star z) = star (T (scale b B • z))
+
+case refine_4
+hT : RadialThreshold.radialThresholdTarget
+b a B A : ℝ
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+hs : 0 < scale b B
+hk : 0 < slope b a B A
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B (slope b a B A) z
+hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / slope b a B A) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + slope b a B A * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := scaleHomeomorph (scale b B) hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+z : ℂ
+⊢ T (scale b B • star z) = star (T (scale b B • z))
