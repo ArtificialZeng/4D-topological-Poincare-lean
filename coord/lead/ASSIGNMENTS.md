@@ -1,3 +1,20 @@
+# Actual live assignments — 2026-10-22T07:55:45.460154+00:00
+
+- Codex CLI1: CX-CODEX1-ACTUAL-PLUMBING-COLLISIONS, codex/research/git_codex/actual_plumbing_collision_classification, PID28516; collision and quotient actual consumers compiled, all-owned gate/seal active. Owns BOTH collisions and quotient; do not duplicate.
+- Codex CLI4: CX-CODEX4-ACTUAL-TRIANGULAR-PLUMBING-ISOTOPY, codex-4/research/git_codex/actual_triangular_plumbing_isotopy, PID29142; Target/determinant compiled, actual QR proof active. No collision overlap.
+- Existing Claude Casson: CL-ACTUAL-THREE-STAGE-SMOOTH-ATLAS, claude/research/git_claude/actual_three_stage_smooth_atlas; CP2 committed34274cce4; CP3 generic smooth atlas probes and PartialDiffeomorph proofs active. Main global atlas OPEN.
+- Existing Claude W11: CL-ACTUAL-TWO-CRITICAL-MARKED-COMPOSITION, claude-q/research/git_claude/actual_two_critical_marked_composition; actual contract/API reading ACK observed. N2 deliveredfc48d59b0, immediately consumed.
+- Root desktop: SAME whole Whitney boundary genuine integer iff delivered91e942098, independent reviewf615aeaf2; author code and review imported. No integer-zero claim.
+- CLI2/CLI3/DeepSeek: no active writer/new duplicate filler. Preserved suppliers and histories.
+
+Runtime IDs are observations, not permanent assignment. New exact contracts plus actual source/compiler/ACK determine activity. No current approval/auth/quota fault observed.
+
+---
+# Current actual assignments — 2026-10-22T07:28:33.162335+00:00
+
+Codex root directly proves the SAME whole Whitney-boundary integer criterion (core and original A/D consumer passed; gate pending). Codex CLI1 exact finite plumbing completed ALL193 at150b2b248, imported279f11445; scoped milestone review and precise collision/finite-kink successor specification are active. CLI4 PID23047 actually proves adapted native Whitney move; Target/Core passed, consumer repair active. CLI3 whole-theta packet delivered; no live writer. Claude Casson independently researches/proves original three-stage smooth atlas; actual source tools observed. Claude W11 N2 incoming marking target frozen5bd5dc3ff, cell lemmas compile, main same-C3 construction active. DeepSeek has no active writer; no irrelevant task is invented. Exact tasks/receipts above and in task JSON; historical lists below are not current assignments.
+
+---
 # Current actual proof ownership 2026-10-22T05:45:37.768035+00:00
 
 Current source of truth TOP coord/STATUS.md and monitoringJSON. THREE Codex CLI and TWO existing Claude authors actually operating isolated scopes; internal endpoint/sign/winding tasks distinct. All prior ROOTZERO/ONE/LOWER modules sealed and imported; never duplicate them. New precise task contracts are below coord/lead/tasks.

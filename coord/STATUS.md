@@ -1,3 +1,16 @@
+# Current verified scope and execution — 2026-10-22T07:55:45.460154+00:00
+
+Original Freedman 4D TOPOLOGICAL Poincare **INCOMPLETE**. Full original human semantic certification NOT_REVIEWED; no full original clean build or submission. No new percentage or model share is inferred from these declarations; the earlier heuristic report is unchanged.
+
+- Codex CLI1 full SAME native finite plumbing: author150b2b248, import279f11445, ALL193, scoped independentPASS0bee09475/import6846549ec. Actual collision classification and geometric quotient are now being proved in the new isolated consumer scope (PID28516); successful source/quotient/consumer receipts exist, final gate/seal still active.
+- Root SAME whole physical Whitney frontier -> genuine integer obstruction iff: author91e942098, importa526ba4af, ALL28, scoped independentPASSf615aeaf2/import0831f6d0b. Every frontier point/corner and original A/D consumer retained. Genuine near-corner sign compatibility remains explicit; integer zero is NOT proved.
+- Codex CLI4 native adapted Whitney move: authordbe2425dd, import958b8b02a, ALL20, scoped independentPASSfdaf3cffb/import0c850e6e4. Under the genuine smooth whole-sheet adapted-chart input it removes exactly the two original intersections, moving the first sheet against the ORIGINAL second. It does not produce the chart, embedded/framed Whitney disk, DET or cancellation. Three accepted style warnings, finalgate one; five legacy receipt limitations recorded. Successor actual determinant-sign triangular isotopy is running (PID29142), Target/determinant compiled, QR active.
+- Claude N2 original index3 incoming marking: fc48d59b0/report4d268142e/import5fd8a624e. ALL83 comprises42 new +41 reused, zero warnings. Correct actual radius R3*s3 and source-lower vs post-homeomorphism upper-corner distinction preserved. Existing W11 author has actually read and started N3 same-W two-critical marked composition, not just queued.
+- Claude actual three-stage atlas: frozena61d7ab46; partial CP2 original block port charts34274cce4, ALL75 author std3. Existing author is proving block-interior smooth atlas; full three-stage atlas/marked seam compatibility still OPEN. Healthy source/tool activity, no approval wait.
+
+Unclosed deep consumers remain actual framing-zero geometric correction, embedded/disjoint Whitney disks and DET, marked geometric2/3 cancellation and SAME-W product, arbitrary Casson/design/Edwards and final recognition. Live author scopes preserved. DeepSeek and other idle Codex suppliers were not sent duplicate or filler tasks. No public push/account/payment/global-security changes.
+
+---
 # Current actual checkpoint - 2026-10-22T07:02:55.638133+00:00
 
 Original Freedman4D TOPOLOGICAL Poincare INCOMPLETE. Full human semantics NOT_REVIEWED; no complete original clean build/submission. Current report docs/PROGRESS_20261022_1500.md and JSON: workload53% rough30-60, confidence15% rough8-25; model82/10/8 HISTORICAL NOT RECOUNTED.

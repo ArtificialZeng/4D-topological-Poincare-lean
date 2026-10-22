@@ -1,3 +1,10 @@
+# Current explicit human authority — Codex coordinates (2026-10-22)
+
+The user restored Codex coordination and direct proof work. Follow `coord/LEADERSHIP.json` and current exact `coord/lead/tasks/` contracts. This supersedes the older Claude-only leadership/no-Codex-dispatch clauses retained below. Preserve all WIP, active authors, isolated scopes and mathematical review. Specific project Git/CLI/session operations are authorized; no destructive Git, public push, account/payment/global-security change.
+
+---
+Historical instructions retained below.
+
 # Latest human authority: Claude leads (2026-10-22)
 
 The human transferred leadership, proof-route decisions, decomposition and task
