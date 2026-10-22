@@ -1,0 +1,114 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:34:15: error: typeclass instance problem is stuck
+  Module ?m.87 V
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and third type arguments to `Module` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:75:4: error: Type mismatch: After simplification, term
+  ContMDiffAt.comp (x, 0) hc hH
+ has type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (prodChartedSpace ℂ ℂ ℂ ℂ) Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) Ambient instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+but is expected to have type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) (ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) Ambient instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:88:4: error: Tactic `rfl` failed: The left-hand side
+  mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0)
+is not definitionally equal to the right-hand side
+  fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcm : ContMDiffAt 𝓘(ℝ, Ambient) 𝓘(ℝ, Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+⊢ mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:69:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcm : ContMDiffAt 𝓘(ℝ, Ambient) 𝓘(ℝ, Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+hn :
+  (have this := mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0);
+    this) =
+    fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hfd : fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0) = ↑B.change.Lambda
+hnorm : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) ↑B.change.Lambda (x, 0)
+hnorm' : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) (↑B.change.Lambda) ((x, 0) + 0)
+⊢ HasFDerivAt (fun p => ↑c.toPartialEquiv (F.H (x + p.1, p.2))) ↑B.change.Lambda (0, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:29: warning: This simp argument is unused:
+  ← modelWithCornersSelf_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, ← chartedSpaceSelf_prod, mfderiv_eq_fderiv]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:56: warning: This simp argument is unused:
+  ← chartedSpaceSelf_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, ← modelWithCornersSelf_prod, mfderiv_eq_fderiv]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:79: warning: This simp argument is unused:
+  mfderiv_eq_fderiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, ← modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

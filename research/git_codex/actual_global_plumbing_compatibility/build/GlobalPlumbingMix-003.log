@@ -1,0 +1,132 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:35:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.sub hg hf
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (g - f) 0 p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun z => g z - f z) 0 p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:37:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.smul (DifferentiableAt.hasFDerivAt ha) hdiff
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (a • fun z => g z - f z) 0 p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun z => a z • (g z - f z)) 0 p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:38:2: error: Type mismatch: After simplification, term
+  HasFDerivAt.add hf hsmul
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (f + fun z => a z • (g z - f z)) L p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField E inst✝³.toAddCommGroup inst✝².toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace V inst✝¹.toAddCommGroup inst✝.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun z => f z + a z • (g z - f z)) L p
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:75:4: error: Type mismatch: After simplification, term
+  ContMDiffAt.comp (x, 0) hc hH
+ has type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (prodChartedSpace ℂ ℂ ℂ ℂ) Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) Ambient instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+but is expected to have type
+  @ContMDiffAt ℝ DenselyNormedField.toNontriviallyNormedField Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) (ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) Ambient Prod.normedAddCommGroup Prod.normedSpace Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, Ambient) Ambient instTopologicalSpaceProd
+    (chartedSpaceSelf Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:86:34: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcm : ContMDiffAt 𝓘(ℝ, Ambient) 𝓘(ℝ, Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+⊢ mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:69:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FreeImmersion d S
+x : ℂ
+hx : x ∈ F.Omega
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+B : BranchJet F.H d x ↑c.symm.toPartialEquiv
+hs : d x ∈ c.source
+haxis : ↑c.toPartialEquiv (d x) = (0, 0)
+hroom : (x, 0) ∈ F.Omega ×ˢ ball 0 F.rho
+hH : ContMDiffAt (IPlane.prod IPlane) JFour ∞ F.H (x, 0)
+hsource : F.H (x, 0) ∈ c.source
+hc : ContMDiffAt JFour ICoord ∞ (↑c.toPartialEquiv) (F.H (x, 0))
+hcm : ContMDiffAt 𝓘(ℝ, Ambient) 𝓘(ℝ, Ambient) ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcfree : ContDiffAt ℝ ∞ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hcomp : mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0) = mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) ∘SL mfderiv% F.H (x, 0)
+hpoint : mfderiv% ↑c.toPartialEquiv (F.H (x, 0)) = mfderiv% ↑c.toPartialEquiv (d x)
+hpost :
+  (have this := mfderiv% ↑c.toPartialEquiv (F.H (x, 0));
+    this) =
+    have this := mfderiv% ↑c.toPartialEquiv (d x);
+    this
+hn :
+  (have this := mfderiv% (↑c.toPartialEquiv ∘ F.H) (x, 0);
+    this) =
+    fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0)
+hfd : fderiv ℝ (↑c.toPartialEquiv ∘ F.H) (x, 0) = ↑B.change.Lambda
+hnorm : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) ↑B.change.Lambda (x, 0)
+hnorm' : HasFDerivAt (↑c.toPartialEquiv ∘ F.H) (↑B.change.Lambda) ((x, 0) + 0)
+⊢ HasFDerivAt (fun p => ↑c.toPartialEquiv (F.H (x + p.1, p.2))) ↑B.change.Lambda (0, 0)
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:29: warning: This simp argument is unused:
+  ← modelWithCornersSelf_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, chartedSpaceSelf_prod, mfderiv_eq_fderiv]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:56: warning: This simp argument is unused:
+  chartedSpaceSelf_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, ← modelWithCornersSelf_prod, mfderiv_eq_fderiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingMix.lean:87:78: warning: This simp argument is unused:
+  mfderiv_eq_fderiv
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [IPlane, ICoord, ← modelWithCornersSelf_prod, chartedSpaceSelf_prod]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
