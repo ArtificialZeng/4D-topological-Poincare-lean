@@ -1,0 +1,48 @@
+# Manifold relative immersion completion: bounded semantic milestone review
+
+**SCOPED PASS.** The actual proof chain proves the IDENTICAL original raw analytic target: a globally smooth manifold-valued replacement, rank-two immersion on the prescribed compact working set S, genuine compact support/germs and a continuous relative homotopy. No added Boundaryless, single-global-chart, successful-chain, final-immersion or future-range-success hypothesis was found. This is an L2 analytic module, not a Whitney disk/DET or Freedman theorem.
+
+Review scope: `/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/manifold_relative_completion/`. Read-only review; no new compiler/gate run, author edit, Git command, model or foreign write.
+
+## Exact old target retained
+
+`ManifoldCompletionTarget.rawTarget` is definitionally the sealed preceding `Poincare4D.ManifoldRelativeImmersion.manifoldRelativeImmersionTarget`. That original source hash matches the frozen original hash. `ManifoldCompletionConsumer.exact_original_target` has precisely that old target as its entire type; the actual executed audit checks this structural type identity, not merely an equivalent weaker formulation.
+
+Inputs: original continuous δ:ℂ→X; compact S,N; open U with N⊆U⊆S; original δ smooth outside N and already native-immersed on S\U; original δ(S) lies in the genuine native interior. X retains the true four-dimensional half-space charted model, original T2 and IsManifold instances. Output: d smooth on all ℂ, injective actual mfderiv on S, and the unchanged `RelativeReplacement δ d U` definition. No immersion outside S is claimed.
+
+## Proof-chain findings
+
+| Interface | Verdict | Concrete source evidence |
+|---|---|---|
+| Actual native interior → Euclidean chart | PASS | `NativeInteriorCharts:12–48`: a real finite-rank-four continuous linear equivalence converts EFour to Ambient=ℂ×ℂ; it composes with the existing genuine native interior chart. Chart center/source membership is derived from native interiority. No chart success is supplied. |
+| Original compact source → finite static chart geometry | PASS | `NativeInteriorCharts:53–79`, `FiniteChartPatches:38–68`: compactness chooses finitely many source balls, with nested r/2r/3r room and maps of whole control balls into the actual chosen chart sources. `ChartPatches` stores only geometry, not successful replacements. |
+| Continuous δ → actual local smoothing step | PASS | `FiniteConstraintReplacements:18–79`: actual cutoff coordinate extension is continuous; Mathlib gives an actual smooth small approximation; a second cutoff makes it equal to that approximation near the repair core and equal to old coordinates in germs off a compact interior support. Previously smooth points remain smooth. |
+| All future chart sources survive each step | RELIES ON EXPLICIT EXCLUDED SUPPLIER | Applications use `FiniteRangeControl.chartPath_preserves_finite_constraints` with actual control compacts and actual future chart-source opens. Correct current-map hypotheses are rebuilt at every step. This review does not independently re-review that supplier's mathematical proof (reviewer authored it; root reviewed separately). |
+| Finite smoothing induction → global smoothness | PASS | `FiniteManifoldSmoothing:17–65`: finite insertion induction retains all chart ranges, every already smoothed core, ALL old smooth points, interior working image and an actual RelativeReplacement. The chosen cores cover original N; outside N use original smoothness. Thus the result is smooth globally. |
+| Native rank openness without varying-fiber sleight of hand | PASS | `NativeRankCore:16–56`: rank is transported through a genuine local interior chart. A smooth Euclidean coordinate extension has continuous fderiv; openness of injectivity is pulled back locally and transferred by actual germs. No false global continuity of varying-target native tangent maps is assumed. |
+| Actual rank-failure set compact and contained in U | PASS | `NativeRankCore:60–80`: on interior δ(S), the bad-rank set equals compact S minus the proved open interior-immersed set; original outside-U rank excludes every bad point outside U. Compactness is derived, not an input. |
+| Protect all initially good points outside repair cover | PASS | `FiniteManifoldImmersion:67–88`: choose inner open cores covering bad Q, let W be their open union, and A0=S\W. A0 is compact and genuinely already immersed. Every point of S is in A0 or some repair core. |
+| Local rank repair retains old compact immersion | PASS RELATIVE TO OLD EUCLIDEAN SUPPLIER | `FiniteConstraintReplacements:83–127`: call the actual `euclidean_repair_preserving_compact` with OLD immersed locus A∩B and NEW compact repair K separately. Outside the modification patch use the genuine old-map germ. The old supplier's necessary signature was checked; its full Euclidean proof was not independently audited here. |
+| Executed finite immersion induction | PASS | `FiniteManifoldImmersion:16–64`: at each stage protect compact A=A0∪(finite union of already repaired cores), re-establish old derivative injection there, execute actual local repair, retain all future chart ranges/interiority, and compose the actual replacement. Final covers all S. No successful induction chain is passed in. |
+| Exact compact support, germs, homotopy | PASS RELATIVE TO SEALED COMPOSITION API | Actual local `chartPaste_replacement` supplies continuous maps, compact C⊆local U, true source-germ equality and a continuous endpoint homotopy fixed outside local U. Finite steps use `relativeReplacement_mono` and `relativeReplacement_trans`; supports form finite compact unions and local modification regions are contained in original U. No output clause is weakened to pointwise equality alone. |
+| Preserve original rank on S\U after smoothing | PASS | `ManifoldRelativeFinal:14–19`: from the actual smoothing support C⊆U, source-germ equality outside C gives mfderiv equality at every z∉U. This supplies the immersion stage's raw outside-U rank hypothesis. |
+| Final raw assembly | PASS | `ManifoldRelativeFinal:12–22`: actually call finite smoothing, derive the preceding rank clause, actually call finite immersion, and compose their genuine relative replacements. No circular dependence back from either finite theorem to Final. |
+| Expanded exact output and empty cases | PASS | `ManifoldCompletionConsumer:20–33` expands every original input/output. The empty-unsmoothed-core consumer still runs rank repair; a literal Empty-index ChartPatches instance actually invokes the finite immersion base case without a hidden Nonempty-index assumption. |
+
+## Relative germs and working-image precision
+
+The result's compact support is a subset of the original open U; outside it d equals δ in genuine neighborhoods. The homotopy is continuous with exact original/final endpoints and is fixed pointwise outside U. These statements remain true through both finite inductions and the final smoothing/immersion composition. Working-image interiority on S is preserved after each local replacement by the actual inverse-chart interior theorem; no global boundaryless structure is imposed on X. The interior condition is exactly the OLD raw input on δ(S), not an added assumption about the unknown result.
+
+The finite family can be empty, N can be empty and the compact rank-bad set can be empty. Finite induction bases give the original map and an empty-support constant homotopy. When N is empty but rank is bad, the separate immersion stage still performs its actual repair; it does not incorrectly treat smoothness as immersion.
+
+## Verification evidence and independence limits
+
+The existing official Lean 4.35 `AuditManifoldCompletion-002.json` has exit 0 and records ALL **87** owned declarations in nine proof/target/consumer modules (ten listed modules including a zero-declaration audit module). The actual audit iterates module provenance, includes private/generated constants, rejects new axioms, unsafe/partial/implementedBy declarations, and allows only propext/Classical.choice/Quot.sound. It additionally verifies exact old-target type identity, expected supplier module provenance and actual producer-consumer constant dependencies. Source snapshots, current source bytes and selected successful receipt/log hashes match and are pinned in REVIEW.json. No proof or gate was rerun.
+
+This independent review covers the NEW analytic assembly and the fidelity of its supplier applications. It explicitly excludes the proof of `finite_chart_range_control` (same reviewer authored it; root separately reviewed it), and does not certify an independent reconstruction of the old Euclidean relative-immersion/C1-stability proof or every old chart/homotopy supplier. Their necessary signatures and actual use were checked and their standard-axiom consequences are included transitively in the existing author gate. Human mathematical semantic review is **NOT_REVIEWED**.
+
+## Honest completion boundary
+
+This closes the precise manifold-valued relative smoothing-and-rank-two-immersion target on compact S. It does not prove transverse double-point genericity, prescribed Whitney-boundary/whisker correspondence, framing, locally flat embedded Whitney disks, Whitney moves, DET, geometric 2/3 cancellation or the original Poincaré theorem. No such progress is credited by this review.
+
+Author PID 29174 is STILL LIVE at the final review observation (packaging in progress). The mathematical source snapshot matches its existing successful receipts and Audit002, but this is not a claim that the author has stopped writing. Root must confirm the final accepted source hashes before integration; final packaging/handoff status remains pending.
