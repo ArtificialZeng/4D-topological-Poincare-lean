@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:22:4: error: `fun_prop` was unable to prove `Continuous fun z => ((if false = true then 1 - z.2 else z.2) - z.1, z.1)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun i3i4 => if false = true then i3i4.1 else i3i4.2`
+  No theorems found for `ite` in order to prove `Continuous fun i => if false = true then 1 - i.2 else i.2`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:28:74: error: linarith failed to find a contradiction
+eta t : ℝ
+hp : 0 < eta
+hsmall : eta ≤ 1 / 12
+ht : 0 < t
+hs : t < eta / 8
+hc : Continuous (lowerJoinParameters false)
+hsq : lowerJoinParameters false (0, t) ∈ openSquare (eta / 16)
+hnear : ∀ᶠ (z : Plane) in 𝓝 (0, t), lowerJoinParameters false z ∈ openSquare (eta / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:41:4: error: `fun_prop` was unable to prove `Continuous fun z => (z.1, (if false = true then 1 - z.2 else z.2) - z.1)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun i3i4 => if false = true then i3i4.1 else i3i4.2`
+  No theorems found for `ite` in order to prove `Continuous fun i => if false = true then 1 - i.2 else i.2`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:47:74: error: linarith failed to find a contradiction
+eta t : ℝ
+hp : 0 < eta
+hsmall : eta ≤ 1 / 12
+ht : 0 < t
+hs : t < eta / 8
+hc : Continuous (upperJoinParameters false)
+hsq : upperJoinParameters false (0, t) ∈ openSquare (eta / 16)
+hnear : ∀ᶠ (z : Plane) in 𝓝 (0, t), upperJoinParameters false z ∈ openSquare (eta / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:60:4: error: `fun_prop` was unable to prove `Continuous fun z => ((if true = true then 1 - z.2 else z.2) - z.1, z.1)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun i3i4 => if true = true then i3i4.1 else i3i4.2`
+  No theorems found for `ite` in order to prove `Continuous fun i => if true = true then 1 - i.2 else i.2`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:66:74: error: linarith failed to find a contradiction
+eta t : ℝ
+hp : 0 < eta
+hsmall : eta ≤ 1 / 12
+ht : 0 < 1 - t
+hs : 1 - t < eta / 8
+hc : Continuous (lowerJoinParameters true)
+hsq : lowerJoinParameters true (0, t) ∈ openSquare (eta / 16)
+hnear : ∀ᶠ (z : Plane) in 𝓝 (0, t), lowerJoinParameters true z ∈ openSquare (eta / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:79:4: error: `fun_prop` was unable to prove `Continuous fun z => (z.1, (if true = true then 1 - z.2 else z.2) - z.1)`
+
+Issues:
+  No theorems found for `ite` in order to prove `Continuous fun i3i4 => if true = true then i3i4.1 else i3i4.2`
+  No theorems found for `ite` in order to prove `Continuous fun i => if true = true then 1 - i.2 else i.2`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:85:74: error: linarith failed to find a contradiction
+eta t : ℝ
+hp : 0 < eta
+hsmall : eta ≤ 1 / 12
+ht : 0 < 1 - t
+hs : 1 - t < eta / 8
+hc : Continuous (upperJoinParameters true)
+hsq : upperJoinParameters true (0, t) ∈ openSquare (eta / 16)
+hnear : ∀ᶠ (z : Plane) in 𝓝 (0, t), upperJoinParameters true z ∈ openSquare (eta / 16)
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermLocal.lean:111:52: error: Application type mismatch: The argument
+  hs
+has type
+  cornerTime last t < eta / 4
+but is expected to have type
+  (fun z => cornerTime last z.2) ?m.258 ∈ Iio ?m.269
+in the application
+  IsOpen.mem_nhds isOpen_Iio hs

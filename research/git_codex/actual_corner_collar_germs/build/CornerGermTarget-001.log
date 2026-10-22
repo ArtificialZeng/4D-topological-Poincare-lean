@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermTarget.lean:28:60: error: Ambiguous term
+  Plane
+Possible interpretations:
+  OpenEqOnWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermTarget.lean:31:60: error: Ambiguous term
+  Plane
+Possible interpretations:
+  OpenEqOnWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermTarget.lean:34:60: error: Ambiguous term
+  Plane
+Possible interpretations:
+  OpenEqOnWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_corner_collar_germs/source/CornerGermTarget.lean:37:60: error: Ambiguous term
+  Plane
+Possible interpretations:
+  OpenEqOnWhitneyCollar.Plane : Type
+  
+  WholeWhitneyCollar.Plane : Type
+  
+  ActualMatchedWhitneyCollar.Plane : Type
+def Poincare4D.ActualCornerCollarGerms.actualCornerCollarGermsTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold (𝓡∂ 4) ∞ X] (r s : ℝ) (O : Opens X) (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O)
+  (Q : Opens X) (S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q) (a : NormalBall r) (b : NormalBall s)
+  (A : TubeArcData O T Q S a b) (γL γR : ℝ → CellBoundary 3) (E : OpenTwoMatchedEdges O T Q S a b A γL γR)
+  (W : OpenWholeCollar O T Q S a b E), FourCornerGerms W
