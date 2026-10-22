@@ -1,0 +1,27 @@
+AUDIT	EmbeddedNormalNeighborhoodTarget	Poincare4D.ActualEmbeddedNormalNeighborhood.actualEmbeddedNormalNeighborhoodTarget._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactInjectionRoom	Poincare4D.ActualEmbeddedNormalNeighborhood.compact_injection_room	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedNormalNeighborhoodTarget	Poincare4D.ActualEmbeddedNormalNeighborhood.actualEmbeddedNormalNeighborhoodTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedNormalNeighborhoodTarget	Poincare4D.ActualEmbeddedNormalNeighborhood.actualEmbeddedNormalNeighborhoodTarget._proof_1	false	true	#[propext]
+AUDIT	CompactInjectionRoom	Poincare4D.ActualEmbeddedNormalNeighborhood.compactInjectionRoomTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	CompactInjectionConsumers	Poincare4D.ActualEmbeddedNormalNeighborhood.rawCompactInjectionRoomConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	EmbeddedNormalNeighborhoodTarget	Poincare4D.ActualEmbeddedNormalNeighborhood.compactInjectionRoomTarget	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	EmbeddedNormalNeighborhoodTarget	4
+MODULE	CompactInjectionRoom	2
+MODULE	CompactInjectionConsumers	1
+COUNT	7
+GATE_CURRENT	AuditCompactInjection	0
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ActualEmbeddedNormalNeighborhood.rawCompactInjectionRoomConsumer : ∀ (E : Type) [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℝ E] [FiniteDimensional ℝ E] (Y : Type) [inst_3 : TopologicalSpace Y] [T2Space Y] (f : E → Y)
+  (K O : Set E),
+  IsCompact K →
+    IsOpen O →
+      K ⊆ O →
+        ContinuousOn f O →
+          (∀ x ∈ O, ∃ U, IsOpen U ∧ x ∈ U ∧ U ⊆ O ∧ Set.InjOn f U) →
+            Set.InjOn f K → ∃ U, IsOpen U ∧ K ⊆ U ∧ U ⊆ O ∧ Set.InjOn f U
+@Poincare4D.ActualEmbeddedNormalNeighborhood.compact_injection_room : ∀ {E : Type u_1} {Y : Type u_2}
+  [inst : TopologicalSpace E] [inst_1 : TopologicalSpace Y] [T2Space Y] (f : E → Y) (K : Set E),
+  IsCompact K →
+    (∀ x ∈ K, ContinuousAt f x) →
+      (∀ x ∈ K, ∃ U ∈ nhds x, Set.InjOn f U) → Set.InjOn f K → ∃ U, IsOpen U ∧ K ⊆ U ∧ Set.InjOn f U

@@ -1,0 +1,6 @@
+import EmbeddedImageInverseConsumer
+namespace Poincare4D.ActualEmbeddedNormalNeighborhood
+ theorem actualEmbeddedNormalNeighborhoodFinal : actualEmbeddedNormalNeighborhoodTarget :=
+   rawEmbeddedNormalNeighborhoodConsumer
+end Poincare4D.ActualEmbeddedNormalNeighborhood
+#print axioms Poincare4D.ActualEmbeddedNormalNeighborhood.actualEmbeddedNormalNeighborhoodFinal

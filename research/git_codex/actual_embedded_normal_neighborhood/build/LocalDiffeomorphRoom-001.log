@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_embedded_normal_neighborhood/source/LocalDiffeomorphRoom.lean:40:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑C.toPartialEquiv x
+in the target expression
+  ↑C.toOpenPartialHomeomorph x = ↑C.toOpenPartialHomeomorph y
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+H : ℂ × ℂ → X
+p : ℂ × ℂ
+C : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+hpC : p ∈ C.source
+hEq : EqOn H (↑C.toPartialEquiv) C.source
+x : ℂ × ℂ
+hx : x ∈ C.source
+y : ℂ × ℂ
+hy : y ∈ C.source
+hxy : H x = H y
+⊢ ↑C.toOpenPartialHomeomorph x = ↑C.toOpenPartialHomeomorph y
