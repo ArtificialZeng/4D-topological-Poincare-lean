@@ -1,0 +1,120 @@
+{
+  "scope": "actual_finite_radial_patch_spec",
+  "status": "SPEC_READY_NOT_PROVED",
+  "created_utc": "2026-10-22T11:22:35.060665+00:00",
+  "suggested_proof_scope": "actual_finite_radial_patch",
+  "core_inputs": [
+    "n",
+    "a>0",
+    "actual plane homeomorphism psi",
+    "psi 0=0",
+    "psi closed a-disk image = standard closed A-disk",
+    "pointwise psi(u)=(A/a)*u on sphere a"
+  ],
+  "raw_consumer_inputs": [
+    "n",
+    "r>0",
+    "r/2<a"
+  ],
+  "internally_consumed_supplier": "Poincare4D.TwoRadiusRadial.exists_original_plumbing_radial_with_boundary",
+  "core_map": "k(v)=psi((a/A)*v), extended by identity then translated and composed over all standard disjoint centers",
+  "core_inverse": "k^-1(v)=(A/a)*psi^-1(v)",
+  "output": [
+    "actual ambient Complex homeomorphism H",
+    "exact forward and inverse on every whole standard closed port disk",
+    "both maps identity on complement of union of OPEN port disks",
+    "each closed disk preserved",
+    "compact support carrier union of closed port disks lies inside outer open disk",
+    "whole outsideBase and outer frontier fixed",
+    "outer closed disk preserved"
+  ],
+  "consumer": "H(c_l+(A/a)*conj(u))=c_l+psi(conj(u)) for norm(u)<=a, with full product normal parameter",
+  "non_overlap": [
+    "independent of C4 lens proof",
+    "no finite point motion or radial construction",
+    "no local quotient proof",
+    "no isotopy or smoothness claim"
+  ],
+  "scope_reduction": "patch is identity on the whole standard outsideBase; root can use unpatched outside restriction when only trace equality is required",
+  "finite_extension_api_status": "single closed-disk extension already exists; exact finite prescribed radial specialization not found in bounded named API check",
+  "no_compile_performed": true,
+  "original_theorem_complete": false,
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusBoundaryTarget.lean",
+      "sha256": "f92df478ec6b5c72afedb8b33e92900a3dd9a0dcd0d9a2b27b0b2ff271a62acd",
+      "bytes": 673,
+      "relevant_lines": [
+        6
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusBoundary.lean",
+      "sha256": "252042a29b6a1f6653d16f3dcfc38feb569b46f900b125c1af9e5c4d861afa9c",
+      "bytes": 4694,
+      "relevant_lines": [
+        92,
+        96
+      ]
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/ClosedExtension.lean",
+      "sha256": "f55148a0b4163f3a6e3b9dcef17152a411518135dd772e5479a92ad2593debb5",
+      "bytes": 5331,
+      "relevant_lines": [
+        61,
+        72,
+        80,
+        89
+      ]
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/ClosedPasting.lean",
+      "sha256": "85e657930d2f8dc1e8b9eb30b38fdce9ac76d8f63ede21434560d2432cd9c331",
+      "bytes": 1249,
+      "relevant_lines": [
+        14
+      ]
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PlanarJordan/FiniteDiskReplacement.lean",
+      "sha256": "5ed8a6c27170b32a2be9b12222106845e435158c227719a8e9c4396c10d5e8e0",
+      "bytes": 5650,
+      "relevant_lines": [
+        23,
+        43
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_finite_round_room_transport/source/RoundTransportGerms.lean",
+      "sha256": "beddaeca5bda65e76b0f53b4b6899d77586c4a296a82ff0f1b63cb8b05fd3423",
+      "bytes": 6141,
+      "relevant_lines": [
+        13,
+        32
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkPorts.lean",
+      "sha256": "599bb099df03ed4703cdd8fcc95a4d6c173ba41d4a651f9796fa346948bff983",
+      "bytes": 7810,
+      "relevant_lines": [
+        13,
+        23,
+        30,
+        55,
+        68
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/GlobalSelfPlumbing.lean",
+      "sha256": "039f61af984a68891184bae6e1f515849907ffe84e97b02307f2895a3521a0d2",
+      "bytes": 13857,
+      "relevant_lines": []
+    }
+  ],
+  "artifact_manifest": {
+    "REPORT.md": "d0c5cef5854a6a8cd11317f753c631f9c9a3d0265dd5c6919ca41532351a6453",
+    "SPEC.json": "self excluded; exact bytes bound by scoped commit"
+  }
+}
