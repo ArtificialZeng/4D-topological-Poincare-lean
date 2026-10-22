@@ -1,0 +1,90 @@
+ContinuousLinearMap.inverse_equiv.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] (e : M ≃L[R] M₂) :
+  (↑e).inverse = ↑e.symm
+ContinuousLinearMap.IsInvertible.inverse_apply_eq.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3}
+  [TopologicalSpace M] [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂]
+  [Module R M₂] {f : M →L[R] M₂} {x : M} {y : M₂} (hf : f.IsInvertible) : f.inverse y = x ↔ y = f x
+ContMDiffAt.clm_apply.{u_1, u_2, u_3, u_4, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {F₁ : Type u_8} [NormedAddCommGroup F₁] [NormedSpace 𝕜 F₁]
+  {F₂ : Type u_9} [NormedAddCommGroup F₂] [NormedSpace 𝕜 F₂] {n : ℕ∞ω} {g : M → F₁ →L[𝕜] F₂} {f : M → F₁} {x : M}
+  (hg : ContMDiffAt I 𝓘(𝕜, F₁ →L[𝕜] F₂) n g x) (hf : ContMDiffAt I 𝓘(𝕜, F₁) n f x) :
+  ContMDiffAt I 𝓘(𝕜, F₂) n (fun x => (g x) (f x)) x
+ContMDiffAt.comp_of_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {n : ℕ∞ω} {g : M' → M''} {x : M} {y : M'}
+  (hg : ContMDiffAt I' I'' n g y) (hf : ContMDiffAt I I' n f x) (hx : f x = y) : ContMDiffAt I I'' n (g ∘ f) x
+contMDiffAt_subtype_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6}
+  [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H M]
+  [ChartedSpace H' M'] {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : ↥U} :
+  ContMDiffAt I I' n (fun x => f ↑x) x ↔ ContMDiffAt I I' n f ↑x
+ContMDiffOn.contMDiffAt.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {f : M → M'} {s : Set M} {x : M} {n : ℕ∞ω} (h : ContMDiffOn I I' n f s) (hx : s ∈ 𝓝 x) :
+  ContMDiffAt I I' n f x
+ContMDiffAt.smul.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {H : Type u_2} [TopologicalSpace H] {E : Type u_3} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
+  {I : ModelWithCorners 𝕜 E H} {H' : Type u_4} [TopologicalSpace H'] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {I' : ModelWithCorners 𝕜 E' H'} {H'' : Type u_6} [TopologicalSpace H''] {E'' : Type u_7}
+  [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {I'' : ModelWithCorners 𝕜 E'' H''} {G : Type u_8} [TopologicalSpace G]
+  [ChartedSpace H G] {M : Type u_9} [TopologicalSpace M] [ChartedSpace H' M] {N : Type u_10} [TopologicalSpace N]
+  [ChartedSpace H'' N] [SMul G M] {n : ℕ∞ω} [ContMDiffSMul I I' n G M] {f : N → G} {g : N → M} {x : N}
+  (hf : ContMDiffAt I'' I n f x) (hg : ContMDiffAt I'' I' n g x) : ContMDiffAt I'' I' n (f • g) x
+Bundle.Trivialization.contMDiffAt_section_iff.{u_1, u_2, u_3, u_5, u_6, u_7} {n : ℕ∞ω} {𝕜 : Type u_1} {B : Type u_2}
+  {F : Type u_3} {E : B → Type u_5} [NontriviallyNormedField 𝕜] {EB : Type u_6} [NormedAddCommGroup EB]
+  [NormedSpace 𝕜 EB] {HB : Type u_7} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
+  [ChartedSpace HB B] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module 𝕜 (E x)] [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpace F E)] [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+  [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB] {s : (x : B) → E x} {x₀ : B}
+  (e : Trivialization F TotalSpace.proj) [MemTrivializationAtlas e] (hx₀ : x₀ ∈ e.baseSet) :
+  ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (T% s) x₀ ↔ ContMDiffAt IB 𝓘(𝕜, F) n (fun x => (↑e ⟨x, s x⟩).2) x₀
+Bundle.Trivialization.contMDiffOn.{u_1, u_2, u_3, u_5, u_6, u_7} {n : ℕ∞ω} {𝕜 : Type u_1} {B : Type u_2} {F : Type u_3}
+  {E : B → Type u_5} [NontriviallyNormedField 𝕜] {EB : Type u_6} [NormedAddCommGroup EB] [NormedSpace 𝕜 EB]
+  {HB : Type u_7} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B] [ChartedSpace HB B]
+  [(x : B) → AddCommMonoid (E x)] [(x : B) → Module 𝕜 (E x)] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  [TopologicalSpace (TotalSpace F E)] [(x : B) → TopologicalSpace (E x)] [FiberBundle F E] [VectorBundle 𝕜 F E]
+  [ContMDiffVectorBundle n F E IB] (e : Trivialization F TotalSpace.proj) [MemTrivializationAtlas e] :
+  ContMDiffOn (IB.prod 𝓘(𝕜, F)) (IB.prod 𝓘(𝕜, F)) n (↑e) e.source
+Homeomorph.toOpenPartialHomeomorph.{u_1, u_3} {X : Type u_1} {Y : Type u_3} [TopologicalSpace X] [TopologicalSpace Y]
+  (e : X ≃ₜ Y) : OpenPartialHomeomorph X Y
+Bundle.Trivialization.{u_1, u_2, u_4} {B : Type u_1} (F : Type u_2) {Z : Type u_4} [TopologicalSpace B]
+  [TopologicalSpace F] [TopologicalSpace Z] (proj : Z → B) : Type (max (max u_1 u_2) u_4)
+structure Bundle.Trivialization.{u_1, u_2, u_4} {B : Type u_1} (F : Type u_2) {Z : Type u_4} [TopologicalSpace B]
+  [TopologicalSpace F] [TopologicalSpace Z] (proj : Z → B) : Type (max (max u_1 u_2) u_4)
+number of parameters: 7
+parents:
+  Bundle.Trivialization.toOpenPartialHomeomorph : OpenPartialHomeomorph Z (B × F)
+fields:
+  PartialEquiv.toFun : Z → B × F
+  PartialEquiv.invFun : B × F → Z
+  PartialEquiv.source : Set Z
+  PartialEquiv.target : Set (B × F)
+  PartialEquiv.map_source' : ∀ ⦃x : Z⦄, x ∈ self.source → ↑self.toPartialEquiv x ∈ self.target
+  PartialEquiv.map_target' : ∀ ⦃x : B × F⦄, x ∈ self.target → self.invFun x ∈ self.source
+  PartialEquiv.left_inv' : ∀ ⦃x : Z⦄, x ∈ self.source → self.invFun (↑self.toPartialEquiv x) = x
+  PartialEquiv.right_inv' : ∀ ⦃x : B × F⦄, x ∈ self.target → ↑self.toPartialEquiv (self.invFun x) = x
+  PartialHomeomorph.continuousOn_toFun : ContinuousOn (↑self.toPartialEquiv) self.source
+  PartialHomeomorph.continuousOn_invFun : ContinuousOn self.invFun self.target
+  OpenPartialHomeomorph.open_source : IsOpen[inst✝] self.source
+  OpenPartialHomeomorph.open_target : IsOpen[instTopologicalSpaceProd] self.target
+  Bundle.Trivialization.baseSet : Set B
+  Bundle.Trivialization.open_baseSet : IsOpen[inst✝²] self.baseSet
+  Bundle.Trivialization.source_eq : self.source = proj ⁻¹' self.baseSet
+  Bundle.Trivialization.target_eq : self.target = self.baseSet ×ˢ univ
+  Bundle.Trivialization.proj_toFun : ∀ p ∈ self.source, (↑self.toOpenPartialHomeomorph p).1 = proj p
+constructor:
+  Bundle.Trivialization.mk.{u_1, u_2, u_4} {B : Type u_1} {F : Type u_2} {Z : Type u_4} [TopologicalSpace B]
+    [TopologicalSpace F] [TopologicalSpace Z] {proj : Z → B} (toOpenPartialHomeomorph : OpenPartialHomeomorph Z (B × F))
+    (baseSet : Set B) (open_baseSet : IsOpen baseSet) (source_eq : toOpenPartialHomeomorph.source = proj ⁻¹' baseSet)
+    (target_eq : toOpenPartialHomeomorph.target = baseSet ×ˢ univ)
+    (proj_toFun : ∀ p ∈ toOpenPartialHomeomorph.source, (↑toOpenPartialHomeomorph p).1 = proj p) : Trivialization F proj
+field notation resolution order:
+  Bundle.Trivialization, OpenPartialHomeomorph, PartialHomeomorph, PartialEquiv

@@ -1,0 +1,52 @@
+ContinuousLinearMap.smulRightL.{u_1, u_6, u_11} (𝕜 : Type u_1) (E' : Type u_6) (Fₗ' : Type u_11)
+  [NontriviallyNormedField 𝕜] [AddCommGroup E'] [Module 𝕜 E'] [TopologicalSpace E'] [AddCommGroup Fₗ'] [Module 𝕜 Fₗ']
+  [TopologicalSpace Fₗ'] [IsNormableSpace 𝕜 Fₗ'] [IsNormableSpace 𝕜 E'] [IsTopologicalAddGroup Fₗ'] :
+  StrongDual 𝕜 E' →L[𝕜] Fₗ' →L[𝕜] E' →L[𝕜] Fₗ'
+Complex.reCLM : ℂ →L[ℝ] ℝ
+Complex.imCLM : ℂ →L[ℝ] ℝ
+Module.Basis.repr_self.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] (b : Module.Basis ι R M) (i : ι) : b.repr (b i) = Finsupp.single i 1
+Complex.basisOneI : Module.Basis (Fin 2) ℝ ℂ
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:23:7: error(lean.unknownIdentifier): Unknown constant `Complex.basisOneI_repr`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:24:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.inverse_coe`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:25:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.coe_coe_symm`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:26:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.inverse_apply_eq`
+LinearEquiv.toContinuousLinearEquiv.{u, v, w} {𝕜 : Type u} [hnorm : NontriviallyNormedField 𝕜] {E : Type v}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] [IsTopologicalAddGroup E] [ContinuousSMul 𝕜 E] {F : Type w}
+  [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] [IsTopologicalAddGroup F] [ContinuousSMul 𝕜 F] [CompleteSpace 𝕜]
+  [T2Space E] [T2Space F] [FiniteDimensional 𝕜 E] (e : E ≃ₗ[𝕜] F) : E ≃L[𝕜] F
+contDiffAt_map_inverse.{uE, uF, u_1} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞ω} [CompleteSpace E] (e : E ≃L[𝕜] F) :
+  ContDiffAt 𝕜 n ContinuousLinearMap.inverse ↑e
+ContMDiffAt.prodMk_space.{u_1, u_2, u_3, u_4, u_5, u_11} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {F' : Type u_11} [NormedAddCommGroup F'] [NormedSpace 𝕜 F'] {x : M} {n : ℕ∞ω} {f : M → E'} {g : M → F'}
+  (hf : ContMDiffAt I 𝓘(𝕜, E') n f x) (hg : ContMDiffAt I 𝓘(𝕜, F') n g x) :
+  ContMDiffAt I 𝓘(𝕜, E' × F') n (fun x => (f x, g x)) x
+ContMDiffAt.comp_of_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7}
+  [TopologicalSpace M'] {E'' : Type u_8} [NormedAddCommGroup E''] [NormedSpace 𝕜 E''] {H'' : Type u_9}
+  [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10} [TopologicalSpace M''] [ChartedSpace H M]
+  [ChartedSpace H' M'] [ChartedSpace H'' M''] {f : M → M'} {n : ℕ∞ω} {g : M' → M''} {x : M} {y : M'}
+  (hg : ContMDiffAt I' I'' n g y) (hf : ContMDiffAt I I' n f x) (hx : f x = y) : ContMDiffAt I I'' n (g ∘ f) x
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:31:7: error(lean.unknownIdentifier): Unknown identifier `contMDiff_subtype_iff`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_smooth_normal_trivialization/source/Probe.lean:32:7: error(lean.unknownIdentifier): Unknown identifier `contMDiffOn_iff_contMDiff_restrict`
+contMDiffAt_subtype_iff.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6}
+  [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H M]
+  [ChartedSpace H' M'] {n : ℕ∞ω} {U : Opens M} {f : M → M'} {x : ↥U} :
+  ContMDiffAt I I' n (fun x => f ↑x) x ↔ ContMDiffAt I I' n f ↑x
+Bundle.Trivialization.contMDiffAt_section_iff.{u_1, u_2, u_3, u_5, u_6, u_7} {n : ℕ∞ω} {𝕜 : Type u_1} {B : Type u_2}
+  {F : Type u_3} {E : B → Type u_5} [NontriviallyNormedField 𝕜] {EB : Type u_6} [NormedAddCommGroup EB]
+  [NormedSpace 𝕜 EB] {HB : Type u_7} [TopologicalSpace HB] {IB : ModelWithCorners 𝕜 EB HB} [TopologicalSpace B]
+  [ChartedSpace HB B] [(x : B) → AddCommMonoid (E x)] [(x : B) → Module 𝕜 (E x)] [NormedAddCommGroup F]
+  [NormedSpace 𝕜 F] [TopologicalSpace (TotalSpace F E)] [(x : B) → TopologicalSpace (E x)] [FiberBundle F E]
+  [VectorBundle 𝕜 F E] [ContMDiffVectorBundle n F E IB] {s : (x : B) → E x} {x₀ : B}
+  (e : Trivialization F TotalSpace.proj) [MemTrivializationAtlas e] (hx₀ : x₀ ∈ e.baseSet) :
+  ContMDiffAt IB (IB.prod 𝓘(𝕜, F)) n (T% s) x₀ ↔ ContMDiffAt IB 𝓘(𝕜, F) n (fun x => (↑e ⟨x, s x⟩).2) x₀
+Module.Basis.equivFun.{u_1, u_3, u_4} {ι : Type u_1} {R : Type u_3} {M : Type u_4} [Semiring R] [AddCommMonoid M]
+  [Module R M] [Finite ι] (b : Module.Basis ι R M) : M ≃ₗ[R] ι → R

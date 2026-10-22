@@ -1,0 +1,36 @@
+import SmoothNormalFrameFinal
+import SmoothLocalNormalLift
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 500000
+set_option linter.unusedSectionVars false
+set_option linter.style.haveILetI false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Metric Bundle Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualSmoothNormalTrivialization
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualNormalQuotientBundle
+open ActualSmoothNormalQuotientBundle ActualSmoothNormalFrameApproximation
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+#check ContinuousLinearMap.smulRightL
+#check Complex.reCLM
+#check Complex.imCLM
+#check Module.Basis.repr_self
+#check Complex.basisOneI
+#check Complex.basisOneI_repr
+#check ContinuousLinearMap.inverse_coe
+#check ContinuousLinearEquiv.coe_coe_symm
+#check ContinuousLinearMap.inverse_apply_eq
+#check LinearEquiv.toContinuousLinearEquiv
+#check contDiffAt_map_inverse
+#check ContMDiffAt.prodMk_space
+#check ContMDiffAt.comp_of_eq
+#check contMDiff_subtype_iff
+#check contMDiffOn_iff_contMDiff_restrict
+#check contMDiffAt_subtype_iff
+#check Bundle.Trivialization.contMDiffAt_section_iff
+#check Module.Basis.equivFun
+end Poincare4D.ActualSmoothNormalTrivialization
