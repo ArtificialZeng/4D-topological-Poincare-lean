@@ -1,0 +1,7 @@
+# Original prescribed class zero — actual continuous quotient extension
+
+Proof commit8aceb56e2809c4c6c1b0de46872d8dac8b821d99. Euler17dcf5d1fa497109cf273c0b44cf4499915ce74f. Official Lean4.35 exact frozen raw target, fully expanded consumer, ALL63/std3/safety/0 finalwarnings. Scope codex-desk/research/git_codex/actual_original_zero_prescribed_framing. Actual original geometric insertion is chosen after proving common orientation across all integer frequencies with SAME physical anchor; no successfulzero/sign inputs. Preserves literal transported original prescribed class and produces continuous nowherezero quotient section on whole disk, including exact allphysicalfrontier values.
+
+Scoped semantic review: codex-desk/research/git_codex/actual_original_zero_framing_milestone_review/REPORT.md. Reviewer did author upstream trace/clock/baseline and explicitly discloses limited independence. This is mathematical assembly review, NOT outside human expert certification. No claim that final Freedman theorem is complete. This candidate can feed smooth-germ/homotopy-zero extension immediately.
+
+Next actual consumers: C1 allinteger smooth prescribed boundary germ; C4 actual homotopy-zero smooth extension preserving open wholeboundary quotient germ; real prescribed thickening/frame assembly. Ledger75828bf and genuine collar dc3ecc11 are separate alreadycompiled producers to be joined on the same selected replacement. Embedding/DET and actual global cancellation remain open.

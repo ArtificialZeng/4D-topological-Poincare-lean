@@ -1,3 +1,20 @@
+# Actual hard-chain checkpoint — 2026-10-22T18:00:52.459653+00:00
+
+Full original theorem INCOMPLETE. New original prescribed obstruction zero producer8aceb56e and Euler17dcf5d are actual compiled proofs, not assumed zero. Output is continuous nonzero quotient extension on the full original disk/physicalfrontier. Smooth full prescribed frame, embedded/disjoint Whitney disks, DET, infinite Casson standardness and actual cancellation/SAMEWproduct remain OPEN.
+
+| Author | Current actual work | Evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF_AND_COMPILED_MILESTONE: original allinteger prescribed Euler and actual zero obstruction | Original zero producer actual Main/raw/ALL63 gate passed; full physical-frontier CONTINUOUS nonzero quotient extension. Euler ALL10. Scoped semantics PASS with reviewer upstream authorship disclosed. Not smooth full framing/embedded/DET. |
+| codex_cli1 | RUNNING_SOURCE_READ_OBSERVED: CX-CODEX1-ACTUAL-INTEGER-SMOOTH-GERM | Actual current contract/source/API reading in stderr; no duplicate writer. Full predecessor author compiled and host sealed. |
+| codex_cli2 | AUTHOR_COMPILED_ENDED_HOST_SEALED: integer original postinsertion ledger | ALL38/13 true old selfPairs and full sheet incidence/native crossings. Next nonduplicate prescribed thickening specification being prepared; not falsely counted running. |
+| codex_cli4 | RUNNING_SOURCE_READ_OBSERVED: CX-CODEX4-ACTUAL-HOMOTOPY-ZERO-EXTENSION | Actual current contract/source/API reading in stderr; no duplicate writer. Full predecessor author compiled and host sealed. |
+| claude_casson | RUNNING_UI_AUDIT_OBSERVED: CL-ACTUAL-INTERIOR-MARKED-LINE-NULLITY | Actual original cut in saSet and signed slope child-line nullity proved/committed; actual official audit in progress; preserve same working space. Prior actualseam c42c3d0e9. Pure markedcut/nullity and infinitecontrol remain. |
+| claude_w11 | AUTHOR_COMPILED_ENDED: CL-ACTUAL-MARKED-ANNULAR-COMPARISON | Official Annular/Gate ALL254 passed0warnings; wholeoldradius actual pointwise comparison SAMEW via radial conjugation, N5 explicit. Does not use cornercompression. Next standardpair/nonlinear marking target being derived from realconsumer. |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS213 loopratio | Actual consumer in original Euler/zero. No unrelated filler proof or idle-model count. |
+
+Author-compiled candidates are usable; no wholebank recompile/repeated ordinary review. Current root milestone semantic review discloses upstream trace authorship. Exact successors preserve scopes and original objects. Historical percentages are not remeasured; no numeric change inferred from declaration counts. Timestamped observation, not a continuous-process guarantee.
+
+---
 # Actual hard-chain checkpoint — 2026-10-22T17:04:46.918615+00:00
 
 Full original theorem INCOMPLETE. Actual ±1 prescribed unit twist9ca403f1f ALL15 and bounded review12faa592 PASS. All-integer local geometryc6b3d6d0e ALL56; true winding source powers/compositionc2dc78d1f ALL26. These do not prove arbitrary framing-zero, embedded Whitney disks or DET.
