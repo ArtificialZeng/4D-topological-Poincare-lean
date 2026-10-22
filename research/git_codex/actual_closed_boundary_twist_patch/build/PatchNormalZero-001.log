@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch/source/PatchNormalZero.lean:38:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [e1, ← a_formula, ha]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch/source/PatchNormalZero.lean:40:4: error: unsolved goals
+case mpr.«3»
+q : Plane
+hb : bCoeff q = 0
+hd : dCoeff q = 0
+ha : aCoeff q ≠ 0
+⊢ -(deriv amplitude q.2 * Real.sin (angle q.1)) / 2 +
+        (amplitude q.2 + q.2 * deriv amplitude q.2) * (1 - Real.cos (angle q.1)) =
+      0 ∨
+    aCoeff q = 0
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch/source/PatchNormalZero.lean:40:15: warning: This simp argument is unused:
+  ← d_formula
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e1, hd]
+
+Note: Simp arguments with `←` have the additional effect of removing the other direction from the simp set, even if the simp argument itself is unused. If the hint above does not work, try replacing `←` with `-` to only get that effect and silence this warning.
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_closed_boundary_twist_patch/source/PatchNormalZero.lean:40:26: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [e1, ← d_formula]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
