@@ -1,0 +1,39 @@
+{
+  "id": "DS-207-ORIGINAL-OUTSIDE-BASE",
+  "owner": "deepseek",
+  "state": "READY",
+  "status": "READY",
+  "spec_approved": true,
+  "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+  "branch": "agent/deepseek-4",
+  "worker_slot": "deepseek-4",
+  "allowed_paths": [
+    "research/git_deepseek/DS-207-original-outside-base/"
+  ],
+  "dependencies": [],
+  "sources": [],
+  "prompt_path": "coord/lead/tasks/DS-207-ORIGINAL-OUTSIDE-BASE/PROMPT.md",
+  "ready_for_commit_path": "research/git_deepseek/DS-207-original-outside-base/READY_FOR_COMMIT.json",
+  "obligation_key": "original-outside-base-full-round-room-restriction-same-h",
+  "theorem_statement": "import LocalSignedRadial\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Metric Topology\nopen scoped Manifold ContDiff Classical\nnamespace Poincare4D.ActualOriginalOutsideBase\nopen CoreReembedding.WhitneyGeneralPosition ManifoldRelativeImmersion\nopen ActualGlobalPlumbingCompatibility ActualPlumbingCutPresentation\nopen OriginalRawGenericWhitneyFilling ActualLocalSignedQuotient\n\ndef actualOutsideBaseTarget : Prop :=\n  ∀ (X : Type) [TopologicalSpace X] [T2Space X]\n    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]\n    (d : ℂ → X) (S : Set ℂ) (P : IsolatedDoublePointPacket d S)\n    (G : CompatiblePlumbingData d S P) (n : ℕ) (κ : P.representatives ≃ Fin n)\n    (a : ℝ) (ha : CutRadius G a)\n    (h : S ≃ₜ ↥(Metric.closedBall (0 : ℂ) (FiniteKinkPorts.outerRadius n))),\n    (∀ (i : P.representatives) (side : Bool) (u : ℂ) (hu : ‖u‖ ≤ a),\n      (h ⟨center (i,side)+u, interior_subset (source_interior_radius G ha (i,side)\n        (by simpa [Metric.mem_closedBall, dist_eq_norm] using hu))⟩).val =\n        FiniteKinkPorts.center (κ i,side) + (GlobalSelfPlumbing.portRadius / a) • star u) →\n    (∀ (z : S) (i : P.representatives) (side : Bool),\n      dist (h z).val (FiniteKinkPorts.center (κ i,side)) < GlobalSelfPlumbing.portRadius ↔\n        dist z.val (center (i,side)) < a) ∧\n    ∃ O : OutsideBase G a ≃ₜ FiniteKinkPorts.Base n,\n      ∀ z : OutsideBase G a, (O z).val = (h z.val).val\n\n#print axioms actualOutsideBaseTarget\nend Poincare4D.ActualOriginalOutsideBase\n",
+  "mathematical_source": "Exact original OutsideBase and finite standard Base; supplied actual h full-room equations. Source spec codex-desk 87d07f6f751a35ce7e8e048e2615277cad125aba, only base leaf.",
+  "proof_accepted": false,
+  "preparation_commit": "3347e4d9a75c22a300c487c1345a2f4907fb2235",
+  "preparation_initial_commit": "e9e2dbeee4cba4a8704a76aeea7f862307b94ec3",
+  "frozen_target_sha256": "6e46e13eac71b0d2f2b5f28275cda315c1a41ac11889ecf0656d9db65585eb7e",
+  "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/build/OriginalOutsideBaseTarget-001.json",
+  "target_receipt_sha256": "102f796a8979d90d9bacbea3bf11140aa7d83ad05715274bcb01645dbb7de38b",
+  "inherited_commits": [
+    "6fef98ffffd78583d53d04c8154da395f3c9cc9a"
+  ],
+  "dependency_evidence": {
+    "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-207-original-outside-base/SUPPLIER_PINS.json",
+    "pins_sha256": "0f10cb8a642bd643383b7ad3d01b32cb5b5f722199c74de81bc23a1206c1f2a7",
+    "direct_import": "LocalSignedRadial",
+    "selected_receipt": "LocalSignedRadial-002",
+    "upstream_engine_task_id": null,
+    "explanation": "Compiled inherited baseline with exact source/receipt/first-object pins, not a registered Engine candidate. Empty scheduler dependencies does not mean no Lean imports and conveys no semantic acceptance."
+  },
+  "next_step": "Root launches one existing Engine queue run; author proves exact outside-base and room-membership target. Full product/trace and actual lens h producers remain separate.",
+  "created_at": "2026-10-22T11:47:22.383685+00:00"
+}
