@@ -1,0 +1,276 @@
+{
+  "status": "PASS_SCOPED_CP2_ACTUAL_CONTINUOUS_MERIDIAN_DISK_IN_CORRECTED_COMPLEMENT",
+  "reviewed_at": "2026-10-22T04:39:51.186721+00:00",
+  "candidate_commit": "1606230436bf326c3e72b7bbd9d9d314ee11f5ea",
+  "author_report_commit_as_supplied": "a1cbefb75",
+  "review_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_casson_meridian_disk_review",
+  "independent_review_kind": "Substantive delta semantic review of the new875-line MeridianDisk and exact audit/raw consumer; earlier639 subtree reused, not independently re-reviewed",
+  "prior_accepted_review": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_casson_longitude_nullity_review/REVIEW.json",
+    "sha256": "31b2c569f9f3f87136e560254d67d3586d5b139d988f3a920c0861c07d47b762",
+    "report_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_casson_longitude_nullity_review/REPORT.md",
+    "report_sha256": "3fbf262b130042cb64f75a46d39b53ef08812e5d6b26d8bf1660f82cd5ec9465",
+    "commit": "e5290a4cf1bf3a9630b2936e845c76d3bf99ef0f",
+    "unchanged_math_modules": [
+      "ThreeStageMeridianTarget",
+      "ThreeStageMeridian",
+      "MeridianFillingTarget",
+      "MeridianFilling",
+      "SpineFaithfulTarget",
+      "SpineFaithful",
+      "CylinderDescentTarget",
+      "CylinderDescent",
+      "TubeMeridianTarget",
+      "TubeMeridian",
+      "TorusCommutatorTarget",
+      "TorusCommutator",
+      "TransportTarget",
+      "Transport",
+      "LongitudeNullTarget",
+      "ChildTorus",
+      "PushoffDisk",
+      "LongitudeNull"
+    ]
+  },
+  "findings": [
+    {
+      "name": "frozen_exact_target_and_same_complement",
+      "status": "PASS",
+      "source": "MeridianFillingTarget.lean:35-43; AuditMeridianDisk.lean:89-92,114-124",
+      "detail": "The original Prop still demands an actual continuous closed-unit-disk map into ThreeStageLowSpineComplement, with pointwise boundary equal to secondCoreMeridian. All eight frozen targets and all18 earlier mathematical module sources are byte-unchanged. No replacement lowSpine, prefix, meridian or quotient."
+    },
+    {
+      "name": "quarter_concatenation_endpoints",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:49-115",
+      "detail": "quarter0..3 match the balanced concatenation (p0.trans p1).trans(p2.trans p3) to exact 4s-k edge parameters. Equality cases s=1/4,1/2,3/4 are explicitly handled using matching Path.source/target, so no seam interval is omitted."
+    },
+    {
+      "name": "nonzero_square_reparameterization",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:121-289,747-812",
+      "detail": "Each quarter has one strict common coordinate sign between exp(i(2πs-3π/4)) and squarePath(s): negative imaginary, positive real, positive imaginary, negative real. The convex combination is nonzero for all t∈[0,1]. sqdR is continuous off zero, and π*sqdR has nonzero displacement with both absolute coordinates≤π. angleFamily therefore avoids the entire puncture lattice in the actual complement."
+    },
+    {
+      "name": "actual_commutator_boundary",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:701-745",
+      "detail": "cornerLoop_eq checks all four quarters and both kink signs, using integer2π shifts. The sign-dependent cornerY represents the same torus corner as P+π*(-1,-1). The map to the edge loop is pointwise on the descended torus, not just an asserted winding-number equality."
+    },
+    {
+      "name": "free_to_based_longitude_track",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:562-603",
+      "detail": "The actual L4a homotopy has based endpoint loops zEps,wCross. Its basepoint path Λ is identified exactly with the L4b/c longitude loop using htr and unitInterval-to-loopCircle surjectivity. The actual free null homotopy Hprime gives pathToCircle Λ nullity and thus Λ based-homotopic to refl. Square-boundary groupoid cancellation then gives zEps~wCross."
+    },
+    {
+      "name": "same_path_conjugation_and_signed_generator",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:427-551,606-699",
+      "detail": "The same straight toCorner path simultaneously conjugates zCross and wCross to zCorner and wCorner. Each associated two-parameter homotopy stays off the puncture because the other coordinate offset has absolute value strictly between0 and2π. zEps equals zCross or its reverse according to sign. q_commutator receives both same-path conjugacy equations and w=z or z.symm; its cancellation is correctly in the path groupoid."
+    },
+    {
+      "name": "squareEnd_free_nullity",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:815-839",
+      "detail": "sqAngle accounts for the corner phase. Endpoint0 is exactly the old squareLoop; endpoint1 is pathToCircle cornerLoop composed with sqAngle. Based commutator nullity implies this free loop is null. No injectivity/surjectivity shortcut or contraction through the puncture is used."
+    },
+    {
+      "name": "original_meridian_through_L2b_L3",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:847-873; TubeMeridianTarget.lean:61-70; TorusCommutatorTarget.lean:125-130",
+      "detail": "At s=1/2 the same phase c produced by tubeMeridian_holds at the exact faceBPoint is passed to torusCommutator_holds. The homotopy middle endpoints are identified with h2zero.trans(h1one.symm); the start is exact secondCoreMeridian, and the endpoint is exact squareLoop."
+    },
+    {
+      "name": "literal_disk_and_exact_boundary",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:870-873; AuditMeridianDisk.lean:114-124",
+      "detail": "exists_continuous_closedBall_of_nullhomotopic returns u:C(closedBall(0:ℂ)1,complement); congrArg evaluation of its inclusion identity proves the exact raw boundary law at every unit-sphere point. Expanded raw consumer projects to BlockUnion retaining both membership and meridianPoint equality. No embeddedness, smoothness or disjointness conclusion is claimed."
+    },
+    {
+      "name": "NoTerminalVertices_unused_is_genuine_strengthening",
+      "status": "PASS",
+      "source": "MeridianDisk.lean:849; unchanged BranchingData supplier in prior review",
+      "detail": "Proof discards hT and explicitly constructs all witnesses from T and v. Each kink already has a child by LevelTree.children; zero-kink child case was handled by accepted L4. No contradiction derived from hT or nonexistent index is used."
+    }
+  ],
+  "major_defects": [],
+  "evidence": {
+    "delta_pins": [
+      {
+        "module": "MeridianDisk",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=8000000",
+          "--root=/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source",
+          "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/MeridianDisk.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/objects/MeridianDisk.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian",
+        "started_at": "2026-10-22T04:23:07.623344+00:00",
+        "finished_at": "2026-10-22T04:23:15.795122+00:00",
+        "exit_code": 0,
+        "watchdog_kill": null,
+        "peak_rss_kb": 3909408,
+        "source_sha256": "439242eaf80b46b2c7ef991d3082f39827e9cd2dc2340135756838a95c378521",
+        "source_sha256_after": "439242eaf80b46b2c7ef991d3082f39827e9cd2dc2340135756838a95c378521",
+        "source_snapshot": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/build/MeridianDisk-001.source.lean.txt",
+        "source_snapshot_sha256": "439242eaf80b46b2c7ef991d3082f39827e9cd2dc2340135756838a95c378521",
+        "log_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/build/MeridianDisk-001.log",
+        "log_sha256": "bc11b5cdb8fbea20d732608ff3f6c46f3b874d26fea95fbb1d9ab7a49a3e2644",
+        "environment": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/environment/environment.json",
+        "environment_sha256": "40494ded8eace285e8495776a5bb175b6ce6e8bcce7ddf915094ee37f12c6f40",
+        "olean_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/objects/MeridianDisk.olean",
+        "olean_sha256": "167774e8c5dd1fbbcd54838c2faa362d1fdde344f521e8ec977dd1e204d475d3",
+        "receipt_sha256": "7c609fa9e6d6b875556ef41b4c45930ba7a824840dad2d07e8127aab6d8187c0"
+      },
+      {
+        "module": "AuditMeridianDisk",
+        "command": [
+          "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean",
+          "-DautoImplicit=false",
+          "-DmaxHeartbeats=8000000",
+          "--root=/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source",
+          "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/source/AuditMeridianDisk.lean",
+          "-o",
+          "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/objects/AuditMeridianDisk.olean"
+        ],
+        "cwd": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian",
+        "started_at": "2026-10-22T04:23:15.830440+00:00",
+        "finished_at": "2026-10-22T04:24:18.142199+00:00",
+        "exit_code": 0,
+        "watchdog_kill": null,
+        "peak_rss_kb": 4055072,
+        "source_sha256": "d538f5b8e60cc676f6d345835230a613183aafbe451d0f7a84a9d4cdc0da7048",
+        "source_sha256_after": "d538f5b8e60cc676f6d345835230a613183aafbe451d0f7a84a9d4cdc0da7048",
+        "source_snapshot": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/build/AuditMeridianDisk-001.source.lean.txt",
+        "source_snapshot_sha256": "d538f5b8e60cc676f6d345835230a613183aafbe451d0f7a84a9d4cdc0da7048",
+        "log_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/build/AuditMeridianDisk-001.log",
+        "log_sha256": "7a260073c9da7cb735cf12d8acb82d10cc1a182c3f17c15bee43b584d87b7a8a",
+        "environment": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/environment/environment.json",
+        "environment_sha256": "40494ded8eace285e8495776a5bb175b6ce6e8bcce7ddf915094ee37f12c6f40",
+        "olean_path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_meridian/objects/AuditMeridianDisk.olean",
+        "olean_sha256": "4534a2dfa0c96845b3921b4aca01c2e79736f6fffea2975a4e291c95efd5d9ff",
+        "receipt_sha256": "6168010b31f0577af6e0b063c44712aff0a44d8b4e331bc924b9b9a8d7ee0c55"
+      }
+    ],
+    "all_eight_targets": [
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/ThreeStageMeridianTarget.lean",
+        "sha256": "6d13ae4b8bc491341de5378c1f7600981cfddd35a4970281f7942481551382d7",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/MeridianFillingTarget.lean",
+        "sha256": "a184cb3145ba1bf809327aec8ade491cdf9251e4299d76c36970e43c2ea94d13",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/SpineFaithfulTarget.lean",
+        "sha256": "b287d8c9f170b7704364159fa0ffceeb85a5be9a14a6a85ac77709aa5ad007d7",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/CylinderDescentTarget.lean",
+        "sha256": "83adb011682108dd553edf696a303818d6640d2d99399f22843ed50771cbf586",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/TubeMeridianTarget.lean",
+        "sha256": "12ab547e797392dbc7efc909001e09a38ced30574f60a172cd99fbdc2d3f9920",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/TorusCommutatorTarget.lean",
+        "sha256": "304e6fec75ab5073bd9976536b75cae8b4fc4d43a0dd34e8b6a16f89d3d9231b",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/TransportTarget.lean",
+        "sha256": "15e224e4760e4ec1b8373d4e2a932a64fcd20a719a935c2935538d75373b68bf",
+        "unchanged_since_L4_review": true
+      },
+      {
+        "source": "research/git_claude/actual_three_stage_meridian/source/LongitudeNullTarget.lean",
+        "sha256": "d0c6954baa08bdc6f62147fb72ffbb50f5487143394488ee0adb00c9b31dbd10",
+        "unchanged_since_L4_review": true
+      }
+    ],
+    "target_pins_match_freeze_and_prior_commit": true,
+    "new_sources_equal_immutable_build_snapshots": true,
+    "new_objects_match_original_successful_receipts": true,
+    "new_logs_and_environment_hashes_match": true,
+    "namespace_resolves_to_named_new_objects": true,
+    "gate_count": 771,
+    "mathematical_modules": 19,
+    "new_module_declarations": 132,
+    "generated_internal_count": 221,
+    "new_generated_internal_count": 57,
+    "private_count": 0,
+    "module_counts": {
+      "ThreeStageMeridianTarget": 25,
+      "ThreeStageMeridian": 40,
+      "MeridianFillingTarget": 8,
+      "MeridianFilling": 21,
+      "SpineFaithfulTarget": 15,
+      "SpineFaithful": 43,
+      "CylinderDescentTarget": 7,
+      "CylinderDescent": 6,
+      "TubeMeridianTarget": 5,
+      "TubeMeridian": 12,
+      "TorusCommutatorTarget": 18,
+      "TorusCommutator": 80,
+      "TransportTarget": 6,
+      "Transport": 105,
+      "LongitudeNullTarget": 4,
+      "ChildTorus": 81,
+      "PushoffDisk": 154,
+      "LongitudeNull": 9,
+      "MeridianDisk": 132
+    },
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "safety": "Existing source-bound AuditMeridianDisk-001 rejects owned axiom/unsafe/partial/implementedBy and checks transitive axiom closure, original declaration module origin, and exact cp2.type==frozen target Expr. The named raw consumer is separately checked after definition.",
+    "gate_coverage_limit": "771 enumerates19 mathematical modules; administrative gate module is not exhaustively enumerated. The named exact raw consumer is separately safety/axiom checked.",
+    "warning_count_MeridianDisk": 104,
+    "warning_categories": {
+      "`dif_pos` has been deprecated: Use `dite_eq_left` instead": 7,
+      "`dif_neg` has been deprecated: Use `dite_eq_right` instead": 5,
+      "Unused tactic linter: `<;>` should be replaced with `;` or be removed.": 33,
+      "Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice": 18,
+      "`simp` already closes the goal": 6,
+      "This simp argument is unused:": 1,
+      "Unused tactic linter: `done` does nothing.": 8,
+      "Unused tactic linter: `(apply exp_eq_of_diff _ _ (-1); (simp [cornerY, edge₀, hε]) <;> ring_nf <;> done)` does nothing.": 2,
+      "Unused tactic linter: `ring_nf` does nothing.": 1,
+      "Unused tactic linter: `(apply exp_eq_of_diff _ _ 1; (simp [cornerY, edge₁, hε]) <;> ring_nf <;> done)` does nothing.": 1,
+      "Unused tactic linter: `(apply exp_eq_of_diff _ _ (-1); (simp [cornerY, edge₁, hε]) <;> ring_nf <;> done)` does nothing.": 2,
+      "Unused tactic linter: `(apply exp_eq_of_diff _ _ (-1); (simp [cornerY, edge₂, hε]) <;> ring_nf <;> done)` does nothing.": 1,
+      "Unused tactic linter: `(apply exp_eq_of_diff _ _ (-1); (simp [cornerY, edge₃, hε]) <;> ring_nf <;> done)` does nothing.": 2,
+      "this tactic is never executed": 17
+    },
+    "warning_interpretation": "104 nonfatal deprecation/style/unused-tactic warnings; no zero-warning claim. Successful exit and std3 gate retained."
+  },
+  "remaining_outside_acceptance": [
+    "Embedded or smooth disk, disk embedding theorem, or a Whitney move.",
+    "Comparison with raw original markings and identification of original Kirby framing.",
+    "Full fundamental-group isomorphism of Freedman Lemma4.1.",
+    "Torus surgery/Lemma4.2, Lemma3.1 and the subsequent reembedding/control/shrinking arguments.",
+    "Full Casson-handle theorem, DET and topological Poincare."
+  ],
+  "original_expert_Freedman_semantics": "NOT_REVIEWED",
+  "operations": {
+    "frozen_read_only_git_show_and_ls_tree_only": true,
+    "git_mutations": false,
+    "models_or_agents": false,
+    "dependency_or_kernel_rebuild": false,
+    "whole_library_bank_rehash": false,
+    "foreign_writes": false,
+    "old_subtree_reaudit": false
+  }
+}
