@@ -1,0 +1,31 @@
+# HANDOFF — CL-ACTUAL-MERIDIAN-LOCAL-NORMAL-FORM (N4a + N4b)
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `470150ab5`, supplier note `79abb7b93`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_meridian_local_normal_form/`.
+- **Commits.**
+  - N4a: `ee6a2dd97` (freeze), `32fc69c92` (proof, GateCT-001 ALL68).
+  - N4b: `48af1ec50` (freeze), `686f421ae` (proof, GateMer-001 ALL90).
+  - This report: the commit that adds this file.
+- **Proved** (std3 only).
+  - **N4a, `cutLevelTubeTarget_holds` and `cutTubeRawTarget_holds`.**
+    - The SAME N3 incoming tube rebuilt at the actual cut level `c₃ − b₃/4`, with `λ = √(2δ₃)` and `r = (9/8)·handleRadius D₃ > κ₃` (margin proved).
+    - A C∞ tube diffeomorphism with literal original forward and inverse laws, transported by the SAME `B₃`.
+    - The zero slice is a smooth closed embedding.
+    - Interior points; ends avoided and preserved.
+    - Every closed N3 incoming parameter's transported representative IS `Ts(n, m)`.
+  - **N4b, `localMeridianGraphTarget_holds` and `meridianRawTarget_holds`.**
+    - At every actual transverse meeting (explicit LOCAL N5 premise `MeetTransverseAt`) of the ORIGINAL belt sphere and the SAME transported N3 attaching sphere: `dν` is invertible.
+    - A C∞ `PartialDiffeomorph R = ν` with the local inverse laws.
+    - The meridian graph `T₂(n, h(n)) = σ(m(n))` in the SAME belt coordinates, with `m(0) = m₀`, `h(0) = y₀`, `m` and `h` C∞, and radius `ρ < κ₂`.
+- **Reusable.** `toIndexThree`/`indexThreeChart` (+ χ/radius/height lemmas), `cutTubeDiffeomorph`, `cut_inside`, `isCompl_of_meetTransverse` (the reverse of the parallel-slice transversality), `normalReading_surjective_of_compl`, `isInvertible_of_surjective_E2`.
+- **Read first.** `REPORT.md`, `source/CutTubeTarget.lean`, `source/MeridianTarget.lean`, `build/GateMer-001.log`, `SUPPLIER_PINS.json`.
+- **Not claimed.**
+  - N4c: local compact straightening (exact obligations in `REPORT.md`).
+  - N4d: whole fixed-radius matching.
+  - N5: the global singleton (an input; only its local part is a premise of N4b).
+  - N6: cancellation, the product, the original theorem.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
+  - Earlier frozen targets are unchanged.
