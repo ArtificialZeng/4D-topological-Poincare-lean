@@ -1,0 +1,8 @@
+import RawBoundaryPreparedConsumer
+
+namespace Poincare4D.OriginalBoundaryCleanWhitneyFilling
+
+theorem boundaryPreparedFinal : originalBoundaryPreparedTarget := originalBoundaryPreparedConsumer
+
+#print axioms boundaryPreparedFinal
+end Poincare4D.OriginalBoundaryCleanWhitneyFilling
