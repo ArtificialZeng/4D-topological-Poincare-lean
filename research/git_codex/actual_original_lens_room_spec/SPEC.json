@@ -1,0 +1,282 @@
+{
+  "scope": "actual_original_lens_room_spec",
+  "status": "SPEC_READY_NOT_PROVED",
+  "created_utc": "2026-10-22T11:14:23.467616+00:00",
+  "mode": "bounded source-interface audit; docs only; no Lean compile, models, UI or foreign edits",
+  "suggested_proof_scope": "actual_original_lens_round_rooms",
+  "raw_inputs": [
+    "n : Nat",
+    "p : FiniteKinkPorts.Label n -> Complex",
+    "Injective p",
+    "all p in interior (planeCoordinates preimage lens)",
+    "positive amax"
+  ],
+  "raw_outputs": [
+    "0<a<min(amax,1/4)",
+    "all original closed a-rooms inside actual lens interior and pairwise disjoint",
+    "homeomorphism from SAME complex lens to standard closed outer disk",
+    "whole lower and upper boundary equations including vertices",
+    "h(p_l+u)=center_l+(1/4/a)*conj(u) for every norm(u)<=a"
+  ],
+  "no_success_inputs": [
+    "no successful source homeomorphism",
+    "no lens smoothness assumption",
+    "no finite-room map",
+    "no desired orientation sign",
+    "no quotient equivalence"
+  ],
+  "analytic_leaf": {
+    "q": "x*(1-x)",
+    "forward": "(2*x-1)+i*(2*sqrt(q)-4*y/sqrt(q))",
+    "source": "0<x<1; y arbitrary",
+    "target": "-1<Re(w)<1; Im(w) arbitrary",
+    "inverse": "x=(Re(w)+1)/2; y=(q/2)*(1-Im(w)/(2*sqrt(q)))",
+    "determinant": "-8/sqrt(q)",
+    "proof_status": "derived formula; Lean proof missing"
+  },
+  "construction": [
+    "existing actual square quotient e0",
+    "explicit interior strip partial diffeomorphism and negative determinant",
+    "finite disjoint supported chart corrections to reflected translation germs",
+    "reuse accepted finite round-room transport",
+    "supported standard-room expansions to exact radius 1/4",
+    "derive SAME selected e frontier equality from BoundaryComparison uniqueness"
+  ],
+  "radial_seam_leaf": "derive norm(u)=a -> psi(u)=(A/a)*u from actual radial producer; not implied by old public set-image-only target",
+  "radial_seam_status": "root notified; source proof belongs to root, not this spec",
+  "downstream_chi": "chi=psi after conjugation, used in BOTH base and normal variables and exposed in whole outer mark",
+  "same_G_radius_supplier": {
+    "commit": "c2e85b6fcb16fb39ed4109cdd2ea1bb8d3bc1f54",
+    "theorem": "Poincare4D.ActualCutRadiusStrictBridge.strictCutAtRadiusTarget_holds"
+  },
+  "round_transport_author": "c2bb11a54 (reported accepted; theorem source inspected, no repeat gate)",
+  "remaining": [
+    "explicit strip and finite supported assembly proof",
+    "radial outer-sphere producer corollary",
+    "literal outside comparison and both complete trace squares",
+    "full original corrected attaching-framing comparison",
+    "filled finite pair, shrinking, prescribed obstruction-zero, DET and cancellation"
+  ],
+  "original_theorem_complete": false,
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/WholeCollarTarget.lean",
+      "sha256": "37acd0d368057bc9f28bb8e5a2f016013f377c87d91dfdd7a7e1be70b66095d3",
+      "bytes": 6112,
+      "relevant_lines": [
+        19,
+        95
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whole_whitney_collar/source/LensSourceComparison.lean",
+      "sha256": "309eaa69e031f17678a0528dffd70cf608a6cfbf839516b758d02dc6fe1501e5",
+      "bytes": 9245,
+      "relevant_lines": [
+        14,
+        43,
+        173
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/research/git_codex/collar_filling_insertion/source/LensBoundaryFacts.lean",
+      "sha256": "98058f88f2994f2c128254eae8beb5a9da522d65a44b897297db3888bf0e94a3",
+      "bytes": 5969,
+      "relevant_lines": [
+        12,
+        37,
+        83
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/research/git_codex/actual_collar_immersion_bridge/source/SourceCoordinates.lean",
+      "sha256": "cbbb40dc2c2cc76e502615eed6a370b409d52a4551b9f603236c67db54df6b16",
+      "bytes": 1972,
+      "relevant_lines": [
+        11
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_whole_whitney_boundary_section/source/WholeBoundarySectionConsumers.lean",
+      "sha256": "c57bc6be2a66d86d79ef9953f8115512ee584dca063750f33418bbf22ddc16c0",
+      "bytes": 8439,
+      "relevant_lines": [
+        34,
+        58,
+        72
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/research/git_codex/actual_whole_whitney_boundary_section/evidence/suppliers/WhitneyCircleGeometry/WhitneyCircleGeometry.lean",
+      "sha256": "d5cad00d4f72461beecf126db410a2c2582fa0d2f7741ef1783fdcfd63b5a994",
+      "bytes": 6625,
+      "relevant_lines": [
+        50,
+        109
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_pasting/source/PlumbingPastingOriginalConsumer.lean",
+      "sha256": "423fdc733e94d58be2fa607e7a6440a27ec3ef33b2fb65713963d1ef6c6eec2a",
+      "bytes": 4124,
+      "relevant_lines": [
+        26,
+        34
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_finite_round_room_transport/source/RoundTransportTarget.lean",
+      "sha256": "ba7f1367a7826b014e380c5684b4aa2f7ed23d69f753b77db7f8dc45a09fa482",
+      "bytes": 1226,
+      "relevant_lines": [
+        12
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_finite_round_room_transport/source/RoundTransportRadius.lean",
+      "sha256": "7395056f031ff9c973ce09933b00bafa09cb269e59b11cd76dadee455525b09b",
+      "bytes": 4328,
+      "relevant_lines": [
+        58
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_finite_round_room_transport/source/RoundTransportTrace.lean",
+      "sha256": "167b6b3c5debbd6f86bc152c696bd73aac5390339ac1962952eccbfbe91044b6",
+      "bytes": 4151,
+      "relevant_lines": [
+        29,
+        63
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Manifold/ManifoldIsotopyExtension.lean",
+      "sha256": "63f595a037f1f5c62d786141f21fa55a94b36d63dd9166e791f3a31648ea8f4d",
+      "bytes": 34936,
+      "relevant_lines": [
+        45
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/ClosedPasting.lean",
+      "sha256": "85e657930d2f8dc1e8b9eb30b38fdce9ac76d8f63ede21434560d2432cd9c331",
+      "bytes": 1249,
+      "relevant_lines": [
+        14
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/PlanarGermIsotopy.lean",
+      "sha256": "39032c3f6f771d52339dbb0c1e10e993c4a49df908913d2362597fedd987aa4e",
+      "bytes": 6096,
+      "relevant_lines": [
+        40
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/PlanarJordan/FiniteDiskReplacement.lean",
+      "sha256": "5ed8a6c27170b32a2be9b12222106845e435158c227719a8e9c4396c10d5e8e0",
+      "bytes": 5650,
+      "relevant_lines": [
+        23,
+        89
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/InnerProductSpace/PiL2.lean",
+      "sha256": "09f7411be71df0ce97a761db4551b3d9cf090fd5d771492a570dfa8b6c1de57a",
+      "bytes": 58210,
+      "relevant_lines": [
+        853,
+        860,
+        865
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/integration/stable435/formal/Poincare4D/FiniteKinkPorts.lean",
+      "sha256": "599bb099df03ed4703cdd8fcc95a4d6c173ba41d4a651f9796fa346948bff983",
+      "bytes": 7810,
+      "relevant_lines": [
+        13,
+        23,
+        30,
+        55,
+        101
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_plumbing_cut_presentation/source/OriginalCutDefinitions.lean",
+      "sha256": "84d2ec6d47ff9d0aa375a578444260cc36234b1a6735d90a2d27e3e8b4db80ac",
+      "bytes": 6468,
+      "relevant_lines": [
+        40,
+        64,
+        72
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cut_radius_strict_bridge/source/StrictCutTarget.lean",
+      "sha256": "dbcdca0d5ac497b73d506777e5c0ceff007e95b8309a622c6e902dca3ac12385",
+      "bytes": 2899,
+      "relevant_lines": [
+        17
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cut_radius_strict_bridge/source/StrictCutCore.lean",
+      "sha256": "31d05c7f39e0120166822a5817e81f945ed39c30aa0c198b1cb16d0c5fee380a",
+      "bytes": 5986,
+      "relevant_lines": [],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusTarget.lean",
+      "sha256": "1488f6bd297ef93f52a1b4818dfe23f011b1bca3c52c3598b27711726188cc65",
+      "bytes": 656,
+      "relevant_lines": [
+        8
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusCore.lean",
+      "sha256": "81ed3810e4acff213383abd98e5485e2b513af5cd52b0d33f53aa60803a0a51e",
+      "bytes": 2803,
+      "relevant_lines": [
+        37
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_radius_radial/source/TwoRadiusFinal.lean",
+      "sha256": "a095fcf080311eee68d021fadf4ce3f52dcc947ea1b2e2da0caffe8bf4cf96cc",
+      "bytes": 1540,
+      "relevant_lines": [
+        10
+      ],
+      "status": "source-only observation; no new compilation or audit"
+    }
+  ],
+  "artifact_manifest": {
+    "REPORT.md": "e455ec226392bb6ac7c58e87de80a6f226f29b009d6412c82b65411937c1e0b1",
+    "SPEC.json": "self excluded; scoped Git binds exact bytes"
+  }
+}
