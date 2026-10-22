@@ -1,0 +1,27 @@
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedEmbeddedTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedBlock	Poincare4D.ActualPrescribedFramedNeighborhood.prescribed_block_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedProductJet	Poincare4D.ActualPrescribedFramedNeighborhood.native_product_first_jet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedBlock	Poincare4D.ActualPrescribedFramedNeighborhood.four_block_equiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_1	false	true	#[propext]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_3	false	true	#[propext]
+MODULE	PrescribedFramedTarget	5
+MODULE	PrescribedBlock	2
+MODULE	PrescribedProductJet	1
+COUNT	8
+GATE_CURRENT	AuditPrescribedJet	0
+STD3	#[propext, Classical.choice, Quot.sound]
+Poincare4D.ActualPrescribedFramedNeighborhood.prescribed_block_injective : ∀ (A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)),
+  Function.Injective ⇑A →
+    ∀ (v : Fin 2 → EuclideanSpace ℝ (Fin 4)),
+      (LinearIndependent ℝ fun i => Submodule.Quotient.mk (v i)) →
+        Function.Injective
+          ⇑(A.coprod (LinearMap.toContinuousLinearMap (Poincare4D.ActualImmersedNormalThickening.frameColumn v)))
+@Poincare4D.ActualPrescribedFramedNeighborhood.native_product_first_jet : ∀ {X : Type} [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (H : ℂ × ℂ → X) (d : ℂ → X) (z : ℂ),
+  MDiffAt H (z, 0) →
+    (∀ (a : ℂ), H (a, 0) = d a) →
+      ∀ (N : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)),
+        HasMFDerivAt% (fun w => H (z, w)) 0 N → mfderiv% H (z, 0) = (mfderiv% d z).coprod N

@@ -1,0 +1,83 @@
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedEmbeddedTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedBlock	Poincare4D.ActualPrescribedFramedNeighborhood.prescribed_block_injective	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedImmersiveCore	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_2	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedProductJet	Poincare4D.ActualPrescribedFramedNeighborhood.native_product_first_jet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	RawPrescribedFramedImmersiveConsumer	Poincare4D.ActualPrescribedFramedNeighborhood.rawPrescribedFramedImmersiveConsumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedBlock	Poincare4D.ActualPrescribedFramedNeighborhood.four_block_equiv	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_1	false	true	#[propext]
+AUDIT	PrescribedImmersiveConsumers	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveFinal	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	PrescribedFramedTarget	Poincare4D.ActualPrescribedFramedNeighborhood.prescribedFramedImmersiveTarget._proof_3	false	true	#[propext]
+MODULE	PrescribedFramedTarget	5
+MODULE	PrescribedBlock	2
+MODULE	PrescribedProductJet	1
+MODULE	PrescribedFramedImmersiveCore	1
+MODULE	RawPrescribedFramedImmersiveConsumer	1
+MODULE	PrescribedImmersiveConsumers	1
+GATE_IMPORTED	AuditPrescribedJet	0
+GATE_IMPORTED	AuditPrescribedJet	0
+COUNT	11
+GATE_CURRENT	AuditPrescribedImmersive	0
+STD3	#[propext, Classical.choice, Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_prescribed_framed_neighborhood/source/AuditPrescribedImmersive.lean:10:6: warning: Variable name `priorGates` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _priorGates
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Poincare4D.ActualPrescribedFramedNeighborhood.prescribed_block_injective : ∀ (A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)),
+  Function.Injective ⇑A →
+    ∀ (v : Fin 2 → EuclideanSpace ℝ (Fin 4)),
+      (LinearIndependent ℝ fun i => Submodule.Quotient.mk (v i)) →
+        Function.Injective
+          ⇑(A.coprod (LinearMap.toContinuousLinearMap (Poincare4D.ActualImmersedNormalThickening.frameColumn v)))
+@Poincare4D.ActualPrescribedFramedNeighborhood.native_product_first_jet : ∀ {X : Type} [inst : TopologicalSpace X]
+  [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (H : ℂ × ℂ → X) (d : ℂ → X) (z : ℂ),
+  MDiffAt H (z, 0) →
+    (∀ (a : ℂ), H (a, 0) = d a) →
+      ∀ (N : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)),
+        HasMFDerivAt% (fun w => H (z, w)) 0 N → mfderiv% H (z, 0) = (mfderiv% d z).coprod N
+Poincare4D.ActualPrescribedFramedNeighborhood.rawPrescribedFramedImmersiveConsumer : ∀ (X : Type)
+  [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (d : ℂ → X),
+  ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d →
+    ∀ (S O : Set ℂ),
+      IsCompact S →
+        IsOpen O →
+          S ⊆ O →
+            (∀ z ∈ S, Function.Injective ⇑(mfderiv% d z)) →
+              (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) →
+                ∀ (v : Fin 2 → (z : ℂ) → TangentSpace Poincare4D.ManifoldRelativeImmersion.JFour (d z)),
+                  (∀ (i : Fin 2),
+                      ContMDiffOn Poincare4D.ManifoldRelativeImmersion.IPlane
+                        (Poincare4D.ManifoldRelativeImmersion.JFour.prod
+                          (modelWithCornersSelf ℝ (EuclideanSpace ℝ (Fin 4))))
+                        (↑⊤) (fun z => ⟨d z, v i z⟩) O) →
+                    (∀ z ∈ S, LinearIndependent ℝ fun i => Submodule.Quotient.mk (v i z)) →
+                      ∃ Ω,
+                        IsOpen Ω ∧
+                          S ⊆ Ω ∧
+                            Ω ⊆ O ∧
+                              (∀ z ∈ Ω, Function.Injective ⇑(mfderiv% d z)) ∧
+                                (∀ z ∈ Ω, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) ∧
+                                  ∃ ρ,
+                                    0 < ρ ∧
+                                      ∃ H,
+                                        ContMDiffOn
+                                            (Poincare4D.ManifoldRelativeImmersion.IPlane.prod
+                                              Poincare4D.ManifoldRelativeImmersion.IPlane)
+                                            Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) H (Ω ×ˢ Metric.ball 0 ρ) ∧
+                                          (∀ z ∈ Ω, H (z, 0) = d z) ∧
+                                            (∀ z ∈ Ω,
+                                                ∃ L,
+                                                  mfderiv% H (z, 0) = ↑L ∧
+                                                    (∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a) ∧
+                                                      ∀ (w : ℂ), L (0, w) = w.re • v 0 z + w.im • v 1 z) ∧
+                                              (∀ p ∈ Ω ×ˢ Metric.ball 0 ρ, Function.Injective ⇑(mfderiv% H p)) ∧
+                                                IsLocalDiffeomorphOn
+                                                  (Poincare4D.ManifoldRelativeImmersion.IPlane.prod
+                                                    Poincare4D.ManifoldRelativeImmersion.IPlane)
+                                                  Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) H
+                                                  (Ω ×ˢ Metric.ball 0 ρ)
