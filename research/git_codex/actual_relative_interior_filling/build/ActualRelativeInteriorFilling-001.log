@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_relative_interior_filling/source/ActualRelativeInteriorFilling.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f z
+in the target expression
+  z ∈ {z | JFour.IsInteriorPoint (f z)}
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct r ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S :
+  ActualSmoothMorseNormalProducts.NormalSphereProduct s ≃ₘ⟮ActualSmoothMorseNormalProducts.NormalProductModel, JFour⟯ ↥Q
+a : ActualSmoothMorseNormalProducts.NormalBall r
+b : ActualSmoothMorseNormalProducts.NormalBall s
+A : TubeArcData O T Q S a b
+C : WholeCollar O T Q S a b A
+F : C(Lens, X)
+N : Set Plane
+hNo : IsOpen N
+hNf : frontier lens ⊆ N
+hNC : N ⊆ C.neighborhood
+hag : ∀ (z : Lens), ↑z ∈ N → F z = C.map ↑z
+f : ℂ → X := fun z => F (lensClamp (planeCoordinates z))
+hf : Continuous[_, inst✝³] f
+hfF : ∀ (z : Lens), f (planeCoordinates.symm ↑z) = F z
+B : Set ℂ := ⇑planeCoordinates ⁻¹' frontier lens
+hfrontcompact : IsCompact (frontier lens)
+hB : IsCompact B
+U : Set ℂ := ⇑planeCoordinates ⁻¹' N ∩ {z | JFour.IsInteriorPoint (f z)}
+hUo : IsOpen U
+z : ℂ
+hz : z ∈ B
+hzL : planeCoordinates z ∈ lens
+zL : Lens := ⟨planeCoordinates z, hzL⟩
+he : f z = C.map (planeCoordinates z)
+⊢ z ∈ {z | JFour.IsInteriorPoint (f z)}

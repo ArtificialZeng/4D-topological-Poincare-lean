@@ -1,0 +1,18 @@
+import RawUnconditionalCollarImmersionConsumer
+import RawActualRelativeInteriorConsumer
+import RawLocalInwardConsumer
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualRelativeInteriorFilling
+
+theorem actualRelativeInteriorFinal : actualRelativeInteriorFillingTarget :=
+  actualRelativeInteriorFillingConsumer
+
+theorem actualCollarImmersionFinal : actualUnconditionalCollarImmersionTarget :=
+  actualUnconditionalCollarImmersionConsumer
+
+end Poincare4D.ActualRelativeInteriorFilling
+
+#print axioms Poincare4D.ActualRelativeInteriorFilling.actualRelativeInteriorFinal
+#print axioms Poincare4D.ActualRelativeInteriorFilling.actualCollarImmersionFinal
