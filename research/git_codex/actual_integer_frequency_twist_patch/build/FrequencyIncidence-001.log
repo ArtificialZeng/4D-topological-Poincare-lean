@@ -1,0 +1,39 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_integer_frequency_twist_patch/source/FrequencyIncidence.lean:124:2: error: unsolved goals
+case right.fst
+m : ℤ
+u : ℝ
+hs : Real.sin (angle_m m u) = 1
+hdata : m ≠ 0 ∧ 1 / 4 < u ∧ u < 3 / 4 ∧ 0 < deriv flatTime u
+hm : ↑m ≠ 0
+hp : Real.pi * ↑m * deriv flatTime u ≠ 0
+a b : ℝ
+⊢ deriv flatTime u * a * (deriv flatTime u)⁻¹ = a
+
+case right.snd
+m : ℤ
+u : ℝ
+hs : Real.sin (angle_m m u) = 1
+hdata : m ≠ 0 ∧ 1 / 4 < u ∧ u < 3 / 4 ∧ 0 < deriv flatTime u
+hm : ↑m ≠ 0
+hp : Real.pi * ↑m * deriv flatTime u ≠ 0
+a b : ℝ
+⊢ -(deriv flatTime u * a * (deriv flatTime u)⁻¹) + a + b * 2 = b * 2
+'Poincare4D.ActualIntegerFrequencyTwistPatch.multi_sheet_incidence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualIntegerFrequencyTwistPatch.multi_crossing_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
