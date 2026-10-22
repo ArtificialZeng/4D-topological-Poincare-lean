@@ -1,7 +1,9 @@
 import RelativeMarkedTrace
+import RelativeMarkedFace
 import Lean
 
-/-! Strict all-owned gate for CL-ACTUAL-RELATIVE-MARKED-TRACE (contract `99bf4bc3f`, frozen target `28d722b44`).
+/-! Strict all-owned gate for CL-ACTUAL-RELATIVE-MARKED-TRACE (contract `99bf4bc3f`, frozen targets `28d722b44` and
+`8db01e054`).
 It audits ALL declarations, including private and generated ones, in the owned modules. It THROWS on a nonstandard
 axiom dependency, an owned axiom, or an unsafe/partial/implementedBy declaration. The final examples are expanded raw
 consumers. The last one starts from ORIGINAL data and the original crossing data `F`, and extracts the deep-fixed
@@ -11,7 +13,8 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`RelativeMarkedTrace, `RelativeMarkedTraceTarget]
+  let owned : Array Name :=
+    #[`RelativeMarkedTrace, `RelativeMarkedTraceTarget, `RelativeMarkedFace, `RelativeMarkedFaceTarget]
   let moduleNames := env.header.moduleNames
   let mut counts : Std.HashMap Name Nat := {}
   let mut count : Nat := 0
@@ -38,6 +41,10 @@ run_cmd do
 #check @Poincare4D.RelativeMarkedTrace.relativeMarkedTraceTarget_holds
 #print axioms Poincare4D.RelativeMarkedTrace.relativeCollarTarget_holds
 #print axioms Poincare4D.RelativeMarkedTrace.relativeMarkedTraceTarget_holds
+#check @Poincare4D.RelativeMarkedTrace.cutCellDomeTarget_holds
+#print axioms Poincare4D.RelativeMarkedTrace.cutCellDomeTarget_holds
+#print Poincare4D.RelativeMarkedTrace.CrossingFreeFaceLevel
+#print Poincare4D.RelativeMarkedTrace.FreeFaceTubeCorrection
 
 open Set Topology TopologicalSpace
 open scoped Manifold ContDiff
@@ -82,3 +89,9 @@ example {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 
   obtain ⟨ρ, A, E, e, a, -, -, -, -, -, -, hℓs, lo, hi, R, B, ε, hs, hℓ, hhi, hε, hlo, hshi, -, -, -, -, ψ, H,
     -, -, hdeep, -, hface, hface', -, -⟩ := relativeMarkedTraceTarget_holds A₀ F hends c hc D₂ G hdome
   refine ⟨ρ, A, H, hdeep, fun w => ⟨_, congrArg Subtype.val (hface w), hface' w⟩⟩
+
+example {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+    {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ} {u v : ℝ}
+    {N : Set (CappedCylinder (U:Set P))} :
+    cutCellDomeTarget (U := U) (g := g) (f₀ := f₀) (f₁ := f₁) (u := u) (v := v) (N := N) :=
+  cutCellDomeTarget_holds

@@ -1,0 +1,29 @@
+# HANDOFF — CL-ACTUAL-RELATIVE-MARKED-TRACE
+
+- **From / to.** From the Claude proof engineer to Codex coordination (contract `99bf4bc3f`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_relative_marked_trace/`.
+- **Commits.**
+  - CP1/CP2 target freeze: `28d722b44`.
+  - CP1+CP2 proof: `855cd1050`.
+  - CP3 target freeze: `8db01e054`.
+  - CP3 proof and handoff: the commit that adds this file (SHA reported in the session handoff message).
+- **Read first.** `REPORT.md`, `source/RelativeMarkedTraceTarget.lean`, `source/RelativeMarkedFaceTarget.lean`, `build/GateRMT-002.json`.
+- **Proved.** All three use only `propext`, `Classical.choice` and `Quot.sound`:
+  - `Poincare4D.RelativeMarkedTrace.relativeCollarTarget_holds` — the SAME-B collar absorption `ψ` and the actual open dome-face collar;
+  - `relativeMarkedTraceTarget_holds` — from ORIGINAL data, `H = ψ ∘ (existing E∘P∘cut crossing)`, deep-fixed, with forward/inverse outgoing face equations onto the literal dome face for every normal parameter;
+  - `cutCellDomeTarget_holds` — source-side confinement of the cut cells in the SAME-chart dome.
+- **Receipts.**
+  - `build/RelativeMarkedTrace-001.json`.
+  - `build/RelativeMarkedFace-001.json`.
+  - `build/GateRMT-002.json` (COUNT 82).
+- **Named OPEN raw types, not inputs anywhere.**
+  - `CrossingFreeFaceLevel` (L2c-i).
+  - `FreeFaceTubeCorrection` (L2c-ii).
+- **Further work, dependent on L2c-i and L2c-ii.** L4 (`CommonCrossing` two-critical compatibility) and L5 (meridian reparametrization). Global singleton incidence remains a Whitney/DET input.
+- **Not claimed.** M3, actual 2/3 cancellation, a global product, Casson/DET or Poincaré.
+- **Discipline.**
+  - No push.
+  - No other worktree written.
+  - No model, session or author started.
+  - Sealed earlier scopes are only imported.
+  - Frozen target hashes are unchanged (`TARGET_FREEZE.sha256`).
