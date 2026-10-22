@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/parametric_immersion_separation/source/ParametricLocalEmbedding.lean:18:19: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  FiniteDimensional ℝ G
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/parametric_immersion_separation/source/ParametricLocalEmbedding.lean:18:9: error: Tactic `rcases` failed: `x✝ : ?m.56` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/parametric_immersion_separation/source/ParametricLocalEmbedding.lean:50:13: error: unexpected token '→'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/parametric_immersion_separation/source/ParametricLocalEmbedding.lean:50:10: error: Application type mismatch: The argument
+  F
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Set ℝ
+of sort `Type` in the application
+  Complex.reProdIm F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/parametric_immersion_separation/source/ParametricLocalEmbedding.lean:47:28: error: unsolved goals
+case c
+F : Type
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : FiniteDimensional ℝ F
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : F → ℂ → X
+x : ℂ
+hjoint : ContMDiffAt 𝓘(ℝ, F × ℂ) JFour ∞ (uncurry β) (0, x)
+himm : Injective ⇑(mfderiv% (β 0) x)
+hint : JFour.IsInteriorPoint (β 0 x)
+e : PartialDiffeomorph JFour ICoord X CoreReembedding.WhitneyGeneralPosition.Ambient ∞ := nativeInteriorChart (β 0 x)
+hx : β 0 x ∈ e.source
+⊢ ↑(sorry ×ℂ sorry)
+
+F : Type
+inst✝⁶ : NormedAddCommGroup F
+inst✝⁵ : NormedSpace ℝ F
+inst✝⁴ : FiniteDimensional ℝ F
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : F → ℂ → X
+x : ℂ
+hjoint : ContMDiffAt 𝓘(ℝ, F × ℂ) JFour ∞ (uncurry β) (0, x)
+himm : Injective ⇑(mfderiv% (β 0) x)
+hint : JFour.IsInteriorPoint (β 0 x)
+e : PartialDiffeomorph JFour ICoord X CoreReembedding.WhitneyGeneralPosition.Ambient ∞ := nativeInteriorChart (β 0 x)
+hx : β 0 x ∈ e.source
+c : ↑(sorry ×ℂ sorry) := ?c
+⊢ ∃ V,
+    IsOpen[PseudoMetricSpace.toUniformSpace.toTopologicalSpace] V ∧
+      0 ∈ V ∧ ∃ U, IsOpen U ∧ x ∈ U ∧ ∀ v ∈ V, InjOn (β v) U
