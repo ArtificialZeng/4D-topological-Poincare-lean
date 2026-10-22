@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateSpeedTarget.lean:80:5: warning: Variable name `D` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _D
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_variable_rate_connector/source/VariableRateSpeedTarget.lean:83:5: warning: Variable name `hp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+def Poincare4D.VariableRateSpeedTargets.actualRateMatchedProtectedTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+        {U : Opens P} → {g : ↑(CappedCylinder ↑U) → ℝ} → {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {g} {f₀} {f₁} =>
+  ∀ (D₀ : OriginalMorseData U g f₀ f₁) (l h a b c delta0 : ℝ) (R : RegularBand U g l h)
+    (B : SmoothTransportFamily U g ⋯ l h R) (alpha : ℝ → ↑(CappedCylinder ↑U)) (x0 x1 : ↑(CappedCylinder ↑U)),
+    DerivedConnector B.dynamics a b c delta0 alpha x0 x1 →
+      ∀ (X0 X1 : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x) (H0 H1 : Set ↑(CappedCylinder ↑U)),
+        RatePlacement B.dynamics a b c x0 x1 X0 X1 H0 H1 →
+          ∃ S tau lam T delta eta U0 U1,
+            IntegralClock S.speed a tau lam ∧
+              T = tau b ∧
+                0 < T ∧
+                  lam T = b ∧
+                    PositiveArc g (bandRoom g l h) 0 T delta (connectorCurve B.dynamics a b c alpha ∘ lam) ∧
+                      U0 ⊆ H0 ∧
+                        U1 ⊆ H1 ∧
+                          OriginalEndpointGerms g (bandRoom g l h) 0 T eta (connectorCurve B.dynamics a b c alpha ∘ lam)
+                              X0 X1 U0 U1 ∧
+                            ∃ A F, VariablePassage A F
