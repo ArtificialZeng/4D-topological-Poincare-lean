@@ -1,0 +1,25 @@
+import PrescribedGlobalCollisionTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Metric Topology Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualPrescribedGlobalCollisions
+open CoreReembedding.WhitneyGeneralPosition ManifoldRelativeImmersion
+open ActualDoublePointNormalForm ActualImmersionNormalFrame ActualImmersionSelfPairs
+open ActualImmersedNormalThickening ActualDoublePointPlumbing
+open ActualFinitePlumbingRooms OriginalRawGenericWhitneyFilling
+open ActualGlobalPlumbingCompatibility ActualPrescribedThickeningNextSpec
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+variable {d : ℂ→X} {S O : Set ℂ} {u : ∀ z:ℂ,TangentSpace JFour (d z)}
+
+
+open ActualPrescribedPlumbingNextSpec ActualSameHNonlinearPlumbing
+
+open ActualPrescribedGlobalCollisionNextSpec ActualEmbeddedNormalNeighborhood
+set_option linter.style.haveILetI false
+
