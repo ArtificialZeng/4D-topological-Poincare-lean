@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_quotient_section_lifting/source/LocalQuotientSectionLifts.lean:17:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualQuotientSectionLifting.chartPatch_open`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_quotient_section_lifting/source/LocalQuotientSectionLifts.lean:82:30: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_quotient_section_lifting/source/LocalQuotientSectionLifts.lean:99:62: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_quotient_section_lifting/source/LocalQuotientSectionLifts.lean:90:26: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+x : ℂ
+hd : ContMDiff IPlane JFour ∞ d
+C : ImmersionChart d x
+S : Set ℂ
+σ : (z : ↑S) → DiskNormalQuotient d ↑z
+hσ : Continuous fun z => (chartQuotientCoordinates hd C ↑↑z ⋯) (σ ↑z)
+κ : ↑(chartPatch C S) → ↑(chartPatch C S ×ˢ univ) := fun z => ⟨(↑z, (chartQuotientCoordinates hd C ↑↑z ⋯) (σ ↑z)), ⋯⟩
+hκ : Continuous κ
+hh :
+  Continuous[_, Pullback.TotalSpace.topologicalSpace (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) fun z => d ↑z]
+    (chartNormalLift C S ∘ κ)
+z : ↑(chartPatch C S)
+⊢ (chartPatch C S).domRestrict
+      (fun z =>
+        ⟨z,
+          if hz : z ∈ chartPatch C S then (chartSplitting C (↑z) hz) (0, (chartQuotientCoordinates hd C (↑z) hz) (σ z))
+          else 0⟩)
+      z =
+    ⟨↑z, (chartSplitting C ↑↑z ⋯) (0, (chartQuotientCoordinates hd C ↑↑z ⋯) (σ ↑z))⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_quotient_section_lifting/source/LocalQuotientSectionLifts.lean:99:62: warning: This simp argument is unused:
+  dif_pos z.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, κ, chartNormalLift, localSection]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
