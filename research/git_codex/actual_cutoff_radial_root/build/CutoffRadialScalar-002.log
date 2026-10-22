@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:69:18: error: linarith failed to find a contradiction
+case right.left
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+f : X → ℝ
+c η : ℝ
+D : MorseChart 5 2 ⋯ c I f
+q : RoundingData D η
+b : ℝ
+hb : 0 < b
+hq : Ratios q b
+a : ℝ
+ha : a ≤ 3 * b / 4
+hr : q.r ^ 2 = b / 4
+he : q.ε = b / 4
+hd : q.δ = b / 20
+hl : q.r ^ 2 - q.δ ≤ smoothCap q.ε q.r q.δ a
+hu : smoothCap q.ε q.r q.δ a ≤ q.r ^ 2
+hn : a - 2 * q.ε - q.r ^ 2 ≤ 0
+htr : ((a - (q.r ^ 2 + 2 * q.ε - q.δ)) / (2 * q.δ)).smoothTransition ≤ 1
+hmul :
+  (a - 2 * q.ε - q.r ^ 2) * 1 ≤ (a - 2 * q.ε - q.r ^ 2) * ((a - (q.r ^ 2 + 2 * q.ε - q.δ)) / (2 * q.δ)).smoothTransition
+hg : a - 2 * q.ε ≤ smoothCap q.ε q.r q.δ a
+a✝ : b / 4 < cap q a
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:69:18: error: linarith failed to find a contradiction
+case right.right
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+f : X → ℝ
+c η : ℝ
+D : MorseChart 5 2 ⋯ c I f
+q : RoundingData D η
+b : ℝ
+hb : 0 < b
+hq : Ratios q b
+a : ℝ
+ha : a ≤ 3 * b / 4
+hr : q.r ^ 2 = b / 4
+he : q.ε = b / 4
+hd : q.δ = b / 20
+hl : q.r ^ 2 - q.δ ≤ smoothCap q.ε q.r q.δ a
+hu : smoothCap q.ε q.r q.δ a ≤ q.r ^ 2
+hn : a - 2 * q.ε - q.r ^ 2 ≤ 0
+htr : ((a - (q.r ^ 2 + 2 * q.ε - q.δ)) / (2 * q.δ)).smoothTransition ≤ 1
+hmul :
+  (a - 2 * q.ε - q.r ^ 2) * 1 ≤ (a - 2 * q.ε - q.r ^ 2) * ((a - (q.r ^ 2 + 2 * q.ε - q.δ)) / (2 * q.δ)).smoothTransition
+hg : a - 2 * q.ε ≤ smoothCap q.ε q.r q.δ a
+a✝ : cap q a < a - b / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:140:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCutoffRadialRoot.scalar_one`:
+  hb
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hb in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:154:38: warning: Unused tactic linter: `(dsimp only [scalar]; ring)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:154:60: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`

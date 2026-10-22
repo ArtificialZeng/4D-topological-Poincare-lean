@@ -1,0 +1,33 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cutoff_radial_root/source/CutoffRadialScalar.lean:149:64: error: unsolved goals
+case e'_8
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+f : X → ℝ
+c η : ℝ
+D : MorseChart 5 2 ⋯ c I f
+q : RoundingData D η
+t a w : ℝ
+h :
+  HasDerivAt
+    (fun x =>
+      ((fun x => w) - ((fun y => ((fun x => 1) - id) y * cap q a) + fun y => id y * (a + 2 * q.ε)) + fun y =>
+            ((fun x => 1) - id) y * (cap q a - a + 2 * q.ε) * cutoff q a w)
+          x /
+        2)
+    ((0 - ((0 - 1) * cap q a + 1 * (a + 2 * q.ε)) + (0 - 1) * (cap q a - a + 2 * q.ε) * cutoff q a w) / 2) t
+⊢ (fun s => scalar q s a w) = fun x =>
+    ((((fun x => w) - fun y => ((fun x => 1) - id) y * cap q a) - fun y => id y * a + id y * q.ε * 2) + fun y =>
+          cap q a * ((fun x => 1) - id) y * cutoff q a w - a * ((fun x => 1) - id) y * cutoff q a w +
+            q.ε * ((fun x => 1) - id) y * cutoff q a w * 2)
+        x *
+      (1 / 2)
