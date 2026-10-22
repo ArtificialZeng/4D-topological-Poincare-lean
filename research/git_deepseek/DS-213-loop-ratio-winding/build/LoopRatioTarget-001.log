@@ -1,0 +1,9 @@
+'Poincare4D.ActualLoopRatioWinding.loopRatioWindingTarget' depends on axioms: [propext, Classical.choice, Quot.sound]
+integerWinding_loopProduct : ∀ (c₁ c₂ : C(Circle, Punctured)),
+  integerWinding (loopProduct c₁ c₂) = integerWinding c₁ + integerWinding c₂
+ActualFramingCoordinateNaturality.integerWinding_const : ∀ (a : Punctured),
+  integerWinding (ContinuousMap.const Circle a) = 0
+loopProduct_value : ∀ (c₁ c₂ : C(Circle, Punctured)) (u : Circle), ↑((loopProduct c₁ c₂) u) = ↑(c₁ u) * ↑(c₂ u)
+@div_mul_cancel₀ : ∀ {G₀ : Type u_1} [inst : GroupWithZero G₀] {b : G₀} (a : G₀), b ≠ 0 → a / b * b = a
+@ContinuousMap.ext : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {f g : C(X, Y)}, (∀ (a : X), f a = g a) → f = g

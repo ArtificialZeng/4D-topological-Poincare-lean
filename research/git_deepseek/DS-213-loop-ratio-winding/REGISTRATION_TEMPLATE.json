@@ -1,0 +1,67 @@
+{
+  "not_registered_or_started": true,
+  "root_must_replace_preparation_commit": true,
+  "registration_location": "Engine.state.external_reservations[task.id] under existing Engine lock",
+  "task": {
+    "id": "DS-213-LOOP-RATIO-WINDING",
+    "owner": "deepseek",
+    "state": "READY",
+    "status": "READY",
+    "spec_approved": true,
+    "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+    "branch": "agent/deepseek-4",
+    "worker_slot": "deepseek-4",
+    "allowed_paths": [
+      "research/git_deepseek/DS-213-loop-ratio-winding/"
+    ],
+    "dependencies": [],
+    "sources": [],
+    "prompt_path": "coord/lead/tasks/DS-213-LOOP-RATIO-WINDING/PROMPT.md",
+    "ready_for_commit_path": "research/git_deepseek/DS-213-loop-ratio-winding/READY_FOR_COMMIT.json",
+    "obligation_key": "literal-new-old-loop-quotient-winding-difference",
+    "theorem_statement": "import LoopMultiplication\nimport ConjugateWinding\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Classical unitInterval\nnamespace Poincare4D.ActualLoopRatioWinding\nopen ActualIntegerFramingObstruction ActualWindingTwistAdditivity\n\n/-- Literal NEW/OLD division of the original nonzero complex-valued loops. -/\ndef loopQuotient (c' c : C(Circle,Punctured)) : C(Circle,Punctured) :=\n  \u27e8fun u => \u27e8(c' u).val/(c u).val,div_ne_zero (c' u).property (c u).property\u27e9,\n    ((continuous_subtype_val.comp c'.continuous).div\n      (continuous_subtype_val.comp c.continuous) (fun u => (c u).property)).subtype_mk _\u27e9\n\ndef unitLoop : C(Circle,Punctured) := ContinuousMap.const Circle \u27e81,one_ne_zero\u27e9\n\n/-- No winding-success premise or new winding definition. The constant clause\nmust REUSE the existing exact constant-loop theorem, not reprove covering lifts. -/\ndef loopRatioWindingTarget : Prop :=\n  (\u2200 (c' c : C(Circle,Punctured)) (u : Circle),\n    (loopQuotient c' c u).val=(c' u).val/(c u).val) \u2227\n  (\u2200 c' c : C(Circle,Punctured),\n    integerWinding (loopQuotient c' c)=integerWinding c'-integerWinding c) \u2227\n  (\u2200 c : C(Circle,Punctured),loopQuotient c c=unitLoop) \u2227\n  (\u2200 a : Punctured,integerWinding (ContinuousMap.const Circle a)=0) \u2227\n  (\u2200 (c' c : C(Circle,Punctured)) (u : Circle),\n    c' u=c u \u2192 (loopQuotient c' c u).val=1)\n\n#print axioms loopRatioWindingTarget\n#check @integerWinding_loopProduct\n#check @Poincare4D.ActualFramingCoordinateNaturality.integerWinding_const\n#check @loopProduct_value\n#check @div_mul_cancel\u2080\n#check @ContinuousMap.ext\nend Poincare4D.ActualLoopRatioWinding\n",
+    "mathematical_source": "Pointwise nonzero complex-loop division and additive chosen-lift winding; direct consumer original prescribed whole-boundary relative Euler/excision, not its geometric identification.",
+    "proof_accepted": false,
+    "preparation_commit": "ROOT_INSERT_RETURNED_PREPARATION_SHA",
+    "frozen_target_sha256": "195b85f7c6d8c236dabbe6c98541f6f723a75d1b2a7ee45313ec6df2a8c8c7c9",
+    "target_receipt": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-213-loop-ratio-winding/build/LoopRatioTarget-001.json",
+    "target_receipt_sha256": "ef017885212d6b6bc91b52fc0d7a272bfe811ba5f9df9ad387d2dff5fa12427f",
+    "dependency_evidence": {
+      "pins_file": "/Users/zeng/Lean4D-worktrees/deepseek-4/research/git_deepseek/DS-213-loop-ratio-winding/SUPPLIER_PINS.json",
+      "pins_sha256": "65e778f4ac4c83b9b39bf06e70a60d020dbba70238f7c9ce2a2784eb2ba77cae",
+      "explanation": "Immutable LoopMultiplication/ConjugateWinding/PuncturedWinding source-object-successful receipts, inherited commits. No Engine dependency node declared; not mathematically dependency free."
+    },
+    "next_step": "Root consumes the literal NEW/OLD quotient as winding difference and actual ratio=1 on unchanged boundary values; original relative Euler geometry/excision remains separate.",
+    "created_at": "2026-10-22T15:26:41.846368+00:00"
+  },
+  "existing_config": "/Users/zeng/Lean4D-worktrees/integration/coord/orchestrator/config.json",
+  "existing_slot": {
+    "owner": "deepseek",
+    "worktree": "/Users/zeng/Lean4D-worktrees/deepseek-4",
+    "branch": "agent/deepseek-4"
+  },
+  "queue_command": [
+    "python3",
+    "/Users/zeng/Lean4D-worktrees/integration/tools/dsh_queue_worker.py",
+    "--config",
+    "/Users/zeng/Lean4D-worktrees/integration/coord/orchestrator/config.json",
+    "--slot",
+    "deepseek-4",
+    "--max-tasks",
+    "1"
+  ],
+  "worker_limits": {
+    "seconds": 1200,
+    "steps": 40,
+    "request_tokens": 24000,
+    "output_tokens": 80000
+  },
+  "provider": "Existing configured provider/account/proxy only; no auth, quota, payment or API fallback",
+  "root_prelaunch_checks": [
+    "Ensure no live DeepSeek writer or supervisor and no active conflicting lease",
+    "Acquire existing Engine lock, preserve all counters/history and no historical lease release by assumption",
+    "Copy exact scope TASK.md into declared prompt_path under root task-only commit; insert actual preparation SHA",
+    "Register READY task through existing Engine/schema; no formal proof acceptance",
+    "Launch existing queue once, confirm actual claimed PID/first read/source ACK and observe until return"
+  ]
+}
