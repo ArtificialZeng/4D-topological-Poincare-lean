@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_twist_geometry/source/GeometryIsolationLedger.lean:45:37: error: Ambiguous term
+  complexLens
+Possible interpretations:
+  ActualOriginalDiskIsolation.complexLens : Set ℂ
+  
+  ActualWholeWhitneyBoundarySection.complexLens : Set ℂ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_twist_geometry/source/GeometryIsolationLedger.lean:66:8: error: Ambiguous term
+  complexLens
+Possible interpretations:
+  ActualOriginalDiskIsolation.complexLens : Set ℂ
+  
+  ActualWholeWhitneyBoundarySection.complexLens : Set ℂ
+/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_relative_twist_geometry/source/GeometryIsolationLedger.lean:73:47: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ActualGlobalBoundaryTwistInsertion.sourceMap ?m.383 ε ?q =
+    ActualGlobalBoundaryTwistInsertion.sourceMap ?m.383 ε (?m.383, 1 / 2)
+in the target expression
+  nativePatch room τ ε sg q ∈ range (normalSlice O T a) ↔
+    q.2 = 0 ∨ ActualGlobalBoundaryTwistInsertion.sourceMap τ ε q = sourcePoint τ ε (τ, 1 / 2)
+
+case pos
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set (ℝ × ℝ)
+B : ProtectedGenericDisk W.collar F N
+room : NativeRoom A E W F N B
+U : Set X
+τ ε η : ℝ
+V D : Set ActualBoundaryTwistStrip.Plane
+hf : fittingData room U τ ε V
+hn : nativeLaws room τ ε V
+hg : originalGermLaws room τ ε V
+h0 : 1 / 4 < τ
+h1 : τ < 3 / 4
+hη : 0 < η
+hDV : D ⊆ V
+hrect : rectangle ⊆ D
+sg : Bool
+q : ActualBoundaryTwistStrip.Plane
+hq : q ∈ rectangle
+hz : ActualGlobalBoundaryTwistInsertion.sourceMap τ ε q ∈ sorry
+⊢ nativePatch room τ ε sg q ∈ range (normalSlice O T a) ↔
+    q.2 = 0 ∨ ActualGlobalBoundaryTwistInsertion.sourceMap τ ε q = sourcePoint τ ε (τ, 1 / 2)
