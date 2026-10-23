@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:22:18: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.45
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:21:2: error: Alternative `some` has not been provided
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:23:6: error: unexpected token '('; expected command
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:31:29: error(lean.unknownIdentifier): Unknown identifier `hr`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:31:32: error(lean.unknownIdentifier): Unknown identifier `hRW`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:27:69: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+W R : Fin n → ℝ
+hscope : ∀ (k : Fin n), univ ×ˢ closedBall 0 (W k) ⊆ originalOpenCoordinates sign k
+p : ↑(Cut sign) × ↑unitInterval
+hp : ↑p.1 ∈ cut sign
+⊢ p ∈ ⋃ i, rayPiece sign W R hscope i
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:67:45: error: Function expected at
+  rayPiece_cover sign W R hscope
+but this term has type
+  ⋃ i, rayPiece sign W R hscope i = univ
+
+Note: Expected a function because this term is being applied to the argument
+  hr
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:70:7: error: Function expected at
+  rayPiece_cover sign W R hscope
+but this term has type
+  ⋃ i, rayPiece sign W R hscope i = univ
+
+Note: Expected a function because this term is being applied to the argument
+  hr
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:70:79: error: Application type mismatch: The argument
+  hr
+has type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+of sort `Prop` but is expected to have type
+  Option (Fin n)
+of sort `Type` in the application
+  rayPiece_closed sign W R hscope hr
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayGlue.lean:79:2: error: Type mismatch
+  liftCover_of_mem hp
+has type
+  Set.liftCover (rayPiece sign W R hscope) ?m.37 ?m.38 ?m.39 p = ?m.37 i ⟨p, hp⟩
+but is expected to have type
+  (globalRay sign W R hscope hr hRW) p = (rayPieceMap sign W R hscope hr hRW i) ⟨p, hp⟩
+'Poincare4D.ActualGlobalPortRay.globalRay' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.ActualGlobalPortRay.globalRay_one' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
