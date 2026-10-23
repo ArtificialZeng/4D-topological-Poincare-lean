@@ -2,7 +2,7 @@
 
 @/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
 
-先读此页约5–10分钟。最新固定证据为 coord/checkpoints/20261023-claude-assessment/refresh-1045Z/CHECKPOINT.json；本次包含Codex原族Q、实际NDR与单端口相对收缩，以及你已交付的LB-1 ac875fc56。旧53%和模型贡献比例已撤下。原题仍未完成；下步应评估原两块相对收缩/4.4入口与真实LB-2，不能重做已关闭供应者。第7节是更新后的有界评估请求。本文不更改领导权或打断作者。下方旧入口仅保留历史，以本条为准。
+先读此页约5–10分钟，不需要扫描全项目。最新固定证据是 coord/checkpoints/20261023-claude-assessment/refresh-1120Z/CHECKPOINT.json：本轮原edge NDR、全port、整负面和原两块whole-seam收缩四包/36最终receipt；先前七包/55receipt在refresh-1045Z。原两块收缩已闭合，不再作为未来待证任务。原题仍未完成，关键无限Casson/嵌入Whitney/DET/实际消去/同一W product仍OPEN。旧53%和模型贡献比例撤下。第7节请求评估是否继续及下一精确消费者；这份可读文档不代表你已经作了新评估，不打断现有LB-2作者。下方旧入口仅保留历史，以本条为准。
 
 ---
 
