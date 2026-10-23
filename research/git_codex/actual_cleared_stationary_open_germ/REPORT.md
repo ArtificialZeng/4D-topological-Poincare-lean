@@ -1,0 +1,11 @@
+# Same cleared sphere, original halfdisk and actual open stationary germ
+
+Author-verified under Lean4.35. No independent semantic acceptance or full Poincare completion claimed.
+
+The generic Core takes the given source chart and original open axis equation. It forms U = interior {x | g x = f x}, using each existing source germ to place the whole closed stationary axis in U. The new parameter set is the original open J intersected with the inverse-chart preimage of U. It is genuinely open, contains [-1,1], and gives the exact same axis equation for g. No extrapolation from closed interval equality occurs.
+
+OriginalClearedOpenHalfDiskMain consumes the actual original open-germ producer, selecting its single chart c and J once. It transfers its equation to the SAME fixed cleared map via the previously proved BoundaryAgreement source germs. The SAME beta's global halfdisk map remains smooth and has injective mfderiv on the whole closed halfdisk including corners. Complete fibers at each stationary parameter identify the original source point uniquely; all its source germs and moving open-arc avoidance are retained. The coordinate clock is exactly (t+1)/2 and no replacement witnesses are selected.
+
+The original helper still visibly takes BoundaryAgreement for this fixed cleared map; the parallel complete-original package supplies it internally from its single original clearing call and retains Bnew/alpha/cleared plus old chart and normal data. Do not count the helper's existence inputs as eliminated before that consumer. Genuine adapted ambient D0 and its prescribed sheet equations, full BoundaryData, embedded/disjoint Whitney disks, DET, infinite Casson standardness and actual handle cancellation remain incomplete.
+
+Final Target/Core/ClosedTarget/ClosedMain/OpenTarget/OpenMain/Raw/Audit source-bound receipts all exit0 with zero warnings. ALL11/private0/generated2, std3 only, no owned axiom/unsafe/partial/implementedBy; three expanded raw types match their frozen statements. All failed attempts remain, including one raw namespace binder conflict and the resulting missing-object audit attempt. No supplier rebuild was performed. The first attempted host creation had an incorrect working-directory-relative path and created no source or proof object; corrected before compiling Main.
