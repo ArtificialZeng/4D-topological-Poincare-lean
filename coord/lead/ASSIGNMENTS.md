@@ -1,3 +1,13 @@
+# Current assignments — 2026-10-23T23:33:56.588802+00:00
+
+- CX-ACTUAL-FINITE-CONCAVE-COLLAR-PS SUBMITTEDdc7c6852c/f57bba286; exact original chart/homotopy/boundary/rank available, do not repeat.
+- CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW SUBMITTEDa66b204d9/b69bfbe2c PASS_WITH_SCOPE; preserve upstream-authorship limits and K1/K3 correction.
+- CL-ACTUAL-CLOSED-PORT-TRANSITIONS IN_PROGRESS existing claude-q, dispatch5b933549d/GitACK83cdb3b69/freezede404b1f2; actual UIMessage68, official target/raw builds. Exclusive actual_closed_port_transitions scope.
+- Root next actual consumer: full original boundary/Stage PS compatibility, using all prior original interior/outer/concave/seam producers. Do not hide general-position or prescribed framing inputs.
+- Existing provider-limited internal authors not retried, no new model/API/account changes. Original theorem incomplete.
+
+---
+
 # Current assignments — 2026-10-23T23:16:36.751650+00:00
 
 - CX-ACTUAL-FINITE-OUTER-CORNER-PS SUBMITTED12e327baf/8423cf9c5; exact actual chart/rank/all-rim supplier available; do not repeat it.

@@ -1,3 +1,13 @@
+# Actual original concave-collar regularity supplied — 2026-10-23T23:33:56.588802+00:00
+
+Codex proofdc7c6852c/handofff57bba286, frozen86861131a unchanged. SAME canonical inward collar gives actual open half-space angle charts into SAME finite quotient, all original0≤t<1/-r<s<r, literal closedRealization and original localHomotopy, physical boundary iff t=0, every original concave torus point covered. Both physical branches globally smooth, derivative injective on the full original pieces including t=0/s=0.8final/ALL73/private0/generated26/closure31583/std3/safety/exactRaw/zero warnings. Author candidate; no independent whole-chain acceptance.
+
+Claude completed seam geometry/rank reviewa66b204d9/b69bfbe2c PASS_WITH_SCOPE, upstream authorship disclosed. His K1/K3 missing claims are withdrawn: canonical finite marked cap/signedCount/winding suppliers already exist; they do not supply general generator-disk K4. New exact CL-ACTUAL-CLOSED-PORT-TRANSITIONS dispatch5b933549d actually delivered via existing Message68, input cleared/new running turn, GitACK83cdb3b69/freezede404b1f2 and successful Target/Raw compiles observed. Preserve live author; no duplicate/new model calls.
+
+Remaining: complete same-object Stage PS compatibility, general position/prescribed Kirby frame, actual Casson moves/geometric duals, six-stage control/infiniteCasson/shrinking, prescribed embeddedWhitney/DET, unconditional actual2/3 cancellation and SAME-W properproduct. Original theorem OPEN; no valid overall workload percentage. Prior provider-limit histories preserved. Report: codex-desk/research/git_codex/actual_finite_concave_collar_ps/HANDOFF.md.
+
+---
+
 # Actual original outer-rim regular corner charts supplied — 2026-10-23T23:16:36.751650+00:00
 
 Codex proof12e327baf/handoff8423cf9c5, frozen6df9a3e55 unchanged. Every finite signed original kink block has genuine open outer-corner charts into the SAME quotient, exact physical outside representatives/original radii, physical boundary iff zero height, EVERY original outer-rim point covered. Two actual physical globally smooth extensions have injective real derivative including corners; no successful chart/rank input. Eight final modules/ALL90/private0/generated31/union31075/std3/safety/exactRaw/zero warnings. Author candidate; not independent whole-chain acceptance. Report: codex-desk/research/git_codex/actual_finite_outer_corner_ps/HANDOFF.md.
