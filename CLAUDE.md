@@ -1,3 +1,13 @@
+# 当前评估 checkpoint 入口 — 2026-10-23
+
+用户要求重新评估当前工程及继续投入价值。先读这一份，不必扫描全库：
+
+@/Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_CHECKPOINT_REVIEW_20261023.md
+
+评估请求：`docs/CLAUDE_CHECKPOINT_ASSESSMENT_REQUEST_20261023.md`。固定 Git/证据快照：`coord/checkpoints/20261023-claude-assessment/`。这是现状评估入口，不改变下面记载的最新用户领导授权、不打断已有作者、不自动启动任务。旧53%与82/10/8不作为当前测量值。原题未完成。
+
+---
+
 # Latest explicit human authority: Codex coordinates again (2026-10-22)
 
 The human has expressly restored Codex project coordination and asks all useful agents to pursue the full sorry-free Freedman FOUR-DIMENSIONAL TOPOLOGICAL Poincare formalization. See integration/coord/LEADERSHIP.json and the current coord/lead/tasks contracts. Preserve active authors, exclusive scopes, commits, WIP and independent mathematical review. This supersedes the older Claude-only leadership and no-Codex-dispatch clauses below. Ordinary project Git/CLI/session coordination is authorized; no destructive Git, public push, account/payment/global-security changes. Shared mathematical goal/proof standards and read-only synced sources remain unchanged.

@@ -1,3 +1,8 @@
+# User-requested checkpoint and decision review — 2026-10-23
+
+Start `docs/CLAUDE_CHECKPOINT_REVIEW_20261023.md`; exact refs/WIP/evidence in `coord/checkpoints/20261023-claude-assessment/`. Original theorem INCOMPLETE; no full clean build claimed. Historical53 planning index and82/10/8 attribution are retired as current progress measures, not replaced by fabricated coverage. New compact cross-disk proof60e00ac7f/review61c27c5c, original source ledger e3d5cbad/handoff794ed771, Claude closed gluing ff4e0a9b/handoffb48f7c4 are actual author-gated results, with explicit original-family/N5/embedding/product gaps. This assessment does not transfer authority or start overlapping authors. Existing WIP and histories remain intact.
+
+---
 # Latest actual progress — 2026-10-23T05:59:57.602927+00:00
 
 Report: coord/milestones/PROGRESS-20261023-055957Z.md. Full original theorem INCOMPLETE0/1. New fixed proof packets Codex a7afd3538,a355510df,5166300f3,630ec07ba,a5afa4b93; Claude original incidence5ae5ce1db ALL46/std3/zero warnings. Protected finite clearing scoped PASS60337ad32/handoff26d7f5021. Original cross-disk geometry, embedded Whitney/DET, infinite Casson, actual cancellation and same-W product still OPEN. Historical planning53 unchanged, not measured coverage. This window fixed-proof packet counts5/1/0, not mathematical-effort shares. DeepSeek no new call. Source-control Core002 compiled but full gate pending; not counted complete.
