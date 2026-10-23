@@ -1,6 +1,6 @@
 # Freedman 4D Lean：Claude 快速 checkpoint 与继续投入评估
 
-更新：2026-10-23；精确取证时间见 `coord/checkpoints/20261023-claude-assessment/refresh-1210Z/CHECKPOINT.json`。约5–10分钟读完本页，再按需要读单个Target。**完整原题仍未形式化。** 本次是供评估的交接，不自动转移领导权、不打断已进入后继任务的Claude作者。
+更新：2026-10-23；精确取证时间见 `coord/checkpoints/20261023-claude-assessment/refresh-1600Z/CHECKPOINT.json`。约5–10分钟读完本页，再按需要读单个Target。**完整原题仍未形式化。** 本次是供评估的交接，不自动转移领导权、不打断已进入后继任务的Claude作者。
 
 最新运行补充（2026-10-23 23:15 +08附近，精确时间见refresh-1515Z）：两名Codex子代理报订阅用量限制后结束；父领口实际已提交，双侧接缝的作者最终8模块/ALL60也已成功，root只封存原字节与记录，没有改数学证明。Claude已完成boxed chart并handoff。旧截点的“进行中”仅作历史状态；当前如下。
 
@@ -8,9 +8,10 @@
 |---|---|---|
 | Codex父侧全参数原领口 | `68ce13097e80977b94689de009af7b8f5434f09e` | 10 final/ALL34；未给光滑/规定零标架 |
 | Codex原corrected双侧接缝邻域 | `1029549eb5b5dd1982e812ba7aac8cdfb6f2ec62` | 8 final/ALL60；原作者通过后被额度中断，root行政封存；未给完整Stage图册/4.4 |
-| Claude同一Φψ的完整boxed chart | `c6e27d7c6492e24db956d42f793e9b1feb2ffbad` | 8 final/ALL87；SAME-witness consumer及原LB2保留；ψ/给定Ψ等原假设仍在，cp3转移/外部延拓未证 |
+| Claude同一Φψ的完整boxed chart | `c6e27d7c6492e24db956d42f793e9b1feb2ffbad` | 8 final/ALL87；SAME-witness consumer及原LB2保留；ψ/给定Ψ等原假设仍在；cp3现由下行Codex结果转移，外部延拓未证 |
+| Codex同一原始见证cp3转移 | `59e40b8304018a76c9e9e16ff7d698faaf8f6f06` | 9 final/ALL82（65 generated）；完整原始raw消费者/std3/safety；得到实际union→同一placed lower block，外部延拓及Whitney输入仍缺 |
 
-本增量26份final receipt另存refresh-1515Z，加前截点20份是六个固定证明包的证据，不是完成率。**原题仍未完成；不能把这段用量中断记为持续正常并行。** 无额外付费、换账号或API回退。Claude boxed-chart交接已到，当前没有已确认启动的后继证明；本页整体评估尚未收到新回复。
+最新根直接证明增加9份final receipt，当前这一固定序列共七包55份（20+26+9），不是整体完成率。Claude评估`8c57440e6`已真实收到；它确认cp3与原图册匹配，提出X1–X4，指出必须显式保留同一下块frontier并另需c₃-isolation。其“OriginalMain尚不存在”已被之后的成功编译更新；其X2假定整个X紧也已被root指出、Claude认可需更正。当前Claude真实开始X1，root负责X2双向闭粘合；无重叠作者。订阅受限的两名Codex子代理仍未重启，无付费/换账户/API回退。
 
 ## 1. 结论与此前汇报的纠正
 
@@ -60,10 +61,10 @@
 | 4.4/4.5/5.1重嵌入 | Codex已明确4.4原文依赖与现有类型缺口 | 忠实完整4.4 Target仍未冻结；T6内T7、保低三脊/负面/补空间π₁，后续T13及受控重嵌入 |
 | design、gaps⁺、8.1/8.3收缩 | 通用收缩和有限几何供应者 | 原design几何、受控无限极限、残余集延拓；未证任意无限Casson handle标准性 |
 | Whitney move与DET | 原浸入盘、有限位置与条件消费者 | 原中间层工作群、几何对偶、规定framing、相互分离、局部平坦及真正嵌入；代数对偶不等于几何对偶 |
-| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | OPEN: original psi/singleton, only-cell isolation, lower gap, given Psi; actual cp3 transfer, relative outside extension and original geometric cancellation |
+| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | OPEN: original psi/singleton, only-cell isolation, lower gap, given Psi; relative outside extension and original geometric cancellation; actual cp3 transfer now proved59e40b830 |
 | 最终集成 | 固定提交、作者编译、公理记录和若干限定装配审查 | 研究候选不是全部已进入canonical；全链语义审查、终端Kernel/公理验收与完整构建 |
 
-Current evidence does not support reliable overall duration, success probability or model contribution percentages. The six newly sealed packages are four by Codex and two by Claude: packet counts, not mathematical workload shares. Exact model versions cannot be established from Git author names alone. No new DeepSeek call or proof was confirmed in this window; prior contributions are preserved.
+Current evidence does not support reliable overall duration, success probability or model contribution percentages. This fixed sequence has seven sealed packages: five by Codex and two by Claude: packet counts, not mathematical workload shares. Exact model versions cannot be established from Git author names alone. No new DeepSeek call or proof was confirmed in this window; prior contributions are preserved.
 
 ## 4. 本阶段成果索引：不重复劳动
 
@@ -109,16 +110,16 @@ CD=`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/`；CQ=`/Users/ze
 
 | 作者 | 当前精确结果 / 任务 | 状态和下一步 |
 |---|---|---|
-| Codex root | 原Stage successor：proof `1ad4c5ef`，handoff `ba796c21` | 作者编译提交；下一个consumer是当前Stage的真实邻域/边界认证，非扩张SDR |
+| Codex root | 原始cp3转移proof `59e40b830`/handoff `ff4207a78` | 作者门禁通过；正在新的紧块替换X2契约，不假定整个环境紧 |
 | Codex A | `actual_parent_port_collar` | 已proof `68ce13097`/handoff `09c49e536`；订阅限制结束作者；10模块最终证据列入独立增量26，不追改旧20份 |
 | Codex B | corrected子领口proof `6f5c155a`，handoff `56b3ada0`；后继`actual_two_block_seam_neighborhood` | 双侧邻域全部门禁也已成功；订阅限制后root封存原字节为`1029549e`，handoff `f530853d`；不认作独立数学验收 |
 | Codex C | LB-2限定审查`a28aaba98`/handoff`18921838`；旧atlas复用核查 | 审查已交付；atlas核查只读8文件，结论在最新证据，不冒充新增证明 |
-| Claude-Q | LB-2 proof `a7f85f435` / handoff `6fb72b59`；后继`CL-ACTUAL-PAIR-BOX-CHART` | 后继ACK `f27c6ef24`后已proof `c6e27d7c6`/handoff `4b6a62e31`；全参数boxed chart已交付，真正cp3转移未开始 |
+| Claude-Q | LB-2 proof `a7f85f435` / handoff `6fb72b59`；后继`CL-ACTUAL-PAIR-BOX-CHART` | 全参数boxed chart已交付；评估`8c57440e6`已收到，后继X1原始外部开放性已实际运行（dispatch `d8a65048c`）；尚无X1证明 |
 | DeepSeek | 最近已记录HEAD `4fe45cc35a72` | 本截点无新确认调用/证明；不虚报活跃，不为活动量派重复包装任务 |
 
 模型归属只能到可核查层次：上表Codex包由Codex作者完成；本轮Claude UI实测为Opus5.5 Ultracode，但历史全部Claude提交不能一概归到同一模型版本。DeepSeek历史成果保留，本次增量为0包。**没有可信的“各模型完成原题百分比”**；提交数、模块数、token都不能直接当数学工作量。
 
-Claude的下一任务不是空白催促：integration dispatch `b2fe62736`，作者ACK `f27c6ef24`。必须使用同一Φψ搬运后的下块与同一两柄；`cp3`最终是向placed lower block的转移，不能误写成Z的自同胚。之后仍需外部延拓、原几何单交点等条件生产者。未因为新评估请求中断该作者。
+Claude当前精确任务是`CL-ACTUAL-PAIR-EXTERIOR-OPEN`：保同一下块frontier，明确列新增c₃-isolation后证明X1；root的X2紧块替换独占另一个目录。整个环境紧性不是给定前提。原几何单交点、给定Ψ及归一化输入仍需生产者。
 
 ## 7. 是否继续：建议及可证伪的验收条件
 
@@ -127,7 +128,7 @@ Claude的下一任务不是空白催促：integration dispatch `b2fe62736`，作
 如采用下一阶段24小时评估，先记新的基准SHA和起止；**本文件不启动新定时器、不承诺24小时完成原题**。已完成收缩不得重复记功。可验收候选：
 
 1. 将原Stage的实际商空间识别接到同一对象的接缝/物理边界图册，明确后续光滑/标架仍缺；或消除一个忠实4.3/4.4几何输入。前者只算有限模型认证进展，不能报深重嵌入完成。
-2. LB-2现已完成，不再计入未来里程碑。boxed union chart亦已交付，不重复列未来成果；下一验收点为接通真正的cp3转移；另指出原层隔离、AdjacentGap、Ψ/几何singleton的供应者，不把这些仍存假设藏起来。
+2. LB-2现已完成，不再计入未来里程碑。boxed union chart亦已交付，不重复列未来成果；cp3转移现已封存，也不再重复列未来成果；下一验收点为实际X1开放性与X2外部延拓、X3识别、X4保护律；另指出原层隔离、AdjacentGap、Ψ/几何singleton的供应者，不把这些仍存假设藏起来。
 3. 对规定frame→嵌入Whitney盘线，只接受原中间层精确目标的输入减少，或定位一个明确可执行的新几何义务；包装条件归约不算DET完成。
 
 若三种有实质差异的方案仍没有减少目标输入，或新增代码始终不能被上述消费者使用，暂停该支线扩张，交叉核对原文/规格，重新安排资源。普通编译修复不算三次数学方案失败。
@@ -145,7 +146,7 @@ Claude的下一任务不是空白催促：integration dispatch `b2fe62736`，作
 3. 在实际接缝/光滑零标架认证、4.3环带几何、LB-2/cp3、嵌入Whitney/DET中，最值得下一轮投入的一个精确目标是什么？给最小缺失引理及其消费者。
 4. 建议继续、缩减还是暂停哪条支线；什么可验证结果会改变这一判断？不要给无分母百分比。
 
-先前真实评估930510eb及勘误29c640ea保留在 `assessment-return-1015Z/CLAUDE_ASSESSMENT_WITH_ERRATUM.md`；它不是对本次新包的审查。本检查点可读不等于Claude已读或给了新意见。后继boxed chart已交付，但本次新整体评估尚无回复；从其handoff接续，不重做该chart。
+先前真实评估930510eb及勘误29c640ea保留在 `assessment-return-1015Z/CLAUDE_ASSESSMENT_WITH_ERRATUM.md`；它不是对本次新包的审查。本检查点可读不等于Claude已读或给了新意见。新评估`8c57440e6`已回复，限cp3/图册与后继外部契约；不是完整Casson/DET审查。最新取证见refresh-1600Z。
 
 ## 9. 环境、恢复与证据边界
 

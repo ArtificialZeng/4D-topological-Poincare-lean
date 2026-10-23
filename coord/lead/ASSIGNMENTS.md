@@ -1,3 +1,9 @@
+# Original placed CP3 consumer closed — 2026-10-23T16:00:45.619503+00:00
+
+Codex proof59e40b830/handoffff4207a78: full original same-witness raw consumer, actual union→SAME placed lower block,9 final/ALL82/std3/safety/zero warnings. Inherited ψ/Ψ/only-cell/gap remain; exterior/actual cancellation/DET/CH/SAME-W product OPEN. Claude bounded assessment8c57440e6 received; original-proof cutoff and unsupported global-X compactness corrected. Claude actual X1 task CL-ACTUAL-PAIR-EXTERIOR-OPEN sent and running (reads observed), root new X2 compact_piece_replacement Target compiled/implementation next. Existing two child quota errors preserved, no retry/bypass; DeepSeek no new call. Checkpoint updated refresh-1600Z; no completion percentages.
+
+---
+
 # Recovery observation — 2026-10-23T15:25:56.561085+00:00
 
 Checkpoint docs/CHECKPOINT_DECISION_20261023.md now includes original-parent collar68ce13097, actual seam1029549e (host-sealed exact author bytes after quota error), and Claude boxed chartc6e27d7c6/handoff4b6a62e31. Extra26 final receipts, no new rebuild. Two Codex child agents returned provider usage-limit errors; do not report continuous healthy parallel execution. No bypass/paid fallback. Claude proof is delivered; successor not yet actually started. Full theorem/CH/DET/cancellation/product OPEN.
