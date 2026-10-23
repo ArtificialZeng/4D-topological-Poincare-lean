@@ -1,3 +1,15 @@
+# Current bounded assignments — 2026-10-23T05:29:03.619193+00:00
+
+- Codex root: original native BoundaryData1fc369/1edeca/fb83d3 completed; next common-cleared finite-family producer specification.
+- Codex local_stationary_chart: source-control c2b56ddc9 completed and handoffcd46a6f14; task ended, index released.
+- Codex relative_three_stage_next: scoped original assembly review1edeca1f3 completed; task ended.
+- Codex original_clearing_milestone_review: actual_common_cleared_whitney_family_next active, exact finite common working region and source producer inspection; preserve exclusive scope.
+- Claude-Q: CL-ACTUAL-ORIGINAL-TWO-HANDLE-INCIDENCE, actual ACK2520ce63b/frozen89e099df0. Specs compiled; mathematical proof not yet completed. Exclusive actual_original_two_handle_incidence scope.
+- DeepSeek: no new call; preserve4fe45cc35 and consumed outputs.
+
+Report: coord/milestones/PROGRESS-20261023-052903Z.md. Older rows historical; not active author counts.
+
+---
 # Current bounded assignments — 2026-10-23T04:48:52.403630+00:00
 
 - Codex root: original boundary-band assembly Core003 passed; preserve same original objects.
