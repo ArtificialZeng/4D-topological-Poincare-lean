@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_edge_and_port_ndr/source/EdgeAndPortLocal.lean:24:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (actualEdgeNDR ?n ?sign).motion (?s, (edgeCollar ?sign) ?p)
+in the target expression
+  (fun b => (actualEdgeNDR n sign).motion (t, b)) ((edgeCollar sign) p) ∈ range ⇑(edgeCollar sign)
+
+n : ℕ
+sign : Fin n → Bool
+t : ↑I
+p : ↑(Rim n) × ↑I
+⊢ (fun b => (actualEdgeNDR n sign).motion (t, b)) ((edgeCollar sign) p) ∈ range ⇑(edgeCollar sign)
+'Poincare4D.ActualEdgeAndPortNDR.edge_port_regions_disjoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

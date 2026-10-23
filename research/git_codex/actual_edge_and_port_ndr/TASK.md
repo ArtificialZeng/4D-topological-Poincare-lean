@@ -1,0 +1,3 @@
+# CX-ACTUAL-EDGE-AND-PORT-NDR
+
+Exclusive Codex A scope. From only n/sign, construct actual NDR of the entire edge union every original port core in the original PositiveBoundary. Consume original blockPresentation/relativeSDR to obtain the SAME original Block SDR onto ActualCore union entire negativeFace union all original port rays, fixing the full union. No disjointness/compatibility/NDR success input. Reuse the proved actual enlarged-port charts avoiding the whole original outer collar and the actual edge collar; no supplier edit or rebuild. Freeze exact Target/Raw before Core. Official bounded Lean4.35, all-owned raw/std3/safety, original nonempty resident. Index by root window only. No original theorem/4.4/DET claim.
