@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_adapted_stationary_chart/source/NativeAdaptedStationaryCore.lean:33:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Membership.mem (ℂ × Plane) (Set FourSpace) Set.instMembership E.source ({ re := t, im := 0 }, 0)
+but is expected to have type
+  @Membership.mem FourSpace (Set FourSpace) Set.instMembership E.source (↑t, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_adapted_stationary_chart/source/NativeAdaptedStationaryCore.lean:40:6: error: Type mismatch: After simplification, term
+  hzeroE ↑t
+ has type
+  @Eq FourSpace (↑E.toPartialEquiv (↑t, 0)) (δE (UpperArc.circle t))
+but is expected to have type
+  @Eq FourSpace (↑E.toPartialEquiv (↑t, 0)) (↑Φ.symm.toPartialEquiv (δ (UpperArc.circle t)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_adapted_stationary_chart/source/NativeAdaptedStationaryCore.lean:53:6: error: Type mismatch: After simplification, term
+  hσarc (Exists.intro t ⟨ht, rfl⟩)
+ has type
+  @Membership.mem ℂ (Set ℂ) Set.instMembership Uσ ↑t
+but is expected to have type
+  @Membership.mem Plane (Set Plane) Set.instMembership Uσ { re := t, im := 0 }
+'Poincare4D.ActualNativeAdaptedStationaryChart.nativeAdaptedStationaryChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
