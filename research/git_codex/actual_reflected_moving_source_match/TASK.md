@@ -1,0 +1,8 @@
+# CX-REFLECTED-MOVING-SOURCE-MATCH
+
+Exclusive scope: research/git_codex/actual_reflected_moving_source_match/.
+Root dispatched the fixed reflected moving-source matching consumer. Preserve the chosen original source chart, reflection R fixing every real point, native Phi, original moving map and filling, and patched Fm. Construct the reflected OpenPartialHomeomorph from cM followed by R.symm, retain its full inverse/source/target, keep the SAME open JM shared identity, and produce an open moving domain containing the full closed movingZero where native Fm matches the original moving map at the reflected source inverse.
+
+The generic source API accepts cM.toOpenPartialHomeomorph; no source smoothness is needed by this matching proof. Inputs are the previously supplied local-band moving-plane formula, genuine JM open sharing, and actual UM source/Phi.target memberships. The output domain is constructed by intersecting the given band domain with the real read of JM and reflected sheet read of UM. A full branch match or a successful restricted open domain is not an input. No open identity is inferred from a closed clock. Phi.right_inv is used only with the retained target membership.
+
+Consumer: generic NativeBoundaryData assembly and root same-original witness assembly. This is not an embedded Whitney disk, DET, or final original theorem. No suppliers are edited/rebuilt; no Git staging before an exclusive index window. Freeze Target before Core; official bounded Lean 4.35 compile, expanded raw, all-owned/private/generated std3/safety, receipts, source pins, exact proof manifest and separate handoff.

@@ -1,0 +1,13 @@
+# Fixed reflected moving-source match
+
+The producer keeps the chosen source chart cM and the chosen real-fixing continuous linear equivalence R. Its reflected chart is exactly cM followed by R.symm, hence its inverse is cM.symm followed after R, its source equals cM.source, and its target equals R inverse-image cM.target. The same open JM retains both real target membership and the original shared native filling formula. The theorem accepts the underlying OpenPartialHomeomorph of the original PartialDiffeomorph because the source matching uses only that structure; it selects no replacement chart.
+
+The reflected native read domain is R inverse-image UM. It is open, contains the complete closed real axis, lies in the reflected chart target, and maps to the genuine Phi.target through the original moving map. The physical moving domain V is constructed as the intersection of Om, the first-real-coordinate read of JM, and the sheet read of R inverse-image UM. It is open and contains the whole movingZero, not just its interior or endpoints.
+
+For every real t,u whose physical point lies in V, the existing patched movingBoundaryMap formula reduces using the actual open JM equality. This produces Phi.symm of the original moving point. The retained UM MapsTo hypothesis supplies genuine Phi.target membership, so Phi.right_inv gives the full native equality Phi(Fm((t),(u))) = f(b'.symm(t+u*I)). No chart inverse law is invoked outside its target and no open clock is inferred from closed equality.
+
+Remaining original assembly inputs: the same cM/JM/UM witnesses retained from the original strong moving-clean producer, the same R, and the already proved patched Fm/Om plane formula. Root owns that preservation and the native glued-band assembly; the generic NativeBoundaryData consumer constructs the final source patch after shrinking. This packet does not assume successful full branch matching or an already constructed restricted domain. It does not prove embedded Whitney disks, DET, or the final original theorem.
+
+Validation records accompany the exact frozen Target, expanded Raw consumer, and all-owned std3/safety audit. These are author mechanical checks, not an independent semantic review. Core attempt 001 was successful with two unused-simp warnings; they were removed for the final attempt. No supplier was edited or rebuilt.
+
+Final result: all five modules exit 0, zero final warnings. Core002, all other modules001. ALL 4 / private 0 / generated 1; exact expanded Raw/Target/producer type equivalence and standard-three-axiom/safety gate PASS. Frozen Target SHA256 9154d2ecf0d25bec42e588d8a46ec50db7429a5ba9f7dd3ecd15237049a2625b.
