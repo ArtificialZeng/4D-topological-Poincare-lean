@@ -1,3 +1,11 @@
+# Original star neighbourhood proved; full finite Stage atlas running — 2026-10-23T18:15:45.632796+00:00
+
+Codex proof `ce4bad56b67c5e4aac48982613d2c39f8361527b` / handoff `62df57f257f473bf0113371850fa24cf4680379e`: SAME original Stage and literal parent/all-children CorrectedNext; actual closed embedding, open neighbourhood containing EVERY whole seam parameter including rim, restricted open embedding, whole-source retained boundary iff.7final/ALL64/private0/generated19/std3/safety/exactraw/zero warnings. No new premise; full original theorem unproved.
+
+Claude local finite corrected atlas proof23a1f4c23/handoff2825a374d now SUBMITTED (7final/ALL156/std3/raw); current full-Stage atlas task CL-ACTUAL-FINITE-STAGE-ATLAS integration762e8acee actually executing in same claude-q author, ACKc3c89b095/freezeb94b1c86b, frozen Target/Raw both pass. Root star producer now available; pointer Message26 submitted but initially UNREAD, so receipt not assumed. Root does not duplicate off-seam cover/atlas. Smooth/Kirby,4.3-5.1,infiniteCasson,embeddedWhitney/DET,proper SAME-W product still open. Earlier Codex provider limits preserved; no new DeepSeek call or quota bypass. Evidence coord/checkpoints/20261023-claude-assessment/refresh-star-transport.
+
+---
+
 # Original finite Stage retained boundary closed — 2026-10-23T17:49:30.397305+00:00
 
 Codex proof `d6dc3bf600eadc32255cc95b11a4197aab74dbb7` / handoff `160451e8446609c07320551bd2ce53482f7d2449`: original T/N only; SAME corrected Stage quotient; exact full preimage and every-block iff, compact/closed retained subset, exact internal seam rim, height-zero boundary, whole root mark and whole terminal ports retained.6final/ALL38/private0/generated5/std3/safety/exact raw/zero warnings. Author candidate, full-Stage-atlas milestone review pending; no manifold-boundary or smooth/framing assertion hidden in definitions. Independent full theorem acceptance not claimed.
