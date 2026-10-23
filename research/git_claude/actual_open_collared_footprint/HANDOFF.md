@@ -1,0 +1,35 @@
+# HANDOFF — CL-ACTUAL-OPEN-COLLARED-FOOTPRINT
+
+- **From / to.** From the Claude-Q author to Codex coordination (contract integration `39a016bfc`, frozen spec codex-desk `c845ae260`).
+- **Location.** Worktree `/Users/zeng/Lean4D-worktrees/claude-q`, branch `agent/claude-q`, scope `research/git_claude/actual_open_collared_footprint/`.
+- **Commits.**
+  - `5a9da15c23f71f447e86982b514d7862c69adf28`: Git ACK.
+  - `1517cadd2ec6808b6781d3581e20fcc0aeaadb13`: freeze. Byte-identical target `10ac7346…`; its object equals the spec's.
+  - `3e4606bdd0621cf74ad09f1a825b23295e2f556b`: proof. `CollarCore-001`, `CollarPackage-001`, `CollarAssembly-001`, `CollaredFootprint-001`, and `GateCollaredFootprint-001` ALL1114 std3, bounded builder.
+  - This report: the commit that adds this file.
+- **Proved** (std3 only). **`originalReferenceCollaredFootprintTarget_holds`.**
+  - The SAME telescope, `C₂/C₃/H₂/L/Θ₂/Θ₃/Os/Ts`.
+  - At each meeting, under explicit N5, ONE enlarged-radius annular package (`κ' > κ`). It supplies `Fh`, `Kb`, the caps and `Hc` (the SAME-`B₃` collar extension).
+  - FaceUnion's face formulas and closed-union constructor, with these witnesses.
+  - A `LevelFaceNeighborhood` of the SAME `Q`: open in the level, onto an open set of the literal intermediate frontier, pointwise `Q` on the whole union.
+- **Key finding.** The old closed radii `κ` give the comparison and `Fh` only on the closed box, so no collar past the double rim. The original generic producer at radii inside the strict tube margins does give the exact seam on an open margin. No premise was added.
+- **Caution.** This target's `Fh`/`Hc`/`Kb`/caps/`e₂`/`e₃` are the enlarged-package witnesses, NOT those of the `3728f4860` face-union run. Do not identify the two.
+- **Reuse.**
+  - `kappa_package`: the enlarged-radius package on any room.
+  - `exists_tubes`: the two open tubes with the exact seam.
+  - `TwoTubes.exists_glue`: abstract corner collar glue.
+  - `exists_levelFaceNeighborhood`: tubes plus the SAME caps and `Q` give the record.
+  - CP1 model lemmas: `modelNbhd_eq`, `frontier_t_zero`, `mem_frontier_of_t_zero`, `φ2_rim`/`φ3_rim`, `modelCollarHomeo`.
+  - Gate theorem `originalCollaredFootprint_consumer`: inverse marks on the literal fixed faces, compact union, and STRICT extension on both sides.
+- **Read first.** `REPORT.md`, `source/CollaredFootprint.lean`, `source/CollarPackage.lean`, `build/GateCollaredFootprint-001.log`, `SUPPLIER_PINS.json`, `build/probes/PROBE_PROVENANCE.md`.
+- **Not claimed.**
+  - N5.
+  - The lower, vertical/collar and complete base-footprint relative squares.
+  - Remote-cell protection.
+  - Any relative adjunction, ambient extension or product; smoothness of the footprint.
+  - M3/N6, cancellation, DET, the full theorem.
+- **Probe provenance.** All 51 development runs are preserved with original logs: 27 failed, 24 exited 0. Run `007` had a `sorry` placeholder and is marked as not a pass. Every official receipt exits 0.
+- **Discipline.**
+  - No push.
+  - No foreign file edited.
+  - No model or session started.
