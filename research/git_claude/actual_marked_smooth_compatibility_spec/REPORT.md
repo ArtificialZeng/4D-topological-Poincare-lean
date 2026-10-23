@@ -85,3 +85,65 @@ I checked only the following.
 **Probe.** `probes/runs/001-PortAffine` failed (`rfl`: needs `zero_add`, and `outsidePort` must be unfolded).
 `probes/runs/002-PortAffine` (exit 0) checks both affine port formulas. The probe ran with my
 `actual_terminal_open_tubes` environment, read only. It is an interface check, not a deliverable proof.
+
+## 5. Supersession: the interior is already done (integration `39614cb4e`)
+
+The first proposed leaf (closed-piece atlas plus affine transitions) DUPLICATES existing canonical work on the
+interior, and is WITHDRAWN:
+- `FiniteOrientationTransitions.chartMap_overlap_transition`: every local/outside/port-seam overlap is affine;
+- `FinitePhysicalInteriorCover.exists_chartMap`: these charts cover exactly the physical interior, `n = 0` included;
+- root is assembling this into an interior `IsManifold ∞` (`actual_finite_interior_smooth_atlas`).
+
+My probe-002 port formulas agree with those transitions.
+
+What lies BEYOND that leaf: the canonical interior chart sources have STRICT inequalities, so no boundary point of
+the block lies in any interior chart. Examples: `outsideSource … ‖p.2‖ < normalRadius`, and
+`GlobalPlumbingSeam.source … ‖p.2‖ < normalRadius`.
+
+### B1 — physical boundary of one block: strata and corners (same object)
+
+In the explicit closed realizations, the block boundary has these smooth sheets:
+- the plumbing sheets `{‖w‖ = r, r ≤ ‖z‖}` and `{‖z‖ = r, r ≤ ‖w‖}` of each `closedCrossSet`;
+- the outside normal sheet `‖normal‖ = normalRadius`;
+- the outer sheet `‖base‖ = outerRadius n`, whose ports are glued affinely as in §1.
+
+It has two kinds of corner strata:
+- each plumbing corner torus `T_k = {‖z‖ = ‖w‖ = normalRadius}`, a CONCAVE corner (§1, `firstRadius`/`max`);
+- the outer rim `{‖base‖ = outerRadius, ‖normal‖ = normalRadius}`, a CONVEX corner. This is the rim of the block's
+  own negative face (`correctedMark` / `torusBoundary`).
+
+A smooth half-space chart compatible with the interior affine charts can exist only at sheet points. At concave
+corners, the faithful targets are rounding (which changes coordinates) or a piecewise-smooth or stratified treatment.
+
+### B2 — Stage seams (child negative face ↔ parent explicit tube)
+
+Child side, smooth in the child's outside coordinates:
+- `correctedMark = outerMark ∘ markingTwist`;
+- `markingTwist = outerTwist n (correction sign)`, which is a `productTwist` (rotation of `w` by `m·θ`) through
+  `closedSolidTorusTwist`;
+- the child face itself ends at its CONVEX outer rim.
+
+Parent side, NOT smooth in parent coordinates:
+- `explicitAttachMap = tube ∘ torusCoordinates`, with `tube (z,w) = periodicFamily (z, (Re w, Im w))`
+  (`ExplicitProtectedTube.tube_apply`);
+- its local half `closedArcPoint` passes through `localCoordinates`/`baseHomeomorph`/`polarMap`;
+- it is piecewise smooth with breakpoints at `σ = 0`, i.e. on the concave corner `T_k`. The tube must cross `T_k`,
+  because the two plumbing sheets meet only along `T_k`;
+- for negative kinks there are also the `BoundaryLocalFlowbox.graph` breaks at `π/2` and `3π/2`.
+
+Consequences for the glued Stage:
+- each seam rim becomes a concave corner (a convex child rim against a flat parent boundary);
+- the seam crosses the parent's concave `T_k`.
+
+A smooth Stage structure needs rounding at both. The faithful immediate target is piecewise smooth (p.379).
+
+### C — prescribed Kirby zero framing (separate; not implied by B1/B2 or by an interior smooth atlas)
+
+Missing, on the same objects:
+- **K1.** A reference 0-framing of each generator circle in the actual block boundary (p.378: attachment to "the
+  zero-framed link consisting of simple linking circles"). There is no definition.
+- **K2.** The integer framing of the explicit tube frame (`tube_apply`, transverse `(Re w, Im w)`) relative to K1.
+- **K3.** An identification of `FiniteCorrectedOuterMark.correction sign = -2·Σₖ(±1)` (`correction_eq_actual_normalIndex`)
+  with the relative Euler and double-point term of the p.390 formula (*) for the child core.
+- **K4.** The p.390 parity adjustment and copy count, which needs immersed disks and spheres with intersection numbers
+  in a PS structure.

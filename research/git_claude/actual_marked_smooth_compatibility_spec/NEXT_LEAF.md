@@ -1,84 +1,79 @@
-# NEXT LEAF — the actual block's finite piecewise-smooth piece atlas (same objects)
+# NEXT LEAF (revised after `39614cb4e`) — the seam corner locus of the actual parent attaching tube
 
-**Consumer.** p.389 PS general position of the marked annuli. Second step: root's terminal annuli are piecewise
-smooth.
+The earlier closed-piece-atlas proposal is WITHDRAWN as a duplicate of the canonical interior affine charts
+(`FiniteOrientationTransitions.chartMap_overlap_transition`, `FinitePhysicalInteriorCover.exists_chartMap`). Root
+owns that assembly.
 
-**Not a success hypothesis.**
-- Every field is a definitional or quotient fact about the canonical `FiniteKinkPlumbing.Space sign`.
-- There is no abstract carrier.
-- No smooth structure is claimed at the concave corner torus.
+## Why this leaf
 
-## Exact proposed statement (new definitions explicit)
+- The first PS object of 4.3 that leaves the interior is the new core `δⁱ = ⋃ⱼ aⁱⱼ ∪ C⁵ⁱ` (p.389–390). It passes from
+  the terminal annulus, whose part with `t < 1` lies in the interior atlas, through the Stage seam along the parent
+  attaching tube into the next-stage core.
+- Its PS and framing data sit exactly where the parent tube meets the parent's corner stratum.
+- Nothing in the canonical or project files names this locus. The search was bounded to the read set.
+
+## Exact proposed statement (same objects; new definitions explicit; no success input)
 
 ```lean
-namespace Poincare4D.ActualBlockPiecewiseSmooth
-open GlobalSelfPlumbing (Plane normalRadius portRadius)
+namespace Poincare4D.ActualSeamCornerLocus
+open GlobalSelfPlumbing (Plane normalRadius)
 
-/-- Finite closed pieces: both closed tubes of every kink patch, and the outside. -/
-inductive Piece (n : ℕ) | tube (k : Fin n) (side : Bool) | outside
+/-- The concave plumbing corner torus of kink `k`, in the block. -/
+def cornerTorus {n} (sign : Fin n → Bool) (k : Fin n) : Set (FiniteKinkPlumbing.Space sign) :=
+  FiniteKinkPlumbing.localInclusion sign k ''
+    {p | ‖(KinkyPlumbing.closedRealization (sign k) (by norm_num) p).1‖ = normalRadius ∧
+         ‖(KinkyPlumbing.closedRealization (sign k) (by norm_num) p).2‖ = normalRadius}
 
-/-- `tube k false` = `localInclusion sign k '' range (adjunctionLower …)` (first closed tube);
-    `tube k true` = the image of `adjunctionCell …` (second tube); `outside` = `range (outsideInclusion sign)`. -/
-def pieceSet {n} (sign : Fin n → Bool) : Piece n → Set (FiniteKinkPlumbing.Space sign)
+/-- EXACT parameter locus where the explicit attaching tube meets that corner, for EVERY normal parameter. -/
+def tubeCornerParams {n} (sign : Fin n → Bool) (k : Fin n) : Set (ExplicitFiniteGeneratorTubes.SolidTorus sign k) :=
+  ExplicitFiniteGeneratorTubes.tube sign k ⁻¹' cornerTorus sign k
 
-/-- Explicit ambient coordinates: `KinkyPlumbing.closedRealization (sign k)` on tubes (lifted through
-`localInclusion`); `(p.1.val, p.2.val)` on the outside. -/
-def pieceChart {n} (sign : Fin n → Bool) (i : Piece n) : pieceSet sign i → Plane × Plane
-
-def pieceAtlasTarget : Prop :=
-  ∀ (n : ℕ) (sign : Fin n → Bool),
-    (⋃ i, pieceSet sign i) = Set.univ ∧
-    (∀ i, IsClosed (pieceSet sign i)) ∧
-    (∀ i, IsClosedEmbedding (pieceChart sign i)) ∧
-    -- every chart image is an explicit product of closed disks/annuli in ℂ² (smooth with CONVEX corners)
-    Set.range (pieceChart sign (.outside)) = (FiniteKinkPorts.outsideBase n) ×ˢ Metric.closedBall 0 normalRadius ∧
-    (∀ k side, Set.range (pieceChart sign (.tube k side)) =
-        if side then KinkyPlumbing.closedTube portRadius normalRadius
-        else KinkyPlumbing.closedTube normalRadius portRadius) ∧
-    -- transitions on every overlap are restrictions of explicit affine isometries of ℂ²
-    (∀ i j, ∃ A : (Plane × Plane) ≃ᵃⁱ[ℝ] (Plane × Plane),
-      ∀ x (hi : x ∈ pieceSet sign i) (hj : x ∈ pieceSet sign j),
-        pieceChart sign j ⟨x,hj⟩ = A (pieceChart sign i ⟨x,hi⟩))
+def seamCornerLocusTarget : Prop :=
+  ∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n),
+    -- other kinks' corners are never met
+    (∀ j ≠ k, Disjoint (range (ExplicitFiniteGeneratorTubes.tube sign k)) (cornerTorus sign j)) ∧
+    -- exact formula of the locus in literal circle/normal parameters, through
+    -- BoundaryPeriodicLocal.localCoordinates/baseHomeomorph: first half only, σ = 0
+    tubeCornerParams sign k = {p | ∃ t : unitInterval, (p.1 : _) = ((t:ℝ)/2 : ℝ) ∧
+        (BoundaryPeriodicLocal.localCoordinates (sign k)
+          (BoundaryPeriodicLocal.longitudinal (sign k) t, (p.2 : Plane).re, (p.2 : Plane).im)).1 = 0}
 ```
 
-The range equalities follow the canonical definitions (`closedTube r R := {z | ‖z.1‖ ≤ R ∧ ‖z.2‖ ≤ r}`):
-- the first tube, `adjunctionLower`, realizes onto `closedTube r R`;
-- the second, `adjunctionCell`, realizes by `signedSwap` onto `closedTube R r`.
+The second clause is to be frozen only after its exact `ExplicitProtectedTube.tube_apply` and `localFamily` chain is
+checked in a probe.
 
-Both are taken with `r = normalRadius` and `R = portRadius`. The orientation must be checked at freeze.
+## Construction
 
-## Realistic construction
+- Use `ExplicitProtectedTube.tube_apply`, `old_core_first_half/second_half` generalized to all transverse `q`, and
+  `FiniteTubeCoreCoordinates.coreCircle_first_half/_second_half` (canonical).
+- `closedRealization (closedBoundaryPoint …) = polarMap (localCoordinates …)`, as in `LocalArcProjection`.
+- Then `‖·‖ = firstRadius σ`, `secondRadius σ`, and `firstRadius σ = secondRadius σ = r ↔ σ = 0`
+  (`LocalPlumbingBoundary.radius_difference`).
+- The outside half never reaches the corner: its normal is on the outside normal sheet.
 
-- **Transitions:**
-  - tube/tube within one patch: the identity (both through `closedRealization`, `closedRealization_left/right`);
-  - tube/outside: the affine port maps proved in probe 002 (`(center a,0) + ·`, and `(center a,0) + signedSwap ·`);
-  - different kinks, or tube/outside away from ports: the overlap is empty, which needs the overlap lemma below.
-- **Overlap lemma:** `localInclusion k p = outsideInclusion q → ∃ a, p = localPorts a ∧ q = outsidePort a` (the
-  adjunction quotient relation). This is the main nontrivial lemma.
-- **Cover:** `FiniteKinkQuotient.inclusions_cover`, plus the patch being the union of its two tubes.
-- **Closed embeddings:** `closedPlumbingHomeomorph` and the subtype inclusions.
+Expected consequences:
+- sign `false`: one corner crossing per normal parameter;
+- sign `true`: the middle-phase arcs, matching `04813b84e`.
 
-Estimate: about 200–300 lines. Suppliers (stable435 olean sha, first 12):
+Estimate: about 150–250 lines.
+
+Suppliers (stable435 olean sha, first 12):
 
 | module | sha |
 |---|---|
-| FiniteKinkQuotient | ea7d153605da |
-| KinkyPlumbing | bf5345c6a237 |
-| GlobalSelfPlumbing | 2d298dfe8c3f |
-| FiniteKinkPorts | 7263a012c6d0 |
+| ExplicitProtectedTube | b37ec9751be0 |
+| BoundaryPeriodicFamily | 30ff9c14ac90 |
 | LocalPlumbingBoundary | d528f132e070 |
+| KinkyPlumbing | bf5345c6a237 |
+| ExplicitFiniteGeneratorTubes | e2897d545216 |
 
-## Immediate follow-on (not this leaf)
+## Uncertainty
 
-For every terminal port, root's annulus `shadow T N (originalCircle i) r s` lands in each piece on finitely many
-explicit closed rectangles of `loopCircle × I`, and is `ContDiffOn ℝ ⊤` there in `pieceChart`. Breakpoints come from
-`max` in `firstRadius`/`graph` and the clamps of `coefficient`.
+- `localFamily` composes `localTransverse`. Whether the closed `w`-disk maps into the transverse `Ioo` window is
+  bounded by `radius_lt_width`. The exact `tube_apply` path for the FINITE block, through `coordinateLift`/`oldMap`,
+  must be probed.
+- The clause form is a proposal; it is not frozen or proved.
 
-## Open after this
+## Not this leaf
 
-PS transversality and general position in dimension 4 (no Mathlib supplier), Casson moves/duals, the Kirby (c)
-framing invariant, 4.3, CH and DET.
-
-**Uncertainty.**
-- The overlap lemma's exact quotient API name is not yet located.
-- The tube-range orientation (`r`/`R` order) must be checked at freeze.
+Corner rounding or a PS Stage structure; Kirby K1–K4; PS general position; Casson moves; 4.3, CH, DET.
