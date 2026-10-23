@@ -1,0 +1,15 @@
+import SeamParentImmersion
+import SeamChildImmersion
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualCorrectedSeamImmersion
+open ActualCorrectedSeamSmoothPiecesNext
+
+/-- Every actual parent piece and the actual child corrected mark have rank3.
+No radius, map, target cell or boundary parameter is changed. -/
+theorem correctedSeamImmersionTarget_holds : correctedSeamImmersionTarget := by
+  intro n parentSign count childSign k
+  exact ⟨parent_physical_immersion parentSign k, child_physical_immersion (childSign k)⟩
+
+end Poincare4D.ActualCorrectedSeamImmersion
