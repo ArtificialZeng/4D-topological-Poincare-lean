@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_source_local_stationary_diffeomorph/source/SourceLocalStationaryDifferential.lean:31:31: error: Application type mismatch: The argument
+  hprod Finset.univ (fun i s => M s (σ ?m.218) ?m.219) fun i x => ?m.227
+has type
+  ContDiffAt ℝ ∞ (fun x => Finset.prod.{u_1, 0} Finset.univ fun i => M x (σ ?m.218) ?m.219) t
+but is expected to have type
+  ContDiffAt ℝ ∞ (fun x => Finset.prod.{0, 0} Finset.univ fun i => M x (σ i) i) t
+in the application
+  ContDiffAt.mul contDiffAt_const (hprod Finset.univ (fun i s => M s (σ ?m.218) ?m.219) fun i x => ?m.227)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_source_local_stationary_diffeomorph/source/SourceLocalStationaryDifferential.lean:12:0: error: AddConstAsyncResult.commitConst: constant has level params [u_1] but expected []
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_source_local_stationary_diffeomorph/source/SourceLocalStationaryDifferential.lean:52:8: error: (kernel) unknown constant 'Poincare4D.ActualSourceLocalStationaryDiffeomorph.contDiffAt_volumeComplement'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_source_local_stationary_diffeomorph/source/SourceLocalStationaryDifferential.lean:123:2: error: unsolved goals
+case e'_12.hl.fst
+δ S : Plane → FourSpace
+t : ℝ
+hδ : ContDiffAt ℝ ∞ δ ↑t
+hS : ContDiffAt ℝ ∞ S ↑t
+hfst : HasFDerivAt (⇑(ContinuousLinearMap.fst ℝ Plane Plane)) (ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+hsnd : HasFDerivAt (⇑(ContinuousLinearMap.snd ℝ Plane Plane)) (ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+hδp : HasFDerivAt δ (fderiv ℝ δ ↑t) (boundaryAxis t).1
+hSp : HasFDerivAt S (fderiv ℝ S ↑t) (localSheetRead (boundaryAxis t))
+hSr : HasFDerivAt S (fderiv ℝ S ↑t) (localBaseRealRead (boundaryAxis t))
+hn :
+  HasFDerivAt (fourthDirection δ S ∘ ⇑Complex.reCLM ∘ ⇑(ContinuousLinearMap.fst ℝ Plane Plane))
+    (fderiv ℝ (fourthDirection δ S) t ∘SL Complex.reCLM ∘SL ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+him :
+  HasFDerivAt (⇑Complex.imCLM ∘ ⇑(ContinuousLinearMap.snd ℝ Plane Plane))
+    (Complex.imCLM ∘SL ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+p : ℂ
+⊢ ((fderiv ℝ δ ↑t) p).1 + ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.sheetRead✝ (p, 0))).1 -
+      ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.baseRealRead✝ (p, 0))).1 =
+    ((fderiv ℝ δ ↑t) p).1 + ((fderiv ℝ S ↑t) (localSheetRead (p, 0))).1 - ((fderiv ℝ S ↑t) (localBaseRealRead (p, 0))).1
+
+case e'_12.hl.snd
+δ S : Plane → FourSpace
+t : ℝ
+hδ : ContDiffAt ℝ ∞ δ ↑t
+hS : ContDiffAt ℝ ∞ S ↑t
+hfst : HasFDerivAt (⇑(ContinuousLinearMap.fst ℝ Plane Plane)) (ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+hsnd : HasFDerivAt (⇑(ContinuousLinearMap.snd ℝ Plane Plane)) (ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+hδp : HasFDerivAt δ (fderiv ℝ δ ↑t) (boundaryAxis t).1
+hSp : HasFDerivAt S (fderiv ℝ S ↑t) (localSheetRead (boundaryAxis t))
+hSr : HasFDerivAt S (fderiv ℝ S ↑t) (localBaseRealRead (boundaryAxis t))
+hn :
+  HasFDerivAt (fourthDirection δ S ∘ ⇑Complex.reCLM ∘ ⇑(ContinuousLinearMap.fst ℝ Plane Plane))
+    (fderiv ℝ (fourthDirection δ S) t ∘SL Complex.reCLM ∘SL ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+him :
+  HasFDerivAt (⇑Complex.imCLM ∘ ⇑(ContinuousLinearMap.snd ℝ Plane Plane))
+    (Complex.imCLM ∘SL ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+p : ℂ
+⊢ ((fderiv ℝ δ ↑t) p).2 + ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.sheetRead✝ (p, 0))).2 -
+      ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.baseRealRead✝ (p, 0))).2 =
+    ((fderiv ℝ δ ↑t) p).2 + ((fderiv ℝ S ↑t) (localSheetRead (p, 0))).2 - ((fderiv ℝ S ↑t) (localBaseRealRead (p, 0))).2
+
+case hr.fst
+δ S : Plane → FourSpace
+t : ℝ
+hδ : ContDiffAt ℝ ∞ δ ↑t
+hS : ContDiffAt ℝ ∞ S ↑t
+hfst : HasFDerivAt (⇑(ContinuousLinearMap.fst ℝ Plane Plane)) (ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+hsnd : HasFDerivAt (⇑(ContinuousLinearMap.snd ℝ Plane Plane)) (ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+hδp : HasFDerivAt δ (fderiv ℝ δ ↑t) (boundaryAxis t).1
+hSp : HasFDerivAt S (fderiv ℝ S ↑t) (localSheetRead (boundaryAxis t))
+hSr : HasFDerivAt S (fderiv ℝ S ↑t) (localBaseRealRead (boundaryAxis t))
+hn :
+  HasFDerivAt (fourthDirection δ S ∘ ⇑Complex.reCLM ∘ ⇑(ContinuousLinearMap.fst ℝ Plane Plane))
+    (fderiv ℝ (fourthDirection δ S) t ∘SL Complex.reCLM ∘SL ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+him :
+  HasFDerivAt (⇑Complex.imCLM ∘ ⇑(ContinuousLinearMap.snd ℝ Plane Plane))
+    (Complex.imCLM ∘SL ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+p : ℂ
+⊢ ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.sheetRead✝ (0, p))).1 -
+      ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.baseRealRead✝ (0, p))).1 =
+    ((fderiv ℝ S ↑t) (localSheetRead (0, p))).1 - ((fderiv ℝ S ↑t) (localBaseRealRead (0, p))).1
+
+case hr.snd
+δ S : Plane → FourSpace
+t : ℝ
+hδ : ContDiffAt ℝ ∞ δ ↑t
+hS : ContDiffAt ℝ ∞ S ↑t
+hfst : HasFDerivAt (⇑(ContinuousLinearMap.fst ℝ Plane Plane)) (ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+hsnd : HasFDerivAt (⇑(ContinuousLinearMap.snd ℝ Plane Plane)) (ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+hδp : HasFDerivAt δ (fderiv ℝ δ ↑t) (boundaryAxis t).1
+hSp : HasFDerivAt S (fderiv ℝ S ↑t) (localSheetRead (boundaryAxis t))
+hSr : HasFDerivAt S (fderiv ℝ S ↑t) (localBaseRealRead (boundaryAxis t))
+hn :
+  HasFDerivAt (fourthDirection δ S ∘ ⇑Complex.reCLM ∘ ⇑(ContinuousLinearMap.fst ℝ Plane Plane))
+    (fderiv ℝ (fourthDirection δ S) t ∘SL Complex.reCLM ∘SL ContinuousLinearMap.fst ℝ Plane Plane) (boundaryAxis t)
+him :
+  HasFDerivAt (⇑Complex.imCLM ∘ ⇑(ContinuousLinearMap.snd ℝ Plane Plane))
+    (Complex.imCLM ∘SL ContinuousLinearMap.snd ℝ Plane Plane) (boundaryAxis t)
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+p : ℂ
+⊢ ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.sheetRead✝ (0, p))).2 -
+      ((fderiv ℝ S ↑t) (Poincare4D.WhitneyBoundaryRealization.baseRealRead✝ (0, p))).2 =
+    ((fderiv ℝ S ↑t) (localSheetRead (0, p))).2 - ((fderiv ℝ S ↑t) (localBaseRealRead (0, p))).2

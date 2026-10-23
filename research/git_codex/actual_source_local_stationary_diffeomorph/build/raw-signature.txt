@@ -1,0 +1,16 @@
+(δ S : Plane → FourSpace)
+    (Uδ US : Set Plane) (hUδ : IsOpen Uδ) (hUS : IsOpen US)
+    (hδarc : ∀ t∈Icc (-1 : ℝ) 1,UpperArc.circle t∈Uδ)
+    (hSarc : ∀ t∈Icc (-1 : ℝ) 1,(t : Plane)∈US)
+    (hδ : ContDiffOn ℝ ∞ δ Uδ) (hS : ContDiffOn ℝ ∞ S US)
+    (hinj : InjOn (fun t : ℝ => δ (UpperArc.circle t)) (Icc (-1 : ℝ) 1))
+    (hclean : ∀ t∈Icc (-1 : ℝ) 1,
+      LinearIndependent ℝ (boundaryColumns (δ ∘ UpperArc.radial) S t)) :
+    ∃ D : PartialDiffeomorph 𝓘(ℝ,FourSpace) 𝓘(ℝ,FourSpace) FourSpace FourSpace ∞,
+    ∃ ε : ℝ,0<ε ∧
+      (D : FourSpace → FourSpace)=stationaryBoundaryMap δ S ∧
+      (∀ z : Plane,D (z,0)=δ (UpperArc.radial z)) ∧
+      (∀ t v : ℝ,S (t : Plane)=δ (UpperArc.circle t) →
+        D ((t : Plane),(v : Plane)*Complex.I)=S (⟨t,v⟩ : Plane)) ∧
+      (∀ t∈Icc (-1 : ℝ) 1,∀ v : ℝ,∀ w : Plane,
+        max |v| ‖w‖≤ε → ((⟨t,v⟩ : Plane),w)∈D.source)
