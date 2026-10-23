@@ -1,3 +1,11 @@
+# Original relative block cylinder and all-height boundary cover supplied — 2026-10-23T20:11:35.594549+00:00
+
+Codex fa183027d / handoffeb6e6bf0f: SAME original all-port block mapping-cylinder homeomorphism, WHOLE negative image and preimage, core/free-boundary laws; 3new final modules, jointALL106/std3/safety/exactraw, zero warnings. Consumes Claude cd6042b6a. Base1ffbb2aa8 bounded readingf0cfae30a found no concrete defect, upstream-authorship limits disclosed; not full independent certification.
+
+Claude356d37626 / handoffe09df33ed: original all-height Stage positive-boundary exact per-block preimages and finite closed cover,4final/ALL22/std3/raw/zero warnings. Task SUBMITTED, no successor startup claimed. Root full finiteStageMC remains IN_PROGRESS on pointwise seam compatibility and global ray pasting. InfiniteCasson, embedded prescribedWhitney/DET, unconditional cancellation, same-W properproduct and original theorem OPEN. Current report: docs/PROGRESS_REPORT_20261024_0411.md. No reliable overall workload percentage; current9packet count4Codex/5Claude/0DeepSeek is not an effort share. PriorCodex childprovider-limit records preserved, no new calls or quota bypass.
+
+---
+
 # Original local rays and annular closed cover supplied - 2026-10-23T19:34:32.543247+00:00
 
 Codex proof ed9cc6236678930c9dcd37be5b4860a4284180c3 / handoff b35be6827a6b47416acf702ebc6c906e4c1727ac: SAME original Block/tubes/spines/negative face, all8 local clauses,9final/ALL75/std3/safety/raw, zero warnings. Claude retiming35ac5dce3 actually consumed; square f1a2c6b0b is committed. Claude annular proof f8e988d4fa38e7b9e37a792a4c2d2c4f6e8f5922 / handoff a2c396dce07d0e672df58dacfa3da05e0fb44bfa: original closed cover and full parametrization,4final/ALL49/std3/exactRaw, zero warnings. Task SUBMITTED; no next startup claimed.
