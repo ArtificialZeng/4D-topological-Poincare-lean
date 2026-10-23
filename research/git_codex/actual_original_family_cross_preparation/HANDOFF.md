@@ -1,0 +1,13 @@
+# CX-ACTUAL-ORIGINAL-FAMILY-CROSS-PREPARATION handoff
+
+Proof commit: `58798c248203c67c3f6d8d1c1c5ea23d63b461bb`. Codex proof engineer authored and committed the exact 48-path manifest in this scope. This follow-up contains only this handoff and refers to the actual preceding proof commit.
+
+Import `OriginalFamilyCrossCore`; namespace `Poincare4D.ActualOriginalFamilyCrossPreparation`; final API `originalFamilyCrossPreparationTarget_holds`. It constructs the SAME original C/F/N protected family with full original closed-lens parameter-pair coincidence finiteness for every distinct pair, both directional source-hit finiteness, retained original open frontier agreement and RelativeReplacement, full-disk avoidance of every other fixed original boundary and actual final frontier, and all-frontier-point avoidance of other full disks. Input pairwise original circle separation remains exact and is supplied by 7217's signed consumer for its same selected arcs.
+
+`ExactLensSphereParameter` exports `smooth_lensSphereParameter`, `range_lensSphereParameter`, and `exactLensSphereParameterTarget_holds`. The new explicit sphere parameter has range EQUAL to the original complex closed lens. No old compact-cover containment was promoted to equality; actual old-hit movability uses this exact range. The finite induction changes only the newly processed index and retains all prior processed pairs literally.
+
+Frozen Target hash `ae1e5ee3dd2b7bc923c71444d4929def35fe020c940f1354fdcce70084e7149d` is unchanged. Official final receipts: Target001, ExactLensSphereParameter002, Algebra001, Step002, Core002, Raw001, Audit001; all seven exit0/zero warnings. Two literal full Raw targets and Target/implementation/Raw kernel defeq PASS. ALL17/private0/generated3 standard-three transitive axioms and owned declaration safety PASS. All three failed development receipts/logs/snapshots are preserved. VALIDATION.json and SOURCE_PINS.json bind the exact evidence. No supplier rebuild or foreign-source mutation occurred.
+
+Status: author-verified; no independent semantic acceptance claimed. Remaining native-family consumer obligations include literal lens-to-round source transport, full original Position/exceptional-fiber data, surface/two-disk mixed no-triples, and protected Q geometry. This is not all-family clearing, embedded Whitney/DET, or completion of the original theorem.
+
+Recommended immediate consumer: use the final pair-set projection and boundary exclusion as the original crossfinite/q-other components, preserving the same final family when supplying the other native family hypotheses. Mixed no-triples requires its own genuine producer; do not infer it from pairwise finite intersections.
