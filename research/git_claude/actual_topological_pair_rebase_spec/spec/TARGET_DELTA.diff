@@ -1,0 +1,206 @@
+--- /Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_two_handle_closed_gluing/source/OriginalTwoHandleClosedGluingTarget.lean	2026-10-23 14:16:28
++++ source/TopologicalPairRebaseTarget.lean	2026-10-23 15:07:48
+@@ -1,4 +1,4 @@
+-import OriginalTwoHandleOverlap
++import OriginalTwoHandleClosedGluingTarget
+ 
+ noncomputable section
+ set_option autoImplicit false
+@@ -28,52 +28,34 @@
+   TopologicalSpace.Opens.instChartedSpace
+ 
+ 
+-namespace Poincare4D.ActualTwoHandleClosedGluingNext
++namespace Poincare4D.ActualTopologicalPairRebaseNext
+ open Poincare4D.ActualReferenceRelativeAdjunction
+ open Poincare4D.ActualSameFlowFiveDPullback
+ open Poincare4D.ActualSameFlowLowerAdjunctionSpec
+ open Poincare4D.ActualLowerAdjunctionNext
++open Poincare4D.ActualTwoHandleClosedGluingNext (closedWholeCellFaceConclusion)
+ 
+-/-- The SAME actual whole-cell chart and SAME full face chart glued on their
+-closed intersection. The target model union is fixed, not a newly chosen model.
+-This does not assert any open-neighborhood extension. -/
+-def closedWholeCellFaceConclusion
+-    {X K : Type} [TopologicalSpace X]
+-    (actualCell : K → X)
+-    (D : (range actualCell : Set X) ≃ₜ StandardPair.H2)
+-    (a₂ : C(ReferenceOutgoingFace,X)) (a₃ : C(ReferenceIncomingFace,X))
+-    (Q : (range a₂ ∪ range a₃ : Set X) ≃ₜ referenceMarkedFaces) : Prop :=
+-  IsCompact (range actualCell ∪ range a₃) ∧
+-  ∃ G : (range actualCell ∪ range a₃ : Set X) ≃ₜ
+-      (StandardPair.H2 ∪ referenceMarkedFaces : Set StandardPair.Pt),
+-    (∀ q, (G ⟨actualCell q,Or.inl ⟨q,rfl⟩⟩).val =
+-      (D ⟨actualCell q,⟨q,rfl⟩⟩).val) ∧
+-    (∀ w : ReferenceIncomingFace,
+-      (G ⟨a₃ w,Or.inr ⟨w,rfl⟩⟩).val = (Q ⟨a₃ w,Or.inr ⟨w,rfl⟩⟩).val) ∧
+-    (∀ x : (range a₂ ∪ range a₃ : Set X),
+-      ∃ hx : x.val ∈ range actualCell ∪ range a₃,
+-        (G ⟨x.val,hx⟩).val = (Q x).val)
++/-- **T1, UNPROVED specification.** The 2/3 pair after a TOPOLOGICAL Whitney move of the 3-handle attaching sphere.
+ 
+-/-- A genuinely closed compact gluing leaf, on supplied intermediate original
+-maps. The full original target below must derive its closed compatibility from
+-the already proved incidence, never add that compatibility to the original inputs. -/
+-def compactClosedGluingLeafTarget : Prop :=
+-  ∀ {X K : Type} [TopologicalSpace X] [T2Space X]
+-    [TopologicalSpace K] [CompactSpace K]
+-    (actualCell : K → X), Continuous actualCell →
+-    ∀ (D : (range actualCell : Set X) ≃ₜ StandardPair.H2)
+-      (a₂ : C(ReferenceOutgoingFace,X)) (a₃ : C(ReferenceIncomingFace,X))
+-      (Q : (range a₂ ∪ range a₃ : Set X) ≃ₜ referenceMarkedFaces),
+-      range a₂ ⊆ range actualCell →
+-      (∀ (x : (range actualCell : Set X)) (y : (range a₂ ∪ range a₃ : Set X)),
+-        (x.val = y.val ↔ (D x).val = (Q y).val)) →
+-      closedWholeCellFaceConclusion actualCell D a₂ a₃ Q
++The original telescope through the transverse meeting `(y₀, m₀)` is kept VERBATIM, including the 2-handle data
++`C₂`, `H₂`, `Θ₂`, which are chosen before `ψ` and hence the same for every `ψ`.
+ 
+-/-- UNPROVED full original successor. Preserve EVERY prior original input,
+-SAME witness and all proved outputs; add the compact CLOSED gluing as OUTPUT.
+-N5 remains the explicit original singleton premise. No successful gluing,
+-open-overlap equality, lower extension, support or cancellation is an input. -/
+-def originalTwoHandleClosedGluingTarget : Prop :=
++The premise N5 on the ORIGINAL smooth tube `Ts` is REPLACED by a supplied compactly supported homeomorphism `ψ` of
++the level. `ψ` fixes the physical ends and a neighbourhood of the kept meeting point, and the geometric singleton
++holds for the MOVED sphere `ψ ∘ Ts(0,·)` against the ORIGINAL belt sphere. This is the form produced by DET (node D)
++plus a topological Whitney move.
++
++The outputs re-base the 3-handle side on `ψ`: the incoming face is `Hc 1 ∘ ψ` of the original face, `Hc` is a family
++of HOMEOMORPHISMS, and `Q`, the whole-cell incidence and the compact closed gluing with the SAME `Dtwo` are for that
++moved face.
++
++Not included, by design:
++- the open footprint `Nb`, the 5D bicollar `pb` and the lower adjunction footprint;
++- any realization of `ψ` by an isotopy in `W`;
++- the cancellation itself.
++
++No open-overlap equality, product or cancellation is an input. -/
++def topologicalPairRebaseTarget : Prop :=
+   ∀ {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+     {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ} {u v : ℝ}
+     {N : Set (CappedCylinder (U:Set P))} (A₀ : OriginalMorseData U g f₀ f₁) (F : JointFamily U g f₀ f₁ u v N)
+@@ -88,7 +70,8 @@
+       (C₃ : CommonCrossing F c₃ (min η₃ (c₃ - (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2))))
+       (H₂ : C₂.scales.cut.adjunction ≃ₜ ({x | g x ≤ (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)} : Set (CappedCylinder (U:Set P))))
+       (lo₃ hi₃ : ℝ) (R₃ : RegularBand U g lo₃ hi₃)
+-      (B₃ : SmoothTransportFamily U g A₀.smooth lo₃ hi₃ R₃)
++      -- retained for the later band realization of ψ in W; not referenced by T1
++      (_B₃ : SmoothTransportFamily U g A₀.smooth lo₃ hi₃ R₃)
+       (L : C₂.scales.cut.adjunction ≃ₜ C₃.scales.cut.lowerSet)
+       (Θ₂ : cutFreeFace F c₂ p₂ ≃ₜ
+         (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (Real.sqrt (3*C₂.scales.b/4)) × CellBoundary (5-2)))
+@@ -108,10 +91,19 @@
+           MeetTransverseAt (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (actualIndexTwoBeltTubeDiffeomorph U g A₀.smooth (indexTwoChart F p₂ hk2)
+             (bandInteriorRegular R₃ _ hs) (bandBottomRegular R₃ _ hs) (bandTopRegular R₃ _ hs)) ⟨0, h02⟩)
+             (fun m : CellBoundary 3 => (Ts (⟨0, h0⟩, m)).val) y₀ m₀ h₀ →
+-          -- N5, the EXPLICIT premise: the global zero-section singleton (Whitney/DET, owned elsewhere)
+-          (∀ y m : CellBoundary 3, normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (actualIndexTwoBeltTubeDiffeomorph U g A₀.smooth (indexTwoChart F p₂ hk2)
++          -- the end map of a TOPOLOGICAL Whitney move of the 3-handle attaching sphere in the level (supplied by D)
++          ∀ ψ : FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) ≃ₜ FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
++            -- compact support
++            (∃ K : Set (FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)), IsCompact K ∧ ∀ x, x ∉ K → ψ x = x) →
++            -- the physical ends are fixed
++            (∀ x : FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
++              (x.val ∈ range (bottom (U:Set P)) ∨ x.val ∈ range (top (U:Set P))) → ψ x = x) →
++            -- a neighbourhood of the kept meeting point is fixed
++            (∃ O : Set (FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)), IsOpen O ∧ (Ts (⟨0, h0⟩, m₀)).val ∈ O ∧ ∀ x ∈ O, ψ x = x) →
++            -- the geometric singleton for the MOVED sphere against the ORIGINAL belt sphere (replaces N5 on Ts)
++            (∀ y m : CellBoundary 3, normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (actualIndexTwoBeltTubeDiffeomorph U g A₀.smooth (indexTwoChart F p₂ hk2)
+             (bandInteriorRegular R₃ _ hs) (bandBottomRegular R₃ _ hs) (bandTopRegular R₃ _ hs)) ⟨0, h02⟩ y =
+-            (Ts (⟨0, h0⟩, m)).val → y = y₀ ∧ m = m₀) →
++              ψ (Ts (⟨0, h0⟩, m)).val → y = y₀ ∧ m = m₀) →
+           ∃ (ξ : PartialDiffeomorph 𝓘(ℝ,E2) 𝓘(ℝ,E2) (CellBoundary 3) E2 ∞)
+             (Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞)
+             (R : PartialDiffeomorph 𝓘(ℝ,E2) 𝓘(ℝ,E2)
+@@ -123,7 +115,7 @@
+             (Ehκ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2)
+             (negative : Bool) (ell : ℝ) (Kb : CellBoundary 3 ≃ₜ CellBoundary 3)
+             (Eb : StandardHandle 2 3 ≃ₜ StandardHandle 2 3)
+-            (Hc : ℝ → (CappedCylinder (U:Set P) ≃ₘ⟮nativeModel, nativeModel⟯ CappedCylinder (U:Set P)))
++            (Hc : ℝ → (CappedCylinder (U:Set P) ≃ₜ CappedCylinder (U:Set P)))
+             (Kc₂ Kc₃ : CellBoundary 3 ≃ₜ CellBoundary 3)
+             (Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3) (Ec₃ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2),
+             -- the measured sign, and the WHOLE original disk normalization with its handle extension
+@@ -138,8 +130,8 @@
+             -- the whole `R.target` disk, and the fixed-cap maps with BOTH whole source-handle extensions
+             Metric.closedBall (0:E2) e₂ ⊆ R.target ∧
+             referenceCapLaws _ ξ R ell e₂ Kc₂ Kc₃ ∧ wholeHandleCapLaws Kc₂ Kc₃ Ec₂ Ec₃ ∧
+-            -- the SAME-`W` isotopy: from the identity, `g` preserved, both ends fixed
+-            Hc 0 = Diffeomorph.refl nativeModel _ ∞ ∧
++            -- the SAME-`W` straightening family (homeomorphisms): from the identity, `g` preserved, both ends fixed
++            Hc 0 = Homeomorph.refl _ ∧
+             (∀ (t : ℝ) (y : CappedCylinder (U:Set P)), g (Hc t y) = g y) ∧
+             (∀ (t : ℝ) (y : CappedCylinder (U:Set P)),
+               (y ∈ range (bottom (U:Set P)) ∨ y ∈ range (top (U:Set P))) → Hc t y = y) ∧
+@@ -154,9 +146,10 @@
+                     Metric.closedBall (0:E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s))
+                   (h : C₃.scales.cut.allCellMap ⟨.inl p₃,
+                     (Θ₃.symm ((Fh (m,(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w:E2))).1,
+-                      ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w:E2),hw⟩)).val⟩ ∈ C₃.scales.cut.lowerSet),
+-                  a₃ (m,w) = Hc 1 (H₂ (L.symm ⟨_,h⟩)).val) ∧
+-              -- The original attaching square, for EVERY original closed source parameter.
++                      ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w:E2),hw⟩)).val⟩ ∈ C₃.scales.cut.lowerSet)
++                  (hlev : g (H₂ (L.symm ⟨_,h⟩)).val = c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
++                  a₃ (m,w) = Hc 1 ((ψ ⟨(H₂ (L.symm ⟨_,h⟩)).val, hlev⟩).val)) ∧
++              -- The attaching square of the MOVED face, for EVERY original closed source parameter.
+               -- The mE witness is tied pointwise to Ehκ; it is not a fresh favourable parametrization.
+               (∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                 ∃ mE : CellBoundary 3,
+@@ -165,8 +158,9 @@
+                       Metric.closedBall (0 : E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s))
+                     (h : C₃.scales.cut.allCellMap ⟨.inl p₃,
+                       (Θ₃.symm (mE, ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2), hw⟩)).val⟩ ∈
+-                        C₃.scales.cut.lowerSet),
+-                    a₃ (m,w) = Hc 1 (H₂ (L.symm ⟨_,h⟩)).val) ∧
++                        C₃.scales.cut.lowerSet)
++                    (hlev : g (H₂ (L.symm ⟨_,h⟩)).val = c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
++                    a₃ (m,w) = Hc 1 ((ψ ⟨(H₂ (L.symm ⟨_,h⟩)).val, hlev⟩).val)) ∧
+               ∃ Q : (Set.range a₂ ∪ Set.range a₃ : Set (CappedCylinder (U:Set P))) ≃ₜ referenceMarkedFaces,
+                 (∀ p : ReferenceOutgoingFace,
+                   (Q ⟨a₂ p,Or.inl ⟨p,rfl⟩⟩).val =
+@@ -174,12 +168,6 @@
+                 (∀ p : ReferenceIncomingFace,
+                   (Q ⟨a₃ p,Or.inr ⟨p,rfl⟩⟩).val =
+                     (ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 p.1,signedClosedParameter negative p.2)) : StandardPair.Pt)) ∧
+-                (∃ Nb : Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood g
+-                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) a₂ a₃ Q,
+-                  (∃ pb : SameFlowFootprintPullback B₃
+-                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) Nb,
+-                    (∃ _S : SameLowerAdjunctionFootprint C₂ C₃ H₂ L p₃ Θ₃ Fh
+-                      (Hc 1).toHomeomorph Ec₃ negative pb,
+                       ActualTwoFaceParameter F c₂ p₂ hk2 (Real.sqrt (3*C₂.scales.b/4)) Θ₂ ∧
+                       (∃ Dtwo : OriginalTwoHandleLowerData C₂ H₂ p₂ hk2 Θ₂ Kb Eb Ec₂,
+                         (∀ q : cellSpace F c₂ (.inl p₂),
+@@ -194,16 +182,17 @@
+                         closedWholeCellFaceConclusion
+                           (fun q : cellSpace F c₂ (.inl p₂) =>
+                             (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val)
+-                          Dtwo.actualCellEquiv a₂ a₃ Q))))) ∧
+-            -- EVERY standard attaching point of the ORIGINAL index-three handle, against EVERY closed ORIGINAL
+-            -- `Θ₂` point `(κ₂ N, Kb⁻¹ y)`: the original incidence IS the fixed reference-face incidence
++                          Dtwo.actualCellEquiv a₂ a₃ Q)) ∧
++            -- EVERY MOVED attaching point of the index-three handle, against EVERY closed ORIGINAL
++            -- `Θ₂` point `(κ₂ N, Kb⁻¹ y)`: the moved incidence IS the fixed reference-face incidence
+             ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+               ∃ (hw : (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2) ∈ Metric.closedBall (0 : E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s))
+                 (h : C₃.scales.cut.allCellMap ⟨.inl p₃,
+-                  (Θ₃.symm ((Fh (m, (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2))).1, ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2), hw⟩)).val⟩ ∈ C₃.scales.cut.lowerSet),
++                  (Θ₃.symm ((Fh (m, (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2))).1, ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2), hw⟩)).val⟩ ∈ C₃.scales.cut.lowerSet)
++                (hlev : g (H₂ (L.symm ⟨_, h⟩)).val = c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
+                 ∀ (Nn : ClosedCell 2) (y : CellBoundary 3),
+                   ∃ hκ : Real.sqrt (3*C₂.scales.b/4) • (Nn : E2) ∈ Metric.closedBall (0 : E2) (Real.sqrt (3*C₂.scales.b/4)),
+-                  ((Hc 1 (H₂ (L.symm ⟨_, h⟩)).val =
++                  ((Hc 1 ((ψ ⟨(H₂ (L.symm ⟨_, h⟩)).val, hlev⟩).val) =
+                       (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,
+                         (Θ₂.symm (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκ⟩, Kb.symm y)).val⟩)).val) ↔
+                     ((ReferencePair.φ2 (Ec₂ (Nn, cellBoundaryInclusion 3 y)) : StandardPair.Pt) =
+@@ -211,6 +200,6 @@
+                         StandardPair.Pt)))
+ 
+ 
+-end Poincare4D.ActualTwoHandleClosedGluingNext
++end Poincare4D.ActualTopologicalPairRebaseNext
+ 
+-#print axioms Poincare4D.ActualTwoHandleClosedGluingNext.originalTwoHandleClosedGluingTarget
++#print axioms Poincare4D.ActualTopologicalPairRebaseNext.topologicalPairRebaseTarget
