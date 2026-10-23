@@ -1,0 +1,37 @@
+exactOriginalTwoHandleClosedGluingRaw : originalTwoHandleClosedGluingTarget →
+  ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+    [inst_2 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [inst_3 : T2Space P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ}
+    {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(CappedCylinder ↑U)} (A₀ : OriginalMorseData U g f₀ f₁)
+    (F : JointFamily U g f₀ f₁ u v N),
+    RegularEndpoints →
+      ∀ c₂ ∈ allCriticalValues F,
+        ∀ c₃ ∈ allCriticalValues F,
+          AdjacentGap U g f₀ f₁ c₂ c₃ →
+            ∀ (p₂ : InteriorAt c₂) (hk2 : F.interior.k ↑p₂ = 2),
+              c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃ →
+                ∀ (p₃ : InteriorAt c₃) (hk3 : F.interior.k ↑p₃ = 3) (η₂ : ℝ),
+                  0 < η₂ →
+                    ∀ (η₃ : ℝ),
+                      0 < η₃ →
+                        ∃ C₂ C₃ H₂ lo₃ hi₃,
+                          ∃ (R₃ : RegularBand U g lo₃ hi₃),
+                            ∃ B₃ L Θ₂ Θ₃,
+                              ∃ (hs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∈ Icc lo₃ hi₃),
+                                ∃ Os Ts,
+                                  ∃ (h0 : ‖0‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) (h02 :
+                                    ‖0‖ < handleRadius (indexTwoChart F p₂ hk2)),
+                                    ∀ (y₀ m₀ : CellBoundary 3)
+                                      (h₀ :
+                                        normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+                                            (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯)
+                                            ⟨0, h02⟩ y₀ =
+                                          ↑(Ts (⟨⋯, h0⟩, m₀))),
+                                      MeetTransverseAt
+                                          (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+                                            (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯)
+                                            ⟨0, h02⟩)
+                                          (fun m => ↑(Ts ⋯)) y₀ m₀ h₀ →
+                                        (∀ (y m : CellBoundary 3), ⋯ = ⋯ → y = y₀ ∧ m = m₀) → ∃ ξ Γ R, ⋯
+'Poincare4D.ActualTwoHandleClosedGluingNext.exactOriginalTwoHandleClosedGluingRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
