@@ -1,0 +1,100 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:35:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(radiusForward ↑t ‖(↑↑q).1‖) / ‖(↑↑q).1‖ • (↑↑q).1‖ = radiusForward ↑t ‖(↑↑q).1‖
+
+case left
+q : CrossBoundary
+t : ↑PositiveTime
+hp : 0 < ‖(↑↑q).1‖ ∧ 0 < ‖(↑↑q).2‖
+h1 : 0 < radiusForward ↑t ‖(↑↑q).1‖
+h2 : 0 < radiusForward ↑t ‖(↑↑q).2‖
+⊢ ‖↑(radiusForward ↑t ‖(↑↑q).1‖) / ‖(↑↑q).1‖ • (↑↑q).1‖ = radiusForward ↑t ‖(↑↑q).1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:38:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(radiusForward ↑t ‖(↑↑q).2‖) / ‖(↑↑q).2‖ • (↑↑q).2‖ = radiusForward ↑t ‖(↑↑q).2‖
+
+case right
+q : CrossBoundary
+t : ↑PositiveTime
+hp : 0 < ‖(↑↑q).1‖ ∧ 0 < ‖(↑↑q).2‖
+h1 : 0 < radiusForward ↑t ‖(↑↑q).1‖
+h2 : 0 < radiusForward ↑t ‖(↑↑q).2‖
+⊢ ‖↑(radiusForward ↑t ‖(↑↑q).2‖) / ‖(↑↑q).2‖ • (↑↑q).2‖ = radiusForward ↑t ‖(↑↑q).2‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:120:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖) / ‖(↑↑p).1‖ • (↑↑p).1‖ = radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖
+
+case left
+p : CrossAway
+hp1 : 0 < ‖(↑↑p).1‖
+hp2 : 0 < ‖(↑↑p).2‖
+hr :
+  (normalRadius ≤ radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ ∧
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ ≤ portRadius) ∧
+    normalRadius ≤ radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ ∧
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ ≤ portRadius
+⊢ ‖↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖) / ‖(↑↑p).1‖ • (↑↑p).1‖ = radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:123:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖) / ‖(↑↑p).2‖ • (↑↑p).2‖ = radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖
+
+case right
+p : CrossAway
+hp1 : 0 < ‖(↑↑p).1‖
+hp2 : 0 < ‖(↑↑p).2‖
+hr :
+  (normalRadius ≤ radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ ∧
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ ≤ portRadius) ∧
+    normalRadius ≤ radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ ∧
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ ≤ portRadius
+⊢ ‖↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖) / ‖(↑↑p).2‖ • (↑↑p).2‖ = radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:155:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  ↑‖(↑↑q).1‖ / radiusForward ↑t ‖(↑↑q).1‖ • (↑(radiusForward ↑t ‖(↑↑q).1‖) / ‖(↑↑q).1‖ • (↑↑q).1) = (↑↑q).1
+
+case fst.fst
+q : CrossBoundary
+t : ↑PositiveTime
+⊢ ↑‖(↑↑q).1‖ / radiusForward ↑t ‖(↑↑q).1‖ • (↑(radiusForward ↑t ‖(↑↑q).1‖) / ‖(↑↑q).1‖ • (↑↑q).1) = (↑↑q).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:165:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  ↑‖(↑↑q).2‖ / radiusForward ↑t ‖(↑↑q).2‖ • (↑(radiusForward ↑t ‖(↑↑q).2‖) / ‖(↑↑q).2‖ • (↑↑q).2) = (↑↑q).2
+
+case fst.snd
+q : CrossBoundary
+t : ↑PositiveTime
+⊢ ↑‖(↑↑q).2‖ / radiusForward ↑t ‖(↑↑q).2‖ • (↑(radiusForward ↑t ‖(↑↑q).2‖) / ‖(↑↑q).2‖ • (↑↑q).2) = (↑↑q).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:181:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  ↑‖(↑↑p).1‖ /
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ •
+        (↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖) / ‖(↑↑p).1‖ • (↑↑p).1) =
+    (↑↑p).1
+
+case fst
+p : CrossAway
+⊢ ↑‖(↑↑p).1‖ /
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖ •
+        (↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).1‖) / ‖(↑↑p).1‖ • (↑↑p).1) =
+    (↑↑p).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderModel.lean:191:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a₁ • ?a₂ • ?b
+in the target expression
+  ↑‖(↑↑p).2‖ /
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ •
+        (↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖) / ‖(↑↑p).2‖ • (↑↑p).2) =
+    (↑↑p).2
+
+case snd
+p : CrossAway
+⊢ ↑‖(↑↑p).2‖ /
+      radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖ •
+        (↑(radiusRecover (inverseTimeValue p) ‖(↑↑p).2‖) / ‖(↑↑p).2‖ • (↑↑p).2) =
+    (↑↑p).2

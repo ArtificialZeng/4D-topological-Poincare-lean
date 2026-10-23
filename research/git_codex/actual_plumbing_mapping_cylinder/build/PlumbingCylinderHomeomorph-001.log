@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderHomeomorph.lean:15:4: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun x => (((2 - x.2) * ‖(↑↑x.1).1‖ - (1 - x.2) / 4) / ‖(↑↑x.1).1‖) • (↑↑x.1).1
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.16} {X : Type ?u.15} {Y : Type ?u.14} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+case hf
+⊢ Continuous fun x => (((2 - x.2) * ‖(↑↑x.1).1‖ - (1 - x.2) / 4) / ‖(↑↑x.1).1‖) • (↑↑x.1).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderHomeomorph.lean:21:4: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun x => (((2 - x.2) * ‖(↑↑x.1).2‖ - (1 - x.2) / 4) / ‖(↑↑x.1).2‖) • (↑↑x.1).2
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.19} {X : Type ?u.18} {Y : Type ?u.17} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+case hg
+⊢ Continuous fun x => (((2 - x.2) * ‖(↑↑x.1).2‖ - (1 - x.2) / 4) / ‖(↑↑x.1).2‖) • (↑↑x.1).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderHomeomorph.lean:44:4: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun x => ((‖(↑↑x).1‖ + (1 - inverseTimeValue x) / 4) / (2 - inverseTimeValue x) / ‖(↑↑x).1‖) • (↑↑x).1
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.22} {X : Type ?u.21} {Y : Type ?u.20} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+case hf
+ht : Continuous inverseTimeValue
+hden : ∀ (p : CrossAway), 2 - inverseTimeValue p ≠ 0
+⊢ Continuous fun x => ((‖(↑↑x).1‖ + (1 - inverseTimeValue x) / 4) / (2 - inverseTimeValue x) / ‖(↑↑x).1‖) • (↑↑x).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_plumbing_mapping_cylinder/source/PlumbingCylinderHomeomorph.lean:53:4: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun x => ((‖(↑↑x).2‖ + (1 - inverseTimeValue x) / 4) / (2 - inverseTimeValue x) / ‖(↑↑x).2‖) • (↑↑x).2
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.25} {X : Type ?u.24} {Y : Type ?u.23} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+case hg
+ht : Continuous inverseTimeValue
+hden : ∀ (p : CrossAway), 2 - inverseTimeValue p ≠ 0
+⊢ Continuous fun x => ((‖(↑↑x).2‖ + (1 - inverseTimeValue x) / 4) / (2 - inverseTimeValue x) / ‖(↑↑x).2‖) • (↑↑x).2
