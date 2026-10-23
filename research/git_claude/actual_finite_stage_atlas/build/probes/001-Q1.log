@@ -1,0 +1,53 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_finite_stage_atlas
+Q1.lean:19:4: error(lean.unknownIdentifier): Unknown identifier `InfiniteCorrected.nodeBlock`
+Q1.lean:19:42: error(lean.unknownIdentifier): Unknown identifier `InfiniteCorrected.nodeBlock`
+Q1.lean:26:13: error(lean.unknownIdentifier): Unknown identifier `nodeBlock_eq_of_stage`
+Q1.lean:24:72: error: unsolved goals
+T : LevelTree
+N d : ℕ
+hd hd' : d ≤ N
+v w : Vertex T d
+p : FiniteKinkPlumbing.Space (T.sign d v)
+q : FiniteKinkPlumbing.Space (T.sign d w)
+h : (stageBlock T N d hd v) p = (stageBlock T N d hd' w) q
+hv : ¬v = w
+⊢ False
+Q1.lean:34:13: error(lean.unknownIdentifier): Unknown identifier `nodeBlock_eq_of_stage`
+Q1.lean:32:93: error: unsolved goals
+T : LevelTree
+N d : ℕ
+hd : d ≤ N
+hd' : d + 1 ≤ N
+v : Vertex T d
+w : Vertex T (d + 1)
+p : FiniteKinkPlumbing.Space (T.sign d v)
+q : FiniteKinkPlumbing.Space (T.sign (d + 1) w)
+h : (stageBlock T N d hd v) p = (stageBlock T N (d + 1) hd' w) q
+hv : ¬((T.children d) w).fst = v
+⊢ False
+Q1.lean:43:13: error(lean.unknownIdentifier): Unknown identifier `nodeBlock_eq_of_stage`
+Q1.lean:41:57: error: unsolved goals
+T : LevelTree
+N d e : ℕ
+hde : d + 2 ≤ e
+hd : d ≤ N
+he : e ≤ N
+v : Vertex T d
+w : Vertex T e
+p : FiniteKinkPlumbing.Space (T.sign d v)
+q : FiniteKinkPlumbing.Space (T.sign e w)
+h : (stageBlock T N d hd v) p = (stageBlock T N e he w) q
+⊢ False
+Q1.lean:64:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⟨v', k⟩
+in the target expression
+  w = ActualStageStarNeighborhood.childVertex T d v' k
+
+T : LevelTree
+d : ℕ
+w : Vertex T (d + 1)
+v' : Fin (T.width d)
+k : Fin (T.kinkCount d v')
+hc : (T.children d) w = ⟨v', k⟩
+⊢ w = ActualStageStarNeighborhood.childVertex T d v' k
+### exit=1 reason=None peak=3.81GB time=3.8s
