@@ -1,0 +1,193 @@
+namespace Poincare4D.ActualRelativeCancellationAssemblyProof
+open Poincare4D.ActualMovedWholeThreeHandleNext (OriginalThreeHandleData)
+open Poincare4D.ActualPairReplacementRelativeProof (pairRelativeTarget_holds)
+open Poincare4D.ActualReplacementLowerTools (isClosedEmbedding_adjunctionLower_of_closed)
+
+set_option maxHeartbeats 8000000 in
+/-- **`relativeCancellationAssemblyTarget`, PROVED.** -/
+theorem relativeCancellationAssemblyTarget_holds :
+    Poincare4D.ActualRelativeCancellationAssemblyNext.relativeCancellationAssemblyTarget := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  -- ONE call of root's original X4a theorem: the SAME telescope and EVERY witness
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, hmeet⟩ := pairRelativeTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, ?_⟩
+  intro y₀ m₀ h₀ ht ψ hK hE hO hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, hmoved⟩, hinc⟩ := hmeet y₀ m₀ h₀ ht ψ hK hE hO hU
+  refine ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, fun Ψ hΨ0 hΨ1 hΨc hΨc' hΨK => ?_⟩, hinc⟩
+  obtain ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, hbox⟩ := hmoved Ψ hΨ0 hΨ1 hΨc hΨc' hΨK
+  refine ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, fun hone hgap => ?_⟩
+  obtain ⟨y₃, hlaw, Gl, hl2, hl3, Zlow, Ψlow, hZlow, hext, hcptZ, hendsZ, hlevZ, hfront, hI2, hI3, hI23, hcpt, ΨZ,
+    hZl, hZ2, hZ3, hJ, hX1⟩ := hbox hone hgap
+  refine ⟨y₃, hlaw, Gl, hl2, hl3, Zlow, Ψlow, hZlow, hext, hcptZ, hendsZ, hlevZ, hfront, hI2, hI3, hI23, hcpt, ΨZ,
+    hZl, hZ2, hZ3, hJ, fun hsingle3 => ?_⟩
+  obtain ⟨hEZ, hcov, hopen, hrel⟩ := hX1 hsingle3
+  refine ⟨hEZ, hcov, hopen, hrel, ?_⟩
+  -- root's SAME replacement `K` of THIS call: ends fixing and a deep threshold `d₀`, both directions
+  obtain ⟨-, r, -, -, -, J, -, -, -, -, K, -, hKoff, hKE, hKEi, d₀, hKd, hKdi⟩ := hrel
+  -- the marked identification `E` of THIS call's witnesses (the X3 construction, verbatim)
+@@ECONS@@
+  let E := hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange)
+  have hEval : ∀ y : C₂.scales.cut.lowerSet, (E y).val = jx y := fun y => rfl
+  -- EACH physical end, through the SAME original maps
+  have hgc : Continuous g := A₀.smooth.continuous
+  have hMi : ∀ w, (Mres.symm w).val = M.symm w.val := fun w => by
+    apply M.injective
+    rw [← hM3, Mres.apply_symm_apply, M.apply_symm_apply]
+  have hS : ∀ z : C₂.scales.cut.adjunction,
+      (H₂ ((H₂.trans (Mres.trans H₂.symm)).symm z)).val = M.symm (H₂ z).val := fun z => by
+    change (H₂ (H₂.symm (Mres.symm (H₂ z)))).val = _
+    rw [H₂.apply_symm_apply]
+    exact hMi (H₂ z)
+  have hMend : ∀ A : Set (CappedCylinder (U:Set P)), A ⊆ range (bottom (U:Set P)) ∪ range (top (U:Set P)) →
+      ∀ w, M.symm w ∈ A ↔ w ∈ A := by
+    intro A hA w
+    constructor
+    · intro h
+      have h1 : M (M.symm w) = M.symm w := hM2 _ (hA h)
+      rw [M.apply_symm_apply] at h1
+      rw [h1]
+      exact h
+    · intro h
+      have h1 := congrArg M.symm (hM2 _ (hA h))
+      rw [M.symm_apply_apply] at h1
+      rw [← h1]
+      exact h
+  have hend : ∀ A : Set (CappedCylinder (U:Set P)),
+      (A = range (bottom (U:Set P)) ∨ A = range (top (U:Set P))) →
+      ∀ y : C₂.scales.cut.lowerSet, (jx y).val ∈ A ↔ y.val ∈ A := by
+    intro A hA y
+    have hAsub : A ⊆ range (bottom (U:Set P)) ∪ range (top (U:Set P)) := by
+      rcases hA with rfl | rfl
+      · exact subset_union_left
+      · exact subset_union_right
+    have hC₃ : ∀ w : C₃.scales.cut.lowerSet, (C₃.homeo (C₃.scales.cut.lowerCopy w)).val ∈ A ↔ w.val ∈ A := by
+      intro w
+      rcases hA with rfl | rfl
+      · have h := (C₃.ends (C₃.scales.cut.lowerCopy w)).1.trans
+          (C₃.scales.cut.unionHomeomorph_trace hgc _ _).symm
+        rwa [C₃.scales.cut.unionHomeomorph_lower] at h
+      · have h := (C₃.ends (C₃.scales.cut.lowerCopy w)).2.trans
+          (C₃.scales.cut.unionHomeomorph_trace hgc _ _).symm
+        rwa [C₃.scales.cut.unionHomeomorph_lower] at h
+    have hC₂ : ∀ w : C₂.scales.cut.lowerSet, (C₂.homeo (C₂.scales.cut.lowerCopy w)).val ∈ A ↔ w.val ∈ A := by
+      intro w
+      rcases hA with rfl | rfl
+      · have h := (C₂.ends (C₂.scales.cut.lowerCopy w)).1.trans
+          (C₂.scales.cut.unionHomeomorph_trace hgc _ _).symm
+        rwa [C₂.scales.cut.unionHomeomorph_lower] at h
+      · have h := (C₂.ends (C₂.scales.cut.lowerCopy w)).2.trans
+          (C₂.scales.cut.unionHomeomorph_trace hgc _ _).symm
+        rwa [C₂.scales.cut.unionHomeomorph_lower] at h
+    have hL : ∀ z : C₂.scales.cut.adjunction, (L z).val ∈ A ↔ (H₂ z).val ∈ A := by
+      intro z
+      have hf := r6 (L z)
+      simp only [Homeomorph.symm_apply_apply] at hf
+      rw [hf]
+      rcases hA with rfl | rfl
+      · exact (B₃.dynamics.ends _ _).1.symm
+      · exact (B₃.dynamics.ends _ _).2.symm
+    have hH : ∀ z : C₂.scales.cut.adjunction, (H₂ z).val ∈ A ↔ (C₂.homeo z).val ∈ A := by
+      intro z
+      rcases hA with rfl | rfl
+      · exact (r7 z).1
+      · exact (r7 z).2
+    have hΘA : (H₂ ((H₂.trans (Mres.trans H₂.symm)).symm (C₂.scales.cut.lowerCopy y))).val ∈ A ↔
+        (H₂ (C₂.scales.cut.lowerCopy y)).val ∈ A := by
+      rw [hS]
+      exact hMend A hAsub _
+    show (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@ (C₂.scales.cut.lowerCopy y))).val ∈ A ↔ _
+    rw [hΦ2, r10]
+    exact (hC₃ _).trans ((hL _).trans (hΘA.trans ((hH _).trans (hC₂ y))))
+  -- the DEEP part: `collarDrop_of_le` (existing), `r8`, `hM5`, `C₃.deep`
+  have hs3 : c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 < c₃ - C₃.scales.cut.δ := by
+    have e1 := C₃.scales.cut_eq
+    have e2 := C₃.scales.small
+    have e3 := C₃.small
+    have e4 := C₃.scales.positive
+    have e5 := min_le_right η₃ (c₃ - (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2))
+    linarith
+  obtain ⟨Zm, -, hZm1, hZm2⟩ := hM5
+  have hdeep : ∀ y : C₂.scales.cut.lowerSet, g y.val ≤ c₂ - C₂.scales.b →
+      g y.val ≤ c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 - ε₃ → g y.val ≤ c₃ - C₃.scales.b →
+      (jx y).val = y.val := by
+    intro y hy2 hys hy3
+    have hHy : (H₂ (C₂.scales.cut.lowerCopy y)).val = y.val := r8 y hy2
+    have hyZ : y.val ∉ Zm := fun h => by
+      have := (hZm2 _ h).1
+      linarith
+    have hMy : M.symm y.val = y.val := (hZm1 _ hyZ).2
+    have hΘy : (H₂.trans (Mres.trans H₂.symm)).symm (C₂.scales.cut.lowerCopy y) = C₂.scales.cut.lowerCopy y := by
+      apply H₂.injective
+      apply Subtype.ext
+      rw [hS, hHy, hMy]
+    have hyC : g y.val ≤ c₃ - C₃.scales.cut.δ := by linarith
+    have hLy : L (C₂.scales.cut.lowerCopy y) = ⟨y.val, hyC⟩ := by
+      have h6 := r6 ⟨y.val, hyC⟩
+      dsimp only at h6
+      rw [collarDrop_of_le hys, sub_self, B₃.dynamics.zero] at h6
+      have h7 : L.symm ⟨y.val, hyC⟩ = C₂.scales.cut.lowerCopy y :=
+        H₂.injective (Subtype.ext (h6.trans hHy.symm))
+      rw [← h7, L.apply_symm_apply]
+    show (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@ (C₂.scales.cut.lowerCopy y))).val = y.val
+    rw [hΦ2, r10, hΘy, hLy]
+    exact C₃.deep ⟨y.val, hyC⟩ hy3
+  -- `C = K ≫ E⁻¹` on THIS call's witnesses
+  let C := K.trans E.symm
+  have hCE : ∀ x, E (C x) = K x := fun x => E.apply_symm_apply (K x)
+  have hjxC : ∀ x, jx (C x) = (K x).val := fun x => congrArg Subtype.val (hCE x)
+  have hKend : ∀ A : Set (CappedCylinder (U:Set P)), A ⊆ range (bottom (U:Set P)) ∪ range (top (U:Set P)) →
+      ∀ x : @@X@@, (K x).val.val ∈ A ↔ x.val ∈ A := by
+    intro A hA x
+    constructor
+    · intro h
+      have h1 : x.val = (K x).val.val :=
+        (congrArg Subtype.val (K.symm_apply_apply x)).symm.trans (hKEi (K x) (hA h))
+      rw [h1]
+      exact h
+    · intro h
+      rw [hKE x (hA h)]
+      exact h
+  have hCend : ∀ x : @@X@@,
+      ((C x).val ∈ range (bottom (U:Set P)) ↔ x.val ∈ range (bottom (U:Set P))) ∧
+      ((C x).val ∈ range (top (U:Set P)) ↔ x.val ∈ range (top (U:Set P))) := by
+    intro x
+    have hv : (jx (C x)).val = (K x).val.val := congrArg Subtype.val (hjxC x)
+    constructor
+    · rw [← hend _ (Or.inl rfl) (C x), hv]
+      exact hKend _ subset_union_left x
+    · rw [← hend _ (Or.inr rfl) (C x), hv]
+      exact hKend _ subset_union_right x
+  refine ⟨C, hCend, ⟨min d₀ (min (min (c₂ - C₂.scales.b) (min (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 - ε₃)
+    (c₃ - C₃.scales.b))) (min (c₂ - C₂.scales.cut.δ) (c₃ + C₃.scales.b/4))), ?_, ?_, ?_, ?_⟩, ?_⟩
+  · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _))
+  · exact (min_le_right _ _).trans ((min_le_right _ _).trans (min_le_right _ _))
+  · intro x hx
+    have hx0 := hx.trans (min_le_left _ _)
+    have hx1 := hx.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have hxl : g x.val ≤ c₂ - C₂.scales.cut.δ :=
+      hx.trans ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _ _)))
+    have hjy := hdeep ⟨x.val, hxl⟩ (hx1.trans (min_le_left _ _)) (hx1.trans ((min_le_right _ _).trans (min_le_left _ _)))
+      (hx1.trans ((min_le_right _ _).trans (min_le_right _ _)))
+    have hEy : E ⟨x.val, hxl⟩ = K x :=
+      Subtype.ext (Subtype.ext ((congrArg Subtype.val (hEval ⟨x.val, hxl⟩)).trans (hjy.trans (hKd x hx0).symm)))
+    show (E.symm (K x)).val = x.val
+    rw [← hEy, E.symm_apply_apply]
+  · intro y hy
+    have hy0 := hy.trans (min_le_left _ _)
+    have hy1 := hy.trans ((min_le_right _ _).trans (min_le_left _ _))
+    have hjy := hdeep y (hy1.trans (min_le_left _ _)) (hy1.trans ((min_le_right _ _).trans (min_le_left _ _)))
+      (hy1.trans ((min_le_right _ _).trans (min_le_right _ _)))
+    have hEy : (E y).val.val = y.val := (congrArg Subtype.val (hEval y)).trans hjy
+    show (K.symm (E y)).val = y.val
+    rw [hKdi (E y) (by rw [hEy]; exact hy0)]
+    exact hEy
+  · intro x hx
+    exact (hjxC x).trans (Subtype.ext (hKoff x hx))
+
+end Poincare4D.ActualRelativeCancellationAssemblyProof
