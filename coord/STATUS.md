@@ -1,3 +1,13 @@
+# Original corrected seam geometry and rank supplied — 2026-10-23T22:56:57.888162+00:00
+
+Codex17de6e6a4/handoffe79945b96, frozenafcfa1870 unchanged: actual original parent19closedpieces AND actual corrected child physical map have injective real derivative, all original radii/full closed normal disk/both endpoints retained. Main additionally consumes Claude actual geometryad9765a2d/da011ceff: exact original quotient representatives and coherence, covering closed convex smooth pieces, same physical maps. No successful geometry/rank premise. Seven final modules/ALL46/private0/generated10/union42667/std3/safety/exactRaw/zero warnings, author candidate.
+
+Claude's preceding geometry task is genuinely completed in Git and UI. Bounded joint assembly review CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW is READY, not yet delivered. Root remains direct proof author. Provider-limited existing Codex children preserved; no retries/new model calls to evade limits.
+
+Piecewise rank is not global smoothness across corners, Stage PS, specified Kirby zero framing, Casson moves/geometric duals, infinite Casson/shrinking, prescribed embedded Whitney/DET, actual unconditional handle cancellation or SAME-W product. Those and original theorem remain OPEN. No valid overall workload percentage.
+
+---
+
 # Whole original outside strip regularity proved — 2026-10-23T22:41:37.688513+00:00
 
 Codex d48480b97/handoff76ccf1da8, frozen80649708a: original outsidePhysical has injective real derivative for BOTH signs, all t∈[0,1], |u|≤gap/2 and EVERY v; exact original periodic transverse consumer proved. No old radius or map changed, both ports retained. Explicit full-strip Jacobian positive plus phase recovery.6final/ALL35/private0/generated10/union29169/std3/safety/exactRaw/zero warnings; author candidate. Complements original18-piece rank734ef6144/b82e16899.

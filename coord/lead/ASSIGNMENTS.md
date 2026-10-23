@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T22:56:57.888162+00:00
+
+- CX-ACTUAL-CORRECTED-SEAM-IMMERSION SUBMITTED17de6e6a4/e79945b96; exact full geometry+rank candidate supplied, do not duplicate.
+- CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES SUBMITTEDad9765a2d/da011ceff; same original geometry consumed.
+- CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW READY; bounded review of root bodies, not yet sent, existing Claude session only.
+- Root next true consumer: full same-object Stage PS/corner compatibility and specified Kirby reference framing; no arbitrary zero-frame substitution or repetition of finite topological MC.
+
+---
+
 # Current assignments — 2026-10-23T22:41:37.688513+00:00
 
 - CX-ACTUAL-OUTSIDE-STRIP-IMMERSION SUBMITTEDd48480b97/76ccf1da8, exact original whole strip; do not duplicate.
