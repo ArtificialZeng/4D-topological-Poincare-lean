@@ -1,0 +1,12 @@
+import ClearingPushforwardTarget
+#check IsDiffImmersionAt.comp
+#check IsLocalDiffeomorphAt.isDiffImmersionAt
+#check IsLocalDiffeomorphAt.mfderiv_isInvertible
+#check IsDiffImmersionAt.of_mfderiv_isInvertible
+#check IsLocalDiffeomorphAt.isImmersionAt
+#check IsImmersionAt.isDiffImmersionAt
+#check Continuous.isProperMap
+#check ContinuousMap.HomotopyRel.compContinuousMap
+#check Filter.EventuallyEq.comp_left
+#check IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
+#check IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe

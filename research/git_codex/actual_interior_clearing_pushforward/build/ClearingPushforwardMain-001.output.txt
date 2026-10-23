@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/ClearingPushforwardMain.lean:21:4: error: typeclass instance problem is stuck
+  ChartedSpace HN ?m.40
+
+Note: Lean will not try to resolve this typeclass instance problem because the third and fourth type arguments to `ChartedSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/ClearingPushforwardMain.lean:26:4: error: typeclass instance problem is stuck
+  ChartedSpace HN ?m.40
+
+Note: Lean will not try to resolve this typeclass instance problem because the third and fourth type arguments to `ChartedSpace` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/ClearingPushforwardMain.lean:49:15: error(lean.unknownIdentifier): Unknown identifier `clearingConclusionsPushforwardTarget_holds`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/ClearingPushforwardMain.lean:46:67: error: unsolved goals
+E : Type u_1
+E' : Type u_2
+inst✝¹⁵ : NormedAddCommGroup E
+inst✝¹⁴ : NormedSpace ℝ E
+inst✝¹³ : NormedAddCommGroup E'
+inst✝¹² : NormedSpace ℝ E'
+H : Type u_3
+H' : Type u_4
+X : Type u_5
+Y : Type u_6
+inst✝¹¹ : TopologicalSpace H
+inst✝¹⁰ : TopologicalSpace H'
+inst✝⁹ : TopologicalSpace X
+inst✝⁸ : TopologicalSpace Y
+inst✝⁷ : T2Space X
+inst✝⁶ : ChartedSpace H X
+inst✝⁵ : ChartedSpace H' Y
+J : ModelWithCorners ℝ E H
+K : ModelWithCorners ℝ E' H'
+HN : Type u_7
+N : Type u_8
+inst✝⁴ : TopologicalSpace HN
+inst✝³ : TopologicalSpace N
+inst✝² : ChartedSpace HN N
+inst✝¹ : CompactSpace N
+I : ModelWithCorners ℝ ℂ HN
+ι : Type u_9
+inst✝ : Fintype ι
+e : Y → X
+hinj : Injective e
+he : IsLocalDiffeomorph K J ∞ e
+P : Set N
+fI gI : C(N, Y)
+f : C(N, X)
+hf : ∀ (x : N), e (fI x) = f x
+δI : ι → ℂ → Y
+δ : ι → ℂ → X
+hδ : ∀ (i : ι), ∀ z ∈ closedBall 0 1, e (δI i z) = δ i z
+hclear : ∀ (i : ι), Disjoint (range ⇑gI) (δI i '' ball 0 1)
+hH : Nonempty (fI.HomotopyRel gI P)
+hfix : ∀ x ∈ P, gI x = fI x
+hagree : BoundaryAgreement (⇑fI) (⇑gI) δI
+hstep : RegularStep P fI gI
+eC : C(Y, X) := { toFun := e, continuous_toFun := ⋯ }
+hfe : eC.comp fI = f
+⊢ ∃ g,
+    (∀ (x : N), g x = e (gI x)) ∧
+      (∀ (i : ι), Disjoint (range ⇑g) (δ i '' ball 0 1)) ∧
+        Nonempty (f.HomotopyRel g P) ∧ (∀ x ∈ P, g x = f x) ∧ BoundaryAgreement (⇑f) (⇑g) δ ∧ RegularStep P f g

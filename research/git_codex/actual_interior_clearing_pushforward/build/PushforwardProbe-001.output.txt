@@ -1,0 +1,41 @@
+IsDiffImmersionAt.comp.{u, u_1, u_2, u_3, u_6, u_7, u_8, u_10, u_11, u_12} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {F : Type u_3} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E']
+  [NormedSpace 𝕜 E'] [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H : Type u_6} [TopologicalSpace H] {H' : Type u_7}
+  [TopologicalSpace H'] {G : Type u_8} [TopologicalSpace G] {I : ModelWithCorners 𝕜 E H} {I' : ModelWithCorners 𝕜 E' H'}
+  {J : ModelWithCorners 𝕜 F G} {M : Type u_10} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {N : Type u_12} [TopologicalSpace N] [ChartedSpace G N] {f : M → M'}
+  {x : M} {g : M' → N} (hg : IsDiffImmersionAt I' J g (f x)) (hf : IsDiffImmersionAt I I' f x) :
+  IsDiffImmersionAt I J (g ∘ f) x
+IsLocalDiffeomorphAt.isDiffImmersionAt.{u, u_1, u_2, u_6, u_7, u_10, u_11} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H : Type u_6} [TopologicalSpace H] {H' : Type u_7} [TopologicalSpace H'] {I : ModelWithCorners 𝕜 E H}
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_10} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {n : WithTop ℕ∞} {f : M → M'} {x : M}
+  (hf : IsLocalDiffeomorphAt I I' n f x) (hn : n ≠ 0) : IsDiffImmersionAt I I' f x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/PushforwardProbe.lean:4:7: error(lean.unknownIdentifier): Unknown constant `IsLocalDiffeomorphAt.mfderiv_isInvertible`
+IsDiffImmersionAt.of_mfderiv_isInvertible.{u, u_1, u_2, u_6, u_7, u_10, u_11} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} {E' : Type u} [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H : Type u_6} [TopologicalSpace H] {H' : Type u_7} [TopologicalSpace H'] {I : ModelWithCorners 𝕜 E H}
+  {I' : ModelWithCorners 𝕜 E' H'} {M : Type u_10} [TopologicalSpace M] [ChartedSpace H M] {M' : Type u_11}
+  [TopologicalSpace M'] [ChartedSpace H' M'] {f : M → M'} {x : M} (hf : (mfderiv% f x).IsInvertible) :
+  IsDiffImmersionAt I I' f x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/PushforwardProbe.lean:6:7: error(lean.unknownIdentifier): Unknown constant `IsLocalDiffeomorphAt.isImmersionAt`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/PushforwardProbe.lean:7:7: error(lean.unknownIdentifier): Unknown identifier `IsImmersionAt.isDiffImmersionAt`
+Continuous.isProperMap.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] {f : X → Y}
+  [CompactSpace X] [T2Space Y] (hf : Continuous f) : IsProperMap f
+ContinuousMap.HomotopyRel.compContinuousMap.{u, v, w} {X : Type u} {Y : Type v} {Z : Type w} [TopologicalSpace X]
+  [TopologicalSpace Y] [TopologicalSpace Z] {S : Set X} {f₀ f₁ : C(X, Y)} (F : f₀.HomotopyRel f₁ S) (g : C(Y, Z)) :
+  (g.comp f₀).HomotopyRel (g.comp f₁) S
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_clearing_pushforward/source/PushforwardProbe.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Filter.EventuallyEq.comp_left`
+IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂]
+  {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M]
+  {N : Type u_9} [TopologicalSpace N] [ChartedSpace H₂ N] {n : WithTop ℕ∞} {f : M → N} {x : M}
+  (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) : TangentSpace I x ≃L[𝕜] TangentSpace J (f x)
+IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv_coe.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂]
+  {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M]
+  {N : Type u_9} [TopologicalSpace N] [ChartedSpace H₂ N] {n : WithTop ℕ∞} {f : M → N} {x : M}
+  (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) : ↑(hf.mfderivToContinuousLinearEquiv hn) = mfderiv% f x
