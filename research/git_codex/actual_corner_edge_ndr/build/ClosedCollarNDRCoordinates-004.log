@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:42:76: error: unsolved goals
+s t : ↑I
+ht : 3 / 4 ≤ ↑t
+⊢ (1 - ↑s * ↑(cutoff 2⁻¹ (3 / 4) ↑t)) * ↑t = ↑t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:44:20: warning: This simp argument is unused:
+  cutoff_zero (by norm_num : (1 / 2 : ℝ) < 3 / 4) ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [depthMotion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:46:89: error: unsolved goals
+t : ↑I
+ht : ↑(depthDistance t) < 1
+hnear : ↑t ≤ 1 / 2
+⊢ 1 - ↑(cutoff 2⁻¹ (3 / 4) ↑t) = 0 ∨ t = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:52:20: warning: This simp argument is unused:
+  cutoff_one (by norm_num : (1 / 2 : ℝ) < 3 / 4) hnear
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [depthMotion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDR.lean:23:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p.2
+in the target expression
+  (fun z => e (z, 0)) p.1 = e p
+
+Z : Type u_1
+B : Type u_2
+inst✝¹ : TopologicalSpace Z
+inst✝ : TopologicalSpace B
+e : C(Z × ↑I, B)
+he : IsClosedEmbedding ⇑e
+ho : IsOpen[inst✝] (⇑e '' {p | ↑p.2 < 1})
+p : Z × ↑I
+hb : p.2 = 0
+⊢ (fun z => e (z, 0)) p.1 = e p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDR.lean:24:32: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [collarDistance, hu] at hb
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`

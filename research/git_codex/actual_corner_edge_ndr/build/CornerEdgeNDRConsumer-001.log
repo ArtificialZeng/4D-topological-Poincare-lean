@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/CornerEdgeNDRConsumer.lean:13:2: error: Type mismatch: After simplification, term
+  collarDistance_chart (edgeCollar sign) (isClosedEmbedding_edgeCollar sign) p
+ has type
+  collarDistance (edgeCollar sign) ⋯ ((edgeCollar sign) p) = depthDistance p.2
+but is expected to have type
+  (⋯ ▸
+          { distance := { toFun := collarDistance (edgeCollar sign) ⋯, continuous_toFun := ⋯ },
+            motion := { toFun := collarMotion (edgeCollar sign) ⋯, continuous_toFun := ⋯ }, zero_iff := ⋯, start := ⋯,
+            fixed := ⋯, finish := ⋯ }).distance
+      ((edgeCollar sign) p) =
+    depthDistance p.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/CornerEdgeNDRConsumer.lean:20:2: error: Type mismatch: After simplification, term
+  collarMotion_chart (edgeCollar sign) (isClosedEmbedding_edgeCollar sign) s p
+ has type
+  collarMotion (edgeCollar sign) ⋯ (s, (edgeCollar sign) p) = (edgeCollar sign) (p.1, depthMotion (s, p.2))
+but is expected to have type
+  (⋯ ▸
+          { distance := { toFun := collarDistance (edgeCollar sign) ⋯, continuous_toFun := ⋯ },
+            motion := { toFun := collarMotion (edgeCollar sign) ⋯, continuous_toFun := ⋯ }, zero_iff := ⋯, start := ⋯,
+            fixed := ⋯, finish := ⋯ }).motion
+      (s, (edgeCollar sign) p) =
+    (edgeCollar sign) (p.1, depthMotion (s, p.2))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/CornerEdgeNDRConsumer.lean:27:2: error: Type mismatch: After simplification, term
+  collarMotion_far (edgeCollar sign) (isClosedEmbedding_edgeCollar sign) s b hb
+ has type
+  collarMotion (edgeCollar sign) ⋯ (s, b) = b
+but is expected to have type
+  (⋯ ▸
+          { distance := { toFun := collarDistance (edgeCollar sign) ⋯, continuous_toFun := ⋯ },
+            motion := { toFun := collarMotion (edgeCollar sign) ⋯, continuous_toFun := ⋯ }, zero_iff := ⋯, start := ⋯,
+            fixed := ⋯, finish := ⋯ }).motion
+      (s, b) =
+    b
+'Poincare4D.ActualCornerEdgeNDR.actualEdgeNDR_motion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCornerEdgeNDR.one_kink_resident' depends on axioms: [propext, Classical.choice, Quot.sound]

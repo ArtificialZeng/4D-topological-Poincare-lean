@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRGlobal.lean:54:95: error: unsolved goals
+Z : Type u_1
+B : Type u_2
+inst✝¹ : TopologicalSpace Z
+inst✝ : TopologicalSpace B
+e : C(Z × ↑I, B)
+he : IsClosedEmbedding ⇑e
+inv : ↑{p | p.2 ∈ range ⇑e} → Z × ↑I := fun p => ⋯.toHomeomorph.symm ⟨(↑p).2, ⋯⟩
+hi : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceProd] inv
+hc : Continuous[instTopologicalSpaceSubtype, inst✝] fun p => e ((inv p).1, depthMotion ((↑p).1, (inv p).2))
+p : ↑{p | p.2 ∈ range ⇑e}
+⊢ (∀ (x : Z) (x_1 : ℝ) (hp : 0 ≤ x_1) (hq : x_1 ≤ 1), ¬e (x, ⟨x_1, ⋯⟩) = (↑p).2) →
+    e ((⋯.toHomeomorph.symm ⟨(↑p).2, ⋯⟩).1, depthMotion ((↑p).1, (⋯.toHomeomorph.symm ⟨(↑p).2, ⋯⟩).2)) = (↑p).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRGlobal.lean:66:25: warning: This simp argument is unused:
+  p.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [collarMotion, inv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

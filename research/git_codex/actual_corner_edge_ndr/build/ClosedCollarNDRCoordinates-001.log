@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:19:6: error: linarith failed to find a contradiction
+case right
+p : ↑I × ↑I
+h : ↑(cutoff (1 / 2) (3 / 4) ↑p.2) ∈ I
+hp : ↑p.1 ∈ I
+ht : ↑p.2 ∈ I
+a✝ : 1 < (1 - ↑p.1 * ↑(cutoff (1 / 2) (3 / 4) ↑p.2)) * ↑p.2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:29:59: error: unsolved goals
+t : ↑I
+⊢ ↑(sorry (0, t)) = ↑t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:31:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:33:58: error: unsolved goals
+s : ↑I
+⊢ sorry (s, 0) = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:35:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:37:76: error: unsolved goals
+s t : ↑I
+ht : 3 / 4 ≤ ↑t
+⊢ ↑(sorry (s, t)) = ↑t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:39:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:39:20: warning: This simp argument is unused:
+  cutoff_zero (by norm_num : (1 / 2 : ℝ) < 3 / 4) ht
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [depthMotion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:41:89: error: unsolved goals
+t : ↑I
+ht : ↑(depthDistance t) < 1
+hnear : ↑t ≤ 1 / 2
+⊢ sorry (1, t) = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:47:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corner_edge_ndr/source/ClosedCollarNDRCoordinates.lean:47:20: warning: This simp argument is unused:
+  cutoff_one (by norm_num : (1 / 2 : ℝ) < 3 / 4) hnear
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [depthMotion]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
