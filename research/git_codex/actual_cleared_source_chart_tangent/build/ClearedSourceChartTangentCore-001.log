@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cleared_source_chart_tangent/source/ClearedSourceChartTangentCore.lean:29:4: error: Type mismatch: After simplification, term
+  EventuallyEq.mfderiv_eq hcomp
+ has type
+  @Eq (TangentSpace IPlane z →L[ℝ] TangentSpace JFour (cleared (↑c.symm.toPartialEquiv z)))
+    (mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) z)
+    (↑(tangentSpaceCast JFour ((originalSphereMap O T a) (↑c.symm.toPartialEquiv z))
+          (cleared (↑c.symm.toPartialEquiv z))) ∘SL
+      mfderiv% (⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv) z)
+but is expected to have type
+  @Eq (TangentSpace IPlane z →L[ℝ] TangentSpace JFour (cleared (↑c.symm.toPartialEquiv z)))
+    (mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) z) (mfderiv% (⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv) z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cleared_source_chart_tangent/source/ClearedSourceChartTangentCore.lean:30:73: error: Invalid field notation: Identifier or numeral expected
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cleared_source_chart_tangent/source/ClearedSourceChartTangentCore.lean:18:83: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+a : NormalBall r
+c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+cleared : C(CellBoundary 3, X)
+z : ℂ
+hz : z ∈ c.target
+hsame : ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv z)] ⇑(originalSphereMap O T a)
+hc : ContMDiffAt IPlane sphereComplexModel ∞ (↑c.symm.toPartialEquiv) z
+hcomp : ⇑cleared ∘ ↑c.symm.toPartialEquiv =ᶠ[𝓝 z] ⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv
+horig : ContMDiff sphereComplexModel JFour ∞ ⇑(originalSphereMap O T a)
+hsmooth : ContMDiffAt IPlane JFour ∞ (⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv) z
+hder : mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) z = mfderiv% (⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv) z
+⊢ ContMDiffAt IPlane JFour ∞ (⇑cleared ∘ ↑c.symm.toPartialEquiv) z ∧
+    Injective ⇑(mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) z) ∧
+      (↑(mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) z)).range = originalSheetTangent O T a (↑c.symm.toPartialEquiv z)
