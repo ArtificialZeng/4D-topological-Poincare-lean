@@ -1,0 +1,56 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_multiport_annular_cover
+A1.lean:51:22: error(lean.unknownIdentifier): Unknown identifier `hscope`
+A1.lean:50:60: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+W R : Fin n → ℝ
+hr : ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+hRW : ∀ (k : Fin n), R k < W k
+k : Fin n
+⊢ IsOpen (ActualMultiportAnnularNext.inner sign k)
+A1.lean:56:48: error(lean.unknownIdentifier): Unknown identifier `hscope`
+A1.lean:240:94: error(lean.unknownIdentifier): Unknown identifier `hr`
+A1.lean:240:97: error(lean.unknownIdentifier): Unknown identifier `hRW`
+A1.lean:241:64: error(lean.unknownIdentifier): Unknown identifier `hr`
+A1.lean:241:67: error(lean.unknownIdentifier): Unknown identifier `hRW`
+A1.lean:246:47: error(lean.unknownIdentifier): Unknown identifier `hr`
+A1.lean:246:50: error(lean.unknownIdentifier): Unknown identifier `hRW`
+A1.lean:248:48: error(lean.unknownIdentifier): Unknown identifier `hr`
+A1.lean:248:51: error(lean.unknownIdentifier): Unknown identifier `hRW`
+A1.lean:275:41: error: Application type mismatch: The argument
+  hscope
+has type
+  ∀ (k : Fin n), Set.univ ×ˢ Metric.closedBall 0 (W k) ⊆ ActualStageSpineRelativeCollapse.originalOpenCoordinates sign k
+but is expected to have type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+in the application
+  isOpen_inner sign W R hscope
+A1.lean:276:40: error: Application type mismatch: The argument
+  hr
+has type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+of sort `Prop` but is expected to have type
+  Fin n
+of sort `Type` in the application
+  isCompact_annulus sign W R hscope hr
+A1.lean:277:26: error: Application type mismatch: The argument
+  hscope
+has type
+  ∀ (k : Fin n), Set.univ ×ˢ Metric.closedBall 0 (W k) ⊆ ActualStageSpineRelativeCollapse.originalOpenCoordinates sign k
+but is expected to have type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+in the application
+  isClosed_cut sign W R hscope
+A1.lean:276:84: error: Application type mismatch: The argument
+  hr
+has type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+of sort `Prop` but is expected to have type
+  Fin n
+of sort `Type` in the application
+  isCompact_annulus sign W R hscope hr
+'Poincare4D.ActualMultiportAnnularProof.annularCoverTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.88GB time=4.1s
