@@ -1,0 +1,5 @@
+import BoundarySmoothPiecesTarget
+set_option autoImplicit false
+namespace Poincare4D.ActualPeriodicBoundarySmoothPieces
+theorem exactRaw (h : periodicBoundarySmoothPiecesTarget) : periodicBoundarySmoothPiecesTarget := h
+end Poincare4D.ActualPeriodicBoundarySmoothPieces
