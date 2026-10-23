@@ -1,0 +1,30 @@
+'Poincare4D.ActualOriginalStationaryOpenDomains.actual_original_stationary_open_domains' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualOriginalStationaryOpenDomains.actual_original_stationary_open_domains : ∀ (X : Type)
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold JFour ∞ X] (r s : ℝ) (O : Opens X) (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O)
+  (Q : Opens X) (S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q) (a : NormalBall r) (b : NormalBall s)
+  (A : TubeArcData O T Q S a b) (C : WholeCollar O T Q S a b A) (F : C(Lens, X)) (N : Set WholeWhitneyCollar.Plane)
+  (B : ProtectedGenericDisk C F N) (cleared : C(CellBoundary 3, X))
+  (c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞)
+  (Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞),
+  (⇑planeCoordinates ⁻¹' frontier lens) ×ˢ {0} ⊆ Φ.source →
+    (∀ z ∈ ⇑planeCoordinates ⁻¹' lens, ↑Φ.toPartialEquiv (z, 0) = B.beta z) →
+      (∀ t ∈ Icc (-1) 1, ↑t ∈ c.target) →
+        (∀ t ∈ Icc (-1) 1, cleared (↑c.symm.toPartialEquiv ↑t) = globalHalfDiskMap B.beta (UpperArc.circle t)) →
+          (∀ t ∈ Icc (-1) 1, ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv ↑t)] ⇑(originalSphereMap O T a)) →
+            InjOn (fun t => globalHalfDiskMap B.beta (UpperArc.circle t)) (Icc (-1) 1) ∧
+              ∃ Uδ Uσ,
+                IsOpen Uδ ∧
+                  IsOpen Uσ ∧
+                    UpperArc.circle '' Icc (-1) 1 ⊆ Uδ ∧
+                      Complex.ofReal '' Icc (-1) 1 ⊆ Uσ ∧
+                        ContMDiffOn IPlane JFour ∞ (globalHalfDiskMap B.beta) Uδ ∧
+                          ContMDiffOn IPlane JFour ∞ (⇑cleared ∘ ↑c.symm.toPartialEquiv) Uσ ∧
+                            MapsTo (globalHalfDiskMap B.beta) Uδ Φ.target ∧
+                              MapsTo (⇑cleared ∘ ↑c.symm.toPartialEquiv) Uσ Φ.target ∧
+                                Uσ ⊆ c.target ∧
+                                  EqOn (⇑cleared ∘ ↑c.symm.toPartialEquiv)
+                                    (⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv) Uσ :=
+originalStationaryOpenDomainsTarget_holds

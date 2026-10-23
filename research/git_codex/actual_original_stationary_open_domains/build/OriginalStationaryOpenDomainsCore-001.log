@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_open_domains/source/OriginalStationaryOpenDomainsCore.lean:49:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  globalHalfDiskMap B.beta (UpperArc.circle t)
+in the target expression
+  (fun t => globalHalfDiskMap B.beta (UpperArc.circle t)) t = (fun t => globalHalfDiskMap B.beta (UpperArc.circle t)) u
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+C : WholeCollar O T Q S a b A
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk C F N
+cleared : C(CellBoundary 3, X)
+c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+hsource : (⇑planeCoordinates ⁻¹' frontier lens) ×ˢ {0} ⊆ Φ.source
+hzero : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, ↑Φ.toPartialEquiv (z, 0) = B.beta z
+hctarget : ∀ t ∈ Icc (-1) 1, ↑t ∈ c.target
+hshared : ∀ t ∈ Icc (-1) 1, cleared (↑c.symm.toPartialEquiv ↑t) = globalHalfDiskMap B.beta (UpperArc.circle t)
+hgerm : ∀ t ∈ Icc (-1) 1, ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv ↑t)] ⇑(originalSphereMap O T a)
+hδsmooth : ContMDiff IPlane JFour ∞ (globalHalfDiskMap B.beta)
+hδtarget : ∀ t ∈ Icc (-1) 1, globalHalfDiskMap B.beta (UpperArc.circle t) ∈ Φ.target
+t : ℝ
+ht : t ∈ Icc (-1) 1
+u : ℝ
+hu : u ∈ Icc (-1) 1
+heq :
+  (fun t => globalHalfDiskMap B.beta (UpperArc.circle t)) t = (fun t => globalHalfDiskMap B.beta (UpperArc.circle t)) u
+⊢ t = u
