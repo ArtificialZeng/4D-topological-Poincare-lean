@@ -1,3 +1,13 @@
+# Current assignments — 2026-10-23T23:16:36.751650+00:00
+
+- CX-ACTUAL-FINITE-OUTER-CORNER-PS SUBMITTED12e327baf/8423cf9c5; exact actual chart/rank/all-rim supplier available; do not repeat it.
+- CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW IN_PROGRESS in existing claude-q session, actual ACK06db5e56e and source/probe activity; preserve author.
+- Root next direct consumer: remaining original boundary/Stage PS compatibility; canonical interior atlas, original18/19-piece boundary/seam geometry+rank and this outer-rim chart are already supplied.
+- Specified Kirby reference framing must reuse the existing finite signed-count/corrected framing machinery; Claude is determining the precise unsupplied same-object link. No duplicated framing producer or success input.
+- No new calls to provider-limited internal authors; original theorem incomplete.
+
+---
+
 # Current assignments — 2026-10-23T22:56:57.888162+00:00
 
 - CX-ACTUAL-CORRECTED-SEAM-IMMERSION SUBMITTED17de6e6a4/e79945b96; exact full geometry+rank candidate supplied, do not duplicate.

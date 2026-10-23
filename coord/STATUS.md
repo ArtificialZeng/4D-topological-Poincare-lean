@@ -1,3 +1,13 @@
+# Actual original outer-rim regular corner charts supplied — 2026-10-23T23:16:36.751650+00:00
+
+Codex proof12e327baf/handoff8423cf9c5, frozen6df9a3e55 unchanged. Every finite signed original kink block has genuine open outer-corner charts into the SAME quotient, exact physical outside representatives/original radii, physical boundary iff zero height, EVERY original outer-rim point covered. Two actual physical globally smooth extensions have injective real derivative including corners; no successful chart/rank input. Eight final modules/ALL90/private0/generated31/union31075/std3/safety/exactRaw/zero warnings. Author candidate; not independent whole-chain acceptance. Report: codex-desk/research/git_codex/actual_finite_outer_corner_ps/HANDOFF.md.
+
+Claude existing joint seam geometry/rank review remains active; actual Git ACK06db5e56e verified. Current source checks discovered existing finite framing/signed-count machinery and are narrowing the real missing K-interface, with scoped probes being written. No new or overlapping model call. Provider-limited Codex child histories remain preserved.
+
+This supplies the outer-rim part of B1/B2; it does not finish all finite/Stage PS transition compatibility or assert global smoothness across a piece boundary. Specified Kirby-frame realization, actual Casson moves/geometric duals, controlled six-stage/infiniteCasson/shrinking, prescribed embeddedWhitney/DET, unconditional actual cancellation and SAME-W product remain OPEN. Original theorem OPEN. No valid overall completion percentage.
+
+---
+
 # Original corrected seam geometry and rank supplied — 2026-10-23T22:56:57.888162+00:00
 
 Codex17de6e6a4/handoffe79945b96, frozenafcfa1870 unchanged: actual original parent19closedpieces AND actual corrected child physical map have injective real derivative, all original radii/full closed normal disk/both endpoints retained. Main additionally consumes Claude actual geometryad9765a2d/da011ceff: exact original quotient representatives and coherence, covering closed convex smooth pieces, same physical maps. No successful geometry/rank premise. Seven final modules/ALL46/private0/generated10/union42667/std3/safety/exactRaw/zero warnings, author candidate.
