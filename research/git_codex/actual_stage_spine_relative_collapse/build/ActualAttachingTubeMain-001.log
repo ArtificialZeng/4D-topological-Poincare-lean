@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_spine_relative_collapse/source/ActualAttachingTubeMain.lean:27:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑((localRadialDeformation e he) (1, ⟨e (z, w), ⋯⟩))
+in the target expression
+  (ExplicitFiniteGeneratorTubes.coreCircle sign k) z =
+    ↑↑((localRadialDeformation e he) (1, (chartRangeHomeomorph e he) (z, w)))
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+R : ℝ
+hR : ExplicitFiniteGeneratorTubes.radius sign k < R
+hscope : univ ×ˢ closedBall 0 R ⊆ originalOpenCoordinates sign k
+e : C(TubeCoordinates R, ↑(PositiveBoundary sign)) := widePositiveChart sign k R hscope
+he : IsOpenEmbedding ⇑e
+z : loopCircle
+w : ↑(ball 0 R)
+hh : ↑↑((localRadialDeformation e he) (1, ⟨e (z, w), ⋯⟩)) = ↑(e (z, radialDisk R 1 w))
+⊢ (ExplicitFiniteGeneratorTubes.coreCircle sign k) z =
+    ↑↑((localRadialDeformation e he) (1, (chartRangeHomeomorph e he) (z, w)))
+'Poincare4D.ActualStageSpineRelativeCollapse.actualAttachingTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
