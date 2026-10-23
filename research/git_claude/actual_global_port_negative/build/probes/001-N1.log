@@ -1,0 +1,34 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_global_port_negative
+N1.lean:26:50: error(lean.unknownIdentifier): Unknown identifier `hscope`
+N1.lean:25:108: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+W R : Fin n → ℝ
+hr : ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+hRW : ∀ (k : Fin n), R k < W k
+a : ↑(ActualReembeddingContract.PositiveBoundary sign)
+ha : ↑a ∈ ActualReembeddingContract.negativeFace sign
+⊢ a ∈ ActualMultiportAnnularNext.cut sign
+N1.lean:43:40: error(lean.unknownIdentifier): Unknown identifier `hscope`
+N1.lean:68:55: error: Application type mismatch: The argument
+  hscope
+has type
+  ∀ (k : Fin n), univ ×ˢ closedBall 0 (W k) ⊆ originalOpenCoordinates sign k
+but is expected to have type
+  ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+in the application
+  negative_mem_cut sign W R hscope
+N1.lean:83:31: error: Application type mismatch: The argument
+  hscope
+has type
+  ∀ (k : Fin x✝),
+    Set.univ ×ˢ Metric.closedBall 0 (W k) ⊆ ActualStageSpineRelativeCollapse.originalOpenCoordinates sign k
+but is expected to have type
+  ∀ (k : Fin x✝), ExplicitFiniteGeneratorTubes.radius sign k < R k
+in the application
+  expandedEdge_image sign W R hscope
+'Poincare4D.ActualGlobalPortNegativeProof.globalPortNegativeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.85GB time=3.6s
