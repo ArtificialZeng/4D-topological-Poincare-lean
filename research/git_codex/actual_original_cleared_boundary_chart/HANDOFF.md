@@ -1,7 +1,7 @@
 # Original cleared boundary chart handoff
 
 Task CX-ACTUAL-ORIGINAL-CLEARED-BOUNDARY-CHART. Author Codex root.
-Proof SHA will be recorded by the administrative handoff commit after exact sealing.
+Proof commit: `8baf07aaf44a1f0170da388b5f13e74c0e1383d2`.
 
 Import OriginalClearedBoundaryChartMain or OriginalClearedBoundaryChartRaw.
 Namespace Poincare4D.ActualOriginalClearedBoundaryChart.
