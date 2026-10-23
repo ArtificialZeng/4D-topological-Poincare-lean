@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T22:17:06.098633+00:00
+
+- CX-ACTUAL-PERIODIC-BOUNDARY-SMOOTH-PIECES SUBMITTEDc76c08247/82a4e72fc; original full family18closed convex smooth pieces, do not duplicate.
+- CL-ACTUAL-SEAM-CORNER-LOCUS SUBMITTED3576b7b30/910e7c963; full normal disk, original maps.
+- CL-ACTUAL-CORRECTED-MARK-SMOOTH-LIFT IN_PROGRESS existing Claude-Q; actualMessage62/GitACK39b0ed007, freeze in progress. Exclusive child marking scope.
+- Root directly advances actual parent geometric regularity/Stage PS consumer; prior provider-limited author histories/WIP remain preserved, no new model calls.
+
+---
+
 # Current assignments — 2026-10-23T21:58:23.238860+00:00
 
 - CX-ACTUAL-FINITE-INTERIOR-SMOOTH-ATLAS SUBMITTED0464d6044/235286524; do not duplicate.

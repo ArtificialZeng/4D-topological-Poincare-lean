@@ -1,3 +1,11 @@
+# Full original boundary smooth pieces and corner preimage supplied — 2026-10-23T22:17:06.098633+00:00
+
+Codex proofc76c08247/handoff82a4e72fc, frozen940a302f3: BOTH signs, FULL original R³ local boundary family,18closed convex pieces covering all parameters; global smooth extensions equal the original map on each whole closed piece, outside branch globally smooth. Actual original patch/closedBoundaryPoint and outsidePoint consumers proved.6final/ALL69/private0/generated14/union29235/std3/safety/exactRaw/zero warnings; author candidate, no independent whole-chain acceptance.
+
+Claude proof3576b7b30/handoff910e7c963: original explicit finite tube's complete closed-normal-disk corner preimage and other-kink exclusion; ALL23/std3/zero warnings. Complementary child corrected-mark smooth lift task78581def5 ACTUALLY sent viaMessage62: input empty/new running turn, source reads, GitACK39b0ed007. No new model process or provider-limit bypass. Smooth-piece extension does not yet prove immersion rank, Stage PS compatibility, general position or prescribed Kirby frame. InfiniteCasson/shrinking, embedded prescribedWhitney/DET, unconditional SAME-W cancellation-product and original theorem OPEN. No valid global workload percentage.
+
+---
+
 # Original finite plumbing interior smooth atlas proved — 2026-10-23T21:58:23.238860+00:00
 
 Codex proof0464d6044/handoff235286524, frozen351cac9bb: same original physical-interior subtype/topology, actual ChartedSpace and IsManifold∞, exact whole original local/outside/seam coordinate marks, all n including zero. Canonical affine overlaps/full cover reused.4final/ALL23/private0/generated6/union28720/std3/safety/exactRaw/zero warnings; author candidate, not independent whole-chain acceptance.
