@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:49:32: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  childHomeo sign childSign k
+of type
+  FiniteKinkPlumbing.Space childSign ≃ₜ ↑(range (childInclusion sign childSign k))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:51:33: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  parentHomeo sign childSign k
+of type
+  FiniteKinkPlumbing.Space sign ≃ₜ ↑(range (parentInclusion sign childSign k))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:56:2: error: 'change' tactic failed, pattern
+  childInclusion sign childSign k ((correctedCollar childSign) (a, 0)) =
+    parentInclusion sign childSign k ((parentCollar sign m k) (a, 0))
+is not definitionally equal to target
+  ↑((childLeg sign childSign k) (a, 0)) = ↑((parentLeg sign childSign k) (a, 0))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:62:2: error: Type mismatch
+  Injective.comp (Homeomorph.injective (childHomeo sign childSign k))
+    (isClosedEmbedding_correctedCollar childSign).injective
+has type
+  Injective (⇑(childHomeo sign childSign k) ∘ ⇑(correctedCollar childSign))
+but is expected to have type
+  Injective ⇑(childLeg sign childSign k)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:65:2: error: Type mismatch
+  Injective.comp (Homeomorph.injective (parentHomeo sign childSign k))
+    (isClosedEmbedding_parentCollar sign m k).injective
+has type
+  Injective (⇑(parentHomeo sign childSign k) ∘ ⇑(parentCollar sign m k))
+but is expected to have type
+  Injective ⇑(parentLeg sign childSign k)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:72:93: error: Application type mismatch: The argument
+  Eq.symm hx
+has type
+  ↑((childLeg sign childSign k) p) = parentInclusion sign childSign k x
+but is expected to have type
+  adjunctionCell (FiniteCorrectedOuterMark.correctedMark childSign) ?m.36 ?m.43 = adjunctionLower ?m.36 ?m.44
+in the application
+  (adjunctionCell_eq_lower_iff (FiniteCorrectedOuterMark.correctedMark childSign) ?m.36
+        (FiniteCorrectedOuterMark.isClosedEmbedding_correctedMark childSign).injective ?m.43 ?m.44).mp
+    (Eq.symm hx)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:78:49: error: Application type mismatch: The argument
+  Eq.trans (Eq.symm (legs_zero sign childSign k a)) ?m.105
+has type
+  ↑((parentLeg sign childSign k) (a, 0)) = ?m.104
+but is expected to have type
+  parentInclusion sign childSign k ((explicitAttachMap sign (fun x => m) k) a) = ↑((childLeg sign childSign k) (a, 0))
+in the application
+  Exists.intro ((explicitAttachMap sign (fun x => m) k) a) (Eq.trans (Eq.symm (legs_zero sign childSign k a)) ?m.105)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:85:93: error: Application type mismatch: The argument
+  hx
+has type
+  childInclusion sign childSign k x = ↑((parentLeg sign childSign k) p)
+but is expected to have type
+  adjunctionCell (FiniteCorrectedOuterMark.correctedMark childSign) ?m.36 ?m.43 = adjunctionLower ?m.36 ?m.44
+in the application
+  (adjunctionCell_eq_lower_iff (FiniteCorrectedOuterMark.correctedMark childSign) ?m.36
+        (FiniteCorrectedOuterMark.isClosedEmbedding_correctedMark childSign).injective ?m.43 ?m.44).mp
+    hx
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamCore.lean:95:6: error: Type mismatch
+  legs_zero sign childSign k a
+has type
+  ↑((childLeg sign childSign k) (a, 0)) = ↑((parentLeg sign childSign k) (a, 0))
+but is expected to have type
+  childInclusion sign childSign k ((correctedCollar childSign) (a, 0)) = ↑((parentLeg sign childSign k) (a, 0))
+'Poincare4D.ActualTwoBlockSeamNeighborhood.isClosedEmbedding_seamMap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamOpen.lean:53:6: error: Application type mismatch: The argument
+  Eq.symm (TwoSidedCollarGlue.glue_nonneg ?m.56 ?m.57 ?m.58 (↑p.1, p.2) hp)
+has type
+  @Subtype.val ?m.67 (fun x => x ∈ ?m.54) (?m.56 ((↑p.1, p.2).1, ⟨↑(↑p.1, p.2).2, ⋯⟩)) =
+    (TwoSidedCollarGlue.glue ?m.56 ?m.57 ?m.58) (↑p.1, p.2)
+but is expected to have type
+  @Subtype.val (TwoBlock sign childSign k) (fun x => x ∈ range (childInclusion sign childSign k))
+      ((interiorChildLeg sign childSign k) (p.1, ⟨↑p.2, ⋯⟩)) =
+    (seamMap sign childSign k) (↑p.1, p.2)
+in the application
+  Eq.trans
+    (TwoSidedCollarGlue.glue_nonneg (interiorChildLeg sign childSign k) (interiorParentLeg sign childSign k)
+      (interior_legs_zero sign childSign k) p hp)
+    (Eq.symm (TwoSidedCollarGlue.glue_nonneg ?m.56 ?m.57 ?m.58 (↑p.1, p.2) hp))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_seam_neighborhood/source/TwoBlockSeamOpen.lean:55:6: error: Application type mismatch: The argument
+  Eq.symm (TwoSidedCollarGlue.glue_nonpos ?m.90 ?m.91 ?m.92 (↑p.1, p.2) hp)
+has type
+  @Subtype.val ?m.101 (fun x => x ∈ ?m.89) (?m.91 ((↑p.1, p.2).1, ⟨-↑(↑p.1, p.2).2, ⋯⟩)) =
+    (TwoSidedCollarGlue.glue ?m.90 ?m.91 ?m.92) (↑p.1, p.2)
+but is expected to have type
+  @Subtype.val (TwoBlock sign childSign k) (fun x => x ∈ range (parentInclusion sign childSign k))
+      ((interiorParentLeg sign childSign k) (p.1, ⟨-↑p.2, ⋯⟩)) =
+    (seamMap sign childSign k) (↑p.1, p.2)
+in the application
+  Eq.trans
+    (TwoSidedCollarGlue.glue_nonpos (interiorChildLeg sign childSign k) (interiorParentLeg sign childSign k)
+      (interior_legs_zero sign childSign k) p hp)
+    (Eq.symm (TwoSidedCollarGlue.glue_nonpos ?m.90 ?m.91 ?m.92 (↑p.1, p.2) hp))
+'Poincare4D.ActualTwoBlockSeamNeighborhood.isOpen_seamMap_strict_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
