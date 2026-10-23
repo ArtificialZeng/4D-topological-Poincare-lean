@@ -1,0 +1,3 @@
+# CX-ACTUAL-PARENT-PORT-COLLAR
+
+Exclusive Codex A scope. Construct the original parent positive-port inward collar on the COMPLETE original OuterTorus m × I, zero equal pointwise to explicitAttachMap sign (fun _=>m) k for every normal parameter. Prove actual closed embedding and open initial image only over strict normal interior, for every s:I with time<s. Preserve the exact original MC half-height formula. No successful collar, atlas or smoothness hypothesis; no supplier edit/rebuild. Consumer: original TwoBlock full-solid-torus interior seam chart, not Stage SDR or4.4. Draft accepted by root; Target+Raw before proof, actual noncentral resident, official bounded build/all-owned raw/std3/safety. Git index requires explicit root window.
