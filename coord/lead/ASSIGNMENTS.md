@@ -1,3 +1,13 @@
+# Current bounded assignments — 2026-10-23T04:48:52.403630+00:00
+
+- Codex root: original boundary-band assembly Core003 passed; preserve same original objects.
+- Codex local_stationary_chart: only new OriginalBoundaryBandRaw/Audit modules and receipts in root boundary-band scope; no Target/Core/environment edit or index claim.
+- Codex original_clearing_milestone_review: only actual_original_boundary_band_pair_review; independent assembly review with prior reflection-supplier authorship disclosed. No repeat library build.
+- Codex signed-coordinate author: completed05afdb887/handoffcb71fa599; index released.
+- Claude-Q: CL-ACTUAL-ORIGINAL-TWO-HANDLE-LOWER, integration3eb9b1dce, new exclusive actual_original_two_handle_lower scope. Original native session actual message sent/read and first commands observed; Git ACK tracked separately. No old-task lock remains.
+- DeepSeek: no new active call; preserve4fe45cc35. No busy-work dispatch.
+
+---
 # Current bounded work — 2026-10-23T04:17:55.070648+00:00
 
 - Codex root: local circular paira499c090b/e6e25268e completed; taking actual original endpoint-clock leaf next, coordinated with sign author; new leaf not yet compiled.

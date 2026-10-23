@@ -1,3 +1,8 @@
+# Latest actual progress — 2026-10-23T04:48:52.403630+00:00
+
+Report: coord/milestones/PROGRESS-20261023-044852Z.md. Original theorem INCOMPLETE(0/1). New Codex sealed moving clean ca6e06e6, original clock geometry e129c193, endpoint clocks3b23f3aa, actual smooth domainsb92eb1aee, ORIGINAL signed corner producer05afdb887 (ALL91/std3/safety/raw). Full original boundary-band Core003 now exit0/std3/zero warnings; raw/ALL and scoped semantic acceptance pending, not yet sealed. Claude7b417 lower-adjunction scoped PASSa35ea5e53; successor3eb9b1dce genuinely sent/read/running in existing session. DeepSeek no new call/commit. Historic53 planning and82/10/8 attribution remain unmeasured, not proof coverage. Embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN.
+
+---
 # Latest observed progress — 2026-10-23T04:17:55.070648+00:00
 
 Report: coord/milestones/PROGRESS-20261023-0417Z.md. Original theorem INCOMPLETE(0/1). New Codex author-compiled/std3/safety proofs: original right chart9df36749a, local circular band paira499c090b, uniform moving sign normalization1d2c6c44f. Original geometric positive-volume-product input remains unproved; full embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN. Original moving clean Main/raw/ALL18 compiled; exact Git seal in progress.  Claude actual ACKe44ec27fd and frozen7828413d0; new original lower adjunction and ALL79 gate actually exit0 at04:14:15Z, proof7b417b70d/handoffc48c6048d now actually checked. Historical53 planning index,82/10/8 rough attribution and15 confidence unchanged/unmeasured. No new DeepSeek proof call/commit. This supersedes older runtime rows without deleting history.
