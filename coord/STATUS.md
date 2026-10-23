@@ -1,3 +1,11 @@
+# Original18-piece immersion rank closed — 2026-10-23T22:31:53.712097+00:00
+
+Codex734ef6144/handoffb82e16899: SAME full original local physical extensions have injective derivative at every point of all18 closed cells, both signs/all3 coordinates/corners.6final/ALL45/private0/generated14/union28223/std3/safety/exactRaw/zero warnings; author candidate. Claudecd9fbf30d/5a869d65b supplies original child corrected-mark smooth lift and physical coordinates, authorALL14/std3.
+
+Claude current CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES actually deliveredMessage64, ACKfef929640/source reads/running observed. His exact outside-leg correction2-2*t accepted from canonical periodicFamily_second_half; previous2*t-1 was root task typo, preserved in history. Root continues outside branch rank using existing coreJacobian supplier; no duplicate writer. Full StagePS/Kirby/generalposition/infiniteCasson/prescribedWhitney/DET/unconditional SAME-W cancellation-product and original theorem remain OPEN. No reliable overall workload percentage; no provider-limit retry/account change/push.
+
+---
+
 # Full original boundary smooth pieces and corner preimage supplied — 2026-10-23T22:17:06.098633+00:00
 
 Codex proofc76c08247/handoff82a4e72fc, frozen940a302f3: BOTH signs, FULL original R³ local boundary family,18closed convex pieces covering all parameters; global smooth extensions equal the original map on each whole closed piece, outside branch globally smooth. Actual original patch/closedBoundaryPoint and outsidePoint consumers proved.6final/ALL69/private0/generated14/union29235/std3/safety/exactRaw/zero warnings; author candidate, no independent whole-chain acceptance.

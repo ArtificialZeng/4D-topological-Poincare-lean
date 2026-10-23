@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T22:31:53.712097+00:00
+
+- CX-ACTUAL-BOUNDARY-PIECE-IMMERSION SUBMITTED734ef6144/b82e16899; no duplicate.
+- CL-ACTUAL-CORRECTED-MARK-SMOOTH-LIFT SUBMITTEDcd9fbf30d/5a869d65b.
+- CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES IN_PROGRESS existing Claude-Q, actual UIMessage64/GitACKfef929640; corrected outside orientation2-2*t. Preserve author and exclusive scope.
+- Root investigates same outside branch derivative over actual prescribed strip, reusing canonical coreJacobian. Prior provider-limited author histories preserved, no new model calls.
+
+---
+
 # Current assignments — 2026-10-23T22:17:06.098633+00:00
 
 - CX-ACTUAL-PERIODIC-BOUNDARY-SMOOTH-PIECES SUBMITTEDc76c08247/82a4e72fc; original full family18closed convex smooth pieces, do not duplicate.
