@@ -1,0 +1,21 @@
+import Mathlib.Analysis.Complex.Basic
+import Mathlib.Analysis.Complex.Norm
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Metric
+open scoped ContDiff
+namespace Poincare4D.NativeInteriorWorkingRegion
+
+/-- Minimal source extension primitive. It is NOT globally injective or proper;
+only the original disk and all its open germs are fixed. -/
+def sourceSaturationTarget : Prop :=
+  ∀ R : ℝ, 1 < R → ∃ σ : ℂ → ℂ,
+    ContDiff ℝ ∞ σ ∧
+    (∀ z : ℂ, ‖σ z‖ < R) ∧
+    ∃ V : Set ℂ, IsOpen V ∧ closedBall (0 : ℂ) 1 ⊆ V ∧
+      EqOn σ id V ∧
+      (∀ z : ℂ, 1 < ‖z‖ → 1 < ‖σ z‖)
+
+end Poincare4D.NativeInteriorWorkingRegion

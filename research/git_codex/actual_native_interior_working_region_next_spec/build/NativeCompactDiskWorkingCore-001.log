@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeCompactDiskWorkingCore.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.NativeInteriorWorkingRegion.native_disk_open_radius`:
+  [ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeCompactDiskWorkingCore.lean:98:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% fun w => ↑↑(δV w)) z
+in the target expression
+  mfderiv% ((fun v => ↑↑v) ∘ ⇑δV) z = (mfderiv% fun v => ↑↑v) (δV z) ∘SL mfderiv% ⇑δV z
+
+case refine_1
+X : Type
+inst✝⁵ : TopologicalSpace X
+inst✝⁴ : T2Space X
+inst✝³ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝² : IsManifold JFour ∞ X
+N : Type
+inst✝¹ : TopologicalSpace N
+inst✝ : CompactSpace N
+f : C(N, X)
+hf : ∀ (u : N), JFour.IsInteriorPoint (f u)
+δ : ℂ → X
+hδ : Continuous[_, inst✝⁵] δ
+E : Set ℂ
+hE : E.Finite
+hEsub : E ⊆ closedBall 0 1
+hs : ContMDiffOn IPlane JFour ∞ δ Eᶜ
+hint : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (δ z)
+D : have x := DifferentialGeometry.Manifold.interiorChartedSpace JFour ∞;
+↥(nativeInteriorOpen X) ≃ₘ⟮JFour, 𝓡 4⟯ ↥(nativeInteriorOpen X) :=
+  DifferentialGeometry.Manifold.interiorAtlasDiffeomorph JFour ∞
+δK : C(↑(closedBall 0 1), ↥(nativeInteriorOpen X)) := { toFun := fun z => ⟨δ ↑z, ⋯⟩, continuous_toFun := ⋯ }
+fI : C(N, ↥(nativeInteriorOpen X)) := { toFun := nativeInteriorLift (⇑f) hf, continuous_toFun := ⋯ }
+this✝ : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+this : IsManifold IFour ∞ ↥(nativeInteriorOpen X) := nativeInteriorIsManifold X
+V : Opens ↥(nativeInteriorOpen X)
+hKV : range ⇑δK ∪ range ⇑fI ⊆ ↑V
+hSC : SecondCountableTopology ↥V
+hmetric : Nonempty (DifferentialGeometry.SmoothRiemannianMetric IFour ↥V)
+hcoherent : CompactlyCoherentSpace ↥V
+hi : IsLocalDiffeomorph IFour JFour ∞ fun v => ↑↑v
+U : Set X := Subtype.val '' ↑V
+hU : IsOpen[inst✝⁵] U
+hδU : MapsTo δ (closedBall 0 1) U
+hfU : ∀ (u : N), f u ∈ U
+R : ℝ
+hR : 1 < R
+hRU : MapsTo δ (ball 0 R) U
+σ : ℂ → ℂ
+hσ : ContDiff ℝ ∞ σ
+hcσ : Continuous σ
+hrσ : ∀ (z : ℂ), ‖σ z‖ < R
+ε : ℝ
+hε : 0 < ε
+hid : EqOn σ id (ball 0 (1 + ε))
+hout : ∀ (z : ℂ), 1 < ‖z‖ → 1 < ‖σ z‖
+hpre : σ ⁻¹' E = E
+δV : C(ℂ, ↥V) := { toFun := nativeWorkingLift V (δ ∘ σ) ⋯, continuous_toFun := ⋯ }
+fV : C(N, ↥V) := { toFun := nativeWorkingLift V (⇑f) hfU, continuous_toFun := ⋯ }
+hm : MapsTo σ Eᶜ Eᶜ
+hsold : ContMDiffOn IPlane JFour ∞ (δ ∘ σ) Eᶜ
+hsoldI : ContMDiffOn IPlane JFour ∞ (fun z => ↑(δV z)) Eᶜ
+hsfullI : ContMDiffOn IPlane IFour ∞ (fun z => ↑(δV z)) Eᶜ
+hsV : ContMDiffOn IPlane IFour ∞ (⇑δV) Eᶜ
+hgerm : ∀ z ∈ closedBall 0 1, (fun w => ↑↑(δV w)) =ᶠ[𝓝 z] δ
+heq : EqOn (fun z => ↑↑(δV z)) δ (closedBall 0 1)
+z : ℂ
+hz : z ∈ closedBall 0 1
+hzE : z ∉ E
+hsat : ContMDiffAt IPlane IFour ∞ (⇑δV) z
+hchain : mfderiv% ((fun v => ↑↑v) ∘ ⇑δV) z = (mfderiv% fun v => ↑↑v) (δV z) ∘SL mfderiv% ⇑δV z
+⊢ Injective ⇑(mfderiv% ⇑δV z) ↔ Injective ⇑(mfderiv% δ z)
+'Poincare4D.NativeInteriorWorkingRegion.nativeWorkingLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.NativeInteriorWorkingRegion.native_disk_open_radius' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeInteriorWorkingRegion.nativeCompactDiskWorkingTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

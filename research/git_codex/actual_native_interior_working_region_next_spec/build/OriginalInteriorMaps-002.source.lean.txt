@@ -1,0 +1,28 @@
+import NativeDiskInteriorPreparation
+import NativeInteriorLiftCore
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Topology TopologicalSpace Filter Metric
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.NativeInteriorWorkingRegion
+open ActualSmoothMorseNormalProducts NormalTubeParallelTransversality
+open DifferentialGeometry.Topology
+variable {X : Type} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold JFour ∞ X]
+
+/-- A genuine whole normal-product diffeomorphism has boundaryless source
+model. The whole SAME original sphere is therefore interior-valued; there is
+no whole-sphere interiority success premise. -/
+omit [IsManifold JFour ∞ X] in
+theorem native_normalSlice_interior {r : ℝ} (O : Opens X)
+    (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ O)
+    (a : NormalBall r) (m : CellBoundary 3) :
+    JFour.IsInteriorPoint (normalSlice O T a m) := by
+  have hp : NormalProductModel.IsInteriorPoint (a,m) := BoundarylessManifold.isInteriorPoint
+  have ht : JFour.IsInteriorPoint (T (a,m)) :=
+    ((T.isLocalDiffeomorph (a,m)).isInteriorPoint_iff (by simp)).mp hp
+  exact JFour.isInteriorPoint_iff_isInteriorPoint_val.mp ht
+
+#print axioms native_normalSlice_interior
+end Poincare4D.NativeInteriorWorkingRegion

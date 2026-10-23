@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeDiskInteriorPreparation.lean:24:6: error(lean.unknownIdentifier): Unknown identifier `Metric.thickening_closedBall`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeDiskInteriorPreparation.lean:20:74: error: unsolved goals
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+δ : ℂ → X
+hδ : Continuous[_, inst✝²] δ
+hint : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (δ z)
+ho : IsOpen (δ ⁻¹' ↑(nativeInteriorOpen X))
+ε : ℝ
+hε : 0 < ε
+hsub : thickening ε (closedBall 0 1) ⊆ δ ⁻¹' ↑(nativeInteriorOpen X)
+⊢ ∃ R, 1 < R ∧ ∀ z ∈ ball 0 R, JFour.IsInteriorPoint (δ z)
+'Poincare4D.NativeInteriorWorkingRegion.native_disk_interior_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeInteriorWorkingRegion.original_round_disk_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.NativeInteriorWorkingRegion.saturation_preimage_exceptional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
