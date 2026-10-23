@@ -1,6 +1,6 @@
 # Single-disk regular clearing handoff
 
-Status: frozen target, Core, Main and literal raw consumer actually compiled; exact-type and ALL 10 std3/safety gates PASS, 71 recorded-evidence checks PASS. See VERIFICATION.json. Proof commit will be recorded after the parent's exclusive index window.
+Status: frozen target, Core, Main and literal raw consumer actually compiled; exact-type and ALL 10 std3/safety gates PASS, 71 recorded-evidence checks PASS. See VERIFICATION.json. Proof commit: `5fc3ca1584db2b43d443268e302f8d83ca36eb78` (exact 34-file manifest).
 
 Import `SingleDiskClearingRaw` (or `SingleDiskClearingMain`), namespace `Poincare4D.ActualSingleDiskRegularClearing`.
 
