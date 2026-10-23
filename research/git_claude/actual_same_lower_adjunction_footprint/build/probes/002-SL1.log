@@ -1,0 +1,29 @@
+SL1.lean:40:4: error: unknown free variable `_fvar.1263`
+SL1.lean:83:19: error: Application type mismatch: The argument
+  Eq.symm (hFh ?m.569)
+has type
+  ?m.569.2 = (Fh ?m.569).2
+but is expected to have type
+  ((Fh (p.1, κ • ↑p.2)).1, κ • ↑p.2).2 = (Fh (p.1, κ • ↑p.2)).2
+in the application
+  Prod.ext rfl (Eq.symm (hFh ?m.569))
+SL1.lean:92:4: error: Type mismatch
+  Continuous.prodMk
+    (Continuous.comp continuous_fst
+      (Continuous.comp (Homeomorph.continuous Fh)
+        (Continuous.prodMk continuous_fst
+          (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd)))))
+    (Continuous.subtype_mk (Continuous.smul continuous_const (Continuous.comp continuous_subtype_val continuous_snd))
+      ?m.310)
+has type
+  Continuous fun x =>
+    ((Prod.fst ∘ ⇑Fh ∘ fun x => (x.1, ((fun x => ?m.240) • Subtype.val ∘ Prod.snd) x)) x,
+      ⟨((fun x => ?m.278) • Subtype.val ∘ Prod.snd) x, ⋯⟩)
+but is expected to have type
+  Continuous fun p => ((Fh (p.1, κ • ↑p.2)).1, ⟨κ • ↑p.2, ⋯⟩)
+SL1.lean:104:4: error(lean.unknownIdentifier): Unknown identifier `lowerRestrict`
+'Poincare4D.ActualSameLowerAdjunctionProof.sameLowerAdjunctionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.40GB time=12.8s

@@ -1,0 +1,138 @@
+DifferentialGeometry.Topology.adjunctionRealization_injective : ∀ {Y : Type v} {A : Type u_1} {B : Type u_2} {X₀ : Set Y} (i : A → B) (c : B → Y) (φ : A → ↑X₀)
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)),
+  Function.Injective c →
+    (∀ (d : B), c d ∈ X₀ → d ∈ Set.range i) →
+      Function.Injective (DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ)
+DifferentialGeometry.Topology.continuous_adjunctionMk : ∀ {A : Type v} {B : Type w} [inst : TopologicalSpace B] {X : Type u} [inst_1 : TopologicalSpace X] (i : A → B)
+  (φ : A → X), Continuous (DifferentialGeometry.Topology.adjunctionMk i φ)
+DifferentialGeometry.Topology.continuous_adjunctionCell : ∀ {A : Type v} {B : Type w} [inst : TopologicalSpace B] {X : Type u} [inst_1 : TopologicalSpace X] (i : A → B)
+  (φ : A → X), Continuous (DifferentialGeometry.Topology.adjunctionCell i φ)
+DifferentialGeometry.Topology.adjunctionRel : {A : Type v} → {B : Type w} → {X : Type u} → (A → B) → (A → X) → B ⊕ X → B ⊕ X → Prop
+DifferentialGeometry.Topology.adjunctionMk : {A : Type v} →
+  {B : Type w} → {X : Type u} → (i : A → B) → (φ : A → X) → B ⊕ X → DifferentialGeometry.Topology.AdjunctionSpace i φ
+DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage_lower : ∀ {Y : Type v} [inst : TopologicalSpace Y] {A : Type u_1} {B : Type u_2} [inst_1 : TopologicalSpace B] {X₀ : Set Y}
+  (i : A → B) (φ : A → ↑X₀) (c : B → Y) (hφ : ∀ (a : A), ↑(φ a) = c (i a)) (hc : Function.Injective c)
+  (hcont : Continuous c) (hboundary : ∀ (d : B), c d ∈ X₀ → d ∈ Set.range i) (hclosed : IsClosed X₀)
+  [inst_2 : CompactSpace B] [inst_3 : T2Space Y] (x : ↑X₀),
+  (DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage i φ c hφ hc hcont hboundary hclosed)
+      (DifferentialGeometry.Topology.adjunctionLower φ x) =
+    ⟨↑x, ⋯⟩
+DifferentialGeometry.Topology.adjunctionRealization_lower : ∀ {Y : Type v} {A : Type u_1} {B : Type u_2} {X₀ : Set Y} (i : A → B) (c : B → Y) {φ : A → ↑X₀}
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)) (x : ↑X₀),
+  DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ (DifferentialGeometry.Topology.adjunctionLower φ x) =
+    ⟨↑x, ⋯⟩
+DifferentialGeometry.Topology.adjunctionRealization_surjective : ∀ {Y : Type v} {A : Type u_1} {B : Type u_2} {X₀ : Set Y} (i : A → B) (c : B → Y) (φ : A → ↑X₀)
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)),
+  Function.Surjective (DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ)
+DifferentialGeometry.Topology.continuous_adjunctionUnionMap : ∀ {Y : Type v} [inst : TopologicalSpace Y] {B : Type u_2} [inst_1 : TopologicalSpace B] {X₀ : Set Y} (c : B → Y),
+  Continuous c → Continuous (DifferentialGeometry.Topology.adjunctionUnionMap X₀ c)
+DifferentialGeometry.Topology.adjunction_cell_eq_lower_iff : ∀ {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X),
+  Function.Injective φ →
+    ∀ (b : B) (x : X),
+      DifferentialGeometry.Topology.adjunctionCell i φ b = DifferentialGeometry.Topology.adjunctionLower φ x ↔
+        ∃ a, i a = b ∧ φ a = x
+DifferentialGeometry.Topology.continuous_adjunctionRealization : ∀ {Y : Type v} [inst : TopologicalSpace Y] {A : Type u_1} {B : Type u_2} [inst_1 : TopologicalSpace B] {X₀ : Set Y}
+  (i : A → B) (c : B → Y) (φ : A → ↑X₀) (hφ : ∀ (a : A), ↑(φ a) = c (i a)),
+  Continuous c → Continuous (DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ)
+DifferentialGeometry.Topology.adjunctionCell : {A : Type v} →
+  {B : Type w} → {X : Type u} → (i : A → B) → (φ : A → X) → B → DifferentialGeometry.Topology.AdjunctionSpace i φ
+DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers_apply_cell : ∀ {A : Type uA} {L : Type uL} {R : Type uR} {T : Type uT} [inst : TopologicalSpace L] [inst_1 : TopologicalSpace R]
+  [inst_2 : TopologicalSpace T] (l : A → L) (r : A → R) (F : L ⊕ R → T) (hF : Topology.IsQuotientMap F)
+  (hleft : Function.Injective fun x => F (Sum.inl x)) (hright : Function.Injective fun y => F (Sum.inr y))
+  (hcross : ∀ (x : L) (y : R), F (Sum.inl x) = F (Sum.inr y) ↔ ∃ z, l z = x ∧ r z = y) (x : L),
+  (DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers l r F hF hleft hright hcross)
+      (DifferentialGeometry.Topology.adjunctionCell l r x) =
+    F (Sum.inl x)
+DifferentialGeometry.Topology.adjunctionHomeomorphUnionImage : {Y : Type v} →
+  [inst : TopologicalSpace Y] →
+    {A : Type u_1} →
+      {B : Type u_2} →
+        [inst_1 : TopologicalSpace B] →
+          {X₀ : Set Y} →
+            (i : A → B) →
+              (φ : A → ↑X₀) →
+                (c : B → Y) →
+                  (∀ (a : A), ↑(φ a) = c (i a)) →
+                    Function.Injective c →
+                      Continuous c →
+                        (∀ (d : B), c d ∈ X₀ → d ∈ Set.range i) →
+                          IsClosed X₀ →
+                            [CompactSpace B] →
+                              [T2Space Y] →
+                                DifferentialGeometry.Topology.AdjunctionSpace i φ ≃ₜ { y // y ∈ X₀ ∪ Set.range c }
+DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers : {A : Type uA} →
+  {L : Type uL} →
+    {R : Type uR} →
+      {T : Type uT} →
+        [inst : TopologicalSpace L] →
+          [inst_1 : TopologicalSpace R] →
+            [inst_2 : TopologicalSpace T] →
+              (l : A → L) →
+                (r : A → R) →
+                  (F : L ⊕ R → T) →
+                    Topology.IsQuotientMap F →
+                      (Function.Injective fun x => F (Sum.inl x)) →
+                        (Function.Injective fun y => F (Sum.inr y)) →
+                          (∀ (x : L) (y : R), F (Sum.inl x) = F (Sum.inr y) ↔ ∃ z, l z = x ∧ r z = y) →
+                            DifferentialGeometry.Topology.AdjunctionSpace l r ≃ₜ T
+DifferentialGeometry.Topology.adjunction_coherence : ∀ {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X) (x : A),
+  DifferentialGeometry.Topology.adjunctionCell i φ (i x) = DifferentialGeometry.Topology.adjunctionLower φ (φ x)
+DifferentialGeometry.Topology.continuous_adjunctionLower : ∀ {A : Type v} {B : Type w} [inst : TopologicalSpace B] {X : Type u} [inst_1 : TopologicalSpace X] (i : A → B)
+  (φ : A → X), Continuous (DifferentialGeometry.Topology.adjunctionLower φ)
+DifferentialGeometry.Topology.adjunctionLower : {A : Type v} →
+  {B : Type w} → {X : Type u} → {i : A → B} → (φ : A → X) → X → DifferentialGeometry.Topology.AdjunctionSpace i φ
+DifferentialGeometry.Topology.adjunctionRealization_isClosedMap : ∀ {Y : Type v} [inst : TopologicalSpace Y] {A : Type u_1} {B : Type u_2} [inst_1 : TopologicalSpace B] {X₀ : Set Y}
+  (i : A → B) (φ : A → ↑X₀) (c : B → Y) (hφ : ∀ (a : A), ↑(φ a) = c (i a)),
+  Function.Injective c →
+    Continuous c →
+      (∀ (d : B), c d ∈ X₀ → d ∈ Set.range i) →
+        IsClosed X₀ →
+          ∀ [CompactSpace B] [T2Space Y], IsClosedMap (DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ)
+DifferentialGeometry.Topology.adjunctionUnionMap_rel : ∀ {Y : Type v} {A : Type u_1} {B : Type u_2} {X₀ : Set Y} (i : A → B) (c : B → Y) {φ : A → ↑X₀},
+  (∀ (a : A), ↑(φ a) = c (i a)) →
+    ∀ (a b : B ⊕ ↑X₀),
+      DifferentialGeometry.Topology.adjunctionRel i φ a b →
+        DifferentialGeometry.Topology.adjunctionUnionMap X₀ c a =
+          DifferentialGeometry.Topology.adjunctionUnionMap X₀ c b
+DifferentialGeometry.Topology.adjunctionUnionMap : {Y : Type v} → {B : Type u_2} → (X₀ : Set Y) → (c : B → Y) → B ⊕ ↑X₀ → { y // y ∈ X₀ ∪ Set.range c }
+DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers_apply_lower : ∀ {A : Type uA} {L : Type uL} {R : Type uR} {T : Type uT} [inst : TopologicalSpace L] [inst_1 : TopologicalSpace R]
+  [inst_2 : TopologicalSpace T] (l : A → L) (r : A → R) (F : L ⊕ R → T) (hF : Topology.IsQuotientMap F)
+  (hleft : Function.Injective fun x => F (Sum.inl x)) (hright : Function.Injective fun y => F (Sum.inr y))
+  (hcross : ∀ (x : L) (y : R), F (Sum.inl x) = F (Sum.inr y) ↔ ∃ z, l z = x ∧ r z = y) (y : R),
+  (DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers l r F hF hleft hright hcross)
+      (DifferentialGeometry.Topology.adjunctionLower r y) =
+    F (Sum.inr y)
+DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers_apply_mk : ∀ {A : Type uA} {L : Type uL} {R : Type uR} {T : Type uT} [inst : TopologicalSpace L] [inst_1 : TopologicalSpace R]
+  [inst_2 : TopologicalSpace T] (l : A → L) (r : A → R) (F : L ⊕ R → T) (hF : Topology.IsQuotientMap F)
+  (hleft : Function.Injective fun x => F (Sum.inl x)) (hright : Function.Injective fun y => F (Sum.inr y))
+  (hcross : ∀ (x : L) (y : R), F (Sum.inl x) = F (Sum.inr y) ↔ ∃ z, l z = x ∧ r z = y) (x : L ⊕ R),
+  (DifferentialGeometry.Topology.adjunctionHomeomorphOfFibers l r F hF hleft hright hcross)
+      (DifferentialGeometry.Topology.adjunctionMk l r x) =
+    F x
+DifferentialGeometry.Topology.continuous_adjunction_lift : ∀ {A : Type v} {B : Type w} [inst : TopologicalSpace B] {X : Type u} [inst_1 : TopologicalSpace X] (i : A → B)
+  (φ : A → X) {Y : Type t} [inst_2 : TopologicalSpace Y] {f : B ⊕ X → Y}
+  (hr : ∀ (a b : B ⊕ X), DifferentialGeometry.Topology.adjunctionRel i φ a b → f a = f b),
+  Continuous f → Continuous (Quot.lift f hr)
+DifferentialGeometry.Topology.adjunctionRealization : {Y : Type v} →
+  {A : Type u_1} →
+    {B : Type u_2} →
+      (X₀ : Set Y) →
+        (i : A → B) →
+          (c : B → Y) →
+            (φ : A → ↑X₀) →
+              (∀ (a : A), ↑(φ a) = c (i a)) →
+                DifferentialGeometry.Topology.AdjunctionSpace i φ → { y // y ∈ X₀ ∪ Set.range c }
+DifferentialGeometry.Topology.AdjunctionSpace : {A : Type v} → {B : Type w} → {X : Type u} → (A → B) → (A → X) → Type (max w u)
+DifferentialGeometry.Topology.adjunctionHomeoOfLowerEquiv : {A : Type v} →
+  {B : Type w} →
+    [inst : TopologicalSpace B] →
+      {X : Type u} →
+        [inst_1 : TopologicalSpace X] →
+          {X' : Type u'} →
+            [inst_2 : TopologicalSpace X'] →
+              (i : A → B) →
+                (φ : A → X) →
+                  (h : X ≃ₜ X') →
+                    DifferentialGeometry.Topology.AdjunctionSpace i (⇑h ∘ φ) ≃ₜ
+                      DifferentialGeometry.Topology.AdjunctionSpace i φ
+### exit=0 reason=None peak=4.41GB time=11.6s

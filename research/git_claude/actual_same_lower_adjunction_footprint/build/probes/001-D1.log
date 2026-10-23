@@ -1,0 +1,234 @@
+@CommonCrossing.scales : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    {c η : ℝ} → (self : CommonCrossing F c η) → JointRoundings F c self.ρ
+structure Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} (F : JointFamily U g f₀ f₁ u v N) (c η : ℝ) : Type
+number of parameters: 13
+fields:
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.ρ : ℝ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.positive : 0 < self.ρ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.small : self.ρ ≤ η
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.scales : JointRoundings F c self.ρ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.homeo : self.scales.cut.adjunction ≃ₜ
+      Morse.SublevelSpace g (c + self.scales.b / 4)
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.deep : ∀ (x : ↑self.scales.cut.lowerSet),
+      g ↑x ≤ c - self.scales.b → ↑(self.homeo (self.scales.cut.lowerCopy x)) = ↑x
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.ends : ∀ (z : self.scales.cut.adjunction),
+      (↑(self.homeo z) ∈ range ⇑(bottom ↑U) ↔
+          (∃ x, ↑x ∈ range ⇑(bottom ↑U) ∧ z = self.scales.cut.lowerCopy x) ∨
+            ∃ q, self.scales.cut.allCellMap q ∈ range ⇑(bottom ↑U) ∧ z = self.scales.cut.cellCopy q) ∧
+        (↑(self.homeo z) ∈ range ⇑(top ↑U) ↔
+          (∃ x, ↑x ∈ range ⇑(top ↑U) ∧ z = self.scales.cut.lowerCopy x) ∨
+            ∃ q, self.scales.cut.allCellMap q ∈ range ⇑(top ↑U) ∧ z = self.scales.cut.cellCopy q)
+constructor:
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+    {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} {c η : ℝ} (ρ : ℝ) (positive : 0 < ρ)
+    (small : ρ ≤ η) (scales : JointRoundings F c ρ)
+    (homeo : scales.cut.adjunction ≃ₜ Morse.SublevelSpace g (c + scales.b / 4))
+    (deep : ∀ (x : ↑scales.cut.lowerSet), g ↑x ≤ c - scales.b → ↑(homeo (scales.cut.lowerCopy x)) = ↑x)
+    (ends :
+      ∀ (z : scales.cut.adjunction),
+        (↑(homeo z) ∈ range ⇑(bottom ↑U) ↔
+            (∃ x, ↑x ∈ range ⇑(bottom ↑U) ∧ z = scales.cut.lowerCopy x) ∨
+              ∃ q, scales.cut.allCellMap q ∈ range ⇑(bottom ↑U) ∧ z = scales.cut.cellCopy q) ∧
+          (↑(homeo z) ∈ range ⇑(top ↑U) ↔
+            (∃ x, ↑x ∈ range ⇑(top ↑U) ∧ z = scales.cut.lowerCopy x) ∨
+              ∃ q, scales.cut.allCellMap q ∈ range ⇑(top ↑U) ∧ z = scales.cut.cellCopy q)) :
+    CommonCrossing F c η
+@CutFamily.attaching : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → (T : CutFamily F c ε) → T.face → ↑T.lowerSet
+def Poincare4D.AllStrataCommonCut.CutFamily.attaching : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → (T : CutFamily F c ε) → T.face → ↑T.lowerSet :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T q => ⟨T.allCellMap ↑q, ⋯⟩
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.face : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} → {F : JointFamily U g f₀ f₁ u v N} → CutFamily F c ε → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T =>
+  { q // onFace F c q.fst q.snd }
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.lowerSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → CutFamily F c ε → Set ↑(CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T => {z | g z ≤ c - T.δ}
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.inclusion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → (T : CutFamily F c ε) → T.face → T.cells :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T => Subtype.val
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.cells : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} → {F : JointFamily U g f₀ f₁ u v N} → CutFamily F c ε → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} _T =>
+  (i : Index F c) × cellSpace F c i
+@CutFamily.cellMap_lower_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (T : CutFamily F c ε) (i : Index F c) (q : cellSpace F c i),
+  g (T.cellMap i q) ≤ c - T.δ ↔ onFace F c i q
+def Poincare4D.ActualIndexThreeIncomingMarking.incomingFace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  (F : JointFamily U g f₀ f₁ u v N) → (c : ℝ) → (p : InteriorAt c) → Set (cellSpace F c (Sum.inl p)) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c p =>
+  {q | onFace F c (Sum.inl p) q}
+@[reducible] def Poincare4D.ActualReferenceRelativeAdjunction.ReferenceIncomingFace : Type :=
+CellBoundary 3 × ClosedCell 2
+@[reducible] def Poincare4D.ActualReferenceRelativeAdjunction.ReferenceOutgoingFace : Type :=
+ClosedCell 2 × CellBoundary 3
+@[reducible] def DifferentialGeometry.Topology.ClosedCell : ℕ → Type :=
+fun n => { x // ‖x‖ ≤ 1 }
+structure Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g} {lo hi : ℝ} {R3 : RegularBand U g lo hi}
+  (B3 : SmoothTransportFamily U g hg lo hi R3) (s : ℝ) {a₂ : C(ReferenceOutgoingFace, ↑(CappedCylinder ↑U))}
+  {a₃ : C(ReferenceIncomingFace, ↑(CappedCylinder ↑U))} {Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces}
+  (Nb : LevelFaceNeighborhood g s a₂ a₃ Q) : Type
+number of parameters: 17
+fields:
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.epsilon : ℝ
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.positive : 0 < self.epsilon
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.band_margin : lo < s - self.epsilon ∧
+      s + self.epsilon < hi
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.omega : Opens ↑referenceIntermediateFrontier
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.omega_subset : ↑self.omega ⊆ ↑Nb.modelOpen
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.whole_model_faces : referenceMarkedFaces ⊆
+      Subtype.val '' ↑self.omega
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actualOpen : Opens ↑(CappedCylinder ↑U)
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.modelOpen : Opens StandardPair.Pt
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actualCollar : ↑(Ioo (-self.epsilon) self.epsilon) ×
+        ↥self.omega ≃ₜ
+      ↥self.actualOpen
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.modelCollar : ↑(Ioo (-self.epsilon) self.epsilon) ×
+        ↥self.omega ≃ₜ
+      ↥self.modelOpen
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.equiv : ↥self.actualOpen ≃ₜ ↥self.modelOpen
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actual_formula : ∀
+      (p : ↑(Ioo (-self.epsilon) self.epsilon) × ↥self.omega),
+      ↑(self.actualCollar p) = B3.dynamics.flow (↑↑(Nb.equiv.symm ⟨↑p.2, ⋯⟩)) (-↑p.1)
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actual_zero : ∀ (x : ↥self.omega),
+      ↑(self.actualCollar (⟨0, ⋯⟩, x)) = ↑↑(Nb.equiv.symm ⟨↑x, ⋯⟩)
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.model_zero : ∀ (x : ↥self.omega),
+      ↑(self.modelCollar (⟨0, ⋯⟩, x)) = ↑↑x
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.model_side : ∀
+      (p : ↑(Ioo (-self.epsilon) self.epsilon) × ↥self.omega),
+      ↑(self.modelCollar p) ∈ ActualModelFiveDCollar.modelLowerRegion ↔ ↑p.1 ≤ 0
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actual_height : ∀
+      (p : ↑(Ioo (-self.epsilon) self.epsilon) × ↥self.omega), g ↑(self.actualCollar p) = s + ↑p.1
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.same_parameter_square : ∀
+      (p : ↑(Ioo (-self.epsilon) self.epsilon) × ↥self.omega), self.equiv (self.actualCollar p) = self.modelCollar p
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.whole_original_marks : ∀
+      (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), ∃ (hx : ↑x ∈ self.actualOpen), ↑(self.equiv ⟨↑x, hx⟩) = ↑(Q x)
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.lower_iff : ∀ (y : ↥self.actualOpen),
+      g ↑y ≤ s ↔ ↑(self.equiv y) ∈ ActualModelFiveDCollar.modelLowerRegion
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.actual_in_band : ∀ (y : ↥self.actualOpen),
+      g ↑y ∈ Ioo lo hi
+constructor:
+  Poincare4D.ActualSameFlowFiveDPullback.SameFlowFootprintPullback.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] {U : Opens P}
+    {g : ↑(CappedCylinder ↑U) → ℝ} {hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g} {lo hi : ℝ} {R3 : RegularBand U g lo hi}
+    {B3 : SmoothTransportFamily U g hg lo hi R3} {s : ℝ} {a₂ : C(ReferenceOutgoingFace, ↑(CappedCylinder ↑U))}
+    {a₃ : C(ReferenceIncomingFace, ↑(CappedCylinder ↑U))} {Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces}
+    {Nb : LevelFaceNeighborhood g s a₂ a₃ Q} (epsilon : ℝ) (positive : 0 < epsilon)
+    (band_margin : lo < s - epsilon ∧ s + epsilon < hi) (omega : Opens ↑referenceIntermediateFrontier)
+    (omega_subset : ↑omega ⊆ ↑Nb.modelOpen) (whole_model_faces : referenceMarkedFaces ⊆ Subtype.val '' ↑omega)
+    (actualOpen : Opens ↑(CappedCylinder ↑U)) (modelOpen : Opens StandardPair.Pt)
+    (actualCollar : ↑(Ioo (-epsilon) epsilon) × ↥omega ≃ₜ ↥actualOpen)
+    (modelCollar : ↑(Ioo (-epsilon) epsilon) × ↥omega ≃ₜ ↥modelOpen) (equiv : ↥actualOpen ≃ₜ ↥modelOpen)
+    (actual_formula :
+      ∀ (p : ↑(Ioo (-epsilon) epsilon) × ↥omega),
+        ↑(actualCollar p) = B3.dynamics.flow (↑↑(Nb.equiv.symm ⟨↑p.2, ⋯⟩)) (-↑p.1))
+    (actual_zero : ∀ (x : ↥omega), ↑(actualCollar (⟨0, ⋯⟩, x)) = ↑↑(Nb.equiv.symm ⟨↑x, ⋯⟩))
+    (model_zero : ∀ (x : ↥omega), ↑(modelCollar (⟨0, ⋯⟩, x)) = ↑↑x)
+    (model_side :
+      ∀ (p : ↑(Ioo (-epsilon) epsilon) × ↥omega), ↑(modelCollar p) ∈ ActualModelFiveDCollar.modelLowerRegion ↔ ↑p.1 ≤ 0)
+    (actual_height : ∀ (p : ↑(Ioo (-epsilon) epsilon) × ↥omega), g ↑(actualCollar p) = s + ↑p.1)
+    (same_parameter_square : ∀ (p : ↑(Ioo (-epsilon) epsilon) × ↥omega), equiv (actualCollar p) = modelCollar p)
+    (whole_original_marks : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), ∃ (hx : ↑x ∈ actualOpen), ↑(equiv ⟨↑x, hx⟩) = ↑(Q x))
+    (lower_iff : ∀ (y : ↥actualOpen), g ↑y ≤ s ↔ ↑(equiv y) ∈ ActualModelFiveDCollar.modelLowerRegion)
+    (actual_in_band : ∀ (y : ↥actualOpen), g ↑y ∈ Ioo lo hi) : SameFlowFootprintPullback B3 s Nb
+structure Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood {W : Type} [TopologicalSpace W] (g : W → ℝ)
+  (s : ℝ) (a₂ : C(ReferenceOutgoingFace, W)) (a₃ : C(ReferenceIncomingFace, W))
+  (Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces) : Type
+number of parameters: 7
+fields:
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.actual_level : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), g ↑x = s
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.model_frontier : referenceMarkedFaces ⊆
+      referenceIntermediateFrontier
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.actualOpen : Opens ↑{x | g x = s}
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.modelOpen : Opens ↑referenceIntermediateFrontier
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.actual_contains : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)),
+      ⟨↑x, ⋯⟩ ∈ self.actualOpen
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.model_contains : ∀ (x : ↑referenceMarkedFaces),
+      ⟨↑x, ⋯⟩ ∈ self.modelOpen
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.equiv : ↥self.actualOpen ≃ₜ ↥self.modelOpen
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.whole_union_pointwise : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)),
+      ↑↑(self.equiv ⟨⟨↑x, ⋯⟩, ⋯⟩) = ↑(Q x)
+constructor:
+  Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood.mk {W : Type} [TopologicalSpace W] {g : W → ℝ} {s : ℝ}
+    {a₂ : C(ReferenceOutgoingFace, W)} {a₃ : C(ReferenceIncomingFace, W)}
+    {Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces} (actual_level : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), g ↑x = s)
+    (model_frontier : referenceMarkedFaces ⊆ referenceIntermediateFrontier) (actualOpen : Opens ↑{x | g x = s})
+    (modelOpen : Opens ↑referenceIntermediateFrontier)
+    (actual_contains : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), ⟨↑x, ⋯⟩ ∈ actualOpen)
+    (model_contains : ∀ (x : ↑referenceMarkedFaces), ⟨↑x, ⋯⟩ ∈ modelOpen) (equiv : ↥actualOpen ≃ₜ ↥modelOpen)
+    (whole_union_pointwise : ∀ (x : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑↑(equiv ⟨⟨↑x, ⋯⟩, ⋯⟩) = ↑(Q x)) :
+    LevelFaceNeighborhood g s a₂ a₃ Q
+def Poincare4D.ActualModelFiveDCollar.modelLowerRegion : Set StandardPair.Pt :=
+slab StandardPair.Base ∪ StandardPair.H2
+signedClosedParameter : Bool → ClosedCell 2 → ClosedCell 2
+### exit=0 reason=None peak=4.38GB time=11.4s
