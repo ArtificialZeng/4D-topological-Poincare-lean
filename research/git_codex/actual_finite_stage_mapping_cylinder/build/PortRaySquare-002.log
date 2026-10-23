@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquare.lean:163:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun p => ray a (↑p.1, ↑p.2)) (v, s)
+in the target expression
+  2 * (ray a (↑v, ↑s)).1 ≤ (1 + a) * (ray a (↑v, ↑s)).2
+
+a : ℝ
+ha : 0 < a
+ha1 : a < 1
+u t v s : ↑unitInterval
+he : (fun p => ray a (↑p.1, ↑p.2)) (u, t) = (fun p => ray a (↑p.1, ↑p.2)) (v, s)
+hu : ↑u ≤ 1 / 2
+⊢ 2 * (ray a (↑v, ↑s)).1 ≤ (1 + a) * (ray a (↑v, ↑s)).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquare.lean:170:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun p => ray a (↑p.1, ↑p.2)) (u, t)
+in the target expression
+  2 * (ray a (↑u, ↑t)).1 ≤ (1 + a) * (ray a (↑u, ↑t)).2
+
+a : ℝ
+ha : 0 < a
+ha1 : a < 1
+u t v s : ↑unitInterval
+he : (fun p => ray a (↑p.1, ↑p.2)) (u, t) = (fun p => ray a (↑p.1, ↑p.2)) (v, s)
+hu : ¬↑u ≤ 1 / 2
+hv : ↑v ≤ 1 / 2
+⊢ 2 * (ray a (↑u, ↑t)).1 ≤ (1 + a) * (ray a (↑u, ↑t)).2

@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquareHomeomorph.lean:15:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ray ?a (0, ?t)
+in the target expression
+  ray a (↑0, ↑t) = (x, 1)
+
+case pos
+a : ℝ
+ha : 0 < a
+ha1 : a < 1
+x : ℝ
+hx : x ∈ Icc 0 1
+hxa : x ≤ a
+t : ↑unitInterval := ⟨x / a, ⋯⟩
+⊢ ray a (↑0, ↑t) = (x, 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquareHomeomorph.lean:23:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ray ?a (?u, 1)
+in the target expression
+  ray a (↑u, ↑1) = (x, 1)
+
+case neg
+a : ℝ
+ha : 0 < a
+ha1 : a < 1
+x : ℝ
+hx : x ∈ Icc 0 1
+hxa : ¬x ≤ a
+hden : 0 < 1 - a
+u : ↑unitInterval := ⟨(x - a) / (1 - a), ⋯⟩
+⊢ ray a (↑u, ↑1) = (x, 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquareHomeomorph.lean:65:4: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/PortRaySquareHomeomorph.lean:65:4: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'Poincare4D.ActualPortRaySquare.homeomorph' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
