@@ -1,0 +1,8 @@
+# CX-ACTUAL-TOPOLOGICAL-COLLAR-EXTENSION
+Owner: Codex root; exclusive scope research/git_codex/actual_topological_collar_extension.
+Actual consumer: CL-ACTUAL-TOPOLOGICAL-PAIR-REBASE and later actual SAME-W Whitney band realization.
+Construct an ambient jointly continuous homeomorphism isotopy (and jointly continuous inverses) from an actual jointly continuous compactly supported level isotopy through a genuine homeomorphic open collar. Reuse Claude Collar's proven scalar cutoff and OpenSubsetHomeomorph identity extension; do not require ambient or level isotopy smoothness. Preserve literal whole-collar formulas, plateau action, compact support, height, protected ends/sets. Then consume the actual existing flowCollar on the original CappedCylinder and the SAME B dynamics. A single compactly supported homeomorphism is NOT an input isotopy; existence of the actual Whitney isotopy remains an explicit separate obligation.
+Source: direct collar conjugation (h,x) ↦ (h, Ψ(t χ(h)) x), inverse using the given Ψ inverses; no appeal to an unproved isotopy extension theorem.
+Dependencies: Claude actual_regular_collar_isotopy_extension/Collar.lean; stable435 OpenSubsetIdentityExtension.lean; existing original flowCollar. Pin original source bytes in SOURCE_PINS.json before seal.
+Build: python3 environment/build.py <Module>; inherited official Lean 4.35.0 and existing local dependency objects. Freeze full Target, construct actual proof, raw original consumer, full owned std3/safety. No sorry, admit, new axiom, unsafe, partial, or success certificate assumption. No writes to another author's mathematical source.
+Status: IN_PROGRESS. Formal full Poincare theorem remains unproved.
