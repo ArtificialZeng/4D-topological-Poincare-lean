@@ -1,0 +1,33 @@
+# ACK — CL-ACTUAL-ORIGINAL-TWO-HANDLE-INCIDENCE
+
+- **Contract.** Integration `31a37791df6c1d68b3c53836ef3c26ccd0798b44`, `coord/lead/tasks/CL-ACTUAL-ORIGINAL-TWO-HANDLE-INCIDENCE/TASK.md`. It was received and read by the Claude-Q author.
+- **Spec and review.** Codex-desk `bcea0456395fd3980e22067b37544d91e0298cf6` (handoff `bb085458f`), `research/git_codex/actual_original_two_handle_overlap_next/`, read only. That directory is clean.
+- **Frozen files.** All are byte-identical in the integration task directory and the review packet:
+  - `OriginalTwoHandleOverlapTarget.lean`, sha256 `d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0` (review receipt `OriginalTwoHandleOverlapTarget-002`);
+  - `TwoHandleOverlapLeaves.lean`, sha256 `c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484` (review receipt `TwoHandleOverlapLeaves-001`);
+  - `OriginalTwoHandleOverlapRaw.lean`, sha256 `51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f` (review receipt `OriginalTwoHandleOverlapRaw-001`).
+- **OPEN.**
+  - The two producer leaves: `suspensionEndpointLevelIffTarget` and `cutCellInitialLevelIffTarget`.
+  - The FULL `originalTwoHandleOverlapTarget`.
+- **Consumed, not redone.**
+  - The whole original two-handle `d461ec76e`/`da95e2429` (assembly review PASS `bcea0456395`).
+  - The existing forward free-face chain (`CrossingFreeFace`).
+  - The existing original constructions.
+- **Scope.** NEW exclusive `research/git_claude/actual_original_two_handle_incidence/`, worktree `claude-q`, branch `agent/claude-q`.
+- **Plan.**
+  - **Leaves.**
+    - Reverse the SAME explicit computations: the comparison cell, cone rounding (with its positive factor checked), the native chart and the actual suspension endpoint.
+    - Use the zero-band argument in reverse time, not the `≤ 0` iff.
+  - **Original.**
+    - Keep the strengthened level test through ONE actual N1 crossing, with its SAME absorption band.
+    - Derive the whole-cell top-level iff through the strictly monotone `collarLift`.
+    - Retain the SAME `C₂`/`H₂` by replaying the actual construction once; neither the producer nor any old `H₂` is called twice.
+    - The model side: an `H2` point on the incoming three-face lies on the outgoing `H2` face. The free face then comes back through the inverse sphere laws of `Ec₂` in `wholeHandleCapLaws` and `Dtwo.outgoing_iff`.
+    - The full `q, m, w` incidence follows from the existing outgoing laws and `Q`.
+  - Then the real producer is compiled against the frozen raw consumer, with an owned std3/safety audit; every attempt is preserved.
+- **Boundaries.**
+  - The closed `a₂` marking is not reproved.
+  - The two fixed collar maps are NOT claimed or assumed equal on an open overlap.
+  - N5 (root's Whitney branch), the relative extension and cancellation stay OPEN; the inherited N5 singleton stays an explicit premise.
+  - No new success premise. No push, no foreign write, no new model or session, no account/payment/quota/security change.
+  - If a missing nonzero/collar law blocks a leaf, its exact type and constructor source will be reported instead of being assumed.
