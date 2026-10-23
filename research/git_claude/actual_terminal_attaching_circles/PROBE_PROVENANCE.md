@@ -15,3 +15,14 @@ archives every run; all runs are kept in `build/probes/`.
 
 The official `TerminalAttachingCircles` source is byte-identical to run 003-C; one build, `-001`. Target-001, Raw-001
 and Gate-001 all passed on their first build.
+
+## Second step (zero-time curve)
+
+| run | result | what failed / changed |
+|---|---|---|
+| 004-Z | exit 1 | Collision proof: every lemma except the π bounds elaborated; `Real.pi_gt_three` is not imported here. Warning: deprecated `if_true` |
+| 005-Z | exit 0, 0 warnings | `Real.two_le_pi`/`Real.pi_pos`; `ite_true`; std3 |
+| 006-Z | exit 0, 0 warnings | Module docstring (`finalize_zero.py`); std3 |
+
+The official `TerminalZeroTime` source is byte-identical to run 006-Z; one build, `-001`. Target-001, Raw-001 and
+Gate-001 all passed on their first build.

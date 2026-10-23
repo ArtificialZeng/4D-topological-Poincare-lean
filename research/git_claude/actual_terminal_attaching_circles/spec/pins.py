@@ -10,7 +10,8 @@ env_bytes = open(os.path.join(root, 'environment/environment.json'), 'rb').read(
 env = json.loads(env_bytes)
 path = env['LEAN_PATH'].split(':')
 OWNED = ['TerminalAttachingCirclesTarget', 'TerminalAttachingCirclesRaw', 'TerminalAttachingCircles',
-         'GateTerminalAttachingCircles']
+         'GateTerminalAttachingCircles', 'TerminalZeroTimeTarget', 'TerminalZeroTimeRaw', 'TerminalZeroTime',
+         'GateTerminalZeroTime']
 sha = lambda p: hashlib.sha256(open(p, 'rb').read()).hexdigest()
 def resolve(m):
     rel = m.replace('.', '/') + '.olean'
@@ -44,7 +45,9 @@ for m in OWNED:
         objects[imp] = pin(imp)
 TRANS = ['StageRayPieces', 'StageRayCover', 'StageOffSeam', 'StagePositiveBlockCoverTarget',
          'CorrectedFiniteStagesTarget', 'AttachingCoreNDRTarget', 'Poincare4D.ExplicitFiniteGeneratorTubes',
-         'Poincare4D.Freedman.Casson.TreeRealization.InfiniteCorrectedBlockRelation']
+         'Poincare4D.Freedman.Casson.TreeRealization.InfiniteCorrectedBlockRelation', 'StageRayPasting',
+         'Poincare4D.TubeCoreCoordinates', 'Poincare4D.KinkyPlumbing', 'Poincare4D.BoundaryLocalFlowbox',
+         'Poincare4D.FiniteKinkRetraction']
 for m in TRANS:
     objects[m] = pin(m, True)
 out = {'environment_sha256': hashlib.sha256(env_bytes).hexdigest(), 'objects': objects, 'own': own}
