@@ -1,0 +1,1051 @@
+PR1.lean:234:4: error: Type mismatch
+  Subtype.property ?m.6227
+has type
+  ?m.6226 ↑?m.6227
+but is expected to have type
+  g
+      ↑↑(Ts
+            (⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2, hzr⟩,
+              (Fh (p.1, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2)).1)) =
+    c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+PR1.lean:244:28: error: Application type mismatch: The argument
+  Homeomorph.injective ψ (Subtype.val_injective (Homeomorph.injective (Hc 1) h))
+has type
+  ⟨inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) p, ⋯⟩ =
+    ⟨inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) q, ⋯⟩
+but is expected to have type
+  H₂
+      (L.symm
+        ⟨C₃.scales.cut.allCellMap
+            ⟨Sum.inl p₃,
+              ↑(Θ₃.symm
+                  ((Fh (p.1, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2)).1,
+                    ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑p.2, ⋯⟩))⟩,
+          ⋯⟩) =
+    H₂
+      (L.symm
+        ⟨C₃.scales.cut.allCellMap
+            ⟨Sum.inl p₃,
+              ↑(Θ₃.symm
+                  ((Fh (q.1, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑q.2)).1,
+                    ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑q.2, ⋯⟩))⟩,
+          ⋯⟩)
+in the application
+  congrArg Subtype.val (Homeomorph.injective ψ (Subtype.val_injective (Homeomorph.injective (Hc 1) h)))
+PR1.lean:280:25: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+A₀ : OriginalMorseData U g f₀ f₁
+F : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+c₂ : ℝ
+hc₂ : c₂ ∈ allCriticalValues F
+c₃ : ℝ
+hc₃ : c₃ ∈ allCriticalValues F
+G : AdjacentGap U g f₀ f₁ c₂ c₃
+p₂ : InteriorAt c₂
+hk2 : F.interior.k ↑p₂ = 2
+hdome : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃
+p₃ : InteriorAt c₃
+hk3 : F.interior.k ↑p₃ = 3
+η₂ : ℝ
+hη₂ : 0 < η₂
+η₃ : ℝ
+hη₃ : 0 < η₃
+C₂ : CommonCrossing F c₂ η₂
+w✝⁷ : GeneralComparisonSuspension U (normalizedFamily C₂.scales) (C₂.scales.b / 200)
+C₃ : CommonCrossing F c₃ (min η₃ (c₃ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)))
+w✝⁶ : GeneralComparisonSuspension U (normalizedFamily C₃.scales) (C₃.scales.b / 200)
+w✝⁵ w✝⁴ : ℝ
+w✝³ : RegularBand U g w✝⁵ w✝⁴
+w✝² : SmoothTransportFamily U g ⋯ w✝⁵ w✝⁴ w✝³
+w✝¹ : ℝ
+H₂ : C₂.scales.cut.adjunction ≃ₜ ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}
+lo₃ hi₃ : ℝ
+R₃ : RegularBand U g lo₃ hi₃
+B₃ : SmoothTransportFamily U g ⋯ lo₃ hi₃ R₃
+ε₃ : ℝ
+L : C₂.scales.cut.adjunction ≃ₜ ↑C₃.scales.cut.lowerSet
+w✝ :
+  DifferentialGeometry.Topology.AdjunctionSpace C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ≃ₜ
+    SublevelSpace g (c₃ + C₃.scales.b / 4)
+Θ₂ : ↑(cutFreeFace F c₂ p₂) ≃ₜ ↑(closedBall 0 √(3 * C₂.scales.b / 4)) × CellBoundary (5 - 2)
+Θ₃ :
+  ↑(incomingFace F c₃ p₃) ≃ₜ
+    CellBoundary 3 × ↑(closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+left✝²⁸ : C₃.ρ ≤ η₃
+left✝²⁷ : C₃.scales.b ≤ c₃ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+hsl : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < C₃.lowerCut
+left✝²⁶ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ≤ c₃ - C₃.scales.b
+left✝²⁵ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(C₂.homeo z) =
+      w✝⁷.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C₂.scales) ((C₂.scales.cut.unionHomeomorph ⋯) z))
+left✝²⁴ : Icc w✝⁵ w✝⁴ ⊆ Ioo c₂ c₃
+left✝²³ : 0 < w✝¹
+left✝²² :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(H₂ z) =
+      w✝².dynamics.flow (↑(C₂.homeo z))
+        (g ↑(C₂.homeo z) -
+          collarLift (c₂ + C₂.scales.b / 4) w✝¹ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) (g ↑(C₂.homeo z)))
+left✝²¹ : ∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - C₂.scales.b → ↑(H₂ (C₂.scales.cut.lowerCopy x)) = ↑x
+left✝²⁰ :
+  ∀ (z : C₃.scales.cut.adjunction),
+    ↑(C₃.homeo z) =
+      w✝⁶.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C₃.scales) ((C₃.scales.cut.unionHomeomorph ⋯) z))
+left✝¹⁹ : Icc lo₃ hi₃ ⊆ Ioo c₂ c₃
+hε₃ : 0 < ε₃
+hlo₃ : lo₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃
+hshi₃ : c₃ - C₃.scales.cut.δ < hi₃
+left✝¹⁸ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(L z) =
+      B₃.dynamics.flow (↑(H₂ z))
+        (g ↑(H₂ z) -
+          collarLift (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ) (g ↑(H₂ z)))
+left✝¹⁷ :
+  ∀ (y : ↑C₃.scales.cut.lowerSet),
+    ↑(H₂ (L.symm y)) =
+      B₃.dynamics.flow (↑y)
+        (g ↑y - collarDrop (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ) (g ↑y))
+left✝¹⁶ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    g ↑(H₂ z) ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ → ↑(L z) = ↑(H₂ z)
+left✝¹⁵ : ∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - C₂.scales.b → ↑(L (C₂.scales.cut.lowerCopy x)) = ↑x
+left✝¹⁴ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    (↑(L z) ∈ range ⇑(bottom ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑(L z) ∈ range ⇑(top ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(top ↑U))
+left✝¹³ :
+  ∀ (b : C₃.scales.cut.cells),
+    w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b) =
+      C₃.homeo (C₃.scales.cut.cellCopy b)
+left✝¹² :
+  ∀ (z : C₂.scales.cut.adjunction),
+    w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) z) = C₃.homeo (C₃.scales.cut.lowerCopy (L z))
+left✝¹¹ :
+  ∀ (x : ↑C₂.scales.cut.lowerSet),
+    g ↑x ≤ c₂ - C₂.scales.b →
+      ↑(w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) (C₂.scales.cut.lowerCopy x))) = ↑x
+left✝¹⁰ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    g ↑(H₂ z) ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ →
+      ↑(w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) z)) = ↑(H₂ z)
+hΘ2f :
+  ∀ (q : ↑(cutFreeFace F c₂ p₂)),
+    ↑(Θ₂ q).1 = √(3 * C₂.scales.b / 4) • (negTransport hk2) ↑(↑q).1 ∧ ↑(Θ₂ q).2 = (posTransport hk2) ↑(↑q).2
+left✝⁹ :
+  ∀ (w : ↑(closedBall 0 √(3 * C₂.scales.b / 4)) × CellBoundary (5 - 2)),
+    ↑(↑(Θ₂.symm w)).1 = (√(3 * C₂.scales.b / 4))⁻¹ • (negTransport hk2).symm ↑w.1 ∧
+      ↑(↑(Θ₂.symm w)).2 = (posTransport hk2).symm ↑w.2
+hmark1 :
+  ∀ (q : ↑(cutFreeFace F c₂ p₂)) (w : BeltTubeDomain (indexTwoChart F p₂ hk2)),
+    ↑w.1 = ↑(Θ₂ q).1 →
+      w.2 = (Θ₂ q).2 →
+        ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) = ↑(beltTubeMap (indexTwoChart F p₂ hk2) w) ∧
+          ↑(L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) =
+              B₃.dynamics.flow (↑(beltTubeMap (indexTwoChart F p₂ hk2) w))
+                (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - (c₃ - C₃.scales.cut.δ)) ∧
+            g ↑(L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) = C₃.lowerCut ∧
+              w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) =
+                C₃.homeo (C₃.scales.cut.lowerCopy (L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)))
+hΘ3f :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    ↑(Θ₃ q).1 = (negTransport3 hk3) ↑(↑q).1 ∧
+      ↑(Θ₃ q).2 = (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • (posTransport3 hk3) ↑(↑q).2
+hΘ3i :
+  ∀ (w : CellBoundary 3 × ↑(closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))),
+    ↑(↑(Θ₃.symm w)).1 = (negTransport3 hk3).symm ↑w.1 ∧
+      ↑(↑(Θ₃.symm w)).2 =
+        (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)⁻¹ • (posTransport3 hk3).symm ↑w.2
+hmark2 :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩ =
+        ↑(F.interior.D ↑p₃).χ (recombine three_le_five (√(‖↑(Θ₃ q).2‖ ^ 2 + C₃.scales.b / 2) • ↑(Θ₃ q).1) ↑(Θ₃ q).2) ∧
+      g (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩) = C₃.lowerCut ∧
+        ∀ (h : C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩ ∈ C₃.scales.cut.lowerSet),
+          adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩ =
+              adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching)
+                (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩) ∧
+            ↑(H₂ (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩)) =
+                B₃.dynamics.flow (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩)
+                  (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) ∧
+              w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩) =
+                  C₃.homeo (C₃.scales.cut.lowerCopy ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩) ∧
+                ↑(w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩)) =
+                  w✝⁶.endpointHomeomorph
+                    ↑((controlledAllStrataPastingHomeomorph C₃.scales) ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, ⋯⟩)
+left✝⁸ :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    ‖↑(↑q).2‖ = 1 →
+      g ↑(w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩)) =
+        C₃.upperCut
+hTop :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+    g ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)) = c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ↔
+      q ∈ cutFreeFace F c₂ p₂
+hδ₃ : C₃.scales.cut.δ = C₃.scales.b / 4
+hsl' : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃ - C₃.scales.cut.δ
+hτ : c₃ - C₃.scales.cut.δ ∈ Icc lo₃ hi₃
+hs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∈ Icc lo₃ hi₃
+hχ : (toIndexThree (F.interior.D ↑p₃) hk3 ⋯).χ = (F.interior.D ↑p₃).χ
+hRad : handleRadius (toIndexThree (F.interior.D ↑p₃) hk3 ⋯) = handleRadius (F.interior.D ↑p₃)
+hHt : handleHeight (toIndexThree (F.interior.D ↑p₃) hk3 ⋯) = handleHeight (F.interior.D ↑p₃)
+hR0 : 0 < handleRadius (F.interior.D ↑p₃)
+hsle : (C₃.scales.cut.d (Sum.inl p₃)).s ≤ 1
+hspos : 0 < (C₃.scales.cut.d (Sum.inl p₃)).s
+hκ :
+  handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+hδpos : 0 < C₃.scales.cut.δ
+hδE : C₃.scales.cut.δ < handleHeight (indexThreeChart F p₃ hk3) / 2
+hint : ∀ y ∈ (indexThreeChart F p₃ hk3).χ.source, nativeModel.IsInteriorPoint (↑(indexThreeChart F p₃ hk3).χ y)
+Oτ : Opens (FullLevel U g (c₃ - C₃.scales.cut.δ))
+Tτ : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Oτ
+Os : Opens (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+Ts : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+hTf :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Tτ z) =
+      ↑(indexThreeChart F p₃ hk3).χ
+        (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2)
+hTsmap :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑(Ts z) = (B₃.maps (c₃ - C₃.scales.cut.δ) hτ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs) ↑(Tτ z)
+hTsflow :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Ts z) =
+      B₃.dynamics.flow
+        (↑(indexThreeChart F p₃ hk3).χ
+          (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+        (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hTsinv :
+  ∀ (y : ↥Os) (x : ↥Oτ),
+    ↑x =
+        (Diffeomorph.symm (B₃.maps (c₃ - C₃.scales.cut.δ) hτ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs))
+          ↑y →
+      Ts.symm y = Tτ.symm x
+hTint :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    nativeModel.IsInteriorPoint ↑↑(Tτ z) ∧ ↑↑(Tτ z) ∉ range ⇑(bottom ↑U) ∧ ↑↑(Tτ z) ∉ range ⇑(top ↑U)
+hTends :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    (↑↑(Ts z) ∈ range ⇑(bottom ↑U) ↔ ↑↑(Tτ z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑↑(Ts z) ∈ range ⇑(top ↑U) ↔ ↑↑(Tτ z) ∈ range ⇑(top ↑U))
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) :=
+  bandLevelChartedSpace R₃ ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+x✝ : IsManifold (𝓡∂ 4) ∞ (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) :=
+  actualFullLevel_isManifold U g A₀.smooth (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+    (bandInteriorRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+    (bandBottomRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+    (bandTopRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+h0 : ‖0‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+h02 : ‖0‖ < handleRadius (indexTwoChart F p₂ hk2)
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h0⟩, m))
+hflow :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Ts z) =
+      B₃.dynamics.flow
+        (↑(F.interior.D ↑p₃).χ
+          (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+        (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hread :
+  ∀ (m : CellBoundary 3) (z : E2)
+    (hz : z ∈ closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+    (hzr : ‖z‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3))
+    (h : C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩ ∈ C₃.scales.cut.lowerSet),
+    ↑(H₂ (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩, h⟩)) = ↑↑(Ts (⟨z, hzr⟩, m))
+hbeltΘ :
+  ∀ (n : E2) (y : CellBoundary 3) (hκ₂ : n ∈ closedBall 0 √(3 * C₂.scales.b / 4))
+    (hn : ‖n‖ < handleRadius (indexTwoChart F p₂ hk2)),
+    ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(Θ₂.symm (⟨n, hκ₂⟩, y))⟩)) =
+      ↑↑((actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) (⟨n, hn⟩, y))
+hOsends : ∀ y ∈ Os, ↑y ∉ range ⇑(bottom ↑U) ∧ ↑y ∉ range ⇑(top ↑U)
+hκ₃0 : 0 < handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s
+hκ₂r : √(3 * C₂.scales.b / 4) < handleRadius (indexTwoChart F p₂ hk2)
+hκ₂0 : 0 < √(3 * C₂.scales.b / 4)
+hbeltends : ∀ y ∈ beltTubeOpen U g (indexTwoChart F p₂ hk2), ↑y ∉ range ⇑(bottom ↑U) ∧ ↑y ∉ range ⇑(top ↑U)
+hα : lo₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃
+hαs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+y₀ m₀ : CellBoundary 3
+h₀ :
+  normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y₀ =
+    ↑(Ts (⟨0, h0⟩, m₀))
+ht :
+  MeetTransverseAt
+    (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩)
+    (fun m => ↑(Ts (⟨0, h0⟩, m))) y₀ m₀ h₀
+ψ :
+  FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+    FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+_hψK : ∃ K, IsCompact K ∧ ∀ x ∉ K, ψ x = x
+hψends :
+  ∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    ↑x ∈ range ⇑(bottom ↑U) ∨ ↑x ∈ range ⇑(top ↑U) → ψ x = x
+hψU :
+  ∀ (y m : CellBoundary 3),
+    normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+          (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y =
+        ψ ↑(Ts (⟨0, h0⟩, m)) →
+      y = y₀ ∧ m = m₀
+O : Set (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hOo : IsOpen[instTopologicalSpaceSubtype] O
+hxO : ↑(Ts (⟨0, h0⟩, m₀)) ∈ O
+hψOfix : ∀ x ∈ O, ψ x = x
+R :
+  PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2)
+    (↥(normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) hσ)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞
+κ₂' κ₃' e₂ e₃ : ℝ
+A : ℝ → BeltLevel (indexTwoChart F p₂ hk2) ≃ₜ BeltLevel (indexTwoChart F p₂ hk2)
+S : Set (BeltLevel (indexTwoChart F p₂ hk2))
+Fh : CellBoundary 3 × E2 ≃ₜ CellBoundary 3 × E2
+negative : Bool
+ell : ℝ
+Kb : CellBoundary 3 ≃ₜ CellBoundary 3
+Eb : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Kc₂ Kc₃ : CellBoundary 3 ≃ₜ CellBoundary 3
+Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Ec₃ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2
+h2a : √(3 * C₂.scales.b / 4) < κ₂'
+h2b : κ₂' < handleRadius (indexTwoChart F p₂ hk2)
+h3a : handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s < κ₃'
+h3b : κ₃' < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+he₂ : 0 < e₂
+he₃ : 0 < e₃
+hA0 : A 0 = Homeomorph.refl (BeltLevel (indexTwoChart F p₂ hk2))
+hAs : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => (A q.1) q.2
+hAis : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => (A q.1).symm q.2
+hSc : IsCompact S
+hSfix : ∀ (t : ℝ), ∀ x ∉ S, (A t) x = x ∧ (A t).symm x = x
+hSO : ∀ x ∈ S, x ∈ beltTubeOpen U g (indexTwoChart F p₂ hk2) ∨ x ∈ Os ∨ ψ.symm x ∈ Os
+hF2 : ∀ (q : CellBoundary 3 × E2), (Fh q).2 = q.2
+hdet : LinearMap.det ↑(normalBlock (↑Γ.toPartialEquiv) 0) ≠ 0
+hBt : ∀ (z : E2), ‖z‖ ≤ e₃ → (normalBlock (↑Γ.toPartialEquiv) 0) z ∈ ξ.target
+hRt : closedBall 0 e₂ ⊆ R.target
+hinc :
+  ∀ (z : E2) (hz : ‖z‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) (m : CellBoundary 3) (N_1 : E2)
+    (hN : ‖N_1‖ < handleRadius (indexTwoChart F p₂ hk2)) (y : CellBoundary 3),
+    ‖z‖ ≤ κ₃' →
+      ‖N_1‖ ≤ κ₂' →
+        ((A 1) (ψ ↑(Ts (⟨z, hz⟩, (Fh (m, z)).1))) =
+            ↑((actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) (⟨N_1, hN⟩, y)) ↔
+          y = ↑ξ.symm.toPartialEquiv ((normalBlock (↑Γ.toPartialEquiv) 0) ((e₃ / κ₃') • z)) ∧
+            m = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂') • N_1)))
+hsb :
+  ActualSignedBeltDisk.signedBeltDiskLaws ξ (normalBlock (↑Γ.toPartialEquiv) 0)
+    (e₃ / κ₃' * (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)) negative ell Kb Eb
+hcap :
+  ActualSignedReferencePairNextSpec.referenceCapLaws
+    (normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) hσ) ξ R ell
+    (e₂ / κ₂' * √(3 * C₂.scales.b / 4)) Kc₂ Kc₃
+hwh : ActualSignedReferencePairNextSpec.wholeHandleCapLaws Kc₂ Kc₃ Ec₂ Ec₃
+hSends : ∀ x ∈ S, ↑x ∉ range ⇑(bottom ↑U) ∧ ↑x ∉ range ⇑(top ↑U)
+sM sP : ℝ
+χ : ℝ → ℝ
+Hc : ℝ → ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+hext :
+  ActualTopologicalCollarExtension.extensionLaws
+    (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+    (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) S A sM sP χ Hc
+hgH : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y ∧ g ((Hc t).symm y) = g y
+hendsH : ∀ (t : ℝ), ∀ y ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U), (Hc t) y = y ∧ (Hc t).symm y = y
+hcenter :
+  ∀ (t : ℝ) (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    (Hc t) ↑x = ↑((A t) x) ∧ (Hc t).symm ↑x = ↑((A t).symm x)
+left✝⁷ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < sM
+left✝⁶ : sM < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+left✝⁵ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < sP
+left✝⁴ : sP < c₃ - C₃.scales.cut.δ
+left✝³ : Continuous χ
+left✝² : ∀ (h : ℝ), 0 ≤ χ h ∧ χ h ≤ 1
+left✝¹ : ∀ h ∉ Ioo sM sP, χ h = 0
+left✝ :
+  ∃ im ip,
+    sM < im ∧
+      im < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∧
+        c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < ip ∧ ip < sP ∧ ∀ h ∈ Icc im ip, χ h = 1
+hH0 : Hc 0 = Homeomorph.refl ↑(CappedCylinder ↑U)
+right✝ :
+  (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Hc z.1) z.2) ∧
+    (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Hc z.1).symm z.2) ∧
+      (∀ (t : ℝ)
+          (p :
+            ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+              FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+          (Hc t)
+              ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  p) =
+            ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                (p.1, (A (t * χ ↑p.1)) p.2))) ∧
+        (∀ (t : ℝ)
+            (p :
+              ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+                FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+            (Hc t).symm
+                ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                        ⋯).toHomeomorph
+                    p) =
+              ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  (p.1, (A (t * χ ↑p.1)).symm p.2))) ∧
+          (∀ (t : ℝ)
+              (p :
+                ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+                  FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+              χ ↑p.1 = 1 →
+                (Hc t)
+                    ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                            (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                            ⋯).toHomeomorph
+                        p) =
+                  ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                          (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                          ⋯).toHomeomorph
+                      (p.1, (A t) p.2))) ∧
+            IsCompact
+                (ActualTopologicalCollarExtension.support
+                  (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+                  (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  sM sP S) ∧
+              ActualTopologicalCollarExtension.support
+                    (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+                    (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                        ⋯).toHomeomorph
+                    sM sP S ⊆
+                  ↑(collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ∧
+                (∀ (t : ℝ),
+                    ∀
+                      y ∉
+                        ActualTopologicalCollarExtension.support
+                          (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ))
+                          (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                              (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                              ⋯).toHomeomorph
+                          sM sP S,
+                      (Hc t) y = y ∧ (Hc t).symm y = y) ∧
+                  (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U))
+                      (hy :
+                        y ∈
+                          collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ)),
+                      ∃ (hy' :
+                        (Hc t) y ∈
+                          collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ)),
+                        ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                    ⋯).toHomeomorph.symm
+                              ⟨(Hc t) y, hy'⟩).1 =
+                          ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                    ⋯).toHomeomorph.symm
+                              ⟨y, hy⟩).1) ∧
+                    (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U))
+                        (hy :
+                          y ∈
+                            collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                              (c₃ - C₃.scales.cut.δ)),
+                        ∃ (hy' :
+                          (Hc t).symm y ∈
+                            collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                              (c₃ - C₃.scales.cut.δ)),
+                          ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                      ⋯).toHomeomorph.symm
+                                ⟨(Hc t).symm y, hy'⟩).1 =
+                            ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                      ⋯).toHomeomorph.symm
+                                ⟨y, hy⟩).1) ∧
+                      ∀ (Z : Set ↑(CappedCylinder ↑U)),
+                        Disjoint Z
+                            (ActualTopologicalCollarExtension.support
+                              (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                                (c₃ - C₃.scales.cut.δ))
+                              (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                  (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                  ⋯).toHomeomorph
+                              sM sP S) →
+                          ∀ (t : ℝ), ∀ y ∈ Z, (Hc t) y = y ∧ (Hc t).symm y = y
+hgW : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y
+hendsW : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → (Hc t) y = y
+hlevel : ∀ (t : ℝ) (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)), (Hc t) ↑x = ↑((A t) x)
+hκ₃'0 : 0 < κ₃'
+hκ₂'0 : 0 < κ₂'
+he₂le : e₂ / κ₂' * √(3 * C₂.scales.b / 4) ≤ e₂
+T : TwoTubes (BeltLevel (indexTwoChart F p₂ hk2)) (CellBoundary 3) (CellBoundary 3)
+hT₂ :
+  ∀ (N_1 : E2) (y : CellBoundary 3) (h : ‖√(3 * C₂.scales.b / 4) • N_1‖ < handleRadius (indexTwoChart F p₂ hk2)),
+    T.α₂ N_1 y =
+      ↑((Diffeomorph.toHomeomorph (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯))
+          (⟨√(3 * C₂.scales.b / 4) • N_1, h⟩, Kb.symm y))
+hT₃ :
+  ∀ (m : CellBoundary 3) (w : E2)
+    (h :
+      ‖(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w‖ <
+        9 / 8 * handleRadius (indexThreeChart F p₃ hk3)),
+    T.α₃ m w =
+      (ψ.trans (A 1))
+        ↑(Ts.toHomeomorph
+            (⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w, h⟩,
+              (Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w)).1))
+hTκ :
+  ∀ (w : E2),
+    T.κ w =
+      Kb
+        (↑ξ.symm.toPartialEquiv
+          ((normalBlock (↑Γ.toPartialEquiv) 0)
+            ((e₃ / κ₃' * (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)) • w)))
+hTρ : ∀ (N_1 : E2), T.ρ N_1 = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂' * √(3 * C₂.scales.b / 4)) • N_1))
+hgc : Continuous[instTopologicalSpaceSubtype, _] g
+a₂ : C(ClosedCell 2 × CellBoundary 3, ↑(CappedCylinder ↑U)) :=
+  { toFun := outFace C₂ H₂ p₂ Θ₂ Kb, continuous_toFun := ⋯ }
+hlev₀ :
+  ∀ (p : CellBoundary 3 × ClosedCell 2),
+    g (inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) p) =
+      c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+a₃f : CellBoundary 3 × ClosedCell 2 → ↑(CappedCylinder ↑U) :=
+  fun p => (Hc 1) ↑(ψ ⟨inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) p, ⋯⟩)
+ha₃c : Continuous[_, instTopologicalSpaceSubtype] a₃f
+ha₃i : Injective a₃f
+a₃ : C(CellBoundary 3 × ClosedCell 2, ↑(CappedCylinder ↑U)) := { toFun := a₃f, continuous_toFun := ha₃c }
+h₂ : ∀ (p : ClosedCell 2 × CellBoundary 3), a₂ p = ↑(T.α₂ (↑p.1) p.2)
+h₃ : ∀ (p : CellBoundary 3 × ClosedCell 2), a₃ p = ↑(T.α₃ p.1 ↑p.2)
+hκ' : ∀ (w : E2), ‖w‖ ≤ 1 → T.κ w = ↑ξ.symm.toPartialEquiv (ell • ActualSignedBeltDisk.signedParameter negative w)
+hρ' : ∀ (N_1 : E2), ‖N_1‖ ≤ 1 → T.ρ N_1 = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂' * √(3 * C₂.scales.b / 4)) • N_1))
+n : ClosedCell 2
+yy m : CellBoundary 3
+w : ClosedCell 2
+a✝ : T.lam ≤ ‖↑(n, yy).1‖
+⊢ False
+failed
+PR1.lean:280:52: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+A₀ : OriginalMorseData U g f₀ f₁
+F : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+c₂ : ℝ
+hc₂ : c₂ ∈ allCriticalValues F
+c₃ : ℝ
+hc₃ : c₃ ∈ allCriticalValues F
+G : AdjacentGap U g f₀ f₁ c₂ c₃
+p₂ : InteriorAt c₂
+hk2 : F.interior.k ↑p₂ = 2
+hdome : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃
+p₃ : InteriorAt c₃
+hk3 : F.interior.k ↑p₃ = 3
+η₂ : ℝ
+hη₂ : 0 < η₂
+η₃ : ℝ
+hη₃ : 0 < η₃
+C₂ : CommonCrossing F c₂ η₂
+w✝⁷ : GeneralComparisonSuspension U (normalizedFamily C₂.scales) (C₂.scales.b / 200)
+C₃ : CommonCrossing F c₃ (min η₃ (c₃ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)))
+w✝⁶ : GeneralComparisonSuspension U (normalizedFamily C₃.scales) (C₃.scales.b / 200)
+w✝⁵ w✝⁴ : ℝ
+w✝³ : RegularBand U g w✝⁵ w✝⁴
+w✝² : SmoothTransportFamily U g ⋯ w✝⁵ w✝⁴ w✝³
+w✝¹ : ℝ
+H₂ : C₂.scales.cut.adjunction ≃ₜ ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}
+lo₃ hi₃ : ℝ
+R₃ : RegularBand U g lo₃ hi₃
+B₃ : SmoothTransportFamily U g ⋯ lo₃ hi₃ R₃
+ε₃ : ℝ
+L : C₂.scales.cut.adjunction ≃ₜ ↑C₃.scales.cut.lowerSet
+w✝ :
+  DifferentialGeometry.Topology.AdjunctionSpace C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ≃ₜ
+    SublevelSpace g (c₃ + C₃.scales.b / 4)
+Θ₂ : ↑(cutFreeFace F c₂ p₂) ≃ₜ ↑(closedBall 0 √(3 * C₂.scales.b / 4)) × CellBoundary (5 - 2)
+Θ₃ :
+  ↑(incomingFace F c₃ p₃) ≃ₜ
+    CellBoundary 3 × ↑(closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+left✝²⁸ : C₃.ρ ≤ η₃
+left✝²⁷ : C₃.scales.b ≤ c₃ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+hsl : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < C₃.lowerCut
+left✝²⁶ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ≤ c₃ - C₃.scales.b
+left✝²⁵ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(C₂.homeo z) =
+      w✝⁷.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C₂.scales) ((C₂.scales.cut.unionHomeomorph ⋯) z))
+left✝²⁴ : Icc w✝⁵ w✝⁴ ⊆ Ioo c₂ c₃
+left✝²³ : 0 < w✝¹
+left✝²² :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(H₂ z) =
+      w✝².dynamics.flow (↑(C₂.homeo z))
+        (g ↑(C₂.homeo z) -
+          collarLift (c₂ + C₂.scales.b / 4) w✝¹ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) (g ↑(C₂.homeo z)))
+left✝²¹ : ∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - C₂.scales.b → ↑(H₂ (C₂.scales.cut.lowerCopy x)) = ↑x
+left✝²⁰ :
+  ∀ (z : C₃.scales.cut.adjunction),
+    ↑(C₃.homeo z) =
+      w✝⁶.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C₃.scales) ((C₃.scales.cut.unionHomeomorph ⋯) z))
+left✝¹⁹ : Icc lo₃ hi₃ ⊆ Ioo c₂ c₃
+hε₃ : 0 < ε₃
+hlo₃ : lo₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃
+hshi₃ : c₃ - C₃.scales.cut.δ < hi₃
+left✝¹⁸ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(L z) =
+      B₃.dynamics.flow (↑(H₂ z))
+        (g ↑(H₂ z) -
+          collarLift (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ) (g ↑(H₂ z)))
+left✝¹⁷ :
+  ∀ (y : ↑C₃.scales.cut.lowerSet),
+    ↑(H₂ (L.symm y)) =
+      B₃.dynamics.flow (↑y)
+        (g ↑y - collarDrop (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ) (g ↑y))
+left✝¹⁶ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    g ↑(H₂ z) ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ → ↑(L z) = ↑(H₂ z)
+left✝¹⁵ : ∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - C₂.scales.b → ↑(L (C₂.scales.cut.lowerCopy x)) = ↑x
+left✝¹⁴ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    (↑(L z) ∈ range ⇑(bottom ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑(L z) ∈ range ⇑(top ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(top ↑U))
+left✝¹³ :
+  ∀ (b : C₃.scales.cut.cells),
+    w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b) =
+      C₃.homeo (C₃.scales.cut.cellCopy b)
+left✝¹² :
+  ∀ (z : C₂.scales.cut.adjunction),
+    w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) z) = C₃.homeo (C₃.scales.cut.lowerCopy (L z))
+left✝¹¹ :
+  ∀ (x : ↑C₂.scales.cut.lowerSet),
+    g ↑x ≤ c₂ - C₂.scales.b →
+      ↑(w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) (C₂.scales.cut.lowerCopy x))) = ↑x
+left✝¹⁰ :
+  ∀ (z : C₂.scales.cut.adjunction),
+    g ↑(H₂ z) ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ →
+      ↑(w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) z)) = ↑(H₂ z)
+hΘ2f :
+  ∀ (q : ↑(cutFreeFace F c₂ p₂)),
+    ↑(Θ₂ q).1 = √(3 * C₂.scales.b / 4) • (negTransport hk2) ↑(↑q).1 ∧ ↑(Θ₂ q).2 = (posTransport hk2) ↑(↑q).2
+left✝⁹ :
+  ∀ (w : ↑(closedBall 0 √(3 * C₂.scales.b / 4)) × CellBoundary (5 - 2)),
+    ↑(↑(Θ₂.symm w)).1 = (√(3 * C₂.scales.b / 4))⁻¹ • (negTransport hk2).symm ↑w.1 ∧
+      ↑(↑(Θ₂.symm w)).2 = (posTransport hk2).symm ↑w.2
+hmark1 :
+  ∀ (q : ↑(cutFreeFace F c₂ p₂)) (w : BeltTubeDomain (indexTwoChart F p₂ hk2)),
+    ↑w.1 = ↑(Θ₂ q).1 →
+      w.2 = (Θ₂ q).2 →
+        ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) = ↑(beltTubeMap (indexTwoChart F p₂ hk2) w) ∧
+          ↑(L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) =
+              B₃.dynamics.flow (↑(beltTubeMap (indexTwoChart F p₂ hk2) w))
+                (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - (c₃ - C₃.scales.cut.δ)) ∧
+            g ↑(L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) = C₃.lowerCut ∧
+              w✝ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)) =
+                C₃.homeo (C₃.scales.cut.lowerCopy (L (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑q⟩)))
+hΘ3f :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    ↑(Θ₃ q).1 = (negTransport3 hk3) ↑(↑q).1 ∧
+      ↑(Θ₃ q).2 = (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • (posTransport3 hk3) ↑(↑q).2
+hΘ3i :
+  ∀ (w : CellBoundary 3 × ↑(closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))),
+    ↑(↑(Θ₃.symm w)).1 = (negTransport3 hk3).symm ↑w.1 ∧
+      ↑(↑(Θ₃.symm w)).2 =
+        (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)⁻¹ • (posTransport3 hk3).symm ↑w.2
+hmark2 :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩ =
+        ↑(F.interior.D ↑p₃).χ (recombine three_le_five (√(‖↑(Θ₃ q).2‖ ^ 2 + C₃.scales.b / 2) • ↑(Θ₃ q).1) ↑(Θ₃ q).2) ∧
+      g (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩) = C₃.lowerCut ∧
+        ∀ (h : C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩ ∈ C₃.scales.cut.lowerSet),
+          adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩ =
+              adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching)
+                (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩) ∧
+            ↑(H₂ (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩)) =
+                B₃.dynamics.flow (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩)
+                  (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) ∧
+              w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩) =
+                  C₃.homeo (C₃.scales.cut.lowerCopy ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, h⟩) ∧
+                ↑(w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩)) =
+                  w✝⁶.endpointHomeomorph
+                    ↑((controlledAllStrataPastingHomeomorph C₃.scales) ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑q⟩, ⋯⟩)
+left✝⁸ :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    ‖↑(↑q).2‖ = 1 →
+      g ↑(w✝ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, ↑q⟩)) =
+        C₃.upperCut
+hTop :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+    g ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)) = c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ↔
+      q ∈ cutFreeFace F c₂ p₂
+hδ₃ : C₃.scales.cut.δ = C₃.scales.b / 4
+hsl' : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃ - C₃.scales.cut.δ
+hτ : c₃ - C₃.scales.cut.δ ∈ Icc lo₃ hi₃
+hs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∈ Icc lo₃ hi₃
+hχ : (toIndexThree (F.interior.D ↑p₃) hk3 ⋯).χ = (F.interior.D ↑p₃).χ
+hRad : handleRadius (toIndexThree (F.interior.D ↑p₃) hk3 ⋯) = handleRadius (F.interior.D ↑p₃)
+hHt : handleHeight (toIndexThree (F.interior.D ↑p₃) hk3 ⋯) = handleHeight (F.interior.D ↑p₃)
+hR0 : 0 < handleRadius (F.interior.D ↑p₃)
+hsle : (C₃.scales.cut.d (Sum.inl p₃)).s ≤ 1
+hspos : 0 < (C₃.scales.cut.d (Sum.inl p₃)).s
+hκ :
+  handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+hδpos : 0 < C₃.scales.cut.δ
+hδE : C₃.scales.cut.δ < handleHeight (indexThreeChart F p₃ hk3) / 2
+hint : ∀ y ∈ (indexThreeChart F p₃ hk3).χ.source, nativeModel.IsInteriorPoint (↑(indexThreeChart F p₃ hk3).χ y)
+Oτ : Opens (FullLevel U g (c₃ - C₃.scales.cut.δ))
+Tτ : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Oτ
+Os : Opens (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+Ts : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+hTf :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Tτ z) =
+      ↑(indexThreeChart F p₃ hk3).χ
+        (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2)
+hTsmap :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑(Ts z) = (B₃.maps (c₃ - C₃.scales.cut.δ) hτ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs) ↑(Tτ z)
+hTsflow :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Ts z) =
+      B₃.dynamics.flow
+        (↑(indexThreeChart F p₃ hk3).χ
+          (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+        (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hTsinv :
+  ∀ (y : ↥Os) (x : ↥Oτ),
+    ↑x =
+        (Diffeomorph.symm (B₃.maps (c₃ - C₃.scales.cut.δ) hτ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs))
+          ↑y →
+      Ts.symm y = Tτ.symm x
+hTint :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    nativeModel.IsInteriorPoint ↑↑(Tτ z) ∧ ↑↑(Tτ z) ∉ range ⇑(bottom ↑U) ∧ ↑↑(Tτ z) ∉ range ⇑(top ↑U)
+hTends :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    (↑↑(Ts z) ∈ range ⇑(bottom ↑U) ↔ ↑↑(Tτ z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑↑(Ts z) ∈ range ⇑(top ↑U) ↔ ↑↑(Tτ z) ∈ range ⇑(top ↑U))
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) :=
+  bandLevelChartedSpace R₃ ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+x✝ : IsManifold (𝓡∂ 4) ∞ (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) :=
+  actualFullLevel_isManifold U g A₀.smooth (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+    (bandInteriorRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+    (bandBottomRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+    (bandTopRegular R₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs)
+h0 : ‖0‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+h02 : ‖0‖ < handleRadius (indexTwoChart F p₂ hk2)
+hσ : ContMDiff 𝓘(ℝ, E2) (𝓡∂ 4) ∞ fun m => ↑(Ts (⟨0, h0⟩, m))
+hflow :
+  ∀ (z : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3))),
+    ↑↑(Ts z) =
+      B₃.dynamics.flow
+        (↑(F.interior.D ↑p₃).χ
+          (attachingModelPoint ActualSmoothMorseNormalProducts.three_le_five (√(2 * C₃.scales.cut.δ)) (↑z.1) z.2))
+        (c₃ - C₃.scales.cut.δ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hread :
+  ∀ (m : CellBoundary 3) (z : E2)
+    (hz : z ∈ closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+    (hzr : ‖z‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3))
+    (h : C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩ ∈ C₃.scales.cut.lowerSet),
+    ↑(H₂ (L.symm ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (m, ⟨z, hz⟩))⟩, h⟩)) = ↑↑(Ts (⟨z, hzr⟩, m))
+hbeltΘ :
+  ∀ (n : E2) (y : CellBoundary 3) (hκ₂ : n ∈ closedBall 0 √(3 * C₂.scales.b / 4))
+    (hn : ‖n‖ < handleRadius (indexTwoChart F p₂ hk2)),
+    ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(Θ₂.symm (⟨n, hκ₂⟩, y))⟩)) =
+      ↑↑((actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) (⟨n, hn⟩, y))
+hOsends : ∀ y ∈ Os, ↑y ∉ range ⇑(bottom ↑U) ∧ ↑y ∉ range ⇑(top ↑U)
+hκ₃0 : 0 < handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s
+hκ₂r : √(3 * C₂.scales.b / 4) < handleRadius (indexTwoChart F p₂ hk2)
+hκ₂0 : 0 < √(3 * C₂.scales.b / 4)
+hbeltends : ∀ y ∈ beltTubeOpen U g (indexTwoChart F p₂ hk2), ↑y ∉ range ⇑(bottom ↑U) ∧ ↑y ∉ range ⇑(top ↑U)
+hα : lo₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃
+hαs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+y₀ m₀ : CellBoundary 3
+h₀ :
+  normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y₀ =
+    ↑(Ts (⟨0, h0⟩, m₀))
+ht :
+  MeetTransverseAt
+    (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩)
+    (fun m => ↑(Ts (⟨0, h0⟩, m))) y₀ m₀ h₀
+ψ :
+  FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+    FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+_hψK : ∃ K, IsCompact K ∧ ∀ x ∉ K, ψ x = x
+hψends :
+  ∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    ↑x ∈ range ⇑(bottom ↑U) ∨ ↑x ∈ range ⇑(top ↑U) → ψ x = x
+hψU :
+  ∀ (y m : CellBoundary 3),
+    normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+          (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y =
+        ψ ↑(Ts (⟨0, h0⟩, m)) →
+      y = y₀ ∧ m = m₀
+O : Set (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hOo : IsOpen[instTopologicalSpaceSubtype] O
+hxO : ↑(Ts (⟨0, h0⟩, m₀)) ∈ O
+hψOfix : ∀ x ∈ O, ψ x = x
+R :
+  PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2)
+    (↥(normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) hσ)) E2 ∞
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞
+κ₂' κ₃' e₂ e₃ : ℝ
+A : ℝ → BeltLevel (indexTwoChart F p₂ hk2) ≃ₜ BeltLevel (indexTwoChart F p₂ hk2)
+S : Set (BeltLevel (indexTwoChart F p₂ hk2))
+Fh : CellBoundary 3 × E2 ≃ₜ CellBoundary 3 × E2
+negative : Bool
+ell : ℝ
+Kb : CellBoundary 3 ≃ₜ CellBoundary 3
+Eb : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Kc₂ Kc₃ : CellBoundary 3 ≃ₜ CellBoundary 3
+Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Ec₃ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2
+h2a : √(3 * C₂.scales.b / 4) < κ₂'
+h2b : κ₂' < handleRadius (indexTwoChart F p₂ hk2)
+h3a : handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s < κ₃'
+h3b : κ₃' < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+he₂ : 0 < e₂
+he₃ : 0 < e₃
+hA0 : A 0 = Homeomorph.refl (BeltLevel (indexTwoChart F p₂ hk2))
+hAs : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => (A q.1) q.2
+hAis : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun q => (A q.1).symm q.2
+hSc : IsCompact S
+hSfix : ∀ (t : ℝ), ∀ x ∉ S, (A t) x = x ∧ (A t).symm x = x
+hSO : ∀ x ∈ S, x ∈ beltTubeOpen U g (indexTwoChart F p₂ hk2) ∨ x ∈ Os ∨ ψ.symm x ∈ Os
+hF2 : ∀ (q : CellBoundary 3 × E2), (Fh q).2 = q.2
+hdet : LinearMap.det ↑(normalBlock (↑Γ.toPartialEquiv) 0) ≠ 0
+hBt : ∀ (z : E2), ‖z‖ ≤ e₃ → (normalBlock (↑Γ.toPartialEquiv) 0) z ∈ ξ.target
+hRt : closedBall 0 e₂ ⊆ R.target
+hinc :
+  ∀ (z : E2) (hz : ‖z‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) (m : CellBoundary 3) (N_1 : E2)
+    (hN : ‖N_1‖ < handleRadius (indexTwoChart F p₂ hk2)) (y : CellBoundary 3),
+    ‖z‖ ≤ κ₃' →
+      ‖N_1‖ ≤ κ₂' →
+        ((A 1) (ψ ↑(Ts (⟨z, hz⟩, (Fh (m, z)).1))) =
+            ↑((actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) (⟨N_1, hN⟩, y)) ↔
+          y = ↑ξ.symm.toPartialEquiv ((normalBlock (↑Γ.toPartialEquiv) 0) ((e₃ / κ₃') • z)) ∧
+            m = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂') • N_1)))
+hsb :
+  ActualSignedBeltDisk.signedBeltDiskLaws ξ (normalBlock (↑Γ.toPartialEquiv) 0)
+    (e₃ / κ₃' * (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)) negative ell Kb Eb
+hcap :
+  ActualSignedReferencePairNextSpec.referenceCapLaws
+    (normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) hσ) ξ R ell
+    (e₂ / κ₂' * √(3 * C₂.scales.b / 4)) Kc₂ Kc₃
+hwh : ActualSignedReferencePairNextSpec.wholeHandleCapLaws Kc₂ Kc₃ Ec₂ Ec₃
+hSends : ∀ x ∈ S, ↑x ∉ range ⇑(bottom ↑U) ∧ ↑x ∉ range ⇑(top ↑U)
+sM sP : ℝ
+χ : ℝ → ℝ
+Hc : ℝ → ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+hext :
+  ActualTopologicalCollarExtension.extensionLaws
+    (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+    (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) S A sM sP χ Hc
+hgH : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y ∧ g ((Hc t).symm y) = g y
+hendsH : ∀ (t : ℝ), ∀ y ∈ range ⇑(bottom ↑U) ∪ range ⇑(top ↑U), (Hc t) y = y ∧ (Hc t).symm y = y
+hcenter :
+  ∀ (t : ℝ) (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    (Hc t) ↑x = ↑((A t) x) ∧ (Hc t).symm ↑x = ↑((A t).symm x)
+left✝⁷ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < sM
+left✝⁶ : sM < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+left✝⁵ : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < sP
+left✝⁴ : sP < c₃ - C₃.scales.cut.δ
+left✝³ : Continuous χ
+left✝² : ∀ (h : ℝ), 0 ≤ χ h ∧ χ h ≤ 1
+left✝¹ : ∀ h ∉ Ioo sM sP, χ h = 0
+left✝ :
+  ∃ im ip,
+    sM < im ∧
+      im < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∧
+        c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < ip ∧ ip < sP ∧ ∀ h ∈ Icc im ip, χ h = 1
+hH0 : Hc 0 = Homeomorph.refl ↑(CappedCylinder ↑U)
+right✝ :
+  (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Hc z.1) z.2) ∧
+    (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Hc z.1).symm z.2) ∧
+      (∀ (t : ℝ)
+          (p :
+            ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+              FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+          (Hc t)
+              ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  p) =
+            ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                (p.1, (A (t * χ ↑p.1)) p.2))) ∧
+        (∀ (t : ℝ)
+            (p :
+              ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+                FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+            (Hc t).symm
+                ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                        ⋯).toHomeomorph
+                    p) =
+              ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  (p.1, (A (t * χ ↑p.1)).symm p.2))) ∧
+          (∀ (t : ℝ)
+              (p :
+                ↥(collarInterval (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ×
+                  FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+              χ ↑p.1 = 1 →
+                (Hc t)
+                    ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                            (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                            ⋯).toHomeomorph
+                        p) =
+                  ↑((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                          (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                          ⋯).toHomeomorph
+                      (p.1, (A t) p.2))) ∧
+            IsCompact
+                (ActualTopologicalCollarExtension.support
+                  (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+                  (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯ ⋯).toHomeomorph
+                  sM sP S) ∧
+              ActualTopologicalCollarExtension.support
+                    (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ))
+                    (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                        (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                        ⋯).toHomeomorph
+                    sM sP S ⊆
+                  ↑(collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ)) ∧
+                (∀ (t : ℝ),
+                    ∀
+                      y ∉
+                        ActualTopologicalCollarExtension.support
+                          (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ))
+                          (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                              (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                              ⋯).toHomeomorph
+                          sM sP S,
+                      (Hc t) y = y ∧ (Hc t).symm y = y) ∧
+                  (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U))
+                      (hy :
+                        y ∈
+                          collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ)),
+                      ∃ (hy' :
+                        (Hc t) y ∈
+                          collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                            (c₃ - C₃.scales.cut.δ)),
+                        ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                    ⋯).toHomeomorph.symm
+                              ⟨(Hc t) y, hy'⟩).1 =
+                          ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                    (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                    ⋯).toHomeomorph.symm
+                              ⟨y, hy⟩).1) ∧
+                    (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U))
+                        (hy :
+                          y ∈
+                            collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                              (c₃ - C₃.scales.cut.δ)),
+                        ∃ (hy' :
+                          (Hc t).symm y ∈
+                            collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                              (c₃ - C₃.scales.cut.δ)),
+                          ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                      ⋯).toHomeomorph.symm
+                                ⟨(Hc t).symm y, hy'⟩).1 =
+                            ((flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                      (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                      ⋯).toHomeomorph.symm
+                                ⟨y, hy⟩).1) ∧
+                      ∀ (Z : Set ↑(CappedCylinder ↑U)),
+                        Disjoint Z
+                            (ActualTopologicalCollarExtension.support
+                              (collarOpen ⋯ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃)
+                                (c₃ - C₃.scales.cut.δ))
+                              (flowCollar B₃ (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) hs
+                                  (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃) (c₃ - C₃.scales.cut.δ) ⋯
+                                  ⋯).toHomeomorph
+                              sM sP S) →
+                          ∀ (t : ℝ), ∀ y ∈ Z, (Hc t) y = y ∧ (Hc t).symm y = y
+hgW : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y
+hendsW : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → (Hc t) y = y
+hlevel : ∀ (t : ℝ) (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)), (Hc t) ↑x = ↑((A t) x)
+hκ₃'0 : 0 < κ₃'
+hκ₂'0 : 0 < κ₂'
+he₂le : e₂ / κ₂' * √(3 * C₂.scales.b / 4) ≤ e₂
+T : TwoTubes (BeltLevel (indexTwoChart F p₂ hk2)) (CellBoundary 3) (CellBoundary 3)
+hT₂ :
+  ∀ (N_1 : E2) (y : CellBoundary 3) (h : ‖√(3 * C₂.scales.b / 4) • N_1‖ < handleRadius (indexTwoChart F p₂ hk2)),
+    T.α₂ N_1 y =
+      ↑((Diffeomorph.toHomeomorph (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯))
+          (⟨√(3 * C₂.scales.b / 4) • N_1, h⟩, Kb.symm y))
+hT₃ :
+  ∀ (m : CellBoundary 3) (w : E2)
+    (h :
+      ‖(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w‖ <
+        9 / 8 * handleRadius (indexThreeChart F p₃ hk3)),
+    T.α₃ m w =
+      (ψ.trans (A 1))
+        ↑(Ts.toHomeomorph
+            (⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w, h⟩,
+              (Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • w)).1))
+hTκ :
+  ∀ (w : E2),
+    T.κ w =
+      Kb
+        (↑ξ.symm.toPartialEquiv
+          ((normalBlock (↑Γ.toPartialEquiv) 0)
+            ((e₃ / κ₃' * (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)) • w)))
+hTρ : ∀ (N_1 : E2), T.ρ N_1 = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂' * √(3 * C₂.scales.b / 4)) • N_1))
+hgc : Continuous[instTopologicalSpaceSubtype, _] g
+a₂ : C(ClosedCell 2 × CellBoundary 3, ↑(CappedCylinder ↑U)) :=
+  { toFun := outFace C₂ H₂ p₂ Θ₂ Kb, continuous_toFun := ⋯ }
+hlev₀ :
+  ∀ (p : CellBoundary 3 × ClosedCell 2),
+    g (inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) p) =
+      c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2
+a₃f : CellBoundary 3 × ClosedCell 2 → ↑(CappedCylinder ↑U) :=
+  fun p => (Hc 1) ↑(ψ ⟨inFace C₂ C₃ H₂ L p₃ Θ₃ Fh (Homeomorph.refl ↑(CappedCylinder ↑U)) p, ⋯⟩)
+ha₃c : Continuous[_, instTopologicalSpaceSubtype] a₃f
+ha₃i : Injective a₃f
+a₃ : C(CellBoundary 3 × ClosedCell 2, ↑(CappedCylinder ↑U)) := { toFun := a₃f, continuous_toFun := ha₃c }
+h₂ : ∀ (p : ClosedCell 2 × CellBoundary 3), a₂ p = ↑(T.α₂ (↑p.1) p.2)
+h₃ : ∀ (p : CellBoundary 3 × ClosedCell 2), a₃ p = ↑(T.α₃ p.1 ↑p.2)
+hκ' : ∀ (w : E2), ‖w‖ ≤ 1 → T.κ w = ↑ξ.symm.toPartialEquiv (ell • ActualSignedBeltDisk.signedParameter negative w)
+hρ' : ∀ (N_1 : E2), ‖N_1‖ ≤ 1 → T.ρ N_1 = ↑(↑R.symm.toPartialEquiv ((e₂ / κ₂' * √(3 * C₂.scales.b / 4)) • N_1))
+n : ClosedCell 2
+yy m : CellBoundary 3
+w : ClosedCell 2
+a✝ : T.lam ≤ ‖↑(m, w).2‖
+⊢ False
+failed
+### exit=1 reason=None peak=4.84GB time=75.7s
