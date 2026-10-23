@@ -1,0 +1,3 @@
+# CX-ACTUAL-ORIGINAL-ADAPTED-STATIONARY-ASSEMBLY
+Owner: Codex relative_three_stage_next. Exclusive this scope.
+Original root dispatch: consume ee9bcea733 same original c/J primitive and new original open-domain / native column transport suppliers. Construct actual source-local adapted D0 and its cleaned stationary chart, retaining same full d205 original witnesses and outputs. No added arbitrary D0, clean3, smooth-domain or BoundaryAgreement terminal input. Original explicit RichBoundaryGeometry/ProtectedGenericDisk remain. No foreign writes, model launches, supplier rebuild or staging before root window. Freeze exact targets, raw/owned std3 safety and source/receipt pins.
