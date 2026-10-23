@@ -32,3 +32,7 @@ Use existing ordinary Lean4.35 build wrapper, finite per-build watchdog, owned s
 After this exact chart is delivered the next distinct obligation is restriction of reference cp3 followed by conjugation and identity extension using LB-2 frontier and cp3 off-support/lower-face laws. Keep that proof as an explicit next task, not a false claim that chart implies full W product. No original theorem completion claim.
 
 References: actual_pair_lower_block Target251–335, Proof, HANDOFF; reference_23_pair_model/source/ReferencePairModelTarget.lean:73–83; existing whole3 realized pairG. Report any true spec conflict with exact type and a minimal correction.
+
+## Codomain clarification from completed LB-2 assembly review
+
+Review a28aaba9881658df533f463d8d34cacb8f58acd8 is PASS_WITH_SCOPE; it does not block this chart task. The later restricted cp3 maps the placed union Z to the placed lower block. It is not a self-homeomorphism Z≃Z. State the correct destination before a future relative outside extension. This clarification does not change the current frozen chart obligation.

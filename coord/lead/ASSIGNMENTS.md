@@ -1,3 +1,17 @@
+# Recovery observation — 2026-10-23T15:25:56.561085+00:00
+
+Checkpoint docs/CHECKPOINT_DECISION_20261023.md now includes original-parent collar68ce13097, actual seam1029549e (host-sealed exact author bytes after quota error), and Claude boxed chartc6e27d7c6/handoff4b6a62e31. Extra26 final receipts, no new rebuild. Two Codex child agents returned provider usage-limit errors; do not report continuous healthy parallel execution. No bypass/paid fallback. Claude proof is delivered; successor not yet actually started. Full theorem/CH/DET/cancellation/product OPEN.
+
+---
+
+# Current fixed checkpoint — 2026-10-23T12:15:20.699832+00:00
+
+Read docs/CHECKPOINT_DECISION_20261023.md; latest fixed evidence refresh-1210Z. Three newly sealed packages /20 final author receipts: Codex actual Stage successor1ad4c5ef and corrected child6f5c155a; Claude LB2a7f85f435, scoped reviewa28aaba98. Full theorem, infinite Casson/DET/actual cancellation/SAME-W product remain OPEN. No overall/model percentages. Existing old finite multi-block C0 atlas is real; current explicit/corrected Stage transport, smooth and prescribed framing remain gaps.
+
+Claude next boxed chart actually ACKf27c6ef24; A parent collar author gate passed/seal underway, B actual two-sided neighborhood implementing; root checkpoint, C bounded reuse review completed. DeepSeek no new confirmed proof call. Preserve live writers/WIP; no new processes or push for checkpoint.
+
+---
+
 # Latest bounded checkpoint disposition — 2026-10-23
 
 A/B exact scopes finished and committed (e881d219a / 5841c7d05); C source investigation submitted (f3e47bd2), no new proof. Root successor identity remains IN_PROGRESS at partial checkpoint4c8f67cd2, exact RESUME path in task registry. Claude LB-2 current ACK/freeze0a9ffd7a8/cbeb05a6a, preserve active author. No new DeepSeek invocation. No new whole-Stage SDR dispatch: original4.4 proof does not explicitly consume it; upstream4.3 requires stronger geometric data. Proposed original-seam chart in C/NEXT_LEAF.md is not a claimed proof or automatic assignment. Read docs/CHECKPOINT_DECISION_20261023.md for review request and evidence levels.
