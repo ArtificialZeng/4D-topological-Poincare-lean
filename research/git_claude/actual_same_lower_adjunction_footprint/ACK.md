@@ -1,0 +1,28 @@
+# ACK — CL-ACTUAL-SAME-LOWER-ADJUNCTION-FOOTPRINT
+
+- **Contract.** Integration `5fde5f214c6f07b2ad58c493ca0c3af0a0231537`, `coord/lead/tasks/CL-ACTUAL-SAME-LOWER-ADJUNCTION-FOOTPRINT/TASK.md`. It was received and read by the Claude-Q author.
+- **Spec and review.** Codex-desk `b22746c6b0ab836515fd44012c8132cd7db0583d`, `research/git_codex/actual_same_flow_fived_pullback_review/`, read only. That directory is clean at that commit.
+- **Frozen targets.** Both are byte-identical in the integration task directory and the review packet:
+  - `SameLowerAdjunctionTarget.lean`, sha256 `e109e5792d8f222a90bbaca647cf8d270785b87e1328396eeaa8a7c591afd9c4` (review receipt `SameLowerAdjunctionTarget-002`);
+  - `OriginalLowerAdjunctionTarget.lean`, sha256 `c710552a534fa67458740210b03305c0b4e0d52e81e0bb5fb13ff5bd3eda0e59` (review receipt `OriginalLowerAdjunctionTarget-001`).
+- **Both targets are OPEN**: `sameLowerAdjunctionTarget` and the FULL `originalLowerAdjunctionTarget`.
+- **Consumed, not redone.**
+  - The same-flow pullback `4fba70f19`/`1cfdaee25` (review PASS `b22746c6b`).
+  - `ActualReferenceRelativeAdjunction.sameActualBaseAdjunction`.
+  - `ActualReferenceFaceUnionProof.inFace` and its lemmas.
+- **Scope.** NEW exclusive `research/git_claude/actual_same_lower_adjunction_footprint/`, worktree `claude-q`, branch `agent/claude-q`.
+- **Plan.**
+  - **Helper.**
+    - `sameActualBaseAdjunction` is applied ONCE on the SAME `C₂`/`C₃`/`H₂`/`L` and the supplied `Hc`, giving ONE `B`/`Φ` with all cell and lower formulas.
+    - The lower footprint equivalence restricts the SAME `pb.equiv` along the SAME `H₂`; `pb.lower_iff` controls the model side.
+    - `faceCoordinates` is an explicit homeomorphism of the WHOLE incoming face: `Θ₃`, then the fibre-preserving inverse of `Fh`, then division by the original positive `κ₃`. It satisfies the two exact pointwise equations.
+    - For EVERY original `q`, the literal `C₃.scales.cut.attaching` is rewritten to `a₃ (faceCoordinates q)`. Then `pb.whole_original_marks` and the `Q` law give the `φ3` value.
+  - **Original.**
+    - Derived from the proved `originalFiveDPullbackTarget_holds` with the SAME witnesses.
+    - The helper's `a₃ = inFace` law is read off the literal original formula (proof-irrelevant membership witnesses); a replay is used only if a definitional face formula proves inaccessible.
+  - Then raw consumers (including a projection back to the old target) and an owned std3/safety gate, preserving every attempt.
+- **Boundaries.**
+  - N5, the global relative extension and actual cancellation stay OPEN.
+  - The inherited N5 singleton stays an explicit premise.
+  - No new success premise.
+  - No push, no foreign write, no new model or session, no account/payment/security change.
