@@ -1,0 +1,7 @@
+# CX-FIXED-COMMON-CLEARED-BOUNDARY-NEXT
+
+Owner Codex relative_three_stage_next. Root approved this exact successor after the bounded supplier inspection: retain the original signed local geometry and B, give alpha with the original round-coordinate identity and one fixed cleared map, then consume its genuine BoundaryAgreement and interior disjointness to produce actual native BoundaryData without choosing another clearing. The family theorem may project these two geometric properties at each index; family preparation itself is not assumed proved.
+
+Exclusive scope is this directory. No supplier/foreign edits, model dispatch, UI or push. No staging without the CD index grant. Reuse given-cleared OriginalNativeCleanColumnsMain, whole-boundary chart from fixed B, actual half-disk image transport, and root 1fc369's genuine geometric assembly. C owns the common ambient agreement neighborhood, root the protected family clearing, and A finite source neighborhoods; do not duplicate them. Do not add a successful chart, normal collar, BoundaryData or Whitney operation as a terminal assumption.
+
+Freeze the exact target before Core; retain original disk and same moving sphere, cM source and literal reflected source chart inverse; build raw, full owned std3/safety audit and record failed compiles. This discharges the repeated-cleared-choice bottleneck, not all finite-family geometry, embedded Whitney disks or DET.
