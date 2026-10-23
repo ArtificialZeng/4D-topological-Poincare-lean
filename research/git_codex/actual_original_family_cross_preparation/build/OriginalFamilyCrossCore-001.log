@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:66:34: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:66:10: error: Type mismatch: After simplification, term
+  hcombined
+ has type
+  IsOpen (V k ∩ W) ∧
+    ⇑planeCoordinates ⁻¹' frontier lens ⊆ V k ∩ W ∧
+      V k ∩ W ⊆ ⇑planeCoordinates ⁻¹' interior (B k).K ∧
+        V k ∩ W ⊆ ⇑planeCoordinates ⁻¹' interior Bk.K ∧
+          EqOn Bk.beta (B k).beta (V k ∩ W) ∧
+            RelativeReplacement (B k).beta Bk.beta (⇑planeCoordinates ⁻¹' interior lens \ closure (V k ∩ W))
+but is expected to have type
+  IsOpen (update V k (V k ∩ W) k) ∧
+    ⇑planeCoordinates ⁻¹' frontier lens ⊆ update V k (V k ∩ W) k ∧
+      update V k (V k ∩ W) k ⊆ ⇑planeCoordinates ⁻¹' interior (B k).K ∧
+        update V k (V k ∩ W) k ⊆ ⇑planeCoordinates ⁻¹' interior (update Bcur k Bk k).K ∧
+          EqOn (update Bcur k Bk k).beta (B k).beta (update V k (V k ∩ W) k) ∧
+            RelativeReplacement (B k).beta (update Bcur k Bk k).beta
+              (⇑planeCoordinates ⁻¹' interior lens \ closure (update V k (V k ∩ W) k))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:71:28: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:71:10: error: Type mismatch: After simplification, term
+  hnewAvoid j hij
+ has type
+  Disjoint (Bk.beta '' ⇑planeCoordinates ⁻¹' lens) (range ⇑(circleMap (A j).arcs.pair))
+but is expected to have type
+  Disjoint ((fun a_1 => (update Bcur k Bk k).beta a_1) '' ⇑planeCoordinates ⁻¹' lens)
+    (range ⇑(circleMap (A j).arcs.pair))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:75:23: error(lean.unknownIdentifier): Unknown identifier `k`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:76:28: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:76:10: error: Type mismatch: After simplification, term
+  hnewPairs j hij
+ has type
+  {p | p.1 ∈ ⇑planeCoordinates ⁻¹' lens ∧ p.2 ∈ ⇑planeCoordinates ⁻¹' lens ∧ Bk.beta p.1 = (Bcur j).beta p.2}.Finite
+but is expected to have type
+  {p |
+      p.1 ∈ ⇑planeCoordinates ⁻¹' lens ∧
+        p.2 ∈ ⇑planeCoordinates ⁻¹' lens ∧ (update Bcur i Bk i).beta p.1 = (update Bcur i Bk j).beta p.2}.Finite
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:78:30: error(lean.unknownIdentifier): Unknown identifier `Function.update_same`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_cross_preparation/source/OriginalFamilyCrossCore.lean:78:12: error: Type mismatch: After simplification, term
+  finite_parameter_pairs_swap Bk.beta (Bcur i).beta (⇑planeCoordinates ⁻¹' lens) (hnewPairs i (Ne.symm hij))
+ has type
+  {p | p.1 ∈ ⇑planeCoordinates ⁻¹' lens ∧ p.2 ∈ ⇑planeCoordinates ⁻¹' lens ∧ (Bcur i).beta p.1 = Bk.beta p.2}.Finite
+but is expected to have type
+  {p |
+      p.1 ∈ ⇑planeCoordinates ⁻¹' lens ∧
+        p.2 ∈ ⇑planeCoordinates ⁻¹' lens ∧ (Bcur i).beta p.1 = (update Bcur j Bk j).beta p.2}.Finite
