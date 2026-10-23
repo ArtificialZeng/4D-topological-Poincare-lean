@@ -1,0 +1,93 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:11:4: error: `dsimp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:9:58: error: unsolved goals
+case e'_9
+t : ℝ
+⊢ 1 - 2 * t = 1 * (1 - t) + t * (0 - 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:13:82: error: unsolved goals
+case e'_8
+t u : ℝ
+⊢ (fun t =>
+      1 + t * Real.sin (u * (1 / 2)) * (-3 / 4) - t ^ 2 * 6 + t ^ 2 * Real.sin (u * (1 / 2)) * (15 / 4) + t ^ 3 * 4 +
+          t ^ 3 * Real.sin (u * (1 / 2)) * (-5 / 2) +
+        Real.sin (u * (1 / 2)) * (-1 / 4)) =
+    (((-((fun x => 1) * fun y => y * 2) + (fun x => 1) * fun y => y * 2 - y ^ 2 * 2) -
+            (fun x => 1) * fun y =>
+              Real.sin (u * (1 / 2)) * (1 / 4) + Real.sin (u * (1 / 2)) * y * (5 / 4) +
+                Real.sin (u * (1 / 2)) * y ^ 2 * (-5 / 4)) +
+          (fun x => 1) ^ 2 -
+        (fun y => y * 2) * fun y => y * 2 - y ^ 2 * 2) +
+      (fun y => y * 2) * fun y =>
+        Real.sin (u * (1 / 2)) * (1 / 4) + Real.sin (u * (1 / 2)) * y * (5 / 4) +
+          Real.sin (u * (1 / 2)) * y ^ 2 * (-5 / 4)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:19:82: error: unsolved goals
+case e'_8
+t u : ℝ
+⊢ (fun t => hump t * Real.cos (u * (1 / 2)) * (3 / 4) - hump t ^ 2 * u * 4 + Real.cos (u * (1 / 2)) * (1 / 4)) =
+    (fun y => Real.cos (u * (1 / 2)) * (1 / 4) + Real.cos (u * (1 / 2)) * hump y * (3 / 4)) - fun y =>
+      u * hump y ^ 2 * 4
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:27:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:27:46: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:29:82: error: unsolved goals
+case e'_8
+t u : ℝ
+⊢ (fun u => hump t * Real.cos (u * (1 / 2)) * (3 / 4) - hump t ^ 2 * u * 4 + Real.cos (u * (1 / 2)) * (1 / 4)) =
+    (fun y => hump t * Real.cos (y * (1 / 2)) * (3 / 4) + Real.cos (y * (1 / 2)) * (1 / 4)) - fun y =>
+      hump t ^ 2 * y * 4
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:42:64: error: Application type mismatch: The argument
+  gammaX_derivT t u
+has type
+  HasDerivAt (fun t => gammaX t u) (dxT t u) t
+but is expected to have type
+  HasDerivAt (⇑Complex.reCLM ∘ (fun p => gamma p.1 p.2) ∘ fun x => (id x, u)) (dxT t u) t
+in the application
+  HasDerivAt.unique (HasFDerivAt.comp_hasDerivAt t (ContinuousLinearMap.hasFDerivAt Complex.reCLM) h)
+    (gammaX_derivT t u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:43:59: error: Application type mismatch: The argument
+  gammaY_derivT t u
+has type
+  HasDerivAt (fun t => gammaY t u) (dyT t u) t
+but is expected to have type
+  HasDerivAt (⇑Complex.imCLM ∘ (fun p => gamma p.1 p.2) ∘ fun x => (id x, u)) (dyT t u) t
+in the application
+  HasDerivAt.unique (HasFDerivAt.comp_hasDerivAt t (ContinuousLinearMap.hasFDerivAt Complex.imCLM) h)
+    (gammaY_derivT t u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:50:64: error: Application type mismatch: The argument
+  gammaX_derivU t u
+has type
+  HasDerivAt (fun u => gammaX t u) (dxU t u) u
+but is expected to have type
+  HasDerivAt (⇑Complex.reCLM ∘ (fun p => gamma p.1 p.2) ∘ Prod.mk t) (dxU t u) u
+in the application
+  HasDerivAt.unique (HasFDerivAt.comp_hasDerivAt u (ContinuousLinearMap.hasFDerivAt Complex.reCLM) h)
+    (gammaX_derivU t u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:51:59: error: Application type mismatch: The argument
+  gammaY_derivU t u
+has type
+  HasDerivAt (fun u => gammaY t u) (dyU t u) u
+but is expected to have type
+  HasDerivAt (⇑Complex.imCLM ∘ (fun p => gamma p.1 p.2) ∘ Prod.mk t) (dyU t u) u
+in the application
+  HasDerivAt.unique (HasFDerivAt.comp_hasDerivAt u (ContinuousLinearMap.hasFDerivAt Complex.imCLM) h)
+    (gammaY_derivU t u)

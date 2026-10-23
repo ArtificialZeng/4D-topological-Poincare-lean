@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideStripMain.lean:57:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (phaseBase negative ∘ ⇑planarProjection + ⇑last) p
+in the target expression
+  (fderiv ℝ (fun x => phaseBase negative (planarProjection x) + last x) p) v = 0
+
+negative : Bool
+p v : Coordinates
+ht : p.1 ∈ Icc 0 1
+hu : |p.2.1| ≤ BoundaryPeriodicLocal.gap / 2
+hg : DifferentiableAt ℝ planarMap (planarProjection p)
+hbase : DifferentiableAt ℝ (fun x => gamma x.1 x.2.1) p
+ha : DifferentiableAt ℝ (fun p => BoundaryPeriodicFamily.normalAngle negative p.1 p.2.1 p.2.2) p
+hr : DifferentiableAt ℝ (fun x => normalRadius) p
+hphase : DifferentiableAt ℝ (fun p => ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative p.1 p.2.1 p.2.2))) p
+hnormal :
+  DifferentiableAt ℝ
+    (fun x => normalRadius • ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative x.1 x.2.1 x.2.2))) p
+hz :
+  ((fderiv ℝ (fun x => gamma x.1 x.2.1) p).prod
+        (fderiv ℝ (fun x => normalRadius • ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative x.1 x.2.1 x.2.2)))
+          p))
+      v =
+    0
+hsecond :
+  (((fderiv ℝ (fun x => gamma x.1 x.2.1) p).prod
+          (fderiv ℝ
+            (fun x => normalRadius • ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative x.1 x.2.1 x.2.2))) p))
+        v).2 =
+    0.2
+hfirst : (fderiv ℝ planarMap (planarProjection p) ∘SL planarProjection) v = 0
+hpr : planarProjection v = 0
+hb : DifferentiableAt ℝ (phaseBase negative) (planarProjection p)
+last : Coordinates →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ContinuousLinearMap.snd ℝ ℝ (ℝ × ℝ)
+hd :
+  HasFDerivAt (phaseBase negative ∘ ⇑planarProjection + ⇑last)
+    (fderiv ℝ (phaseBase negative) (planarProjection p) ∘SL planarProjection + last) p
+hangle : (fderiv ℝ (fun x => phaseBase negative (planarProjection x) + last x) p) v = 0
+⊢ v = 0

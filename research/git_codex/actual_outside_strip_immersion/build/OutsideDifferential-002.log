@@ -1,0 +1,42 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:9:58: error: unsolved goals
+case e'_8
+t : ℝ
+⊢ hump = (id * fun x => 1) - id ^ 2
+
+case e'_9
+t : ℝ
+⊢ 1 - 2 * t = 1 * ((fun x => 1) - id) t + id t * (0 - 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:18:46: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:24:41: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:27:82: error: unsolved goals
+case e'_8
+t u : ℝ
+⊢ (fun u => gammaX t u) = fun y =>
+    1 - t * 2 - t * hump t * 4 + t * hump t * Real.sin (y * (1 / 2)) * (5 / 2) + t * Real.sin (y * (1 / 2)) * (1 / 2) +
+          hump t * 2 +
+        hump t * Real.sin (y * (1 / 2)) * (-5 / 4) +
+      Real.sin (y * (1 / 2)) * (-1 / 4)
+
+case e'_9
+t u : ℝ
+⊢ dxU t u = (1 - 2 * t) * (0 - (portRadius + 5 * portRadius * hump t) * (Real.cos (id u / 2) * (1 / 2)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:37:41: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_strip_immersion/source/OutsideDifferential.lean:60:32: warning: This simp argument is unused:
+  id_eq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, Complex.reCLM_apply, Complex.imCLM_apply, gamma_re, gamma_im] at hx hy
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
