@@ -1,3 +1,9 @@
+# Compact-piece replacement proved; actual extension underway — 2026-10-23T16:21:42.611115+00:00
+
+Codex proof78c953c06/handoffa5ff4414e: compact-piece exterior replacement with both directions continuous, no global-ambient compactness assumption; five final receipts/ALL9/std3/safety/exactraw/zero warnings. New exclusive root actual_pair_exterior_replacement consumes SAME original X1 and placedCP3; full original target generated, Def001 compiled, Target build active. Claude actual X1 Main001 exit0 at16:18:29Z, full gate/projections still author work; existing session genuinely running, no permission wait or duplicate dispatch. No new DeepSeek call or provider-limit retry. X3 lower identification/X4 ends, embedded Whitney/DET, infinite Casson and SAME-W product remain OPEN; no overall completion percentages.
+
+---
+
 # Original placed CP3 consumer closed — 2026-10-23T16:00:45.619503+00:00
 
 Codex proof59e40b830/handoffff4207a78: full original same-witness raw consumer, actual union→SAME placed lower block,9 final/ALL82/std3/safety/zero warnings. Inherited ψ/Ψ/only-cell/gap remain; exterior/actual cancellation/DET/CH/SAME-W product OPEN. Claude bounded assessment8c57440e6 received; original-proof cutoff and unsupported global-X compactness corrected. Claude actual X1 task CL-ACTUAL-PAIR-EXTERIOR-OPEN sent and running (reads observed), root new X2 compact_piece_replacement Target compiled/implementation next. Existing two child quota errors preserved, no retry/bypass; DeepSeek no new call. Checkpoint updated refresh-1600Z; no completion percentages.
