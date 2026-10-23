@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T21:58:23.238860+00:00
+
+- CX-ACTUAL-FINITE-INTERIOR-SMOOTH-ATLAS SUBMITTED0464d6044/235286524; do not duplicate.
+- CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC reportde7e33b7b/revisiond64b094c4 delivered; existing author, handoff pending latest read.
+- CL-ACTUAL-SEAM-CORNER-LOCUS READY exact successor for same Claude author, not yet actually sent or started.
+- Prior provider-limited Codex authors and DeepSeek WIP/counts preserved; no fresh call.
+
+---
+
 # Current assignments — 2026-10-23T21:46:00.925157+00:00
 
 - CX-ACTUAL-NORMAL-PRODUCT-BOUNDARY: SUBMITTED9d285a504/6650ae7ca; exact physical-boundary target closed; do not duplicate.
