@@ -1,0 +1,11 @@
+# Same original prepared disk, cleared map and boundary chart
+
+AUTHOR_VERIFIED only when VERIFICATION.json and final audit pass. Original Freedman/Poincare theorem incomplete.
+
+The full original consumer calls c5d6578e0 once, keeping Bnew, alpha, delta, g and every original preparation output. It invokes c66fc3255 on precisely that Bnew. The complete boundary/interior image equalities198d0b69c transfer the cleared original interior and identify the compact boundary. The chart is restricted into the very neighborhood derived from that same g's BoundaryAgreement, giving a uniform positive normal radius, complete all-source fibers, and range membership equality throughout its image. No second independently selected g, beta, or chart-success premise appears in the original telescope.
+
+The original RichBoundaryGeometry, ProtectedGenericDisk, source arcs, sphere data and other geometric inputs are still required. This is not derivation from the final Poincare hypotheses. The chart is a free normal chart, not automatically adapted to the prescribed Whitney frame or stationary/moving sheets. The full-disk zero equation is an identity of a representative, not membership of the whole disk in the chart's source. No embedding, ambient isotopy, full BoundaryData, geometric dual, DET, infinite Casson standardness or actual handle cancellation follows yet.
+
+The next real consumer needs the correct source-arc parameterization and actual adapted sheet equations. The original stationary sphere follows the lens diameter while the historical band model uses its curved side; image equality alone cannot justify swapping them. An independent author is deriving original complete arc fibers and a faithful next specification. Another author supplies native open-band gluing restricted to genuine chart domains.
+
+Verification: frozen Target001 before Core; Core001/Main001 actual exit0. Raw001 failed because mechanical expansion renamed the named parameter I as sphereComplexModel; Raw002 repairs that spelling, without changing the frozen target, and passes std3. The failed compiler-generated sorryAx output is preserved as failed evidence, not accepted. Final all-owned audit and source-bound receipts are recorded in VERIFICATION.json. No reference-bank rebuild or external push.
