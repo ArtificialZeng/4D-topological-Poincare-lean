@@ -2,7 +2,7 @@
 
 - CX-ACTUAL-CORRECTED-SEAM-IMMERSION SUBMITTED17de6e6a4/e79945b96; exact full geometry+rank candidate supplied, do not duplicate.
 - CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES SUBMITTEDad9765a2d/da011ceff; same original geometry consumed.
-- CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW READY; bounded review of root bodies, not yet sent, existing Claude session only.
+- CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW IN_PROGRESS; actual existing UI Message66, explicit textual ACK/contract and source reads/running; Git ACK not yet verified.
 - Root next true consumer: full same-object Stage PS/corner compatibility and specified Kirby reference framing; no arbitrary zero-frame substitution or repetition of finite topological MC.
 
 ---
