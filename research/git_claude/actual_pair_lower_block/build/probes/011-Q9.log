@@ -1,0 +1,81 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pair_lower_block
+@[reducible] def Poincare4D.AllStrataCommonCut.cellSpace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} →
+                  (F : ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    (c : ℝ) → AllStrataCommonCut.Index F c → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c x =>
+  match x with
+  | Sum.inl p => DifferentialGeometry.Topology.Handle.StandardHandle (F.interior.k ↑p) (5 - F.interior.k ↑p)
+  | Sum.inr (Sum.inl p) => HCCommonEndCutContract.BottomCell F c p
+  | Sum.inr (Sum.inr p) => HCCommonEndCutContract.TopCell F c p
+def Poincare4D.AllStrataCommonCut.onFace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} →
+                  (F : ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    (c : ℝ) → (i : AllStrataCommonCut.Index F c) → AllStrataCommonCut.cellSpace F c i → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c x x_1 =>
+  match x, x_1 with
+  | Sum.inl p, q => ‖↑q.1‖ = 1
+  | Sum.inr (Sum.inl p), q => ‖↑q.1.1‖ = 1
+  | Sum.inr (Sum.inr p), q => ‖↑q.1.1‖ = 1
+@[reducible] def DifferentialGeometry.Topology.ClosedCell : ℕ → Type :=
+fun n => { x // ‖x‖ ≤ 1 }
+@[reducible] def Poincare4D.Euclidean4 : Type :=
+EuclideanSpace ℝ (Fin 4)
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.E2 : Type :=
+EuclideanSpace ℝ (Fin 2)
+Q9.lean:14:8: error(lean.unknownIdentifier): Unknown constant `Homeomorph.ofIsEmbedding`
+@ContinuousLinearEquiv.ofFinrankEq : {𝕜 : Type u_1} →
+  [hnorm : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst : AddCommGroup E] →
+        [inst_1 : Module 𝕜 E] →
+          [inst_2 : TopologicalSpace E] →
+            [IsTopologicalAddGroup E] →
+              [ContinuousSMul 𝕜 E] →
+                {F : Type u_3} →
+                  [inst_5 : AddCommGroup F] →
+                    [inst_6 : Module 𝕜 F] →
+                      [inst_7 : TopologicalSpace F] →
+                        [IsTopologicalAddGroup F] →
+                          [ContinuousSMul 𝕜 F] →
+                            [CompleteSpace 𝕜] →
+                              [T2Space E] →
+                                [T2Space F] →
+                                  [FiniteDimensional 𝕜 E] →
+                                    [FiniteDimensional 𝕜 F] → Module.finrank 𝕜 E = Module.finrank 𝕜 F → E ≃L[𝕜] F
+@ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜]
+  {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] (x : M),
+  I.IsInteriorPoint x ↔ ¬I.IsBoundaryPoint x
+@continuousOn_extChartAt_symm : ∀ {𝕜 : Type u_1} {E : Type u_2} {M : Type u_3} {H : Type u_4}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M] {I : ModelWithCorners 𝕜 E H} [inst_5 : ChartedSpace H M]
+  (x : M), ContinuousOn (↑(extChartAt I x).symm) (extChartAt I x).target
+@extChartAt_to_inv : ∀ {𝕜 : Type u_1} {E : Type u_2} {M : Type u_3} {H : Type u_4} [inst : NontriviallyNormedField 𝕜]
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M]
+  {I : ModelWithCorners 𝕜 E H} [inst_5 : ChartedSpace H M] (x : M), ↑(extChartAt I x).symm (↑(extChartAt I x) x) = x
+@Equiv.apply_ofInjective_symm : ∀ {α : Sort u_1} {β : Type u_2} {f : α → β} (hf : Function.Injective f)
+  (b : ↑(Set.range f)), f ((Equiv.ofInjective f hf).symm b) = ↑b
+@Continuous.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [CompactSpace X] [T2Space Y] {f : X → Y},
+  Continuous f → Function.Injective f → Topology.IsClosedEmbedding f
+@AllStrataCommonCut.CutFamily.cellMap_embedding : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}
+  {F : ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : AllStrataCommonCut.CutFamily F c ε)
+  (i : AllStrataCommonCut.Index F c), Topology.IsClosedEmbedding (T.cellMap i)
+### exit=1 reason=None peak=3.75GB time=8.9s

@@ -1,0 +1,10 @@
+import LowerAttachingConfiguration
+open Poincare4D
+#print Poincare4D.ActualIsolatedCriticalValueGap.AdjacentGap
+#check @Poincare4D.CappedBoundary.boundary_eq_ends
+#check @AllStrataCommonCut.CutFamily.interior_cell_avoids_ends
+#check @extChartAt_target_mem_nhds'
+#check @ModelWithCorners.isInteriorPoint_iff
+#check @isOpen_extChartAt_target
+#check @Poincare4D.ActualAttachingHandleReparam.attachingRegion
+#print DifferentialGeometry.Topology.Handle.attachingRegion

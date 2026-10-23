@@ -1,0 +1,28 @@
+Q6.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualIsolatedCriticalValueGap.AdjacentGap`
+@CappedBoundary.boundary_eq_ends : ∀ {E : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {X : Type u_1} [inst_2 : TopologicalSpace X] [inst_3 : ChartedSpace E X] (U : TopologicalSpace.Opens X),
+  ModelWithCorners.boundary ↑(ProperCobordism.CappedCylinder ↑U) =
+    Set.range ⇑(ProperCobordism.bottom ↑U) ∪ Set.range ⇑(ProperCobordism.top ↑U)
+@AllStrataCommonCut.CutFamily.interior_cell_avoids_ends : ∀ {P : Type} [inst : TopologicalSpace P]
+  [inst_1 : ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ} {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}
+  {F : ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : AllStrataCommonCut.CutFamily F c ε)
+  (p : AllStrataCommonCut.InteriorAt c) (q : AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+  T.cellMap (Sum.inl p) q ∉ Set.range ⇑(ProperCobordism.bottom ↑U) ∪ Set.range ⇑(ProperCobordism.top ↑U)
+@extChartAt_target_mem_nhds' : ∀ {𝕜 : Type u_1} {E : Type u_2} {M : Type u_3} {H : Type u_4}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M] {I : ModelWithCorners 𝕜 E H} [inst_5 : ChartedSpace H M]
+  [I.Boundaryless] {x : M} {y : E}, y ∈ (extChartAt I x).target → (extChartAt I x).target ∈ nhds y
+@ModelWithCorners.isInteriorPoint_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {x : M},
+  I.IsInteriorPoint x ↔ ↑(extChartAt I x) x ∈ interior (extChartAt I x).target
+@isOpen_extChartAt_target : ∀ {𝕜 : Type u_1} {E : Type u_2} {M : Type u_3} {H : Type u_4}
+  [inst : NontriviallyNormedField 𝕜] [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  [inst_3 : TopologicalSpace H] [inst_4 : TopologicalSpace M] {I : ModelWithCorners 𝕜 E H} [inst_5 : ChartedSpace H M]
+  [I.Boundaryless] (x : M), IsOpen (extChartAt I x).target
+Q6.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualAttachingHandleReparam.attachingRegion`
+def DifferentialGeometry.Topology.Handle.attachingRegion : (k l : ℕ) →
+  Set (DifferentialGeometry.Topology.Handle.StandardHandle k l) :=
+fun k l => {p | ‖↑p.1‖ = 1}
+### exit=1 reason=None peak=4.36GB time=15.4s

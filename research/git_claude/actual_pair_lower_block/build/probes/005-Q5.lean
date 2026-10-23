@@ -1,0 +1,8 @@
+import LowerAttachingConfiguration
+open Poincare4D
+#print ProperCobordism.CappedCylinder
+#print NativeComparisonTransport.nativeModel
+#check @Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily
+#print DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+#check @ActualRegularMiddleLevelSmooth.FullLevel
+#check @Poincare4D.RegularLevelSmoothTransport.bandLevelChartedSpace

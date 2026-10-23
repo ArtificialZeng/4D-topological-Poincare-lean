@@ -1,0 +1,22 @@
+import ActualSmoothLevelTransport
+import StandardPairModelTarget
+import Poincare4D.Freedman.Proper.CappedBoundary
+import AllStrataEndTrace
+import CappedComparisonLocalFields
+import DifferentialGeometry.External.ClassificationOfSurfaces.Topology.InvarianceOfDomain
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open Poincare4D
+#print AllStrataCommonCut.cellSpace
+#print AllStrataCommonCut.onFace
+#print DifferentialGeometry.Topology.ClosedCell
+#print Euclidean4
+#print Geometric23Cancellation.StandardPair.E2
+#check @Homeomorph.ofIsEmbedding
+#check @ContinuousLinearEquiv.ofFinrankEq
+#check @ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint
+#check @continuousOn_extChartAt_symm
+#check @extChartAt_to_inv
+#check @Equiv.apply_ofInjective_symm
+#check @Continuous.isClosedEmbedding
+#check @AllStrataCommonCut.CutFamily.cellMap_embedding
+example {P : Type} [TopologicalSpace P] [T2Space P] (U : Set P) : T2Space (ProperCobordism.CappedCylinder U) := inferInstance

@@ -1,0 +1,47 @@
+@radialBandTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] [T2Space P] {U : TopologicalSpace.Opens P}
+  {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}, radialBandTarget
+def Poincare4D.ActualFreeFaceLevelIsotopy.radialBandTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} → {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U} {g}
+    {f₀} {f₁} {u v} {N} =>
+  ∀ (A₀ : CountableMorseSupplier.OriginalMorseData U g f₀ f₁) (F : ProperJointHandles.JointFamily U g f₀ f₁ u v N)
+    (c : ℝ) (p : AllStrataCommonCut.InteriorAt c) (hk2 : F.interior.k ↑p = 2) (lo hi h₀ κ : ℝ)
+    (hreg :
+      ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Icc lo hi →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x)
+    (hB :
+      ∀ (x : P),
+        f₀ x ∈ Set.Icc lo hi →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x)
+    (hT :
+      ∀ (x : ↥U),
+        f₁ x ∈ Set.Icc lo hi →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x),
+    c < lo →
+      lo < h₀ →
+        h₀ ≤ c + ProperMorseHandleAttachment.handleRadius (indexTwoChart F p hk2) ^ 2 / 2 →
+          c + ProperMorseHandleAttachment.handleRadius (indexTwoChart F p hk2) ^ 2 / 2 < hi →
+            0 < κ →
+              κ < ProperMorseHandleAttachment.handleRadius (indexTwoChart F p hk2) →
+                ∃ B,
+                  ∀ (n : EuclideanSpace ℝ (Fin 2)) (y : EuclideanSpace ℝ (Fin (5 - 2))),
+                    ‖n‖ ≤ κ →
+                      ‖y‖ = 1 →
+                        ∀ (h τ : ℝ),
+                          h ∈
+                              Set.Icc h₀
+                                (c + ProperMorseHandleAttachment.handleRadius (indexTwoChart F p hk2) ^ 2 / 2) →
+                            h - τ ∈
+                                Set.Icc h₀
+                                  (c + ProperMorseHandleAttachment.handleRadius (indexTwoChart F p hk2) ^ 2 / 2) →
+                              B.dynamics.flow (radialBandPoint (indexTwoChart F p hk2) n y h) τ =
+                                radialBandPoint (indexTwoChart F p hk2) n y (h - τ)
+### exit=0 reason=None peak=4.37GB time=11.1s

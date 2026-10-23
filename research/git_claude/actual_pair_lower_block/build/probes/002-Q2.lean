@@ -1,0 +1,6 @@
+import LowerAttachingConfiguration
+open Poincare4D Poincare4D.FiniteCommonCriticalAttachments Poincare4D.ActualJointRoundingContract
+open Poincare4D.RegularLevelSmoothTransport Poincare4D.ActualRegularMiddleLevelBoundary
+#print JointRoundings
+#print RegularBand
+#check @SmoothTransportFamily

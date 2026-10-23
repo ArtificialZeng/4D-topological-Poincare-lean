@@ -1,0 +1,6 @@
+import AllStrataEndTrace
+import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
+open DifferentialGeometry.Topology
+#print adjunctionLower
+#check @continuous_adjunctionLower
+#check @adjunctionLower_continuous

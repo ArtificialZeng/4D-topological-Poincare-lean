@@ -1,0 +1,13 @@
+import LowerAttachingConfiguration
+import DifferentialGeometry.Topology.InvarianceOfDomainManifold
+open Poincare4D Poincare4D.FiniteCommonCriticalAttachments Poincare4D.ActualTwoCriticalComposition
+#print CappedCylinder
+#check @nativeModel
+#print nativeModel
+#print IsCriticalPointAt
+#check @ProperCobordism.bottom
+#check @Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow
+#print Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow
+#check @DifferentialGeometry.Topology.isOpen_range_of_isOpen_of_continuous_injective
+#check @FullLevel
+#print FullLevel

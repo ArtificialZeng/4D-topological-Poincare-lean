@@ -1,0 +1,19 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pair_lower_block
+@Topology.IsEmbedding.toHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → {f : X → Y} → Topology.IsEmbedding f → X ≃ₜ ↑(Set.range f)
+@Topology.IsEmbedding.toHomeomorph_apply_coe : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) (a : X), ↑(hf.toHomeomorph a) = f a
+@Topology.IsEmbedding.toHomeomorph_symm_apply : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : X → Y} (hf : Topology.IsEmbedding f) (x : X), hf.toHomeomorph.symm ⟨f x, ⋯⟩ = x
+@ContinuousOn.isOpen_inter_preimage : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] {f : α → β} {s : Set α} {t : Set β},
+  ContinuousOn f s → IsOpen s → IsOpen t → IsOpen (s ∩ f ⁻¹' t)
+@ModelWithCorners.isInteriorPoint_iff : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {H : Type u_3} [inst_3 : TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [inst_4 : TopologicalSpace M] [inst_5 : ChartedSpace H M] {x : M},
+  I.IsInteriorPoint x ↔ ↑(extChartAt I x) x ∈ interior (extChartAt I x).target
+@Metric.isCompact_of_isClosed_isBounded : ∀ {α : Type u_1} {s : Set α} [inst : PseudoMetricSpace α] [ProperSpace α],
+  IsClosed s → Bornology.IsBounded s → IsCompact s
+### exit=0 reason=None peak=2.57GB time=4.3s

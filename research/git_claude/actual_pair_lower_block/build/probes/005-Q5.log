@@ -1,0 +1,37 @@
+def Poincare4D.ProperCobordism.CappedCylinder.{u} : {X : Type u} → Set X → Set (X × ↑unitInterval) :=
+fun {X} U => {z | z.2 < 1 ∨ z.1 ∈ U}
+@[reducible] def Poincare4D.NativeComparisonTransport.nativeModel : ModelWithCorners ℝ
+  (Euclidean4 × EuclideanSpace ℝ (Fin 1)) (ModelProd Euclidean4 (EuclideanHalfSpace 1)) :=
+(modelWithCornersSelf ℝ Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)
+@RegularLevelSmoothTransport.SmoothTransportFamily : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        (U : TopologicalSpace.Opens P) →
+          (g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) →
+            ContMDiff NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+              (a b : ℝ) → RegularLevelSmoothTransport.RegularBand U g a b → Type
+def DifferentialGeometry.Topology.Morse.IsCriticalPointAt.{u_1, u_2, u_3} : {E : Type u_1} →
+  [inst : NormedAddCommGroup E] →
+    [inst_1 : NormedSpace ℝ E] →
+      {H : Type u_2} →
+        [inst_2 : TopologicalSpace H] →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace M] → [ChartedSpace H M] → ModelWithCorners ℝ E H → (M → ℝ) → M → Prop :=
+fun {E} [NormedAddCommGroup E] [NormedSpace ℝ E] {H} [TopologicalSpace H] {M} [TopologicalSpace M] [ChartedSpace H M] I
+    f x =>
+  mfderiv% f x = 0
+Q5.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `ActualRegularMiddleLevelSmooth.FullLevel`
+@RegularLevelSmoothTransport.bandLevelChartedSpace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {a b : ℝ} →
+              RegularLevelSmoothTransport.RegularBand U g a b →
+                ContMDiff NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+                  (s : ℝ) →
+                    s ∈ Set.Icc a b →
+                      ChartedSpace (EuclideanHalfSpace 4) (ActualRegularMiddleLevelBoundary.FullLevel U g s)
+### exit=1 reason=None peak=4.37GB time=11.1s

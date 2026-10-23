@@ -1,0 +1,6 @@
+import LowerAttachingConfiguration
+open Poincare4D Poincare4D.ActualCommonLevelPair Poincare4D.HCAllStrataCriticalValueContract Poincare4D.ActualTwoCriticalComposition Poincare4D.FiniteCommonCriticalAttachments
+#check @AdjacentGap
+#print AdjacentGap
+#check @allCriticalValues
+#print allCriticalValues

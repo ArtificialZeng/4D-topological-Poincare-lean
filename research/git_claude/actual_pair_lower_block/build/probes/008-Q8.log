@@ -1,0 +1,30 @@
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.Base : Type :=
+StandardPair.E2 × StandardPair.E2
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.Pt : Type :=
+StandardPair.Base × ℝ
+def Poincare4D.Geometric23Cancellation.StandardPair.H2 : Set StandardPair.Pt :=
+{p | 0 ≤ p.2 ∧ 1 ≤ ‖p.1.1‖ + p.2 ∧ ‖p.1.1‖ + p.2 ≤ 2 ∧ ‖p.1.2‖ ≤ 2 - p.2 / 2}
+def Poincare4D.Geometric23Cancellation.StandardPair.H3 : Set StandardPair.Pt :=
+{p | 0 ≤ p.2 ∧ ‖p.1.1‖ + p.2 ≤ 1 ∧ ‖p.1.2‖ ≤ 2 - p.2 / 2}
+slab : (B : Type u_1) → Set (B × ℝ)
+def Poincare4D.Geometric23Cancellation.slab.{u} : (B : Type u) → Set (B × ℝ) :=
+fun B => {p | -1 ≤ p.2 ∧ p.2 ≤ 0}
+@[reducible] def DifferentialGeometry.Topology.Handle.StandardHandle : ℕ → ℕ → Type :=
+fun k l => DifferentialGeometry.Topology.ClosedCell k × DifferentialGeometry.Topology.ClosedCell l
+Q8.lean:10:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualRegularCollarIsotopyExtension.collarDrop`
+@AllStrataCommonCut.interiorParameters_lower_iff : ∀ {n k : ℕ} {hk : k ≤ n} {c : ℝ} {H : Type u_1} {X : Type u_2}
+  [inst : TopologicalSpace H] [inst_1 : TopologicalSpace X] [inst_2 : ChartedSpace H X]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel n) H} {f : X → ℝ}
+  (D : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart n k hk c I f)
+  (d : CommonEndCutProducer.CutData),
+  d.E = ProperMorseHandleAttachment.handleHeight D →
+    d.R = ProperMorseHandleAttachment.handleRadius D →
+      d.e = 1 →
+        ∀ (q : DifferentialGeometry.Topology.Handle.StandardHandle k (n - k)),
+          f (ProperMorseHandleAttachment.closedHandle D (AllStrataCommonCut.interiorParameters d q)) ≤ c - d.δ ↔
+            ‖↑q.1‖ = 1
+@ActualCommonLevelPair.AdjacentGap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      (U : TopologicalSpace.Opens P) → (↑(ProperCobordism.CappedCylinder ↑U) → ℝ) → (P → ℝ) → (↥U → ℝ) → ℝ → ℝ → Prop
+### exit=1 reason=None peak=4.38GB time=26.3s

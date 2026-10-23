@@ -1,0 +1,54 @@
+@CommonCrossing : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} →
+                  ProperJointHandles.JointFamily U g f₀ f₁ u v N → ℝ → ℝ → Type
+structure Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}
+  (F : ProperJointHandles.JointFamily U g f₀ f₁ u v N) (c η : ℝ) : Type
+number of parameters: 13
+fields:
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.ρ : ℝ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.positive : 0 < self.ρ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.small : self.ρ ≤ η
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.scales : ActualJointRoundingContract.JointRoundings F c
+      self.ρ
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.homeo : self.scales.cut.adjunction ≃ₜ
+      DifferentialGeometry.Topology.Morse.SublevelSpace g (c + self.scales.b / 4)
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.deep : ∀ (x : ↑self.scales.cut.lowerSet),
+      g ↑x ≤ c - self.scales.b → ↑(self.homeo (self.scales.cut.lowerCopy x)) = ↑x
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.ends : ∀ (z : self.scales.cut.adjunction),
+      (↑(self.homeo z) ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔
+          (∃ x, ↑x ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ∧ z = self.scales.cut.lowerCopy x) ∨
+            ∃ q,
+              self.scales.cut.allCellMap q ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ∧ z = self.scales.cut.cellCopy q) ∧
+        (↑(self.homeo z) ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔
+          (∃ x, ↑x ∈ Set.range ⇑(ProperCobordism.top ↑U) ∧ z = self.scales.cut.lowerCopy x) ∨
+            ∃ q, self.scales.cut.allCellMap q ∈ Set.range ⇑(ProperCobordism.top ↑U) ∧ z = self.scales.cut.cellCopy q)
+constructor:
+  Poincare4D.FiniteCommonCriticalAttachments.CommonCrossing.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ}
+    {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}
+    {F : ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c η : ℝ} (ρ : ℝ) (positive : 0 < ρ) (small : ρ ≤ η)
+    (scales : ActualJointRoundingContract.JointRoundings F c ρ)
+    (homeo : scales.cut.adjunction ≃ₜ DifferentialGeometry.Topology.Morse.SublevelSpace g (c + scales.b / 4))
+    (deep : ∀ (x : ↑scales.cut.lowerSet), g ↑x ≤ c - scales.b → ↑(homeo (scales.cut.lowerCopy x)) = ↑x)
+    (ends :
+      ∀ (z : scales.cut.adjunction),
+        (↑(homeo z) ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔
+            (∃ x, ↑x ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ∧ z = scales.cut.lowerCopy x) ∨
+              ∃ q, scales.cut.allCellMap q ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ∧ z = scales.cut.cellCopy q) ∧
+          (↑(homeo z) ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔
+            (∃ x, ↑x ∈ Set.range ⇑(ProperCobordism.top ↑U) ∧ z = scales.cut.lowerCopy x) ∨
+              ∃ q, scales.cut.allCellMap q ∈ Set.range ⇑(ProperCobordism.top ↑U) ∧ z = scales.cut.cellCopy q)) :
+    CommonCrossing F c η
+Q1.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `collarLift`
+Q1.lean:7:8: error(lean.unknownIdentifier): Unknown identifier `collarDrop`
+Q1.lean:8:7: error(lean.unknownIdentifier): Unknown constant `collarDrop`
+### exit=1 reason=None peak=4.38GB time=30.5s

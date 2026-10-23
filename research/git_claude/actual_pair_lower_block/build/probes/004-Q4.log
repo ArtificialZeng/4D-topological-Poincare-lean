@@ -1,0 +1,72 @@
+Q4.lean:4:7: error(lean.unknownIdentifier): Unknown constant `CappedCylinder`
+Q4.lean:5:8: error(lean.unknownIdentifier): Unknown identifier `nativeModel`
+Q4.lean:6:7: error(lean.unknownIdentifier): Unknown constant `nativeModel`
+Q4.lean:7:7: error(lean.unknownIdentifier): Unknown constant `IsCriticalPointAt`
+@ProperCobordism.bottom : {X : Type u_1} →
+  [inst : TopologicalSpace X] → (U : Set X) → C(X, ↑(ProperCobordism.CappedCylinder U))
+@RegularLevelSmoothTransport.SmoothRegularFlow : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        (U : TopologicalSpace.Opens P) → (↑(ProperCobordism.CappedCylinder ↑U) → ℝ) → ℝ → ℝ → Type
+structure Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] (U : TopologicalSpace.Opens P)
+  (g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) (a b : ℝ) : Type
+number of parameters: 8
+fields:
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.field : (z : ↑(ProperCobordism.CappedCylinder ↑U)) →
+      TangentSpace NativeComparisonTransport.nativeModel z
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.field_smooth : ContMDiff
+      NativeComparisonTransport.nativeModel NativeComparisonTransport.nativeModel.tangent ↑⊤ fun z => ⟨z, self.field z⟩
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.compact_support : IsCompact (tsupport self.field)
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.flow : ↑(ProperCobordism.CappedCylinder ↑U) →
+      ℝ → ↑(ProperCobordism.CappedCylinder ↑U)
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.zero : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+      self.flow x 0 = x
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.integral : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+      IsMIntegralCurve (self.flow x) self.field
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.add : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (s t : ℝ),
+      self.flow x (t + s) = self.flow (self.flow x s) t
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.smooth : ContMDiff
+      ((modelWithCornersSelf ℝ ℝ).prod NativeComparisonTransport.nativeModel) NativeComparisonTransport.nativeModel ↑⊤
+      fun q => self.flow q.2 q.1
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.ends : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+      (self.flow x t ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔ x ∈ Set.range ⇑(ProperCobordism.bottom ↑U)) ∧
+        (self.flow x t ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔ x ∈ Set.range ⇑(ProperCobordism.top ↑U))
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.stationary : ∀ x ∉ tsupport self.field,
+      ∀ (t : ℝ), self.flow x t = x
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.value : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+      g x ∈ Set.Icc a b → g x - t ∈ Set.Icc a b → g (self.flow x t) = g x - t
+constructor:
+  Poincare4D.RegularLevelSmoothTransport.SmoothRegularFlow.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+    {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+    (field : (z : ↑(ProperCobordism.CappedCylinder ↑U)) → TangentSpace NativeComparisonTransport.nativeModel z)
+    (field_smooth :
+      ContMDiff NativeComparisonTransport.nativeModel NativeComparisonTransport.nativeModel.tangent ↑⊤ fun z =>
+        ⟨z, field z⟩)
+    (compact_support : IsCompact (tsupport field))
+    (flow : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ → ↑(ProperCobordism.CappedCylinder ↑U))
+    (zero : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)), flow x 0 = x)
+    (integral : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)), IsMIntegralCurve (flow x) field)
+    (add : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (s t : ℝ), flow x (t + s) = flow (flow x s) t)
+    (smooth :
+      ContMDiff ((modelWithCornersSelf ℝ ℝ).prod NativeComparisonTransport.nativeModel)
+        NativeComparisonTransport.nativeModel ↑⊤ fun q => flow q.2 q.1)
+    (ends :
+      ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+        (flow x t ∈ Set.range ⇑(ProperCobordism.bottom ↑U) ↔ x ∈ Set.range ⇑(ProperCobordism.bottom ↑U)) ∧
+          (flow x t ∈ Set.range ⇑(ProperCobordism.top ↑U) ↔ x ∈ Set.range ⇑(ProperCobordism.top ↑U)))
+    (stationary : ∀ x ∉ tsupport field, ∀ (t : ℝ), flow x t = x)
+    (value :
+      ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)) (t : ℝ),
+        g x ∈ Set.Icc a b → g x - t ∈ Set.Icc a b → g (flow x t) = g x - t) :
+    RegularLevelSmoothTransport.SmoothRegularFlow U g a b
+@DifferentialGeometry.Topology.isOpen_range_of_isOpen_of_continuous_injective : ∀ {𝕜 : Type u_1}
+  [inst : NontriviallyNormedField 𝕜] {E : Type u_2} [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E]
+  {H : Type u_3} [inst_3 : TopologicalSpace H] {M : Type u_4} [inst_4 : TopologicalSpace M] [ChartedSpace H M]
+  (I : ModelWithCorners 𝕜 E H) [DifferentialGeometry.Topology.HasInvarianceOfDomain E] {U : Set E},
+  IsOpen U → ∀ (f : ↑U → M), Continuous f → Function.Injective f → IsOpen (Set.range f)
+Q4.lean:12:8: error(lean.unknownIdentifier): Unknown identifier `FullLevel`
+Q4.lean:13:7: error(lean.unknownIdentifier): Unknown constant `FullLevel`
+### exit=1 reason=None peak=4.37GB time=16.2s

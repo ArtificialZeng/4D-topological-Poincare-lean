@@ -1,0 +1,173 @@
+structure Poincare4D.ActualJointRoundingContract.JointRoundings {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ}
+  {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(ProperCobordism.CappedCylinder ↑U)}
+  (F : ProperJointHandles.JointFamily U g f₀ f₁ u v N) (c η : ℝ) : Type
+number of parameters: 13
+fields:
+  Poincare4D.ActualJointRoundingContract.JointRoundings.b : ℝ
+  Poincare4D.ActualJointRoundingContract.JointRoundings.positive : 0 < self.b
+  Poincare4D.ActualJointRoundingContract.JointRoundings.small : self.b ≤ η
+  Poincare4D.ActualJointRoundingContract.JointRoundings.DI : (p : AllStrataCommonCut.InteriorAt c) →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p)
+        ProperMorseHandleCharts.fiveModel g
+  Poincare4D.ActualJointRoundingContract.JointRoundings.DB : (p : HCCommonEndCutContract.BottomAt c) →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 4 (F.bottom.k ↑p) ⋯ (f₀ ↑↑p)
+        ProperMorseSlabCrossing.fourModel f₀
+  Poincare4D.ActualJointRoundingContract.JointRoundings.DT : (p : HCCommonEndCutContract.TopAt c) →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 4 (F.top.k ↑p) ⋯ (f₁ ↑↑p)
+        ProperMorseSlabCrossing.fourModel f₁
+  Poincare4D.ActualJointRoundingContract.JointRoundings.sameI : ∀ (p : AllStrataCommonCut.InteriorAt c),
+      (self.DI p).χ = (F.interior.D ↑p).χ ∧
+        (self.DI p).p = (F.interior.D ↑p).p ∧
+          (self.DI p).smoothRadius = (F.interior.D ↑p).smoothRadius ∧ (self.DI p).R ≤ (F.interior.D ↑p).R
+  Poincare4D.ActualJointRoundingContract.JointRoundings.sameB : ∀ (p : HCCommonEndCutContract.BottomAt c),
+      (self.DB p).χ = (F.bottom.D ↑p).χ ∧
+        (self.DB p).p = (F.bottom.D ↑p).p ∧
+          (self.DB p).smoothRadius = (F.bottom.D ↑p).smoothRadius ∧ (self.DB p).R ≤ (F.bottom.D ↑p).R
+  Poincare4D.ActualJointRoundingContract.JointRoundings.sameT : ∀ (p : HCCommonEndCutContract.TopAt c),
+      (self.DT p).χ = (F.top.D ↑p).χ ∧
+        (self.DT p).p = (F.top.D ↑p).p ∧
+          (self.DT p).smoothRadius = (F.top.D ↑p).smoothRadius ∧ (self.DT p).R ≤ (F.top.D ↑p).R
+  Poincare4D.ActualJointRoundingContract.JointRoundings.qI : (p : AllStrataCommonCut.InteriorAt c) →
+      NativeCriticalAttachment.RoundingData (self.DI p) η
+  Poincare4D.ActualJointRoundingContract.JointRoundings.qB : (p : HCCommonEndCutContract.BottomAt c) →
+      NativeCriticalAttachment.RoundingData (self.DB p) η
+  Poincare4D.ActualJointRoundingContract.JointRoundings.qT : (p : HCCommonEndCutContract.TopAt c) →
+      NativeCriticalAttachment.RoundingData (self.DT p) η
+  Poincare4D.ActualJointRoundingContract.JointRoundings.ratiosI : ∀ (p : AllStrataCommonCut.InteriorAt c),
+      Ratios (self.qI p) self.b
+  Poincare4D.ActualJointRoundingContract.JointRoundings.ratiosB : ∀ (p : HCCommonEndCutContract.BottomAt c),
+      Ratios (self.qB p) self.b
+  Poincare4D.ActualJointRoundingContract.JointRoundings.ratiosT : ∀ (p : HCCommonEndCutContract.TopAt c),
+      Ratios (self.qT p) self.b
+  Poincare4D.ActualJointRoundingContract.JointRoundings.boundI : ∀ (p : AllStrataCommonCut.InteriorAt c),
+      (self.qI p).R₂ < ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p) ∧
+        (self.qI p).ε < ProperMorseHandleAttachment.handleHeight (F.interior.D ↑p) / 2
+  Poincare4D.ActualJointRoundingContract.JointRoundings.boundB : ∀ (p : HCCommonEndCutContract.BottomAt c),
+      (self.qB p).R₂ < ProperMorseHandleAttachment.handleRadius (F.bottom.D ↑p) ∧
+        (self.qB p).R₂ ^ 2 < ↑(F.bottom.e ↑p) ∧
+          (self.qB p).ε < ProperMorseHandleAttachment.handleHeight (F.bottom.D ↑p) / 2
+  Poincare4D.ActualJointRoundingContract.JointRoundings.boundT : ∀ (p : HCCommonEndCutContract.TopAt c),
+      (self.qT p).R₂ < ProperMorseHandleAttachment.handleRadius (F.top.D ↑p) ∧
+        (self.qT p).R₂ ^ 2 < ↑(F.top.e ↑p) ∧ (self.qT p).ε < ProperMorseHandleAttachment.handleHeight (F.top.D ↑p) / 2
+  Poincare4D.ActualJointRoundingContract.JointRoundings.cut : AllStrataCommonCut.CutFamily F c η
+  Poincare4D.ActualJointRoundingContract.JointRoundings.cut_eq : self.cut.δ = self.b / 4
+  Poincare4D.ActualJointRoundingContract.JointRoundings.energyI : ∀ (p : AllStrataCommonCut.InteriorAt c),
+      (self.cut.d (Sum.inl p)).R ^ 2 * (self.cut.d (Sum.inl p)).s ^ 2 +
+          (self.cut.d (Sum.inl p)).e * (self.cut.d (Sum.inl p)).s <
+        min η ((self.qI p).R₀ ^ 2 / 64)
+  Poincare4D.ActualJointRoundingContract.JointRoundings.energyB : ∀ (p : HCCommonEndCutContract.BottomAt c),
+      (self.cut.d (Sum.inr (Sum.inl p))).R ^ 2 * (self.cut.d (Sum.inr (Sum.inl p))).s ^ 2 +
+          (self.cut.d (Sum.inr (Sum.inl p))).e * (self.cut.d (Sum.inr (Sum.inl p))).s <
+        min η ((self.qB p).R₀ ^ 2 / 64)
+  Poincare4D.ActualJointRoundingContract.JointRoundings.energyT : ∀ (p : HCCommonEndCutContract.TopAt c),
+      (self.cut.d (Sum.inr (Sum.inr p))).R ^ 2 * (self.cut.d (Sum.inr (Sum.inr p))).s ^ 2 +
+          (self.cut.d (Sum.inr (Sum.inr p))).e * (self.cut.d (Sum.inr (Sum.inr p))).s <
+        min η ((self.qT p).R₀ ^ 2 / 64)
+constructor:
+  Poincare4D.ActualJointRoundingContract.JointRoundings.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+    {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} {F : ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c η : ℝ}
+    (b : ℝ) (positive : 0 < b) (small : b ≤ η)
+    (DI :
+      (p : AllStrataCommonCut.InteriorAt c) →
+        DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p)
+          ProperMorseHandleCharts.fiveModel g)
+    (DB :
+      (p : HCCommonEndCutContract.BottomAt c) →
+        DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 4 (F.bottom.k ↑p) ⋯ (f₀ ↑↑p)
+          ProperMorseSlabCrossing.fourModel f₀)
+    (DT :
+      (p : HCCommonEndCutContract.TopAt c) →
+        DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 4 (F.top.k ↑p) ⋯ (f₁ ↑↑p)
+          ProperMorseSlabCrossing.fourModel f₁)
+    (sameI :
+      ∀ (p : AllStrataCommonCut.InteriorAt c),
+        (DI p).χ = (F.interior.D ↑p).χ ∧
+          (DI p).p = (F.interior.D ↑p).p ∧
+            (DI p).smoothRadius = (F.interior.D ↑p).smoothRadius ∧ (DI p).R ≤ (F.interior.D ↑p).R)
+    (sameB :
+      ∀ (p : HCCommonEndCutContract.BottomAt c),
+        (DB p).χ = (F.bottom.D ↑p).χ ∧
+          (DB p).p = (F.bottom.D ↑p).p ∧
+            (DB p).smoothRadius = (F.bottom.D ↑p).smoothRadius ∧ (DB p).R ≤ (F.bottom.D ↑p).R)
+    (sameT :
+      ∀ (p : HCCommonEndCutContract.TopAt c),
+        (DT p).χ = (F.top.D ↑p).χ ∧
+          (DT p).p = (F.top.D ↑p).p ∧ (DT p).smoothRadius = (F.top.D ↑p).smoothRadius ∧ (DT p).R ≤ (F.top.D ↑p).R)
+    (qI : (p : AllStrataCommonCut.InteriorAt c) → NativeCriticalAttachment.RoundingData (DI p) η)
+    (qB : (p : HCCommonEndCutContract.BottomAt c) → NativeCriticalAttachment.RoundingData (DB p) η)
+    (qT : (p : HCCommonEndCutContract.TopAt c) → NativeCriticalAttachment.RoundingData (DT p) η)
+    (ratiosI : ∀ (p : AllStrataCommonCut.InteriorAt c), Ratios (qI p) b)
+    (ratiosB : ∀ (p : HCCommonEndCutContract.BottomAt c), Ratios (qB p) b)
+    (ratiosT : ∀ (p : HCCommonEndCutContract.TopAt c), Ratios (qT p) b)
+    (boundI :
+      ∀ (p : AllStrataCommonCut.InteriorAt c),
+        (qI p).R₂ < ProperMorseHandleAttachment.handleRadius (F.interior.D ↑p) ∧
+          (qI p).ε < ProperMorseHandleAttachment.handleHeight (F.interior.D ↑p) / 2)
+    (boundB :
+      ∀ (p : HCCommonEndCutContract.BottomAt c),
+        (qB p).R₂ < ProperMorseHandleAttachment.handleRadius (F.bottom.D ↑p) ∧
+          (qB p).R₂ ^ 2 < ↑(F.bottom.e ↑p) ∧ (qB p).ε < ProperMorseHandleAttachment.handleHeight (F.bottom.D ↑p) / 2)
+    (boundT :
+      ∀ (p : HCCommonEndCutContract.TopAt c),
+        (qT p).R₂ < ProperMorseHandleAttachment.handleRadius (F.top.D ↑p) ∧
+          (qT p).R₂ ^ 2 < ↑(F.top.e ↑p) ∧ (qT p).ε < ProperMorseHandleAttachment.handleHeight (F.top.D ↑p) / 2)
+    (cut : AllStrataCommonCut.CutFamily F c η) (cut_eq : cut.δ = b / 4)
+    (energyI :
+      ∀ (p : AllStrataCommonCut.InteriorAt c),
+        (cut.d (Sum.inl p)).R ^ 2 * (cut.d (Sum.inl p)).s ^ 2 + (cut.d (Sum.inl p)).e * (cut.d (Sum.inl p)).s <
+          min η ((qI p).R₀ ^ 2 / 64))
+    (energyB :
+      ∀ (p : HCCommonEndCutContract.BottomAt c),
+        (cut.d (Sum.inr (Sum.inl p))).R ^ 2 * (cut.d (Sum.inr (Sum.inl p))).s ^ 2 +
+            (cut.d (Sum.inr (Sum.inl p))).e * (cut.d (Sum.inr (Sum.inl p))).s <
+          min η ((qB p).R₀ ^ 2 / 64))
+    (energyT :
+      ∀ (p : HCCommonEndCutContract.TopAt c),
+        (cut.d (Sum.inr (Sum.inr p))).R ^ 2 * (cut.d (Sum.inr (Sum.inr p))).s ^ 2 +
+            (cut.d (Sum.inr (Sum.inr p))).e * (cut.d (Sum.inr (Sum.inr p))).s <
+          min η ((qT p).R₀ ^ 2 / 64)) :
+    JointRoundings F c η
+structure Poincare4D.RegularLevelSmoothTransport.RegularBand {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  (U : TopologicalSpace.Opens P) (g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) (a b : ℝ) : Prop
+number of parameters: 7
+fields:
+  Poincare4D.RegularLevelSmoothTransport.RegularBand.native : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x
+  Poincare4D.RegularLevelSmoothTransport.RegularBand.bottom : ∀ (p : P),
+      g ((ProperCobordism.bottom ↑U) p) ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4)
+            (fun x => g ((ProperCobordism.bottom ↑U) x)) p
+  Poincare4D.RegularLevelSmoothTransport.RegularBand.top : ∀ (p : ↥U),
+      g ((ProperCobordism.top ↑U) p) ∈ Set.Icc a b →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4)
+            (fun x => g ((ProperCobordism.top ↑U) x)) p
+constructor:
+  Poincare4D.RegularLevelSmoothTransport.RegularBand.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {a b : ℝ}
+    (native :
+      ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x)
+    (bottom :
+      ∀ (p : P),
+        g ((ProperCobordism.bottom ↑U) p) ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4)
+              (fun x => g ((ProperCobordism.bottom ↑U) x)) p)
+    (top :
+      ∀ (p : ↥U),
+        g ((ProperCobordism.top ↑U) p) ∈ Set.Icc a b →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4)
+              (fun x => g ((ProperCobordism.top ↑U) x)) p) :
+    RegularBand U g a b
+@SmoothTransportFamily : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Euclidean4) (↑⊤) P] →
+        (U : TopologicalSpace.Opens P) →
+          (g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) →
+            ContMDiff NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g →
+              (a b : ℝ) → RegularBand U g a b → Type
+### exit=0 reason=None peak=4.36GB time=17.8s

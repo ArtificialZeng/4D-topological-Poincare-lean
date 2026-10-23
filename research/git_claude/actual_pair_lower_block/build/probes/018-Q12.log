@@ -1,0 +1,8 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pair_lower_block
+def DifferentialGeometry.Topology.adjunctionLower.{u, v, w} : {A : Type v} →
+  {B : Type w} → {X : Type u} → {i : A → B} → (φ : A → X) → X → AdjunctionSpace i φ :=
+fun {A} {B} {X} {i} φ x => adjunctionMk i φ (Sum.inr x)
+@continuous_adjunctionLower : ∀ {A : Type u_2} {B : Type u_3} [inst : TopologicalSpace B] {X : Type u_1}
+  [inst_1 : TopologicalSpace X] (i : A → B) (φ : A → X), Continuous (adjunctionLower φ)
+Q12.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `adjunctionLower_continuous`
+### exit=1 reason=None peak=3.70GB time=12.5s

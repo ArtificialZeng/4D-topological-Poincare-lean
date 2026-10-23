@@ -1,0 +1,86 @@
+  -- NEW (LB-2): the LOWER BLOCK, under the explicit original-data window premise
+  · intro hgap
+    -- (a) the literal 2-handle attaching region lies on the TOP level of the lower set
+    have hATT : ∀ q : @@FACE2@@,
+        g (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val = c₂ - C₂.scales.cut.δ :=
+      fun q => cut_face_level hgc C₂.scales.cut p₂ q.val q.property
+    -- (b) the moved face is off the ends: `Hc 1`, `ψ` fix the ends, `B₃` keeps them, and the 3-cell is interior
+    have ha₃e : ∀ p, a₃ p ∉ range (bottom (U:Set P)) ∪ range (top (U:Set P)) := by
+      rintro ⟨m, w⟩ hmem
+      obtain ⟨_, h, hl, he⟩ := law3 m w
+      rw [he] at hmem
+      have h1 : (ψ ⟨_, hl⟩).val ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)) := by
+        have hfix := (Hc 1).injective (hends' 1 _ hmem)
+        rw [hfix] at hmem
+        exact hmem
+      have h2 : (H₂ (L.symm ⟨_, h⟩)).val ∈ range (bottom (U:Set P)) ∪ range (top (U:Set P)) := by
+        have hfix := ψ.injective (hE (ψ ⟨_, hl⟩) h1)
+        rw [hfix] at h1
+        exact h1
+      rw [r6] at h2
+      rcases h2 with h2 | h2
+      · exact C₃.scales.cut.interior_cell_avoids_ends p₃ _ (Or.inl ((B₃.dynamics.ends _ _).1.mp h2))
+      · exact C₃.scales.cut.interior_cell_avoids_ends p₃ _ (Or.inr ((B₃.dynamics.ends _ _).2.mp h2))
+    -- (c) so are the pulled-down points: the RETAINED ends law of `H₂` and `C₂.ends`
+    have hy₃e : ∀ q : @@LAM@@, (y₃ q).val ∉ range (bottom (U:Set P)) ∪ range (top (U:Set P)) := by
+      intro q hmem
+      apply ha₃e (par q)
+      rw [← hHz q, ← hy₃ q]
+      rcases hmem with hb | htp
+      · exact Or.inl ((hH₂e _).1.mpr ((C₂.ends _).1.mpr (Or.inl ⟨y₃ q, hb, rfl⟩)))
+      · exact Or.inr ((hH₂e _).2.mpr ((C₂.ends _).2.mpr (Or.inl ⟨y₃ q, htp, rfl⟩)))
+    -- (d) the pulled-down points lie on the TOP level, by invariance of domain against the REGULAR level `s`
+    have hs_hi : @@LEVEL@@ < hi₃ := by
+      have e1 := C₃.scales.cut_eq
+      have e2 := C₃.scales.small
+      have e3 := C₃.small
+      have e4 := C₃.scales.positive
+      have e5 := min_le_right η₃ (c₃ - (@@LEVEL@@))
+      linarith
+    have hY : ∀ q : @@LAM@@, g (y₃ q).val = c₂ - C₂.scales.cut.δ := by
+      intro q
+      refine level_eq_of_boundary_pullback hgc B₃.dynamics (y₃ q).val (y₃ q).property (hy₃e q)
+        (fun x => (H₂ (C₂.scales.cut.lowerCopy x)).val) ?_ ?_ (fun x => (H₂ _).property) ?_ hs hs_hi
+      · exact continuous_subtype_val.comp (H₂.continuous.comp
+          (continuous_adjunctionLower C₂.scales.cut.inclusion C₂.scales.cut.attaching))
+      · intro x x' h
+        exact adjunctionLower_injective C₂.scales.cut.inclusion C₂.scales.cut.attaching Subtype.val_injective
+          (H₂.injective (Subtype.ext h))
+      · show g (H₂ (C₂.scales.cut.lowerCopy (y₃ q))).val = _
+        rw [hy₃ q, hHz q]
+        exact hlev _
+    -- (e) ONE produced ORIGINAL band flow around the cut level, inside the regular window
+    have hδpos : 0 < C₂.scales.cut.δ := C₂.scales.cut.δ_pos
+    have hδη : C₂.scales.cut.δ < η₂ := by
+      have e1 := C₂.scales.cut_eq
+      have e2 := C₂.scales.small
+      have e3 := C₂.small
+      have e4 := C₂.scales.positive
+      linarith
+    have hm1 := min_le_left C₂.scales.cut.δ (η₂ - C₂.scales.cut.δ)
+    have hm2 := min_le_right C₂.scales.cut.δ (η₂ - C₂.scales.cut.δ)
+    have hεpos : 0 < min C₂.scales.cut.δ (η₂ - C₂.scales.cut.δ) / 2 :=
+      div_pos (lt_min hδpos (by linarith)) two_pos
+    have hwin : ∀ t ∈ Icc (c₂ - C₂.scales.cut.δ - min C₂.scales.cut.δ (η₂ - C₂.scales.cut.δ) / 2)
+        (c₂ - C₂.scales.cut.δ + min C₂.scales.cut.δ (η₂ - C₂.scales.cut.δ) / 2), t ∈ Ioo (c₂ - η₂) c₂ :=
+      fun t ht => ⟨by linarith [ht.1], by linarith [ht.2]⟩
+    obtain ⟨Bb⟩ := exists_original_morse_smooth_level_transport A₀
+      (fun x hx => hgap.native x (hwin _ hx)) (fun x hx => hgap.bottomEnd x (hwin _ hx))
+      (fun x hx => hgap.topEnd x (hwin _ hx))
+    -- (f) `Lconf` is a piece of the cut level off the ends; its collar along `Bb` is the lower block
+    have hKl : ∀ y ∈ (range (fun q : @@FACE2@@ => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
+        range (fun q : @@LAM@@ => (y₃ q).val) : Set (CappedCylinder (U:Set P))), g y = c₂ - C₂.scales.cut.δ := by
+      rintro y (⟨q, rfl⟩ | ⟨q, rfl⟩)
+      · exact hATT q
+      · exact hY q
+    have hKe : ∀ y ∈ (range (fun q : @@FACE2@@ => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
+        range (fun q : @@LAM@@ => (y₃ q).val) : Set (CappedCylinder (U:Set P))),
+        y ∉ range (bottom (U:Set P)) ∧ y ∉ range (top (U:Set P)) := by
+      rintro y (⟨q, rfl⟩ | ⟨q, rfl⟩)
+      · have hq := C₂.scales.cut.interior_cell_avoids_ends p₂ q.val
+        exact ⟨fun h => hq (Or.inl h), fun h => hq (Or.inr h)⟩
+      · exact ⟨fun h => hy₃e q (Or.inl h), fun h => hy₃e q (Or.inr h)⟩
+    obtain ⟨Zlow, Ψlow, z1, z2, z3, z4, z5, z6, O, hO, hOiff⟩ :=
+      exists_lower_collar Bb.dynamics hεpos rfl rfl _ hKl hKe (Q0.trans (Homeomorph.setCongr hrange))
+    exact ⟨hATT, hY, _, _, _, Bb, _, Zlow, Ψlow, by linarith, rfl, hεpos, rfl, by linarith, z1, z2, z3, z4, z5, z6,
+      O, hO, hOiff⟩

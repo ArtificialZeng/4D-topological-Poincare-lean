@@ -1,0 +1,7 @@
+import AllStrataEndTrace
+import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
+open Poincare4D
+#check @DifferentialGeometry.Topology.Manifold.Attachment.continuous_adjunctionLower
+#check @DifferentialGeometry.Topology.Manifold.Attachment.adjunctionLower_injective
+#check @DifferentialGeometry.Topology.Manifold.Attachment.adjunctionLower
+#print DifferentialGeometry.Topology.Manifold.Attachment.adjunctionLower

@@ -1,0 +1,59 @@
+@AdjacentGap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [ChartedSpace Euclidean4 P] →
+      (U : TopologicalSpace.Opens P) → (↑(ProperCobordism.CappedCylinder ↑U) → ℝ) → (P → ℝ) → (↥U → ℝ) → ℝ → ℝ → Prop
+structure Poincare4D.ActualCommonLevelPair.AdjacentGap {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  (U : TopologicalSpace.Opens P) (g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ) (f₀ : P → ℝ) (f₁ : ↥U → ℝ) (c₂ c₃ : ℝ) :
+  Prop
+number of parameters: 9
+fields:
+  Poincare4D.ActualCommonLevelPair.AdjacentGap.lt : c₂ < c₃
+  Poincare4D.ActualCommonLevelPair.AdjacentGap.native : ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+      g x ∈ Set.Ioo c₂ c₃ →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x
+  Poincare4D.ActualCommonLevelPair.AdjacentGap.bottomEnd : ∀ (x : P),
+      f₀ x ∈ Set.Ioo c₂ c₃ →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x
+  Poincare4D.ActualCommonLevelPair.AdjacentGap.topEnd : ∀ (x : ↥U),
+      f₁ x ∈ Set.Ioo c₂ c₃ →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x
+constructor:
+  Poincare4D.ActualCommonLevelPair.AdjacentGap.mk {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    {U : TopologicalSpace.Opens P} {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {c₂ c₃ : ℝ}
+    (lt : c₂ < c₃)
+    (native :
+      ∀ (x : ↑(ProperCobordism.CappedCylinder ↑U)),
+        g x ∈ Set.Ioo c₂ c₃ →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt NativeComparisonTransport.nativeModel g x)
+    (bottomEnd :
+      ∀ (x : P),
+        f₀ x ∈ Set.Ioo c₂ c₃ →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₀ x)
+    (topEnd :
+      ∀ (x : ↥U),
+        f₁ x ∈ Set.Ioo c₂ c₃ →
+          ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Euclidean4) f₁ x) :
+    AdjacentGap U g f₀ f₁ c₂ c₃
+@allCriticalValues : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} →
+                  ProperJointHandles.JointFamily U g f₀ f₁ u v N → Finset ℝ
+def Poincare4D.HCAllStrataCriticalValueContract.allCriticalValues : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(ProperCobordism.CappedCylinder ↑U)} →
+                  ProperJointHandles.JointFamily U g f₀ f₁ u v N → Finset ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F =>
+  ⋯.toFinset ∪ ⋯.toFinset ∪ ⋯.toFinset
+### exit=0 reason=None peak=4.38GB time=12.1s
