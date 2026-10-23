@@ -1,0 +1,4 @@
+# CX-ROOT-NATIVE-PHYSICAL-STATIONARY-BAND
+Owner Codex root; isolated codex-desk scope only.
+Consumer: LocalNativeBandTarget (12243a63c), full original stationary assembly62de1d7ae.
+Prove true native partial-diffeomorphism physical stationary band by composing the SAME D with the actual UpperArc inverse chart. Preserve exact source, whole closed semicircle, pointwise zero and full original set preimage; no global inverse identities, extra chart success or corner-germ premise. Mathematical source: explicit radial-chart change of coordinates already proved in ActualBoundaryBands.lean:70–109 and UpperArcCoordinates.exists_chart. This theorem alone does not supply moving/corner/framing or DET. Freeze exact Target before Core. Actual official build/raw/all-owned std3/safety required, no supplier rebuild.
