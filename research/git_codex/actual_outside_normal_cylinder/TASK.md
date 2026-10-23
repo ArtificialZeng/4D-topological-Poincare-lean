@@ -1,0 +1,3 @@
+# CX-ACTUAL-OUTSIDE-NORMAL-CYLINDER
+
+Owner Codex root; scope only this directory. Consumer B actual_kinky_block_mapping_cylinder, p.379 full original BlockMappingCylinderPresentation. Inputs are only original n and FiniteKinkPorts.Outside n. Prove BoundaryOutside n × Ioc 0 1 homeomorphic to AwayOutside n, with complete pointwise formula old outsideHomotopy n run backwards. Include exact base/normal formulas and zero-time/port formulas. No redefinition of Outside, no successful homeomorphism or projection certificate premise. All n, including zero. Reuse old normalContraction and preserve actual normal radius. Official pinned Lean4.35, all-owned raw/std3/safety, exact source receipts; no supplier rebuild. No claimed full mapping cylinder, Casson standardness or DET.

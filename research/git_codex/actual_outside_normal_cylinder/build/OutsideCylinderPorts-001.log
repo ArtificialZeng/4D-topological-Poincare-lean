@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_outside_normal_cylinder/source/OutsideCylinderPorts.lean:39:2: error: Tactic `apply` failed: could not unify the conclusion of `Sigma.ext rfl`
+  ?m.62 = ?m.62
+with the goal
+  FiniteKinkRetraction.traceContraction (σ (unitTime (inverseTime x))) ⟨a.fst, (a.snd.1, (↑(inverseBoundary x)).2)⟩ = a
+
+Note: The full type of `Sigma.ext rfl` is
+  Sigma.snd ?m.62 ≍ Sigma.snd ?m.62 → ?m.62 = ?m.62
+
+n : ℕ
+a : FiniteKinkPorts.Trace n
+ha : ↑a.snd.2 ≠ 0
+x : ↑(AwayOutside n) := ⟨FiniteKinkPorts.outsidePort a, ha⟩
+he : (↑(forward n (inverse n x))).2 = (↑x).2
+⊢ FiniteKinkRetraction.traceContraction (σ (unitTime (inverseTime x))) ⟨a.fst, (a.snd.1, (↑(inverseBoundary x)).2)⟩ = a
