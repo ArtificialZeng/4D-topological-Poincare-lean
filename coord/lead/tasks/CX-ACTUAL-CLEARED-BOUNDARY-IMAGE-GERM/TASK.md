@@ -16,7 +16,8 @@ Generic (N and M arbitrary universes; compact source N, Hausdorff ambient M):
   (∀ x y, y ∈ C → (g x = y ↔ f x = y)) →
   (∀ x, f x ∈ C → g =ᶠ[𝓝 x] f) →
   ∃ V : Set M, IsOpen V ∧ C ⊆ V ∧
-    ∀ y ∈ V, (y ∈ Set.range g ↔ y ∈ Set.range f)
+    (∀ y ∈ V, ∀ x, g x = y ↔ f x = y) ∧
+    (∀ y ∈ V, (y ∈ Set.range g ↔ y ∈ Set.range f))
 ```
 
 Then actual boundary specialization (same hypotheses on N/M, ι Fintype, δ : ι→ℂ→M):
@@ -24,14 +25,15 @@ Then actual boundary specialization (same hypotheses on N/M, ι Fintype, δ : ι
 ```lean
 BoundaryAgreement f g δ →
  ∃ V : Set M, IsOpen V ∧ boundaries δ ⊆ V ∧
-  ∀ y ∈ V, (y ∈ Set.range g ↔ y ∈ Set.range f)
+  (∀ y ∈ V, ∀ x, g x = y ↔ f x = y) ∧
+    (∀ y ∈ V, (y ∈ Set.range g ↔ y ∈ Set.range f))
 ```
 
 Finally derive the literal original nativeClearingConclusion strengthened by this open range-agreement neighborhood using its BoundaryAgreement field and compact source, with no additional successful image-neighborhood input. Freeze exact conclusion separately; retain SAME g/δ/f, do not change original clearing target. No canonical ambient SC/boundaryless assumption.
 
 ## Proof hint, not a new assumption
 
-Set U := interior {x | g x = f x}; source germs put all original boundary fibers inside U, and exact fibers do the same for g. Since Uᶜ is compact, V := (f '' Uᶜ ∪ g '' Uᶜ)ᶜ is open. C is inside V and any preimage of a point of V lies in U, so f=g there. This gives a whole ambient open neighborhood even when C is not compact. Do not assume g injective or either f/g is ambient homeomorphism.
+Set U := interior {x | g x = f x}; source germs put all original boundary fibers inside U, and exact fibers do the same for g. Keep the stronger whole-source fiber equivalence on V as well as range equality. Since Uᶜ is compact, V := (f '' Uᶜ ∪ g '' Uᶜ)ᶜ is open. C is inside V and any preimage of a point of V lies in U, so f=g there. This gives a whole ambient open neighborhood even when C is not compact. Do not assume g injective or either f/g is ambient homeomorphism.
 
 ## Dependencies
 
