@@ -1,0 +1,158 @@
+  -- NEW: the WHOLE original index-three handle, on the SAME `Θ₃`, `Fh`, `Ehκ`, sign and `Ec₃`
+  have hEn : ∀ p : StandardHandle 3 2,
+      ‖((Ehκ p).1 : EuclideanSpace ℝ (Fin 3))‖ = ‖(p.1 : EuclideanSpace ℝ (Fin 3))‖ := by
+    intro p
+    rw [hE1]
+    exact Poincare4D.ActualMarkedAttachingHandleReparam.coneMap_norm _ _ _
+  obtain ⟨_, _, _, _, _, _, _, hEc3img⟩ := id hwh
+  obtain ⟨Dthree⟩ := originalThreeHandleData_of_laws C₃ p₃ hk3 Θ₃ hΘ3i Fh Ehκ hE2 hEn hEatt negative Ec₃ hEc3img
+  -- the WHOLE attaching square against T1's face chart `Q`
+  have hsq3 : @@SQ@@ := by
+    intro m w hw
+    rw [Dthree.incoming_parameter m w hw, hQ₃]
+  -- the actual adjunction/base square through the SAME `C₃`, `L`, `H₂`, `B₃`, `Φ`
+  have hbase : @@BASE@@ := by
+    intro q hq
+    exact ⟨rfl, hHL _, (congrArg Φ (adjunction_coherence C₃.scales.cut.inclusion
+      (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨⟨.inl p₃, q⟩, hq⟩)).trans ((hΦlow _).trans
+        (congrArg (fun z => C₃.homeo (C₃.scales.cut.lowerCopy z)) (L.apply_symm_apply _)))⟩
+  -- the actual moved-`W` realization, ONLY from a GIVEN level isotopy `Ψ` of `ψ`
+  have hmoved : @@MOVED@@ := by
+    intro Ψ hΨ0 hΨ1 hΨc hΨic hK
+    obtain ⟨K, hKc, hKends, hKfix⟩ := hK
+    -- the ROOT same-`W` extension of the GIVEN `Ψ`, through the SAME `B₃` flow collar
+    obtain ⟨_, _, _, Gψ, hextψ, hgG, hendsG, hcenterG, -⟩ :=
+      Poincare4D.ActualTopologicalCollarExtension.actualFlowCollarExtensionTarget_holds B₃
+        (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) hs
+        (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 - ε₃) (c₃ - C₃.scales.cut.δ) hα.le hshi₃.le
+        ⟨hαs, hsl'⟩ K hKc hKends Ψ hΨ0 hΨc hΨic hKfix
+    -- `M = Hc 1 ∘ Gψ 1`: the actual ambient realization of `Hc 1 ∘ ψ` on the level
+    let M : CappedCylinder (U:Set P) ≃ₜ CappedCylinder (U:Set P) := (Gψ 1).trans (Hc 1)
+    have hMg : ∀ y, g (M y) = g y := fun y => (hgW 1 _).trans (hgG 1 y).1
+    have hMends : ∀ y : CappedCylinder (U:Set P),
+        (y ∈ range (bottom (U:Set P)) ∨ y ∈ range (top (U:Set P))) → M y = y := by
+      intro y hy
+      show Hc 1 (Gψ 1 y) = y
+      rw [(hendsG 1 y hy).1]
+      exact hendsW 1 y hy
+    have hMlev : ∀ x : FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2),
+        M x.val = Hc 1 (ψ x).val := by
+      intro x
+      show Hc 1 (Gψ 1 x.val) = _
+      rw [(hcenterG 1 x).1, hΨ1]
+    -- `M` is LOCAL: both factors are the identity off their compact collar carriers, inside the `B₃` band
+    have hMloc : ∃ Z : Set (CappedCylinder (U:Set P)), IsCompact Z ∧ (∀ y, y ∉ Z → M y = y ∧ M.symm y = y) ∧
+        ∀ y ∈ Z, c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 - ε₃ < g y ∧ g y < c₃ - C₃.scales.cut.δ := by
+      obtain ⟨ha1, -, -, hb1, -, -, -, -, -, -, -, -, -, -, hSc1, -, hfix1, -, -, -⟩ := id hext
+      obtain ⟨haψ, -, -, hbψ, -, -, -, -, -, -, -, -, -, -, hScψ, -, hfixψ, -, -, -⟩ := id hextψ
+      refine ⟨_ ∪ _, hSc1.union hScψ, fun y hy => ?_, ?_⟩
+      · have h1 := hfix1 1 y (fun h => hy (Or.inl h))
+        have h2 := hfixψ 1 y (fun h => hy (Or.inr h))
+        refine ⟨?_, ?_⟩
+        · show Hc 1 (Gψ 1 y) = y
+          rw [h2.1, h1.1]
+        · show (Gψ 1).symm ((Hc 1).symm y) = y
+          rw [h1.2, h2.2]
+      · rintro y (⟨p, ⟨hpI, -⟩, rfl⟩ | ⟨p, ⟨hpI, -⟩, rfl⟩)
+        · have hgp := flowCollar_height B₃ hs hα.le hshi₃.le _ p.1.property p.2
+          exact ⟨lt_of_lt_of_le ha1 (hpI.1.trans (le_of_eq hgp.symm)),
+            lt_of_le_of_lt (le_of_eq hgp) (hpI.2.trans_lt hb1)⟩
+        · have hgp := flowCollar_height B₃ hs hα.le hshi₃.le _ p.1.property p.2
+          exact ⟨lt_of_lt_of_le haψ (hpI.1.trans (le_of_eq hgp.symm)),
+            lt_of_le_of_lt (le_of_eq hgp) (hpI.2.trans_lt hbψ)⟩
+    let Mres : ({x | g x ≤ c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2} : Set (CappedCylinder (U:Set P))) ≃ₜ
+        ({x | g x ≤ c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2} : Set (CappedCylinder (U:Set P))) :=
+      M.subtype (fun y => by show g y ≤ _ ↔ g (M y) ≤ _; rw [hMg])
+    -- the changed lower identification `H₂⁻¹ ∘ Mres ∘ H₂`, and the SAME `Φ` behind it
+    let Φψ := (adjunctionHomeoOfLowerEquiv C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching)
+      (H₂.trans (Mres.trans H₂.symm))).trans Φ
+    have hattψ : Function.Injective @@ATTPSI@@ := by
+      intro a a' h
+      exact Subtype.val_injective (C₃.scales.cut.allCellMap_injective
+        (congrArg Subtype.val (L.symm.injective ((H₂.trans (Mres.trans H₂.symm)).injective h))))
+    -- the ORIGINAL three-cell is attached along T1's MOVED face
+    have hface : @@FACELAW@@ := by
+      intro m w hw
+      show (H₂ (H₂.symm (Mres (H₂ (L.symm (C₃.scales.cut.attaching _)))))).val = _
+      rw [H₂.apply_symm_apply]
+      exact hMlev ⟨_, hlev₀ (m, w)⟩
+    -- the T1 face parameters of EVERY incoming point of the WHOLE three-cell
+    have hparam : ∀ (y : cellSpace F c₃ (.inl p₃)) (_hy : onFace F c₃ (.inl p₃) y),
+        ∃ (m : CellBoundary 3) (w : ClosedCell 2) (hw : @@K3@@ • (w : E2) ∈ Metric.closedBall (0 : E2) @@K3@@),
+          @@FACE@@.val = y ∧ Dthree.sourceEquiv y = (cellBoundaryInclusion 3 m, signedClosedParameter negative w) := by
+      intro y hy
+      have hAR := (Dthree.incoming_iff y).1 hy
+      let m : CellBoundary 3 := ⟨((Dthree.sourceEquiv y).1 : EuclideanSpace ℝ (Fin 3)), hAR⟩
+      have hsy : Dthree.sourceEquiv y = (cellBoundaryInclusion 3 m,
+          signedClosedParameter negative (signedClosedParameter negative (Dthree.sourceEquiv y).2)) :=
+        Prod.ext (Subtype.ext rfl) (signedClosedParameter_invol negative _).symm
+      refine ⟨m, signedClosedParameter negative (Dthree.sourceEquiv y).2, smul_mem_closedBall hκ₃0 _,
+        Dthree.sourceEquiv.injective ?_, hsy⟩
+      rw [Dthree.incoming_parameter, ← hsy]
+    -- the model fibre relation IS the actual gluing relation: T1's whole-cell incidence on the MOVED face
+    have hfib : ∀ (x : cellSpace F c₂ (.inl p₂)) (y : cellSpace F c₃ (.inl p₃)),
+        (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv x)) : StandardPair.Pt) =
+          (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv y)) : StandardPair.Pt) ↔
+        ∃ a, C₃.scales.cut.inclusion a = ⟨.inl p₃, y⟩ ∧
+          @@ATTPSI@@ a = C₂.scales.cut.cellCopy ⟨.inl p₂, x⟩ := by
+      intro x y
+      constructor
+      · intro h
+        -- the model equality puts `y` on the incoming face (`H2 ∩ H3 ⊆ φ3 (attaching region)`)
+        have hy : onFace F c₃ (.inl p₃) y := by
+          rw [Dthree.whole_model_iff]
+          refine Or.inr ?_
+          rw [← h]
+          exact (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv x))).property
+        obtain ⟨m, w, hw, hyx, hsy⟩ := hparam y hy
+        subst hyx
+        refine ⟨⟨⟨.inl p₃, _⟩, hy⟩, rfl, H₂.injective (Subtype.ext ?_)⟩
+        exact (hface m w hw).trans ((hInc x m w).2 (h.trans
+          (congrArg (fun p => (ReferencePair.φ3 (Ec₃ p) : StandardPair.Pt)) hsy))).symm
+      · rintro ⟨⟨⟨i, q⟩, hq⟩, ha, hax⟩
+        obtain ⟨rfl, hqy⟩ := Sigma.mk.inj_iff.mp ha
+        obtain rfl := eq_of_heq hqy
+        obtain ⟨m, w, hw, hyx, hsy⟩ := hparam _ hq
+        subst hyx
+        have h1 : (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂, x⟩)).val = a₃ (m,w) :=
+          (congrArg (fun z => (H₂ z).val) hax).symm.trans (hface m w hw)
+        exact ((hInc x m w).1 h1).trans
+          (congrArg (fun p => (ReferencePair.φ3 (Ec₃ p) : StandardPair.Pt)) hsy).symm
+    have hatt₂ : Function.Injective C₂.scales.cut.attaching := fun a b h =>
+      Subtype.val_injective (C₂.scales.cut.allCellMap_injective (congrArg Subtype.val h))
+    -- the CLOSED union of the WHOLE original two-handle and the WHOLE original three-handle, in the actual `W`
+    obtain ⟨G0, hG2, hG3⟩ := closed_union_of_adjunction C₃.scales.cut.inclusion @@ATTPSI@@
+      Subtype.val_injective hattψ Φψ
+      (fun q : cellSpace F c₂ (.inl p₂) => C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩)
+      (fun q : cellSpace F c₃ (.inl p₃) => (⟨.inl p₃, q⟩ : C₃.scales.cut.cells))
+      ((DifferentialGeometry.Topology.continuous_adjunctionCell _ _).comp continuous_sigmaMk) continuous_sigmaMk
+      (fun q q' h => sigma_mk_injective (adjunctionCell_injective _ _ hatt₂ h)) sigma_mk_injective
+      (fun q => (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) : StandardPair.Pt))
+      (fun q => (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt))
+      (continuous_subtype_val.comp (ReferencePair.φ2.continuous.comp
+        (Ec₂.continuous.comp Dtwo.sourceEquiv.continuous)))
+      (continuous_subtype_val.comp (ReferencePair.φ3.continuous.comp
+        (Ec₃.continuous.comp Dthree.sourceEquiv.continuous)))
+      (fun q q' h => Dtwo.sourceEquiv.injective (Ec₂.injective (ReferencePair.φ2.injective (Subtype.val_injective h))))
+      (fun q q' h => Dthree.sourceEquiv.injective (Ec₃.injective (ReferencePair.φ3.injective (Subtype.val_injective h))))
+      hfib
+    have hr2 : range (fun q : cellSpace F c₂ (.inl p₂) =>
+        (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) : StandardPair.Pt)) = StandardPair.H2 := by
+      ext y
+      constructor
+      · rintro ⟨q, rfl⟩
+        exact (ReferencePair.φ2 _).property
+      · intro hy
+        exact ⟨Dtwo.sourceEquiv.symm (Ec₂.symm (ReferencePair.φ2.symm ⟨y, hy⟩)), by
+          simp only [Homeomorph.apply_symm_apply]⟩
+    have hr3 : range (fun q : cellSpace F c₃ (.inl p₃) =>
+        (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt)) = StandardPair.H3 := by
+      ext y
+      constructor
+      · rintro ⟨q, rfl⟩
+        exact (ReferencePair.φ3 _).property
+      · intro hy
+        exact ⟨Dthree.sourceEquiv.symm (Ec₃.symm (ReferencePair.φ3.symm ⟨y, hy⟩)), by
+          simp only [Homeomorph.apply_symm_apply]⟩
+    exact ⟨M, Mres, hMg, hMends, fun _ => rfl, hMlev, hMloc, Φψ, fun _ => rfl, fun _ => rfl, hface,
+      G0.trans (Homeomorph.setCongr (by rw [hr2, hr3])), fun q => hG2 q, fun q => hG3 q⟩
