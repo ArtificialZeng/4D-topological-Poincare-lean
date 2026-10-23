@@ -1,10 +1,12 @@
-# Actual original sublevel exterior replacement
+# Completed actual X2 author candidate
 
-Root owns this scope, Claude owns actual_pair_exterior_open. Consume its original
-X1 with same witnesses, compact CP3 on Z, and root generic replacement78c953c06.
-First freeze literal original target, then transport compact pieces into the actual
-sublevel and extend SAME J by identity. Do not assume all X compact or add a
-success input. Original c3 isolation stays explicit conditional. X3 actual lower
-identification and X4 ends remain separate obligations, not completed here.
+Full original raw consumer now proved: PairReplacementMain001. Def/Target/Raw/
+Core/Main/Audit all001 pass, six final receipts, ALL69/std3/safety/exactraw/zero warnings.
+Same r/J extended in SAME actual sublevel; no new premises or global compactness.
+See REPORT.md/VERIFICATION.json/DEPENDENCIES.json. Do not repeat X2.
 
-Build: python3 environment/build.py MODULE. finite240s/6GiB bound; preserve failures.
+Claude is independently assigned X3 actual_replacement_lower_identification via
+integration6815052d6; successful native send/new turn observed. Root next X4 or
+combined marked cancellation only after inspecting exact original ends/deep laws;
+no overlap with Claude's X3. Original psi/Psi/normalization and DET/product gaps
+remain. Root proof and handoff commits will pin this completed scope.
