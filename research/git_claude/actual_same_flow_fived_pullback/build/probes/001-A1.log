@@ -1,0 +1,12 @@
+@IsEmbedding.toHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → {f : X → Y} → IsEmbedding f → X ≃ₜ ↑(Set.range f)
+@IsEmbedding.toHomeomorph_apply_coe : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] {f : X → Y} (hf : IsEmbedding f) (a : X), ↑(hf.toHomeomorph a) = f a
+@IsOpenEmbedding.isOpen_range : ∀ {X : Type u_1} {Y : Type u_2} [tX : TopologicalSpace X] [tY : TopologicalSpace Y]
+  {f : X → Y}, IsOpenEmbedding f → IsOpen (Set.range f)
+@Homeomorph.addLeft : {G : Type u_1} →
+  [inst : TopologicalSpace G] → [inst_1 : AddGroup G] → [SeparatelyContinuousAdd G] → G → G ≃ₜ G
+@IsOpenEmbedding.isEmbedding : ∀ {X : Type u_1} {Y : Type u_2} {f : X → Y} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y], IsOpenEmbedding f → IsEmbedding f
+### exit=0 reason=None peak=2.56GB time=5.1s

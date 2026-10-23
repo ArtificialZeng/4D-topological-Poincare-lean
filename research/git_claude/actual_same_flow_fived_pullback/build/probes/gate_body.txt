@@ -1,0 +1,144 @@
+import OriginalFiveDPullback
+import Lean
+
+/-! Strict all-owned FINAL gate for CL-ACTUAL-SAME-FLOW-FIVED-PULLBACK (contract integration `5c24db8e6`, spec
+codex-desk `f9d6208ca`).
+
+It audits ALL declarations, including private and generated ones, of the owned modules:
+- the byte-identical target copies `SameFlowFiveDPullbackTarget` and `OriginalFiveDPullbackTarget`;
+- the proofs `SameFlowPullback` and `OriginalFiveDPullback`;
+- this gate.
+
+No old bank is rebuilt and no old gate is repeated. Axiom collection is TRANSITIVE, so every supplier declaration
+used is covered. The audit runs at the END of this file. It THROWS on a nonstandard axiom dependency, an owned axiom,
+or an unsafe/partial/implementedBy declaration.
+
+Two expanded raw consumers USE the proved targets.
+- `sameFlow_consumer` (generic). For the SAME supplied `B3`/`Nb`:
+  - the open actual collar image is a FIVE-dimensional neighbourhood in `W` of EVERY point of the whole actual
+    union;
+  - the actual collar is two-sided: `g ≤ s ↔ τ ≤ 0`;
+  - its level slice `g = s` is exactly time `0`;
+  - the ambient conjugation carries the actual side `g ≤ s` to the model lower region.
+- `originalFiveDPullback_consumer`. On the whole original telescope, at EVERY transverse meeting, UNDER the explicit
+  N5 premise (stated, never produced), it gives everything in the frozen original target, and for the SAME internal
+  `B₃` and SAME `Nb`:
+  - the WHOLE actual union lies in the open actual collar image;
+  - EVERY `a₂ (N, y)` goes to the literal mark `φ2 (Ec₂ (N, y))` and EVERY `a₃ (m, w)` to `φ3 (Ec₃ (m, ±w))`
+    under the ambient homeomorphism;
+  - every point of the actual collar image lies in the original band `(lo₃, hi₃)`, with `g ≤ s ↔` the model lower
+    region.
+
+Geometric cancellation remains conditional on N5. Neither a global adjunction nor a cancellation is claimed. -/
+
+#print axioms Poincare4D.ActualSameFlowFiveDPullbackProof.sameFlowFiveDPullbackTarget_holds
+#print axioms Poincare4D.ActualOriginalFiveDPullbackProof.originalFiveDPullbackTarget_holds
+
+@@PRE@@
+
+namespace Poincare4D.ActualSameFlowFiveDPullbackGate
+open Poincare4D.ActualReferenceRelativeAdjunction Poincare4D.ActualSameFlowFiveDPullback
+open Poincare4D.ActualOriginalFiveDPullback
+open Poincare4D.ActualSameFlowFiveDPullbackProof (sameFlowFiveDPullbackTarget_holds)
+open Poincare4D.ActualOriginalFiveDPullbackProof (originalFiveDPullbackTarget_holds)
+
+example : sameFlowFiveDPullbackTarget := sameFlowFiveDPullbackTarget_holds
+example : originalFiveDPullbackTarget := originalFiveDPullbackTarget_holds
+
+set_option maxHeartbeats 1600000 in
+/-- The generic expanded consumer (see the module docstring). -/
+theorem sameFlow_consumer
+    {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+    {U : Opens P} {g : CappedCylinder (U : Set P) → ℝ} {hg : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g} {lo hi : ℝ}
+    {R3 : RegularBand U g lo hi} (B3 : RegularLevelSmoothTransport.SmoothTransportFamily U g hg lo hi R3) (s : ℝ)
+    (hlo : lo < s) (hhi : s < hi)
+    (a₂ : C(ReferenceOutgoingFace, CappedCylinder (U : Set P)))
+    (a₃ : C(ReferenceIncomingFace, CappedCylinder (U : Set P)))
+    (Q : (Set.range a₂ ∪ Set.range a₃ : Set (CappedCylinder (U : Set P))) ≃ₜ referenceMarkedFaces)
+    (Nb : Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood g s a₂ a₃ Q) :
+    ∃ pb : SameFlowFootprintPullback B3 s Nb,
+      (∀ x : (Set.range a₂ ∪ Set.range a₃ : Set (CappedCylinder (U : Set P))),
+        (pb.actualOpen : Set (CappedCylinder (U : Set P))) ∈ 𝓝 x.val) ∧
+      (∀ p : (Ioo (-pb.epsilon) pb.epsilon : Set ℝ) × pb.omega, g (pb.actualCollar p).val ≤ s ↔ p.1.val ≤ 0) ∧
+      (∀ p : (Ioo (-pb.epsilon) pb.epsilon : Set ℝ) × pb.omega, g (pb.actualCollar p).val = s ↔ p.1.val = 0) ∧
+      (∀ p : (Ioo (-pb.epsilon) pb.epsilon : Set ℝ) × pb.omega,
+        (pb.equiv (pb.actualCollar p)).val ∈ Poincare4D.ActualModelFiveDCollar.modelLowerRegion ↔
+          g (pb.actualCollar p).val ≤ s) := by
+  obtain ⟨pb⟩ := sameFlowFiveDPullbackTarget_holds B3 s hlo hhi a₂ a₃ Q Nb
+  refine ⟨pb, fun x => ?_, fun p => ?_, fun p => ?_, fun p => ?_⟩
+  · obtain ⟨hx, _⟩ := pb.whole_original_marks x
+    exact pb.actualOpen.isOpen.mem_nhds hx
+  · rw [pb.actual_height]; constructor <;> intro h <;> linarith
+  · rw [pb.actual_height]; constructor <;> intro h <;> linarith
+  · rw [pb.same_parameter_square, pb.model_side, pb.actual_height]
+    constructor <;> intro h <;> linarith
+
+set_option maxHeartbeats 4000000 in
+/-- The original-data expanded consumer (see the module docstring). -/
+theorem originalFiveDPullback_consumer :
+@@BODY@@ := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalFiveDPullbackTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', hfaces, hinc⟩ := hmeet y₀ m₀ h₀ ht hU
+  obtain ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, ⟨pb⟩⟩ := hfaces
+  have hmark2 : ∀ p : ReferenceOutgoingFace, ∃ h : a₂ p ∈ (pb.actualOpen : Set (CappedCylinder (U:Set P))),
+      (pb.equiv ⟨a₂ p, h⟩).val =
+        (ReferencePair.φ2 (Ec₂ (p.1, cellBoundaryInclusion 3 p.2)) : StandardPair.Pt) := by
+    intro p
+    obtain ⟨hx, hv⟩ := pb.whole_original_marks ⟨a₂ p, Or.inl ⟨p, rfl⟩⟩
+    exact ⟨hx, hv.trans (hQ2 p)⟩
+  have hmark3 : ∀ p : ReferenceIncomingFace, ∃ h : a₃ p ∈ (pb.actualOpen : Set (CappedCylinder (U:Set P))),
+      (pb.equiv ⟨a₃ p, h⟩).val =
+        (ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 p.1, signedClosedParameter negative p.2)) :
+          StandardPair.Pt) := by
+    intro p
+    obtain ⟨hx, hv⟩ := pb.whole_original_marks ⟨a₃ p, Or.inr ⟨p, rfl⟩⟩
+    exact ⟨hx, hv.trans (hQ3 p)⟩
+  have hunion : (Set.range a₂ ∪ Set.range a₃) ⊆ (pb.actualOpen : Set (CappedCylinder (U:Set P))) := by
+    rintro _ (⟨p, rfl⟩ | ⟨p, rfl⟩)
+    · exact (hmark2 p).1
+    · exact (hmark3 p).1
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, hunion, hmark2, hmark3,
+      fun y => ⟨pb.actual_in_band y, pb.lower_iff y⟩⟩, hinc⟩
+
+end Poincare4D.ActualSameFlowFiveDPullbackGate
+
+/-! ## The audit, run LAST so it also covers every declaration of this gate -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`SameFlowFiveDPullbackTarget, `OriginalFiveDPullbackTarget, `SameFlowPullback,
+    `OriginalFiveDPullback, `GateSameFlowFiveDPullback]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let moduleName := match env.getModuleIdxFor? n with
+      | some idx => moduleNames[idx.toNat]!
+      | none => `GateSameFlowFiveDPullback
+    if owned.contains moduleName then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+      count := count + 1
+      counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+      liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  unless env.contains `Poincare4D.ActualOriginalFiveDPullbackProof.originalFiveDPullbackTarget_holds do
+    throwError "Missing original producer"
+  unless env.contains `Poincare4D.ActualSameFlowFiveDPullbackProof.sameFlowFiveDPullbackTarget_holds do
+    throwError "Missing helper producer"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
