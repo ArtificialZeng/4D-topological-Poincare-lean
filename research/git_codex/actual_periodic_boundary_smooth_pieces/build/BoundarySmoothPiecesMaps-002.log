@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:57:4: error: Type mismatch: After simplification, term
+  ContDiff.prodMk (ContDiff.smul hr h1) (ContDiff.smul (ContDiff.add hr (ContDiff.neg hs)) h2)
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup Prod.normedSpace (ℂ × ℂ)
+    Prod.normedAddCommGroup Prod.normedSpace ∞ fun x =>
+    (((fun x => normalRadius) • fun p => ↑(Circle.exp (firstAngle negative k.1 k.2.1 p))) x,
+      ((fun x => normalRadius + -sigmaBranch negative k.1 x) • fun p =>
+          ↑(Circle.exp (secondAngle negative k.1 k.2.1 p)))
+        x)
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup Prod.normedSpace Ambient
+    Prod.normedAddCommGroup Prod.normedSpace ∞ fun p =>
+    (normalRadius • ↑(Circle.exp (firstAngle negative k.1 k.2.1 p)),
+      (normalRadius + -sigmaBranch negative k.1 p) • ↑(Circle.exp (secondAngle negative k.1 k.2.1 p)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:59:4: error: Type mismatch: After simplification, term
+  ContDiff.prodMk (ContDiff.smul (ContDiff.add hr hs) h1) (ContDiff.smul hr h2)
+ has type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup Prod.normedSpace (ℂ × ℂ)
+    Prod.normedAddCommGroup Prod.normedSpace ∞ fun x =>
+    (((fun x => normalRadius + sigmaBranch negative k.1 x) • fun p => ↑(Circle.exp (firstAngle negative k.1 k.2.1 p)))
+        x,
+      ((fun x => normalRadius) • fun p => ↑(Circle.exp (secondAngle negative k.1 k.2.1 p))) x)
+but is expected to have type
+  @ContDiff ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup Prod.normedSpace Ambient
+    Prod.normedAddCommGroup Prod.normedSpace ∞ fun p =>
+    ((normalRadius + sigmaBranch negative k.1 p) • ↑(Circle.exp (firstAngle negative k.1 k.2.1 p)),
+      normalRadius • ↑(Circle.exp (secondAngle negative k.1 k.2.1 p)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:81:45: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:81:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`

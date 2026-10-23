@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:31:2: error: Type mismatch
+  contDiff_rawWeight negative i
+has type
+  ContDiff ℝ ∞ (rawWeight negative i)
+but is expected to have type
+  ContDiff ℝ ∞ fun p => 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:55:7: error: typeclass instance problem is stuck
+  IsScalarTower ℝ ?m.103 ℂ
+
+Note: Lean will not try to resolve this typeclass instance problem because the second, fourth, and fifth type arguments to `IsScalarTower` contain metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:56:4: error: Type mismatch: After simplification, term
+  ContDiff.prodMk (ContDiff.smul (ContDiff.add contDiff_const hs) h1) (ContDiff.smul contDiff_const h2)
+ has type
+  ContDiff ℝ ∞ fun x =>
+    (((fun x => ?m.188 + sigmaBranch negative k.1 x) • fun p => ↑(Circle.exp (firstAngle negative k.1 k.2.1 p))) x,
+      ((fun x => ?m.240) • fun p => ↑(Circle.exp (secondAngle negative k.1 k.2.1 p))) x)
+but is expected to have type
+  ContDiff ℝ ∞ fun p =>
+    ((normalRadius + sigmaBranch negative k.1 p) • ↑(Circle.exp (firstAngle negative k.1 k.2.1 p)),
+      normalRadius • ↑(Circle.exp (secondAngle negative k.1 k.2.1 p)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:78:45: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:78:45: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:117:50: error: Type mismatch: After simplification, term
+  hs
+ has type
+  p ∈ sigmaBranch negative k.1 ⁻¹' Iic 0
+but is expected to have type
+  sigmaBranch negative k.1 p ≤ 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:120:50: error: Type mismatch: After simplification, term
+  hs
+ has type
+  p ∈ sigmaBranch negative k.1 ⁻¹' Ici 0
+but is expected to have type
+  0 ≤ sigmaBranch negative k.1 p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_periodic_boundary_smooth_pieces/source/BoundarySmoothPiecesMaps.lean:131:18: error: Application type mismatch: The argument
+  ContDiff.smul contDiff_const (contDiff_phase ha)
+has type
+  ContDiff ℝ ∞
+    ((fun x => ?m.435) • fun p => ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative p.1 p.2.1 p.2.2)))
+but is expected to have type
+  ContDiff ℝ ∞ fun x => normalRadius • ↑(Circle.exp (BoundaryPeriodicFamily.normalAngle negative x.1 x.2.1 x.2.2))
+in the application
+  ContDiff.prodMk hg (ContDiff.smul contDiff_const (contDiff_phase ha))
