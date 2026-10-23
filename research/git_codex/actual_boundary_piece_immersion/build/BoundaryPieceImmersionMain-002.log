@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceImmersionMain.lean:65:4: error: Type mismatch: After simplification, term
+  DifferentiableAt.smul ha
+    (ContDiff.differentiable (contDiff_phase (contDiff_firstAngle negative k.1 k.2.1))
+      (of_eq_true
+        (Eq.trans
+          (Eq.trans
+            (congrArg Not
+              (Eq.trans WithTop.coe_eq_zero._simp_1 (Eq.trans ENat.top_ne_zero._simp_1 (eq_false not_false))))
+            not_false_eq_true)
+          (eq_true True.intro)))
+      p)
+ has type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (radiusOne negative k • fun p => ↑(Circle.exp (firstAngle negative k.1 k.2.1 p))) p
+but is expected to have type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun x => radiusOne negative k x • ↑(Circle.exp (firstAngle negative k.1 k.2.1 x))) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceImmersionMain.lean:69:4: error: Type mismatch: After simplification, term
+  DifferentiableAt.smul hb
+    (ContDiff.differentiable (contDiff_phase (contDiff_secondAngle negative k.1 k.2.1))
+      (of_eq_true
+        (Eq.trans
+          (Eq.trans
+            (congrArg Not
+              (Eq.trans WithTop.coe_eq_zero._simp_1 (Eq.trans ENat.top_ne_zero._simp_1 (eq_false not_false))))
+            not_false_eq_true)
+          (eq_true True.intro)))
+      p)
+ has type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (radiusTwo negative k • fun p => ↑(Circle.exp (secondAngle negative k.1 k.2.1 p))) p
+but is expected to have type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun x => radiusTwo negative k x • ↑(Circle.exp (secondAngle negative k.1 k.2.1 x))) p

@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceRadial.lean:17:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun x => Complex.exp ((⇑Complex.ofRealCLM ∘ b) x * Complex.I)) p
+in the target expression
+  (fderiv ℝ (fun x => Complex.exp (↑(b x) * Complex.I)) p) v =
+    Complex.exp (↑(b p) * Complex.I) * (↑((fderiv ℝ b p) v) * Complex.I)
+
+b : Coordinates → ℝ
+p : Coordinates
+hb : DifferentiableAt ℝ b p
+v : Coordinates
+h :
+  HasFDerivAt (fun x => Complex.exp ((⇑Complex.ofRealCLM ∘ b) x * Complex.I))
+    (Complex.exp ((⇑Complex.ofRealCLM ∘ b) p * Complex.I) • Complex.I • Complex.ofRealCLM ∘SL fderiv ℝ b p) p
+⊢ (fderiv ℝ (fun x => Complex.exp (↑(b x) * Complex.I)) p) v =
+    Complex.exp (↑(b p) * Complex.I) * (↑((fderiv ℝ b p) v) * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceRadial.lean:26:4: error: Type mismatch: After simplification, term
+  DifferentiableAt.cexp
+    (DifferentiableAt.mul_const (DifferentiableAt.comp p (ContinuousLinearMap.differentiableAt Complex.ofRealCLM) hb)
+      Complex.I)
+ has type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ Complex.addCommGroup
+    (NormedAlgebra.toNormedSpace ℂ).toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (fun x => Complex.exp ((⇑Complex.ofRealCLM ∘ b) x * Complex.I)) p
+but is expected to have type
+  @DifferentiableAt ℝ DenselyNormedField.toNontriviallyNormedField Coordinates Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => Complex.exp (↑(b x) * Complex.I)) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceRadial.lean:29:13: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceRadial.lean:29:44: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_piece_immersion/source/BoundaryPieceRadial.lean:49:29: error: Application type mismatch: The argument
+  him
+has type
+  a p = 0 ∨ (fderiv ℝ b p) v = 0
+but is expected to have type
+  ?m.135 * ?m.136 = 0
+in the application
+  mul_eq_zero.mp him
