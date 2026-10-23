@@ -1,0 +1,121 @@
+B1.lean:149:8: error: linarith failed to find a contradiction
+case inl.inl.inr
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r s : ℝ
+hr : 0 ≤ r
+hs : 0 ≤ s
+h : 0 < r
+hl : s ≤ T.ell
+h1 : 1 - r / T.ell < 0
+a✝ : s * (1 - r / T.ell) + r ≤ 0
+⊢ False
+failed
+B1.lean:156:51: error: unsolved goals
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r s : ℝ
+hr : r < T.ell
+hs0 : 0 ≤ s
+hs : s < T.ell
+h1 : 0 < 1 - r / T.ell
+⊢ T.ell * (1 - r / T.ell) = T.ell - r
+B1.lean:176:57: error: unsolved goals
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr0 : 0 ≤ r
+hr : r < T.ell
+s s' : ℝ
+hs : 0 ≤ s
+hss : s < s'
+h1 : 0 < 1 - r / T.ell
+h' : T.ell < s'
+h : s ≤ T.ell
+⊢ T.ell * (1 - r / T.ell) = T.ell - r
+B1.lean:195:99: error: unexpected token '('; expected ']'
+B1.lean:195:86: error: don't know how to synthesize implicit argument `s`
+  @σ_nonneg W S₂ S₃ inst✝² inst✝¹ inst✝ T r ?m.86 hr
+context:
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr : 0 ≤ r
+w : E2
+hw : 1 ≤ ‖w‖
+⊢ ℝ
+B1.lean:195:73: error: unsolved goals
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr : 0 ≤ r
+w : E2
+hw : 1 ≤ ‖w‖
+⊢ 0 ≤ ?m.75
+B1.lean:214:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖w‖ - 1
+in the target expression
+  ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w = ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w'
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr0 : 0 ≤ r
+hr : r < T.ell
+w w' : E2
+hw : 1 ≤ ‖w‖
+hw' : 1 ≤ ‖w'‖
+h : ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w = ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w'
+hn : 1 + T.σ r (‖w‖ - 1) = 1 + T.σ r (‖w'‖ - 1)
+hs : ‖w‖ - 1 = ‖w'‖ - 1
+hnn : ‖w‖ = ‖w'‖
+⊢ w = w'
+B1.lean:228:2: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun q => ((1 + (‖q.2‖ - 1 + q.1 * max 0 (1 - (‖q.2‖ - 1) / T.ell))) / max ‖q.2‖ (1 / 2)) • q.2
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.38} {X : Type ?u.37} {Y : Type ?u.36} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+⊢ Continuous fun q => ((1 + (‖q.2‖ - 1 + q.1 * max 0 (1 - (‖q.2‖ - 1) / T.ell))) / max ‖q.2‖ (1 / 2)) • q.2
+### exit=1 reason=None peak=2.65GB time=4.6s

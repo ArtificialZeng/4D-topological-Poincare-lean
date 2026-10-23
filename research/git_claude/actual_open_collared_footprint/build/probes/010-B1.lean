@@ -1,0 +1,236 @@
+import ReferencePairModel
+
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 400000
+open Set Function Topology Filter Metric
+
+namespace Poincare4D.ActualOpenCollaredFootprint
+
+local notation "E2" => EuclideanSpace ℝ (Fin 2)
+
+/-- **Two open normal tubes with an OPEN-MARGIN seam.** `α₂` is the outgoing tube `(N, y)`, `α₃` the incoming tube
+`(m, w)`, both open embeddings on normal radius `< lam`. They meet EXACTLY along the seam `y = κ w`, `m = ρ N`, for
+every normal parameter below `lam`, not only on the closed unit box. -/
+structure TwoTubes (W S₂ S₃ : Type*) [TopologicalSpace W] [TopologicalSpace S₂] [TopologicalSpace S₃] where
+  lam : ℝ
+  one_lt : 1 < lam
+  α₂ : E2 → S₂ → W
+  α₃ : S₃ → E2 → W
+  κ : E2 → S₂
+  ρ : E2 → S₃
+  emb₂ : IsOpenEmbedding (fun p : ball (0:E2) lam × S₂ => α₂ p.1 p.2)
+  emb₃ : IsOpenEmbedding (fun p : S₃ × ball (0:E2) lam => α₃ p.1 p.2)
+  embκ : IsOpenEmbedding (fun w : ball (0:E2) lam => κ w)
+  embρ : IsOpenEmbedding (fun N : ball (0:E2) lam => ρ N)
+  seam : ∀ (N w : E2) (y : S₂) (m : S₃), ‖N‖ < lam → ‖w‖ < lam → (α₂ N y = α₃ m w ↔ y = κ w ∧ m = ρ N)
+
+namespace TwoTubes
+variable {W S₂ S₃ : Type*} [TopologicalSpace W] [TopologicalSpace S₂] [TopologicalSpace S₃]
+variable (T : TwoTubes W S₂ S₃)
+
+theorem mem_ball_of_le {r : ℝ} {v : E2} (hv : ‖v‖ ≤ r) (hr : r < T.lam) : v ∈ ball (0:E2) T.lam := by
+  rw [mem_ball_zero_iff]; linarith
+
+theorem α₂_inj {N N' : E2} {y y' : S₂} (hN : ‖N‖ < T.lam) (hN' : ‖N'‖ < T.lam)
+    (h : T.α₂ N y = T.α₂ N' y') : N = N' ∧ y = y' := by
+  have := T.emb₂.injective (a₁ := (⟨N, mem_ball_zero_iff.mpr hN⟩, y)) (a₂ := (⟨N', mem_ball_zero_iff.mpr hN'⟩, y')) h
+  exact ⟨congrArg (fun q : ball (0:E2) T.lam × S₂ => (q.1 : E2)) this, congrArg Prod.snd this⟩
+
+theorem α₃_inj {w w' : E2} {m m' : S₃} (hw : ‖w‖ < T.lam) (hw' : ‖w'‖ < T.lam)
+    (h : T.α₃ m w = T.α₃ m' w') : m = m' ∧ w = w' := by
+  have := T.emb₃.injective (a₁ := (m, ⟨w, mem_ball_zero_iff.mpr hw⟩)) (a₂ := (m', ⟨w', mem_ball_zero_iff.mpr hw'⟩)) h
+  exact ⟨congrArg Prod.fst this, congrArg (fun q : S₃ × ball (0:E2) T.lam => (q.2 : E2)) this⟩
+
+theorem κ_inj {w w' : E2} (hw : ‖w‖ < T.lam) (hw' : ‖w'‖ < T.lam) (h : T.κ w = T.κ w') : w = w' := by
+  have := T.embκ.injective (a₁ := ⟨w, mem_ball_zero_iff.mpr hw⟩) (a₂ := ⟨w', mem_ball_zero_iff.mpr hw'⟩) h
+  exact congrArg Subtype.val this
+
+theorem ρ_inj {N N' : E2} (hN : ‖N‖ < T.lam) (hN' : ‖N'‖ < T.lam) (h : T.ρ N = T.ρ N') : N = N' := by
+  have := T.embρ.injective (a₁ := ⟨N, mem_ball_zero_iff.mpr hN⟩) (a₂ := ⟨N', mem_ball_zero_iff.mpr hN'⟩) h
+  exact congrArg Subtype.val this
+
+/-- The actual closed union `X`, its open part `Xo`, and the `ε`-extended open union. -/
+def X : Set W := {p | ∃ N y, ‖N‖ ≤ 1 ∧ T.α₂ N y = p} ∪ {p | ∃ m w, ‖w‖ ≤ 1 ∧ T.α₃ m w = p}
+def Xo : Set W := {p | ∃ N y, ‖N‖ < 1 ∧ T.α₂ N y = p} ∪ {p | ∃ m w, ‖w‖ < 1 ∧ T.α₃ m w = p}
+def Om (ε : ℝ) : Set W := {p | ∃ N y, ‖N‖ < 1 + ε ∧ T.α₂ N y = p} ∪ {p | ∃ m w, ‖w‖ < 1 + ε ∧ T.α₃ m w = p}
+
+theorem isOpen_tube₂ {r : ℝ} (hr : r ≤ T.lam) : IsOpen {p : W | ∃ N y, ‖N‖ < r ∧ T.α₂ N y = p} := by
+  have h := T.emb₂.isOpenMap {q : ball (0:E2) T.lam × S₂ | ‖(q.1 : E2)‖ < r}
+    (isOpen_lt ((continuous_subtype_val.comp continuous_fst).norm) continuous_const)
+  convert h using 1
+  ext p
+  constructor
+  · rintro ⟨N, y, hN, rfl⟩
+    exact ⟨(⟨N, mem_ball_zero_iff.mpr (lt_of_lt_of_le hN hr)⟩, y), hN, rfl⟩
+  · rintro ⟨q, hq, rfl⟩
+    exact ⟨q.1, q.2, hq, rfl⟩
+
+theorem isOpen_tube₃ {r : ℝ} (hr : r ≤ T.lam) : IsOpen {p : W | ∃ m w, ‖w‖ < r ∧ T.α₃ m w = p} := by
+  have h := T.emb₃.isOpenMap {q : S₃ × ball (0:E2) T.lam | ‖(q.2 : E2)‖ < r}
+    (isOpen_lt ((continuous_subtype_val.comp continuous_snd).norm) continuous_const)
+  convert h using 1
+  ext p
+  constructor
+  · rintro ⟨m, w, hw, rfl⟩
+    exact ⟨(m, ⟨w, mem_ball_zero_iff.mpr (lt_of_lt_of_le hw hr)⟩), hw, rfl⟩
+  · rintro ⟨q, hq, rfl⟩
+    exact ⟨q.1, q.2, hq, rfl⟩
+
+theorem isOpen_Xo : IsOpen T.Xo := (T.isOpen_tube₂ T.one_lt.le).union (T.isOpen_tube₃ T.one_lt.le)
+
+theorem isOpen_Om {ε : ℝ} (hε : 1 + ε ≤ T.lam) : IsOpen (T.Om ε) := (T.isOpen_tube₂ hε).union (T.isOpen_tube₃ hε)
+
+/-! ## The four compact rim pieces, parametrized WITHOUT inverse maps -/
+
+/-- The transition width (half the margin). -/
+def ell : ℝ := (T.lam - 1) / 2
+/-- The collar width (a quarter of the margin). -/
+def eps : ℝ := (T.lam - 1) / 4
+
+theorem ell_pos : 0 < T.ell := by unfold ell; linarith [T.one_lt]
+theorem eps_pos : 0 < T.eps := by unfold eps; linarith [T.one_lt]
+theorem eps_lt_ell : T.eps < T.ell := by unfold eps ell; linarith [T.one_lt]
+theorem one_add_ell_lt : 1 + T.ell < T.lam := by unfold ell; linarith [T.one_lt]
+theorem ell_add_eps : 1 + T.ell + T.eps < T.lam := by unfold ell eps; linarith [T.one_lt]
+
+/-- Outgoing rim, CAP part: `(u, w)` with `‖u‖ = 1`, `1 ≤ ‖w‖ ≤ 1 + ell`; the point is `α₂ u (κ w)`. -/
+def P2c : Set (E2 × E2) := {q | ‖q.1‖ = 1 ∧ 1 ≤ ‖q.2‖ ∧ ‖q.2‖ ≤ 1 + T.ell}
+/-- Outgoing rim, FAR part: `(u, y)` with `y` off the open `(1 + ell)`-cap. -/
+def P2f : Set (E2 × S₂) := {q | ‖q.1‖ = 1 ∧ ∀ w : E2, ‖w‖ < 1 + T.ell → q.2 ≠ T.κ w}
+/-- Incoming rim, CAP part: `(N, w)` with `1 ≤ ‖N‖ ≤ 1 + ell`, `‖w‖ = 1`; the point is `α₃ (ρ N) w`. -/
+def P3c : Set (E2 × E2) := {q | 1 ≤ ‖q.1‖ ∧ ‖q.1‖ ≤ 1 + T.ell ∧ ‖q.2‖ = 1}
+/-- Incoming rim, FAR part. -/
+def P3f : Set (S₃ × E2) := {q | (∀ N : E2, ‖N‖ < 1 + T.ell → q.1 ≠ T.ρ N) ∧ ‖q.2‖ = 1}
+
+/-- The disjoint sum of the four rim pieces. -/
+abbrev PP := (T.P2c ⊕ T.P2f) ⊕ (T.P3c ⊕ T.P3f)
+
+/-- The rim point of a parameter. -/
+def base : T.PP → W
+  | .inl (.inl q) => T.α₂ q.1.1 (T.κ q.1.2)
+  | .inl (.inr q) => T.α₂ q.1.1 q.1.2
+  | .inr (.inl q) => T.α₃ (T.ρ q.1.1) q.1.2
+  | .inr (.inr q) => T.α₃ q.1.1 q.1.2
+
+
+/-! ## The corner transition: `σ r s = s + r (1 - s/ell)₊` and the radial reparametrization `ω` -/
+
+/-- The radial push profile: `r` at the corner `s = 0`, the identity for `s ≥ ell`, linear between. -/
+def σ (r s : ℝ) : ℝ := s + r * max 0 (1 - s / T.ell)
+
+theorem σ_low {r s : ℝ} (hs : s ≤ T.ell) : T.σ r s = s * (1 - r / T.ell) + r := by
+  have h : 0 ≤ 1 - s / T.ell := by rw [sub_nonneg, div_le_one T.ell_pos]; exact hs
+  unfold σ; rw [max_eq_right h]
+  field_simp
+  ring
+
+theorem σ_high {r s : ℝ} (hs : T.ell ≤ s) : T.σ r s = s := by
+  have h : 1 - s / T.ell ≤ 0 := by rw [sub_nonpos, one_le_div T.ell_pos]; exact hs
+  unfold σ; rw [max_eq_left h, mul_zero, add_zero]
+
+theorem σ_zero (s : ℝ) : T.σ 0 s = s := by unfold σ; ring
+
+theorem σ_corner (r : ℝ) : T.σ r 0 = r := by rw [T.σ_low T.ell_pos.le]; ring
+
+theorem σ_nonneg {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) : 0 ≤ T.σ r s := by
+  unfold σ; have := le_max_left 0 (1 - s / T.ell); nlinarith
+
+theorem le_σ {r s : ℝ} (hr : 0 ≤ r) : s ≤ T.σ r s := by
+  unfold σ; have := le_max_left 0 (1 - s / T.ell); nlinarith
+
+theorem σ_pos {r s : ℝ} (hr : 0 ≤ r) (hs : 0 ≤ s) (h : 0 < r ∨ 0 < s) : 0 < T.σ r s := by
+  rcases h with h | h
+  · rcases le_or_gt s T.ell with hl | hl
+    · rw [T.σ_low hl]
+      have : 0 ≤ 1 - r / T.ell ∨ 1 - r / T.ell < 0 := le_or_gt _ _
+      rcases this with h1 | h1
+      · nlinarith
+      · nlinarith [T.ell_pos]
+    · rw [T.σ_high hl.le]; linarith [T.ell_pos]
+  · exact lt_of_lt_of_le h (T.le_σ hr)
+
+theorem σ_lt_ell {r s : ℝ} (hr : r < T.ell) (hs0 : 0 ≤ s) (hs : s < T.ell) : T.σ r s < T.ell := by
+  rw [T.σ_low hs.le]
+  have h1 : 0 < 1 - r / T.ell := by rw [sub_pos, div_lt_one T.ell_pos]; exact hr
+  have h2 : T.ell * (1 - r / T.ell) = T.ell - r := by field_simp
+  nlinarith
+
+theorem σ_le {r s : ℝ} (hr : 0 ≤ r) (hs0 : 0 ≤ s) : T.σ r s ≤ max (s + r) T.ell := by
+  rcases le_or_gt s T.ell with hl | hl
+  · rw [T.σ_low hl]
+    have : s * (1 - r / T.ell) ≤ s := by
+      have : 0 ≤ s * (r / T.ell) := mul_nonneg hs0 (div_nonneg hr T.ell_pos.le)
+      nlinarith
+    exact le_trans (by linarith) (le_max_left _ _)
+  · rw [T.σ_high hl.le]; exact le_trans (by linarith) (le_max_left _ _)
+
+theorem σ_strictMono {r : ℝ} (hr0 : 0 ≤ r) (hr : r < T.ell) {s s' : ℝ} (hs : 0 ≤ s) (hss : s < s') :
+    T.σ r s < T.σ r s' := by
+  have h1 : 0 < 1 - r / T.ell := by rw [sub_pos, div_lt_one T.ell_pos]; exact hr
+  rcases le_or_gt s' T.ell with h' | h'
+  · rw [T.σ_low (hss.le.trans h'), T.σ_low h']; nlinarith
+  · rcases le_or_gt s T.ell with h | h
+    · rw [T.σ_low h, T.σ_high h'.le]
+      have : s * (1 - r / T.ell) + r ≤ T.ell := by
+        have h2 : T.ell * (1 - r / T.ell) = T.ell - r := by field_simp
+        nlinarith
+      linarith
+    · rw [T.σ_high h.le, T.σ_high h'.le]; exact hss
+
+theorem σ_inj {r : ℝ} (hr0 : 0 ≤ r) (hr : r < T.ell) {s s' : ℝ} (hs : 0 ≤ s) (hs' : 0 ≤ s')
+    (h : T.σ r s = T.σ r s') : s = s' := by
+  rcases lt_trichotomy s s' with h1 | h1 | h1
+  · exact absurd h (T.σ_strictMono hr0 hr hs h1).ne
+  · exact h1
+  · exact absurd h.symm (T.σ_strictMono hr0 hr hs' h1).ne
+
+/-- The radial reparametrization of the cap annulus. -/
+def ω (r : ℝ) (w : E2) : E2 := ((1 + T.σ r (‖w‖ - 1)) / max ‖w‖ (1/2)) • w
+
+theorem ω_eq {r : ℝ} {w : E2} (hw : 1 ≤ ‖w‖) : T.ω r w = ((1 + T.σ r (‖w‖ - 1)) / ‖w‖) • w := by
+  unfold ω; rw [max_eq_left (by linarith)]
+
+theorem ω_norm {r : ℝ} (hr : 0 ≤ r) {w : E2} (hw : 1 ≤ ‖w‖) : ‖T.ω r w‖ = 1 + T.σ r (‖w‖ - 1) := by
+  rw [T.ω_eq hw, norm_smul, Real.norm_eq_abs, abs_of_nonneg (div_nonneg (by linarith [T.σ_nonneg hr
+    (show 0 ≤ ‖w‖ - 1 by linarith)]) (by linarith)), div_mul_cancel₀ _ (by linarith)]
+
+theorem ω_corner (r : ℝ) {w : E2} (hw : ‖w‖ = 1) : T.ω r w = (1 + r) • w := by
+  rw [T.ω_eq hw.ge, hw, sub_self, T.σ_corner, div_one]
+
+theorem ω_zero {w : E2} (hw : 1 ≤ ‖w‖) : T.ω 0 w = w := by
+  rw [T.ω_eq hw, T.σ_zero, show 1 + (‖w‖ - 1) = ‖w‖ by ring, div_self (by linarith), one_smul]
+
+theorem ω_high (r : ℝ) {w : E2} (hw : 1 + T.ell ≤ ‖w‖) : T.ω r w = w := by
+  rw [T.ω_eq (by linarith [T.ell_pos]), T.σ_high (by linarith), show 1 + (‖w‖ - 1) = ‖w‖ by ring,
+    div_self (by linarith [T.ell_pos]), one_smul]
+
+theorem ω_inj {r : ℝ} (hr0 : 0 ≤ r) (hr : r < T.ell) {w w' : E2} (hw : 1 ≤ ‖w‖) (hw' : 1 ≤ ‖w'‖)
+    (h : T.ω r w = T.ω r w') : w = w' := by
+  have hn := congrArg norm h
+  rw [T.ω_norm hr0 hw, T.ω_norm hr0 hw'] at hn
+  have hs := T.σ_inj hr0 hr (by linarith) (by linarith) (by linarith : T.σ r (‖w‖ - 1) = T.σ r (‖w'‖ - 1))
+  have hnn : ‖w‖ = ‖w'‖ := by linarith
+  rw [T.ω_eq hw, T.ω_eq hw', hnn, hs] at h
+  have hc : (1 + T.σ r (‖w'‖ - 1)) / ‖w'‖ ≠ 0 :=
+    div_ne_zero (by linarith [T.σ_nonneg hr0 (show 0 ≤ ‖w'‖ - 1 by linarith)]) (by linarith)
+  exact smul_right_injective E2 hc h
+
+theorem ω_norm_le {r : ℝ} (hr : 0 ≤ r) (hre : r ≤ T.eps) {w : E2} (hw : 1 ≤ ‖w‖) (hw2 : ‖w‖ ≤ 1 + T.ell) :
+    ‖T.ω r w‖ < T.lam := by
+  rw [T.ω_norm hr hw]
+  have h := T.σ_le hr (show 0 ≤ ‖w‖ - 1 by linarith)
+  have h2 : max (‖w‖ - 1 + r) T.ell ≤ T.ell + T.eps := max_le (by linarith) (by linarith [T.eps_pos])
+  linarith [T.ell_add_eps]
+
+theorem continuous_ω : Continuous fun q : ℝ × E2 => T.ω q.1 q.2 := by
+  unfold ω σ
+  apply Continuous.smul
+  · apply Continuous.div
+    · fun_prop
+    · fun_prop
+    · intro q; exact (lt_of_lt_of_le (by norm_num) (le_max_right _ _)).ne'
+  · fun_prop
+
+end TwoTubes
+end Poincare4D.ActualOpenCollaredFootprint

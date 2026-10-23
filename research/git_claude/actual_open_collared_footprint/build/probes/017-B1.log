@@ -1,0 +1,64 @@
+B1.lean:498:32: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((u, w), r).1.2
+in the target expression
+  ‖w‖ = 1
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+u w : E2
+hu : ‖((u, w), r).1.1‖ = 1
+hw1 : 1 ≤ ‖((u, w), r).1.2‖
+hw2 : ‖((u, w), r).1.2‖ ≤ 1 + T.ell
+hr0 : 0 ≤ ((u, w), r).2
+hre : ((u, w), r).2 ≤ T.eps
+N' w' : E2
+hb : T.α₂ u (T.κ w) = T.α₃ (T.ρ N') w'
+h1 : T.κ w = T.κ w'
+h2 : T.ρ N' = T.ρ u
+hww : ((u, w), r).1.2 = w'
+hN1' : 1 ≤ ‖((N', w'), r).1.1‖
+hN2' : ‖((N', w'), r).1.1‖ ≤ 1 + T.ell
+hw' : ‖((N', w'), r).1.2‖ = 1
+hr0' : 0 ≤ ((N', w'), r).2
+hre' : ((N', w'), r).2 ≤ T.eps
+hNu : ((N', w'), r).1.1 = u
+⊢ ‖w‖ = 1
+B1.lean:500:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ((N', w'), r).1.1
+in the target expression
+  T.α₂ ((1 + r) • u) (T.κ (T.ω r w)) = T.α₃ (T.ρ (T.ω r N')) ((1 + r) • w')
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+u w : E2
+hu : ‖((u, w), r).1.1‖ = 1
+hw1 : 1 ≤ ‖((u, w), r).1.2‖
+hw2 : ‖((u, w), r).1.2‖ ≤ 1 + T.ell
+hr0 : 0 ≤ ((u, w), r).2
+hre : ((u, w), r).2 ≤ T.eps
+N' w' : E2
+hb : T.α₂ u (T.κ w) = T.α₃ (T.ρ N') w'
+h1 : T.κ w = T.κ w'
+h2 : T.ρ N' = T.ρ u
+hww : ((u, w), r).1.2 = w'
+hN1' : 1 ≤ ‖((N', w'), r).1.1‖
+hN2' : ‖((N', w'), r).1.1‖ ≤ 1 + T.ell
+hw' : ‖((N', w'), r).1.2‖ = 1
+hr0' : 0 ≤ ((N', w'), r).2
+hre' : ((N', w'), r).2 ≤ T.eps
+hNu : ((N', w'), r).1.1 = u
+hw1' : ‖w‖ = 1
+⊢ T.α₂ ((1 + r) • u) (T.κ (T.ω r w)) = T.α₃ (T.ρ (T.ω r N')) ((1 + r) • w')
+### exit=1 reason=None peak=2.73GB time=5.8s

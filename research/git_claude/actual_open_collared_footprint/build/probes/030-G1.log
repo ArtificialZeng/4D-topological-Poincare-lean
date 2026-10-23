@@ -1,0 +1,52 @@
+G1.lean:1634:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOpenCollaredFootprint.TwoTubes.mem_range_Φ`:
+  [T2Space W]
+  [CompactSpace S₂]
+  [CompactSpace S₃]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space W] [CompactSpace S₂] [CompactSpace S₃] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+G1.lean:1654:27: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a, ⋯⟩ = ↑x
+Error: Application type mismatch: The argument
+  base_mem_X T (T.withRad q₀ (gauge z - 1) hr0 (LT.lt.le hre))
+has type
+  T.base (T.withRad q₀ (gauge z - 1) hr0 ⋯) ∈ T.X
+but is expected to have type
+  _a ∈ T.X
+in the application
+  ⟨_a, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+z : Pt
+ht : z.2 = 0
+hg1 : 1 ≤ gauge z
+hg2 : gauge z < 1 + T.eps
+hgp : 0 < gauge z
+b : Pt := ⋯
+hb : b = scaleBase (gauge z)⁻¹ z
+hbrim : b ∈ modelRim
+x : ↑T.X := ⋯
+hQx : ↑(Q x) = b
+hxo : ↑x ∉ T.Xo
+q₀ : T.QQ
+hq₀ : T.base q₀ = ↑x
+hr0 : 0 ≤ gauge z - 1
+hre : gauge z - 1 < T.eps
+⊢ ↑⟨T.base (T.withRad q₀ (gauge z - 1) hr0 ⋯), ⋯⟩ = ↑x
+### exit=1 reason=None peak=2.85GB time=6.9s

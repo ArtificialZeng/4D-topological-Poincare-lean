@@ -1,0 +1,328 @@
+G1.lean:1675:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+G1.lean:1676:4: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+G1.lean:1686:54: error: Application type mismatch: The argument
+  b
+has type
+  Pt
+but is expected to have type
+  ↑(range (T.colQ Q))
+in the application
+  H.symm b
+G1.lean:1688:53: error: Application type mismatch: The argument
+  b
+has type
+  W
+but is expected to have type
+  ↑(range T.Φ)
+in the application
+  H b
+G1.lean:1726:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gauge (T.colQ Q ?q)
+in the target expression
+  T.colQ Q q ∈ {p | gauge p < 1 + T.eps}
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQrim : ∀ (q : T.QQ), ↑(Q ⟨T.base q, ⋯⟩) ∈ modelRim
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+H : ↑(range T.Φ) ≃ₜ ↑(range (T.colQ Q))
+hH : ∀ (a : T.QQ), H ⟨T.Φ a, ⋯⟩ = ⟨T.colQ Q a, ⋯⟩
+hεpos : 0 < T.eps
+hXcl : IsClosed[inst✝⁵] T.X
+hFcl : IsClosed modelFaces
+hHΦ : ∀ (p : W) (h : p ∈ range T.Φ) (q : T.QQ), T.Φ q = p → ↑(H ⟨p, h⟩) = T.colQ Q q
+hHs : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)) (q : T.QQ), T.colQ Q q = z → ↑(H.symm ⟨z, h⟩) = T.Φ q
+hHinv : ∀ (a : ↑(range T.Φ)) (b : Pt), b = ↑(H a) → ↑(H.symm sorry) = ↑a
+hHinv' : ∀ (a : ↑(range (T.colQ Q))) (b : W), b = ↑(H.symm a) → ↑(H sorry) = ↑a
+hQinv : ∀ (a : ↑T.X) (b : ↑modelFaces), ↑b = ↑(Q a) → ↑(Q.symm b) = ↑a
+hQinv' : ∀ (a : ↑modelFaces) (b : ↑T.X), ↑b = ↑(Q.symm a) → ↑(Q b) = ↑a
+hr0 : ∀ (q : T.QQ), T.Φ q ∈ T.X → T.rad q = 0
+hcol0 : ∀ (q : T.QQ), T.rad q = 0 → T.colQ Q q = ↑(Q ⟨T.base q, ⋯⟩)
+hfr0 : ∀ (q : T.QQ), T.colQ Q q ∈ modelFaces → T.rad q = 0
+hnf : ∀ (z : ↑(modelNbhd T.eps)), ↑z ∉ modelFaces → 1 ≤ gauge ↑z
+hKs : ∀ z ∈ modelNbhd T.eps, 1 ≤ gauge z → z ∈ range (T.colQ Q)
+hK : ∀ p ∈ T.Om T.eps, p ∉ T.Xo → p ∈ range T.Φ
+hHmem : ∀ (p : W) (h : p ∈ range T.Φ), p ∈ T.Om T.eps → p ∉ T.Xo → ↑(H ⟨p, h⟩) ∈ modelNbhd T.eps
+z : Pt
+h : z ∈ range (T.colQ Q)
+hz : z ∈ modelNbhd T.eps
+q : T.QQ
+hq : T.colQ Q q = z
+this : T.colQ Q q ∈ {p | gauge p < 1 + T.eps}
+⊢ T.rad q < T.eps
+G1.lean:1764:32: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+G1.lean:1764:71: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+G1.lean:1770:32: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+G1.lean:1770:71: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+G1.lean:1799:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+G1.lean:1800:45: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+G1.lean:1802:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {p | ↑p ∈ T.X}.restrict fun p => ↑(f p)
+in the target expression
+  Continuous[instTopologicalSpaceSubtype, _] ({p | ↑p ∈ T.X}.domRestrict fun p => ↑(f p))
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQrim : ∀ (q : T.QQ), ↑(Q ⟨T.base q, ⋯⟩) ∈ modelRim
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+H : ↑(range T.Φ) ≃ₜ ↑(range (T.colQ Q))
+hH : ∀ (a : T.QQ), H ⟨T.Φ a, ⋯⟩ = ⟨T.colQ Q a, ⋯⟩
+hεpos : 0 < T.eps
+hXcl : IsClosed[inst✝⁵] T.X
+hFcl : IsClosed modelFaces
+hHΦ : ∀ (p : W) (h : p ∈ range T.Φ) (q : T.QQ), T.Φ q = p → ↑(H ⟨p, h⟩) = T.colQ Q q
+hHs : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)) (q : T.QQ), T.colQ Q q = z → ↑(H.symm ⟨z, h⟩) = T.Φ q
+hHinv : ∀ (a : ↑(range T.Φ)) (b : Pt), b = ↑(H a) → ↑(H.symm sorry) = ↑a
+hHinv' : ∀ (a : ↑(range (T.colQ Q))) (b : W), b = ↑(H.symm a) → ↑(H sorry) = ↑a
+hQinv : ∀ (a : ↑T.X) (b : ↑modelFaces), ↑b = ↑(Q a) → ↑(Q.symm b) = ↑a
+hQinv' : ∀ (a : ↑modelFaces) (b : ↑T.X), ↑b = ↑(Q.symm a) → ↑(Q b) = ↑a
+hr0 : ∀ (q : T.QQ), T.Φ q ∈ T.X → T.rad q = 0
+hcol0 : ∀ (q : T.QQ), T.rad q = 0 → T.colQ Q q = ↑(Q ⟨T.base q, ⋯⟩)
+hfr0 : ∀ (q : T.QQ), T.colQ Q q ∈ modelFaces → T.rad q = 0
+hnf : ∀ (z : ↑(modelNbhd T.eps)), ↑z ∉ modelFaces → 1 ≤ gauge ↑z
+hKs : ∀ z ∈ modelNbhd T.eps, 1 ≤ gauge z → z ∈ range (T.colQ Q)
+hK : ∀ p ∈ T.Om T.eps, p ∉ T.Xo → p ∈ range T.Φ
+hHmem : ∀ (p : W) (h : p ∈ range T.Φ), p ∈ T.Om T.eps → p ∉ T.Xo → ↑(H ⟨p, h⟩) ∈ modelNbhd T.eps
+hHsmem : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∈ modelNbhd T.eps → ↑(H.symm ⟨z, h⟩) ∈ T.Om T.eps
+hHnf : ∀ (p : W) (h : p ∈ range T.Φ), p ∉ T.X → ↑(H ⟨p, h⟩) ∉ modelFaces
+hHsX : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∉ modelFaces → ↑(H.symm ⟨z, h⟩) ∉ T.X
+hrim_agree : ∀ (p : W) (hpX : p ∈ T.X) (h : p ∈ range T.Φ), ↑(H ⟨p, h⟩) = ↑(Q ⟨p, hpX⟩)
+hrim_agree' : ∀ (z : Pt) (hz : z ∈ modelFaces) (h : z ∈ range (T.colQ Q)), ↑(H.symm ⟨z, h⟩) = ↑(Q.symm ⟨z, hz⟩)
+f : ↑(T.Om T.eps) → ↑(modelNbhd T.eps)
+hf1 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∈ T.X), ↑(f p) = ↑(Q ⟨↑p, hp⟩)
+hf2 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∉ T.X), ↑(f p) = ↑(H ⟨↑p, ⋯⟩)
+g : ↑(modelNbhd T.eps) → ↑(T.Om T.eps)
+hg1 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∈ modelFaces), ↑(g z) = ↑(Q.symm ⟨↑z, hz⟩)
+hg2 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∉ modelFaces), ↑(g z) = ↑(H.symm ⟨↑z, ⋯⟩)
+hgf : ∀ (p : ↑(T.Om T.eps)), g (f p) = p
+hfg : ∀ (z : ↑(modelNbhd T.eps)), f (g z) = z
+hA1 : IsClosed[instTopologicalSpaceSubtype] {p | ↑p ∈ T.X}
+hA2 : IsClosed[instTopologicalSpaceSubtype] {p | ↑p ∉ T.Xo}
+this : ({p | ↑p ∈ T.X}.restrict fun p => ↑(f p)) = fun a => ↑(Q ⟨↑↑a, ⋯⟩)
+⊢ Continuous[instTopologicalSpaceSubtype, _] ({p | ↑p ∈ T.X}.domRestrict fun p => ↑(f p))
+G1.lean:1806:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+G1.lean:1807:46: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+G1.lean:1814:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {p | ↑p ∉ T.Xo}.restrict fun p => ↑(f p)
+in the target expression
+  Continuous[instTopologicalSpaceSubtype, _] ({p | ↑p ∉ T.Xo}.domRestrict fun p => ↑(f p))
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQrim : ∀ (q : T.QQ), ↑(Q ⟨T.base q, ⋯⟩) ∈ modelRim
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+H : ↑(range T.Φ) ≃ₜ ↑(range (T.colQ Q))
+hH : ∀ (a : T.QQ), H ⟨T.Φ a, ⋯⟩ = ⟨T.colQ Q a, ⋯⟩
+hεpos : 0 < T.eps
+hXcl : IsClosed[inst✝⁵] T.X
+hFcl : IsClosed modelFaces
+hHΦ : ∀ (p : W) (h : p ∈ range T.Φ) (q : T.QQ), T.Φ q = p → ↑(H ⟨p, h⟩) = T.colQ Q q
+hHs : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)) (q : T.QQ), T.colQ Q q = z → ↑(H.symm ⟨z, h⟩) = T.Φ q
+hHinv : ∀ (a : ↑(range T.Φ)) (b : Pt), b = ↑(H a) → ↑(H.symm sorry) = ↑a
+hHinv' : ∀ (a : ↑(range (T.colQ Q))) (b : W), b = ↑(H.symm a) → ↑(H sorry) = ↑a
+hQinv : ∀ (a : ↑T.X) (b : ↑modelFaces), ↑b = ↑(Q a) → ↑(Q.symm b) = ↑a
+hQinv' : ∀ (a : ↑modelFaces) (b : ↑T.X), ↑b = ↑(Q.symm a) → ↑(Q b) = ↑a
+hr0 : ∀ (q : T.QQ), T.Φ q ∈ T.X → T.rad q = 0
+hcol0 : ∀ (q : T.QQ), T.rad q = 0 → T.colQ Q q = ↑(Q ⟨T.base q, ⋯⟩)
+hfr0 : ∀ (q : T.QQ), T.colQ Q q ∈ modelFaces → T.rad q = 0
+hnf : ∀ (z : ↑(modelNbhd T.eps)), ↑z ∉ modelFaces → 1 ≤ gauge ↑z
+hKs : ∀ z ∈ modelNbhd T.eps, 1 ≤ gauge z → z ∈ range (T.colQ Q)
+hK : ∀ p ∈ T.Om T.eps, p ∉ T.Xo → p ∈ range T.Φ
+hHmem : ∀ (p : W) (h : p ∈ range T.Φ), p ∈ T.Om T.eps → p ∉ T.Xo → ↑(H ⟨p, h⟩) ∈ modelNbhd T.eps
+hHsmem : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∈ modelNbhd T.eps → ↑(H.symm ⟨z, h⟩) ∈ T.Om T.eps
+hHnf : ∀ (p : W) (h : p ∈ range T.Φ), p ∉ T.X → ↑(H ⟨p, h⟩) ∉ modelFaces
+hHsX : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∉ modelFaces → ↑(H.symm ⟨z, h⟩) ∉ T.X
+hrim_agree : ∀ (p : W) (hpX : p ∈ T.X) (h : p ∈ range T.Φ), ↑(H ⟨p, h⟩) = ↑(Q ⟨p, hpX⟩)
+hrim_agree' : ∀ (z : Pt) (hz : z ∈ modelFaces) (h : z ∈ range (T.colQ Q)), ↑(H.symm ⟨z, h⟩) = ↑(Q.symm ⟨z, hz⟩)
+f : ↑(T.Om T.eps) → ↑(modelNbhd T.eps)
+hf1 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∈ T.X), ↑(f p) = ↑(Q ⟨↑p, hp⟩)
+hf2 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∉ T.X), ↑(f p) = ↑(H ⟨↑p, ⋯⟩)
+g : ↑(modelNbhd T.eps) → ↑(T.Om T.eps)
+hg1 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∈ modelFaces), ↑(g z) = ↑(Q.symm ⟨↑z, hz⟩)
+hg2 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∉ modelFaces), ↑(g z) = ↑(H.symm ⟨↑z, ⋯⟩)
+hgf : ∀ (p : ↑(T.Om T.eps)), g (f p) = p
+hfg : ∀ (z : ↑(modelNbhd T.eps)), f (g z) = z
+hA1 : IsClosed[instTopologicalSpaceSubtype] {p | ↑p ∈ T.X}
+hA2 : IsClosed[instTopologicalSpaceSubtype] {p | ↑p ∉ T.Xo}
+c1 : ContinuousOn (fun p => ↑(f p)) {p | ↑p ∈ T.X}
+this : ({p | ↑p ∉ T.Xo}.restrict fun p => ↑(f p)) = fun a => ↑(H ⟨↑↑a, ⋯⟩)
+⊢ Continuous[instTopologicalSpaceSubtype, _] ({p | ↑p ∉ T.Xo}.domRestrict fun p => ↑(f p))
+G1.lean:1833:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+G1.lean:1834:57: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+G1.lean:1836:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z | ↑z ∈ modelFaces}.restrict fun z => ↑(g z)
+in the target expression
+  Continuous[_, inst✝⁵] ({z | ↑z ∈ modelFaces}.domRestrict fun z => ↑(g z))
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQrim : ∀ (q : T.QQ), ↑(Q ⟨T.base q, ⋯⟩) ∈ modelRim
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+H : ↑(range T.Φ) ≃ₜ ↑(range (T.colQ Q))
+hH : ∀ (a : T.QQ), H ⟨T.Φ a, ⋯⟩ = ⟨T.colQ Q a, ⋯⟩
+hεpos : 0 < T.eps
+hXcl : IsClosed[inst✝⁵] T.X
+hFcl : IsClosed modelFaces
+hHΦ : ∀ (p : W) (h : p ∈ range T.Φ) (q : T.QQ), T.Φ q = p → ↑(H ⟨p, h⟩) = T.colQ Q q
+hHs : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)) (q : T.QQ), T.colQ Q q = z → ↑(H.symm ⟨z, h⟩) = T.Φ q
+hHinv : ∀ (a : ↑(range T.Φ)) (b : Pt), b = ↑(H a) → ↑(H.symm sorry) = ↑a
+hHinv' : ∀ (a : ↑(range (T.colQ Q))) (b : W), b = ↑(H.symm a) → ↑(H sorry) = ↑a
+hQinv : ∀ (a : ↑T.X) (b : ↑modelFaces), ↑b = ↑(Q a) → ↑(Q.symm b) = ↑a
+hQinv' : ∀ (a : ↑modelFaces) (b : ↑T.X), ↑b = ↑(Q.symm a) → ↑(Q b) = ↑a
+hr0 : ∀ (q : T.QQ), T.Φ q ∈ T.X → T.rad q = 0
+hcol0 : ∀ (q : T.QQ), T.rad q = 0 → T.colQ Q q = ↑(Q ⟨T.base q, ⋯⟩)
+hfr0 : ∀ (q : T.QQ), T.colQ Q q ∈ modelFaces → T.rad q = 0
+hnf : ∀ (z : ↑(modelNbhd T.eps)), ↑z ∉ modelFaces → 1 ≤ gauge ↑z
+hKs : ∀ z ∈ modelNbhd T.eps, 1 ≤ gauge z → z ∈ range (T.colQ Q)
+hK : ∀ p ∈ T.Om T.eps, p ∉ T.Xo → p ∈ range T.Φ
+hHmem : ∀ (p : W) (h : p ∈ range T.Φ), p ∈ T.Om T.eps → p ∉ T.Xo → ↑(H ⟨p, h⟩) ∈ modelNbhd T.eps
+hHsmem : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∈ modelNbhd T.eps → ↑(H.symm ⟨z, h⟩) ∈ T.Om T.eps
+hHnf : ∀ (p : W) (h : p ∈ range T.Φ), p ∉ T.X → ↑(H ⟨p, h⟩) ∉ modelFaces
+hHsX : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∉ modelFaces → ↑(H.symm ⟨z, h⟩) ∉ T.X
+hrim_agree : ∀ (p : W) (hpX : p ∈ T.X) (h : p ∈ range T.Φ), ↑(H ⟨p, h⟩) = ↑(Q ⟨p, hpX⟩)
+hrim_agree' : ∀ (z : Pt) (hz : z ∈ modelFaces) (h : z ∈ range (T.colQ Q)), ↑(H.symm ⟨z, h⟩) = ↑(Q.symm ⟨z, hz⟩)
+f : ↑(T.Om T.eps) → ↑(modelNbhd T.eps)
+hf1 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∈ T.X), ↑(f p) = ↑(Q ⟨↑p, hp⟩)
+hf2 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∉ T.X), ↑(f p) = ↑(H ⟨↑p, ⋯⟩)
+g : ↑(modelNbhd T.eps) → ↑(T.Om T.eps)
+hg1 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∈ modelFaces), ↑(g z) = ↑(Q.symm ⟨↑z, hz⟩)
+hg2 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∉ modelFaces), ↑(g z) = ↑(H.symm ⟨↑z, ⋯⟩)
+hgf : ∀ (p : ↑(T.Om T.eps)), g (f p) = p
+hfg : ∀ (z : ↑(modelNbhd T.eps)), f (g z) = z
+hfc : Continuous[instTopologicalSpaceSubtype, _] f
+hB1 : IsClosed {z | ↑z ∈ modelFaces}
+hB2 : IsClosed {z | 1 ≤ gauge ↑z}
+this : ({z | ↑z ∈ modelFaces}.restrict fun z => ↑(g z)) = fun a => ↑(Q.symm ⟨↑↑a, ⋯⟩)
+⊢ Continuous[_, inst✝⁵] ({z | ↑z ∈ modelFaces}.domRestrict fun z => ↑(g z))
+G1.lean:1840:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+G1.lean:1841:54: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+G1.lean:1848:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  {z | 1 ≤ gauge ↑z}.restrict fun z => ↑(g z)
+in the target expression
+  Continuous[_, inst✝⁵] ({z | 1 ≤ gauge ↑z}.domRestrict fun z => ↑(g z))
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝⁵ : TopologicalSpace W
+inst✝⁴ : TopologicalSpace S₂
+inst✝³ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+inst✝² : T2Space W
+inst✝¹ : CompactSpace S₂
+inst✝ : CompactSpace S₃
+Q : ↑T.X ≃ₜ ↑modelFaces
+hQrim : ∀ (q : T.QQ), ↑(Q ⟨T.base q, ⋯⟩) ∈ modelRim
+hQcore : ∀ (x : ↑T.X), ↑(Q x) ∈ modelRim → ↑x ∉ T.Xo
+H : ↑(range T.Φ) ≃ₜ ↑(range (T.colQ Q))
+hH : ∀ (a : T.QQ), H ⟨T.Φ a, ⋯⟩ = ⟨T.colQ Q a, ⋯⟩
+hεpos : 0 < T.eps
+hXcl : IsClosed[inst✝⁵] T.X
+hFcl : IsClosed modelFaces
+hHΦ : ∀ (p : W) (h : p ∈ range T.Φ) (q : T.QQ), T.Φ q = p → ↑(H ⟨p, h⟩) = T.colQ Q q
+hHs : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)) (q : T.QQ), T.colQ Q q = z → ↑(H.symm ⟨z, h⟩) = T.Φ q
+hHinv : ∀ (a : ↑(range T.Φ)) (b : Pt), b = ↑(H a) → ↑(H.symm sorry) = ↑a
+hHinv' : ∀ (a : ↑(range (T.colQ Q))) (b : W), b = ↑(H.symm a) → ↑(H sorry) = ↑a
+hQinv : ∀ (a : ↑T.X) (b : ↑modelFaces), ↑b = ↑(Q a) → ↑(Q.symm b) = ↑a
+hQinv' : ∀ (a : ↑modelFaces) (b : ↑T.X), ↑b = ↑(Q.symm a) → ↑(Q b) = ↑a
+hr0 : ∀ (q : T.QQ), T.Φ q ∈ T.X → T.rad q = 0
+hcol0 : ∀ (q : T.QQ), T.rad q = 0 → T.colQ Q q = ↑(Q ⟨T.base q, ⋯⟩)
+hfr0 : ∀ (q : T.QQ), T.colQ Q q ∈ modelFaces → T.rad q = 0
+hnf : ∀ (z : ↑(modelNbhd T.eps)), ↑z ∉ modelFaces → 1 ≤ gauge ↑z
+hKs : ∀ z ∈ modelNbhd T.eps, 1 ≤ gauge z → z ∈ range (T.colQ Q)
+hK : ∀ p ∈ T.Om T.eps, p ∉ T.Xo → p ∈ range T.Φ
+hHmem : ∀ (p : W) (h : p ∈ range T.Φ), p ∈ T.Om T.eps → p ∉ T.Xo → ↑(H ⟨p, h⟩) ∈ modelNbhd T.eps
+hHsmem : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∈ modelNbhd T.eps → ↑(H.symm ⟨z, h⟩) ∈ T.Om T.eps
+hHnf : ∀ (p : W) (h : p ∈ range T.Φ), p ∉ T.X → ↑(H ⟨p, h⟩) ∉ modelFaces
+hHsX : ∀ (z : Pt) (h : z ∈ range (T.colQ Q)), z ∉ modelFaces → ↑(H.symm ⟨z, h⟩) ∉ T.X
+hrim_agree : ∀ (p : W) (hpX : p ∈ T.X) (h : p ∈ range T.Φ), ↑(H ⟨p, h⟩) = ↑(Q ⟨p, hpX⟩)
+hrim_agree' : ∀ (z : Pt) (hz : z ∈ modelFaces) (h : z ∈ range (T.colQ Q)), ↑(H.symm ⟨z, h⟩) = ↑(Q.symm ⟨z, hz⟩)
+f : ↑(T.Om T.eps) → ↑(modelNbhd T.eps)
+hf1 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∈ T.X), ↑(f p) = ↑(Q ⟨↑p, hp⟩)
+hf2 : ∀ (p : ↑(T.Om T.eps)) (hp : ↑p ∉ T.X), ↑(f p) = ↑(H ⟨↑p, ⋯⟩)
+g : ↑(modelNbhd T.eps) → ↑(T.Om T.eps)
+hg1 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∈ modelFaces), ↑(g z) = ↑(Q.symm ⟨↑z, hz⟩)
+hg2 : ∀ (z : ↑(modelNbhd T.eps)) (hz : ↑z ∉ modelFaces), ↑(g z) = ↑(H.symm ⟨↑z, ⋯⟩)
+hgf : ∀ (p : ↑(T.Om T.eps)), g (f p) = p
+hfg : ∀ (z : ↑(modelNbhd T.eps)), f (g z) = z
+hfc : Continuous[instTopologicalSpaceSubtype, _] f
+hB1 : IsClosed {z | ↑z ∈ modelFaces}
+hB2 : IsClosed {z | 1 ≤ gauge ↑z}
+c1 : ContinuousOn (fun z => ↑(g z)) {z | ↑z ∈ modelFaces}
+this : ({z | 1 ≤ gauge ↑z}.restrict fun z => ↑(g z)) = fun a => ↑(H.symm ⟨↑↑a, ⋯⟩)
+⊢ Continuous[_, inst✝⁵] ({z | 1 ≤ gauge ↑z}.domRestrict fun z => ↑(g z))
+### exit=1 reason=None peak=2.88GB time=15.9s

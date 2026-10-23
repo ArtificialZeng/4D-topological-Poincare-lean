@@ -1,0 +1,39 @@
+M1.lean:27:2: error: Type mismatch
+  IsClosed.inter (IsClosed.inter (isClosed_le continuous_const h1) (isClosed_le continuous_const h2))
+    (IsClosed.inter (isClosed_le h2 continuous_const)
+      (isClosed_le h3 (Continuous.sub continuous_const (Continuous.div_const h1 2))))
+has type
+  IsClosed
+    ({b | ?m.112 ≤ b.2} ∩ {b | ?m.129 ≤ ‖b.1.1‖ + b.2} ∩
+      ({b | ‖b.1.1‖ + b.2 ≤ ?m.146} ∩ {b | ‖b.1.2‖ ≤ ((fun x => ?m.163) - fun x => x.2 / 2) b}))
+but is expected to have type
+  IsClosed H2
+M1.lean:101:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(φ2 (N, cellBoundaryInclusion 3 y))
+in the target expression
+  (fun p => ↑(φ2 (p.1, cellBoundaryInclusion 3 p.2))) (N, y) ∈ modelFrontier
+
+case inl
+N : ClosedCell 2
+y : CellBoundary 3
+x : E2 × ℝ × E2 := (↑N, ↑(cylBall.symm (cellBoundaryInclusion 3 y)))
+hx : x = (↑N, ↑(cylBall.symm (cellBoundaryInclusion 3 y)))
+hxd : x ∈ handle2Dom
+hbd : x.2 ∈ cylBoundary
+hp : ↑(φ2 (N, cellBoundaryInclusion 3 y)) = chart2 x
+⊢ (fun p => ↑(φ2 (p.1, cellBoundaryInclusion 3 p.2))) (N, y) ∈ modelFrontier
+M1.lean:125:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(φ3 (cellBoundaryInclusion 3 m, w))
+in the target expression
+  (fun p => ↑(φ3 (cellBoundaryInclusion 3 p.1, p.2))) (m, w) ∈ modelFrontier
+
+case inr
+m : CellBoundary 3
+w : ClosedCell 2
+z : E2 × ℝ := ↑(coneBall.symm (cellBoundaryInclusion 3 m))
+hz : z = ↑(coneBall.symm (cellBoundaryInclusion 3 m))
+hzc : z ∈ cone3
+hbd : z ∈ cone3Boundary
+hp : ↑(φ3 (cellBoundaryInclusion 3 m, w)) = chart3 (z, ↑w)
+⊢ (fun p => ↑(φ3 (cellBoundaryInclusion 3 p.1, p.2))) (m, w) ∈ modelFrontier
+### exit=1 reason=None peak=2.62GB time=4.4s

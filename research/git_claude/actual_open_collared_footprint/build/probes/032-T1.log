@@ -1,0 +1,11 @@
+T1.lean:3:8: error(lean.unknownIdentifier): Unknown constant `ContinuousOn.union_isClosed`
+@IsQuotientMap.continuous_iff : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {f : X → Y} {g : Y → Z}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z],
+  IsQuotientMap f → (Continuous g ↔ Continuous (g ∘ f))
+T1.lean:5:8: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+@continuousOn_iff_continuous_restrict : ∀ {α : Type u_1} {β : Type u_2} [inst : TopologicalSpace α]
+  [inst_1 : TopologicalSpace β] {f : α → β} {s : Set α}, ContinuousOn f s ↔ Continuous (s.domRestrict f)
+### exit=1 reason=None peak=2.56GB time=23.6s

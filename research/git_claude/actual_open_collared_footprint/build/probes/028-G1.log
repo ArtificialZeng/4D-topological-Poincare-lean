@@ -1,0 +1,61 @@
+G1.lean:1558:71: error: unexpected identifier; expected '}'
+G1.lean:1558:9: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided
+G1.lean:1531:70: error: unsolved goals
+case refine_1
+A : Type u_1
+B : Type u_2
+C : Type u_3
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : CompactSpace A
+inst✝³ : TopologicalSpace B
+inst✝² : T2Space B
+inst✝¹ : TopologicalSpace C
+inst✝ : T2Space C
+f : A → B
+g : A → C
+hf : Continuous[inst✝⁵, inst✝³] f
+hg : Continuous[inst✝⁵, inst✝¹] g
+hfg : ∀ (a a' : A), f a = f a' ↔ g a = g a'
+qf : IsQuotientMap (rangeFactorization f)
+qg : IsQuotientMap (rangeFactorization g)
+sf : ↑(range f) → A := surjInv ⋯
+sg : ↑(range g) → A := surjInv ⋯
+hsf : ∀ (b : ↑(range f)), rangeFactorization f (sf b) = b
+hsg : ∀ (c : ↑(range g)), rangeFactorization g (sg c) = c
+h₁ : ↑(range f) → ↑(range g) := fun b => rangeFactorization g (sf b)
+h₂ : ↑(range g) → ↑(range f) := fun c => rangeFactorization f (sg c)
+e₁ : ∀ (a : A), h₁ (rangeFactorization f a) = rangeFactorization g a
+e₂ : ∀ (a : A), h₂ (rangeFactorization g a) = rangeFactorization f a
+c₁ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] h₁
+c₂ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] h₂
+⊢ LeftInverse h₂ h₁
+
+case refine_2
+A : Type u_1
+B : Type u_2
+C : Type u_3
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : CompactSpace A
+inst✝³ : TopologicalSpace B
+inst✝² : T2Space B
+inst✝¹ : TopologicalSpace C
+inst✝ : T2Space C
+f : A → B
+g : A → C
+hf : Continuous[inst✝⁵, inst✝³] f
+hg : Continuous[inst✝⁵, inst✝¹] g
+hfg : ∀ (a a' : A), f a = f a' ↔ g a = g a'
+qf : IsQuotientMap (rangeFactorization f)
+qg : IsQuotientMap (rangeFactorization g)
+sf : ↑(range f) → A := surjInv ⋯
+sg : ↑(range g) → A := surjInv ⋯
+hsf : ∀ (b : ↑(range f)), rangeFactorization f (sf b) = b
+hsg : ∀ (c : ↑(range g)), rangeFactorization g (sg c) = c
+h₁ : ↑(range f) → ↑(range g) := fun b => rangeFactorization g (sf b)
+h₂ : ↑(range g) → ↑(range f) := fun c => rangeFactorization f (sg c)
+e₁ : ∀ (a : A), h₁ (rangeFactorization f a) = rangeFactorization g a
+e₂ : ∀ (a : A), h₂ (rangeFactorization g a) = rangeFactorization f a
+c₁ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] h₁
+c₂ : Continuous[instTopologicalSpaceSubtype, instTopologicalSpaceSubtype] h₂
+⊢ RightInverse h₂ h₁
+### exit=1 reason=None peak=2.84GB time=8.4s

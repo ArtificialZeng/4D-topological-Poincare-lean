@@ -1,0 +1,31 @@
+B1.lean:497:2: error: Tactic `subst` failed: 'u' occurs at
+  ((N', ((u, w), r).1.2), r').1.1
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+u w : E2
+hu : ‖((u, w), r).1.1‖ = 1
+hw1 : 1 ≤ ‖((u, w), r).1.2‖
+hw2 : ‖((u, w), r).1.2‖ ≤ 1 + T.ell
+hr0 : 0 ≤ ((u, w), r).2
+hre : ((u, w), r).2 ≤ T.eps
+r' : ℝ
+N' : E2
+hr : r = r'
+h2 : T.ρ N' = T.ρ u
+hN1' : 1 ≤ ‖((N', ((u, w), r).1.2), r').1.1‖
+hN2' : ‖((N', ((u, w), r).1.2), r').1.1‖ ≤ 1 + T.ell
+hw' : ‖((N', ((u, w), r).1.2), r').1.2‖ = 1
+hr0' : 0 ≤ ((N', ((u, w), r).1.2), r').2
+hre' : ((N', ((u, w), r).1.2), r').2 ≤ T.eps
+hb : T.α₂ u (T.κ w) = T.α₃ (T.ρ N') ((u, w), r).1.2
+h1 : T.κ w = T.κ ((u, w), r).1.2
+hNu : ((N', ((u, w), r).1.2), r').1.1 = u
+⊢ T.Φ (Sum.inl (Sum.inl ⟨((u, w), r), ⋯⟩)) = T.Φ (Sum.inr (Sum.inl ⟨((N', ((u, w), r).1.2), r'), ⋯⟩))
+### exit=1 reason=None peak=2.72GB time=5.6s

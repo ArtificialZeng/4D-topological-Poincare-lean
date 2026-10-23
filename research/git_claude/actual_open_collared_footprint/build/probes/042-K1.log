@@ -1,0 +1,17 @@
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/collar/K1.lean:151:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  @IsOpenEmbedding (↑U) (↑e.symm.source) instTopologicalSpaceSubtype instTopologicalSpaceSubtype j
+in the target expression
+  @IsOpenEmbedding (↑U) (↑e.symm.source) instTopologicalSpaceSubtype instTopologicalSpaceSubtype j
+
+M : Type u_1
+F : Type u_2
+inst✝¹ : TopologicalSpace M
+inst✝ : TopologicalSpace F
+e : OpenPartialHomeomorph M F
+h : F ≃ₜ F
+U : Set F
+hU : IsOpen[inst✝] U
+hmaps : ∀ x ∈ U, h x ∈ e.target
+j : ↑U → ↑e.symm.source := fun x => ⟨h ↑x, ⋯⟩
+⊢ IsOpenEmbedding j
+### exit=1 reason=None peak=4.22GB time=14.0s

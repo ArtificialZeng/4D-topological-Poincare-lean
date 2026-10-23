@@ -1,0 +1,48 @@
+B1.lean:155:45: warning: Variable name `hs0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+B1.lean:218:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖w‖ - 1
+in the target expression
+  ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w = ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w'
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr0 : 0 ≤ r
+hr : r < T.ell
+w w' : E2
+hw : 1 ≤ ‖w‖
+hw' : 1 ≤ ‖w'‖
+h : ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w = ((1 + T.σ r (‖w'‖ - 1)) / ‖w'‖) • w'
+hn : 1 + T.σ r (‖w‖ - 1) = 1 + T.σ r (‖w'‖ - 1)
+hs : ‖w‖ - 1 = ‖w'‖ - 1
+hnn : ‖w‖ = ‖w'‖
+⊢ w = w'
+B1.lean:233:2: error: Tactic `apply` failed: could not unify the conclusion of `@Continuous.smul`
+  Continuous[?inst✝, ?inst✝¹] (?f • ?g)
+with the goal
+  Continuous fun q => ((1 + (‖q.2‖ - 1 + q.1 * max 0 (1 - (‖q.2‖ - 1) / T.ell))) / max ‖q.2‖ (1 / 2)) • q.2
+
+Note: The full type of `@Continuous.smul` is
+  ∀ {M : Type ?u.38} {X : Type ?u.37} {Y : Type ?u.36} [inst : TopologicalSpace M] [inst_1 : TopologicalSpace X]
+    [inst_2 : TopologicalSpace Y] [inst_3 : SMul M X] [ContinuousSMul M X] {f : Y → M} {g : Y → X},
+    Continuous f → Continuous g → Continuous (f • g)
+
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+⊢ Continuous fun q => ((1 + (‖q.2‖ - 1 + q.1 * max 0 (1 - (‖q.2‖ - 1) / T.ell))) / max ‖q.2‖ (1 / 2)) • q.2
+### exit=1 reason=None peak=2.66GB time=5.3s

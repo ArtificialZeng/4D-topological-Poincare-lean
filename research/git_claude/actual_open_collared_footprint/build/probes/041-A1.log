@@ -1,0 +1,69 @@
+@PartialDiffeomorph.toOpenPartialHomeomorph : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {F : Type u_3} →
+            [inst_3 : NormedAddCommGroup F] →
+              [inst_4 : NormedSpace 𝕜 F] →
+                {H₁ : Type u_4} →
+                  [inst_5 : TopologicalSpace H₁] →
+                    {H₂ : Type u_5} →
+                      [inst_6 : TopologicalSpace H₂] →
+                        {I : ModelWithCorners 𝕜 E H₁} →
+                          {J : ModelWithCorners 𝕜 F H₂} →
+                            {M : Type u_6} →
+                              [inst_7 : TopologicalSpace M] →
+                                [inst_8 : ChartedSpace H₁ M] →
+                                  {N : Type u_7} →
+                                    [inst_9 : TopologicalSpace N] →
+                                      [inst_10 : ChartedSpace H₂ N] →
+                                        {n : ℕ∞ω} → PartialDiffeomorph I J M N n → OpenPartialHomeomorph M N
+@OpenPartialHomeomorph.isOpenEmbedding_restrict : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y), IsOpenEmbedding (e.source.domRestrict ↑e)
+@IsOpenEmbedding.of_comp_iff : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} {g : Y → Z} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (f : X → Y),
+  IsOpenEmbedding g → (IsOpenEmbedding (g ∘ f) ↔ IsOpenEmbedding f)
+@PartialDiffeomorph.open_target : ∀ {𝕜 : Type u_1} [inst : NontriviallyNormedField 𝕜] {E : Type u_2}
+  [inst_1 : NormedAddCommGroup E] [inst_2 : NormedSpace 𝕜 E] {F : Type u_3} [inst_3 : NormedAddCommGroup F]
+  [inst_4 : NormedSpace 𝕜 F] {H₁ : Type u_4} [inst_5 : TopologicalSpace H₁] {H₂ : Type u_5}
+  [inst_6 : TopologicalSpace H₂] {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_6}
+  [inst_7 : TopologicalSpace M] [inst_8 : ChartedSpace H₁ M] {N : Type u_7} [inst_9 : TopologicalSpace N]
+  [inst_10 : ChartedSpace H₂ N] {n : ℕ∞ω} (self : PartialDiffeomorph I J M N n), IsOpen self.target
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/collar/A1.lean:8:8: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.coe_toOpenPartialHomeomorph_symm`
+/private/tmp/claude-502/-Users-zeng--codex--chatgpt-projects-g-p-6ad1415d97d4819196422fe58fd19182/28dff9d2-837e-4a05-bbae-7d2de667d629/scratchpad/collar/A1.lean:9:8: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.symm_toOpenPartialHomeomorph`
+@LinearMap.equivOfDetNeZero : {𝕜 : Type u_1} →
+  [inst : Field 𝕜] →
+    {M : Type u_2} →
+      [inst_1 : AddCommGroup M] →
+        [inst_2 : Module 𝕜 M] → [FiniteDimensional 𝕜 M] → (f : M →ₗ[𝕜] M) → LinearMap.det f ≠ 0 → M ≃ₗ[𝕜] M
+@LinearEquiv.toContinuousLinearEquiv : {𝕜 : Type u_1} →
+  [hnorm : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst : AddCommGroup E] →
+        [inst_1 : Module 𝕜 E] →
+          [inst_2 : TopologicalSpace E] →
+            [IsTopologicalAddGroup E] →
+              [ContinuousSMul 𝕜 E] →
+                {F : Type u_3} →
+                  [inst_5 : AddCommGroup F] →
+                    [inst_6 : Module 𝕜 F] →
+                      [inst_7 : TopologicalSpace F] →
+                        [IsTopologicalAddGroup F] →
+                          [ContinuousSMul 𝕜 F] →
+                            [CompleteSpace 𝕜] →
+                              [T2Space E] → [T2Space F] → [FiniteDimensional 𝕜 E] → (E ≃ₗ[𝕜] F) → E ≃L[𝕜] F
+@Homeomorph.smulOfNeZero : {α : Type u_1} →
+  {G₀ : Type u_2} →
+    [inst : TopologicalSpace α] →
+      [inst_1 : GroupWithZero G₀] → [inst_2 : MulAction G₀ α] → [ContinuousConstSMul G₀ α] → (c : G₀) → c ≠ 0 → α ≃ₜ α
+@IsOpen.isOpenEmbedding_subtypeVal : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},
+  IsOpen s → IsOpenEmbedding Subtype.val
+@IsOpenEmbedding.prodMap : ∀ {X : Type u_1} {Y : Type u_2} {W : Type u_3} {Z : Type u_4} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] [inst_3 : TopologicalSpace W] {f : X → Y} {g : Z → W},
+  IsOpenEmbedding f → IsOpenEmbedding g → IsOpenEmbedding (Prod.map f g)
+@Homeomorph.isOpenEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (h : X ≃ₜ Y), IsOpenEmbedding ⇑h
+@OpenPartialHomeomorph.symm_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : OpenPartialHomeomorph X Y), e.symm.source = e.target
+### exit=1 reason=None peak=4.07GB time=9.4s

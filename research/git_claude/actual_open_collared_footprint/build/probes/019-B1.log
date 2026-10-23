@@ -1,0 +1,26 @@
+B1.lean:620:6: error: unsolved goals
+W : Type u_1
+S₂ : Type u_2
+S₃ : Type u_3
+inst✝² : TopologicalSpace W
+inst✝¹ : TopologicalSpace S₂
+inst✝ : TopologicalSpace S₃
+T : TwoTubes W S₂ S₃
+r : ℝ
+hr0 : 0 ≤ r
+hr : r ≤ T.eps
+v : E2
+hv1 : 1 + r ≤ ‖v‖
+hv2 : ‖v‖ < 1 + T.ell
+hk : 0 < 1 - r / T.ell
+hv0 : 0 < ‖v‖
+s : ℝ := (‖v‖ - 1 - r) / (1 - r / T.ell)
+hs : s = (‖v‖ - 1 - r) / (1 - r / T.ell)
+hs0 : 0 ≤ s
+hsk : s * (1 - r / T.ell) = ‖v‖ - 1 - r
+hsl : s ≤ T.ell
+v₁ : E2 := ((1 + s) / ‖v‖) • v
+hv₁ : v₁ = ((1 + s) / ‖v‖) • v
+hn : ‖v₁‖ = 1 + s
+⊢ 1 + (‖v‖ - 1 - r + r) = ‖v‖
+### exit=1 reason=None peak=2.76GB time=5.8s
