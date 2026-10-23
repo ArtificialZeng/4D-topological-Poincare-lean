@@ -1,0 +1,84 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_terminal_open_tubes
+O.lean:97:39: error: Application type mismatch: The argument
+  IsOpen.preimage (Continuous.comp continuous_subtype_val continuous_subtype_val) hVo
+has type
+  IsOpen (Subtype.val ∘ Subtype.val ⁻¹' V)
+but is expected to have type
+  IsOpen {x | ↑x ∈ V}
+in the application
+  IsOpenEmbedding.isOpenMap hR {x | ↑x ∈ V}
+    (IsOpen.preimage (Continuous.comp continuous_subtype_val continuous_subtype_val) hVo)
+O.lean:109:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  positiveBoundary ?T ?m
+in the target expression
+  ↑a ∈ PositiveBoundary T N
+
+T : LevelTree
+N : ℕ
+v : Vertex T N
+k : Fin (T.kinkCount N v)
+F : C(FiniteKinkPlumbing.Space (T.sign N v), Stage T N) := stageBlock T N N ⋯ v
+hF : F = stageBlock T N N ⋯ v
+B : loopCircle × ↑(ball 0 (ExplicitFiniteGeneratorTubes.radius (T.sign N v) k)) →
+  ↑(FiniteKinkBoundary.BoundarySpace (T.sign N v)) :=
+  ExplicitFiniteGeneratorTubes.interiorBoundaryTube (T.sign N v) k
+hB : B = ExplicitFiniteGeneratorTubes.interiorBoundaryTube (T.sign N v) k
+V : Set (FiniteKinkPlumbing.Space (T.sign N v))
+hVo : IsOpen V
+hV : Subtype.val ⁻¹' V = range (ExplicitFiniteGeneratorTubes.interiorBoundaryTube (T.sign N v) k)
+hR : IsOpenEmbedding fun x => (stageBlock T N N ⋯ v) ↑x
+O : Set (Stage T N) := (fun x => F ↑x) '' {x | ↑x ∈ V}
+hO : IsOpen O
+a : ↑(PositiveBoundary T N)
+x : ↑(⇑F ⁻¹' offSeamSet T N N v)
+hxV : x ∈ {x | ↑x ∈ V}
+hxa : (fun x => F ↑x) x = ↑a
+ha : ↑a ∈ PositiveBoundary T N
+⊢ ↑a ∈ ActualStageRetainedBoundary.retainedStageBoundary T N
+O.lean:111:22: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:112:57: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:112:67: error(lean.invalidField): Invalid field `property`: The environment does not contain `Quot.property`, so it is not possible to project the field `property` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:113:23: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:114:28: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:117:26: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+O.lean:122:94: error(lean.invalidField): Invalid field `val`: The environment does not contain `Quot.val`, so it is not possible to project the field `val` from an expression
+  ↑x
+of type
+  Quot
+    (DifferentialGeometry.Topology.adjunctionRel (FiniteKinkPlumbing.localPorts (T.sign N v))
+      FiniteKinkPorts.outsidePort)
+'Poincare4D.ActualTerminalOpenTubesProof.terminalOpenTubesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.87GB time=4.1s
