@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_protected_q/source/MovingUpperIsolation.lean:86:72: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+t : ℝ
+ht : t ∈ Icc 0 1
+h0 : ¬t < E.edges.F.width / 8
+h1 : ¬1 - t < E.edges.F.width / 8
+hdom : (0, t) ∈ edgeRibbonDomain E.edges.width E.edges.F.width
+hc : ∀ᶠ (z : Plane) in 𝓝 (0, t), E.edges.upper.map z ∈ range (normalSlice Q S b) ↔ z.1 = 0
+he : upperRibbonSource.symm (upper t) = (0, t)
+hb : Tendsto (⇑upperRibbonSource.symm) (𝓝 (upper t)) (𝓝 (0, t))
+hp : upper t ∈ upperPatch E.edges.width E.edges.F.width
+z : Plane
+hz : E.edges.upper.map (upperRibbonSource.symm z) ∈ range (normalSlice Q S b) ↔ (upperRibbonSource.symm z).1 = 0
+hpatch : z ∈ upperPatch E.edges.width E.edges.F.width
+⊢ 0 = (z.1 * (1 - z.1) - z.2) / edgeScale z.1 ↔ z.2 = z.1 * (1 - z.1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_protected_q/source/MovingUpperIsolation.lean:104:8: warning: This simp argument is unused:
+  div_eq_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [(edge_scale_pos z.1).ne', sub_eq_zero, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_protected_q/source/MovingUpperIsolation.lean:104:24: warning: This simp argument is unused:
+  (edge_scale_pos z.1).ne'
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_zero_iff, sub_eq_zero, eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_family_protected_q/source/MovingUpperIsolation.lean:104:49: warning: This simp argument is unused:
+  sub_eq_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [div_eq_zero_iff, (edge_scale_pos z.1).ne', eq_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
