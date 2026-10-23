@@ -1,0 +1,46 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pair_box_chart
+Box.lean:180:65: error: Application type mismatch: The argument
+  hz
+has type
+  ⟨↑x, ⋯⟩ = C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, q⟩, hon⟩
+but is expected to have type
+  x = ⟨(fun q => ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ⟨q, hon⟩, hmem⟩
+in the application
+  Subtype.ext_iff.mp hz
+Box.lean:204:65: error: Application type mismatch: The argument
+  hxy
+has type
+  ⟨↑x, ⋯⟩ = y₃ ⟨q, ⋯⟩
+but is expected to have type
+  x = ⟨(fun q => ↑(y₃ q)) ⟨q, ⋯⟩, hmem⟩
+in the application
+  Subtype.ext_iff.mp hxy
+Box.lean:229:31: error: Application type mismatch: The argument
+  Homeomorph.injective Gc (Subtype.ext (Eq.trans (hG2 q') (Eq.trans h (Eq.symm (hG3 q)))))
+has type
+  ⟨↑(Φψ
+          (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+            (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q'⟩))),
+      ⋯⟩ =
+    ⟨↑(Φψ
+          (adjunctionCell C₃.scales.cut.inclusion (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+            ⟨Sum.inl p₃, q⟩)),
+      ⋯⟩
+but is expected to have type
+  Φψ
+      (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+        (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q'⟩)) =
+    Φψ
+      (adjunctionCell C₃.scales.cut.inclusion (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+        ⟨Sum.inl p₃, q⟩)
+in the application
+  Subtype.ext_iff.mp (Homeomorph.injective Gc (Subtype.ext (Eq.trans (hG2 q') (Eq.trans h (Eq.symm (hG3 q))))))
+Box.lean:241:36: error: Application type mismatch: The argument
+  iL₂ (iL₃ (Homeomorph.injective Φψ (Subtype.ext h)))
+has type
+  ⟨↑x, ⋯⟩ = ⟨↑x', ⋯⟩
+but is expected to have type
+  x = x'
+in the application
+  Subtype.ext_iff.mp (iL₂ (iL₃ (Homeomorph.injective Φψ (Subtype.ext h))))
+### exit=1 reason=None peak=5.05GB time=119.8s
