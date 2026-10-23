@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:16:40: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  x
+of type `X ≃ₜ Y`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:39:8: error: 'change' tactic failed, pattern
+  DFunLike.coe.{max (u_1 + 1) (u_3 + 1), u_3 + 1, max (u_1 + 1) (u_3 + 1)} (mappingCylinderOriginal f) (x.symm (x q)) =
+    (mappingCylinderOriginal f) q
+is not definitionally equal to target
+  DFunLike.coe.{max (max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)) (u_4 + 1), max (u_2 + 1) (u_4 + 1),
+        max (u_1 + 1) (u_3 + 1)}
+      (map a.symm x.symm g f ⋯) ((map a x f g h) (Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑f) (Sum.inr q))) =
+    Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑f) (Sum.inr q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:50:8: error: 'change' tactic failed, pattern
+  DFunLike.coe.{max (u_2 + 1) (u_4 + 1), u_4 + 1, max (u_2 + 1) (u_4 + 1)} (mappingCylinderOriginal g) (x (x.symm q)) =
+    (mappingCylinderOriginal g) q
+is not definitionally equal to target
+  DFunLike.coe.{max (max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)) (u_4 + 1), max (u_1 + 1) (u_3 + 1),
+        max (u_2 + 1) (u_4 + 1)}
+      (map a x f g h) ((map a.symm x.symm g f ⋯) (Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑g) (Sum.inr q))) =
+    Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑g) (Sum.inr q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:55:0: error: Not a definitional equality: the left-hand side
+  DFunLike.coe.{max (max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)) (u_4 + 1), max (u_1 + 1) (u_3 + 1),
+      max (u_2 + 1) (u_4 + 1)}
+    (homeomorph a x f g h) ((mappingCylinderOriginal f) z)
+is not definitionally equal to the right-hand side
+  DFunLike.coe.{max (u_2 + 1) (u_4 + 1), u_4 + 1, max (u_2 + 1) (u_4 + 1)} (mappingCylinderOriginal g) (x z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:57:92: error: Type mismatch
+  rfl
+has type
+  ?m.37 = ?m.37
+but is expected to have type
+  (homeomorph a x f g h) ((mappingCylinderOriginal f) z) = (mappingCylinderOriginal g) (x z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:63:0: error: Not a definitional equality: the left-hand side
+  DFunLike.coe.{max (max (max (u_1 + 1) (u_2 + 1)) (u_3 + 1)) (u_4 + 1), max (u_2 + 1) (u_4 + 1),
+      max (u_1 + 1) (u_3 + 1)}
+    (homeomorph a x f g h).symm ((mappingCylinderOriginal g) z)
+is not definitionally equal to the right-hand side
+  DFunLike.coe.{max (u_1 + 1) (u_3 + 1), u_3 + 1, max (u_1 + 1) (u_3 + 1)} (mappingCylinderOriginal f) (x.symm z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/MappingCylinderTransport.lean:65:104: error: Type mismatch
+  rfl
+has type
+  ?m.45 = ?m.45
+but is expected to have type
+  (homeomorph a x f g h).symm ((mappingCylinderOriginal g) z) = (mappingCylinderOriginal f) (x.symm z)
