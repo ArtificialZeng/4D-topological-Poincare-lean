@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reembedding_contract/source/ReembeddingCoreConsistency.lean:28:24: warning: `Set.diff_subset` has been deprecated: Use `Set.sdiff_subset` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_subset
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reembedding_contract/source/ReembeddingCoreConsistency.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteCorrectedOuterMark.correctedMark ?sign (?z, GlobalPlumbingCore.normalZero)
+in the target expression
+  (FiniteKinkCore.coreDisk sign) ⟨↑z, ⋯⟩ =
+    (fun z => FiniteCorrectedOuterMark.correctedMark sign (z, GlobalPlumbingCore.normalZero)) z
+
+n : ℕ
+sign : Fin n → Bool
+z : ↑(sphere 0 (FiniteKinkPorts.outerRadius n))
+⊢ (FiniteKinkCore.coreDisk sign) ⟨↑z, ⋯⟩ =
+    (fun z => FiniteCorrectedOuterMark.correctedMark sign (z, GlobalPlumbingCore.normalZero)) z
