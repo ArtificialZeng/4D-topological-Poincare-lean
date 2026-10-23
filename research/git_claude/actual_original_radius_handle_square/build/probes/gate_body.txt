@@ -1,0 +1,87 @@
+import HandleSquare
+import Lean
+
+/-! Strict all-owned FINAL gate for CL-ACTUAL-ORIGINAL-RADIUS-HANDLE-SQUARE (contract integration `76ffdb2e7`,
+frozen spec codex-desk `6044b9b7f`).
+
+It audits ALL declarations, including private and generated ones, of the owned modules: the byte-identical spec copy
+`OriginalCollaredHandleSquareTarget`, the proof `HandleSquare`, and this gate. Per the contract, the accepted banks
+(footprint `3e4606bdd` and earlier) are neither rebuilt nor re-audited module by module. Axiom collection is
+TRANSITIVE, so every supplier declaration that an owned declaration uses is covered.
+
+The audit runs at the END of this file. It THROWS on a nonstandard axiom dependency, an owned axiom, or an
+unsafe/partial/implementedBy declaration.
+
+The expanded raw consumer `originalCollaredHandleSquare_consumer` USES the proved frozen target. At EVERY actual
+transverse meeting, UNDER the explicit N5 premise (stated, never produced), it gives everything in the frozen target
+and, in addition, feeds the SAME `Hc 1` to the immediate quotient consumer `sameActualBaseAdjunction`:
+- the actual base transport `B` with `H₂ ∘ B = Hc 1 ∘ H₂` and the inverse law;
+- the adjunction `Φ` along the LITERAL attaching map `B ∘ L⁻¹ ∘ C₃.attaching`, on every cell;
+- at EVERY original `(m, w)`, the boundary point `mE` of `Ehκ` together with the inverse law
+  `Ehκ⁻¹ (mE, w) = (m, w)`, and the face square read through that `B`: `a₃ (m, w) = H₂ (B (L⁻¹ (cell (Θ₃⁻¹ (mE, κ₃ w)))))`.
+
+It is NOT a relative adjunction, a five-dimensional thickening, a cancellation or the full theorem. -/
+
+#print axioms Poincare4D.ActualOriginalRadiusHandleSquare.originalCollaredHandleSquareTarget_holds
+#print axioms Poincare4D.ActualMarkedAttachingHandleReparam.exists_cone_extension
+#print axioms Poincare4D.ActualReferenceRelativeAdjunction.sameActualBaseAdjunction
+
+@@PRE@@
+open Poincare4D.ActualOriginalRadiusHandleSquare (originalCollaredHandleSquareTarget_holds)
+
+namespace Poincare4D.ActualOriginalRadiusHandleSquareGate
+open Poincare4D.ActualReferenceRelativeAdjunction
+
+set_option maxHeartbeats 4000000 in
+/-- Expanded raw consumer (see the module docstring). -/
+theorem originalCollaredHandleSquare_consumer :
+@@BODY@@ := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalCollaredHandleSquareTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', hfaces, hinc⟩ := hmeet y₀ m₀ h₀ ht hU
+  obtain ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hNb⟩ := hfaces
+  -- the immediate quotient consumer, on the SAME `Hc 1`
+  obtain ⟨B, hB, hBi, _, Φ, hΦc, _⟩ := sameActualBaseAdjunction C₂ C₃ H₂ L (Hc 1).toHomeomorph (hg 1)
+  refine ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hNb, B, hB, hBi, ⟨Φ, hΦc⟩, fun m w => ?_⟩, hinc⟩
+  obtain ⟨mE, hE, hw, h, ha⟩ := hsq m w
+  refine ⟨mE, hE, ?_, hw, h, ha.trans (hB _).symm⟩
+  rw [Homeomorph.symm_apply_eq, hE]
+
+end Poincare4D.ActualOriginalRadiusHandleSquareGate
+
+/-! ## The audit, run LAST so it also covers every declaration of this gate -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`OriginalCollaredHandleSquareTarget, `HandleSquare, `GateHandleSquare]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let moduleName := match env.getModuleIdxFor? n with
+      | some idx => moduleNames[idx.toNat]!
+      | none => `GateHandleSquare
+    if owned.contains moduleName then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+      count := count + 1
+      counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+      liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  unless env.contains `Poincare4D.ActualOriginalRadiusHandleSquare.originalCollaredHandleSquareTarget_holds do
+    throwError "Missing producer"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
