@@ -1,17 +1,19 @@
 # Freedman 4D Lean：Claude 快速 checkpoint 与继续投入评估
 
-更新：2026-10-23；精确取证时间见 `coord/checkpoints/20261023-claude-assessment/refresh-1600Z/CHECKPOINT.json`。约5–10分钟读完本页，再按需要读单个Target。**完整原题仍未形式化。** 本次是供评估的交接，不自动转移领导权、不打断已进入后继任务的Claude作者。
+最新取证：2026-10-23T16:33:13.879419+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-163313Z/CHECKPOINT.json`。5–10分钟入口，按需读一个Target；**完整原题仍未形式化。** 不转移领导权，不打断活动作者。旧53%与模型工作量份额仍撤下。
 
-最新运行补充（2026-10-23 23:15 +08附近，精确时间见refresh-1515Z）：两名Codex子代理报订阅用量限制后结束；父领口实际已提交，双侧接缝的作者最终8模块/ALL60也已成功，root只封存原字节与记录，没有改数学证明。Claude已完成boxed chart并handoff。旧截点的“进行中”仅作历史状态；当前如下。
-
-| 最新交付 | proof SHA | 门禁和保留缺口 |
+| 最新关闭的精确义务 | 作者 / proof SHA | 证据与剩余边界 |
 |---|---|---|
-| Codex父侧全参数原领口 | `68ce13097e80977b94689de009af7b8f5434f09e` | 10 final/ALL34；未给光滑/规定零标架 |
-| Codex原corrected双侧接缝邻域 | `1029549eb5b5dd1982e812ba7aac8cdfb6f2ec62` | 8 final/ALL60；原作者通过后被额度中断，root行政封存；未给完整Stage图册/4.4 |
-| Claude同一Φψ的完整boxed chart | `c6e27d7c6492e24db956d42f793e9b1feb2ffbad` | 8 final/ALL87；SAME-witness consumer及原LB2保留；ψ/给定Ψ等原假设仍在；cp3现由下行Codex结果转移，外部延拓未证 |
-| Codex同一原始见证cp3转移 | `59e40b8304018a76c9e9e16ff7d698faaf8f6f06` | 9 final/ALL82（65 generated）；完整原始raw消费者/std3/safety；得到实际union→同一placed lower block，外部延拓及Whitney输入仍缺 |
+| 原始同一见证的CP3转移：实际两柄加下块→同一下块 | Codex `59e40b830` | 9 final/ALL82；此前交付，无新增重编 |
+| X1：实际上子水平集内，原三块并的内区开放；同一下块frontier与端/level保留 | Claude `b5013ab0b` | 5 final/ALL32；原c₃唯一柄条件显式，尚需其归一化供应者 |
+| 任意Hausdorff环境的紧块外部替换，正逆连续 | Codex `78c953c06` | 5 final/ALL9；不假定整个环境紧，实际被下一行消费 |
+| X2：在**原始同一上子水平集**延拓同一个J，原Z上逐点一致、Z外恒等 | Codex `4fec80db1` | 6 final/ALL69；完整原始raw、所有旧见证与前提保留，无新假设；尚未把目标Y识别成原下子水平集 |
 
-最新根直接证明增加9份final receipt，当前这一固定序列共七包55份（20+26+9），不是整体完成率。Claude评估`8c57440e6`已真实收到；它确认cp3与原图册匹配，提出X1–X4，指出必须显式保留同一下块frontier并另需c₃-isolation。其“OriginalMain尚不存在”已被之后的成功编译更新；其X2假定整个X紧也已被root指出、Claude认可需更正。当前Claude真实开始X1，root负责X2双向闭粘合；无重叠作者。订阅受限的两名Codex子代理仍未重启，无付费/换账户/API回退。
+本次增量是三项作者候选、16份最终编译收据。两项Codex、一项Claude是交付包计数，**不是数学工作量比例**。均zero warnings/std3/safety/raw；完整装配的独立语义验收仍待后续里程碑。旧checkpoint正文已原样归档，不重复计算旧成果。
+
+Claude已完成X1正式交接`dd1553f20`，原会话收到X3精确任务并实际Git ACK `dc8fc210c`，独占 `actual_replacement_lower_identification/`。任务是Y与实际C₂.lowerSet的全参数标记同胚，无新增成功前提；不是重复X1/X2。Root直接完成X2，下一步查实X4端/深部保护并装配原有限消去。订阅受限的两名Codex子代理未重试；无DeepSeek新调用、付费/账户/API回退或重叠写入。
+
+此有限柄路线在X3/X4完成后应回到它仍显式消耗的ψ/Ψ（Whitney/DET）及原层归一化供应者，不继续靠包装同一输入扩大计数。无限Casson/受控收缩、规定frame→嵌入Whitney/DET、proper无限消去及同一W乘积仍未完成。
 
 ## 1. 结论与此前汇报的纠正
 
@@ -21,7 +23,7 @@
 
 过去一阶段已从原单块拓扑映射柱，做到原两块完整接缝收缩、原任意有限Stage逐层附着同胚、修正后的全参数子块领口；原盘族确实构造Q并调用共同clearing；Claude已完成一般移动后完整三柄、LB-1及LB-2下块。下文均给出固定提交及限制。
 
-**本次精确增量：Codex两包、Claude一包，共20份最终成功编译收据；这是相对上一固定checkpoint的三项交付，不是一天的全部产出，更不是模型工作量份额。** LB-2另有非作者限定装配审查。没有新增无限Casson标准性、完整DET或最终product证明。
+**历史refresh-1210Z增量：Codex两包、Claude一包，共20份最终成功编译收据。当前增量见顶部，二者不可混为同一统计窗口。** LB-2另有非作者限定装配审查。没有新增无限Casson标准性、完整DET或最终product证明。
 
 **与此同时，本次查出一个会改变拆解顺序的问题：整塔强形变收缩并不是 Freedman 4.4 原证明的显式输入。** 上游4.3需要更强的分片光滑映射柱、真实中间边界层和嵌入环带。不能继续用通用收缩的增长替代这批几何输入的关闭。刚完成的收缩仍是有效成果；其对4.4的用途尚需证明。
 
@@ -61,7 +63,7 @@
 | 4.4/4.5/5.1重嵌入 | Codex已明确4.4原文依赖与现有类型缺口 | 忠实完整4.4 Target仍未冻结；T6内T7、保低三脊/负面/补空间π₁，后续T13及受控重嵌入 |
 | design、gaps⁺、8.1/8.3收缩 | 通用收缩和有限几何供应者 | 原design几何、受控无限极限、残余集延拓；未证任意无限Casson handle标准性 |
 | Whitney move与DET | 原浸入盘、有限位置与条件消费者 | 原中间层工作群、几何对偶、规定framing、相互分离、局部平坦及真正嵌入；代数对偶不等于几何对偶 |
-| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | OPEN: original psi/singleton, only-cell isolation, lower gap, given Psi; relative outside extension and original geometric cancellation; actual cp3 transfer now proved59e40b830 |
+| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | 原psi/singleton、c₂/c₃-isolation、lower gap、给定Psi仍显式。实际cp3已证59e40b830；X1已证b5013ab0b、X2已证4fec80db1；X3识别/X4相对保护及完整实际消去仍未闭合 |
 | 最终集成 | 固定提交、作者编译、公理记录和若干限定装配审查 | 研究候选不是全部已进入canonical；全链语义审查、终端Kernel/公理验收与完整构建 |
 
 Current evidence does not support reliable overall duration, success probability or model contribution percentages. This fixed sequence has seven sealed packages: five by Codex and two by Claude: packet counts, not mathematical workload shares. Exact model versions cannot be established from Git author names alone. No new DeepSeek call or proof was confirmed in this window; prior contributions are preserved.
@@ -128,7 +130,7 @@ Claude当前精确任务是`CL-ACTUAL-PAIR-EXTERIOR-OPEN`：保同一下块front
 如采用下一阶段24小时评估，先记新的基准SHA和起止；**本文件不启动新定时器、不承诺24小时完成原题**。已完成收缩不得重复记功。可验收候选：
 
 1. 将原Stage的实际商空间识别接到同一对象的接缝/物理边界图册，明确后续光滑/标架仍缺；或消除一个忠实4.3/4.4几何输入。前者只算有限模型认证进展，不能报深重嵌入完成。
-2. LB-2现已完成，不再计入未来里程碑。boxed union chart亦已交付，不重复列未来成果；cp3转移现已封存，也不再重复列未来成果；下一验收点为实际X1开放性与X2外部延拓、X3识别、X4保护律；另指出原层隔离、AdjacentGap、Ψ/几何singleton的供应者，不把这些仍存假设藏起来。
+2. LB-2现已完成，不再计入未来里程碑。boxed union chart亦已交付，不重复列未来成果；cp3转移现已封存，也不再重复列未来成果；X1开放性与实际X2外部延拓现已交付，不再重复计未来成果；下一验收点为X3识别、X4保护律及一次完整相对有限消去装配；另指出原层隔离、AdjacentGap、Ψ/几何singleton的供应者，不把这些仍存假设藏起来。
 3. 对规定frame→嵌入Whitney盘线，只接受原中间层精确目标的输入减少，或定位一个明确可执行的新几何义务；包装条件归约不算DET完成。
 
 若三种有实质差异的方案仍没有减少目标输入，或新增代码始终不能被上述消费者使用，暂停该支线扩张，交叉核对原文/规格，重新安排资源。普通编译修复不算三次数学方案失败。
