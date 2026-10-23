@@ -1,3 +1,13 @@
+# Original terminal annular shadows supplied — 2026-10-23T21:22:13.835611+00:00
+
+Codex proof1ea969c9a/handoff083d11666 supplies every original finite Stage terminal circle and its whole positive-band annulus, using Claude actual-circle producerb543a9ca8. No supplied successful circle/embedding/annulus input. Pointwise original marks, endpoints, actual closed embedding, whole root-negative/spine avoidance, exact intermediate-layer intersections and pairwise disjointness. Four final modules/ALL44/private0/generated13/union82971/std3/safety/exactRaw/zero warnings. Frozen Target/Rawe502616ab unchanged. Upstream rootlayers2af944111/b7b44ab70:6final/ALL22/std3. Author verified, not whole-chain independent semantic acceptance.
+
+Claude full MC assembly review6bbf7ceb6/handofff2e338a83 is PASS_WITH_SCOPE, upstream supplier authorship disclosed. Current existing Claude author is investigating the literal original zero-time projection (freeze3ed454508); firstpackagecircleb543a9ca8 already consumed. Positive-band embedding does not prove zero-time embedding. A collision for this particular collapse would be a specification/model issue, not a counterexample to Freedman's theorem.
+
+Same-object smooth/local-flat/Kirby/general-position compatibility,4.3–5.1, infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional cancellation and SAME-W properproduct OPEN. Full original theorem OPEN. No valid whole-project workload percentage. No new provider/model process or push. Details: codex-desk/research/git_codex/actual_terminal_annular_shadows/HANDOFF.md.
+
+---
+
 # Full original finite Stage relative topological MC closed — 2026-10-23T20:59:51.195468+00:00
 
 Codex proof a46667d9a9fdb8a9b24814b463758c6c9521ea01 / handoff4634b3ec0, frozen Target/Raw1f97ff261 unchanged; every original T,N, all10 ray fields internally supplied.15final/ALL226/std3/safety/exactRaw/zero warnings. Claude injection6898962dc/handoff0ca30d0ae actually consumed. Author proof; whole-chain independent semantic acceptance NOT claimed. Bounded assembly review CL-FINITE-STAGE-MC-ASSEMBLY-REVIEW actually delivered via Message48, Git ACK 439d89183, current root-source reading observed; review not complete.

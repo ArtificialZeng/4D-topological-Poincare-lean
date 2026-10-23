@@ -1,3 +1,13 @@
+# Current assignments — 2026-10-23T21:22:13.835611+00:00
+
+- CX-ACTUAL-STAGE-BOUNDARY-LAYERS: SUBMITTED2af944111/handoffb7b44ab70. Do not repeat.
+- CX-ACTUAL-TERMINAL-ANNULAR-SHADOWS: SUBMITTED1ea969c9a/handoff083d11666. Root actual original positive-band consumer complete; no fresh writer claimed.
+- CL-ACTUAL-TERMINAL-ATTACHING-CIRCLES: firstpackageb543a9ca8 consumed by root; second zero-projection investigation remains the same live author's exclusive task (freeze3ed454508). No duplicate or interrupt.
+- Prior limited Codex workers and DeepSeek records remain preserved; no new successful runtime claimed.
+- Next exact consumer must address remaining original geometric obligations, not duplicate generic layers/circles or inflate whole-theorem progress.
+
+---
+
 # Full original finite Stage relative topological MC closed — 2026-10-23T20:59:51.195468+00:00
 
 Codex proof a46667d9a9fdb8a9b24814b463758c6c9521ea01 / handoff4634b3ec0, frozen Target/Raw1f97ff261 unchanged; every original T,N, all10 ray fields internally supplied.15final/ALL226/std3/safety/exactRaw/zero warnings. Claude injection6898962dc/handoff0ca30d0ae actually consumed. Author proof; whole-chain independent semantic acceptance NOT claimed. Bounded assembly review CL-FINITE-STAGE-MC-ASSEMBLY-REVIEW actually delivered via Message48, Git ACK 439d89183, current root-source reading observed; review not complete.
