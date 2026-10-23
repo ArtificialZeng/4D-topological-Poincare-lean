@@ -1,0 +1,1471 @@
+Poincare4D.AllStrataCommonCut.CutFamily.lowerCopy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      ↑T.lowerSet → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching
+
+Poincare4D.AllStrataCommonCut.CutFamily.face : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → Type
+
+DifferentialGeometry.Topology.adjunctionRealization_injective : ∀ {Y : Type v} {A : Type u_1} {B : Type u_2} {X₀ : Set Y} (i : A → B) (c : B → Y) (φ : A → ↑X₀)
+  (hφ : ∀ (a : A), ↑(φ a) = c (i a)),
+  Function.Injective c →
+    (∀ (d : B), c d ∈ X₀ → d ∈ Set.range i) →
+      Function.Injective (DifferentialGeometry.Topology.adjunctionRealization X₀ i c φ hφ)
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunction_attachingCell_eq_lower : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type} [inst_1 : TopologicalSpace M]
+  [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H}
+  {f : M → ℝ} (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f)
+  (hε : 0 < ε) (hεr : √(2 * ε + 2 * r ^ 2) ≤ data.R) (x : DifferentialGeometry.Topology.Morse.SublevelSpace f (c - ε))
+  (hx :
+    x ∈
+      Set.range
+        (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε hεr)),
+  DifferentialGeometry.Topology.Handle.cell
+      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε hεr)
+      (DifferentialGeometry.Topology.Handle.attachingInclusion k (m + 1 - k)
+        (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbeddingInverse hk c ε r data hε hεr
+          x hx)) =
+    DifferentialGeometry.Topology.Handle.lower
+      (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε hεr) x
+
+Poincare4D.AllStrataCommonCut.CutFamily.interior_cell_avoids_ends : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.AllStrataCommonCut.InteriorAt c) (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inl p)),
+  T.cellMap (Sum.inl p) q ∉
+    Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∪ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_embedding : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c), Topology.IsClosedEmbedding (T.cellMap i)
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper_bottom : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  (G : T.WholeUpperComparison η) [inst_2 : T2Space P] (hg : Continuous g) (z : T.adjunction),
+  ↑((G.entireUpper hg) z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+    (∃ x, ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧ z = T.lowerCopy x) ∨
+      ∃ p q, q.2 = 0 ∧ z = T.cellCopy ⟨Sum.inr (Sum.inl p), q⟩
+
+Poincare4D.AllStrataCommonCut.CutFamily.casesOn : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      {motive : Poincare4D.AllStrataCommonCut.CutFamily F c ε → Sort u} →
+                        (t : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                          ((δ : ℝ) →
+                              (δ_pos : 0 < δ) →
+                                (δ_small : δ < ε) →
+                                  (d :
+                                      Poincare4D.AllStrataCommonCut.Index F c →
+                                        Poincare4D.CommonEndCutProducer.CutData) →
+                                    (E_eq :
+                                        ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                          (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i) →
+                                      (R_eq :
+                                          ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                            (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i) →
+                                        (e_eq :
+                                            ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                              (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)) →
+                                          (δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ) →
+                                            (band_bound :
+                                                ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                  (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε) →
+                                              motive
+                                                { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq,
+                                                  R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq,
+                                                  band_bound := band_bound }) →
+                            motive t
+
+Poincare4D.AllStrataCommonCut.CutFamily.bottom_critical_captured : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Poincare4D.AllStrataCommonCut.IsolatedBand F c ε →
+    ∀ (x : P),
+      f₀ x ∈ Set.Icc (c - ε) (c + ε) →
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀ x →
+          (Poincare4D.ProperCobordism.bottom ↑U) x ∈ Set.range T.allCellMap
+
+Poincare4D.AllStrataCommonCut.CutFamily.mk : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      (δ : ℝ) →
+                        0 < δ →
+                          δ < ε →
+                            (d : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData) →
+                              (∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                  (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i) →
+                                (∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                    (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i) →
+                                  (∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                      (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)) →
+                                    (∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ) →
+                                      (∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                          (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε) →
+                                        Poincare4D.AllStrataCommonCut.CutFamily F c ε
+
+Poincare4D.AllStrataCommonCut.CutFamily.mk.noConfusion : {P : Type} →
+  {inst : TopologicalSpace P} →
+    {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      {P_1 : Sort u} →
+                        {δ : ℝ} →
+                          {δ_pos : 0 < δ} →
+                            {δ_small : δ < ε} →
+                              {d : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData} →
+                                {E_eq :
+                                    ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                      (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i} →
+                                  {R_eq :
+                                      ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                        (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i} →
+                                    {e_eq :
+                                        ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                          (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)} →
+                                      {δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ} →
+                                        {band_bound :
+                                            ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                              (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε} →
+                                          {δ' : ℝ} →
+                                            {δ_pos' : 0 < δ'} →
+                                              {δ_small' : δ' < ε} →
+                                                {d' :
+                                                    Poincare4D.AllStrataCommonCut.Index F c →
+                                                      Poincare4D.CommonEndCutProducer.CutData} →
+                                                  {E_eq' :
+                                                      ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                        (d' i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i} →
+                                                    {R_eq' :
+                                                        ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                          (d' i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i} →
+                                                      {e_eq' :
+                                                          ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                            (d' i).e =
+                                                              ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)} →
+                                                        {δ_eq' :
+                                                            ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                              (d' i).δ = δ'} →
+                                                          {band_bound' :
+                                                              ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                                (d' i).R ^ 2 * (d' i).s ^ 2 + (d' i).e * (d' i).s < ε} →
+                                                            { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d,
+                                                                  E_eq := E_eq, R_eq := R_eq, e_eq := e_eq,
+                                                                  δ_eq := δ_eq, band_bound := band_bound } =
+                                                                { δ := δ', δ_pos := δ_pos', δ_small := δ_small',
+                                                                  d := d', E_eq := E_eq', R_eq := R_eq', e_eq := e_eq',
+                                                                  δ_eq := δ_eq', band_bound := band_bound' } →
+                                                              (δ = δ' → d ≍ d' → P_1) → P_1
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper_top : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  (G : T.WholeUpperComparison η) [inst_2 : T2Space P] (hg : Continuous g) (z : T.adjunction),
+  ↑((G.entireUpper hg) z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+    (∃ x, ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ∧ z = T.lowerCopy x) ∨
+      ∃ p q, q.2 = 0 ∧ z = T.cellCopy ⟨Sum.inr (Sum.inr p), q⟩
+
+Poincare4D.AllStrataCommonCut.CutFamily.continuous_allCellMap : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Continuous T.allCellMap
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_origin : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c),
+  T.cellMap i (Poincare4D.AllStrataCommonCut.cellOrigin F c i) = Poincare4D.AllStrataCommonCut.originalCenter F c i
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.casesOn : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} →
+                        {motive : T.WholeUpperComparison η → Sort u} →
+                          (t : T.WholeUpperComparison η) →
+                            ((homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}) →
+                                (bottom :
+                                    ∀ (z : ↑T.unionSpace),
+                                      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) →
+                                  (top :
+                                      ∀ (z : ↑T.unionSpace),
+                                        ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                          ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                                    (depth : ℝ) →
+                                      (depth_lt : depth < c - T.δ) →
+                                        (fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z) →
+                                          motive
+                                            { homeomorph := homeomorph, bottom := bottom, top := top, depth := depth,
+                                              depth_lt := depth_lt, fixed := fixed }) →
+                              motive t
+
+Poincare4D.AllStrataCommonCut.CutFamily.δ_pos : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε), 0 < self.δ
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper_inverse_deep : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  (G : T.WholeUpperComparison η) [inst_2 : T2Space P] (hg : Continuous g) (z : ↑{z | g z ≤ c + η}),
+  g ↑z ≤ G.depth → ∃ (hzlow : g ↑z ≤ c - T.δ), (G.entireUpper hg).symm z = T.lowerCopy ⟨↑z, hzlow⟩
+
+Poincare4D.ActualPointwiseMarkedCrossing.negTransport_rfl : ∀ (x : EuclideanSpace ℝ (Fin 2)), (Poincare4D.ActualPointwiseMarkedCrossing.negTransport ⋯) x = x
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.noConfusionType : Sort u →
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c ε : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                        {η : ℝ} →
+                          T.WholeUpperComparison η →
+                            {P' : Type} →
+                              [inst' : TopologicalSpace P'] →
+                                [inst'_1 : ChartedSpace Poincare4D.Euclidean4 P'] →
+                                  {U' : TopologicalSpace.Opens P'} →
+                                    {g' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U') → ℝ} →
+                                      {f₀' : P' → ℝ} →
+                                        {f₁' : ↥U' → ℝ} →
+                                          {u' v' c' ε' : ℝ} →
+                                            {N' : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U')} →
+                                              {F' : Poincare4D.ProperJointHandles.JointFamily U' g' f₀' f₁' u' v' N'} →
+                                                {T' : Poincare4D.AllStrataCommonCut.CutFamily F' c' ε'} →
+                                                  {η' : ℝ} → T'.WholeUpperComparison η' → Sort u
+
+Poincare4D.AllStrataCommonCut.CutFamily.top_cell_not_bottom : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.HCCommonEndCutContract.TopAt c)
+  (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inr (Sum.inr p))),
+  T.cellMap (Sum.inr (Sum.inr p)) q ∉ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+
+DifferentialGeometry.Topology.Manifold.Attachment.isClosedEmbedding_adjunctionCell : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B]
+  [inst_2 : TopologicalSpace X] [CompactSpace A] [T2Space B] [T2Space X] (i : A → B) (φ : A → X),
+  Function.Injective i →
+    Function.Injective φ →
+      Continuous i → Continuous φ → Topology.IsClosedEmbedding (DifferentialGeometry.Topology.adjunctionCell i φ)
+
+Poincare4D.AllStrataCommonCut.CutFamily.bottom_cell_not_top : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.HCCommonEndCutContract.BottomAt c)
+  (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inr (Sum.inl p))),
+  T.cellMap (Sum.inr (Sum.inl p)) q ∉ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.reparam : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε →
+                      (i : Poincare4D.AllStrataCommonCut.Index F c) →
+                        Poincare4D.AllStrataCommonCut.cellSpace F c i → Poincare4D.AllStrataCommonCut.cellSpace F c i
+
+Poincare4D.AllStrataCommonCut.CutFamily.attaching : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) → T.face → ↑T.lowerSet
+
+Poincare4D.AllStrataCommonCut.CutFamily.top_cell_mem_top_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.HCCommonEndCutContract.TopAt c)
+  (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inr (Sum.inr p))),
+  T.cellMap (Sum.inr (Sum.inr p)) q ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔ q.2 = 0
+
+Poincare4D.ActualPointwiseMarkedCrossing.posTransport : {k : ℕ} → k = 2 → EuclideanSpace ℝ (Fin (5 - k)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (5 - 2))
+
+DifferentialGeometry.Topology.Manifold.Attachment.adjunctionCell_injective : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} (i : A → B) (φ : A → X),
+  Function.Injective φ → Function.Injective (DifferentialGeometry.Topology.adjunctionCell i φ)
+
+Poincare4D.ActualPointwiseMarkedCrossing.pointwiseMarkedCrossingTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε →
+                      (i : Poincare4D.AllStrataCommonCut.Index F c) →
+                        Poincare4D.AllStrataCommonCut.cellSpace F c i → ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.bottom_cell_mem_bottom_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (p : Poincare4D.HCCommonEndCutContract.BottomAt c)
+  (q : Poincare4D.AllStrataCommonCut.cellSpace F c (Sum.inr (Sum.inl p))),
+  T.cellMap (Sum.inr (Sum.inl p)) q ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔ q.2 = 0
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.mk : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} →
+                        (homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}) →
+                          (∀ (z : ↑T.unionSpace),
+                              ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) →
+                            (∀ (z : ↑T.unionSpace),
+                                ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                  ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                              (depth : ℝ) →
+                                depth < c - T.δ →
+                                  (∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z) →
+                                    T.WholeUpperComparison η
+
+Poincare4D.AllStrataCommonCut.CutFamily.regular_off_cells : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Poincare4D.AllStrataCommonCut.IsolatedBand F c ε →
+    (∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+        g z ∈ Set.Icc (c - ε) (c + ε) →
+          z ∉ Set.range T.allCellMap →
+            ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+                ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g z) ∧
+      (∀ (x : P),
+          f₀ x ∈ Set.Icc (c - ε) (c + ε) →
+            (Poincare4D.ProperCobordism.bottom ↑U) x ∉ Set.range T.allCellMap →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₀
+                  x) ∧
+        ∀ (x : ↥U),
+          f₁ x ∈ Set.Icc (c - ε) (c + ε) →
+            (Poincare4D.ProperCobordism.top ↑U) x ∉ Set.range T.allCellMap →
+              ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_lower : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (x : ↑T.lowerSet), ↑((T.unionHomeomorph hg) (T.lowerCopy x)) = ↑x
+
+Poincare4D.AllStrataCommonCut.CutFamily.δ_small : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε), self.δ < ε
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.recOn : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} →
+                        {motive : T.WholeUpperComparison η → Sort u} →
+                          (t : T.WholeUpperComparison η) →
+                            ((homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}) →
+                                (bottom :
+                                    ∀ (z : ↑T.unionSpace),
+                                      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) →
+                                  (top :
+                                      ∀ (z : ↑T.unionSpace),
+                                        ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                          ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                                    (depth : ℝ) →
+                                      (depth_lt : depth < c - T.δ) →
+                                        (fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z) →
+                                          motive
+                                            { homeomorph := homeomorph, bottom := bottom, top := top, depth := depth,
+                                              depth_lt := depth_lt, fixed := fixed }) →
+                              motive t
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → ℝ → Type
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} [inst_2 : SizeOf P] [inst_3 : (a : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → SizeOf (N a)]
+  (homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η})
+  (bottom :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  (top :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+  (depth : ℝ) (depth_lt : depth < c - T.δ) (fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z),
+  sizeOf
+      { homeomorph := homeomorph, bottom := bottom, top := top, depth := depth, depth_lt := depth_lt, fixed := fixed } =
+    1 + sizeOf homeomorph + sizeOf depth + sizeOf depth_lt
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionInv_eq_cell_coherence : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type} [inst_1 : TopologicalSpace M]
+  [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H}
+  {f : M → ℝ} (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f)
+  (hε : 0 < ε) (hεr' : √(2 * ε + 2 * r ^ 2) < data.R) (hr : 0 < r)
+  (y :
+    { y' // y' ∈ DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionImage hk c ε r data }),
+  ↑↑y ∈ ↑data.χ '' DifferentialGeometry.Topology.Morse.CellAttachment.modelHandle hk ε r →
+    f ↑↑y ≤ c - ε →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionToUpperSublevelInv hk c ε r data
+          hε hεr' hr y =
+        DifferentialGeometry.Topology.Handle.cell
+          (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε ⋯)
+          (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.modelHandleMapRawSymm hk ε r (↑data.χ.symm ↑↑y))
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph.congr_simp : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g), T.unionHomeomorph hg = T.unionHomeomorph hg
+
+Poincare4D.AllStrataCommonCut.CutFamily.e_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (i : Poincare4D.AllStrataCommonCut.Index F c),
+  (self.d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)
+
+Poincare4D.AllStrataCommonCut.CutFamily.inclusion : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) → T.face → T.cells
+
+Poincare4D.AllStrataCommonCut.CutFamily.band_bound : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (i : Poincare4D.AllStrataCommonCut.Index F c),
+  (self.d i).R ^ 2 * (self.d i).s ^ 2 + (self.d i).e * (self.d i).s < ε
+
+DifferentialGeometry.Topology.Morse.CellAttachment.closedCellCompactSpace : ∀ (k : ℕ), CompactSpace (DifferentialGeometry.Topology.ClosedCell k)
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_band : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c) (q : Poincare4D.AllStrataCommonCut.cellSpace F c i),
+  g (T.cellMap i q) ∈ Set.Ioo (c - ε) (c + ε)
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionInv_eq_cell_strict : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type} [inst_1 : TopologicalSpace M]
+  [inst_2 : ChartedSpace H M] {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H}
+  {f : M → ℝ} (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f)
+  (hε : 0 < ε) (hεr' : √(2 * ε + 2 * r ^ 2) < data.R) (hr : 0 < r)
+  (y :
+    { y' // y' ∈ DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionImage hk c ε r data }),
+  ↑↑y ∈ ↑data.χ '' DifferentialGeometry.Topology.Morse.CellAttachment.modelHandle hk ε r →
+    ¬f ↑↑y ≤ c - ε →
+      DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionToUpperSublevelInv hk c ε r data
+          hε hεr' hr y =
+        DifferentialGeometry.Topology.Handle.cell
+          (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε ⋯)
+          (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.modelHandleMapRawSymm hk ε r (↑data.χ.symm ↑↑y))
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      [T2Space P] → Continuous g → T.adjunction ≃ₜ ↑(T.lowerSet ∪ Set.range T.allCellMap)
+
+Poincare4D.AllStrataCommonCut.CutFamily.E_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (i : Poincare4D.AllStrataCommonCut.Index F c),
+  (self.d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.fixed : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} (self : T.WholeUpperComparison η) (z : ↑T.unionSpace), g ↑z ≤ self.depth → ↑(self.homeomorph z) = ↑z
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} {homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}}
+  {bottom :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  {top :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  {depth : ℝ} {depth_lt : depth < c - T.δ} {fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z}
+  {homeomorph_1 : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}}
+  {bottom_1 :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph_1 z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)}
+  {top_1 :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph_1 z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)}
+  {depth_1 : ℝ} {depth_lt_1 : depth_1 < c - T.δ}
+  {fixed_1 : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth_1 → ↑(homeomorph_1 z) = ↑z},
+  { homeomorph := homeomorph, bottom := bottom, top := top, depth := depth, depth_lt := depth_lt, fixed := fixed } =
+      { homeomorph := homeomorph_1, bottom := bottom_1, top := top_1, depth := depth_1, depth_lt := depth_lt_1,
+        fixed := fixed_1 } →
+    homeomorph = homeomorph_1 ∧ depth = depth_1
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_mem_old : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c) (q : Poincare4D.AllStrataCommonCut.cellSpace F c i),
+  T.cellMap i q ∈ Set.range (Poincare4D.AllStrataCommonCut.oldMap F c i)
+
+Poincare4D.AllStrataCommonCut.CutFamily.interior_critical_captured : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Poincare4D.AllStrataCommonCut.IsolatedBand F c ε →
+    ∀ (z : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+      g z ∈ Set.Icc (c - ε) (c + ε) →
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt
+            ((modelWithCornersSelf ℝ Poincare4D.Euclidean4).prod (modelWithCornersEuclideanHalfSpace 1)) g z →
+          z ∈ Set.range T.allCellMap
+
+DifferentialGeometry.Topology.Manifold.Attachment.adjunctionLower_injective : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} (i : A → B) (φ : A → X),
+  Function.Injective i → Function.Injective (DifferentialGeometry.Topology.adjunctionLower φ)
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.noConfusion : {P : Sort u} →
+  {P_1 : Type} →
+    {inst : TopologicalSpace P_1} →
+      {inst_1 : ChartedSpace Poincare4D.Euclidean4 P_1} →
+        {U : TopologicalSpace.Opens P_1} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P_1 → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v c ε : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                        {η : ℝ} →
+                          {t : T.WholeUpperComparison η} →
+                            {P' : Type} →
+                              {inst' : TopologicalSpace P'} →
+                                {inst'_1 : ChartedSpace Poincare4D.Euclidean4 P'} →
+                                  {U' : TopologicalSpace.Opens P'} →
+                                    {g' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U') → ℝ} →
+                                      {f₀' : P' → ℝ} →
+                                        {f₁' : ↥U' → ℝ} →
+                                          {u' v' c' ε' : ℝ} →
+                                            {N' : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U')} →
+                                              {F' : Poincare4D.ProperJointHandles.JointFamily U' g' f₀' f₁' u' v' N'} →
+                                                {T' : Poincare4D.AllStrataCommonCut.CutFamily F' c' ε'} →
+                                                  {η' : ℝ} →
+                                                    {t' : T'.WholeUpperComparison η'} →
+                                                      P_1 = P' →
+                                                        inst ≍ inst' →
+                                                          inst_1 ≍ inst'_1 →
+                                                            U ≍ U' →
+                                                              g ≍ g' →
+                                                                f₀ ≍ f₀' →
+                                                                  f₁ ≍ f₁' →
+                                                                    u = u' →
+                                                                      v = v' →
+                                                                        c = c' →
+                                                                          ε = ε' →
+                                                                            N ≍ N' →
+                                                                              F ≍ F' →
+                                                                                T ≍ T' →
+                                                                                  η = η' →
+                                                                                    t ≍ t' →
+                                                                                      Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.noConfusionType
+                                                                                        P t t'
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.bottom : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} (self : T.WholeUpperComparison η) (z : ↑T.unionSpace),
+  ↑(self.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+    ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionSpace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.top_critical_captured : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Poincare4D.AllStrataCommonCut.IsolatedBand F c ε →
+    ∀ (x : ↥U),
+      f₁ x ∈ Set.Icc (c - ε) (c + ε) →
+        DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f₁ x →
+          (Poincare4D.ProperCobordism.top ↑U) x ∈ Set.range T.allCellMap
+
+Poincare4D.ActualPointwiseMarkedCrossing.negTransport : {k : ℕ} → k = 2 → EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)
+
+DifferentialGeometry.Topology.adjunction_cell_eq_lower_iff : ∀ {A : Type v} {B : Type w} {X : Type u} (i : A → B) (φ : A → X),
+  Function.Injective φ →
+    ∀ (b : B) (x : X),
+      DifferentialGeometry.Topology.adjunctionCell i φ b = DifferentialGeometry.Topology.adjunctionLower φ x ↔
+        ∃ a, i a = b ∧ φ a = x
+
+Poincare4D.ActualPointwiseMarkedCrossing.posTransport_rfl : ∀ (y : EuclideanSpace ℝ (Fin (5 - 2))), (Poincare4D.ActualPointwiseMarkedCrossing.posTransport ⋯) y = y
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.ctorIdx : {P : Type} →
+  {inst : TopologicalSpace P} →
+    {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} → {η : ℝ} → T.WholeUpperComparison η → ℕ
+
+Poincare4D.AllStrataCommonCut.CutFamily.isClosedEmbedding_allCellMap : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [T2Space P], Topology.IsClosedEmbedding T.allCellMap
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_top_trace : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (z : T.adjunction),
+  ↑((T.unionHomeomorph hg) z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+    (∃ x, ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ∧ z = T.lowerCopy x) ∨
+      ∃ p q, q.2 = 0 ∧ z = T.cellCopy ⟨Sum.inr (Sum.inr p), q⟩
+
+Poincare4D.ActualPointwiseMarkedCrossing.belt_intertwining : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {k : ℕ} {hk : k ≤ 5} (hk2 : k = 2) {c c' : ℝ}
+  (Dk :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c'
+      Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  (∀ (m : DifferentialGeometry.Topology.Morse.MorseModel 5), ↑Dk.χ m = ↑D₂.χ m) →
+    ∀ {κ ε : ℝ},
+      0 < κ →
+        ∀ (Φ : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+          (∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D₂),
+              ‖↑w.1‖ ≤ κ →
+                Φ
+                    (↑D₂.χ
+                      (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+                        Poincare4D.ActualSmoothMorseNormalProducts.two_le_five (↑w.1) (√(‖↑w.1‖ ^ 2 + 2 * ε) • ↑w.2))) =
+                  ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂ w)) →
+            ∀ (x : EuclideanSpace ℝ (Fin k)) (y : EuclideanSpace ℝ (Fin (5 - k))),
+              ‖x‖ ≤ 1 →
+                ∀ (w : Poincare4D.ActualMorseLevelSpheres.BeltTubeDomain D₂),
+                  ↑w.1 = κ • (Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2) x →
+                    ↑w.2 = (Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2) y →
+                      Φ
+                          (↑Dk.χ
+                            (DifferentialGeometry.Topology.Morse.CellAttachment.recombine hk (κ • x)
+                              (√(κ ^ 2 * ‖x‖ ^ 2 + 2 * ε) • y))) =
+                        ↑(Poincare4D.ActualMorseLevelSpheres.beltTubeMap D₂ w)
+
+Poincare4D.ActualPointwiseMarkedCrossing.freeFaceParameter : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    (c : ℝ) →
+                      (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                        F.interior.k ↑p = 2 →
+                          {κ : ℝ} →
+                            0 < κ →
+                              ↑(Poincare4D.RelativeMarkedTrace.cutFreeFace F c p) ≃ₜ
+                                ↑(Metric.closedBall 0 κ) × DifferentialGeometry.Topology.CellBoundary (5 - 2)
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleRoundAdjunctionLower_injective : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type}
+  [inst_1 : TopologicalSpace M] [T2Space M] [inst_3 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H} {f : M → ℝ}
+  (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f) (hε : 0 < ε)
+  (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2),
+  0 < r →
+    √(2 * ε + 2 * r ^ 2) ≤ data.R →
+      ∀ (hεr' : √(2 * ε + 2 * r ^ 2) < data.R / 2),
+        Continuous f →
+          Function.Injective
+            (DifferentialGeometry.Topology.Handle.lower
+              (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.handleRoundAttachingEmbeddingCapSubtype hk c ε
+                r δ θ data hε hδ hθ hδr hθr hεr'))
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.top : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} (self : T.WholeUpperComparison η) (z : ↑T.unionSpace),
+  ↑(self.homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+    ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.rec : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} →
+                        {motive : T.WholeUpperComparison η → Sort u} →
+                          ((homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}) →
+                              (bottom :
+                                  ∀ (z : ↑T.unionSpace),
+                                    ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                      ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)) →
+                                (top :
+                                    ∀ (z : ↑T.unionSpace),
+                                      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)) →
+                                  (depth : ℝ) →
+                                    (depth_lt : depth < c - T.δ) →
+                                      (fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z) →
+                                        motive
+                                          { homeomorph := homeomorph, bottom := bottom, top := top, depth := depth,
+                                            depth_lt := depth_lt, fixed := fixed }) →
+                            (t : T.WholeUpperComparison η) → motive t
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionToUpperSublevel_injective : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type} [inst_1 : TopologicalSpace M]
+  [inst_2 : ChartedSpace H M] [T2Space M]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H} {f : M → ℝ}
+  (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f) (hε : 0 < ε),
+  r ≠ 0 →
+    ∀ (hεr' : √(2 * ε + 2 * r ^ 2) < data.R),
+      Continuous f →
+        Function.Injective
+          (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionToUpperSublevel hk c ε r data
+            hε hεr')
+
+Poincare4D.AllStrataCommonCut.CutFamily.mk.sizeOf_spec : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ} [inst_2 : SizeOf P]
+  [inst_3 : (a : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) → SizeOf (N a)] (δ : ℝ) (δ_pos : 0 < δ)
+  (δ_small : δ < ε) (d : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData)
+  (E_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i)
+  (R_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i)
+  (e_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i))
+  (δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ)
+  (band_bound : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε),
+  sizeOf
+      { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq, R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq,
+        band_bound := band_bound } =
+    1 + sizeOf δ + sizeOf δ_pos + sizeOf δ_small
+
+Poincare4D.AllStrataCommonCut.CutFamily.lowerSet : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+
+Poincare4D.AllStrataCommonCut.CutFamily.d : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      Poincare4D.AllStrataCommonCut.CutFamily F c ε →
+                        Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData
+
+Poincare4D.AllStrataCommonCut.CutFamily.noConfusionType : Sort u →
+  {P : Type} →
+    [inst : TopologicalSpace P] →
+      [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+        {U : TopologicalSpace.Opens P} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {c ε : ℝ} →
+                        Poincare4D.AllStrataCommonCut.CutFamily F c ε →
+                          {P' : Type} →
+                            [inst' : TopologicalSpace P'] →
+                              [inst'_1 : ChartedSpace Poincare4D.Euclidean4 P'] →
+                                {U' : TopologicalSpace.Opens P'} →
+                                  {g' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U') → ℝ} →
+                                    {f₀' : P' → ℝ} →
+                                      {f₁' : ↥U' → ℝ} →
+                                        {u' v' : ℝ} →
+                                          {N' : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U')} →
+                                            {F' : Poincare4D.ProperJointHandles.JointFamily U' g' f₀' f₁' u' v' N'} →
+                                              {c' ε' : ℝ} → Poincare4D.AllStrataCommonCut.CutFamily F' c' ε' → Sort u
+
+Poincare4D.AllStrataCommonCut.CutFamily.noConfusion : {P : Sort u} →
+  {P_1 : Type} →
+    {inst : TopologicalSpace P_1} →
+      {inst_1 : ChartedSpace Poincare4D.Euclidean4 P_1} →
+        {U : TopologicalSpace.Opens P_1} →
+          {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+            {f₀ : P_1 → ℝ} →
+              {f₁ : ↥U → ℝ} →
+                {u v : ℝ} →
+                  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                    {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                      {c ε : ℝ} →
+                        {t : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                          {P' : Type} →
+                            {inst' : TopologicalSpace P'} →
+                              {inst'_1 : ChartedSpace Poincare4D.Euclidean4 P'} →
+                                {U' : TopologicalSpace.Opens P'} →
+                                  {g' : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U') → ℝ} →
+                                    {f₀' : P' → ℝ} →
+                                      {f₁' : ↥U' → ℝ} →
+                                        {u' v' : ℝ} →
+                                          {N' : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U')} →
+                                            {F' : Poincare4D.ProperJointHandles.JointFamily U' g' f₀' f₁' u' v' N'} →
+                                              {c' ε' : ℝ} →
+                                                {t' : Poincare4D.AllStrataCommonCut.CutFamily F' c' ε'} →
+                                                  P_1 = P' →
+                                                    inst ≍ inst' →
+                                                      inst_1 ≍ inst'_1 →
+                                                        U ≍ U' →
+                                                          g ≍ g' →
+                                                            f₀ ≍ f₀' →
+                                                              f₁ ≍ f₁' →
+                                                                u = u' →
+                                                                  v = v' →
+                                                                    N ≍ N' →
+                                                                      F ≍ F' →
+                                                                        c = c' →
+                                                                          ε = ε' →
+                                                                            t ≍ t' →
+                                                                              Poincare4D.AllStrataCommonCut.CutFamily.noConfusionType
+                                                                                P t t'
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.homeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} → T.WholeUpperComparison η → ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}
+
+Poincare4D.AllStrataCommonCut.CutFamily.adjunction : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → Type
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} (homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η})
+  (bottom :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  (top :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+  (depth : ℝ) (depth_lt : depth < c - T.δ) (fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z)
+  (homeomorph_1 : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η})
+  (bottom_1 :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph_1 z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U))
+  (top_1 :
+    ∀ (z : ↑T.unionSpace),
+      ↑(homeomorph_1 z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+        ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U))
+  (depth_1 : ℝ) (depth_lt_1 : depth_1 < c - T.δ)
+  (fixed_1 : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth_1 → ↑(homeomorph_1 z) = ↑z),
+  ({ homeomorph := homeomorph, bottom := bottom, top := top, depth := depth, depth_lt := depth_lt, fixed := fixed } =
+      { homeomorph := homeomorph_1, bottom := bottom_1, top := top_1, depth := depth_1, depth_lt := depth_lt_1,
+        fixed := fixed_1 }) =
+    (homeomorph = homeomorph_1 ∧ depth = depth_1)
+
+Poincare4D.AllStrataCommonCut.CutFamily.δ : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} → Poincare4D.AllStrataCommonCut.CutFamily F c ε → ℝ
+
+Poincare4D.AllStrataCommonCut.CutFamily.complement_isOpen : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [T2Space P], IsOpen (Set.range T.allCellMap)ᶜ
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_cell : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (q : T.cells), ↑((T.unionHomeomorph hg) (T.cellCopy q)) = T.allCellMap q
+
+Poincare4D.ActualPointwiseMarkedCrossing.chart_transport : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {k : ℕ} {hk : k ≤ 5} (hk2 : k = 2) {c c' : ℝ}
+  (Dk :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 k hk c'
+      Poincare4D.ProperMorseHandleCharts.fiveModel g)
+  (D₂ :
+    DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart 5 2
+      Poincare4D.ActualSmoothMorseNormalProducts.two_le_five c Poincare4D.ProperMorseHandleCharts.fiveModel g),
+  (∀ (m : DifferentialGeometry.Topology.Morse.MorseModel 5), ↑Dk.χ m = ↑D₂.χ m) →
+    ∀ (a b : ℝ) (x : EuclideanSpace ℝ (Fin k)) (y : EuclideanSpace ℝ (Fin (5 - k))),
+      ↑Dk.χ (DifferentialGeometry.Topology.Morse.CellAttachment.recombine hk (a • x) (b • y)) =
+        ↑D₂.χ
+          (DifferentialGeometry.Topology.Morse.CellAttachment.recombine
+            Poincare4D.ActualSmoothMorseNormalProducts.two_le_five
+            (a • (Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2) x)
+            (b • (Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2) y))
+
+Poincare4D.AllStrataCommonCut.CutFamily.cells : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    Poincare4D.AllStrataCommonCut.CutFamily F c ε → Type
+
+Poincare4D.AllStrataCommonCut.CutFamily.mk.injEq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ} (δ : ℝ) (δ_pos : 0 < δ) (δ_small : δ < ε)
+  (d : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData)
+  (E_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i)
+  (R_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i)
+  (e_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i))
+  (δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ)
+  (band_bound : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε)
+  (δ_1 : ℝ) (δ_pos_1 : 0 < δ_1) (δ_small_1 : δ_1 < ε)
+  (d_1 : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData)
+  (E_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i)
+  (R_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i)
+  (e_eq_1 :
+    ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i))
+  (δ_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).δ = δ_1)
+  (band_bound_1 :
+    ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).R ^ 2 * (d_1 i).s ^ 2 + (d_1 i).e * (d_1 i).s < ε),
+  ({ δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq, R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq,
+        band_bound := band_bound } =
+      { δ := δ_1, δ_pos := δ_pos_1, δ_small := δ_small_1, d := d_1, E_eq := E_eq_1, R_eq := R_eq_1, e_eq := e_eq_1,
+        δ_eq := δ_eq_1, band_bound := band_bound_1 }) =
+    (δ = δ_1 ∧ d = d_1)
+
+Poincare4D.ActualPointwiseMarkedCrossing.pointwiseParameterTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.ActualPointwiseMarkedCrossing.pointwiseParameterTarget
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.depth_lt : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  {η : ℝ} (self : T.WholeUpperComparison η), self.depth < c - T.δ
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε η : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      T.WholeUpperComparison η → [T2Space P] → Continuous g → T.adjunction ≃ₜ ↑{z | g z ≤ c + η}
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleAdjunctionCell_injective : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type} [inst_1 : TopologicalSpace M]
+  [inst_2 : ChartedSpace H M] [T2Space M]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H} {f : M → ℝ}
+  (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f) (hε : 0 < ε),
+  r ≠ 0 →
+    ∀ (hεr : √(2 * ε + 2 * r ^ 2) ≤ data.R),
+      Continuous f →
+        Function.Injective
+          (DifferentialGeometry.Topology.Handle.cell
+            (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseAttachingEmbedding hk c ε r data hε hεr))
+
+Poincare4D.AllStrataCommonCut.CutFamily.allCellMap_injective : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε),
+  Function.Injective T.allCellMap
+
+Poincare4D.AllStrataCommonCut.CutFamily.rec : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      {motive : Poincare4D.AllStrataCommonCut.CutFamily F c ε → Sort u} →
+                        ((δ : ℝ) →
+                            (δ_pos : 0 < δ) →
+                              (δ_small : δ < ε) →
+                                (d :
+                                    Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData) →
+                                  (E_eq :
+                                      ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                        (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i) →
+                                    (R_eq :
+                                        ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                          (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i) →
+                                      (e_eq :
+                                          ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                            (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)) →
+                                        (δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ) →
+                                          (band_bound :
+                                              ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε) →
+                                            motive
+                                              { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq,
+                                                R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq, band_bound := band_bound }) →
+                          (t : Poincare4D.AllStrataCommonCut.CutFamily F c ε) → motive t
+
+DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.morseHandleRoundAdjunctionCell_injective : ∀ {m k : ℕ} (hk : k ≤ m + 1) (c ε r δ θ : ℝ) {H : Type} [inst : TopologicalSpace H] {M : Type}
+  [inst_1 : TopologicalSpace M] [T2Space M] [inst_3 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ (DifferentialGeometry.Topology.Morse.MorseModel (m + 1)) H} {f : M → ℝ}
+  (data : DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.MorseChart (m + 1) k hk c I f) (hε : 0 < ε)
+  (hδ : 0 < δ) (hθ : 0 < θ) (hδr : δ < r ^ 2) (hθr : θ < r ^ 2),
+  0 < r →
+    √(2 * ε + 2 * r ^ 2) ≤ data.R →
+      ∀ (hεr' : √(2 * ε + 2 * r ^ 2) < data.R / 2),
+        Continuous f →
+          Function.Injective
+            (DifferentialGeometry.Topology.Handle.cell
+              (DifferentialGeometry.Topology.Morse.ManifoldCellAttachment.handleRoundAttachingEmbeddingCapSubtype hk c ε
+                r δ θ data hε hδ hθ hδr hθr hεr'))
+
+Poincare4D.ActualPointwiseMarkedCrossing.recombine_transport : ∀ {k : ℕ} (hk : k ≤ 5) (hk2 : k = 2) (x : EuclideanSpace ℝ (Fin k)) (y : EuclideanSpace ℝ (Fin (5 - k))),
+  DifferentialGeometry.Topology.Morse.CellAttachment.recombine hk x y =
+    DifferentialGeometry.Topology.Morse.CellAttachment.recombine Poincare4D.ActualSmoothMorseNormalProducts.two_le_five
+      ((Poincare4D.ActualPointwiseMarkedCrossing.negTransport hk2) x)
+      ((Poincare4D.ActualPointwiseMarkedCrossing.posTransport hk2) y)
+
+Poincare4D.AllStrataCommonCut.CutFamily.reparam_embedding : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c), Topology.IsClosedEmbedding (T.reparam i)
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellMap_lower_iff : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  (i : Poincare4D.AllStrataCommonCut.Index F c) (q : Poincare4D.AllStrataCommonCut.cellSpace F c i),
+  g (T.cellMap i q) ≤ c - T.δ ↔ Poincare4D.AllStrataCommonCut.onFace F c i q
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_bottom_trace : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (z : T.adjunction),
+  ↑((T.unionHomeomorph hg) z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+    (∃ x, ↑x ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ∧ z = T.lowerCopy x) ∨
+      ∃ p q, q.2 = 0 ∧ z = T.cellCopy ⟨Sum.inr (Sum.inl p), q⟩
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.mk.noConfusion : {P : Type} →
+  {inst : TopologicalSpace P} →
+    {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} →
+                      {η : ℝ} →
+                        {P_1 : Sort u} →
+                          {homeomorph : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}} →
+                            {bottom :
+                                ∀ (z : ↑T.unionSpace),
+                                  ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                    ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)} →
+                              {top :
+                                  ∀ (z : ↑T.unionSpace),
+                                    ↑(homeomorph z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                      ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)} →
+                                {depth : ℝ} →
+                                  {depth_lt : depth < c - T.δ} →
+                                    {fixed : ∀ (z : ↑T.unionSpace), g ↑z ≤ depth → ↑(homeomorph z) = ↑z} →
+                                      {homeomorph' : ↑T.unionSpace ≃ₜ ↑{z | g z ≤ c + η}} →
+                                        {bottom' :
+                                            ∀ (z : ↑T.unionSpace),
+                                              ↑(homeomorph' z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U) ↔
+                                                ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.bottom ↑U)} →
+                                          {top' :
+                                              ∀ (z : ↑T.unionSpace),
+                                                ↑(homeomorph' z) ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U) ↔
+                                                  ↑z ∈ Set.range ⇑(Poincare4D.ProperCobordism.top ↑U)} →
+                                            {depth' : ℝ} →
+                                              {depth_lt' : depth' < c - T.δ} →
+                                                {fixed' :
+                                                    ∀ (z : ↑T.unionSpace), g ↑z ≤ depth' → ↑(homeomorph' z) = ↑z} →
+                                                  { homeomorph := homeomorph, bottom := bottom, top := top,
+                                                        depth := depth, depth_lt := depth_lt, fixed := fixed } =
+                                                      { homeomorph := homeomorph', bottom := bottom', top := top',
+                                                        depth := depth', depth_lt := depth_lt', fixed := fixed' } →
+                                                    (homeomorph ≍ homeomorph' → depth = depth' → P_1) → P_1
+
+Poincare4D.AllStrataCommonCut.CutFamily.mk.inj : ∀ {P : Type} {inst : TopologicalSpace P} {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε δ : ℝ} {δ_pos : 0 < δ} {δ_small : δ < ε}
+  {d : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData}
+  {E_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i}
+  {R_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i}
+  {e_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)}
+  {δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ}
+  {band_bound : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε}
+  {δ_1 : ℝ} {δ_pos_1 : 0 < δ_1} {δ_small_1 : δ_1 < ε}
+  {d_1 : Poincare4D.AllStrataCommonCut.Index F c → Poincare4D.CommonEndCutProducer.CutData}
+  {E_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i}
+  {R_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i}
+  {e_eq_1 :
+    ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)}
+  {δ_eq_1 : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).δ = δ_1}
+  {band_bound_1 :
+    ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d_1 i).R ^ 2 * (d_1 i).s ^ 2 + (d_1 i).e * (d_1 i).s < ε},
+  { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq, R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq,
+        band_bound := band_bound } =
+      { δ := δ_1, δ_pos := δ_pos_1, δ_small := δ_small_1, d := d_1, E_eq := E_eq_1, R_eq := R_eq_1, e_eq := e_eq_1,
+        δ_eq := δ_eq_1, band_bound := band_bound_1 } →
+    δ = δ_1 ∧ d = d_1
+
+Poincare4D.ActualPointwiseMarkedCrossing.ParameterIntertwining : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  (F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N) →
+                    {c ρ s : ℝ} →
+                      (A : Poincare4D.ActualJointRoundingContract.JointRoundings F c ρ) →
+                        (p : Poincare4D.AllStrataCommonCut.InteriorAt c) →
+                          F.interior.k ↑p = 2 → ℝ → A.cut.adjunction ≃ₜ ↑{x | g x ≤ s} → Prop
+
+DifferentialGeometry.Topology.instCompactSpaceClosedCell : ∀ (n : ℕ), CompactSpace (DifferentialGeometry.Topology.ClosedCell n)
+
+DifferentialGeometry.Topology.Manifold.Attachment.isClosedEmbedding_adjunctionLower : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B]
+  [inst_2 : TopologicalSpace X] [CompactSpace A] [T2Space B] [T2Space X] (i : A → B) (φ : A → X),
+  Function.Injective i →
+    Function.Injective φ →
+      Continuous i → Continuous φ → Topology.IsClosedEmbedding (DifferentialGeometry.Topology.adjunctionLower φ)
+
+Poincare4D.AllStrataCommonCut.CutFamily.R_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (i : Poincare4D.AllStrataCommonCut.Index F c),
+  (self.d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.entireUpper_deep : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε η : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε}
+  (G : T.WholeUpperComparison η) [inst_2 : T2Space P] (hg : Continuous g) (x : ↑T.lowerSet),
+  g ↑x ≤ G.depth → ↑((G.entireUpper hg) (T.lowerCopy x)) = ↑x
+
+Poincare4D.AllStrataCommonCut.CutFamily.allCellMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      T.cells → ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)
+
+DifferentialGeometry.Topology.Manifold.Attachment.adjunctionCell_eq_lower_iff : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} (i : A → B) (φ : A → X),
+  Function.Injective i →
+    ∀ (b : B) (x : X),
+      DifferentialGeometry.Topology.adjunctionCell i φ b = DifferentialGeometry.Topology.adjunctionLower φ x ↔
+        ∃ a, i a = b ∧ φ a = x
+
+Poincare4D.ActualPointwiseMarkedCrossing.pointwiseParameterTarget : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] →
+        [T2Space P] →
+          {U : TopologicalSpace.Opens P} →
+            {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+              {f₀ : P → ℝ} →
+                {f₁ : ↥U → ℝ} → {u v : ℝ} → {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} → Prop
+
+Poincare4D.ActualPointwiseMarkedCrossing.pointwiseMarkedCrossingTarget_holds : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [inst_3 : T2Space P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ}
+  {u v : ℝ} {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)},
+  Poincare4D.ActualPointwiseMarkedCrossing.pointwiseMarkedCrossingTarget
+
+Poincare4D.AllStrataCommonCut.CutFamily.recOn : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} →
+                      {motive : Poincare4D.AllStrataCommonCut.CutFamily F c ε → Sort u} →
+                        (t : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                          ((δ : ℝ) →
+                              (δ_pos : 0 < δ) →
+                                (δ_small : δ < ε) →
+                                  (d :
+                                      Poincare4D.AllStrataCommonCut.Index F c →
+                                        Poincare4D.CommonEndCutProducer.CutData) →
+                                    (E_eq :
+                                        ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                          (d i).E = Poincare4D.AllStrataCommonCut.oldHeight F c i) →
+                                      (R_eq :
+                                          ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                            (d i).R = Poincare4D.AllStrataCommonCut.oldRadius F c i) →
+                                        (e_eq :
+                                            ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                              (d i).e = ↑(Poincare4D.AllStrataCommonCut.oldExtent F c i)) →
+                                          (δ_eq : ∀ (i : Poincare4D.AllStrataCommonCut.Index F c), (d i).δ = δ) →
+                                            (band_bound :
+                                                ∀ (i : Poincare4D.AllStrataCommonCut.Index F c),
+                                                  (d i).R ^ 2 * (d i).s ^ 2 + (d i).e * (d i).s < ε) →
+                                              motive
+                                                { δ := δ, δ_pos := δ_pos, δ_small := δ_small, d := d, E_eq := E_eq,
+                                                  R_eq := R_eq, e_eq := e_eq, δ_eq := δ_eq,
+                                                  band_bound := band_bound }) →
+                            motive t
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_trace : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (Q : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)) (z : T.adjunction),
+  ↑((T.unionHomeomorph hg) z) ∈ Q ↔ (∃ x, ↑x ∈ Q ∧ z = T.lowerCopy x) ∨ ∃ q, T.allCellMap q ∈ Q ∧ z = T.cellCopy q
+
+Poincare4D.AllStrataCommonCut.CutFamily.δ_eq : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} {c ε : ℝ}
+  (self : Poincare4D.AllStrataCommonCut.CutFamily F c ε) (i : Poincare4D.AllStrataCommonCut.Index F c),
+  (self.d i).δ = self.δ
+
+Poincare4D.AllStrataCommonCut.CutFamily.cellCopy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε) →
+                      T.cells → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching
+
+Poincare4D.AllStrataCommonCut.CutFamily.ctorIdx : {P : Type} →
+  {inst : TopologicalSpace P} →
+    {inst_1 : ChartedSpace Poincare4D.Euclidean4 P} →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {c ε : ℝ} → Poincare4D.AllStrataCommonCut.CutFamily F c ε → ℕ
+
+Poincare4D.AllStrataCommonCut.CutFamily.WholeUpperComparison.depth : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] →
+      {U : TopologicalSpace.Opens P} →
+        {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} →
+                  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} →
+                    {T : Poincare4D.AllStrataCommonCut.CutFamily F c ε} → {η : ℝ} → T.WholeUpperComparison η → ℝ
+
+### exit=0 reason=None peak=4.42GB time=18.3s

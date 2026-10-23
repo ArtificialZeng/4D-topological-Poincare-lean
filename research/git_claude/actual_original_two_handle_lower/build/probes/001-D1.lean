@@ -1,0 +1,53 @@
+import OriginalTwoHandleLowerTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+open Set Topology TopologicalSpace
+open scoped Manifold ContDiff
+open Poincare4D Poincare4D.ProperCobordism Poincare4D.NativeComparisonTransport Poincare4D.CountableMorseSupplier
+open Poincare4D.ProperJointHandles Poincare4D.AllStrataCommonCut Poincare4D.ActualJointRoundingContract
+open Poincare4D.HCAllStrataCriticalValueContract Poincare4D.ActualCommonLevelPair Poincare4D.RegularLevelSmoothTransport
+open Poincare4D.FiniteCommonCriticalAttachments DifferentialGeometry.Topology Poincare4D.ActualTubeCorrection
+open Poincare4D.ProperMorseHandleAttachment Poincare4D.ActualRegularMiddleLevelBoundary
+open Poincare4D.ActualIndexThreeIncomingMarking Poincare4D.ActualMeridianLocalNormalForm
+open Poincare4D.NormalTubeParallelTransversality Poincare4D.TransverseSphereIntersections
+open Poincare4D.ActualSupportedMeridianStraightening
+open Poincare4D.ActualMarkedTubeRadiusTransport Poincare4D.ActualRegularCollarIsotopyExtension
+open Poincare4D.RelativeMarkedTrace Poincare4D.ActualRelativeMarkedNormalCorrection
+open Poincare4D.ActualMarkedAnnularComparison Poincare4D.ActualAttachingHandleReparam
+open Poincare4D.ActualMarkedAttachingHandleReparam DifferentialGeometry.Topology.Handle
+open Poincare4D.ActualSignedBeltDisk Poincare4D.ActualSignedReferencePairNextSpec
+open Poincare4D.ActualSignedReferencePairRaw Poincare4D.ActualSignedReferenceCapProof
+open Poincare4D.Geometric23Cancellation
+open Poincare4D.ActualMarkedTubeGerm (normalBlock)
+open Poincare4D.ActualSmoothMorseNormalProducts (NormalSphereProduct NormalProductModel NormalBall E2 E3
+  beltTubeOpen actualIndexTwoBeltTubeDiffeomorph)
+
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+
+open ActualReferenceRelativeAdjunction ActualSameFlowLowerAdjunctionSpec ActualPointwiseMarkedCrossing
+#print cellSpace
+#print onFace
+#print cutFreeFace
+#print CutFamily.cellCopy
+#print CutFamily.lowerCopy
+#print CutFamily.adjunction
+#print CutFamily.cellMap
+#print CutFamily.allCellMap
+#print StandardHandle
+#print attachingRegion
+#print CellBoundary
+#print cellBoundaryInclusion
+#check @negTransport
+#print negTransport
+#print posTransport
+#check @ReferencePair.φ2
+#print StandardPair.H2
+#print StandardPair.Pt
+#print StandardPair.Base
+#print slab
+#print signedBeltDiskLaws
+#print wholeHandleCapLaws
+#check @ReferencePair.φ2_attach

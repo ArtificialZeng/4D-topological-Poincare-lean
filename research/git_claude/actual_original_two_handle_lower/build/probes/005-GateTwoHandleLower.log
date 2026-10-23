@@ -1,0 +1,20 @@
+'Poincare4D.ActualTwoHandleLowerProof.sameOriginalTwoHandleLowerTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalTwoHandleLowerProof.originalTwoHandleLowerTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+gate/GateTwoHandleLower.lean:82:11: error: typeclass instance problem is stuck
+  T2Space ?m.26
+
+Note: Lean will not try to resolve this typeclass instance problem because the first and second type arguments to `T2Space` are metavariables. These arguments must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+gate/GateTwoHandleLower.lean:327:42: error: unexpected token ':='; expected ')', ',' or ':'
+AUDIT	GateTwoHandleLower	Poincare4D.ActualTwoHandleLowerGate.twoHandle_consumer	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	GateTwoHandleLower	Poincare4D.ActualTwoHandleLowerGate.retains_original_lower_adjunction	false	false	#[propext, Classical.choice, Quot.sound]
+gate/GateTwoHandleLower.lean:363:0: error: Nonstandard dependency set for Poincare4D.ActualTwoHandleLowerGate.originalTwoHandleLower_consumer: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.51GB time=15.0s

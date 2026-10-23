@@ -1,0 +1,191 @@
+import OriginalTwoHandleLower
+import OriginalTwoHandleLowerRawConsumer
+import Lean
+
+/-! Strict all-owned FINAL gate for CL-ACTUAL-ORIGINAL-TWO-HANDLE-LOWER (contract integration `3eb9b1dce`, spec
+codex-desk `a35ea5e53`).
+
+It audits ALL declarations, including private and generated ones, of the owned modules:
+- the byte-identical frozen copies `OriginalTwoHandleLowerTarget`, `OriginalTwoHandleLowerFullTarget` and
+  `OriginalTwoHandleLowerRawConsumer`;
+- the proofs `TwoHandleLower` and `OriginalTwoHandleLower`;
+- this gate.
+
+No old bank is rebuilt and no old gate is repeated. Axiom collection is TRANSITIVE, so every supplier declaration
+used is covered. The audit runs at the END of this file. It THROWS on a nonstandard axiom dependency, an owned axiom,
+or an unsafe/partial/implementedBy declaration.
+
+**The REAL producer is compiled against the FROZEN raw consumer.** `exactRaw originalTwoHandleLowerTarget_holds` and
+`retainsOriginalLowerAdjunction originalTwoHandleLowerTarget_holds` are elaborated here.
+
+`expandTwo` turns ANY `OriginalTwoHandleLowerData` (with the SAME Θ₂ coordinate law) into literal content:
+- the SAME-`Eb` source equivalence on the WHOLE original cell;
+- the actual whole-cell homeomorphism onto `H2`, with its value at EVERY original point;
+- the image of the WHOLE original lower face, equal to `H2 ∩ slab Base`;
+- the outgoing-face iff;
+- the lower/cell coherence at height `0`;
+- **derived**: at EVERY outgoing point `Θ₂⁻¹ (κ₂ N, Kb⁻¹ y)`, the actual cell value is `φ2 (Ec₂ (N, y))`.
+
+Consumers:
+- `twoHandle_consumer` (generic): that content for the helper's inputs.
+- `originalTwoHandleLower_consumer`: spliced from the FROZEN full target. Its ONLY change is that the bare
+  `Nonempty (OriginalTwoHandleLowerData …)` becomes the expanded content, plus one DERIVED agreement: on the WHOLE
+  original outgoing face `a₂`, the new whole-cell marking equals the SAME `Q` mark. It holds on the SAME telescope,
+  at EVERY transverse meeting, UNDER the explicit N5 premise (stated, never produced).
+
+It gives NO compatibility with `pb` on an open overlap. Geometric cancellation remains conditional on N5. Neither a
+global relative extension nor a cancellation is claimed. -/
+
+#print axioms Poincare4D.ActualTwoHandleLowerProof.sameOriginalTwoHandleLowerTarget_holds
+#print axioms Poincare4D.ActualOriginalTwoHandleLowerProof.originalTwoHandleLowerTarget_holds
+
+@@PRE@@
+
+namespace Poincare4D.ActualTwoHandleLowerGate
+open Poincare4D.ActualReferenceRelativeAdjunction Poincare4D.ActualSameFlowFiveDPullback
+open Poincare4D.ActualRelativeFaceFootprint Poincare4D.ActualSameFlowLowerAdjunctionSpec
+open Poincare4D.ActualPointwiseMarkedCrossing Poincare4D.ActualLowerAdjunctionNext
+open Poincare4D.ActualOriginalTwoHandleLowerNext
+open Poincare4D.ActualTwoHandleLowerProof (sameOriginalTwoHandleLowerTarget_holds)
+open Poincare4D.ActualOriginalTwoHandleLowerProof (originalTwoHandleLowerTarget_holds)
+open Poincare4D.ActualReferenceFaceUnionProof (kappa₂_pos)
+
+example : sameOriginalTwoHandleLowerTarget := sameOriginalTwoHandleLowerTarget_holds
+example : originalTwoHandleLowerTarget := originalTwoHandleLowerTarget_holds
+
+/-- The REAL producer through the FROZEN literal raw consumer. -/
+example := @Poincare4D.ActualOriginalTwoHandleLowerConsumer.exactRaw originalTwoHandleLowerTarget_holds
+
+/-- The REAL producer retains the previous original lower-adjunction theorem. -/
+theorem retains_original_lower_adjunction :
+    Poincare4D.ActualOriginalLowerAdjunction.originalLowerAdjunctionTarget :=
+  Poincare4D.ActualOriginalTwoHandleLowerConsumer.retainsOriginalLowerAdjunction originalTwoHandleLowerTarget_holds
+
+/-- Literal content of ANY whole two-handle package (see the module docstring). -/
+theorem expandTwo
+    {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+    {U : Opens P} {g : CappedCylinder (U:Set P) → ℝ} {f₀ : P → ℝ} {f₁ : U → ℝ}
+    {u v : ℝ} {N : Set (CappedCylinder (U:Set P))}
+    {F : JointFamily U g f₀ f₁ u v N} {c₂ η₂ s : ℝ}
+    {C₂ : CommonCrossing F c₂ η₂}
+    {H₂ : C₂.scales.cut.adjunction ≃ₜ ({x | g x ≤ s} : Set (CappedCylinder (U:Set P)))}
+    {p₂ : InteriorAt (g:=g) (u:=u) (v:=v) c₂} {hk2 : F.interior.k p₂.val = 2}
+    {Θ₂ : cutFreeFace F c₂ p₂ ≃ₜ
+      (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (Real.sqrt (3*C₂.scales.b/4)) × CellBoundary (5-2))}
+    {Kb : CellBoundary 3 ≃ₜ CellBoundary 3}
+    {Eb Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3}
+    (D : OriginalTwoHandleLowerData C₂ H₂ p₂ hk2 Θ₂ Kb Eb Ec₂) :
+@@EXPANDED@@ := by
+  have hκ := kappa₂_pos C₂
+  refine ⟨D.sourceEquiv, D.actualCellEquiv, D.source_formula, D.every_original_cell_point,
+    D.whole_incoming_model_image, D.outgoing_iff, fun q hq => ?_, fun Nn y hκN => ?_⟩
+  · have h := D.whole_original_lower_square q hq
+    dsimp only at h
+    exact ⟨h.1, h.2.2⟩
+  · refine ⟨⟨(Θ₂.symm (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκN⟩, Kb.symm y)).val, rfl⟩, ?_⟩
+    have hΘq : Θ₂ (Θ₂.symm (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκN⟩, Kb.symm y)) =
+        (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκN⟩, Kb.symm y) := Θ₂.apply_symm_apply _
+    obtain ⟨h1, h2⟩ := D.outgoing_formula (Θ₂.symm (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκN⟩, Kb.symm y))
+    have hse : D.sourceEquiv (Θ₂.symm (⟨Real.sqrt (3*C₂.scales.b/4) • (Nn : E2), hκN⟩, Kb.symm y)).val =
+        (Nn, cellBoundaryInclusion 3 y) := by
+      refine Prod.ext (Subtype.ext ?_) ?_
+      · rw [h1, hΘq]
+        exact inv_smul_smul₀ hκ.ne' _
+      · rw [h2, hΘq, Kb.apply_symm_apply]
+    rw [← hse]
+    exact D.every_original_cell_point _
+
+/-- The generic expanded consumer of the helper (see the module docstring). -/
+theorem twoHandle_consumer
+    {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+    [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+    {U : Opens P} {g : CappedCylinder (U:Set P) → ℝ} {f₀ : P → ℝ} {f₁ : U → ℝ}
+    {u v : ℝ} {N : Set (CappedCylinder (U:Set P))}
+    {F : JointFamily U g f₀ f₁ u v N} {c₂ η₂ s : ℝ}
+    (C₂ : CommonCrossing F c₂ η₂)
+    (H₂ : C₂.scales.cut.adjunction ≃ₜ ({x | g x ≤ s} : Set (CappedCylinder (U:Set P))))
+    (p₂ : InteriorAt (g:=g) (u:=u) (v:=v) c₂) (hk2 : F.interior.k p₂.val = 2)
+    (Θ₂ : cutFreeFace F c₂ p₂ ≃ₜ
+      (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (Real.sqrt (3*C₂.scales.b/4)) × CellBoundary (5-2)))
+    (Kb : CellBoundary 3 ≃ₜ CellBoundary 3)
+    (Eb Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3)
+    (hΘ : ActualTwoFaceParameter F c₂ p₂ hk2 (Real.sqrt (3*C₂.scales.b/4)) Θ₂)
+    (hEb1 : ∀ p, (Eb p).1 = p.1) (hEbn : ∀ p, ‖((Eb p).2 : E3)‖ = ‖(p.2 : E3)‖)
+    (hEbK : ∀ (n : ClosedCell 2) (y : CellBoundary 3),
+      Eb (n,cellBoundaryInclusion 3 y) = (n,cellBoundaryInclusion 3 (Kb y)))
+    (hEc1 : ∀ p, (Ec₂ p).1 = p.1) :
+@@EXPANDED@@ := by
+  obtain ⟨D⟩ := sameOriginalTwoHandleLowerTarget_holds C₂ H₂ p₂ hk2 Θ₂ Kb Eb Ec₂ hΘ hEb1 hEbn hEbK hEc1
+  exact expandTwo D
+
+set_option maxHeartbeats 4000000 in
+/-- The original-data expanded consumer (see the module docstring). -/
+theorem originalTwoHandleLower_consumer :
+@@BODY@@ := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalTwoHandleLowerTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, ⟨D⟩⟩, hinc⟩ := hmeet y₀ m₀ h₀ ht hU
+  obtain ⟨e, A, x1, x2, x3, x4, x5, x6⟩ := expandTwo D
+  have key : ∀ (x : CappedCylinder (U:Set P))
+      (hx : x ∈ range (fun q : cellSpace F c₂ (.inl p₂) => (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val))
+      (x' : CappedCylinder (U:Set P))
+      (hx' : x' ∈ range (fun q : cellSpace F c₂ (.inl p₂) => (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val)),
+      x = x' → (A ⟨x, hx⟩).val = (A ⟨x', hx'⟩).val := by
+    rintro x hx _ _ rfl
+    rfl
+  have hout : ∀ p : ReferenceOutgoingFace,
+      ∃ hx : a₂ p ∈ range (fun q : cellSpace F c₂ (.inl p₂) => (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val),
+        (A ⟨a₂ p, hx⟩).val = (Q ⟨a₂ p, Or.inl ⟨p, rfl⟩⟩).val := by
+    rintro ⟨Nn, y⟩
+    obtain ⟨hκ, ha⟩ := law2 Nn y
+    obtain ⟨hx, hv⟩ := x6 Nn y hκ
+    have hx2 : a₂ (Nn, y) ∈
+        range (fun q : cellSpace F c₂ (.inl p₂) => (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val) := by
+      rw [ha]
+      exact hx
+    exact ⟨hx2, (key _ hx2 _ hx ha).trans (hv.trans (hQ2 (Nn, y)).symm)⟩
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ,
+      e, A, x1, x2, x3, x4, x5, x6, hout⟩, hinc⟩
+
+end Poincare4D.ActualTwoHandleLowerGate
+
+/-! ## The audit, run LAST so it also covers every declaration of this gate -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`OriginalTwoHandleLowerTarget, `OriginalTwoHandleLowerFullTarget,
+    `OriginalTwoHandleLowerRawConsumer, `TwoHandleLower, `OriginalTwoHandleLower, `GateTwoHandleLower]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let moduleName := match env.getModuleIdxFor? n with
+      | some idx => moduleNames[idx.toNat]!
+      | none => `GateTwoHandleLower
+    if owned.contains moduleName then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+      count := count + 1
+      counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+      liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  unless env.contains `Poincare4D.ActualOriginalTwoHandleLowerProof.originalTwoHandleLowerTarget_holds do
+    throwError "Missing original producer"
+  unless env.contains `Poincare4D.ActualTwoHandleLowerProof.sameOriginalTwoHandleLowerTarget_holds do
+    throwError "Missing helper producer"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"

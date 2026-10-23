@@ -1,0 +1,166 @@
+@[reducible] def Poincare4D.AllStrataCommonCut.cellSpace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} → (F : JointFamily U g f₀ f₁ u v N) → (c : ℝ) → Index F c → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c x =>
+  match x with
+  | Sum.inl p => StandardHandle (F.interior.k ↑p) (5 - F.interior.k ↑p)
+  | Sum.inr (Sum.inl p) => HCCommonEndCutContract.BottomCell F c p
+  | Sum.inr (Sum.inr p) => HCCommonEndCutContract.TopCell F c p
+def Poincare4D.AllStrataCommonCut.onFace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  (F : JointFamily U g f₀ f₁ u v N) → (c : ℝ) → (i : Index F c) → cellSpace F c i → Prop :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c x x_1 =>
+  match x, x_1 with
+  | Sum.inl p, q => ‖↑q.1‖ = 1
+  | Sum.inr (Sum.inl p), q => ‖↑q.1.1‖ = 1
+  | Sum.inr (Sum.inr p), q => ‖↑q.1.1‖ = 1
+def Poincare4D.RelativeMarkedTrace.cutFreeFace : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  (F : JointFamily U g f₀ f₁ u v N) → (c : ℝ) → (p : InteriorAt c) → Set (cellSpace F c (Sum.inl p)) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v} {N} F c p => {q | ‖↑q.2‖ = 1}
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.cellCopy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    (T : CutFamily F c ε) →
+                      T.cells → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T =>
+  adjunctionCell T.inclusion T.attaching
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.lowerCopy : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    (T : CutFamily F c ε) →
+                      ↑T.lowerSet → DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T =>
+  adjunctionLower T.attaching
+@[reducible] def Poincare4D.AllStrataCommonCut.CutFamily.adjunction : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} → {F : JointFamily U g f₀ f₁ u v N} → CutFamily F c ε → Type :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T =>
+  DifferentialGeometry.Topology.AdjunctionSpace T.inclusion T.attaching
+def Poincare4D.AllStrataCommonCut.CutFamily.cellMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} →
+                    CutFamily F c ε → (i : Index F c) → cellSpace F c i → ↑(CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T i =>
+  oldMap F c i ∘ T.reparam i
+def Poincare4D.AllStrataCommonCut.CutFamily.allCellMap : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c ε : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → (T : CutFamily F c ε) → T.cells → ↑(CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c ε} {N} {F} T q =>
+  T.cellMap q.fst q.snd
+@[reducible] def DifferentialGeometry.Topology.Handle.StandardHandle : ℕ → ℕ → Type :=
+fun k l => ClosedCell k × ClosedCell l
+def DifferentialGeometry.Topology.Handle.attachingRegion : (k l : ℕ) → Set (StandardHandle k l) :=
+fun k l => {p | ‖↑p.1‖ = 1}
+@[reducible] def DifferentialGeometry.Topology.CellBoundary : ℕ → Type :=
+fun n => { x // ‖x‖ = 1 }
+def DifferentialGeometry.Topology.cellBoundaryInclusion : (n : ℕ) → CellBoundary n → ClosedCell n :=
+fun n x => ⟨↑x, ⋯⟩
+@negTransport : {k : ℕ} → k = 2 → EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2)
+def Poincare4D.ActualPointwiseMarkedCrossing.negTransport : {k : ℕ} →
+  k = 2 → EuclideanSpace ℝ (Fin k) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 2) :=
+fun {k} hk2 => LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr hk2)
+def Poincare4D.ActualPointwiseMarkedCrossing.posTransport : {k : ℕ} →
+  k = 2 → EuclideanSpace ℝ (Fin (5 - k)) ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin (5 - 2)) :=
+fun {k} hk2 => LinearIsometryEquiv.piLpCongrLeft 2 ℝ ℝ (finCongr ⋯)
+ReferencePair.φ2 : StandardHandle 2 3 ≃ₜ ↑StandardPair.H2
+def Poincare4D.Geometric23Cancellation.StandardPair.H2 : Set StandardPair.Pt :=
+{p | 0 ≤ p.2 ∧ 1 ≤ ‖p.1.1‖ + p.2 ∧ ‖p.1.1‖ + p.2 ≤ 2 ∧ ‖p.1.2‖ ≤ 2 - p.2 / 2}
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.Pt : Type :=
+StandardPair.Base × ℝ
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.Base : Type :=
+StandardPair.E2 × StandardPair.E2
+def Poincare4D.Geometric23Cancellation.slab.{u} : (B : Type u) → Set (B × ℝ) :=
+fun B => {p | -1 ≤ p.2 ∧ p.2 ≤ 0}
+def Poincare4D.ActualSignedBeltDisk.signedBeltDiskLaws : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞ →
+  (E2 →L[ℝ] E2) → ℝ → Bool → ℝ → CellBoundary 3 ≃ₜ CellBoundary 3 → StandardHandle 2 3 ≃ₜ StandardHandle 2 3 → Prop :=
+fun ξ B e negative ell K Eb =>
+  (negative = true ↔ LinearMap.det ↑B < 0) ∧
+    0 < ell ∧
+      Metric.closedBall 0 ell ⊆ ξ.target ∧
+        K (↑ξ.symm.toPartialEquiv 0) = ↑ξ.symm.toPartialEquiv 0 ∧
+          (∃ C, IsCompact C ∧ C ⊆ ξ.source ∧ ∀ y ∉ C, K y = y ∧ K.symm y = y) ∧
+            (∀ (w : E2),
+                ‖w‖ ≤ 1 →
+                  K (↑ξ.symm.toPartialEquiv (B (e • w))) = ↑ξ.symm.toPartialEquiv (ell • signedParameter negative w) ∧
+                    K.symm (↑ξ.symm.toPartialEquiv (ell • signedParameter negative w)) =
+                      ↑ξ.symm.toPartialEquiv (B (e • w))) ∧
+              (∀ (p : StandardHandle 2 3), (Eb p).1 = p.1 ∧ (Eb.symm p).1 = p.1) ∧
+                (∀ (n : ClosedCell 2), Eb (n, closedCellCenter 3) = (n, closedCellCenter 3)) ∧
+                  (∀ (p : StandardHandle 2 3), ‖↑(Eb p).2‖ = ‖↑p.2‖) ∧
+                    (∀ (n : ClosedCell 2) (y : CellBoundary 3),
+                        Eb (n, cellBoundaryInclusion 3 y) = (n, cellBoundaryInclusion 3 (K y)) ∧
+                          Eb.symm (n, cellBoundaryInclusion 3 y) = (n, cellBoundaryInclusion 3 (K.symm y))) ∧
+                      ⇑Eb '' attachingRegion 2 3 = attachingRegion 2 3
+def Poincare4D.ActualSignedReferencePairNextSpec.wholeHandleCapLaws : CellBoundary 3 ≃ₜ CellBoundary 3 →
+  CellBoundary 3 ≃ₜ CellBoundary 3 →
+    StandardHandle 2 3 ≃ₜ StandardHandle 2 3 → StandardHandle 3 2 ≃ₜ StandardHandle 3 2 → Prop :=
+fun K₂ K₃ E₂ E₃ =>
+  (∀ (p : StandardHandle 2 3), (E₂ p).1 = p.1 ∧ (E₂.symm p).1 = p.1) ∧
+    (∀ (p : StandardHandle 3 2), (E₃ p).2 = p.2 ∧ (E₃.symm p).2 = p.2) ∧
+      (∀ (N : ClosedCell 2) (y : CellBoundary 3),
+          E₂ (N, cellBoundaryInclusion 3 y) = (N, cellBoundaryInclusion 3 (K₂ y)) ∧
+            E₂.symm (N, cellBoundaryInclusion 3 y) = (N, cellBoundaryInclusion 3 (K₂.symm y))) ∧
+        (∀ (m : CellBoundary 3) (w : ClosedCell 2),
+            E₃ (cellBoundaryInclusion 3 m, w) = (cellBoundaryInclusion 3 (K₃ m), w) ∧
+              E₃.symm (cellBoundaryInclusion 3 m, w) = (cellBoundaryInclusion 3 (K₃.symm m), w)) ∧
+          (∀ (N : ClosedCell 2), E₂ (N, closedCellCenter 3) = (N, closedCellCenter 3)) ∧
+            (∀ (w : ClosedCell 2), E₃ (closedCellCenter 3, w) = (closedCellCenter 3, w)) ∧
+              ⇑E₂ '' attachingRegion 2 3 = attachingRegion 2 3 ∧ ⇑E₃ '' attachingRegion 3 2 = attachingRegion 3 2
+ReferencePair.φ2_attach : (fun p => ↑(ReferencePair.φ2 p)) '' attachingRegion 2 3 =
+  StandardPair.H2 ∩ slab StandardPair.Base
+### exit=0 reason=None peak=4.38GB time=14.5s

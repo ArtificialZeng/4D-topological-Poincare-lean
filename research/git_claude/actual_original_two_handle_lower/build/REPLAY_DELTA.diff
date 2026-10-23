@@ -1,0 +1,101 @@
+--- /Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_same_flow_fived_pullback/source/OriginalFiveDPullback.lean	2026-10-23 11:26:33
++++ source/OriginalTwoHandleLower.lean	2026-10-23 12:56:13
+@@ -1,32 +1,38 @@
+-import OriginalFiveDPullbackTarget
+-import SameFlowPullback
++import OriginalTwoHandleLowerFullTarget
++import TwoHandleLower
+ 
+ /-!
+-# CL-ACTUAL-SAME-FLOW-FIVED-PULLBACK: the FULL original-data successor
++# CL-ACTUAL-ORIGINAL-TWO-HANDLE-LOWER: the FULL original-data successor
+ 
+-Proves the frozen `Poincare4D.ActualOriginalFiveDPullback.originalFiveDPullbackTarget` (target `209d6bfa`).
++Proves the frozen `Poincare4D.ActualOriginalTwoHandleLowerNext.originalTwoHandleLowerTarget` (target `9b014521`).
+ 
+-1. **ONE replay of the accepted `HandleSquare` construction** (`4afc1d6c1`), text for text. It gives:
+-   - the SAME original telescope, including the SAME internal `B₃` from the two-critical composition;
+-   - at each meeting, under the explicit N5, the SAME enlarged package, `Fh`/`hF2`, `Ehκ` at ORIGINAL `κ₃`, `Hc`,
+-     faces `a₂`/`a₃`, closed union `Q`, the whole attaching square and the final incidence.
+-2. **The only changes.**
+-   - The SAME `B₃` is exported in the outer existential. It is the one already selected before the N5 stage, not a
+-     fresh witness.
+-   - The SAME `Nb` (from `exists_levelFaceNeighborhood` on the SAME `a₂`/`a₃`/`Q`) is exported together with
+-     `sameFlowFiveDPullbackTarget_holds B₃ s … Nb`. Its strict `lo₃ < s < hi₃` comes from the existing
+-     `hlo₃`/`hε₃`/`hsl'`/`hshi₃`.
++1. **ONE replay** of the accepted `OriginalFiveDPullback` construction (`4fba70f19`), text for text. It gives:
++   - the SAME original telescope, including the SAME internal `B₃`;
++   - at each meeting, under the explicit N5: the SAME enlarged package, `Fh`/`hF2`, `Ehκ` at ORIGINAL `κ₃`,
++     `Hc`, faces `a₂`/`a₃`, `Q`, `Nb`, `pb`, the whole attaching square and the final incidence.
++2. **The only changes** (`build/REPLAY_DELTA.diff`).
++   - The forward Θ₂ coordinate field of the SAME `twoCriticalMarkedCompositionTarget_holds` call is RETAINED as
++     `hΘ2f`; the old replay discarded it with a placeholder. No second producer call, and no exported Θ₂ is
++     assumed to have the law.
++   - At the terminal branch:
++     - the SAME old lower footprint `sameLowerAdjunctionTarget_holds … pb`, with its `a₃ = inFace` law by `rfl`;
++     - the whole two-handle package `sameOriginalTwoHandleLowerTarget_holds … hΘ2f`, with the SAME `Eb` laws (from
++       `hsb`) and the SAME `Ec₂` law (from `hwh`).
++   - The final conjunct exports `⟨Nb, pb, S, hΘ2f, ⟨D⟩⟩`.
+ 
+ N5 stays the explicit implication; geometric cancellation remains conditional on it.
+ -/
+ 
++
+ noncomputable section
+ set_option autoImplicit false
+ set_option linter.unusedSectionVars false
+ open Set Function Topology TopologicalSpace Metric
+ open scoped Manifold ContDiff
+ 
+-namespace Poincare4D.ActualOriginalFiveDPullbackProof
++namespace Poincare4D.ActualOriginalTwoHandleLowerProof
++open Poincare4D.ActualSameLowerAdjunctionProof (sameLowerAdjunctionTarget_holds)
++open Poincare4D.ActualTwoHandleLowerProof (sameOriginalTwoHandleLowerTarget_holds)
+ open Poincare4D.ActualSameFlowFiveDPullbackProof (sameFlowFiveDPullbackTarget_holds)
+ open Poincare4D.ActualOpenCollaredFootprint
+ open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
+@@ -53,12 +59,12 @@
+   TopologicalSpace.Opens.instChartedSpace
+ 
+ set_option maxHeartbeats 8000000 in
+-/-- **`originalFiveDPullbackTarget`, PROVED.** -/
+-theorem originalFiveDPullbackTarget_holds :
+-    Poincare4D.ActualOriginalFiveDPullback.originalFiveDPullbackTarget := by
++/-- **`originalTwoHandleLowerTarget`, PROVED.** -/
++theorem originalTwoHandleLowerTarget_holds :
++    Poincare4D.ActualOriginalTwoHandleLowerNext.originalTwoHandleLowerTarget := by
+   intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+   obtain ⟨C₂, _, C₃, _, _, _, _, _, _, H₂, lo₃, hi₃, R₃, B₃, ε₃, L, _, Θ₂, Θ₃, _, _, hsl, _, _, _, _, _, _, _,
+-    _, hε₃, hlo₃, hshi₃, _, _, _, _, _, _, _, _, _, _, _, hmark1, hΘ3f, hΘ3i, hmark2, _⟩ :=
++    _, hε₃, hlo₃, hshi₃, _, _, _, _, _, _, _, _, _, hΘ2f, _, hmark1, hΘ3f, hΘ3i, hmark2, _⟩ :=
+     twoCriticalMarkedCompositionTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+   have hδ₃ := C₃.scales.cut_eq
+   have hsl' : c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 < c₃ - C₃.scales.cut.δ := by
+@@ -333,16 +339,25 @@
+   obtain ⟨Nb⟩ := hnb
+   have hpb := sameFlowFiveDPullbackTarget_holds B₃ (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)
+     (by linarith) (by linarith) a₂ a₃ Q Nb
++  obtain ⟨pb⟩ := hpb
++  -- the SAME old lower footprint on the SAME `pb`
++  obtain ⟨Slow⟩ := sameLowerAdjunctionTarget_holds C₂ C₃ H₂ L p₃ Θ₃ Fh (Hc 1).toHomeomorph Ec₃ negative pb
++    (fun x => hgW 1 x) hF2 (fun q => rfl) hQ₃
++  -- the WHOLE original two-handle, from the SAME retained `Θ₂` law and the SAME `Eb`/`Ec₂` laws
++  obtain ⟨_, _, _, _, _, _, hEb, _, hEbn, hEbK, _⟩ := id hsb
++  obtain ⟨hEc, _⟩ := id hwh
++  obtain ⟨Dtwo⟩ := sameOriginalTwoHandleLowerTarget_holds C₂ H₂ p₂ hk2 Θ₂ Kb Eb Ec₂ hΘ2f
++    (fun p => (hEb p).1) hEbn (fun n y => (hEbK n y).1) (fun p => (hEc p).1)
+   refine ⟨ξ, Γ, R, e₂ / κ₂' * (Real.sqrt (3*C₂.scales.b/4)), e₃ / κ₃' * (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s), Fh, Ehκ, negative, ell, Kb, Eb, Hc,
+     Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, (closedBall_subset_closedBall he₂le).trans hRt, hcap, hwh, hH0, hgW,
+     hendsW,
+     ⟨a₂, a₃, fun n y => ⟨smul_mem_closedBall hκ₂0 n, rfl⟩,
+       fun m w => ⟨smul_mem_closedBall hκ₃0 w, inFace_lower C₃ p₃ _, rfl⟩,
+-      fun m w => ⟨_, hEatt m w, smul_mem_closedBall hκ₃0 w, inFace_lower C₃ p₃ _, rfl⟩, Q, hQ₂, hQ₃, ⟨Nb, hpb⟩⟩,
++      fun m w => ⟨_, hEatt m w, smul_mem_closedBall hκ₃0 w, inFace_lower C₃ p₃ _, rfl⟩, Q, hQ₂, hQ₃, ⟨Nb, pb, Slow, hΘ2f, ⟨Dtwo⟩⟩⟩,
+     fun m w => ?_⟩
+   -- every original attaching point against every original `Θ₂` point: the fixed reference incidence
+   refine ⟨smul_mem_closedBall hκ₃0 w, inFace_lower C₃ p₃ _, fun Nn y => ⟨smul_mem_closedBall hκ₂0 Nn, ?_⟩⟩
+   exact eq_comm.trans ((ca (Nn, y) (m, w)).trans
+     (ref_cross _ ξ R ell (e₂ / κ₂' * (Real.sqrt (3*C₂.scales.b/4))) Kc₂ Kc₃ Ec₂ Ec₃ hcap hwh negative (Nn, y) (m, w)).symm)
+ 
+-end Poincare4D.ActualOriginalFiveDPullbackProof
++end Poincare4D.ActualOriginalTwoHandleLowerProof
