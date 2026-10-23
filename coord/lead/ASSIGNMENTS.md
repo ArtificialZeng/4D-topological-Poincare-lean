@@ -1,3 +1,15 @@
+# Actual ownership snapshot — 2026-10-23T00:33:09.235600+00:00
+
+- Root Codex: actual_native_whole_boundary_chart, actual Probe002 passed; precise target/Core not yet proved.
+- Codex actual_native_start_data: boundary image-germ proof adf5f06ee and handoff7ed9bf020 completed; CD index released.
+- Codex original_clearing_milestone_review (now author of successor): normal-data pushforward4dfca68b7 ALL18/std3/safety passed and sealed, handoff b2e63e533; CD index released.
+- Claude-Q: actual_open_collared_footprint; actual UI Thinking/source commands, CollarCore-001 passed, original enlarged-radius producer in progress.
+- Claude other branch: last completed incoming native cut nullity; not counted active solely from process existence.
+- C1-C4 previous CLI writers ended; DeepSeek previous result4fe45cc35 completed and consumed, no new call.
+
+This current observation supersedes older runtime rows below; no duplicate author or new task is implied.
+
+---
 # Actual task observation — 2026-10-22T23:28:38.917523+00:00
 
 - Codex root: original round-disk mixed-position preparation ALL29 actually compiled; commit/handoff pending. Continues actual finite-clearing inputs.
