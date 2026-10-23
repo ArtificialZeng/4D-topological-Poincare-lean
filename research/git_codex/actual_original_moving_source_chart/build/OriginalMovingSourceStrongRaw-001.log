@@ -1,0 +1,28 @@
+'Poincare4D.ActualOriginalMovingSourceChart.actual_original_moving_source_chart_strong' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+theorem Poincare4D.ActualOriginalMovingSourceChart.actual_original_moving_source_chart_strong : ∀ (X : Type)
+  [inst : TopologicalSpace X] [inst_1 : T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [inst_3 : IsManifold JFour ∞ X] (r s : ℝ) (O : Opens X) (T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O)
+  (Q : Opens X) (S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q) (a : NormalBall r) (b : NormalBall s)
+  (A : TubeArcData O T Q S a b) (γL γR : ℝ → CellBoundary 3) (E : OpenTwoMatchedEdges O T Q S a b A γL γR)
+  (W : OpenWholeCollar O T Q S a b E) (F : C(Lens, X)) (N : Set WholeWhitneyCollar.Plane)
+  (B : ProtectedGenericDisk W.collar F N) (Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞),
+  (⇑planeCoordinates ⁻¹' frontier lens) ×ˢ {0} ⊆ Φ.source →
+    (∀ z ∈ ⇑planeCoordinates ⁻¹' lens, ↑Φ.toPartialEquiv (z, 0) = B.beta z) →
+      ∃ cM J Uχ,
+        IsOpen J ∧
+          Icc (-1) 1 ⊆ J ∧
+            (∀ t ∈ J, ↑t ∈ cM.target) ∧
+              (∀ (t : ℝ), ↑cM.symm.toPartialEquiv ↑t = γR ((t + 1) / 2)) ∧
+                (∀ (t : ↑I), γR ↑t ∈ cM.source ∧ ↑cM.toPartialEquiv (γR ↑t) = ↑(2 * ↑t - 1)) ∧
+                  (∀ t ∈ J, (originalSphereMap Q S b) (↑cM.symm.toPartialEquiv ↑t) = globalHalfDiskMap B.beta ↑t) ∧
+                    IsOpen Uχ ∧
+                      Complex.ofReal '' Icc (-1) 1 ⊆ Uχ ∧
+                        Uχ ⊆ cM.target ∧
+                          ContMDiffOn IPlane JFour ∞ (⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) Uχ ∧
+                            MapsTo (⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) Uχ Φ.target ∧
+                              ∀ (z : ℂ),
+                                ↑cM.symm.toPartialEquiv z =
+                                  CanonicalSphereArcNormal.sphereVariation γR ((z.re + 1) / 2, z.im) :=
+originalMovingSourceChartStrongTarget_holds
