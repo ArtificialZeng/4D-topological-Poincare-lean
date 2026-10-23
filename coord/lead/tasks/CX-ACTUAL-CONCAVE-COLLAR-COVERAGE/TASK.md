@@ -1,0 +1,6 @@
+# CX-ACTUAL-CONCAVE-COLLAR-COVERAGE
+
+Owner Codex desktop, branch agent/codex-desk. Exclusive new scope research/git_codex/actual_concave_collar_coverage/.
+Consumer: complete actual finite-block boundary piecewise-regular atlas (Freedman1982 pp379,389), supplied concave chart regularity dc7c6852c. Do not repeat derivatives or replace the actual quotient.
+Freeze exact Target/Raw: every original local q in localWindow and localImage has c,d and p in original concave domain mapping to q, with exact recovered time and sigma and centered angular coordinates. Conversely every supplied chart lies in this exact subset. Every original physical local boundary point in localWindow is covered at t=0. Give an exhaustive boundary cover: either this genuine regular halfspace chart, or an ORIGINAL closed port representative with normal norm=r; all original signs/finite k, no successful chart input.
+Use canonical localCollarHomeomorph/closed realization to establish full coverage, not just corner centers. Reuse dc7c6852c full rank/smooth branches in terminal consumer. Std3/safety/exactRaw/source-bound official435; commit proof then separate handoff. Do not edit Claude's closed-normal-seam task or other worktrees.

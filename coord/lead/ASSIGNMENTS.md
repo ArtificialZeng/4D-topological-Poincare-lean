@@ -1,3 +1,11 @@
+# Current bounded complementary consumers — 2026-10-23T23:40:17.156623+00:00
+
+- Claude-Q closed-port transitions SUBMITTED5c0cb5b04/1e0f4d685 (ALL35/std3/exactRaw). New CL-ACTUAL-CLOSED-NORMAL-SEAM READY: full4D original seam including closed normal disk and finite quotient transport. Delivery not yet claimed.
+- Codex desktop CX-ACTUAL-CONCAVE-COLLAR-COVERAGE IN_PROGRESS: exact local-window chart coverage and exhaustive original boundary/port classification. No overlap with seam author.
+- Both feed full actual finite/Stage PS, not independent model charts. Original theorem/infiniteCasson/framing/WhitneyDET/cancellation/product remain OPEN. Existing provider-limit histories preserved; no new agents.
+
+---
+
 # Current assignments — 2026-10-23T23:33:56.588802+00:00
 
 - CX-ACTUAL-FINITE-CONCAVE-COLLAR-PS SUBMITTEDdc7c6852c/f57bba286; exact original chart/homotopy/boundary/rank available, do not repeat.
