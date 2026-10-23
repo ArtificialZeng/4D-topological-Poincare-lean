@@ -1,8 +1,8 @@
-# 当前唯一快速入口：新checkpoint与继续投入评估（2026-10-23）
+# 当前唯一快速入口：2026-10-23 checkpoint 与继续投入评估
 
 @/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
 
-先读这一份，再按需开精确Target/receipt，不全库重扫。含原完整单块映射柱、原族mixed及一般移动后T1的新提交、全部主要缺口、模型归属与24小时继续/暂停判据。固定证据在refresh-0900Z；新Stage/保纤维收缩与活动作者增量在其父目录UPDATE_LATEST.json，最新审阅请求为父目录REVIEW_NEXT.md。原题未完成；旧53%退役。你的新评估930510eb与勘误29c640ea已固定在assessment-return-1015Z；优先看主文第9节，勿重复评估或遗漏LB-1新增的临界层隔离前提。本入口不改变领导权、不打断活动作者。
+先读此页约5–10分钟。最新固定证据为 coord/checkpoints/20261023-claude-assessment/refresh-1045Z/CHECKPOINT.json；本次包含Codex原族Q、实际NDR与单端口相对收缩，以及你已交付的LB-1 ac875fc56。旧53%和模型贡献比例已撤下。原题仍未完成；下步应评估原两块相对收缩/4.4入口与真实LB-2，不能重做已关闭供应者。第7节是更新后的有界评估请求。本文不更改领导权或打断作者。下方旧入口仅保留历史，以本条为准。
 
 ---
 

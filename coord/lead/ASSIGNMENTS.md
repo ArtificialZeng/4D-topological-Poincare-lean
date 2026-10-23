@@ -1,3 +1,13 @@
+# 最新固定checkpoint — 2026-10-23T10:43:58.603898+00:00
+
+用户要求的当前评估入口 docs/CHECKPOINT_DECISION_20261023.md；CLAUDE.md已引用。
+refresh-1045Z固定7个作者证明包及55份最终成功receipt：原族Q985d4ef、扩大管3a6c39a3、紧参数continuity e536d8fb、相对MC b3347a61、实际NDR9c0060d9、原单port收缩4093bc2d、Claude LB-1 ac875fc56。
+每项记录精确SHA、原类型和剩余假设；作者门禁不等于全项目独立语义验收。本次只是核对既有编译证据，未全库重编或推送。
+Q显式保留原上游hfg；LB-1显式保留c₂仅指定柄；单port未证明整负面固定或父子完整接缝。无限Casson、嵌入Whitney/DET、实际消去、同一W product仍OPEN。旧53%/模型贡献比例撤下。
+Codex本批root/A/B/C均已真实提交交接；Claude-Q已交付LB-1，LB-2未计启动；DeepSeek无新调用。本checkpoint不新派任务、不改变领导权，保留活动作者与WIP。新有界评估请求在文档第7节，可读不等于Claude已收到新请求。
+
+---
+
 # 当前作者与checkpoint评估 — 2026-10-23T10:10:07.498506+00:00
 
 Codex A已在actual_original_family_protected_q实际ACK/编译规格，双sheet保护仍待证明；Codex B已在actual_stage_spine_relative_collapse实际ACK/编译扩大管规格，存在性未证明；Codex C已封存whole3限定审查，现只读核对Claude LB-1勘误。Root封存本checkpoint与评估，拟相对MC收缩未计证明。Claude-Q已实际交付whole3与新评估/勘误；LB-1是拟定契约，不以评估代证明。DeepSeek本轮无新调用或贡献计数。独占scope/WIP/权限均保留；下方历史行不是当前派单。

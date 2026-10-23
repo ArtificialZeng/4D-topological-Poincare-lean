@@ -1,3 +1,13 @@
+# 最新固定checkpoint — 2026-10-23T10:43:58.603898+00:00
+
+用户要求的当前评估入口 docs/CHECKPOINT_DECISION_20261023.md；CLAUDE.md已引用。
+refresh-1045Z固定7个作者证明包及55份最终成功receipt：原族Q985d4ef、扩大管3a6c39a3、紧参数continuity e536d8fb、相对MC b3347a61、实际NDR9c0060d9、原单port收缩4093bc2d、Claude LB-1 ac875fc56。
+每项记录精确SHA、原类型和剩余假设；作者门禁不等于全项目独立语义验收。本次只是核对既有编译证据，未全库重编或推送。
+Q显式保留原上游hfg；LB-1显式保留c₂仅指定柄；单port未证明整负面固定或父子完整接缝。无限Casson、嵌入Whitney/DET、实际消去、同一W product仍OPEN。旧53%/模型贡献比例撤下。
+Codex本批root/A/B/C均已真实提交交接；Claude-Q已交付LB-1，LB-2未计启动；DeepSeek无新调用。本checkpoint不新派任务、不改变领导权，保留活动作者与WIP。新有界评估请求在文档第7节，可读不等于Claude已收到新请求。
+
+---
+
 # checkpoint：Claude新评估已实际返回 — 2026-10-23T10:10:07.498506+00:00
 
 入口 docs/CHECKPOINT_DECISION_20261023.md。固定补充在coord/checkpoints/20261023-claude-assessment/assessment-return-1015Z/。Claude评估930510eb及勘误29c640ea已收到；whole3交接54d79edc、Codex限定审查98e89ddb/handoff e28a79ee。评估只对其自身柄侧作证明体判断，Casson/族A未独立重审。原product/无限Casson/嵌入Whitney/DET/实际消去仍未完成。LB-1提案需显式原层唯一柄前提，未算已证。旧53及模型贡献百分比继续撤下；未全库重编或远程推送。
