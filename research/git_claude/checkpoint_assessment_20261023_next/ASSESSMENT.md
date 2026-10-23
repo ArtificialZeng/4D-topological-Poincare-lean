@@ -93,3 +93,17 @@ used. Its consumer is LB-2, whose `Zlow` must contain `Lconf` and restrict to th
   closed consumer inputs above.
 
 **No recompilation was done for this assessment.**
+
+## Erratum (after commit `930510eb0`, before any LB-1 freeze)
+
+§3's LB-1 as written is false in general. `Index F c₂` contains EVERY interior and end critical point at value `c₂`
+(`AllStrataCutFamily.lean:22`), and `AdjacentGap` forbids critical values only in the open gap `Ioo c₂ c₃`. T1's
+whole-cell incidence concerns only `p₂`'s cell. So a slab-side moved attaching point can lie on ANOTHER cell attached
+at `c₂`, i.e. the moved sphere runs over another 2-level handle without meeting `p₂`'s belt sphere. Then it is not a
+`C₂` lower copy.
+
+LB-1 therefore carries ONE further explicit premise on the ORIGINAL data, to be supplied by normalization (N node) and
+not by outputs: `p₂` is the only cell attached at `c₂`, i.e. `∀ i : Index F c₂, i = .inl p₂`. Cells at lower values
+lie inside `C₂`'s lower set and do not affect LB-1. With this premise, LB-1 follows from whole3's exported data. A
+version that avoids only the handles actually crossed by the moved sphere would need a geometric "remote avoidance"
+output from D/Q. It is not proposed here.
