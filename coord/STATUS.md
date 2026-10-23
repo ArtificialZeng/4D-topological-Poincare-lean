@@ -1,3 +1,13 @@
+# Original product physical-boundary law closed — 2026-10-23T21:46:00.925157+00:00
+
+Codex proof9d285a504/handoff6650ae7ca, frozen74c6cfec1 unchanged: for every original positive ray, positive-boundary iff t=1 and retained physical-boundary iff t=1 OR original edge; internally supplied original terminal normal products meet physical boundary exactly at t=1. Fourfinal/ALL9/private0/generated0/union83004/std3/safety/exactRaw/zero warnings. This supplies actual intermediate-time interior placement, not smooth/prescribed-framed geometry.
+
+Root collarcceda578c + normal products03e1642af received Claude bounded assembly reviewf25bc2c7b/handoff898e5f0b7 PASS_WITH_SCOPE. Reviewer authored upstream suppliers; independent of root proof bodies only, not entire chain/L3. Claude current exact task CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC actually deliveredMessage56, input empty/running, GitACK949d28485 and direct source/paper reads observed. No duplicate call or active compiler left in root scopes. Earlier provider-limited Codex and DeepSeek histories preserved.
+
+Still OPEN: same-object smooth/piecewise-smooth compatibility and specified Kirby zero framing; Casson moves/geometric duals and annuli placement in changed C_j;4.3–5.1;infiniteCasson/design/shrinking;prescribed embeddedWhitney/DET;unconditional handle cancellation and SAME-W product. Original full theorem OPEN; no reliable overall workload percentage. No public push or account/security change.
+
+---
+
 # Actual original terminal ambient normal products supplied — 2026-10-23T21:39:37.852843+00:00
 
 Codex proof03e1642af/handoff83c203eae discharges the complete frozen7d78e130e target for every original T,N: actual open product neighbourhoods of original positive annuli, full tube and normal/time marks, original zero section, entire negative/spine avoidance and pairwise product disjointness. Consumes Claude open tubes0022c78f8/5262cea09 and root positive collarcceda578c/906cb11e7. Five final modules/ALL34/private0/generated5/union83015/std3/safety/exactRaw/zero warnings. Root collar independently author-built4final/ALL25. Author candidates; scoped assembly review is prepared but not yet sent.

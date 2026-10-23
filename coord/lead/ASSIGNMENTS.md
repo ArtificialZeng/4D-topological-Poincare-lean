@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T21:46:00.925157+00:00
+
+- CX-ACTUAL-NORMAL-PRODUCT-BOUNDARY: SUBMITTED9d285a504/6650ae7ca; exact physical-boundary target closed; do not duplicate.
+- CL-ACTUAL-NORMAL-PRODUCTS-ASSEMBLY-REVIEW: SUBMITTEDf25bc2c7b/898e5f0b7 PASS_WITH_SCOPE, supplier authorship disclosed.
+- CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC: IN_PROGRESS real Message56/GitACK949d28485/source reads; exclusive claude-q scope. Do not interrupt or overlap.
+- Root receives the bounded next geometry specification and continues direct proof. Root normal product03e1642af and collarcceda578c are supplied; no fresh parallel model or bypass of earlier provider limits.
+
+---
+
 # Current assignments — 2026-10-23T21:39:37.852843+00:00
 
 - CX-ACTUAL-POSITIVE-STAGE-COLLAR: SUBMITTEDcceda578c/906cb11e7; do not duplicate.
