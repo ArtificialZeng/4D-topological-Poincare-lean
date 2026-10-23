@@ -1,6 +1,7 @@
 # Actual interior clearing pushforward handoff
 
-Status: author-verified, proof commit pending explicit Git-index window.
+Status: author-verified and host sealed.
+Proof commit: `2984c6cc6e6ba572b91cf29312137f2d472bd0d9`.
 Exclusive scope: `research/git_codex/actual_interior_clearing_pushforward` in codex-desk.
 
 Import `ClearingPushforwardMain` (or `ClearingPushforwardRaw`) from this scope's `objects/`.
@@ -10,4 +11,6 @@ Supply the actual injective local diffeomorphism e:Y→X, compact original sourc
 
 Frozen targets unchanged; literal raw statements verified. Final Target001/Core003/Main002/Raw001/Audit001 receipts: ALL14/std3/safety, private 0/generated 1, zero final warnings. Three failed attempts and Core001 linter warnings remain preserved; `probes/PushforwardProbe.lean` is diagnostic only.
 
-Source/object pins and receipts are in `SOURCE_PINS.json` and `VERIFICATION.json`; exact commit paths are in `MANIFEST.json`. No dependency rebuild or whole-bank audit. Parent's real clearing producer remains responsible for constructing gI; full FamilyPosition stays in Y. No embedding/isotopy/DET/Casson/original-theorem completion claim. An exact proof SHA will be recorded only after a real commit.
+Source/object pins and receipts are in `SOURCE_PINS.json` and `VERIFICATION.json`; exact commit paths are in `MANIFEST.json`. No dependency rebuild or whole-bank audit. Parent's real clearing producer remains responsible for constructing gI; full FamilyPosition stays in Y. No embedding/isotopy/DET/Casson/original-theorem completion claim. The proof SHA above is the actual 45-file proof commit. Independent semantic acceptance remains a separate milestone.
+
+Host seal used the explicitly granted codex-desk Git-index window. The proof commit contains exactly the original 45 manifest paths and bytes. This independent handoff commit updates only HANDOFF.md and adds HOST_SEAL.json. No new build, mathematical change, foreign-scope staging or public push occurred during sealing. The original manifest hashes describe the proof commit, before this handoff-only metadata update.
