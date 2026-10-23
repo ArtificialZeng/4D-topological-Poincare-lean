@@ -1,0 +1,29 @@
+# ACK — CL-ACTUAL-ORIGINAL-TWO-HANDLE-CLOSED-GLUING
+
+- **Contract.** Integration `8176e4fd8`, `coord/lead/tasks/CL-ACTUAL-ORIGINAL-TWO-HANDLE-CLOSED-GLUING/TASK.md`. It was received and read by the Claude-Q author.
+- **Spec and review.** Codex-desk `06fc2753c966d89deb9f71699214fa7443f57bcd`, `research/git_codex/actual_two_handle_closed_gluing_next/`, read only. That directory is clean.
+- **Frozen files.** Both are byte-identical in the integration task directory and the review packet:
+  - `OriginalTwoHandleClosedGluingTarget.lean`, sha256 `0e8370cb37852caf0e73c96abc5b16980522c63e562698143b51bb0246c4e665` (review receipt `OriginalTwoHandleClosedGluingTarget-001`);
+  - `OriginalTwoHandleClosedGluingRaw.lean`, sha256 `77a12d9c6fa66d56772aaaeaaed4cb55e8ba0c2090d91a728b57b696ec6b121b` (review receipt `OriginalTwoHandleClosedGluingRaw-001`).
+- **OPEN.**
+  - The leaf `compactClosedGluingLeafTarget`.
+  - The FULL `originalTwoHandleClosedGluingTarget`.
+- **Consumed, not redone.**
+  - The whole-cell incidence `5ae5ce1db`/`415f7e977` (assembly review PASS `06fc2753c`), terminal `originalTwoHandleOverlapTarget_holds`.
+  - `ActualReferenceFaceUnionProof.exists_union_homeomorph`.
+- **Scope.** NEW exclusive `research/git_claude/actual_original_two_handle_closed_gluing/`, worktree `claude-q`, branch `agent/claude-q`.
+- **Plan.**
+  - **Leaf.** `exists_union_homeomorph` on the compact sources `range actualCell` and `range a₂ ∪ range a₃`.
+    - The actual maps are the inclusions; the model maps are the SAME `D` and `Q`.
+    - The supplied closed equality iff gives both quotient fibre relations.
+    - The source union simplifies by `range a₂ ⊆ range actualCell`; the target union by the surjectivity of `D` and `Q`.
+    - Compactness comes from continuity on the compact cell and the compact standard face.
+  - **Original.** ONE call of `originalTwoHandleOverlapTarget_holds`, retaining every witness.
+    - The closed compatibility is DERIVED from the existing outputs: `hInc`, `Dtwo.every_original_cell_point` and `hQ₃` on `a₃`; `law2`, `Dtwo.outgoing_formula` and `hQ₂` on `a₂`, with the injectivity of `D`. `range a₂ ⊆ range actualCell` comes from `law2`.
+    - The leaf is then appended inside the SAME `Dtwo` existential. There is no replay and no new parametrization.
+  - Then the real producer is compiled against the frozen raw consumer, with a projection to the old target and an owned std3/safety gate; every attempt is preserved.
+- **Boundaries.**
+  - N5 stays an explicit premise.
+  - No successful gluing, extension or open-overlap equality is an input or a claim.
+  - The whole three-handle/global lower comparison, the vertical/corner/support extension and cancellation stay OPEN.
+  - No push, no foreign write, no new model or session, no account/payment/quota/security change.
