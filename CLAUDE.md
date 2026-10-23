@@ -2,7 +2,7 @@
 
 @/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
 
-先读这一份，再按需开精确Target/receipt，不全库重扫。含原完整单块映射柱、原族mixed及一般移动后T1的新提交、全部主要缺口、模型归属与24小时继续/暂停判据。固定证据在refresh-0900Z；新Stage/保纤维收缩与活动作者增量在其父目录UPDATE_LATEST.json，最新审阅请求为父目录REVIEW_NEXT.md。原题未完成；旧53%退役。本入口不改变领导权、不打断正在进行的原whole三柄任务，也不代表已经收到你的新评估。
+先读这一份，再按需开精确Target/receipt，不全库重扫。含原完整单块映射柱、原族mixed及一般移动后T1的新提交、全部主要缺口、模型归属与24小时继续/暂停判据。固定证据在refresh-0900Z；新Stage/保纤维收缩与活动作者增量在其父目录UPDATE_LATEST.json，最新审阅请求为父目录REVIEW_NEXT.md。原题未完成；旧53%退役。你的新评估930510eb与勘误29c640ea已固定在assessment-return-1015Z；优先看主文第9节，勿重复评估或遗漏LB-1新增的临界层隔离前提。本入口不改变领导权、不打断活动作者。
 
 ---
 

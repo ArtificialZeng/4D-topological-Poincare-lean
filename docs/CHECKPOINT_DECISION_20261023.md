@@ -1,6 +1,6 @@
 # Freedman 4D：当前 checkpoint、工程缺口与继续投入评估
 
-**证据更新：2026-10-23 17:49 UTC+8（09:49 UTC；精确观察时间见UPDATE_LATEST.json）。原题仍未完成；本页取代旧53%报告作为评估入口。**
+**证据更新：2026-10-23；最新观察时间见 `assessment-return-1015Z/RECEIPT.json`。Claude新评估及勘误已收到，whole3限定审查已封存。原题仍未完成；本页取代旧53%报告作为评估入口。**
 先读本页约5–10分钟，再按指定Target/Raw/REPORT定位。无需完整重读项目。
 此交接不变更领导权、不打断活动作者、不更改数学架构；历史快照全部保留。
 
@@ -23,7 +23,8 @@
 | 同目录 `GIT_STATE.json` | 各独立工作树HEAD、分支、WIP路径清单；不会把WIP算作证明 |
 | 同目录 `BOUNDED_ASSESSMENT.md` | 本轮有限源码核查及独立性边界；不是Claude新审稿 |
 | `coord/checkpoints/20261023-claude-assessment/UPDATE_LATEST.json` | 后续原Stage连接脊、保纤维收缩、限定审查及当前WIP的增量记录 |
-| 同一父目录 `REVIEW_NEXT.md` | 最新给Claude的有界评估要求；旧refresh评估请求保留为历史 |
+| 同一父目录 `REVIEW_NEXT.md` | 给Claude的有界评估要求；已得到下列回应 |
+| 同一父目录 `assessment-return-1015Z/` | Claude本次真实评估及勘误、whole3限定审查、精确来源SHA；约5分钟补充阅读 |
 | `refresh-0800Z/`及`followup/` | 之前固定证据、Claude真实旧评估与源码纠正 |
 
 新快照保存选定源码、成功receipt/日志和哈希，精确指向作者证明提交。是**本机可追溯检查点**，不是可移机独立重建全部工程的压缩包。全部作者源码、失败记录、WIP和Git历史原地保留；本轮没有清理、覆盖外国工作树或远程推送。源码副本只是参考证据，不是第二份可写证明库。
@@ -94,7 +95,7 @@ CD=`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/`；CQ=`/Users/ze
 | Codex root `50123c16`，交接`2fe2ef1d` | `actual_kinky_block_fibered_collapse`：原Block保纤维SDR，全部原边界射线与完整correctedMark逐点公式；6模块、ALL25/std3/raw/safety | 多块相容收缩/全Stage结果；这里没有重新证明单块MC |
 | Codex C 审查`2ddc17cd`，交接`e20d690f` | B的dbd9装配限定源码审查PASS_WITH_SCOPE | C参与过c14规格、bf16角点、457b局部供应者，不能称整条链完全独立审核 |
 | Codex A `1e39823c`，交接`f9d76a5d` | 原149完整同族whole-lens唯一原像；对给定admissible α构造同族真实FamilyPosition；11模块、ALL25/std3/raw/safety | 原保护Q/common native clearing、嵌入Whitney/DET未完成；本包作者门禁，未独立语义验收 |
-| Claude `e46436ec` | whole原三柄完整附着方块；给定层同痕Ψ后，同一W的两柄＋三柄闭并；6模块、ALL71/std3/raw/safety，源码与提交/receipt相符 | lower block、Ψ/几何单交点生产者、cp3转运仍缺；proof已提交，本观察时新handoff尚未提交，未独立语义验收 |
+| Claude `e46436ec` | whole原三柄完整附着方块；给定层同痕Ψ后，同一W的两柄＋三柄闭并；6模块、ALL71/std3/raw/safety，源码与提交/receipt相符 | lower block、Ψ/几何单交点生产者、cp3转运仍缺；proof及handoff54d79edc已提交；装配层非作者审查98e89ddb PASS_WITH_SCOPE，未全链验收 |
 
 新增原Stage结果已经实际消费单块MC，故早先报告里“尚未消费”的描述只适用于其旧快照。单块MC的历史规格文件仍可能写`UNPROVED`；此注释已被dbd9的Main消除，不能据此重派旧目标。4.4/4.5/5.1仍没有完整忠实Lean规格：最短查阅为CD `actual_reembedding_contract/REPORT.md`的“Reembedding/control DAG”及同目录`SOURCE_MAP.md`（原文页码→实际载体→缺口）；不得把c14单块规格称为这三条定理的完整规格。
 
@@ -108,11 +109,11 @@ Claude T1的关键限定：`Hc`延拓的是构造出的比较同痕`A`；它没�
 
 | 所有者 | 路径/分支与当前状态 | 下一实质义务 |
 |---|---|---|
-| Codex主线程 | CD，`agent/codex-desk`；新保纤维收缩50123c16及交接已封存，本轮完成checkpoint | 接受评估后按原消费者继续，不能把行政提交计成数学进展 |
-| Codex A | 独占`actual_original_family_sheet_fibers`；1e39823c及f9d76a5d已封存；raw/ALL通过 | 当前契约完成；完整Q/原clearing等后继必须单列，不重复mixed或unique |
-| Codex B | 独占`actual_stage_connecting_spine`；97ec805e及交接已完成 | 当前契约完成；整Stage相容收缩仍需新精确契约，未借此声称4.4 |
-| Codex C | 局部供应和限定MC审查已交付；本轮只读核对checkpoint已结束 | 不计作独立全项目审查，不为保持忙碌另造任务 |
-| Claude-Q | `/Users/zeng/Lean4D-worktrees/claude-q`、`agent/claude-q`；whole三柄e46436ec已提交并通过作者gate；handoff收尾 | 完成当前交接后可读评估请求；lower block/Ψ/cp3未因此完成 |
+| Codex主线程 | CD，`agent/codex-desk`；保纤维收缩已封存，当前交接与真实缺口整合 | 拟构造相对映射柱收缩并接实际管邻域；尚未冻结/证明，不计成果 |
+| Codex A | 1e39823c已封存；新独占`actual_original_family_protected_q`，已ACK且有编译规格，证明未完成 | moving-sphere保护Q需要双sheet有限交点与避共同像；旧telescope未保留全局f/g有限性，不能偷加成功前提 |
+| Codex B | 97ec805e已封存；新独占`actual_stage_spine_relative_collapse`，真实扩大管Target002编译，存在性证明进行中 | 构造半径严格大于原δ且完整保留原闭管的开管；局部径向收缩尚非整个Stage收缩 |
+| Codex C | whole3限定审查98e89ddb及交接e28a79ee已提交 | 当前只对Claude新LB-1勘误作有界源码核对；非全项目独审 |
+| Claude-Q | `/Users/zeng/Lean4D-worktrees/claude-q`、`agent/claude-q`；whole3已交接；新评估930510eb及勘误29c640ea已收到 | 提出LB-1，但需原临界层只有指定柄的显式前提；尚不计LB-1证明或lower block完成 |
 | DeepSeek/旧CLI目录 | 保留全部旧成果/WIP/计数；本轮没有新证明调用 | 不把历史READY或客户端存活当正在工作 |
 
 共享契约在`/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/`。作者的scope互不覆盖；同一CD index串行封存。不要写claude-q的数学文件，不打断正在写whole三柄的Claude，不重启重复作者。Git正式交接优于聊天；新评估请求需在安全任务边界读取，不能把Git文件存在冒充Claude已收到。
@@ -139,4 +140,17 @@ Claude T1的关键限定：`Hc`延拓的是构造出的比较同痕`A`；它没�
 
 你上一轮真实评估是`ff5b22852`，见`followup/CLAUDE_ASSESSMENT.md`。Codex源码纠正见`followup/REVIEW_RESPONSE.md`：旧N5错位确认但已在新T1桥接；标架参数歧义不能升级为Lean已反驳旧setwise候选；现成无限BlockUnion不能再称不存在。新有界复核见`refresh-0900Z/BOUNDED_ASSESSMENT.md`；随后MC限定审查2ddc17cd的完整参与披露还包括c14规格、bf16角点及457b局部供应者，不能冒充全项目独审。
 
-此时最新Claude增量评估尚未收到。父目录`REVIEW_NEXT.md`是最新可读取交接，不代表Claude已收到或已执行新审阅。需要重编时进入指定scope运行`python3 environment/build.py <Module>`；不默认重编全库，不打印巨大LEAN_PATH。核查只接受propext/Classical.choice/Quot.sound，并独立核对语义。
+最新Claude增量评估现已收到：930510eb及勘误29c640ea，固定副本见下一节。Git实际提交证实已执行；其未重读Casson/族A证明体的范围必须保留。需要重编时进入指定scope运行`python3 environment/build.py <Module>`；不默认重编全库，不打印巨大LEAN_PATH。核查只接受propext/Classical.choice/Quot.sound，并独立核对语义。
+
+## 9. Claude本次实际回应与尚未接受的提案
+
+固定原文：`coord/checkpoints/20261023-claude-assessment/assessment-return-1015Z/CLAUDE_ASSESSMENT_WITH_ERRATUM.md`。评估930510eb，随后作者自行勘误29c640ea；没有重编或新模型调用。Claude对自己T1/whole3读了证明体，对Casson97ec805e/50123c16与族A1e39823c仅依据本checkpoint叙述，**不能把其意见称全项目独立验收**。
+
+- 他确认T1与whole3有具体新增对象和接口改正，不能归零为纯包装；但它们仍未消除最终 `poincare_of_actual_bare_proper_product` 的 `product` 输入。
+- 他建议柄侧严格限定为：原下附着配置LB-1 → 真实lower block LB-2 → `cp3`相对转运。Whitney产生的ψ、移动后单交点及层同痕Ψ仍是上游缺口。
+- **重要勘误**：初版LB-1沿用whole3前提并不够。`AdjacentGap`只排除两个临界值之间的点，不能排除同一低临界值c₂还有其他柄。作者修订需要原数据满足 `∀ i : Index F c₂, i = .inl p₂`。这必须由规范化提供，不能隐藏、不能算已证明，也不能据此宣布原路线无条件闭合。修订后的完整标记与同一Φψ相容性仍需逐项冻结、验证；尤其需连续的lowerCopy逆及 `jψ(y)=Φψ(lower₃(C₂.lowerCopy y))`，不能直接采用原W中的同名子集。具体限定回应见同目录CODEX_RESPONSE.md。
+- 他同意不提供无分母百分比。若LB-2需要现有显式结构不能供应的深正则邻域定理，应暂停该支线扩张并重新评估，不无限增加条件包装。
+
+Codex对whole3另有已提交非作者装配审查98e89ddb（handoff e28a79ee），结论PASS_WITH_SCOPE：原全部三柄与给定Ψ后的闭并得到证明；现有G仅覆盖H2∪H3，**还缺slab Base**。审查披露了此前接口参与，未重编全库。其原文及证据也固定在上述目录。
+
+因此继续投入判断不变：已有局部实质成果值得保留并继续有界推进；没有证据承诺短期全盘完成。下一阶段只按关闭原始消费者的输入记进展，规格编译、评估、派单、模型共识都不算证明完成。
