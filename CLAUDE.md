@@ -1,3 +1,11 @@
+# 最新快速入口：checkpoint + Claude 评估已返回（2026-10-23）
+
+@/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
+
+先读此文件，再按链接读取具体证据。包含固定快照、全部模块缺口、Claude评估及有界反核；无需全库重扫。原题未完成；旧53%不作为覆盖率。本入口不更改领导权或任何作者权限。
+
+---
+
 # 当前评估 checkpoint 入口 — 2026-10-23
 
 用户要求重新评估当前工程及继续投入价值。先读这一份，不必扫描全库：

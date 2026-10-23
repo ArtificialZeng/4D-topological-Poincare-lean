@@ -1,3 +1,8 @@
+# 最新 checkpoint 与 Claude 评估交接 — 2026-10-23T07:08:43.134505+00:00
+
+入口 `docs/CHECKPOINT_DECISION_20261023.md`；固定基准91ae1cd43。Claude评估ff5b22852已返回，源码有界反核见followup/REVIEW_RESPONSE.md：确认N5/拓扑管桥缺失，标架歧义不等于候选被反证。新增Codex1f926d4f/48a4fea3/8f8139b4/5dc93b0f实际作者编译/std3/raw安全门通过；第四包同一原B全盘目标曲线避让，原边界分离仍显式，all-family/DET/CH/cancellation/product仍OPEN。无新百分比、无全库fresh build、无原题完成。
+
+---
 # User-requested checkpoint and decision review — 2026-10-23
 
 Start `docs/CLAUDE_CHECKPOINT_REVIEW_20261023.md`; exact refs/WIP/evidence in `coord/checkpoints/20261023-claude-assessment/`. Original theorem INCOMPLETE; no full clean build claimed. Historical53 planning index and82/10/8 attribution are retired as current progress measures, not replaced by fabricated coverage. New compact cross-disk proof60e00ac7f/review61c27c5c, original source ledger e3d5cbad/handoff794ed771, Claude closed gluing ff4e0a9b/handoffb48f7c4 are actual author-gated results, with explicit original-family/N5/embedding/product gaps. This assessment does not transfer authority or start overlapping authors. Existing WIP and histories remain intact.
