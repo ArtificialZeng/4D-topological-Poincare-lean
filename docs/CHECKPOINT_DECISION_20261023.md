@@ -1,3 +1,11 @@
+# Original finite Stage retained boundary closed — 2026-10-23T17:49:30.397305+00:00
+
+Codex proof `d6dc3bf600eadc32255cc95b11a4197aab74dbb7` / handoff `160451e8446609c07320551bd2ce53482f7d2449`: original T/N only; SAME corrected Stage quotient; exact full preimage and every-block iff, compact/closed retained subset, exact internal seam rim, height-zero boundary, whole root mark and whole terminal ports retained.6final/ALL38/private0/generated5/std3/safety/exact raw/zero warnings. Author candidate, full-Stage-atlas milestone review pending; no manifold-boundary or smooth/framing assertion hidden in definitions. Independent full theorem acceptance not claimed.
+
+Claude CL-ACTUAL-CORRECTED-FINITE-ATLAS actual ACKde103627c/freeze230343ac2; existing session live, Target/Raw official builds pass, real parent-common-coordinate probes observed. Full atlas not yet complete; no permission wait, no duplicate writer. Root next exact consumer is open-neighborhood transport/coverage on original Stage (not yet frozen/dispatched); completed boundary/SDR will not be repeated. Earlier Codex provider-limit errors retained, no fallback; DeepSeek no new call. Infinite Casson/WhitneyDET/proper SAME-W product still OPEN. Evidence `coord/checkpoints/20261023-claude-assessment/refresh-1747Z`.
+
+---
+
 # Freedman 4D Lean：Claude 快速 checkpoint 与继续投入评估
 
 最新取证：2026-10-23T17:26:18.564166+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-1725Z/CHECKPOINT.json`。**完整原题未形式化。** 旧53%和模型工作量比例撤下，不以新未经校准数字替代。
