@@ -1,0 +1,3 @@
+# Native coordinate column handoff
+
+Proof `ddb83fd993960c54a089bca1ce162de07e97e651`. Exact frozen nativeColumnChartTransportTarget proved; raw actual_native_chart_boundary_columns in NativeChartColumnsRaw, namespace ActualNativeColumnChartTransport. ALL5/std3/safety/zero warnings, final receipt build/AuditNativeChartColumns-001.json. Source/objects bound in VERIFICATION. Same Phi/f/g actual target point; no Euclidean independence assumed. Consumer original_adapted_stationary_assembly has already compiled against this supplier. Residual geometry inputs explicit; full original theorem unproved. No push.
