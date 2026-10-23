@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:26:2: error: Type mismatch
+  Homeomorph.symm_apply_apply (cylinderEquiv sign) ?m.23
+has type
+  @DFunLike.coe (Block sign ≃ₜ MappingCylinder (blockProjection sign)) (Block sign)
+      (fun x => MappingCylinder (blockProjection sign)) EquivLike.toFunLike (cylinderEquiv sign).symm
+      ((cylinderEquiv sign) ?m.23) =
+    ?m.23
+but is expected to have type
+  @DFunLike.coe (Block sign ≃ₜ MappingCylinder (blockProjection sign)) (Block sign)
+      (fun x => MappingCylinder (blockProjection sign)) EquivLike.toFunLike (cylinderEquiv sign).symm ↑c =
+    (mappingCylinderOriginal (blockProjection sign)) c
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:31:2: error: Type mismatch
+  Homeomorph.symm_apply_apply (cylinderEquiv sign) ?m.28
+has type
+  @DFunLike.coe (Block sign ≃ₜ MappingCylinder (blockProjection sign)) (Block sign)
+      (fun x => MappingCylinder (blockProjection sign)) EquivLike.toFunLike (cylinderEquiv sign).symm
+      ((cylinderEquiv sign) ?m.28) =
+    ?m.28
+but is expected to have type
+  @DFunLike.coe (Block sign ≃ₜ MappingCylinder (blockProjection sign)) (Block sign)
+      (fun x => MappingCylinder (blockProjection sign)) EquivLike.toFunLike (cylinderEquiv sign).symm
+      ((blockRay sign) (b, t)) =
+    (mappingCylinderProduct (blockProjection sign)) (b, t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:34:81: error(lean.invalidField): Invalid field `toContinuousMap`: The environment does not contain `Homeomorph.toContinuousMap`, so it is not possible to project the field `toContinuousMap` from an expression
+  (cylinderEquiv sign).symm
+of type
+  Block sign ≃ₜ MappingCylinder (blockProjection sign)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:45:2: error: 'change' tactic failed, pattern
+  (mappingCylinderRetract (blockProjection sign)) ((cylinderEquiv sign).symm ↑c) = c
+is not definitionally equal to target
+  (fiberProjection sign) ↑c = c
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:52:2: error: 'change' tactic failed, pattern
+  (mappingCylinderRetract (blockProjection sign)) ((cylinderEquiv sign).symm ((blockRay sign) (b, 1))) = ?m.32
+is not definitionally equal to target
+  (fiberProjection sign) ((blockRay sign) (b, 1)) = (blockProjection sign) b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:64:2: error: Tactic `rfl` failed: The left-hand side
+  ↑((mappingCylinderRetract (blockProjection sign)) ((cylinderEquiv sign).symm (1, x).2))
+is not definitionally equal to the right-hand side
+  ↑((fiberProjection sign) x)
+
+n : ℕ
+sign : Fin n → Bool
+x : Block sign
+⊢ ↑((mappingCylinderRetract (blockProjection sign)) ((cylinderEquiv sign).symm (1, x).2)) = ↑((fiberProjection sign) x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseCore.lean:79:2: error: 'change' tactic failed, pattern
+  (mappingCylinderRetract (blockProjection sign))
+      ((cylinderEquiv sign).symm
+        ((cylinderEquiv sign) (contraction (blockProjection sign) (t, (cylinderEquiv sign).symm x)))) =
+    ?m.41
+is not definitionally equal to target
+  (fiberProjection sign) ((collapse sign) (t, x)) = (fiberProjection sign) x

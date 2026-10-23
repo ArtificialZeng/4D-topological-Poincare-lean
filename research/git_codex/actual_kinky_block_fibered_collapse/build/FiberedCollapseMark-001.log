@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseMark.lean:19:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.13 = ?m.13
+with the goal
+  FiniteKinkRetraction.outsideHomotopy n (σ (contractionTime t s), p) =
+    FiniteKinkRetraction.outsideHomotopy n (t, FiniteKinkRetraction.outsideHomotopy n (σ s, p))
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.13.2 = ?m.13.2 → ?m.13 = ?m.13
+
+n : ℕ
+t s : ↑I
+p : FiniteKinkPorts.Outside n
+⊢ FiniteKinkRetraction.outsideHomotopy n (σ (contractionTime t s), p) =
+    FiniteKinkRetraction.outsideHomotopy n (t, FiniteKinkRetraction.outsideHomotopy n (σ s, p))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_fibered_collapse/source/FiberedCollapseMark.lean:40:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.63 = ?m.63
+with the goal
+  p = FiniteKinkRetraction.outsideHomotopy n (t, p)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.63.2 = ?m.63.2 → ?m.63 = ?m.63
+
+case pos
+n : ℕ
+sign : Fin n → Bool
+t : ↑I
+p : FiniteKinkPorts.Outside n
+hz : ↑p.2 = 0
+c : ↑(ActualCore sign) := ⟨FiniteKinkPlumbing.outsideInclusion sign p, ⋯⟩
+hc : (collapse sign) (t, FiniteKinkPlumbing.outsideInclusion sign p) = FiniteKinkPlumbing.outsideInclusion sign p
+⊢ p = FiniteKinkRetraction.outsideHomotopy n (t, p)
