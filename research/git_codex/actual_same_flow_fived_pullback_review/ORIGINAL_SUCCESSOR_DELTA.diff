@@ -1,0 +1,34 @@
+--- ProvedOriginalFiveDPullbackTarget
++++ UnprovedOriginalLowerAdjunctionTarget
+@@ -1 +1 @@
+-import SameFlowFiveDPullbackTarget
++import SameLowerAdjunctionTarget
+@@ -31 +31 @@
+-namespace Poincare4D.ActualOriginalFiveDPullback
++namespace Poincare4D.ActualOriginalLowerAdjunction
+@@ -33,0 +34 @@
++open Poincare4D.ActualSameFlowLowerAdjunctionSpec
+@@ -35,5 +36,5 @@
+-/-- UNPROVED exact original-data successor. All previous assumptions and outputs
+-are retained. The SAME internal B3 witness and SAME Nb are now exported together
+-with the five-dimensional pullback OUTPUT. No new N5, collar, product or cancellation
+-input is added. The existing N5 singleton premise remains explicit. -/
+-def originalFiveDPullbackTarget : Prop :=
++/-- UNPROVED exact original-data successor to the proved same-flow pullback.
++All original inputs and all outputs are retained. The same pb now supplies the
++literal original lower adjunction and whole original third-handle attaching square.
++No successful footprint or adjunction is added as an original premise. N5 remains explicit. -/
++def originalLowerAdjunctionTarget : Prop :=
+@@ -142,2 +143,4 @@
+-                  Nonempty (SameFlowFootprintPullback B₃
+-                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) Nb))) ∧
++                  (∃ pb : SameFlowFootprintPullback B₃
++                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) Nb,
++                    Nonempty (SameLowerAdjunctionFootprint C₂ C₃ H₂ L p₃ Θ₃ Fh
++                      (Hc 1).toHomeomorph Ec₃ negative pb)))) ∧
+@@ -160 +163 @@
+-end Poincare4D.ActualOriginalFiveDPullback
++end Poincare4D.ActualOriginalLowerAdjunction
+@@ -162 +165 @@
+-#print axioms Poincare4D.ActualOriginalFiveDPullback.originalFiveDPullbackTarget
++#print axioms Poincare4D.ActualOriginalLowerAdjunction.originalLowerAdjunctionTarget
