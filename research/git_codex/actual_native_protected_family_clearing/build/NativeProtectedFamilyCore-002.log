@@ -1,0 +1,88 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_protected_family_clearing/source/NativeProtectedFamilyCore.lean:94:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun z => ↑↑((δV i) z)) z
+in the target expression
+  ↑↑((δV i) z) ∈ Q ↔ δ i z ∈ Q
+
+X : Type
+inst✝⁹ : TopologicalSpace X
+inst✝⁸ : T2Space X
+inst✝⁷ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝⁶ : IsManifold JFour ∞ X
+HN Z : Type
+inst✝⁵ : TopologicalSpace HN
+inst✝⁴ : TopologicalSpace Z
+inst✝³ : T2Space Z
+inst✝² : CompactSpace Z
+inst✝¹ : ChartedSpace HN Z
+I : ModelWithCorners ℝ ℂ HN
+f : C(Z, X)
+hfinj : Injective ⇑f
+hfint : ∀ (x : Z), JFour.IsInteriorPoint (f x)
+hfs : ContMDiff I JFour ∞ ⇑f
+hfi : ∀ (x : Z), IsDiffImmersionAt I JFour (⇑f) x
+ι : Type
+inst✝ : Fintype ι
+δ : ι → ℂ → X
+hδ : ∀ (i : ι), Continuous[_, inst✝⁹] (δ i)
+E : ι → Set ℂ
+hE : ∀ (i : ι), (E i).Finite
+hEsub : ∀ (i : ι), E i ⊆ closedBall 0 1
+hs : ∀ (i : ι), ContMDiffOn IPlane JFour ∞ (δ i) (E i)ᶜ
+hint : ∀ (i : ι), ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (δ i z)
+hregular :
+  ∀ (i : ι), ∀ z ∈ closedBall 0 1, z ∉ E i → Injective ⇑(mfderiv% (δ i) z) ∧ ∀ w ∈ closedBall 0 1, δ i w = δ i z → w = z
+hcross : ∀ (i j : ι), i ≠ j → {z | ‖z‖ < 1 ∧ δ i z ∈ δ j '' closedBall 0 1}.Finite
+q : ι → ℂ
+hq : ∀ (i : ι), q i ∈ sphere 0 1
+hqE : ∀ (i : ι), q i ∉ E i
+hqother : ∀ (i : ι), δ i (q i) ∉ otherDisks δ i
+hf : FamilyPosition f δ E q
+Q : Set X
+hQ : IsClosed[inst✝⁹] Q
+hfiniteQ : ∀ (i : ι), {z | ‖z‖ < 1 ∧ δ i z ∈ Q}.Finite
+hqQ : ∀ (i : ι), δ i (q i) ∉ Q
+havoid : ∀ (i : ι), ∀ z ∈ interiorHits (⇑f) (δ i), δ i z ∉ Q
+P : Set Z
+hP : ∀ x ∈ P, f x ∈ boundaries δ ∪ Q
+this✝¹ : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+this✝ : IsManifold IFour ∞ ↥(nativeInteriorOpen X) := nativeInteriorIsManifold X
+V : Opens ↥(nativeInteriorOpen X)
+_hSC : SecondCountableTopology ↥V
+metric : DifferentialGeometry.SmoothRiemannianMetric IFour ↥V
+hcoherent : CompactlyCoherentSpace ↥V
+he : IsLocalDiffeomorph IFour JFour ∞ fun v => ↑↑v
+δV : ι → C(ℂ, ↥V)
+fV : C(Z, ↥V)
+hsV : ∀ (i : ι), ContMDiffOn IPlane IFour ∞ (⇑(δV i)) (E i)ᶜ
+hfV : ∀ (u : Z), ↑↑(fV u) = f u
+heq : ∀ (i : ι), EqOn (fun z => ↑↑((δV i) z)) (δ i) (closedBall 0 1)
+hgerm : ∀ (i : ι), ∀ z ∈ closedBall 0 1, (fun w => ↑↑((δV i) w)) =ᶠ[𝓝 z] δ i
+hrank : ∀ (i : ι), ∀ z ∈ closedBall 0 1, z ∉ E i → (Injective ⇑(mfderiv% ⇑(δV i) z) ↔ Injective ⇑(mfderiv% (δ i) z))
+hfib : ∀ (i j : ι), ∀ z ∈ closedBall 0 1, ∀ w ∈ closedBall 0 1, (δV i) z = (δV j) w ↔ δ i z = δ j w
+this : CompactlyCoherentSpace ↥V := hcoherent
+e : ↥V → X := fun v => ↑↑v
+hinj : Injective e
+hecont : Continuous[instTopologicalSpaceSubtype, inst✝⁹] e
+hfe : e ∘ ⇑fV = ⇑f
+hfVs : ContMDiff I IFour ∞ ⇑fV
+hfVi : ∀ (x : Z), IsDiffImmersionAt I IFour (⇑fV) x
+hδVs : ∀ (i : ι), ∀ z ∉ E i, MDiffAt ⇑(δV i) z
+hpV : ∀ (i : ι), Position fV (⇑(δV i)) (E i) (q i)
+hhit : ∀ (i : ι), interiorHits ⇑fV ⇑(δV i) = interiorHits (⇑f) (δ i)
+hdisk : ∀ (i j : ι), ∀ z ∈ closedBall 0 1, (δV i) z ∈ ⇑(δV j) '' closedBall 0 1 ↔ δ i z ∈ δ j '' closedBall 0 1
+hother : ∀ (i : ι), ∀ z ∈ closedBall 0 1, (δV i) z ∈ otherDisks (fun j => ⇑(δV j)) i ↔ δ i z ∈ otherDisks δ i
+hfam : FamilyPosition fV (fun i => ⇑(δV i)) E q
+himm : ∀ (i : ι) (z : ℂ), ‖z‖ ≤ 1 → z ∉ E i → Injective ⇑(mfderiv% ⇑(δV i) z)
+huniq : ∀ (i : ι) (z : ℂ), ‖z‖ ≤ 1 → z ∉ E i → ∀ (w : ℂ), ‖w‖ ≤ 1 → (δV i) w = (δV i) z → w = z
+hcrossV : ∀ (i j : ι), i ≠ j → {z | ‖z‖ < 1 ∧ (δV i) z ∈ ⇑(δV j) '' closedBall 0 1}.Finite
+hqotherV : ∀ (i : ι), (δV i) (q i) ∉ otherDisks (fun j => ⇑(δV j)) i
+QV : Set ↥V := e ⁻¹' Q
+hQV : IsClosed[instTopologicalSpaceSubtype] QV
+i : ι
+z : ℂ
+hz : z ∈ closedBall 0 1
+⊢ ↑↑((δV i) z) ∈ Q ↔ δ i z ∈ Q
+'Poincare4D.ActualNativeProtectedFamilyClearing.nativeProtectedFamilyClearingTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
