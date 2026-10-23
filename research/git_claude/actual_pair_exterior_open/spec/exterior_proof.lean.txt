@@ -1,0 +1,149 @@
+namespace Poincare4D.ActualPairExteriorOpenProof
+open Poincare4D.ActualReferenceRelativeAdjunction Poincare4D.ActualSameFlowFiveDPullback
+open Poincare4D.ActualSameFlowLowerAdjunctionSpec Poincare4D.ActualLowerAdjunctionNext
+open Poincare4D.ActualTwoHandleClosedGluingNext (closedWholeCellFaceConclusion)
+open Poincare4D.ActualMovedWholeThreeHandleNext (OriginalThreeHandleData)
+open Poincare4D.ActualReferenceFaceUnionProof (signedClosedParameter_invol smul_mem_closedBall kappa₃_pos)
+open DifferentialGeometry.Topology.Manifold.Attachment (adjunctionLower_injective adjunctionCell_eq_lower_iff
+  adjunction_inclusions_cover)
+open Poincare4D.ActualPairBoxChartProof (pairBoxChartTarget_holds)
+
+set_option maxHeartbeats 8000000 in
+/-- **`pairExteriorOpenTarget`, PROVED.** -/
+theorem pairExteriorOpenTarget_holds :
+    Poincare4D.ActualPairExteriorOpenNext.pairExteriorOpenTarget := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  -- ONE call of my proved BOX-CHART theorem: the SAME telescope, the sibling LB-2 conjunct, the universal chart
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, hmeet⟩ := pairBoxChartTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, ?_⟩
+  intro y₀ m₀ h₀ ht ψ hK hE hO hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, hmoved⟩, hinc⟩ := hmeet y₀ m₀ h₀ ht ψ hK hE hO hU
+  refine ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, fun Ψ hΨ0 hΨ1 hΨc hΨc' hΨK => ?_⟩, hinc⟩
+  -- the GIVEN-`Ψ` branch: the SAME `M`, `Mres`, `Φψ`, `G` (here `Gc`), and the universal BOX chart `hbox`
+  obtain ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, hbox⟩ := hmoved Ψ hΨ0 hΨ1 hΨc hΨc' hΨK
+  refine ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, fun hone hgap => ?_⟩
+  -- the lower block PRODUCED by the SAME sibling LB-1/LB-2 conjunct, with ALL its laws (projection, no re-run)
+  obtain ⟨y₃, hlaw, -, Gl, hl2, hl3, hblock⟩ := hlb hone
+  obtain ⟨-, -, lo, hi, Rb, Bb, εL, Zlow, Ψlow, -, -, hεL, -, -, hZlow, hcptZ, hendsZ, hlevZ, -, hext, O, hOo,
+    hOiff⟩ := hblock hgap
+  -- the BOX chart of THIS lower block, for the SAME `Φψ`/`G`
+  obtain ⟨hI2, hI3, hI23, hcpt, ΨZ, hZl, hZ2, hZ3⟩ := hbox y₃ hlaw Gl hl2 hl3 Zlow Ψlow hZlow hext
+  -- root's placed CP3 for the SAME chart (root's generic `exists_placedCP3`, as in root's own proof)
+  let jl : Zlow → CappedCylinder (U:Set P) := fun x => @@JLOW@@
+  have hjl : Continuous jl := continuous_subtype_val.comp (Φψ.continuous.comp
+    ((continuous_adjunctionLower _ _).comp ((continuous_adjunctionLower _ _).comp
+      (continuous_subtype_val.subtype_mk _))))
+  have iL₃ : Function.Injective (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@) :=
+    adjunctionLower_injective C₃.scales.cut.inclusion _ Subtype.val_injective
+  have iL₂ : Function.Injective C₂.scales.cut.lowerCopy :=
+    adjunctionLower_injective C₂.scales.cut.inclusion C₂.scales.cut.attaching Subtype.val_injective
+  have ijl : Function.Injective jl := fun x x' h => by
+    have e := Subtype.ext_iff.mp (iL₂ (iL₃ (Φψ.injective (Subtype.ext h))))
+    exact Subtype.ext e
+  have hJ := ActualBoxCP3Transfer.exists_placedCP3 ΨZ Ψlow jl hjl ijl (fun x => Or.inl (Or.inl ⟨x, rfl⟩)) hZl
+  refine ⟨y₃, hlaw, Gl, hl2, hl3, Zlow, Ψlow, hZlow, hext, hcptZ, hendsZ, ⟨εL, hεL, hlevZ⟩, ⟨O, hOo, hOiff⟩,
+    hI2, hI3, hI23, hcpt, ΨZ, hZl, hZ2, hZ3, hJ, fun hsingle3 => ?_⟩
+  -- the ORIGINAL fibres, for ALL lower points (the SAME lemmas as BOX-CHART)
+@@FIBRES@@
+  -- (a) the SAME lower placement of ALL original lower points meets `Z` EXACTLY in the placed lower block
+  have hEZ : ∀ y : C₂.scales.cut.lowerSet, @@JLOWER@@ ∈ (@@ZSET@@) ↔ y.val ∈ Zlow := by
+    intro y
+    constructor
+    · rintro ((⟨x, hx⟩ | ⟨q, hq⟩) | ⟨q, hq⟩)
+      · have e := Subtype.ext_iff.mp (iL₂ (iL₃ (Φψ.injective (Subtype.ext hx))))
+        rw [← e]
+        exact x.property
+      · obtain ⟨hon, hz⟩ := hfib₂ y q (iL₃ (Φψ.injective (Subtype.ext hq))).symm
+        obtain ⟨hmem, -⟩ := hext _ (Or.inl ⟨⟨q, hon⟩, rfl⟩)
+        rw [hz]
+        exact hmem
+      · obtain ⟨hon, hz⟩ := hfib₃ _ q (Φψ.injective (Subtype.ext hq)).symm
+        have hsl := hslab ⟨q, hon⟩ y hz
+        have hyy : y = y₃ ⟨q, hon, hsl⟩ := iL₂ (hz.trans (hY₃ ⟨q, hon, hsl⟩).symm)
+        obtain ⟨hmem, -⟩ := hext _ (Or.inr ⟨⟨q, hon, hsl⟩, rfl⟩)
+        rw [hyy]
+        exact hmem
+    · intro hy
+      exact Or.inl (Or.inl ⟨⟨y.val, hy⟩, rfl⟩)
+  -- (b) with `hsingle2` and `hsingle3`, `X` is covered by `Z` and the placed lower set
+  have hcov : ∀ x : @@X@@, x.val ∈ (@@ZSET@@) ∨ ∃ y : C₂.scales.cut.lowerSet, @@JLOWER@@ = x.val := by
+    intro x
+    obtain ⟨a, rfl⟩ := Φψ.surjective x
+    have h3 : a ∈ range (adjunctionCell C₃.scales.cut.inclusion @@ATTPSI@@) ∪
+        range (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@) := by
+      rw [adjunction_inclusions_cover]
+      exact mem_univ _
+    rcases h3 with ⟨⟨i, q⟩, rfl⟩ | ⟨z, rfl⟩
+    · obtain rfl := hsingle3 i
+      exact Or.inl (Or.inr ⟨q, rfl⟩)
+    · have h2 : z ∈ range (adjunctionCell C₂.scales.cut.inclusion C₂.scales.cut.attaching) ∪
+          range (adjunctionLower (i := C₂.scales.cut.inclusion) C₂.scales.cut.attaching) := by
+        rw [adjunction_inclusions_cover]
+        exact mem_univ _
+      rcases h2 with ⟨⟨i, q⟩, rfl⟩ | ⟨y, rfl⟩
+      · obtain rfl := hone i
+        exact Or.inl (Or.inl (Or.inr ⟨q, rfl⟩))
+      · exact Or.inr ⟨y, rfl⟩
+  -- (c) X1: `Zo` is OPEN in the SAME `X`, by the adjunction quotient criterion, twice
+  have hOB : IsOpen {p : StandardPair.Pt | -1 < p.2 ∧ ‖p.1.1‖ < 2 ∧ ‖p.1.2‖ < 2} :=
+    (isOpen_lt continuous_const continuous_snd).inter
+      ((isOpen_lt (continuous_norm.comp (continuous_fst.comp continuous_fst)) continuous_const).inter
+        (isOpen_lt (continuous_norm.comp (continuous_snd.comp continuous_fst)) continuous_const))
+  have hZo : ∀ (x : @@X@@) (w : CappedCylinder (U:Set P)) (hw : w ∈ (@@ZSET@@)), x.val = w →
+      ((∃ hz : x.val ∈ (@@ZSET@@), -1 < (ΨZ ⟨x.val, hz⟩).val.2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.1‖ < 2 ∧
+        ‖(ΨZ ⟨x.val, hz⟩).val.1.2‖ < 2) ↔
+        (ΨZ ⟨w, hw⟩).val ∈ {p : StandardPair.Pt | -1 < p.2 ∧ ‖p.1.1‖ < 2 ∧ ‖p.1.2‖ < 2}) := by
+    rintro x w hw rfl
+    exact ⟨fun ⟨_, h⟩ => h, fun h => ⟨hw, h⟩⟩
+  have hc₂ : Continuous (fun q : cellSpace F c₂ (.inl p₂) => (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) :
+      StandardPair.Pt)) :=
+    continuous_subtype_val.comp (ReferencePair.φ2.continuous.comp (Ec₂.continuous.comp Dtwo.sourceEquiv.continuous))
+  have hc₃ : Continuous (fun q : cellSpace F c₃ (.inl p₃) => (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) :
+      StandardPair.Pt)) :=
+    continuous_subtype_val.comp (ReferencePair.φ3.continuous.comp (Ec₃.continuous.comp Dthree.sourceEquiv.continuous))
+  have hX1 : IsOpen {x : @@X@@ | ∃ hz : x.val ∈ (@@ZSET@@),
+      -1 < (ΨZ ⟨x.val, hz⟩).val.2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.1‖ < 2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.2‖ < 2} := by
+    rw [← Φψ.isOpen_preimage,
+      ← (isQuotientMap_adjunctionMk C₃.scales.cut.inclusion @@ATTPSI@@).isOpen_preimage, isOpen_sum_iff]
+    constructor
+    · -- the cells at `c₃`: by `hsingle3`, only the selected 3-cell
+      rw [isOpen_sigma_iff]
+      intro i
+      obtain rfl := hsingle3 i
+      convert hOB.preimage hc₃ using 1
+      ext q
+      exact (hZo _ _ (Or.inr ⟨q, rfl⟩) rfl).trans (by rw [hZ3 q]; rfl)
+    · -- the moved lower space `C₂`'s adjunction: the quotient criterion again
+      rw [← (isQuotientMap_adjunctionMk C₂.scales.cut.inclusion C₂.scales.cut.attaching).isOpen_preimage,
+        isOpen_sum_iff]
+      constructor
+      · -- the cells at `c₂`: by `hsingle2`, only the selected 2-cell
+        rw [isOpen_sigma_iff]
+        intro i
+        obtain rfl := hone i
+        convert hOB.preimage hc₂ using 1
+        ext q
+        exact (hZo _ _ (Or.inl (Or.inr ⟨q, rfl⟩)) rfl).trans (by rw [hZ2 q]; rfl)
+      · -- ALL original lower points: exactly `O ∩ lowerSet`, by LB-2's frontier law and the exact intersection
+        convert hOo.preimage continuous_subtype_val using 1
+        ext y
+        constructor
+        · rintro ⟨hz, h⟩
+          have hy := (hEZ y).1 hz
+          have e : (ΨZ ⟨_, hz⟩).val = (Ψlow ⟨y.val, hy⟩).val := hZl ⟨y.val, hy⟩
+          rw [e] at h
+          exact ((hOiff y.val).2 ⟨hy, h⟩).1
+        · intro hyO
+          obtain ⟨hy, h⟩ := (hOiff y.val).1 ⟨hyO, y.property⟩
+          refine ⟨Or.inl (Or.inl ⟨⟨y.val, hy⟩, rfl⟩), ?_⟩
+          exact Eq.mpr (congrArg (fun p : StandardPair.Pt => -1 < p.2 ∧ ‖p.1.1‖ < 2 ∧ ‖p.1.2‖ < 2)
+            (hZl ⟨y.val, hy⟩)) h
+  exact ⟨hEZ, hcov, hX1⟩
+
+end Poincare4D.ActualPairExteriorOpenProof
