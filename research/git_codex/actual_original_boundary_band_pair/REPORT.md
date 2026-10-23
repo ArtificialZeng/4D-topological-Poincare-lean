@@ -1,0 +1,9 @@
+# Original signed boundary-band assembly
+
+The exact frozen originalBoundaryBandPairTarget is proved. One call to the old originalCleanColumnsPackage supplies SAME Bnew, cleared, Phi, c, J and every old clearing witness. The original opposite native intersection indices remain explicit signed-pair input. Actual three coordinate domains, closed moving/stationary clean columns and the original coordinate-volume product are internally supplied. One reflection fixes the entire real axis and makes both volumes positive. The actual local pair then gives global smooth auxiliary Fm/Fs in FourSpace, exact original zero/sheet formulae on true open domains, local diffeomorphisms along both closed axes and full four-dimensional corner germs.
+
+Four final official4.35 builds exit0/zero warnings; full raw consumer and ALL6/private0/generated2 std3/safety gate pass. Target is byte-identical to its pre-Core freeze. Failed missing-overlay import and nondefinitional real-to-complex negative-one conversion attempts are retained. The environment fix promotes the existing complete signed supplier overlay; no supplier rebuild or source change occurred.
+
+The maps are still coordinate bands. Native X domain restrictions, complete stationary range recognition for the new patched chart, native open gluing and the actual moving Patch consumer are next. This does not prove globally embedded bands/disks, arbitrary Whitney cancellation, framed embedded Whitney disks, DET, infinite Casson standardness, actual handle cancellation, same-W product, or the original Poincare theorem. Original collar/protected-disk premises are not produced by this leaf.
+
+The separate assembly review is actual_original_boundary_band_pair_review/REPORT.md. Its reviewer did not author this assembly but did author some direct suppliers; this is explicitly disclosed. No unrelated source/hash census or public push was performed.

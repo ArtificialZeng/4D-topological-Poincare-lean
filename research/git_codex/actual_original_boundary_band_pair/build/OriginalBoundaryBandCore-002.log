@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_band_pair/source/OriginalBoundaryBandCore.lean:119:2: error: 'change' tactic failed, pattern
+  0 <
+    (volumeCovector (boundaryColumns δc χc (-1))) ((fderiv ℝ σc (-1)) Complex.I) *
+      (volumeCovector (boundaryColumns δc χc 1)) ((fderiv ℝ σc 1) Complex.I)
+is not definitionally equal to target
+  have δ := ↑Φ.symm.toPartialEquiv ∘ globalHalfDiskMap Bnew.beta;
+  have χ := ↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv;
+  have stationary := ↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv;
+  0 <
+    ActualOriginalCornerCompatibilityNext.cornerEndpointVolume δ χ stationary (-1) *
+      ActualOriginalCornerCompatibilityNext.cornerEndpointVolume δ χ stationary 1
+'Poincare4D.ActualOriginalBoundaryBandPair.originalBoundaryBandPairTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
