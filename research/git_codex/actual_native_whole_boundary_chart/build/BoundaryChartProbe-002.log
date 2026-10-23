@@ -1,0 +1,164 @@
+structure Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ}
+  {O : TopologicalSpace.Opens X}
+  {T :
+    Diffeomorph ActualSmoothMorseNormalProducts.NormalProductModel ManifoldRelativeImmersion.JFour
+      (ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+  {Q : TopologicalSpace.Opens X}
+  {S :
+    Diffeomorph ActualSmoothMorseNormalProducts.NormalProductModel ManifoldRelativeImmersion.JFour
+      (ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+  {a : ActualSmoothMorseNormalProducts.NormalBall r} {b : ActualSmoothMorseNormalProducts.NormalBall s}
+  {A : WholeWhitneyCollar.TubeArcData O T Q S a b} (C : WholeWhitneyCollar.WholeCollar O T Q S a b A)
+  (F : C(WholeWhitneyCollar.Lens, X)) (N : Set SameRichCollarGenericDisk.Plane) : Type
+number of parameters: 17
+fields:
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.beta : ℂ → X
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.smooth : ContMDiff ManifoldRelativeImmersion.IPlane
+      ManifoldRelativeImmersion.JFour (↑⊤) self.beta
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.rank : ∀
+      z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens,
+      Function.Injective ⇑(mfderiv% self.beta z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.interior_target : ∀
+      z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens,
+      ManifoldRelativeImmersion.JFour.IsInteriorPoint (self.beta z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.transverse : ActualImmersionSelfPairs.NativeSelfTransverse
+      self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.no_triples : ActualFiniteTripleExclusion.selfTriples
+        self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) =
+      ∅
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pairs_finite : (ActualImmersionSelfPairs.selfPairs self.beta
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)).Finite
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pair_swap : ActualImmersionSelfPairs.ActualPairInvolution
+      self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.images_finite : (ActualImmersionSelfPairs.doublePointImages
+        self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)).Finite
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.boundary_clean : ∀
+      z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' frontier WholeWhitneyCollar.lens,
+      ∀ y ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens, self.beta z = self.beta y → z = y
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.pairs_interior : ActualImmersionSelfPairs.selfPairs
+        self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) ⊆
+      (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior WholeWhitneyCollar.lens) ×ˢ
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.points : OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket
+      self.beta (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.centers_interior : ∀ (i : ↑self.points.representatives),
+      (↑↑i).1 ∈ interior (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) ∧
+        (↑↑i).2 ∈ interior (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.K : Set SameRichCollarGenericDisk.Plane
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.compact_K : IsCompact self.K
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.frontier_K : frontier WholeWhitneyCollar.lens ⊆
+      interior self.K
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.K_sub : self.K ⊆ N ∩ C.neighborhood
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.embedded_K : Topology.IsClosedEmbedding fun z => C.map ↑z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.eq_K : ∀ z ∈ self.K,
+      self.beta (ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.eq_open : Set.EqOn
+      (self.beta ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) C.map (interior self.K)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.left : ∀ (t : ↑unitInterval),
+      self.beta (ActualCollarImmersionBridge.planeCoordinates.symm (WholeWhitneyCollar.diam ↑t)) =
+        A.arcs.leftExtension ↑t
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.right : ∀ (t : ↑unitInterval),
+      self.beta (ActualCollarImmersionBridge.planeCoordinates.symm (WholeWhitneyCollar.upper ↑t)) =
+        A.arcs.rightExtension ↑t
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy : C(↑unitInterval × WholeWhitneyCollar.Lens, X)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy_ends : ∀ (z : WholeWhitneyCollar.Lens),
+      self.homotopy (0, z) = F z ∧
+        self.homotopy (1, z) = self.beta (ActualCollarImmersionBridge.planeCoordinates.symm ↑z)
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.homotopy_fixed : ∀ (t : ↑unitInterval)
+      (z : WholeWhitneyCollar.Lens), ↑z ∈ interior self.K → self.homotopy (t, z) = F z
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.native_plane : ∀ p ∈ interior self.K,
+      SameRichCollarGenericDisk.NativeComparison (self.beta ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) C.map
+        p
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.native_complex : ∀ p ∈ interior self.K,
+      SameRichCollarGenericDisk.NativeComparison self.beta (C.map ∘ ⇑ActualCollarImmersionBridge.planeCoordinates)
+        (ActualCollarImmersionBridge.planeCoordinates.symm p)
+constructor:
+  Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk.mk {X : Type} [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold ManifoldRelativeImmersion.JFour (↑⊤) X] {r s : ℝ}
+    {O : TopologicalSpace.Opens X}
+    {T :
+      Diffeomorph ActualSmoothMorseNormalProducts.NormalProductModel ManifoldRelativeImmersion.JFour
+        (ActualSmoothMorseNormalProducts.NormalSphereProduct r) ↥O ↑⊤}
+    {Q : TopologicalSpace.Opens X}
+    {S :
+      Diffeomorph ActualSmoothMorseNormalProducts.NormalProductModel ManifoldRelativeImmersion.JFour
+        (ActualSmoothMorseNormalProducts.NormalSphereProduct s) ↥Q ↑⊤}
+    {a : ActualSmoothMorseNormalProducts.NormalBall r} {b : ActualSmoothMorseNormalProducts.NormalBall s}
+    {A : WholeWhitneyCollar.TubeArcData O T Q S a b} {C : WholeWhitneyCollar.WholeCollar O T Q S a b A}
+    {F : C(WholeWhitneyCollar.Lens, X)} {N : Set SameRichCollarGenericDisk.Plane} (beta : ℂ → X)
+    (smooth : ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) beta)
+    (rank :
+      ∀ z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens,
+        Function.Injective ⇑(mfderiv% beta z))
+    (interior_target :
+      ∀ z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens,
+        ManifoldRelativeImmersion.JFour.IsInteriorPoint (beta z))
+    (transverse :
+      ActualImmersionSelfPairs.NativeSelfTransverse beta
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens))
+    (no_triples :
+      ActualFiniteTripleExclusion.selfTriples beta
+          (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) =
+        ∅)
+    (pairs_finite :
+      (ActualImmersionSelfPairs.selfPairs beta
+          (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)).Finite)
+    (pair_swap :
+      ActualImmersionSelfPairs.ActualPairInvolution beta
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens))
+    (images_finite :
+      (ActualImmersionSelfPairs.doublePointImages beta
+          (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)).Finite)
+    (boundary_clean :
+      ∀ z ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' frontier WholeWhitneyCollar.lens,
+        ∀ y ∈ ⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens, beta z = beta y → z = y)
+    (pairs_interior :
+      ActualImmersionSelfPairs.selfPairs beta
+          (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) ⊆
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior WholeWhitneyCollar.lens) ×ˢ
+          (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' interior WholeWhitneyCollar.lens))
+    (points :
+      OriginalRawGenericWhitneyFilling.IsolatedDoublePointPacket beta
+        (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens))
+    (centers_interior :
+      ∀ (i : ↑points.representatives),
+        (↑↑i).1 ∈ interior (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens) ∧
+          (↑↑i).2 ∈ interior (⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens))
+    (K : Set SameRichCollarGenericDisk.Plane) (compact_K : IsCompact K)
+    (frontier_K : frontier WholeWhitneyCollar.lens ⊆ interior K) (K_sub : K ⊆ N ∩ C.neighborhood)
+    (embedded_K : Topology.IsClosedEmbedding fun z => C.map ↑z)
+    (eq_K : ∀ z ∈ K, beta (ActualCollarImmersionBridge.planeCoordinates.symm z) = C.map z)
+    (eq_open : Set.EqOn (beta ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) C.map (interior K))
+    (left :
+      ∀ (t : ↑unitInterval),
+        beta (ActualCollarImmersionBridge.planeCoordinates.symm (WholeWhitneyCollar.diam ↑t)) = A.arcs.leftExtension ↑t)
+    (right :
+      ∀ (t : ↑unitInterval),
+        beta (ActualCollarImmersionBridge.planeCoordinates.symm (WholeWhitneyCollar.upper ↑t)) =
+          A.arcs.rightExtension ↑t)
+    (homotopy : C(↑unitInterval × WholeWhitneyCollar.Lens, X))
+    (homotopy_ends :
+      ∀ (z : WholeWhitneyCollar.Lens),
+        homotopy (0, z) = F z ∧ homotopy (1, z) = beta (ActualCollarImmersionBridge.planeCoordinates.symm ↑z))
+    (homotopy_fixed : ∀ (t : ↑unitInterval) (z : WholeWhitneyCollar.Lens), ↑z ∈ interior K → homotopy (t, z) = F z)
+    (native_plane :
+      ∀ p ∈ interior K,
+        SameRichCollarGenericDisk.NativeComparison (beta ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) C.map p)
+    (native_complex :
+      ∀ p ∈ interior K,
+        SameRichCollarGenericDisk.NativeComparison beta (C.map ∘ ⇑ActualCollarImmersionBridge.planeCoordinates)
+          (ActualCollarImmersionBridge.planeCoordinates.symm p)) :
+    SameRichCollarGenericDisk.ProtectedGenericDisk C F N
+Poincare4D.ActualGlobalNormalFrame.contractible_original_source
+  (E : WholeWhitneyCollar.Lens ≃ₜ ↑ActualWhitneyCircle.ClosedDisk) :
+  ContractibleSpace ↑(⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+Poincare4D.ActualImmersedNormalThickening.actualImmersedNormalThickeningFinal :
+  ActualImmersedNormalThickening.actualImmersedNormalThickeningTarget
+Poincare4D.ActualPrescribedOpenQuotient.native_zero_local_diffeomorph {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold ManifoldRelativeImmersion.JFour (↑⊤) X] {d : ℂ → X} {S O : Set ℂ}
+  {u : (z : ℂ) → TangentSpace ManifoldRelativeImmersion.JFour (d z)}
+  (Tn : ActualPrescribedThickeningNextSpec.PrescribedThickening d S O u)
+  (hi : ∀ z ∈ S, ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) (z : ℂ) (hz : z ∈ S) :
+  IsLocalDiffeomorphAt (ManifoldRelativeImmersion.IPlane.prod ManifoldRelativeImmersion.IPlane)
+    ManifoldRelativeImmersion.JFour (↑⊤) Tn.H (z, 0)

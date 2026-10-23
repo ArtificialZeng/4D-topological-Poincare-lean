@@ -1,0 +1,8 @@
+import PrescribedQuotientRoom
+import OriginalInteriorMaps
+import DifferentialGeometry.Topology.Manifold.LocalDiffeomorph.PartialDiffeomorph
+open Poincare4D
+#print Poincare4D.SameRichCollarGenericDisk.ProtectedGenericDisk
+#check Poincare4D.ActualGlobalNormalFrame.contractible_original_source
+#check Poincare4D.ActualImmersedNormalThickening.actualImmersedNormalThickeningFinal
+#check Poincare4D.ActualPrescribedOpenQuotient.native_zero_local_diffeomorph
