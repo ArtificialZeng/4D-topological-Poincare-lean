@@ -1,3 +1,16 @@
+# FULL original finite Stage topological mapping cylinder — author proved
+
+The unchanged freeze1f97ff261 full target is now proved for EVERY original LevelTree T and finite N (including zero-height/zero-kink cases): `Poincare4D.ActualFiniteStageMappingCylinder.finiteStageMappingCylinderTarget_holds`. Same Stage quotient, literal connecting spine, closure-defined positive boundary and complete original negative face. No successful MC/ray/compatibility/injection/avoidance hypothesis remains.
+
+Root actualRay supplies continuous pasting and every original relative law. Claude6898962dc supplies global positive-time injection from its71a2a46e9 seam reconstruction. Rooteee4df8e5 supplies exact spine saturation and avoidance. `actualStageRayData` gives all ten fields; the earlier general assembly constructs the homeomorphism, with pointwise core/free-boundary and whole negative-face image.
+
+Fifteen final modules source/object-bound in FULL_VERIFICATION.json. Joint ALL226/private0/generated49; union transitive closure83029; only propext/Classical.choice/Quot.sound; no owned axiom/unsafe/partial/implementedBy or unsafe dependency. Builtin `#print axioms` independently confirms std3 on the full producer. Exact original raw consumer compiles; frozen Target/Raw bytes unchanged. Main001 and final gate001 exit0, zero warnings. Failed prior attempts preserved.
+
+This is author-verified full topological finite-stage target, not independent whole-chain semantic acceptance. It does not prove piecewise smoothness/prescribed Kirby framing,4.3-5.1, infinite Casson, DET, proper same-W product or the original theorem. Those are explicit remaining obligations. No public push.
+
+---
+Historical partial checkpoint (superseded ONLY for this finite topological target):
+
 # Partial checkpoint: actual finite Stage mapping cylinder
 
 Task CX-ACTUAL-FINITE-STAGE-MAPPING-CYLINDER. **The all-height frozen target remains OPEN.**
