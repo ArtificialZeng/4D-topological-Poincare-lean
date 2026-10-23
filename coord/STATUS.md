@@ -1,3 +1,11 @@
+# Checkpoint与路线评估更新 — 2026-10-23T11:46:18.105652+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md，最新证据 refresh-1142Z/CHECKPOINT.json。原题未完成，旧53%及模型贡献比例撤下。新增Codex联合原Block e881d219a、有限附着族5841c7d05均作者编译/std3/safety/完整raw通过，17份final receipt；独立全链验收未冒认。4.4源码调查f3e47bd2明确：通用整塔SDR不是原证明显式输入，4.3还需MC边界层/嵌入环带、同一对象光滑/物理边界及Kirby零标架认证。停止按旧理由扩张SDR分支。
+
+Root原Stage successor部分checkpoint4c8f67cd2，Geometry002通过，完整target/raw/ALL仍未闭合。Claude实际LB-2 ACK0a9ffd7a8/freeze cbeb05a6a，仅目标编译，未冒认LB-2证明；保留活动作者。新图册叶子仅提案，未派发。DeepSeek无新调用。评估请求已Git持久化，不代表Claude已读。所有WIP/历史保留，无push。
+
+---
+
 # Current exact continuation — 2026-10-23T11:30:29.646508+00:00
 
 Previous turn PROGRESS: original two-block fa652246 sealed/limited-reviewed. Root now original successor Stage adjunction; A edge-plus-all-port relative data; B finite sigma-adjunction SDR; C honest full4.4 source/specification gap audit. All four actually ACK/read/write, mutually exclusive scopes; no repeated prior producer. Claude actual new LB2 ACK0a9ffd7a/freezecbeb05a6, original UI live, no approval wait. Full theorem OPEN.

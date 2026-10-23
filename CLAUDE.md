@@ -2,7 +2,11 @@
 
 @/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
 
-先读此页约5–10分钟，不需要扫描全项目。最新固定证据是 coord/checkpoints/20261023-claude-assessment/refresh-1120Z/CHECKPOINT.json：本轮原edge NDR、全port、整负面和原两块whole-seam收缩四包/36最终receipt；先前七包/55receipt在refresh-1045Z。原两块收缩已闭合，不再作为未来待证任务。原题仍未完成，关键无限Casson/嵌入Whitney/DET/实际消去/同一W product仍OPEN。旧53%和模型贡献比例撤下。第7节请求评估是否继续及下一精确消费者；这份可读文档不代表你已经作了新评估，不打断现有LB-2作者。下方旧入口仅保留历史，以本条为准。
+先读这一页约5–10分钟，再读选中的Target，不用扫描全库。最新证据：coord/checkpoints/20261023-claude-assessment/refresh-1142Z/CHECKPOINT.json。
+
+原题未完成，旧53%/模型贡献比例撤下。最新新增联合原Block收缩及有限附着族包已提交；root原Stage successor只有Geometry已编译，完整target尚未闭合；Claude LB-2仅Target/Raw冻结，证明仍在进行。最重要的方向核查：整塔SDR不是Freedman4.4原证明显式输入；4.3需要更强MC边界层/嵌入环带，多块光滑及Kirby零标架认证仍缺。不要把通用收缩扩张当作关闭这些几何输入。
+
+第8节请求有依据的继续/缩减评估。本次不改变领导权、不打断LB-2，也不说明Claude已经阅读。旧作者worktree的CLAUDE.md可能滞后；当前权威以integration/coord/LEADERSHIP.json和用户最新指令为准。下方旧入口仅保留历史。
 
 ---
 

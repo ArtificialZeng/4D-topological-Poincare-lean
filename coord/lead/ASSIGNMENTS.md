@@ -1,3 +1,9 @@
+# Latest bounded checkpoint disposition — 2026-10-23
+
+A/B exact scopes finished and committed (e881d219a / 5841c7d05); C source investigation submitted (f3e47bd2), no new proof. Root successor identity remains IN_PROGRESS at partial checkpoint4c8f67cd2, exact RESUME path in task registry. Claude LB-2 current ACK/freeze0a9ffd7a8/cbeb05a6a, preserve active author. No new DeepSeek invocation. No new whole-Stage SDR dispatch: original4.4 proof does not explicitly consume it; upstream4.3 requires stronger geometric data. Proposed original-seam chart in C/NEXT_LEAF.md is not a claimed proof or automatic assignment. Read docs/CHECKPOINT_DECISION_20261023.md for review request and evidence levels.
+
+---
+
 # Current exact continuation — 2026-10-23T11:30:29.646508+00:00
 
 Previous turn PROGRESS: original two-block fa652246 sealed/limited-reviewed. Root now original successor Stage adjunction; A edge-plus-all-port relative data; B finite sigma-adjunction SDR; C honest full4.4 source/specification gap audit. All four actually ACK/read/write, mutually exclusive scopes; no repeated prior producer. Claude actual new LB2 ACK0a9ffd7a/freezecbeb05a6, original UI live, no approval wait. Full theorem OPEN.

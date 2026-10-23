@@ -1,0 +1,12 @@
+# CX-ACTUAL-EDGE-AND-PORT-NDR handoff
+
+Author: Codex proof engineer / local_stationary_chart.
+Proof commit: `e881d219a1d651fa65d31bb94bde9f7696e9ef0e` (exact 58-path manifest, including all logs).
+
+Import EdgeAndPortNDRMain for `Poincare4D.ActualEdgeAndPortNDR.actualEdgeAndPortNDRTarget_holds`; import EdgeAndPortBlockMain for `actualEdgeAndPortBlockTarget_holds`. Both use only the original n/sign. The first constructs NDRData of the original edge union all original port cores. The second constructs D, SAME H and StrongDeformationRetract of the SAME original Block onto ActualCore union the ENTIRE negative face union every original port-core ray. All of that union is fixed, including every original correctedMark(z,w) and every original port ray; the original cylinderMotion and R/H identities remain explicit.
+
+Compatibility is proved from actual whole-chart avoidance: each original enlarged port chart avoids the ENTIRE original outer collar, and the port chart regions are pairwise disjoint. The existing LocalNDR/familyNDR machinery applies to Option(Fin n), with none the actual edge collar. The exact joint relativeCore image equation is proved and the existing relativeSDR is transported through the original blockPresentation realization by the library's homeomorphImage/congr. No desired compatibility or success witness is assumed.
+
+Ten final official Lean4.35 builds, all exit0 and zero warnings; ALL23/private0/generated5; both full literal raw targets and frozen-type defeq PASS; std3 and all-owned safety PASS. Frozen Target/RawType unchanged. Original one-kink input nonemptiness was checked before Core, and a real two-port joint resident plus an original fixed-set consumer are compiled. VERIFICATION.json binds exact sources/logs/objects. Failed Local001 is retained. No supplier source/object rebuild or foreign edit; no model launch or remote push.
+
+Scope is AUTHOR_VERIFIED, not independent semantic acceptance. The mainline original-text review says theorem4.4 does not directly consume a whole-Stage SDR, while theorem4.3 requires stronger piecewise-smooth mapping-cylinder/boundary-layer data and annulus shadow. Those remain unsupplied here. No Stage SDR successor is asserted or started; no4.3/4.4, infinite Casson, embedded Whitney/DET, actual handle cancellation, or full original Poincare completion is claimed. This bounded scope is complete and stops here for the user's checkpoint/route assessment.
