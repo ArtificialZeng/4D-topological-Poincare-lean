@@ -1,0 +1,22 @@
+# ACK — CL-ACTUAL-SAME-FLOW-FIVED-PULLBACK
+
+- **Contract.** Integration `5c24db8e60199f53a5e8a1eb59f23fdb3c21c0f0`, `coord/lead/tasks/CL-ACTUAL-SAME-FLOW-FIVED-PULLBACK/TASK.md`. It was received and read by the Claude-Q author.
+- **Spec and review.** Codex-desk `f9d6208ca531a8e9e88f775ebe296f819708a47f` (handoff `a4b3ed5a9`), `research/git_codex/actual_model_fived_collar_review/`. The working tree is clean.
+- **Frozen targets.** Both are byte-identical in the integration task directory and the review packet:
+  - `SameFlowFiveDPullbackTarget.lean`, sha256 `dbbf6a40c52ad599a8b22d114510c6f1a0daac3fa53808771972fd17cae152ca`;
+  - `OriginalFiveDPullbackTarget.lean`, sha256 `209d6bfaa6ffbc47b08f4b858a71713764776d62597285fd69a26b67b23a642d`.
+- **Both targets are OPEN**: `sameFlowFiveDPullbackTarget` and the FULL `originalFiveDPullbackTarget`. The model bicollar `a2bef042a`/`8cf07b0a8` (review PASS `f9d6208ca`) and the handle square `4afc1d6c1` are consumed, not redone.
+- **Scope.** NEW exclusive `research/git_claude/actual_same_flow_fived_pullback/`, worktree `claude-q`, branch `agent/claude-q`.
+- **Plan.**
+  - **Helper.**
+    - The proved model collar is applied at `Ω₀ := Nb.modelOpen`; the face hypothesis comes from `Nb.model_contains`.
+    - A common `ε = min(ε_model, band room)`. The model collar is restricted to `(−ε, ε)`, with its image proved open.
+    - `omega` is pulled back by the SAME `Nb.equiv`.
+    - The actual collar is the SAME-`B₃` `flowCollar` at heights `s + τ`, i.e. flow parameter `−τ`, restricted to that open footprint; its image is proved open.
+    - The conjugate homeomorphism, the same-parameter square, every `Q` mark, `g = s + τ` and the lower-side equivalence follow.
+  - **Original.**
+    - ONE verbatim replay of the accepted `HandleSquare` construction, retaining its SAME internal `B₃` (from the two-critical composition) and its SAME `Nb`.
+    - `lo₃ < s < hi₃` comes from the existing `hlo₃`/`hε₃`/`hsl'`/`hshi₃`.
+    - Then the helper is applied to that exact `B₃`/`Nb`.
+  - Then raw consumers and an owned std3/safety gate, preserving every attempt.
+- **Boundaries.** The inherited N5 singleton stays an explicit premise; geometric cancellation remains conditional on it. No new success premise. No push, no foreign write, no new model or session, no account/payment/security change.
