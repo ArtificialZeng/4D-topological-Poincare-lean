@@ -1,7 +1,7 @@
 # Probe provenance (CL-ACTUAL-PAIR-EXTERIOR-OPEN)
 
 Every scratch run is archived in `build/probes/`: the `NNN-<stem>.lean` snapshot is taken BEFORE the run, plus the
-`.log`. The runner `build/probes/probe.py` uses this scope's `lean`/`LEAN_PATH` (env `e83b…`, see `TARGET_FREEZE.json`),
+`.log`. The runner `build/probes/probe.py` uses this scope's `lean`/`LEAN_PATH` (environment sha256 `6c3bd2da…`, see `TARGET_FREEZE.json`),
 writes no receipts or objects, has an 8 GiB / 600 s self-watchdog, and logs `### scope=…` first.
 
 | run | file | exit | what it checked / what failed | fix |
