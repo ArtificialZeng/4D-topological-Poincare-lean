@@ -1,7 +1,7 @@
 # Handoff: actual_native_whole_boundary_chart
 
 Task: root actual native whole-boundary chart. Author Codex root.
-Status: AUTHOR_VERIFIED; final proof SHA is recorded by the host after exact sealing.
+Status: AUTHOR_VERIFIED; proof SHA `c66fc3255b4242f386fa54e8038c24780f13cd71`.
 
 Imports: WholeBoundaryChartRaw.
 APIs: Poincare4D.ActualNativeWholeBoundaryChart.originalWholeBoundaryChartTarget_holds and actual_original_whole_boundary_chart; generic compactBoundaryChartTarget_holds and actual_compact_boundary_chart.
