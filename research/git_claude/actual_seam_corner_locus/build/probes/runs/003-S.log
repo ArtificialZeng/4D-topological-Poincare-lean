@@ -1,0 +1,49 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_seam_corner_locus
+S.lean:130:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑s
+in the target expression
+  localInclusion negative c = ↑((BoundaryPeriodicFamily.periodicFamily negative) ((fun t => ↑↑t) s, q))
+
+case pos
+negative : Bool
+q : BoundaryPeriodicFamily.Transverse
+c : LocalPatch negative
+hc : c ∈ cornerSet negative
+s : ↑I
+he : localInclusion negative c = ↑((BoundaryPeriodicFamily.periodicFamily negative) ((fun t => ↑↑t) s, q))
+hs : ↑s ≤ 1 / 2
+t : ↑I := ⟨2 * ↑s, ⋯⟩
+hz : ↑↑s = ↑(↑t / 2)
+⊢ ∃ t,
+    (fun t => ↑↑t) s = ↑(↑t / 2) ∧
+      ((BoundaryPeriodicLocal.localCoordinates negative) (BoundaryPeriodicLocal.longitudinal negative t, ↑q.1, q.2)).1 =
+        0
+S.lean:137:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑s
+in the target expression
+  localInclusion negative c = ↑((BoundaryPeriodicFamily.periodicFamily negative) ((fun t => ↑↑t) s, q))
+
+case neg
+negative : Bool
+q : BoundaryPeriodicFamily.Transverse
+c : LocalPatch negative
+hc : c ∈ cornerSet negative
+s : ↑I
+he : localInclusion negative c = ↑((BoundaryPeriodicFamily.periodicFamily negative) ((fun t => ↑↑t) s, q))
+hs : ¬↑s ≤ 1 / 2
+t : ↑I := ⟨2 * ↑s - 1, ⋯⟩
+hz : ↑↑s = ↑((1 + ↑t) / 2)
+⊢ ∃ t,
+    (fun t => ↑↑t) s = ↑(↑t / 2) ∧
+      ((BoundaryPeriodicLocal.localCoordinates negative) (BoundaryPeriodicLocal.longitudinal negative t, ↑q.1, q.2)).1 =
+        0
+S.lean:173:4: error: 'change' tactic failed, pattern
+  FiniteKinkGeneratorTubes.actualMap sign ?m.203 =
+    FiniteKinkGeneratorTubes.actualMap sign ((ExplicitFiniteGeneratorTubes.coordinateLift sign j) p)
+is not definitionally equal to target
+  FiniteKinkPlumbing.localInclusion sign j c = (ExplicitFiniteGeneratorTubes.tube sign j) p
+'Poincare4D.ActualSeamCornerLocusProof.seamCornerLocusTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.23GB time=3.1s

@@ -1,0 +1,58 @@
+'Poincare4D.ActualSeamCornerLocusProof.seamCornerLocusTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT	GateSeamCornerLocus	Poincare4D.ActualSeamCornerLocusGate.gate_seamCornerLocus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.localPoint_realization	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusTarget	Poincare4D.ActualSeamCornerLocusNext.cornerTorus._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusTarget	Poincare4D.ActualSeamCornerLocusNext.tubeCornerParams	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.cornerSet._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusTarget	Poincare4D.ActualSeamCornerLocusNext.seamCornerLocusTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusTarget	Poincare4D.ActualSeamCornerLocusNext.seamCornerLocusTarget._proof_1	false	true	#[propext]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.tube_mem_corner_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.seamCornerLocusTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.family_corner_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.localPoint_corner_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusRaw	Poincare4D.ActualSeamCornerLocusNext.exactRaw	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.periodicFamily_first_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.localPoint_formula	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.planeTwist_norm	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.localPoint._proof_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.polar_corner_iff	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocusTarget	Poincare4D.ActualSeamCornerLocusNext.cornerTorus	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.cornerSet	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.norm_radius_smul	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.port_not_corner	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.periodicFamily_second_half	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	SeamCornerLocus	Poincare4D.ActualSeamCornerLocusProof.localPoint	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	SeamCornerLocusTarget	5
+MODULE	SeamCornerLocusRaw	1
+MODULE	SeamCornerLocus	16
+MODULE	GateSeamCornerLocus	1
+NOT-IMPORTED	FiniteInteriorSmoothAtlasMain
+NOT-IMPORTED	PositiveStageCollarMain
+NOT-IMPORTED	StageBoundaryLayersMain
+USES	Poincare4D.ExplicitFiniteGeneratorTubes.tube
+USES	Poincare4D.ExplicitFiniteGeneratorTubes.coordinateLift_spec
+USES	Poincare4D.FiniteKinkGeneratorTubes.oldMap_local
+USES	Poincare4D.FiniteKinkGeneratorTubes.actualMap_local
+USES	Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_actualMap
+USES	Poincare4D.FiniteKinkGeneratorTubes.isOpenEmbedding_oldMap
+USES	Poincare4D.ExplicitProtectedTube.tube_apply
+USES	Poincare4D.BoundaryPeriodicFamily.periodicFamily_interval
+USES	Poincare4D.BoundaryPeriodicFamily.faces_one
+USES	Poincare4D.BoundaryPeriodicLocal.polarMap
+USES	Poincare4D.BoundaryPeriodicLocal.localCoordinates
+USES	Poincare4D.BoundaryPeriodicLocal.longitudinal
+USES	Poincare4D.LocalPlumbingBoundary.firstRadius
+USES	Poincare4D.LocalPlumbingBoundary.secondRadius
+USES	Poincare4D.KinkyPlumbing.closedPlumbingHomeomorph
+USES	Poincare4D.KinkyPlumbing.signedSwap_apply
+USES	Poincare4D.GlobalSelfPlumbing.isClosedEmbedding_localInclusion
+USES	DifferentialGeometry.Topology.adjunction_cell_eq_lower_iff
+USES	Poincare4D.ActualSeamCornerLocusNext.cornerTorus
+USES	Poincare4D.ActualSeamCornerLocusNext.tubeCornerParams
+TARGET-COLLARING	0	all via canonical nodeBlock
+COLLARING-UPSTREAM	0	all via canonical nodeBlock; owned direct refs: 0
+CLOSURE	38270	core-implemented_by	5
+COUNT	23	private	0	generated	4
+STD3	#[propext, Classical.choice, Quot.sound]
