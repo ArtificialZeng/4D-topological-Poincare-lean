@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_concave_collar_ps/source/ConcaveGeometry.lean:16:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  firstRadius normalRadius (↑(↑p).1).2 ?m.58 < 2 * normalRadius
+in the target expression
+  firstRadius normalRadius ↑(parameters c d p).1 ↑(parameters c d p).2.1 < 2 * normalRadius ∧
+    secondRadius normalRadius ↑(parameters c d p).1 ↑(parameters c d p).2.1 < 2 * normalRadius
+
+negative : Bool
+c d : ℝ
+p : ↑domain
+hr : 0 < normalRadius
+he : portRadius = 2 * normalRadius
+⊢ firstRadius normalRadius ↑(parameters c d p).1 ↑(parameters c d p).2.1 < 2 * normalRadius ∧
+    secondRadius normalRadius ↑(parameters c d p).1 ↑(parameters c d p).2.1 < 2 * normalRadius
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_concave_collar_ps/source/ConcaveGeometry.lean:91:2: error: 'change' tactic failed, pattern
+  (normalRadius • ↑(Circle.exp (c + 0)), normalRadius • ↑(Circle.exp (d + 0))) = ?m.146
+is not definitionally equal to target
+  physical c d (raw ↑center) = KinkyPlumbing.closedRealization negative ⋯ q
