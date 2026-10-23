@@ -1,0 +1,79 @@
+import StageRetainedBoundaryTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualStageRetainedBoundary
+open Set Metric Topology Function GlobalSelfPlumbing
+open FiniteBranchingPlumbingTower CassonDesignRealization.ArbitraryTree
+open ActualCorrectedInfiniteCasson CoreFramedTubeBridge
+open ActualCorrectedAttachmentBoundary
+variable {m : ℕ}
+
+theorem corrected_mem_boundary (sign : Fin m → Bool) (a : FiniteKinkPorts.OuterTorus m) :
+    FiniteCorrectedOuterMark.correctedMark sign a ∈ FiniteKinkBoundary.boundarySet sign := by
+  exact childMark_mem_boundary (fun _ : Fin 1 => m) (fun _ => sign) ⟨0,a⟩
+
+theorem incoming_eq_preimage (sign : Fin m → Bool) :
+    incomingKept sign = (fun p : FiniteKinkPlumbing.Space sign =>
+      (⟨(0 : Fin 1),p⟩ : Children (fun _ => m) (fun _ => sign))) ⁻¹'
+        keptChildren (fun _ : Fin 1 => m) (fun _ => sign) := by
+  ext p
+  change (p ∈ FiniteKinkBoundary.boundarySet sign ∧
+    ¬ ∃ a, ‖(a.2 : Plane)‖ < normalRadius ∧ FiniteCorrectedOuterMark.correctedMark sign a = p) ↔
+    (p ∈ FiniteKinkBoundary.boundarySet sign ∧
+      ¬ ∃ a : Trace (fun _ : Fin 1 => m), a ∈ traceInterior (fun _ => m) ∧
+        correctedChildMark (fun _ => sign) a = ⟨0,p⟩)
+  congr 1
+  apply not_congr
+  constructor
+  · rintro ⟨a,ha,h⟩
+    exact ⟨⟨0,a⟩,ha,congrArg (Sigma.mk (0 : Fin 1)) h⟩
+  · rintro ⟨⟨k,a⟩,ha,h⟩
+    have hk : k = 0 := Subsingleton.elim _ _
+    subst k
+    exact ⟨a,ha,eq_of_heq (Sigma.mk.inj h).2⟩
+
+theorem isClosed_incomingKept (sign : Fin m → Bool) : IsClosed (incomingKept sign) := by
+  rw [incoming_eq_preimage]
+  exact (isClosed_keptChildren (fun _ : Fin 1 => false) (fun _ => m) (fun _ => sign)).preimage
+    (continuous_sigmaMk (σ := fun _ : Fin 1 => FiniteKinkPlumbing.Space sign) (i := 0))
+
+theorem corrected_mem_incoming_iff (sign : Fin m → Bool) (a : FiniteKinkPorts.OuterTorus m) :
+    FiniteCorrectedOuterMark.correctedMark sign a ∈ incomingKept sign ↔
+      ‖(a.2 : Plane)‖ = normalRadius := by
+  rw [incoming_eq_preimage]
+  exact childMark_mem_kept_iff (fun _ : Fin 1 => m) (fun _ => sign) ⟨0,a⟩
+
+theorem explicit_ne_corrected (sign : Fin m → Bool) (count : Fin m → ℕ) (k : Fin m)
+    (a : FiniteKinkPorts.OuterTorus (count k)) (b : FiniteKinkPorts.OuterTorus m) :
+    explicitAttachMap sign count k a ≠ FiniteCorrectedOuterMark.correctedMark sign b := by
+  intro h
+  apply ExplicitFiniteGeneratorTubes.tube_avoids_outerCollar sign k
+    (FiniteOuterCoordinates.torusCoordinates (count k) (ExplicitFiniteGeneratorTubes.radius sign k)
+      (ExplicitFiniteGeneratorTubes.radius_pos sign k) a)
+  refine ⟨(FiniteCorrectedOuterMark.markingTwist sign b,0),?_⟩
+  exact (FiniteChildOuterCollar.collar_zero sign _).trans h.symm
+
+theorem explicit_mem_incoming (sign : Fin m → Bool) (count : Fin m → ℕ) (k : Fin m)
+    (a : FiniteKinkPorts.OuterTorus (count k)) :
+    explicitAttachMap sign count k a ∈ incomingKept sign := by
+  refine ⟨explicitAttachMap_mem_boundary sign count k a,?_⟩
+  rintro ⟨b,_,hb⟩
+  exact explicit_ne_corrected sign count k a b hb.symm
+
+theorem corrected_mem_keptParent (sign : Fin m → Bool) (count : Fin m → ℕ)
+    (a : FiniteKinkPorts.OuterTorus m) :
+    FiniteCorrectedOuterMark.correctedMark sign a ∈ keptParent sign count := by
+  refine ⟨corrected_mem_boundary sign a,?_⟩
+  rintro ⟨⟨k,b⟩,_,hb⟩
+  exact explicit_ne_corrected sign count k b a hb
+
+theorem explicit_mem_keptParent_iff (sign : Fin m → Bool) (count : Fin m → ℕ) (k : Fin m)
+    (a : FiniteKinkPorts.OuterTorus (count k)) :
+    explicitAttachMap sign count k a ∈ keptParent sign count ↔
+      ‖(a.2 : Plane)‖ = normalRadius :=
+  parentMark_mem_kept_iff sign count ⟨k,a⟩
+
+end Poincare4D.ActualStageRetainedBoundary

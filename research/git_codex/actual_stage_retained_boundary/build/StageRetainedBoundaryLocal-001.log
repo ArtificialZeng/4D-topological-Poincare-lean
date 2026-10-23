@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_retained_boundary/source/StageRetainedBoundaryLocal.lean:29:2: error: Tactic `apply` failed: could not unify the conclusion of `@not_congr`
+  ¬?a ↔ ¬?b
+with the goal
+  (p ∈ FiniteKinkBoundary.boundarySet sign ∧
+      ¬∃ a, ‖↑a.2‖ < normalRadius ∧ FiniteCorrectedOuterMark.correctedMark sign a = p) ↔
+    p ∈ FiniteKinkBoundary.boundarySet sign ∧
+      ¬∃ a ∈ traceInterior fun x => m, correctedChildMark (fun x => sign) a = ⟨0, p⟩
+
+Note: The full type of `@not_congr` is
+  ∀ {a b : Prop}, (a ↔ b) → (¬a ↔ ¬b)
+
+m : ℕ
+sign : Fin m → Bool
+p : FiniteKinkPlumbing.Space sign
+⊢ (p ∈ FiniteKinkBoundary.boundarySet sign ∧
+      ¬∃ a, ‖↑a.2‖ < normalRadius ∧ FiniteCorrectedOuterMark.correctedMark sign a = p) ↔
+    p ∈ FiniteKinkBoundary.boundarySet sign ∧
+      ¬∃ a ∈ traceInterior fun x => m, correctedChildMark (fun x => sign) a = ⟨0, p⟩
