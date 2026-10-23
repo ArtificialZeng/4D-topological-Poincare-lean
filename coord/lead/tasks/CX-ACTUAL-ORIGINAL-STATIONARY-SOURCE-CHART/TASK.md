@@ -1,0 +1,8 @@
+# Original stationary source chart
+Owner: Codex actual_native_start_data. Exclusive new codex-desk scope research/git_codex/actual_original_stationary_source_chart/.
+Target: Poincare4D.ActualNativeSheetProducerSpec.originalStationarySourceChartTarget, copied unchanged from actual_native_sheet_producer_spec/source/NativeSheetSourceChartSpec.lean at007f7245daa2ebd7af3af6930f63b0e8c7737a31. Prove it from EXACT original OpenTwoMatchedEdges input, or identify a precise specification defect with original consumer evidence. No new source-chart success/injectivity/smoothness premise merely to close target.
+Dependencies: your original fiber leaf007f7245d and original OpenEqOnTarget/TwoMatchedEdges/FourActualJoins/IntervalBridgeRibbon. Root inspected IntervalBridgeRibbon: rank of actual ribbon may recover rank of source arc; it is NOT itself a 2D source-sphere ribbon. Inspect exact open edge/TubeArcData fields before choosing route.
+Concrete output c:PartialDiffeomorph sphereComplexModel IPlane (CellBoundary3) Complex infinity, entire gammaL([0,1]) in source and c(gammaL t)=2*t-1. Original gammaL, exact clock, endpoints must remain.
+Consumer: supplying actual stationary-source chart and full central fibers for native boundary-band geometry, needed by BoundaryData. This is independent of Claude handle work and root lens-role transport.
+Read minimal direct files plus reference smooth embedded arc neighborhood/straightening API. No whole repo census. Reuse current source-bound environment; freeze Target before core; actual raw consumer/std3/safety; preserve failures and no sorry/axioms. Request root index window before exact scoped commit. No foreign edit/model spawn/push. An invalid target is reported, not silently strengthened.
+
