@@ -1,0 +1,125 @@
+--- actual_lower_attaching_configuration/source/LowerAttachingConfigurationTarget.lean
++++ actual_pair_lower_block/source/PairLowerBlockTarget.lean
+@@ -1,4 +1,4 @@
+-import MovedWholeThreeHandleTarget
++import LowerAttachingConfigurationTarget
+ 
+ noncomputable section
+ set_option autoImplicit false
+@@ -28,7 +28,7 @@
+   TopologicalSpace.Opens.instChartedSpace
+ 
+ 
+-namespace Poincare4D.ActualLowerAttachingConfigurationNext
++namespace Poincare4D.ActualPairLowerBlockNext
+ open Poincare4D.ActualMovedWholeThreeHandleNext (OriginalThreeHandleData)
+ open Poincare4D.ActualReferenceRelativeAdjunction
+ open Poincare4D.ActualSameFlowFiveDPullback
+@@ -37,24 +37,28 @@
+ open Poincare4D.ActualTwoHandleClosedGluingNext (closedWholeCellFaceConclusion)
+ open Poincare4D.ActualTwoCriticalComposition Poincare4D.ActualFreeFaceLevelIsotopy
+ 
+-/-- **UNPROVED specification (CL-ACTUAL-PAIR-LOWER-ATTACHING-CONFIGURATION, LB-1).** The FROZEN whole3 target
+-(`85a83d0aa`), literally, plus ONE new conjunct inside the SAME `Dthree` existential, placed BEFORE the given-isotopy
+-branch. It holds for EVERY admissible `ψ`.
+-
+-Under ONE explicit premise on the ORIGINAL data — `p₂` is the ONLY cell attached at `c₂`, a normalization output —
+-the slab-side half of the moved attaching region of the WHOLE original 3-cell lies in the ORIGINAL `C₂` lower set:
+-- every incoming point `q` whose model value `φ3 (Ec₃ (Dthree.sourceEquiv q))` lies in `slab Base` has its moved face
+-  point `H₂⁻¹ (a₃ …)` equal to the `C₂` lower copy of a literal point `y₃ q ∈ C₂.scales.cut.lowerSet ⊆ W`;
+-- the literal 2-handle attaching region `C₂.attaching (face₂)` and `y₃` meet EXACTLY along the model incidence;
+-- their union is homeomorphic to `(H2 ∪ H3) ∩ slab Base` by `φ2 ∘ Ec₂ ∘ Dtwo.sourceEquiv` and
+-  `φ3 ∘ Ec₃ ∘ Dthree.sourceEquiv`.
+-
+-This is the TOP DATA of the lower block (LB-2), not the lower block itself. No `Ψ` is used; `ψ` and the moved
+-singleton stay premises. Without the isolation premise the statement is false in general: the moved sphere may run
+-over another cell attached at `c₂`.
+-
+-NOT claimed: the lower block, the `cp3` transfer, cancellation, the product, or the original theorem. -/
+-def lowerAttachingConfigurationTarget : Prop :=
++/-- **UNPROVED specification (CL-ACTUAL-PAIR-LOWER-BLOCK, LB-2).** The FROZEN LB-1 target (`a8267d87b`), literally,
++with TWO retained laws and ONE new conjunct. It holds for EVERY admissible `ψ`.
++
++RETAINED (top level): the SAME `H₂` keeps the physical ends exactly as `C₂.homeo` does, and fixes the deep part of
++the `C₂` lower set. Both come from the SAME strong-N3 call that whole3 replays; LB-1 had discarded them.
++
++NEW (inside LB-1's `Gl` scope). Under ONE further explicit premise on the ORIGINAL data — the window
++`(c₂ − η₂, c₂)` contains no critical value of `g`, `f₀`, `f₁` (`AdjacentGap`) — the lower block exists:
++- both literal pieces of LB-1's `Lconf` — the 2-handle attaching region `C₂.attaching (face₂)` and the pulled-down
++  moved points `y₃` — lie on the TOP level `c₂ − δ₂` of the ORIGINAL lower set;
++- there is a compact `Zlow ⊆ C₂.lowerSet`, away from the ends, with `Ψlow : Zlow ≃ₜ BOX`,
++  `BOX = slab Base ∩ {‖a‖ ≤ 2, ‖c‖ ≤ 2}`;
++- `Zlow` is the literal downward collar of `Lconf` along ONE produced ORIGINAL band flow `B` on `[c₂ − δ₂ − εL,
++  c₂ − δ₂ + εL] ⊆ (c₂ − η₂, c₂)`. `Ψlow (flow y τ) = (base of Gl y, −τ/εL)`, and the level law
++  `g = c₂ − δ₂ + εL · t` holds on `Zlow`;
++- `Ψlow` EXTENDS LB-1's `Gl`;
++- the part of `Zlow` over the OPEN box `{−1 < t, ‖a‖ < 2, ‖c‖ < 2}` is OPEN in the ORIGINAL lower set.
++
++No `Ψ` is used; `ψ` and the moved singleton stay premises. No topological regular-neighbourhood theorem is assumed.
++
++NOT claimed: the `cp3` transfer, cancellation, the product, or the original theorem. -/
++def pairLowerBlockTarget : Prop :=
+   ∀ {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+     {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ} {u v : ℝ}
+     {N : Set (CappedCylinder (U:Set P))} (A₀ : OriginalMorseData U g f₀ f₁) (F : JointFamily U g f₀ f₁ u v N)
+@@ -93,6 +97,11 @@
+       0 < ε₃ ∧ lo₃ < c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2 - ε₃ ∧ c₃ - C₃.scales.cut.δ < hi₃ ∧
+       (∀ y, (H₂ (L.symm y)).val = B₃.dynamics.flow y.val (g y.val -
+         collarDrop (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) ε₃ (c₃ - C₃.scales.cut.δ) (g y.val))) ∧
++      -- RETAINED (LB-2; exported from the SAME strong-N3 call, never assumed): the SAME `H₂` keeps the physical
++      -- ends exactly as `C₂.homeo` does, and is the identity on the deep part of the ORIGINAL `C₂` lower set
++      (∀ z, ((H₂ z).val ∈ range (bottom (U:Set P)) ↔ (C₂.homeo z).val ∈ range (bottom (U:Set P))) ∧
++        ((H₂ z).val ∈ range (top (U:Set P)) ↔ (C₂.homeo z).val ∈ range (top (U:Set P)))) ∧
++      (∀ x : C₂.scales.cut.lowerSet, g x.val ≤ c₂ - C₂.scales.b → (H₂ (C₂.scales.cut.lowerCopy x)).val = x.val) ∧
+       -- RETAINED: the iterated adjunction `Φ` onto the SAME upper sublevel, through `L` and `C₃.homeo`
+       (∀ b : C₃.scales.cut.cells, Φ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b) = C₃.homeo (C₃.scales.cut.cellCopy b)) ∧
+       (∀ z : C₂.scales.cut.adjunction, Φ (adjunctionLower (i := C₃.scales.cut.inclusion) (⇑L.symm ∘ C₃.scales.cut.attaching) z) = C₃.homeo (C₃.scales.cut.lowerCopy (L z))) ∧
+@@ -249,7 +258,37 @@
+                                 (∀ q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
+                                   (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base},
+                                   (Gl ⟨(y₃ q).val, Or.inr ⟨q, rfl⟩⟩).val =
+-                                    (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q.val)) : StandardPair.Pt))) ∧
++                                    (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q.val)) : StandardPair.Pt)) ∧
++                                -- NEW (LB-2): the LOWER BLOCK. ONE further explicit premise on the ORIGINAL data: the
++                                -- window of width `η₂` below `c₂` is regular for `g`, `f₀` and `f₁`.
++                                (AdjacentGap U g f₀ f₁ (c₂ - η₂) c₂ →
++                                  -- both literal pieces of `Lconf` lie on the TOP level `c₂ − δ₂` of the ORIGINAL lower set
++                                  (∀ q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q}, g (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val = c₂ - C₂.scales.cut.δ) ∧
++                                  (∀ q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base}, g (y₃ q).val = c₂ - C₂.scales.cut.δ) ∧
++                                  -- the literal downward collar of `Lconf` along ONE produced ORIGINAL band flow `B`
++                                  ∃ (lo hi : ℝ) (R : RegularBand U g lo hi) (B : SmoothTransportFamily U g A₀.smooth lo hi R)
++                                    (εL : ℝ) (Zlow : Set (CappedCylinder (U:Set P))) (Ψlow : Zlow ≃ₜ ({p : StandardPair.Pt | p ∈ slab StandardPair.Base ∧ ‖p.1.1‖ ≤ 2 ∧ ‖p.1.2‖ ≤ 2} : Set StandardPair.Pt)),
++                                    c₂ - η₂ < lo ∧ lo = c₂ - C₂.scales.cut.δ - εL ∧ 0 < εL ∧ hi = c₂ - C₂.scales.cut.δ + εL ∧ hi < c₂ ∧
++                                    Zlow ⊆ C₂.scales.cut.lowerSet ∧ IsCompact Zlow ∧
++                                    (∀ x ∈ Zlow, x ∉ range (bottom (U:Set P)) ∧ x ∉ range (top (U:Set P))) ∧
++                                    -- the level law: `Ψlow`'s height is the ORIGINAL Morse level
++                                    (∀ x : Zlow, g x.val = c₂ - C₂.scales.cut.δ + εL * (Ψlow x).val.2) ∧
++                                    -- explicit: the flow line of `B` from `y ∈ Lconf` goes to (base of `Gl y`, `−τ/εL`)
++                                    (∀ (y : CappedCylinder (U:Set P)) (hy : y ∈ (range (fun q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q} => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
++                                  range (fun q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base} => (y₃ q).val) : Set (CappedCylinder (U:Set P)))) (τ : ℝ), τ ∈ Icc 0 εL →
++                                      ∃ h : B.dynamics.flow y τ ∈ Zlow, (Ψlow ⟨_, h⟩).val = ((Gl ⟨y, hy⟩).val.1, -τ / εL)) ∧
++                                    -- `Ψlow` EXTENDS LB-1's `Gl`
++                                    (∀ (y : CappedCylinder (U:Set P)) (hy : y ∈ (range (fun q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q} => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
++                                  range (fun q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base} => (y₃ q).val) : Set (CappedCylinder (U:Set P)))),
++                                      ∃ h : y ∈ Zlow, (Ψlow ⟨y, h⟩).val = (Gl ⟨y, hy⟩).val) ∧
++                                    -- frontier: the part over the OPEN box is OPEN in the ORIGINAL lower set
++                                    ∃ O : Set (CappedCylinder (U:Set P)), IsOpen O ∧ ∀ x : CappedCylinder (U:Set P),
++                                      (x ∈ O ∧ g x ≤ c₂ - C₂.scales.cut.δ) ↔
++                                        ∃ h : x ∈ Zlow, -1 < (Ψlow ⟨x, h⟩).val.2 ∧ ‖(Ψlow ⟨x, h⟩).val.1.1‖ < 2 ∧
++                                          ‖(Ψlow ⟨x, h⟩).val.1.2‖ < 2)) ∧
+                           -- the ACTUAL moved-`W` realization, ONLY from a GIVEN level isotopy `Ψ` of `ψ`
+                           -- (the later Whitney output; never inferred from `ψ`)
+                           ∀ Ψ : ℝ → (FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) ≃ₜ FullLevel U g (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)),
+@@ -311,6 +350,6 @@
+                         StandardPair.Pt))))
+ 
+ 
+-end Poincare4D.ActualLowerAttachingConfigurationNext
+-
+-#print axioms Poincare4D.ActualLowerAttachingConfigurationNext.lowerAttachingConfigurationTarget
++end Poincare4D.ActualPairLowerBlockNext
++
++#print axioms Poincare4D.ActualPairLowerBlockNext.pairLowerBlockTarget
