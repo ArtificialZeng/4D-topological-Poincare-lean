@@ -1,0 +1,27 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pair_lower_block
+@Manifold.Attachment.adjunctionCell_eq_lower_iff : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3} (i : A → B)
+  (φ : A → X),
+  Function.Injective i → ∀ (b : B) (x : X), adjunctionCell i φ b = adjunctionLower φ x ↔ ∃ a, i a = b ∧ φ a = x
+Q13.lean:4:8: error(lean.unknownIdentifier): Unknown identifier `adjunctionCell_eq_lower_iff`
+@adjunction_coherence : ∀ {A : Type u_2} {B : Type u_3} {X : Type u_1} (i : A → B) (φ : A → X) (x : A),
+  adjunctionCell i φ (i x) = adjunctionLower φ (φ x)
+Q13.lean:6:8: error(lean.unknownIdentifier): Unknown identifier `DifferentialGeometry.Topology.Manifold.Attachment.adjunction_coherence`
+Geometric23Cancellation.ReferencePair.φ2 : Handle.StandardHandle 2 3 ≃ₜ ↑Geometric23Cancellation.StandardPair.H2
+Geometric23Cancellation.ReferencePair.φ3 : Handle.StandardHandle 3 2 ≃ₜ ↑Geometric23Cancellation.StandardPair.H3
+@Homeomorph.compactSpace : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  [CompactSpace X] (h : X ≃ₜ Y), CompactSpace Y
+@continuous_adjunctionCell : ∀ {A : Type u_2} {B : Type u_3} [inst : TopologicalSpace B] {X : Type u_1}
+  [inst_1 : TopologicalSpace X] (i : A → B) (φ : A → X), Continuous (adjunctionCell i φ)
+@ActualReferenceFaceUnionProof.toUnion : {L : Type u_1} →
+  {R : Type u_2} → {X : Type u_3} → (a₂ : L → X) → (a₃ : R → X) → L ⊕ R → ↑(Set.range a₂ ∪ Set.range a₃)
+def Poincare4D.ActualReferenceFaceUnionProof.toUnion.{u_1, u_2, u_4} : {L : Type u_1} →
+  {R : Type u_2} → {X : Type u_4} → (a₂ : L → X) → (a₃ : R → X) → L ⊕ R → ↑(Set.range a₂ ∪ Set.range a₃) :=
+fun {L} {R} {X} a₂ a₃ => Sum.elim (fun x => ⟨a₂ x, ⋯⟩) fun y => ⟨a₃ y, ⋯⟩
+@ActualTwoHandleClosedGluingNext.closedWholeCellFaceConclusion : {X K : Type} →
+  [inst : TopologicalSpace X] →
+    (actualCell : K → X) →
+      ↑(Set.range actualCell) ≃ₜ ↑Geometric23Cancellation.StandardPair.H2 →
+        (a₂ : C(ActualReferenceRelativeAdjunction.ReferenceOutgoingFace, X)) →
+          (a₃ : C(ActualReferenceRelativeAdjunction.ReferenceIncomingFace, X)) →
+            ↑(Set.range ⇑a₂ ∪ Set.range ⇑a₃) ≃ₜ ↑ActualReferenceRelativeAdjunction.referenceMarkedFaces → Prop
+### exit=1 reason=None peak=4.38GB time=16.7s

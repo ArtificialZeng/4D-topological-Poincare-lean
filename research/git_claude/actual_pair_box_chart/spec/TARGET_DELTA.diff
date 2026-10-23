@@ -1,0 +1,128 @@
+--- actual_pair_lower_block/source/PairLowerBlockTarget.lean
++++ actual_pair_box_chart/source/PairBoxChartTarget.lean
+@@ -1,4 +1,4 @@
+-import LowerAttachingConfigurationTarget
++import PairLowerBlockTarget
+ 
+ noncomputable section
+ set_option autoImplicit false
+@@ -28,7 +28,7 @@
+   TopologicalSpace.Opens.instChartedSpace
+ 
+ 
+-namespace Poincare4D.ActualPairLowerBlockNext
++namespace Poincare4D.ActualPairBoxChartNext
+ open Poincare4D.ActualMovedWholeThreeHandleNext (OriginalThreeHandleData)
+ open Poincare4D.ActualReferenceRelativeAdjunction
+ open Poincare4D.ActualSameFlowFiveDPullback
+@@ -37,28 +37,23 @@
+ open Poincare4D.ActualTwoHandleClosedGluingNext (closedWholeCellFaceConclusion)
+ open Poincare4D.ActualTwoCriticalComposition Poincare4D.ActualFreeFaceLevelIsotopy
+ 
+-/-- **UNPROVED specification (CL-ACTUAL-PAIR-LOWER-BLOCK, LB-2).** The FROZEN LB-1 target (`a8267d87b`), literally,
+-with TWO retained laws and ONE new conjunct. It holds for EVERY admissible `ψ`.
+-
+-RETAINED (top level): the SAME `H₂` keeps the physical ends exactly as `C₂.homeo` does, and fixes the deep part of
+-the `C₂` lower set. Both come from the SAME strong-N3 call that whole3 replays; LB-1 had discarded them.
+-
+-NEW (inside LB-1's `Gl` scope). Under ONE further explicit premise on the ORIGINAL data — the window
+-`(c₂ − η₂, c₂)` contains no critical value of `g`, `f₀`, `f₁` (`AdjacentGap`) — the lower block exists:
+-- both literal pieces of LB-1's `Lconf` — the 2-handle attaching region `C₂.attaching (face₂)` and the pulled-down
+-  moved points `y₃` — lie on the TOP level `c₂ − δ₂` of the ORIGINAL lower set;
+-- there is a compact `Zlow ⊆ C₂.lowerSet`, away from the ends, with `Ψlow : Zlow ≃ₜ BOX`,
+-  `BOX = slab Base ∩ {‖a‖ ≤ 2, ‖c‖ ≤ 2}`;
+-- `Zlow` is the literal downward collar of `Lconf` along ONE produced ORIGINAL band flow `B` on `[c₂ − δ₂ − εL,
+-  c₂ − δ₂ + εL] ⊆ (c₂ − η₂, c₂)`. `Ψlow (flow y τ) = (base of Gl y, −τ/εL)`, and the level law
+-  `g = c₂ − δ₂ + εL · t` holds on `Zlow`;
+-- `Ψlow` EXTENDS LB-1's `Gl`;
+-- the part of `Zlow` over the OPEN box `{−1 < t, ‖a‖ < 2, ‖c‖ < 2}` is OPEN in the ORIGINAL lower set.
+-
+-No `Ψ` is used; `ψ` and the moved singleton stay premises. No topological regular-neighbourhood theorem is assumed.
+-
+-NOT claimed: the `cp3` transfer, cancellation, the product, or the original theorem. -/
+-def pairLowerBlockTarget : Prop :=
++/-- **UNPROVED specification (CL-ACTUAL-PAIR-BOX-CHART).** The FROZEN LB-2 target (`cbeb05a6a`), literally, plus
++ONE new conjunct inside the GIVEN-`Ψ` branch, right after `G`'s two chart laws. `M`, `Mres`, `Φψ`, `G` are the SAME
++bound witnesses. It holds for EVERY admissible `ψ` and EVERY given isotopy `Ψ` of it.
++
++The lower block is PLACED by the SAME realization: `jlow x = (Φψ (adjunctionLower (C₂.lowerCopy x))).val`. The
++literal `Zlow` of the original `W` is NOT united with the moved cells. For EVERY lower block satisfying LB-2's own laws
++(cut verbatim from the LB-1/LB-2 conjunct; LB-2 produces one under isolation and the window premise):
++- the exact intersections of `jlow (Zlow)`, `j₂` and `j₃` are the model incidences;
++- `Z = jlow (Zlow) ∪ range j₂ ∪ range j₃` is compact, where `j₂`, `j₃` are EXACTLY `G`'s two source maps;
++- `ΨZ : Z ≃ₜ BOX ∪ H2 ∪ H3` is `Ψlow` on `jlow`, `φ2 ∘ Ec₂ ∘ Dtwo.sourceEquiv` on `j₂`, and
++  `φ3 ∘ Ec₃ ∘ Dthree.sourceEquiv` on `j₃`, on EVERY complete original parameter.
++
++No regular-neighbourhood theorem is assumed, and neither is `ΨZ` or any compatibility.
++
++NOT claimed: the restriction of `cp3`, its conjugation, the identity extension, cancellation, the product, or the
++original theorem. -/
++def pairBoxChartTarget : Prop :=
+   ∀ {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+     {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ} {u v : ℝ}
+     {N : Set (CappedCylinder (U:Set P))} (A₀ : OriginalMorseData U g f₀ f₁) (F : JointFamily U g f₀ f₁ u v N)
+@@ -332,7 +327,53 @@
+                                       (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) : StandardPair.Pt)) ∧
+                                   (∀ q : cellSpace F c₃ (.inl p₃),
+                                     (G ⟨(Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val, Or.inr ⟨q, rfl⟩⟩).val =
+-                                      (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt)))) ∧
++                                      (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt)) ∧
++                                  -- NEW (BOX CHART). The SAME `Φψ` PLACES the lower block: `jlow x = Φψ (lower₃ (C₂.lowerCopy x))`. For the
++                                  -- lower block of the SAME LB-1/LB-2 conjunct — EVERY `y₃`, `Gl`, `Zlow`, `Ψlow` with LB-2's own laws, the produced
++                                  -- ones in particular — `Z = jlow (Zlow) ∪ j₂ ∪ j₃` (`j₂`, `j₃` = `G`'s two source maps) is charted onto
++                                  -- `BOX ∪ H2 ∪ H3` on EVERY complete original parameter.
++                                  (∀ y₃ : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base} → C₂.scales.cut.lowerSet,
++                                    (∀ (q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base}) (m : CellBoundary 3) (w : ClosedCell 2)
++                                  (hw : (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2) ∈ Metric.closedBall (0 : E2) (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s)),
++                                (Θ₃.symm ((Fh (m, (handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2))).1, ⟨(handleRadius (F.interior.D p₃.val) * (C₃.scales.cut.d (.inl p₃)).s) • (w : E2), hw⟩)).val = q.val →
++                                  (H₂ (C₂.scales.cut.lowerCopy (y₃ q))).val = a₃ (m,w)) →
++                                    ∀ Gl : (range (fun q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q} => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
++                                  range (fun q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base} => (y₃ q).val) : Set (CappedCylinder (U:Set P))) ≃ₜ
++                                  ((StandardPair.H2 ∪ StandardPair.H3) ∩ slab StandardPair.Base : Set StandardPair.Pt),
++                                    (∀ q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q},
++                                  (Gl ⟨(C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val, Or.inl ⟨q, rfl⟩⟩).val =
++                                    (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q.val)) : StandardPair.Pt)) →
++                                    (∀ q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base},
++                                  (Gl ⟨(y₃ q).val, Or.inr ⟨q, rfl⟩⟩).val =
++                                    (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q.val)) : StandardPair.Pt)) →
++                                    ∀ (Zlow : Set (CappedCylinder (U:Set P))) (Ψlow : Zlow ≃ₜ ({p : StandardPair.Pt | p ∈ slab StandardPair.Base ∧ ‖p.1.1‖ ≤ 2 ∧ ‖p.1.2‖ ≤ 2} : Set StandardPair.Pt))
++                                      (hZlow : Zlow ⊆ C₂.scales.cut.lowerSet),
++                                    (∀ (y : CappedCylinder (U:Set P)) (hy : y ∈ (range (fun q : {q : cellSpace F c₂ (.inl p₂) // onFace F c₂ (.inl p₂) q} => (C₂.scales.cut.attaching ⟨⟨.inl p₂, q.val⟩, q.property⟩).val) ∪
++                                  range (fun q : {q : cellSpace F c₃ (.inl p₃) // onFace F c₃ (.inl p₃) q ∧
++                                  (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt) ∈ slab StandardPair.Base} => (y₃ q).val) : Set (CappedCylinder (U:Set P)))),
++                                      ∃ h : y ∈ Zlow, (Ψlow ⟨y, h⟩).val = (Gl ⟨y, hy⟩).val) →
++                                      -- the EXACT intersections of the three placed pieces
++                                      (∀ (x : Zlow) (q : cellSpace F c₂ (.inl p₂)), (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val = (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩))).val ↔
++                                        (Ψlow x).val = (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) : StandardPair.Pt)) ∧
++                                      (∀ (x : Zlow) (q : cellSpace F c₃ (.inl p₃)), (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val = (Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val ↔
++                                        (Ψlow x).val = (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt)) ∧
++                                      (∀ (q' : cellSpace F c₂ (.inl p₂)) (q : cellSpace F c₃ (.inl p₃)),
++                                        (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q'⟩))).val = (Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val ↔
++                                        (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q')) : StandardPair.Pt) = (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt)) ∧
++                                      IsCompact (range (fun x : Zlow => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val) ∪
++                                      range (fun q : cellSpace F c₂ (.inl p₂) => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩))).val) ∪
++                                      range (fun q : cellSpace F c₃ (.inl p₃) => (Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val) : Set (CappedCylinder (U:Set P))) ∧
++                                      ∃ ΨZ : (range (fun x : Zlow => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val) ∪
++                                      range (fun q : cellSpace F c₂ (.inl p₂) => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩))).val) ∪
++                                      range (fun q : cellSpace F c₃ (.inl p₃) => (Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val) : Set (CappedCylinder (U:Set P))) ≃ₜ
++                                          ({p : StandardPair.Pt | p ∈ slab StandardPair.Base ∧ ‖p.1.1‖ ≤ 2 ∧ ‖p.1.2‖ ≤ 2} ∪ StandardPair.H2 ∪ StandardPair.H3 : Set StandardPair.Pt),
++                                        (∀ x : Zlow, (ΨZ ⟨(Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val, Or.inl (Or.inl ⟨x, rfl⟩)⟩).val = (Ψlow x).val) ∧
++                                        (∀ q : cellSpace F c₂ (.inl p₂), (ΨZ ⟨(Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩))).val, Or.inl (Or.inr ⟨q, rfl⟩)⟩).val = (ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)) : StandardPair.Pt)) ∧
++                                        (∀ q : cellSpace F c₃ (.inl p₃), (ΨZ ⟨(Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val, Or.inr ⟨q, rfl⟩⟩).val = (ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)) : StandardPair.Pt))))) ∧
+             -- EVERY MOVED attaching point of the index-three handle, against EVERY closed ORIGINAL
+             -- `Θ₂` point `(κ₂ N, Kb⁻¹ y)`: the moved incidence IS the fixed reference-face incidence
+             ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+@@ -350,6 +391,6 @@
+                         StandardPair.Pt))))
+ 
+ 
+-end Poincare4D.ActualPairLowerBlockNext
+-
+-#print axioms Poincare4D.ActualPairLowerBlockNext.pairLowerBlockTarget
++end Poincare4D.ActualPairBoxChartNext
++
++#print axioms Poincare4D.ActualPairBoxChartNext.pairBoxChartTarget
