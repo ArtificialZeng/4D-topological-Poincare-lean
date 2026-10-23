@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderInjection.lean:69:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteKinkRetraction.traceContraction (σ (ActualOutsideNormalCylinder.unitTime u)) a0
+in the target expression
+  FiniteKinkPlumbing.localPorts sign (FiniteKinkRetraction.traceContraction (σ (unitTime u)) a0) =
+    FiniteKinkPlumbing.localPorts sign a
+
+n : ℕ
+sign : Fin n → Bool
+b : LocalBoundaryFamily sign
+c : ↑(ActualOutsideNormalCylinder.BoundaryOutside n)
+s t : ↑PositiveTime
+he :
+  FiniteKinkPlumbing.localsInclusion sign (localCylinder sign (b, s)) =
+    FiniteKinkPlumbing.outsideInclusion sign ↑((ActualOutsideNormalCylinder.outsideCylinder n) (c, t))
+a : FiniteKinkPorts.Trace n
+ha : FiniteKinkPlumbing.localPorts sign a = localCylinder sign (b, s)
+hc : FiniteKinkPorts.outsidePort a = ↑((ActualOutsideNormalCylinder.outsideCylinder n) (c, t))
+hane : ↑a.snd.2 ≠ 0
+a0 : FiniteKinkPorts.Trace n
+u : ↑ActualOutsideNormalCylinder.PositiveTime
+_hlabel : a0.fst = a.fst
+_hbase : a0.snd.1 = a.snd.1
+hn : ‖↑a0.snd.2‖ = normalRadius
+htrace : FiniteKinkRetraction.traceContraction (σ (ActualOutsideNormalCylinder.unitTime u)) a0 = a
+b0 : LocalBoundaryFamily sign := ⟨a0.fst.1, ⟨GlobalSelfPlumbing.localPorts (sign a0.fst.1) (a0.fst.2, a0.snd), ⋯⟩⟩
+c0 : ↑(ActualOutsideNormalCylinder.BoundaryOutside n) := ⟨FiniteKinkPorts.outsidePort a0, hn⟩
+⊢ FiniteKinkPlumbing.localPorts sign (FiniteKinkRetraction.traceContraction (σ (unitTime u)) a0) =
+    FiniteKinkPlumbing.localPorts sign a
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderInjection.lean:74:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteKinkRetraction.traceContraction (σ (ActualOutsideNormalCylinder.unitTime u)) a0
+in the target expression
+  FiniteKinkPorts.outsidePort (FiniteKinkRetraction.traceContraction (σ (unitTime u)) a0) =
+    FiniteKinkPorts.outsidePort a
+
+n : ℕ
+sign : Fin n → Bool
+b : LocalBoundaryFamily sign
+c : ↑(ActualOutsideNormalCylinder.BoundaryOutside n)
+s t : ↑PositiveTime
+he :
+  FiniteKinkPlumbing.localsInclusion sign (localCylinder sign (b, s)) =
+    FiniteKinkPlumbing.outsideInclusion sign ↑((ActualOutsideNormalCylinder.outsideCylinder n) (c, t))
+a : FiniteKinkPorts.Trace n
+ha : FiniteKinkPlumbing.localPorts sign a = localCylinder sign (b, s)
+hc : FiniteKinkPorts.outsidePort a = ↑((ActualOutsideNormalCylinder.outsideCylinder n) (c, t))
+hane : ↑a.snd.2 ≠ 0
+a0 : FiniteKinkPorts.Trace n
+u : ↑ActualOutsideNormalCylinder.PositiveTime
+_hlabel : a0.fst = a.fst
+_hbase : a0.snd.1 = a.snd.1
+hn : ‖↑a0.snd.2‖ = normalRadius
+htrace : FiniteKinkRetraction.traceContraction (σ (ActualOutsideNormalCylinder.unitTime u)) a0 = a
+b0 : LocalBoundaryFamily sign := ⟨a0.fst.1, ⟨GlobalSelfPlumbing.localPorts (sign a0.fst.1) (a0.fst.2, a0.snd), ⋯⟩⟩
+c0 : ↑(ActualOutsideNormalCylinder.BoundaryOutside n) := ⟨FiniteKinkPorts.outsidePort a0, hn⟩
+hb0 : localCylinder sign (b0, u) = FiniteKinkPlumbing.localPorts sign a
+⊢ FiniteKinkPorts.outsidePort (FiniteKinkRetraction.traceContraction (σ (unitTime u)) a0) =
+    FiniteKinkPorts.outsidePort a

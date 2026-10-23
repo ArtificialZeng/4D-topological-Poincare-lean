@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderDescent.lean:63:6: error: Tactic `rfl` failed: The left-hand side
+  Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (b, s))
+is not definitionally equal to the right-hand side
+  Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (b, unitTime t'))
+
+case neg
+n : ℕ
+sign : Fin n → Bool
+hinj : Injective (positiveRay sign)
+haway : ∀ (p : ↑(PositiveBoundary sign) × ↑PositiveTime), positiveRay sign p ∉ range ⇑(FiniteKinkCore.coreDisk sign)
+hzero : ∀ (b : ↑(PositiveBoundary sign)) (t : ↑I) (c : ↑(ActualCore sign)), (blockRay sign) (b, t) = ↑c → t = 0
+b : ↑(PositiveBoundary sign)
+s : ↑(Icc 0 1)
+hs : ¬s = 0
+s' : ↑PositiveTime
+hs' : unitTime s' = s
+heS : positiveRay sign (b, s') = (blockRay sign) (b, s)
+t' : ↑PositiveTime
+he : (b, s') = (b, t')
+ht : unitTime t' ≠ 0
+hst : s = unitTime t'
+h : (blockRay sign) (b, s) = (blockRay sign) (b, unitTime t')
+heT : positiveRay sign (b, t') = (blockRay sign) (b, unitTime t')
+⊢ Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (b, s)) =
+    Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (b, unitTime t'))

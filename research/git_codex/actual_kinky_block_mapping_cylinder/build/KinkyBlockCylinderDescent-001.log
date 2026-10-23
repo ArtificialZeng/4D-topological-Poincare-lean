@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderDescent.lean:61:6: error: Tactic `subst` failed: did not find equation for eliminating 'c'
+
+case neg
+n : ℕ
+sign : Fin n → Bool
+hinj : Injective (positiveRay sign)
+haway : ∀ (p : ↑(PositiveBoundary sign) × ↑PositiveTime), positiveRay sign p ∉ range ⇑(FiniteKinkCore.coreDisk sign)
+hzero : ∀ (b : ↑(PositiveBoundary sign)) (t : ↑I) (c : ↑(ActualCore sign)), (blockRay sign) (b, t) = ↑c → t = 0
+b : ↑(PositiveBoundary sign)
+s : ↑(Icc 0 1)
+c : ↑(PositiveBoundary sign)
+t : ↑(Icc 0 1)
+h : (blockRay sign) (b, s) = (blockRay sign) (c, t)
+hs : ¬s = 0
+ht : t ≠ 0
+s' : ↑PositiveTime
+hs' : unitTime s' = s
+heS : positiveRay sign (b, s') = (blockRay sign) (b, s)
+t' : ↑PositiveTime
+ht' : unitTime t' = t
+heT : positiveRay sign (c, t') = (blockRay sign) (c, t)
+he : (b, s') = (c, t')
+hbc : (b, s').1 = (c, t').1
+hst : s = t
+⊢ Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (b, s)) =
+    Quot.mk (adjunctionRel (fun a => (a, 0)) ⇑(blockProjection sign)) (Sum.inl (c, t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderDescent.lean:67:30: error: Type mismatch: After simplification, term
+  h
+ has type
+  (blockRay sign) x = ↑y
+but is expected to have type
+  ↑((blockProjection sign) x.1) = ↑y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderDescent.lean:72:30: error: Type mismatch: After simplification, term
+  Eq.symm h
+ has type
+  (blockRay sign) y = ↑x
+but is expected to have type
+  ↑((blockProjection sign) y.1) = ↑x
