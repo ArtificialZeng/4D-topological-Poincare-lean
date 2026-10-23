@@ -1,3 +1,12 @@
+# Current assignments — 2026-10-23T22:41:37.688513+00:00
+
+- CX-ACTUAL-OUTSIDE-STRIP-IMMERSION SUBMITTEDd48480b97/76ccf1da8, exact original whole strip; do not duplicate.
+- CX-ACTUAL-BOUNDARY-PIECE-IMMERSION SUBMITTED734ef6144/b82e16899.
+- CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES IN_PROGRESS existing Claude-Q; ACKfef929640/freezea783cd097, local/corridor/outside chain probe003 compiled, real command running. Preserve exclusive writer.
+- Root next consumer: combine original local/outside ranks with full affine reparameterization and same-radius diskScale in the exact corrected seam once actual author interface is delivered; then specified framing. No repeated producer or abstract successful seam assumption. Prior provider-limited histories preserved.
+
+---
+
 # Current assignments — 2026-10-23T22:31:53.712097+00:00
 
 - CX-ACTUAL-BOUNDARY-PIECE-IMMERSION SUBMITTED734ef6144/b82e16899; no duplicate.

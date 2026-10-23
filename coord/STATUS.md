@@ -1,3 +1,13 @@
+# Whole original outside strip regularity proved — 2026-10-23T22:41:37.688513+00:00
+
+Codex d48480b97/handoff76ccf1da8, frozen80649708a: original outsidePhysical has injective real derivative for BOTH signs, all t∈[0,1], |u|≤gap/2 and EVERY v; exact original periodic transverse consumer proved. No old radius or map changed, both ports retained. Explicit full-strip Jacobian positive plus phase recovery.6final/ALL35/private0/generated10/union29169/std3/safety/exactRaw/zero warnings; author candidate. Complements original18-piece rank734ef6144/b82e16899.
+
+Claude current original19-piece corrected-seam task: ACKfef929640/freezea783cd097; actual UI compaction complete and running command, local/corridor/outside chains probe003 compiled, full main still being assembled. Correct outside2-2*t accepted inec98e2013. Preserve healthy exclusive author; no duplicated model call.
+
+Full StagePS/Kirby framing, actual Casson moves/geometric duals, infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional actual handle cancellation and SAME-W properproduct, original theorem OPEN. No reliable global workload percentage. No provider-limit retry/account/security change/push. Source evidence codex-desk/research/git_codex/actual_outside_strip_immersion/HANDOFF.md.
+
+---
+
 # Original18-piece immersion rank closed — 2026-10-23T22:31:53.712097+00:00
 
 Codex734ef6144/handoffb82e16899: SAME full original local physical extensions have injective derivative at every point of all18 closed cells, both signs/all3 coordinates/corners.6final/ALL45/private0/generated14/union28223/std3/safety/exactRaw/zero warnings; author candidate. Claudecd9fbf30d/5a869d65b supplies original child corrected-mark smooth lift and physical coordinates, authorALL14/std3.
