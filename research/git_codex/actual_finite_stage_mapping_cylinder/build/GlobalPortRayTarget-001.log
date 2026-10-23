@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/GlobalPortRayTarget.lean:27:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cut sign
+in the target expression
+  ↑((annulusHomeomorph sign W R hscope hr hRW k) p) ∈ Cut sign
+
+n : ℕ
+sign : Fin n → Bool
+W R : Fin n → ℝ
+hscope : ∀ (k : Fin n), univ ×ˢ closedBall 0 (W k) ⊆ originalOpenCoordinates sign k
+hr : ∀ (k : Fin n), ExplicitFiniteGeneratorTubes.radius sign k < R k
+hRW : ∀ (k : Fin n), R k < W k
+k : Fin n
+p : loopCircle × ↑NormalDirection × ↑unitInterval
+⊢ ↑((annulusHomeomorph sign W R hscope hr hRW k) p) ∈ Cut sign
