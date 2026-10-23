@@ -1,0 +1,60 @@
+{
+  "status": "SPEC_ONLY",
+  "nodes": [
+    {
+      "id": "same-lower-adjunction",
+      "state": "AUTHOR_COMPILED_ASSEMBLY_SCOPE_PASS",
+      "sha": "7b417b70d2cefd8a1622747597de01c6d660a424",
+      "retains": [
+        "N5"
+      ]
+    },
+    {
+      "id": "actual-theta2-coordinate-law",
+      "state": "ALREADY_PROVED_BUT_DROPPED_BY_LATER_EXPORT",
+      "source": "CQ/research/git_claude/actual_two_critical_marked_composition/source/CompositionTarget.lean:130-139"
+    },
+    {
+      "id": "whole-original-two-handle-lower",
+      "state": "FROZEN_UNPROVED",
+      "targets": [
+        "Poincare4D.ActualLowerAdjunctionNext.sameOriginalTwoHandleLowerTarget",
+        "Poincare4D.ActualOriginalTwoHandleLowerNext.originalTwoHandleLowerTarget"
+      ],
+      "depends_on": [
+        "same-lower-adjunction",
+        "actual-theta2-coordinate-law"
+      ],
+      "consumer": "actual-lower-relative-extension"
+    },
+    {
+      "id": "pb-whole-cell-open-overlap",
+      "state": "MISSING"
+    },
+    {
+      "id": "actual-lower-relative-extension",
+      "state": "MISSING",
+      "depends_on": [
+        "whole-original-two-handle-lower",
+        "pb-whole-cell-open-overlap"
+      ]
+    },
+    {
+      "id": "vertical-corner-support",
+      "state": "MISSING"
+    },
+    {
+      "id": "same-W-actual-cancellation-product",
+      "state": "MISSING",
+      "depends_on": [
+        "actual-lower-relative-extension",
+        "vertical-corner-support",
+        "N5"
+      ]
+    },
+    {
+      "id": "N5",
+      "state": "EXPLICIT_UNDISCHARGED_PREMISE"
+    }
+  ]
+}
