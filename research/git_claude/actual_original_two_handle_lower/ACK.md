@@ -1,0 +1,31 @@
+# ACK — CL-ACTUAL-ORIGINAL-TWO-HANDLE-LOWER
+
+- **Contract.** Integration `3eb9b1dce712005a9413fc334d64a07852bf268d`, `coord/lead/tasks/CL-ACTUAL-ORIGINAL-TWO-HANDLE-LOWER/TASK.md`. It was received and read by the Claude-Q author.
+- **Spec and review.** Codex-desk `a35ea5e539194cbf2f03ca38b4a5cf8a7477d123` (handoff `73808f654`), `research/git_codex/actual_lower_adjunction_next/`, read only. That directory is clean.
+- **Frozen files.** All are byte-identical in the integration task directory and the review packet:
+  - `OriginalTwoHandleLowerTarget.lean`, sha256 `9a08bb95c2ed4861a25c494db3024adb9a90ef1b54ea8cdfc87c9989ea601411` (review receipt `OriginalTwoHandleLowerTarget-001`);
+  - `OriginalTwoHandleLowerFullTarget.lean`, sha256 `9b014521e0139112b12f30e073ed213d86ca909bdd8710cb30c7b6b213128007` (review receipt `OriginalTwoHandleLowerFullTarget-002`);
+  - `OriginalTwoHandleLowerRawConsumer.lean`, sha256 `94cd0427f0c6ee0b0148fc49ee2eb765cefe13b7a0b038d6ac4332226ef10c24` (review receipt `OriginalTwoHandleLowerRawConsumer-002`).
+- **Both targets are OPEN**: `sameOriginalTwoHandleLowerTarget` and the FULL `originalTwoHandleLowerTarget`.
+- **Consumed, not redone.**
+  - The same lower adjunction `7b417b70d`/`c48c6048d` (review PASS `a35ea5e53`).
+  - The same-flow pullback replay `OriginalFiveDPullback` (`4fba70f19`).
+  - The SAME signed belt disk `Eb` and the SAME reference caps `Ec₂`.
+  - The cut-cell library and the reference pair model.
+- **Scope.** NEW exclusive `research/git_claude/actual_original_two_handle_lower/`, worktree `claude-q`, branch `agent/claude-q`.
+- **Plan.**
+  - **Helper.**
+    - `sourceEquiv` on the WHOLE original `cellSpace F c₂ (.inl p₂)`: the canonical index transports, then the SAME `Eb`. The first coordinate is unchanged.
+    - The outgoing formula comes from the supplied Θ₂ coordinate law and the `Kb` boundary law of `Eb`.
+    - The incoming/outgoing iffs come from the literal `onFace`/`cutFreeFace` and from `Eb` preserving the first coordinate and the second norm.
+    - `actualCellEquiv` is the range of the literal `q ↦ H₂ (cellCopy ⟨.inl p₂, q⟩)`, carried to `H2` by the SAME `φ2 ∘ Ec₂ ∘ sourceEquiv`. It is a homeomorphism from injectivity and compactness, and needs no new global `Continuous g`.
+    - The whole lower square uses the actual adjunction coherence, under the SAME `H₂`.
+  - **Original.**
+    - ONE replay of the accepted `OriginalFiveDPullback` construction, retaining the forward Θ₂ coordinate field that it discarded. Its SAME `B₃` and `HandleSquare` assembly are kept.
+    - At the terminal branch: the SAME old lower footprint by `sameLowerAdjunctionTarget_holds`, then the helper, with the already retained `Eb`/`Ec₂` laws.
+  - The gate compiles the real producer against the frozen raw consumer, with an owned std3/safety audit; every attempt is preserved.
+- **Boundaries.**
+  - The package does NOT assume an arbitrary Θ₂ extends.
+  - It does NOT give compatibility with `pb` on an open overlap.
+  - N5, the global relative extension, the product and cancellation stay OPEN; the inherited N5 singleton stays an explicit premise.
+  - No new success premise. No push, no foreign write, no new model or session, no account/payment/security change.
