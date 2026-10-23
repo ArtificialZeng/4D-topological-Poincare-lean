@@ -1,3 +1,13 @@
+# Actual ownership snapshot — 2026-10-23T02:08:52.775815+00:00
+
+- Root Codex: actual_cleared_stationary_open_germ; generic Core002 and original closed primitive Main002 compiled, full open original assembly pending.
+- New Codex source/open-germ and interior/frontier authors completed and sealed; bounded report checks only in this observation.
+- Claude-Q: CL-ACTUAL-MODEL-FIVED-COLLAR contract2e90a5c61 actually delivered; current UI reading frozen target, two commands and Working; GitACK/source not yet observed. Preserve exclusive actual_model_fived_collar scope.
+- Other Claude, oldC1-C4CLI, DeepSeek: no current new proof activity established; prior results preserved.
+
+Report: coord/milestones/PROGRESS-20261023-100852.md. This supersedes old runtime rows, without changing mathematical task status.
+
+---
 # Actual ownership snapshot — 2026-10-23T01:39:39.760138+00:00
 
 - Root Codex: actual_halfdisk_lens_coordinates; actual Core003/Geometry002/Consumer002/Regularity001 compiled, final raw/gate/seal pending. User progress report handled in parallel with preserved authors.
