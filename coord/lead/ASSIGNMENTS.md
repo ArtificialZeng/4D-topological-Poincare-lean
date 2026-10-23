@@ -1,3 +1,15 @@
+# Current exclusive assignments — 2026-10-23T03:54:40.403129+00:00
+
+- Codex root: actual_local_circular_band_pair; precise local-domain circular pair and full4D corner patch, target frozen; Core not complete.
+- Codex local_stationary_chart: actual_original_moving_source_chart; actual right-side source chart, strong inverse formula; Core compiling, final gate pending.
+- Codex relative_three_stage_next: actual_original_signed_corner_coordinates; exact frozen f3da447be signed-coordinate producer, not arbitrary positive orientation premise.
+- Codex original_clearing_milestone_review: b22746c6b complete; not currently an additional proof author.
+- Claude-Q: CL-ACTUAL-SAME-LOWER-ADJUNCTION-FOOTPRINT, exclusive research/git_claude/actual_same_lower_adjunction_footprint/. Actual native session delivery and responding confirmed; GitACK pending. Previous4fba proof complete.
+- DeepSeek/oldCLI: no new proof activity observed; no duplicate writers launched.
+
+This supersedes older runtime rows, preserves all WIP. Original theorem incomplete. Report coord/milestones/PROGRESS-20261023-035440Z.md.
+
+---
 # Current exclusive assignments — 2026-10-23T03:31:50.632279+00:00
 
 - Codex root: actual_native_physical_stationary_band. Target001 actual exit0; Core001 exit0 with one deprecated-name warning, Core002 removing that warning is now running. SAME arbitrary D native physical chart, not corner agreement.
