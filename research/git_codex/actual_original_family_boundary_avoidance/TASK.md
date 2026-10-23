@@ -1,0 +1,7 @@
+# CX-ACTUAL-ORIGINAL-FAMILY-BOUNDARY-AVOIDANCE
+
+Codex A owns only this scope. Consume 5dc93b0f originalProtectedTargetCurveAvoidanceTarget_holds on each fixed original TubeArcData/WholeCollar/F/N/ProtectedGenericDisk in a finite family. Retain SAME original arcs and C/F/N, obtain open frontier agreement and whole closed-lens avoidance of every OTHER actual target boundary, including the new family's unchanged boundaries. Export the converse boundary-versus-other-full-disk separation used by q-other.
+
+The original pairwise boundary separation is allowed in the fixed-family contract. A second direct consumer must actually call SmoothSignedWhitneyBoundaries.smoothSignedBoundaryTarget_holds on its original raw signed input, retain all its original mate/lifted-arcs/fillings output, and apply the family construction to every supplied SAME-arc TubeArcData disk family. It may not add successful separation as an input. The same existing globally smooth left/right extensions cover the original boundary exactly on [0,1]; no piecewise closed curve is assumed smooth.
+
+Read consumer a5afa4b9 NativeProtectedFamilyTarget. Full FamilyPosition, finite cross-intersections, exceptional point regularity/injectivity and mixed no-triples remain separate geometry; this packet discharges other-boundary separation and its q-other consequence, not embedded Whitney/DET. No supplier edits or rebuild, no new models. Freeze before Core, bounded official Lean/raw/all-owned std3/safety. Shared Git staging requires root's exclusive window.
