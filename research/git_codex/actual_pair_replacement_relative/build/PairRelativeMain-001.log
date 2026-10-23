@@ -1,0 +1,1352 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_pair_replacement_relative/source/PairRelativeMain.lean:82:16: error(lean.unknownIdentifier): Unknown constant `Homeomorph.trans_symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_pair_replacement_relative/source/PairRelativeMain.lean:82:4: error: Type mismatch: After simplification, term
+  hMi (H₂ z)
+ has type
+  ↑(Mres.symm (H₂ z)) = M.symm ↑(H₂ z)
+but is expected to have type
+  ↑(H₂ ((H₂.trans (Mres.trans H₂.symm)).symm z)) = M.symm ↑(H₂ z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_pair_replacement_relative/source/PairRelativeMain.lean:90:8: error: invalid 'by' tactic, expected type has not been provided
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_pair_replacement_relative/source/PairRelativeMain.lean:100:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Φψ (adjunctionCell C₃.scales.cut.inclusion (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ?b)
+in the target expression
+  (fun q =>
+        ↑(Φψ
+            (adjunctionCell C₃.scales.cut.inclusion
+              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)))
+      q ∉
+    E
+
+case inr
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+A₀ : OriginalMorseData U g f₀ f₁
+F : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+c₂ : ℝ
+hc₂ : c₂ ∈ allCriticalValues F
+c₃ : ℝ
+hc₃ : c₃ ∈ allCriticalValues F
+G : AdjacentGap U g f₀ f₁ c₂ c₃
+p₂ : InteriorAt c₂
+hk2 : F.interior.k ↑p₂ = 2
+hdome : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 < c₃
+p₃ : InteriorAt c₃
+hk3 : F.interior.k ↑p₃ = 3
+η₂ : ℝ
+hη₂ : 0 < η₂
+η₃ : ℝ
+hη₃ : 0 < η₃
+C₂ : CommonCrossing F c₂ η₂
+C₃ : CommonCrossing F c₃ (min η₃ (c₃ - (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)))
+H₂ : C₂.scales.cut.adjunction ≃ₜ ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}
+lo₃ hi₃ : ℝ
+R₃ : RegularBand U g lo₃ hi₃
+B₃ : SmoothTransportFamily U g ⋯ lo₃ hi₃ R₃
+L : C₂.scales.cut.adjunction ≃ₜ ↑C₃.scales.cut.lowerSet
+Θ₂ : ↑(cutFreeFace F c₂ p₂) ≃ₜ ↑(Metric.closedBall 0 √(3 * C₂.scales.b / 4)) × CellBoundary (5 - 2)
+Θ₃ :
+  ↑(incomingFace F c₃ p₃) ≃ₜ
+    CellBoundary 3 × ↑(Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+hs : c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ∈ Icc lo₃ hi₃
+ε₃ : ℝ
+Φ :
+  DifferentialGeometry.Topology.AdjunctionSpace C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ≃ₜ
+    Morse.SublevelSpace g (c₃ + C₃.scales.b / 4)
+r1 :
+  ∀ (q : ↑(incomingFace F c₃ p₃)),
+    ↑(Θ₃ q).1 = (negTransport3 hk3) ↑(↑q).1 ∧
+      ↑(Θ₃ q).2 = (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • (posTransport3 hk3) ↑(↑q).2
+r2 :
+  ∀ (w : CellBoundary 3 × ↑(Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))),
+    ↑(↑(Θ₃.symm w)).1 = (negTransport3 hk3).symm ↑w.1 ∧
+      ↑(↑(Θ₃.symm w)).2 =
+        (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)⁻¹ • (posTransport3 hk3).symm ↑w.2
+r3 : 0 < ε₃
+r4 : lo₃ < c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃
+r5 : c₃ - C₃.scales.cut.δ < hi₃
+r6 :
+  ∀ (y : ↑C₃.scales.cut.lowerSet),
+    ↑(H₂ (L.symm y)) =
+      B₃.dynamics.flow (↑y)
+        (g ↑y - collarDrop (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ) (g ↑y))
+r7 :
+  ∀ (z : C₂.scales.cut.adjunction),
+    (↑(H₂ z) ∈ range ⇑(bottom ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑(H₂ z) ∈ range ⇑(top ↑U) ↔ ↑(C₂.homeo z) ∈ range ⇑(top ↑U))
+r8 : ∀ (x : ↑C₂.scales.cut.lowerSet), g ↑x ≤ c₂ - C₂.scales.b → ↑(H₂ (C₂.scales.cut.lowerCopy x)) = ↑x
+r9 :
+  ∀ (b : C₃.scales.cut.cells),
+    Φ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b) =
+      C₃.homeo (C₃.scales.cut.cellCopy b)
+r10 :
+  ∀ (z : C₂.scales.cut.adjunction),
+    Φ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) z) = C₃.homeo (C₃.scales.cut.lowerCopy (L z))
+Os : Opens (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+Ts : NormalSphereProduct (9 / 8 * handleRadius (indexThreeChart F p₃ hk3)) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Os
+h0 : ‖0‖ < 9 / 8 * handleRadius (indexThreeChart F p₃ hk3)
+h02 : ‖0‖ < handleRadius (indexTwoChart F p₂ hk2)
+hmeet :
+  ∀ (y₀ m₀ : CellBoundary 3)
+    (h₀ :
+      normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+          (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y₀ =
+        ↑(Ts (⟨0, h0⟩, m₀))),
+    MeetTransverseAt
+        (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+          (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩)
+        (fun m => ↑(Ts (⟨0, h0⟩, m))) y₀ m₀ h₀ →
+      ∀
+        (ψ :
+          FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+            FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+        (∃ K, IsCompact K ∧ ∀ x ∉ K, ψ x = x) →
+          (∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+              ↑x ∈ range ⇑(bottom ↑U) ∨ ↑x ∈ range ⇑(top ↑U) → ψ x = x) →
+            (∃ O, IsOpen[instTopologicalSpaceSubtype] O ∧ ↑(Ts (⟨0, h0⟩, m₀)) ∈ O ∧ ∀ x ∈ O, ψ x = x) →
+              (∀ (y m : CellBoundary 3),
+                  normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+                        (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y =
+                      ψ ↑(Ts (⟨0, h0⟩, m)) →
+                    y = y₀ ∧ m = m₀) →
+                ∃ ξ Γ R e₂ e₃ Fh Ehκ negative ell Kb Eb Hc Kc₂ Kc₃ Ec₂ Ec₃,
+                  signedBeltDiskLaws ξ (normalBlock (↑Γ.toPartialEquiv) 0) e₃ negative ell Kb Eb ∧
+                    (∀ (q : CellBoundary 3 × E2), (Fh q).2 = q.2) ∧
+                      (∀ (q : StandardHandle 3 2), (Ehκ q).2 = q.2) ∧
+                        (∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                            Ehκ (cellBoundaryInclusion 3 m, w) =
+                              (cellBoundaryInclusion 3
+                                  (Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                                w)) ∧
+                          Metric.closedBall 0 e₂ ⊆ R.target ∧
+                            referenceCapLaws
+                                (normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m)))
+                                  ⋯)
+                                ξ R ell e₂ Kc₂ Kc₃ ∧
+                              wholeHandleCapLaws Kc₂ Kc₃ Ec₂ Ec₃ ∧
+                                Hc 0 = Homeomorph.refl ↑(CappedCylinder ↑U) ∧
+                                  (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y) ∧
+                                    (∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)),
+                                        y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → (Hc t) y = y) ∧
+                                      (∃ a₂ a₃,
+                                          (∀ (Nn : ClosedCell 2) (y : CellBoundary 3),
+                                              ∃ (hκ :
+                                                √(3 * C₂.scales.b / 4) • ↑Nn ∈
+                                                  Metric.closedBall 0 √(3 * C₂.scales.b / 4)),
+                                                a₂ (Nn, y) =
+                                                  ↑(H₂
+                                                      (C₂.scales.cut.cellCopy
+                                                        ⟨Sum.inl p₂, ↑(Θ₂.symm (⟨⋯ • ⋯, hκ⟩, Kb.symm y))⟩))) ∧
+                                            (∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                                                ∃ (hw :
+                                                  (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                      ↑w ∈
+                                                    Metric.closedBall 0
+                                                      (handleRadius (F.interior.D ↑p₃) *
+                                                        (C₃.scales.cut.d (Sum.inl p₃)).s))
+                                                  (h :
+                                                  C₃.scales.cut.allCellMap
+                                                      ⟨Sum.inl p₃, ↑(Θ₃.symm ((Fh ⋯).1, ⟨⋯ • ⋯, hw⟩))⟩ ∈
+                                                    C₃.scales.cut.lowerSet)
+                                                  (hlev :
+                                                  g ↑(H₂ (L.symm ⟨⋯.allCellMap ⋯, h⟩)) =
+                                                    c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2),
+                                                  a₃ (m, w) = (Hc 1) ↑(ψ ⟨↑(H₂ ⋯), hlev⟩)) ∧
+                                              (∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                                                  ∃ mE,
+                                                    Ehκ (cellBoundaryInclusion 3 m, w) =
+                                                        (cellBoundaryInclusion 3 mE, w) ∧
+                                                      ∃ (hw :
+                                                        (handleRadius (F.interior.D ↑p₃) * (⋯.cut.d (Sum.inl p₃)).s) •
+                                                            ↑w ∈
+                                                          Metric.closedBall 0
+                                                            (handleRadius (F.interior.D ↑p₃) *
+                                                              (⋯.cut.d (Sum.inl p₃)).s))
+                                                        (h :
+                                                        C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(⋯ ⋯)⟩ ∈
+                                                          C₃.scales.cut.lowerSet)
+                                                        (hlev : g ↑(H₂ ⋯) = c₂ + ⋯ ^ 2 / 2),
+                                                        a₃ (m, w) = (Hc 1) ↑(ψ ⋯)) ∧
+                                                ∃ Q,
+                                                  (∀ (p : ReferenceOutgoingFace),
+                                                      ↑(Q ⟨a₂ p, ⋯⟩) =
+                                                        ↑(ReferencePair.φ2 (Ec₂ (p.1, cellBoundaryInclusion 3 p.2)))) ∧
+                                                    (∀ (p : ReferenceIncomingFace),
+                                                        ↑(Q ⟨a₃ p, ⋯⟩) =
+                                                          ↑(ReferencePair.φ3
+                                                              (Ec₃
+                                                                (cellBoundaryInclusion 3 p.1,
+                                                                  signedClosedParameter negative p.2)))) ∧
+                                                      ActualTwoFaceParameter F c₂ p₂ hk2 (√(3 * C₂.scales.b / 4)) Θ₂ ∧
+                                                        ∃ Dtwo,
+                                                          (∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+                                                              g ↑⋯ = c₂ + ⋯ / 2 ↔ q ∈ cutFreeFace F c₂ p₂) ∧
+                                                            (∀ (q : cellSpace F c₂ (Sum.inl p₂)) (m : CellBoundary 3)
+                                                                (w : ClosedCell 2), ⋯ ↔ ⋯) ∧
+                                                              closedWholeCellFaceConclusion (fun q => ↑⋯)
+                                                                  Dtwo.actualCellEquiv a₂ a₃ Q ∧
+                                                                ∃ Dthree, (∀ (m : CellBoundary 3), ⋯) ∧ ⋯ ∧ ⋯) ∧
+                                        ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+                                          ∃ (hw :
+                                            (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+                                              Metric.closedBall 0
+                                                (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+                                            (h :
+                                            C₃.scales.cut.allCellMap
+                                                ⟨Sum.inl p₃,
+                                                  ↑(Θ₃.symm
+                                                      ((Fh (m, (handleRadius ⋯ * ⋯.s) • ↑w)).1,
+                                                        ⟨(handleRadius (F.interior.D ↑p₃) * (⋯.cut.d (Sum.inl p₃)).s) •
+                                                            ↑w,
+                                                          hw⟩))⟩ ∈
+                                              C₃.scales.cut.lowerSet)
+                                            (hlev :
+                                            g
+                                                ↑(H₂
+                                                    (L.symm
+                                                      ⟨C₃.scales.cut.allCellMap ⟨Sum.inl p₃, ↑(Θ₃.symm (⋯, ⋯))⟩, h⟩)) =
+                                              c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2),
+                                            ∀ (Nn : ClosedCell 2) (y : CellBoundary 3),
+                                              ∃ (hκ :
+                                                √(3 * C₂.scales.b / 4) • ↑Nn ∈
+                                                  Metric.closedBall 0 √(3 * C₂.scales.b / 4)),
+                                                (Hc 1) ↑(ψ ⟨↑(H₂ ⋯), hlev⟩) =
+                                                    ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(⋯ ⋯)⟩)) ↔
+                                                  ↑(ReferencePair.φ2 (Ec₂ (Nn, cellBoundaryInclusion 3 y))) =
+                                                    ↑(ReferencePair.φ3
+                                                        (Ec₃
+                                                          (cellBoundaryInclusion 3 m,
+                                                            signedClosedParameter negative w)))
+y₀ m₀ : CellBoundary 3
+h₀ :
+  normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y₀ =
+    ↑(Ts (⟨0, h0⟩, m₀))
+ht :
+  MeetTransverseAt
+    (normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+      (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩)
+    (fun m => ↑(Ts (⟨0, h0⟩, m))) y₀ m₀ h₀
+ψ :
+  FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+    FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+hK✝ : ∃ K, IsCompact K ∧ ∀ x ∉ K, ψ x = x
+hE :
+  ∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    ↑x ∈ range ⇑(bottom ↑U) ∨ ↑x ∈ range ⇑(top ↑U) → ψ x = x
+hO : ∃ O, IsOpen[instTopologicalSpaceSubtype] O ∧ ↑(Ts (⟨0, h0⟩, m₀)) ∈ O ∧ ∀ x ∈ O, ψ x = x
+hU :
+  ∀ (y m : CellBoundary 3),
+    normalSlice (beltTubeOpen U g (indexTwoChart F p₂ hk2))
+          (actualIndexTwoBeltTubeDiffeomorph U g ⋯ (indexTwoChart F p₂ hk2) ⋯ ⋯ ⋯) ⟨0, h02⟩ y =
+        ψ ↑(Ts (⟨0, h0⟩, m)) →
+      y = y₀ ∧ m = m₀
+ξ : PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2) (CellBoundary 3) E2 ∞
+Γ : PartialDiffeomorph 𝓘(ℝ, E2 × E2) 𝓘(ℝ, E2 × E2) (E2 × E2) (E2 × E2) ∞
+R :
+  PartialDiffeomorph 𝓘(ℝ, E2) 𝓘(ℝ, E2)
+    (↥(normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) ⋯)) E2 ∞
+e₂ e₃ : ℝ
+Fh : CellBoundary 3 × E2 ≃ₜ CellBoundary 3 × E2
+Ehκ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2
+negative : Bool
+ell : ℝ
+Kb : CellBoundary 3 ≃ₜ CellBoundary 3
+Eb : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Hc : ℝ → ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+Kc₂ Kc₃ : CellBoundary 3 ≃ₜ CellBoundary 3
+Ec₂ : StandardHandle 2 3 ≃ₜ StandardHandle 2 3
+Ec₃ : StandardHandle 3 2 ≃ₜ StandardHandle 3 2
+hsb : signedBeltDiskLaws ξ (normalBlock (↑Γ.toPartialEquiv) 0) e₃ negative ell Kb Eb
+hF2 : ∀ (q : CellBoundary 3 × E2), (Fh q).2 = q.2
+hE2 : ∀ (q : StandardHandle 3 2), (Ehκ q).2 = q.2
+hEatt :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+    Ehκ (cellBoundaryInclusion 3 m, w) =
+      (cellBoundaryInclusion 3 (Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1, w)
+hRt : Metric.closedBall 0 e₂ ⊆ R.target
+hcap :
+  referenceCapLaws (normalDomain (beltTubeOpen U g (indexTwoChart F p₂ hk2)) (fun m => ↑(Ts (⟨0, h0⟩, m))) ⋯) ξ R ell e₂
+    Kc₂ Kc₃
+hwh : wholeHandleCapLaws Kc₂ Kc₃ Ec₂ Ec₃
+hH0 : Hc 0 = Homeomorph.refl ↑(CappedCylinder ↑U)
+hg : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), g ((Hc t) y) = g y
+hends' : ∀ (t : ℝ) (y : ↑(CappedCylinder ↑U)), y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → (Hc t) y = y
+hinc :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+    ∃ (hw :
+      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+        Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+      (h :
+      C₃.scales.cut.allCellMap
+          ⟨Sum.inl p₃,
+            ↑(Θ₃.symm
+                ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                  ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩ ∈
+        C₃.scales.cut.lowerSet)
+      (hlev :
+      g
+          ↑(H₂
+              (L.symm
+                ⟨C₃.scales.cut.allCellMap
+                    ⟨Sum.inl p₃,
+                      ↑(Θ₃.symm
+                          ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                            ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩,
+                  h⟩)) =
+        c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2),
+      ∀ (Nn : ClosedCell 2) (y : CellBoundary 3),
+        ∃ (hκ : √(3 * C₂.scales.b / 4) • ↑Nn ∈ Metric.closedBall 0 √(3 * C₂.scales.b / 4)),
+          (Hc 1)
+                ↑(ψ
+                    ⟨↑(H₂
+                          (L.symm
+                            ⟨C₃.scales.cut.allCellMap
+                                ⟨Sum.inl p₃,
+                                  ↑(Θ₃.symm
+                                      ((Fh
+                                            (m,
+                                              (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                ↑w)).1,
+                                        ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w,
+                                          hw⟩))⟩,
+                              h⟩)),
+                      hlev⟩) =
+              ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(Θ₂.symm (⟨√(3 * C₂.scales.b / 4) • ↑Nn, hκ⟩, Kb.symm y))⟩)) ↔
+            ↑(ReferencePair.φ2 (Ec₂ (Nn, cellBoundaryInclusion 3 y))) =
+              ↑(ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 m, signedClosedParameter negative w)))
+a₂ : C(ReferenceOutgoingFace, ↑(CappedCylinder ↑U))
+a₃ : C(ReferenceIncomingFace, ↑(CappedCylinder ↑U))
+law2 :
+  ∀ (Nn : ClosedCell 2) (y : CellBoundary 3),
+    ∃ (hκ : √(3 * C₂.scales.b / 4) • ↑Nn ∈ Metric.closedBall 0 √(3 * C₂.scales.b / 4)),
+      a₂ (Nn, y) =
+        ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, ↑(Θ₂.symm (⟨√(3 * C₂.scales.b / 4) • ↑Nn, hκ⟩, Kb.symm y))⟩))
+law3 :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+    ∃ (hw :
+      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+        Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+      (h :
+      C₃.scales.cut.allCellMap
+          ⟨Sum.inl p₃,
+            ↑(Θ₃.symm
+                ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                  ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩ ∈
+        C₃.scales.cut.lowerSet)
+      (hlev :
+      g
+          ↑(H₂
+              (L.symm
+                ⟨C₃.scales.cut.allCellMap
+                    ⟨Sum.inl p₃,
+                      ↑(Θ₃.symm
+                          ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                            ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩,
+                  h⟩)) =
+        c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2),
+      a₃ (m, w) =
+        (Hc 1)
+          ↑(ψ
+              ⟨↑(H₂
+                    (L.symm
+                      ⟨C₃.scales.cut.allCellMap
+                          ⟨Sum.inl p₃,
+                            ↑(Θ₃.symm
+                                ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                                  ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩,
+                        h⟩)),
+                hlev⟩)
+hsq :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+    ∃ mE,
+      Ehκ (cellBoundaryInclusion 3 m, w) = (cellBoundaryInclusion 3 mE, w) ∧
+        ∃ (hw :
+          (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+            Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s))
+          (h :
+          C₃.scales.cut.allCellMap
+              ⟨Sum.inl p₃,
+                ↑(Θ₃.symm (mE, ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩ ∈
+            C₃.scales.cut.lowerSet)
+          (hlev :
+          g
+              ↑(H₂
+                  (L.symm
+                    ⟨C₃.scales.cut.allCellMap
+                        ⟨Sum.inl p₃,
+                          ↑(Θ₃.symm
+                              (mE, ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩,
+                      h⟩)) =
+            c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2),
+          a₃ (m, w) =
+            (Hc 1)
+              ↑(ψ
+                  ⟨↑(H₂
+                        (L.symm
+                          ⟨C₃.scales.cut.allCellMap
+                              ⟨Sum.inl p₃,
+                                ↑(Θ₃.symm
+                                    (mE,
+                                      ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w,
+                                        hw⟩))⟩,
+                            h⟩)),
+                    hlev⟩)
+Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces
+hQ2 : ∀ (p : ReferenceOutgoingFace), ↑(Q ⟨a₂ p, ⋯⟩) = ↑(ReferencePair.φ2 (Ec₂ (p.1, cellBoundaryInclusion 3 p.2)))
+hQ3 :
+  ∀ (p : ReferenceIncomingFace),
+    ↑(Q ⟨a₃ p, ⋯⟩) = ↑(ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 p.1, signedClosedParameter negative p.2)))
+hΘ : ActualTwoFaceParameter F c₂ p₂ hk2 (√(3 * C₂.scales.b / 4)) Θ₂
+Dtwo : OriginalTwoHandleLowerData C₂ H₂ p₂ hk2 Θ₂ Kb Eb Ec₂
+hTop :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+    g ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)) = c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 ↔
+      q ∈ cutFreeFace F c₂ p₂
+hInc :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)) (m : CellBoundary 3) (w : ClosedCell 2),
+    ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)) = a₃ (m, w) ↔
+      ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q))) =
+        ↑(ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 m, signedClosedParameter negative w)))
+hglue :
+  closedWholeCellFaceConclusion (fun q => ↑(H₂ (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))) Dtwo.actualCellEquiv a₂ a₃ Q
+Dthree : OriginalThreeHandleData C₃ p₃ hk3 Θ₃ Fh Ehκ negative Ec₃
+hsq3 :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2)
+    (hw :
+      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+        Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+    ↑(ReferencePair.φ3
+          (Ec₃
+            (Dthree.sourceEquiv
+              ↑(Θ₃.symm
+                  ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                    ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))))) =
+      ↑(Q ⟨a₃ (m, w), ⋯⟩)
+hbase :
+  ∀ (q : cellSpace F c₃ (Sum.inl p₃)) (hq : onFace F c₃ (Sum.inl p₃) q),
+    ↑(C₃.scales.cut.attaching ⟨⟨Sum.inl p₃, q⟩, hq⟩) = C₃.scales.cut.allCellMap ⟨Sum.inl p₃, q⟩ ∧
+      ↑(H₂ (L.symm (C₃.scales.cut.attaching ⟨⟨Sum.inl p₃, q⟩, hq⟩))) =
+          B₃.dynamics.flow (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, q⟩)
+            (g (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, q⟩) -
+              collarDrop (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ε₃ (c₃ - C₃.scales.cut.δ)
+                (g (C₃.scales.cut.allCellMap ⟨Sum.inl p₃, q⟩))) ∧
+        Φ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩) =
+          C₃.homeo (C₃.scales.cut.lowerCopy (C₃.scales.cut.attaching ⟨⟨Sum.inl p₃, q⟩, hq⟩))
+hlb :
+  (∀ (i : Index F c₂), i = Sum.inl p₂) →
+    ∃ y₃,
+      (∀
+          (q :
+            { q //
+              onFace F c₃ (Sum.inl p₃) q ∧ ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base })
+          (m : CellBoundary 3) (w : ClosedCell 2)
+          (hw :
+            (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+              Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+          ↑(Θ₃.symm
+                  ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                    ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩)) =
+              ↑q →
+            ↑(H₂ (C₂.scales.cut.lowerCopy (y₃ q))) = a₃ (m, w)) ∧
+        (∀ (q : { q // onFace F c₂ (Sum.inl p₂) q })
+            (q₃ :
+              { q //
+                onFace F c₃ (Sum.inl p₃) q ∧
+                  ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base }),
+            ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩) = ↑(y₃ q₃) ↔
+              ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv ↑q))) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv ↑q₃)))) ∧
+          ∃ Gl,
+            (∀ (q : { q // onFace F c₂ (Sum.inl p₂) q }),
+                ↑(Gl ⟨↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩), ⋯⟩) =
+                  ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv ↑q)))) ∧
+              (∀
+                  (q :
+                    { q //
+                      onFace F c₃ (Sum.inl p₃) q ∧
+                        ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base }),
+                  ↑(Gl ⟨↑(y₃ q), ⋯⟩) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv ↑q)))) ∧
+                (AdjacentGap U g f₀ f₁ (c₂ - η₂) c₂ →
+                  (∀ (q : { q // onFace F c₂ (Sum.inl p₂) q }),
+                      g ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩) = c₂ - C₂.scales.cut.δ) ∧
+                    (∀
+                        (q :
+                          { q //
+                            onFace F c₃ (Sum.inl p₃) q ∧
+                              ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base }),
+                        g ↑(y₃ q) = c₂ - C₂.scales.cut.δ) ∧
+                      ∃ lo hi,
+                        ∃ (R : RegularBand U g lo hi),
+                          ∃ B εL Zlow Ψlow,
+                            c₂ - η₂ < lo ∧
+                              lo = c₂ - C₂.scales.cut.δ - εL ∧
+                                0 < εL ∧
+                                  hi = c₂ - C₂.scales.cut.δ + εL ∧
+                                    hi < c₂ ∧
+                                      Zlow ⊆ C₂.scales.cut.lowerSet ∧
+                                        IsCompact Zlow ∧
+                                          (∀ x ∈ Zlow, x ∉ range ⇑(bottom ↑U) ∧ x ∉ range ⇑(top ↑U)) ∧
+                                            (∀ (x : ↑Zlow), g ↑x = c₂ - C₂.scales.cut.δ + εL * (↑(Ψlow x)).2) ∧
+                                              (∀ (y : ↑(CappedCylinder ↑U))
+                                                  (hy :
+                                                    y ∈
+                                                      (range fun q =>
+                                                          ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪
+                                                        range fun q => ↑(y₃ q)),
+                                                  ∀ τ ∈ Icc 0 εL,
+                                                    ∃ (h : B.dynamics.flow y τ ∈ Zlow),
+                                                      ↑(Ψlow ⟨B.dynamics.flow y τ, h⟩) = ((↑(Gl ⟨y, hy⟩)).1, -τ / εL)) ∧
+                                                (∀ (y : ↑(CappedCylinder ↑U))
+                                                    (hy :
+                                                      y ∈
+                                                        (range fun q =>
+                                                            ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪
+                                                          range fun q => ↑(y₃ q)),
+                                                    ∃ (h : y ∈ Zlow), ↑(Ψlow ⟨y, h⟩) = ↑(Gl ⟨y, hy⟩)) ∧
+                                                  ∃ O,
+                                                    IsOpen[instTopologicalSpaceSubtype] O ∧
+                                                      ∀ (x : ↑(CappedCylinder ↑U)),
+                                                        x ∈ O ∧ g x ≤ c₂ - C₂.scales.cut.δ ↔
+                                                          ∃ (h : x ∈ Zlow),
+                                                            -1 < (↑(Ψlow ⟨x, h⟩)).2 ∧
+                                                              ‖(↑(Ψlow ⟨x, h⟩)).1.1‖ < 2 ∧ ‖(↑(Ψlow ⟨x, h⟩)).1.2‖ < 2)
+hmoved :
+  ∀
+    (Ψ :
+      ℝ →
+        FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+          FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+    Ψ 0 = Homeomorph.refl (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)) →
+      Ψ 1 = ψ →
+        (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Ψ z.1) z.2) →
+          (Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Ψ z.1).symm z.2) →
+            (∃ K,
+                IsCompact K ∧
+                  (∀ x ∈ K, ↑x ∉ range ⇑(bottom ↑U) ∧ ↑x ∉ range ⇑(top ↑U)) ∧ ∀ (t : ℝ), ∀ x ∉ K, (Ψ t) x = x) →
+              ∃ M Mres,
+                (∀ (y : ↑(CappedCylinder ↑U)), g (M y) = g y) ∧
+                  (∀ (y : ↑(CappedCylinder ↑U)), y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → M y = y) ∧
+                    (∀ (z : ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}), ↑(Mres z) = M ↑z) ∧
+                      (∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)),
+                          M ↑x = (Hc 1) ↑(ψ x)) ∧
+                        (∃ Z,
+                            IsCompact Z ∧
+                              (∀ y ∉ Z, M y = y ∧ M.symm y = y) ∧
+                                ∀ y ∈ Z,
+                                  c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < g y ∧
+                                    g y < c₃ - C₃.scales.cut.δ) ∧
+                          ∃ Φψ,
+                            (∀ (b : C₃.scales.cut.cells),
+                                Φψ
+                                    (adjunctionCell C₃.scales.cut.inclusion
+                                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) b) =
+                                  Φ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b)) ∧
+                              (∀ (z : C₂.scales.cut.adjunction),
+                                  Φψ
+                                      (adjunctionLower
+                                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) z) =
+                                    Φ
+                                      (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching)
+                                        ((H₂.trans (Mres.trans H₂.symm)).symm z))) ∧
+                                (∀ (m : CellBoundary 3) (w : ClosedCell 2)
+                                    (hw :
+                                      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+                                        Metric.closedBall 0
+                                          (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+                                    ↑(H₂
+                                          ((⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                            ⟨⟨Sum.inl p₃,
+                                                ↑(Θ₃.symm
+                                                    ((Fh
+                                                          (m,
+                                                            (handleRadius (F.interior.D ↑p₃) *
+                                                                (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                              ↑w)).1,
+                                                      ⟨(handleRadius (F.interior.D ↑p₃) *
+                                                            (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                          ↑w,
+                                                        hw⟩))⟩,
+                                              ⋯⟩)) =
+                                      a₃ (m, w)) ∧
+                                  ∃ G,
+                                    (∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+                                        ↑(G
+                                              ⟨↑(Φψ
+                                                    (adjunctionLower
+                                                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                        ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                      (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))),
+                                                ⋯⟩) =
+                                          ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))) ∧
+                                      (∀ (q : cellSpace F c₃ (Sum.inl p₃)),
+                                          ↑(G
+                                                ⟨↑(Φψ
+                                                      (adjunctionCell C₃.scales.cut.inclusion
+                                                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                          ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                        ⟨Sum.inl p₃, q⟩)),
+                                                  ⋯⟩) =
+                                            ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                        ((∀ (i : Index F c₂), i = Sum.inl p₂) →
+                                          AdjacentGap U g f₀ f₁ (c₂ - η₂) c₂ →
+                                            ∃ y₃,
+                                              (∀
+                                                  (q :
+                                                    { q //
+                                                      onFace F c₃ (Sum.inl p₃) q ∧
+                                                        ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈
+                                                          slab StandardPair.Base })
+                                                  (m : CellBoundary 3) (w : ClosedCell 2)
+                                                  (hw :
+                                                    (handleRadius (F.interior.D ↑p₃) *
+                                                          (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                        ↑w ∈
+                                                      Metric.closedBall 0
+                                                        (handleRadius (F.interior.D ↑p₃) *
+                                                          (C₃.scales.cut.d (Sum.inl p₃)).s)),
+                                                  ↑(Θ₃.symm
+                                                          ((Fh
+                                                                (m,
+                                                                  (handleRadius (F.interior.D ↑p₃) *
+                                                                      (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                                    ↑w)).1,
+                                                            ⟨(handleRadius (F.interior.D ↑p₃) *
+                                                                  (C₃.scales.cut.d (Sum.inl p₃)).s) •
+                                                                ↑w,
+                                                              hw⟩)) =
+                                                      ↑q →
+                                                    ↑(H₂ (C₂.scales.cut.lowerCopy (y₃ q))) = a₃ (m, w)) ∧
+                                                ∃ Gl,
+                                                  (∀ (q : { q // onFace F c₂ (Sum.inl p₂) q }),
+                                                      ↑(Gl ⟨↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩), ⋯⟩) =
+                                                        ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv ↑q)))) ∧
+                                                    (∀
+                                                        (q :
+                                                          { q //
+                                                            onFace F c₃ (Sum.inl p₃) q ∧
+                                                              ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈
+                                                                slab StandardPair.Base }),
+                                                        ↑(Gl ⟨↑(y₃ q), ⋯⟩) =
+                                                          ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv ↑q)))) ∧
+                                                      ∃ Zlow Ψlow,
+                                                        ∃ (hZlow : Zlow ⊆ C₂.scales.cut.lowerSet),
+                                                          (∀ (y : ↑(CappedCylinder ↑U))
+                                                              (hy :
+                                                                y ∈
+                                                                  (range fun q =>
+                                                                      ↑(C₂.scales.cut.attaching
+                                                                          ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪
+                                                                    range fun q => ↑(y₃ q)),
+                                                              ∃ (h : y ∈ Zlow), ↑(Ψlow ⟨y, h⟩) = ↑(Gl ⟨y, hy⟩)) ∧
+                                                            IsCompact Zlow ∧
+                                                              (∀ x ∈ Zlow,
+                                                                  x ∉ range ⇑(bottom ↑U) ∧ x ∉ range ⇑(top ↑U)) ∧
+                                                                (∃ εL,
+                                                                    0 < εL ∧
+                                                                      ∀ (x : ↑Zlow),
+                                                                        g ↑x =
+                                                                          c₂ - C₂.scales.cut.δ + εL * (↑(Ψlow x)).2) ∧
+                                                                  (∃ O,
+                                                                      IsOpen[instTopologicalSpaceSubtype] O ∧
+                                                                        ∀ (x : ↑(CappedCylinder ↑U)),
+                                                                          x ∈ O ∧ g x ≤ c₂ - C₂.scales.cut.δ ↔
+                                                                            ∃ (h : x ∈ Zlow),
+                                                                              -1 < (↑(Ψlow ⟨x, h⟩)).2 ∧
+                                                                                ‖(↑(Ψlow ⟨x, h⟩)).1.1‖ < 2 ∧
+                                                                                  ‖(↑(Ψlow ⟨x, h⟩)).1.2‖ < 2) ∧
+                                                                    (∀ (x : ↑Zlow) (q : cellSpace F c₂ (Sum.inl p₂)),
+                                                                        ↑(Φψ
+                                                                                (adjunctionLower
+                                                                                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                                    ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                                  (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))) =
+                                                                            ↑(Φψ
+                                                                                (adjunctionLower
+                                                                                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                                    ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                                  (C₂.scales.cut.cellCopy
+                                                                                    ⟨Sum.inl p₂, q⟩))) ↔
+                                                                          ↑(Ψlow x) =
+                                                                            ↑(ReferencePair.φ2
+                                                                                (Ec₂ (Dtwo.sourceEquiv q)))) ∧
+                                                                      (∀ (x : ↑Zlow) (q : cellSpace F c₃ (Sum.inl p₃)),
+                                                                          ↑(Φψ
+                                                                                  (adjunctionLower
+                                                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                                    (C₂.scales.cut.lowerCopy
+                                                                                      ⟨↑x, ⋯⟩))) =
+                                                                              ↑(Φψ
+                                                                                  (adjunctionCell
+                                                                                    C₃.scales.cut.inclusion
+                                                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                                    ⟨Sum.inl p₃, q⟩)) ↔
+                                                                            ↑(Ψlow x) =
+                                                                              ↑(ReferencePair.φ3
+                                                                                  (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                                                        (∀ (q' : cellSpace F c₂ (Sum.inl p₂))
+                                                                            (q : cellSpace F c₃ (Sum.inl p₃)),
+                                                                            ↑(Φψ
+                                                                                    (adjunctionLower
+                                                                                      (⇑(H₂.trans
+                                                                                            (Mres.trans H₂.symm)) ∘
+                                                                                        ⇑L.symm ∘
+                                                                                          C₃.scales.cut.attaching)
+                                                                                      (C₂.scales.cut.cellCopy
+                                                                                        ⟨Sum.inl p₂, q'⟩))) =
+                                                                                ↑(Φψ
+                                                                                    (adjunctionCell
+                                                                                      C₃.scales.cut.inclusion
+                                                                                      (⇑(H₂.trans
+                                                                                            (Mres.trans H₂.symm)) ∘
+                                                                                        ⇑L.symm ∘
+                                                                                          C₃.scales.cut.attaching)
+                                                                                      ⟨Sum.inl p₃, q⟩)) ↔
+                                                                              ↑(ReferencePair.φ2
+                                                                                    (Ec₂ (Dtwo.sourceEquiv q'))) =
+                                                                                ↑(ReferencePair.φ3
+                                                                                    (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                                                          IsCompact
+                                                                              (((range fun x =>
+                                                                                    ↑(Φψ
+                                                                                        (adjunctionLower
+                                                                                          (⇑(H₂.trans (Mres.trans ⋯)) ∘
+                                                                                            ⇑L.symm ∘ ⋯.cut.attaching)
+                                                                                          (C₂.scales.cut.lowerCopy
+                                                                                            ⟨↑x, ⋯⟩)))) ∪
+                                                                                  range fun q =>
+                                                                                    ↑(Φψ
+                                                                                        (adjunctionLower
+                                                                                          (⇑(H₂.trans (Mres.trans ⋯)) ∘
+                                                                                            ⇑L.symm ∘ ⋯.cut.attaching)
+                                                                                          (C₂.scales.cut.cellCopy
+                                                                                            ⟨Sum.inl p₂, q⟩)))) ∪
+                                                                                range fun q =>
+                                                                                  ↑(Φψ
+                                                                                      (adjunctionCell
+                                                                                        C₃.scales.cut.inclusion
+                                                                                        (⇑(H₂.trans
+                                                                                              (Mres.trans H₂.symm)) ∘
+                                                                                          ⇑L.symm ∘
+                                                                                            C₃.scales.cut.attaching)
+                                                                                        ⟨Sum.inl p₃, q⟩))) ∧
+                                                                            ∃ ΨZ,
+                                                                              (∀ (x : ↑Zlow),
+                                                                                  ↑(ΨZ
+                                                                                        ⟨↑(Φψ
+                                                                                              (adjunctionLower
+                                                                                                (⇑⋯ ∘ ⋯ ∘ ⋯)
+                                                                                                (⋯.cut.lowerCopy
+                                                                                                  ⟨⋯, ⋯⟩))),
+                                                                                          ⋯⟩) =
+                                                                                    ↑(Ψlow x)) ∧
+                                                                                (∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+                                                                                    ↑(ΨZ
+                                                                                          ⟨↑(Φψ
+                                                                                                (adjunctionLower (⋯ ∘ ⋯)
+                                                                                                  (⋯.cellCopy ⋯))),
+                                                                                            ⋯⟩) =
+                                                                                      ↑(ReferencePair.φ2
+                                                                                          (Ec₂ (Dtwo.sourceEquiv q)))) ∧
+                                                                                  (∀ (q : cellSpace F c₃ (Sum.inl p₃)),
+                                                                                      ↑(ΨZ
+                                                                                            ⟨↑(Φψ
+                                                                                                  (adjunctionCell ⋯ ⋯
+                                                                                                    ⋯)),
+                                                                                              ⋯⟩) =
+                                                                                        ↑(ReferencePair.φ3
+                                                                                            (Ec₃
+                                                                                              (Dthree.sourceEquiv
+                                                                                                q)))) ∧
+                                                                                    (ActualBoxCP3Transfer.placedCP3Conclusion
+                                                                                        ΨZ Ψlow fun x =>
+                                                                                        ↑(Φψ
+                                                                                            (adjunctionLower
+                                                                                              (⇑⋯ ∘ ⋯ ∘ ⋯)
+                                                                                              (⋯.cut.lowerCopy
+                                                                                                ⟨⋯, ⋯⟩)))) ∧
+                                                                                      ((∀ (i : Index F c₃),
+                                                                                          i = Sum.inl p₃) →
+                                                                                        (∀
+                                                                                            (y :
+                                                                                              ↑C₂.scales.cut.lowerSet),
+                                                                                            ↑(Φψ ⋯) ∈ ⋯ ∪ ⋯ ∪ range ⋯ ↔
+                                                                                              ↑y ∈ Zlow) ∧
+                                                                                          (∀
+                                                                                              (x :
+                                                                                                Morse.SublevelSpace g
+                                                                                                  (c₃ + ⋯ / 4)),
+                                                                                              ↑x ∈ ⋯ ∪ ⋯ ∨ ∃ y, ⋯ = ⋯) ∧
+                                                                                            IsOpen[instTopologicalSpaceSubtype]
+                                                                                                {x | ⋯} ∧
+                                                                                              ActualPairExteriorReplacement.exteriorReplacementConclusion
+                                                                                                {x | ⋯} ΨZ Ψlow fun x =>
+                                                                                                ↑⋯))
+Ψ :
+  ℝ →
+    FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2) ≃ₜ
+      FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)
+hΨ0 : Ψ 0 = Homeomorph.refl (FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2))
+hΨ1 : Ψ 1 = ψ
+hΨc : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Ψ z.1) z.2
+hΨc' : Continuous[instTopologicalSpaceProd, instTopologicalSpaceSubtype] fun z => (Ψ z.1).symm z.2
+hΨK : ∃ K, IsCompact K ∧ (∀ x ∈ K, ↑x ∉ range ⇑(bottom ↑U) ∧ ↑x ∉ range ⇑(top ↑U)) ∧ ∀ (t : ℝ), ∀ x ∉ K, (Ψ t) x = x
+M : ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+Mres :
+  ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2} ≃ₜ
+    ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}
+hM1 : ∀ (y : ↑(CappedCylinder ↑U)), g (M y) = g y
+hM2 : ∀ (y : ↑(CappedCylinder ↑U)), y ∈ range ⇑(bottom ↑U) ∨ y ∈ range ⇑(top ↑U) → M y = y
+hM3 : ∀ (z : ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}), ↑(Mres z) = M ↑z
+hM4 : ∀ (x : FullLevel U g (c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2)), M ↑x = (Hc 1) ↑(ψ x)
+hM5 :
+  ∃ Z,
+    IsCompact Z ∧
+      (∀ y ∉ Z, M y = y ∧ M.symm y = y) ∧
+        ∀ y ∈ Z, c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2 - ε₃ < g y ∧ g y < c₃ - C₃.scales.cut.δ
+Φψ :
+  DifferentialGeometry.Topology.AdjunctionSpace C₃.scales.cut.inclusion
+      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ≃ₜ
+    Morse.SublevelSpace g (c₃ + C₃.scales.b / 4)
+hΦ1 :
+  ∀ (b : C₃.scales.cut.cells),
+    Φψ
+        (adjunctionCell C₃.scales.cut.inclusion (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+          b) =
+      Φ (adjunctionCell C₃.scales.cut.inclusion (⇑L.symm ∘ C₃.scales.cut.attaching) b)
+hΦ2 :
+  ∀ (z : C₂.scales.cut.adjunction),
+    Φψ (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) z) =
+      Φ (adjunctionLower (⇑L.symm ∘ C₃.scales.cut.attaching) ((H₂.trans (Mres.trans H₂.symm)).symm z))
+hface :
+  ∀ (m : CellBoundary 3) (w : ClosedCell 2)
+    (hw :
+      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+        Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+    ↑(H₂
+          ((⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+            ⟨⟨Sum.inl p₃,
+                ↑(Θ₃.symm
+                    ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                      ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩))⟩,
+              ⋯⟩)) =
+      a₃ (m, w)
+Gc :
+  ↑((range fun q =>
+          ↑(Φψ
+              (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+        range fun q =>
+          ↑(Φψ
+              (adjunctionCell C₃.scales.cut.inclusion
+                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ≃ₜ
+    ↑(StandardPair.H2 ∪ StandardPair.H3)
+hG2 :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+    ↑(Gc
+          ⟨↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))),
+            ⋯⟩) =
+      ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))
+hG3 :
+  ∀ (q : cellSpace F c₃ (Sum.inl p₃)),
+    ↑(Gc
+          ⟨↑(Φψ
+                (adjunctionCell C₃.scales.cut.inclusion
+                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)),
+            ⋯⟩) =
+      ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))
+hbox :
+  (∀ (i : Index F c₂), i = Sum.inl p₂) →
+    AdjacentGap U g f₀ f₁ (c₂ - η₂) c₂ →
+      ∃ y₃,
+        (∀
+            (q :
+              { q //
+                onFace F c₃ (Sum.inl p₃) q ∧
+                  ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base })
+            (m : CellBoundary 3) (w : ClosedCell 2)
+            (hw :
+              (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+                Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+            ↑(Θ₃.symm
+                    ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+                      ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩)) =
+                ↑q →
+              ↑(H₂ (C₂.scales.cut.lowerCopy (y₃ q))) = a₃ (m, w)) ∧
+          ∃ Gl,
+            (∀ (q : { q // onFace F c₂ (Sum.inl p₂) q }),
+                ↑(Gl ⟨↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩), ⋯⟩) =
+                  ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv ↑q)))) ∧
+              (∀
+                  (q :
+                    { q //
+                      onFace F c₃ (Sum.inl p₃) q ∧
+                        ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base }),
+                  ↑(Gl ⟨↑(y₃ q), ⋯⟩) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv ↑q)))) ∧
+                ∃ Zlow Ψlow,
+                  ∃ (hZlow : Zlow ⊆ C₂.scales.cut.lowerSet),
+                    (∀ (y : ↑(CappedCylinder ↑U))
+                        (hy :
+                          y ∈
+                            (range fun q => ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪ range fun q => ↑(y₃ q)),
+                        ∃ (h : y ∈ Zlow), ↑(Ψlow ⟨y, h⟩) = ↑(Gl ⟨y, hy⟩)) ∧
+                      IsCompact Zlow ∧
+                        (∀ x ∈ Zlow, x ∉ range ⇑(bottom ↑U) ∧ x ∉ range ⇑(top ↑U)) ∧
+                          (∃ εL, 0 < εL ∧ ∀ (x : ↑Zlow), g ↑x = c₂ - C₂.scales.cut.δ + εL * (↑(Ψlow x)).2) ∧
+                            (∃ O,
+                                IsOpen[instTopologicalSpaceSubtype] O ∧
+                                  ∀ (x : ↑(CappedCylinder ↑U)),
+                                    x ∈ O ∧ g x ≤ c₂ - C₂.scales.cut.δ ↔
+                                      ∃ (h : x ∈ Zlow),
+                                        -1 < (↑(Ψlow ⟨x, h⟩)).2 ∧
+                                          ‖(↑(Ψlow ⟨x, h⟩)).1.1‖ < 2 ∧ ‖(↑(Ψlow ⟨x, h⟩)).1.2‖ < 2) ∧
+                              (∀ (x : ↑Zlow) (q : cellSpace F c₂ (Sum.inl p₂)),
+                                  ↑(Φψ
+                                          (adjunctionLower
+                                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                            (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))) =
+                                      ↑(Φψ
+                                          (adjunctionLower
+                                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                            (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))) ↔
+                                    ↑(Ψlow x) = ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))) ∧
+                                (∀ (x : ↑Zlow) (q : cellSpace F c₃ (Sum.inl p₃)),
+                                    ↑(Φψ
+                                            (adjunctionLower
+                                              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                              (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))) =
+                                        ↑(Φψ
+                                            (adjunctionCell C₃.scales.cut.inclusion
+                                              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                              ⟨Sum.inl p₃, q⟩)) ↔
+                                      ↑(Ψlow x) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                  (∀ (q' : cellSpace F c₂ (Sum.inl p₂)) (q : cellSpace F c₃ (Sum.inl p₃)),
+                                      ↑(Φψ
+                                              (adjunctionLower
+                                                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q'⟩))) =
+                                          ↑(Φψ
+                                              (adjunctionCell C₃.scales.cut.inclusion
+                                                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                ⟨Sum.inl p₃, q⟩)) ↔
+                                        ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q'))) =
+                                          ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                    IsCompact
+                                        (((range fun x =>
+                                              ↑(Φψ
+                                                  (adjunctionLower
+                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                    (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                                            range fun q =>
+                                              ↑(Φψ
+                                                  (adjunctionLower
+                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                    (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+                                          range fun q =>
+                                            ↑(Φψ
+                                                (adjunctionCell C₃.scales.cut.inclusion
+                                                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                  ⟨Sum.inl p₃, q⟩))) ∧
+                                      ∃ ΨZ,
+                                        (∀ (x : ↑Zlow),
+                                            ↑(ΨZ
+                                                  ⟨↑(Φψ
+                                                        (adjunctionLower
+                                                          (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                            ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                          (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))),
+                                                    ⋯⟩) =
+                                              ↑(Ψlow x)) ∧
+                                          (∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+                                              ↑(ΨZ
+                                                    ⟨↑(Φψ
+                                                          (adjunctionLower
+                                                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                              ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                            (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))),
+                                                      ⋯⟩) =
+                                                ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))) ∧
+                                            (∀ (q : cellSpace F c₃ (Sum.inl p₃)),
+                                                ↑(ΨZ
+                                                      ⟨↑(Φψ
+                                                            (adjunctionCell C₃.scales.cut.inclusion
+                                                              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                              ⟨Sum.inl p₃, q⟩)),
+                                                        ⋯⟩) =
+                                                  ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))) ∧
+                                              (ActualBoxCP3Transfer.placedCP3Conclusion ΨZ Ψlow fun x =>
+                                                  ↑(Φψ
+                                                      (adjunctionLower
+                                                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                          ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                        (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∧
+                                                ((∀ (i : Index F c₃), i = Sum.inl p₃) →
+                                                  (∀ (y : ↑C₂.scales.cut.lowerSet),
+                                                      (↑(Φψ
+                                                              (adjunctionLower
+                                                                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                  ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                (C₂.scales.cut.lowerCopy y))) ∈
+                                                          ((range fun x =>
+                                                                ↑(Φψ
+                                                                    (adjunctionLower
+                                                                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                        ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                      (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                                                              range fun q =>
+                                                                ↑(Φψ
+                                                                    (adjunctionLower
+                                                                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                        ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                      (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+                                                            range fun q =>
+                                                              ↑(Φψ
+                                                                  (adjunctionCell C₃.scales.cut.inclusion
+                                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                    ⟨Sum.inl p₃, q⟩))) ↔
+                                                        ↑y ∈ Zlow) ∧
+                                                    (∀ (x : Morse.SublevelSpace g (c₃ + C₃.scales.b / 4)),
+                                                        (↑x ∈
+                                                            ((range fun x =>
+                                                                  ↑(Φψ
+                                                                      (adjunctionLower
+                                                                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                          ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                        (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                                                                range fun q =>
+                                                                  ↑(Φψ
+                                                                      (adjunctionLower
+                                                                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                          ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                        (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+                                                              range fun q =>
+                                                                ↑(Φψ
+                                                                    (adjunctionCell C₃.scales.cut.inclusion
+                                                                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                        ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                      ⟨Sum.inl p₃, q⟩))) ∨
+                                                          ∃ y,
+                                                            ↑(Φψ
+                                                                  (adjunctionLower
+                                                                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                      ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                    (C₂.scales.cut.lowerCopy y))) =
+                                                              ↑x) ∧
+                                                      IsOpen[instTopologicalSpaceSubtype]
+                                                          {x |
+                                                            ∃ (hz :
+                                                              ↑x ∈
+                                                                ((range fun x =>
+                                                                      ↑(Φψ
+                                                                          (adjunctionLower
+                                                                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                              ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                            (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                                                                    range fun q =>
+                                                                      ↑(Φψ
+                                                                          (adjunctionLower
+                                                                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                              ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                            (C₂.scales.cut.cellCopy
+                                                                              ⟨Sum.inl p₂, q⟩)))) ∪
+                                                                  range fun q =>
+                                                                    ↑(Φψ
+                                                                        (adjunctionCell C₃.scales.cut.inclusion
+                                                                          (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                            ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                          ⟨Sum.inl p₃, q⟩))),
+                                                              -1 < (↑(ΨZ ⟨↑x, hz⟩)).2 ∧
+                                                                ‖(↑(ΨZ ⟨↑x, hz⟩)).1.1‖ < 2 ∧
+                                                                  ‖(↑(ΨZ ⟨↑x, hz⟩)).1.2‖ < 2} ∧
+                                                        ActualPairExteriorReplacement.exteriorReplacementConclusion
+                                                          {x | g x ≤ c₃ + C₃.scales.b / 4} ΨZ Ψlow fun x =>
+                                                          ↑(Φψ
+                                                              (adjunctionLower
+                                                                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘
+                                                                  ⇑L.symm ∘ C₃.scales.cut.attaching)
+                                                                (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))))
+hone : ∀ (i : Index F c₂), i = Sum.inl p₂
+hgap : AdjacentGap U g f₀ f₁ (c₂ - η₂) c₂
+y₃ :
+  { q // onFace F c₃ (Sum.inl p₃) q ∧ ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base } →
+    ↑C₂.scales.cut.lowerSet
+hlaw :
+  ∀
+    (q :
+      { q // onFace F c₃ (Sum.inl p₃) q ∧ ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base })
+    (m : CellBoundary 3) (w : ClosedCell 2)
+    (hw :
+      (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w ∈
+        Metric.closedBall 0 (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s)),
+    ↑(Θ₃.symm
+            ((Fh (m, (handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w)).1,
+              ⟨(handleRadius (F.interior.D ↑p₃) * (C₃.scales.cut.d (Sum.inl p₃)).s) • ↑w, hw⟩)) =
+        ↑q →
+      ↑(H₂ (C₂.scales.cut.lowerCopy (y₃ q))) = a₃ (m, w)
+Gl :
+  ↑((range fun q => ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪ range fun q => ↑(y₃ q)) ≃ₜ
+    ↑((StandardPair.H2 ∪ StandardPair.H3) ∩ slab StandardPair.Base)
+hl2 :
+  ∀ (q : { q // onFace F c₂ (Sum.inl p₂) q }),
+    ↑(Gl ⟨↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩), ⋯⟩) = ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv ↑q)))
+hl3 :
+  ∀
+    (q :
+      { q // onFace F c₃ (Sum.inl p₃) q ∧ ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q))) ∈ slab StandardPair.Base }),
+    ↑(Gl ⟨↑(y₃ q), ⋯⟩) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv ↑q)))
+Zlow : Set ↑(CappedCylinder ↑U)
+Ψlow : ↑Zlow ≃ₜ ↑{p | p ∈ slab StandardPair.Base ∧ ‖p.1.1‖ ≤ 2 ∧ ‖p.1.2‖ ≤ 2}
+hZlow : Zlow ⊆ C₂.scales.cut.lowerSet
+hext :
+  ∀ (y : ↑(CappedCylinder ↑U))
+    (hy : y ∈ (range fun q => ↑(C₂.scales.cut.attaching ⟨⟨Sum.inl p₂, ↑q⟩, ⋯⟩)) ∪ range fun q => ↑(y₃ q)),
+    ∃ (h : y ∈ Zlow), ↑(Ψlow ⟨y, h⟩) = ↑(Gl ⟨y, hy⟩)
+hcptZ : IsCompact Zlow
+hendsZ : ∀ x ∈ Zlow, x ∉ range ⇑(bottom ↑U) ∧ x ∉ range ⇑(top ↑U)
+hlevZ : ∃ εL, 0 < εL ∧ ∀ (x : ↑Zlow), g ↑x = c₂ - C₂.scales.cut.δ + εL * (↑(Ψlow x)).2
+hfront :
+  ∃ O,
+    IsOpen[instTopologicalSpaceSubtype] O ∧
+      ∀ (x : ↑(CappedCylinder ↑U)),
+        x ∈ O ∧ g x ≤ c₂ - C₂.scales.cut.δ ↔
+          ∃ (h : x ∈ Zlow), -1 < (↑(Ψlow ⟨x, h⟩)).2 ∧ ‖(↑(Ψlow ⟨x, h⟩)).1.1‖ < 2 ∧ ‖(↑(Ψlow ⟨x, h⟩)).1.2‖ < 2
+hI2 :
+  ∀ (x : ↑Zlow) (q : cellSpace F c₂ (Sum.inl p₂)),
+    ↑(Φψ
+            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+              (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))) =
+        ↑(Φψ
+            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+              (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))) ↔
+      ↑(Ψlow x) = ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))
+hI3 :
+  ∀ (x : ↑Zlow) (q : cellSpace F c₃ (Sum.inl p₃)),
+    ↑(Φψ
+            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+              (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))) =
+        ↑(Φψ
+            (adjunctionCell C₃.scales.cut.inclusion
+              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)) ↔
+      ↑(Ψlow x) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))
+hI23 :
+  ∀ (q' : cellSpace F c₂ (Sum.inl p₂)) (q : cellSpace F c₃ (Sum.inl p₃)),
+    ↑(Φψ
+            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+              (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q'⟩))) =
+        ↑(Φψ
+            (adjunctionCell C₃.scales.cut.inclusion
+              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)) ↔
+      ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q'))) = ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))
+hcpt :
+  IsCompact
+    (((range fun x =>
+          ↑(Φψ
+              (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+        range fun q =>
+          ↑(Φψ
+              (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+      range fun q =>
+        ↑(Φψ
+            (adjunctionCell C₃.scales.cut.inclusion
+              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)))
+ΨZ :
+  ↑(((range fun x =>
+            ↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+          range fun q =>
+            ↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+        range fun q =>
+          ↑(Φψ
+              (adjunctionCell C₃.scales.cut.inclusion
+                (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ≃ₜ
+    ↑({p | p ∈ slab StandardPair.Base ∧ ‖p.1.1‖ ≤ 2 ∧ ‖p.1.2‖ ≤ 2} ∪ StandardPair.H2 ∪ StandardPair.H3)
+hZl :
+  ∀ (x : ↑Zlow),
+    ↑(ΨZ
+          ⟨↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩))),
+            ⋯⟩) =
+      ↑(Ψlow x)
+hZ2 :
+  ∀ (q : cellSpace F c₂ (Sum.inl p₂)),
+    ↑(ΨZ
+          ⟨↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩))),
+            ⋯⟩) =
+      ↑(ReferencePair.φ2 (Ec₂ (Dtwo.sourceEquiv q)))
+hZ3 :
+  ∀ (q : cellSpace F c₃ (Sum.inl p₃)),
+    ↑(ΨZ
+          ⟨↑(Φψ
+                (adjunctionCell C₃.scales.cut.inclusion
+                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)),
+            ⋯⟩) =
+      ↑(ReferencePair.φ3 (Ec₃ (Dthree.sourceEquiv q)))
+hJ :
+  ActualBoxCP3Transfer.placedCP3Conclusion ΨZ Ψlow fun x =>
+    ↑(Φψ
+        (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+          (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))
+hX1 :
+  (∀ (i : Index F c₃), i = Sum.inl p₃) →
+    (∀ (y : ↑C₂.scales.cut.lowerSet),
+        (↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.lowerCopy y))) ∈
+            ((range fun x =>
+                  ↑(Φψ
+                      (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                        (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                range fun q =>
+                  ↑(Φψ
+                      (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                        (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+              range fun q =>
+                ↑(Φψ
+                    (adjunctionCell C₃.scales.cut.inclusion
+                      (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ↔
+          ↑y ∈ Zlow) ∧
+      (∀ (x : Morse.SublevelSpace g (c₃ + C₃.scales.b / 4)),
+          (↑x ∈
+              ((range fun x =>
+                    ↑(Φψ
+                        (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                          (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                  range fun q =>
+                    ↑(Φψ
+                        (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                          (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+                range fun q =>
+                  ↑(Φψ
+                      (adjunctionCell C₃.scales.cut.inclusion
+                        (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ∨
+            ∃ y,
+              ↑(Φψ
+                    (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                      (C₂.scales.cut.lowerCopy y))) =
+                ↑x) ∧
+        IsOpen[instTopologicalSpaceSubtype]
+            {x |
+              ∃ (hz :
+                ↑x ∈
+                  ((range fun x =>
+                        ↑(Φψ
+                            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                              (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+                      range fun q =>
+                        ↑(Φψ
+                            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                              (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+                    range fun q =>
+                      ↑(Φψ
+                          (adjunctionCell C₃.scales.cut.inclusion
+                            (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))),
+                -1 < (↑(ΨZ ⟨↑x, hz⟩)).2 ∧ ‖(↑(ΨZ ⟨↑x, hz⟩)).1.1‖ < 2 ∧ ‖(↑(ΨZ ⟨↑x, hz⟩)).1.2‖ < 2} ∧
+          ActualPairExteriorReplacement.exteriorReplacementConclusion {x | g x ≤ c₃ + C₃.scales.b / 4} ΨZ Ψlow fun x =>
+            ↑(Φψ
+                (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                  (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))
+hsingle3 : ∀ (i : Index F c₃), i = Sum.inl p₃
+hEZ :
+  ∀ (y : ↑C₂.scales.cut.lowerSet),
+    (↑(Φψ
+            (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+              (C₂.scales.cut.lowerCopy y))) ∈
+        ((range fun x =>
+              ↑(Φψ
+                  (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                    (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+            range fun q =>
+              ↑(Φψ
+                  (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                    (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+          range fun q =>
+            ↑(Φψ
+                (adjunctionCell C₃.scales.cut.inclusion
+                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ↔
+      ↑y ∈ Zlow
+hcov :
+  ∀ (x : Morse.SublevelSpace g (c₃ + C₃.scales.b / 4)),
+    (↑x ∈
+        ((range fun x =>
+              ↑(Φψ
+                  (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                    (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+            range fun q =>
+              ↑(Φψ
+                  (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                    (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+          range fun q =>
+            ↑(Φψ
+                (adjunctionCell C₃.scales.cut.inclusion
+                  (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))) ∨
+      ∃ y,
+        ↑(Φψ
+              (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                (C₂.scales.cut.lowerCopy y))) =
+          ↑x
+hopen :
+  IsOpen[instTopologicalSpaceSubtype]
+    {x |
+      ∃ (hz :
+        ↑x ∈
+          ((range fun x =>
+                ↑(Φψ
+                    (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                      (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))) ∪
+              range fun q =>
+                ↑(Φψ
+                    (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+                      (C₂.scales.cut.cellCopy ⟨Sum.inl p₂, q⟩)))) ∪
+            range fun q =>
+              ↑(Φψ
+                  (adjunctionCell C₃.scales.cut.inclusion
+                    (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩))),
+        -1 < (↑(ΨZ ⟨↑x, hz⟩)).2 ∧ ‖(↑(ΨZ ⟨↑x, hz⟩)).1.1‖ < 2 ∧ ‖(↑(ΨZ ⟨↑x, hz⟩)).1.2‖ < 2}
+hK :
+  ActualPairExteriorReplacement.exteriorReplacementConclusion {x | g x ≤ c₃ + C₃.scales.b / 4} ΨZ Ψlow fun x =>
+    ↑(Φψ
+        (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching)
+          (C₂.scales.cut.lowerCopy ⟨↑x, ⋯⟩)))
+E : Set ↑(CappedCylinder ↑U) := range ⇑(bottom ↑U) ∪ range ⇑(top ↑U)
+hgc : Continuous[instTopologicalSpaceSubtype, _] g
+hL : ∀ (z : C₂.scales.cut.adjunction), ↑(L z) ∈ E ↔ ↑(H₂ z) ∈ E
+hMi : ∀ (w : ↑{x | g x ≤ c₂ + handleRadius (indexTwoChart F p₂ hk2) ^ 2 / 2}), ↑(Mres.symm w) = M.symm ↑w
+hS : ∀ (z : C₂.scales.cut.adjunction), ↑(H₂ ((H₂.trans (Mres.trans H₂.symm)).symm z)) = M.symm ↑(H₂ z)
+hp :
+  ∀ (z : C₂.scales.cut.adjunction),
+    ↑(Φψ (adjunctionLower (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) z)) ∈ E ↔
+      ↑(C₂.homeo z) ∈ E
+q : cellSpace F c₃ (Sum.inl p₃)
+⊢ (fun q =>
+        ↑(Φψ
+            (adjunctionCell C₃.scales.cut.inclusion
+              (⇑(H₂.trans (Mres.trans H₂.symm)) ∘ ⇑L.symm ∘ C₃.scales.cut.attaching) ⟨Sum.inl p₃, q⟩)))
+      q ∉
+    E
+'Poincare4D.ActualPairReplacementRelativeProof.pairRelativeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
