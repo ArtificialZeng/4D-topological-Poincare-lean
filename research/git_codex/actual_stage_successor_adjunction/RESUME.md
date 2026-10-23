@@ -1,3 +1,10 @@
+# Current status: original successor identity completed
+
+Full frozen target, raw consumer and owned std3/safety now pass. See REPORT.md and VERIFICATION.json; the prior partial checkpoint4c8f67cd2 is retained in Git. Actual parent/child collar tasks consume this original adjunction identity. No smooth boundary/4.4 completion is claimed.
+
+---
+Historical partial continuation follows (completed steps are not new assignments):
+
 # Partial checkpoint: actual Stage successor identity
 
 Status: IN_PROGRESS; frozen full target not yet proved. Existing mathematical work is preserved without weakening the target.
