@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalSourceOrientation.lean:53:16: error: Invalid argument name `a` for function
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `a₁`: a₁̲
+  • `a₂`: a₂̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalSourceOrientation.lean:55:6: error: Type mismatch: After simplification, term
+  congrArg (⇑(NormedSpace.fromTangentSpace ((↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))).symm) huv
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, ℂ) (↑c.toPartialEquiv (sphereVariation γ (t, 0))))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (sourceTransition γ c) (t, 0)) u))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (sourceTransition γ c) (t, 0)) v))
+but is expected to have type
+  @Eq (TangentSpace IPlane (↑c.toPartialEquiv (sphereVariation γ (t, 0))))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0)) ((NormedSpace.fromTangentSpace (t, 0)) u)))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0)) ((NormedSpace.fromTangentSpace (t, 0)) v)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalSourceOrientation.lean:40:81: error: unsolved goals
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+c : PartialDiffeomorph 𝓘(ℝ, E2) IPlane (CellBoundary 3) ℂ ∞
+t : ℝ
+hr : Injective ⇑(mfderiv% γ t)
+ht : γ t ∈ c.source
+hc : sphereVariation γ (t, 0) ∈ c.source
+hcD : IsLocalDiffeomorphAt 𝓘(ℝ, E2) IPlane ∞ (↑c.toPartialEquiv) (sphereVariation γ (t, 0))
+hv : MDiffAt (sphereVariation γ) (t, 0)
+hh :
+  mfderiv% (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0) =
+    mfderiv% ↑c.toPartialEquiv (sphereVariation γ (t, 0)) ∘SL mfderiv% (sphereVariation γ) (t, 0)
+hm :
+  Injective
+    ⇑(↑(NormedSpace.fromTangentSpace ((↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))).symm ∘SL
+        fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0) ∘SL ↑(NormedSpace.fromTangentSpace (t, 0)))
+u v : ℝ × ℝ
+huv : (fderiv ℝ (sourceTransition γ c) (t, 0)) u = (fderiv ℝ (sourceTransition γ c) (t, 0)) v
+⊢ u = v

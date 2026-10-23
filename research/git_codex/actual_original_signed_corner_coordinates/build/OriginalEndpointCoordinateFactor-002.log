@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:73:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    Matrix.det
+        (jointMatrix (sheetMatrix (↑(nativeAmbientDerivative Φ _a hxL) ∘SL originalLeftDerivative E t))
+          (sheetMatrix (↑(nativeAmbientDerivative Φ (normalSlice Q S b (γR t)) hx) ∘SL originalRightDerivative E t))) =
+      chartRightFrameFactor E Φ t ht hx * endpointDelta E t
+Error: Application type mismatch: The argument
+  hxL
+has type
+  normalSlice O T a (γL t) ∈ Φ.target
+but is expected to have type
+  _a ∈ Φ.target
+in the application
+  nativeAmbientDerivative Φ _a hxL
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+c cM : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+cleared : C(CellBoundary 3, X)
+hc : ∀ u ∈ Icc (-1) 1, ↑u ∈ c.target ∧ ↑c.symm.toPartialEquiv ↑u = γL ((u + 1) / 2)
+hcM : ∀ u ∈ Icc (-1) 1, ↑u ∈ cM.target ∧ ↑cM.symm.toPartialEquiv ↑u = γR ((u + 1) / 2)
+hgerm : ∀ u ∈ Icc (-1) 1, ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv ↑u)] ⇑(originalSphereMap O T a)
+t : ℝ
+hend : t = 0 ∨ t = 1
+ht : t ∈ Icc 0 1
+hx : wholeTube Q S (b, γR t) ∈ Φ.target
+he : 2 * t - 1 ∈ Icc (-1) 1
+hg :
+  ↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv =ᶠ[𝓝 ↑(2 * t - 1)]
+    ↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap O T a) ∘ ↑c.symm.toPartialEquiv
+hγL : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) ∞ γL
+hγR : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) ∞ γR
+hsL : ∀ t ∈ Icc 0 1, γL t ∈ (nativeSourceChart c).source
+hcL : ∀ t ∈ Icc 0 1, ↑(nativeSourceChart c).toPartialEquiv (γL t) = ↑(2 * t - 1)
+hsR : ∀ t ∈ Icc 0 1, γR t ∈ (nativeSourceChart cM).source
+hcR : ∀ t ∈ Icc 0 1, ↑(nativeSourceChart cM).toPartialEquiv (γR t) = ↑(2 * t - 1)
+hTL : (fderiv ℝ (sourceTransition γL (nativeSourceChart c)) (t, 0)) (1, 0) = 2
+hTR : (fderiv ℝ (sourceTransition γR (nativeSourceChart cM)) (t, 0)) (1, 0) = 2
+heq : normalSlice O T a (γL t) = normalSlice Q S b (γR t)
+hxL : normalSlice O T a (γL t) ∈ Φ.target
+⊢ Matrix.det
+      (jointMatrix
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (normalSlice O T a (γL t)) hxL) ∘SL originalLeftDerivative E t))
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (normalSlice Q S b (γR t)) hx) ∘SL originalRightDerivative E t))) =
+    chartRightFrameFactor E Φ t ht hx * endpointDelta E t
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hx
+  has type
+    @Membership.mem X (Set X) Set.instMembership Φ.target (wholeTube Q S (b, γR t))
+  but is expected to have type
+    @Membership.mem X (Set X) Set.instMembership Φ.target (normalSlice Q S b (γR t))
+  in the application
+    nativeAmbientDerivative Φ (normalSlice Q S b (γR t)) hx
+'Poincare4D.ActualOriginalSignedCornerCoordinates.original_endpoint_coordinate_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

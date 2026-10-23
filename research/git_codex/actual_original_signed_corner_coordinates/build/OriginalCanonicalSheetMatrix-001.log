@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalCanonicalSheetMatrix.lean:44:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalCanonicalSheetMatrix.lean:44:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ?m.640 = ?m.640 then ?m.642 else ?m.643
+in the target expression
+  (fourBasis.repr
+        ((fderiv ℝ (↑Φ.symm.toPartialEquiv ∘ f ∘ ↑c.symm.toPartialEquiv) ↑(2 * t - 1))
+          ((fderiv ℝ (sourceTransition γ (nativeSourceChart c)) (t, 0)) (if ⟨0, ⋯⟩ = 0 then (1, 0) else (0, 1)))))
+      i =
+    sheetMatrix
+      (↑(nativeAmbientDerivative Φ (f (γ t)) hx) ∘SL
+        mfderiv% f (γ t) ∘SL sourcePair ((mfderiv% γ t) 1) (canonicalNativeNormal γ t))
+      i ⟨0, ⋯⟩
+
+case «0»
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+f : CellBoundary 3 → X
+hf : ContMDiff 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) JFour ∞ f
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) ∞ γ
+c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+hc : ∀ u ∈ Icc (-1) 1, ↑u ∈ c.target ∧ ↑c.symm.toPartialEquiv ↑u = γ ((u + 1) / 2)
+t : ℝ
+ht : t ∈ Icc 0 1
+hx : f (γ t) ∈ Φ.target
+hcol :
+  ∀ (v : ℝ × ℝ),
+    (fderiv ℝ (↑Φ.symm.toPartialEquiv ∘ f ∘ ↑c.symm.toPartialEquiv) ↑(2 * t - 1))
+        ((fderiv ℝ (sourceTransition γ (nativeSourceChart c)) (t, 0)) v) =
+      (mfderiv% ↑Φ.symm.toPartialEquiv (f (γ t))) ((mfderiv% f (γ t)) ((mfderiv% (sphereVariation γ) (t, 0)) v))
+i : Fin 4
+⊢ (fourBasis.repr
+        ((fderiv ℝ (↑Φ.symm.toPartialEquiv ∘ f ∘ ↑c.symm.toPartialEquiv) ↑(2 * t - 1))
+          ((fderiv ℝ (sourceTransition γ (nativeSourceChart c)) (t, 0)) (if ⟨0, ⋯⟩ = 0 then (1, 0) else (0, 1)))))
+      i =
+    sheetMatrix
+      (↑(nativeAmbientDerivative Φ (f (γ t)) hx) ∘SL
+        mfderiv% f (γ t) ∘SL sourcePair ((mfderiv% γ t) 1) (canonicalNativeNormal γ t))
+      i ⟨0, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (mfderiv% γ t) 1
+  has type
+    TangentSpace 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) (γ t)
+  but is expected to have type
+    ActualSmoothMorseNormalProducts.E2
+  in the application
+    sourcePair ((mfderiv% γ t) 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalCanonicalSheetMatrix.lean:53:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲

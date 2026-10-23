@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:37:35: error(lean.unknownIdentifier): Unknown identifier `originalSphereMap`
+
+Note: It is not possible to treat `originalSphereMap` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:42:26: error(lean.unknownIdentifier): Unknown identifier `originalSphereMap`
+
+Note: It is not possible to treat `originalSphereMap` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:47:51: error(lean.unknownIdentifier): Unknown identifier `originalSphereMap`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:45:63: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+c cM : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+cleared : C(CellBoundary 3, X)
+hc : ∀ u ∈ Icc (-1) 1, ↑u ∈ c.target ∧ ↑c.symm.toPartialEquiv ↑u = γL ((u + 1) / 2)
+hcM : ∀ u ∈ Icc (-1) 1, ↑u ∈ cM.target ∧ ↑cM.symm.toPartialEquiv ↑u = γR ((u + 1) / 2)
+hgerm : ∀ u ∈ Icc (-1) 1, ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv ↑u)] sorry
+t : ℝ
+hend : t = 0 ∨ t = 1
+ht : t ∈ Icc 0 1
+hx : wholeTube Q S (b, γR t) ∈ Φ.target
+he : 2 * t - 1 ∈ Icc (-1) 1
+hg :
+  ↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv =ᶠ[𝓝 ↑(2 * t - 1)]
+    ↑Φ.symm.toPartialEquiv ∘ sorry ∘ ↑c.symm.toPartialEquiv
+⊢ intersectionDet (fderiv ℝ (↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv) ↑(2 * t - 1))
+        (fderiv ℝ (↑Φ.symm.toPartialEquiv ∘ sorry ∘ ↑cM.symm.toPartialEquiv) ↑(2 * t - 1)) *
+      (4 * sourceOrientationScalar γL (nativeSourceChart c) t * sourceOrientationScalar γR (nativeSourceChart cM) t) =
+    chartRightFrameFactor E Φ t ht hx * endpointDelta E t
+'Poincare4D.ActualOriginalSignedCornerCoordinates.original_endpoint_coordinate_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,5 @@
+import OriginalSignedCornerTarget
+
+set_option autoImplicit false
+#check Poincare4D.ActualOriginalCornerCompatibilityNext.originalSignedCornerCoordinateTarget
+#print axioms Poincare4D.ActualOriginalCornerCompatibilityNext.originalSignedCornerCoordinateTarget

@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalEndpointCoordinateFactor.lean:73:2: error: Type mismatch: After simplification, term
+  original_transported_joint_eq_frame_mul_delta E Φ t hend ht hx
+ has type
+  Matrix.det
+      (jointMatrix
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) ∘SL originalLeftDerivative E t))
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) ∘SL originalRightDerivative E t))) =
+    chartRightFrameFactor E Φ t ht hx * endpointDelta E t
+but is expected to have type
+  Matrix.det
+      (jointMatrix
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (wholeTube O T (a, γL t)) ⋯) ∘SL originalLeftDerivative E t))
+        (sheetMatrix (↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) ⋯) ∘SL originalRightDerivative E t))) =
+    chartRightFrameFactor E Φ t ht hx * endpointDelta E t
+'Poincare4D.ActualOriginalSignedCornerCoordinates.original_endpoint_coordinate_factor' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

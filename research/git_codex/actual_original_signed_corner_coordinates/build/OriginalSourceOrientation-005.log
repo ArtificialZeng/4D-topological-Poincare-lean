@@ -1,0 +1,14 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalSourceOrientation.lean:55:6: error: Type mismatch: After simplification, term
+  congrArg (⇑(NormedSpace.fromTangentSpace ((↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))).symm) huv
+ has type
+  @Eq (TangentSpace 𝓘(ℝ, ℂ) (↑c.toPartialEquiv (sphereVariation γ (t, 0))))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (sourceTransition γ c) (t, 0)) u))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (sourceTransition γ c) (t, 0)) v))
+but is expected to have type
+  @Eq (TangentSpace IPlane (↑c.toPartialEquiv (sphereVariation γ (t, 0))))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0)) u))
+    ((NormedSpace.fromTangentSpace (↑c.toPartialEquiv (sphereVariation γ (t, 0)))).symm
+      ((fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0)) v))

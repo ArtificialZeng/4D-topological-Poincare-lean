@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalSourceOrientation.lean:49:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace ((↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))).symm ∘SL
+    fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0) ∘SL ↑(NormedSpace.fromTangentSpace (t, 0))
+in the target expression
+  Injective ⇑(fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))
+
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+c : PartialDiffeomorph 𝓘(ℝ, E2) IPlane (CellBoundary 3) ℂ ∞
+t : ℝ
+hr : Injective ⇑(mfderiv% γ t)
+ht : γ t ∈ c.source
+hc : sphereVariation γ (t, 0) ∈ c.source
+hcD : IsLocalDiffeomorphAt 𝓘(ℝ, E2) IPlane ∞ (↑c.toPartialEquiv) (sphereVariation γ (t, 0))
+hv : MDiffAt (sphereVariation γ) (t, 0)
+hh :
+  ↑(NormedSpace.fromTangentSpace ((↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))).symm ∘SL
+      fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0) ∘SL ↑(NormedSpace.fromTangentSpace (t, 0)) =
+    mfderiv% ↑c.toPartialEquiv (sphereVariation γ (t, 0)) ∘SL mfderiv% (sphereVariation γ) (t, 0)
+⊢ Injective ⇑(fderiv ℝ (↑c.toPartialEquiv ∘ sphereVariation γ) (t, 0))

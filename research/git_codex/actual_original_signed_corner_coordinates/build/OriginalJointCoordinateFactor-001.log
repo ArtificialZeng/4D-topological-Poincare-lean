@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalJointCoordinateFactor.lean:69:64: error: Invalid field notation: Identifier or numeral expected
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalJointCoordinateFactor.lean:82:2: error: 'change' tactic failed, pattern
+  LinearMap.det (↑↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) ∘ₗ ↑↑(rightNativeFrame E t ht)) = ?m.264
+is not definitionally equal to target
+  chartRightFrameFactor E Φ t ht hx =
+    LinearMap.det ↑↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) * rightFrameDet E t ht
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/source/OriginalJointCoordinateFactor.lean:96:65: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+t : ℝ
+hend : t = 0 ∨ t = 1
+ht : t ∈ Icc 0 1
+hx : wholeTube Q S (b, γR t) ∈ Φ.target
+⊢ LinearMap.det ↑↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) *
+      (rightFrameDet E t ht * endpointDelta E t) =
+    LinearMap.det ↑↑(nativeAmbientDerivative Φ (wholeTube Q S (b, γR t)) hx) *
+      (rightFrameDet E t ht * endpointDelta E t)
+'Poincare4D.ActualOriginalSignedCornerCoordinates.original_transported_joint_eq_frame_mul_delta' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
