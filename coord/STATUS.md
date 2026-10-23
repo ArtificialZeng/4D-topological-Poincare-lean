@@ -1,3 +1,9 @@
+# 用户要求的增量checkpoint — 2026-10-23T08:03:55.211389+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md；固定证据 refresh-0800Z/CHECKPOINT.json。新增原族边界7217b3c6、未填帽Stage/colimit237efa53、原块角点bf16a16b、同一W拓扑同痕延拓bae14180，后者限定审查7b3bcbb3 PASS。映射柱c14ad62a仅规格/一致性；Claude Overlap/Package作者编译WIP，非完整T1收尾。原题/无限Casson/嵌入Whitney/DET/实际消去/同一W乘积仍OPEN。旧53及模型百分比退役；本次无fresh全库build，无自动canonical验收。
+
+---
+
 # 最新 checkpoint 与 Claude 评估交接 — 2026-10-23T07:08:43.134505+00:00
 
 入口 `docs/CHECKPOINT_DECISION_20261023.md`；固定基准91ae1cd43。Claude评估ff5b22852已返回，源码有界反核见followup/REVIEW_RESPONSE.md：确认N5/拓扑管桥缺失，标架歧义不等于候选被反证。新增Codex1f926d4f/48a4fea3/8f8139b4/5dc93b0f实际作者编译/std3/raw安全门通过；第四包同一原B全盘目标曲线避让，原边界分离仍显式，all-family/DET/CH/cancellation/product仍OPEN。无新百分比、无全库fresh build、无原题完成。

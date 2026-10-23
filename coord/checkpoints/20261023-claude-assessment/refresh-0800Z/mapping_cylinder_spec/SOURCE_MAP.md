@@ -1,0 +1,25 @@
+# Freedman 1982: reembedding/control source-to-type ledger
+
+This bounded packet does not prove Theorems 4.4, 4.5 or 5.1. The source is the local original paper research/sources/freedman1982.pdf and its extracted text, not the historical lane plan alone. Exact full Lean targets must retain the source's smooth geometry, actual spines and complement maps.
+
+| Original requirement | Printed page / extracted-text lines | Existing actual data / missing interface |
+|---|---|---|
+| An n-stage tower is built from kinky handles along the standard-generator, zero-framed links, with no terminal zero-kink filling unless that is an actual vertex | p.378, text 929–935 | LevelTree is finite signed incidence only. Raw Stage uses chosen raw tubes. B owns new actual corrected, **uncapped** finite stages. |
+| A kinky block is a mapping cylinder onto its core; a multi-stage spine contains cores **and mapping cylinders of the attached core boundaries** | p.379, text 945–956; p.385, 1216–1221 | FiniteKinkCore.coreDisk and strongDeformationRetractActualCore exist. A strong deformation retract alone is not the mapping-cylinder presentation; the connecting cylinders and their simultaneous relative placements are not supplied by those declarations. |
+| Every reembedding has the SAME full negative attaching region and meets the old boundary exactly there | p.385, text 1216–1218 | Need genuine finite-stage physical boundary and full root marking on B's uncapped carrier. A bare closed embedding is insufficient. |
+| 4.4: any T6 contains some T7, C1–3 preserved, inclusion of complements T6\T7 → T6\C1 induces an isomorphism on π1 | statement p.386, 1242–1244; proof p.391–392, 1472–1484 | Needs new tree, actual embedding inside the original finite carrier, matching low spines, actual complement inclusion. Not the tower's external successor map. The generic target must permit the new upper-stage branching to differ. |
+| 4.5: any T6 contains some T13, same C1–3 and same complement π1 isomorphism | p.392–393, 1485–1533 | Seven shifted relative 6→7 steps; cannot infer it by concatenating the existing exterior attachments. 13 is not 12. Its geometric dual construction is additional to just a π1-zero whole-tower map. |
+| 5.1: some Shapiro–Bing compactification K embeds in T6, entire attaching regions agree, frontier meets old boundary only at that region, smooth on CH and away from nonmanifold positive-frontier points, first FOUR stage spines agree | p.393, 1552–1558 | K must be the actual p.394–395 ramified Whitehead/ends quotient. No arbitrary compactification or already standardized ball can replace K. 4-stage agreement is not a logical consequence of the printed 3-stage conclusions alone. |
+| Metric control used in 5.1 proof: upper six-stage components lie inside mutually disjoint **closed 4-balls**, successive diameters below ε/(k+1); ambient diffeomorphisms fix the entire boundary | p.396–397, 1673–1710 | Need actual smooth finite towers, geometric ball charts and relative ambient moves. Boundary design supports do not supply shrinking or the limit extension. Compatible metric, ε>0, and exact indexing must be explicit. |
+| 5.1 limit: closure adds End(Q); actual ends map extends the smooth finite union to the exact S–B quotient | p.397, 1700–1721 | Needs the control construction; existing complement/Regions quotient cannot be silently substituted for quotient of CH by gaps+. |
+
+## Existing suppliers and their precise limits
+
+- `ActualDepthDesign.rootDepthDesign` is a homeomorphism family of the **root boundary sphere**, stated on literal `nodeEmbedding` coface images. Its own CP2a receipt explicitly says 3D boundary only, no limit/diameter/smoothness/six-stage control. It is not a four-dimensional reembedding.
+- `FiniteCorrectedWindows.piece` has base Carrier=Filled; every Window is homeomorphic to CompactHandle by coordinates, and expansion itself is a homeomorphism. Those are terminal-filled windows, not the unfinished T_n of §4. Reembedding Window7 into Window6 would test a different problem.
+- `InfiniteCorrected.Edge` identifies the literal corrected child mark with explicit parent attachment; `InfiniteCorrected.homeomorph_block` preserves each original block point. B is handling finite uncapped presentation/comparison and retained boundary; this packet must consume that API and must not duplicate its carrier.
+- `FiniteKinkRetraction.strongDeformationRetractActualCore` proves a retract onto the actual immersed disk image. It does not identify the whole physical boundary-to-core mapping cylinder or provide piecewise smooth regular neighborhoods.
+
+## Contract freeze boundary
+
+The exact 4.4/4.5 theorem cannot honestly be called fully represented until B's corrected uncapped carrier, actual full boundary, lower-spine mapping-cylinder data, smooth realization, and complement inclusion/group maps have concrete types. A compiled necessary fragment, if supplied here, will be labelled as such and will not hide those requirements behind an arbitrary success field. No hard embedding is accepted as a premise of its own existence target.

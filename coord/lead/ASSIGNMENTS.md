@@ -1,3 +1,9 @@
+# 实际分工观察 — 2026-10-23T08:03:55.211389+00:00
+
+Codex A：actual_original_family_cross_preparation 七模块作者通过，已提交58798c24、handoff ee48e0e2，作者任务已结束。Codex C：actual_plumbing_mapping_cylinder 局部原cross几何在写。Codex B：corrected infinite包及领口独审已收尾，完成只读checkpoint核对，后继全局映射柱尚未实际派发。Root：同一W领口证明已封存，整理本交接。Claude-Q：actual_topological_pair_rebase，原L0提交75bbbf86，Overlap/Package作者编译；完整移动T1在开发。DeepSeek/旧CLI：本截点无确认新证明调用；保留WIP，不计为活跃。既有独占scope和权限不变。
+
+---
+
 # checkpoint 收尾状态 — 2026-10-23T07:08:43.134505+00:00
 
 四项Codex有限目标曲线相关任务已SUBMITTED，精确SHA/独占scope/验收状态在对应coord/lead/tasks记录与followup/UPDATE.json。Claude-Q有界评估ff5b22852已SUBMITTED；只读，不是proof build。两项Codex源码反核已结束，未改数学源。没有将历史READY任务重新自动派发，没有新DeepSeek调用；本轮保存现有WIP与账号/锁/权限。下一主线契约须考虑评估中已确认的接口问题，不把讨论性建议算为证明或已启动任务。
