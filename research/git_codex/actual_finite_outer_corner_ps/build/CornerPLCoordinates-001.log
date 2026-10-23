@@ -1,0 +1,55 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:12:2: error: unsolved goals
+case pos.snd
+p : ℝ × ℝ
+h : p.1 ≤ p.2
+⊢ p.1 + max (-p.1 + p.2) 0 = p.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:16:55: error: `ring_nf` made no progress on the goal
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:13:6: warning: This simp argument is unused:
+  max_eq_left (by linarith : 0 ≤ -(p.1 - p.2))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [deficits, fold, min_eq_left h, max_eq_right (sub_nonpos.mpr h)]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:16:6: warning: This simp argument is unused:
+  max_eq_right (by linarith : -(p.1 - p.2) ≤ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [deficits, fold, min_eq_right h', max_eq_left (sub_nonneg.mpr h')]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:23:18: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:27:18: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:23:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:27:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_outer_corner_ps/source/CornerPLCoordinates.lean:35:2: error: Tactic `apply` failed: could not unify the conclusion of `IsOpen.inter (isOpen_lt ?m.14 continuous_const)`
+  IsOpen[?m.21] ({b | ?m.12 b < ?m.19} ∩ ?m.23)
+with the goal
+  IsOpen
+    {p |
+      ((↑p.1).2 + max (↑p.1).1 0, (↑p.1).2 + max (-(↑p.1).1) 0).1 < 1 ∧
+        ((↑p.1).2 + max (↑p.1).1 0, (↑p.1).2 + max (-(↑p.1).1) 0).2 < normalRadius / 2 ∧
+          p.2.1 ∈ Ioo (-Real.pi) Real.pi ∧ p.2.2 ∈ Ioo (-Real.pi) Real.pi}
+
+Note: The full type of `IsOpen.inter (isOpen_lt ?m.14 continuous_const)` is
+  IsOpen[?m.21] ?m.23 → IsOpen[?m.21] ({b | ?m.12 b < ?m.19} ∩ ?m.23)
+
+⊢ IsOpen
+    {p |
+      ((↑p.1).2 + max (↑p.1).1 0, (↑p.1).2 + max (-(↑p.1).1) 0).1 < 1 ∧
+        ((↑p.1).2 + max (↑p.1).1 0, (↑p.1).2 + max (-(↑p.1).1) 0).2 < normalRadius / 2 ∧
+          p.2.1 ∈ Ioo (-Real.pi) Real.pi ∧ p.2.2 ∈ Ioo (-Real.pi) Real.pi}
