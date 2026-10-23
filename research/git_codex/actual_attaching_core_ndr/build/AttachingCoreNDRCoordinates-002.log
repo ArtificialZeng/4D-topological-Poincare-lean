@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRCoordinates.lean:71:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.10 = ?m.10
+with the goal
+  (coordinateMotion R δ ρ) (0, p) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.10.2 = ?m.10.2 → ?m.10 = ?m.10
+
+R δ ρ : ℝ
+p : TubeCoordinates R
+⊢ (coordinateMotion R δ ρ) (0, p) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRCoordinates.lean:77:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.42 = ?m.42
+with the goal
+  (coordinateMotion R δ ρ) (t, z, ⟨0, ⋯⟩) = (z, ⟨0, ⋯⟩)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.42.2 = ?m.42.2 → ?m.42 = ?m.42
+
+R δ ρ : ℝ
+hR : 0 < R
+t : ↑I
+z : loopCircle
+⊢ (coordinateMotion R δ ρ) (t, z, ⟨0, ⋯⟩) = (z, ⟨0, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRCoordinates.lean:83:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.17 = ?m.17
+with the goal
+  (coordinateMotion R δ ρ) (t, p) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.17.2 = ?m.17.2 → ?m.17 = ?m.17
+
+R δ ρ : ℝ
+h : δ < ρ
+t : ↑I
+p : TubeCoordinates R
+hp : ρ ≤ ‖↑p.2‖
+⊢ (coordinateMotion R δ ρ) (t, p) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRCoordinates.lean:90:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.23 = ?m.23
+with the goal
+  (coordinateMotion R δ ρ) (t, p) = (p.1, radialDisk R t p.2)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.23.2 = ?m.23.2 → ?m.23 = ?m.23
+
+R δ ρ : ℝ
+h : δ < ρ
+t : ↑I
+p : TubeCoordinates R
+hp : ‖↑p.2‖ ≤ δ
+⊢ (coordinateMotion R δ ρ) (t, p) = (p.1, radialDisk R t p.2)

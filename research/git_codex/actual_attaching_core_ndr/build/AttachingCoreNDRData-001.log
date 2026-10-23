@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRData.lean:30:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.102 = ?m.102
+with the goal
+  (p.1, ⟨0, ⋯⟩) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.102.2 = ?m.102.2 → ?m.102 = ?m.102
+
+case mp
+B : Type u_1
+inst✝ : TopologicalSpace B
+R : ℝ
+hR : 0 < R
+δ : ℝ
+hδ : 0 < δ
+e : C(TubeCoordinates R, B)
+he : IsOpenEmbedding ⇑e
+p : TubeCoordinates R
+hb : (distanceMap δ hδ) ↑p.2 = 0
+hw : ↑p.2 = 0
+⊢ (p.1, ⟨0, ⋯⟩) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRData.lean:44:42: error: unsolved goals
+case hR
+B : Type u_1
+inst✝ : TopologicalSpace B
+R : ℝ
+hR : 0 < R
+δ ρ : ℝ
+e : C(TubeCoordinates R, B)
+he : IsOpenEmbedding ⇑e
+t : ↑I
+z : loopCircle
+⊢ 0 < R
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRData.lean:62:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.120 = ?m.120
+with the goal
+  (p.1, ⟨0, ⋯⟩) = (p.1, radialDisk R 1 p.2)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.120.2 = ?m.120.2 → ?m.120 = ?m.120
+
+B : Type u_1
+inst✝ : TopologicalSpace B
+R : ℝ
+hR : 0 < R
+δ ρ : ℝ
+hδ : 0 < δ
+hδρ : δ < ρ
+e : C(TubeCoordinates R, B)
+he : IsOpenEmbedding ⇑e
+p : TubeCoordinates R
+hb : ↑((distanceMap δ hδ) ↑p.2) < 1
+hw : ‖↑p.2‖ < δ
+⊢ (p.1, ⟨0, ⋯⟩) = (p.1, radialDisk R 1 p.2)

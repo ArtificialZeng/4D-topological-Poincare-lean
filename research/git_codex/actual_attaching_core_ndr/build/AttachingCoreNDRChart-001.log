@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:15:2: error: Type mismatch
+  (IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).symm
+has type
+  OpenPartialHomeomorph B (TubeCoordinates R)
+but is expected to have type
+  B → TubeCoordinates R
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:19:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:20:2: error: Type mismatch
+  IsOpenEmbedding.toOpenPartialHomeomorph_left_inv (⇑e) he
+has type
+  ↑(IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).symm (e ?m.42) = ?m.42
+but is expected to have type
+  chartInverse hR e he (e p) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:25:2: error: Type mismatch
+  IsOpenEmbedding.toOpenPartialHomeomorph_right_inv (⇑e) he hb
+has type
+  e (↑(IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).symm b) = b
+but is expected to have type
+  e (chartInverse hR e he b) = b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:29:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_attaching_core_ndr/source/AttachingCoreNDRChart.lean:30:2: error: Type mismatch
+  (IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).continuousOn_invFun
+has type
+  ContinuousOn (IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).invFun
+    (IsOpenEmbedding.toOpenPartialHomeomorph (⇑e) he).target
+but is expected to have type
+  ContinuousOn (chartInverse hR e he) (range ⇑e)
