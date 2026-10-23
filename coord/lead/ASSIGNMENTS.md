@@ -1,8 +1,8 @@
 # Current assignments — 2026-10-23T21:58:23.238860+00:00
 
 - CX-ACTUAL-FINITE-INTERIOR-SMOOTH-ATLAS SUBMITTED0464d6044/235286524; do not duplicate.
-- CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC reportde7e33b7b/revisiond64b094c4 delivered; existing author, handoff pending latest read.
-- CL-ACTUAL-SEAM-CORNER-LOCUS READY exact successor for same Claude author, not yet actually sent or started.
+- CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC SUBMITTEDreportde7e33b7b/revisiond64b094c4/handoff4a5f63ece; specification only.
+- CL-ACTUAL-SEAM-CORNER-LOCUS IN_PROGRESS existing Claude author; actual Message60/new running turn/task read; Git ACK pending.
 - Prior provider-limited Codex authors and DeepSeek WIP/counts preserved; no fresh call.
 
 ---
