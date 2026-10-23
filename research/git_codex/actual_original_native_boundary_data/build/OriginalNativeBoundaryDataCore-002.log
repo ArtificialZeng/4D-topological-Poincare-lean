@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_boundary_data/source/OriginalNativeBoundaryDataCore.lean:118:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @Membership.mem (ℂ × CleanArcRealization.Plane) (Set FourSpace) Set.instMembership Ds.source ({ re := t, im := 0 }, 0)
+but is expected to have type
+  @Membership.mem FourSpace (Set FourSpace) Set.instMembership Ds.source (↑t, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_boundary_data/source/OriginalNativeBoundaryDataCore.lean:132:6: error(lean.invalidField): Invalid field `continuousOn`: The environment does not contain `PartialDiffeomorph.continuousOn`, so it is not possible to project the field `continuousOn` from an expression
+  Φ
+of type
+  PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_boundary_data/source/OriginalNativeBoundaryDataCore.lean:160:69: error(lean.invalidField): Invalid field `continuousOn`: The environment does not contain `PartialDiffeomorph.continuousOn`, so it is not possible to project the field `continuousOn` from an expression
+  Ps
+of type
+  PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_boundary_data/source/OriginalNativeBoundaryDataCore.lean:176:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  ↑Φ.toPartialEquiv (Fm (↑t, ↑u)) = (originalSphereMap Q S b) (↑b'.symm (↑t + ↑u * Complex.I))
+but is expected to have type
+  ↑Φ.toPartialEquiv (Fm (↑t, ↑u)) = (originalSphereMap Q S b) (↑b'.symm { re := t, im := u })
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_boundary_data/source/OriginalNativeBoundaryDataCore.lean:183:4: error: Type mismatch: After simplification, term
+  hDpatchOld
+ has type
+  @LE.le (Set (CellBoundary 3)) instLE (range D.patch) cM.toOpenPartialHomeomorph.source
+but is expected to have type
+  @LE.le (Set (CellBoundary 3)) instLE (range D.patch) cM.source
+'Poincare4D.ActualOriginalNativeBoundaryData.originalNativeBoundaryDataTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
