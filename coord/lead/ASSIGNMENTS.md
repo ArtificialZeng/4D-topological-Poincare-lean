@@ -1,8 +1,8 @@
 # Actual ownership snapshot — 2026-10-23T01:39:39.760138+00:00
 
 - Root Codex: actual_halfdisk_lens_coordinates; actual Core003/Geometry002/Consumer002/Regularity001 compiled, final raw/gate/seal pending. User progress report handled in parallel with preserved authors.
-- Codex actual_native_start_data: actual_original_stationary_source_chart; source arc geometry, sphere arc chart and affine clock compiled; first Main failed and is under active repair. No completed target claim.
-- Codex original_clearing_milestone_review (successor author): actual_halfdisk_smooth_domain_extension; Target001/Core002 compiled, actual global original-beta consumer in progress.
+- Codex actual_native_start_data: actual_original_stationary_source_chart; source arc geometry, sphere arc chart and affine clock compiled; Main002 now proves the exact frozen target, raw/full-owned gate and seal pending.
+- Codex original_clearing_milestone_review (successor author): actual_halfdisk_smooth_domain_extension; Target001/Core002 and actual global original-beta Consumer002 compiled; raw/full-owned gate and seal in progress.
 - Codex relative_three_stage_next: lens exchange proofc6db01390/handoffde2aef51b complete; bounded read-only Claude handoff check complete, no new proof assignment.
 - Claude-Q: actual_original_radius_handle_square proof4afc1d6c1/handoff9781d0ee9 complete. Next 5D successor requires precise task freeze; not falsely counted running.
 - Claude other branch, previous C1-C4 CLI and DeepSeek: no new proof activity established this observation. Preserve prior results and all WIP.
