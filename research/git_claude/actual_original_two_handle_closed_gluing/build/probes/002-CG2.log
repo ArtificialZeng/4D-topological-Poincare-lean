@@ -1,0 +1,74 @@
+CG2.lean:78:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ((Homeomorph.symm ?h) ?y)
+in the target expression
+  (fun x => ↑(D x)) (D.symm ⟨y, hy⟩) = y
+
+X K : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : TopologicalSpace K
+inst✝ : CompactSpace K
+actualCell : K → X
+hcont : Continuous[inst✝¹, inst✝³] actualCell
+D : ↑(range actualCell) ≃ₜ ↑StandardPair.H2
+a₂ : C(ReferenceOutgoingFace, X)
+a₃ : C(ReferenceIncomingFace, X)
+Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces
+hsub : range ⇑a₂ ⊆ range actualCell
+hcompat : ∀ (x : ↑(range actualCell)) (y : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑x = ↑y ↔ ↑(D x) = ↑(Q y)
+hKc : IsCompact (range actualCell)
+hRc : IsCompact (range ⇑a₂ ∪ range ⇑a₃)
+this✝ : CompactSpace ↑(range actualCell)
+this : CompactSpace ↑(range ⇑a₂ ∪ range ⇑a₃)
+A : Type := { p // ↑p.1 = ↑p.2 }
+l : A → ↑(range actualCell) := fun p => (↑p).1
+r : A → ↑(range ⇑a₂ ∪ range ⇑a₃) := fun p => (↑p).2
+ca : ∀ (x : ↑(range actualCell)) (y : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑x = ↑y ↔ ∃ z, l z = x ∧ r z = y
+G0 : ↑((range fun x => ↑x) ∪ range fun y => ↑y) ≃ₜ ↑((range fun x => ↑(D x)) ∪ range fun y => ↑(Q y))
+hG0 :
+  ∀ (s : ↑(range actualCell) ⊕ ↑(range ⇑a₂ ∪ range ⇑a₃)),
+    G0 (toUnion (fun x => ↑x) (fun y => ↑y) s) = toUnion (fun x => ↑(D x)) (fun y => ↑(Q y)) s
+hsrc : range actualCell ∪ range ⇑a₃ = (range fun x => ↑x) ∪ range fun y => ↑y
+y : StandardPair.Pt
+hy : y ∈ StandardPair.H2
+⊢ (fun x => ↑(D x)) (D.symm ⟨y, hy⟩) = y
+CG2.lean:85:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ((Homeomorph.symm ?h) ?y)
+in the target expression
+  (fun y => ↑(Q y)) (Q.symm ⟨y, hy⟩) = y
+
+X K : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : TopologicalSpace K
+inst✝ : CompactSpace K
+actualCell : K → X
+hcont : Continuous[inst✝¹, inst✝³] actualCell
+D : ↑(range actualCell) ≃ₜ ↑StandardPair.H2
+a₂ : C(ReferenceOutgoingFace, X)
+a₃ : C(ReferenceIncomingFace, X)
+Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces
+hsub : range ⇑a₂ ⊆ range actualCell
+hcompat : ∀ (x : ↑(range actualCell)) (y : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑x = ↑y ↔ ↑(D x) = ↑(Q y)
+hKc : IsCompact (range actualCell)
+hRc : IsCompact (range ⇑a₂ ∪ range ⇑a₃)
+this✝ : CompactSpace ↑(range actualCell)
+this : CompactSpace ↑(range ⇑a₂ ∪ range ⇑a₃)
+A : Type := { p // ↑p.1 = ↑p.2 }
+l : A → ↑(range actualCell) := fun p => (↑p).1
+r : A → ↑(range ⇑a₂ ∪ range ⇑a₃) := fun p => (↑p).2
+ca : ∀ (x : ↑(range actualCell)) (y : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑x = ↑y ↔ ∃ z, l z = x ∧ r z = y
+G0 : ↑((range fun x => ↑x) ∪ range fun y => ↑y) ≃ₜ ↑((range fun x => ↑(D x)) ∪ range fun y => ↑(Q y))
+hG0 :
+  ∀ (s : ↑(range actualCell) ⊕ ↑(range ⇑a₂ ∪ range ⇑a₃)),
+    G0 (toUnion (fun x => ↑x) (fun y => ↑y) s) = toUnion (fun x => ↑(D x)) (fun y => ↑(Q y)) s
+hsrc : range actualCell ∪ range ⇑a₃ = (range fun x => ↑x) ∪ range fun y => ↑y
+h1 : (range fun x => ↑(D x)) = StandardPair.H2
+y : StandardPair.Pt
+hy : y ∈ referenceMarkedFaces
+⊢ (fun y => ↑(Q y)) (Q.symm ⟨y, hy⟩) = y
+'Poincare4D.ActualTwoHandleClosedGluingProof.compactClosedGluingLeaf_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.40GB time=30.0s

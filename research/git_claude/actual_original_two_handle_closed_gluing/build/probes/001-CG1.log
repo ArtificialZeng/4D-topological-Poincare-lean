@@ -1,0 +1,56 @@
+CG1.lean:43:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CG1.lean:44:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+CG1.lean:45:52: error: Application type mismatch: The argument
+  a₂
+has type
+  C(ReferenceOutgoingFace, X)
+but is expected to have type
+  X
+in the application
+  range a₂
+CG1.lean:45:63: error: Application type mismatch: The argument
+  a₃
+has type
+  C(ReferenceIncomingFace, X)
+but is expected to have type
+  X
+in the application
+  range a₃
+CG1.lean:38:73: error: unsolved goals
+X K : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : TopologicalSpace K
+inst✝ : CompactSpace K
+actualCell : K → X
+hcont : Continuous[inst✝¹, inst✝³] actualCell
+D : ↑(range actualCell) ≃ₜ ↑StandardPair.H2
+a₂ : C(ReferenceOutgoingFace, X)
+a₃ : C(ReferenceIncomingFace, X)
+Q : ↑(range ⇑a₂ ∪ range ⇑a₃) ≃ₜ ↑referenceMarkedFaces
+hsub : range ⇑a₂ ⊆ range actualCell
+hcompat : ∀ (x : ↑(range actualCell)) (y : ↑(range ⇑a₂ ∪ range ⇑a₃)), ↑x = ↑y ↔ ↑(D x) = ↑(Q y)
+hKc : IsCompact (range actualCell)
+hRc : IsCompact (range ⇑a₂ ∪ range ⇑a₃)
+this✝ : CompactSpace ↑(range actualCell)
+this : CompactSpace ↑(range ⇑a₂ ∪ range ⇑a₃)
+⊢ closedWholeCellFaceConclusion actualCell D a₂ a₃ Q
+'Poincare4D.ActualTwoHandleClosedGluingProof.compactClosedGluingLeaf_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.39GB time=15.0s

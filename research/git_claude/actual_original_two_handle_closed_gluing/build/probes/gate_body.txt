@@ -1,0 +1,126 @@
+import OriginalTwoHandleClosedGluing
+import OriginalTwoHandleClosedGluingRaw
+import Lean
+
+/-! Strict all-owned FINAL gate for CL-ACTUAL-ORIGINAL-TWO-HANDLE-CLOSED-GLUING (contract integration `8176e4fd8`,
+spec codex-desk `06fc2753c`).
+
+It audits ALL declarations, including private and generated ones, of the owned modules:
+- the byte-identical frozen copies `OriginalTwoHandleClosedGluingTarget` and `OriginalTwoHandleClosedGluingRaw`;
+- the proofs `ClosedGluing` and `OriginalTwoHandleClosedGluing`;
+- this gate.
+
+No old bank is rebuilt and no old gate is repeated. Axiom collection is TRANSITIVE, so every supplier declaration
+used is covered. The audit runs at the END of this file. It THROWS on a nonstandard axiom dependency, an owned axiom,
+or an unsafe/partial/implementedBy declaration.
+
+**The leaf and the full target are proved; the REAL producer is compiled against the FROZEN raw consumer**
+(`@exactOriginalTwoHandleClosedGluingRaw originalTwoHandleClosedGluingTarget_holds`).
+
+Consumers:
+- `retains_original_two_handle_overlap`: the new target projects back to `originalTwoHandleOverlapTarget`.
+- `originalTwoHandleClosedGluing_consumer`: spliced from the FROZEN full target. Its ONLY change is that the bare
+  `closedWholeCellFaceConclusion …` becomes its LITERAL content, plus two DERIVED conjuncts:
+  - the glued chart sends the WHOLE original cell ONTO the WHOLE fixed reference `H2`;
+  - it sends every original incoming point to its fixed `φ3 (Ec₃ (m, ±w))` mark.
+  It holds on the SAME telescope, at EVERY transverse meeting, UNDER the explicit N5 premise (stated, never
+  produced).
+
+It does NOT claim any OPEN-overlap equality, whole three-handle or global lower comparison, vertical/corner/support
+extension, or cancellation. Geometric cancellation remains conditional on N5. -/
+
+#print axioms Poincare4D.ActualTwoHandleClosedGluingProof.compactClosedGluingLeaf_holds
+#print axioms Poincare4D.ActualOriginalTwoHandleClosedGluingProof.originalTwoHandleClosedGluingTarget_holds
+
+@@PRE@@
+
+namespace Poincare4D.ActualTwoHandleClosedGluingGate
+open Poincare4D.ActualReferenceRelativeAdjunction Poincare4D.ActualSameFlowFiveDPullback
+open Poincare4D.ActualRelativeFaceFootprint Poincare4D.ActualSameFlowLowerAdjunctionSpec
+open Poincare4D.ActualLowerAdjunctionNext Poincare4D.ActualTwoHandleClosedGluingNext
+open Poincare4D.ActualTwoHandleClosedGluingProof (compactClosedGluingLeaf_holds)
+open Poincare4D.ActualOriginalTwoHandleClosedGluingProof (originalTwoHandleClosedGluingTarget_holds)
+
+example : compactClosedGluingLeafTarget := compactClosedGluingLeaf_holds
+example : originalTwoHandleClosedGluingTarget := originalTwoHandleClosedGluingTarget_holds
+
+/-- The REAL producer through the FROZEN literal raw consumer. -/
+example := @Poincare4D.ActualTwoHandleClosedGluingNext.exactOriginalTwoHandleClosedGluingRaw
+  originalTwoHandleClosedGluingTarget_holds
+
+/-- The new original target projects back to the previous one: only the closed gluing is dropped. -/
+theorem retains_original_two_handle_overlap :
+    Poincare4D.ActualOriginalTwoHandleOverlapNext.originalTwoHandleOverlapTarget := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalTwoHandleClosedGluingTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc, -⟩, hinc⟩ :=
+    hmeet y₀ m₀ h₀ ht hU
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc⟩, hinc⟩
+
+set_option maxHeartbeats 4000000 in
+/-- The original-data expanded consumer (see the module docstring). -/
+theorem originalTwoHandleClosedGluing_consumer :
+@@BODY@@ := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalTwoHandleClosedGluingTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc, hglue⟩, hinc⟩ :=
+    hmeet y₀ m₀ h₀ ht hU
+  obtain ⟨hK, Gl, g1, g2, g3⟩ := hglue
+  have d1 : ∀ y : StandardPair.H2, ∃ q : cellSpace F c₂ (.inl p₂),
+      (Gl ⟨(H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val, Or.inl ⟨q, rfl⟩⟩).val = y.val := by
+    intro y
+    obtain ⟨q, hq⟩ := (Dtwo.actualCellEquiv.symm y).property
+    have he : (⟨(H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val, ⟨q, rfl⟩⟩ :
+        (range (fun q : cellSpace F c₂ (.inl p₂) => (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val) :
+          Set (CappedCylinder (U:Set P)))) = Dtwo.actualCellEquiv.symm y := Subtype.ext hq
+    exact ⟨q, (g1 q).trans ((congrArg (fun z => (Dtwo.actualCellEquiv z).val) he).trans
+      (congrArg Subtype.val (Dtwo.actualCellEquiv.apply_symm_apply y)))⟩
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc,
+      hK, Gl, g1, g2, g3, d1, fun w => (g2 w).trans (hQ3 w)⟩, hinc⟩
+
+end Poincare4D.ActualTwoHandleClosedGluingGate
+
+/-! ## The audit, run LAST so it also covers every declaration of this gate -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`OriginalTwoHandleClosedGluingTarget, `OriginalTwoHandleClosedGluingRaw, `ClosedGluing,
+    `OriginalTwoHandleClosedGluing, `GateTwoHandleClosedGluing]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let moduleName := match env.getModuleIdxFor? n with
+      | some idx => moduleNames[idx.toNat]!
+      | none => `GateTwoHandleClosedGluing
+    if owned.contains moduleName then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+      count := count + 1
+      counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+      liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  unless env.contains `Poincare4D.ActualOriginalTwoHandleClosedGluingProof.originalTwoHandleClosedGluingTarget_holds do
+    throwError "Missing original producer"
+  unless env.contains `Poincare4D.ActualTwoHandleClosedGluingProof.compactClosedGluingLeaf_holds do
+    throwError "Missing leaf producer"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"
