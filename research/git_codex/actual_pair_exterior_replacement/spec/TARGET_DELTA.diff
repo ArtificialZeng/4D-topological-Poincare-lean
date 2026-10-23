@@ -1,0 +1,13 @@
+--- X1_original_body
++++ X1_plus_actual_X2
+@@ -341,7 +341,9 @@
+                                             ∃ y : C₂.scales.cut.lowerSet, (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy y))).val = x.val) ∧
+                                           -- X1: the open part `Zo` of `Z` is OPEN in the SAME `X`
+                                           IsOpen {x : DifferentialGeometry.Topology.Morse.SublevelSpace g (c₃ + C₃.scales.b/4) | ∃ hz : x.val ∈ (range (fun x : Zlow => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val) ∪ range (fun q : cellSpace F c₂ (.inl p₂) => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.cellCopy ⟨.inl p₂, q⟩))).val) ∪ range (fun q : cellSpace F c₃ (.inl p₃) => (Φψ (adjunctionCell C₃.scales.cut.inclusion ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) ⟨.inl p₃, q⟩)).val) : Set (CappedCylinder (U:Set P))),
+-                                            -1 < (ΨZ ⟨x.val, hz⟩).val.2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.1‖ < 2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.2‖ < 2})))) ∧
++                                            -1 < (ΨZ ⟨x.val, hz⟩).val.2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.1‖ < 2 ∧ ‖(ΨZ ⟨x.val, hz⟩).val.1.2‖ < 2} ∧
++                                          ActualPairExteriorReplacement.exteriorReplacementConclusion
++                                            {x : CappedCylinder (U:Set P) | g x ≤ c₃ + C₃.scales.b/4} ΨZ Ψlow (fun x : Zlow => (Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) ((H₂.trans (Mres.trans H₂.symm)) ∘ (⇑L.symm ∘ C₃.scales.cut.attaching)) (C₂.scales.cut.lowerCopy ⟨x.val, hZlow x.property⟩))).val))))) ∧
+             -- EVERY MOVED attaching point of the index-three handle, against EVERY closed ORIGINAL
+             -- `Θ₂` point `(κ₂ N, Kb⁻¹ y)`: the moved incidence IS the fixed reference-face incidence
+             ∀ (m : CellBoundary 3) (w : ClosedCell 2),
