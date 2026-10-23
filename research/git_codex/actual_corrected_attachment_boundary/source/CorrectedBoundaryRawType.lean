@@ -2,6 +2,8 @@ import CorrectedBoundaryTarget
 
 noncomputable section
 set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
 namespace Poincare4D.ActualCorrectedAttachmentBoundary
 open Set Metric Topology Function DifferentialGeometry.Topology GlobalSelfPlumbing
 open CoreFramedTubeBridge
