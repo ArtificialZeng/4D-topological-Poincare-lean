@@ -1,7 +1,15 @@
-# CX-COMPACT-PIECE-REPLACEMENT — resume
+# CX-COMPACT-PIECE-REPLACEMENT — completed author candidate
 
-Target001 compiled; proof not yet implemented. Exact target in source/ReplacementTarget.lean, independent raw duplicate in ReplacementRawType.lean. Exclusive Codex root scope. Source consumer proof59e40b830; Claude owns actual X1 openness in actual_pair_exterior_open, not this generic X2.
+Exact frozen generic target and literal raw consumer proved. Main003, Tools002,
+Target001, RawType001 and Audit001 are the five final successful receipts.
+Gate ALL9/private0/generated1, std3/safety/exactraw, zero warnings. See REPORT.md
+and VERIFICATION.json. Do not redo this generic lemma.
 
-Proof route: define F on X by J on Z and identity outside; define its inverse on Y=Zᶜ∪L by J.symm on L and identity outside. J fixes Z\O, hence J and J.symm preserve O and identify Z\O with L\O. Glue both directions on closed covers Z / Oᶜ and L / (Oᶜ intersect Y). Compactness of L follows from compact Z and J; no global compactness of X. Prove inverses and point laws. Then original consumer must actually instantiate the forthcoming X1; this generic theorem is not full cancellation.
+Next actual consumer must transport compact Z and L into the same original
+sublevel X, use Claude X1 open set, then prove identification with original lower
+sublevel and physical end/deep laws. Generic theorem does not discharge these.
+Claude retains its independent actual_pair_exterior_open scope. Preserve all WIP.
 
-Environment LEAN_PATH prepends this scope to the sealed parent's search path. Inherited `purpose` describes that parent, while `task`/`scope` identify this task. No reference library rebuild. Build wrapper: python3 environment/build.py MODULE; finite240s/6GiB watchdog. Preserve failed attempt logs; never use sorry/axiom/unsafe. Freeze exact raw, owned std3/safety/consumer checks, commit and handoff.
+Build: python3 environment/build.py MODULE; finite240s/6GiB watchdog. Existing
+metadata purpose describes parent environment; current task/scope identify this
+scope. No reference rebuild. Targets frozen before implementation at903122abf.
