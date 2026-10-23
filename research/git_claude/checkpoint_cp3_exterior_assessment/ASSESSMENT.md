@@ -141,3 +141,16 @@ No percentages: the only meaningful measure is this list of remaining inputs.
   - the `collarDrop` identity below the collar is unverified;
   - the BoxCP3OriginalTarget header doc is stale, copied from my consumer (cosmetic).
 - **Not claimed**: the exterior extension, cancellation, DET, the product, the original theorem.
+
+## Erratum (after commit `8c57440e6`; relayed by the user and integration `d8a65048c`)
+
+1. **Read cutoff.** My unknown "Codex's original-data proof, gate and std3 are not yet present" was true at my read
+   time only. Root has since delivered `59e40b830` (handoff `ff4207a78`):
+   - `BoxCP3OriginalMain-001` proves the frozen original target and its independent raw consumer;
+   - `AuditBoxCP3-001`: ALL82, std3/safety, nine final receipts, zero warnings [report: root HANDOFF/REPORT; I did not
+     re-run them].
+   The match in §1 is unchanged: `originalBoxCP3Target_holds` is proved from my `boxChartSameWitness_holds` and
+   `exists_placedCP3` [body, `BoxCP3OriginalMain.lean`].
+2. **(X2) compactness.** "a homeomorphism since `X` is compact" must NOT be relied on. Sublevels of a proper real-valued
+   map need not be compact without bounded-below data, and I cited no exact compactness theorem. Root's X2 uses
+   closed gluing in both directions and needs no global compactness. (X1) never used it.
