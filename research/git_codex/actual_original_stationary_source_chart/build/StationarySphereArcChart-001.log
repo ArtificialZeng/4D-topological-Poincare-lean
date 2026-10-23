@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/StationarySphereArcChart.lean:44:4: error: Type mismatch
+  Eq.symm (tangent_cast_value (sphereVariation_zero γ t) (D (0, 1)))
+has type
+  D (0, 1) = ⋯ ▸ D (0, 1)
+but is expected to have type
+  D (0, 1) = canonicalNativeNormal γ t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/StationarySphereArcChart.lean:52:6: error: Type mismatch: After simplification, term
+  hp
+ has type
+  D p = 0
+but is expected to have type
+  p.1 • D (1, 0) + p.2 • D (0, 1) = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/StationarySphereArcChart.lean:71:63: error: unsolved goals
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+t : ℝ
+hr : Injective ⇑(mfderiv% γ t)
+D : TangentSpace 𝓘(ℝ, ℝ × ℝ) (t, 0) →L[ℝ] TangentSpace 𝓘(ℝ, E2) (sphereVariation γ (t, 0)) :=
+  mfderiv% (sphereVariation γ) (t, 0)
+hi : Injective ⇑D
+⊢ Module.finrank ℝ (TangentSpace 𝓘(ℝ, ℝ × ℝ) (t, 0)) = Module.finrank ℝ (TangentSpace (𝓡 2) (sphereVariation γ (t, 0)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/StationarySphereArcChart.lean:71:75: warning: This simp argument is unused:
+  Module.finrank_prod
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [E2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/OriginalStationarySourceMain.lean:41:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑D.symm (↑D.toPartialEquiv (↑t, 0))
+in the target expression
+  stationaryClock (↑D.symm.toPartialEquiv (↑D.toPartialEquiv (↑t, 0))) = ↑(2 * ↑t - 1)
+
+case right
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γL
+hr : ∀ t ∈ Icc 0 1, Injective ⇑(mfderiv% γL t)
+hinj : InjOn γL (Icc 0 1)
+D : PartialDiffeomorph 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2) (ℝ × ℝ) (CellBoundary 3) ∞
+haxis : ∀ (t : ℝ), ↑D.toPartialEquiv (t, 0) = γL t
+hsource : ∀ t ∈ Icc 0 1, (t, 0) ∈ D.source
+c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞ :=
+  (sphereModelChange.symm.toPartialDiffeomorph.trans D.symm).trans stationaryClock.toPartialDiffeomorph
+t : ↑I
+hs : (↑t, 0) ∈ D.source
+ht : γL ↑t ∈ D.target
+⊢ stationaryClock (↑D.symm.toPartialEquiv (↑D.toPartialEquiv (↑t, 0))) = ↑(2 * ↑t - 1)

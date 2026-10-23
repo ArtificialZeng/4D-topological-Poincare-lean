@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_stationary_source_chart/source/StationarySphereArcChart.lean:61:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% (sphereVariation γ) (t, 0)) p
+in the target expression
+  D p - D q = 0
+
+γ : ℝ → CellBoundary 3
+hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, E2) ∞ γ
+t : ℝ
+hr : Injective ⇑(mfderiv% γ t)
+D : ℝ × ℝ →L[ℝ] E2 := mfderiv% (sphereVariation γ) (t, 0)
+hF : ContMDiff 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2) ∞ (sphereVariation γ)
+i : ℝ → ℝ × ℝ := fun s => (s, 0)
+hi : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ × ℝ) ∞ i
+hdi : (mfderiv% i t) 1 = (1, 0)
+hD1 : D (1, 0) = (mfderiv% γ t) 1
+hD2 : D (0, 1) = canonicalNativeNormal γ t
+hLI : LinearIndependent ℝ ![D (1, 0), D (0, 1)]
+hzero : ∀ (p : ℝ × ℝ), D p = 0 → p = 0
+p q : TangentSpace 𝓘(ℝ, ℝ × ℝ) (t, 0)
+hpq : (mfderiv% (sphereVariation γ) (t, 0)) p = (mfderiv% (sphereVariation γ) (t, 0)) q
+⊢ D p - D q = 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    p
+  has type
+    TangentSpace 𝓘(ℝ, ℝ × ℝ) (t, 0)
+  but is expected to have type
+    ℝ × ℝ
+  in the application
+    D p
