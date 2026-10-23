@@ -4,8 +4,10 @@ Every scratch probe run is archived in `build/probes/`. Each run keeps `NNN-<ste
 BEFORE the run, and `NNN-<stem>.log`. The runner is `build/probes/probe.py`: the same `lean` and `LEAN_PATH` as
 `environment/environment.json`, no receipts and no objects, and a self-watchdog of 240 s and 5 GiB.
 
-Runs 001–008 compiled against the DRAFT statement. 009–011 ran after the three pre-freeze edits recorded in
-`FREEZE.md`.
+Runs 001–008 compiled against the DRAFT statement. 009–010 ran after the first two pre-freeze edits (G wording, `M`
+locality); 009's source is byte-identical to `MovedWholeThreeHandleTarget-002`. 011 ran after the third edit
+(contentful `Φ` base square); its source is byte-identical to `MovedWholeThreeHandleProof-002`. (Erratum: corrected
+in the handoff commit.)
 
 | run | file | exit | what it checked / what failed | fix |
 |---|---|---|---|---|
