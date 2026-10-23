@@ -1,0 +1,20 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_terminal_open_tubes
+PortAffine.lean:21:2: error: Tactic `rfl` failed: The left-hand side
+  outsideAmbient (FiniteKinkPorts.outsidePort ⟨(k, false), q⟩)
+is not definitionally equal to the right-hand side
+  (FiniteKinkPorts.center (k, false), 0) + localAmbient (sign k) (GlobalSelfPlumbing.localPorts (sign k) (false, q))
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : GlobalSelfPlumbing.Torus
+⊢ outsideAmbient (FiniteKinkPorts.outsidePort ⟨(k, false), q⟩) =
+    (FiniteKinkPorts.center (k, false), 0) + localAmbient (sign k) (GlobalSelfPlumbing.localPorts (sign k) (false, q))
+PortAffine.lean:27:87: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : GlobalSelfPlumbing.Torus
+⊢ ↑(FiniteKinkPorts.outsidePort ⟨(k, true), q⟩).1 = FiniteKinkPorts.center (k, true) + ↑q.1 ∧
+    ↑(FiniteKinkPorts.outsidePort ⟨(k, true), q⟩).2 = ↑q.2
+### exit=1 reason=None peak=3.17GB time=3.3s
