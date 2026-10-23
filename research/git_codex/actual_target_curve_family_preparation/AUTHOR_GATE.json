@@ -1,0 +1,69 @@
+{
+  "gate": "author mechanical gate; rank-exclusion supplier author, not independent semantic review",
+  "status": "PASS",
+  "all_owned": 13,
+  "private": 0,
+  "generated": 2,
+  "allowed_transitive_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "safety": "PASS",
+  "three_target_checks": [
+    {
+      "target": "targetCurveFamilyPreparationTarget",
+      "main": "targetCurveFamilyPreparationTarget_holds",
+      "raw": "actual_target_curve_family_preparation",
+      "literal_full_raw_body_equal": true,
+      "kernel_type_defeq": true
+    },
+    {
+      "target": "wholeSourceTargetCurvePreparationTarget",
+      "main": "wholeSourceTargetCurvePreparationTarget_holds",
+      "raw": "actual_whole_source_target_curve_preparation",
+      "literal_full_raw_body_equal": true,
+      "kernel_type_defeq": true
+    },
+    {
+      "target": "originalProtectedTargetCurveAvoidanceTarget",
+      "main": "originalProtectedTargetCurveAvoidanceTarget_holds",
+      "raw": "actual_original_protected_target_curve_avoidance",
+      "literal_full_raw_body_equal": true,
+      "kernel_type_defeq": true
+    }
+  ],
+  "final_receipts": [
+    {
+      "module": "TargetCurveFamilyRaw",
+      "receipt": "build/TargetCurveFamilyRaw-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "a5f4012560e9ec297e60f5f77ae7172642d9bafcdefa752ebe37e325a98eb42c",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "olean_sha256": "1a7f4ab6d864f1ff84a05914531fc69bd787f1271455bea304f1773f075404d4",
+      "peak_rss_bytes": 4122968064
+    },
+    {
+      "module": "AuditTargetCurveFamily",
+      "receipt": "build/AuditTargetCurveFamily-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "63ea101f2cd194b98ae2eaf9c82ce32dc50f8acdf09b9d2ff431bbc7bedb3fc1",
+      "log_sha256": "9dee1dbce557ee922b9f5019d818a527e1f4cb806ca80af794a2bc958560cbcd",
+      "olean_sha256": "b4f809dc224c3648d6d0acff8e2bdfe441ecbc76f70bbab4ca1ca886349193f0",
+      "peak_rss_bytes": 4444143616
+    }
+  ],
+  "protected_existing_files_unchanged": true,
+  "protected_file_hashes": {
+    "source/TargetCurveFamilyTarget.lean": "2f4872bc590f058dc0bf9a76f46d1f702accb1be9edd6bf293ee42167f42d257",
+    "source/OriginalTargetCurveTarget.lean": "cae8620017713a6a0ada2513da47f5f7a94a0a2dc5b907dd95d95bfcb0edc5a4",
+    "source/OriginalTargetCurveBridge.lean": "432f278a4d35ad1dd5c6d66fc29954e9e3a7a12887505a9955c12d2199e695c4",
+    "source/TargetCurveFamilyCore.lean": "0f531e6d1e98e14cecec2d59a5b4b323c1a31ba129b06fc5245d91573d03f959",
+    "source/TargetCurveFamilyMain.lean": "21f2f241d5bdab0d61a94faa41e815e5557ef11b4ded58d093985ae979a6f5d2",
+    "environment/environment.json": "dc3d7bd5dfb2420b993c09da8b67cf4f87086abad493f458d8a88550809ef205",
+    "environment/build.py": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "no_staging_or_commit_performed": true
+}

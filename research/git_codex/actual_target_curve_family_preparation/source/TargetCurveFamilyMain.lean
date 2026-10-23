@@ -1,0 +1,14 @@
+import TargetCurveFamilyCore
+import OriginalTargetCurveBridge
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualTargetCurveFamilyPreparation
+/-- Whole original source target-curve avoidance, with no remaining preparation input. -/
+theorem wholeSourceTargetCurvePreparationTarget_holds : wholeSourceTargetCurvePreparationTarget :=
+  wholeSourceTargetCurvePreparation_of_preparation targetCurveFamilyPreparationTarget_holds
+/-- Same original protected disk/collar/F/N; whole-disk target-curve avoidance. -/
+theorem originalProtectedTargetCurveAvoidanceTarget_holds : originalProtectedTargetCurveAvoidanceTarget :=
+  originalProtectedTargetCurveAvoidance_of_preparation targetCurveFamilyPreparationTarget_holds
+end Poincare4D.ActualTargetCurveFamilyPreparation
+#print axioms Poincare4D.ActualTargetCurveFamilyPreparation.wholeSourceTargetCurvePreparationTarget_holds
+#print axioms Poincare4D.ActualTargetCurveFamilyPreparation.originalProtectedTargetCurveAvoidanceTarget_holds
