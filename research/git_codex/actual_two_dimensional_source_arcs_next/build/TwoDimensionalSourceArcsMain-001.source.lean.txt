@@ -1,0 +1,3 @@
+import TwoDimensionalSourceArcsCore
+
+#print axioms Poincare4D.ActualTwoDimensionalSourceArcs.twoDimensionalSourceArcsTarget_holds
