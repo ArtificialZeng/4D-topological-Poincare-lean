@@ -1,7 +1,7 @@
 # Handoff: actual original single-disk clearing
 
 Task: actual original single-disk regular clearing. Owner: Codex root.
-Proof SHA: recorded by following HOST_SEAL.json after the proof commit.
+Proof SHA: `8a08e78afe6a98e14f65c0870abd397640debc08`.
 
 Main: `Poincare4D.ActualOriginalSingleDiskClearing.originalSingleDiskClearingTarget_holds`.
 Raw: `Poincare4D.ActualOriginalSingleDiskClearing.actual_original_single_disk_clearing`.
