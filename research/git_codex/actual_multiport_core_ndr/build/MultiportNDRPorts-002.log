@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_multiport_core_ndr/source/MultiportNDRPorts.lean:53:17: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => D.motion (1, b) ∈ _a
+Error: Application type mismatch: The argument
+  D
+has type
+  NDRData (↑(PositiveBoundary sign)) (chartCore hRp e)
+but is expected to have type
+  NDRData (↑(PositiveBoundary sign)) _a
+in the application
+  D.motion
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+R : ℝ
+hR : ExplicitFiniteGeneratorTubes.radius sign k < R
+hscope : univ ×ˢ closedBall 0 R ⊆ originalOpenCoordinates sign k
+e : C(TubeCoordinates R, ↑(PositiveBoundary sign)) := widePositiveChart sign k R hscope
+he : IsOpenEmbedding ⇑(widePositiveChart sign k R hscope)
+hRp : 0 < R
+D : NDRData (↑(PositiveBoundary sign)) (chartCore hRp e) :=
+  chartNDR hRp (ExplicitFiniteGeneratorTubes.radius sign k) (middleRadius sign k R) ⋯ ⋯ ⋯ e he
+hA : chartCore ⋯ (widePositiveChart sign k R hscope) = originalCore sign k
+b : ↑(PositiveBoundary sign)
+hb : ↑(D.distance b) < 1
+hh : D.motion (1, b) ∈ chartCore hRp (widePositiveChart sign k R hscope)
+⊢ D.motion (1, b) ∈ originalCore sign k
+'Poincare4D.ActualMultiportCoreNDR.portData' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
