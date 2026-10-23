@@ -1,0 +1,56 @@
+import ClosedPortTransitionsTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualClosedPortTransitionsNext
+open Set Metric Topology
+open scoped ContDiff
+open GlobalSelfPlumbing (Plane normalRadius portRadius)
+open KinkyPlumbing (Ambient)
+open ActualPeriodicBoundarySmoothPieces (Piece)
+open ActualCorrectedSeamSmoothPiecesNext (piece physicalMap outsideF)
+
+/-- Literal complete specification, conditional on a future producer. This is NOT a proof. -/
+theorem exactRaw (h : closedPortTransitionsTarget) :
+  ∀ (n : ℕ) (sign : Fin n → Bool) (k : Fin n),
+    -- (0) every T(sign,k,b) is a global smooth affine change with smooth two-sided inverse, constant derivative
+    --     the canonical switch (det 1) and injective derivative; no transition-success input
+    (∀ b : Bool,
+      ContDiff ℝ ∞ (portTransition sign k b) ∧ ContDiff ℝ ∞ (portTransitionInv sign k b) ∧
+      Function.LeftInverse (portTransitionInv sign k b) (portTransition sign k b) ∧
+      Function.RightInverse (portTransitionInv sign k b) (portTransition sign k b) ∧
+      (∀ x, fderiv ℝ (portTransition sign k b) x =
+        (PlumbingOrientationTransitions.localChange (sign k) b : Ambient →L[ℝ] Ambient)) ∧
+      (PlumbingOrientationTransitions.localChange (sign k) b).toLinearMap.det = 1 ∧
+      (∀ x, Function.Injective (fderiv ℝ (portTransition sign k b) x))) ∧
+    -- (1a) the exact law on EVERY original finite port parameter: both sides, full closed normal disk
+    (∀ (b : Bool) (p : GlobalSelfPlumbing.Torus),
+      FiniteKinkPlumbing.localInclusion sign k (GlobalSelfPlumbing.localPorts (sign k) (b, p)) =
+        FiniteKinkPlumbing.outsideInclusion sign (FiniteKinkPorts.outsidePort ⟨(k, b), p⟩) ∧
+      portPair (FiniteKinkPorts.outsidePort ⟨(k, b), p⟩) =
+        portTransition sign k b (KinkyPlumbing.closedRealization (sign k) (by norm_num : normalRadius ≤ portRadius)
+          (GlobalSelfPlumbing.localPorts (sign k) (b, p)))) ∧
+    -- (1b) EVERY actual local = outside equality (no strict normal restriction) obeys the law for some side b,
+    --      and the outside base point lies on that side's port circle
+    (∀ (q : GlobalSelfPlumbing.LocalPatch (sign k)) (r : FiniteKinkPorts.Outside n),
+      FiniteKinkPlumbing.localInclusion sign k q = FiniteKinkPlumbing.outsideInclusion sign r →
+      ∃ b : Bool,
+        portPair r = portTransition sign k b
+          (KinkyPlumbing.closedRealization (sign k) (by norm_num : normalRadius ≤ portRadius) q) ∧
+        dist (r.1 : Plane) (FiniteKinkPorts.center (k, b)) = portRadius) ∧
+    -- (2a) t = 1/2, whole closed normal disk: some local piece contains (1/2,w); for EVERY such piece the
+    --      frozen local physicalMap and frozen outsideF are related by T exactly for side `true`
+    (∀ w ∈ closedBall (0:ℂ) normalRadius, ∃ j : Piece, ((1/2 : ℝ), w) ∈ piece sign k (.inl j)) ∧
+    (∀ (j : Piece) (w : ℂ), ((1/2 : ℝ), w) ∈ piece sign k (.inl j) → ∀ b : Bool,
+      (portTransition sign k b (physicalMap sign k (.inl j) ((1/2 : ℝ), w)) = outsideF sign k ((1/2 : ℝ), w) ↔
+        b = true)) ∧
+    -- (2b) t = 0/1: local physicalMap at (0,w) against outsideF at (1,w), exactly for side `false`
+    (∀ w ∈ closedBall (0:ℂ) normalRadius, ∃ j : Piece, ((0 : ℝ), w) ∈ piece sign k (.inl j)) ∧
+    (∀ (j : Piece) (w : ℂ), ((0 : ℝ), w) ∈ piece sign k (.inl j) → ∀ b : Bool,
+      (portTransition sign k b (physicalMap sign k (.inl j) ((0 : ℝ), w)) = outsideF sign k ((1 : ℝ), w) ↔
+        b = false)) := h
+
+end Poincare4D.ActualClosedPortTransitionsNext
+
+#print axioms Poincare4D.ActualClosedPortTransitionsNext.exactRaw
