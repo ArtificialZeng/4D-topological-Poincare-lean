@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_halfdisk_tangent_transport/source/TransportApiProbe.lean:3:7: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ManifoldRelativeImmersion.tangentSpaceCast`
+Filter.EventuallyEq.mfderiv_eq.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {f f₁ : M → M'} {x : M} (hL : f₁ =ᶠ[nhds x] f) :
+  mfderiv% f₁ x = ↑(tangentSpaceCast I' (f x) (f₁ x)) ∘SL mfderiv% f x
+Poincare4D.ActualHalfDiskSmoothDomainExtension.globalHalfDiskMap_mfderiv {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] (β : ℂ → X) {z : ℂ}
+  (hz : z ∈ ActualHalfDiskSmoothDomainExtension.preservedStrip) :
+  mfderiv% (ActualHalfDiskSmoothDomainExtension.globalHalfDiskMap β) z =
+    mfderiv% (ActualHalfDiskLensCoordinates.originalHalfDiskMap β) z
+mfderiv_eq_fderiv.{u_1, u_2, u_5} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {f : E → E'} {x : E} :
+  mfderiv% f x = ↑(NormedSpace.fromTangentSpace (f x)).symm ∘SL fderiv 𝕜 f x ∘SL ↑(NormedSpace.fromTangentSpace x)
+PartialDiffeomorph.isLocalDiffeomorphAt.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F]
+  {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂] (I : ModelWithCorners 𝕜 E H₁)
+  (J : ModelWithCorners 𝕜 F H₂) {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M] {N : Type u_9}
+  [TopologicalSpace N] [ChartedSpace H₂ N] (n : WithTop ℕ∞) (φ : PartialDiffeomorph I J M N n) {x : M}
+  (hx : x ∈ φ.source) : IsLocalDiffeomorphAt I J n (↑φ.toPartialEquiv) x
+LinearMap.surjective_of_injective.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {f : V →ₗ[K] V} (hinj : Function.Injective ⇑f) : Function.Surjective ⇑f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_halfdisk_tangent_transport/source/TransportApiProbe.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.WholeWhitneyCollar.diam_mem_frontier`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_halfdisk_tangent_transport/source/TransportApiProbe.lean:10:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.WholeWhitneyCollar.diam_mem_lens`
+Poincare4D.ActualHalfDiskLensCoordinates.originalCoordinates_circle (t : ℝ) :
+  ActualHalfDiskLensCoordinates.originalCoordinates (WhitneyBoundaryRealization.UpperArc.circle t) =
+    WholeWhitneyCollar.diam ((t + 1) / 2)

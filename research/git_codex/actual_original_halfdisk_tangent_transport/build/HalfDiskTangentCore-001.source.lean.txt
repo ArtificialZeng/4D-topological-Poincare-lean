@@ -1,0 +1,96 @@
+import HalfDiskTangentTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace Metric
+open scoped Manifold ContDiff unitInterval
+namespace Poincare4D.ActualOriginalHalfDiskTangentTransport
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualMatchedWhitneyCollar OpenEqOnWhitneyCollar
+open ManifoldRelativeImmersion ActualCollarImmersionBridge SameRichCollarGenericDisk
+open NormalTubeParallelTransversality ActualWhitneyCircle
+open ActualHalfDiskLensCoordinates ActualHalfDiskSmoothDomainExtension
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    {r s : ℝ} {O Q : Opens X}
+    {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel,JFour⟯ O}
+    {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel,JFour⟯ Q}
+    {a : NormalBall r} {b : NormalBall s} {A : TubeArcData O T Q S a b}
+    {C : WholeCollar O T Q S a b A} {F : C(Lens,X)} {N : Set WholeWhitneyCollar.Plane}
+
+
+open CollarFillingInsertion
+
+lemma radial_mfderiv_injective (t : ℝ) :
+    Injective (mfderiv IPlane IPlane WhitneyBoundaryRealization.UpperArc.radial (t:ℂ)) := by
+  apply normed_mfderiv_injective_of_fderiv_injective
+  rw [(WhitneyBoundaryRealization.UpperArc.hasFDerivAt_radial t).fderiv]
+  exact WhitneyBoundaryRealization.UpperArc.derivative_injective t
+
+lemma radial_mfderiv_surjective (t : ℝ) :
+    Surjective (mfderiv IPlane IPlane WhitneyBoundaryRealization.UpperArc.radial (t:ℂ)) :=
+  LinearMap.surjective_of_injective (radial_mfderiv_injective t)
+
+lemma original_disk_range (B : ProtectedGenericDisk C F N)
+    (p : WholeWhitneyCollar.Plane) (hp : p ∈ interior B.K) :
+    (mfderiv IPlane JFour B.beta (planeCoordinates.symm p)).range =
+      (mfderiv planeModel JFour C.map p).range := by
+  have he : (B.beta ∘ planeCoordinates.symm) =ᶠ[𝓝 p] C.map := by
+    filter_upwards [isOpen_interior.mem_nhds hp] with z hz
+    exact B.eq_open hz
+  have hs : Surjective (mfderiv planeModel IPlane planeCoordinates.symm p) :=
+    ((planeCoordinates.symm.toDiffeomorph.isLocalDiffeomorph p).mfderivToContinuousLinearEquiv
+      (by simp)).surjective
+  have hr : (mfderiv planeModel JFour (B.beta ∘ planeCoordinates.symm) p).range =
+      (mfderiv IPlane JFour B.beta (planeCoordinates.symm p)).range := by
+    rw [mfderiv_comp p (B.smooth.mdifferentiableAt (by simp))
+      (planeCoordinates.symm.contMDiff.mdifferentiableAt (by simp))]
+    apply SetLike.coe_injective
+    exact hs.range_comp _
+  have hd := he.mfderiv_eq (I:=planeModel) (I':=JFour)
+  rw [hd] at hr
+  exact hr.symm
+
+lemma original_halfDisk_range (B : ProtectedGenericDisk C F N)
+    (z : ℂ) (hz : z ∈ upperHalfDisk) :
+    (mfderiv IPlane JFour (globalHalfDiskMap B.beta) z).range =
+      (mfderiv IPlane JFour B.beta (originalCoordinateChart z)).range := by
+  rw [globalHalfDiskMap_mfderiv B.beta (upperHalfDisk_subset_strip hz)]
+  change (mfderiv IPlane JFour (B.beta ∘ originalCoordinateChart) z).range = _
+  have hl := originalCoordinateChart_local (halfDisk_in_source hz)
+  rw [mfderiv_comp z (B.smooth.mdifferentiableAt (by simp)) (hl.mdifferentiableAt (by simp))]
+  apply SetLike.coe_injective
+  exact (hl.mfderivToContinuousLinearEquiv (by simp)).surjective.range_comp _
+
+theorem actualHalfDiskTangentTarget_holds (B : ProtectedGenericDisk C F N) :
+    actualHalfDiskTangentTarget B := by
+  intro t ht
+  have hz : WhitneyBoundaryRealization.UpperArc.circle t ∈ upperHalfDisk :=
+    ⟨by simp, WhitneyBoundaryRealization.UpperArc.circle_im_nonneg ht⟩
+  have hu : (t+1)/2 ∈ Icc (0:ℝ) 1 := by constructor <;> linarith [ht.1,ht.2]
+  have hf : diam ((t+1)/2) ∈ frontier lens :=
+    (lens_frontier_iff (lensDiam ⟨(t+1)/2,hu⟩)).mpr (Or.inl rfl)
+  have hpoint : originalCoordinateChart (WhitneyBoundaryRealization.UpperArc.circle t) =
+      planeCoordinates.symm (diam ((t+1)/2)) := by
+    rw [originalCoordinateChart_apply, originalCoordinates_circle]
+  have hcomp := mfderiv_comp (t:ℂ)
+    ((globalHalfDiskMap_smooth B.smooth).mdifferentiableAt (by simp))
+    (WhitneyBoundaryRealization.UpperArc.contDiff_radial.contMDiff.mdifferentiableAt (by simp))
+  rw [WhitneyBoundaryRealization.UpperArc.radial_real] at hcomp
+  constructor
+  · have hr : (mfderiv IPlane JFour
+        (globalHalfDiskMap B.beta ∘ WhitneyBoundaryRealization.UpperArc.radial) (t:ℂ)).range =
+        (mfderiv IPlane JFour (globalHalfDiskMap B.beta)
+          (WhitneyBoundaryRealization.UpperArc.circle t)).range := by
+      rw [hcomp]
+      apply SetLike.coe_injective
+      exact (radial_mfderiv_surjective t).range_comp _
+    rw [hr, original_halfDisk_range B _ hz, hpoint]
+    exact original_disk_range B _ (B.frontier_K hf)
+  · rw [hcomp, globalHalfDiskMap_mfderiv B.beta (upperHalfDisk_subset_strip hz)]
+    exact (actual_original_halfDisk_rank B _ hz).comp (radial_mfderiv_injective t)
+
+end Poincare4D.ActualOriginalHalfDiskTangentTransport

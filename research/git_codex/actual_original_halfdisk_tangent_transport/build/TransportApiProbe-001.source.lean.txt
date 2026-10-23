@@ -1,0 +1,11 @@
+import HalfDiskTangentTarget
+open Poincare4D
+#print Poincare4D.ManifoldRelativeImmersion.tangentSpaceCast
+#check Filter.EventuallyEq.mfderiv_eq
+#check Poincare4D.ActualHalfDiskSmoothDomainExtension.globalHalfDiskMap_mfderiv
+#check mfderiv_eq_fderiv
+#check PartialDiffeomorph.isLocalDiffeomorphAt
+#check LinearMap.surjective_of_injective
+#check Poincare4D.WholeWhitneyCollar.diam_mem_frontier
+#check Poincare4D.WholeWhitneyCollar.diam_mem_lens
+#check Poincare4D.ActualHalfDiskLensCoordinates.originalCoordinates_circle
