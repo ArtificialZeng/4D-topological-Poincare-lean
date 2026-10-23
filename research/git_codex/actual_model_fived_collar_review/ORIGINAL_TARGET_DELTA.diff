@@ -1,0 +1,58 @@
+--- OriginalCollaredHandleSquareTarget.lean
++++ OriginalFiveDPullbackTarget.lean
+@@ -1,4 +1,4 @@
+-import GateCollaredFootprint
++import SameFlowFiveDPullbackTarget
+ 
+ noncomputable section
+ set_option autoImplicit false
+@@ -28,11 +28,15 @@
+   TopologicalSpace.Opens.instChartedSpace
+ 
+ 
+-namespace Poincare4D.ActualReferenceRelativeAdjunction
++namespace Poincare4D.ActualOriginalFiveDPullback
++open Poincare4D.ActualReferenceRelativeAdjunction
++open Poincare4D.ActualSameFlowFiveDPullback
+ 
+-/-- UNPROVED successor specification. Same original data and explicit N5;
+-adds a SAME-Fh whole-handle extension at ORIGINAL kappa-three and its actual full-face square. -/
+-def originalCollaredHandleSquareTarget : Prop :=
++/-- UNPROVED exact original-data successor. All previous assumptions and outputs
++are retained. The SAME internal B3 witness and SAME Nb are now exported together
++with the five-dimensional pullback OUTPUT. No new N5, collar, product or cancellation
++input is added. The existing N5 singleton premise remains explicit. -/
++def originalFiveDPullbackTarget : Prop :=
+   ∀ {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]
+     {U : Opens P} {g : CappedCylinder (U:Set P)→ℝ} {f₀ : P→ℝ} {f₁ : U→ℝ} {u v : ℝ}
+     {N : Set (CappedCylinder (U:Set P))} (A₀ : OriginalMorseData U g f₀ f₁) (F : JointFamily U g f₀ f₁ u v N)
+@@ -47,6 +51,7 @@
+       (C₃ : CommonCrossing F c₃ (min η₃ (c₃ - (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2))))
+       (H₂ : C₂.scales.cut.adjunction ≃ₜ ({x | g x ≤ (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2)} : Set (CappedCylinder (U:Set P))))
+       (lo₃ hi₃ : ℝ) (R₃ : RegularBand U g lo₃ hi₃)
++      (B₃ : SmoothTransportFamily U g A₀.smooth lo₃ hi₃ R₃)
+       (L : C₂.scales.cut.adjunction ≃ₜ C₃.scales.cut.lowerSet)
+       (Θ₂ : cutFreeFace F c₂ p₂ ≃ₜ
+         (Metric.closedBall (0 : EuclideanSpace ℝ (Fin 2)) (Real.sqrt (3*C₂.scales.b/4)) × CellBoundary (5-2)))
+@@ -132,8 +137,10 @@
+                 (∀ p : ReferenceIncomingFace,
+                   (Q ⟨a₃ p,Or.inr ⟨p,rfl⟩⟩).val =
+                     (ReferencePair.φ3 (Ec₃ (cellBoundaryInclusion 3 p.1,signedClosedParameter negative p.2)) : StandardPair.Pt)) ∧
+-                Nonempty (Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood g
+-                  (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) a₂ a₃ Q)) ∧
++                (∃ Nb : Poincare4D.ActualRelativeFaceFootprint.LevelFaceNeighborhood g
++                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) a₂ a₃ Q,
++                  Nonempty (SameFlowFootprintPullback B₃
++                    (c₂+(handleRadius (indexTwoChart F p₂ hk2))^2/2) Nb))) ∧
+             -- EVERY standard attaching point of the ORIGINAL index-three handle, against EVERY closed ORIGINAL
+             -- `Θ₂` point `(κ₂ N, Kb⁻¹ y)`: the original incidence IS the fixed reference-face incidence
+             ∀ (m : CellBoundary 3) (w : ClosedCell 2),
+@@ -150,6 +157,6 @@
+                         StandardPair.Pt)))
+ 
+ 
+-end Poincare4D.ActualReferenceRelativeAdjunction
++end Poincare4D.ActualOriginalFiveDPullback
+ 
+-#print axioms Poincare4D.ActualReferenceRelativeAdjunction.originalCollaredHandleSquareTarget
++#print axioms Poincare4D.ActualOriginalFiveDPullback.originalFiveDPullbackTarget
