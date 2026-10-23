@@ -1,10 +1,13 @@
 # Common cleared Whitney family: exact next interface
 
-Status: **SPECIFICATION COMPILED; ORIGINAL FINITE-FAMILY ASSEMBLY NOT PROVED**.
-This is a bounded source-level consumer/producer lookup. It is not a fresh
-independent audit of the whole supply chain. The author previously wrote some
-single-disk transports and boundary APIs; the present task does not reverify
-their mathematics. No supplier was rebuilt and no mathematical proof was added.
+Status: **AUTHOR VERIFIED — COMMON NATIVE WORK-REGION / EXACT RAW / ALL-OWNED STD3 AND SAFETY PASS**.
+Original finite-family geometry and the original weak-move family assembly remain unproved.
+This began as a bounded source-level consumer/producer lookup. Root then explicitly
+assigned its nearest finite native work-region proof to this author. It is not
+an independent audit of the whole supply chain. Earlier single-disk transports
+and boundary APIs include this author's work. No supplier was rebuilt.
+`AUTHOR_ASSIGNMENT.md` records the author transition and `SPEC_CORRECTION.md`
+records a corrected Lean precedence error in the initial statement.
 
 ## Actual finite consumers
 
@@ -63,7 +66,7 @@ They therefore do not close embedded Whitney disks, DET or handle cancellation.
    constructs the lifted Position, retaining actual start/exit source charts.
    It can be used for every i once the same V/fV is supplied.
 7. `ActualClearingNormalDataPushforward.normalData_openEmbedding`
-   (`NormalDataPushforwardCore.lean:98`) retains actual double-point charts and
+   (`NormalDataPushforwardCore.lean:83`) retains actual double-point charts and
    complete fibers on return to X. It does not assume successful normal data
    on the returned g.
 8. `ActualNativeBoundarySourceControl.nativeBoundarySourceControlTarget_holds`
@@ -74,7 +77,7 @@ They therefore do not close embedded Whitney disks, DET or handle cancellation.
 
 The existing legacy Euclidean endpoint-to-boundary adapters
 `WhitneyBoundaryConsumer.exists_boundaryData_and_move_of_family_clearing`
-(`research/whitney_boundary_consumer/ClearedBoundaryTransfer.lean:64` vicinity)
+(`research/whitney_boundary_consumer/ClearedBoundaryTransfer.lean:65`)
 and its parameterized variant are specifically FourSpace maps and have
 explicit global coordinate/clean-column hypotheses. They illustrate the
 correct common-g quantifier order but do not replace the new native original-X
@@ -112,7 +115,8 @@ coincidence/perturbation data, not a proved simultaneous multi-disk producer.
 No consumed theorem in the checked native preparation/finite-clearing paths
 supplies the cross-disk conditions from the original multiple protected
 collars. A family preparation must retain EACH same collar's open frontier germ
-while producing inter-disk finite crossings and exclusion of one fixed-sheet
+(shrinking the retained collar neighborhoods where necessary) while producing
+inter-disk finite crossings and exclusion of one fixed-sheet
 point lying on two different disks. Pairwise disjoint disk interiors are not
 required and must not be silently assumed.
 
@@ -182,11 +186,16 @@ germs. Output includes cross-disk whole closed-source equality iff. It adds no
 metric, countability, work-region, successful lift, common cleared map or
 BoundaryData premise. It covers an empty finite index type too.
 
-Actual statement check: `build/CommonNativeFamilyWorkingTarget-001.json`,
-official Lean 4.35.0, exit 0, zero warnings; target-definition axioms are the
-standard three. **No proof of this new target was written.**
+The initial statement-only Target001 had an implication/iff precedence error
+in its last clause. Target002 adds explicit parentheses, was compiled and
+frozen before the successful proof; Core001 is retained as failed evidence.
+Current receipts Target002, Core002 and Raw001 are actual exit 0 with zero
+warnings on official Lean 4.35.0 and standard three axioms. The exact current
+proof is `commonNativeFamilyWorkingTarget_holds`; its expanded original
+consumer is `actual_common_native_family_working_region`. The owned gate is
+running; final status is recorded in VERIFICATION.json when it passes.
 
-Implementation outline for root's next bounded task:
+Construction implemented by the author after root assignment:
 1. Use one compact union `range fI ∪ ⋃ i, range δKi` and the existing
    `nativeFiniteWorkingRegionTarget_holds` once.
 2. For each i use the existing open target radius and source-saturation
@@ -194,7 +203,7 @@ Implementation outline for root's next bounded task:
 3. Lift every δ_i into that same V; lift f only once. Reuse the existing rank
    transport proof and derive cross-disk equality using the common injective
    inclusion.
-4. The immediately following common native clearing assembly consumes this
+4. The still-unproved following common native clearing assembly consumes this
    producer plus the existing finite regular clearing and pushforward. Its
    geometric hcross/no_triples/q-other premises must remain explicit pending
    a real original finite-family preparation proof.

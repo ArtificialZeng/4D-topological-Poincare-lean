@@ -43,7 +43,7 @@ def commonNativeFamilyWorkingTarget : Prop :=
             Injective (mfderiv IPlane JFour (δ i) z))) ∧
         (∀ i j z, z ∈ closedBall (0 : ℂ) 1 →
           ∀ w, w ∈ closedBall (0 : ℂ) 1 →
-            δV i z = δV j w ↔ δ i z = δ j w)
+            (δV i z = δV j w ↔ δ i z = δ j w))
 
 #print axioms commonNativeFamilyWorkingTarget
 end Poincare4D.ActualCommonClearedWhitneyFamilyNext

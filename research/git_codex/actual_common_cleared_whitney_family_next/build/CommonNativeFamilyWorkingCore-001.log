@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_common_cleared_whitney_family_next/source/CommonNativeFamilyWorkingCore.lean:104:19: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+X : Type
+inst✝⁶ : TopologicalSpace X
+inst✝⁵ : T2Space X
+inst✝⁴ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝³ : IsManifold JFour ∞ X
+N : Type
+inst✝² : TopologicalSpace N
+inst✝¹ : CompactSpace N
+f : C(N, X)
+hf : ∀ (u : N), JFour.IsInteriorPoint (f u)
+ι : Type
+inst✝ : Fintype ι
+δ : ι → ℂ → X
+hδ : ∀ (i : ι), Continuous[_, inst✝⁶] (δ i)
+E : ι → Set ℂ
+hE : ∀ (i : ι), (E i).Finite
+hEsub : ∀ (i : ι), E i ⊆ closedBall 0 1
+hs : ∀ (i : ι), ContMDiffOn IPlane JFour ∞ (δ i) (E i)ᶜ
+hint : ∀ (i : ι), ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (δ i z)
+D : have x := DifferentialGeometry.Manifold.interiorChartedSpace JFour ∞;
+↥(nativeInteriorOpen X) ≃ₘ⟮JFour, 𝓡 4⟯ ↥(nativeInteriorOpen X) :=
+  DifferentialGeometry.Manifold.interiorAtlasDiffeomorph JFour ∞
+δK : ι → C(↑(closedBall 0 1), ↥(nativeInteriorOpen X)) :=
+  fun i => { toFun := fun z => ⟨δ i ↑z, ⋯⟩, continuous_toFun := ⋯ }
+fI : C(N, ↥(nativeInteriorOpen X)) := { toFun := nativeInteriorLift (⇑f) hf, continuous_toFun := ⋯ }
+this✝ : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+this : IsManifold IFour ∞ ↥(nativeInteriorOpen X) := nativeInteriorIsManifold X
+V : Opens ↥(nativeInteriorOpen X)
+hKV : (⋃ i, range ⇑(δK i)) ∪ range ⇑fI ⊆ ↑V
+hSC : SecondCountableTopology ↥V
+hmetric : Nonempty (DifferentialGeometry.SmoothRiemannianMetric IFour ↥V)
+hcoherent : CompactlyCoherentSpace ↥V
+hi : IsLocalDiffeomorph IFour JFour ∞ fun v => ↑↑v
+U : Set X := Subtype.val '' ↑V
+hU : IsOpen[inst✝⁶] U
+hδU : ∀ (i : ι), MapsTo (δ i) (closedBall 0 1) U
+hfU : ∀ (u : N), f u ∈ U
+fV : C(N, ↥V) := { toFun := nativeWorkingLift V (⇑f) hfU, continuous_toFun := ⋯ }
+δV : ι → C(ℂ, ↥V)
+hsV : ∀ (i : ι), ContMDiffOn IPlane IFour ∞ (⇑(δV i)) (E i)ᶜ
+heq : ∀ (i : ι), EqOn (fun z => ↑↑((δV i) z)) (δ i) (closedBall 0 1)
+hgerm : ∀ (i : ι), ∀ z ∈ closedBall 0 1, (fun w => ↑↑((δV i) w)) =ᶠ[𝓝 z] δ i
+hrank : ∀ (i : ι), ∀ z ∈ closedBall 0 1, z ∉ E i → (Injective ⇑(mfderiv% ⇑(δV i) z) ↔ Injective ⇑(mfderiv% (δ i) z))
+i j : ι
+z : ℂ
+hz : z ∈ closedBall 0 1
+w : ℂ
+⊢ w ∈ closedBall 0 1 → (δV i) z = (δV j) w ↔ δ i z = δ j w
+'Poincare4D.ActualCommonClearedWhitneyFamilyNext.commonNativeFamilyWorkingTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
