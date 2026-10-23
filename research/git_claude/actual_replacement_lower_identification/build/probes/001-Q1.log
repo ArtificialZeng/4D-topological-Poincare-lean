@@ -1,0 +1,25 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_replacement_lower_identification
+def DifferentialGeometry.Topology.adjunctionCell.{u, v, w} : {A : Type v} →
+  {B : Type w} → {X : Type u} → (i : A → B) → (φ : A → X) → B → AdjunctionSpace i φ :=
+fun {A} {B} {X} i φ d => adjunctionMk i φ (Sum.inl d)
+def DifferentialGeometry.Topology.adjunctionMk.{u, v, w} : {A : Type v} →
+  {B : Type w} → {X : Type u} → (i : A → B) → (φ : A → X) → B ⊕ X → AdjunctionSpace i φ :=
+fun {A} {B} {X} i φ => Quot.mk (adjunctionRel i φ)
+@Manifold.Attachment.isClosedEmbedding_adjunctionLower : ∀ {A : Type u_1} {B : Type u_2} {X : Type u_3}
+  [inst : TopologicalSpace A] [inst_1 : TopologicalSpace B] [inst_2 : TopologicalSpace X] [CompactSpace A] [T2Space B]
+  [T2Space X] (i : A → B) (φ : A → X),
+  Function.Injective i →
+    Function.Injective φ → Continuous i → Continuous φ → Topology.IsClosedEmbedding (adjunctionLower φ)
+@Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap : ∀ {X : Type u_1} {Y : Type u_2} {f : X → Y}
+  [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y],
+  Continuous f → Function.Injective f → IsClosedMap f → Topology.IsClosedEmbedding f
+@isClosed_sum_iff : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {s : Set (X ⊕ Y)}, IsClosed s ↔ IsClosed (Sum.inl ⁻¹' s) ∧ IsClosed (Sum.inr ⁻¹' s)
+@IsClosed.isClosedEmbedding_subtypeVal : ∀ {X : Type u_1} [inst : TopologicalSpace X] {s : Set X},
+  IsClosed s → Topology.IsClosedEmbedding Subtype.val
+@isClosed_sigma_iff : ∀ {ι : Type u_1} {σ : ι → Type u_2} [inst : (i : ι) → TopologicalSpace (σ i)] {s : Set (Sigma σ)},
+  IsClosed s ↔ ∀ (i : ι), IsClosed (Sigma.mk i ⁻¹' s)
+@Homeomorph.isClosedEmbedding : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (h : X ≃ₜ Y), Topology.IsClosedEmbedding ⇑h
+Q1.lean:12:8: error(lean.unknownIdentifier): Unknown constant `Topology.IsQuotientMap.isClosed_preimage`
+### exit=1 reason=None peak=2.59GB time=8.1s

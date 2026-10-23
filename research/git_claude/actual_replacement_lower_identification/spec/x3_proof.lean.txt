@@ -1,0 +1,78 @@
+namespace Poincare4D.ActualReplacementLowerIdentificationProof
+open Poincare4D.ActualMovedWholeThreeHandleNext (OriginalThreeHandleData)
+open Poincare4D.ActualPairExteriorOpenProof (pairExteriorOpenTarget_holds)
+open Poincare4D.ActualReplacementLowerTools (isClosedEmbedding_adjunctionLower_of_closed)
+
+set_option maxHeartbeats 8000000 in
+/-- **`replacementLowerIdentificationTarget`, PROVED.** -/
+theorem replacementLowerIdentificationTarget_holds :
+    Poincare4D.ActualReplacementLowerIdentificationNext.replacementLowerIdentificationTarget := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  -- ONE call of my proved X1 theorem: the SAME telescope and EVERY witness
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, hmeet⟩ := pairExteriorOpenTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, ε₃, Φ, r1, r2, r3, r4, r5, r6, r7, r8, r9, r10, Os, Ts, h0,
+    h02, ?_⟩
+  intro y₀ m₀ h₀ ht ψ hK hE hO hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, hmoved⟩, hinc⟩ := hmeet y₀ m₀ h₀ ht ψ hK hE hO hU
+  refine ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, hΘ, Dtwo, hTop, hInc, hglue, Dthree, hsq3, hbase,
+    hlb, fun Ψ hΨ0 hΨ1 hΨc hΨc' hΨK => ?_⟩, hinc⟩
+  obtain ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, hnew⟩ := hmoved Ψ hΨ0 hΨ1 hΨc hΨc' hΨK
+  refine ⟨M, Mres, hM1, hM2, hM3, hM4, hM5, Φψ, hΦ1, hΦ2, hface, Gc, hG2, hG3, fun hone hgap => ?_⟩
+  obtain ⟨y₃, hlaw, Gl, hl2, hl3, Zlow, Ψlow, hZlow, hext, hcptZ, hendsZ, hlevZ, hfront, hI2, hI3, hI23, hcpt, ΨZ,
+    hZl, hZ2, hZ3, hJ, hX⟩ := hnew hone hgap
+  refine ⟨y₃, hlaw, Gl, hl2, hl3, Zlow, Ψlow, hZlow, hext, hcptZ, hendsZ, hlevZ, hfront, hI2, hI3, hI23, hcpt, ΨZ,
+    hZl, hZ2, hZ3, hJ, fun hsingle3 => ?_⟩
+  -- X1's exact intersection and cover, for the SAME witnesses
+  obtain ⟨hEZ, hcov, hX1⟩ := hX hsingle3
+  refine ⟨hEZ, hcov, hX1, ?_⟩
+  -- the face inclusions are CLOSED: by `hsingle2`/`hsingle3` every fibre is the selected interior cell
+  have hc₂ : IsClosed {q : C₂.scales.cut.cells | onFace F c₂ q.1 q.2} := by
+    rw [isClosed_sigma_iff]
+    intro i
+    obtain rfl := hone i
+    show IsClosed {q : cellSpace F c₂ (.inl p₂) | ‖(q.1 : EuclideanSpace ℝ (Fin (F.interior.k p₂.val)))‖ = 1}
+    exact isClosed_eq (continuous_norm.comp (continuous_subtype_val.comp continuous_fst)) continuous_const
+  have hc₃ : IsClosed {q : C₃.scales.cut.cells | onFace F c₃ q.1 q.2} := by
+    rw [isClosed_sigma_iff]
+    intro i
+    obtain rfl := hsingle3 i
+    show IsClosed {q : cellSpace F c₃ (.inl p₃) | ‖(q.1 : EuclideanSpace ℝ (Fin (F.interior.k p₃.val)))‖ = 1}
+    exact isClosed_eq (continuous_norm.comp (continuous_subtype_val.comp continuous_fst)) continuous_const
+  -- the attaching maps are continuous
+  have hatt₂ : Continuous C₂.scales.cut.attaching :=
+    (C₂.scales.cut.continuous_allCellMap.comp continuous_subtype_val).subtype_mk _
+  have hatt₃ : Continuous C₃.scales.cut.attaching :=
+    (C₃.scales.cut.continuous_allCellMap.comp continuous_subtype_val).subtype_mk _
+  have hattψ : Continuous @@ATTPSI@@ :=
+    (H₂.trans (Mres.trans H₂.symm)).continuous.comp (L.symm.continuous.comp hatt₃)
+  -- both lower maps are CLOSED EMBEDDINGS (direct quotient route; no compactness)
+  have hL₂ : Topology.IsClosedEmbedding C₂.scales.cut.lowerCopy :=
+    isClosedEmbedding_adjunctionLower_of_closed C₂.scales.cut.inclusion C₂.scales.cut.attaching
+      hc₂.isClosedEmbedding_subtypeVal hatt₂
+  have hL₃ : Topology.IsClosedEmbedding (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@) :=
+    isClosedEmbedding_adjunctionLower_of_closed C₃.scales.cut.inclusion _ hc₃.isClosedEmbedding_subtypeVal hattψ
+  -- the full lower placement through the SAME `Φψ` is a closed embedding into the SAME `X`
+  let jx : C₂.scales.cut.lowerSet → @@X@@ := fun y =>
+    Φψ (adjunctionLower (i := C₃.scales.cut.inclusion) @@ATTPSI@@ (C₂.scales.cut.lowerCopy y))
+  have hemb : Topology.IsClosedEmbedding jx := Φψ.isClosedEmbedding.comp (hL₃.comp hL₂)
+  -- its range is EXACTLY the replacement target `Y`
+  have hrange : Set.range jx = ({x : @@X@@ | x.val ∉ (@@ZSET@@) ∨
+      x.val ∈ Set.range (fun x : Zlow => @@JLOW@@)} : Set (@@X@@)) := by
+    ext x
+    constructor
+    · rintro ⟨y, rfl⟩
+      by_cases hz : (jx y).val ∈ (@@ZSET@@)
+      · exact Or.inr ⟨⟨y.val, (hEZ y).1 hz⟩, rfl⟩
+      · exact Or.inl hz
+    · rintro (hz | ⟨z, hzx⟩)
+      · rcases hcov x with h | ⟨y, hy⟩
+        · exact absurd h hz
+        · exact ⟨y, Subtype.ext hy⟩
+      · exact ⟨⟨z.val, hZlow z.property⟩, Subtype.ext hzx⟩
+  exact ⟨hemb.isEmbedding.toHomeomorph.trans (Homeomorph.setCongr hrange), fun y => rfl⟩
+
+end Poincare4D.ActualReplacementLowerIdentificationProof

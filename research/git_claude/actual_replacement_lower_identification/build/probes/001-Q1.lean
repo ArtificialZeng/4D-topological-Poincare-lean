@@ -1,0 +1,12 @@
+import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionInjectivity
+import DifferentialGeometry.Topology.Manifold.Attachment.AdjunctionSeparation
+open DifferentialGeometry.Topology
+#print adjunctionCell
+#print adjunctionMk
+#check @DifferentialGeometry.Topology.Manifold.Attachment.isClosedEmbedding_adjunctionLower
+#check @Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap
+#check @isClosed_sum_iff
+#check @IsClosed.isClosedEmbedding_subtypeVal
+#check @isClosed_sigma_iff
+#check @Homeomorph.isClosedEmbedding
+#check @Topology.IsQuotientMap.isClosed_preimage
