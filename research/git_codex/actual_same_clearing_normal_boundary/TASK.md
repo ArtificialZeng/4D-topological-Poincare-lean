@@ -1,0 +1,8 @@
+# Same cleared map with normal data and complete ambient boundary germ
+Owner: Codex internal actual_native_start_data. Status: READY. Exclusive write scope: codex-desk/research/git_codex/actual_same_clearing_normal_boundary/. Root owns native_whole_boundary_chart and is not to be edited.
+
+Use proof4dfca68b7ae786ac29a82b0bf80d7a9cdf69ea20 (normal clearing) and adf5f06eeb7b0af760cd4867ef2d02ba80e0af1f (compact boundary image-germ). Exact target: strengthen originalSingleDiskNormalClearingTarget without changing its full premise telescope or previous outputs. The SAME witness g must have nativeNormalClearingConclusion and one actual ambient open V containing the entire prepared disk boundary; forall y in V, forall x, g x=y iff originalSphereMap x=y, and range membership iff. Do not independently choose the g from two existentials. Derive V from the normal-clearing g's BoundaryAgreement. Preserve Bnew, alpha, delta, all protected points/regular step and finite actual normal data. No assumption of successful V, collar or embeddedness.
+
+Consumer: next original BoundaryData has stationary set range g; the same g must be both normally immersed for the complement atlas and unchanged on complete boundary fibers. Source: Freedman1982 Lemma3.1, the regular-clear then weak-Whitney sequence; exact existing compactness proof supplies this assembly.
+
+Freeze target before Core; build exact raw consumer and all-owned std3/safety with official435, preserving failed attempts. No other model launch, no foreign scope edit or public push. Return real receipts and SHA; request CD index before staging. Mathematical acceptance remains separate from author compilation. No DET/ambient isotopy/geometric dual claimed.
