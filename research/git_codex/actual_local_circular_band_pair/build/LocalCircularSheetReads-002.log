@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_circular_band_pair/source/LocalCircularSheetReads.lean:25:6: error: Type mismatch: After simplification, term
+  Continuous.comp (ContinuousLinearEquiv.continuous Complex.equivRealProdCLM.symm)
+    (Continuous.prodMk (Continuous.comp Complex.continuous_re continuous_fst)
+      (Continuous.comp Complex.continuous_re continuous_snd))
+ has type
+  @Continuous (ℂ × ℂ) ℂ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑Complex.equivRealProdCLM.symm ∘ fun x => ((Complex.re ∘ Prod.fst) x, (Complex.re ∘ Prod.snd) x))
+but is expected to have type
+  @Continuous (Plane × ℂ) Plane instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    { re := p.1.re, im := p.2.re }
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_circular_band_pair/source/LocalCircularSheetReads.lean:35:6: error: Type mismatch: After simplification, term
+  Continuous.comp (ContinuousLinearEquiv.continuous Complex.equivRealProdCLM.symm)
+    (Continuous.prodMk (Continuous.comp Complex.continuous_re continuous_fst)
+      (Continuous.comp Complex.continuous_im continuous_snd))
+ has type
+  @Continuous (ℂ × ℂ) ℂ instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑Complex.equivRealProdCLM.symm ∘ fun x => ((Complex.re ∘ Prod.fst) x, (Complex.im ∘ Prod.snd) x))
+but is expected to have type
+  @Continuous (Plane × ℂ) Plane instTopologicalSpaceProd PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun p =>
+    { re := p.1.re, im := p.2.im }
