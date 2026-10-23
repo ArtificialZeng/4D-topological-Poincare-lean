@@ -1,0 +1,213 @@
+import ProtectedFiniteClearingTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 3000000
+namespace Poincare4D.ActualProtectedFiniteFamilyClearing
+open Set Filter Metric Topology
+open Poincare4D.ManifoldArcRealization.Noncompact
+open Poincare4D.CleanArcRealization Poincare4D.CoreReembedding
+open Poincare4D.CoreNormalImmersionAtlas.DifferentialNormalComplement
+open scoped ContDiff Manifold
+variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+variable {H' M : Type*} [TopologicalSpace H'] [TopologicalSpace M] [T2Space M]
+  [ChartedSpace H' M] {J : ModelWithCorners ℝ E H'}
+variable {H N : Type*} [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
+variable {I : ModelWithCorners ℝ ℂ H}
+variable {ι : Type*} [Fintype ι]
+
+open Poincare4D.ManifoldArcRealization.FiniteFamilyDiskClearing
+variable [FiniteDimensional ℝ E] [J.Boundaryless] [IsManifold J ∞ M] 
+  [T2Space N] [CompactlyCoherentSpace M]
+
+omit [TopologicalSpace M] [T2Space M] [T2Space N] [CompactlyCoherentSpace M] in
+theorem ProtectedAgreement.refl (f : N → M) (Q : Set M) :
+    ProtectedAgreement f f Q := ⟨fun _ _ _ => Iff.rfl,fun _ _ => Filter.EventuallyEq.refl _ _⟩
+
+omit [TopologicalSpace M] [T2Space M] [T2Space N] [CompactlyCoherentSpace M] in
+theorem ProtectedAgreement.trans {f g k : N → M} {Q : Set M}
+    (hfg : ProtectedAgreement f g Q) (hgk : ProtectedAgreement g k Q) :
+    ProtectedAgreement f k Q := by
+  refine ⟨fun x y hy => (hgk.1 x y hy).trans (hfg.1 x y hy),?_⟩
+  intro x hx
+  have he : g x=f x := (hfg.2 x hx).self_of_nhds
+  exact (hgk.2 x (he ▸ hx)).trans (hfg.2 x hx)
+
+theorem exists_protected_family_step
+    (hdim : Module.finrank ℝ E=4)
+    (metric : DifferentialGeometry.SmoothRiemannianMetric J M)
+    (δ : ι → ℂ → M) (hδcont : ∀ i,ContinuousOn (δ i) (closedBall (0 : ℂ) 1))
+    (E : ι → Set ℂ) (hE : ∀ i,(E i).Finite) (hδ : ∀ i,ContMDiffOn 𝓘(ℝ,ℂ) J ∞ (δ i) (E i)ᶜ)
+    (hδimm : ∀ i z,‖z‖≤1 → z∉E i → Function.Injective (mfderiv 𝓘(ℝ,ℂ) J (δ i) z))
+    (hδunique : ∀ i z,‖z‖≤1 → z∉E i → ∀ w,‖w‖≤1 → δ i w=δ i z → w=z)
+    (hcross : ∀ i j,i≠j → {z : ℂ | ‖z‖<1 ∧ δ i z∈δ j '' closedBall (0 : ℂ) 1}.Finite)
+    (q : ι → ℂ) (hq : ∀ i,‖q i‖=1) (hqE : ∀ i,q i∉E i)
+    (hqother : ∀ i,δ i (q i)∉otherDisks δ i)
+    (Q : Set M) (hQ : IsClosed Q)
+    (hfiniteQ : ∀ i,{z : ℂ | ‖z‖<1 ∧ δ i z∈Q}.Finite)
+    (hqQ : ∀ i,δ i (q i)∉Q)
+    (f : C(N,M)) (hf : FamilyPosition (I:=I) (J:=J) f δ E q) (hne : (allHits f δ).Nonempty)
+    (havoid : ∀ i z,z∈interiorHits f (δ i) → δ i z∉Q)
+    (P : Set N) (hP : ∀ x∈P,f x∈boundaries δ ∪ Q) :
+    ∃ g : C(N,M),FamilyPosition (I:=I) (J:=J) g δ E q ∧
+      (allHits g δ).ncard < (allHits f δ).ncard ∧
+      Nonempty (f.HomotopyRel g P) ∧ (∀ x∈P,g x=f x) ∧ BoundaryAgreement f g δ ∧ ProtectedAgreement f g Q ∧ RegularStep (I:=I) (J:=J) P f g := by
+  classical
+  obtain ⟨⟨i,p⟩,hp⟩ := hne
+  obtain ⟨hpE,⟨a⟩⟩ := (hf.position i).interior p hp
+  obtain ⟨b⟩ := (hf.position i).exit
+  have hpne : δ i p≠δ i (q i) := by
+    intro he
+    have heq := hδunique i p hp.1.le hpE (q i) (hq i).le he.symm
+    have hn : ‖p‖=1 := heq ▸ hq i
+    exact (lt_irrefl 1) (hn ▸ hp.1)
+  have hcenters : a.chart.symm 0≠b.chart.symm 0 := by
+    intro he
+    exact hpne (a.center_value.symm.trans ((congrArg f he).trans b.center_value))
+  obtain ⟨Va,Vb,hVa,hVb,hxa,hxb,hdis⟩ := t2_separation hcenters
+  let a₀ := a.restrict Va hVa hxa
+  let b₀ := b.restrict Vb hVb hxb
+  have hab₀ : Disjoint a₀.chart.source b₀.chart.source :=
+    hdis.mono (fun _ hx => hx.2) (fun _ hx => hx.2)
+  let U : Set N := f ⁻¹' (boundaries δ ∪ Q)ᶜ
+  have hU : IsOpen U :=
+    ((boundaries_closed δ hδcont).union hQ).isOpen_compl.preimage f.continuous
+  have hcenterB : f (a₀.chart.symm 0)∉boundaries δ := by
+    intro hbnd
+    obtain ⟨j,hj⟩ := mem_iUnion.mp hbnd
+    obtain ⟨z,hz,hzval⟩ := hj
+    have he : δ j z=δ i p := hzval.trans a₀.center_value
+    by_cases hji : j=i
+    · subst j
+      have hzp := hδunique i p hp.1.le hpE z (mem_sphere_zero_iff_norm.mp hz).le he
+      have hn : ‖p‖=1 := hzp ▸ mem_sphere_zero_iff_norm.mp hz
+      exact (lt_irrefl 1) (hn ▸ hp.1)
+    · exact hf.no_triples i p hp (he ▸ mem_otherDisks hji (mem_sphere_zero_iff_norm.mp hz).le)
+  have hcenterU : a₀.chart.symm 0∈U := by
+    rintro (hb | hqval)
+    · exact hcenterB hb
+    · exact havoid i p hp (a₀.center_value ▸ hqval)
+  have hfiniteObstacle : {z : ℂ | ‖z‖<1 ∧ δ i z∈otherDisks δ i ∪ Q}.Finite := by
+    apply ((finite_hits_otherDisks δ hcross i).union (hfiniteQ i)).subset
+    rintro z ⟨hz,hzother | hzQ⟩
+    · exact Or.inl ⟨hz,hzother⟩
+    · exact Or.inr ⟨hz,hzQ⟩
+  have hpObstacle : δ i p∉otherDisks δ i ∪ Q := by
+    rintro (ho | hqval)
+    · exact hf.no_triples i p hp ho
+    · exact havoid i p hp hqval
+  have hqObstacle : δ i (q i)∉otherDisks δ i ∪ Q := by
+    rintro (ho | hqval)
+    · exact hqother i ho
+    · exact hqQ i hqval
+  obtain ⟨F,hF,hu,hd⟩ := (hf.position i).normal
+  obtain ⟨β,hβ0,_,hresult⟩ := exists_manifold_protected_unit_disk_clearing hdim metric
+    (δ i) (hδcont i) (E i) (hE i) (hδ i) (hδimm i) (hδunique i) p (q i) hp.1 (hq i) hpE (hqE i)
+    a₀.param b₀.param a₀.smoothSet b₀.smoothSet a₀.isOpen_smoothSet b₀.isOpen_smoothSet
+    a₀.zero_mem_smoothSet b₀.zero_mem_smoothSet a₀.smooth b₀.smooth a₀.center a₀.regular a₀.transverse b₀.transverse
+    b₀.boundary a₀.chart b₀.chart a₀.zero_mem b₀.zero_mem hab₀
+    f (hf.position i).smooth (hf.position i).immersion (hf.position i).proper
+    a₀.formula b₀.formula a₀.unique b₀.unique (hf.position i).finite_hits hF hu hd U hU hcenterU
+    (otherDisks δ i ∪ Q) ((otherDisks_closed δ hδcont i).union hQ)
+    hfiniteObstacle hpObstacle hqObstacle
+  obtain ⟨G,hG,hGi,hGp,hG0,hK,a₁,b₁,C,r,hr,hCO,_,haU,_,_,_,hstart,_,_,hinside,
+    hfix,hgerm,_,hclear,hremoved,_,F',hF',hu',hd'⟩ := hresult
+  let g := G 1
+  have hs : ContMDiff I J ∞ g :=
+    hG.comp (contMDiff_const.prodMk contMDiff_id)
+  have hpre (j : ι) (x : N) (z : ℂ) (hz : ‖z‖≤1) (he : g x=δ j z) :
+      x∉a₁.source ∧ f x=δ j z := by
+    by_cases hji : j=i
+    · subst j
+      exact (hclear x (⟨z,mem_closedBall_zero_iff.mpr hz⟩ : UnitSourceDisk)).mp he
+    · have hx : x∉a₁.source := by
+        intro hxa
+        exact hinside 1 x hxa (Or.inl (he ▸ mem_otherDisks hji hz))
+      exact ⟨hx,(hfix 1 x hx).symm.trans he⟩
+  have hsubset (j : ι) : interiorHits g (δ j)⊆interiorHits f (δ j) := by
+    rintro z ⟨hz,⟨x,hx⟩⟩
+    exact ⟨hz,⟨x,(hpre j x z hz.le hx).2⟩⟩
+  have hgone : p∉interiorHits g (δ i) := by
+    rintro ⟨_,⟨x,hx⟩⟩
+    exact hremoved (⟨p,mem_closedBall_zero_iff.mpr hp.1.le⟩ : UnitSourceDisk)
+      hβ0.symm ⟨x,hx.trans hβ0.symm⟩
+  have hless : (allHits g δ).ncard<(allHits f δ).ncard := by
+    apply Set.ncard_lt_ncard (ssubset_iff_subset_ne.mpr ⟨fun v hv => hsubset v.1 hv,?_⟩)
+      hf.finite_allHits
+    intro he
+    change allHits g δ=allHits f δ at he
+    have hn : (i,p)∈allHits g δ := by rw [he]; exact hp
+    exact hgone hn
+  have hpositions (j : ι) : Position (I:=I) (J:=J) g (δ j) (E j) (q j) := by
+    have hgood : ∀ z∈interiorHits g (δ j),z∉E j ∧ Nonempty (StartData (I:=I) (J:=J) g (δ j) z) := by
+      intro z hz
+      obtain ⟨hzE,⟨d⟩⟩ := (hf.position j).interior z (hsubset j hz)
+      refine ⟨hzE,?_⟩
+      obtain ⟨x,hx⟩ := hz.2
+      have hh := hpre j x z hz.1.le hx
+      have hxcenter : x=d.chart.symm 0 := d.unique x hh.2
+      have hnot : d.chart.symm 0∉a₁.source := hxcenter ▸ hh.1
+      apply d.transfer
+      · filter_upwards [hgerm _ hnot] with y hy
+        exact hy 1
+      · exact fun y hy => d.unique y (hpre j y z hz.1.le hy).2
+    obtain ⟨d⟩ := (hf.position j).exit
+    have hdU : d.chart.symm 0∉U := by
+      intro hh
+      exact hh (Or.inl (mem_iUnion.mpr ⟨j,⟨q j,mem_sphere_zero_iff_norm.mpr (hq j),d.center_value.symm⟩⟩))
+    have hdnot : d.chart.symm 0∉a₁.source := fun hh => hdU (haU hh)
+    have hdEq : g=ᶠ[𝓝 (d.chart.symm 0)] f := by
+      filter_upwards [hgerm _ hdnot] with y hy
+      exact hy 1
+    exact ⟨hs,hGi 1,hGp 1,⟨F',hF',hu',hd'⟩,(hf.position j).finite_hits.subset (hsubset j),
+      hgood,d.transfer hdEq (fun y hy => d.unique y (hpre j y (q j) (hq j).le hy).2)⟩
+  have hprotected (t : ℝ) (x : N) (hx : x∈P) : G t x=f x := by
+    apply hfix t x
+    intro hxa
+    exact haU hxa (hP x hx)
+  have hboundaryAgreement : BoundaryAgreement f g δ := by
+    have hnot (x : N) (hx : f x∈boundaries δ) : x∉a₁.source :=
+      fun hxa => haU hxa (Or.inl hx)
+    refine ⟨?_,?_⟩
+    · intro x y hy
+      constructor
+      · intro he
+        obtain ⟨j,hj⟩ := mem_iUnion.mp hy
+        obtain ⟨z,hz,rfl⟩ := hj
+        exact (hpre j x z (mem_sphere_zero_iff_norm.mp hz).le he).2
+      · intro he
+        exact (hfix 1 x (hnot x (he ▸ hy))).trans he
+    · intro x hx
+      filter_upwards [hgerm x (hnot x hx)] with y hy
+      exact hy 1
+  have hQAgreement : ProtectedAgreement f g Q := by
+    have hnot (x : N) (hx : f x∈Q) : x∉a₁.source :=
+      fun hxa => haU hxa (Or.inr hx)
+    refine ⟨?_,?_⟩
+    · intro x y hy
+      constructor
+      · intro he
+        have hx : x∉a₁.source := by
+          intro hxa
+          exact hinside 1 x hxa (Or.inr (he ▸ hy))
+        exact (hfix 1 x hx).symm.trans he
+      · intro he
+        exact (hfix 1 x (hnot x (he ▸ hy))).trans he
+    · intro x hx
+      filter_upwards [hgerm x (hnot x hx)] with y hy
+      exact hy 1
+  let H : f.HomotopyRel g P :=
+    { toFun := fun z => G z.1.val z.2
+      continuous_toFun := hG.continuous.comp
+        ((continuous_subtype_val.comp continuous_fst).prodMk continuous_snd)
+      map_zero_left := hG0
+      map_one_left := fun _ => rfl
+      prop' := fun t x hx => hprotected t.val x hx }
+  refine ⟨g,⟨hpositions,fun j z hz => hf.no_triples j z (hsubset j hz)⟩,
+    hless,⟨H⟩,hprotected 1,hboundaryAgreement,hQAgreement,?_⟩
+  obtain ⟨K,hK,_,hKfix⟩ := hK
+  exact ⟨G,hG,hGi,hGp,hG0,(fun _ => rfl),⟨K,hK,hKfix⟩,hprotected⟩
+
+
+end Poincare4D.ActualProtectedFiniteFamilyClearing
