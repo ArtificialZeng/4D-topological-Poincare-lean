@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineConsumer.lean:37:22: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineConsumer.lean:29:41: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineConsumer.lean:33:5: error(lean.unknownIdentifier): Unknown identifier `lens_frontier_iff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineConsumer.lean:34:22: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineConsumer.lean:31:62: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hRich : RichBoundaryGeometry W
+t : ℝ
+ht : t ∈ Icc 0 1
+hfront : diam t ∈ frontier lens
+he : B.beta ∘ sorry =ᶠ[𝓝 (diam t)] W.collar.map
+⊢ (↑(mfderiv% (B.beta ∘ sorry) (diam t))).range ⊓ originalSheetTangent O T a (gammaL t) =
+    ℝ ∙ (mfderiv% A.arcs.leftExtension t) 1
+'Poincare4D.ActualClosedStationarySheetLine.protected_closed_stationary_sheet_line' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:36:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  W.collar.map (id q, 0)
+in the target expression
+  W.collar.map (q, 0) = A.arcs.leftExtension q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+hp : diam 0 ∈ zeroPatch E.edges.F.width
+hn : ∀ᶠ (x : ℝ) in 𝓝 0, (cornerSourceZero '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (id x, 0)
+hi : 0 ∈ Ioo (-E.edges.F.C₀.radius) E.edges.F.C₀.radius
+q : ℝ
+hq : (cornerSourceZero '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (id q, 0)
+hqi : q ∈ Ioo (-E.edges.F.C₀.radius) E.edges.F.C₀.radius
+⊢ W.collar.map (q, 0) = A.arcs.leftExtension q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:58:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  W.collar.map (id q, 0)
+in the target expression
+  W.collar.map (q, 0) = A.arcs.leftExtension q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+hp : diam 1 ∈ onePatch E.edges.F.width
+hn : ∀ᶠ (x : ℝ) in 𝓝 1, (cornerSourceOne '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (id x, 0)
+hi : 0 ∈ Ioo (-E.edges.F.C₁.radius) E.edges.F.C₁.radius
+hr : Continuous fun q => 1 - q
+ht : ∀ᶠ (q : ℝ) in 𝓝 1, 1 - q ∈ Ioo (-E.edges.F.C₁.radius) E.edges.F.C₁.radius
+q : ℝ
+hq : (cornerSourceOne '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (id q, 0)
+hqi : 1 - q ∈ Ioo (-E.edges.F.C₁.radius) E.edges.F.C₁.radius
+⊢ W.collar.map (q, 0) = A.arcs.leftExtension q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:76:25: error(lean.unknownIdentifier): Unknown identifier `openSquare`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:70:56: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+hp : diam 0 ∈ zeroPatch E.edges.F.width
+hmap : Continuous fun q => (0, q)
+hn : ∀ᶠ (x : ℝ) in 𝓝 0, (cornerSourceZero '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (0, x)
+⊢ HasDerivAt (fun q => ambientNormal O T (W.collar.map (0, q))) (cornerLowerNormal O T Q S a b E.edges.F.C₀) 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:102:25: error(lean.unknownIdentifier): Unknown identifier `openSquare`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_closed_stationary_sheet_line/source/ClosedStationaryLineEndpoints.lean:96:56: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold (𝓡∂ 4) ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+hp : diam 1 ∈ onePatch E.edges.F.width
+hmap : Continuous fun q => (1, q)
+hn : ∀ᶠ (x : ℝ) in 𝓝 0, (cornerSourceOne '' PrescribedLocalCornerPatch.openSquare (E.edges.F.width / 16)) (1, x)
+⊢ HasDerivAt (fun q => ambientNormal O T (W.collar.map (1, q))) (cornerLowerNormal O T Q S a b E.edges.F.C₁) 0
