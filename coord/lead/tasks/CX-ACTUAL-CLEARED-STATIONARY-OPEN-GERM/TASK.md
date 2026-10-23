@@ -1,0 +1,7 @@
+# Same cleared map, actual stationary open germ
+
+Owner Codex root; exclusive codex-desk/research/git_codex/actual_cleared_stationary_open_germ/. IN_PROGRESS. Exact generic frozen target ClearedStationaryOpenTarget.clearedStationaryOpenGermTarget, Target001 compiled before Core. Given original f/cleared g, genuine partial source chart c, original open-interval equation, and the already-produced pointwise source germs g=f along the whole axis, derive a smaller OPEN interval retaining all [-1,1], target membership and the SAME equation for g. Construct interior of the true equality set and shrink inverse-chart target; no new EqOn neighborhood assumption.
+
+Consumer: C author constructs ORIGINAL normalSlice open equation in actual_original_stationary_open_germ. Root transfers it to the originalSameClearingNormalBoundary / originalClearedBoundaryChart SAME chosen g using actual BoundaryAgreement. Preserve Bnew/alpha/g and the source chart; do not independently choose replacement geometric witnesses. Root also supplies literal halfdisk parameter conversion of actual complete fibers. Other source-chart/half-disk geometry producers remain owned by their authors.
+
+Source: elementary open neighborhoods from actual EventuallyEq, existing native stationary chart cleaning consumer. Bounded official Lean4.35 actual target/core/raw/std3/safety; preserve attempts. Full NativeBoundaryData/embeddedWhitney/DET not claimed. No foreign writes/models/push, shared CD index coordinated.
