@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_clean_columns/source/OriginalNativeCleanColumnsCore.lean:70:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ⇑Complex.ofRealCLM ?m.222
+in the target expression
+  (fderiv ℝ i t) 1 = 1
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+F G : ℂ → X
+t : ℝ
+hF : ContMDiffAt IPlane JFour ∞ F ↑t
+hG : ContMDiffAt IPlane JFour ∞ G ↑t
+he : (fun q => F ↑q) =ᶠ[𝓝 t] fun q => G ↑q
+i : ℝ → ℂ := fun q => ↑q
+hi : ContMDiff 𝓘(ℝ, ℝ) IPlane ∞ i
+⊢ (fderiv ℝ i t) 1 = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_clean_columns/source/OriginalNativeCleanColumnsCore.lean:80:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (mfderiv% F ↑t ∘SL mfderiv% Complex.ofReal t) 1 = (mfderiv% G ↑t ∘SL mfderiv% Complex.ofReal t) 1
+but is expected to have type
+  (mfderiv% F ↑t) 1 = (mfderiv% G ↑t) 1
