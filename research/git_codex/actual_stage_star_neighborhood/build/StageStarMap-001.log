@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:30:2: error: Type mismatch
+  Eq.symm (h a)
+has type
+  (stageBlock T N (d + 1) hd ((T.children d).symm ⟨v, k⟩))
+      (FiniteCorrectedOuterMark.correctedMark (T.sign (d + 1) ((T.children d).symm ⟨v, k⟩)) a) =
+    (stageBlock T N d ⋯ ((T.children d) ((T.children d).symm ⟨v, k⟩)).fst)
+      ((explicitAttachMap (T.sign d ((T.children d) ((T.children d).symm ⟨v, k⟩)).fst)
+          (fun x => T.kinkCount (d + 1) ((T.children d).symm ⟨v, k⟩)) ((T.children d) ((T.children d).symm ⟨v, k⟩)).snd)
+        a)
+but is expected to have type
+  (childrenIn T N d hd v) (starMark T d v ⟨k, a⟩) = (parentIn T N d hd v) (starAttach T d v ⟨k, a⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:29:25: warning: This simp argument is unused:
+  Equiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [childVertex] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:61:28: error: Application type mismatch: The argument
+  p
+has type
+  FiniteKinkPlumbing.Space (T.sign d v)
+but is expected to have type
+  FiniteKinkPlumbing.Space (T.sign d ((T.children d) ((T.children d).symm ⟨v, k⟩)).fst)
+in the application
+  ha p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:60:27: warning: This simp argument is unused:
+  Equiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [childVertex] at ha
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:98:15: error: Type mismatch
+  congrArg (adjunctionCell (starMark T d v) (starAttach T d v))
+has type
+  ?m.118 = ?m.119 →
+    adjunctionCell (starMark T d v) (starAttach T d v) ?m.118 =
+      adjunctionCell (starMark T d v) (starAttach T d v) ?m.119
+but is expected to have type
+  Quot.mk
+      (adjunctionRel (correctedChildMark (childSigns T d v))
+        (FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign d v) (childCounts T d v))))
+      (Sum.inl x) =
+    Quot.mk
+      (adjunctionRel (correctedChildMark (childSigns T d v))
+        (FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign d v) (childCounts T d v))))
+      (Sum.inl y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:97:4: error: Alternative `inr` has not been provided
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:95:2: error: Alternative `inr` has not been provided
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarMap.lean:99:8: error: unexpected token '('; expected command

@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarBoundary.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  adjunctionCell (correctedChildMark (childSigns T d v))
+      (FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign d v) (childCounts T d v))) ?b ∈
+    MarkedAdjunctionBoundary.quotientSet (correctedChildMark (childSigns T d v))
+      (FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign d v) (childCounts T d v)))
+      (keptChildren (childCounts T d v) (childSigns T d v)) (keptParent (T.sign d v) (childCounts T d v))
+in the target expression
+  adjunctionCell (starMark T d v) (starAttach T d v) ⟨k, p⟩ ∈
+      retainedBoundary (T.sign d v) (childCounts T d v) (childSigns T d v) ↔
+    p ∈ incomingKept (childSigns T d v k)
+
+T : LevelTree
+d : ℕ
+v : Vertex T d
+k : Fin (T.kinkCount d v)
+p : FiniteKinkPlumbing.Space (childSigns T d v k)
+⊢ adjunctionCell (starMark T d v) (starAttach T d v) ⟨k, p⟩ ∈
+      retainedBoundary (T.sign d v) (childCounts T d v) (childSigns T d v) ↔
+    p ∈ incomingKept (childSigns T d v k)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_stage_star_neighborhood/source/StageStarBoundary.lean:92:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (stageBlock T N (d + 1) ⋯ (childVertex T d v k)) (starAttach T (d + 1) (childVertex T d v k) ⟨j, a⟩)
+in the target expression
+  (stageBlock T N (d + 1) hd (childVertex T d v k))
+      (FiniteKinkMarkedAttachment.parentMark
+        (explicitAttachMap (childSigns T d v k) (childCounts T (d + 1) (childVertex T d v k))) ⟨j, a⟩) ∈
+    externalBlocks T N d v
+
+T : LevelTree
+N d : ℕ
+hd : d + 1 ≤ N
+v : Vertex T d
+k : Fin (T.kinkCount d v)
+p : FiniteKinkPlumbing.Space (childSigns T d v k)
+hp : (stageBlock T N (d + 1) hd (childVertex T d v k)) p ∈ starOpenSet T N d v
+hn : d + 1 < N
+j : Fin (childCounts T d v k)
+a : FiniteKinkPorts.OuterTorus (childCounts T (d + 1) (childVertex T d v k) j)
+ha :
+  FiniteKinkMarkedAttachment.parentMark
+      (explicitAttachMap (childSigns T d v k) (childCounts T (d + 1) (childVertex T d v k))) ⟨j, a⟩ =
+    p
+he : d + 1 + 1 ≤ N
+hs :
+  (stageBlock T N (d + 1 + 1) he (childVertex T (d + 1) (childVertex T d v k) j))
+      (FiniteCorrectedOuterMark.correctedMark (T.sign (d + 1 + 1) (childVertex T (d + 1) (childVertex T d v k) j)) a) =
+    (stageBlock T N (d + 1) ⋯ (childVertex T d v k)) (starAttach T (d + 1) (childVertex T d v k) ⟨j, a⟩)
+⊢ (stageBlock T N (d + 1) hd (childVertex T d v k))
+      (FiniteKinkMarkedAttachment.parentMark
+        (explicitAttachMap (childSigns T d v k) (childCounts T (d + 1) (childVertex T d v k))) ⟨j, a⟩) ∈
+    externalBlocks T N d v
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    childCounts T (d + 1) (childVertex T d v k)
+  has type
+    Fin (T.kinkCount (d + 1) (childVertex T d v k)) → ℕ
+  but is expected to have type
+    Fin (childCounts T d v k) → ℕ
+  in the application
+    @FiniteKinkMarkedAttachment.parentMark (Fin (childCounts T d v k)) (FiniteKinkPlumbing.Space (childSigns T d v k))
+      instTopologicalSpaceQuot (childCounts T (d + 1) (childVertex T d v k))
