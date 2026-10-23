@@ -1,0 +1,13 @@
+import WholeStationaryChartClean
+import WholeBoundaryChartTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Filter Metric Topology Function
+open scoped ContDiff Manifold
+namespace Poincare4D.ActualNativeStationaryChartClean
+open CleanArcRealization WhitneyBoundaryRealization
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualCollarImmersionBridge
+attribute [local instance 1001] NormedAddCommGroup.toAddCommGroup NormedSpace.toModule AddCommGroup.toAddCommMonoid
+
