@@ -1,0 +1,103 @@
+TI1.lean:78:32: error: linarith failed to find a contradiction
+case mp.h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+A₀ : OriginalMorseData U g f₀ f₁
+F : JointFamily U g f₀ f₁ u v N
+c η s : ℝ
+C : CommonCrossing F c η
+S : GeneralComparisonSuspension U (normalizedFamily C.scales) (C.scales.b / 200)
+hcomp :
+  ∀ (z : C.scales.cut.adjunction),
+    ↑(C.homeo z) =
+      S.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C.scales) ((C.scales.cut.unionHomeomorph ⋯) z))
+lo hi ε : ℝ
+R : RegularBand U g lo hi
+B : SmoothTransportFamily U g ⋯ lo hi R
+hε : 0 < ε
+hlo : lo < c + C.scales.b / 4 - ε
+hℓs : c + C.scales.b / 4 < s
+hshi : s < hi
+H : C.scales.cut.adjunction ≃ₜ ↑{x | g x ≤ s}
+hH :
+  ∀ (z : C.scales.cut.adjunction),
+    ↑(H z) = B.dynamics.flow (↑(C.homeo z)) (g ↑(C.homeo z) - collarLift (c + C.scales.b / 4) ε s (g ↑(C.homeo z)))
+p : InteriorAt c
+q : cellSpace F c (Sum.inl p)
+hunion :
+  (C.scales.cut.unionHomeomorph ⋯) (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩) = ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩
+h :
+  g
+      (S.endpointHomeomorph
+        ↑((controlledAllStrataPastingHomeomorph C.scales) ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩)) =
+    c + C.scales.b / 4
+a✝ :
+  g
+          (S.endpointHomeomorph
+            ↑((controlledAllStrataPastingHomeomorph C.scales) ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩)) -
+        c -
+      C.scales.b / 4 <
+    0
+⊢ False
+failed
+TI1.lean:78:32: error: linarith failed to find a contradiction
+case mpr.h1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+A₀ : OriginalMorseData U g f₀ f₁
+F : JointFamily U g f₀ f₁ u v N
+c η s : ℝ
+C : CommonCrossing F c η
+S : GeneralComparisonSuspension U (normalizedFamily C.scales) (C.scales.b / 200)
+hcomp :
+  ∀ (z : C.scales.cut.adjunction),
+    ↑(C.homeo z) =
+      S.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph C.scales) ((C.scales.cut.unionHomeomorph ⋯) z))
+lo hi ε : ℝ
+R : RegularBand U g lo hi
+B : SmoothTransportFamily U g ⋯ lo hi R
+hε : 0 < ε
+hlo : lo < c + C.scales.b / 4 - ε
+hℓs : c + C.scales.b / 4 < s
+hshi : s < hi
+H : C.scales.cut.adjunction ≃ₜ ↑{x | g x ≤ s}
+hH :
+  ∀ (z : C.scales.cut.adjunction),
+    ↑(H z) = B.dynamics.flow (↑(C.homeo z)) (g ↑(C.homeo z) - collarLift (c + C.scales.b / 4) ε s (g ↑(C.homeo z)))
+p : InteriorAt c
+q : cellSpace F c (Sum.inl p)
+hunion :
+  (C.scales.cut.unionHomeomorph ⋯) (C.scales.cut.cellCopy ⟨Sum.inl p, q⟩) = ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩
+h :
+  g
+          (S.endpointHomeomorph
+            ↑((controlledAllStrataPastingHomeomorph C.scales) ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩)) -
+        c -
+      C.scales.b / 4 =
+    0
+a✝ :
+  g
+      (S.endpointHomeomorph
+        ↑((controlledAllStrataPastingHomeomorph C.scales) ⟨C.scales.cut.allCellMap ⟨Sum.inl p, q⟩, ⋯⟩)) <
+    c + C.scales.b / 4
+⊢ False
+failed
+### exit=1 reason=None peak=4.44GB time=12.6s

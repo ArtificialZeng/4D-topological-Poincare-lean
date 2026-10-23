@@ -1,0 +1,85 @@
+@GeneralComparisonSuspension.endpointHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {H : ↑(CappedCylinder ↑U) × ℝ → ℝ} →
+              {ε : ℝ} → GeneralComparisonSuspension U H ε → ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+def Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.endpointHomeomorph : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {H : ↑(CappedCylinder ↑U) × ℝ → ℝ} →
+              {ε : ℝ} → GeneralComparisonSuspension U H ε → ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U) :=
+fun {P} [TopologicalSpace P] [T2Space P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U} {H} {ε} S =>
+  S.dynamics.endpointHomeomorph
+@GeneralComparisonSuspension.dynamics : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [T2Space P] →
+      [inst_2 : ChartedSpace Euclidean4 P] →
+        [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] →
+          {U : Opens P} →
+            {H : ↑(CappedCylinder ↑U) × ℝ → ℝ} →
+              {ε : ℝ} → (S : GeneralComparisonSuspension U H ε) → GeneralSuspensionDynamics U S
+@GeneralComparisonSuspension.endpointHomeomorph_point : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P]
+  [inst_2 : ChartedSpace Euclidean4 P] [inst_3 : IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P}
+  {H : ↑(CappedCylinder ↑U) × ℝ → ℝ} {ε : ℝ} (S : GeneralComparisonSuspension U H ε) (x : ↑(CappedCylinder ↑U)),
+  S.endpointHomeomorph x = (S.dynamics.flow (x, 0) 1).1
+@scalar_zero_of_band_derivative : ∀ {f : ℝ → ℝ},
+  Differentiable ℝ f →
+    ∀ {L a b : ℝ},
+      0 < L → (∀ t ∈ Icc a b, |f t| ≤ L → deriv f t = 0) → ∀ {t₀ : ℝ}, t₀ ∈ Icc a b → f t₀ = 0 → ∀ t ∈ Icc a b, f t = 0
+@hasDerivAt_df_comp_integralCurve : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {H : Type u_2} [inst_2 : TopologicalSpace H] {M : Type u_3} [inst_3 : TopologicalSpace M] [inst_4 : ChartedSpace H M]
+  {I : ModelWithCorners ℝ E H} (f : M → ℝ),
+  ContMDiff I 𝓘(ℝ, ℝ) ∞ f →
+    ∀ (v : (x : M) → TangentSpace I x) {γ : ℝ → M},
+      IsMIntegralCurve γ v → ∀ (t : ℝ), HasDerivAt (f ∘ γ) ((mfderiv% f (γ t)) (v (γ t))) t
+def DifferentialGeometry.Topology.Morse.CellAttachment.smoothCap : ℝ → ℝ → ℝ → ℝ → ℝ :=
+fun ε r δ t => r ^ 2 + (t - 2 * ε - r ^ 2) * ((t - (r ^ 2 + 2 * ε - δ)) / (2 * δ)).smoothTransition
+def DifferentialGeometry.Topology.Morse.CellAttachment.modelSharpUnionBound : ℝ → ℝ → ℝ → ℝ :=
+fun ε r t => max (r ^ 2) (t - 2 * ε)
+@modelSharpUnionRound_posPart_norm_sq : ∀ {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ),
+  0 < δ →
+    δ < r ^ 2 →
+      ∀ (y : MorseModel n),
+        ‖CellAttachment.posPart hk (modelSharpUnionRound hk ε r δ y)‖ ^ 2 =
+          smoothCap ε r δ (‖CellAttachment.negPart hk y‖ ^ 2) /
+              modelSharpUnionBound ε r (‖CellAttachment.negPart hk y‖ ^ 2) *
+            ‖CellAttachment.posPart hk y‖ ^ 2
+@modelSharpUnionRound_negPart : ∀ {n k : ℕ} (hk : k ≤ n) (ε r δ : ℝ) (y : MorseModel n),
+  CellAttachment.negPart hk (modelSharpUnionRound hk ε r δ y) = CellAttachment.negPart hk y
+def Poincare4D.EndRoundingSameCut.halfEllipsoid : {n k : ℕ} → k ≤ n → ℝ → ℝ → Set (MorseModel n × ℝ) :=
+fun {n k} hk ε r =>
+  {z |
+    0 ≤ z.2 ∧
+      ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * z.2 ≤ r ^ 2 ∧
+        ‖CellAttachment.negPart hk z.1‖ ^ 2 ≤ 2 * ε + ‖CellAttachment.posPart hk z.1‖ ^ 2 + 2 * z.2}
+@endRounded_inner : ∀ {n k : ℕ} (hk : k ≤ n) (c ε r δ R₀ R₁ : ℝ),
+  R₀ < R₁ →
+    0 ≤ R₀ →
+      ∀ (z : MorseModel n × ℝ),
+        morseNorm n z.1 ^ 2 + 2 * z.2 ≤ R₀ ^ 2 →
+          endRounded hk c ε r δ R₀ R₁ z = modelAttachedFunction hk c ε r δ z.1 + z.2
+def Poincare4D.EndLocalRounding.endFamily : {n k : ℕ} → k ≤ n → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → ℝ → MorseModel n × ℝ → ℝ :=
+fun {n k} hk c ε r δ R₀ R₁ s z =>
+  (1 - s) * (endRounded hk c ε r δ R₀ R₁ z - c) + s * (morseNormalForm hk c z.1 + z.2 - c - ε)
+def DifferentialGeometry.Topology.Morse.CellAttachment.modelAttachedFunction : {n k : ℕ} →
+  k ≤ n → ℝ → ℝ → ℝ → ℝ → MorseModel n → ℝ :=
+fun {n k} hk c ε r δ y =>
+  c + 1 / 2 * (‖CellAttachment.posPart hk y‖ ^ 2 - smoothCap ε r δ (‖CellAttachment.negPart hk y‖ ^ 2))
+@smoothCap_le_max_sub : ∀ {ε r δ t : ℝ}, smoothCap ε r δ t ≤ max (r ^ 2) (t - 2 * ε)
+def Poincare4D.EndRoundingSameCut.coneRound : {n k : ℕ} → k ≤ n → ℝ → ℝ → ℝ → MorseModel n × ℝ → MorseModel n × ℝ :=
+fun {n k} hk ε r δ z => (modelSharpUnionRound hk ε r δ z.1, capRatio hk ε r δ z.1 * z.2)
+@forward_one_energy : ∀ {m : ℕ} (r₀ h r₁ : ℝ) (w : Cone m),
+  energy (forward r₀ h r₁ 1 w) = r₁ ^ 2 * PositiveConeGauge.gauge r₀ h w ^ 2
+@forward_boundary_iff : ∀ {m : ℕ} (r₀ h r₁ : ℝ),
+  0 < r₀ → 0 < h → 0 < r₁ → ∀ (s : ↑unitInterval) (w : Cone m), (forward r₀ h r₁ s w).2 = 0 ↔ w.2 = 0
+def Poincare4D.PositiveConeGauge.gauge : {m : ℕ} → ℝ → ℝ → Cone m → ℝ :=
+fun {m} r₀ h w => max (‖w.1‖ / r₀) √(↑w.2 / h)
+def Poincare4D.PositiveConeGauge.energy : {m : ℕ} → Cone m → ℝ :=
+fun {m} w => ‖w.1‖ ^ 2 + 2 * ↑w.2
+### exit=0 reason=None peak=4.38GB time=32.2s

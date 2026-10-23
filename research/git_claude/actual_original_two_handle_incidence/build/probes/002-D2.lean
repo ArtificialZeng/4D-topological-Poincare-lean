@@ -1,0 +1,30 @@
+import TwoHandleOverlapLeaves
+noncomputable section
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+open Poincare4D Poincare4D.ProperCobordism Poincare4D.NativeComparisonTransport Poincare4D.NativeSuspensionFlow Poincare4D.NativeJointSuspension
+open Poincare4D.CrossingFreeFace DifferentialGeometry.Topology.Morse DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle DifferentialGeometry.Topology.Morse.CellAttachment
+open Poincare4D.EndLocalRounding Poincare4D.EndRoundingSameCut Poincare4D.CommonEndCutProducer Poincare4D.PositiveConeGauge
+open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment Poincare4D.ActualBoundedEndPair Poincare4D.BoundedModelEndPair
+open Poincare4D.NativeCriticalAttachment Poincare4D.ActualCompactCollarScaleContract
+open Poincare4D.ProperJointHandles Poincare4D.AllStrataCommonCut Poincare4D.ActualJointRoundingContract Poincare4D.ActualJointGlobalRegularFamily
+open Poincare4D.ControlledAllStrataAttachment Poincare4D.ActualNativeInteriorPair Poincare4D.ActualAllStrataPairPasting Poincare4D.ControlledDeepPairScale
+#print GeneralSuspensionDynamics
+#check @nativeInterior_initial_value
+#check @normalizedFamily_on_interiorRegion
+#check @endFamily_boundary
+#check @normalizedFamily_one
+#print normalizedFamily
+#check @capTransport_positive
+#print capPositive
+#print comparisonCell
+#check @boxCapMap_pos
+#print boxCapMap
+#check @original_parameters_boxCap
+#check @morseNorm_sq_eq_negPart_add_posPart
+#check @Real.smoothTransition.nonneg
+#check @Real.smoothTransition.le_one
+#check @Real.smoothTransition.zero_of_nonpos
+#check @capTransport_negPart
+#print capTransport

@@ -1,0 +1,107 @@
+LV1.lean:80:9: error(lean.unknownIdentifier): Unknown identifier `le_or_lt`
+LV1.lean:80:45: error: Tactic `rcases` failed: `x✝ : ?m.201` is not an inductive datatype
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+LV1.lean:118:87: error: unsolved goals
+n k : ℕ
+hk : k ≤ n
+c ε r δ R₀ R₁ : ℝ
+hε : 0 ≤ ε
+hδ : 0 < δ
+hδr : δ < r ^ 2
+hRR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hbig : 2 * (r ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2
+y : MorseModel n × ℝ
+hy : y ∈ halfEllipsoid hk ε r
+ht : y.2 = 0
+hp : ‖CellAttachment.posPart hk y.1‖ ^ 2 ≤ r ^ 2
+hr2 : 0 < r ^ 2
+ha : ‖CellAttachment.negPart hk y.1‖ ^ 2 ≤ 2 * ε + r ^ 2
+hB : modelSharpUnionBound ε r (‖CellAttachment.negPart hk y.1‖ ^ 2) = r ^ 2
+hpos :
+  ‖CellAttachment.posPart hk (modelSharpUnionRound hk ε r δ y.1)‖ ^ 2 =
+    smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) / r ^ 2 * ‖CellAttachment.posPart hk y.1‖ ^ 2
+hneg : CellAttachment.negPart hk (modelSharpUnionRound hk ε r δ y.1) = CellAttachment.negPart hk y.1
+hC : smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) ≤ r ^ 2
+hCpos : 0 < smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2)
+hfrac1 : smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) / r ^ 2 ≤ 1
+hfrac0 : 0 ≤ smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) / r ^ 2
+hround : coneRound hk ε r δ y = (modelSharpUnionRound hk ε r δ y.1, 0)
+hprod : smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) / r ^ 2 * ‖CellAttachment.posPart hk y.1‖ ^ 2 ≤ r ^ 2
+hnorm : morseNorm n (modelSharpUnionRound hk ε r δ y.1) ^ 2 + 2 * 0 ≤ R₀ ^ 2
+⊢ -smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) +
+      smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) * ‖CellAttachment.posPart hk y.1‖ ^ 2 * r⁻¹ ^ 2 =
+    smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) * ‖CellAttachment.posPart hk y.1‖ ^ 2 * r⁻¹ ^ 2 -
+      smoothCap ε r δ (‖CellAttachment.negPart hk y.1‖ ^ 2) * r ^ 2 * r⁻¹ ^ 2
+LV1.lean:221:4: error: No goals to be solved
+LV1.lean:238:19: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  endFamily hk c d.δ C.r₁ q.δ q.R₀ q.R₁ 0 (coneRound hk d.δ C.r₁ q.δ (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z)) =
+    0
+in the target expression
+  endFamily hk c d.δ q.r q.δ q.R₀ q.R₁ 0 (coneRound hk d.δ C.r₁ q.δ (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z)) =
+      0 ↔
+    ‖↑x.2‖ = 1
+
+n k : ℕ
+hk : k ≤ n
+c center η : ℝ
+H : Type u_1
+X : Type u_2
+inst✝² : TopologicalSpace H
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel n) H
+f : X → ℝ
+chart : MorseChart n k hk center I f
+d : CutData
+hR : 0 < d.R
+q : RoundingData chart η
+S : CollarScaleData q.ε q.r q.R₂ (sourceEnergy d)
+heq : d.δ = q.ε
+x : StandardHandle k (n - k)
+hmem : boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0) ∈ cutSource hk c d
+C : PositiveConeCompactCollar.Config := actualConfig hk d hR q S
+hr0 : C.r₀ = d.R * d.s
+hr1 : C.r₁ = q.r
+hcap : boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0) ∈ rectangularCap hk d.δ C.r₀ C.h
+z : ↑(OriginalCap hk d.δ C.r₀ C.h) := ⟨boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0), hcap⟩
+hbig' : 2 * (C.r₁ ^ 2 + 2 * d.δ + q.δ) ≤ q.R₀ ^ 2
+hδr' : q.δ < C.r₁ ^ 2
+h1a :
+  ↑((actualCutHomeomorph hk c d hR q S heq) ⟨boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0), hmem⟩) =
+    ↑((boundedModelInitialHomeomorph hk c d.δ ⋯ C S.depth ⋯ q.δ q.R₀ q.R₁ ⋯ hδr' ⋯ ⋯ hbig') ⟨↑z, ⋯⟩)
+h1 :
+  ↑((actualCutHomeomorph hk c d hR q S heq) ⟨boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0), hmem⟩) =
+    coneRound hk d.δ C.r₁ q.δ ↑((boundedModelEndPairHomeomorph hk c d.δ ⋯ C S.depth ⋯) ⟨↑z, ⋯⟩)
+hcell :
+  (boundedModelEndPairHomeomorph hk c d.δ ⋯ C S.depth ⋯) ⟨↑z, ⋯⟩ = ⟨comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z, ⋯⟩
+hval :
+  ↑((actualCutHomeomorph hk c d hR q S heq) ⟨boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) (x, 0), hmem⟩) =
+    coneRound hk d.δ C.r₁ q.δ (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z)
+hx1 : ‖↑x.2‖ ≤ 1
+hpos : ‖CellAttachment.posPart hk (↑z).1‖ = C.r₀ * ‖↑x.2‖
+ht : (↑z).2 = 0
+ht' : (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z).2 = 0
+hp' :
+  ‖CellAttachment.posPart hk (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z).1‖ ^ 2 =
+    C.r₁ ^ 2 * (‖CellAttachment.posPart hk (↑z).1‖ / C.r₀) ^ 2
+hy' : comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z ∈ halfEllipsoid hk d.δ C.r₁
+hp'' : ‖CellAttachment.posPart hk (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z).1‖ ^ 2 = C.r₁ ^ 2 * ‖↑x.2‖ ^ 2
+hr1pos : 0 < C.r₁ ^ 2
+hle : ‖CellAttachment.posPart hk (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z).1‖ ^ 2 ≤ C.r₁ ^ 2
+⊢ endFamily hk c d.δ q.r q.δ q.R₀ q.R₁ 0 (coneRound hk d.δ C.r₁ q.δ (comparisonCell hk d.δ C.r₀ C.h C.r₁ ⋯ ⋯ ⋯ ⋯ z)) =
+      0 ↔
+    ‖↑x.2‖ = 1
+'Poincare4D.ActualTwoHandleOverlapLeavesProof.suspensionEndpointLevelIff_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualTwoHandleOverlapLeavesProof.cutCellInitialLevelIff_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.46GB time=12.9s

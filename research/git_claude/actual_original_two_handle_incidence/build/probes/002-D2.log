@@ -1,0 +1,112 @@
+structure Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics {P : Type} [TopologicalSpace P]
+  [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] (U : Opens P) {H : ↑(CappedCylinder ↑U) × ℝ → ℝ} {ε : ℝ}
+  (C : GeneralComparisonSuspension U H ε) : Type
+number of parameters: 8
+fields:
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.flow : ↑(CappedCylinder ↑U) × ℝ →
+      ℝ → ↑(CappedCylinder ↑U) × ℝ
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.initial : ∀ (z : ↑(CappedCylinder ↑U) × ℝ),
+      self.flow z 0 = z
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.solves : ∀ (z : ↑(CappedCylinder ↑U) × ℝ),
+      IsMIntegralCurve (self.flow z) C.Z
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.add : ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (s t : ℝ),
+      self.flow z (t + s) = self.flow (self.flow z s) t
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.continuous : Continuous[instTopologicalSpaceProd,
+        instTopologicalSpaceProd]
+      fun q => self.flow q.2 q.1
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.ends : ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (t : ℝ),
+      ((self.flow z t).1 ∈ range ⇑(bottom ↑U) ↔ z.1 ∈ range ⇑(bottom ↑U)) ∧
+        ((self.flow z t).1 ∈ range ⇑(top ↑U) ↔ z.1 ∈ range ⇑(top ↑U))
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.support : ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (t : ℝ),
+      self.flow z t ∈ tsupport C.Z ↔ z ∈ tsupport C.Z
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.stationary : ∀ z ∉ tsupport C.Z,
+      ∀ (t : ℝ), self.flow z t = z
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.local_smooth : ∀ (p : ↑(CappedCylinder ↑U) × ℝ),
+      ∃ O,
+        IsOpen[instTopologicalSpaceProd] O ∧
+          p ∈ O ∧
+            ∃ T,
+              0 < T ∧
+                ContMDiffOn (𝓘(ℝ, ℝ).prod suspensionModel) suspensionModel ∞ (fun q => self.flow q.2 q.1)
+                  (Ioo (-T) T ×ˢ O)
+constructor:
+  Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.mk {P : Type} [TopologicalSpace P]
+    [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] {U : Opens P} {H : ↑(CappedCylinder ↑U) × ℝ → ℝ}
+    {ε : ℝ} {C : GeneralComparisonSuspension U H ε} (flow : ↑(CappedCylinder ↑U) × ℝ → ℝ → ↑(CappedCylinder ↑U) × ℝ)
+    (initial : ∀ (z : ↑(CappedCylinder ↑U) × ℝ), flow z 0 = z)
+    (solves : ∀ (z : ↑(CappedCylinder ↑U) × ℝ), IsMIntegralCurve (flow z) C.Z)
+    (add : ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (s t : ℝ), flow z (t + s) = flow (flow z s) t)
+    (continuous : Continuous fun q => flow q.2 q.1)
+    (ends :
+      ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (t : ℝ),
+        ((flow z t).1 ∈ range ⇑(bottom ↑U) ↔ z.1 ∈ range ⇑(bottom ↑U)) ∧
+          ((flow z t).1 ∈ range ⇑(top ↑U) ↔ z.1 ∈ range ⇑(top ↑U)))
+    (support : ∀ (z : ↑(CappedCylinder ↑U) × ℝ) (t : ℝ), flow z t ∈ tsupport C.Z ↔ z ∈ tsupport C.Z)
+    (stationary : ∀ z ∉ tsupport C.Z, ∀ (t : ℝ), flow z t = z)
+    (local_smooth :
+      ∀ (p : ↑(CappedCylinder ↑U) × ℝ),
+        ∃ O,
+          IsOpen O ∧
+            p ∈ O ∧
+              ∃ T,
+                0 < T ∧
+                  ContMDiffOn (𝓘(ℝ, ℝ).prod suspensionModel) suspensionModel ∞ (fun q => flow q.2 q.1)
+                    (Ioo (-T) T ×ˢ O)) :
+    GeneralSuspensionDynamics U C
+@nativeInterior_initial_value : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} {c η : ℝ} (A : JointRoundings F c η) (p : InteriorAt c) (y : ↑(interiorBall A p)),
+  interiorInitialValue A p (nativeInteriorPoint A p y) - c + (A.qI p).ε =
+    modelSublevelFamily ⋯ c (A.qI p).ε (A.qI p).r (A.qI p).δ (A.qI p).R₀ (A.qI p).R₁ 0 ↑y
+@normalizedFamily_on_interiorRegion : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P]
+  [T2Space P] {U : Opens P} {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ}
+  {N : Set ↑(CappedCylinder ↑U)} {F : JointFamily U g f₀ f₁ u v N} (A : JointRoundings F c η) (p : InteriorAt c),
+  ∀ x ∈ nativeInteriorRegion A p, normalizedFamily A (x, 0) = interiorInitialValue A p x - c + A.b / 4
+@endFamily_boundary : ∀ {n k : ℕ} (hk : k ≤ n) (c ε r δ R₀ R₁ s : ℝ) (y : MorseModel n),
+  endFamily hk c ε r δ R₀ R₁ s (y, 0) = modelSublevelFamily hk c ε r δ R₀ R₁ s y
+@normalizedFamily_one : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Euclidean4 P] {U : Opens P}
+  {g : ↑(CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c η : ℝ} {N : Set ↑(CappedCylinder ↑U)}
+  {F : JointFamily U g f₀ f₁ u v N} (A : JointRoundings F c η) (x : ↑(CappedCylinder ↑U)),
+  normalizedFamily A (x, 1) = g x - c - A.b / 4
+def Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily : {P : Type} →
+  [inst : TopologicalSpace P] →
+    [inst_1 : ChartedSpace Euclidean4 P] →
+      {U : Opens P} →
+        {g : ↑(CappedCylinder ↑U) → ℝ} →
+          {f₀ : P → ℝ} →
+            {f₁ : ↥U → ℝ} →
+              {u v c η : ℝ} →
+                {N : Set ↑(CappedCylinder ↑U)} →
+                  {F : JointFamily U g f₀ f₁ u v N} → JointRoundings F c η → ↑(CappedCylinder ↑U) × ℝ → ℝ :=
+fun {P} [TopologicalSpace P] [ChartedSpace Euclidean4 P] {U} {g} {f₀} {f₁} {u v c η} {N} {F} A z =>
+  ActualThreeStratumJointPatch.jointFunction A z - c + A.b / 4 * (1 - 2 * z.2)
+@capTransport_positive : ∀ {n k : ℕ} (hk : k ≤ n) (ε : ℝ) (hε : 0 < ε)
+  (j : PositiveCoordinates (n - k) ≃ₜ PositiveCoordinates (n - k)) (z : ↑(filledCap hk ε)),
+  capPositive hk ε ((capTransport hk ε hε j) z) = j (capPositive hk ε z)
+def Poincare4D.EndRoundingSameCut.capPositive : {n k : ℕ} →
+  (hk : k ≤ n) → (ε : ℝ) → ↑(filledCap hk ε) → PositiveCoordinates (n - k) :=
+fun {n k} hk ε z => (CellAttachment.posPart hk (↑z).1, ⟨(↑z).2, ⋯⟩)
+def Poincare4D.EndRoundingSameCut.comparisonCell : {n k : ℕ} →
+  (hk : k ≤ n) → (ε R h r : ℝ) → 0 < ε → 0 < R → 0 < h → 0 < r → ↑(OriginalCap hk ε R h) → MorseModel n × ℝ :=
+fun {n k} hk ε R h r hε hR hh hr z => ↑((actualRectangularCapHomeomorph hk ε R h r hε hR hh hr) z)
+@boxCapMap_pos : ∀ {n k : ℕ} (hk : k ≤ n) (ε R h : ℝ) (q : Cell k (n - k)),
+  CellAttachment.posPart hk (boxCapMap hk ε R h q).1 = R • ↑q.1.2
+def Poincare4D.EndRoundingSameCut.boxCapMap : {n k : ℕ} → k ≤ n → ℝ → ℝ → ℝ → Cell k (n - k) → MorseModel n × ℝ :=
+fun {n k} hk ε R h q => (recombine hk (√(2 * ε + ‖R • ↑q.1.2‖ ^ 2 + 2 * h * ↑q.2) • ↑q.1.1) (R • ↑q.1.2), h * ↑q.2)
+@original_parameters_boxCap : ∀ {n k : ℕ} (hk : k ≤ n) (d : CutData) (q : Cell k (n - k)),
+  (modelHandleMap hk d.E d.R (parameters d q).1, d.e * ↑(parameters d q).2 / 2) =
+    boxCapMap hk d.δ (d.R * d.s) (d.e * d.s / 2) q
+@morseNorm_sq_eq_negPart_add_posPart : ∀ {n k : ℕ} (hk : k ≤ n) (y : MorseModel n),
+  morseNorm n y ^ 2 = ‖CellAttachment.negPart hk y‖ ^ 2 + ‖CellAttachment.posPart hk y‖ ^ 2
+Real.smoothTransition.nonneg : ∀ (x : ℝ), 0 ≤ x.smoothTransition
+Real.smoothTransition.le_one : ∀ (x : ℝ), x.smoothTransition ≤ 1
+@Real.smoothTransition.zero_of_nonpos : ∀ {x : ℝ}, x ≤ 0 → x.smoothTransition = 0
+D2.lean:29:8: error(lean.unknownIdentifier): Unknown identifier `capTransport_negPart`
+def Poincare4D.EndRoundingSameCut.capTransport : {n k : ℕ} →
+  (hk : k ≤ n) →
+    (ε : ℝ) →
+      0 < ε → PositiveCoordinates (n - k) ≃ₜ PositiveCoordinates (n - k) → ↑(filledCap hk ε) ≃ₜ ↑(filledCap hk ε) :=
+fun {n k} hk ε hε j =>
+  (filledCapHomeomorph hk ε hε).trans
+    (((Homeomorph.refl (NegativeDisk k)).prodCongr j).trans (filledCapHomeomorph hk ε hε).symm)
+### exit=1 reason=None peak=4.38GB time=12.2s

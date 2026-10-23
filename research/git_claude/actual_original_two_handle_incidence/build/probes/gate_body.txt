@@ -1,0 +1,134 @@
+import OriginalTwoHandleOverlap
+import OriginalTwoHandleOverlapRaw
+import Lean
+
+/-! Strict all-owned FINAL gate for CL-ACTUAL-ORIGINAL-TWO-HANDLE-INCIDENCE (contract integration `31a37791d`, spec
+codex-desk `bcea04563`).
+
+It audits ALL declarations, including private and generated ones, of the owned modules:
+- the byte-identical frozen copies `OriginalTwoHandleOverlapTarget`, `TwoHandleOverlapLeaves` and
+  `OriginalTwoHandleOverlapRaw`;
+- the proofs `OverlapLeaves`, `TwoHandleIncidence`, `StrongComposition` and `OriginalTwoHandleOverlap`;
+- this gate.
+
+No old bank is rebuilt and no old gate is repeated. Axiom collection is TRANSITIVE, so every supplier declaration
+used is covered. The audit runs at the END of this file. It THROWS on a nonstandard axiom dependency, an owned axiom,
+or an unsafe/partial/implementedBy declaration.
+
+**Both leaves and the full target are proved; the REAL producer is compiled against the FROZEN raw consumer**
+(`@exactRaw originalTwoHandleOverlapTarget_holds`).
+
+Consumers:
+- `retains_original_two_handle_lower`: the new original target projects back to the previous
+  `originalTwoHandleLowerTarget`.
+- `originalTwoHandleOverlap_consumer`: spliced from the FROZEN full target. Its ONLY change is two DERIVED
+  conjuncts after the frozen `Dtwo` outputs. They hold on the SAME telescope, at EVERY transverse meeting, UNDER the
+  explicit N5 premise (stated, never produced):
+  - a whole-cell point that meets the incoming three-face lies on the outgoing face;
+  - the SAME whole-cell chart `Dtwo.actualCellEquiv` and the SAME `Q` agree EXACTLY on the CLOSED actual overlap
+    of the whole two-cell with `a₃`.
+  This is the cross-identification relation of a compact closed gluing.
+
+It does NOT claim that the whole-cell chart and the `pb` collar agree on an OPEN overlap. Geometric cancellation
+remains conditional on N5. Neither a global relative extension nor a cancellation is claimed. -/
+
+#print axioms Poincare4D.ActualTwoHandleOverlapLeavesProof.suspensionEndpointLevelIff_holds
+#print axioms Poincare4D.ActualTwoHandleOverlapLeavesProof.cutCellInitialLevelIff_holds
+#print axioms Poincare4D.ActualOriginalTwoHandleOverlapProof.originalTwoHandleOverlapTarget_holds
+
+@@PRE@@
+
+namespace Poincare4D.ActualTwoHandleOverlapGate
+open Poincare4D.ActualReferenceRelativeAdjunction Poincare4D.ActualSameFlowFiveDPullback
+open Poincare4D.ActualRelativeFaceFootprint Poincare4D.ActualSameFlowLowerAdjunctionSpec
+open Poincare4D.ActualPointwiseMarkedCrossing Poincare4D.ActualLowerAdjunctionNext
+open Poincare4D.ActualOriginalTwoHandleOverlapNext
+open Poincare4D.ActualTwoHandleOverlapLeavesProof (suspensionEndpointLevelIff_holds cutCellInitialLevelIff_holds)
+open Poincare4D.ActualOriginalTwoHandleOverlapProof (originalTwoHandleOverlapTarget_holds)
+
+example : suspensionEndpointLevelIffTarget := suspensionEndpointLevelIff_holds
+example : cutCellInitialLevelIffTarget := cutCellInitialLevelIff_holds
+example : originalTwoHandleOverlapTarget := originalTwoHandleOverlapTarget_holds
+
+/-- The REAL producer through the FROZEN literal raw consumer. -/
+example := @Poincare4D.ActualOriginalTwoHandleOverlapNext.exactRaw originalTwoHandleOverlapTarget_holds
+
+/-- The new original target projects back to the previous one: only the two new outputs are dropped. -/
+theorem retains_original_two_handle_lower :
+    Poincare4D.ActualOriginalTwoHandleLowerNext.originalTwoHandleLowerTarget := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalTwoHandleOverlapTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, -, -⟩, hinc⟩ :=
+    hmeet y₀ m₀ h₀ ht hU
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, ⟨Dtwo⟩⟩, hinc⟩
+
+set_option maxHeartbeats 4000000 in
+/-- The original-data expanded consumer (see the module docstring). -/
+theorem originalTwoHandleOverlap_consumer :
+@@BODY@@ := by
+  intro P _ _ _ _ U g f₀ f₁ u v N A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  obtain ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, hmeet⟩ :=
+    originalTwoHandleOverlapTarget_holds A₀ F hends c₂ hc₂ c₃ hc₃ G p₂ hk2 hdome p₃ hk3 η₂ hη₂ η₃ hη₃
+  refine ⟨C₂, C₃, H₂, lo₃, hi₃, R₃, B₃, L, Θ₂, Θ₃, hs, Os, Ts, h0, h02, ?_⟩
+  intro y₀ m₀ h₀ ht hU
+  obtain ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc⟩, hinc⟩ :=
+    hmeet y₀ m₀ h₀ ht hU
+  have hface : ∀ (q : cellSpace F c₂ (.inl p₂)) (m : CellBoundary 3) (w : ClosedCell 2),
+      (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val = a₃ (m,w) → q ∈ cutFreeFace F c₂ p₂ := by
+    intro q m w h
+    exact (hTop q).1 (by rw [h]; exact Nb.actual_level ⟨a₃ (m,w), Or.inr ⟨(m,w), rfl⟩⟩)
+  have hchart : ∀ (q : cellSpace F c₂ (.inl p₂)) (m : CellBoundary 3) (w : ClosedCell 2),
+      (H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val = a₃ (m,w) ↔
+        (Dtwo.actualCellEquiv ⟨(H₂ (C₂.scales.cut.cellCopy ⟨.inl p₂,q⟩)).val, ⟨q, rfl⟩⟩).val =
+          (Q ⟨a₃ (m,w), Or.inr ⟨(m,w), rfl⟩⟩).val := by
+    intro q m w
+    rw [Dtwo.every_original_cell_point q, hQ3 (m,w)]
+    exact hInc q m w
+  exact ⟨ξ, Γ, R, e₂, e₃, Fh, Ehκ, negative, ell, Kb, Eb, Hc, Kc₂, Kc₃, Ec₂, Ec₃, hsb, hF2, hE2, hEatt, hRt, hcap,
+    hwh, hH0, hg, hends', ⟨a₂, a₃, law2, law3, hsq, Q, hQ2, hQ3, Nb, pb, S, hΘ, Dtwo, hTop, hInc, hface, hchart⟩,
+    hinc⟩
+
+end Poincare4D.ActualTwoHandleOverlapGate
+
+/-! ## The audit, run LAST so it also covers every declaration of this gate -/
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`OriginalTwoHandleOverlapTarget, `TwoHandleOverlapLeaves, `OriginalTwoHandleOverlapRaw,
+    `OverlapLeaves, `TwoHandleIncidence, `StrongComposition, `OriginalTwoHandleOverlap, `GateTwoHandleOverlap]
+  let moduleNames := env.header.moduleNames
+  let mut counts : Std.HashMap Name Nat := {}
+  let mut count : Nat := 0
+  for (n, ci) in env.constants.toList do
+    let moduleName := match env.getModuleIdxFor? n with
+      | some idx => moduleNames[idx.toNat]!
+      | none => `GateTwoHandleOverlap
+    if owned.contains moduleName then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard dependency set for {n}: {axs}"
+      if ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unsafe/partial/implementedBy: {n}"
+      if ci.isAxiom then throwError "Owned axiom declaration: {n}"
+      count := count + 1
+      counts := counts.insert moduleName (counts.getD moduleName 0 + 1)
+      liftIO <| IO.println s!"AUDIT\t{moduleName}\t{n}\t{isPrivateName n}\t{n.isInternalDetail}\t{axs}"
+  for moduleName in owned do
+    let moduleCount := counts.getD moduleName 0
+    if moduleCount == 0 then throwError "No audited declarations in {moduleName}"
+    liftIO <| IO.println s!"MODULE\t{moduleName}\t{moduleCount}"
+  unless env.contains `Poincare4D.ActualOriginalTwoHandleOverlapProof.originalTwoHandleOverlapTarget_holds do
+    throwError "Missing original producer"
+  unless env.contains `Poincare4D.ActualTwoHandleOverlapLeavesProof.suspensionEndpointLevelIff_holds do
+    throwError "Missing suspension leaf producer"
+  unless env.contains `Poincare4D.ActualTwoHandleOverlapLeavesProof.cutCellInitialLevelIff_holds do
+    throwError "Missing cut-cell leaf producer"
+  liftIO <| IO.println s!"COUNT\t{count}"
+  liftIO <| IO.println s!"STD3\t{allowed}"

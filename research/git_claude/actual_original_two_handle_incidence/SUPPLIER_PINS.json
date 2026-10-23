@@ -1,0 +1,291 @@
+{
+ "contract": "CL-ACTUAL-ORIGINAL-TWO-HANDLE-INCIDENCE (integration 31a37791df6c1d68b3c53836ef3c26ccd0798b44; spec and review codex-desk bcea0456395fd3980e22067b37544d91e0298cf6, handoff bb085458f)",
+ "environment": "environment/environment.json",
+ "environment_sha256": "5e2b100fe485e00391ca4b8d5cea2c7036d539255657dcec3199a609871a03be",
+ "environment_based_on": {
+  "file": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_overlap_next/environment/environment.json",
+  "sha256": "a621513bb2671fff8f592beece33af3366acc2e9f5da1524778473576d6081b1",
+  "relation": "own objects prepended; remaining LEAN_PATH equal to the review LEAN_PATH minus the review objects directory",
+  "check_equal_tail": true,
+  "entries": 780
+ },
+ "builder": {
+  "file": "environment/build.py",
+  "sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557",
+  "identical_to_spec_builder": true,
+  "watchdog": {
+   "timeout_seconds": 240,
+   "rss_limit_bytes": 5368709120,
+   "poll_seconds": 0.25
+  }
+ },
+ "target_freeze": {
+  "file": "TARGET_FREEZE.sha256",
+  "ack_commit": "2520ce63b88bc6e831ec6e875a717de8dc738ca3",
+  "freeze_commit": "89e099df00d461caf2233116c42f132edf8aa1c6"
+ },
+ "spec_source_binding": {
+  "OriginalTwoHandleOverlapTarget.lean": {
+   "copy_sha256": "d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0",
+   "integration_task_sha256": "d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0",
+   "review_sha256": "d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0",
+   "review_receipt": "OriginalTwoHandleOverlapTarget-002",
+   "identical": true,
+   "own_object_sha256": "3fa3a7505b464db3393c71668ab384e9b9e660d90329f8a5a761f803c0bf9c91",
+   "review_object_sha256": "3fa3a7505b464db3393c71668ab384e9b9e660d90329f8a5a761f803c0bf9c91",
+   "object_identical": true
+  },
+  "TwoHandleOverlapLeaves.lean": {
+   "copy_sha256": "c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484",
+   "integration_task_sha256": "c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484",
+   "review_sha256": "c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484",
+   "review_receipt": "TwoHandleOverlapLeaves-001",
+   "identical": true,
+   "own_object_sha256": "c052cd16586b2980ba75b3373c0a15fe53ea69b6d439b1e9af87f176b892eef1",
+   "review_object_sha256": "c052cd16586b2980ba75b3373c0a15fe53ea69b6d439b1e9af87f176b892eef1",
+   "object_identical": true
+  },
+  "OriginalTwoHandleOverlapRaw.lean": {
+   "copy_sha256": "51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f",
+   "integration_task_sha256": "51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f",
+   "review_sha256": "51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f",
+   "review_receipt": "OriginalTwoHandleOverlapRaw-001",
+   "identical": true,
+   "own_object_sha256": "d1585b412212cb55f2544716fa6866f97823927233e6d3b1c17530d273fdc42c",
+   "review_object_sha256": "d1585b412212cb55f2544716fa6866f97823927233e6d3b1c17530d273fdc42c",
+   "object_identical": true
+  }
+ },
+ "replays": {
+  "StrongComposition": {
+   "from": "actual_two_critical_marked_composition/source/Composition.lean + CompositionTarget.lean",
+   "from_sha256": {
+    "Composition.lean": "a7091dcbd70fb9af9f03b67f2de6a8e17f47485382cb1df03a421eab7d7773d0",
+    "CompositionTarget.lean": "814ac24b1820561b43acba128b2bf7383f5cac559bb11c104e8f67202f075f48"
+   },
+   "from_last_commit": "f63b51e00cfedb2f5899f8920b96c8b8a7c5fea1",
+   "generator": "build/probes/gen_strong.py",
+   "changes": [
+    "new namespace, renamed def/theorem",
+    "statement: accepted text VERBATIM plus ONE appended conjunct (whole-cell top-level iff)",
+    "proof: accepted text plus ONE refine hole closed by cell_top_level_iff on the SAME C2/S2/B2/H2"
+   ]
+  },
+  "OriginalTwoHandleOverlap": {
+   "from": "actual_original_two_handle_lower/source/OriginalTwoHandleLower.lean (proof d461ec76ee18c23697f06ce2cd72b694bff1b3c0)",
+   "from_sha256": "87329ff46f0cd805078e9b5947a0d120d3e1452debacb8ac6a907190edf1965b",
+   "generator": "build/probes/gen_overlap.py",
+   "delta": "build/REPLAY_DELTA.diff",
+   "delta_sha256": "c52dda393d69206a089f1c68fde5480eda5a0202fd66cc1df3e51106368bdb2b",
+   "changes": [
+    "imports, namespace, theorem name/type and module docstring",
+    "the SAME composition call goes to strongCompositionTarget_holds, retaining its extra field hTop",
+    "terminal: whole_cell_incidence on the SAME Dtwo/hTop/a2/a3/Q/Nb/Ec2",
+    "final conjunct exports \u27e8Nb, pb, Slow, h\u03982f, Dtwo, hTop, hInc\u27e9"
+   ]
+  }
+ },
+ "consumed": {
+  "whole_two_handle_proof": "d461ec76ee18c23697f06ce2cd72b694bff1b3c0",
+  "whole_two_handle_handoff": "da95e24292c6292519dc84fe53aca85e76f74bb8",
+  "assembly_review_pass": "bcea0456395fd3980e22067b37544d91e0298cf6"
+ },
+ "own_receipts": {
+  "OriginalTwoHandleOverlapTarget-001": {
+   "exit_code": 0,
+   "source_sha256": "d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0",
+   "receipt_source_sha256": "d7ff9e20cdb06bcb6bb4cb2f6fc99a40243bdbbf97af6bb4667c5ee419b6edc0",
+   "olean_sha256": "3fa3a7505b464db3393c71668ab384e9b9e660d90329f8a5a761f803c0bf9c91",
+   "receipt_olean_sha256": "3fa3a7505b464db3393c71668ab384e9b9e660d90329f8a5a761f803c0bf9c91",
+   "peak_rss_bytes": 4450336768,
+   "watchdog_reason": null,
+   "log_sha256": "1940930d1c5c87cddc9af0c8342fe87ee02f4d6bebc1e54dd74fcd79241ed058",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "TwoHandleOverlapLeaves-001": {
+   "exit_code": 0,
+   "source_sha256": "c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484",
+   "receipt_source_sha256": "c174d48185ecf13034b8fbb1bb2ebb5ef07d26743d877ffc69f791f5ff933484",
+   "olean_sha256": "c052cd16586b2980ba75b3373c0a15fe53ea69b6d439b1e9af87f176b892eef1",
+   "receipt_olean_sha256": "c052cd16586b2980ba75b3373c0a15fe53ea69b6d439b1e9af87f176b892eef1",
+   "peak_rss_bytes": 4389142528,
+   "watchdog_reason": null,
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "OriginalTwoHandleOverlapRaw-001": {
+   "exit_code": 0,
+   "source_sha256": "51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f",
+   "receipt_source_sha256": "51ebb79b0c05bc318f850c77851eea578a0fce6ff5b4d976f077a82ce1395c0f",
+   "olean_sha256": "d1585b412212cb55f2544716fa6866f97823927233e6d3b1c17530d273fdc42c",
+   "receipt_olean_sha256": "d1585b412212cb55f2544716fa6866f97823927233e6d3b1c17530d273fdc42c",
+   "peak_rss_bytes": 4442423296,
+   "watchdog_reason": null,
+   "log_sha256": "537e105aeecad46e66b7ea809082d3b2224ffba89d00ff408e03cf50c022e51b",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "OverlapLeaves-001": {
+   "exit_code": 0,
+   "source_sha256": "1dffdafc0f432f7b3dea599cc5966c0de9f20e64c75f822c451f0b47c6a1b011",
+   "receipt_source_sha256": "1dffdafc0f432f7b3dea599cc5966c0de9f20e64c75f822c451f0b47c6a1b011",
+   "olean_sha256": "b09d64087533e64b0e2b883cab45cddf8cec0fffe457eb141849d6935ac40e7b",
+   "receipt_olean_sha256": "b09d64087533e64b0e2b883cab45cddf8cec0fffe457eb141849d6935ac40e7b",
+   "peak_rss_bytes": 4485349376,
+   "watchdog_reason": null,
+   "log_sha256": "21c791696d15d93dce0395a0947225d8bdd03c4ff2dea9ae8c42fce2ba13a446",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "TwoHandleIncidence-001": {
+   "exit_code": 0,
+   "source_sha256": "25c7cf2db0cbb48fc45a76539fe95b9fadeeeffa988d33f5a4652ede3763dd07",
+   "receipt_source_sha256": "25c7cf2db0cbb48fc45a76539fe95b9fadeeeffa988d33f5a4652ede3763dd07",
+   "olean_sha256": "90a1d06bb608bddcaea9827e1ef507e74ab1342e3a4589df8ac7c73f42693d47",
+   "receipt_olean_sha256": "90a1d06bb608bddcaea9827e1ef507e74ab1342e3a4589df8ac7c73f42693d47",
+   "peak_rss_bytes": 4440424448,
+   "watchdog_reason": null,
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "StrongComposition-001": {
+   "exit_code": 0,
+   "source_sha256": "d88954086854d8aaf098f07954df7bfc5e8c36a764655f4109c8c7d699edea0f",
+   "receipt_source_sha256": "d88954086854d8aaf098f07954df7bfc5e8c36a764655f4109c8c7d699edea0f",
+   "olean_sha256": "314df7a8d9109506ebdced053b6415c0e5f823605246f3a041f160d9f2514cd2",
+   "receipt_olean_sha256": "314df7a8d9109506ebdced053b6415c0e5f823605246f3a041f160d9f2514cd2",
+   "peak_rss_bytes": 4722982912,
+   "watchdog_reason": null,
+   "log_sha256": "66f975b988bda1e0ac523086afcd48adb635633c7ad822d554db3e399626463e",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "OriginalTwoHandleOverlap-001": {
+   "exit_code": 0,
+   "source_sha256": "5909fd36eafe10abde010e34c80edaec1fc6ddb22ef93123ee22abedcc6fe2ad",
+   "receipt_source_sha256": "5909fd36eafe10abde010e34c80edaec1fc6ddb22ef93123ee22abedcc6fe2ad",
+   "olean_sha256": "c2a9c71e6ead623c8d6c0e042d8ca775b8bf6ea62fb03851dec3e952308b762a",
+   "receipt_olean_sha256": "c2a9c71e6ead623c8d6c0e042d8ca775b8bf6ea62fb03851dec3e952308b762a",
+   "peak_rss_bytes": 4894212096,
+   "watchdog_reason": null,
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  },
+  "GateTwoHandleOverlap-001": {
+   "exit_code": 0,
+   "source_sha256": "d49e24564ed5aae014f058701fae92ed152d7855b2f7ba37979fee67851bce60",
+   "receipt_source_sha256": "d49e24564ed5aae014f058701fae92ed152d7855b2f7ba37979fee67851bce60",
+   "olean_sha256": "2fbc2df45d643424ddb714ce29ebd863340c320c7286d5f575fea31210072cfb",
+   "receipt_olean_sha256": "2fbc2df45d643424ddb714ce29ebd863340c320c7286d5f575fea31210072cfb",
+   "peak_rss_bytes": 4780900352,
+   "watchdog_reason": null,
+   "log_sha256": "d992f7d99f2399ec25b110ff355057d0b6d6b9c2f954cf04f38aa0a7467c2d72",
+   "olean_matches_objects": true,
+   "wrapper_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557"
+  }
+ },
+ "direct_suppliers": {
+  "OriginalTwoHandleLower": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_two_handle_lower/objects/OriginalTwoHandleLower.olean",
+   "object_sha256": "1a1c4c56184e4d132216e27aec274e967b84847d464761566b435a8921b08336",
+   "lean_path_entry": 1,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_two_handle_lower/source/OriginalTwoHandleLower.lean",
+   "source_sha256": "87329ff46f0cd805078e9b5947a0d120d3e1452debacb8ac6a907190edf1965b",
+   "source_last_commit": "d461ec76ee18c23697f06ce2cd72b694bff1b3c0"
+  },
+  "TwoHandleLower": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_two_handle_lower/objects/TwoHandleLower.olean",
+   "object_sha256": "9d43f96a691232336453bc91b33802e7988ac6919fc61b02d15db2c6fbae5136",
+   "lean_path_entry": 1,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_two_handle_lower/source/TwoHandleLower.lean",
+   "source_sha256": "58ec0902582fe481660911ba8d3a64133f08b560f427109c97644c3e4a8097eb",
+   "source_last_commit": "d461ec76ee18c23697f06ce2cd72b694bff1b3c0"
+  },
+  "SameLowerAdjunction": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_same_lower_adjunction_footprint/objects/SameLowerAdjunction.olean",
+   "object_sha256": "53be0d9f11befc8132c1a481c5a1be1fe9a224cf371c3c6749f9bce03a94a902",
+   "lean_path_entry": 2,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_same_lower_adjunction_footprint/source/SameLowerAdjunction.lean",
+   "source_sha256": "56d97c206ac8d24b762c64aea51fbc17e12dd15c276647e0a6e5b83f6fd8c91d",
+   "source_last_commit": "7b417b70d2cefd8a1622747597de01c6d660a424"
+  },
+  "Composition": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_two_critical_marked_composition/objects/Composition.olean",
+   "object_sha256": "5c1b1aa9b4cbfe82f403330508fd6b6388aff735025fc8f8a3311dcbf6de836c",
+   "lean_path_entry": 24,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_two_critical_marked_composition/source/Composition.lean",
+   "source_sha256": "a7091dcbd70fb9af9f03b67f2de6a8e17f47485382cb1df03a421eab7d7773d0",
+   "source_last_commit": "f63b51e00cfedb2f5899f8920b96c8b8a7c5fea1"
+  },
+  "CompositionTarget": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_two_critical_marked_composition/objects/CompositionTarget.olean",
+   "object_sha256": "f3e13bda62fb3a04e00be2a68f7ac16589059a6adb6d821d8768525975b8ae7a",
+   "lean_path_entry": 24,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_two_critical_marked_composition/source/CompositionTarget.lean",
+   "source_sha256": "814ac24b1820561b43acba128b2bf7383f5cac559bb11c104e8f67202f075f48",
+   "source_last_commit": "38e6741074cb69a04f1aa527fc4a67f4935f85a7"
+  },
+  "PointwiseCrossing": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pointwise_marked_crossing/objects/PointwiseCrossing.olean",
+   "object_sha256": "7aeb21488c6473360bc8b5798de1d271a661006f074df988898832295ff1170b",
+   "lean_path_entry": 26,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_pointwise_marked_crossing/source/PointwiseCrossing.lean",
+   "source_sha256": "becf02a701928cb7f60685ab41ff5ac71c23805a8d74c83777548c48301f3f18",
+   "source_last_commit": "a662acdb6c41d5577cf8577c39b798620e3eaea3"
+  },
+  "CrossingFreeFace": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_crossing_free_face/objects/CrossingFreeFace.olean",
+   "object_sha256": "fddfcc4f4612c9766bd2aa353336801bea49deb300dd8b2da5190579d43b0b24",
+   "lean_path_entry": 30,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_crossing_free_face/source/CrossingFreeFace.lean",
+   "source_sha256": "ec1dfcfabb7dc092b976d28edc3f3a51d6d8314af21cd4e81e77d5c46be0c88e",
+   "source_last_commit": "c249aeac354616f6e4598e3db94509e567242008"
+  },
+  "GeneralSublevelTransport": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/objects/GeneralSublevelTransport.olean",
+   "object_sha256": "e438003ce4d764a204ec8873fe2bb60b20a9c9751d2512e90fbb3ef40b77f6f2",
+   "lean_path_entry": 222,
+   "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/GeneralSublevelTransport.lean",
+   "source_sha256": "9af5c4915921ba3d1bfbeb267851ccd778410463f956efa498f3d5ff50d1bfb0",
+   "source_last_commit": "861fc5054fdf9e7fb19b3ae4de736b736cf90253"
+  },
+  "GeneralComparisonSuspension": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_joint_suspension/objects/GeneralComparisonSuspension.olean",
+   "object_sha256": "93e8185a0e835823233a3988ea2ff5d6833b96db2e6bf48b148bcf40e74d2fb1",
+   "lean_path_entry": 223,
+   "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_joint_suspension/GeneralComparisonSuspension.lean",
+   "source_sha256": "ff15f96650e4fb1436a4ef676d044e14ddc513b73cff8df530b962531b2f4f15",
+   "source_last_commit": "39473dcb0a9caabcc416fa978dd98cb584fa2866"
+  },
+  "ReferencePairModel": {
+   "resolved_object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/reference_23_pair_model/objects/ReferencePairModel.olean",
+   "object_sha256": "9acdda8562b0ed2f603e3a9884b5f1a28b945f65a1a5e5dbc2863b9c71becddc",
+   "lean_path_entry": 10,
+   "source": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/reference_23_pair_model/source/ReferencePairModel.lean",
+   "source_sha256": "130d7b04ad5779da4c9830afbf826cb3717f64dc0fec1cda02407f7dced97173",
+   "source_last_commit": "5d11ed861a4af4be724190b3c880aaf8773a8df7"
+  }
+ },
+ "gate": {
+  "receipt": "build/GateTwoHandleOverlap-001.json",
+  "count": 46,
+  "modules": {
+   "OriginalTwoHandleOverlapTarget": 15,
+   "TwoHandleOverlapLeaves": 3,
+   "OriginalTwoHandleOverlapRaw": 1,
+   "OverlapLeaves": 10,
+   "TwoHandleIncidence": 4,
+   "StrongComposition": 10,
+   "OriginalTwoHandleOverlap": 1,
+   "GateTwoHandleOverlap": 2
+  },
+  "private_or_generated": 23,
+  "std3": "#[propext, Classical.choice, Quot.sound]",
+  "raw_consumer_applied": "@exactRaw originalTwoHandleOverlapTarget_holds",
+  "generator": "build/probes/gen_gate.py + build/probes/gate_body.txt"
+ }
+}

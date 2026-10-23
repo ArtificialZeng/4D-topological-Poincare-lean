@@ -1,0 +1,43 @@
+def Poincare4D.Geometric23Cancellation.StandardPair.H2 : Set StandardPair.Pt :=
+{p | 0 ≤ p.2 ∧ 1 ≤ ‖p.1.1‖ + p.2 ∧ ‖p.1.1‖ + p.2 ≤ 2 ∧ ‖p.1.2‖ ≤ 2 - p.2 / 2}
+def Poincare4D.Geometric23Cancellation.StandardPair.H3 : Set StandardPair.Pt :=
+{p | 0 ≤ p.2 ∧ ‖p.1.1‖ + p.2 ≤ 1 ∧ ‖p.1.2‖ ≤ 2 - p.2 / 2}
+def Poincare4D.Geometric23Cancellation.StandardPair.chart2 : StandardPair.E2 × ℝ × StandardPair.E2 → StandardPair.Pt :=
+fun x => (((1 + x.2.1) • x.1, (2 - (1 - ‖x.1‖) * (1 + x.2.1) / 2) • x.2.2), (1 - ‖x.1‖) * (1 + x.2.1))
+def Poincare4D.Geometric23Cancellation.StandardPair.chart3 : (StandardPair.E2 × ℝ) × StandardPair.E2 →
+  StandardPair.Pt :=
+fun x => ((x.1.1, (2 - x.1.2 / 2) • x.2), x.1.2)
+def Poincare4D.Geometric23Cancellation.StandardPair.e2 : ↑StandardPair.handle2Dom ≃ₜ ↑StandardPair.H2 :=
+{ toFun := fun x => ⟨StandardPair.chart2 ↑x, ⋯⟩, invFun := fun p => ⟨StandardPair.inv2 ↑p, ⋯⟩,
+  left_inv := StandardPair.e2._proof_4, right_inv := StandardPair.e2._proof_6,
+  continuous_toFun := StandardPair.e2._proof_8, continuous_invFun := StandardPair.e2._proof_9 }
+def Poincare4D.Geometric23Cancellation.StandardPair.e3 : ↑StandardPair.handle3Dom ≃ₜ ↑StandardPair.H3 :=
+{ toFun := fun x => ⟨StandardPair.chart3 ↑x, ⋯⟩, invFun := fun p => ⟨StandardPair.inv3 ↑p, ⋯⟩,
+  left_inv := StandardPair.e3._proof_4, right_inv := StandardPair.e3._proof_6,
+  continuous_toFun := StandardPair.e3._proof_8, continuous_invFun := StandardPair.e3._proof_9 }
+def Poincare4D.Geometric23Cancellation.StandardPair.handle2Dom : Set (StandardPair.E2 × ℝ × StandardPair.E2) :=
+{x | ‖x.1‖ ≤ 1 ∧ 0 ≤ x.2.1 ∧ x.2.1 ≤ 1 ∧ ‖x.2.2‖ ≤ 1}
+def Poincare4D.Geometric23Cancellation.StandardPair.handle3Dom : Set ((StandardPair.E2 × ℝ) × StandardPair.E2) :=
+{x | x.1 ∈ StandardPair.cone3 ∧ ‖x.2‖ ≤ 1}
+def Poincare4D.Geometric23Cancellation.StandardPair.handle2Attach : Set (StandardPair.E2 × ℝ × StandardPair.E2) :=
+{x | x ∈ StandardPair.handle2Dom ∧ ‖x.1‖ = 1}
+def Poincare4D.Geometric23Cancellation.StandardPair.handle2Belt : Set (StandardPair.E2 × ℝ × StandardPair.E2) :=
+{x | x ∈ StandardPair.handle2Dom ∧ x.1 = 0 ∧ (x.2.1 = 0 ∨ x.2.1 = 1 ∨ ‖x.2.2‖ = 1)}
+def Poincare4D.Geometric23Cancellation.StandardPair.handle3Attach : Set ((StandardPair.E2 × ℝ) × StandardPair.E2) :=
+{x | x ∈ StandardPair.handle3Dom ∧ x.1 ∈ StandardPair.cone3Boundary}
+ReferencePair.φ3_attach : (fun p => ↑(ReferencePair.φ3 p)) '' DifferentialGeometry.Topology.Handle.attachingRegion 3 2 =
+  StandardPair.H3 ∩ (slab StandardPair.Base ∪ StandardPair.H2)
+ReferencePair.φ2_belt : (fun p => ↑(ReferencePair.φ2 p)) ''
+    Set.range (DifferentialGeometry.Topology.Handle.beltSphereInclusion 2 3) =
+  StandardPair.beltSphere
+def Poincare4D.Geometric23Cancellation.StandardPair.beltSphere : Set StandardPair.Pt :=
+StandardPair.chart2 '' StandardPair.handle2Belt
+@[reducible] def Poincare4D.Geometric23Cancellation.StandardPair.E2 : Type :=
+EuclideanSpace ℝ (Fin 2)
+ReferencePair.cylBall_symm_boundary : ∀ (b : DifferentialGeometry.Topology.ClosedCell 3),
+  ↑(ReferencePair.cylBall.symm b) ∈ ReferencePair.cylBoundary ↔ ‖↑b‖ = 1
+ReferencePair.coneBall_symm_boundary : ∀ (b : DifferentialGeometry.Topology.ClosedCell 3),
+  ↑(ReferencePair.coneBall.symm b) ∈ StandardPair.cone3Boundary ↔ ‖↑b‖ = 1
+def Poincare4D.Geometric23Cancellation.ReferencePair.cyl : Set (ℝ × StandardPair.E2) :=
+{x | 0 ≤ x.1 ∧ x.1 ≤ 1 ∧ ‖x.2‖ ≤ 1}
+### exit=0 reason=None peak=4.36GB time=13.2s

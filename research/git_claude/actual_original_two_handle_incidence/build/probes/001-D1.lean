@@ -1,0 +1,28 @@
+import TwoHandleOverlapLeaves
+noncomputable section
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff
+open Poincare4D Poincare4D.ProperCobordism Poincare4D.NativeComparisonTransport Poincare4D.NativeSuspensionFlow Poincare4D.NativeJointSuspension
+open Poincare4D.CrossingFreeFace DifferentialGeometry.Topology.Morse DifferentialGeometry.Analysis.ODE
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle DifferentialGeometry.Topology.Morse.CellAttachment
+open Poincare4D.EndLocalRounding Poincare4D.EndRoundingSameCut Poincare4D.CommonEndCutProducer Poincare4D.PositiveConeGauge
+#check @GeneralComparisonSuspension.endpointHomeomorph
+#print GeneralComparisonSuspension.endpointHomeomorph
+#check @GeneralComparisonSuspension.dynamics
+#check @GeneralComparisonSuspension.endpointHomeomorph_point
+#check @scalar_zero_of_band_derivative
+#check @hasDerivAt_df_comp_integralCurve
+#print smoothCap
+#print modelSharpUnionBound
+#check @modelSharpUnionRound_posPart_norm_sq
+#check @modelSharpUnionRound_negPart
+#print halfEllipsoid
+#check @endRounded_inner
+#print endFamily
+#print modelAttachedFunction
+#check @smoothCap_le_max_sub
+#print coneRound
+#check @forward_one_energy
+#check @forward_boundary_iff
+#print PositiveConeGauge.gauge
+#print energy

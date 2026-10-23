@@ -1,0 +1,53 @@
+Poincare4D.RelativeMarkedTrace.le_collarLift : ∀ {ℓ ε s : ℝ}, 0 < ε → ℓ < s → ∀ (τ : ℝ), τ ≤ Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s τ
+
+Poincare4D.RelativeMarkedTrace.flow_lift_value : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P]
+  [inst_2 : IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ}
+  {hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g} {lo hi : ℝ}
+  {R : Poincare4D.RegularLevelSmoothTransport.RegularBand U g lo hi}
+  (B : Poincare4D.RegularLevelSmoothTransport.SmoothTransportFamily U g hg lo hi R) {ℓ ε s : ℝ},
+  0 < ε →
+    lo < ℓ - ε →
+      ℓ < s →
+        s < hi →
+          ∀ (x : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)),
+            g x ≤ ℓ →
+              g (B.dynamics.flow x (g x - Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s (g x))) =
+                Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s (g x)
+
+Poincare4D.RelativeMarkedTrace.continuous_collarLift : ∀ {ℓ ε s : ℝ}, Continuous (Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s)
+
+Poincare4D.RelativeMarkedTrace.collarLift_ell : ∀ {ℓ ε s : ℝ}, 0 < ε → Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s ℓ = s
+
+Poincare4D.AllStrataCommonCut.CutFamily.unionHomeomorph_cell : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : ChartedSpace Poincare4D.Euclidean4 P] {U : TopologicalSpace.Opens P}
+  {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f₀ : P → ℝ} {f₁ : ↥U → ℝ} {u v c ε : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)}
+  {F : Poincare4D.ProperJointHandles.JointFamily U g f₀ f₁ u v N} (T : Poincare4D.AllStrataCommonCut.CutFamily F c ε)
+  [inst_2 : T2Space P] (hg : Continuous g) (q : T.cells), ↑((T.unionHomeomorph hg) (T.cellCopy q)) = T.allCellMap q
+
+Poincare4D.ActualHCEndHalf.unionHomeomorph_cell : ∀ {P : Type} [inst : TopologicalSpace P] [inst_1 : T2Space P] [inst_2 : ChartedSpace Poincare4D.Euclidean4 P]
+  {U : TopologicalSpace.Opens P} {g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ} {f : P → ℝ} {a b : ℝ}
+  {N : Set ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U)} (F : Poincare4D.ProperJointHandles.BottomFamily U g f a b N)
+  (p :
+    ↑{x |
+        f x ∈ Set.Icc a b ∧
+          DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4) f x})
+  (hg : Continuous g) (q : Poincare4D.ActualHCEndHalf.halfCell F p),
+  ↑((Poincare4D.ActualHCEndHalf.unionHomeomorph F p hg)
+        (DifferentialGeometry.Topology.adjunctionCell Subtype.val (Poincare4D.ActualHCEndHalf.attaching F p) q)) =
+    Poincare4D.ActualHCEndHalf.halfMap F p q
+
+Poincare4D.RelativeMarkedTrace.collarLift_of_ge : ∀ {ℓ ε s τ : ℝ}, ℓ - ε ≤ τ → Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s τ = τ + (τ - (ℓ - ε)) * ((s - ℓ) / ε)
+
+Poincare4D.RelativeMarkedTrace.collarLift_drop : ∀ {ℓ ε s : ℝ},
+  0 < ε →
+    ℓ < s →
+      ∀ (σ : ℝ), Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s (Poincare4D.RelativeMarkedTrace.collarDrop ℓ ε s σ) = σ
+
+Poincare4D.RelativeMarkedTrace.collarLift : ℝ → ℝ → ℝ → ℝ → ℝ
+
+Poincare4D.RelativeMarkedTrace.collarLift_le : ∀ {ℓ ε s : ℝ}, 0 < ε → ℓ < s → ∀ {τ : ℝ}, τ ≤ ℓ → Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s τ ≤ s
+
+Poincare4D.RelativeMarkedTrace.collarLift_of_le : ∀ {ℓ ε s τ : ℝ}, τ ≤ ℓ - ε → Poincare4D.RelativeMarkedTrace.collarLift ℓ ε s τ = τ
+
+### exit=0 reason=None peak=4.42GB time=12.7s
