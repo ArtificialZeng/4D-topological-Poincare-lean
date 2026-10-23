@@ -1,0 +1,190 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:44:59: error: unsolved goals
+case fst.«0»
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Phi : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+f g : ℂ → X
+t : ℝ
+hx : f ↑t ∈ Phi.target
+hf : ContMDiffAt IPlane JFour ∞ f ↑t
+hg : ContMDiffAt IPlane JFour ∞ g ↑t
+he : f ↑t = g ↑t
+hli : LinearIndependent ℝ ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I]
+hi : IsLocalDiffeomorphAt JFour (IPlane.prod IPlane) ∞ (↑Phi.symm.toPartialEquiv) (f ↑t)
+hL : Injective ⇑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+hif : MDiffAt ↑Phi.symm.toPartialEquiv (f ↑t)
+hig : MDiffAt ↑Phi.symm.toPartialEquiv (g ↑t)
+hcf : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ f) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t
+hcg : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ g) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t
+hm :
+  LinearIndependent ℝ
+    (⇑↑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t)) ∘
+      ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I])
+⊢ (![(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) 1,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) Complex.I,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t) Complex.I]
+        ⟨0, ⋯⟩).1 =
+    ((mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+        (![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I] ⟨0, ⋯⟩)).1
+
+case fst.«1»
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Phi : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+f g : ℂ → X
+t : ℝ
+hx : f ↑t ∈ Phi.target
+hf : ContMDiffAt IPlane JFour ∞ f ↑t
+hg : ContMDiffAt IPlane JFour ∞ g ↑t
+he : f ↑t = g ↑t
+hli : LinearIndependent ℝ ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I]
+hi : IsLocalDiffeomorphAt JFour (IPlane.prod IPlane) ∞ (↑Phi.symm.toPartialEquiv) (f ↑t)
+hL : Injective ⇑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+hif : MDiffAt ↑Phi.symm.toPartialEquiv (f ↑t)
+hig : MDiffAt ↑Phi.symm.toPartialEquiv (g ↑t)
+hcf : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ f) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t
+hcg : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ g) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t
+hm :
+  LinearIndependent ℝ
+    (⇑↑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t)) ∘
+      ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I])
+⊢ (![(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) 1,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) Complex.I,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t) Complex.I]
+        ⟨1, ⋯⟩).1 =
+    ((mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+        (![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I] ⟨1, ⋯⟩)).1
+
+case fst.«2»
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Phi : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+f g : ℂ → X
+t : ℝ
+hx : f ↑t ∈ Phi.target
+hf : ContMDiffAt IPlane JFour ∞ f ↑t
+hg : ContMDiffAt IPlane JFour ∞ g ↑t
+he : f ↑t = g ↑t
+hli : LinearIndependent ℝ ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I]
+hi : IsLocalDiffeomorphAt JFour (IPlane.prod IPlane) ∞ (↑Phi.symm.toPartialEquiv) (f ↑t)
+hL : Injective ⇑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+hif : MDiffAt ↑Phi.symm.toPartialEquiv (f ↑t)
+hig : MDiffAt ↑Phi.symm.toPartialEquiv (g ↑t)
+hcf : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ f) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t
+hcg : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ g) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t
+hm :
+  LinearIndependent ℝ
+    (⇑↑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t)) ∘
+      ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I])
+⊢ (![(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) 1,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t) Complex.I,
+          (mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t) Complex.I]
+        ⟨2, ⋯⟩).1 =
+    ((mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+        (![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I] ⟨2, ⋯⟩)).1
+
+case snd
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Phi : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+f g : ℂ → X
+t : ℝ
+hx : f ↑t ∈ Phi.target
+hf : ContMDiffAt IPlane JFour ∞ f ↑t
+hg : ContMDiffAt IPlane JFour ∞ g ↑t
+he : f ↑t = g ↑t
+hli : LinearIndependent ℝ ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I]
+hi : IsLocalDiffeomorphAt JFour (IPlane.prod IPlane) ∞ (↑Phi.symm.toPartialEquiv) (f ↑t)
+hL : Injective ⇑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+hif : MDiffAt ↑Phi.symm.toPartialEquiv (f ↑t)
+hig : MDiffAt ↑Phi.symm.toPartialEquiv (g ↑t)
+hcf : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ f) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% f ↑t
+hcg : fderiv ℝ (↑Phi.symm.toPartialEquiv ∘ g) ↑t = mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t) ∘SL mfderiv% g ↑t
+hm :
+  LinearIndependent ℝ
+    (⇑↑(mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t)) ∘
+      ![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I])
+i : Fin 3
+⊢ (boundaryColumns (↑Phi.symm.toPartialEquiv ∘ f) (↑Phi.symm.toPartialEquiv ∘ g) t i).2 =
+    ((mfderiv% ↑Phi.symm.toPartialEquiv (f ↑t))
+        (![(mfderiv% f ↑t) 1, (mfderiv% f ↑t) Complex.I, (mfderiv% g ↑t) Complex.I] i)).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:46:48: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons,
+    Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:46:70: warning: This simp argument is unused:
+  Matrix.cons_val_one
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val, Matrix.head_cons, Matrix.tail_cons,
+    Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:47:6: warning: This simp argument is unused:
+  Matrix.cons_val
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Matrix.tail_cons,
+    Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:47:23: warning: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.tail_cons,
+    Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:47:41: warning: This simp argument is unused:
+  Matrix.tail_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
+    Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:47:59: warning: This simp argument is unused:
+  Function.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
+    Matrix.tail_cons, ContinuousLinearMap.coe_coe, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:48:6: warning: This simp argument is unused:
+  ContinuousLinearMap.coe_coe
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
+    Matrix.tail_cons, Function.comp_apply, hcf, hcg, ContinuousLinearMap.comp_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_column_chart_transport/source/NativeChartColumnsCore.lean:48:45: warning: This simp argument is unused:
+  ContinuousLinearMap.comp_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [boundaryColumns, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val, Matrix.head_cons,
+    Matrix.tail_cons, Function.comp_apply, ContinuousLinearMap.coe_coe, hcf, hcg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeColumnChartTransport.nativeColumnChartTransportTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

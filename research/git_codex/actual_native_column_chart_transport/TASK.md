@@ -1,0 +1,2 @@
+# CX-ROOT-NATIVE-COLUMN-CHART-TRANSPORT
+Root exclusive actual native differential transport through SAME ambient Phi inverse. Consumer: original native clean3 producer (73a081909) -> source-domain adapted stationary chart (d5a5c1901). No assumption of resulting coordinate LI. Actual chart-target membership, two native smoothAt maps and common point; original native LI supplied by original producer. Freeze target before core; full raw/std3/safety, no foreign/supplier modifications. This is an explicit consumer lemma, not original geometry already discharged.
