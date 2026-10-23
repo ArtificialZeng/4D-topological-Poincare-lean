@@ -1,3 +1,9 @@
+# Literal corrected boundary proved; finite relative cancellation main compiled — 2026-10-23T17:18:12.764849+00:00
+
+Codex `ec859a7d3` / handoff `7770971ad`: closed retained boundary on SAME explicit CorrectedNext, full quotient preimage and exact marked rim iff; five final/ALL24/std3/safety/exact raw/zero warnings. No new premise. Full corrected atlas/smooth framing remain OPEN. Claude finite relative cancellation Main001 actually exit0 at17:10:41Z, retention/whole gate still running; no proof commit/full acceptance claimed. Preserve active author. Checkpoint `coord/checkpoints/20261023-claude-assessment/refresh-1717Z` records original hypotheses and remaining original Whitney/DET/normalization/infinite Casson/proper SAME-W product. No percentages, new models, quota bypass, or public push.
+
+---
+
 # Actual lower identification and relative replacement closed — 2026-10-23T16:57:49.628152+00:00
 
 Claude X3 `4bc896039` / handoff `a196bec58`: marked E from original lower to Y,6final/ALL31. Codex X4a `a6c267caa` / handoff `10842f9d0`: actual Z avoids physical ends; SAME K fixes ends and common deep part both directions,7final/ALL63. All author std3/safety/raw/zero warnings, no new premise. Final finite original X→lower relative assembly actually dispatched via existing session, input empty/new running turn/Git ACK `9ece01d35` in Claude exclusive scope; no overlap. Full Whitney/DET/normalization/infinite Casson/proper SAME-W product OPEN. Checkpoint refresh-1656Z, no percentages or whole-theorem claim. Root sealed X4a; next root task must be an exact upstream consumer, not duplicate active assembly. No quota bypass/new DeepSeek call.

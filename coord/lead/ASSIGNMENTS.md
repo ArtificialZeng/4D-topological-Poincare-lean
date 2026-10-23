@@ -1,3 +1,12 @@
+# Current exact scopes — 2026-10-23T17:18:12.764849+00:00
+
+- Codex root: CX-ACTUAL-CORRECTED-ATTACHMENT-BOUNDARY SUBMITTED `ec859a7d3` / `7770971ad`, scope released. Full corrected rim atlas proposal retained in NEXT_LEAF, not yet claimed.
+- Claude-Q: CL-ACTUAL-RELATIVE-CANCELLATION-ASSEMBLY, actual Main001 passed; retention and strict whole gate running in existing session. Preserve exclusive scope; no duplicate writer.
+- Other Codex authors: previous provider usage-limit returns preserved; not restarted.
+- DeepSeek: no new call or delivery. Historical READY tasks not current dispatch.
+
+---
+
 # Actual lower identification and relative replacement closed — 2026-10-23T16:57:49.628152+00:00
 
 Claude X3 `4bc896039` / handoff `a196bec58`: marked E from original lower to Y,6final/ALL31. Codex X4a `a6c267caa` / handoff `10842f9d0`: actual Z avoids physical ends; SAME K fixes ends and common deep part both directions,7final/ALL63. All author std3/safety/raw/zero warnings, no new premise. Final finite original X→lower relative assembly actually dispatched via existing session, input empty/new running turn/Git ACK `9ece01d35` in Claude exclusive scope; no overlap. Full Whitney/DET/normalization/infinite Casson/proper SAME-W product OPEN. Checkpoint refresh-1656Z, no percentages or whole-theorem claim. Root sealed X4a; next root task must be an exact upstream consumer, not duplicate active assembly. No quota bypass/new DeepSeek call.
