@@ -1,3 +1,9 @@
+# 当前checkpoint与实际新增终端 — 2026-10-23T09:08:54.419547+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md；固定证据 refresh-0900Z/CHECKPOINT.json。六包45份最终source-bound成功receipt（非全库fresh build），新增原完整单块MC dbd9f723、原族mixed149cf500、原Outside9b07639f、局部plumbing457b8b90及Claude一般ψ的T1 15af2953。T1限定源码审查244a715a PASS；MC/族结果为作者候选，不自动canonical验收。原多阶连接脊、完整Position/Q、ψ生产者/原whole三柄/lower block、无限Casson/嵌入Whitney/DET/消去/product仍OPEN。旧53与模型比例退役。Codex三子任务已交付，本checkpoint未重派；Claude后继cbf3c1db已ACK并有Target/Raw，不能算证明完成；DeepSeek无新调用。最新Claude增量评估请求在Git可读，未冒称已送达或已评估。
+
+---
+
 # 实际分工观察 — 2026-10-23T08:03:55.211389+00:00
 
 Codex A：actual_original_family_cross_preparation 七模块作者通过，已提交58798c24、handoff ee48e0e2，作者任务已结束。Codex C：actual_plumbing_mapping_cylinder 局部原cross几何在写。Codex B：corrected infinite包及领口独审已收尾，完成只读checkpoint核对，后继全局映射柱尚未实际派发。Root：同一W领口证明已封存，整理本交接。Claude-Q：actual_topological_pair_rebase，原L0提交75bbbf86，Overlap/Package作者编译；完整移动T1在开发。DeepSeek/旧CLI：本截点无确认新证明调用；保留WIP，不计为活跃。既有独占scope和权限不变。
