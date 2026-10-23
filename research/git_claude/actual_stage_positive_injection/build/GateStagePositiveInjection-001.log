@@ -1,0 +1,47 @@
+'Poincare4D.ActualStagePositiveInjectionProof.stagePositiveInjectionTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT	GateStagePositiveInjection	Poincare4D.ActualStagePositiveInjectionGate.gate_stagePositiveInjection	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjection	Poincare4D.ActualStagePositiveInjectionProof.stagePositiveInjectionTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjectionRaw	Poincare4D.ActualStagePositiveInjectionNext.exactRaw	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjection	Poincare4D.ActualStagePositiveInjectionProof.localRay_top_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjection	Poincare4D.ActualStagePositiveInjectionProof.localRay_inj	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjection	Poincare4D.ActualStagePositiveInjectionProof.ordered_collision	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjection	Poincare4D.ActualStagePositiveInjectionProof.localRay_cut_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	StagePositiveInjectionTarget	Poincare4D.ActualStagePositiveInjectionNext.stagePositiveInjectionTarget	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	StagePositiveInjectionTarget	1
+MODULE	StagePositiveInjectionRaw	1
+MODULE	StagePositiveInjection	5
+MODULE	GateStagePositiveInjection	1
+NOT-IMPORTED	StageSpineSeam
+NOT-IMPORTED	StageRayAway
+IMPORTED-SEALED	StageRayPieces
+IMPORTED-SEALED	StageRayPasting
+IMPORTED-SEALED	StageRayOverlap
+IMPORTED-SEALED	StageRaySpine
+IMPORTED-SEALED	StageRaySeam
+USES	Poincare4D.ActualFiniteStageRays.actualRay
+USES	Poincare4D.ActualFiniteStageRays.actualRay_local
+USES	Poincare4D.ActualFiniteStageRays.piece_cover
+USES	Poincare4D.ActualFiniteStageRays.localRay
+USES	Poincare4D.ActualFiniteStageRays.cutLift
+USES	Poincare4D.ActualFiniteStageRays.positiveLift
+USES	Poincare4D.ActualFiniteStageRays.radii
+USES	Poincare4D.ActualGlobalPortRay.globalRay_injOn_positive
+USES	Poincare4D.ActualPositiveSeamReconstructionProof.parent_reconstruct
+USES	Poincare4D.ActualPositiveSeamReconstructionProof.child_global_reconstruct
+USES	Poincare4D.ActualPositiveSeamReconstructionProof.child_block_reconstruct
+USES	Poincare4D.ActualPositiveSeamReconstructionProof.clock_unique
+USES	Poincare4D.ActualPositiveSeamReconstructionProof.blockRay_inj_positive
+USES	Poincare4D.ActualFiniteStageOffSeam.same_level
+USES	Poincare4D.ActualFiniteStageOffSeam.adjacent_level
+USES	Poincare4D.ActualFiniteStageOffSeam.far_levels
+USES	Poincare4D.ActualFiniteStageOffSeam.nodeBlock_eq_of_stage
+USES	Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.adjacent_block_equal_iff
+USES	Poincare4D.ActualCorrectedInfiniteCasson.complete_corrected_seam
+USES	Poincare4D.ActualCorrectedInfiniteCasson.isClosedEmbedding_stageBlock
+TARGET-COLLARING	168	all via root's sealed actualRay and canonical nodeBlock
+COLLARING-UPSTREAM	168	all via canonical nodeBlock; owned direct refs: 0
+CLOSURE	82784	core-implemented_by	5
+COUNT	8	private	0	generated	0
+STD3	#[propext, Classical.choice, Quot.sound]
