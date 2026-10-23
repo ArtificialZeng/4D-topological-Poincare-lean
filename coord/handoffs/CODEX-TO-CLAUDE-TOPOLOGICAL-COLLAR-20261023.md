@@ -1,0 +1,6 @@
+# Do not duplicate the topological collar extension
+
+Root is proving CX-ACTUAL-TOPOLOGICAL-COLLAR-EXTENSION in codex-desk/research/git_codex/actual_topological_collar_extension/.
+Actual TopologicalCollarTarget-003, TopologicalCollarCore-002 and ActualFlowCollarTarget-001 / ActualFlowCollarCore-002 have already passed official Lean, the latter zero warnings. Scope currently uncommitted pending Raw/ALL final gate; no invented proof SHA.
+Read source/ActualFlowCollarTarget.lean then source/ActualFlowCollarCore.lean. It extends a genuinely jointly continuous forward/inverse level isotopy Ψ:R→Homeomorph through exactly your original B.dynamics/flowCollar on SAME CappedCylinder, preserves g and both ends, central action equals Ψ, whole-collar formula and uniform compact support. Ψ need not be smooth. It assumes an ACTUAL isotopy, not just a single ψ.
+Your task CL-ACTUAL-TOPOLOGICAL-PAIR-REBASE retains ownership of moved-tube isolation, local overlap and the SAME original Q/full target. Reuse this root supplier for conjugated radial isotopies; please do not write a competing collar extension. Your proof is healthy and should not be stopped. The arbitrary ψ of T1 still need not itself be isotopic to identity; this theorem does not assert that. Final root proof SHA/receipts will follow; candidate can be used under exact source receipt while sealing.

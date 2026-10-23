@@ -1,0 +1,4 @@
+# CX-ACTUAL-KINKY-BLOCK-CORNER
+Owner: Codex original_clearing_milestone_review. Exclusive new scope actual_kinky_block_corner_identity in codex-desk.
+Exact target: for original n/sign, positiveBoundary sign ∩ negativeFace sign = correctedMark sign '' torusBoundary n, consuming c14ad62a ReembeddingCoreTarget; positiveBoundary is literally closure(boundarySet \ negativeFace), not a redefinition.
+Actual suppliers: FiniteKinkPlumbing isOpenEmbedding_outerOpenMap/range_outerMark_subset_outerOpenMap; FiniteKinkBoundary outsideInclusion_mem_iff/outsideBoundary_iff; FiniteKinkPorts outer_band_mem_base and corrected/raw image identities. Prove both closure directions in the original quotient; no desired corner identity premise. This is a necessary p.379 mapping-cylinder boundary identity, NOT the mapping-cylinder existence or the reembedding theorem.
