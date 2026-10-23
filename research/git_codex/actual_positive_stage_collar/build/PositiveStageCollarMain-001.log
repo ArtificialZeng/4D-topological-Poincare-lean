@@ -1,0 +1,51 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:37:59: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Compl Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:42:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:43:2: warning: Unused tactic linter: `apply isHomeomorph_iff_continuous_isClosedMap_bijective.mpr` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:44:2: warning: Unused tactic linter: `refine
+  ⟨(actualRay T N).continuous.restrictPreimage, (actualRay T N).continuous.isClosedMap.restrictPreimage _, ?_,
+    ?_⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:46:2: warning: Unused tactic linter: `·
+  intro p q h
+  apply Subtype.ext
+  exact
+    positive_injective T N ((ray_away_iff T N p.val).mp p.property) ((ray_away_iff T N q.val).mp q.property)
+      (congrArg Subtype.val h)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:50:2: warning: Unused tactic linter: `·
+  intro x
+  obtain ⟨a, t, ht, h⟩ := actualRay_cover T N x.val x.property
+  exact ⟨⟨(a, t), actualRay_away T N a t ht⟩, Subtype.ext h⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:44:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:46:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:50:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:55:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Compl Type
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:58:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_positive_stage_collar/source/PositiveStageCollarMain.lean:62:8: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.13
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+'Poincare4D.ActualPositiveStageCollar.positiveStageCollarTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
