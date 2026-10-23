@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/OriginalPortRayAvoidance.lean:59:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (blockRay ?sign) (?b, 0)
+in the target expression
+  (fun p => (blockRay sign) ((originalPositiveTube sign k) (p.1, ExplicitFiniteGeneratorTubes.center sign k), p.2))
+      (z', 0) =
+    (coordinateRay sign k W R hscope hR hRW) (z, q, x, s)
+
+case pos
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+W R : ℝ
+hscope : univ ×ˢ closedBall 0 W ⊆ originalOpenCoordinates sign k
+hR : 0 < R
+hRW : R < W
+z : loopCircle
+q : ↑NormalDirection
+x s : ↑unitInterval
+hx : 0 < ↑x
+hs : 0 < ↑s
+z' : loopCircle
+t : ↑unitInterval
+he :
+  (fun p => (blockRay sign) ((originalPositiveTube sign k) (p.1, ExplicitFiniteGeneratorTubes.center sign k), p.2))
+      (z', 0) =
+    (coordinateRay sign k W R hscope hR hRW) (z, q, x, s)
+ht : ↑t = 0
+ht' : t = 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/OriginalPortRayAvoidance.lean:67:46: error(lean.unknownIdentifier): Unknown identifier `hsmall`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/OriginalPortRayAvoidance.lean:81:64: error: Application type mismatch: The argument
+  hsmall
+has type
+  ExplicitFiniteGeneratorTubes.radius sign k < R
+of sort `Prop` but is expected to have type
+  loopCircle
+of sort `Type` in the application
+  coordinateRay_avoids_portSpine sign k W R hscope hR hRW hsmall
+'Poincare4D.ActualOriginalPortRay.portRay_positive_avoids' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

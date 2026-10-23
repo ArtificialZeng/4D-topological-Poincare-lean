@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/OriginalPortRayPositive.lean:66:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext (congrArg Prod.fst hb)`
+  (z, diskInclusion W R hRW w) = (z', diskInclusion W R hRW w')
+with the goal
+  (z, w, s) = (z', w', s')
+
+Note: The full type of `Prod.ext (congrArg Prod.fst hb)` is
+  (z, diskInclusion W R hRW w).2 = (z', diskInclusion W R hRW w').2 →
+    (z, diskInclusion W R hRW w) = (z', diskInclusion W R hRW w')
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+W R : ℝ
+hscope : univ ×ˢ closedBall 0 W ⊆ originalOpenCoordinates sign k
+hRW : R < W
+z : loopCircle
+w : PuncturedClosedDisk R
+s : ↑PosTime
+z' : loopCircle
+w' : PuncturedClosedDisk R
+s' : ↑PosTime
+he :
+  positiveRay sign ((widePositiveChart sign k W hscope) (z, diskInclusion W R hRW w), s) =
+    positiveRay sign ((widePositiveChart sign k W hscope) (z', diskInclusion W R hRW w'), s')
+hi :
+  ((widePositiveChart sign k W hscope) (z, diskInclusion W R hRW w), s) =
+    ((widePositiveChart sign k W hscope) (z', diskInclusion W R hRW w'), s')
+hb : (z, diskInclusion W R hRW w) = (z', diskInclusion W R hRW w')
+⊢ (z, w, s) = (z', w', s')
+'Poincare4D.ActualOriginalPortRay.positivePortRay_injective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalPortRay.positivePortRay_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
