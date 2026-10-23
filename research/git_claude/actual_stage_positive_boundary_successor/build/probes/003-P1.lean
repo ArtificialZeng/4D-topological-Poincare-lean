@@ -1,0 +1,133 @@
+import StagePositiveSuccessorTarget
+import StageNegativeCorner
+import StageSuccessorGeometry
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualStagePositiveSuccessorProof
+open Set Metric Topology Function GlobalSelfPlumbing DifferentialGeometry.Topology
+open FiniteBranchingPlumbingTower CassonDesignRealization.ArbitraryTree
+open ActualCorrectedInfiniteCasson ActualStageRetainedBoundary CoreFramedTubeBridge
+open ActualFiniteStageMappingCylinder ActualStageSuccessorAdjunction ActualFiniteStageOffSeam
+open ActualStagePositiveSuccessorNext
+
+/-- `closure (B \ range c) = B \ c '' I` from a closed `B` and an exact rim law on `range c`. -/
+theorem closure_sdiff_range_eq {X A : Type*} [TopologicalSpace X] {B : Set X} (hB : IsClosed B) {c : A → X}
+    {I : Set A} (hrim : ∀ a, c a ∈ closure (B \ range c) ↔ a ∉ I) :
+    closure (B \ range c) = B \ c '' I := by
+  ext x
+  constructor
+  · intro hx
+    refine ⟨closure_minimal sdiff_subset hB hx,?_⟩
+    rintro ⟨a,ha,rfl⟩
+    exact (hrim a).mp hx ha
+  · rintro ⟨hxB,hxI⟩
+    by_cases hxF : x ∈ range c
+    · obtain ⟨a,rfl⟩ := hxF
+      exact (hrim a).mpr (fun ha => hxI ⟨a,ha,rfl⟩)
+    · exact subset_closure ⟨hxB,hxF⟩
+
+theorem not_lt_iff_eq_normalRadius {w : Plane} (hw : ‖w‖ ≤ normalRadius) :
+    ‖w‖ = normalRadius ↔ ¬ ‖w‖ < normalRadius :=
+  ⟨fun h => by rw [h]; exact lt_irrefl _,fun h => le_antisymm hw (le_of_not_gt h)⟩
+
+/-- The root face's open normal interior. -/
+def rootOpen (T : LevelTree) : Set (FiniteKinkPorts.OuterTorus (T.kinkCount 0 (rootVertex T))) :=
+  {a | ‖(a.2 : Plane)‖ < normalRadius}
+
+/-- **Stage positive boundary = retained boundary minus the root face's open normal interior** (all heights). -/
+theorem positiveBoundary_eq (T : LevelTree) (m : ℕ) :
+    positiveBoundary T m = retainedStageBoundary T m \ stageRootMark T m '' rootOpen T := by
+  apply closure_sdiff_range_eq (isClosed_retainedStageBoundary T m)
+  intro a
+  exact (ActualStageNegativeCornerProof.rootMark_mem_positiveBoundary_iff T m a).trans
+    (not_lt_iff_eq_normalRadius (mem_closedBall_zero_iff.mp a.2.2))
+
+/-- **Block positive boundary = the block's incoming-kept boundary** (open normal interior of the mark removed). -/
+theorem blockPositive_eq {m : ℕ} (sign : Fin m → Bool) :
+    ActualReembeddingContract.positiveBoundary sign = incomingKept sign := by
+  apply closure_sdiff_range_eq (FiniteKinkBoundary.isClosed_boundarySet sign)
+  intro a
+  exact (ActualStageNegativeCornerProof.block_rim_iff sign a).trans
+    (not_lt_iff_eq_normalRadius (mem_closedBall_zero_iff.mp a.2.2))
+
+variable (T : LevelTree) (n : ℕ)
+
+/-! ## Old pieces: `keptBlock` at heights `n` and `n+1` -/
+
+theorem keptBlock_succ_of_lt {d : ℕ} (hd : d < n) (v : Vertex T d) (p : FiniteKinkPlumbing.Space (T.sign d v)) :
+    p ∈ keptBlock T (n+1) d v ↔ p ∈ keptBlock T n d v := by
+  change (_ ∧ _ ∧ (d < n+1 → _)) ↔ (_ ∧ _ ∧ (d < n → _))
+  exact ⟨fun ⟨a,b,c⟩ => ⟨a,b,fun _ => c (by omega)⟩,fun ⟨a,b,c⟩ => ⟨a,b,fun _ => c hd⟩⟩
+
+theorem keptBlock_succ_top (v : Vertex T n) (p : FiniteKinkPlumbing.Space (T.sign n v)) :
+    p ∈ keptBlock T (n+1) n v ↔
+      p ∈ keptBlock T n n v ∧ p ∈ ActualCorrectedAttachmentBoundary.keptParent (T.sign n v) (childCounts T n v) := by
+  change (_ ∧ _ ∧ (n < n+1 → _)) ↔ (_ ∧ _ ∧ (n < n → _)) ∧ _
+  exact ⟨fun ⟨a,b,c⟩ => ⟨⟨a,b,fun h => absurd h (lt_irrefl n)⟩,c (Nat.lt_succ_self n)⟩,
+    fun ⟨⟨a,b,_⟩,c⟩ => ⟨a,b,fun _ => c⟩⟩
+
+/-- `nextAttach` at a port, with the literal count transported (`T.children n (childVertex k) = ⟨v,k⟩`). -/
+theorem nextAttach_childVertex (v : Vertex T n) (k : Fin (T.kinkCount n v))
+    (a : FiniteKinkPorts.OuterTorus (childCounts T n v k)) :
+    nextAttach T n ⟨ActualStageStarNeighborhood.childVertex T n v k,a⟩ =
+      stageBlock T n n le_rfl v (explicitAttachMap (T.sign n v) (childCounts T n v) k a) := by
+  have key : ∀ (w : Vertex T (n+1)) (c : Σ u : Vertex T n,Fin (T.kinkCount n u)) (_ : T.children n w = c)
+      (a : FiniteKinkPorts.OuterTorus (T.kinkCount (n+1) w)),
+      nextAttach T n ⟨w,a⟩ =
+        stageBlock T n n le_rfl c.1 (explicitAttachMap (T.sign n c.1) (fun _ => T.kinkCount (n+1) w) c.2 a) := by
+    intro w c hc a
+    subst hc
+    rfl
+  exact key (ActualStageStarNeighborhood.childVertex T n v k) ⟨v,k⟩ ((T.children n).apply_symm_apply _) a
+
+/-- At the top level, the removed open new-mark interior is exactly the removed open outgoing-port interior. -/
+theorem top_mem_open_iff (v : Vertex T n) (p : FiniteKinkPlumbing.Space (T.sign n v))
+    (hp : p ∈ FiniteKinkBoundary.boundarySet (T.sign n v)) :
+    stageBlock T n n le_rfl v p ∈ nextAttach T n '' newOpenMarks T n ↔
+      p ∉ ActualCorrectedAttachmentBoundary.keptParent (T.sign n v) (childCounts T n v) := by
+  constructor
+  · rintro ⟨⟨w,a⟩,ha,he⟩
+    change stageBlock T n n le_rfl (T.children n w).1
+      (explicitAttachMap (T.sign n (T.children n w).1) (fun _ => T.kinkCount (n+1) w) (T.children n w).2 a) =
+        stageBlock T n n le_rfl v p at he
+    have hv := same_level T n he
+    subst hv
+    obtain rfl := injective_stageBlock T n n le_rfl _ he
+    rw [explicit_mem_keptParent_other_count_iff]
+    intro h
+    have ha' : ‖(a.2 : Plane)‖ < normalRadius := ha
+    rw [h] at ha'
+    exact lt_irrefl _ ha'
+  · intro hk
+    have hm : p ∈ ActualCorrectedAttachmentBoundary.keptParent (T.sign n v) (childCounts T n v) ∨
+        p ∈ FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign n v) (childCounts T n v)) ''
+          ActualCorrectedAttachmentBoundary.traceInterior (childCounts T n v) := by
+      by_cases h : p ∈ FiniteKinkMarkedAttachment.parentMark (explicitAttachMap (T.sign n v) (childCounts T n v)) ''
+          ActualCorrectedAttachmentBoundary.traceInterior (childCounts T n v)
+      · exact Or.inr h
+      · exact Or.inl ⟨hp,h⟩
+    rcases hm with h|⟨⟨k,a⟩,ha,rfl⟩
+    · exact absurd h hk
+    · exact ⟨⟨ActualStageStarNeighborhood.childVertex T n v k,a⟩,ha,nextAttach_childVertex T n v k a⟩
+
+/-- Below the top level, an old block point is never on the open new-mark interior. -/
+theorem lower_not_mem_open {d : ℕ} (hd : d < n) (v : Vertex T d) (p : FiniteKinkPlumbing.Space (T.sign d v)) :
+    stageBlock T n d hd.le v p ∉ nextAttach T n '' newOpenMarks T n := by
+  rintro ⟨⟨w,a⟩,_,he⟩
+  change stageBlock T n n le_rfl (T.children n w).1
+    (explicitAttachMap (T.sign n (T.children n w).1) (fun _ => T.kinkCount (n+1) w) (T.children n w).2 a) =
+      stageBlock T n d hd.le v p at he
+  rcases Nat.eq_or_lt_of_le (Nat.succ_le_of_lt hd) with h1|h1
+  · subst h1
+    have hn := nodeBlock_eq_of_stage T (d+1) he.symm
+    have hu := adjacent_level T (d+1) he.symm
+    subst hu
+    obtain ⟨b,-,hb⟩ := (InfiniteCorrected.adjacent_block_equal_iff T d (T.children (d+1) w).1 p _).mp hn
+    exact explicit_ne_corrected (T.sign (d+1) (T.children (d+1) w).1) (fun _ => T.kinkCount (d+1+1) w)
+      (T.children (d+1) w).2 a b hb
+  · exact far_levels T n (by omega) p _ he.symm
+
+end Poincare4D.ActualStagePositiveSuccessorProof
