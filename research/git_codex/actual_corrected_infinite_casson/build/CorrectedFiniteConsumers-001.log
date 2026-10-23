@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corrected_infinite_casson/source/CorrectedFiniteConsumers.lean:91:6: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  ↑d = n + 1
+
+case pos
+T : LevelTree
+n : ℕ
+d : Fin (n + 1 + 1)
+v : Vertex T ↑d
+p : FiniteKinkPlumbing.Space (T.sign (↑d) v)
+hx : (InfiniteCorrected.blockIn T (↑d) v) p ∈ ⋃ d, ⋃ v, range ⇑(InfiniteCorrected.blockIn T (↑d) v)
+hv : (InfiniteCorrected.blockIn T (↑d) v) p ∈ ⋃ v, range ⇑(InfiniteCorrected.blockIn T (↑d) v)
+hd : ↑d = n + 1
+⊢ (InfiniteCorrected.blockIn T (↑d) v) p ∈ ⋃ v, range ⇑(InfiniteCorrected.blockIn T (n + 1) v)
+'Poincare4D.ActualCorrectedInfiniteCasson.rootStageHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCorrectedInfiniteCasson.complete_corrected_seam' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCorrectedInfiniteCasson.successive_range' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

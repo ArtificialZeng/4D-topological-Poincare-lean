@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corrected_infinite_casson/source/CorrectedWindowComparison.lean:82:35: error: Application type mismatch: The argument
+  hx
+has type
+  Windows.Window T n 0 (rootVertex T)
+of sort `Type` but is expected to have type
+  ?m.111 ∈ ⋃ i, ?m.112 i
+of sort `Prop` in the application
+  mem_iUnion.mp hx
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corrected_infinite_casson/source/CorrectedWindowComparison.lean:84:11: error: Tactic `rcases` failed: `h✝ : ?m.154 d v a ?m.111` is not an inductive datatype
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corrected_infinite_casson/source/CorrectedWindowComparison.lean:92:3: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  T2Space (Windows.Window T n 0 (rootVertex T))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_corrected_infinite_casson/source/CorrectedWindowComparison.lean:99:2: error: Type mismatch
+  windowRead_block T n d hd v a p
+has type
+  windowRead T n ((stageBlock T n d hd v) p) = (Windows.occurrenceIn a) p
+but is expected to have type
+  ↑((finiteWindowHomeomorph T n) ((stageBlock T n d hd v) p)) = (Windows.occurrenceIn a) p
+'Poincare4D.ActualCorrectedInfiniteCasson.finiteWindowHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCorrectedInfiniteCasson.windowRead_stageMap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
