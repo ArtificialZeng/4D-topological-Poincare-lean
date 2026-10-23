@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_interior_position_transport/source/InteriorPositionCore.lean:48:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  f (↑c.symm z)
+in the target expression
+  f (↑c.symm.toPartialEquiv z) = η z
+
+M : Type u_5
+M' : Type u_6
+inst✝⁴ : TopologicalSpace M
+inst✝³ : TopologicalSpace M'
+HN : Type u_7
+N : Type u_8
+inst✝² : TopologicalSpace HN
+inst✝¹ : TopologicalSpace N
+inst✝ : ChartedSpace HN N
+I : ModelWithCorners ℝ ℂ HN
+c : PartialDiffeomorph I 𝓘(ℝ, ℂ) N ℂ ∞
+hz : 0 ∈ c.target
+e : M' → M
+f : N → M
+f' : N → M'
+η : ℂ → M
+hef : ∀ (x : N), e (f' x) = f x
+hform : ∀ x ∈ c.source, f x = η (↑c.toPartialEquiv x)
+z : ℂ
+hzt : z ∈ c.target
+⊢ f (↑c.symm.toPartialEquiv z) = η z

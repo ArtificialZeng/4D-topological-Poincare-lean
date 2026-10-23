@@ -1,0 +1,13 @@
+import InteriorPositionTarget
+#check Filter.EventuallyEq.mfderiv_eq
+#check mfderiv_comp
+#check ContMDiff.comp_contMDiffOn
+#check IsLocalDiffeomorph.contMDiff
+#check IsLocalDiffeomorphAt.isInvertible_mfderiv
+#check IsDiffImmersionAt.comp_isLocalDiffeomorphAt_right_iff
+#check Submodule.disjoint_def
+#check Submodule.disjoint_def'
+#check isProperMap_of_comp_of_inj
+#check tangentSpaceCast
+#check ContinuousLinearEquiv.trans
+#check PartialDiffeomorph.contMDiffOn_toFun
