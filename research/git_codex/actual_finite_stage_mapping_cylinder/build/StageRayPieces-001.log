@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:38:35: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:39:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+T : LevelTree
+N d : ℕ
+v : Vertex T d
+h : d < N
+p : ↑(LocalBoundary T N d v)
+hp : ↑p ∈ Subtype.val '' ActualMultiportAnnularNext.cut (T.sign d v)
+⊢ ↑(Cut (T.sign d v))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:44:43: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:47:45: error: unsolved goals
+T : LevelTree
+N d : ℕ
+v : Vertex T d
+h : d < N
+p : ↑(LocalBoundary T N d v)
+⊢ ↑↑(sorry ⋯) = ↑p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:48:13: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:53:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:56:2: warning: Unused tactic linter: `simpa only [cutLift_val] using
+  (continuous_subtype_val : Continuous (fun p : LocalBoundary T N d v => p.val))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:78:24: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:79:24: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_stage_mapping_cylinder/source/StageRayPieces.lean:99:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  positiveBoundary T N
+in the target expression
+  ↑x ∈ PositiveBoundary T N
+
+T : LevelTree
+N : ℕ
+x : ↑(PositiveBoundary T N)
+hx : ↑x ∈ PositiveBoundary T N
+⊢ x ∈ ⋃ i, piece T N i
