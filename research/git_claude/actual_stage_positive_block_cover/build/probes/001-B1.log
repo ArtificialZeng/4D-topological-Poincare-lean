@@ -1,0 +1,9 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_stage_positive_block_cover
+B1.lean:54:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+### exit=0 reason=None peak=3.85GB time=3.8s
