@@ -1,0 +1,65 @@
+{
+  "baseline": {
+    "commit": "62de1d7aeaeddc820ec0edecdc8ee1b84de29ead",
+    "status": "AUTHOR_COMPILED",
+    "result": "unsigned same-witness stationary chart and complete-fiber cleaning",
+    "corner_germ_proved": false
+  },
+  "nodes": [
+    {
+      "id": "right_source",
+      "target": "Poincare4D.ActualOriginalCornerCompatibilityNext.originalMovingSourceChartTarget",
+      "status": "SPEC_COMPILED_ONLY",
+      "spec_commit": "2ba05a34e968f23404bb50595d5103a92ecafdc2",
+      "owner": "separate right-source author",
+      "depends": [
+        "actual right ribbon",
+        "original right arc injectivity",
+        "actual two-sided upper corner germs",
+        "fixed Phi"
+      ]
+    },
+    {
+      "id": "signed_coordinate",
+      "target": "Poincare4D.ActualOriginalCornerCompatibilityNext.originalSignedCornerCoordinateTarget",
+      "status": "SPECIFICATION_NOT_PROVED",
+      "owner": "relative_three_stage_next on new proof scope after freeze",
+      "depends": [
+        "same left and right source charts",
+        "same original disk endpoint jets",
+        "fixed Phi",
+        "actual native geometric index zero sum"
+      ],
+      "not_assumed": [
+        "positive source orientations",
+        "positive ambient orientation",
+        "successful EndpointCompatibility",
+        "desired corner volumes"
+      ]
+    },
+    {
+      "id": "local_corner_patch",
+      "status": "PARENT_ACTIVE_PROOF",
+      "owner": "root",
+      "depends": [
+        "actual local smooth representatives",
+        "moving and stationary clean3",
+        "actual positive corner volumes"
+      ],
+      "result": "two full4D corner germs with preserved hyperplanes"
+    },
+    {
+      "id": "actual_complete_band",
+      "status": "MISSING",
+      "depends": [
+        "right_source",
+        "signed_coordinate",
+        "local_corner_patch",
+        "reclean patched stationary chart",
+        "actual physical transport",
+        "localNativeOpenBandTarget"
+      ]
+    }
+  ],
+  "upstream_geometric_sign_vanishing": "Not discharged by these tasks; use existing actual signed pairing consumer, not arbitrary sign labels."
+}
