@@ -1,0 +1,266 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_fixed_cleared_source_control/source/FixedClearedSourceControlCore.lean:200:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑cM.symm.toPartialEquiv ↑t
+in the target expression
+  ↑cM.toOpenPartialHomeomorph.symm ↑t ∈ P
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+gammaL gammaR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A gammaL gammaR
+W : OpenWholeCollar O T Q S a b E
+F : C(Lens, X)
+N : Set WholeWhitneyCollar.Plane
+B : ProtectedGenericDisk W.collar F N
+hrich : RichBoundaryGeometry W
+f g : C(↑CleanSphereArcs.SphereTwo, X)
+hf : ∀ (u : ↑CleanSphereArcs.SphereTwo), f u = normalSlice O T a (cellBoundary3Sphere.symm u)
+hg : ∀ (u : ↑CleanSphereArcs.SphereTwo), g u = normalSlice Q S b (cellBoundary3Sphere.symm u)
+harc : SphereSheetArcConclusion f g (A.arcs.leftExtension 0) (A.arcs.leftExtension 1) A.arcs.pair
+hindex :
+  ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a gammaL 0 +
+      ActualSphereCoorientationIndex.actualCoorientedArcIndex O T Q S a gammaL 1 =
+    0
+α : ℂ → WholeWhitneyCollar.Plane
+hα : EqOn α ActualRoundLensSource.roundLensFormula (closedBall 0 1)
+cleared : C(CellBoundary 3, X)
+hagree : BoundaryAgreement ⇑(originalSphereMap O T a) ⇑cleared fun x => roundDiskMap B.beta α
+hclear : Disjoint (range ⇑cleared) (roundDiskMap B.beta α '' ball 0 1)
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+hΦsource : (⇑planeCoordinates ⁻¹' frontier lens) ×ˢ {0} ⊆ Φ.source
+hΦzero : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, ↑Φ.toPartialEquiv (z, 0) = B.beta z
+_hrooms :
+  ∀ (V : Set X),
+    IsOpen[inst✝³] V →
+      B.beta '' ⇑planeCoordinates ⁻¹' frontier lens ⊆ V →
+        ∃ U,
+          IsOpen U ∧
+            ⇑planeCoordinates ⁻¹' frontier lens ⊆ U ∧
+              ∃ r_1,
+                0 < r_1 ∧
+                  U ×ˢ ball 0 r_1 ⊆ Φ.source ∧
+                    MapsTo (↑Φ.toPartialEquiv) (U ×ˢ ball 0 r_1) V ∧ ∀ z ∈ U, ↑Φ.toPartialEquiv (z, 0) = B.beta z
+hclosed : IsClosedMap ⇑cleared
+hsmooth : ContMDiff IPlane JFour ∞ (globalHalfDiskMap B.beta)
+hrank : ∀ z ∈ upperHalfDisk, Injective ⇑(mfderiv% (globalHalfDiskMap B.beta) z)
+c : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+J : Set ℝ
+hJ : IsOpen J
+hIJ : Icc (-1) 1 ⊆ J
+htarg : ∀ t ∈ J, ↑t ∈ c.target
+hshared : ∀ t ∈ J, cleared (↑c.symm.toPartialEquiv ↑t) = globalHalfDiskMap B.beta (UpperArc.circle t)
+hfib :
+  ∀ t ∈ Icc (-1) 1,
+    ↑t ∈ c.target ∧
+      (∀ (x : CellBoundary 3),
+          cleared x = globalHalfDiskMap B.beta (UpperArc.circle t) ↔ x = ↑c.symm.toPartialEquiv ↑t) ∧
+        ⇑cleared =ᶠ[𝓝 (↑c.symm.toPartialEquiv ↑t)] ⇑(originalSphereMap O T a)
+hmove : ∀ t ∈ Ioo (-1) 1, globalHalfDiskMap B.beta ↑t ∉ range ⇑cleared
+hclean :
+  ∀ t ∈ Icc (-1) 1,
+    LinearIndependent ℝ
+      ![(mfderiv% (globalHalfDiskMap B.beta ∘ UpperArc.radial) ↑t) 1,
+        (mfderiv% (globalHalfDiskMap B.beta ∘ UpperArc.radial) ↑t) Complex.I,
+        (mfderiv% (⇑cleared ∘ ↑c.symm.toPartialEquiv) ↑t) Complex.I]
+hhalf : Disjoint (range ⇑cleared) (globalHalfDiskMap B.beta '' interior upperHalfDisk)
+hfrontfib :
+  ∀ (x : CellBoundary 3),
+    ∀ y ∈ globalHalfDiskMap B.beta '' frontier upperHalfDisk, cleared x = y ↔ (originalSphereMap O T a) x = y
+hfrontgerm :
+  ∀ (x : CellBoundary 3),
+    (originalSphereMap O T a) x ∈ globalHalfDiskMap B.beta '' frontier upperHalfDisk →
+      ⇑cleared =ᶠ[𝓝 x] ⇑(originalSphereMap O T a)
+hclock : ∀ t ∈ Icc (-1) 1, ↑c.symm.toPartialEquiv ↑t = gammaL ((t + 1) / 2)
+cM : PartialDiffeomorph sphereComplexModel IPlane (CellBoundary 3) ℂ ∞
+JM : Set ℝ
+UM : Set ℂ
+hJM : IsOpen JM
+hIM : Icc (-1) 1 ⊆ JM
+hMtarg : ∀ t ∈ JM, ↑t ∈ cM.target
+hMclock : ∀ (t : ℝ), ↑cM.symm.toPartialEquiv ↑t = gammaR ((t + 1) / 2)
+hMforward : ∀ (t : ↑unitInterval), gammaR ↑t ∈ cM.source ∧ ↑cM.toPartialEquiv (gammaR ↑t) = ↑(2 * ↑t - 1)
+hMshared : ∀ t ∈ JM, (originalSphereMap Q S b) (↑cM.symm.toPartialEquiv ↑t) = globalHalfDiskMap B.beta ↑t
+hUM : IsOpen UM
+hUMreal : Complex.ofReal '' Icc (-1) 1 ⊆ UM
+hUMtarget : UM ⊆ cM.target
+hMsmooth : ContMDiffOn IPlane JFour ∞ (⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) UM
+hMmaps : MapsTo (⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) UM Φ.target
+hMvariation :
+  ∀ (z : ℂ), ↑cM.symm.toPartialEquiv z = CanonicalSphereArcNormal.sphereVariation gammaR ((z.re + 1) / 2, z.im)
+hMclean :
+  ∀ t ∈ Icc (-1) 1,
+    LinearIndependent ℝ
+      (boundaryColumns (↑Φ.symm.toPartialEquiv ∘ globalHalfDiskMap B.beta)
+        (↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) t)
+hct : ∀ t ∈ Icc (-1) 1, ↑t ∈ c.target ∧ ↑c.symm.toPartialEquiv ↑t = gammaL ((t + 1) / 2)
+hcMt : ∀ t ∈ Icc (-1) 1, ↑t ∈ cM.target ∧ ↑cM.symm.toPartialEquiv ↑t = gammaR ((t + 1) / 2)
+Uδ Uχ Uσ : Set ℂ
+hUδ : IsOpen Uδ
+hUχ : IsOpen Uχ
+hUσ : IsOpen Uσ
+hδreal : Complex.ofReal '' Icc (-1) 1 ⊆ Uδ
+hδcircle : UpperArc.circle '' Icc (-1) 1 ⊆ Uδ
+hχreal : Complex.ofReal '' Icc (-1) 1 ⊆ Uχ
+hσreal : Complex.ofReal '' Icc (-1) 1 ⊆ Uσ
+hδsmooth : ContDiffOn ℝ ∞ (↑Φ.symm.toPartialEquiv ∘ globalHalfDiskMap B.beta) Uδ
+hχsmooth : ContDiffOn ℝ ∞ (↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) Uχ
+hσsmooth : ContDiffOn ℝ ∞ (↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv) Uσ
+hχsource : Uχ ⊆ cM.target
+hσsource : Uσ ⊆ c.target
+hδtarget : MapsTo (globalHalfDiskMap B.beta) Uδ Φ.target
+hχtarget : MapsTo (⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv) Uχ Φ.target
+hσtarget : MapsTo (⇑cleared ∘ ↑c.symm.toPartialEquiv) Uσ Φ.target
+δc : ℂ → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ globalHalfDiskMap B.beta
+χc : ℂ → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv
+σc : ℂ → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv
+hSclean : ∀ t ∈ Icc (-1) 1, LinearIndependent ℝ (boundaryColumns (δc ∘ UpperArc.radial) σc t)
+hproduct :
+  have δ := ↑Φ.symm.toPartialEquiv ∘ globalHalfDiskMap B.beta;
+  have χ := ↑Φ.symm.toPartialEquiv ∘ ⇑(originalSphereMap Q S b) ∘ ↑cM.symm.toPartialEquiv;
+  have stationary := ↑Φ.symm.toPartialEquiv ∘ ⇑cleared ∘ ↑c.symm.toPartialEquiv;
+  0 <
+    ActualOriginalCornerCompatibilityNext.cornerEndpointVolume δ χ stationary (-1) *
+      ActualOriginalCornerCompatibilityNext.cornerEndpointVolume δ χ stationary 1
+hproduct' :
+  0 <
+    (volumeCovector (boundaryColumns δc χc (-1))) ((fderiv ℝ σc (-1)) Complex.I) *
+      (volumeCovector (boundaryColumns δc χc 1)) ((fderiv ℝ σc 1) Complex.I)
+R : CleanArcRealization.Plane ≃L[ℝ] CleanArcRealization.Plane
+hR : R = ContinuousLinearEquiv.refl ℝ CleanArcRealization.Plane ∨ R = Complex.conjCLE
+hRreal : ∀ (t : ℝ), R ↑t = ↑t
+hUR : IsOpen (⇑R ⁻¹' Uχ)
+hRaxis : ∀ t ∈ Icc (-1) 1, ↑t ∈ ⇑R ⁻¹' Uχ
+hRsmooth : ContDiffOn ℝ ∞ (χc ∘ ⇑R) (⇑R ⁻¹' Uχ)
+hRclean :
+  ∀ t ∈ Icc (-1) 1, LinearIndependent ℝ (boundaryColumns δc χc t) → LinearIndependent ℝ (boundaryColumns δc (χc ∘ ⇑R) t)
+hpm : 0 < (volumeCovector (boundaryColumns δc (χc ∘ ⇑R) (-1))) ((fderiv ℝ σc (-1)) Complex.I)
+hpp : 0 < (volumeCovector (boundaryColumns δc (χc ∘ ⇑R) 1)) ((fderiv ℝ σc 1) Complex.I)
+hcleanM : ∀ t ∈ Icc (-1) 1, LinearIndependent ℝ (boundaryColumns δc (χc ∘ ⇑R) t)
+Er :
+  PartialDiffeomorph 𝓘(ℝ, CleanArcRealization.Plane) 𝓘(ℝ, CleanArcRealization.Plane) CleanArcRealization.Plane
+    CleanArcRealization.Plane ∞
+hEr : ↑Er.toPartialEquiv = UpperArc.radial
+hEs : ∀ t ∈ Icc (-1) 1, ↑t ∈ Er.source
+Fm Fs : FourSpace → FourSpace
+hFm : ContDiff ℝ ∞ Fm
+hFs : ContDiff ℝ ∞ Fs
+Om Os : Set FourSpace
+hOm : IsOpen Om
+hOs : IsOpen Os
+hKm : movingZero ⊆ Om
+hKs : movingZero ⊆ Os
+hmzero : ∀ (z : CleanArcRealization.Plane), (z, 0) ∈ Om → Fm (z, 0) = δc z
+hszero : ∀ (z : CleanArcRealization.Plane), (z, 0) ∈ Os → Fs (z, 0) = δc (UpperArc.radial z)
+hmmoving : ∀ p ∈ Om, p.2.im = 0 → Fm p = movingBoundaryMap δc (χc ∘ ⇑R) p
+hssheet : ∀ p ∈ Os, p.2.re = 0 → Fs p = stationaryBoundaryMap δc σc p
+hgermL : Fm =ᶠ[𝓝 (boundaryAxis (-1))] Fs ∘ inverseBoundary Er
+hgermR : Fm =ᶠ[𝓝 (boundaryAxis 1)] Fs ∘ inverseBoundary Er
+hmld : ∀ t ∈ Icc (-1) 1, IsLocalDiffeomorphAt 𝓘(ℝ, FourSpace) 𝓘(ℝ, FourSpace) ∞ Fm (boundaryAxis t)
+hsld : ∀ t ∈ Icc (-1) 1, IsLocalDiffeomorphAt 𝓘(ℝ, FourSpace) 𝓘(ℝ, FourSpace) ∞ Fs (boundaryAxis t)
+Ds : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+εs : ℝ
+hεs : 0 < εs
+hDs : ↑Ds.toPartialEquiv = ↑Φ.toPartialEquiv ∘ Fs
+hDszero :
+  ∀ (z : CleanArcRealization.Plane),
+    (z, 0) ∈ Ds.source → ↑Ds.toPartialEquiv (z, 0) = globalHalfDiskMap B.beta (UpperArc.radial z)
+hDsroom :
+  ∀ t ∈ Icc (-1) 1, ∀ (v : ℝ) (w : CleanArcRealization.Plane), max |v| ‖w‖ ≤ εs → ({ re := t, im := v }, w) ∈ Ds.source
+hDspre : ∀ p ∈ Ds.source, ↑Ds.toPartialEquiv p ∈ range ⇑cleared ↔ Complex.normSq (UpperArc.radial p.1) = 1 ∧ p.2.re = 0
+hDsaxis : ∀ t ∈ Icc (-1) 1, boundaryAxis t ∈ Ds.source
+Ps : PartialDiffeomorph (IPlane.prod IPlane) JFour FourSpace X ∞
+hPs : ↑Ps.toPartialEquiv = ↑Ds.toPartialEquiv ∘ inverseBoundary Er
+hPsource : Ps.source = {p | p.1 ∈ Er.target ∧ inverseBoundary Er p ∈ Ds.source}
+hPK : stationaryZero ⊆ Ps.source
+hPzero : ∀ (z : CleanArcRealization.Plane), (z, 0) ∈ Ps.source → ↑Ps.toPartialEquiv (z, 0) = globalHalfDiskMap B.beta z
+hPpre : ∀ p ∈ Ps.source, ↑Ps.toPartialEquiv p ∈ range ⇑cleared ↔ p ∈ stationaryModel
+εp : ℝ
+hεp : 0 < εp
+hPthick : cthickening εp stationaryZero ⊆ Ps.source
+OmN : Set FourSpace := Om ∩ Prod.fst ⁻¹' Uδ ∩ Fm ⁻¹' Φ.source
+hOmN : IsOpen OmN
+hKmN : movingZero ⊆ OmN
+hcontM : ContinuousOn (↑Φ.toPartialEquiv ∘ Fm) OmN
+hzeroM : ∀ (z : ℂ), (z, 0) ∈ OmN → (↑Φ.toPartialEquiv ∘ Fm) (z, 0) = globalHalfDiskMap B.beta z
+b' : OpenPartialHomeomorph (CellBoundary 3) ℂ
+hb' : b' = cM.toOpenPartialHomeomorph ≫ₕ R.symm.toHomeomorph.toOpenPartialHomeomorph
+hbinv : ∀ (z : ℂ), ↑b'.symm z = ↑cM.toOpenPartialHomeomorph.symm (R z)
+hbsource : b'.source = cM.toOpenPartialHomeomorph.source
+hbtarget : b'.target = ⇑R ⁻¹' cM.toOpenPartialHomeomorph.target
+hbshared : ∀ t ∈ JM, ↑t ∈ b'.target ∧ (originalSphereMap Q S b) (↑b'.symm ↑t) = globalHalfDiskMap B.beta ↑t
+hRU : IsOpen (⇑R ⁻¹' UM)
+hRUK : Complex.ofReal '' Icc (-1) 1 ⊆ ⇑R ⁻¹' UM
+hRUtarget : ⇑R ⁻¹' UM ⊆ b'.target
+hRUmap : MapsTo (⇑(originalSphereMap Q S b) ∘ ↑b'.symm) (⇑R ⁻¹' UM) Φ.target
+Vm : Set FourSpace
+hVm : IsOpen Vm
+hVmK : movingZero ⊆ Vm
+hVmO : Vm ⊆ OmN
+hVmread :
+  ∀ p ∈ Vm,
+    p.1.re ∈ JM ∧
+      { re := p.1.re, im := p.2.re } ∈ ⇑R ⁻¹' UM ∧
+        { re := p.1.re, im := p.2.re } ∈ b'.target ∧
+          (originalSphereMap Q S b) (↑b'.symm { re := p.1.re, im := p.2.re }) ∈ Φ.target
+hVmmatch :
+  ∀ (t u : ℝ),
+    (↑t, ↑u) ∈ Vm → ↑Φ.toPartialEquiv (Fm (↑t, ↑u)) = (originalSphereMap Q S b) (↑b'.symm (↑t + ↑u * Complex.I))
+hminus : ↑Φ.toPartialEquiv ∘ Fm =ᶠ[𝓝 (boundaryAxis (-1))] ↑Ps.toPartialEquiv
+hplus : ↑Φ.toPartialEquiv ∘ Fm =ᶠ[𝓝 (boundaryAxis 1)] ↑Ps.toPartialEquiv
+hClosedRange : IsClosed[inst✝³] (range ⇑cleared)
+Um Us : Set FourSpace
+hUm : IsOpen Um
+hUs : IsOpen Us
+hUmK : movingZero ⊆ Um
+hUsK : stationaryZero ⊆ Us
+hUmV : Um ⊆ Vm
+hUsP : Us ⊆ Ps.source
+Fband : C(↑(Um ∪ Us), X)
+hFmbranch : ∀ (p : ↑(Um ∪ Us)), ↑p ∈ Um → Fband p = (↑Φ.toPartialEquiv ∘ Fm) ↑p
+hFsbranch : ∀ (p : ↑(Um ∪ Us)), ↑p ∈ Us → Fband p = ↑Ps.toPartialEquiv ↑p
+hBandZero : ∀ (z : CleanArcRealization.Plane) (hz : (z, 0) ∈ Um ∪ Us), Fband ⟨(z, 0), hz⟩ = globalHalfDiskMap B.beta z
+hBandPre : ∀ (p : ↑(Um ∪ Us)), Fband p ∈ range ⇑cleared ↔ ↑p ∈ stationaryModel
+d : C(ℂ, X) := { toFun := globalHalfDiskMap B.beta, continuous_toFun := ⋯ }
+hcleanInterior : ∀ (z : ℂ), ‖z‖ < 1 → 0 < z.im → d z ∉ range ⇑cleared
+hmoving :
+  ∀ (t u : ℝ),
+    t ∈ JM →
+      ∀ (hp : (↑t, ↑u) ∈ Um),
+        { re := t, im := u } ∈ b'.target →
+          Fband ⟨(↑t, ↑u), ⋯⟩ = (originalSphereMap Q S b) (↑b'.symm { re := t, im := u })
+D : CoreReembedding.FiniteWhitneyCancellation.BoundaryData (range ⇑cleared) (originalSphereMap Q S b)
+hDdisk : ∀ (z : ↑(CoreReembedding.BoundaryWhitneyMove.Base D.η)), D.disk z = d ↑z
+hpatchFormula :
+  ∀ (y : ↑(CoreReembedding.SingularWhitneyMove.Patch D.η)), D.patch y = ↑b'.symm { re := ↑y 0, im := ↑y 2 }
+hDpatchOld : range D.patch ⊆ b'.source
+_hActualMove :
+  ∃ C,
+    IsCompact C ∧
+      C ⊆ range D.patch ∧
+        ∃ G,
+          (∀ (t : ℝ) (x : CellBoundary 3), t ≤ 0 → G (t, x) = (originalSphereMap Q S b) x) ∧
+            (∀ (t : ℝ), ∀ x ∉ C, G (t, x) = (originalSphereMap Q S b) x) ∧
+              (∀ (t : ℝ) (x : CellBoundary 3), 1 ≤ t → G (t, x) = G (1, x)) ∧
+                ∀ (x : CellBoundary 3),
+                  G (1, x) ∈ range ⇑cleared ↔ x ∉ range D.patch ∧ (originalSphereMap Q S b) x ∈ range ⇑cleared
+hDpatch : range D.patch ⊆ cM.source
+P : Set (CellBoundary 3)
+hP : IsOpen P
+hParc : ∀ u ∈ Icc 0 1, gammaR u ∈ P
+t : ℝ
+ht : t ∈ Icc (-1) 1
+⊢ ↑cM.toOpenPartialHomeomorph.symm ↑t ∈ P
+'Poincare4D.ActualFixedClearedSourceControl.fixedClearedSourceControlTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
