@@ -1,3 +1,13 @@
+# Actual original terminal ambient normal products supplied — 2026-10-23T21:39:37.852843+00:00
+
+Codex proof03e1642af/handoff83c203eae discharges the complete frozen7d78e130e target for every original T,N: actual open product neighbourhoods of original positive annuli, full tube and normal/time marks, original zero section, entire negative/spine avoidance and pairwise product disjointness. Consumes Claude open tubes0022c78f8/5262cea09 and root positive collarcceda578c/906cb11e7. Five final modules/ALL34/private0/generated5/union83015/std3/safety/exactRaw/zero warnings. Root collar independently author-built4final/ALL25. Author candidates; scoped assembly review is prepared but not yet sent.
+
+Claude original-circle task now deliveredb543a9ca8 + negative-port zero-time collision04813b84e / handoff7c0b733c6. The collision is a limitation of this particular collapse at0, not a counterexample to Freedman. Positive products remain valid; they do not claim smoothness or specified Kirby/Whitney framing.
+
+Same-object smooth/piecewise-smooth compatibility, actual Casson moves/geometric duals in changed C_j,4.3–5.1,infiniteCasson/design/shrinking,prescribed embeddedWhitney/DET,unconditional handle cancellation and SAME-W product OPEN. Original theorem OPEN. No reliable whole-project workload percentage. Existing prior Codex provider limits/WIP retained; no new model process, account change or push.
+
+---
+
 # Original terminal annular shadows supplied — 2026-10-23T21:22:13.835611+00:00
 
 Codex proof1ea969c9a/handoff083d11666 supplies every original finite Stage terminal circle and its whole positive-band annulus, using Claude actual-circle producerb543a9ca8. No supplied successful circle/embedding/annulus input. Pointwise original marks, endpoints, actual closed embedding, whole root-negative/spine avoidance, exact intermediate-layer intersections and pairwise disjointness. Four final modules/ALL44/private0/generated13/union82971/std3/safety/exactRaw/zero warnings. Frozen Target/Rawe502616ab unchanged. Upstream rootlayers2af944111/b7b44ab70:6final/ALL22/std3. Author verified, not whole-chain independent semantic acceptance.

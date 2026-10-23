@@ -1,3 +1,14 @@
+# Current assignments — 2026-10-23T21:39:37.852843+00:00
+
+- CX-ACTUAL-POSITIVE-STAGE-COLLAR: SUBMITTEDcceda578c/906cb11e7; do not duplicate.
+- CL-ACTUAL-TERMINAL-ATTACHING-CIRCLES: SUBMITTEDb543a9ca8+04813b84e/7c0b733c6; negative-port zero-time collision scoped, positive sign open.
+- CL-ACTUAL-TERMINAL-OPEN-TUBES: SUBMITTED0022c78f8/5262cea09; actually consumed by root.
+- CX-ACTUAL-TERMINAL-NORMAL-PRODUCTS: SUBMITTED03e1642af/83c203eae; original ambient products supplied with no successful tube input.
+- CL-ACTUAL-NORMAL-PRODUCTS-ASSEMBLY-REVIEW: READY exact bounded root assembly review, NOT YET SENT; existing author only, no duplicate process.
+- Root next consumer must address true remaining geometric compatibility, not repeat finite MC/annuli/normal products. Prior provider-limited Codex/DeepSeek records preserved; no fresh runtime claimed.
+
+---
+
 # Current assignments — 2026-10-23T21:22:13.835611+00:00
 
 - CX-ACTUAL-STAGE-BOUNDARY-LAYERS: SUBMITTED2af944111/handoffb7b44ab70. Do not repeat.
