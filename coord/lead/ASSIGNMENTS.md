@@ -1,3 +1,12 @@
+# Current author scopes — 2026-10-23T17:26:18.564166+00:00
+
+- Claude-Q: finite conditional relative cancellation SUBMITTED `afb918990` / `bd364c4d1`, bounded assembly review `91f47a1b8`. Existing session now actually reads CL-ACTUAL-CORRECTED-FINITE-ATLAS; new exclusive scope, Git ACK not yet observed.
+- Codex root: literal corrected retained boundary SUBMITTED ec859a7d3/7770971ad; finite cancellation review91f47a1b8 sealed. Root does not duplicate Claude's full atlas.
+- Other Codex authors: prior provider-limit returns retained; no new call.
+- DeepSeek: no new call; prior4fe45cc35 retained. Historical READY rows are not execution claims.
+
+---
+
 # Current exact scopes — 2026-10-23T17:18:12.764849+00:00
 
 - Codex root: CX-ACTUAL-CORRECTED-ATTACHMENT-BOUNDARY SUBMITTED `ec859a7d3` / `7770971ad`, scope released. Full corrected rim atlas proposal retained in NEXT_LEAF, not yet claimed.

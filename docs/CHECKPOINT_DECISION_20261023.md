@@ -1,12 +1,19 @@
 # Freedman 4D Lean：Claude 快速 checkpoint 与继续投入评估
 
-最新取证：2026-10-23T17:18:12.764849+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-1717Z/CHECKPOINT.json`。**完整原题未形式化。** 旧53%和模型份额仍撤下。
+最新取证：2026-10-23T17:26:18.564166+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-1725Z/CHECKPOINT.json`。**完整原题未形式化。** 旧53%和模型工作量比例撤下，不以新未经校准数字替代。
 
-本次Codex `ec859a7d3`（交接`7770971ad`）证明**同一显式 CorrectedNext 的保留边界是闭集、完整商映射原像公式、原完整接缝属于边界当且仅当原法向参数在边缘**。五份最终收据、ALL24/std3/safety/完整raw、零警告，无新前提。当前corrected模型和旧canonical父管没有被混同；尚未得到全部边缘点图册、实际Stage光滑性或Kirby零标架。
+本次两项实际作者交付：
 
-Claude的有限相对消去装配 Main001 已真实编译通过（17:10:41Z），完整保留原ψ/Ψ、单柄归一化及gap输入；输出同一实际上子水平集到原下子水平集的同胚，分别保持bottom/top归属，共同深处双向点固定。**作者正在保留投影与全owned门禁，尚无proof commit或完整验收。** 不打断、不重复启动。X3 `4bc896039` 与X4a `a6c267caa` 已于前次交接，这次不重记。
+| 作者 | 新结果 | 证据与限制 |
+|---|---|---|
+| Codex | 同一显式CorrectedNext的保留边界闭性、完整商原像、原normal-rim iff | ec859a7d3 /7770971ad；5final/ALL24/std3/safety/raw，尚非完整图册 |
+| Claude | 同一原始上子水平集到原下子水平集的有限条件相对消去；分别保持两端，共同深处双向点固定 | afb918990 /bd364c4d1；5final/ALL30/std3/safety/raw/原target投影；限定审查91f47a1b8 PASS_WITH_SCOPE，上游作者参与已披露 |
 
-本次已封存增量：Codex一包；Claude装配仍进行中，DeepSeek无新调用。不是工作量占比。下一实质缺口是规定Whitney/DET供应者、全局归一化，以及实际finite Stage/4.3–4.4几何；不能继续包装同一假设累计完成率。全盘无限Casson/DET/proper乘积仍未证。两名Codex子代理先前的订阅限额记录保留，未改账号/API重试。
+共10份最终成功收据，均零警告，实际源/提交/日志/对象匹配；不是全库重编或全链独立认证。有限消去仍显式接收原psi/移动后唯一交点、给定Psi、两层唯一柄及gap；这些上游输入没有被替换或消掉。无限Casson/受控收缩、规定frame的嵌入Whitney/DET、proper无限消去及同一W乘积仍未证。
+
+Claude新任务CL-ACTUAL-CORRECTED-FINITE-ATLAS（0db6e4bc9）已实际发送、输入清空、新轮次读合同与root/canonical源码；Git ACK尚未观察。目标全部点与真实rim的完整半空间边界图册，无新成功前提。Root不重复写该scope。其他Codex先前provider限额不绕过，DeepSeek无新调用。
+
+用户本轮要求百分比：现有证据只能支持具体验收目标已闭合(100%)或终端未闭合(0/1)，不能给剩余工作量一个可信总分母。不得把这两种状态算术平均成全项目进度，也不按文件/声明数归属模型工作量。若需短期成功信心，未来一周全盘完成主观判断低于5%，不是校准概率；无期限不报成功率。这是工程难度判断，不是否认已有人类证明。
 
 ## 1. 结论与此前汇报的纠正
 
@@ -56,7 +63,7 @@ Claude的有限相对消去装配 Main001 已真实编译通过（17:10:41Z）�
 | 4.4/4.5/5.1重嵌入 | Codex已明确4.4原文依赖与现有类型缺口 | 忠实完整4.4 Target仍未冻结；T6内T7、保低三脊/负面/补空间π₁，后续T13及受控重嵌入 |
 | design、gaps⁺、8.1/8.3收缩 | 通用收缩和有限几何供应者 | 原design几何、受控无限极限、残余集延拓；未证任意无限Casson handle标准性 |
 | Whitney move与DET | 原浸入盘、有限位置与条件消费者 | 原中间层工作群、几何对偶、规定framing、相互分离、局部平坦及真正嵌入；代数对偶不等于几何对偶 |
-| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | 原psi/singleton、c₂/c₃-isolation、lower gap、给定Psi仍显式。实际cp3已证59e40b830；X1已证b5013ab0b、X2已证4fec80db1；X3识别已证4bc896039、X4a同一替换K的端/深部双向固定已证a6c267caa；最终原下集相对装配及消除上游输入仍未闭合 |
+| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | 原psi/singleton、c₂/c₃-isolation、lower gap、给定Psi仍显式。实际cp3已证59e40b830；X1已证b5013ab0b、X2已证4fec80db1；X3识别已证4bc896039、X4a同一替换K的端/深部双向固定已证a6c267caa；最终原下集有限条件相对装配已证afb918990；消除上游输入仍未闭合 |
 | 最终集成 | 固定提交、作者编译、公理记录和若干限定装配审查 | 研究候选不是全部已进入canonical；全链语义审查、终端Kernel/公理验收与完整构建 |
 
 Current evidence does not support reliable overall duration, success probability or model contribution percentages. This fixed sequence has seven sealed packages: five by Codex and two by Claude: packet counts, not mathematical workload shares. Exact model versions cannot be established from Git author names alone. No new DeepSeek call or proof was confirmed in this window; prior contributions are preserved.
