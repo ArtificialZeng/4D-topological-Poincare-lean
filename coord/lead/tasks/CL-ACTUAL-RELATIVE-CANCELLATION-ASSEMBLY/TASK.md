@@ -39,3 +39,7 @@ Remain honest: ψ moved-singleton, given Ψ, single-cell normalization and gap a
 ## Received X3 caution
 
 Your X3 REPORT correctly leaves X4 open, but its wording about E fixing all ends must be read as exact end membership or explicit regular transport. Do not strengthen to pointwise identity between unequal boundary cuts. Root X4a already uses `collarDrop_of_le` as an existing theorem for the next assembly; it is not an unchecked new lemma.
+
+## Final X4a receipt now available
+
+Root final proof a6c267caa79e515266866dbd8ac9eb4d174cd745; handoff 10842f9d03422e4cd8f3a73e59184a6e51609916. `VERIFICATION.json`: seven final/ALL63/std3/safety/raw, zero warnings. No source changed from compiled Main002/Tools002; Retains001 and Audit001 now passed. This supersedes the earlier pending-gate note, without changing the task or any premise.

@@ -1,19 +1,17 @@
 # Freedman 4D Lean：Claude 快速 checkpoint 与继续投入评估
 
-最新取证：2026-10-23T16:33:13.879419+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-163313Z/CHECKPOINT.json`。5–10分钟入口，按需读一个Target；**完整原题仍未形式化。** 不转移领导权，不打断活动作者。旧53%与模型工作量份额仍撤下。
+最新取证：2026-10-23T16:57:49.628152+00:00；固定证据 `coord/checkpoints/20261023-claude-assessment/refresh-1656Z/CHECKPOINT.json`。**完整原题未形式化。** 旧53%和模型工作量比例撤下；这里给真实已消除义务及残余输入。
 
-| 最新关闭的精确义务 | 作者 / proof SHA | 证据与剩余边界 |
+| 本轮新增精确结果 | 作者 / proof SHA | 验证与范围 |
 |---|---|---|
-| 原始同一见证的CP3转移：实际两柄加下块→同一下块 | Codex `59e40b830` | 9 final/ALL82；此前交付，无新增重编 |
-| X1：实际上子水平集内，原三块并的内区开放；同一下块frontier与端/level保留 | Claude `b5013ab0b` | 5 final/ALL32；原c₃唯一柄条件显式，尚需其归一化供应者 |
-| 任意Hausdorff环境的紧块外部替换，正逆连续 | Codex `78c953c06` | 5 final/ALL9；不假定整个环境紧，实际被下一行消费 |
-| X2：在**原始同一上子水平集**延拓同一个J，原Z上逐点一致、Z外恒等 | Codex `4fec80db1` | 6 final/ALL69；完整原始raw、所有旧见证与前提保留，无新假设；尚未把目标Y识别成原下子水平集 |
+| X3：替换目标Y与原始C₂.lowerSet同胚，并在每个原始下点保持完整标记 | Claude `4bc896039` | 6 final/ALL31/std3/safety/raw；闭嵌入用直接商拓扑，不假定整个X紧，无新前提 |
+| X4a：实际三块并Z避开物理两端；同一个K:X→Y双向固定物理端点及足够深的点 | Codex `a6c267caa` | 7 final/ALL63/std3/safety/raw；完整原始X2投影通过，无新前提；尚非最终X→原下集的相对定理 |
 
-本次增量是三项作者候选、16份最终编译收据。两项Codex、一项Claude是交付包计数，**不是数学工作量比例**。均zero warnings/std3/safety/raw；完整装配的独立语义验收仍待后续里程碑。旧checkpoint正文已原样归档，不重复计算旧成果。
+增量为两项作者候选、13份最终成功编译收据，各模型一包；这不是数学工作量或完成率。均零警告，无sorry/新公理，完整有限装配的独立语义审查尚待完成。前次X1 `b5013ab0b`、实际X2 `4fec80db1`、CP3 `59e40b830`和通用外部替换 `78c953c06`均保留，不重复记本轮增量。旧checkpoint原样归档。
 
-Claude已完成X1正式交接`dd1553f20`，原会话收到X3精确任务并实际Git ACK `dc8fc210c`，独占 `actual_replacement_lower_identification/`。任务是Y与实际C₂.lowerSet的全参数标记同胚，无新增成功前提；不是重复X1/X2。Root直接完成X2，下一步查实X4端/深部保护并装配原有限消去。订阅受限的两名Codex子代理未重试；无DeepSeek新调用、付费/账户/API回退或重叠写入。
+Claude已正式交接X3 `a196bec58`；新有限相对消去装配任务已实际发送、输入清空、出现新运行轮次并Git ACK `9ece01d35`，独占 `actual_relative_cancellation_assembly/`。Root X4a已交接 `10842f9d0`，不与Claude重复写装配。该新任务必须在同一次原始调用的见证上构造E并取C=K.trans E.symm，分别证明bottom/top归属与共同深阈值的双向点固定；不能默认两次存在性调用见证相同，也不能要求不同边界子水平集之间所有点都点固定。
 
-此有限柄路线在X3/X4完成后应回到它仍显式消耗的ψ/Ψ（Whitney/DET）及原层归一化供应者，不继续靠包装同一输入扩大计数。无限Casson/受控收缩、规定frame→嵌入Whitney/DET、proper无限消去及同一W乘积仍未完成。
+仍显式消耗ψ/移动后唯一交点、给定Ψ（Whitney/DET）以及c₂/c₃唯一柄与下层gap（归一化）。完成当前有限装配后，返回这些真正上游供应者及Casson几何，不能再用包装同一输入累计进度。无限Casson标准性/受控收缩、规定frame的嵌入Whitney/DET、proper无限消去、同一W乘积仍未关闭。既有两名Codex子代理订阅受限记录保留，未重复调用或绕过；无DeepSeek新调用。
 
 ## 1. 结论与此前汇报的纠正
 
@@ -63,7 +61,7 @@ Claude已完成X1正式交接`dd1553f20`，原会话收到X3精确任务并实�
 | 4.4/4.5/5.1重嵌入 | Codex已明确4.4原文依赖与现有类型缺口 | 忠实完整4.4 Target仍未冻结；T6内T7、保低三脊/负面/补空间π₁，后续T13及受控重嵌入 |
 | design、gaps⁺、8.1/8.3收缩 | 通用收缩和有限几何供应者 | 原design几何、受控无限极限、残余集延拓；未证任意无限Casson handle标准性 |
 | Whitney move与DET | 原浸入盘、有限位置与条件消费者 | 原中间层工作群、几何对偶、规定framing、相互分离、局部平坦及真正嵌入；代数对偶不等于几何对偶 |
-| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | 原psi/singleton、c₂/c₃-isolation、lower gap、给定Psi仍显式。实际cp3已证59e40b830；X1已证b5013ab0b、X2已证4fec80db1；X3识别/X4相对保护及完整实际消去仍未闭合 |
+| 实际柄比较/消去 | Claude T1 15af2953, whole3 e46436ec, LB-1 ac875fc56, LB-2 a7f85f435 (scoped review), boxed chart c6e27d7c6; Codex same-W tools | 原psi/singleton、c₂/c₃-isolation、lower gap、给定Psi仍显式。实际cp3已证59e40b830；X1已证b5013ab0b、X2已证4fec80db1；X3识别已证4bc896039、X4a同一替换K的端/深部双向固定已证a6c267caa；最终原下集相对装配及消除上游输入仍未闭合 |
 | 最终集成 | 固定提交、作者编译、公理记录和若干限定装配审查 | 研究候选不是全部已进入canonical；全链语义审查、终端Kernel/公理验收与完整构建 |
 
 Current evidence does not support reliable overall duration, success probability or model contribution percentages. This fixed sequence has seven sealed packages: five by Codex and two by Claude: packet counts, not mathematical workload shares. Exact model versions cannot be established from Git author names alone. No new DeepSeek call or proof was confirmed in this window; prior contributions are preserved.
