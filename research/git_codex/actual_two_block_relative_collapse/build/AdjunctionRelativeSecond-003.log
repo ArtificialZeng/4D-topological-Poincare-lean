@@ -1,0 +1,240 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_relative_collapse/source/AdjunctionRelativeSecond.lean:19:76: error: unexpected token 'include'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_relative_collapse/source/AdjunctionRelativeSecond.lean:79:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?m.1033, ⟨(cell i f) ↑⟨b, hb⟩, ⋯⟩)
+in the target expression
+  F (1, ⟨(cell i f) b, ⋯⟩) ∈ finalCore i f K P
+
+case refine_1.inl
+A : Type u
+B : Type v
+X : Type w
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : TopologicalSpace B
+inst✝³ : TopologicalSpace X
+inst✝² : CompactSpace A
+inst✝¹ : T2Space B
+inst✝ : T2Space X
+i : C(A, B)
+f : C(A, X)
+hi : Injective ⇑i
+hf : Injective ⇑f
+K : Set B
+hK : IsClosed[inst✝⁴] K
+P : Set X
+D : StrongDeformationRetract P
+hattach : ∀ (a : A), i a ∈ K → f a ∈ P
+hc : IsClosedEmbedding ⇑(cell i f)
+hl : IsClosedEmbedding ⇑(lower i f)
+e : X ≃ₜ ↑(range ⇑(lower i f)) := ⋯.toHomeomorph
+he : ∀ (x : X), ↑(e x) = (lower i f) x
+hei : ∀ (y : ↑(range ⇑(lower i f))), (lower i f) (e.symm y) = ↑y
+H : C(↑I × ↑(⇑(cell i f) '' K), Q i f) := { toFun := fun p => ↑p.2, continuous_toFun := ⋯ }
+G : C(↑I × ↑(range ⇑(lower i f)), Q i f) :=
+  { toFun := fun p => (lower i f) (D.homotopy (p.1, e.symm p.2)), continuous_toFun := ⋯ }
+hg0 : ∀ (y : ↑(range ⇑(lower i f))), G (0, y) = ↑y
+hcompat :
+  ∀ (s : ↑I) (q : Q i f) (hqc : q ∈ ⇑(cell i f) '' K) (hql : q ∈ range ⇑(lower i f)), G (s, ⟨q, hql⟩) = H (s, ⟨q, hqc⟩)
+F : C(↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f)), Q i f)
+hF0 : ∀ (x : ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))), F (0, x) = (ContinuousMap.id (Q i f)) ↑x
+hFc : ∀ (t : ↑I) (x : ↑(⇑(cell i f) '' K)), F (t, ⟨↑x, ⋯⟩) = H (t, x)
+hFl : ∀ (i_1 : Unit) (t : ↑I) (x : ↑(range ⇑(lower i f))), F (t, ⟨↑x, ⋯⟩) = G (t, x)
+hparent : ∀ (s : ↑I) (x : X), F (s, ⟨(lower i f) x, ⋯⟩) = (lower i f) (D.homotopy (s, x))
+hchild : ∀ (s : ↑I) (b : ↑K), F (s, ⟨(cell i f) ↑b, ⋯⟩) = (cell i f) ↑b
+q : ↑(firstCore i f K)
+b : B
+hb : b ∈ K
+hbq : (cell i f) b = ↑q
+hqeq : q = ⟨(cell i f) b, ⋯⟩
+⊢ F (1, ⟨(cell i f) b, ⋯⟩) ∈ finalCore i f K P
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    @ContinuousMap (↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))) (Q i f) instTopologicalSpaceProd
+      instTopologicalSpaceQuot
+  but is expected to have type
+    @ContinuousMap (↑I × ↑(firstCore i f K)) (Q i f) instTopologicalSpaceProd instTopologicalSpaceQuot
+  in the application
+    ⇑F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_relative_collapse/source/AdjunctionRelativeSecond.lean:83:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?s, ⟨(lower i f) ?x, ⋯⟩)
+in the target expression
+  F (1, ⟨(lower i f) x, ⋯⟩) ∈ finalCore i f K P
+
+case refine_1.inr
+A : Type u
+B : Type v
+X : Type w
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : TopologicalSpace B
+inst✝³ : TopologicalSpace X
+inst✝² : CompactSpace A
+inst✝¹ : T2Space B
+inst✝ : T2Space X
+i : C(A, B)
+f : C(A, X)
+hi : Injective ⇑i
+hf : Injective ⇑f
+K : Set B
+hK : IsClosed[inst✝⁴] K
+P : Set X
+D : StrongDeformationRetract P
+hattach : ∀ (a : A), i a ∈ K → f a ∈ P
+hc : IsClosedEmbedding ⇑(cell i f)
+hl : IsClosedEmbedding ⇑(lower i f)
+e : X ≃ₜ ↑(range ⇑(lower i f)) := ⋯.toHomeomorph
+he : ∀ (x : X), ↑(e x) = (lower i f) x
+hei : ∀ (y : ↑(range ⇑(lower i f))), (lower i f) (e.symm y) = ↑y
+H : C(↑I × ↑(⇑(cell i f) '' K), Q i f) := { toFun := fun p => ↑p.2, continuous_toFun := ⋯ }
+G : C(↑I × ↑(range ⇑(lower i f)), Q i f) :=
+  { toFun := fun p => (lower i f) (D.homotopy (p.1, e.symm p.2)), continuous_toFun := ⋯ }
+hg0 : ∀ (y : ↑(range ⇑(lower i f))), G (0, y) = ↑y
+hcompat :
+  ∀ (s : ↑I) (q : Q i f) (hqc : q ∈ ⇑(cell i f) '' K) (hql : q ∈ range ⇑(lower i f)), G (s, ⟨q, hql⟩) = H (s, ⟨q, hqc⟩)
+F : C(↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f)), Q i f)
+hF0 : ∀ (x : ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))), F (0, x) = (ContinuousMap.id (Q i f)) ↑x
+hFc : ∀ (t : ↑I) (x : ↑(⇑(cell i f) '' K)), F (t, ⟨↑x, ⋯⟩) = H (t, x)
+hFl : ∀ (i_1 : Unit) (t : ↑I) (x : ↑(range ⇑(lower i f))), F (t, ⟨↑x, ⋯⟩) = G (t, x)
+hparent : ∀ (s : ↑I) (x : X), F (s, ⟨(lower i f) x, ⋯⟩) = (lower i f) (D.homotopy (s, x))
+hchild : ∀ (s : ↑I) (b : ↑K), F (s, ⟨(cell i f) ↑b, ⋯⟩) = (cell i f) ↑b
+q : ↑(firstCore i f K)
+hq : ↑q ∈ ⋃ x, range ⇑(lower i f)
+w✝ : Unit
+x : X
+hx : (lower i f) x = ↑q
+hqeq : q = ⟨(lower i f) x, ⋯⟩
+⊢ F (1, ⟨(lower i f) x, ⋯⟩) ∈ finalCore i f K P
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    @ContinuousMap (↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))) (Q i f) instTopologicalSpaceProd
+      instTopologicalSpaceQuot
+  but is expected to have type
+    @ContinuousMap (↑I × ↑(firstCore i f K)) (Q i f) instTopologicalSpaceProd instTopologicalSpaceQuot
+  in the application
+    ⇑F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_relative_collapse/source/AdjunctionRelativeSecond.lean:88:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?m.1173, ⟨(cell i f) ↑⟨b, hb⟩, ⋯⟩)
+in the target expression
+  F (s, ⟨(cell i f) b, ⋯⟩) = ↑⟨(cell i f) b, ⋯⟩
+
+case refine_2.inl
+A : Type u
+B : Type v
+X : Type w
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : TopologicalSpace B
+inst✝³ : TopologicalSpace X
+inst✝² : CompactSpace A
+inst✝¹ : T2Space B
+inst✝ : T2Space X
+i : C(A, B)
+f : C(A, X)
+hi : Injective ⇑i
+hf : Injective ⇑f
+K : Set B
+hK : IsClosed[inst✝⁴] K
+P : Set X
+D : StrongDeformationRetract P
+hattach : ∀ (a : A), i a ∈ K → f a ∈ P
+hc : IsClosedEmbedding ⇑(cell i f)
+hl : IsClosedEmbedding ⇑(lower i f)
+e : X ≃ₜ ↑(range ⇑(lower i f)) := ⋯.toHomeomorph
+he : ∀ (x : X), ↑(e x) = (lower i f) x
+hei : ∀ (y : ↑(range ⇑(lower i f))), (lower i f) (e.symm y) = ↑y
+H : C(↑I × ↑(⇑(cell i f) '' K), Q i f) := { toFun := fun p => ↑p.2, continuous_toFun := ⋯ }
+G : C(↑I × ↑(range ⇑(lower i f)), Q i f) :=
+  { toFun := fun p => (lower i f) (D.homotopy (p.1, e.symm p.2)), continuous_toFun := ⋯ }
+hg0 : ∀ (y : ↑(range ⇑(lower i f))), G (0, y) = ↑y
+hcompat :
+  ∀ (s : ↑I) (q : Q i f) (hqc : q ∈ ⇑(cell i f) '' K) (hql : q ∈ range ⇑(lower i f)), G (s, ⟨q, hql⟩) = H (s, ⟨q, hqc⟩)
+F : C(↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f)), Q i f)
+hF0 : ∀ (x : ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))), F (0, x) = (ContinuousMap.id (Q i f)) ↑x
+hFc : ∀ (t : ↑I) (x : ↑(⇑(cell i f) '' K)), F (t, ⟨↑x, ⋯⟩) = H (t, x)
+hFl : ∀ (i_1 : Unit) (t : ↑I) (x : ↑(range ⇑(lower i f))), F (t, ⟨↑x, ⋯⟩) = G (t, x)
+hparent : ∀ (s : ↑I) (x : X), F (s, ⟨(lower i f) x, ⋯⟩) = (lower i f) (D.homotopy (s, x))
+hchild : ∀ (s : ↑I) (b : ↑K), F (s, ⟨(cell i f) ↑b, ⋯⟩) = (cell i f) ↑b
+s : ↑I
+q : ↑(firstCore i f K)
+b : B
+hb : b ∈ K
+hbq : (cell i f) b = ↑q
+hqeq : q = ⟨(cell i f) b, ⋯⟩
+⊢ F (s, ⟨(cell i f) b, ⋯⟩) = ↑⟨(cell i f) b, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    @ContinuousMap (↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))) (Q i f) instTopologicalSpaceProd
+      instTopologicalSpaceQuot
+  but is expected to have type
+    @ContinuousMap (↑I × ↑(firstCore i f K)) (Q i f) instTopologicalSpaceProd instTopologicalSpaceQuot
+  in the application
+    ⇑F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_two_block_relative_collapse/source/AdjunctionRelativeSecond.lean:91:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  F (?s, ⟨(lower i f) ?x, ⋯⟩)
+in the target expression
+  F (s, ⟨(lower i f) x, ⋯⟩) = ↑⟨(lower i f) x, ⋯⟩
+
+case refine_2.inr
+A : Type u
+B : Type v
+X : Type w
+inst✝⁵ : TopologicalSpace A
+inst✝⁴ : TopologicalSpace B
+inst✝³ : TopologicalSpace X
+inst✝² : CompactSpace A
+inst✝¹ : T2Space B
+inst✝ : T2Space X
+i : C(A, B)
+f : C(A, X)
+hi : Injective ⇑i
+hf : Injective ⇑f
+K : Set B
+hK : IsClosed[inst✝⁴] K
+P : Set X
+D : StrongDeformationRetract P
+hattach : ∀ (a : A), i a ∈ K → f a ∈ P
+hc : IsClosedEmbedding ⇑(cell i f)
+hl : IsClosedEmbedding ⇑(lower i f)
+e : X ≃ₜ ↑(range ⇑(lower i f)) := ⋯.toHomeomorph
+he : ∀ (x : X), ↑(e x) = (lower i f) x
+hei : ∀ (y : ↑(range ⇑(lower i f))), (lower i f) (e.symm y) = ↑y
+H : C(↑I × ↑(⇑(cell i f) '' K), Q i f) := { toFun := fun p => ↑p.2, continuous_toFun := ⋯ }
+G : C(↑I × ↑(range ⇑(lower i f)), Q i f) :=
+  { toFun := fun p => (lower i f) (D.homotopy (p.1, e.symm p.2)), continuous_toFun := ⋯ }
+hg0 : ∀ (y : ↑(range ⇑(lower i f))), G (0, y) = ↑y
+hcompat :
+  ∀ (s : ↑I) (q : Q i f) (hqc : q ∈ ⇑(cell i f) '' K) (hql : q ∈ range ⇑(lower i f)), G (s, ⟨q, hql⟩) = H (s, ⟨q, hqc⟩)
+F : C(↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f)), Q i f)
+hF0 : ∀ (x : ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))), F (0, x) = (ContinuousMap.id (Q i f)) ↑x
+hFc : ∀ (t : ↑I) (x : ↑(⇑(cell i f) '' K)), F (t, ⟨↑x, ⋯⟩) = H (t, x)
+hFl : ∀ (i_1 : Unit) (t : ↑I) (x : ↑(range ⇑(lower i f))), F (t, ⟨↑x, ⋯⟩) = G (t, x)
+hparent : ∀ (s : ↑I) (x : X), F (s, ⟨(lower i f) x, ⋯⟩) = (lower i f) (D.homotopy (s, x))
+hchild : ∀ (s : ↑I) (b : ↑K), F (s, ⟨(cell i f) ↑b, ⋯⟩) = (cell i f) ↑b
+s : ↑I
+q : ↑(firstCore i f K)
+x : X
+hx : x ∈ P
+hxq : (lower i f) x = ↑q
+hqeq : q = ⟨(lower i f) x, ⋯⟩
+⊢ F (s, ⟨(lower i f) x, ⋯⟩) = ↑⟨(lower i f) x, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    F
+  has type
+    @ContinuousMap (↑I × ↑(⇑(cell i f) '' K ∪ ⋃ i_1, range ⇑(lower i f))) (Q i f) instTopologicalSpaceProd
+      instTopologicalSpaceQuot
+  but is expected to have type
+    @ContinuousMap (↑I × ↑(firstCore i f K)) (Q i f) instTopologicalSpaceProd instTopologicalSpaceQuot
+  in the application
+    ⇑F
