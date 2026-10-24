@@ -1,0 +1,5 @@
+# CX-RESUME-C3-ROUNDING-TORUS-AVOIDANCE
+Owner root, exclusive codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/.
+Exact target: roundingTorusAvoidanceTarget — for arbitrary original T,w, negative parent sign, all homotopy s:I and x∈original readoutRect, actual fVal(nativeH T w hk(s,x)) differs from EVERY original innerTorPoint T parent j u. No avoidance premise.
+Consumer: transfer OriginalSingleTorusIncidence to SAME modified global G, preserving originalHit germ and later actual compactLocalTransverseTarget. Merely fixing retained point is insufficient; this supplies no-new-intersections on the whole modification region.
+Dependencies: actual VariableGlobalMain proof53f3c63ca, its original port membership and actual physical bounds; literal TorusNeighborhood.InnerChart inner torus (innerRadius7/64,faceRadius3/16) and original local plumbing realization injection. No replacement/abstract torus. Freeze exact target then proof, official435 receipts/std3/safety/exact consumer. Read-only supplier search reviewer may inspect relevant chart APIs; no separate writer. No whole-disk immersion/Whitney/DET claim.
