@@ -1,3 +1,9 @@
+# Human stop-after-current instruction (2026-10-25)
+
+Complete ONLY this already-active task, compile/audit/commit/handoff, then STOP. No successor, extra model or autonomous route expansion. See shared coord/STOP_AFTER_CURRENT.json (e2c65c0d7). Preserve all WIP and explicitly distinguish proof completion from a blocked technical handoff. Include ACK_STOP_AFTER_CURRENT in the handoff. This note does not change the mathematical statement below.
+
+---
+
 # CL-RESUME-OPPOSING-BOUNDARY-AVOIDING-CAP
 Owner Claude-Q, same worktree/branch/session; new scope research/git_claude/actual_opposing_boundary_avoiding_cap/.
 
