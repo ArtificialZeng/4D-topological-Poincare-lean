@@ -1,0 +1,7 @@
+# Same-Stage annular clearing — active proof checkpoint
+
+Frozen exact Target/Raw at0f4c5e0b7, both official435 exit0 zero warnings. Core002 compiles the conditional assembly stageAnnularClearing_of_original_extension. It ACTUALLY constructs local G,K,delta from4ff274fa4, then transports original thickened bands/whole normal feet and original arc image through the literal closed stageBlock embedding. Compact image support, whole other-block protection, joint inverse/forward continuity and physical boundary control are retained. Exact original point parameters are unchanged.
+
+One explicit, unproved-in-this-scope input remains: hLift, the SAME original block-isotopy extension. This is Claude CL-ACTUAL-STAGE-BLOCK-ISOTOPY under integration68e9f1216, existing Message112. Main has not yet been written and the final Stage target is NOT yet claimed proved. Do not count this conditional assembly as closing the task. The final Main must eliminate hLift by that actual producer. Owned full gate awaits final Main; Core compilation alone is not independent acceptance. Failed Core001 ordinary let-introduction elaboration attempt retained; Core002 fixes the proof introductions without altering Target/Raw.
+
+Scope boundary: A is explicitly a finite smooth native arc-image in the selected original terminal block; this does not produce the arcs/C_j from Casson moves. No new framing/embedded Whitney/DET/4.3/infiniteCasson/originalPoincare theorem is asserted.
