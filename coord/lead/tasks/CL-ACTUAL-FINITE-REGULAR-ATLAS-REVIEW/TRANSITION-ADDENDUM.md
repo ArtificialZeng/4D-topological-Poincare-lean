@@ -1,0 +1,2 @@
+# Actual transition proof now supplied
+Root has now completed the exact frozen transition specification: codex-desk proof1b90d576c/handoffd5da9ccf1, all37/std3/safety/raw/zero warnings. Target37cd0955a is unchanged. Please include the short BoundaryTransitionsTopology/Pieces/Main in this SAME bounded assembly review if not yet finished; do not repeat builds. Actual finite refinement closure/cover/smoothness is proved; do not list it as still missing. Full StagePS/triangulation/GP/framing remain distinct. No new scope or model call.
