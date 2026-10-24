@@ -1,0 +1,116 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_generic_cap/source/OriginalGenericCapAvoidanceCore.lean:31:21: error: unexpected token ','; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_generic_cap/source/OriginalGenericCapAvoidanceCore.lean:31:18: error: Application type mismatch: The argument
+  ℂ
+has type
+  Type
+of sort `Type 1` but is expected to have type
+  Set ℝ
+of sort `Type` in the application
+  Complex.reProdIm ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_generic_cap/source/OriginalGenericCapAvoidanceCore.lean:19:91: error: unsolved goals
+case hs
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+β : Circle := betaPt (T.sign 1 v j)
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T v) ∞ :=
+  ieMarkedChart T v hT j
+d0 d : ℂ → ↑(ieSet T v)
+ε0 : ℝ
+hε0 : 0 < ε0
+hε0R : ε0 < TorusNeighborhood.collarWidth / 2
+hd0 : ContMDiff IPlane JFour ∞ d0
+hr0 : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)
+hd : ContMDiff IPlane JFour ∞ d
+hr : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)
+hi : ∀ (z : ℂ), JFour.IsInteriorPoint (d z)
+hcol :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < ε0 →
+      d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧ d z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)
+hrel : RelativeReplacement d0 d (ball 0 (1 - ε0))
+ht : NativeSelfTransverse d (closedBall 0 1)
+hn : selfTriples d (closedBall 0 1) = ∅
+hp : (selfPairs d (closedBall 0 1)).Finite
+hv : ActualPairInvolution d (closedBall 0 1)
+hm : (doublePointImages d (closedBall 0 1)).Finite
+hcollarinj : InjOn d (compactSourceCollar (ε0 / 2))
+hunit : ∀ (z : Circle), fVal T v (d ↑z) = TorusNeighborhood.innerTorPoint T v j (z, β)
+hR : 0 < TorusNeighborhood.collarWidth / 2
+⊢ ↑(sorry ×ℂ sorry) → sorry
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+β : Circle := betaPt (T.sign 1 v j)
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T v) ∞ :=
+  ieMarkedChart T v hT j
+d0 d : ℂ → ↑(ieSet T v)
+ε0 : ℝ
+hε0 : 0 < ε0
+hε0R : ε0 < TorusNeighborhood.collarWidth / 2
+hd0 : ContMDiff IPlane JFour ∞ d0
+hr0 : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)
+hd : ContMDiff IPlane JFour ∞ d
+hr : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)
+hi : ∀ (z : ℂ), JFour.IsInteriorPoint (d z)
+hcol :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < ε0 →
+      d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧ d z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)
+hrel : RelativeReplacement d0 d (ball 0 (1 - ε0))
+ht : NativeSelfTransverse d (closedBall 0 1)
+hn : selfTriples d (closedBall 0 1) = ∅
+hp : (selfPairs d (closedBall 0 1)).Finite
+hv : ActualPairInvolution d (closedBall 0 1)
+hm : (doublePointImages d (closedBall 0 1)).Finite
+hcollarinj : InjOn d (compactSourceCollar (ε0 / 2))
+hunit : ∀ (z : Circle), fVal T v (d ↑z) = TorusNeighborhood.innerTorPoint T v j (z, β)
+hR : 0 < TorusNeighborhood.collarWidth / 2
+hs : ↑(sorry ×ℂ sorry) → sorry
+⊢ ∃ d0 d ε,
+    0 < ε ∧
+      ε < TorusNeighborhood.collarWidth / 2 ∧
+        ContMDiff IPlane JFour ∞ d0 ∧
+          (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+            ContMDiff IPlane JFour ∞ d ∧
+              (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)) ∧
+                (∀ (z : ℂ), JFour.IsInteriorPoint (d z)) ∧
+                  (∀ (z : ℂ),
+                      |‖z‖ - 1| < ε →
+                        d0 z =
+                            ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+                              (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+                          d z =
+                            ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+                              (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)))) ∧
+                    RelativeReplacement d0 d (ball 0 (1 - ε)) ∧
+                      NativeSelfTransverse d (closedBall 0 1) ∧
+                        selfTriples d (closedBall 0 1) = ∅ ∧
+                          (selfPairs d (closedBall 0 1)).Finite ∧
+                            ActualPairInvolution d (closedBall 0 1) ∧
+                              (doublePointImages d (closedBall 0 1)).Finite ∧
+                                InjOn d (compactSourceCollar (ε / 2)) ∧
+                                  (∀ (z : Circle),
+                                      fVal T ((T.children 1) w).fst (d ↑z) =
+                                        TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd
+                                          (z, betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+                                    ∀ (z : ℂ),
+                                      |‖z‖ - 1| < ε →
+                                        ∀
+                                          (y :
+                                            ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+                                              ActualTruncatedThirdCoreIncidence.t₁),
+                                          d z ≠ truncC3Map T w y
+'Poincare4D.ActualIncomingGenericCap.originalC3GenericCapAvoidanceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
