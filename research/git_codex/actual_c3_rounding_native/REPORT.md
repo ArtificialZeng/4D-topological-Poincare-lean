@@ -14,7 +14,7 @@ The rank is genuinely discharged by Codex-3 80e6007d8: same_crease proves the li
 
 ## Validation and precise limits
 
-Nine final official source-bound compilations, zero warnings; all-owned21/private0/generated5/std3; transitive closure83331, no unsafe/new axiom. Inherited core implementedBy count5, none owned. Earlier failed RoundedNativeCore001 preserved; binder, algebra normalization and missing import corrected before Core002. Independent bounded new-assembly semantic review pending at this proof commit; human semantic acceptance absent.
+Nine final official source-bound compilations, zero warnings; all-owned21/private0/generated5/std3; transitive closure83331, no unsafe/new axiom. Inherited core implementedBy count5, none owned. Earlier failed RoundedNativeCore001 preserved; binder, algebra normalization and missing import corrected before Core002. Independent bounded new-assembly semantic review PASS_WITH_LOCAL_SCOPE (review/independent-local-semantics.md); human semantic acceptance absent.
 
 This is LOCAL image replacement. g is only asserted smooth on readoutRect. It is not a globally glued modification of the original expanded disk, does not preserve time-end seams by itself, is not an ambient isotopy, and proves neither an entire original immersed disk nor embedded framed Whitney disks/DET. No globally smooth source atlas, Casson standardness/controlled shrinking, actual unconditional handle cancellation/product or original Poincare theorem is claimed.
 
