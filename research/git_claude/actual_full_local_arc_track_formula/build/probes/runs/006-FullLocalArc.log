@@ -1,0 +1,67 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_full_local_arc_track_formula
+source/FullLocalArc.lean:230:47: error: unsolved goals
+case e_snd
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hC : GlobalPlumbingRetraction.C = 2
+hn : normalRadius = 1 / 8
+hsg : 0 ≤ sg
+hq : 0 < 1 / 8 + sg
+n1 : ‖(1 / 8 + sg) • ↑(Circle.exp θ₁)‖ = 1 / 8 + sg
+n2 : ‖(1 / 8) • ↑(Circle.exp θ₂)‖ = 1 / 8
+hc1 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8 + sg) (1 / 8) = 2 * sg / (1 / 8 + sg)
+hc2 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8) (1 / 8 + sg) = 0
+⊢ (0 * (1 / 8)) • ↑(Circle.exp θ₂) = 0
+source/FullLocalArc.lean:262:50: error: unsolved goals
+case e_fst
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hC : GlobalPlumbingRetraction.C = 2
+hn : normalRadius = 1 / 8
+hsg : sg ≤ 0
+hq : 0 < 1 / 8 + -sg
+n1 : ‖(1 / 8) • ↑(Circle.exp θ₁)‖ = 1 / 8
+n2 : ‖(1 / 8 + -sg) • ↑(Circle.exp θ₂)‖ = 1 / 8 + -sg
+hc1 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8) (1 / 8 + -sg) = 0
+hc2 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8 + -sg) (1 / 8) = 2 * -sg / (1 / 8 + -sg)
+⊢ (0 / 8) • ↑(Circle.exp θ₁) = 0
+
+case e_snd.e_a
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hC : GlobalPlumbingRetraction.C = 2
+hn : normalRadius = 1 / 8
+hsg : sg ≤ 0
+hq : 0 < 1 / 8 + -sg
+n1 : ‖(1 / 8) • ↑(Circle.exp θ₁)‖ = 1 / 8
+n2 : ‖(1 / 8 + -sg) • ↑(Circle.exp θ₂)‖ = 1 / 8 + -sg
+hc1 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8) (1 / 8 + -sg) = 0
+hc2 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (1 / 8 + -sg) (1 / 8) = 2 * -sg / (1 / 8 + -sg)
+⊢ 2 * -sg / (1 / 8 + -sg) * (1 / 8 + -sg) = 2 * -sg
+source/FullLocalArc.lean:232:56: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap,
+    Prod.snd_swap, n1, n2, hc1, hc2, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:264:56: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap,
+    Prod.snd_swap, n1, n2, hc1, hc2, smul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualFullLocalArcFormula.fullLocalArcFormulaTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.32GB time=14.6s

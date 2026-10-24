@@ -1,0 +1,225 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_full_local_arc_track_formula
+source/FullLocalArc.lean:56:95: error: unsolved goals
+case snd.snd
+L : ℝ
+⊢ -(Real.pi / 2) + Real.pi = Real.pi / 2
+source/FullLocalArc.lean:63:107: error: unsolved goals
+case fst
+L : ℝ
+h : L ≤ Real.pi / 2
+⊢ (Real.pi - L - L) / 2 = Real.pi / 2 - L
+source/FullLocalArc.lean:76:65: error: unsolved goals
+case fst
+L : ℝ
+h : 3 * Real.pi / 2 ≤ L
+⊢ (3 * Real.pi - L - L) / 2 = 3 * Real.pi / 2 - L
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+source/FullLocalArc.lean:232:4: error: unsolved goals
+case inl.fst.e_a
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hsg : 0 ≤ sg
+e1 : max sg 0 = sg
+e2 : max (-sg) 0 = 0
+hq : 0 < normalRadius + sg
+n1 : ‖(normalRadius + max sg 0) • ↑(Circle.exp θ₁)‖ = normalRadius + sg
+n2 : ‖(normalRadius + max (-sg) 0) • ↑(Circle.exp θ₂)‖ = normalRadius
+hc1 :
+  LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (normalRadius + sg) normalRadius =
+    2 * sg / (normalRadius + sg)
+hc2 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C normalRadius (normalRadius + sg) = 0
+⊢ 1 + sg * 8 - sg * ↑t * 8 + sg * ↑t * LocalPlumbingRetraction.coefficient 2 (‖1 + ↑sg * 8‖ * (1 / 8)) (1 / 8) * 8 -
+        ↑t +
+      ↑t * LocalPlumbingRetraction.coefficient 2 (‖1 + ↑sg * 8‖ * (1 / 8)) (1 / 8) =
+    1 + sg * 8 + sg * ↑t * 8 - ↑t
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+source/FullLocalArc.lean:235:4: error: unsolved goals
+case inl.snd.e_a
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hsg : 0 ≤ sg
+e1 : max sg 0 = sg
+e2 : max (-sg) 0 = 0
+hq : 0 < normalRadius + sg
+n1 : ‖(normalRadius + max sg 0) • ↑(Circle.exp θ₁)‖ = normalRadius + sg
+n2 : ‖(normalRadius + max (-sg) 0) • ↑(Circle.exp θ₂)‖ = normalRadius
+hc1 :
+  LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (normalRadius + sg) normalRadius =
+    2 * sg / (normalRadius + sg)
+hc2 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C normalRadius (normalRadius + sg) = 0
+⊢ 1 / 8 + ↑t * (-1 / 8) + ↑t * LocalPlumbingRetraction.coefficient 2 (1 / 8) ‖1 / 8 + ↑sg‖ * (1 / 8) =
+    1 / 8 + ↑t * (-1 / 8)
+source/FullLocalArc.lean:257:8: error: No goals to be solved
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+source/FullLocalArc.lean:265:4: error: unsolved goals
+case inr.fst.e_a
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hsg : sg ≤ 0
+e1 : max sg 0 = 0
+e2 : max (-sg) 0 = -sg
+hq : 0 < normalRadius - sg
+n1 : ‖(normalRadius + max sg 0) • ↑(Circle.exp θ₁)‖ = normalRadius
+n2 : ‖(normalRadius + max (-sg) 0) • ↑(Circle.exp θ₂)‖ = normalRadius - sg
+hc1 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C normalRadius (normalRadius - sg) = 0
+hc2 :
+  LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (normalRadius - sg) normalRadius =
+    2 * -sg / (normalRadius - sg)
+⊢ 1 / 8 + ↑t * (-1 / 8) + ↑t * LocalPlumbingRetraction.coefficient 2 (1 / 8) ‖1 / 8 - ↑sg‖ * (1 / 8) =
+    1 / 8 + ↑t * (-1 / 8)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+source/FullLocalArc.lean:267:4: error: unsolved goals
+case inr.snd.e_a
+t : ↑I
+sg θ₁ θ₂ : ℝ
+h : |(sg, θ₁, θ₂).1| ≤ 1 / 8
+hb : -(1 / 8) ≤ (sg, θ₁, θ₂).1 ∧ (sg, θ₁, θ₂).1 ≤ 1 / 8
+hsg : sg ≤ 0
+e1 : max sg 0 = 0
+e2 : max (-sg) 0 = -sg
+hq : 0 < normalRadius - sg
+n1 : ‖(normalRadius + max sg 0) • ↑(Circle.exp θ₁)‖ = normalRadius
+n2 : ‖(normalRadius + max (-sg) 0) • ↑(Circle.exp θ₂)‖ = normalRadius - sg
+hc1 : LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C normalRadius (normalRadius - sg) = 0
+hc2 :
+  LocalPlumbingRetraction.coefficient GlobalPlumbingRetraction.C (normalRadius - sg) normalRadius =
+    2 * -sg / (normalRadius - sg)
+⊢ 1 - sg * 8 + sg * ↑t * 8 - sg * ↑t * LocalPlumbingRetraction.coefficient 2 (‖1 - ↑sg * 8‖ * (1 / 8)) (1 / 8) * 8 -
+        ↑t +
+      ↑t * LocalPlumbingRetraction.coefficient 2 (‖1 - ↑sg * 8‖ * (1 / 8)) (1 / 8) =
+    1 - sg * 8 - sg * ↑t * 8 - ↑t
+source/FullLocalArc.lean:229:36: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n2, hc1,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:229:40: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, hc1,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:229:44: warning: This simp argument is unused:
+  hc1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, n2,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:229:49: warning: This simp argument is unused:
+  hc2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, n2,
+    hc1, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:231:18: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_smul, ← add_smul, smul_zero,
+    add_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:231:29: warning: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_smul, ← add_smul, zero_smul,
+    add_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:262:36: warning: This simp argument is unused:
+  n1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n2, hc1,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:262:40: warning: This simp argument is unused:
+  n2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, hc1,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:262:44: warning: This simp argument is unused:
+  hc1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, n2,
+    hc2, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:262:49: warning: This simp argument is unused:
+  hc2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [LocalPlumbingRetraction.homotopyAmbient, AffineMap.lineMap_apply_module,
+    LocalPlumbingRetraction.retractionAmbient, LocalPlumbingRetraction.scaled, Prod.fst_swap, Prod.snd_swap, n1, n2,
+    hc1, e1, e2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:264:18: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_smul, ← add_smul, smul_zero,
+    add_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/FullLocalArc.lean:264:29: warning: This simp argument is unused:
+  smul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst_add, Prod.snd_add, Prod.smul_fst, Prod.smul_snd, smul_smul, ← add_smul, zero_smul,
+    add_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualFullLocalArcFormula.fullLocalArcFormulaTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.32GB time=19.2s
