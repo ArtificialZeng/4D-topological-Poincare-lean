@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:15:9: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:15:55: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:20:35: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:30:40: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:32:9: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:41:9: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:41:67: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapEnumerationTarget.lean:47:35: error(lean.unknownIdentifier): Unknown identifier `CellBoundary`
+def Poincare4D.ActualCapFiniteEnumeration.capFiniteEnumerationTarget : Prop :=
+∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : sorry → X) (F : Y → X) (ε : ℝ) (p0 : sorry),
+  0 < ε →
+    ε < 1 / 4 →
+      ¬sorry →
+        (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+            S sorry = S sorry) →
+          (∀
+              q ∉
+                Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+              S sorry ∈ Set.range F ↔ sorry) →
+            {q | q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∧ S sorry ∈ Set.range F}.Finite →
+              ∃ n e,
+                Function.Injective e ∧
+                  (∀ (i : Fin n), sorry) ∧
+                    (∀ (i : Fin n), sorry) ∧
+                      (∀ (i : Fin n), S (e (Sum.inr i)) = S (e (Sum.inl i))) ∧
+                        p0 ∉ Set.range e ∧ S ⁻¹' Set.range F = insert p0 (Set.range e)
+def Poincare4D.ActualCapFiniteEnumeration.capDiskFinitenessTarget : Prop :=
+Set.InjOn Poincare4D.CompressionSphere.capCoord (Set.ofPred sorry) ∧
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : sorry → X) (F : Y → X) (d : ℂ → X) (ε : ℝ),
+    (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε, S ⋯ = d (Poincare4D.CompressionSphere.capCoord q)) →
+      {z | ‖z‖ ≤ 1 - ε / 2 ∧ d z ∈ Set.range F}.Finite →
+        {q | q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∧ S ⋯ ∈ Set.range F}.Finite
+def Poincare4D.ActualCapFiniteEnumeration.capDiskEnumerationTarget : Prop :=
+∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : sorry → X) (F : Y → X) (d : ℂ → X) (ε : ℝ) (p0 : sorry),
+  0 < ε →
+    ε < 1 / 4 →
+      ¬sorry →
+        (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+            S sorry = S sorry) →
+          (∀
+              q ∉
+                Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+              S sorry ∈ Set.range F ↔ sorry) →
+            (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε,
+                S sorry = d (Poincare4D.CompressionSphere.capCoord q)) →
+              {z | ‖z‖ ≤ 1 - ε / 2 ∧ d z ∈ Set.range F}.Finite →
+                ∃ n e,
+                  Function.Injective e ∧
+                    (∀ (i : Fin n), sorry) ∧
+                      (∀ (i : Fin n), sorry) ∧
+                        (∀ (i : Fin n), S (e (Sum.inr i)) = S (e (Sum.inl i))) ∧
+                          p0 ∉ Set.range e ∧ S ⁻¹' Set.range F = insert p0 (Set.range e)
