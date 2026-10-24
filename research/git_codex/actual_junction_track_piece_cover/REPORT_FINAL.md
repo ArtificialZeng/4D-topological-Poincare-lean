@@ -1,0 +1,21 @@
+# Full original junction-neighborhood compact plane-image cover
+
+The exact frozen `Poincare4D.ActualJunctionTrackPieceCover.junctionTrackPieceCoverTarget` is proved by `junctionTrackPieceCoverTarget_holds` in `JunctionFinalMain`. The original raw consumer is discharged by `junctionTrackPieceCover_exact`. There is no additional inverse, chart membership, phase, containment, or cover input.
+
+For every original tree satisfying its existing no-terminal-vertices hypothesis, depth-two vertex and either junction, the theorem supplies a positive parameter radius below `t₁` and `1/8`, finitely many globally native C-infinity maps from the complex plane to the actual incoming chart space, and a compact parameter set for each map. Their images cover the literal original `truncC3Map` values whenever time is at most that radius and the original circle lift is within that radius of the junction. Time zero, both junction endpoints, both halves and both plumbing signs are included. Negative lifts near the left junction are preserved by the actual circle coercion.
+
+## What closes the original corner
+
+The actual LOCAL inverse producer supplies the native chart inverse of the original track, its actual source membership and readout equality, nonpositive first imaginary coordinate, exactly the original junction phase `(pi/2 : Complex)`, and arbitrarily small chart-coordinate distance from the original endpoint. Its proof uses continuity and the actual open chart target, the original full local arc formula, separate time-zero seam and positive-time interior arguments, actual parent quotient/cdisk injectivity, and `jDiskInv_jDisk`. The negative right-end plane twist is accounted for explicitly.
+
+The local geometric cover uses three open angular formulas which equal the actual junction blend. The normal derivative is invertible along the entire compact radius-zero angular axis. A smooth inverse graph on an open neighborhood, a bump clamp staying inside that neighborhood and actual chart source, and compactness of the angular axis yield finitely many global smooth planes with compact closed-ball parameter pieces. Exact complex polar reconstruction covers radius zero and angular endpoints. A positive metric thickening gives one uniform coordinate radius.
+
+The actual outside-half producer supplies its original circle lift, true outside readout and compact plane cover. The final assembly takes the minimum of its parameter radius and the actual local inverse radius, then joins the finite families. The frozen source and original map are unchanged.
+
+## Verification and provenance
+
+`FINAL_VERIFICATION.json` is the final machine-readable source/snapshot/log/object verification and supplier commit pin. `HANDOFF_FINAL.json` identifies the proof and handoff commits. The successful immutable official435 receipts `JunctionFinalMain-001` and `AuditJunctionFinal-001` bind the exact source, objects and build environment. The final verification binds those unchanged imported source/object bytes to Claude proof `a3867ede63591b3382eb686060132110e7a71fc0` and handoff `e293478bde7ed2c67f0e3eedd90c694fb0119dc9`. The author commit appeared after the consumer build; only provenance metadata was subsequently added, so the unchanged proof was not rebuilt.
+
+The final gate starts its transitive closure from the single exact full raw producer. It checks real use of the LOCAL inverse producer, full original local arc producer, outside producer, geometric cover, conditional assembly and original raw consumer. It checks both final theorem types against the original frozen target constant. It audits all 95 owned declarations across the 16 owned modules, including 31 generated declarations and both earlier gate modules. All use only `propext`, `Classical.choice`, and `Quot.sound`; no owned axiom, unsafe, partial, or implementedBy declaration exists. The producer closure has 86138 constants, no unsafe or partial constant, and five counted core implementedBy entries.
+
+The Stage1/Stage2 reports and handoffs are preserved as historical partial milestones; this final proof closes their remaining junction target. This is the original local junction finite compact smooth image-cover milestone. It does not assert a disk immersion, Whitney/DET/Casson completion, or the whole original theorem.
