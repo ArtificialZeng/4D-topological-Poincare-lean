@@ -66,3 +66,7 @@ Freeze d3cfa6719, proof724f370fc, handofff88321fbe. Full original `thirdCoreTrac
 ## Actual moving-source radial rank closed — 2026-10-24T08:20:36.231935+00:00
 
 Freezee670652ac; proof2d055245d; handoffb9c172546. Exact thirdCoreRadialTarget_holds and raw consumer, six final435 receipts zero warnings, ALL54/private0/generated27/closure38547/std3/safety PASS. Original generator/attachment/SDR/quotient formulas hold over1/8<r<1/4, all t in I; derivative bijective for t>-1. Source equals prior crossingSource at7/36. Independent semantics pending. Next same-scope native marked-chart transport uses ADDITIVE annulusMark offsets, not scaling by physical radii; see THIRD_CORE_RADIAL_REPORT.md. Claude-Q separately owns compact actual extended-core incidence under69edef73b, ACK7b620ac9e. Do not duplicate its whole source/map/footprint task.
+
+## Native original C3 tangent consumer closed — 2026-10-24T08:41:16.335278+00:00
+
+Freeze0c00acd6e; proofed153414f; handoff536588294. Exact thirdCoreNativeTarget_holds supplies MDifferentiableAt, NativeSheetTransverse using actual mfderiv tangent maps and pointwise quotient equality on an open parameter neighbourhood. Six final435 zero-warning receipts, ALL55/private0/generated28/closure83419/std3/raw/safety. Independent semantics pending. Claude's current source-chart task is shared7f4e72887 (ACK5d7e504ae,target654581fe0); no duplicate derivative proof. Next original same compact-map source-germ application and oriented coefficient; no global Sum manifold, complete Whitney/DET or full theorem claimed.
