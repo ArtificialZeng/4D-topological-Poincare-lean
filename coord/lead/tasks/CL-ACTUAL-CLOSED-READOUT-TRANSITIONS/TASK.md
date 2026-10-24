@@ -1,0 +1,17 @@
+# CL-ACTUAL-CLOSED-READOUT-TRANSITIONS
+Owner Claude-Q, existing agent/claude-q; exclusive NEW research/git_claude/actual_closed_readout_transitions/. No new model.
+Consumer: root has now compiled the exhaustive original finite regular boundary atlas (RegularBoundaryMain-002, all-owned gate running), which consumes your fourth-family proof057141356. Next genuine consumer is finite CLOSED-piece overlap compatibility, using root0790df73e relative_transition. Do not duplicate earlier strict interior chart transitions or original closed-port equality_clause.
+
+## Exact frozen target to prove
+Import root frozen `RegularBoundaryTarget` from codex-desk/research/git_codex/actual_finite_regular_boundary_atlas/ (freezeb121dbdd4), defining `ActualFiniteRegularBoundaryAtlas.PhysicalReadout sign x v`: a literal local closedRealization OR original outside representative of the SAME point x. It is NOT an assumed affine transition.
+Use finite index `Option (FiniteKinkPorts.Label n × Bool)`. Define affine change for `none` as id; `some((k,b),false)` as your original `portTransition sign k b`; `some((k,b),true)` as original `portTransitionInv sign k b`. Bool is direction here, separate from port-side b. No new spaces/radii or substitute transitions.
+Freeze and prove:
+1. ALL these finitely many global changes are C-infinity, injective with injective derivative everywhere, and are closed under inverse with explicit index involution (none unchanged, direction flipped). Reuse 5c0cb5b04 affine lemmas; inverse derivative only if not already supplied.
+2. For EVERY n/sign/x/v/w, PhysicalReadout sign x v AND PhysicalReadout sign x w imply EXISTS index i such that w = change sign i v. Original CLOSED points and port normal rim included. No strict-interior or successful-transition premise.
+3. For any continuous f,g:S→Complex² on arbitrary topological parameter S and any maps x:S→original finite quotient with both corresponding PhysicalReadouts for every parameter, the finitely many equality sets {s | g s = change sign i (f s)} are closed and their union is UNIV. This supplies closed refinement sets to root's analytic inverse lemma; do not assert global smoothness across seams. If arbitrary S generalization is routine, include it; core obligation2 is mandatory.
+
+Proof split: local/local uses canonical isClosedEmbedding_localsInclusion and dependent-pair equality to get SAME kink and identical realization (different kinks cannot become equal). Outside/outside uses isClosedEmbedding_outsideInclusion. Local/outside and reverse use your already-proved equality_clause and inverse laws from proof5c0cb5b04, retaining all closed normal points. Do not re-prove the whole port geometry.
+
+Read set: own actual_closed_port_transitions/Target and proof5c0cb5b04; canonical FiniteKinkRepresentatives/Quotient; root RegularBoundaryTarget b121dbdd4 only (proof assembly is root's exclusive work). Root inverse0790df73e only for consumer understanding, no need import. Use your existing receipts/path plus root new target objects; no broad census/rebuild.
+
+Freeze Target/Raw; official435/all-owned std3/safety/exactRaw zero warnings; proof/report/handoff commits. Root supplies actual analytic chart overlap assembly; you own only this closed geometric relation/refinement. Report precise defects rather than weaken target. No new agents/push/account changes. Full StagePS/K4/DET/infiniteCasson remain open.
