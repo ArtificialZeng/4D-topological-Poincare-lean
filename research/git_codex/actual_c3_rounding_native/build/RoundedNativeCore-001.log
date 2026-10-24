@@ -1,0 +1,51 @@
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_native/source/RoundedNativeCore.lean:49:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_native/source/RoundedNativeCore.lean:50:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_native/source/RoundedNativeCore.lean:57:100: error: Tactic `assumption` failed
+
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+eps : ℝ
+he : 0 < eps
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T ((T.children 1) w).fst) := lIsManifold (ieFamily T ((T.children 1) w).fst)
+χ : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient
+  ↑(ieSet T ((T.children 1) w).fst) ∞ :=
+  lChartDiffeo ⋯ (readoutIndex T w hk)
+F : ℝ × ℝ → ℂ × ℂ := shiftedCrease eps (readoutShift T w)
+g : ℝ × ℝ → ↑(ieSet T ((T.children 1) w).fst) := ↑χ.toPartialEquiv ∘ F
+hs : χ.source = fSrc T ((T.children 1) w).fst (readoutIndex T w hk)
+hmem : ∀ x ∈ readoutRect, F x ∈ fSrc T ((T.children 1) w).fst (readoutIndex T w hk)
+x : ℝ × ℝ
+⊢ x ∈ readoutRect
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_native/source/RoundedNativeCore.lean:81:11: error(lean.unknownIdentifier): Unknown identifier `ActualThirdCoreTrack.chart_derivative_injective`
+'Poincare4D.ActualC3RoundingNative.roundedNativeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
