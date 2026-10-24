@@ -1,3 +1,11 @@
+# Current original full-track / orientation split — 2026-10-24T09:29:16.945925+00:00
+
+- Root original boundary/collar derivative proof37b7c8145 +61aaf4c9f, handofffd0b86355 AUTHOR_VERIFIED. Next global original oriented seam and controlled finite generic cap inputs; avoid duplicating tail-control author.
+- Claude-Q paired-cap proofe68dc8c79/f6589ed31 complete. Current CL-ACTUAL-C3-FULL-TRACK-CONTROL80467249c ACTUALLY_RUNNING Message134/GitACK3e81ad6bb, exclusive actual_c3_full_track_control. Original ambient compact tail endpoint retained in BlockUnion. No new model.
+- Full original theorem OPEN; preserve all WIP/history. Author candidates usable, mathematical milestone review remains scoped.
+
+---
+
 # Actual current proof split — 2026-10-24T09:18:54.080843+00:00
 
 - Codex root: existing actual_original_c3_transverse_assembly; original boundary marking derivative / outward orientation / literal child-core seam. Actual source target being compiled. No new model.

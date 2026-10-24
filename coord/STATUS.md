@@ -1,3 +1,12 @@
+# Original source orientation and SAME C3 paired-cap ledger closed — 2026-10-24T09:29:16.945925+00:00
+
+- Codex proof37b7c8145 (freeze8ae6f8481) computes the ORIGINAL child-circle derivative γ′=ω i γ with ω>0 and det[γ,γ′]=ωR²>0, plus literal time-zero C3/core seam. Proof61aaf4c9f (freeze4c6aca1f5) computes actual outward collar F(t,r)=(1+t)γ(r), positive determinant (1+t)ωR² for t>-1 and exact norm/boundary restriction. Handofffd0b86355. Eight final435 receipts exit0/zero warnings across both continuations; final cumulative ALL64/private0/generated25/closure89847/std3/safety/exact raw PASS. AUTHOR_VERIFIED, independent semantics pending. No global oriented smooth seam inferred.
+- Claude-Q proofe68dc8c79/handofff6589ed31/freeze132a82f2a closes the SAME original truncated-C3 cap ledger: actual cap rank/collar/two formulas, CapPairPathsNull, fixed-point-free reflection pairing and source-parameter-preserving cap-incidence homeomorphism; old native unit/ledger retained. Four author435 receipts exit0/zero warnings, ALL16/std3/closure90918/retention. Root read Main/report and observed receipts, no duplicate daily build or claim of completed independent semantics.
+- Immediate successor CL-ACTUAL-C3-FULL-TRACK-CONTROL specified80467249c and ACTUALLY sent in existing Message134; empty composer/new running verified; GitACK3e81ad6bb. Exact original tail [1/4,1] compact image in BlockUnion, uniform annulus avoidance and SAME-sphere tail consumer. Exclusive actual_c3_full_track_control; no new model/provider fallback.
+- Remaining: global oriented seam, generic finite cap positioning, other ramified cores, prescribed embedded framed Whitney disks/DET, infinite Casson/controlled shrinking, actual unconditional handle cancellation/product/smoothing. Original theorem OPEN; no defensible percentage increment from module count. These engineering gaps are not evidence against Freedman's theorem.
+
+---
+
 # SAME original C3 cap pairing and original boundary orientation — 2026-10-24T09:18:54.080843+00:00
 
 - Earlier assembly5478f334b has independent Claude review3bebe8621/handoffd5d539c42: Q1–Q3 PASS_WITH_SCOPE, no defect. Root f207bd4d5 explicitly restricts the full non-cap ledger to original TRUNCATED source t≤1/4. Native unit8f2e2d618 remains author verified, not silently included in that review.
