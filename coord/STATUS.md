@@ -1,3 +1,12 @@
+# Actual paired-cap loops closed; original complement pi1 closed by author — 2026-10-24T07:37:34.630331+00:00
+
+- Codex proof4cd24e9cf / handoff f4b14dd24 closes original-data twoLiftWhitneyLoopTarget (freeze445fa7f57) and SAME opposing-sphere strengthening twoLiftOpposingWhitneyTarget (freezea87fedb13). Every source path q -> capReflect q for a closed deep-cap point maps to a null loop in the SAME ieSet. Explicit lower/reflected-upper lifts, original torus longitude nullity and source-sphere simple connectivity supply the proof. ONE witness also retains complete opposing incidence, native transversality and signed caps. Ten final official435 receipts zero warnings; ALL195/private0/generated61/closure90662/std3/raw/safety PASS. Author verified, independent semantics pending.
+- This does NOT construct embedded framed Whitney disks or perturb coincident caps to finite generic position. Original C3 input instantiation, unit sign, controlled perturbation/group labels, infinite Casson/shrinking/DET, actual unconditional cancellation/product/smoothing remain OPEN. No overall percentage increase inferred.
+- Claude-Q proof17558d6d8 / report83d3233ed / handoff2d1df27fb closes its EXACT frozen lowSpineComplementPi1Target at every basepoint (original T3-C12 -> T3-C1 actual inclusion), including injectivity and nonemptiness. Author evidence14 official435 receipts zero warnings, ALL388/std3; independent semantic acceptance pending. No free basis, reembedding4.2-5.1 or DET claimed.
+- Existing Claude session actually started Message120 on bounded root opposing/transverse milestone review and original C3 exact-input identification under shared0fd4a1237; input cleared, Working observed, Git ACK738d87a37. No new model, duplicate writer or provider/account fallback. Root continues direct mathematics; all WIP preserved.
+
+---
+
 # Same actual opposing map: full incidence and native transversality — 2026-10-24T07:09:40.221565+00:00
 
 - Codex AUTHOR_VERIFIED full actual opposing-map ledger cbcec10a7 / handoff04a3e4944, then native SAME sphere/f transversality509f08e1e / handoff4e673f63b. Target0ebf66974; six final official435 receipts zero warnings, ALL134/private0/generated34/closure89543/std3/raw/safety. Exact original torus/f transversality and original single torus hit remain explicit inputs; the target does not assume new-sphere transversality. One sphere witness retains the entire incidence ledger and signed cap data.
