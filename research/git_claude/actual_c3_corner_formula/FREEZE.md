@@ -11,3 +11,14 @@
   - `r ≥ 1/8`: the start radii are `(1/8, r)` and the time-`t` radii `((1-t)/8, (1+t) r - t/4)`, root's `trackRadii`.
   - Both agree with `cornerRadii`; at `r = 1/8` both give `((1-t)/8, (1-t)/8)`. No contradiction was found.
 - **Stage 2** (one-sided derivatives at `t = 1/8`) will be frozen separately, before its proof.
+
+## Stage 2 freeze (after the Stage 1 proof `7dddb35fb`)
+
+- `source/CornerStage2Target.lean`: built into `build/CornerStage2Target-001.json`, exit 0, zero warnings, std3. It is byte-identical to probe run `008`. Committed BEFORE its proof.
+- **`physicalCornerTarget`.**
+  - Left and right `HasDerivWithinAt` of the displayed physical curve at `r = 1/8`, on `Iic`/`Ici`.
+  - Both velocities are nonzero and not proportional.
+  - `¬ DifferentiableAt`.
+  - The Stage 1 link: the ORIGINAL track at `t = 1/8` realizes the physical curve on `0 < r < 1/4`.
+- **`nativeCornerTarget`.** There are an `ieFamily` index `i` and a constant `c` such that, near `r = 1/8`, the ORIGINAL map `nativeCurve r = truncC3Map (Sum.inr (1/8, radialSource r))` equals the literal chart value `fMap i (physicalCurve r + c)`. Also `¬ MDifferentiableAt 𝓘(ℝ, ℝ) JFour (nativeCurve T w) (1/8)`.
+- **Scope.** No claim about smooth reparametrizations, immersions, rounding or Freedman.
