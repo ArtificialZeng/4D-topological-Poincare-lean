@@ -1,0 +1,23 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryOrientationTarget : Prop :=
+(∀ (m : ℕ) (negative : Bool) (r : ℝ),
+    HasDerivAt (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative)
+        (↑(Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundarySpeed negative) * Complex.I *
+          Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+        r ∧
+      Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+            (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+            (deriv (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative) r) =
+          Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundarySpeed negative *
+            Poincare4D.FiniteKinkPorts.outerRadius m ^ 2 ∧
+        0 <
+          Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+            (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative r)
+            (deriv (Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative) r)) ∧
+  ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+    (r : ℝ),
+    let z :=
+      Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w)
+        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) r;
+    Poincare4D.ActualThirdCoreTrack.thirdCoreTrack T w 0 z =
+      (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+        ((Poincare4D.FiniteKinkCore.coreDisk (T.sign 2 w)) ⟨↑z, ⋯⟩)
