@@ -1,0 +1,58 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_finite_chart_isotopy
+M.lean:114:32: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨_a ↑p, ⋯⟩ = ↑⟨(h 1) ↑p, ⋯⟩
+Error: Application type mismatch: The argument
+  hmem t p
+has type
+  (h t) ↑p ∈ sourceSet i
+but is expected to have type
+  _a ↑p ∈ sourceSet i
+in the application
+  ⟨_a ↑p, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+n : ℕ
+sign : Fin n → Bool
+i : ChartIndex n
+K : Set Ambient
+hK : IsCompact K
+hKs : K ⊆ sourceSet i
+h : ℝ → Ambient ≃ₜ Ambient
+hfix : ∀ (t : ℝ), ∀ x ∉ K, (h t) x = x
+hc : Continuous fun p => (h p.1) p.2
+hci : Continuous fun p => (h p.1).symm p.2
+h0 : h 0 = Homeomorph.refl Ambient
+e : ℝ → ↑(sourceSet i) ≃ₜ ↑(sourceSet i) := fun t => ActualFiniteChartSupportedExtensionProof.restrict i hKs (h t) ⋯
+hK' : IsCompact (Subtype.val ⁻¹' K)
+hemb : IsOpenEmbedding (chartMap sign i)
+hfixY : ∀ (t : ℝ), ∀ y ∉ Subtype.val ⁻¹' K, (e t) y = y
+he : Continuous fun p => (e p.1) p.2
+heinv : Continuous fun p => (e p.1).symm p.2
+H : ℝ → FiniteKinkPlumbing.Space sign ≃ₜ FiniteKinkPlumbing.Space sign
+hH : ∀ (t : ℝ) (y : ↑(sourceSet i)), (H t) (chartMap sign i y) = chartMap sign i ((e t) y)
+hHfix : ∀ (t : ℝ), ∀ x ∉ chartMap sign i '' Subtype.val ⁻¹' K, (H t) x = x
+hHc : Continuous fun p => (H p.1) p.2
+hHinv : Continuous fun p => (H p.1).symm p.2
+hHrefl : ∀ (t : ℝ), e t = Homeomorph.refl ↑(sourceSet i) → H t = Homeomorph.refl (FiniteKinkPlumbing.Space sign)
+hmem : ∀ (t : ℝ) (p : ↑(sourceSet i)), (h t) ↑p ∈ sourceSet i
+hmem' : ∀ (t : ℝ) (p : ↑(sourceSet i)), (h t).symm ↑p ∈ sourceSet i
+hmark : ∀ (t : ℝ) (p : ↑(sourceSet i)), (H t) (chartMap sign i p) = chartMap sign i ⟨(h t) ↑p, ⋯⟩
+himgc : IsCompact (chartMap sign i '' Subtype.val ⁻¹' K)
+hbd : ∀ x ∈ FiniteKinkBoundary.boundarySet sign, x ∉ chartMap sign i '' Subtype.val ⁻¹' K
+hoff : ∀ (t : ℝ), ∀ x ∉ chartMap sign i '' Subtype.val ⁻¹' K, (H t) x = x ∧ (H t).symm x = x
+himg :
+  ∀ (t : ℝ),
+    ∀ A ⊆ sourceSet i, ⇑(H t) '' chartMap sign i '' Subtype.val ⁻¹' A = chartMap sign i '' Subtype.val ⁻¹' ⇑(h t) '' A
+hstat : ∀ (t : ℝ), 1 ≤ t → h t = h 1
+t : ℝ
+ht : 1 ≤ t
+p : ↑(sourceSet i)
+⊢ ↑⟨(h t) ↑p, ⋯⟩ = ↑⟨(h 1) ↑p, ⋯⟩
+'Poincare4D.ActualFiniteChartIsotopyProof.finiteChartIsotopyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.20GB time=3.3s

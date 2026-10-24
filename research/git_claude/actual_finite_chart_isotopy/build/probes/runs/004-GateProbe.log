@@ -1,0 +1,38 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_finite_chart_isotopy
+'Poincare4D.ActualFiniteChartIsotopyProof.finiteChartIsotopyTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+AUDIT	GateChartIsotopy	Poincare4D.ActualFiniteChartIsotopyGate.gate_finiteChartIsotopy	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ChartIsotopy	Poincare4D.ActualFiniteChartIsotopyProof.isotopy	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ChartIsotopyTarget	Poincare4D.ActualFiniteChartIsotopyNext.finiteChartIsotopyTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ChartIsotopy	Poincare4D.ActualFiniteChartIsotopyProof.restrict_symm_coe	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ChartIsotopyRaw	Poincare4D.ActualFiniteChartIsotopyNext.exactRaw	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	ChartIsotopy	Poincare4D.ActualFiniteChartIsotopyProof.finiteChartIsotopyTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	ChartIsotopyTarget	1
+MODULE	ChartIsotopyRaw	1
+MODULE	ChartIsotopy	3
+MODULE	GateChartIsotopy	1
+IMPORTED-SEALED	ChartSupportedExtension
+IMPORTED-SEALED	ChartSupportedExtensionTarget
+IMPORTS	canonical + my sealed ChartSupportedExtension only
+NOT-IMPORTED	SupportedTranslationMain
+NOT-IMPORTED	SupportedTranslationCore
+NOT-IMPORTED	SupportedTranslationTarget
+NOT-IMPORTED	FiniteInteriorSmoothMain
+NOT-IMPORTED	GateChartSupportedExtension
+USES	DifferentialGeometry.Topology.exists_homeomorph_extension_family_of_isOpenEmbedding
+USES	Poincare4D.ActualFiniteChartSupportedExtensionProof.restrict
+USES	Poincare4D.ActualFiniteChartSupportedExtensionProof.preserve_iff
+USES	Poincare4D.ActualFiniteChartSupportedExtensionProof.isCompact_preimage
+USES	Poincare4D.FiniteOrientationTransitions.chartMap
+USES	Poincare4D.FiniteOrientationTransitions.isOpenEmbedding_chartMap
+USES	Poincare4D.FiniteOrientationTransitions.chartMap_not_mem_boundary
+USES	Poincare4D.FiniteKinkBoundary.boundarySet
+USES	Topology.IsInducing.subtypeVal
+USES	closure_minimal
+TARGET-COLLARING	0	all via canonical nodeBlock
+COLLARING-UPSTREAM	0	all via canonical nodeBlock; owned direct refs: 0
+CLOSURE	17519	core-implemented_by	4
+COUNT	6	private	0	generated	0
+STD3	#[propext, Classical.choice, Quot.sound]
+### exit=0 reason=None peak=3.56GB time=6.6s
