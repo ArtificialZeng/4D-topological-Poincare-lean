@@ -1,0 +1,7 @@
+# CX-RESUME-C3-RADIUS-HOMEOMORPH
+
+Owner Codex subagent, independent branch agent/codex-3 /Users/zeng/Lean4D-worktrees/codex-3. Exclusive new scope research/git_codex/actual_c3_corner_radius_homeomorph/. Read only Claude corner source CornerTarget.lean at 4d30e5cf3 / final d0f565b1d and its existing environment builder. Source: original formula in Freedman C3, pp385/388; mathematics of source coordinates, not claiming global immersed surface.
+
+Freeze a precise Lean target (before proving) for cornerRadii from Poincare4D.ActualC3CornerFormula, no redefinition of this map. Domain D={(t,r):0<t ∧ t<1/4 ∧ 0<r ∧ r<1/4}; image E={(a,b):3/32<min a b ∧ min a b<1/8 ∧ max a b<1/4}. inverse y=(1-8*min y.1 y.2, 1/8+(y.2-y.1)/(2-8*min y.1 y.2)). Prove exact mutually inverse maps D↔E, both open, nonempty at t=r=1/8, and actual homeomorphism D ≃ₜ E with forward value cornerRadii and inverse value inverse. Include r=1/8. Consumer root actual_c3_corner_source_chart needs a genuine chart across the original parameter corner. No smoothness claimed for cornerRadii in original coordinates. Preserve originals and global source geometry.
+
+Use pinned existing build.py copied into own environment; own objects first then existing Claude corner objects. Freeze and commit Target001 then Core/Main/Audit. No sorry/new axioms/unsafe; #print axioms and appropriate strict gate. Report exact scope, build results and commit; no push. Can commit solely own scope, do not touch other worktrees.

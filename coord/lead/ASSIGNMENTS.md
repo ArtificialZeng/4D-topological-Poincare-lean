@@ -1,3 +1,9 @@
+# Explicitly resumed — 2026-10-24T15:14:36.174766+00:00
+
+Current authority: coord/resumptions/20261024/RESUME.md. Exact new tasks CX-RESUME-C3-RADIUS-HOMEOMORPH, CL-RESUME-C3-NATIVE-RADIUS-READOUT, CX-RESUME-C3-SOURCE-CHART are scoped; initial delivery/ACK pending, not claimed running. Frozen checkpoint untouched. Legacy queue stays held.
+
+---
+
 # 已暂停并冻结最后一轮 — 2026-10-24
 
 用户明确要求停止，等待未来模型。不得从下方旧记录恢复任务或启动模型。入口：`docs/FROZEN_CHECKPOINT_20261024.md`；控制：`coord/STOP_AFTER_CURRENT.json`。

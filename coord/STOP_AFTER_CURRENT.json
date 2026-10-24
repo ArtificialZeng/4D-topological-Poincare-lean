@@ -1,9 +1,9 @@
 {
   "schema": "freedman4d/stop-after-current/v1",
   "authority": "Direct human instruction: complete current last task, freeze checkpoint and stop; wait for future stronger models.",
-  "mode": "PAUSED",
-  "no_new_proof_tasks": true,
-  "no_new_model_calls": true,
+  "mode": "RESUMED_BY_EXPLICIT_HUMAN",
+  "no_new_proof_tasks": false,
+  "no_new_model_calls": false,
   "codex": {
     "last_proof": "c2c567daf",
     "handoff": "ce0899257",
@@ -34,5 +34,8 @@
     "configuration_preserved": true,
     "scheduler_enabled": false
   },
-  "checkpoint_document": "docs/FROZEN_CHECKPOINT_20261024.md"
+  "checkpoint_document": "docs/FROZEN_CHECKPOINT_20261024.md",
+  "resumed_at": "2026-10-24T15:14:36.174766+00:00",
+  "resume_authority": "Direct human: 恢复吧，还是完成原定理的全盘lean形式化",
+  "historical_pause_fields_below_not_current": true
 }
