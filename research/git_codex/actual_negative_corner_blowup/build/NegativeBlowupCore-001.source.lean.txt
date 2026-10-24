@@ -1,0 +1,67 @@
+import NegativeBlowupTarget
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualNegativeCornerBlowup
+open Set Function
+open scoped ContDiff
+open ThreeStageSmoothAtlas
+
+lemma polar_sq (R A : ℝ) : (R*Real.cos A)^2+(R*Real.sin A)^2=R^2 := by
+  linear_combination R^2 * Real.sin_sq_add_cos_sq A
+
+lemma inverse_u (d σ θ : ℝ) :
+    θ+σ-smoothGraph d (θ-σ) =
+      2*θ-2*Real.pi-Real.sqrt ((θ-σ-Real.pi/2)^2+d^2)+
+        Real.sqrt ((θ-σ-3*Real.pi/2)^2+d^2) := by
+  unfold smoothGraph smoothMax
+  ring
+
+lemma blowup_inverse_u (inner right : Bool) (R A : ℝ) (hR : 0≤R) :
+    (phaseSigma inner right R A).2+(phaseSigma inner right R A).1-
+      smoothGraph (R*Real.sin A)
+        ((phaseSigma inner right R A).2-(phaseSigma inner right R A).1) =
+      blowupU inner right R A := by
+  rw [inverse_u]
+  have hp := polar_sq R A
+  have hsq : Real.sqrt (R^2)=R := Real.sqrt_sq hR
+  cases inner <;> cases right <;> simp only [phaseSigma, blowupU, Bool.false_eq_true, ite_false, ite_true, Prod.fst, Prod.snd]
+  · have h1 : (Real.pi/2-R*Real.cos A-Real.pi/2)^2+(R*Real.sin A)^2=R^2 := by nlinarith [hp]
+    have h2 : (Real.pi/2-R*Real.cos A-3*Real.pi/2)^2+(R*Real.sin A)^2=
+        Real.pi^2+2*Real.pi*R*Real.cos A+R^2 := by nlinarith [hp]
+    rw [h1,h2,hsq]
+    ring
+  · have h1 : (3*Real.pi/2- -R*Real.cos A-Real.pi/2)^2+(R*Real.sin A)^2=
+        Real.pi^2+2*Real.pi*R*Real.cos A+R^2 := by nlinarith [hp]
+    have h2 : (3*Real.pi/2- -R*Real.cos A-3*Real.pi/2)^2+(R*Real.sin A)^2=R^2 := by nlinarith [hp]
+    rw [h1,h2,hsq]
+    ring
+  · have h1 : (Real.pi/2+R*Real.cos A-0-Real.pi/2)^2+(R*Real.sin A)^2=R^2 := by nlinarith [hp]
+    have h2 : (Real.pi/2+R*Real.cos A-0-3*Real.pi/2)^2+(R*Real.sin A)^2=
+        Real.pi^2-2*Real.pi*R*Real.cos A+R^2 := by nlinarith [hp]
+    rw [h1,h2,hsq]
+    ring
+  · have h1 : (3*Real.pi/2-R*Real.cos A-0-Real.pi/2)^2+(R*Real.sin A)^2=
+        Real.pi^2-2*Real.pi*R*Real.cos A+R^2 := by nlinarith [hp]
+    have h2 : (3*Real.pi/2-R*Real.cos A-0-3*Real.pi/2)^2+(R*Real.sin A)^2=R^2 := by nlinarith [hp]
+    rw [h1,h2,hsq]
+    ring
+
+lemma blowup_inverse (inner right : Bool) (R A : ℝ) (hR : 0≤R) :
+    collarBaseInv true (R*Real.sin A) (phaseSigma inner right R A)=
+      blowupBase inner right (R,A) := by
+  simp only [collarBaseInv,ite_true,blowupBase,Prod.fst,Prod.snd]
+  rw [blowup_inverse_u inner right R A hR]
+
+lemma blowup_forward (inner right : Bool) (R A : ℝ) (hR : 0≤R) :
+    collarBase true (R*Real.sin A) (blowupBase inner right (R,A))=
+      phaseSigma inner right R A := by
+  rw [← blowup_inverse inner right R A hR]
+  exact collarBase_baseInv true _ _
+
+lemma blowup_zero (inner right : Bool) (A : ℝ) :
+    blowupBase inner right (0,A)=(if right then 3*Real.pi/2 else Real.pi/2,0) := by
+  have hp : Real.sqrt (Real.pi^2)=Real.pi := Real.sqrt_sq Real.pi_pos.le
+  cases inner <;> cases right <;>
+    simp [blowupBase,phaseSigma,blowupU,hp]
+
+end Poincare4D.ActualNegativeCornerBlowup
