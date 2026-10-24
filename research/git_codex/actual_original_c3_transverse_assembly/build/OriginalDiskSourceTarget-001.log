@@ -1,0 +1,28 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskSourceTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  Topology.IsQuotientMap (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w) ∧
+    (∀
+        (x y :
+          Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+            Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+        Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w x =
+            Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w y →
+          Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w x =
+            Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w y) ∧
+      (∀
+          (y :
+            Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+              Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+          Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w y =
+              Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+                (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w) ↔
+            y = Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w) ∧
+        ∃ f,
+          Continuous f ∧
+            (∀
+                (x :
+                  Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+                    Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w x) =
+                  Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w x) ∧
+              Set.range f = Set.range (Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w)
