@@ -3,7 +3,7 @@
 - Codex finite multiband assembly SUBMITTED `09707401c` / `61828afbe`, root-body semantic review PASS_WITH_SCOPE `eb83419f8`.
 - Codex relative embedded annular avoidance SUBMITTED `1800e0943` / `a8f322671`, author kernel/axiom verified; new relative semantic review pending.
 - Claude original band embedding SUBMITTED `ec0811eef` / `65b310e3d`, actually consumed. Do not repeat.
-- Claude-Q CL-ACTUAL-NATIVE-ANNULAR-FULL-DISK IN_PROGRESS: contract `579dd741d`, existing Message108 delivered/input cleared/new running turn, actual tube/source/environment reads. Exclusive `research/git_claude/actual_native_annular_full_disk/`. No new model.
+- Claude-Q CL-ACTUAL-NATIVE-ANNULAR-FULL-DISK IN_PROGRESS: contract `579dd741d`, existing Message108 delivered/input cleared/new running turn, actual tube/source/environment reads and exact Git ACK `b7e9161fa`. Exclusive `research/git_claude/actual_native_annular_full_disk/`. No new model.
 - Codex CX-ACTUAL-RELATIVE-ANNULAR-FULL-FEET SPECIFIED, exclusive reserved `research/git_codex/actual_relative_annular_full_feet/`. Exact native target to be frozen after reading Claude's literal full F; no new proof claimed.
 - Preserve all WIP and other author/provider states. Original theorem OPEN.
 
