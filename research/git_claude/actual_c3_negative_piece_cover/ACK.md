@@ -1,0 +1,24 @@
+# ACK: CL-RESUME-C3-NEGATIVE-PIECE-COVER
+
+- Contract: integration `3e16b5e9b`, `coord/lead/tasks/CL-RESUME-C3-NEGATIVE-PIECE-COVER/TASK.md`.
+- Owner: Claude-Q alone. Exclusive NEW scope `research/git_claude/actual_c3_negative_piece_cover/`. My terminal task (`560407abc`/`2aa1c6bf9`) is complete and is not overwritten.
+- No new model, no other author's or source scope touched, no push. Commits use the contract's author identity `Claude proof engineer <claude@local.invalid>` (per-command `-c`, no config change).
+- Consumer: root's `compactCrossDiskFamilyPreparationTarget_holds`. It needs finite families `e i : ℂ → X`, each `ContMDiff IPlane JFour ∞`, with compact `K i`. It does NOT need the whole C3 to be globally smooth, so whole-disk smoothing is not re-proved.
+- Plan: freeze the exact Target001 first, then prove.
+  - For arbitrary `T`, `w`, `hk` (parent sign `true`), with the ORIGINAL `lChartedSpace (ieFamily T (parent w))`: there are `eLeft eRight : ℂ → ieSet T (parent w)`, both globally `ContMDiff IPlane JFour ∞`.
+  - Pointwise labels at the TRUE parameters. For `t ∈ Icc (1/16) (1/4)`, INCLUDING `t₁ = 1/4`, and `r ∈ Icc (31/256) (33/256)`, the ORIGINAL `truncC3Map (Sum.inr ⟨(⟨t, _⟩, radialSource (kinkCount 2 w) true r), _⟩)`:
+    - equals `eLeft (t + r i)` if `r ≤ 1/8`;
+    - equals `eRight (t + r i)` if `r ≥ 1/8`;
+    - both hold at `r = 1/8`.
+  - Old chart: on `K` each piece is the SAME `lChartDiffeo … (readoutIndex T w hk)` applied to the original branch plus `readoutShift T w`.
+  - `K = {z | re z ∈ Icc (1/16) (1/4) ∧ im z ∈ Icc (31/256) (33/256)}` is compact, and the original window image is contained in `eLeft '' K ∪ eRight '' K`.
+- Route (the contract's, adopted after a bound check):
+  - Smooth scalar clamps from `ContDiffBump`: `c(x) = m + ψ(x)(x - m)`. Each is the identity on the closed interval, and its range lies in the open buffer `(3/64, 17/64)` for `t` and `|r - 1/8| < 1/192` for `r`.
+  - These feed the ORIGINAL left branch `((1-t)/8 • e^{i(3π/2 + r - 1/8)}, same)` and right branch `((1-t)/8 • e^{i3π/2}, ((1-t)/8 + (1+t)(r - 1/8)) • e^{i3π/2})`, then the actual chart.
+  - Root's `leftPortOffSpineTarget_holds` supplies the chart source globally.
+  - The readout uses my all-`t` `negativeCornerTarget_holds` on the whole compact time interval. The old `t < 3/16` readout and the `t < 1/4` source chart are not used.
+- **Bound check before freezing.**
+  - First coordinates: `(1-t)/8 ∈ (47/512, 61/512)`.
+  - Second right coordinate: separate extremes do NOT suffice, since `61/512 + (81/64)(1/192) > 1/8`. Jointly, `(1-t)/8 + (1+t)d < 1/8` iff `(1+t)d < t/8`, which holds for `|d| < 1/192` because `t > 3/64 > 1/23`. And it is `> 0` because `t < 23/25`.
+  - So the contract's buffer constants are CORRECT as stated, and nothing needs changing.
+- Not claimed: global C3 smoothness; the remaining angular pieces and child disks; cap general position; finiteness of source pairs; genericity; the full theorem.
