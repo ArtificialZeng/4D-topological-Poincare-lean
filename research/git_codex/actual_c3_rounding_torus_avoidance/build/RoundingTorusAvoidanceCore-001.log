@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/source/RoundingTorusAvoidanceCore.lean:41:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/source/RoundingTorusAvoidanceCore.lean:51:6: error: Type mismatch: After simplification, term
+  LT.lt.trans hn.left.right
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 8)))
+      (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+        (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 2)))
+        (Mathlib.Meta.NormNum.isNNRat_div
+          (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+            (Mathlib.Meta.NormNum.isNNRat_inv_pos
+              (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+            (Eq.refl (Nat.mul 1 1)) (Eq.refl 4)))
+        (Eq.refl (Nat.mul 2 1)) (Eq.refl 4))
+      (Eq.refl true))
+ has type
+  ‖(ActualC3SmoothCrease.creaseMap (fun q => ActualC3VariableWidth.smoothMax (ActualC3VariableWidth.width s x.1, q))
+          x).1‖ <
+    2 * 4⁻¹
+but is expected to have type
+  ‖(H (s, x)).1‖ < 2⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/source/RoundingTorusAvoidanceCore.lean:53:6: error: Type mismatch: After simplification, term
+  hn.right.right
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(ActualC3SmoothCrease.creaseMap (fun q => ActualC3VariableWidth.smoothMax (ActualC3VariableWidth.width s x.1, q))
+          x).2‖
+    8⁻¹
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(H (s, x)).2‖ 8⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/source/RoundingTorusAvoidanceCore.lean:55:4: error: Type mismatch: After simplification, term
+  LT.lt.trans hn.left.right
+    (Mathlib.Meta.NormNum.isNNRat_lt_true
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 8))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 8)))
+      (Mathlib.Meta.NormNum.isNNRat_div
+        (Mathlib.Meta.NormNum.isNNRat_mul (Eq.refl HMul.hMul)
+          (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+          (Mathlib.Meta.NormNum.isNNRat_inv_pos
+            (Mathlib.Meta.NormNum.IsNat.to_isNNRat (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 4))))
+          (Eq.refl (Nat.mul 1 1)) (Eq.refl 4)))
+      (Eq.refl true))
+ has type
+  @LT.lt ℝ Real.instPreorder.toLT
+    ‖(ActualC3SmoothCrease.creaseMap (fun q => ActualC3VariableWidth.smoothMax (ActualC3VariableWidth.width s x.1, q))
+          x).1‖
+    4⁻¹
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(H (s, x)).1‖ 4⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_rounding_torus_avoidance/source/RoundingTorusAvoidanceCore.lean:61:2: error: Type mismatch: After simplification, term
+  hn.right.right
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(ActualC3SmoothCrease.creaseMap (fun q => ActualC3VariableWidth.smoothMax (ActualC3VariableWidth.width s x.1, q))
+          x).2‖
+    8⁻¹
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(H (s, x)).2‖ 8⁻¹
+'Poincare4D.ActualC3RoundingTorusAvoidance.roundingTorusAvoidanceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
