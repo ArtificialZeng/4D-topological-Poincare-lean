@@ -1,3 +1,15 @@
+## Exact C3 junction leaf and SAME-sphere consumer — 2026-10-24T19:21:42.716260+00:00
+
+Root original full-C3 compactness ec83a724a/handoff00c40fd1c is source-integrated988769a05; scoped independent review37794d446 PASS_WITH_EXPLICIT_JUNCTION_INPUT integrated2cc403d33. Whole positive cylinder9405f4a1d, negative zero9d0e6fa6a and Claude outside71c98891c are actual suppliers. Root exact original SAME-sphere consumer2f007c30b/handoff238b1f6d9 source-integratedfb97b36aa/9119196be; four final official zero-warning receipts, ALL30/std3/safe closure92928. It retains the full original cap/sphere/ledger/native transverse retained point; one full junction input is still explicit.
+
+Codex2 actual open IFT graph, polar readout, finite compact angular cover and full two-sided assembly01c10ea2d/handoff611d5f51e source-integrated (see Git); ALL91/std3. Its only remaining input is junctionLocalInverseTarget, exact freeze957e7cdf6. Claude-Q genuinely ACK49faee1c7/freeze3ea4e5517, existing UI Message168 confirmed running, has checked all four sign/junction phase formulas and is proving actual local inverse (not duplicated). Root/Codex2 await this concrete producer for unconditional final consumers; no original-theorem completion.
+
+NEXT source review6fdf0e998 identifies the genuine next geometry: reflected SAME cap endpoints have identical ambient images, so one common ambient isotopy cannot separate them. Existing SAME twoLift signed-pair proof is already consumed; do not redo sign algebra. Original extra-hit branch control and source-supported distinct cap modifications remain. Codex4 task3fc1822e5 actually ACKed and writing finite fixed-curve avoidance retaining cap genericity/open control. Codex3 separately inspects the shortest faithful relative whole-immersion route using existing original C3 continuous disk and protected native germ; this is specification work, not new proof credit.
+
+Legacy queues remain held; no duplicate model calls, unchanged full rebuilds, public push or WIP deletion. Full prescribed Whitney/DET, infinite Casson/controlled shrinking, unconditional actual cancellation/SAME-W product/smoothing and original theorem remain open. No reliable new whole-project percentage inferred.
+
+---
+
 ## Original negative planes and full C3 compactness assembly — 2026-10-24T18:57:16.239058+00:00
 
 Root negative collar four polar inverses/global smooth planes3de376271/handoff139248326 source-integratedb6f8634ac/b0c12cdf6. Seven final official435 zero warnings; ALL43/std3/exact targets/safety. Actual original crossParent formula and timezero values, no cover assumed. Codex4 consuming this for negative local zero cover. Codex2 endpoint finite compact cover and parameter-IFT leaf386b301c4/handoff267db22cd source-integratedf7289981a/4c183ab01; full junction neighborhood still open.
