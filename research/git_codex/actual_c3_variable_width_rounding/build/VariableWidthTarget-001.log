@@ -1,0 +1,22 @@
+def Poincare4D.ActualC3VariableWidth.variableWidthScalarTarget : Prop :=
+Continuous Poincare4D.ActualC3VariableWidth.smoothMax ∧
+  (∀ (q : ℝ), Poincare4D.ActualC3VariableWidth.smoothMax (0, q) = max q 0) ∧
+    (∀ (e q : ℝ), max e 0 ≤ |q| → Poincare4D.ActualC3VariableWidth.smoothMax (e, q) = max q 0) ∧
+      (∀ (e q : ℝ), |Poincare4D.ActualC3VariableWidth.smoothMax (e, q) - max q 0| ≤ 2 * max e 0) ∧
+        (∀ (e q : ℝ), |Poincare4D.ActualC3VariableWidth.smoothMax (e, q)| ≤ |q|) ∧
+          ∀ (p : ℝ × ℝ), 0 < p.1 → ContDiffAt ℝ (↑⊤) Poincare4D.ActualC3VariableWidth.smoothMax p
+def Poincare4D.ActualC3VariableWidth.variableWidthRoundingTarget : Prop :=
+Continuous Poincare4D.ActualC3VariableWidth.H ∧
+  (∀ (x : ℝ × ℝ),
+      Poincare4D.ActualC3VariableWidth.H (0, x) = Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+    (∀ (s : ↑unitInterval),
+        ∀ x ∉ Poincare4D.ActualC3SupportedRounding.K,
+          Poincare4D.ActualC3VariableWidth.H (s, x) = Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+      (∀ (s : ↑unitInterval) (t q : ℝ),
+          |Poincare4D.ActualC3VariableWidth.smoothMax (Poincare4D.ActualC3VariableWidth.width s t, q)| ≤ |q|) ∧
+        ∀ (x : ℝ × ℝ),
+          5 / 64 < x.1 →
+            x.1 < 11 / 64 →
+              ContDiffAt ℝ (↑⊤) (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x ∧
+                DifferentiableAt ℝ (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x ∧
+                  Function.Injective ⇑(fderiv ℝ (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x)
