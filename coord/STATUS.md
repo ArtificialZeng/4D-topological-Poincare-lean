@@ -1,3 +1,13 @@
+# Same original normal-disk NATIVE transversality closed — 2026-10-24T06:44:09.801274+00:00
+
+Codex proof2b1df09d6 / handoff71b4d4bdf (freeze fba2900dc) closes twoLiftNormalTransverseTarget_holds. From ONE original corrected native sphere, every original radial normal disk has the same unique non-cap intersection and the actual two mfderiv maps form a continuous linear equivalence onto the ambient four-dimensional tangent space. Actual chart-radius germ proof supplies DR DS=0, DR DN=2id; native immersion and dimensions finish. No transverse-success premise; not inferred from unique incidence. Seven final official435 receipts zero warnings; combined ALL98/private0/generated24/closure89505/std3/raw/safety PASS. Independent new-continuation semantic acceptance pending.
+
+Still OPEN: required oriented coefficient, ACTUAL opposing-surface straightening (literal radial disk is not assumed to equal it), finite/group-labelled ledger/Whitney loops, prescribed framing/embedded Whitney/DET, infinite Casson/shrinking, unconditional actual cancellation/product/smoothing. Full original theorem incomplete; no global percentage increase inferred. Report codex-desk/research/git_codex/actual_phase_lift_compression_repair/NATIVE_TRANSVERSE_REPORT.md.
+
+Claude-Q existing Message118 genuinely active: new CollarInjTarget.lean created, probe reported clean/std3, official target freeze build running; original injectivity NOT yet closed. Existing surjectivity16cd1c460 retained. No new model/duplicate writer/provider fallback; all WIP preserved. Previous import-closure comparison was author's choice; use its now-passed result without repeating a whole-library scan for each leaf.
+
+---
+
 # Original normal-disk incidence closed on corrected sphere — 2026-10-24T06:22:25.317031+00:00
 
 Codex proof767c19204 / handoffc7f4c5892 (freeze74b794170) closes twoLiftNormalDiskTarget_holds: ONE original native smooth immersed sphere, arbitrary collar bound and same signed caps; for every original u, ALL non-cap incidences with the literal original radial normal disk chart((1+s)u,-(1+t)beta) satisfy exactly q=p,s=t=0, and conversely. Four new final official435 receipts001 zero warnings; combined ALL72/private0/generated17/closure89461/std3/raw/safety PASS. This strengthens unique torus-point91cd0734a. It does NOT assert that an arbitrary actual opposing surface is already straightened or that a unique intersection is transverse. Native transverse sign and actual opposing-surface/finite/group-labelled Whitney data remain OPEN.
