@@ -1,3 +1,13 @@
+## Original cap general position and collared finite hits — 2026-10-24T18:08:38.340187+00:00
+
+Root01e998a29/15c6a257a (handoffe0b9b2c8c) supplies original-tree generic cap and whole actual C3 collar avoidance, no cap/genericity/avoidance premise. Author official435/std3 exact raw accepted as development candidate. Codex3 opencontrol018ade847 and whole-disk collared finitehits286ffc35e source-integratedd4c9cb0b5/0deb7c2cc; new original actual instantiationd499748e6/514d0081d author-verified, retaining SAME preparedCap and all original labels. Only remaining input there is full original C3 finite smooth compact plane-image cover.
+
+Claude negative actual window two-piececoverde694c27b source-integratede5f09ff8c, all77/std3. Current CLAUDE task CL-RESUME-CHILD-COMPACT-PIECE-COVER7b7414152 actually SENT existing Message160, composer empty/Working, Git ACK to verify. Codex3 CX-RESUME-SAME-PREPARED-CAP-TWO-LIFT47b2444fc actually ACKed: rebuild old sphere with SAME preparedCap, no fresh cap selection. Codex4 CX-RESUME-CHILD-BOUNDARY-PIECE-COVER7a88add2b ACK/freeze cfdd28a08, original whole child collar only; worktree tracked clean/no old PID checked before allocation. Root new actual_local_track_branch_readout proves original positive-time local arc all signs in true parent port charts. Four distinct author scopes, no overlaps.
+
+Whole original C3 cover still needs remaining cylinder/seam geometry; prescribed embedded Whitney/DET, infinite Casson/shrinking, unconditional cancellation/SAME-W product/smoothing remain open. No original theorem completion or numerical completion increment. Frozen checkpoint preserved. Legacy queues remain held, current work follows exact resumed contracts.
+
+---
+
 ## Original incidence closed; actual finite cap preparation — 2026-10-24T17:45:31.409224+00:00
 
 Root22cfcabaf and Codex3cbf9d065d are source-integrated71c9ab308/1a2caed01; independent L2 PASS_WITH_SCOPE recorded in coord/milestones/L2-ACTUAL-VARIABLE-ORIGINAL-INCIDENCE-20261025. SAME original homotopy retains all-time original unique torus intersection and local germ. Claude terminal negative boundary560407abc/handoff2aa1c6bf9 source-integratedf81f771eb/6d2dcacd3; exact original boundary nonsmoothness is a parameterization fact, not a counterexample to original theorem.
