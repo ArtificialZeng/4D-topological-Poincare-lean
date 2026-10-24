@@ -1,0 +1,22 @@
+theorem exists_actual_boundary_band_map
+    {H N : Type*} [TopologicalSpace H] [TopologicalSpace N] [ChartedSpace H N]
+    {I : ModelWithCorners ℝ Plane H}
+    (f : N → FourSpace) (hf : IsClosedMap f)
+    (a : PartialDiffeomorph I 𝓘(ℝ,Plane) N Plane ∞)
+    {δ χ S : Plane → FourSpace}
+    (hδ : ContDiff ℝ ∞ δ) (hχ : ContDiff ℝ ∞ χ) (hS : ContDiff ℝ ∞ S)
+    (hmclean : ∀ t∈Icc (-1 : ℝ) 1,LinearIndependent ℝ (boundaryColumns δ χ t))
+    (hsclean : ∀ t∈Icc (-1 : ℝ) 1,LinearIndependent ℝ (boundaryColumns (δ ∘ UpperArc.radial) S t))
+    (hpm : 0 < volumeCovector (boundaryColumns δ χ (-1)) (fderiv ℝ S (-1 : Plane) Complex.I))
+    (hpp : 0 < volumeCovector (boundaryColumns δ χ 1) (fderiv ℝ S (1 : Plane) Complex.I))
+    (htarget : ∀ t∈Icc (-1 : ℝ) 1,(t : Plane)∈a.target)
+    (hformula : ∀ u∈a.target,S u=f (a.symm u))
+    (J : Set ℝ) (hJ : IsOpen J) (hIJ : Icc (-1 : ℝ) 1⊆J)
+    (hshared : ∀ t∈J,S (t : Plane)=δ (UpperArc.circle t))
+    (hfull : ∀ t∈Icc (-1 : ℝ) 1,∀ x : N,f x=δ (UpperArc.circle t) → x∈a.source ∧ a x=(t : Plane))
+    (hdiam : ∀ t∈Ioo (-1 : ℝ) 1,δ (t : Plane)∉range f) :
+    ∃ U V : Set FourSpace,IsOpen U ∧ IsOpen V ∧ movingZero⊆U ∧ stationaryZero⊆V ∧
+    ∃ F : C(↥(U∪V),FourSpace),
+      (∀ z : Plane,∀ hz : (z,0)∈U∪V,F ⟨(z,0),hz⟩=δ z) ∧
+      (∀ p : ↥(U∪V),F p∈range f ↔ p.val∈stationaryModel) ∧
+      (∀ p : ↥(U∪V),p.val∈U → p.val.2.im=0 → F p=movingBoundaryMap δ χ p.val)

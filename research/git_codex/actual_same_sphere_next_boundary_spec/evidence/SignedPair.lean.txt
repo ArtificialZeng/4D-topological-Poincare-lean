@@ -1,0 +1,13 @@
+def SignedPair {X : Type} [TopologicalSpace X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] (S : CellBoundary 3 → X)
+    (p : CellBoundary 3) : Prop :=
+  ∃ u w u' w' : E2,
+    positiveFrame p u w ∧ positiveFrame (capReflect p) u' w' ∧
+    S (capReflect p)=S p ∧
+    mfderiv 𝓘(ℝ,E2) JFour S (capReflect p) u'=mfderiv 𝓘(ℝ,E2) JFour S p u ∧
+    mfderiv 𝓘(ℝ,E2) JFour S (capReflect p) w'= -(mfderiv 𝓘(ℝ,E2) JFour S p w) ∧
+    ∀ B : Matrix (Fin 4) (Fin 2) ℝ,
+      ActualIntersectionSign.localSign
+        (frameMatrix (mfderiv 𝓘(ℝ,E2) JFour S (capReflect p)) u' w') B =
+      -ActualIntersectionSign.localSign (frameMatrix (mfderiv 𝓘(ℝ,E2) JFour S p) u w) B
+

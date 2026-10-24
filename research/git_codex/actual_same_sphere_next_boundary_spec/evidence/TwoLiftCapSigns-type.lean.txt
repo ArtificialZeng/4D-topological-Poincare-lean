@@ -1,0 +1,19 @@
+theorem signed_pair_from_cap_markings
+    (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (v : Vertex T 1) :
+    letI := lChartedSpace (ieFamily T v)
+    letI := lIsManifold (ieFamily T v)
+    ∀ (j : Fin (T.kinkCount 1 v)) (β : Circle) (δ ε b : ℝ)
+    (d : ℂ→ieSet T v) (S : CellBoundary 3→ieSet T v) (tUpper : ℝ)
+    (_hε : 0<ε) (_hεR : ε<TorusNeighborhood.collarWidth/2)
+    (_hd : ContMDiff IPlane JFour ∞ d)
+    (_hcol : ∀ z : ℂ, |‖z‖-1|<ε → d z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ)))
+    (_hbh : b<1/2)
+    (_hlo : ∀ p : CellBoundary 3, CompressionSphere.sh p≤-b →
+      S p=
+        jointCap (ieMarkedChart T v hT j) d ε β (δ,CompressionSphere.capCoord p))
+    (_hup : ∀ p : CellBoundary 3, b≤CompressionSphere.sh p →
+      S p=
+        jointCap (ieMarkedChart T v hT j) d ε β (tUpper,CompressionSphere.capCoord p))
+    (p : CellBoundary 3) (_hp : CompressionSphere.sh p≤-1/2)
+    (_hn : ‖CompressionSphere.capCoord p‖≤1-ε/2),
+    SignedPair (S) p
