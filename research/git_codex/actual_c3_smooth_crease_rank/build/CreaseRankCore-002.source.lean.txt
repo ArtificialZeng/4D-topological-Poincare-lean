@@ -1,0 +1,88 @@
+import CreaseRankTarget
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualC3SmoothCreaseRank
+open Set Function
+open ActualIncomingJointCollar (phase phase_smooth)
+open ActualThirdCoreTrack (phase_derivative_general)
+
+/-- Derivative of a real radius with an arbitrary differentiable phase. -/
+theorem radialPhase_derivative {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
+    {a b : E → ℝ} {y : E} (ha : DifferentiableAt ℝ a y)
+    (hb : DifferentiableAt ℝ b y) (v : E) :
+    fderiv ℝ (fun x => a x • (Circle.exp (b x) : ℂ)) y v =
+      (Circle.exp (b y) : ℂ) *
+        ((fderiv ℝ a y v : ℂ) + (a y : ℂ) * (fderiv ℝ b y v : ℂ) * Complex.I) := by
+  have hp : DifferentiableAt ℝ (fun x => phase (b x)) y :=
+    phase_smooth.differentiable (by simp) |>.differentiableAt.comp y hb
+  change fderiv ℝ (fun x => a x • phase (b x)) y v =
+    phase (b y) * ((fderiv ℝ a y v : ℂ) + (a y : ℂ) * (fderiv ℝ b y v : ℂ) * Complex.I)
+  have hd : fderiv ℝ (fun x => a x • phase (b x)) y = _ :=
+    (ha.hasFDerivAt.smul hp.hasFDerivAt).fderiv
+  rw [hd]
+  have he := phase_derivative_general hb v
+  simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.smulRight_apply,
+    ContinuousLinearMap.smul_apply, he, Complex.real_smul]
+  change (a y : ℂ) * (phase (b y) * ((fderiv ℝ b y v : ℂ) * Complex.I)) +
+    (fderiv ℝ a y v : ℂ) * phase (b y) = _
+  change _ = phase (b y) * _
+  ring
+
+/-- The same literal map is differentiable for any differentiable scalar B. -/
+theorem creaseMap_differentiableAt {B : ℝ × ℝ → ℝ} {y : ℝ × ℝ}
+    (hB : DifferentiableAt ℝ B y) : DifferentiableAt ℝ (creaseMap B) y := by
+  have hphase : DifferentiableAt ℝ
+      (fun x : ℝ × ℝ => phase (3 * Real.pi / 2 + x.2 - B x)) y :=
+    phase_smooth.differentiable (by simp) |>.differentiableAt.comp y
+      ((differentiableAt_const _).add differentiableAt_snd |>.sub hB)
+  exact (differentiableAt_fst.smul hphase).prodMk
+    ((differentiableAt_fst.add
+      (((differentiableAt_const _).sub ((differentiableAt_const _).mul differentiableAt_fst)).mul hB)).smul hphase)
+
+/-- Explicit derivative in both output coordinates; no bound on DB occurs. -/
+theorem creaseMap_derivative {B : ℝ × ℝ → ℝ} {y : ℝ × ℝ}
+    (hB : DifferentiableAt ℝ B y) (v : ℝ × ℝ) :
+    fderiv ℝ (creaseMap B) y v =
+      let u : ℂ := Circle.exp (3 * Real.pi / 2 + y.2 - B y)
+      let η := fderiv ℝ B y v
+      (u * ((v.1 : ℂ) + (y.1 : ℂ) * ((v.2 - η : ℝ) : ℂ) * Complex.I),
+       u * ((((1 - 8 * B y) * v.1 + (2 - 8 * y.1) * η : ℝ) : ℂ) +
+         ((y.1 + (2 - 8 * y.1) * B y : ℝ) : ℂ) * ((v.2 - η : ℝ) : ℂ) * Complex.I)) := by
+  have ha : DifferentiableAt ℝ (fun x : ℝ × ℝ => x.1) y := differentiableAt_fst
+  have hb : DifferentiableAt ℝ (fun x : ℝ × ℝ => 3 * Real.pi / 2 + x.2 - B x) y :=
+    ((differentiableAt_const _).add differentiableAt_snd).sub hB
+  have hc : DifferentiableAt ℝ (fun x : ℝ × ℝ => x.1 + (2 - 8*x.1)*B x) y :=
+    ha.add (((differentiableAt_const _).sub ((differentiableAt_const _).mul ha)).mul hB)
+  have hp : DifferentiableAt ℝ
+      (fun x : ℝ × ℝ => (Circle.exp (3 * Real.pi / 2 + x.2 - B x) : ℂ)) y :=
+    phase_smooth.differentiable (by simp) |>.differentiableAt.comp y hb
+  have hdphase : fderiv ℝ (fun x : ℝ × ℝ => 3 * Real.pi / 2 + x.2 - B x) y v =
+      v.2 - fderiv ℝ B y v := by
+    have hd : fderiv ℝ (fun x : ℝ × ℝ => 3 * Real.pi / 2 + x.2 - B x) y = _ :=
+      (((hasFDerivAt_const (3 * Real.pi / 2) y).add hasFDerivAt_snd).sub hB.hasFDerivAt).fderiv
+    rw [hd]
+    simp
+  have hdradius : fderiv ℝ (fun x : ℝ × ℝ => x.1 + (2 - 8*x.1)*B x) y v =
+      (1 - 8*B y)*v.1+(2 - 8*y.1)*fderiv ℝ B y v := by
+    have hd : fderiv ℝ (fun x : ℝ × ℝ => x.1 + (2 - 8*x.1)*B x) y = _ :=
+      (hasFDerivAt_fst.add (((hasFDerivAt_const (2 : ℝ) y).sub
+        ((hasFDerivAt_const (8 : ℝ) y).mul hasFDerivAt_fst)).mul hB.hasFDerivAt)).fderiv
+    rw [hd]
+    simp
+    ring
+  have hd : fderiv ℝ (creaseMap B) y =
+      (fderiv ℝ (fun x => x.1 • (Circle.exp (3 * Real.pi / 2 + x.2 - B x) : ℂ)) y).prod
+        (fderiv ℝ (fun x => (x.1+(2-8*x.1)*B x) •
+          (Circle.exp (3 * Real.pi / 2 + x.2 - B x) : ℂ)) y) :=
+    (ha.smul hp).fderiv_prodMk (hc.smul hp)
+  rw [hd]
+  apply Prod.ext
+  · change fderiv ℝ (fun x => x.1 • (Circle.exp (3 * Real.pi / 2 + x.2 - B x) : ℂ)) y v = _
+    rw [radialPhase_derivative ha hb, hdphase]
+    simp
+  · change fderiv ℝ (fun x => (x.1+(2-8*x.1)*B x) •
+        (Circle.exp (3 * Real.pi / 2 + x.2 - B x) : ℂ)) y v = _
+    rw [radialPhase_derivative hc hb, hdphase, hdradius]
+
+end Poincare4D.ActualC3SmoothCreaseRank
