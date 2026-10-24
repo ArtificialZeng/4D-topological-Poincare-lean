@@ -1,0 +1,36 @@
+def Poincare4D.ActualC3RoundingNative.roundedNativeTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true) (eps : ℝ),
+  0 < eps →
+    ∃ g,
+      (∀ (x : ℝ × ℝ),
+          g x =
+            ↑(Poincare4D.ThreeStageSmoothAtlas.lChartDiffeo ⋯
+                    (Poincare4D.ActualC3NegativeNativeReadout.readoutIndex T w hk)).toPartialEquiv
+              (Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x +
+                Poincare4D.ActualC3NegativeNativeReadout.readoutShift T w)) ∧
+        (∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+            ∃ (h :
+              Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x +
+                  Poincare4D.ActualC3NegativeNativeReadout.readoutShift T w ∈
+                Poincare4D.ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst
+                  (Poincare4D.ActualC3NegativeNativeReadout.readoutIndex T w hk)),
+              g x =
+                Poincare4D.ThreeStageSmoothAtlas.Incoming.fMap T ((T.children 1) w).fst
+                  (Poincare4D.ActualC3NegativeNativeReadout.readoutIndex T w hk)
+                  ⟨Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x +
+                      Poincare4D.ActualC3NegativeNativeReadout.readoutShift T w,
+                    h⟩) ∧
+          (∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+              eps ≤ |x.2 - 1 / 8| →
+                ∃ (h0 : x.1 ∈ unitInterval) (h1 : ↑⟨x.1, h0⟩ ≤ Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                  g x =
+                    Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w
+                      (Sum.inr
+                        ⟨(⟨x.1, h0⟩,
+                            Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w)
+                              (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) x.2),
+                          h1⟩)) ∧
+            ∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+              ContMDiffAt (modelWithCornersSelf ℝ (ℝ × ℝ)) Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) g x ∧
+                MDiffAt g x ∧ Function.Injective ⇑(mfderiv% g x)
