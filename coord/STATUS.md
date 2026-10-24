@@ -1,3 +1,12 @@
+# Original C3 retained native coefficient computed — 2026-10-24T09:09:03.527066+00:00
+
+- Root proof8f2e2d618 / handofff5c401cda / freeze2f0cf4d50 strengthens actual assembly5478f334b: the SAME original compact C3/local source chart and SAME sphere retain the entire non-cap incidence ledger, and their literal native derivative matrix has nonzero determinant with computed integer coefficient +1 or -1. Four new final official435 receipts exit0/zero warnings; combined ALL37/private0/generated20/closure89819/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED.
+- This computes the coefficient in native pointwise coordinates. Prescribed outward/source/global ambient orientation matching remains explicit; no framing, generic finite intersection, algebraic dual package or DET claim.
+- Claude-Q exact bounded assembly review actually started in existing Message130 (sent, input cleared, Working observed), GitACKc97b82055. Actual six source/receipt/native supplier/nonvacuity reads observed, no permission wait. Review scope is earlier5478f334b; new unit strengthening is not silently labelled reviewed. Previous genuine local chart ec1455a02 and canonical incidence2a5a5f3eb remain consumed.
+- Continue actual orientation/controlled generic pairing then framed Whitney/DET. Infinite Casson/controlled shrinking, unconditional actual handle cancellation/product/smoothing remain OPEN. No global percentage increase inferred. No new model/provider fallback; all WIP preserved.
+
+---
+
 # SAME original compact C3 native transverse assembly — 2026-10-24T08:59:41.226524+00:00
 
 - Codex proof `5478f334b` / handoff `091a914e4`, freeze383ba1279: originalC3TransverseAssemblyTarget_holds closes the SAME literal compact truncC3Map, actual local source chart/germ, native compression sphere transversality and full non-cap incidence ledger. Six final435 receipts exit0/zero warnings; ALL24/private0/generated13/closure89722/std3/safety/exact literal raw PASS. AUTHOR_VERIFIED, new independent semantics pending.

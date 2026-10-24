@@ -12,3 +12,9 @@ Freeze and compile raw target before proof; official435 build and owned standard
 
 ## Author completion 2026-10-24T08:59:41.226524+00:00
 Proof5478f334b; handoff091a914e4. Six final435 receipts zero warnings; ALL24/private0/generated13/closure89722/std3/safety/exact raw PASS. Same original compact map/local chart/native tangent assembly closed; independent milestone semantics pending. Full theorem OPEN.
+
+## Native unit strengthening (2026-10-24)
+Root owns the continuation in the SAME isolated scope. Frozen compiled target2f0cf4d50: originalC3NativeUnitTarget keeps ALL original compact-map/local-chart/sphere/incidence data and adds nonzero determinant plus ±1 for the literal ordered native derivative coefficient at the retained pair. No artificial integer label or successful sign input. This is NOT prescribed outward/source/global-ambient orientation matching, framing, or the full dual theorem. Root Core003 author-compiles; Main/gate pending. Claude current review remains on earlier5478f334b; do not silently count the new strengthening as reviewed.
+
+## Native unit author completion 2026-10-24T09:09:03.527066+00:00
+Proof8f2e2d618 / handofff5c401cda. Target001/Core003/Main001/Audit001 all official435 exit0 zero warnings. Combined ALL37/private0/generated20/closure89819/std3/safety/raw PASS. Native unit computed; prescribed orientation/framing/generic finite/DET not claimed.
