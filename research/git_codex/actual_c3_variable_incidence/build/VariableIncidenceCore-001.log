@@ -1,0 +1,95 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:30:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:47:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:59:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:60:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:87:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G (s, y)
+in the target expression
+  ↑c.toPartialEquiv z = (fun z => G (s, z)) y
+
+case neg
+hav : roundingTorusAvoidanceTarget
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T ((T.children 1) w).fst) := lIsManifold (ieFamily T ((T.children 1) w).fst)
+f : ↑(OriginalExpandedDisk T w) → ↑(ieSet T ((T.children 1) w).fst)
+ψ : OpenPartialHomeomorph (ℝ × ℝ) ↑(OriginalExpandedDisk T w)
+G : ↑I × ↑(OriginalExpandedDisk T w) → ↑(ieSet T ((T.children 1) w).fst)
+hf : Continuous f
+hglue :
+  ∀ (z : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w t₁), f (originalDiskGluing T w z) = truncC3Map T w z
+hs : ψ.source = {x | 0 < x.1 ∧ x.1 < 1 / 4 ∧ 0 < x.2 ∧ x.2 < 1 / 4}
+hv : ∀ x ∈ ψ.source, ↑(↑ψ x) = originalSourceCollar (T.kinkCount 2 w) true x
+hG : Continuous G
+hzero : ∀ (z : ↑(OriginalExpandedDisk T w)), G (0, z) = f z
+hK : IsCompact (↑ψ '' K)
+hout : ∀ (s : ↑I), ∀ z ∉ ↑ψ '' K, G (s, z) = f z
+hfixed :
+  ∀ (s : ↑I) (z : ↑(OriginalExpandedDisk T w)),
+    ‖↑z‖ ≤ FiniteKinkPorts.outerRadius (T.kinkCount 2 w) ∨
+        (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w) ≤ ‖↑z‖ →
+      G (s, z) = f z
+hloc :
+  ∀ (s : ↑I),
+    ∀ x ∈ readoutRect,
+      G (s, ↑ψ x) = ↑(lChartDiffeo ⋯ (readoutIndex T w hk)).toPartialEquiv (H (s, x) + readoutShift T w)
+hreg :
+  ∀ x ∈ readoutRect,
+    5 / 64 < x.1 →
+      x.1 < 11 / 64 →
+        ContMDiffAt 𝓘(ℝ, ℝ × ℝ) JFour ∞ (fun y => G (1, ↑ψ y)) x ∧
+          (MDiffAt fun y => G (1, ↑ψ y)) x ∧ Injective ⇑((mfderiv% fun y => G (1, ↑ψ y)) x)
+hi :
+  OriginalSingleTorusIncidence (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+    (crossingAngles true).1 (-(crossingAngles true).2) f (originalDiskGluing T w (originalHit T w))
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient
+  ↑(ieSet T ((T.children 1) w).fst) ∞ :=
+  ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd
+u : Circle := (crossingAngles true).1
+β : Circle := -(crossingAngles true).2
+y0 : ↑(OriginalExpandedDisk T w) := originalDiskGluing T w (originalHit T w)
+havoid : ∀ (s : ↑I) (z : ℂ × ℂ), ‖z.1‖ = 1 → ‖z.2‖ = 1 → ∀ y ∈ ↑ψ '' K, G (s, y) ≠ ↑c.toPartialEquiv z
+hy0 : y0 ∉ ↑ψ '' K
+s : ↑I
+z : ℂ × ℂ
+h1 : ‖z.1‖ = 1
+h2 : ‖z.2‖ = 1
+y : ↑(OriginalExpandedDisk T w)
+he : ↑c.toPartialEquiv z = (fun z => G (s, z)) y
+hy : y ∉ ↑ψ '' K
+⊢ z = (↑u, -↑β) ∧ y = y0
+'Poincare4D.ActualC3VariableIncidence.variableIncidence_of_avoidance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

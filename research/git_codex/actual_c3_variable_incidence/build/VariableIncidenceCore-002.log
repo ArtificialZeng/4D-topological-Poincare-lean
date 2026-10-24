@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:51:50: error: Application type mismatch: The argument
+  he
+has type
+  ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst)
+of sort `Type` but is expected to have type
+  ?m.109 = ?m.110
+of sort `Prop` in the application
+  congrArg (fVal T ((T.children 1) w).fst) he
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_c3_variable_incidence/source/VariableIncidenceCore.lean:46:85: error: unsolved goals
+hav : roundingTorusAvoidanceTarget
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+s : ↑I
+x : ℝ × ℝ
+hx : x ∈ readoutRect
+z : ℂ × ℂ
+h1 : ‖z.1‖ = 1
+h2 : ‖z.2‖ = 1
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+he : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+Z1 : Circle := ActualTruncatedThirdCoreIncidence.unitPt z.1 h1
+Z2 : Circle := ActualTruncatedThirdCoreIncidence.unitPt z.2 h2
+⊢ nativeH T w hk (s, x) ≠ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv z
+'Poincare4D.ActualC3VariableIncidence.variableIncidence_of_avoidance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
