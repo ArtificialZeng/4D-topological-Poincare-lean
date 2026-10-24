@@ -1,0 +1,22 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/C.lean:345:26: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖↑?p.2‖
+in the target expression
+  ‖↑w‖ = 0
+
+T : LevelTree
+v : Vertex T 1
+z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (T.kinkCount (0 + 1) v)))
+w : ↑(Metric.closedBall 0 GlobalSelfPlumbing.normalRadius)
+hc : FiniteCorrectedOuterMark.correctedMark (T.sign (0 + 1) v) (z, w) ∈ range ⇑(FiniteKinkCore.coreDisk (T.sign 1 v))
+h :
+  (CassonDesignRealization.ArbitraryTree.nodeBlock T 0 ((T.children 0) v).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 0 ((T.children 0) v).fst) (fun x => T.kinkCount (0 + 1) v)
+          ((T.children 0) v).snd)
+        (z, w)) =
+    (CassonDesignRealization.ArbitraryTree.nodeBlock T 1 v)
+      (FiniteCorrectedOuterMark.correctedMark (T.sign (0 + 1) v) (z, w))
+hne : ¬↑w = 0
+h0 : ↑((FiniteCorrectedOuterMark.markingTwist (T.sign (0 + 1) v)) (z, w)).2 = 0
+⊢ ‖↑w‖ = 0
+### exit=1 reason=None peak=3.88GB time=9.2s

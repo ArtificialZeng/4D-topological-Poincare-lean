@@ -1,0 +1,21 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/C.lean:62:72: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Nonempty.symm`, so it is not possible to project the field `symm` from an expression
+  Nonempty.intro (Path.Homotopy.transRefl γ)
+of type
+  Nonempty ((γ.trans (Path.refl a)).Homotopy γ)
+build/probes/C.lean:72:9: error(lean.unknownIdentifier): Unknown identifier `square_boundary_homotopic`
+build/probes/C.lean:75:2: error: No goals to be solved
+build/probes/C.lean:206:25: error: Application type mismatch: The argument
+  CoreFramedTubeBridge.explicitAttachMap_mem_boundary ?m.88 (T.kinkCount (0 + 1)) w a
+[Error pretty printing: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.(invalid MessageData.lazy, missing context)]
+build/probes/C.lean:242:18: error: Application type mismatch: The argument
+  Eq.symm (rayHomeo_one ?m.158 ?m.159)
+has type
+  ↑?m.159 = ↑((rayHomeo ?m.158) (?m.159, oneTime))
+but is expected to have type
+  ↑⟨p, hq⟩ = ↑((rayHomeo (rsign T)) (⟨p, hPB⟩, oneTime))
+in the application
+  Subtype.ext (Eq.symm (rayHomeo_one ?m.158 ?m.159))
+### exit=1 reason=None peak=3.87GB time=265.3s

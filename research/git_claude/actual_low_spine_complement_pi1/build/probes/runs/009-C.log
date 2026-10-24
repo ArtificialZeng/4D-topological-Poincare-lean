@@ -1,0 +1,15 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/C.lean:509:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Path.map ?γ ?h).symm
+in the target expression
+  (((pushTrack T y).map ⋯).trans ((γ'.map ⋯).trans ((pushTrack T y).symm.map ⋯))).Homotopic γ
+
+T : LevelTree
+h : CollarSurjObligation T
+y : ThreeStageLowSpineComplement T
+γ : Path ((lowSpineRootInclusion T) y) ((lowSpineRootInclusion T) y)
+hdef : γ.Homotopic (((pushTrack T y).map ⋯).trans ((γ.map ⋯).trans ((pushTrack T y).map ⋯).symm))
+γ' : Path ((pushY1 T) y) ((pushY1 T) y)
+hγ' : (γ'.map ⋯).Homotopic (γ.map ⋯)
+⊢ (((pushTrack T y).map ⋯).trans ((γ'.map ⋯).trans ((pushTrack T y).symm.map ⋯))).Homotopic γ
+### exit=1 reason=None peak=3.88GB time=3.5s

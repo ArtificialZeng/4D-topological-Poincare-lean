@@ -1,0 +1,28 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/C.lean:509:18: error: Type mismatch
+  Eq.symm (FiniteKinkRetraction.range_coreDisk (rsign T)) ▸ FiniteKinkRetraction.homotopyFun_one_mem_core (rsign T) p₁
+has type
+  FiniteKinkRetraction.homotopyFun (rsign T) (1, p₁) ∈ range ⇑(FiniteKinkCore.coreDisk (rsign T))
+but is expected to have type
+  (FiniteKinkCore.coreDisk (T.sign 0 (rootVertex T))) ?m.277 = ?m.272
+build/probes/C.lean:498:6: error: unsolved goals
+case neg
+T : LevelTree
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+h : ↑x ∈ ⋃ w, range ⇑(attachCylinder T w)
+w : Vertex T 1
+t : ↑I
+z : ↑(ChildCircle T w)
+he : (attachCylinder T w) (t, z) = ↑x
+ht0 : ¬↑t = 0
+ht1 : ¬↑t = 1
+⊢ False
+build/probes/C.lean:486:70: error: unsolved goals
+case mpr
+T : LevelTree
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+⊢ (∃ w, ↑x ∈ coreImage T 1 w) → ↑x ∈ lowSpine T
+build/probes/C.lean:512:25: error: unexpected token '⟩'; expected command
+### exit=1 reason=None peak=3.90GB time=5.1s
