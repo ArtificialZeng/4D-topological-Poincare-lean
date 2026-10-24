@@ -9,3 +9,7 @@ This explicit leaf concerns OPEN deep cap region (strict inequalities), not seam
 ## Strengthened target checkpoint
 
 Frozen `actualClosedCapSignTarget` at2a06add35 (ClosedTarget001 exit0). It includes BOTH entire closed deep caps' normal-radius boundary; it retains the internally produced strict-region witness. ClosedMain001 actually compiled with standard3 after closed-ball native derivative uniqueness supplied the boundary jet. Final all-owned gate in progress. Previous open target82dd059e1 remains proved and is not overwritten. This strengthening still excludes the outer collar region and does not claim full Lemma4.2 or geometric duals.
+
+## Author completion
+
+Proof `c1cf21e2d`, handoff `1623d5579`. Open and CLOSED exact targets compiled; final AuditCapSign001 passes ALL42, generated12, closure89284, std3/safety/required producers/exact raw consumers. No full collar ledger or geometric dual claimed. See author VERIFICATION.json and REPORT.md. Independent assembly review pending.

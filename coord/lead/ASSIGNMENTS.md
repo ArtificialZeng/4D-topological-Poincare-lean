@@ -1,3 +1,12 @@
+# Current closed-cap / complement proof status — 2026-10-24T04:57:12.400263+00:00
+
+- Codex CX-ACTUAL-COMPRESSION-CAP-SIGN AUTHOR_VERIFIED c1cf21e2d/1623d5579; closed boundary included, all-owned std3/raw/safety PASS. Exclusive actual_compression_cap_sign. Independent whole-assembly review pending.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 IN_PROGRESS; actual existing Message114 root-collar proof edits and probe Part1 compilation. Keep exclusive actual_low_spine_complement_pi1; no duplicate author.
+- Codex next gap under investigation: same-witness whole-sphere collar ledger, actual perturbation and Whitney-loop labels; no new target closure claimed.
+- Provider-limited additional Codex workers not restarted; no account/model fallback. Full theorem OPEN.
+
+---
+
 # Actual paired-cap / complement comparison status — 2026-10-24T04:35:19.783365+00:00
 
 - Codex CX-ACTUAL-COMPRESSION-CAP-PAIRING AUTHOR_VERIFIED932b28e05/handoff1440cdcdb, strict final gate PASS. Compatibility restoration is not new mathematics; orientation/collar/Whitney-loop tasks remain open. No embedded sphere claimed.

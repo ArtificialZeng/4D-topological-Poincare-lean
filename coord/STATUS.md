@@ -1,3 +1,13 @@
+# Actual CLOSED-cap oriented coefficients completed — 2026-10-24T04:57:12.400263+00:00
+
+Codex proof `c1cf21e2d` / handoff `1623d5579` closes actualClosedCapSignTarget: ONE original rounded smooth immersed sphere, internally produced nonempty cap region, actual outward-positive tangent frames on BOTH whole closed deep caps including their edges, same ambient image, equal/opposite actual derivative columns and opposite local intersection coefficients against every common opposing-sheet matrix. Open target retained. Native closed-ball uniqueness and original sphere-inclusion tangent range are actually consumed. All9 final official435 receipts exit0/zero warnings/current source-object-log matches; ALL42/private0/generated12/closure89284, std3/safety/exact raw targets/required suppliers PASS. Author verified; independent assembly semantic review pending. This is NOT an embedded disk/sphere or a full algebraic/geometric dual.
+
+Claude-Q actual existing Message114 remains RUNNING on CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1: ACK0264dad11 / freeze5edbad90b, original root-collar ray-homeomorphism probe Part1 compiled; now source editing/compilation for deformation and low-spine preservation. Probe progress is not a final committed pi1 proof. No permission/auth wait observed, no duplicate/new model launched.
+
+Next actual gap: complete outer-collar/transition incidence ledger on the SAME selected sphere, transverse perturbation separating duplicated caps, fundamental-group label/Whitney-loop control. Never silently identify existential sphere witnesses from separate theorems. Generic sign algebra and closed Stage clearing efd6f18ad already exist. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET and unconditional actual same-W cancellation/product/smoothing remain OPEN. No defensible new global percentage inferred.
+
+---
+
 # Actual compression cap pairing completed — 2026-10-24T04:35:19.783365+00:00
 
 Codex proof `932b28e05` / handoff `1440cdcdb`: actualCapPairingTarget and original_cap_incidence_pairing compiled from original rounded-sphere data. Nonempty entire closed deep cap cores are paired by literal fixed-point-free reflection, preserving original cap coordinate and ambient image. Incidence homeomorphism preserves BOTH source parameters for every opposing map. The specific duplicate-cap immersed sphere is proved NON-injective; embedded/geometric-dual conclusions are not claimed. Six final current-source official435 receipts exit0/zero warnings; ALL68 (27 are prior chart declarations restored under unique module basename, NOT new work), private0/generated39/closure89044, std3/safety/exactRaw/required suppliers PASS. Author verified; independent final semantic acceptance pending.
