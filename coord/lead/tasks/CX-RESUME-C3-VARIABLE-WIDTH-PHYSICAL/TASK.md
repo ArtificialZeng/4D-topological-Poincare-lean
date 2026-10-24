@@ -1,0 +1,8 @@
+# CX-RESUME-C3-VARIABLE-WIDTH-PHYSICAL
+Owner Codex3 / codex-3 / agent/codex-3. Exclusive NEW research/git_codex/actual_c3_variable_width_physical/. Root owns actual_c3_variable_width_rounding, do not edit it.
+
+Root frozen target324ef5a36 and scalar producer e5bef233a have official435 sourcebound zero-warning receipts and ALL18 std3 gate. Read codex-desk/research/git_codex/actual_c3_variable_width_rounding/{source/VariableWidthTarget.lean,source/VariableWidthScalar.lean,SCALAR_REPORT.md}. Import VariableWidthScalar using its objects + inherited environment. Prove EXACT existing Poincare4D.ActualC3VariableWidth.variableWidthRoundingTarget, not a new weaker contract. Copy its raw type into your own exact consumer and compile before proof.
+
+Definition H(s,(t,r))=old creaseMap (q↦smoothMax(s*eps*chi t,q)) (t,r). Prove continuous H, exact oldnegativePhysical at s=0 and outside existing compactK, absolute scalar bound, and final H1 C∞/DifferentiableAt/injective fderiv at EVERY5/64<t<11/64. No radial restriction needed for rank. χ>0 in that band by smoothTransition.pos_of_pos; width>0. Root scalar provides joint C∞ there. Use arbitrary-B rank supplier80e6007d8: in affine coordinates a=(1−t)/8,q=r−1/8, set B(a,q)=smoothMax(width 1 (1−8a),q), then exact formula algebra. Do not reprove rank or scalar continuity. Old supportedK/χ bounds supply containment/support, no actualnative/whole-disk immersion claimed. Root next transports actualnative/global map.
+
+Own official builds, std3/safety/exact consumer gate, commit/handoff. No new models. Existing wholeplane6f1c3a386 already integrated7430b9c07; do not re-audit it routinely. This target removes the actual crease left by convex interpolation throughout the active time band, not just the plateau.
