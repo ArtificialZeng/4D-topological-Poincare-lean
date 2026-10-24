@@ -1,0 +1,14 @@
+def Poincare4D.ActualC3CompactPasting.compactPastingTarget.{u, v} : Prop :=
+∀ (X : Type u) (Y : Type v) [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y] (f : X → Y) (U K : Set X)
+  (h : ↑unitInterval × ↑U → Y),
+  Continuous f →
+    IsOpen U →
+      IsClosed K →
+        K ⊆ U →
+          Continuous h →
+            (∀ (x : ↑U), h (0, x) = f ↑x) →
+              (∀ (s : ↑unitInterval) (x : ↑U), ↑x ∉ K → h (s, x) = f ↑x) →
+                ∃ G,
+                  Continuous G ∧
+                    (∀ (s : ↑unitInterval) (x : ↑U), G (s, ↑x) = h (s, x)) ∧
+                      (∀ (s : ↑unitInterval), ∀ x ∉ K, G (s, x) = f x) ∧ ∀ (x : X), G (0, x) = f x
