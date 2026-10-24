@@ -1,0 +1,7 @@
+import GlobalRoundingCore
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualC3GlobalRounding
+theorem globalRounding_exact_consumer : globalRoundingTarget := globalRoundingTarget_holds
+end Poincare4D.ActualC3GlobalRounding
+#print axioms Poincare4D.ActualC3GlobalRounding.globalRounding_exact_consumer
