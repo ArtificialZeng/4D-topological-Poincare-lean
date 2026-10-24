@@ -1,3 +1,15 @@
+## Actual whole child / local zero / same sphere transverse — 2026-10-24T18:42:42.760773+00:00
+
+Root original positive-time branch compact cover714dbf39b/2153472c8 source-integratedf1d27e62d/e7390fd0e, consuming actual Claude235b98763 compact-chart producer (no helper premise). Codex4 entire original child covere062f76a1 integratedf5e5fd77b; positive-sign local arc at timezero0775744b2/4c8ce97a2 integratedbbebc632d/bbe549780, includes original corner and closed t0. Author official435/std3, no independent full assembly acceptance claimed.
+
+Codex3 SAME sphere finite enumerationb460ce5b7/43c5f9112 integrated0d97d71fb/5c0d235ac; SAME retained p0 ORIGINAL C3 native transverse/unit305f5f87e/6e37292da integrated2d8e7b323/ce3bbc076. All prior cap/sphere/ledger/enum fields retained. Full original C3 finite compact smooth plane cover remains its explicit input.
+
+Current actual authors: root codex-desk actual_negative_corner_blowup, freeze f6f7053db, actual four inverse identities/smoothness Core002/Main002 compiled; global clamped actual crossParent planes ongoing. Codex3 positive-time WHOLE original circle cylinder taskdebfe6a86 ACK; Codex4 negative full local arc timezero taskdebfe6a86 ACK, consumes root coordinates/Claude original fullarc formula. Codex2 junction original track finite cover37a63358c ACK/freeze0a0dbd77b, exact endpoint stage then actual parameter-IFT neighborhood. Claude-Q full original local arc formulac76b75aec, actual ACKd8bca2739/existing session, distinct scope. No duplicated writers or old queues restarted.
+
+Full original C3 cover still needs negative zero/junction/whole-cylinder assembly. No complete Whitney embedded prescribed-frame disks/DET, infinite Casson/controlled shrinking, actual unconditional cancellation/SAME-W product/smoothing or original theorem. No percentage inferred from local results. Frozen checkpoint preserved.
+
+---
+
 ## SAME cap sphere and actual original compact covers — 2026-10-24T18:21:02.326956+00:00
 
 Root original both-sign/both-port branch readout0613dc923/handofffc949cc7d source-integrated8bffd30f4/5c6adc188: every0<t<1,0<r<1/4 with correct closed half condition, actual chart membership and literal original track; exact truncatedC3 consumer and smooth plane coordinates. Four final official435/std3, ALL24. Excludes timezero.
