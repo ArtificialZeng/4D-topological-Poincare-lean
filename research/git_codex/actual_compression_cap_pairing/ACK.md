@@ -1,0 +1,3 @@
+# CX-ACTUAL-COMPRESSION-CAP-PAIRING
+
+Owner Codex desktop, isolated agent/codex-desk scope. Actual source sphere and existing incoming immersed cap only. Source Freedman1982 Lemma4.2 printed p388: compression creates oppositely paired new intersections. This packet proves the exact SAME-point pairing of the literal deep cap regions as the first geometric leaf. Global orientation signs, collar-region intersections, a complete finite intersection ledger, geometric duals and DET are NOT inferred. Claude separately owns actual_low_spine_complement_pi1; no overlapping writer. Exact Target/Raw frozen before proof, existing official435/stdlib dependencies reused.
