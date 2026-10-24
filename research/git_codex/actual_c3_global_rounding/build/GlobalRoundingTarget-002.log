@@ -1,0 +1,39 @@
+def Poincare4D.ActualC3GlobalRounding.globalRoundingTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true),
+  ∃ f ψ G,
+    Continuous f ∧
+      (∀
+          (z :
+            Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+              Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+          f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w z) =
+            Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w z) ∧
+        ψ.source = {x | 0 < x.1 ∧ x.1 < 1 / 4 ∧ 0 < x.2 ∧ x.2 < 1 / 4} ∧
+          (∀ x ∈ ψ.source,
+              ↑(↑ψ x) = Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar (T.kinkCount 2 w) true x) ∧
+            Continuous G ∧
+              (∀ (z : ↑(Poincare4D.ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)), G (0, z) = f z) ∧
+                IsCompact (↑ψ '' Poincare4D.ActualC3SupportedRounding.K) ∧
+                  (∀ (s : ↑unitInterval), ∀ z ∉ ↑ψ '' Poincare4D.ActualC3SupportedRounding.K, G (s, z) = f z) ∧
+                    (∀ (s : ↑unitInterval)
+                        (z : ↑(Poincare4D.ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)),
+                        ‖↑z‖ ≤ Poincare4D.FiniteKinkPorts.outerRadius (T.kinkCount 2 w) ∨
+                            (1 + Poincare4D.ActualTruncatedThirdCoreIncidence.t₁) *
+                                Poincare4D.FiniteKinkPorts.outerRadius (T.kinkCount 2 w) ≤
+                              ‖↑z‖ →
+                          G (s, z) = f z) ∧
+                      (∀ (s : ↑unitInterval),
+                          ∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+                            G (s, ↑ψ x) =
+                              ↑(Poincare4D.ThreeStageSmoothAtlas.lChartDiffeo ⋯
+                                      (Poincare4D.ActualC3NegativeNativeReadout.readoutIndex T w hk)).toPartialEquiv
+                                (Poincare4D.ActualC3SupportedRounding.H (s, x) +
+                                  Poincare4D.ActualC3NegativeNativeReadout.readoutShift T w)) ∧
+                        ∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+                          6 / 64 < x.1 →
+                            x.1 < 10 / 64 →
+                              ContMDiffAt (modelWithCornersSelf ℝ (ℝ × ℝ)) Poincare4D.ManifoldRelativeImmersion.JFour
+                                  (↑⊤) (fun y => G (1, ↑ψ y)) x ∧
+                                (MDiffAt fun y => G (1, ↑ψ y)) x ∧
+                                  Function.Injective ⇑((mfderiv% fun y => G (1, ↑ψ y)) x)
