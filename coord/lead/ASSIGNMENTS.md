@@ -1,3 +1,13 @@
+# Current complementary open-neighborhood tasks — 2026-10-24T03:26:23.915332+00:00
+
+- Root full normal feet/thickened avoidance SUBMITTED `4ff274fa4` / `fc75b90e9`; root-body/assembly review PASS_WITH_SCOPE `b095bf319` (also covers `1800e0943`). No repeat proof or review.
+- Claude literal full original disk SUBMITTED `0c2c12779` / `a3515bfd5`, actually consumed.
+- Claude-Q CL-ACTUAL-POSITIVE-RAY-OPEN IN_PROGRESS: Git ACK `cf52f2956`, existing Message110, real target/probe activity; exclusive research/git_claude/actual_positive_ray_open. No new model.
+- Codex CX-ACTUAL-NATIVE-ANNULAR-OPEN-NEIGHBORHOOD IN_PROGRESS: freeze `81dbc6f08`, Target001/Raw001/Core001 compile0. Exclusive research/git_codex/actual_native_annular_open_neighborhood. Main still awaits actual positiveRay producer; no unconditional success claimed.
+- Preserve all author WIP, provider limits, historical counts. Full original theorem OPEN.
+
+---
+
 # Current complementary original-annulus tasks — 2026-10-24T03:07:05.624576+00:00
 
 - Codex finite multiband assembly SUBMITTED `09707401c` / `61828afbe`, root-body semantic review PASS_WITH_SCOPE `eb83419f8`.
