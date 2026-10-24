@@ -6,7 +6,7 @@ Status: AUTHOR_VERIFIED; independent milestone semantics pending. The full Freed
 
 `Poincare4D.ActualOriginalC3TransverseAssembly.originalC3TransverseAssemblyTarget_holds` proves the frozen target from the original level tree, its no-terminal condition, original depth-two vertex, and arbitrary positive collar bound. The exact literal raw consumer is `originalC3TransverseAssembly_exact_consumer`.
 
-It produces the actual local source chart of the SAME specified `truncC3Map`, local native differentiability, one native smooth immersed compression sphere, signed nonempty caps, and a unique retained original-C3 incidence outside those caps. At that retained pair the two actual differentials form a continuous linear equivalence onto the ambient four-dimensional tangent space. No successful incidence, transversality, chart or footprint is assumed in the final theorem.
+It produces the actual local source chart of the SAME specified `truncC3Map`, local native differentiability, one native smooth immersed compression sphere, signed nonempty caps, and a unique retained incidence with the TRUNCATED original compact C3 source (track time t ≤ 1/4) outside those caps. At that retained pair the two actual differentials form a continuous linear equivalence onto the ambient four-dimensional tangent space. No successful incidence, transversality, chart or footprint is assumed in the final theorem.
 
 The compact source is the original child disk plus truncated original attachment track at t₁=1/4. It is a compact Sum with doubled seam, not asserted to be a global smooth surface. Its compactness supplies the image ledger; its actual local chart supplies the tangent space. These roles are separated explicitly. The final map is the literal `truncC3Map`, never an unidentified existential replacement.
 
@@ -37,8 +37,12 @@ All 24 owned declarations (private 0; generated 13), recursive dependency closur
 
 1. Oriented unit intersection coefficient for the specified original source and ambient orientation.
 2. Generic finite intersection data after actual controlled cap perturbation; coincident caps have not been made generic by this theorem.
-3. Original ramified other-core control and required global immersed-surface/seam semantics.
+3. The original track remainder 1/4 < t < 1, other ramified cores, and required global immersed-surface/seam semantics.
 4. Prescribed framing and locally flat embedded Whitney disks, actual Whitney moves and DET.
 5. Infinite Casson standardness/controlled shrinking; unconditional actual handle cancellation/product and smoothing.
 
 No increase in an overall percentage is inferred from this local assembly. No full original theorem, embedded sphere, or algebraic dual package is claimed.
+
+## Independent scope review
+
+Claude-Q review3bebe8621 / handoffd5d539c42: Q1-Q3 PASS_WITH_SCOPE, no defect. The wording above now makes truncation explicit. Cap incidences are not proved finite/transverse/avoidable, and no full original-track incidence conclusion follows. SignedPair does imply reflected cap incidence equivalence for any opposing map via its actual image equality; exposing this for the same assembled sphere and adding the existing paired-path nullity is the next exact consumer, not a claim that finite generic pairing is already complete.
