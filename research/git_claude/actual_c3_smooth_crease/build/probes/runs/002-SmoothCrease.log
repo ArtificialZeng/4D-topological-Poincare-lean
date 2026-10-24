@@ -1,0 +1,30 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_smooth_crease
+source/SmoothCrease.lean:49:37: error: linarith failed to find a contradiction
+eps q : ℝ
+hs0 : 0 ≤ ((q + eps) / (2 * eps)).smoothTransition
+hs1 : ((q + eps) / (2 * eps)).smoothTransition ≤ 1
+he : q - smoothCrease eps q = q * (1 - ((q + eps) / (2 * eps)).smoothTransition)
+a✝ : q < 0
+⊢ False
+failed
+source/SmoothCrease.lean:50:31: error: Application type mismatch: The argument
+  abs_nonneg q
+has type
+  0 ≤ |q|
+but is expected to have type
+  0 ≤ q
+in the application
+  mul_le_of_le_one_right (abs_nonneg q)
+source/SmoothCrease.lean:50:50: error: linarith failed to find a contradiction
+eps q : ℝ
+hs0 : 0 ≤ ((q + eps) / (2 * eps)).smoothTransition
+hs1 : ((q + eps) / (2 * eps)).smoothTransition ≤ 1
+he : q - smoothCrease eps q = q * (1 - ((q + eps) / (2 * eps)).smoothTransition)
+a✝ : 1 < |1 - ((q + eps) / (2 * eps)).smoothTransition|
+⊢ False
+failed
+'Poincare4D.ActualC3SmoothCrease.smoothCreaseFullTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.08GB time=5.3s
