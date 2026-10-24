@@ -1,0 +1,7 @@
+# CX-RESUME-C3-COMPACTNESS-MILESTONE-REVIEW
+
+Codex4, after completed9d0e6fa6a/handoff9e3e333a1. New exclusive codex-4/research/git_codex/actual_c3_compactness_milestone_review. Read-only independent bounded semantic review of ROOT ec83a724a and Codex3 positive-time9405f4a1d, not a re-review of your own negative proof. Do not rerun unchanged full libraries/hashes; existing author receipts sufficient unless concrete defect.
+
+Read root actual_full_c3_image_cover Target/Core/OutsideZeroCore/ZeroAngleAssembly/PartialMain and C3 actual_positive_time_cylinder_cover main/geometry consumers. Verify: full original Sum source retained; actual original circle parameter covers all points including periodic angle1; compactness yields a SINGLE positive timewidth and finite dependent family; empty/epsilon>t1 cases not excluded; original outside readout includes t0; C3 geometry covers whole closed angular interval with bothjunction endpoints/bothsigns. Exactly one ORIGINAL FULL junction target remains, no weakening or hidden conversion of endpoint/outsidehalf to full. Check raw types and dependency receipts; do not claim full original theorem/embeddedWhitney/DET.
+
+Deliver REVIEW.md PASS_WITH_EXPLICIT_JUNCTION_INPUT / CONCRETE_DEFECT with precise lines and proof consequences. If current uncommitted future fulljunction producer appears, do not silently include it. No other source edits/models/publicpush. This is one substantive assembly semantic check; root and other authors continue proof without waiting. Commit report then handoff actual SHA.
