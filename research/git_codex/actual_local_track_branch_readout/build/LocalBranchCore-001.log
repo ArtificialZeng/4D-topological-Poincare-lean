@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:60:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Bool),
+    ∃ p,
+      thirdCoreTrack T w t (radialSource (T.kinkCount 2 w) x r) =
+          (blockIn T 1 ((T.children 1) w).fst)
+            (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p) ∧
+        KinkyPlumbing.closedRealization x ⋯ p = branchPhysical x b (↑t, r)
+
+T : LevelTree
+w : Vertex T 2
+b : Bool
+t : ↑I
+r : ℝ
+hr0 : 0 < r
+hr1 : r < 1 / 4
+hr : branchSide b r
+⊢ ∃ p,
+    thirdCoreTrack T w t (radialSource (T.kinkCount 2 w) (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) r) =
+        (blockIn T 1 ((T.children 1) w).fst)
+          (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p) ∧
+      KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p =
+        branchPhysical (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) b (↑t, r)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:95:8: error: type expected, got
+  (Label : ℕ → Type)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:95:13: error: unexpected token '('; expected command
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:133:9: error: unexpected token '('; expected '⟩'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:139:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:142:10: error: Application type mismatch: The argument
+  branch_mem_wSrc T w b t r ht0 ht1 hr0 hr1 hr
+has type
+  branchCoord T w b (↑t, r) ∈ wSrc T ((T.children 1) w).fst (some (((T.children 1) w).snd, b))
+but is expected to have type
+  branchCoord T w b (↑t, r) ∈ fSrc T ((T.children 1) w).fst (branchIndex T w b)
+in the application
+  Exists.intro (branch_mem_wSrc T w b t r ht0 ht1 hr0 hr1 hr)
+'Poincare4D.ActualLocalTrackBranchReadout.localBranchReadoutTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
