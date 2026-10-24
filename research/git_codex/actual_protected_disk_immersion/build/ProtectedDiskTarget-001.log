@@ -1,0 +1,43 @@
+def Poincare4D.ActualProtectedDiskImmersion.protectedDiskImmersionTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (δ : ℂ → X),
+  Continuous δ →
+    ∀ (R : ℝ),
+      0 < R →
+        ∀ p ∈ Metric.ball 0 R,
+          ∀ (V : Set ℂ),
+            IsOpen V →
+              p ∈ V →
+                V ⊆ Metric.ball 0 R →
+                  (∀ (z : ℂ), Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (δ z)) →
+                    (∀ z ∉ Metric.closedBall 0 (2 * R),
+                        ContMDiffAt Poincare4D.ManifoldRelativeImmersion.IPlane
+                          Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) δ z) →
+                      (∀ z ∈ V,
+                          ContMDiffAt Poincare4D.ManifoldRelativeImmersion.IPlane
+                              Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) δ z ∧
+                            Function.Injective ⇑(mfderiv% δ z)) →
+                        ∀ (E : Set X),
+                          IsClosed E →
+                            (∀ z ∈ Metric.closedBall 0 R, δ z ∈ E ↔ z = p) →
+                              ∃ d,
+                                ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane
+                                    Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d ∧
+                                  (∀ z ∈ Metric.closedBall 0 R, Function.Injective ⇑(mfderiv% d z)) ∧
+                                    (∀ (z : ℂ), Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) ∧
+                                      Continuous d ∧
+                                        ∃ r,
+                                          0 < r ∧
+                                            Metric.closedBall p r ⊆ V ∧
+                                              ∃ C,
+                                                IsCompact C ∧
+                                                  C ⊆ Metric.ball 0 (3 * R) ∧
+                                                    (∀ z ∉ C, d =ᶠ[nhds z] δ) ∧
+                                                      ∃ H,
+                                                        (∀ (z : ℂ), H (0, z) = δ z ∧ H (1, z) = d z) ∧
+                                                          (∀ (t : ↑unitInterval),
+                                                              ∀ z ∈ Metric.closedBall p r, H (t, z) = δ z) ∧
+                                                            (∀ (t : ↑unitInterval),
+                                                                ∀ z ∉ Metric.ball 0 (3 * R), H (t, z) = δ z) ∧
+                                                              ∀ (t : ↑unitInterval),
+                                                                ∀ z ∈ Metric.closedBall 0 R, H (t, z) ∈ E ↔ z = p
