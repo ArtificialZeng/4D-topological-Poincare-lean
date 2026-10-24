@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_global_rounding/source/GlobalRoundingCore.lean:41:29: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_global_rounding/source/GlobalRoundingCore.lean:41:13: error: Function expected at
+  EventuallyEq.mfderiv_eq he
+but this term has type
+  (mfderiv% fun y => G (1, ↑ψ y)) x = ↑(tangentSpaceCast ?m.434 (g x) (G (1, ↑ψ x))) ∘SL mfderiv% g x
+
+Note: Expected a function because this term is being applied to the argument
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_global_rounding/source/GlobalRoundingCore.lean:28:71: error: unsolved goals
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T ((T.children 1) w).fst) := lIsManifold (ieFamily T ((T.children 1) w).fst)
+ψ : OpenPartialHomeomorph (ℝ × ℝ) ↑(OriginalExpandedDisk T w)
+G : ↑I × ↑(OriginalExpandedDisk T w) → ↑(ieSet T ((T.children 1) w).fst)
+hloc : ∀ (s : ↑I), ∀ x ∈ readoutRect, G (s, ↑ψ x) = nativeH T w hk (s, x)
+x : ℝ × ℝ
+hx : x ∈ readoutRect
+ht0 : 6 / 64 < x.1
+ht1 : x.1 < 10 / 64
+g : ℝ × ℝ → ↑(ieSet T ((T.children 1) w).fst)
+hg :
+  ∀ (x : ℝ × ℝ),
+    g x =
+      ↑(lChartDiffeo ⋯ (readoutIndex T w hk)).toPartialEquiv
+        (ActualC3SmoothCrease.creaseMap (ActualC3SmoothCrease.smoothCrease ActualC3SupportedRounding.eps) x +
+          readoutShift T w)
+left✝¹ :
+  ∀ x ∈ readoutRect,
+    ∃ (h :
+      ActualC3SmoothCrease.creaseMap (ActualC3SmoothCrease.smoothCrease ActualC3SupportedRounding.eps) x +
+          readoutShift T w ∈
+        fSrc T ((T.children 1) w).fst (readoutIndex T w hk)),
+      g x =
+        fMap T ((T.children 1) w).fst (readoutIndex T w hk)
+          ⟨ActualC3SmoothCrease.creaseMap (ActualC3SmoothCrease.smoothCrease ActualC3SupportedRounding.eps) x +
+              readoutShift T w,
+            h⟩
+left✝ :
+  ∀ x ∈ readoutRect,
+    ActualC3SupportedRounding.eps ≤ |x.2 - 1 / 8| →
+      ∃ (h0 : x.1 ∈ I) (h1 : ↑⟨x.1, h0⟩ ≤ t₁),
+        g x =
+          truncC3Map T w
+            (Sum.inr
+              ⟨(⟨x.1, h0⟩,
+                  ActualThirdCoreTrack.radialSource (T.kinkCount 2 w)
+                    (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) x.2),
+                h1⟩)
+hreg : ∀ x ∈ readoutRect, ContMDiffAt 𝓘(ℝ, ℝ × ℝ) JFour ∞ g x ∧ MDiffAt g x ∧ Injective ⇑(mfderiv% g x)
+he : (fun y => G (1, ↑ψ y)) =ᶠ[𝓝 x] g
+hr : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) JFour ∞ g x ∧ MDiffAt g x ∧ Injective ⇑(mfderiv% g x)
+⊢ Injective ⇑((mfderiv% fun y => G (1, ↑ψ y)) x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_c3_global_rounding/source/GlobalRoundingCore.lean:45:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (8000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Poincare4D.ActualC3GlobalRounding.globalRoundingTarget_holds' does not depend on any axioms
