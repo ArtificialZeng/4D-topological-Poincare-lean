@@ -1,0 +1,76 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+source/JunctionLocalInvProof.lean:165:7: error: unexpected token 'σ'; expected '_' or identifier
+source/JunctionLocalInvProof.lean:160:2: error: unsolved goals
+case false
+T : LevelTree
+w : Vertex T 2
+t : ↑I
+ht1 : ↑t ≤ 1 / 100
+τ : ℝ
+ht0 : 0 ≤ ↑t
+hρ : 0 ≤ (1 - ↑t) / 8
+hτ : |τ - jTau false| ≤ 1 / 100
+hb : -(1 / 100) ≤ τ ∧ τ ≤ 1 / 100
+hloc : 0 ≤ τ
+hτI : τ ∈ Icc 0 (1 / 2)
+p : GlobalSelfPlumbing.LocalPatch (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+htr :
+  ActualThirdCoreTrack.thirdCoreTrack T w t ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ) =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p)
+hreal :
+  KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+      ActualFullLocalArcFormula.fullLocalArcTarget._proof_1 p =
+    (((1 - ↑t) / 8 + (1 + ↑t) * max (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).1 0) •
+        ↑(Circle.exp (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).2.1),
+      ((1 - ↑t) / 8 +
+          (1 + ↑t) * max (-(arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).1) 0) •
+        ↑(Circle.exp (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).2.2))
+hθ1 : (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).2.1 = Real.pi / 2
+hθ2 : (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).2.2 = Real.pi / 2
+hσlo : 1 / 8 - 9 * τ ≤ (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).1
+hσhi : (arcCoordinates (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) τ).1 ≤ 1 / 8
+a✝ : ?m.457 := sorry
+⊢ ∃ (_ : τ ∈ Icc 0 (1 / 2)),
+    ∃ p,
+      ActualThirdCoreTrack.thirdCoreTrack T w t ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ) =
+          (blockIn T 1 ((T.children 1) w).fst)
+            (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p) ∧
+        (‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).1‖ =
+              (1 - ↑t) / 8 ∨
+            ‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).2‖ =
+              (1 - ↑t) / 8) ∧
+          ∃ R,
+            normalRadius < R ∧
+              R < 1 / 2 ∧
+                (diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w false) p).1 -
+                      FiniteKinkPorts.center (jLab T w false) =
+                    R • ↑(Circle.exp (Real.pi / 2)) ∧
+                  (diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w false) p).2 =
+                    ((1 - ↑t) / 8) • ↑(Circle.exp (Real.pi / 2))
+source/JunctionLocalInvProof.lean:155:77: error: unsolved goals
+case true
+T : LevelTree
+w : Vertex T 2
+t : ↑I
+ht1 : ↑t ≤ 1 / 100
+τ : ℝ
+ht0 : 0 ≤ ↑t
+hρ : 0 ≤ (1 - ↑t) / 8
+hτ : |τ - jTau true| ≤ 1 / 100
+hloc : 0 ≤ jSide true * (τ - jTau true)
+hb : -(1 / 100) ≤ τ - jTau true ∧ τ - jTau true ≤ 1 / 100
+⊢ ∃ (_ : τ ∈ Icc 0 (1 / 2)),
+    ∃ p,
+      ActualThirdCoreTrack.thirdCoreTrack T w t ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ) =
+          (blockIn T 1 ((T.children 1) w).fst)
+            (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p) ∧
+        (‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).1‖ =
+              (1 - ↑t) / 8 ∨
+            ‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).2‖ =
+              (1 - ↑t) / 8) ∧
+          ∃ R,
+            normalRadius < R ∧
+              R < 1 / 2 ∧
+                (diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w true) p).1 -
+                      FiniteKinkPorts.center (jLab T w true)### exit=-9 reason=TIME peak=4.37GB time=240.2s

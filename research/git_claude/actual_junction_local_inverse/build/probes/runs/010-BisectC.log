@@ -1,0 +1,22 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+build/probes/BisectC.lean:256:2: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.148 = ?m.148
+with the goal
+  jPoint T w j ({ re := τ, im := 0 }, 0) hqs =
+    ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ, GlobalPlumbingCore.normalZero)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.148.2 = ?m.148.2 → ?m.148 = ?m.148
+
+T : LevelTree
+w : Vertex T 2
+j : Bool
+τ : ℝ
+hτI : τ ∈ Icc 0 (1 / 2)
+hqs : ({ re := τ, im := 0 }, 0) ∈ jSW T w j
+ht : ↑0 ≤ t₁
+him : ({ re := τ, im := 0 }, 0).1.im = 0
+⊢ jPoint T w j ({ re := τ, im := 0 }, 0) hqs =
+    ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ, GlobalPlumbingCore.normalZero)
+build/probes/BisectC.lean:299:0: warning: using 'exit' to interrupt Lean
+### exit=1 reason=None peak=4.38GB time=17.7s
