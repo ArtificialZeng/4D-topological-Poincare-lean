@@ -1,0 +1,92 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_original_collared_finite_cap/source/OriginalCollaredCapCore.lean:53:59: error: linarith failed to find a contradiction
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+β : Circle := betaPt (T.sign 1 v j)
+κ : Type
+inst✝ : Fintype κ
+e : κ → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+K : κ → Set ℂ
+he : ∀ (i : κ), ContMDiff IPlane JFour ∞ (e i)
+hK : ∀ (i : κ), IsCompact (K i)
+hcover : range (truncC3Map T w) ⊆ ⋃ i, e i '' K i
+d0 d : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+ε : ℝ
+hε : 0 < ε
+hεR : ε < TorusNeighborhood.collarWidth / 2
+hd0 : ContMDiff IPlane JFour ∞ d0
+hr0 : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)
+hd : ContMDiff IPlane JFour ∞ d
+hr : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)
+hi : ∀ (z : ℂ), JFour.IsInteriorPoint (d z)
+hcol :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < ε →
+      d0 z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+        d z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)))
+hrel : RelativeReplacement d0 d (ball 0 (1 - ε))
+ht : NativeSelfTransverse d (closedBall 0 1)
+hn : selfTriples d (closedBall 0 1) = ∅
+hpairs : (selfPairs d (closedBall 0 1)).Finite
+hinvolution : ActualPairInvolution d (closedBall 0 1)
+himages : (doublePointImages d (closedBall 0 1)).Finite
+hcollarinj : InjOn d (compactSourceCollar (ε / 2))
+hunit :
+  ∀ (z : Circle),
+    fVal T ((T.children 1) w).fst (d ↑z) =
+      TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd
+        (z, betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))
+havoid :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < ε →
+      ∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w ActualTruncatedThirdCoreIncidence.t₁),
+        d z ≠ truncC3Map T w y
+a : ℝ
+ha : 0 < a
+haε : a < ε
+ha1 : a < 1
+preparedCap : ℂ → ↑(ieSet T v)
+hpc : ContMDiff IPlane JFour ∞ preparedCap
+hpcr : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% preparedCap z)
+hpciS : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (preparedCap z)
+hpct : NativeSelfTransverse preparedCap (closedBall 0 1)
+hpcn : selfTriples preparedCap (closedBall 0 1) = ∅
+hrelpc : RelativeReplacement d preparedCap (ball 0 (1 - a / 2))
+heqpc : ∀ (z : ℂ), |‖z‖ - 1| < a / 2 → preparedCap z = d z
+hannulus :
+  ∀ (z : ℂ),
+    1 - a ≤ ‖z‖ →
+      ‖z‖ ≤ 1 →
+        ∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w ActualTruncatedThirdCoreIncidence.t₁),
+          preparedCap z ≠ truncC3Map T w y
+hfinite : {z | z ∈ closedBall 0 1 ∧ preparedCap z ∈ range (truncC3Map T w)}.Finite
+hpci : ∀ (z : ℂ), JFour.IsInteriorPoint (preparedCap z)
+_hlocal :
+  ∀ p ∈ selfPairs preparedCap (closedBall 0 1), ∃ V ∈ 𝓝 p, ∀ q ∈ V, q ∈ selfPairs preparedCap (closedBall 0 1) → q = p
+hpcpairs : (selfPairs preparedCap (closedBall 0 1)).Finite
+hpcinvolution : ActualPairInvolution preparedCap (closedBall 0 1)
+hpcimages : (doublePointImages preparedCap (closedBall 0 1)).Finite
+hhalf : a / 2 < ε
+hrel0pc : RelativeReplacement d0 preparedCap (ball 0 (1 - a / 2))
+hpcmark : ∀ (z : ℂ), |‖z‖ - 1| < a / 2 → preparedCap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)
+x : ℂ
+hx : x ∈ compactSourceCollar (a / 4)
+y : ℂ
+hy : y ∈ compactSourceCollar (a / 4)
+heq : preparedCap x = preparedCap y
+hx' : |‖x‖ - 1| < a / 2
+hy' : |‖y‖ - 1| < a / 2
+⊢ False
+failed
+'Poincare4D.ActualOriginalCollaredFiniteCap.originalCollaredFiniteCapTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

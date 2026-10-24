@@ -1,0 +1,104 @@
+{
+  "task": "CX-RESUME-ORIGINAL-COLLARED-FINITE-CAP",
+  "checked_at": "2026-10-24T18:05:38.253217+00:00",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY_EXACT_RAW",
+  "task_integration": "10250d1e2",
+  "target_freeze": "e944ca769",
+  "dependency_proofs": {
+    "original_generic_cap_avoidance": "15c6a257a",
+    "collared_finite_hits": "286ffc35e",
+    "cross_open_control": "018ade847"
+  },
+  "builds": [
+    {
+      "receipt": "build/OriginalCollaredCapTarget-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "7e23dfb261c8878f1622819022974176419692974910a8e25287f381c3124524",
+      "log_sha256": "230cb5b4e6ed6ef55a7eb0f10fc3a3c7ae53d43e196732357fdcc9856520208b",
+      "finished_at": "2026-10-24T18:00:55.312112+00:00"
+    },
+    {
+      "receipt": "build/OriginalCollaredCapCore-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "6806b5ae0d1734c949dcde415a6eff6de2c15e95b29a3d106bd188c62483891a",
+      "log_sha256": "a4a94b8beb7d21803a3c206bac282d55b3363667f5b6c8636dacded9ed7a7450",
+      "finished_at": "2026-10-24T18:03:24.515194+00:00"
+    },
+    {
+      "receipt": "build/OriginalCollaredCapMain-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "75e4eb311ccfa817a67883216eb5a927066588580ce8cee9678abea49ef7d534",
+      "log_sha256": "7281efdd146b9473f50b0b246e88a0e760524e1ba3c8c1459d30f650b3a253d0",
+      "finished_at": "2026-10-24T18:04:23.725537+00:00"
+    },
+    {
+      "receipt": "build/AuditOriginalCollaredCap-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "e302628543486d16e47ddbee5e77fa38dab9ee3210cf38e4f52a1e6833ce054a",
+      "log_sha256": "6fa37e2532af5aa055c3ae6859953e4814aa8bc4db5915e26555a2b1d685aba5",
+      "finished_at": "2026-10-24T18:05:11.964930+00:00"
+    }
+  ],
+  "all_owned": {
+    "count": 7,
+    "private": 0,
+    "generated": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axioms": 0,
+    "unsafe_partial_override": 0
+  },
+  "terminal_closure": {
+    "constants": 91648,
+    "unsafe": 0,
+    "core_implementation_annotations": 5,
+    "required_actual_suppliers": 8
+  },
+  "exact_targets": 1,
+  "literal_raw_consumers": [
+    "originalCollaredFiniteCap_raw"
+  ],
+  "original_inputs": [
+    "T : LevelTree",
+    "hT : NoTerminalVertices T",
+    "w : Vertex T 2",
+    "finite globally smooth e_i with compact K_i covering range(original truncC3Map T w)"
+  ],
+  "eliminated_inputs": [
+    "supplied cap",
+    "native immersion/genericity",
+    "collar avoidance",
+    "finite hits",
+    "incidence",
+    "boundary cleanliness"
+  ],
+  "same_map_outputs": [
+    "all root d0/d clauses retained literally",
+    "one preparedCap",
+    "preparedCap global smoothness/interiority and rank on closed disk",
+    "preparedCap self-transverse/no triples/finite selfPairs/finite doublePointImages/actual involution",
+    "relative replacement d to preparedCap and d0 to preparedCap on explicit ball",
+    "whole a/2-collar equality to original marked chart",
+    "exact attaching circle fVal to original innerTorPoint",
+    "preparedCap compact a/4-collar injection",
+    "preparedCap whole small collar and outer annular original-C3 avoidance",
+    "finite preparedCap-source hits on unit closed disk against original truncC3Map"
+  ],
+  "import_compatibility": "Root import-only CapPairingCompletionCharts forwarding shim to NativeInteriorCharts takes precedence. No supplier source modified or rebuilt.",
+  "remaining": [
+    "Whole original-C3 finite globally smooth compact-plane image cover remains explicit",
+    "Downstream jointCap/twoLift must consume SAME preparedCap instead of choosing a fresh cap",
+    "Whitney/DET/Casson/Poincare completion"
+  ],
+  "preserved_failures": [
+    "OriginalCollaredCapCore-001: compactSourceCollar predicate needed explicit unfolding for two inequality transports; repaired without target change"
+  ],
+  "semantic_review": "AUTHOR_SCOPE_CHECK_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
+}
