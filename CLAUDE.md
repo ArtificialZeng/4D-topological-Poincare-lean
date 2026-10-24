@@ -1,3 +1,9 @@
+# Human stop-after-current instruction — 2026-10-25
+
+Finish only already active final tasks listed in coord/STOP_AFTER_CURRENT.json; then checkpoint and STOP. No new proof tasks, successor dispatch, model calls, automatic resume or old READY claims. This supersedes prior resumption. Preserve all WIP/history and permissions. Read the latest checkpoint README before any future explicit human resume. Original theorem remains unproved.
+
+---
+
 # RESUMED by explicit human instruction — 2026-10-24
 
 The human has explicitly resumed full sorry-free Freedman 4D TOPOLOGICAL Poincare formalization. The prior pause is lifted for newly scoped proof tasks. Read coord/resumptions/20261024/RESUME.md and current integration task contracts. The immutable paused checkpoint remains preserved. Do not revive old READY tasks or legacy automatic queues without checking their real consumers and file ownership. Codex coordinates and directly proves; protect all WIP and author scopes. The original theorem remains incomplete.
