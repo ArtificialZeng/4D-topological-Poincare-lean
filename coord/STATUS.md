@@ -1,3 +1,12 @@
+# Same actual opposing map: full incidence and native transversality — 2026-10-24T07:09:40.221565+00:00
+
+- Codex AUTHOR_VERIFIED full actual opposing-map ledger cbcec10a7 / handoff04a3e4944, then native SAME sphere/f transversality509f08e1e / handoff4e673f63b. Target0ebf66974; six final official435 receipts zero warnings, ALL134/private0/generated34/closure89543/std3/raw/safety. Exact original torus/f transversality and original single torus hit remain explicit inputs; the target does not assume new-sphere transversality. One sphere witness retains the entire incidence ledger and signed cap data.
+- Actual cap residual involution preserves both original source parameters. The caps still coincide as maps: this is NOT generic position/finiteness, group-labelled Whitney-loop nullity, an embedded framed disk, DET or full dual construction. Original C3 instantiation and oriented unit coefficient remain open. Next direct gap is actual Whitney-loop identification, reusing already-proved original torus pi1-nullity.
+- Claude-Q86fc7bbec remains ACTUALLY working on original low-spine complement injectivity in Message118. New GridPushoff, SourceMeridian and ProductLoopDead author compilation observed; ProductPieces actively written/repaired, Thinking35.8k. No permission wait and no duplicated writer. Previously closed surjectivity16cd1c460 remains available; full injectivity not claimed.
+- Previous independent review82d23e23b covers earlier native/image construction only. New full-incidence/transverse milestone semantics pending. No new model/provider fallback, no full original theorem or overall percentage increase claimed.
+
+---
+
 # Same original normal-disk NATIVE transversality closed — 2026-10-24T06:44:09.801274+00:00
 
 Codex proof2b1df09d6 / handoff71b4d4bdf (freeze fba2900dc) closes twoLiftNormalTransverseTarget_holds. From ONE original corrected native sphere, every original radial normal disk has the same unique non-cap intersection and the actual two mfderiv maps form a continuous linear equivalence onto the ambient four-dimensional tangent space. Actual chart-radius germ proof supplies DR DS=0, DR DN=2id; native immersion and dimensions finish. No transverse-success premise; not inferred from unique incidence. Seven final official435 receipts zero warnings; combined ALL98/private0/generated24/closure89505/std3/raw/safety PASS. Independent new-continuation semantic acceptance pending.
