@@ -1,3 +1,13 @@
+# Actual native annular chart inputs — 2026-10-24T01:36:58.518355+00:00
+
+- Root smooth physical annular pieces SUBMITTED7f21f0039/15a929967, ALL44/std3. Do not repeat.
+- Claude GP assembly milestone review SUBMITTEDd6d2a1063/240523625, PASS_WITH_SCOPE.
+- Claude block-interior proof IN_PROGRESS, dispatchc9a29a2ee, realMessage90/GitACKd2593de04/source+probe activity; exclusive actual_terminal_ray_block_interior.
+- Root compact chart cover and finite affine readout refinement IN_PROGRESS, dispatche3de68f385 (actual commit3de68f385), frozen eeca7af2a/7b55d9c2c; exclusive actual_terminal_compact_chart_cover. Physical/readout pieces not duplicated by Claude. Complete same native annulus consumer, then return to remaining prescribed generator-disk/reembedding obligations.
+- Original theorem OPEN; preserve all WIP and provider-limited authors. No new model started.
+
+---
+
 # Actual finite-chart GP assembly — 2026-10-24T01:09:19.055737+00:00
 
 - Root finite-chart avoiding isotopy SUBMITTED9fa54d4a3/fc68b897a, all4/std3. Its cutoff/compact/local suppliers completed; do not repeat.
