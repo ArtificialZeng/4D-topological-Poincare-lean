@@ -1,0 +1,3 @@
+# CX-RESUME-C3-VARIABLE-GLOBAL
+Owner Codex desktop; exclusive codex-desk/research/git_codex/actual_c3_variable_global/. Native/source transport of physical variable-width producer; exact frozen target58ff40033.
+Actual consumer: SAME original disk compact homotopy, fixed original child disk/outer boundary, smooth injective derivative on ALL5/64<t<11/64 in actualreadoutRect (formerly only6/64<t<10/64). Use scalar e5bef233a, Codex3 exact variableWidthRoundingTarget, original offspine bounds95c27c997 and source chart8324e0a29, genuine compact pasting264159e57. Reuse earlier global support norm/rect source helpers. No whole-disk immersion or seam claim. Official435/std3+ownedgate, commit and actual sourcebound receipt.
