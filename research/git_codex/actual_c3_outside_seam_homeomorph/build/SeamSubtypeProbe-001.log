@@ -1,0 +1,21 @@
+theorem TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_target.{u_1} : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] (s : TopologicalSpace.Opens X) (hs : Nonempty ↥s),
+  (s.openPartialHomeomorphSubtypeCoe hs).target = ↑s :=
+fun {X} [TopologicalSpace X] s hs =>
+  of_eq_true
+    (Eq.trans
+      (congrFun'
+        (congrArg Eq
+          (Eq.trans
+            (Topology.IsOpenEmbedding.toOpenPartialHomeomorph_target Subtype.val
+              (id (Eq.refl Subtype.val) ▸ TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe._proof_1 s))
+            (Eq.trans Subtype.range_coe_subtype (congrArg Set.ofPred (funext fun x => SetLike.mem_coe._simp_1)))))
+        ↑s)
+      (eq_self ↑s))
+@[defeq] theorem TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe_source.{u_1} : ∀ {X : Type u_1}
+  [inst : TopologicalSpace X] (s : TopologicalSpace.Opens X) (hs : Nonempty ↥s),
+  (s.openPartialHomeomorphSubtypeCoe hs).source = Set.univ :=
+fun {X} [TopologicalSpace X] s hs => rfl
+def TopologicalSpace.Opens.openPartialHomeomorphSubtypeCoe.{u_1} : {X : Type u_1} →
+  [inst : TopologicalSpace X] → (s : TopologicalSpace.Opens X) → Nonempty ↥s → OpenPartialHomeomorph (↥s) X :=
+fun {X} [TopologicalSpace X] s hs => Topology.IsOpenEmbedding.toOpenPartialHomeomorph Subtype.val ⋯
