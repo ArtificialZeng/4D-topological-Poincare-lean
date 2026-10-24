@@ -1,0 +1,84 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_corner_formula
+source/CornerStage2.lean:42:86: error: unsolved goals
+r : ℝ
+hr : r ∈ Iic (1 / 8)
+h1 : max (1 / 8 - r) 0 = 1 / 8 - r
+h2 : max (r - 1 / 8) 0 = 0
+⊢ (((1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - r)) • ↑(crossingAngles false).1,
+      ((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).2) =
+    (((1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - r)) • ↑(crossingAngles false).1,
+      ((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).2)
+source/CornerStage2.lean:50:94: error: unsolved goals
+r : ℝ
+hr : r ∈ Ici (1 / 8)
+h1 : max (1 / 8 - r) 0 = 0
+h2 : max (r - 1 / 8) 0 = r - 1 / 8
+⊢ (((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).1,
+      ((1 - 1 / 8) / 8 + (1 + 1 / 8) * (r - 1 / 8)) • ↑(crossingAngles false).2) =
+    (((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).1,
+      ((1 - 1 / 8) / 8 + (1 + 1 / 8) * (r - 1 / 8)) • ↑(crossingAngles false).2)
+source/CornerStage2.lean:57:92: error: unsolved goals
+case e'_9
+h : HasDerivAt (fun x => (1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - id x)) ((1 + 1 / 8) * -1) (1 / 8)
+⊢ -(9 / 8) = (1 + 1 / 8) * -1
+source/CornerStage2.lean:63:34: error: Application type mismatch: The argument
+  physical_left_eq
+has type
+  EqOn physicalCurve
+    (fun r =>
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - r)) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).2))
+    (Iic (1 / 8))
+but is expected to have type
+  ∀ x ∈ Iic (1 / 8),
+    physicalCurve x =
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - x)) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).2)
+in the application
+  HasDerivWithinAt.congr (HasDerivAt.hasDerivWithinAt hf) physical_left_eq
+source/CornerStage2.lean:63:70: error: unsolved goals
+hg : HasDerivAt (fun r => (1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - r)) (-(9 / 8)) (1 / 8)
+hf :
+  HasDerivAt
+    (fun x =>
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * (1 / 8 - x)) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).2))
+    (-(9 / 8) • ↑(crossingAngles false).1, 0) (1 / 8)
+⊢ ?m.633 ≤ 8⁻¹
+source/CornerStage2.lean:66:89: error: unsolved goals
+case e'_9
+h : HasDerivAt (fun x => (1 - 1 / 8) / 8 + (1 + 1 / 8) * (id x - 1 / 8)) ((1 + 1 / 8) * 1) (1 / 8)
+⊢ 9 / 8 = (1 + 1 / 8) * 1
+source/CornerStage2.lean:72:34: error: Application type mismatch: The argument
+  physical_right_eq
+has type
+  EqOn physicalCurve
+    (fun r =>
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * (r - 1 / 8)) • ↑(crossingAngles false).2))
+    (Ici (1 / 8))
+but is expected to have type
+  ∀ x ∈ Ici (1 / 8),
+    physicalCurve x =
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * (x - 1 / 8)) • ↑(crossingAngles false).2)
+in the application
+  HasDerivWithinAt.congr (HasDerivAt.hasDerivWithinAt hf) physical_right_eq
+source/CornerStage2.lean:72:72: error: unsolved goals
+hg : HasDerivAt (fun r => (1 - 1 / 8) / 8 + (1 + 1 / 8) * (r - 1 / 8)) (9 / 8) (1 / 8)
+hf :
+  HasDerivAt
+    (fun x =>
+      (((1 - 1 / 8) / 8 + (1 + 1 / 8) * 0) • ↑(crossingAngles false).1,
+        ((1 - 1 / 8) / 8 + (1 + 1 / 8) * (x - 1 / 8)) • ↑(crossingAngles false).2))
+    (0, (9 / 8) • ↑(crossingAngles false).2) (1 / 8)
+⊢ 8⁻¹ ≤ ?m.631
+'Poincare4D.ActualC3CornerFormula.physicalCornerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualC3CornerFormula.nativeCornerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.12GB time=10.1s
