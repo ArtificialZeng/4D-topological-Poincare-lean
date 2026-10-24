@@ -1,0 +1,22 @@
+def Poincare4D.ActualThirdCoreTrack.thirdCoreNativeTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  have negative := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+  have c := Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd;
+  MDiffAt (Poincare4D.ActualThirdCoreTrack.nativeTrack c negative) Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+    Poincare4D.ActualPhaseLiftCompression.NativeSheetTransverse (modelWithCornersSelf ℝ (ℝ × ℝ))
+        (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+        (Poincare4D.ActualPhaseLiftCompression.originalTorusPatch c
+          (Poincare4D.ActualThirdCoreTrack.crossingAngles negative).1
+          (-(Poincare4D.ActualThirdCoreTrack.crossingAngles negative).2))
+        (Poincare4D.ActualThirdCoreTrack.nativeTrack c negative) 0 Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+      ∃ O,
+        IsOpen O ∧
+          (1 / 8, 7 / 36) ∈ O ∧
+            ∀ (t : ↑unitInterval) (r : ℝ),
+              (↑t, r) ∈ O →
+                Poincare4D.ThreeStageSmoothAtlas.Incoming.fVal T ((T.children 1) w).fst
+                    (Poincare4D.ActualThirdCoreTrack.nativeTrack c negative
+                      (Poincare4D.ActualThirdCoreTrack.e2Prod.symm (↑t, r))) =
+                  Poincare4D.ActualThirdCoreTrack.thirdCoreTrack T w t
+                    (Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w) negative r)
