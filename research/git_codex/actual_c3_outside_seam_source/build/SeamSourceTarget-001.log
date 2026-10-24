@@ -1,0 +1,6 @@
+def Poincare4D.ActualC3OutsideSeamSource.seamSourceChartTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  ∃ ψ,
+    ψ.source = Poincare4D.ActualC3OutsideSeamSource.sourceBox ∧
+      ψ.target = Poincare4D.ActualC3OutsideSeamSource.targetSet T w ∧
+        ∀ x ∈ ψ.source, ↑(↑ψ x) = Poincare4D.ActualC3OutsideSeamSource.sourceMap (T.kinkCount 2 w) x
