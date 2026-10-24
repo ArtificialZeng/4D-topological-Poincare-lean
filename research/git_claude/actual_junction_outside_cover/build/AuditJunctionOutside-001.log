@@ -1,0 +1,56 @@
+AUDIT	AuditJunctionOutside	Poincare4D.ActualJunctionOutsideCoverGate.gate_target	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.junctionQ_eq	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget._proof_2	false	true	#[propext]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.loop_left	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outsideRect._proof_2	false	true	#[propext]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.parent_lift	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outsideLift.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.outsideLift	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionIndex	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outside_radius	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget._proof_1	false	true	#[propext]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionQ._proof_1	false	true	#[propext]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCover_exact	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.physical	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionQ	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.chart_readout	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.lift_re	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverExactRaw	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.loop_lift_any	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.junctionQ.eq_1	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outsideRect	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget_holds	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionIndex._proof_1	false	true	#[Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.lift_mem	false	false	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outsideRect._proof_1	false	true	#[propext]
+AUDIT	JunctionOutsideTarget	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget._proof_3	false	true	#[propext, Classical.choice, Quot.sound]
+AUDIT	JunctionOutside	Poincare4D.ActualJunctionOutsideCover.outsideRect_isCompact	false	false	#[propext, Classical.choice, Quot.sound]
+MODULE	JunctionOutsideTarget	10
+MODULE	JunctionOutside	17
+MODULE	AuditJunctionOutside	1
+USES	Poincare4D.ThreeStageSmoothAtlas.outsideArcFormula_holds
+USES	Poincare4D.FiniteKinkRetraction.homotopyFun_outside
+USES	Poincare4D.FiniteKinkRetraction.outsideHomotopy
+USES	Poincare4D.ActualThirdCoreTrack.thirdCoreTrack
+USES	Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map_inr
+USES	Poincare4D.ThreeStageSmoothAtlas.jChart_parent
+USES	Poincare4D.ThreeStageSmoothAtlas.jWC_out
+USES	Poincare4D.ThreeStageSmoothAtlas.jDisk_jOut
+USES	Poincare4D.ThreeStageSmoothAtlas.cdisk_out
+USES	Poincare4D.ThreeStageSmoothAtlas.jDist_PP
+USES	Poincare4D.ThreeStageSmoothAtlas.jEta_pos
+USES	Poincare4D.ThreeStageSmoothAtlas.parent_base_free
+USES	Poincare4D.ThreeStageSmoothAtlas.jz_slice_norm
+USES	AddCircle.coe_add_period
+USES	Poincare4D.ActualCompactChartPieceCover.ieChartCompactPieceCoverTarget_holds
+CONSUMES	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget_holds	Poincare4D.ActualJunctionOutsideCover.chart_readout
+CONSUMES	Poincare4D.ActualJunctionOutsideCover.chart_readout	Poincare4D.ActualJunctionOutsideCover.physical
+CONSUMES	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget_holds	Poincare4D.ActualCompactChartPieceCover.ieChartCompactPieceCoverTarget_holds
+NOT-USED	Poincare4D.ActualJunctionTrackPieceCover.endpoint_readout	in-environment=false
+NOT-USED	Poincare4D.ActualJunctionTrackPieceCover.junctionTrackPieceCoverTarget	in-environment=false
+SUPPLIED	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget	(exact frozen type, by Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget_holds)
+SUPPLIED	Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget	(exact frozen type, by Poincare4D.ActualJunctionOutsideCover.junctionOutsideCover_exact)
+CLOSURE	85894	core-implemented_by	5
+COUNT	28	private	0	generated	9
+STD3	#[propext, Classical.choice, Quot.sound]
