@@ -1,3 +1,12 @@
+# Current actual full-image / complement proof status — 2026-10-24T05:16:46.157119+00:00
+
+- Codex CX-ACTUAL-COMPRESSION-WHOLE-IMAGE-LEDGER AUTHOR_VERIFIED e2a51180a/ccd66b7a0 and strengthened arbitrary thin collar8dd24d408/ff0e488d3; all-owned raw/std3/safety gates passed. Same original sphere/filling, no new completed full dual or DET.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 milestone AUTHOR_VERIFIED a20ff8a92/e2ca57c3f; existing author ACTUALLY continues child-local surjectivity in Message114/original scope. Both full pi1 checkpoints remain OPEN. Do not launch the proposed successor as a duplicate writer; c2d418aee task reconciled to pointer only.
+- Root next: actual opposing-surface neighborhood/inside-chart single-hit control and Whitney-loop labels. No fresh proof of that remaining consumer claimed.
+- Preserve all author WIP/scopes; no provider/account fallback. Original full theorem OPEN.
+
+---
+
 # Current closed-cap / complement proof status — 2026-10-24T04:57:12.400263+00:00
 
 - Codex CX-ACTUAL-COMPRESSION-CAP-SIGN AUTHOR_VERIFIED c1cf21e2d/1623d5579; closed boundary included, all-owned std3/raw/safety PASS. Exclusive actual_compression_cap_sign. Independent whole-assembly review pending.

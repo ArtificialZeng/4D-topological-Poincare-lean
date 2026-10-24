@@ -1,3 +1,9 @@
+# Execution reconciliation — existing author already continuing
+
+After formal handoff e2ca57c3f, actual existing Claude-Q Message114 is STILL RUNNING and has independently continued child-local surjectivity in the original actual_low_spine_complement_pi1 task/scope. UI confirms current source/chart reads and in-progress child-local surjectivity. This file is now a precise next-obligation pointer ONLY, not a separate READY/claim/writer or instruction to change its active scope. Do not start a new turn/process or move the healthy author. The current original task retains ownership; the proposed new exclusive directory below has NOT been activated. No UI message was sent because the precise obligation is already being executed. Keep historical proposal below for traceability.
+
+---
+
 # CL-ACTUAL-LOW-SPINE-SURJECTIVITY
 
 Owner existing Claude-Q author, agent/claude-q. Start after formal handoff of a20ff8a92/current milestone; preserve all WIP and no overlapping new process. New exclusive research/git_claude/actual_low_spine_surjectivity; old actual_low_spine_complement_pi1 stays a pinned producer. Codex independently owns actual_compression_whole_image_ledger; do not duplicate either scope.
