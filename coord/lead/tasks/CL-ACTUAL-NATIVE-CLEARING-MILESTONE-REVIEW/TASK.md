@@ -9,3 +9,6 @@ Questions: exact ORIGINAL quotient/nativeBand/charts; quantifier order; nonvacui
 After root commits CX-ACTUAL-NATIVE-MULTIBAND-AVOIDANCE, optionally include only its small delta if actually available during review. Do not wait indefinitely or count uncommitted promised proof as accepted. Commit precise PASS_WITH_SCOPE / concrete defect, source SHAs and checklist. You authored upstream producers: disclose independence only for root bodies/assembly, not whole dependency tree or human expert acceptance. Do not modify root sources. Flag major premise defect immediately with exact line/type; otherwise author-development continues.
 
 Mathematical source Freedman1982 printedp389 (H/research/sources/freedman1982.txt1338–1392): arc/annular-shadow general position is ONE prerequisite of4.3, not entire theorem. Review original statement correspondence only within declared scope.
+
+## Committed finite-band delta now available
+Root proof09707401cc3950abe532e4772de92848a814d566/handoff61828afbe is now committed, five final435 receipts ALL5/std3/safety/exactRaw. Please append a bounded delta review after your a958644c8, retaining prior findings and disclosed independence. Main reuses old finite_clearing verbatim. No all-library rebuild.
