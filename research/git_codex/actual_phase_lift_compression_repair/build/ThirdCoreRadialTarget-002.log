@@ -1,0 +1,21 @@
+def Poincare4D.ActualThirdCoreTrack.thirdCoreRadialTarget : Prop :=
+(∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+    (t : ↑unitInterval) (r : ℝ),
+    1 / 8 < r →
+      r < 1 / 4 →
+        ∃ p,
+          Poincare4D.ActualThirdCoreTrack.thirdCoreTrack T w t
+                (Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w)
+                  (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) r) =
+              (Poincare4D.CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 ((T.children 1) w).fst)
+                (Poincare4D.FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd
+                  p) ∧
+            Poincare4D.KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+                Poincare4D.ActualThirdCoreTrack.thirdCoreRadialTarget._proof_1 p =
+              ((Poincare4D.ActualThirdCoreTrack.trackRadii (↑t, r)).1 •
+                  ↑(Poincare4D.ActualThirdCoreTrack.crossingAngles
+                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1,
+                (Poincare4D.ActualThirdCoreTrack.trackRadii (↑t, r)).2 •
+                  ↑(Poincare4D.ActualThirdCoreTrack.crossingAngles
+                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)) ∧
+  ∀ (x : ℝ × ℝ), -1 < x.1 → Function.Bijective ⇑(fderiv ℝ Poincare4D.ActualThirdCoreTrack.trackRadii x)
