@@ -1,0 +1,39 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_corner_formula
+def Poincare4D.LocalPlumbingRetraction.coefficient : ℝ → ℝ → ℝ → ℝ :=
+fun C a b => min 1 (max 0 (C * (a - b) / a))
+def Poincare4D.LocalPlumbingRetraction.homotopyAmbient : ℝ →
+  ↑unitInterval × KinkyPlumbing.Ambient → KinkyPlumbing.Ambient :=
+fun C p => (AffineMap.lineMap p.2 (LocalPlumbingRetraction.retractionAmbient C p.2)) ↑p.1
+def Poincare4D.LocalPlumbingRetraction.retractionAmbient : ℝ → KinkyPlumbing.Ambient → KinkyPlumbing.Ambient :=
+fun C p => (LocalPlumbingRetraction.scaled C p, LocalPlumbingRetraction.scaled C (Prod.swap p))
+def Poincare4D.LocalPlumbingRetraction.scaled : ℝ → KinkyPlumbing.Ambient → KinkyPlumbing.Plane :=
+fun C p => LocalPlumbingRetraction.coefficient C ‖p.1‖ ‖p.2‖ • p.1
+@[reducible] def Poincare4D.GlobalPlumbingRetraction.C : ℝ :=
+GlobalSelfPlumbing.portRadius / (GlobalSelfPlumbing.portRadius - GlobalSelfPlumbing.normalRadius)
+def Poincare4D.LocalPlumbingBoundary.firstRadius : ℝ → ℝ → ℝ :=
+fun r s => r + max s 0
+def Poincare4D.LocalPlumbingBoundary.secondRadius : ℝ → ℝ → ℝ :=
+fun r s => r + max (-s) 0
+def Poincare4D.BoundaryPeriodicLocal.liftedBaseHomeomorph : Bool →
+  BoundaryPeriodicLocal.Coordinates ≃ₜ BoundaryPeriodicLocal.Coordinates :=
+fun negative =>
+  {
+    toFun := fun p =>
+      (((BoundaryPeriodicLocal.baseHomeomorph negative) (p.1, p.2.1)).1,
+        ((BoundaryPeriodicLocal.baseHomeomorph negative) (p.1, p.2.1)).2, p.2.2),
+    invFun := fun p =>
+      (((BoundaryPeriodicLocal.baseHomeomorph negative).symm (p.1, p.2.1)).1,
+        ((BoundaryPeriodicLocal.baseHomeomorph negative).symm (p.1, p.2.1)).2, p.2.2),
+    left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+def Poincare4D.ActualThirdCoreTrack.crossingAngles : Bool → Circle × Circle :=
+fun negative =>
+  (Circle.exp (ThreeStageMeridian.facePuncture negative).1, Circle.exp (ThreeStageMeridian.facePuncture negative).2)
+build/probes/Explore.lean:12:7: error(lean.unknownIdentifier): Unknown constant `ActualThirdCoreTrack.facePuncture`
+build/probes/Explore.lean:13:8: error(lean.unknownIdentifier): Unknown identifier `ActualThirdCoreTrack.explicitAttach_core_eq_block`
+@FiniteKinkRetraction.homotopyFun_local : ∀ {n : ℕ} (sign : Fin n → Bool) (t : ↑unitInterval) (k : Fin n)
+  (p : GlobalSelfPlumbing.LocalPatch (sign k)),
+  FiniteKinkRetraction.homotopyFun sign (t, FiniteKinkPlumbing.localInclusion sign k p) =
+    FiniteKinkPlumbing.localInclusion sign k (GlobalPlumbingRetraction.localHomotopy (sign k) (t, p))
+GlobalPlumbingRetraction.localHomotopy : (negative : Bool) →
+  ↑unitInterval × GlobalSelfPlumbing.LocalPatch negative → GlobalSelfPlumbing.LocalPatch negative
+### exit=1 reason=None peak=3.81GB time=3.8s

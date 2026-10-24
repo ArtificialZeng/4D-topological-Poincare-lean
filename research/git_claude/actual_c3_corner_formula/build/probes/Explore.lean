@@ -1,0 +1,15 @@
+import ThirdCoreRadialMain
+open Poincare4D
+#print LocalPlumbingRetraction.coefficient
+#print LocalPlumbingRetraction.homotopyAmbient
+#print LocalPlumbingRetraction.retractionAmbient
+#print LocalPlumbingRetraction.scaled
+#print GlobalPlumbingRetraction.C
+#print LocalPlumbingBoundary.firstRadius
+#print LocalPlumbingBoundary.secondRadius
+#print BoundaryPeriodicLocal.liftedBaseHomeomorph
+#print ActualThirdCoreTrack.crossingAngles
+#print ActualThirdCoreTrack.facePuncture
+#check @ActualThirdCoreTrack.explicitAttach_core_eq_block
+#check @FiniteKinkRetraction.homotopyFun_local
+#check @GlobalPlumbingRetraction.localHomotopy
