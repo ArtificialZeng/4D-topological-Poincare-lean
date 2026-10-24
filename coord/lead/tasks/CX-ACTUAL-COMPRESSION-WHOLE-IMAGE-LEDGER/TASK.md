@@ -1,0 +1,9 @@
+# CX-ACTUAL-COMPRESSION-WHOLE-IMAGE-LEDGER
+
+Owner Codex desktop, agent/codex-desk, exclusive research/git_codex/actual_compression_whole_image_ledger. Freeze d71daa26a; WholeImageTarget002 and WholeImageRaw001 compiled official4.35 with zero warnings. Exact declaration Poincare4D.ActualCompressionWholeImage.actualWholeImageTarget.
+
+Source Freedman1982 Lemma4.2 printed388. From original tree/no-terminal/kink/marked-torus/phase inputs construct ONE actual rounded smooth immersed sphere. Account for EVERY source point: either one of the two original closed deep caps, or explicit coordinates in the original marked-chart annulus. Internally construct native outward-positive frames and opposite actual coefficients on the SAME sphere. Deduce every outside-chart incidence comes from a literal lower/upper reflection pair, not an arbitrary externally supplied paired ledger. The nonempty cap regions and full sphere immersion must remain in the output. Do not identify independent existential witnesses.
+
+Consume c1cf21e2d cap jets/frames/sign algebra,932b28e05 source reflection and existing rounded sphere producer. Generic sign algebra and existing cylinder point are reused, not rebuilt. No new model or foreign write; Claude independently owns actual_low_spine_complement_pi1 and is actually running. Whole-image classification does not prove the opposing surface avoids all inner-chart collars, transverse perturbation, finiteness, fundamental-group labels, Whitney-loop nullity, full algebraic/geometric duals, framing, DET or original Poincare. Those remain explicit gaps.
+
+Completion: actual source compile, strict all-owned/std3/safety/raw consumer, current-source receipts, proof commit then handoff. Author candidates immediately usable; independent mathematical review at whole-assembly milestone. Status IN_PROGRESS, no final proof SHA yet. Previous goal turn PROGRESS (c1cf21e2d,1623d5579,e1bb7aea3).
