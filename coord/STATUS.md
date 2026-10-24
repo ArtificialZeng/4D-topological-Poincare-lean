@@ -1,3 +1,15 @@
+# Single-phase model defect and verified two-lift construction repair — 2026-10-24T05:48:39.836600+00:00
+
+Root diagnostic398996d62 proves the historical roundedCompressionMap is nullhomotopic, including the original-data producer. Its local smooth/rank/sign/incidence facts remain true, but they do not certify the desired algebraic-dual class. This is our model defect, not a counterexample to Freedman. Historical files and all WIP preserved.
+
+Root freeze b1f95f50a, proof b8a6b52f0, handoff cbaea9890 now close actualTwoLiftCompressionTarget_holds: SAME original filling and profiles, arbitrary collar bound, actual smoothness/native immersion, lower J(delta), upper J(-delta), and the original central angular sweep. Overlap uses actual radial plateau and phase periodicity; both branch rank premises are internally discharged. Six final official435 receipts zero warnings, ALL22/private0/generated5/closure89026/std3/raw/safety PASS (includes diagnostic). AUTHOR_VERIFIED, independent semantic review pending. This does NOT yet prove the correct surgery/dual class or transfer old full-image/signed-incidence theorems to the new witness.
+
+Claude-Q existing Message116 is ACTUALLY RUNNING in actual_low_spine_complement_pi1. Observed PathPushoff001 author build exit0, new Q probes and original core-chart/flat-piece work, with no permission prompt; HEAD remains e2ca57c3f. These are intermediate author results, not a final unconditional pi1 theorem. No duplicate/provider-limited model was launched.
+
+Next root obligation: full-image and signed-incidence ledger on THIS corrected sphere, then actual distinguished intersection and group-labelled Whitney-loop argument. Claude continues independent complement work. Infinite Casson/shrinking, prescribed framing/embedded Whitney/DET, actual unconditional handle cancellation/product and smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred.
+
+---
+
 # Semantic barrier: historical single-phase sphere is nullhomotopic
 
 Root398996d62 actually proves single_phase_rounded_nullhomotopic and original_single_phase_producer_is_nullhomotopic (official435 CompressionNullDiagnostic002 exit0, zero warnings, both std3). The historical roundedCompressionMap factors through contractible R x C. Its compiled smoothness/rank/sign/compact-incidence statements remain valid, but it cannot be silently promoted to the intended general algebraic dual. Root owns the new exact two-lift repair task: preserve central angular sweep while upper cap uses -delta. No old source or history changed. Original theorem not contradicted or completed.

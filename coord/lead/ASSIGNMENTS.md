@@ -1,3 +1,11 @@
+# Current two-lift repair / complement work — 2026-10-24T05:48:39.836600+00:00
+
+- Codex CX-ACTUAL-PHASE-LIFT-COMPRESSION-REPAIR AUTHOR_VERIFIED b8a6b52f0/cbaea9890, exact native target closed. Full dual-class and corrected full-incidence consumers still open; independent semantic review pending. Do not promote the historical single-phase model (proved nullhomotopic398996d62) to an algebraic dual.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 existing Message116 RUNNING in original exclusive scope, PathPushoff001 and new Q probes/source work observed. Final unconditional pi1 checkpoints not yet closed.
+- No new model/provider fallback or overlapping writer. Preserve all WIP. Full original theorem OPEN.
+
+---
+
 # Current ambient control and complement work — 2026-10-24T05:29:32.990838+00:00
 
 - Codex CX-ACTUAL-COMPRESSION-WHOLE-IMAGE-LEDGER ambient continuation AUTHOR_VERIFIED f1bae393e/e34f07300; ALL39/std3/raw/safety. Next direct gap: actual distinguished-meeting control, transverse perturbation and Whitney loops. No full dual or DET claimed.
