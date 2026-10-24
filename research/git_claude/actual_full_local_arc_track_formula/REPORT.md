@@ -45,7 +45,7 @@ There is no readout, realization or polar-form premise. The old `radialSource` w
 | negative | | RIGHT, `L ≥ 3π/2` | `(3π/2 - L, 3π/2, 3π/2)` |
 
 - The values come from the ORIGINAL `angleMap`, `epsilon`, `phaseConstant` and `graph_left`/`graph_middle`/`graph_right`, through my `localCoordinates_true_axis`.
-- With the main formula, the actual polynomial/angle branches of the track are:
+- Substituting each piece into the main formula gives the actual polynomial/angle branches of the track below. These instantiated track formulas are hand substitutions using `max σ 0`/`max (-σ) 0` on each piece; they are NOT separately stated as Lean theorems:
   - **negative LEFT:** `((ρ + (1+t)(π/2 - L)) e^{iπ/2}, ρ e^{iπ/2})`. The first radius grows toward the left endpoint, and the angles are fixed.
   - **negative MIDDLE:** `(ρ e^{iL}, ρ e^{iL})`. The radii are equal and the angle moves. This is the whole middle segment, which the old window covered only near `3π/2`.
   - **negative RIGHT:** `(ρ e^{i3π/2}, (ρ + (1+t)(L - 3π/2)) e^{i3π/2})`. This is the old right corner.
