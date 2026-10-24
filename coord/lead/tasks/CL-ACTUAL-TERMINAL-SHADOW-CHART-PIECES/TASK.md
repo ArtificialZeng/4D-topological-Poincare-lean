@@ -29,3 +29,10 @@ If a typecast/compactness interface is missing, prove that exact glue in this sc
 ## Acceptance
 
 Official4.35 Target/Raw/Main/all-owned std3 safety audit and exact raw consumer; actual receipts, proof commit and separate handoff. AUTHOR_VERIFIED is immediately usable, milestone semantic review later. No sorry/admit/new axiom/unsafe, destructive Git, push or account/payment/provider change. Full original theorem OPEN. This is a real bounded geometric module, not a request to audit already-proved suppliers.
+
+
+## Start authorization and final supplier pins
+
+Previous Claude task is formally handed off: af868319e proof / b958e5900 report / 32655e229 handoff, ALL19/std3, four successful receipts. Root compact cover/readout proof b8153fb6f / handoff9e2630f50: eight successful final receipts, ALL33/private9/generated10, std3/safety, both raw targets. Status now READY. Use these committed actual source/objects from their existing worktrees read-only. The original smooth-piece supplier remains7f21f0039.
+
+Efficiency requirement: do not reconstruct/pin/re-hash all141 transitive supplier modules for this ordinary successor. Reuse existing environment and gate infrastructure; record the exact direct supplier SHAs/current-source receipts you consume and run the owned new-source Kernel+std3/safety gate. A concrete mismatch warrants a targeted check. An unchanged supplier-tree census, fresh import whitelist project or whole-library rebuild does not advance this task and is not requested.
