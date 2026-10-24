@@ -1,0 +1,95 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalC3TransverseAssemblyTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  have negative := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+  have u := (Poincare4D.ActualThirdCoreTrack.crossingAngles negative).1;
+  have β := -(Poincare4D.ActualThirdCoreTrack.crossingAngles negative).2;
+  have c := Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd;
+  ∀ (δ ρ : ℝ),
+    0 < δ →
+      δ < Real.pi / 4 →
+        0 < ρ →
+          ∃ χ,
+            (1 / 8, 7 / 36) ∈ χ.source ∧
+              ↑χ (1 / 8, 7 / 36) = Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w ∧
+                (∀ x ∈ χ.source,
+                    0 < x.1 ∧
+                      x.1 < 1 / 4 ∧
+                        1 / 8 < x.2 ∧
+                          x.2 < 1 / 4 ∧
+                            ∃ (h0 : x.1 ∈ unitInterval) (h1 :
+                              ↑⟨x.1, h0⟩ ≤ Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                              ↑χ x =
+                                Sum.inr
+                                  ⟨(⟨x.1, h0⟩,
+                                      Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w) negative x.2),
+                                    h1⟩) ∧
+                  Poincare4D.ActualOriginalC3TransverseAssembly.chartedC3 T w
+                        χ =ᶠ[nhds Poincare4D.ActualThirdCoreTrack.nativeCrossing]
+                      Poincare4D.ActualThirdCoreTrack.nativeTrack c negative ∧
+                    MDiffAt (Poincare4D.ActualOriginalC3TransverseAssembly.chartedC3 T w χ)
+                        Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+                      Poincare4D.ActualPhaseLiftCompression.OriginalSingleTorusIncidence c u β
+                          (Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w)
+                          (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w) ∧
+                        ∃ d ε a b θ ell,
+                          0 < ε ∧
+                            ε < Poincare4D.TorusNeighborhood.collarWidth / 2 ∧
+                              ε < ρ ∧
+                                0 < a ∧
+                                  a < b ∧
+                                    b < 1 / 2 ∧
+                                      ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane
+                                          Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d ∧
+                                        ContMDiff (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                            Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤)
+                                            (Poincare4D.ActualPhaseLiftCompression.twoLiftCompressionMap c d ε β θ
+                                              ell) ∧
+                                          (∀ (p : DifferentialGeometry.Topology.CellBoundary 3),
+                                              Function.Injective
+                                                ⇑(mfderiv%
+                                                      (Poincare4D.ActualPhaseLiftCompression.twoLiftCompressionMap c d ε
+                                                        β θ ell)
+                                                    p)) ∧
+                                            (Poincare4D.ActualCompressionCapPairing.lowerCore ε).Nonempty ∧
+                                              (Poincare4D.ActualCompressionCapPairing.upperCore ε).Nonempty ∧
+                                                have S :=
+                                                  Poincare4D.ActualPhaseLiftCompression.twoLiftCompressionMap c d ε β θ
+                                                    ell;
+                                                (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε,
+                                                    Poincare4D.ActualCompressionWholeImage.SignedPair S q) ∧
+                                                  ∃
+                                                    p ∉
+                                                      Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪
+                                                        Poincare4D.ActualCompressionCapPairing.upperCore ε,
+                                                    S p =
+                                                        Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w
+                                                          (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T
+                                                            w) ∧
+                                                      Poincare4D.ActualPhaseLiftCompression.NativeNormalTransverse S
+                                                          (Poincare4D.ActualPhaseLiftCompression.originalRadialDisk c u
+                                                            β)
+                                                          p ∧
+                                                        Poincare4D.ActualPhaseLiftCompression.NativeSheetTransverse
+                                                            (modelWithCornersSelf ℝ
+                                                              Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                                            (modelWithCornersSelf ℝ
+                                                              Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                                                            S
+                                                            (Poincare4D.ActualOriginalC3TransverseAssembly.chartedC3 T w
+                                                              χ)
+                                                            p Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+                                                          ∀ (q : DifferentialGeometry.Topology.CellBoundary 3)
+                                                            (y :
+                                                              Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source
+                                                                T w Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                                                            S q =
+                                                                  Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map
+                                                                    T w y ∧
+                                                                q ∉
+                                                                  Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪
+                                                                    Poincare4D.ActualCompressionCapPairing.upperCore ε ↔
+                                                              q = p ∧
+                                                                y =
+                                                                  Poincare4D.ActualOriginalC3TransverseAssembly.originalHit
+                                                                    T w
