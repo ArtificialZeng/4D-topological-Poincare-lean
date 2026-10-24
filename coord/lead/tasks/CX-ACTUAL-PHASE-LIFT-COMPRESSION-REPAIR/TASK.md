@@ -61,3 +61,8 @@ Codex desktop, same exclusive scope. The bare depth-two block core does not itse
 ## 2026-10-24T08:01:18.216277+00:00: original C3 track incidence closed
 
 Freeze d3cfa6719, proof724f370fc, handofff88321fbe. Full original `thirdCoreTrackTarget` proved with all source parameters and explicit actual hit. Six435 receipts zero warnings; ALL46/std3/safety/exact raw. No native transversality, full compact extended C3 source/footprint or complete dual claim. The original SDR formula near the crossing gives radius derivatives of ((1-t)/8,(1+t)r-t/4); prove this is the actual native marked-chart differential, not merely an abstract invertible matrix. Independent whole application semantics pending.
+
+
+## Actual moving-source radial rank closed — 2026-10-24T08:20:36.231935+00:00
+
+Freezee670652ac; proof2d055245d; handoffb9c172546. Exact thirdCoreRadialTarget_holds and raw consumer, six final435 receipts zero warnings, ALL54/private0/generated27/closure38547/std3/safety PASS. Original generator/attachment/SDR/quotient formulas hold over1/8<r<1/4, all t in I; derivative bijective for t>-1. Source equals prior crossingSource at7/36. Independent semantics pending. Next same-scope native marked-chart transport uses ADDITIVE annulusMark offsets, not scaling by physical radii; see THIRD_CORE_RADIAL_REPORT.md. Claude-Q separately owns compact actual extended-core incidence under69edef73b, ACK7b620ac9e. Do not duplicate its whole source/map/footprint task.

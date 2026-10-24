@@ -1,3 +1,11 @@
+# Current original C3 proof split — 2026-10-24T08:20:36.231935+00:00
+
+- Codex same exclusive actual_phase_lift_compression_repair: AUTHOR_VERIFIED2d055245d/b9c172546 moving-source radial formula+derivative bijectivity. Next SAME ieMarkedChart native transport (additive radial marking), actual source tangent and unit sign. Do not reprove original track incidence724f or current polynomial rank.
+- Claude-Q current CL-ACTUAL-TRUNCATED-C3-INCIDENCE, exclusive actual_truncated_third_core_incidence. Dispatch69edef73b actually sent Message124, ACK7b620ac9e; source and official Target001 exit0 observed. Build ONE actual compact child-core+track map into ieSet and prove actual OriginalSingleTorusIncidence. Native derivative work stays with root. Previous bounded review39d951e87/0a0d90fbe complete PASS_WITH_SCOPE.
+- Original full theorem OPEN. No new provider-limited worker/account fallback; all WIP and active author preserved.
+
+---
+
 # Current original C3 geometry — 2026-10-24T08:01:18.216277+00:00
 
 - Codex same exclusive actual_phase_lift_compression_repair: AUTHOR_VERIFIED724f370fc/f88321fbe actual full source-parameter track/inner-torus incidence. Next original track native tangent and compact extended-C3 map/ambient-footprint instantiation; do not reprove the now-closed track incidence or prior two-lift/Whitney-loop suppliers.
