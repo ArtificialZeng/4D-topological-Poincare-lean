@@ -1,0 +1,80 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_outside_time_zero
+source/C3OutsideTimeZeroImmersion.lean:100:71: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑⟨-_a / normalRadius, h0⟩ = ↑0
+Error: Application type mismatch: The argument
+  h0
+has type
+  -x.1 / normalRadius ∈ I
+but is expected to have type
+  -_a / normalRadius ∈ I
+in the application
+  ⟨-_a / normalRadius, h0⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+T : LevelTree
+w : Vertex T 2
+x : ℝ × ℝ
+hx : x ∈ outsideBox
+hd : x.1 = 0
+hm : seamQ x ∈ fSrc T ((T.children 1) w).fst (outsideSeamIndex T w)
+h0 : -x.1 / normalRadius ∈ I
+h1 : ↑⟨-x.1 / normalRadius, h0⟩ ≤ t₁
+he :
+  fMap T ((T.children 1) w).fst (outsideSeamIndex T w) ⟨seamQ x, hm⟩ =
+    truncC3Map T w
+      (Sum.inr ⟨(⟨-x.1 / normalRadius, h0⟩, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), h1⟩)
+⊢ ↑⟨-x.1 / normalRadius, h0⟩ = ↑0
+source/C3OutsideTimeZeroImmersion.lean:102:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    ActualThirdCoreTrack.thirdCoreTrack T w _a
+        (↑⟨(_a, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), h1⟩).2 =
+      (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+        ((FiniteKinkCore.coreDisk (T.sign 2 w))
+          ⟨↑((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), ⋯⟩)
+Error: Application type mismatch: The argument
+  h1
+has type
+  ↑⟨-x.1 / normalRadius, h0⟩ ≤ t₁
+but is expected to have type
+  ↑(_a, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2).1 ≤ t₁
+in the application
+  ⟨(_a, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), h1⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+T : LevelTree
+w : Vertex T 2
+x : ℝ × ℝ
+hx : x ∈ outsideBox
+hd : x.1 = 0
+hm : seamQ x ∈ fSrc T ((T.children 1) w).fst (outsideSeamIndex T w)
+h0 : -x.1 / normalRadius ∈ I
+h1 : ↑⟨-x.1 / normalRadius, h0⟩ ≤ t₁
+he :
+  fMap T ((T.children 1) w).fst (outsideSeamIndex T w) ⟨seamQ x, hm⟩ =
+    truncC3Map T w
+      (Sum.inr ⟨(⟨-x.1 / normalRadius, h0⟩, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), h1⟩)
+ht : ⟨-x.1 / normalRadius, h0⟩ = 0
+⊢ ActualThirdCoreTrack.thirdCoreTrack T w ⟨-x.1 / normalRadius, h0⟩
+      (↑⟨(⟨-x.1 / normalRadius, h0⟩, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), h1⟩).2 =
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+      ((FiniteKinkCore.coreDisk (T.sign 2 w))
+        ⟨↑((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑x.2), ⋯⟩)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    sphere_subset_closedBall
+'Poincare4D.ActualC3OutsideTimeZero.outsideSeamImmersionTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualC3OutsideTimeZero.zero_branch_track_zero_seam' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.08GB time=5.1s
