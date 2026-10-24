@@ -1,0 +1,14 @@
+import TwoLiftOpposingTransverseTarget
+open Poincare4D
+#check @ThreeStageSmoothAtlas.Incoming.ieMarkedChart
+#check @ThreeStageSmoothAtlas.Incoming.ieSet
+#check @ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+#check @ActualPhaseLiftCompression.NativeSheetTransverse
+#check @ActualPhaseLiftCompression.originalTorusPatch
+#check @ThreeStageMeridian.coreImage
+#check @ThreeStageMeridian.childTor
+#check @TorusNeighborhood.innerTorPoint
+#check @TorusNeighborhood.collarPoint
+#check @CoreFramedTubeBridge.explicitAttachMap
+#check @FiniteKinkRetraction.homotopyFun
+#check @ThreeStageSmoothAtlas.markFwd
