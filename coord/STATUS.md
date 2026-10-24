@@ -1,3 +1,12 @@
+# Original C3 attachment-track torus incidence proved — 2026-10-24T08:01:18.216277+00:00
+
+- Codex proof724f370fc / handofff88321fbe (freeze d3cfa6719) closes `ActualThirdCoreTrack.thirdCoreTrackTarget_holds`: the literal original parent-to-depth-two attachment track meets the SAME innerTorPoint iff time=1/8, original child-circle source=crossingSource, and phases=original facePuncture. Explicit hit supplied, no successful intersection premise. Boundary precursor radius7/36 derived under the original SDR. Six final435 receipts zero warnings; ALL46/private0/generated17/closure81245/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED; independent semantics pending.
+- This supplies actual C3 TRACK incidence, not the complete compact extended-core map, native transverse tangent/unit coefficient, control of other ramified core pieces, generic perturbed framed Whitney disks or DET. These are exact next consumers. Original full theorem OPEN; no percentage increase inferred from new modules.
+- Claude-Q existing bounded opposing review remains active. Observed3/4 existing read-only reviewers done, one running; no permission wait. Git progress pointer05fc4cf4b actually sent through the SAME session as Message122, input cleared and new Working/Stop observed. Request was to incorporate the newly proved track for Q4 and finish the existing report without additional models or repeated review. No independent acceptance inferred from preliminary summaries. Earlier actual complement pi1 proof17558d6d8 remains author verified.
+- All WIP/history and live authors preserved; no new provider-limited Codex worker or account fallback. Reports: codex-desk/research/git_codex/actual_phase_lift_compression_repair/THIRD_CORE_REPORT.md and THIRD_CORE_VERIFICATION.json.
+
+---
+
 # Actual paired-cap loops closed; original complement pi1 closed by author — 2026-10-24T07:37:34.630331+00:00
 
 - Codex proof4cd24e9cf / handoff f4b14dd24 closes original-data twoLiftWhitneyLoopTarget (freeze445fa7f57) and SAME opposing-sphere strengthening twoLiftOpposingWhitneyTarget (freezea87fedb13). Every source path q -> capReflect q for a closed deep-cap point maps to a null loop in the SAME ieSet. Explicit lower/reflected-upper lifts, original torus longitude nullity and source-sphere simple connectivity supply the proof. ONE witness also retains complete opposing incidence, native transversality and signed caps. Ten final official435 receipts zero warnings; ALL195/private0/generated61/closure90662/std3/raw/safety PASS. Author verified, independent semantics pending.
