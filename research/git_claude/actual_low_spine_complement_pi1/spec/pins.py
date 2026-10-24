@@ -12,12 +12,14 @@ here = os.path.dirname(os.path.abspath(__file__))
 root = os.path.dirname(here)
 env_bytes = open(os.path.join(root, 'environment/environment.json'), 'rb').read()
 path = json.loads(env_bytes)['LEAN_PATH'].split(':')
-OWNED = ['LowSpinePi1Target', 'LowSpinePi1Raw', 'LowSpineCollar', 'LowSpinePi1', 'GateLowSpinePi1']
+OWNED = ['LowSpinePi1Target', 'LowSpinePi1Raw', 'LowSpineCollar', 'PathPushoff', 'BlockFlatPieces', 'CollarSurjectivity', 'LowSpinePi1', 'GateLowSpinePi1']
 DIRECT = {  # module: (git worktree, commit)
     'ThreeStageMeridianTarget': ('/Users/zeng/Lean4D-worktrees/claude', 'fc2b4231c'),
     'ThreeStageMeridian': ('/Users/zeng/Lean4D-worktrees/claude', 'c36e60cbb'),
     'SpineFaithful': ('/Users/zeng/Lean4D-worktrees/claude', '79a46b775'),
     'ChildTorus': ('/Users/zeng/Lean4D-worktrees/claude', 'e1a492a58'),
+    'MeridianFilling': ('/Users/zeng/Lean4D-worktrees/claude', '4e0b93ed5'),
+    'StageRetainedBoundaryLocal': ('/Users/zeng/Lean4D-worktrees/codex-desk', 'd6dc3bf60'),
     'PositiveRayOpen': ('/Users/zeng/Lean4D-worktrees/claude-q', 'f83202f09'),
     'KinkyBlockCylinderMain': ('/Users/zeng/Lean4D-worktrees/codex-desk', 'dbd9f7237'),
     'KinkyBlockCylinderMap': ('/Users/zeng/Lean4D-worktrees/codex-desk', 'dbd9f7237'),

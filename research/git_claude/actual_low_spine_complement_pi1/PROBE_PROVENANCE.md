@@ -36,4 +36,32 @@ shares one environment.
 | 016-LowSpinePi1 | exit 0 | Milestone extended with the collar-free law. `LowSpinePi1-002` is byte-identical. |
 | 017-GateProbe | exit 0 | The generated gate. `GateLowSpinePi1-001` is byte-identical. |
 
+
+## Milestone 2 (surjectivity): runs 018–039
+
+| run | result | what failed / changed |
+|---|---|---|
+| 018-P | exit 1 | Generic pushoff: `rfl` on a non-variable range equation; `▸` across `v ∘ castSucc`; deprecated `dif_pos`/`dif_neg`. |
+| 019-P | exit 0 | `path_pushoff` (Lebesgue subdivision, induction over `Path.concat`, whiskers). |
+| 020-P | exit 1 | Missing normed-space/contractibility imports. |
+| 021-P | exit 1 | `Path.Homotopic.map` wants a `C(_, _)`, not a continuity proof. |
+| 022-P | exit 0 | Flat pieces give good neighbourhoods and whiskers; two unused `change` lints. |
+| 023-P | exit 0, 0 warnings | Lints removed. `PathPushoff-001` is byte-identical. |
+| 024-Q | exit 1 | A leftover `rfl` after `rw` closed the goal; deprecated `if_true`/`if_false`/`push_neg`. |
+| 025-Q | exit 0 | `outside_core_iff`, `local_core_iff`, outside/local chart cores. |
+| 026-Q | exit 0 | Seam chart core (`finiteSeamMap_low`/`_high`), `chartCore`. |
+| 027-Q | exit 1 | `linarith` did not see through `let`-bound bounds in `exists_off_axes`. They were replaced by named equalities. |
+| 028-Q | exit 0 | Connectivity/density helpers (2 deprecation lints). |
+| 029-Q | exit 0 | Interior-chart flat pieces (deprecation lints). |
+| 030-Q | exit 0 | Outer-band flat pieces at the core boundary circle. |
+| 031-Q | exit 0 | `core_flatPiece`, `block_path_pushoff` ((P-S)); one deprecation lint. |
+| 032-Q | exit 0, 0 warnings | Final block module. `BlockFlatPieces-001` is byte-identical. |
+| 033-R | exit 0 | `explicit_open_tube` (canonical `interiorBoundaryTube` openness + `diskScale`). |
+| 034-R | exit 1 (42 s) | Unopened `positiveRay`; untyped binder in the finite union; untyped anonymous constructor. |
+| 035-R | exit 1 | `apply hxZ` on a non-`False` goal. It became `(hxZ (show _ ∈ Z from _)).elim`. |
+| 036-R | exit 0 | (P-N) `childPiece_open`. |
+| 037-R | exit 0, 0 warnings | Transported pieces, `collarSurjObligation_holds`, `lowSpineSurjectivityTarget_holds`. `CollarSurjectivity-001` is byte-identical. |
+| 038-LowSpinePi1 | exit 0 | Milestone 2. `LowSpinePi1-003` is byte-identical. |
+| 039-GateProbe | exit 0 | Gate revision 2. `GateLowSpinePi1-002` is byte-identical. |
+
 No run was deleted.

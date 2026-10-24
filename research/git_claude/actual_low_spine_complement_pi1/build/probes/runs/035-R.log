@@ -1,0 +1,157 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/R.lean:206:10: error: Tactic `apply` failed: could not unify the conclusion of `hxZ`
+  False
+with the goal
+  ↑x ∈ ⇑(blockIn T 1 w) '' W
+
+Note: The full type of `hxZ` is
+  ↑x ∈ Zᶜ
+
+case neg
+T : LevelTree
+w : Vertex T 1
+W : Set (FiniteKinkPlumbing.Space (T.sign 1 w))
+hW : IsOpen W
+hPB : Disjoint W (positiveBoundary (T.sign 1 w))
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w)),
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a ∈ W → ‖↑a.2‖ < normalRadius
+Z : Set (BlockUnion T) :=
+  ((⇑(rootBlock T) '' (positiveBoundary (rsign T) \ tubeOpenAt T (rootVertex T) w) ∪ ⋃ w', range ⇑(blockIn T 1 ↑w')) ∪
+      ⋃ u, range ⇑(blockIn T 2 u)) ∪
+    ⇑(blockIn T 1 w) '' Wᶜ
+hZ : IsClosed Z
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+hxZ : ↑x ∈ Zᶜ
+q : FiniteKinkPlumbing.Space (rsign T)
+hq : (rootBlock T) q = ↑x
+hqc : (rootBlock T) q ∉ RootCore T
+hqcol : (rootBlock T) q ∉ collarSet T
+hqPB : q ∈ positiveBoundary (rsign T)
+a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w)
+he : (blockIn T 0 (rootVertex T)) q = (blockIn T 1 w) (FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a)
+ha : FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a ∉ W
+⊢ ↑x ∈ ⇑(blockIn T 1 w) '' W
+build/probes/R.lean:208:8: error: Tactic `apply` failed: could not unify the conclusion of `hxZ`
+  False
+with the goal
+  ↑x ∈ ⇑(blockIn T 1 w) '' W
+
+Note: The full type of `hxZ` is
+  ↑x ∈ Zᶜ
+
+case neg
+T : LevelTree
+w : Vertex T 1
+W : Set (FiniteKinkPlumbing.Space (T.sign 1 w))
+hW : IsOpen W
+hPB : Disjoint W (positiveBoundary (T.sign 1 w))
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w)),
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a ∈ W → ‖↑a.2‖ < normalRadius
+Z : Set (BlockUnion T) :=
+  ((⇑(rootBlock T) '' (positiveBoundary (rsign T) \ tubeOpenAt T (rootVertex T) w) ∪ ⋃ w', range ⇑(blockIn T 1 ↑w')) ∪
+      ⋃ u, range ⇑(blockIn T 2 u)) ∪
+    ⇑(blockIn T 1 w) '' Wᶜ
+hZ : IsClosed Z
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+hxZ : ↑x ∈ Zᶜ
+q : FiniteKinkPlumbing.Space (rsign T)
+hq : (rootBlock T) q = ↑x
+hqc : (rootBlock T) q ∉ RootCore T
+hqcol : (rootBlock T) q ∉ collarSet T
+hqPB : q ∈ positiveBoundary (rsign T)
+hqt : q ∉ tubeOpenAt T (rootVertex T) w
+⊢ ↑x ∈ ⇑(blockIn T 1 w) '' W
+build/probes/R.lean:216:12: error: Tactic `apply` failed: could not unify the conclusion of `hxZ`
+  False
+with the goal
+  ↑x ∈ ⇑(blockIn T 1 w') '' W
+
+Note: The full type of `hxZ` is
+  ↑x ∈ Zᶜ
+
+case neg
+T : LevelTree
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+h1 : ↑x ∈ ⋃ v, range ⇑(blockIn T 1 v)
+w' : Vertex T 1
+p : FiniteKinkPlumbing.Space (T.sign 1 w')
+hp : (blockIn T 1 w') p = ↑x
+W : Set (FiniteKinkPlumbing.Space (T.sign 1 w'))
+hW : IsOpen W
+hPB : Disjoint W (positiveBoundary (T.sign 1 w'))
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w')),
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 w') a ∈ W → ‖↑a.2‖ < normalRadius
+Z : Set (BlockUnion T) :=
+  ((⇑(rootBlock T) '' (positiveBoundary (rsign T) \ tubeOpenAt T (rootVertex T) w') ∪
+        ⋃ w'_1, range ⇑(blockIn T 1 ↑w'_1)) ∪
+      ⋃ u, range ⇑(blockIn T 2 u)) ∪
+    ⇑(blockIn T 1 w') '' Wᶜ
+hZ : IsClosed Z
+hxZ : ↑x ∈ Zᶜ
+hpW : p ∉ W
+⊢ ↑x ∈ ⇑(blockIn T 1 w') '' W
+build/probes/R.lean:218:10: error: Tactic `apply` failed: could not unify the conclusion of `hxZ`
+  False
+with the goal
+  ↑x ∈ ⇑(blockIn T 1 w) '' W
+
+Note: The full type of `hxZ` is
+  ↑x ∈ Zᶜ
+
+case neg
+T : LevelTree
+w : Vertex T 1
+W : Set (FiniteKinkPlumbing.Space (T.sign 1 w))
+hW : IsOpen W
+hPB : Disjoint W (positiveBoundary (T.sign 1 w))
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w)),
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a ∈ W → ‖↑a.2‖ < normalRadius
+Z : Set (BlockUnion T) :=
+  ((⇑(rootBlock T) '' (positiveBoundary (rsign T) \ tubeOpenAt T (rootVertex T) w) ∪ ⋃ w', range ⇑(blockIn T 1 ↑w')) ∪
+      ⋃ u, range ⇑(blockIn T 2 u)) ∪
+    ⇑(blockIn T 1 w) '' Wᶜ
+hZ : IsClosed Z
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+hxZ : ↑x ∈ Zᶜ
+h1 : ↑x ∈ ⋃ v, range ⇑(blockIn T 1 v)
+w' : Vertex T 1
+p : FiniteKinkPlumbing.Space (T.sign 1 w')
+hp : (blockIn T 1 w') p = ↑x
+hw' : ¬w' = w
+⊢ ↑x ∈ ⇑(blockIn T 1 w) '' W
+build/probes/R.lean:220:8: error: Tactic `apply` failed: could not unify the conclusion of `hxZ`
+  False
+with the goal
+  ↑x ∈ ⇑(blockIn T 1 w) '' W
+
+Note: The full type of `hxZ` is
+  ↑x ∈ Zᶜ
+
+case refine_1.inr.inr
+T : LevelTree
+w : Vertex T 1
+W : Set (FiniteKinkPlumbing.Space (T.sign 1 w))
+hW : IsOpen W
+hPB : Disjoint W (positiveBoundary (T.sign 1 w))
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 1 w)),
+    FiniteCorrectedOuterMark.correctedMark (T.sign 1 w) a ∈ W → ‖↑a.2‖ < normalRadius
+Z : Set (BlockUnion T) :=
+  ((⇑(rootBlock T) '' (positiveBoundary (rsign T) \ tubeOpenAt T (rootVertex T) w) ∪ ⋃ w', range ⇑(blockIn T 1 ↑w')) ∪
+      ⋃ u, range ⇑(blockIn T 2 u)) ∪
+    ⇑(blockIn T 1 w) '' Wᶜ
+hZ : IsClosed Z
+x : RootComplement T
+hx : ↑x ∉ collarSet T
+hxZ : ↑x ∈ Zᶜ
+h2 : ↑x ∈ ⋃ u, range ⇑(blockIn T 2 u)
+⊢ ↑x ∈ ⇑(blockIn T 1 w) '' W
+### exit=1 reason=None peak=3.88GB time=4.6s

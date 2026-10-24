@@ -1,0 +1,39 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+build/probes/P.lean:263:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+build/probes/P.lean:265:22: error: Application type mismatch: The argument
+  IsOpenEmbedding.continuous F.emb
+has type
+  Continuous[instTopologicalSpaceSubtype, inst✝²] F.Φ
+of sort `Prop` but is expected to have type
+  C(↑F.K, ?m.386)
+of sort `Type (max u_2 ?u.170)` in the application
+  Path.Homotopic.map hh (IsOpenEmbedding.continuous F.emb)
+build/probes/P.lean:246:79: error: unsolved goals
+B : Type u_1
+inst✝² : TopologicalSpace B
+E : Type u_2
+inst✝¹ : NormedAddCommGroup E
+inst✝ : NormedSpace ℝ E
+C : Set B
+F : FlatPiece C E
+p q : B
+α β : Path p q
+hα : ∀ (t : ↑I), α t ∈ range F.Φ
+hβ : ∀ (t : ↑I), β t ∈ range F.Φ
+e : ↑F.K ≃ₜ ↑(range F.Φ) := ⋯.toHomeomorph
+hp : p ∈ range F.Φ
+hq : q ∈ range F.Φ
+lift : (γ : Path p q) → (∀ (t : ↑I), γ t ∈ range F.Φ) → Path (e.symm ⟨p, hp⟩) (e.symm ⟨q, hq⟩) :=
+  fun γ hγ => { toFun := fun t => e.symm ⟨γ t, ⋯⟩, continuous_toFun := ⋯, source' := ⋯, target' := ⋯ }
+hK : F.K.Nonempty
+this : ContractibleSpace ↑F.K
+hh : (lift α hα).Homotopic (lift β hβ)
+⊢ α.Homotopic β
+### exit=1 reason=None peak=2.42GB time=2.6s
