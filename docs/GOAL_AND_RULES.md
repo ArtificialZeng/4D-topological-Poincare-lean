@@ -1,3 +1,9 @@
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
 # STOP AFTER CURRENT TASKS — 2026-10-25
 
 User requested checkpoint and pause because seven-day full completion confidence is below60%. Follow coord/STOP_AFTER_CURRENT.json. No new task/model/automatic resume. Latest checkpoint entry: coord/checkpoints/20261025-paused/README.md. Preserve all WIP and permissions. Original theorem is unproved.

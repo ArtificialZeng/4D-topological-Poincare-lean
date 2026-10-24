@@ -1,3 +1,9 @@
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
 ## Full original C3 cover and whole original disk immersion — 2026-10-24T19:55:37.901086+00:00
 
 Original full C3 image cover and SAME-sphere terminal c095cd588/43419fef0 source-integrated af812ca21/7a006a68f; exact frozen targets supplied, three final zero-warning receipts, ALL33/std3/safeclosure93105. Independent ROOT-assembly review33beb82c9/a79b3efab PASS_WITH_SCOPE integratedba13181a2/c6ec9f692; reviewer discloses own junction supplier authorship. Not every extra hit is thereby transverse, and original map is not thereby immersed.

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-10-24T19:21:42.716260+00:00",
+  "updated_at": "2026-10-24T20:39:10.492408+00:00",
   "last_observed_head": "1928219ccbab8b731ca00b9543c26f52f26b57ab",
   "automation_id": "deepseek",
   "cadence_minutes": 5,
-  "mode": "ACTIVE_SCOPED_RESUMPTION",
+  "mode": "PAUSED",
   "last_corrections": {
     "unreachable_wording": "3c62634bb292245c4a4c064f85dd842cea7424ca",
     "desktop_scope_ack": "4543347832640e4ddf0f3c02626431bbb1edf8b7",
@@ -569,7 +569,7 @@
   },
   "last_observed_claude_head": "b86c4241c148f14bc3179a7481a65c0b4031ebe6",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-24T19:55:37.901086+00:00",
+  "last_checked_at": "2026-10-24T20:39:10.492408+00:00",
   "last_observed_commit": "e8b72364728975fb283682380ed02adf53416e19",
   "last_guidance": "8bd362342",
   "last_delivery": {
@@ -615,7 +615,7 @@
     "no_duplicate_install_or_worker": true,
     "active_cli_supervisor_poll_seconds": 30
   },
-  "current_task": "CX-ACTUAL-TERMINAL-COMPACT-CHART-COVER: SUBMITTED",
+  "current_task": null,
   "accepted_candidates": {
     "DS-061-ENUMERATION": {
       "sha": "8736b498fea96c7c65af5b103b883b4a71623eda",
@@ -629,7 +629,7 @@
       "proof_accepted": false
     }
   },
-  "next_task": "Root-selected genuine isolation consumer after DS182; not an old historical assignment",
+  "next_task": null,
   "dispatches": {
     "DS-073": {
       "packet_commit": "3ec32068",
@@ -1163,8 +1163,15 @@
     "actual_official435_build": true,
     "not_an_auth_failure": true
   },
-  "next_action": "WAIT_FOR_EXPLICIT_HUMAN_RESUME",
-  "current_worker_availability": "IDLE: DS167 compiled and host committed after step limit; no successor launched.",
+  "next_action": "STOP. Await explicit human resume; do not claim historical READY tasks.",
+  "current_worker_availability": {
+    "codex-desk": "STOPPED",
+    "codex-2": "STOPPED",
+    "codex-3": "STOPPED",
+    "codex-4": "STOPPED",
+    "claude-q": "STOPPED e7d369480",
+    "deepseek": "STOPPED prior state"
+  },
   "DS117_transfer": {
     "status": "TRANSFERRED_AFTER_API_INVENTORY_NO_WRITTEN_SOURCE",
     "Codex_completed_sha": "915d346e5443dfd646df468d0b365a7f9a26713a",
@@ -2062,13 +2069,7 @@
       }
     }
   ],
-  "monitor_automation": {
-    "id": "deepseek",
-    "status": "ACTIVE",
-    "cadence_minutes": 5,
-    "updated_this_turn": true,
-    "purpose": "recover actual current writers; quiet healthy progress; no stale task IDs or unreceived guidance ACK"
-  },
+  "monitor_automation": "PAUSED",
   "observation_history": [
     {
       "at": "2026-10-21T11:26:08.850247+00:00",
@@ -3659,7 +3660,7 @@
       "status": "AUTHOR_VERIFIED"
     }
   },
-  "current_source_of_truth": "current_observation plus live Git and source-bound receipts; all conflicting older runtime fields are historical",
+  "current_source_of_truth": "coord/checkpoints/20261025-paused/CHECKPOINT.json",
   "last_poll_summary": "Finite conditional original cancellation sealed and scoped reviewed; actual atlas successor delivered/read; no provider bypass.",
   "latest_progress_report": "docs/PROGRESS_REPORT_20261024_1805.md",
   "actual_runtime_observation": {

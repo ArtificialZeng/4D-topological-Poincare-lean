@@ -1,6 +1,6 @@
 # Freedman 4D Lean：2026-10-25 最后一轮 checkpoint / 新模型入口
 
-**当前：用户要求当前任务收尾后暂停。原定理尚未完成。** 本文件记录真实证明和剩余缺口，不授权新一轮任务。最终停工、Git tag、备份校验以 CHECKPOINT.json 为准；若该文件尚未生成，处于最后作者收尾阶段。
+**当前：所有最后任务已正式交接，项目已暂停。原定理尚未完成。** Claude 最后证明0582887e3、停止交接e7d369480已收入integration（8edce7a58/3f5a82eb2）。本文件记录真实证明和剩余缺口，不授权新一轮任务。Git tag为`checkpoint/freedman4d-paused-20261025`；最终备份校验见CHECKPOINT.json及BACKUP_RECEIPT.json。
 
 ## 先读一分钟
 
@@ -70,7 +70,7 @@ CQ=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/
 | C4 actual_cross_finite_open_controls | da5c5a83f / 708833d49 | 同一β保任意有限Bj→Oj，保原collar与finitehits；九模块零警告、ALL19/std3。 |
 | Root actual_immersed_cross_pair_finiteness | 8a59877ae / 2aeb15270 | 紧浸入g的全fiber有限；有限cap源hits→真实Y×ℂ全部交点对有限；四模块零警告、ALL5/std3。 |
 | CQ actual_original_opposing_boundary_curve | b8c1bd4b3 / 9c0c85059 | 任意新g原边界的全实光滑曲线、完整像等式、紧闭；原incidence推出whole torus不交；ALL12/std3。 |
-| CQ actual_opposing_boundary_avoiding_cap | 最终状态见 CHECKPOINT.json | 用户发出停止指令时已执行；只完成该任务后停，无后继派发。不能在最终proof/receipt出现前记作通过。 |
+| CQ actual_opposing_boundary_avoiding_cap | 0582887e3 / e7d369480 | 同一β保完整cap正则性与领口/闭外环带避交，并避开整个g原边界；三模块零警告、ALL11/std3/closure88928。已明确ACK_STOP_AFTER_CURRENT并停止。 |
 
 关键imports/namespace：
 - `OriginalNativeImmersionMain` / `Poincare4D.ActualOriginalControlledImmersion.originalNativeControlledImmersionTarget_holds`。
@@ -78,12 +78,13 @@ CQ=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/
 - `CrossFiniteOpenMain`、`CollaredFiniteOpenMain` / `Poincare4D.ActualCrossFiniteOpenControls`。
 - `ImmersedPairsMain` / `Poincare4D.ActualImmersedCrossPairFiniteness.compactImmersedCrossPairsTarget_holds`。
 - `OppBoundary` / `Poincare4D.ActualOriginalOpposingBoundaryCurve.opposingBoundaryCurveTarget_holds`。
+- `BoundaryAvoidCap` / `Poincare4D.ActualOpposingBoundaryAvoidingCap.opposingBoundaryAvoidingCapTarget_holds`；完整目标、报告、交接与环境说明已复制到evidence/。
 
 ## 未完成工作的最小续接规格
 
 这些是未来恢复候选，**不是当前派单**。
 
-1. **同一原新g的最终cap装配。** 从 b4fc16570 只取一次同一见证g，实例化3b755b870的新cap，再保持与g边界避交的条件，调用C4 finite-open controls恢复finitehits，最后调用8a59877ae取得完整两侧sourcepair。不能分别调用存在性定理后偷偷认定两个见证相同。Claude最后任务给何种输出以其raw target为准。
+1. **同一原新g的最终cap装配。** 从 b4fc16570 只取一次同一见证g，实例化3b755b870的新cap，调用Claude0582887e3得到避开整个g原边界的新β，再保持该开条件并调用C4 finite-open controls恢复finitehits，最后调用8a59877ae取得完整两侧sourcepair。不能分别调用存在性定理后偷偷认定两个见证相同；Claude的修改未证明保留旧finitehits。这一最终组合尚未编写。
 2. **额外交点的真正混合横截性与符号。** finitehits/finitefiber仅保证有限，不保证每一个extra pair横截、混合无三重点、正确符号或几何对偶。新g并未假设self-transverse。先锁定原consumer的完整签名，再给实际生产者。
 3. **新球面与相对边界。** 旧truncC3Map的SAME-sphere ledger不能自动搬到被修改后的g。整盘浸入构造允许外边界移动；若后续需原framed attaching boundary，必须证明保留/运输，不能沿用旧账本。
 4. **原规定framing。** 自由法向frame≠指定Whitney边界frame。必须对同一最终盘保实际法向管和完整边界障碍；局部twist/绕数不能当全边界归零。
@@ -107,13 +108,13 @@ CQ=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/
 - 每个scope内environment/build.py、environment.json、build/*.json、源快照记录实际构建。启动方式：在对应作者worktree执行 `python3 research/git_codex/<scope>/environment/build.py <Module>`；Claude scope在git_claude。只重编有变化模块/新consumer。
 - std3=propext/Classical.choice/Quot.sound。ALL门禁覆盖自有公开/私有/generated声明，检查安全和exact raw；不能代替对原数学定义和显式假设的语义检查。
 - **同名模块碰撞是真故障。** 新ImmersedCapTarget曾与Claude旧同名模块互相依赖造成RSS；已改为唯一ImmersedOpposingCap*，保留失败收据。不要恢复旧名。
-- flat/canonical ProperCoreExtension等路径顺序也可能碰撞。成功环境是固定证据；不要凭名字拼接路径或静默混用不同定义。Claude最后cap任务发现两个导入分支的同名声明差异，最终处理/范围见其REPORT；未解决时须显式记录而非隐藏。
+- flat/canonical ProperCoreExtension等路径顺序也可能碰撞。成功环境是固定证据；不要凭名字拼接路径或静默混用不同定义。Claude最后cap任务采用一条symlink覆盖和固定路径顺序：88928依赖中88920对照旧侧表达式hash一致，另8个为自有声明；24个迁移常量、27/27完整表达式检查通过。说明见evidence/boundary-avoiding-cap-environment.md。上游撞名债仍存在，加入新依赖须重新核对，不可静默拼路径。
 - 收据验证是源/日志/olean绑定；作者候选、限定独审、source-integrated、最终原题完成是四种状态。本轮没有全项目fresh rebuild或外部专家确认。
 - 不重复reprove已存在producer；先找真实consumer还缺哪一个输入。不为保持agent忙碌增加包装层。先冻结准确raw target，再做证明与消费。
 
 ## 停止与未来恢复
 
-本次用户阈值已触发。所有最后作者交接后停止；App heartbeat已PAUSED，旧launchd禁用/未加载。不要关闭应用、撤销作者权限或删除历史。新模型恢复必须等新的人类明确指令，然后：
+本次用户阈值已触发。所有最后作者现已交接并停止；App heartbeat已PAUSED，旧launchd禁用/未加载。应用与服务进程可保留，不代表证明任务仍运行。不要撤销作者权限或删除历史。新模型恢复必须等新的人类明确指令，然后：
 1. 核对README、CHECKPOINT、各HEAD和dirty paths；不覆盖WIP。
 2. 核对最后实际未证consumer；只读其直接依赖。
 3. 选择一个明确原对象目标，真实非空假设、精确输出、独占scope、来源文献和验收标准。

@@ -41,11 +41,12 @@
 - Codex3 3b755b870/a9ee50196：新g的实际帽盘、避交领口、有限交点准备；六模块零警告、ALL12/std3。旧模块撞名引发RSS，改唯一名称解决，失败记录保留。
 - Codex4 da5c5a83f/708833d49：同一β任意有限紧集→开集控制；九模块零警告、ALL19/std3，未加B⊆S/U。
 - Codex root8a59877ae/2aeb15270：紧浸入g的全fiber有限，从有限cap源hits得到两侧真实源坐标pair有限；四模块零警告、ALL5/std3。尚不是mixed transversality或符号计算。
-- Claude b8c1bd4b3/9c0c85059：任意新g的原边界像由光滑实曲线完整参数化，紧闭，原incidence推出whole torus不交；ALL12/std3。最后boundary-avoiding cap任务是否关闭以最终README为准，不预记成功。
+- Claude b8c1bd4b3/9c0c85059：任意新g的原边界像由光滑实曲线完整参数化，紧闭，原incidence推出whole torus不交；ALL12/std3。
+- Claude最后0582887e3/e7d369480：同一新帽盘β保正则性和领口、闭外环带避交，并避开整个对向盘边界；三模块零警告、ALL11/std3。导入兼容性核对通过，正式交接后停止。尚未重新建立修改后的finitehits；本小步不改变取整后的整体48%和模型份额。
 
 ## 决策
 
 七天3%是主观工程信心，不是对人类定理正确性的概率。剩余集中在规定标架→嵌入分离Whitney/DET、六阶受控重嵌入、无限Casson/design收缩、实际无限柄装配。目前没有依据支持七天≥60%。建议依用户要求暂停，保留已有可复用成果，等未来能力更强时从精确缺口恢复。不会为保持活动而再派包装引理。
 
-自动监控已暂停，旧launchd保持disabled；当前最后作者完成后停止。最终冻结、备份、README和恢复路径见同目录README.md/CHECKPOINT.json。
+自动监控已暂停，旧launchd保持disabled；所有最后作者已完成并停止。最终冻结、备份、README和恢复路径见同目录README.md/CHECKPOINT.json。
 

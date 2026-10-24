@@ -1,3 +1,9 @@
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
 # Human stop-after-current instruction — 2026-10-25
 
 Finish only already active final tasks listed in coord/STOP_AFTER_CURRENT.json; then checkpoint and STOP. No new proof tasks, successor dispatch, model calls, automatic resume or old READY claims. This supersedes prior resumption. Preserve all WIP/history and permissions. Read the latest checkpoint README before any future explicit human resume. Original theorem remains unproved.

@@ -1,3 +1,9 @@
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
 ## Stop-after-current checkpoint: final Claude task only
 
 Human threshold triggered on 2026-10-25: estimated whole project 48%, seven-day full completion confidence 3%. All current Codex proof/review authors have handed off and stopped. Claude-Q alone is finishing CL-RESUME-OPPOSING-BOUNDARY-AVOIDING-CAP; Git stop ACK44f8fe357, exact target freeze75b29a928. No new tasks/model calls or successors. App automation PAUSED; legacy launchd disabled/unloaded. Original theorem remains unproved. Read coord/checkpoints/20261025-paused/README.md and CHECKPOINT.json for final freeze status. Earlier entries below are historical and may list superseded gaps.
