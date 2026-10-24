@@ -1,0 +1,76 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+PP.lean:105:28: error(lean.unknownIdentifier): Unknown identifier `not_mem_empty`
+PP.lean:110:8: warning: `Set.diff_empty` has been deprecated: Use `Set.sdiff_empty` instead
+
+Hint: Replace the deprecated name:
+  s̲diff_empty
+PP.lean:213:19: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+p : ↑GlobalPlumbingInteriorCharts.localSource
+x : ↑(SourceDisk n)
+hx : ↑x = FiniteKinkPorts.center (k, false) + (↑p).1
+w : ↑GlobalPlumbingPushOff.NormalDisk
+hw : ↑w = (↑p).2
+hR : ‖(↑p).1‖ ≤ portRadius
+a✝ : portRadius + 1 / 32 < ‖(↑p).1‖
+⊢ False
+failed
+PP.lean:230:19: error: linarith failed to find a contradiction
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+p : ↑GlobalPlumbingInteriorCharts.localSource
+x : ↑(SourceDisk n)
+hx : ↑x = FiniteKinkPorts.center (k, true) + (KinkyPlumbing.planeTwist (sign k)) (↑p).2
+w : ↑GlobalPlumbingPushOff.NormalDisk
+hw : ↑w = (KinkyPlumbing.planeTwist (sign k)) (↑p).1
+hR : ‖(KinkyPlumbing.planeTwist (sign k)) (↑p).2‖ ≤ portRadius
+a✝ : portRadius + 1 / 32 < ‖(KinkyPlumbing.planeTwist (sign k)) (↑p).2‖
+⊢ False
+failed
+PP.lean:258:39: error: Application type mismatch: The argument
+  w.property
+has type
+  ↑w ∈ GlobalPlumbingPushOff.NormalDisk
+but is expected to have type
+  (↑q).2 ∈ GlobalPlumbingPushOff.NormalDisk
+in the application
+  ⟨(↑q).2, ⋯⟩
+PP.lean:262:61: error(lean.unknownIdentifier): Unknown identifier `GlobalPlumbingSeam.highCorridor`
+PP.lean:263:76: error: Type mismatch
+  congrArg Prod.fst hc
+has type
+  (FiniteNormalGerms.outsideCoordinates
+        (FiniteKinkGeneratorTubes.translatedOutside a.1 (FiniteOrientationTransitions.highCorridor a.2 ⟨q, hh⟩))).1 =
+    (FiniteKinkPorts.center a + (↑↑⟨q, hh⟩).1, (↑↑⟨q, hh⟩).2).1
+but is expected to have type
+  ↑o.1 = FiniteKinkPorts.center a + (↑q).1
+PP.lean:264:49: error: Type mismatch
+  congrArg Prod.snd hc
+has type
+  (FiniteNormalGerms.outsideCoordinates
+        (FiniteKinkGeneratorTubes.translatedOutside a.1 (FiniteOrientationTransitions.highCorridor a.2 ⟨q, hh⟩))).2 =
+    (FiniteKinkPorts.center a + (↑↑⟨q, hh⟩).1, (↑↑⟨q, hh⟩).2).2
+but is expected to have type
+  ↑o.2 = (↑q).2
+PP.lean:272:32: error: Application type mismatch: The argument
+  h1
+has type
+  ↑o.1 = FiniteKinkPorts.center a + (↑q).1
+but is expected to have type
+  ↑(FiniteKinkGeneratorTubes.translatedOutside a.1 (FiniteOrientationTransitions.highCorridor a.2 ⟨q, hh⟩)).1 =
+    ↑(⟨↑(holeSource a (↑q).1 ⋯), hb⟩, w).1
+in the application
+  Subtype.ext h1
+PP.lean:272:49: error: Application type mismatch: The argument
+  Eq.trans h2 (Eq.symm hw)
+has type
+  ↑o.2 = ↑w
+but is expected to have type
+  ↑(FiniteKinkGeneratorTubes.translatedOutside a.1 (FiniteOrientationTransitions.highCorridor a.2 ⟨q, hh⟩)).2 =
+    ↑(⟨↑(holeSource a (↑q).1 ⋯), hb⟩, w).2
+in the application
+  Subtype.ext (Eq.trans h2 (Eq.symm hw))
+### exit=1 reason=None peak=3.89GB time=4.1s

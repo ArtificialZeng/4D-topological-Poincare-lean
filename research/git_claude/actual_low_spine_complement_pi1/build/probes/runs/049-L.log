@@ -1,0 +1,95 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+L.lean:32:72: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Nonempty.symm`, so it is not possible to project the field `symm` from an expression
+  Nonempty.intro (Path.Homotopy.transRefl p)
+of type
+  Nonempty ((p.trans (Path.refl b)).Homotopy p)
+L.lean:118:4: error: linarith failed to find a contradiction
+Z : Type u_1
+inst✝ : TopologicalSpace Z
+S : Set Plane
+ρ r : ℝ
+hr : 0 < r
+hrρ : r < ρ
+hS₁ : ∀ w ∈ S, w ≠ 0 ∧ ‖w‖ < ρ
+hS₂ : ∀ (w : Plane), w ≠ 0 → ‖w‖ < ρ → w ∈ S
+h : C(↑S, Z)
+m : C(↑(sphere 0 1), Z)
+hm : m.Nullhomotopic
+hhm : ∀ (u : ↑(sphere 0 1)) (hu : r • ↑u ∈ S), h ⟨r • ↑u, hu⟩ = m u
+hnz : ∀ (w : ↑S), ‖↑w‖ ≠ 0
+hnrm : ∀ (w : ↑S), ‖↑w‖⁻¹ • ↑w ∈ sphere 0 1
+nrm : C(↑S, ↑(sphere 0 1)) := { toFun := fun w => ⟨‖↑w‖⁻¹ • ↑w, ⋯⟩, continuous_toFun := ⋯ }
+c : ↑I × ↑S → ℝ := fun p => 1 - ↑p.1 + ↑p.1 * (r / ‖↑p.2‖)
+hc : Continuous c
+hcpos : ∀ (p : ↑I × ↑S), 0 < c p
+p : ↑I × ↑S
+hw : ↑p.2 ≠ 0 ∧ ‖↑p.2‖ < ρ
+hn : c p * ‖↑p.2‖ = (1 - ↑p.1) * ‖↑p.2‖ + ↑p.1 * r
+h0 : 0 ≤ ↑p.1
+h1 : ↑p.1 ≤ 1
+a✝ : ρ ≤ (1 - ↑p.1) * ‖↑p.2‖ + ↑p.1 * r
+⊢ False
+failed
+L.lean:137:12: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+L.lean:146:4: error(lean.unknownIdentifier): Unknown identifier `hcore`
+L.lean:150:18: error: Application type mismatch: The argument
+  productChart_not_mem Φ ?m.53 ?m.54
+has type
+  False
+but is expected to have type
+  ?m.45 ∈ Cᶜ
+in the application
+  ⟨?m.45, ⋯⟩
+L.lean:150:47: error: Application type mismatch: The argument
+  p
+has type
+  ↑(B₁ \ Z₁) × ↑(B₂ \ Z₂)
+of sort `Type` but is expected to have type
+  Φ ⟨(↑?m.53.1, ↑?m.53.2), ⋯⟩ ∈ ?m.48
+of sort `Prop` in the application
+  productChart_not_mem Φ ?m.53 p
+L.lean:155:4: error: Function expected at
+  productMap ?m.42
+but this term has type
+  ?m.35
+
+Note: Expected a function because this term is being applied to the argument
+  Φ
+L.lean:155:39: error: Application type mismatch: The argument
+  productChart_not_mem Φ ?m.56 ?m.57
+has type
+  False
+but is expected to have type
+  ?m.48 ∈ Cᶜ
+in the application
+  ⟨?m.48, ⋯⟩
+L.lean:155:68: error: Application type mismatch: The argument
+  p
+has type
+  ↑(B₁ \ Z₁) × ↑(B₂ \ Z₂)
+of sort `Type` but is expected to have type
+  Φ ⟨(↑?m.56.1, ↑?m.56.2), ⋯⟩ ∈ ?m.51
+of sort `Prop` in the application
+  productChart_not_mem Φ ?m.56 p
+L.lean:158:71: error: Function expected at
+  productMap ?m.44
+but this term has type
+  ?m.37
+
+Note: Expected a function because this term is being applied to the argument
+  Φ
+L.lean:158:82: error: Application type mismatch: The argument
+  ι
+has type
+  C(↑Cᶜ, Z)
+of sort `Type (max u_1 u_2)` but is expected to have type
+  ↑(?m.39 \ ?m.41) × ↑(?m.40 \ ?m.42)
+of sort `Type` in the application
+  productMap ι
+L.lean:207:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualLowSpinePi1Proof.loopDead_of_productChart`
+'Poincare4D.ActualLowSpinePi1Proof.nullhomotopic_punctured' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualLowSpinePi1Proof.PathRigid.prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+### exit=1 reason=None peak=3.88GB time=4.4s

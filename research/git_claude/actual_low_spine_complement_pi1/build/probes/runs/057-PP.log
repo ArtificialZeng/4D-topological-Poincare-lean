@@ -1,0 +1,55 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+PP.lean:619:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dist ?m.1193 ?m.1194
+in the target expression
+  ↑(ι k) ∈ ball o ε
+
+n : ℕ
+sign : Fin n → Bool
+o : FiniteKinkPorts.Outside n
+ho : ↑o.2 = 0
+hR : ‖↑o.1‖ = FiniteKinkPorts.outerRadius n
+U : Set (FiniteKinkPlumbing.Space sign)
+hU : IsOpen U
+hoU : FiniteKinkPlumbing.outsideInclusion sign o ∈ U
+hpre : IsOpen (FiniteKinkPlumbing.outsideInclusion sign ⁻¹' U)
+ε : ℝ
+hε : ε > 0
+hεU : ball o ε ⊆ FiniteKinkPlumbing.outsideInclusion sign ⁻¹' U
+ρ : ℝ
+hρdef : ρ = min (1 / 16) ε
+hρ : 0 < ρ
+hρ16 : ρ ≤ 1 / 16
+hρε : ρ ≤ ε
+hρn : ρ < normalRadius
+A : Set Plane := ⋯
+K : Set Ambient := ⋯
+hband : ∀ z ∈ A, FiniteKinkPorts.bandRadius n < ‖z‖
+hbaseA : ∀ z ∈ A, z ∈ FiniteKinkPorts.outsideBase n
+hbase : ∀ (k : ↑K), (↑k).1 ∈ FiniteKinkPorts.outsideBase n
+hnorm : ∀ (k : ↑K), (↑k).2 ∈ closedBall 0 normalRadius
+outPt : ↑K → FiniteKinkPorts.Outside n := ⋯
+hbandK : ∀ (k : ↑K), outPt k ∈ FiniteKinkPlumbing.outerOpen n
+ι : ↑K → ↑(FiniteKinkPlumbing.outerOpen n) := ⋯
+hιc : Continuous ι
+coord : ↑(FiniteKinkPlumbing.outerOpen n) → Ambient := ⋯
+hcoord : Continuous coord
+hιemb : IsEmbedding ι
+hιrange : range ι = coord ⁻¹' ball (↑o.1) ρ ×ˢ ball 0 ρ
+hιopen : IsOpenEmbedding ι
+Φ : ↑K → FiniteKinkPlumbing.Space sign := ⋯
+hemb : IsOpenEmbedding Φ
+hAconv : Convex ℝ A
+hoA : ↑o.1 ∈ A
+hPB : Disjoint (range Φ) (ActualReembeddingContract.positiveBoundary sign)
+hneg :
+  ∀ (a : FiniteKinkPorts.OuterTorus n), FiniteCorrectedOuterMark.correctedMark sign a ∈ range Φ → ‖↑a.2‖ < normalRadius
+F : ProductPiece sign := ⋯
+hoK : (↑o.1, ↑o.2) ∈ K
+k : ↑(F.B₁ ×ˢ F.B₂)
+⊢ ↑(ι k) ∈ ball o ε
+'Poincare4D.ActualLowSpinePi1Proof.core_productPiece' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.93GB time=4.6s

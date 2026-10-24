@@ -1,0 +1,348 @@
+import ProductLoopDead
+import SourceMeridian
+
+/-! Product chart pieces at every core point of an original finite-kink block.
+
+Every canonical chart ball is a product `B₁ ×ˢ B₂` (sup norm). The core inside it is `{z ∈ Z₁} ∪ {w ∈ Z₂}`, with
+`Zᵢ ⊆ {0}`. Every normal slice of the piece is a family of normal circles of the actual joint pushoff `jointPush`
+at a non-centre source point, possibly precomposed with a norm-preserving linear twist. The literal formulas:
+* outside chart: `outsideChart p = jointPush (p.1, p.2)`;
+* seam chart `a`: `finiteSeamMap a q = jointPush (center a + q.1, q.2)`, on both the low and the high piece;
+* local chart `k`:
+  - sheet `{w = 0}`: `localChart k p = jointPush (center (k,false) + p.1, p.2)`;
+  - sheet `{z = 0}`: `localChart k p = jointPush (center (k,true) + twist p.2, twist p.1)`;
+* outer band: `outsideInclusion (z, w) = jointPush (z, w)`. -/
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualLowSpinePi1Proof
+open Set Topology Function Metric
+open GlobalSelfPlumbing (Plane Ambient normalRadius portRadius)
+open FiniteKinkCore (SourceDisk sourceCenter)
+open FiniteNormalPushOff (jointPush)
+open DifferentialGeometry.Topology
+
+variable {n : ℕ}
+
+/-- A product chart piece of a finite-kink block, with joint-pushoff normal slices. -/
+structure ProductPiece (sign : Fin n → Bool) where
+  B₁ : Set Plane
+  B₂ : Set Plane
+  Z₁ : Set Plane
+  Z₂ : Set Plane
+  convex₁ : Convex ℝ B₁
+  convex₂ : Convex ℝ B₂
+  hZ₁ : Z₁ ⊆ {0}
+  hZ₂ : Z₂ ⊆ {0}
+  Φ : ↥(B₁ ×ˢ B₂) → FiniteKinkPlumbing.Space sign
+  emb : IsOpenEmbedding Φ
+  core : ∀ k : ↥(B₁ ×ˢ B₂), Φ k ∈ FiniteKinkRetraction.coreSet sign ↔ (k : Ambient).1 ∈ Z₁ ∨ (k : Ambient).2 ∈ Z₂
+  conn₁ : IsPathConnected (B₁ \ Z₁)
+  conn₂ : IsPathConnected (B₂ \ Z₂)
+  dense₁ : ∀ z ∈ B₁, ∀ r > 0, ∃ z' ∈ B₁ \ Z₁, dist z' z < r
+  dense₂ : ∀ w ∈ B₂, ∀ r > 0, ∃ w' ∈ B₂ \ Z₂, dist w' w < r
+  slice₂ : (0 : Plane) ∈ Z₂ → ∃ ρ, 0 < ρ ∧ ρ ≤ normalRadius ∧ B₂ = ball 0 ρ ∧ ∀ z ∈ B₁, z ∉ Z₁ →
+    ∃ (y : SourceDisk n) (φ : Plane ≃L[ℝ] Plane), (∀ a, y ≠ sourceCenter a) ∧ (∀ w, ‖φ w‖ = ‖w‖) ∧
+      ∀ (w : Plane) (hw : (z, w) ∈ B₁ ×ˢ B₂) (ν : GlobalPlumbingPushOff.NormalDisk), (ν : Plane) = φ w →
+        Φ ⟨(z, w), hw⟩ = jointPush sign (y, ν)
+  slice₁ : (0 : Plane) ∈ Z₁ → ∃ ρ, 0 < ρ ∧ ρ ≤ normalRadius ∧ B₁ = ball 0 ρ ∧ ∀ w ∈ B₂, w ∉ Z₂ →
+    ∃ (y : SourceDisk n) (φ : Plane ≃L[ℝ] Plane), (∀ a, y ≠ sourceCenter a) ∧ (∀ z, ‖φ z‖ = ‖z‖) ∧
+      ∀ (z : Plane) (hz : (z, w) ∈ B₁ ×ˢ B₂) (ν : GlobalPlumbingPushOff.NormalDisk), (ν : Plane) = φ z →
+        Φ ⟨(z, w), hz⟩ = jointPush sign (y, ν)
+  PB : Disjoint (range Φ) (ActualReembeddingContract.positiveBoundary sign)
+  neg : ∀ a, FiniteCorrectedOuterMark.correctedMark sign a ∈ range Φ → ‖(a.2 : Plane)‖ < normalRadius
+
+/-! ## Helpers -/
+
+theorem prod_diff_core (B₁ B₂ Z₁ Z₂ : Set Plane) :
+    (B₁ ×ˢ B₂) \ {q : Ambient | q.1 ∈ Z₁ ∨ q.2 ∈ Z₂} = (B₁ \ Z₁) ×ˢ (B₂ \ Z₂) := by
+  ext q
+  simp only [mem_sdiff, mem_prod, mem_ofPred_eq, not_or]
+  tauto
+
+/-- The underlying flat piece. -/
+def ProductPiece.toFlat {sign : Fin n → Bool} (F : ProductPiece sign) :
+    FlatPiece (FiniteKinkRetraction.coreSet sign) Ambient where
+  K := F.B₁ ×ˢ F.B₂
+  convex := F.convex₁.prod F.convex₂
+  P := {q : Ambient | q.1 ∈ F.Z₁ ∨ q.2 ∈ F.Z₂}
+  Φ := F.Φ
+  emb := F.emb
+  core := F.core
+  conn := by rw [prod_diff_core]; exact F.conn₁.prod F.conn₂
+  dense := by
+    intro y hy r hr
+    obtain ⟨z, hz, hzd⟩ := F.dense₁ y.1 hy.1 r hr
+    obtain ⟨w, hw, hwd⟩ := F.dense₂ y.2 hy.2 r hr
+    refine ⟨(z, w), ⟨hz.1, hw.1⟩, fun h => h.elim hz.2 hw.2, ?_⟩
+    rw [Prod.dist_eq]
+    exact max_lt hzd hwd
+
+theorem zero_set_cases {Z : Set Plane} (hZ : Z ⊆ {0}) : Z = ∅ ∨ Z = {0} :=
+  Set.subset_singleton_iff_eq.mp hZ
+
+theorem dense_ball_diff (c : Plane) (ρ : ℝ) {Z : Set Plane} (hZ : Z ⊆ {0}) :
+    ∀ z ∈ ball c ρ, ∀ r > 0, ∃ z' ∈ ball c ρ \ Z, dist z' z < r := by
+  intro z hz r hr
+  by_cases h0 : z = 0
+  · subst h0
+    obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp isOpen_ball (0 : Plane) hz
+    obtain ⟨δ, hδdef⟩ : ∃ δ : ℝ, δ = min ε r / 2 := ⟨_, rfl⟩
+    have hδ : 0 < δ := by rw [hδdef]; positivity
+    have hδε : δ < ε := by rw [hδdef]; linarith [min_le_left ε r]
+    have hδr : δ < r := by rw [hδdef]; linarith [min_le_right ε r]
+    have hd : dist (δ : Plane) 0 = δ := by
+      rw [dist_zero_right, Complex.norm_real, Real.norm_of_nonneg hδ.le]
+    refine ⟨(δ : Plane), ⟨hball (by rw [mem_ball, hd]; exact hδε), fun h => ?_⟩, by rw [hd]; exact hδr⟩
+    have := hZ h
+    rw [mem_singleton_iff, Complex.ofReal_eq_zero] at this
+    exact hδ.ne' this
+  · exact ⟨z, ⟨hz, fun h => h0 (hZ h)⟩, by rw [dist_self]; exact hr⟩
+
+theorem dense_convex_diff_empty (B : Set Plane) : ∀ z ∈ B, ∀ r > 0, ∃ z' ∈ B \ (∅ : Set Plane), dist z' z < r :=
+  fun z hz r hr => ⟨z, ⟨hz, fun h => h⟩, by rw [dist_self]; exact hr⟩
+
+theorem conn_ball_diff (c : Plane) {ρ : ℝ} (hρ : 0 < ρ) {Z : Set Plane} (hZ : Z ⊆ {0})
+    (hc : (0 : Plane) ∈ Z → c = 0) : IsPathConnected (ball c ρ \ Z) := by
+  rcases zero_set_cases hZ with rfl | rfl
+  · rw [sdiff_empty]
+    exact (convex_ball c ρ).isPathConnected ⟨c, mem_ball_self hρ⟩
+  · rw [hc (mem_singleton 0)]
+    exact isPathConnected_ball_diff_zero 0 hρ (Or.inl rfl)
+
+/-! ## Source points and the joint pushoff -/
+
+theorem width_eq : GlobalPlumbingSeam.width = 1 / 32 := rfl
+
+/-- A source point near the hole centre `a`. -/
+def holeSource (a : FiniteKinkPorts.Label n) (z : Plane) (hz : ‖z‖ ≤ portRadius + GlobalPlumbingSeam.width) :
+    SourceDisk n :=
+  ⟨FiniteKinkPorts.center a + z, mem_closedBall_zero_iff.mpr (by
+    have h1 := FiniteKinkPorts.norm_center_le a
+    have h2 := norm_add_le (FiniteKinkPorts.center a) z
+    rw [width_eq] at hz
+    dsimp [FiniteKinkPorts.outerRadius]
+    norm_num at hz
+    linarith)⟩
+
+theorem holeSource_ne (a : FiniteKinkPorts.Label n) (z : Plane) (hz : ‖z‖ ≤ portRadius + GlobalPlumbingSeam.width)
+    (hz0 : z ≠ 0) (b : FiniteKinkPorts.Label n) : holeSource a z hz ≠ sourceCenter b := by
+  intro h
+  have hv : FiniteKinkPorts.center a + z = FiniteKinkPorts.center b := congrArg Subtype.val h
+  by_cases hab : a = b
+  · subst hab
+    exact hz0 (by simpa using hv)
+  · have hsep := FiniteKinkPorts.center_separation a b hab
+    rw [← hv, dist_self_add_right] at hsep
+    rw [width_eq] at hz
+    norm_num at hz
+    linarith
+
+theorem holeSource_mem (a : FiniteKinkPorts.Label n) (z : Plane) (hz : ‖z‖ ≤ portRadius + GlobalPlumbingSeam.width)
+    (hzR : ‖z‖ ≤ portRadius) : holeSource a z hz ∈ FiniteKinkCore.holePiece a := by
+  change dist (FiniteKinkPorts.center a + z) (FiniteKinkPorts.center a) ≤ portRadius
+  rw [dist_self_add_left]
+  exact hzR
+
+theorem jointPush_hole (sign : Fin n → Bool) (a : FiniteKinkPorts.Label n) (z : Plane)
+    (hz : ‖z‖ ≤ portRadius + GlobalPlumbingSeam.width) (hzR : ‖z‖ ≤ portRadius) (w : GlobalPlumbingPushOff.NormalDisk) :
+    jointPush sign (holeSource a z hz, w) = FiniteKinkPlumbing.localInclusion sign a.1
+      (GlobalPlumbingPushOff.localSheet (sign a.1) a.2 ⟨z, mem_closedBall_zero_iff.mpr hzR⟩ w) := by
+  have h := FiniteNormalPushOff.jointPush_on_piece sign (some a) ⟨(holeSource a z hz, w), holeSource_mem a z hz hzR⟩
+  refine h.trans ?_
+  change FiniteKinkPlumbing.localInclusion sign a.1
+    (GlobalPlumbingPushOff.localSheet (sign a.1) a.2 (FiniteKinkCore.holeCoordinate a ⟨_, _⟩) w) = _
+  congr 2
+  apply Subtype.ext
+  change FiniteKinkPorts.center a + z - FiniteKinkPorts.center a = z
+  abel
+
+theorem jointPush_outer (sign : Fin n → Bool) (x : SourceDisk n) (hx : (x : Plane) ∈ FiniteKinkPorts.outsideBase n)
+    (w : GlobalPlumbingPushOff.NormalDisk) :
+    jointPush sign (x, w) = FiniteKinkPlumbing.outsideInclusion sign (⟨x, hx⟩, w) :=
+  FiniteNormalPushOff.jointPush_on_piece sign none ⟨(x, w), hx⟩
+
+theorem ne_center_of_mem_outsideBase {x : SourceDisk n} (hx : (x : Plane) ∈ FiniteKinkPorts.outsideBase n)
+    (a : FiniteKinkPorts.Label n) : x ≠ sourceCenter a := by
+  intro h
+  apply hx.2
+  refine mem_iUnion.mpr ⟨a, ?_⟩
+  rw [mem_ball, show (x : Plane) = FiniteKinkPorts.center a from congrArg Subtype.val h, dist_self]
+  norm_num [GlobalSelfPlumbing.portRadius]
+
+/-! ## The canonical charts are joint pushoff charts -/
+
+theorem outsideChart_eq (sign : Fin n → Bool) (p : FiniteNormalGerms.outsideSource n) (x : SourceDisk n)
+    (hx : (x : Plane) = (p : Ambient).1) (w : GlobalPlumbingPushOff.NormalDisk) (hw : (w : Plane) = (p : Ambient).2) :
+    FiniteNormalGerms.outsideChart sign p = jointPush sign (x, w) := by
+  have hb : (x : Plane) ∈ FiniteKinkPorts.outsideBase n := hx ▸ FiniteKinkAtlas.freeBase_subset n p.2.1
+  rw [jointPush_outer sign x hb w]
+  change FiniteKinkPlumbing.outsideInclusion sign (FiniteNormalGerms.outsideLift p) = _
+  congr 1
+  exact Prod.ext (Subtype.ext hx.symm) (Subtype.ext hw.symm)
+
+theorem localSource_fst_lt (p : GlobalPlumbingInteriorCharts.localSource) : ‖(p : Ambient).1‖ < portRadius := by
+  rcases p.2 with h | h
+  · exact h.1
+  · exact h.1.trans (by norm_num [GlobalSelfPlumbing.normalRadius, GlobalSelfPlumbing.portRadius])
+
+theorem localSource_snd_lt (p : GlobalPlumbingInteriorCharts.localSource) : ‖(p : Ambient).2‖ < portRadius := by
+  rcases p.2 with h | h
+  · exact h.2.trans (by norm_num [GlobalSelfPlumbing.normalRadius, GlobalSelfPlumbing.portRadius])
+  · exact h.2
+
+theorem localLift_eq (negative : Bool) (p : GlobalPlumbingInteriorCharts.localSource)
+    (q : GlobalSelfPlumbing.LocalPatch negative)
+    (hq : KinkyPlumbing.closedRealization negative (by norm_num : normalRadius ≤ portRadius) q = p) :
+    GlobalPlumbingInteriorCharts.localLift negative p = q := by
+  apply (KinkyPlumbing.closedPlumbingHomeomorph negative (by norm_num : normalRadius ≤ portRadius)).injective
+  apply Subtype.ext
+  change ((KinkyPlumbing.closedPlumbingHomeomorph negative _ ((KinkyPlumbing.closedPlumbingHomeomorph negative _).symm
+    _)) : Ambient) = _
+  rw [Homeomorph.apply_symm_apply]
+  exact hq.symm
+
+theorem localChart_eq_sheet₁ (sign : Fin n → Bool) (k : Fin n) (p : GlobalPlumbingInteriorCharts.localSource)
+    (x : SourceDisk n) (hx : (x : Plane) = FiniteKinkPorts.center (k, false) + (p : Ambient).1)
+    (w : GlobalPlumbingPushOff.NormalDisk) (hw : (w : Plane) = (p : Ambient).2) :
+    FiniteNormalGerms.localChart sign k p = jointPush sign (x, w) := by
+  have hR : ‖(p : Ambient).1‖ ≤ portRadius := (localSource_fst_lt p).le
+  have hz : ‖(p : Ambient).1‖ ≤ portRadius + GlobalPlumbingSeam.width :=
+    hR.trans (le_add_of_nonneg_right (by rw [width_eq]; norm_num))
+  obtain rfl : x = holeSource (k, false) (p : Ambient).1 hz := Subtype.ext hx
+  rw [jointPush_hole sign (k, false) _ hz hR w]
+  change FiniteKinkPlumbing.localInclusion sign k (GlobalPlumbingInteriorCharts.localLift (sign k) p) = _
+  congr 1
+  apply localLift_eq
+  change ((p : Ambient).1, (w : Plane)) = (p : Ambient)
+  rw [hw]
+
+theorem localChart_eq_sheet₂ (sign : Fin n → Bool) (k : Fin n) (p : GlobalPlumbingInteriorCharts.localSource)
+    (x : SourceDisk n)
+    (hx : (x : Plane) = FiniteKinkPorts.center (k, true) + KinkyPlumbing.planeTwist (sign k) (p : Ambient).2)
+    (w : GlobalPlumbingPushOff.NormalDisk) (hw : (w : Plane) = KinkyPlumbing.planeTwist (sign k) (p : Ambient).1) :
+    FiniteNormalGerms.localChart sign k p = jointPush sign (x, w) := by
+  have hR : ‖KinkyPlumbing.planeTwist (sign k) (p : Ambient).2‖ ≤ portRadius := by
+    rw [KinkyPlumbing.norm_planeTwist]; exact (localSource_snd_lt p).le
+  have hz : ‖KinkyPlumbing.planeTwist (sign k) (p : Ambient).2‖ ≤ portRadius + GlobalPlumbingSeam.width :=
+    hR.trans (le_add_of_nonneg_right (by rw [width_eq]; norm_num))
+  obtain rfl : x = holeSource (k, true) _ hz := Subtype.ext hx
+  rw [jointPush_hole sign (k, true) _ hz hR w]
+  change FiniteKinkPlumbing.localInclusion sign k (GlobalPlumbingInteriorCharts.localLift (sign k) p) = _
+  congr 1
+  apply localLift_eq
+  change KinkyPlumbing.signedSwap (sign k) (KinkyPlumbing.planeTwist (sign k) (p : Ambient).2, (w : Plane)) = (p : Ambient)
+  rw [KinkyPlumbing.signedSwap_apply, hw, KinkyPlumbing.planeTwist_involutive, KinkyPlumbing.planeTwist_involutive]
+
+theorem seam_fst_le (q : GlobalPlumbingSeam.Source) : ‖(q : Ambient).1‖ ≤ portRadius + GlobalPlumbingSeam.width :=
+  q.2.2.1.le
+
+theorem seam_fst_ne (q : GlobalPlumbingSeam.Source) : (q : Ambient).1 ≠ 0 := by
+  intro h
+  have hg := GlobalPlumbingSeam.source_base_gt_normal q
+  rw [h, norm_zero] at hg
+  norm_num [GlobalSelfPlumbing.normalRadius] at hg
+
+theorem seamMap_eq (sign : Fin n → Bool) (a : FiniteKinkPorts.Label n) (q : GlobalPlumbingSeam.Source)
+    (x : SourceDisk n) (hx : (x : Plane) = FiniteKinkPorts.center a + (q : Ambient).1)
+    (w : GlobalPlumbingPushOff.NormalDisk) (hw : (w : Plane) = (q : Ambient).2) :
+    FiniteOrientationTransitions.finiteSeamMap sign a q = jointPush sign (x, w) := by
+  obtain rfl : x = holeSource a (q : Ambient).1 (seam_fst_le q) := Subtype.ext hx
+  have hcov : q ∈ GlobalPlumbingSeam.lowPiece ∪ GlobalPlumbingSeam.highPiece := by
+    rw [GlobalPlumbingSeam.pieces_cover]; trivial
+  rcases hcov with hl | hh
+  · rw [FiniteOrientationTransitions.finiteSeamMap_low sign a ⟨q, hl⟩, jointPush_hole sign a _ (seam_fst_le q) hl w]
+    congr 1
+    rcases w with ⟨w, hwm⟩
+    change w = (q : Ambient).2 at hw
+    subst hw
+    rfl
+  · rw [FiniteOrientationTransitions.finiteSeamMap_high sign a ⟨q, hh⟩]
+    have hc := FiniteOrientationTransitions.finiteSeamMap_high_coordinates a ⟨q, hh⟩
+    obtain ⟨o, ho⟩ : ∃ o, o = FiniteKinkGeneratorTubes.translatedOutside a.1
+        (FiniteOrientationTransitions.highCorridor a.2 ⟨q, hh⟩) := ⟨_, rfl⟩
+    rw [← ho] at hc ⊢
+    have h1 : (o.1 : Plane) = FiniteKinkPorts.center a + (q : Ambient).1 := congrArg Prod.fst hc
+    have h2 : (o.2 : Plane) = (q : Ambient).2 := congrArg Prod.snd hc
+    have hb : ((holeSource a (q : Ambient).1 (seam_fst_le q) : SourceDisk n) : Plane) ∈
+        FiniteKinkPorts.outsideBase n := by
+      change FiniteKinkPorts.center a + (q : Ambient).1 ∈ _
+      rw [← h1]
+      exact o.1.2
+    rw [jointPush_outer sign _ hb w]
+    congr 1
+    exact Prod.ext (Subtype.ext h1) (Subtype.ext (h2.trans hw.symm))
+
+/-! ## Chart ball pieces -/
+
+open FiniteOrientationTransitions (ChartIndex sourceSet chartMap isOpen_sourceSet isOpenEmbedding_chartMap) in
+/-- A small ball around a chart point, inside the chart source and inside a given open set. -/
+theorem chart_ball (sign : Fin n → Bool) (i : ChartIndex n) (p₀ : sourceSet i)
+    (U : Set (FiniteKinkPlumbing.Space sign)) (hU : IsOpen U) (hp₀U : chartMap sign i p₀ ∈ U) :
+    ∃ ρ₁ > 0, ∀ ρ, ρ ≤ ρ₁ → ∃ hK : ball (p₀ : Ambient) ρ ⊆ sourceSet i,
+      ∀ k (hk : k ∈ ball (p₀ : Ambient) ρ), chartMap sign i ⟨k, hK hk⟩ ∈ U := by
+  have hcont := (isOpenEmbedding_chartMap sign i).continuous
+  have hO : IsOpen (Subtype.val '' (chartMap sign i ⁻¹' U)) :=
+    (isOpen_sourceSet i).isOpenMap_subtype_val _ (hU.preimage hcont)
+  obtain ⟨ρ₁, hρ₁, hball⟩ := Metric.isOpen_iff.mp hO _ ⟨p₀, hp₀U, rfl⟩
+  refine ⟨ρ₁, hρ₁, fun ρ hρ => ⟨fun k hk => ?_, fun k hk => ?_⟩⟩
+  · obtain ⟨q, -, hq⟩ := hball (ball_subset_ball hρ hk)
+    rw [← hq]
+    exact q.2
+  · obtain ⟨q, hqU, hq⟩ := hball (ball_subset_ball hρ hk)
+    have he : (⟨k, _⟩ : sourceSet i) = q := Subtype.ext hq.symm
+    rw [he]
+    exact hqU
+
+theorem interior_disjoint (sign : Fin n → Bool) {S : Set (FiniteKinkPlumbing.Space sign)}
+    (hS : ∀ y ∈ S, y ∉ FiniteKinkBoundary.boundarySet sign) :
+    Disjoint S (ActualReembeddingContract.positiveBoundary sign) ∧
+      ∀ a, FiniteCorrectedOuterMark.correctedMark sign a ∈ S → ‖(a.2 : Plane)‖ < normalRadius := by
+  refine ⟨?_, fun a ha => absurd (ActualStageRetainedBoundary.corrected_mem_boundary sign a) (hS _ ha)⟩
+  rw [disjoint_left]
+  exact fun y hy hpb => hS y hy (positiveBoundary_subset_boundary sign hpb)
+
+open FiniteOrientationTransitions (ChartIndex sourceSet chartMap isOpen_sourceSet isOpenEmbedding_chartMap) in
+/-- A chart ball, with prescribed core axes and joint-pushoff slices, is a product piece. -/
+theorem chart_piece (sign : Fin n → Bool) (i : ChartIndex n) (p₀ : sourceSet i) {ρ : ℝ} (hρ : 0 < ρ)
+    (hρn : ρ ≤ normalRadius) (hK : ball (p₀ : Ambient) ρ ⊆ sourceSet i) (Z₁ Z₂ : Set Plane) (hZ₁ : Z₁ ⊆ {0})
+    (hZ₂ : Z₂ ⊆ {0}) (hc₁ : (0 : Plane) ∈ Z₁ → (p₀ : Ambient).1 = 0) (hc₂ : (0 : Plane) ∈ Z₂ → (p₀ : Ambient).2 = 0)
+    (hcore : ∀ k ∈ ball (p₀ : Ambient) ρ, k ∈ chartCore i ↔ k.1 ∈ Z₁ ∨ k.2 ∈ Z₂)
+    (hs₂ : (0 : Plane) ∈ Z₂ → ∀ z ∈ ball (p₀ : Ambient).1 ρ, z ∉ Z₁ →
+      ∃ (y : SourceDisk n) (φ : Plane ≃L[ℝ] Plane), (∀ a, y ≠ sourceCenter a) ∧ (∀ w, ‖φ w‖ = ‖w‖) ∧
+        ∀ (w : Plane) (hw : (z, w) ∈ ball (p₀ : Ambient) ρ) (ν : GlobalPlumbingPushOff.NormalDisk),
+          (ν : Plane) = φ w → chartMap sign i ⟨(z, w), hK hw⟩ = jointPush sign (y, ν))
+    (hs₁ : (0 : Plane) ∈ Z₁ → ∀ w ∈ ball (p₀ : Ambient).2 ρ, w ∉ Z₂ →
+      ∃ (y : SourceDisk n) (φ : Plane ≃L[ℝ] Plane), (∀ a, y ≠ sourceCenter a) ∧ (∀ z, ‖φ z‖ = ‖z‖) ∧
+        ∀ (z : Plane) (hz : (z, w) ∈ ball (p₀ : Ambient) ρ) (ν : GlobalPlumbingPushOff.NormalDisk),
+          (ν : Plane) = φ z → chartMap sign i ⟨(z, w), hK hz⟩ = jointPush sign (y, ν)) :
+    ∃ F : ProductPiece sign, (∀ k : ↥(F.B₁ ×ˢ F.B₂), (k : Ambient) ∈ ball (p₀ : Ambient) ρ ∧
+      ∃ h, F.Φ k = chartMap sign i ⟨k, h⟩) ∧ chartMap sign i p₀ ∈ range F.Φ := by
+  have hprod : ball (p₀ : Ambient) ρ = ball (p₀ : Ambient).1 ρ ×ˢ ball (p₀ : Ambient).2 ρ :=
+    (ball_prod_same _ _ _).symm
+  have hKS : ball (p₀ : Ambient).1 ρ ×ˢ ball (p₀ : Ambient).2 ρ ⊆ sourceSet i := hprod ▸ hK
+  let Φ : ↥(ball (p₀ : Ambient).1 ρ ×ˢ ball (p₀ : Ambient).2 ρ) → FiniteKinkPlumbing.Space sign :=
+    fun k => chartMap sign i ⟨k, hKS k.2⟩
+  have hinc : IsOpenEmbedding (Set.inclusion hKS) :=
+    IsOpenEmbedding.of_comp _ (isOpen_sourceSet i).isOpenEmbedding_subtypeVal
+      ((isOpen_ball.prod isOpen_ball).isOpenEmbedding_subtypeVal)
+  have hemb : IsOpenEmbedding Φ := (isOpenEmbedding_chartMap sign i).comp hinc
+  have hmem : ∀ k : ↥(ball (p₀ : Ambient).1 ρ ×ˢ ball (p₀ : Ambient).2 ρ), (k : Ambient) ∈ ball (p₀ : Ambient) ρ :=
+    fun k => hprod ▸ k.2
+  have hint := interior_disjoint sign (S := range Φ) (by
+    rintro _ ⟨k, rfl⟩
+    exact FiniteOrientationTransitions.chartMap_not_mem_boundary sign i _)
+  refine ⟨⟨ball (p₀ : Ambient).1 ρ, ball (p₀ : Ambient).2 ρ, Z₁, Z₂, convex_ball _ _, convex_ball _ _, hZ₁, hZ₂,
+    Φ, hemb, fun k => (chartMap_core_iff sign i _).trans (hcore _ (hmem k)),
+    conn_ball_diff _ hρ hZ₁ hc₁, conn_ball_diff _ hρ hZ₂ hc₂, dense_ball_diff _ _ hZ₁, dense_ball_diff _ _ hZ₂,
+    fun h0 => ⟨ρ, hρ, hρn, by rw [hc₂ h0], fun z hz hzZ => ?_⟩,
+    fun h0 => ⟨ρ, hρ, hρn, by rw [hc₁ h0], fun w hw hwZ => ?_⟩, hint.1, hint.2⟩,
+    fun k => ⟨hmem k, hKS k.2, rfl⟩, ⟨⟨p₀, hprod ▸ mem_ball_self hρ⟩, rfl⟩⟩
+  · obtain ⟨y, φ, hy, hφ, he⟩ := hs₂ h0 z hz hzZ
+    exact ⟨y, φ, hy, hφ, fun w hw ν hν => he w (hprod ▸ hw) ν hν⟩
+  · obtain ⟨y, φ, hy, hφ, he⟩ := hs₁ h0 w hw hwZ
+    exact ⟨y, φ, hy, hφ, fun z hz ν hν => he z (hprod ▸ hz) ν hν⟩
+
+end Poincare4D.ActualLowSpinePi1Proof

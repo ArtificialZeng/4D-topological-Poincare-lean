@@ -1,0 +1,40 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+M.lean:38:4: error: No goals to be solved
+M.lean:40:85: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+M.lean:43:19: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+M.lean:68:47: error: unexpected identifier; expected '}'
+M.lean:124:45: error: Application type mismatch: The argument
+  Membership.mem.out (meridianBase_mem n).left
+has type
+  dist meridianBase 0 ≤ FiniteKinkPorts.outerRadius n
+but is expected to have type
+  ‖meridianBase‖ ≤ FiniteKinkPorts.outerRadius n
+in the application
+  mem_closedBall_zero_iff.mpr (Membership.mem.out (meridianBase_mem n).left)
+M.lean:182:10: error: Type mismatch
+  Path.source γ
+has type
+  γ 0 = x
+but is expected to have type
+  (γ 0, normalCirclePoint (ρ (0, u).1) ⋯ ⋯ (0, u).2) = (x, normalCirclePoint r ⋯ hr u)
+M.lean:183:8: error: No goals to be solved
+M.lean:191:10: error: Type mismatch
+  Path.target γ
+has type
+  γ 1 = meridianSource (T.kinkCount 1 v)
+but is expected to have type
+  (γ 1, normalCirclePoint (ρ (1, u).1) ⋯ ⋯ (1, u).2) =
+    (meridianSource (T.kinkCount 1 v), normalCirclePoint meridianRadius ⋯ meridianRadius_le u)
+M.lean:192:8: error: No goals to be solved
+M.lean:201:12: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+'Poincare4D.ActualLowSpinePi1Proof.sourceMeridianNullTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.88GB time=5.8s

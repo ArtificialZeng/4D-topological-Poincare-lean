@@ -1,0 +1,96 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_low_spine_complement_pi1
+CI.lean:44:60: error: don't know how to synthesize placeholder for argument `hp`
+context:
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+v : Vertex T 1
+S : Set Plane
+ρ : ℝ
+hρ : 0 < ρ
+hρn : ρ ≤ normalRadius
+hS₁ : ∀ w ∈ S, w ≠ 0 ∧ ‖w‖ < ρ
+hS₂ : ∀ (w : Plane), w ≠ 0 → ‖w‖ < ρ → w ∈ S
+h : C(↑S, ThreeStageLowSpineComplement T)
+y : ↑(SourceDisk (T.kinkCount 1 v))
+hy : ∀ (a : FiniteKinkPorts.Label (T.kinkCount 1 v)), y ≠ sourceCenter a
+φ : Plane ≃L[ℝ] Plane
+hφ : ∀ (w : Plane), ‖φ w‖ = ‖w‖
+he :
+  ∀ (w : ↑S) (ν : ↑GlobalPlumbingPushOff.NormalDisk),
+    ↑ν = φ ↑w → ↑(h w) = (blockIn T 1 v) ((jointPush (T.sign 1 v)) (y, ν))
+hr0 : 0 < ρ / 2
+hr : ρ / 2 ≤ normalRadius
+m₀ : C(↑(sphere 0 1), ThreeStageLowSpineComplement T)
+hm₀ : ∀ (u : ↑(sphere 0 1)), ↑(m₀ u) = (blockIn T 1 v) ((jointPush (T.sign 1 v)) (y, normalCirclePoint (ρ / 2) ⋯ hr u))
+hnull : m₀.Nullhomotopic
+⊢ ∀ (x : { x // x ∈ sphere 0 1 }), (⇑φ ∘ Subtype.val) x ∈ sphere 0 1
+CI.lean:40:2: error: don't know how to synthesize placeholder
+context:
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+v : Vertex T 1
+S : Set Plane
+ρ : ℝ
+hρ : 0 < ρ
+hρn : ρ ≤ normalRadius
+hS₁ : ∀ w ∈ S, w ≠ 0 ∧ ‖w‖ < ρ
+hS₂ : ∀ (w : Plane), w ≠ 0 → ‖w‖ < ρ → w ∈ S
+h : C(↑S, ThreeStageLowSpineComplement T)
+y : ↑(SourceDisk (T.kinkCount 1 v))
+hy : ∀ (a : FiniteKinkPorts.Label (T.kinkCount 1 v)), y ≠ sourceCenter a
+φ : Plane ≃L[ℝ] Plane
+hφ : ∀ (w : Plane), ‖φ w‖ = ‖w‖
+he :
+  ∀ (w : ↑S) (ν : ↑GlobalPlumbingPushOff.NormalDisk),
+    ↑ν = φ ↑w → ↑(h w) = (blockIn T 1 v) ((jointPush (T.sign 1 v)) (y, ν))
+hr0 : 0 < ρ / 2
+hr : ρ / 2 ≤ normalRadius
+⊢ PathRigid h
+CI.lean:39:2: error: don't know how to synthesize placeholder
+context:
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+v : Vertex T 1
+S : Set Plane
+ρ : ℝ
+hρ : 0 < ρ
+hρn : ρ ≤ normalRadius
+hS₁ : ∀ w ∈ S, w ≠ 0 ∧ ‖w‖ < ρ
+hS₂ : ∀ (w : Plane), w ≠ 0 → ‖w‖ < ρ → w ∈ S
+h : C(↑S, ThreeStageLowSpineComplement T)
+y : ↑(SourceDisk (T.kinkCount 1 v))
+hy : ∀ (a : FiniteKinkPorts.Label (T.kinkCount 1 v)), y ≠ sourceCenter a
+φ : Plane ≃L[ℝ] Plane
+hφ : ∀ (w : Plane), ‖φ w‖ = ‖w‖
+he :
+  ∀ (w : ↑S) (ν : ↑GlobalPlumbingPushOff.NormalDisk),
+    ↑ν = φ ↑w → ↑(h w) = (blockIn T 1 v) ((jointPush (T.sign 1 v)) (y, ν))
+hr0 : 0 < ρ / 2
+⊢ PathRigid h
+CI.lean:127:10: error: Type mismatch
+  he ↑z ⟨z.property.left, w'.property.left⟩ ν hν
+has type
+  F.Φ ⟨(↑z, ↑w'), ⋯⟩ = (jointPush (T.sign 1 w)) (y, ν)
+but is expected to have type
+  ↑(((productMap (collarFreeInclusion T) Φ' ⋯ hcore).comp { toFun := fun z => (z, w'), continuous_toFun := ⋯ }) z) =
+    (blockIn T 1 w) ((jointPush (T.sign 1 w)) (y, ν))
+CI.lean:142:10: error: Type mismatch
+  he ↑w ⟨z'.property.left, w.property.left⟩ ν hν
+has type
+  F.Φ ⟨(↑z', ↑w), ⋯⟩ = (jointPush (T.sign 1 w✝)) (y, ν)
+but is expected to have type
+  ↑(((productMap (collarFreeInclusion T) Φ' ⋯ hcore).comp { toFun := fun w => (z', w), continuous_toFun := ⋯ }) w) =
+    (blockIn T 1 w✝) ((jointPush (T.sign 1 w✝)) (y, ν))
+'Poincare4D.ActualLowSpinePi1Proof.collarFreeGoodBasisTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualLowSpinePi1Proof.collarInjObligation_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualLowSpinePi1Proof.lowSpineComplementPi1Target_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.88GB time=4.3s
