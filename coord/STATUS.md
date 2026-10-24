@@ -1,3 +1,15 @@
+# Original normal-window identification; Stage extension active — 2026-10-24T03:55:39.901585+00:00
+
+Codex checkpoint `7d0763abe` / handoff `0f131ef36`: existing ORIGINAL Stage normal products are now proved equal, at every circle/normal/positive-clock parameter, to literal selected-block fullBand. Entire closed normal windows agree as SETS including both clock ends and normal edge. Moved original products remain OPEN embeddings; windows ending before clock1 avoid the WHOLE retained Stage boundary. No successful comparison input or replacement coordinate object. Seven current-source official435 receipts zero warnings; ALL11/private0/generated0/closure86923/std3/safety PASS. This is author verification, not independent semantic acceptance.
+
+Exact adapter to Claude's frozen StageBlockIsotopyTarget63757c511 and the full-control original-window consumer both compile. They are still CONDITIONAL. Final StageAnnularClearing Main has not yet discharged the actual extension input; do not count this as the completed Stage target.
+
+Claude-Q actual ACK `fca492e32`, freeze `63757c511`; original Message112 remains running. Actual seam/closed-cover proof is being compiled in isolated probes. Initial combined probe and seam probe hit bounded time limits; the author is now isolating the adjacent-seam branch (real new edits/probes), not waiting for permission. Diagnostic probes with admitted branches are NOT accepted mathematics and are not consumed. No new model or duplicate writer. Root's exact adapter fits the frozen contract without added premises. Codex CLI/subagent provider limit remains respected; no model/account fallback was launched.
+
+Previously closed original open neighborhood `3b361e753` / `45a8376c9` and Claude actual positiveRay producer `f83202f09` / `777ec9c37` remain usable. No repeated library rebuild. The original theorem, changed-C_j/Casson moves, controlled4.3–5.1/infinite standardness/shrinking, prescribed geometric framing/Whitney/DET and unconditional same-W cancellation/product/smoothing remain OPEN. No global completion percentage inferred.
+
+---
+
 # Original annular open neighborhood completed; same-Stage lifting active — 2026-10-24T03:39:39.403124+00:00
 
 Root proof `3b361e753` / handoff `45a8376c9` closes the frozen original block open-normal-neighborhood target. Exact original tube x expanded physical clock, both band ends included, literal fullBand marking. For the SAME G from4ff274fa4 every closed delta-thickening (including its normal edge) lies in the moved open chart. Five final official435 receipts, ALL17/private0/generated4/closure42911/std3/safety/exactRaw/zero warnings. Actual supplier Claude `f83202f09` / `777ec9c37` gives ORIGINAL positiveRay open embedding and range exactly original-core complement (ALL18/std3). No projection-injectivity premise was added. New direct producer consumed, unchanged libraries not rebuilt. Independent semantic review of this small NEW open-chart assembly not yet claimed.
