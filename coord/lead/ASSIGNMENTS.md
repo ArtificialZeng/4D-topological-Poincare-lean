@@ -1,3 +1,11 @@
+## Actual resume continuation — 2026-10-24T15:54:27.921737+00:00
+
+Integrated author-proved results: positive actual source-chart transition cc9582148 (bidirectional smooth overlap, same original disk map); Claude negative original piecewise formula93279dcb0; root actual negative native atlas readout156b155e9 (four final zero-warning receipts, ALL19/std3). Source integration HEAD533dbab7d. No independent major assembly acceptance claimed. Global source atlas/seams, Whitney/DET/Casson/product remain open; no total percentage increment inferred.
+
+Actual new work: Claude-Q CL-RESUME-C3-SMOOTH-CREASE (Message146 sent, composer empty, responding, GitACKf8403be2f); Codex-3 CX-RESUME-C3-CREASE-RANK (explicit ACK); root CX-RESUME-C3-ROUNDING-NATIVE. Separate scalar smooth relative formula / differential rank / ORIGINAL port-off-spine obligations. Existing old queues remain held, freeze retained. Negative crease requires actual image modification; positive chart repair is not silently generalized. Smooth time-boundary/seam assembly is still a separate obligation.
+
+---
+
 ## Resume milestone — 2026-10-24T15:38:08.283490+00:00
 
 Human has resumed the full original theorem. LOCAL L2 accepted and source-integrated: original positive C3 corner source chart and native local injective derivative; root proof27adafe31 → integration302f487bd, source/receipts handoffcf5962626. Codex-3 radius supplier c604f0647 and Claude-Q actual readout2c259e34e are consumed. All-owned58 std3 and seven official final compilations passed. Independent NEW assembly review a46d49e97 is limited-local PASS; reviewer authored radius supplier. This is NOT a global immersed disk, smooth source atlas, Whitney/DET or final Poincaré proof. No new global completion percentage.
