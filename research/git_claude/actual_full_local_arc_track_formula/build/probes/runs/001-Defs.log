@@ -1,0 +1,78 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_full_local_arc_track_formula
+def Poincare4D.BoundaryPeriodicLocal.localCoordinates : Bool →
+  BoundaryPeriodicLocal.Coordinates ≃ₜ BoundaryPeriodicLocal.Coordinates :=
+fun negative =>
+  (BoundaryPeriodicLocal.liftedBaseHomeomorph negative).trans (BoundaryPeriodicLocal.angleHomeomorph negative)
+def Poincare4D.BoundaryPeriodicLocal.angleMap : Bool →
+  BoundaryPeriodicLocal.Coordinates → BoundaryPeriodicLocal.Coordinates :=
+fun negative p =>
+  (p.1, p.2.1 + BoundaryPeriodicLocal.epsilon negative * BoundaryPeriodicLocal.weight p.1 * p.2.2,
+    -BoundaryPeriodicLocal.epsilon negative * p.2.1 + BoundaryPeriodicLocal.phaseConstant negative +
+      (1 - BoundaryPeriodicLocal.weight p.1) * p.2.2)
+def Poincare4D.BoundaryPeriodicLocal.polarMap : BoundaryPeriodicLocal.Coordinates → GlobalSelfPlumbing.Ambient :=
+fun q =>
+  (LocalPlumbingBoundary.firstRadius GlobalSelfPlumbing.normalRadius q.1 • ↑(Circle.exp q.2.1),
+    LocalPlumbingBoundary.secondRadius GlobalSelfPlumbing.normalRadius q.1 • ↑(Circle.exp q.2.2))
+def Poincare4D.BoundaryPeriodicLocal.leftParameter : Bool → ℝ :=
+fun negative => if negative = true then Real.pi / 2 - BoundaryPeriodicLocal.gap else -BoundaryPeriodicLocal.gap
+def Poincare4D.BoundaryPeriodicLocal.rightParameter : Bool → ℝ :=
+fun negative => if negative = true then 3 * Real.pi / 2 + BoundaryPeriodicLocal.gap else BoundaryPeriodicLocal.gap
+def Poincare4D.BoundaryPeriodicLocal.gap : ℝ :=
+GlobalSelfPlumbing.portRadius - GlobalSelfPlumbing.normalRadius
+def Poincare4D.BoundaryPeriodicLocal.longitudinal : Bool → ↑unitInterval → ℝ :=
+fun negative t =>
+  (AffineMap.lineMap (BoundaryPeriodicLocal.leftParameter negative) (BoundaryPeriodicLocal.rightParameter negative)) ↑t
+def Poincare4D.BoundaryPeriodicLocal.negativeBaseMap : ℝ × ℝ → ℝ × ℝ :=
+fun p =>
+  ((BoundaryLocalFlowbox.graph (p.1 + p.2 / 2) - p.1 + p.2 / 2) / 2,
+    (BoundaryLocalFlowbox.graph (p.1 + p.2 / 2) + p.1 + 3 * p.2 / 2) / 2)
+def Poincare4D.BoundaryPeriodicLocal.epsilon : Bool → ℝ :=
+fun negative => if negative = true then -1 else 1
+def Poincare4D.BoundaryPeriodicLocal.phaseConstant : Bool → ℝ :=
+fun negative => if negative = true then 0 else Real.pi
+def Poincare4D.BoundaryLocalFlowbox.graph : ℝ → ℝ :=
+fun t => Real.pi - t + 2 * max (t - Real.pi / 2) 0 - 2 * max (t - 3 * Real.pi / 2) 0
+@BoundaryLocalFlowbox.graph_left : ∀ {t : ℝ}, t ≤ Real.pi / 2 → BoundaryLocalFlowbox.graph t = Real.pi - t
+@BoundaryLocalFlowbox.graph_middle : ∀ {t : ℝ}, Real.pi / 2 ≤ t → t ≤ 3 * Real.pi / 2 → BoundaryLocalFlowbox.graph t = t
+@BoundaryLocalFlowbox.graph_right : ∀ {t : ℝ}, 3 * Real.pi / 2 ≤ t → BoundaryLocalFlowbox.graph t = 3 * Real.pi - t
+def Poincare4D.LocalPlumbingBoundary.firstRadius : ℝ → ℝ → ℝ :=
+fun r s => r + max s 0
+def Poincare4D.LocalPlumbingBoundary.secondRadius : ℝ → ℝ → ℝ :=
+fun r s => r + max (-s) 0
+def Poincare4D.LocalPlumbingRetraction.coefficient : ℝ → ℝ → ℝ → ℝ :=
+fun C a b => min 1 (max 0 (C * (a - b) / a))
+def Poincare4D.LocalPlumbingRetraction.retractionAmbient : ℝ → KinkyPlumbing.Ambient → KinkyPlumbing.Ambient :=
+fun C p => (LocalPlumbingRetraction.scaled C p, LocalPlumbingRetraction.scaled C (Prod.swap p))
+def Poincare4D.LocalPlumbingRetraction.scaled : ℝ → KinkyPlumbing.Ambient → KinkyPlumbing.Plane :=
+fun C p => LocalPlumbingRetraction.coefficient C ‖p.1‖ ‖p.2‖ • p.1
+def Poincare4D.LocalPlumbingRetraction.homotopyAmbient : ℝ →
+  ↑unitInterval × KinkyPlumbing.Ambient → KinkyPlumbing.Ambient :=
+fun C p => (AffineMap.lineMap p.2 (LocalPlumbingRetraction.retractionAmbient C p.2)) ↑p.1
+def Poincare4D.ThreeStageMeridian.facePuncture : Bool → ℝ × ℝ :=
+fun negative => if negative = true then (3 * Real.pi / 2, 3 * Real.pi / 2) else (Real.pi / 2, Real.pi / 2)
+def Poincare4D.ActualThirdCoreTrack.crossingAngles : Bool → Circle × Circle :=
+fun negative =>
+  (Circle.exp (ThreeStageMeridian.facePuncture negative).1, Circle.exp (ThreeStageMeridian.facePuncture negative).2)
+@ThreeStageMeridian.explicitAttach_core_eq_block : ∀ {n : ℕ} (sign : Fin n → Bool) (count : Fin n → ℕ) (k : Fin n)
+  (z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius (count k)))),
+  (CoreFramedTubeBridge.explicitAttachMap sign count k) (z, GlobalPlumbingCore.normalZero) =
+    (CassonDesignRealization.ArbitraryFinite.block sign k)
+      ↑((BoundaryPeriodicFamily.coreCircle (sign k)) ((FiniteOuterCoordinates.circleCoordinate (count k)) z))
+BoundaryPeriodicFamily.coreCircle_apply : ∀ (negative : Bool) (z : DifferentialGeometry.Topology.loopCircle),
+  (BoundaryPeriodicFamily.coreCircle negative) z =
+    (BoundaryPeriodicFamily.periodicFamily negative) (z, BoundaryPeriodicFamily.zeroTransverse)
+BoundaryPeriodicFamily.periodicFamily_interval : ∀ (negative : Bool) (t : ↑unitInterval)
+  (q : BoundaryPeriodicFamily.Transverse),
+  (BoundaryPeriodicFamily.periodicFamily negative) (↑↑t, q) =
+    (ParametricCirclePasting.closedPath (BoundaryPeriodicFamily.localFamily negative)
+        (BoundaryPeriodicFamily.outsideFamily negative) ⋯ ⋯ q)
+      t
+def Poincare4D.GlobalPlumbingBoundaryLoop.localBoundaryPoint : (negative : Bool) →
+  ↑GlobalPlumbingBoundaryLoop.PhysicalBoundary → ↑(GlobalPlumbingBoundaryDefs.localBoundary negative) :=
+fun negative p =>
+  ⟨(KinkyPlumbing.closedPlumbingHomeomorph negative GlobalPlumbingBoundaryLoop.localBoundaryPoint._proof_1).symm
+      ⟨↑p, ⋯⟩,
+    ⋯⟩
+BoundaryPeriodicLocal.left_lt_right : ∀ (negative : Bool),
+  BoundaryPeriodicLocal.leftParameter negative < BoundaryPeriodicLocal.rightParameter negative
+### exit=0 reason=None peak=4.24GB time=33.9s
