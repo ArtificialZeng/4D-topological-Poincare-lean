@@ -1,0 +1,122 @@
+{
+  "task": "CX-RESUME-SAME-PREPARED-CAP-TWO-LIFT",
+  "checked_at": "2026-10-24T18:15:21.290761+00:00",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY_EXACT_RAW",
+  "task_integration": "47b2444fc",
+  "target_freeze": "d99692eab",
+  "dependency_proof": "d499748e6",
+  "builds": [
+    {
+      "receipt": "build/FixedCapTwoLiftTarget-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "91ab3cf512ff00f5b57b205623271eb55dfe35395cf85ce756b72c65ab30f45d",
+      "log_sha256": "0829c50cefe399be502a99b3323b446a2f5c369a42f7637bceac4aa9e056b15f",
+      "finished_at": "2026-10-24T18:10:07.790301+00:00"
+    },
+    {
+      "receipt": "build/SamePreparedTwoLiftTarget-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "5259b7716bab60d9b4c9b3a064a410075b2aa174502175c3a8e6d82b6f3577be",
+      "log_sha256": "78d6389014ad671df241e491b22572408eb0d7dc5756c5aaaf00ef8cc55260b2",
+      "finished_at": "2026-10-24T18:10:31.206628+00:00"
+    },
+    {
+      "receipt": "build/FixedCapTwoLiftCore-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "dc588ffc7c5fcb9c274da37fa141331cdde13a18979cc68401eec8ce64783684",
+      "log_sha256": "196e7304411c6ce18bf858bbf495b6f2253bf898e1a36b9d559379f6e9c2f102",
+      "finished_at": "2026-10-24T18:11:21.134981+00:00"
+    },
+    {
+      "receipt": "build/FixedCapOpposingCore-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "4d20cc528d42f62d6470915723adfaec1b298c545e95951370c2b59cdf94e3d8",
+      "log_sha256": "b3b881e53651cd8fcef1c92ada406391c0a0a63e1642841e3c2136bfdad7782c",
+      "finished_at": "2026-10-24T18:11:52.906722+00:00"
+    },
+    {
+      "receipt": "build/SamePreparedTwoLiftCore-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "ea7a5f0dbfa18b609673feea895194b97be65dfa15d58bfbcabb639afb010d47",
+      "log_sha256": "f7744541b2b33a7b5b423916bae1b6309f89beaa263d35a3b2b0a1d21bae40c7",
+      "finished_at": "2026-10-24T18:12:30.501784+00:00"
+    },
+    {
+      "receipt": "build/SamePreparedTwoLiftMain-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "e3e134296f61cc27e54089f8ca743517b7154206c14bfc39ecc5e8cf0f2e1608",
+      "log_sha256": "2166d5daa8797af11621dc82155ce856a6494215b22b88f57eeff7632e12719a",
+      "finished_at": "2026-10-24T18:13:22.091093+00:00"
+    },
+    {
+      "receipt": "build/AuditSamePreparedTwoLift-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "5054181f9fad76dcfeaeab5d5da8dd214679c76c8072878ec1b9c08f9f28965d",
+      "log_sha256": "6345640cca750d77547ffb3c703299240266336314fd1a313102f820caf2296c",
+      "finished_at": "2026-10-24T18:14:11.500041+00:00"
+    }
+  ],
+  "all_owned": {
+    "count": 22,
+    "private": 0,
+    "generated": 10,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axioms": 0,
+    "unsafe_partial_override": 0
+  },
+  "terminal_closure": {
+    "constants": 92212,
+    "unsafe": 0,
+    "core_implementation_annotations": 5,
+    "required_actual_suppliers": 11
+  },
+  "fixed_input_closure": {
+    "constants": 84013,
+    "excluded_fresh_producers": [
+      "Poincare4D.ActualIncomingImmersedCap.actualIncomingImmersedCapTarget_holds",
+      "Poincare4D.ActualPhaseLiftCompression.actualTwoLiftCompressionTarget_holds",
+      "Poincare4D.ActualPhaseLiftCompression.twoLiftOpposingLedgerTarget_holds"
+    ]
+  },
+  "exact_targets": 3,
+  "literal_raw_consumers": [
+    "fixedCapTwoLift_raw",
+    "fixedCapOpposingLedger_raw",
+    "samePreparedCapTwoLift_raw"
+  ],
+  "original_inputs": [
+    "T : LevelTree",
+    "hT : NoTerminalVertices T",
+    "w : Vertex T 2",
+    "delta/rho with 0<delta<pi/4 and 0<rho",
+    "finite globally smooth e_i with compact K_i covering range(original truncC3Map T w)"
+  ],
+  "same_map_outputs": [
+    "Every d499748e6 original d0/d/preparedCap clause retained",
+    "Fixed d used by original literal twoLiftCompressionMap and jointCap",
+    "Full original profile/smoothness/rank and +/-delta cap/middle markings",
+    "Same epsilon/a/b/theta/ell witnesses for full sphere and ledger",
+    "Original entire noncap opposing incidence exactly retained source pair",
+    "SignedPair on actual lower cap cores",
+    "Original preparedCap-source finite hits retained"
+  ],
+  "transversality_scope": "NativeNormalTransverse is to the original radial disk, NOT automatically to the opposing original C3 map",
+  "remaining": [
+    "Whole original-C3 finite globally smooth compact-plane image cover",
+    "Same-sphere source finite enumeration from the retained same-cap facts",
+    "Actual opposing-map transversality/protected clearing/Whitney/DET/Casson/Poincare completion"
+  ],
+  "preserved_failures": [],
+  "semantic_review": "AUTHOR_SCOPE_CHECK_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
+}
