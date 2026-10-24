@@ -1,3 +1,9 @@
+# STOP AFTER CURRENT TASKS — 2026-10-25
+
+User requested checkpoint and pause because seven-day full completion confidence is below60%. Follow coord/STOP_AFTER_CURRENT.json. No new task/model/automatic resume. Latest checkpoint entry: coord/checkpoints/20261025-paused/README.md. Preserve all WIP and permissions. Original theorem is unproved.
+
+---
+
 # Current explicit human authority — Codex coordinates (2026-10-22)
 
 The user restored Codex coordination and direct proof work. Follow `coord/LEADERSHIP.json` and current exact `coord/lead/tasks/` contracts. This supersedes the older Claude-only leadership/no-Codex-dispatch clauses retained below. Preserve all WIP, active authors, isolated scopes and mathematical review. Specific project Git/CLI/session operations are authorized; no destructive Git, public push, account/payment/global-security change.

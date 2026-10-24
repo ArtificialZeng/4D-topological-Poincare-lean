@@ -1,3 +1,9 @@
+# STOP AFTER CURRENT TASKS — 2026-10-25
+
+User requested checkpoint and pause because seven-day full completion confidence is below60%. Follow coord/STOP_AFTER_CURRENT.json. No new task/model/automatic resume. Latest checkpoint entry: coord/checkpoints/20261025-paused/README.md. Preserve all WIP and permissions. Original theorem is unproved.
+
+---
+
 # RESUMED by explicit human instruction — 2026-10-24
 
 The human has explicitly resumed full sorry-free Freedman 4D TOPOLOGICAL Poincare formalization. The prior pause is lifted for newly scoped proof tasks. Read coord/resumptions/20261024/RESUME.md and current integration task contracts. The immutable paused checkpoint remains preserved. Do not revive old READY tasks or legacy automatic queues without checking their real consumers and file ownership. Codex coordinates and directly proves; protect all WIP and author scopes. The original theorem remains incomplete.
