@@ -1,3 +1,12 @@
+# Core comparison successor — 2026-10-24T04:09:34.088747+00:00
+
+- Codex Stage annular clearing AUTHOR_VERIFIED efd6f18ad/9a133357c, exact raw target closed. Final independent semantic review pending; subsequent development allowed.
+- Claude-Q previous task COMPLETE AUTHOR_VERIFIED7dd3b6a1a/9434c0705, UI final observed. Next CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 SPECIFIED in new exclusive actual_low_spine_complement_pi1, delivery/ACK pending. Actual Lemma4.1 inclusion, no reproof of CP2 meridian filling.
+- Codex root: bounded actual rounded compression-sphere/dual-incidence consumer investigation, not yet a frozen proof target. Do not duplicate Claude complement scope.
+- Original theorem OPEN; no new model/provider fallback. Preserve all WIP.
+
+---
+
 # Current same-Stage clearing and exact windows — 2026-10-24T03:55:39.901585+00:00
 
 - Root CX-ACTUAL-STAGE-ANNULAR-CLEARING IN_PROGRESS, exclusive actual_stage_annular_clearing. Normal-window checkpoint7d0763abe/handoff0f131ef36; ALL11/std3; exact block-isotopy adapter and original-product consumer compiled. Actual lift still required; final Main pending.
