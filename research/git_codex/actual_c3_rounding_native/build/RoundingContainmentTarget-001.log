@@ -1,0 +1,15 @@
+def Poincare4D.ActualC3RoundingNative.roundingContainmentTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true) (eps : ℝ),
+  0 < eps →
+    ∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+      (0 < ‖(Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x).1‖ ∧
+          ‖(Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x).1‖ <
+            Poincare4D.GlobalSelfPlumbing.normalRadius) ∧
+        (0 < ‖(Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x).2‖ ∧
+            ‖(Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x).2‖ <
+              Poincare4D.GlobalSelfPlumbing.normalRadius) ∧
+          Poincare4D.ActualC3SmoothCrease.creaseMap (Poincare4D.ActualC3SmoothCrease.smoothCrease eps) x +
+              Poincare4D.ActualC3NegativeNativeReadout.readoutShift T w ∈
+            Poincare4D.ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst
+              (Poincare4D.ActualC3NegativeNativeReadout.readoutIndex T w hk)
