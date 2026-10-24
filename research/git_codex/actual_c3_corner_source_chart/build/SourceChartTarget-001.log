@@ -1,0 +1,28 @@
+def Poincare4D.ActualC3CornerSourceChart.sourceChartTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = false →
+    ∃ f ψ,
+      Continuous f ∧
+        (∀
+            (y :
+              Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+                Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+            f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w y) =
+              Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w y) ∧
+          ψ.source = Poincare4D.ActualC3CornerRadiusHomeomorph.radiusTarget ∧
+            (7 / 64, 7 / 64) ∈ ψ.source ∧
+              (∀ y ∈ ψ.source,
+                  ↑(↑ψ y) =
+                    Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar (T.kinkCount 2 w) false
+                      (Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y)) ∧
+                ∀ y ∈ ψ.source,
+                  ∃ (h0 : (Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y).1 ∈ unitInterval) (h1 :
+                    ↑⟨(Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y).1, h0⟩ ≤
+                      Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                    f (↑ψ y) =
+                      Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w
+                        (Sum.inr
+                          ⟨(⟨(Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y).1, h0⟩,
+                              Poincare4D.ActualThirdCoreTrack.radialSource (T.kinkCount 2 w) false
+                                (Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y).2),
+                            h1⟩)

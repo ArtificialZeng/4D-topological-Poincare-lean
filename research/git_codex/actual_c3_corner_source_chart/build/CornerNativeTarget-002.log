@@ -1,0 +1,27 @@
+def Poincare4D.ActualC3CornerSourceChart.cornerNativeTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = false →
+    ∃ f ψ O i c,
+      Continuous f ∧
+        (∀
+            (z :
+              Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+                Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+            f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w z) =
+              Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w z) ∧
+          ψ.source = Poincare4D.ActualC3CornerRadiusHomeomorph.radiusTarget ∧
+            IsOpen O ∧
+              (7 / 64, 7 / 64) ∈ O ∧
+                O ⊆ ψ.source ∧
+                  (∀ y ∈ ψ.source,
+                      ↑(↑ψ y) =
+                        Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar (T.kinkCount 2 w) false
+                          (Poincare4D.ActualC3CornerRadiusHomeomorph.radiusInverse y)) ∧
+                    (∀ y ∈ O,
+                        ∃ (h :
+                          Poincare4D.ActualC3CornerSourceChart.cornerAffine c y ∈
+                            Poincare4D.ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst i),
+                          f (↑ψ y) =
+                            Poincare4D.ThreeStageSmoothAtlas.Incoming.fMap T ((T.children 1) w).fst i
+                              ⟨Poincare4D.ActualC3CornerSourceChart.cornerAffine c y, h⟩) ∧
+                      ∀ y ∈ O, MDiffAt (f ∘ ↑ψ) y ∧ Function.Injective ⇑(mfderiv% (f ∘ ↑ψ) y)
