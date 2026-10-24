@@ -1,0 +1,6 @@
+# CX-RESUME-C3-ORIGINAL-OUTSIDE-NATIVE
+Owner root, exclusive codex-desk/research/git_codex/actual_c3_outside_seam_native.
+
+Actual consumer: originalOutsideSeamNativeTarget. Same f on OriginalExpandedDisk with continuous original quotient descent, exact pointwise originalDiskGluing identity and image, genuine source chart across t0 with exact source/target/formula, ContMDiffAt infinity/MDifferentiableAt/injective mfderiv of f composed with that source chart everywhere in sourceBox. No global natural complex smoothness or whole-disk immersion claimed.
+
+Depends on root SeamSourceTarget6d962e038/polar85ec0fdb7+c8d514c3b, Codex3 exact seamSourceChartTarget under current task, and Claude C3OutsideTimeZeroTarget fd9057a5f with exact original two-sided native readout/immersion producer under current task. OriginalDiskSourceTarget_holds supplies actual f; pointwise branch source identifications connect the two sides, not a new map with same image. Source: original finite C3 construction / original disk-cylinder gluing (Freedman1982 pp385,388). Definition correspondence remains bounded-local. Freeze target, prove branch identities independently while suppliers run, discharge suppliers in final theorem, official435/std3/safety and exact raw gate then commit.
