@@ -1,0 +1,17 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_terminal_ray_block_interior
+M.lean:104:24: error: failed to prove positivity/nonnegativity/nonzeroness
+M.lean:131:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  FiniteKinkPlumbing.localsInclusion sign ⟨k, localRayPoint (sign k) s t⟩ ∈ FiniteKinkBoundary.boundarySet sign
+in the target expression
+  FiniteKinkPlumbing.localInclusion sign k (localRayPoint (sign k) s t) ∈ FiniteKinkBoundary.boundarySet sign ↔ ↑t = 1
+
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+s t : ↑I
+⊢ FiniteKinkPlumbing.localInclusion sign k (localRayPoint (sign k) s t) ∈ FiniteKinkBoundary.boundarySet sign ↔ ↑t = 1
+'Poincare4D.ActualTerminalRayBlockInteriorProof.terminalRayBlockInteriorTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.89GB time=4.3s
