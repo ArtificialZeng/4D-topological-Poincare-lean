@@ -1,3 +1,9 @@
+# Semantic barrier: historical single-phase sphere is nullhomotopic
+
+Root398996d62 actually proves single_phase_rounded_nullhomotopic and original_single_phase_producer_is_nullhomotopic (official435 CompressionNullDiagnostic002 exit0, zero warnings, both std3). The historical roundedCompressionMap factors through contractible R x C. Its compiled smoothness/rank/sign/compact-incidence statements remain valid, but it cannot be silently promoted to the intended general algebraic dual. Root owns the new exact two-lift repair task: preserve central angular sweep while upper cap uses -delta. No old source or history changed. Original theorem not contradicted or completed.
+
+---
+
 # Original ambient-neighborhood / compact opposing-piece control — 2026-10-24T05:29:32.990838+00:00
 
 Codex proof f1bae393e / handoff e34f07300 (freeze20e4a6697) closes ambientWholeImageTarget. For EVERY open ambient neighborhood of the ORIGINAL marked unit torus, internally choose a radius and construct ONE native smooth immersed compression sphere: every source point is in its original nonempty deep caps or in that neighborhood. No supplied successful radius. The new actual consumer compact_opposing_piece_incidence_pairing handles ALL incidences with ANY continuous compact opposing piece disjoint from the original torus, preserving BOTH original source parameters; fixed-point-free involution and native signed cap data. This does not assert the entire opposing surface is disjoint when it has a distinguished torus hit.
