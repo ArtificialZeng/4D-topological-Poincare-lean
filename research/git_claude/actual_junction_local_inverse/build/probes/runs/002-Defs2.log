@@ -1,0 +1,84 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+@[reducible] def Poincare4D.ThreeStageSmoothAtlas.eamW : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) →
+    FiniteKinkPorts.OuterTorus (T.kinkCount 2 w) → FiniteKinkPlumbing.Space (T.sign 1 ((T.children 1) w).fst) :=
+fun T w a =>
+  (CoreFramedTubeBridge.explicitAttachMap (T.sign 1 ((T.children 1) w).fst) (fun x => T.kinkCount 2 w)
+      ((T.children 1) w).snd)
+    a
+def Poincare4D.ThreeStageSmoothAtlas.jPoint : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) →
+    (j : Bool) → (q : ℂ × ℂ) → q ∈ ThreeStageSmoothAtlas.jSW T w j → FiniteKinkPorts.OuterTorus (T.kinkCount 2 w) :=
+fun T w j q hq =>
+  ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑q.1.re,
+    ⟨(GlobalSelfPlumbing.normalRadius / ThreeStageSmoothAtlas.seamDelta T w) • q.2, ⋯⟩)
+ThreeStageSmoothAtlas.eam_jPoint : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) {q : ℂ × ℂ} (hq : q ∈ ThreeStageSmoothAtlas.jSW T w j)
+  (him : q.1.im = 0),
+  ThreeStageSmoothAtlas.eamW T w (ThreeStageSmoothAtlas.jPoint T w j q hq) =
+    ThreeStageSmoothAtlas.cdisk (T.sign 1 ((T.children 1) w).fst) (ThreeStageSmoothAtlas.jLab T w j)
+      ⟨ThreeStageSmoothAtlas.jDisk (ThreeStageSmoothAtlas.jNeg T w)
+          (FiniteKinkPorts.center (ThreeStageSmoothAtlas.jLab T w j))
+          (ThreeStageSmoothAtlas.jPolarC (ThreeStageSmoothAtlas.jNeg T w) j q),
+        ⋯⟩
+@FiniteKinkRetraction.homotopyFun_local : ∀ {n : ℕ} (sign : Fin n → Bool) (t : ↑unitInterval) (k : Fin n)
+  (p : GlobalSelfPlumbing.LocalPatch (sign k)),
+  FiniteKinkRetraction.homotopyFun sign (t, FiniteKinkPlumbing.localInclusion sign k p) =
+    FiniteKinkPlumbing.localInclusion sign k (GlobalPlumbingRetraction.localHomotopy (sign k) (t, p))
+def Poincare4D.FiniteKinkRetraction.homotopyFun : {n : ℕ} →
+  (sign : Fin n → Bool) → ↑unitInterval × FiniteKinkPlumbing.Space sign → FiniteKinkPlumbing.Space sign :=
+fun {n} sign p => Quot.lift (Poincare4D.FiniteKinkRetraction.homotopyRep✝ sign p.1) ⋯ p.2
+GlobalPlumbingRetraction.localHomotopy : (negative : Bool) →
+  ↑unitInterval × GlobalSelfPlumbing.LocalPatch negative → GlobalSelfPlumbing.LocalPatch negative
+def Poincare4D.GlobalPlumbingRetraction.localHomotopy : (negative : Bool) →
+  ↑unitInterval × GlobalSelfPlumbing.LocalPatch negative → GlobalSelfPlumbing.LocalPatch negative :=
+fun negative p =>
+  (KinkyPlumbing.closedPlumbingHomeomorph negative GlobalPlumbingRetraction.localHomotopy._proof_1).symm
+    (Poincare4D.GlobalPlumbingRetraction.localSDR✝.homotopy
+      (p.1, (KinkyPlumbing.closedPlumbingHomeomorph negative GlobalPlumbingRetraction.localHomotopy._proof_1) p.2))
+DistinguishedTorus.isEmbedding_blockIn : ∀ (T : FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (v : FiniteBranchingPlumbingTower.Vertex T d),
+  Topology.IsEmbedding ⇑(CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d v)
+@ThreeStageSmoothAtlas.localInclusion_interior_iff : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (q : GlobalSelfPlumbing.LocalPatch (sign k)),
+  FiniteKinkPlumbing.localInclusion sign k q ∈ ThreeStageSmoothAtlas.blockInterior sign ↔
+    ‖(KinkyPlumbing.closedRealization (sign k) ⋯ q).1‖ < GlobalSelfPlumbing.normalRadius ∨
+      ‖(KinkyPlumbing.closedRealization (sign k) ⋯ q).2‖ < GlobalSelfPlumbing.normalRadius
+ThreeStageSmoothAtlas.jChart_eq_parent_interior : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) {u : FiniteBranchingPlumbingTower.Vertex T 1},
+  ((T.children 1) w).fst = u →
+    ∀ (q : ↑(ThreeStageSmoothAtlas.jSW T w j)),
+      ∀ x ∈ ThreeStageSmoothAtlas.blockInterior (T.sign 1 u),
+        (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 u) x =
+            ThreeStageSmoothAtlas.jChart T w j q →
+          (↑q).1.im < 0
+ThreeStageSmoothAtlas.isOpenEmbedding_jChart : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool),
+  Topology.IsOpenEmbedding (ThreeStageSmoothAtlas.jChart T w j)
+@ThreeStageSmoothAtlas.lChartDiffeo_source : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M}
+  (h : ThreeStageSmoothAtlas.LocalFamily src map) (i : ι), (ThreeStageSmoothAtlas.lChartDiffeo h i).source = src i
+ThreeStageSmoothAtlas.jPP_mem : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) {q : ℂ × ℂ},
+  q ∈ ThreeStageSmoothAtlas.jSW T w j →
+    q.1.im ≤ 0 →
+      ThreeStageSmoothAtlas.jDisk (ThreeStageSmoothAtlas.jNeg T w)
+          (FiniteKinkPorts.center (ThreeStageSmoothAtlas.jLab T w j))
+          (ThreeStageSmoothAtlas.jPolarC (ThreeStageSmoothAtlas.jNeg T w) j q) ∈
+        ThreeStageSmoothAtlas.cReg (ThreeStageSmoothAtlas.jLab T w j)
+ThreeStageSmoothAtlas.jDiskInv_jDisk : ∀ (negative : Bool) (c : ℂ) {y : ℂ × ℂ},
+  ThreeStageSmoothAtlas.jPolarOK negative y →
+    ThreeStageSmoothAtlas.jDiskInv negative c (ThreeStageSmoothAtlas.jDisk negative c y) = y
+@ThreeStageSmoothAtlas.cdisk_injective : ∀ {n : ℕ} (sign : Fin n → Bool) (a : FiniteKinkPorts.Label n),
+  Function.Injective (ThreeStageSmoothAtlas.cdisk sign a)
+@ActualFullLocalArcFormula.original_attach_arc : ∀ {n : ℕ} (sign : Fin n → Bool) (m : ℕ) (k : Fin n) (τ : ℝ)
+  (hτ : τ ∈ Set.Icc 0 (1 / 2)),
+  (CoreFramedTubeBridge.explicitAttachMap sign (fun x => m) k)
+      ((FiniteOuterCoordinates.circleCoordinate m).symm ↑τ, GlobalPlumbingCore.normalZero) =
+    FiniteKinkPlumbing.localInclusion sign k (ActualFullLocalArcFormula.arcPatch (sign k) τ hτ)
+ActualFullLocalArcFormula.arcPatch : (s : Bool) → (τ : ℝ) → τ ∈ Set.Icc 0 (1 / 2) → GlobalSelfPlumbing.LocalPatch s
+ActualFullLocalArcFormula.arc_realization : ∀ (s : Bool) (τ : ℝ) (hτ : τ ∈ Set.Icc 0 (1 / 2)),
+  KinkyPlumbing.closedRealization s ⋯ (ActualFullLocalArcFormula.arcPatch s τ hτ) =
+    BoundaryPeriodicLocal.polarMap (ActualFullLocalArcFormula.arcCoordinates s τ)
+build/probes/Defs2.lean:22:8: error(lean.unknownIdentifier): Unknown identifier `ActualTerminalNegativeBoundary.exp_three_pi_div_two`
+### exit=1 reason=None peak=4.27GB time=21.8s
