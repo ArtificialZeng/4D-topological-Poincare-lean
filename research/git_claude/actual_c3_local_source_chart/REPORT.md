@@ -46,3 +46,18 @@ All receipts: Lean 4.35, environment `08305ade…`, zero warnings, watchdog clea
 - The chart covers the open box around the hit only. The seam (`t = 0`) and the cut (`t = t₁`) are outside its source.
 - `radialSource`, `crossingSource`, `TruncatedC3Source` and `truncC3Map` are unchanged.
 - The original theorem remains OPEN.
+
+## Addendum: same-map interface extraction (integration `e38a03ae7`)
+
+- **Freeze.** `f13a5793b`, `TruncC3CanonicalTarget-001`: exit 0, source `ed3f3b8a7318…`, olean `2673e8c0f631…`.
+- **Proof.** `TruncC3CanonicalIncidence-001`: exit 0, source `52fa5a7d96ee…`, olean `b5f7fd13c564…`.
+- **Gate.** `GateTruncC3Canonical-001`: exit 0, source `014612e9f2f0…`, olean `eed70ed96ec7…`.
+  - ALL11 (6 + 4 + 1 owned, 4 of them generated); std3; closure 83242. All three receipts have zero warnings.
+  - `truncC3MapSingleTorusIncidenceTarget` is SUPPLIED twice with the exact frozen type. `truncatedExtendedC3IncidenceTarget` is SUPPLIED by the cross-check.
+  - LITERAL check: the target producer's value IS the constant `truncC3Map_single_torus_incidence`.
+- **Direct theorem.** `Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map_single_torus_incidence T hT w` gives `OriginalSingleTorusIncidence (ieMarkedChart …) (crossingAngles s).1 (betaPt s) (truncC3Map T w) (Sum.inr ⟨(⟨1/8,_⟩, crossingSource m s), t₁_gt.le⟩)`.
+  - The map is the LITERAL `truncC3Map T w`, the time is the literal `t₁ = 1/4`, and the source is the literal `crossingSource`.
+  - The phases are `u = (crossingAngles s).1` and `β = betaPt s`, with `-(β : ℂ) = (crossingAngles s).2` by `neg_betaPt`.
+- **Source of the proof.** It is the body of `truncatedExtendedC3IncidenceTarget_holds` (`5f3988c1a`), with the same suppliers. The existential `z₀` of root's `thirdCoreTrackTarget_holds` is identified with the literal `crossingSource` by root's `thirdCoreTrack_at_crossing` (`724f370fc`). No track geometry is reproved.
+- **Cross-check.** `truncatedExtendedC3IncidenceTarget_of_canonical` re-derives the OLD existential target with the canonical witnesses `t₁`, `crossingSource`, `crossingAngles.1`, `betaPt` and `truncC3Map`.
+- **Location.** The extraction is a new module in THIS scope. The old `actual_truncated_third_core_incidence/source/TruncatedC3Incidence.lean`, its target, its receipts and its olean `20c8b09e…` (pinned by this chart and by root) are NOT edited.
