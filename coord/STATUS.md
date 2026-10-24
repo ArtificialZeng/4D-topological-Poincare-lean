@@ -1,3 +1,15 @@
+# Actual compression cap pairing completed — 2026-10-24T04:35:19.783365+00:00
+
+Codex proof `932b28e05` / handoff `1440cdcdb`: actualCapPairingTarget and original_cap_incidence_pairing compiled from original rounded-sphere data. Nonempty entire closed deep cap cores are paired by literal fixed-point-free reflection, preserving original cap coordinate and ambient image. Incidence homeomorphism preserves BOTH source parameters for every opposing map. The specific duplicate-cap immersed sphere is proved NON-injective; embedded/geometric-dual conclusions are not claimed. Six final current-source official435 receipts exit0/zero warnings; ALL68 (27 are prior chart declarations restored under unique module basename, NOT new work), private0/generated39/closure89044, std3/safety/exactRaw/required suppliers PASS. Author verified; independent final semantic acceptance pending.
+
+Concrete audit defect repaired locally: NativeInteriorCharts basename collision between actual_native_interior_pair and manifold_relative_completion. Strict audit rejected unknown constants; original author-compiled bytes restored as CapPairingCompletionCharts, owned chain rebuilt, no unknown-name exemption. See actual_compression_cap_pairing/IMPORT_REPAIR.json; no foreign sources/global paths changed. Failed receipts retained.
+
+Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 is ACTUALLY running in existing Message114: Git ACK0264dad11, Target/Raw freeze5edbad90b, both official435 exit0. UI shows source reads and proof planning for root-collar deformation, child-local surjectivity and injectivity. No permission/auth wait observed. No new or duplicate model started. Actual full pi1 comparison remains unproved.
+
+Previously closed SAME-Stage clearing efd6f18ad/9a133357c remains usable. Root's next exact gap is oriented signs and full collar/perturbation ledger for the SAME original compressed sphere; existing generic sign algebra is reused. Claude independently owns complement comparison. Full original theorem, controlled4.2–5.1/infinite Casson/shrinking, prescribed geometric framing/embedded Whitney/DET, unconditional same-W cancellation/product/smoothing remain OPEN. No global percentage inferred.
+
+---
+
 # Actual SAME-Stage annular clearing closed — 2026-10-24T04:09:34.088747+00:00
 
 Codex proof `efd6f18ad` / handoff `9a133357c`: frozen stageAnnularClearingTarget and expanded originalProductWindowClearing now proved with the actual lift premise DISCHARGED. Actual local producer4ff274fa4 plus Claude-Q actual Stage extension7dd3b6a1a/9434c0705 are internally consumed. Whole-other-block, retained physical boundary, whole end feet and all original normal parameters remain; compact support and joint inverse/forward controls retained. Eight final official435 receipts exit0 zero warnings; ALL14/private0/generated0/closure86947/std3/safety/exactRaw/required suppliers PASS. Author verified; final assembly independent review not claimed.

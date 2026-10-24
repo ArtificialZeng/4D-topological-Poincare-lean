@@ -1,3 +1,12 @@
+# Actual paired-cap / complement comparison status — 2026-10-24T04:35:19.783365+00:00
+
+- Codex CX-ACTUAL-COMPRESSION-CAP-PAIRING AUTHOR_VERIFIED932b28e05/handoff1440cdcdb, strict final gate PASS. Compatibility restoration is not new mathematics; orientation/collar/Whitney-loop tasks remain open. No embedded sphere claimed.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 IN_PROGRESS, ACTUAL ACK0264dad11/freeze5edbad90b; existing Message114 running and source activity observed. Exclusive actual_low_spine_complement_pi1, do not duplicate.
+- Codex continues SAME-source cap orientation/actual dual-incidence scope; no new proof claimed yet. Existing Stage clearing efd6f18ad closed; do not reprove its producers.
+- Preserve all WIP, providers and author scopes. Full original theorem OPEN.
+
+---
+
 # Core comparison successor — 2026-10-24T04:09:34.088747+00:00
 
 - Codex Stage annular clearing AUTHOR_VERIFIED efd6f18ad/9a133357c, exact raw target closed. Final independent semantic review pending; subsequent development allowed.
