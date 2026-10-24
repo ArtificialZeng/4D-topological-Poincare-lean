@@ -1,3 +1,13 @@
+## Original outside seam closed; original torus incidence preservation — 2026-10-24T17:19:20.357239+00:00
+
+Original outside time-zero seam is now source-integrated: Claude proof3c3369bc3 supplies literal original child/parent readouts in the OLD depth1↔2 native chart; Codex3 source homeomorphism5a692a22c and root original same-map assemblyfdcac2977 (integrationa8fdbe41d) supply actual native smooth immersion in the outside angular arc. Bounded independent review8a9df3bec integrated5bd0f3aa0 PASS_WITH_OUTSIDE_SEAM_LOCAL_SCOPE. Codex3 strict-side source transition9e49d32e4 integrated5c413099d, handofff05055ee1: natural complex coordinates and the new source chart compatible away from depth0, no global atlas claimed.
+
+Actual current independent scopes: root codex-desk actual_c3_rounding_torus_avoidance, exact target frozene9f5fb8a5/official001; proving same original patch radius separation for all variable-homotopy times. Codex3 CX-RESUME-C3-VARIABLE-INCIDENCE abea5d1d3 actually ACKed through existing agent, assembling SAME f/psi/G retained unique original torus incidence and local germ; Core may name root avoidance, final Main must discharge it. Claude-Q CL-RESUME-C3-TERMINAL-NEGATIVE-BOUNDARY9fec3c349 actually received Message156, ACK5996638d0, targetfreeze206ee58a7 with actual001 compile; owns original t1=1/4 boundary readout/one-sided derivative diagnosis. No duplicate writers or historical queue restart.
+
+Remaining: local arc/junction time-zero seams, zero-width endpoints and full original immersion; protected original incidence/cap genericity; prescribed embedded Whitney disks/DET; infinite Casson/controlled shrinking; unconditional actual cancellation/SAME-W product/smoothing. Original theorem incomplete. No numerical overall progress inferred from these local lemmas.
+
+---
+
 ## Actual full active-band smoothing and original seam continuation — 2026-10-24T16:58:52.220854+00:00
 
 Root variable global proof53f3c63ca integrated39f1e9723, independent bounded review16ee639b2 integratedf2630bfca: same original disk continuous compactly supported homotopy, original child disk and outer boundary fixed, native terminal immersion throughout 5/64<t<11/64 inside the actual readout rectangle. Full original-complex local germs of the SAME variable G proven by Codex3 54012e933, integrated397424666/handoff7f6b36301. Scalar joint width proofe5bef233a and arbitrary-profile rank be68067e1 genuinely consumed. No whole-disk/Whitney/DET completion claimed; zero-width endpoints and original time-zero seam still open.
