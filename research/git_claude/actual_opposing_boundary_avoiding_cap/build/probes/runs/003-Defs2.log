@@ -1,0 +1,25 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_opposing_boundary_avoiding_cap
+def Poincare4D.ManifoldRelativeImmersion.RelativeReplacement : {X : Type} →
+  [TopologicalSpace X] → (ℂ → X) → (ℂ → X) → Set ℂ → Prop :=
+fun {X} [TopologicalSpace X] δ d U =>
+  Continuous d ∧
+    ∃ C,
+      IsCompact C ∧
+        C ⊆ U ∧
+          (∀ z ∉ C, d =ᶠ[nhds z] δ) ∧
+            ∃ H, (∀ (z : ℂ), H (0, z) = δ z ∧ H (1, z) = d z) ∧ ∀ (t : ↑unitInterval), ∀ z ∉ U, H (t, z) = δ z
+def Poincare4D.ActualImmersionSelfPairs.NativeSelfTransverse : {X : Type} →
+  [inst : TopologicalSpace X] → [ChartedSpace (EuclideanHalfSpace 4) X] → (ℂ → X) → Set ℂ → Prop :=
+fun {X} [TopologicalSpace X] [ChartedSpace (EuclideanHalfSpace 4) X] d S =>
+  ∀ x ∈ S,
+    ∀ y ∈ S,
+      x ≠ y →
+        ∀ (h : d x = d y),
+          have A := ↑(mfderiv% d x);
+          have B := ↑(↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% d y);
+          Disjoint A.range B.range ∧ A.range ⊔ B.range = ⊤
+def Poincare4D.ActualFiniteTripleExclusion.selfTriples : {X : Type} →
+  (ℂ → X) → Set ℂ → Set ActualLocalTripleExclusion.Triple :=
+fun {X} d S =>
+  {q | q.1 ∈ S ∧ q.2.1 ∈ S ∧ q.2.2 ∈ S ∧ q.1 ≠ q.2.1 ∧ q.1 ≠ q.2.2 ∧ q.2.1 ≠ q.2.2 ∧ d q.1 = d q.2.1 ∧ d q.1 = d q.2.2}
+### exit=0 reason=None peak=4.29GB time=14.3s
