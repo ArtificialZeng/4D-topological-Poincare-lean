@@ -1,0 +1,105 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapLedgerConsumerTarget.lean:54:16: error: Application type mismatch: The argument
+  σ w
+has type
+  CellBoundary 3
+but is expected to have type
+  ↑(CoreReembedding.GeometricDualMeridian.Disk a)
+in the application
+  σ (σ w)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_cap_finite_enumeration/source/CapLedgerConsumerTarget.lean:54:24: error: Type mismatch
+  ↑c (0, ↑w)
+has type
+  X
+but is expected to have type
+  CellBoundary 3
+def Poincare4D.ActualCapFiniteEnumeration.capDiskLedgerConsumerTarget : Prop :=
+∀ (X Y : Type) [inst : TopologicalSpace X] [TopologicalSpace Y] (σ : C(DifferentialGeometry.Topology.CellBoundary 3, X))
+  (F : Y → X) (d : ℂ → X) (ε : ℝ) (p0 : DifferentialGeometry.Topology.CellBoundary 3),
+  0 < ε →
+    ε < 1 / 4 →
+      p0 ∉ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε →
+        (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+            σ (Poincare4D.ActualCompressionCapPairing.capReflect q) = σ q) →
+          (∀
+              q ∉
+                Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+              σ q ∈ Set.range F ↔ q = p0) →
+            (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε,
+                σ q = d (Poincare4D.CompressionSphere.capCoord q)) →
+              {z | ‖z‖ ≤ 1 - ε / 2 ∧ d z ∈ Set.range F}.Finite →
+                ∃ n e,
+                  Function.Injective e ∧
+                    (∀ (i : Fin n), e (Sum.inl i) ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε) ∧
+                      (∀ (i : Fin n),
+                          e (Sum.inr i) = Poincare4D.ActualCompressionCapPairing.capReflect (e (Sum.inl i))) ∧
+                        (∀ (i : Fin n), σ (e (Sum.inr i)) = σ (e (Sum.inl i))) ∧
+                          p0 ∉ Set.range e ∧
+                            ⇑σ ⁻¹' Set.range F = insert p0 (Set.range e) ∧
+                              ∀ (γ : Fin n → ℝ → DifferentialGeometry.Topology.CellBoundary 3),
+                                (∀ (i : Fin n), γ i 0 = e (Sum.inl i)) →
+                                  (∀ (i : Fin n), γ i 1 = e (Sum.inr i)) →
+                                    ∀
+                                      (b :
+                                        Fin n → OpenPartialHomeomorph (DifferentialGeometry.Topology.CellBoundary 3) ℂ),
+                                      (∀ (i : Fin n),
+                                          ∀ t ∈ Set.Icc (-1) 1,
+                                            ↑t ∈ (b i).target ∧ ↑(b i).symm ↑t = γ i ((t + 1) / 2)) →
+                                        ∀
+                                          (patchData :
+                                            Fin n →
+                                              Poincare4D.CoreReembedding.FiniteWhitneyCancellation.BoundaryData
+                                                (Set.range F) σ),
+                                          (∀ (i : Fin n)
+                                              (y :
+                                                ↑(Poincare4D.CoreReembedding.SingularWhitneyMove.Patch
+                                                    (patchData i).η)),
+                                              (patchData i).patch y = ↑(b i).symm { re := ↑y 0, im := ↑y 2 }) →
+                                            (Pairwise fun i j =>
+                                                Disjoint (Set.range (patchData i).patch)
+                                                  (Set.range (patchData j).patch)) →
+                                              ∀ (A : Set (DifferentialGeometry.Topology.CellBoundary 3)),
+                                                p0 ∈ A →
+                                                  (∀ x ∈ A, ∀ (i : Fin n), x ∉ Set.range (patchData i).patch) →
+                                                    (∀ (i : Fin n),
+                                                        Poincare4D.ActualFiniteProtectedSourceNeighborhoods.sourceArc
+                                                            (b i) ⊆
+                                                          Set.range (patchData i).patch) ∧
+                                                      (∀ (i : Fin n),
+                                                          e (Sum.inl i) ∈ Set.range (patchData i).patch ∧
+                                                            e (Sum.inr i) ∈ Set.range (patchData i).patch) ∧
+                                                        (∀ (x : DifferentialGeometry.Topology.CellBoundary 3),
+                                                            (∀ (i : Fin n), x ∉ Set.range (patchData i).patch) ∧
+                                                                σ x ∈ Set.range F ↔
+                                                              x = p0) ∧
+                                                          ∃ g H G,
+                                                            (∀ (t : ℝ)
+                                                                (x : DifferentialGeometry.Topology.CellBoundary 3),
+                                                                G (t, x) =
+                                                                  H
+                                                                    (Set.projIcc 0 1
+                                                                        Poincare4D.ActualCapFiniteEnumeration.capDiskLedgerConsumerTarget._proof_4
+                                                                        t,
+                                                                      x)) ∧
+                                                              (∀ (t : ℝ)
+                                                                  (x : DifferentialGeometry.Topology.CellBoundary 3),
+                                                                  t ≤ 0 → G (t, x) = σ x) ∧
+                                                                (∀ (t : ℝ)
+                                                                    (x : DifferentialGeometry.Topology.CellBoundary 3),
+                                                                    1 ≤ t → G (t, x) = g x) ∧
+                                                                  (∀ (t : ℝ), ∀ x ∈ A, G (t, x) = σ x) ∧
+                                                                    (∀
+                                                                        (x :
+                                                                          DifferentialGeometry.Topology.CellBoundary 3),
+                                                                        g x ∈ Set.range F ↔ x = p0) ∧
+                                                                      (∀
+                                                                          (x :
+                                                                            DifferentialGeometry.Topology.CellBoundary
+                                                                              3),
+                                                                          G (1, x) ∈ Set.range F ↔ x = p0) ∧
+                                                                        ∀ (a : ℝ) (ha : 0 < a)
+                                                                          (σ :
+                                                                            C(↑(Poincare4D.CoreReembedding.GeometricDualMeridian.Disk
+                                                                                  a),
+                                                                              DifferentialGeometry.Topology.CellBoundary
+                                                                                3)),
+                                                                          Function.Injective ⋯ → ⋯ → ⋯
