@@ -1,0 +1,9 @@
+# Current original C3 proof pointer for existing Claude-Q review
+
+Root proof724f370fc, handofff88321fbe, frozen targetd3cfa6719. Read only codex-desk/research/git_codex/actual_phase_lift_compression_repair/THIRD_CORE_REPORT.md and ThirdCoreTrackMain.lean if needed for Q4. The bare depth-two block core is NOT the extended C3. Original extended core includes the original depth-one parent attachment track; StageConnectingMain proof97ec805eb previously establishes the literal core-plus-connector adjunction.
+
+New exact `Poincare4D.ActualThirdCoreTrack.thirdCoreTrackTarget_holds` proves the ORIGINAL depth-one-to-depth-two SDR track meets the SAME innerTorPoint iff time=1/8, original source circle z=crossingSource and torus phases=facePuncture. Concrete hit supplied. The boundary precursor has second radius7/36 (the original inner radii are7/64,3/16). All six final435 receipts zero warnings; ALL46/private0/generated17/closure81245/std3/raw/safety. This supplies actual C3 TRACK incidence, not the full extended C3 map or native transversality.
+
+For the existing Q4 report, do not suggest bare child core or re-prove this completed track-incidence target. The true remaining inputs are a compact truncated extended-core source/map with literal child-core seam and smooth-footprint membership, native tangent/transverse unit at the track hit, and control of other ramified C3 pieces. Distinguish these from the eventual finite perturbed Whitney ledger. Earlier paired-cap path-nullity proof4cd24e9cf/f4b14dd24 is also available, but no new review of it is required in this bounded packet.
+
+Finish the existing Q1-Q4 review and handoff; do not expand to a new audit, full-library recompilation/hashing or new model calls. Existing live reviewers need not be interrupted. No Codex source edits; independent review acceptance of this new leaf is NOT being assumed.
