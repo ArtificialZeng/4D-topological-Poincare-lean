@@ -1,0 +1,33 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_arc_annulus_bad_difference
+Try this:
+  [apply] abel_nf
+M.lean:36:2: error: unsolved goals
+case mp
+V : Type u_1
+inst✝¹ : NormedAddCommGroup V
+inst✝ : NormedSpace ℝ V
+a : ℝ → V
+I : Set ℝ
+b : ℝ × ℝ → V
+J : Set (ℝ × ℝ)
+v : V
+s : ℝ
+t : ℝ × ℝ
+h : (fun p => b p.2 - a p.1) (s, t) = v
+hs : (s, t).1 ∈ I
+ht : (s, t).2 ∈ J
+⊢ b t = a s + (-1 • a s + b t)
+M.lean:61:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualArcAnnulusBadDifferenceProof.exists_small_not_mem`:
+  [NormedSpace ℝ V]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [NormedSpace ℝ V] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+M.lean:125:27: error(lean.unknownIdentifier): Unknown constant `Complex.finrank_real_complex`
+M.lean:124:61: error: unsolved goals
+⊢ Module.finrank ℝ ℂ + Module.finrank ℝ ℂ = 4
+'Poincare4D.ActualArcAnnulusBadDifferenceProof.arcAnnulusBadDifferenceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=2.70GB time=2.5s
