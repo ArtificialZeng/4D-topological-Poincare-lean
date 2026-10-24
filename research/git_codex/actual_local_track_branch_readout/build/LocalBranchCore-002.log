@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_track_branch_readout/source/LocalBranchCore.lean:116:4: error: Tactic `subst` failed: did not find equation for eliminating 'q'
+
+T : LevelTree
+w : Vertex T 2
+b : Bool
+t : ↑I
+r : ℝ
+ht0 : 0 < ↑t
+ht1 : ↑t < 1
+hr0 : 0 < r
+hr1 : r < 1 / 4
+hr : branchSide b r
+v : Fin (T.width 1) := ((T.children 1) w).fst
+a : Label (T.kinkCount 1 v) := (((T.children 1) w).snd, b)
+p : GlobalSelfPlumbing.LocalPatch (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+htr :
+  thirdCoreTrack T w t (radialSource (T.kinkCount 2 w) (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) r) =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p)
+hre :
+  KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p =
+    branchPhysical (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) b (↑t, r)
+he : diskPoint (T.sign 1 v) a p = branchCoord T w b (↑t, r)
+hq : branchCoord T w b (↑t, r) ∈ blockSrc (some a)
+q : Ambient
+hq' : q ∈ diskSource a
+eq : ↑⟨q, hq'⟩ = diskPoint (T.sign 1 v) a p
+⊢ diskChart (T.sign 1 v) a ⟨q, hq'⟩ = FiniteKinkPlumbing.localInclusion (T.sign 1 v) a.1 p
+'Poincare4D.ActualLocalTrackBranchReadout.localBranchReadoutTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
