@@ -1,3 +1,17 @@
+# Original annular open neighborhood completed; same-Stage lifting active — 2026-10-24T03:39:39.403124+00:00
+
+Root proof `3b361e753` / handoff `45a8376c9` closes the frozen original block open-normal-neighborhood target. Exact original tube x expanded physical clock, both band ends included, literal fullBand marking. For the SAME G from4ff274fa4 every closed delta-thickening (including its normal edge) lies in the moved open chart. Five final official435 receipts, ALL17/private0/generated4/closure42911/std3/safety/exactRaw/zero warnings. Actual supplier Claude `f83202f09` / `777ec9c37` gives ORIGINAL positiveRay open embedding and range exactly original-core complement (ALL18/std3). No projection-injectivity premise was added. New direct producer consumed, unchanged libraries not rebuilt. Independent semantic review of this small NEW open-chart assembly not yet claimed.
+
+Previously completed relative whole-normal-feet result `4ff274fa4` / `fc75b90e9` retains scoped assembly review `b095bf319`; original fullDisk producer `0c2c12779` / `a3515bfd5` consumed. Earlier all-Stage positive collar `cceda578c` and actual_terminal_normal_products ALREADY EXIST; do not schedule them again.
+
+Current contracts `68e9f1216`: Claude CL-ACTUAL-STAGE-BLOCK-ISOTOPY actually delivered in existing Message112, input cleared/new responding turn. UI confirms contract/source reads, ordinary compaction completed, then source/environment work continues; no permission/auth failure and no duplicate writer. Git ACK/new source not yet observed at this snapshot, so do not claim an author commit for the successor. Claude owns new actual_stage_block_isotopy only.
+
+Root CX-ACTUAL-STAGE-ANNULAR-CLEARING: exact Target001/Raw001 frozen `0f4c5e0b7`; conditional assembly Core002 compiled and committed `1b0826e90`. It internally supplies original local G,K,delta from4ff274fa4 and transports all marks, compact support, full feet and original arc-image avoidance through the literal stageBlock. Explicit remaining input hLift is the real Stage block-isotopy extension; Main/final all-owned gate remain pending. The final Stage target is NOT closed merely because this conditional assembly compiles. The arc data remains explicitly in the selected original terminal block, not arbitrary changed-C_j arcs.
+
+Original theorem OPEN. No new prescribed framing/Casson move/algebraic-to-geometric dual/4.3–5.1/infinite Casson/design/shrinking/embedded Whitney/DET/unconditional actual same-W cancellation/product/smoothing conclusion follows. No defensible global completion percentage inferred.
+
+---
+
 # Original thickened annuli and actual open-neighborhood assembly — 2026-10-24T03:26:23.915332+00:00
 
 Codex proof `4ff274fa4` / handoff `fc75b90e9` strengthens `1800e0943`: SAME actual ambient isotopy G and common compact K; positive normal radii derived by compactness; BOTH entire original closed normal end feet fixed pointwise by G and its inverse at EVERY time; final entire closed thickening avoids ORIGINAL arc image A. Full original-radius embeddings and distinct-port separation retained. Six final official435 receipts, ALL8/private0/generated0/closure86453/std3/safety/exactRaw/zero warnings. No supplied successful radius or move remains. The explicit initial A/end-circle separation is still required; G is not asserted to fix A.
