@@ -1,0 +1,64 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_stage_block_isotopy
+M.lean:86:14: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+M.lean:90:14: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+M.lean:146:6: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+M.lean:151:44: error: Type mismatch
+  fun z => z.2
+has type
+  ℝ × Stage T N → Stage T N
+but is expected to have type
+  ↑(univ ×ˢ range ⇑(stageBlock T N d hd v)) → Stage T N
+M.lean:152:44: error: Invalid projection: Type of
+  z
+is not known; cannot resolve projection `2`
+M.lean:155:53: warning: `Set.restrict` has been deprecated: Use `Set.domRestrict` instead
+M.lean:157:67: error: Application type mismatch: The argument
+  z
+has type
+  ℝ × Stage T N
+but is expected to have type
+  ↑(univ ×ˢ range ⇑(stageBlock T N d hd v))
+in the application
+  pre z
+M.lean:177:6: error(lean.unknownIdentifier): Unknown identifier `continuous_iff_continuousOn_univ`
+M.lean:169:73: error: unsolved goals
+T : LevelTree
+N d : ℕ
+hd : d ≤ N
+v : Vertex T d
+Φ : ℝ → FiniteKinkPlumbing.Space (T.sign d v) → FiniteKinkPlumbing.Space (T.sign d v)
+hΦ : Continuous fun z => Φ z.1 z.2
+hb : ∀ (t : ℝ), ∀ p ∈ FiniteKinkBoundary.boundarySet (T.sign d v), Φ t p = p
+hcC : ContinuousOn (fun z => extFun T N hd v (Φ z.1) z.2) (univ ×ˢ otherBlocks T N d v)
+hAC : univ ×ˢ range ⇑(stageBlock T N d hd v) ∪ univ ×ˢ otherBlocks T N d v = univ
+⊢ Continuous fun z => extFun T N hd v (Φ z.1) z.2
+M.lean:207:25: error: Application type mismatch: The argument
+  N
+has type
+  ℕ
+but is expected to have type
+  Vertex T ?m.106
+in the application
+  symm_fix T N
+M.lean:215:24: error: Application type mismatch: The argument
+  N
+has type
+  ℕ
+but is expected to have type
+  Vertex T ?m.58
+in the application
+  symm_fix T N
+'Poincare4D.ActualStageBlockIsotopyProof.stageBlockIsotopyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.85GB time=4.1s
