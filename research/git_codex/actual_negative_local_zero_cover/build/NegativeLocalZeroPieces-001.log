@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroPieces.lean:84:0: error: Not a definitional equality: the left-hand side
+  phasePair inner right (R * Real.cos A)
+is not definitionally equal to the right-hand side
+  phaseSigma inner right R A
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroPieces.lean:85:71: error: Type mismatch
+  rfl
+has type
+  ?m.7 = ?m.7
+but is expected to have type
+  phasePair inner right (R * Real.cos A) = phaseSigma inner right R A
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroPieces.lean:90:48: error: unsolved goals
+inner right : Bool
+x : ℝ × ℝ
+hτ : pieceDomain inner right x.2
+R A : ℝ
+hR : 0 ≤ R
+hR' : R ≤ Real.pi / 8
+hk : pieceK inner right x = R * Real.cos A
+hd : arcDepth x.1 x.2 = R * Real.sin A
+⊢ (have b := blowupBase inner right (R, A);
+    ({ re := (b.1 - leftParameter true) / (rightParameter true - leftParameter true) / 2, im := -R * Real.sin A },
+      { re := b.2, im := 0 })) =
+    have b := blowupBase inner right (R, A);
+    ({ re := (b.1 - leftParameter true) / (rightParameter true - leftParameter true) / 2, im := -(R * Real.sin A) },
+      { re := b.2, im := 0 })

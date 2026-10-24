@@ -1,0 +1,176 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:84:65: error: linarith failed to find a contradiction
+case false
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+τ₀ : ℝ
+hτ₀ : τ₀ ∈ Ioo 0 (1 / 2)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+c : LCentre T w := ⟨(τ₀, 0), ⋯⟩
+r : Bool → ℝ
+hr : ∀ (inner : Bool), 0 < r inner
+hrπ : ∀ (inner : Bool), r inner ≤ Real.pi / 8
+n : Bool → ℕ
+e : (inner : Bool) → Fin (n inner) → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+K : (inner : Bool) → Fin (n inner) → Set ℂ
+he : ∀ (inner : Bool) (i : Fin (n inner)), ContMDiff IPlane JFour ∞ (e inner i)
+hK : ∀ (inner : Bool) (i : Fin (n inner)), IsCompact (K inner i)
+hL : Continuous (arcLongitudinal true)
+hcorner : arcLongitudinal true τ₀ = if false = true then 3 * Real.pi / 2 else Real.pi / 2
+hz : ∀ (inner : Bool) (A : ℝ), blowupPlane inner false { re := 0, im := A } = (↑(↑c).1, (↑c).2)
+hcover :
+  ∀ (inner : Bool) (R A : ℝ),
+    0 ≤ R →
+      R ≤ r inner →
+        A ∈ Icc 0 (Real.pi / 2) →
+          ∃ (hm : blowupPlane inner false { re := R, im := A } ∈ fSrc T ((T.children 1) w).fst (crossIndex T w c)),
+            fMap T ((T.children 1) w).fst (crossIndex T w c) ⟨blowupPlane inner false { re := R, im := A }, hm⟩ ∈
+              ⋃ i, e inner i '' K inner i
+hzero : ∀ (inner : Bool), pieceK inner false (0, τ₀) + arcDepth 0 τ₀ = 0
+O : Set ℝ :=
+  if false = true then {τ | Real.pi / 2 < arcLongitudinal true τ} else {τ | arcLongitudinal true τ < 3 * Real.pi / 2}
+hO : IsOpen O
+a✝ : 3 * Real.pi / 2 ≤ if false = true then 3 * Real.pi / 2 else Real.pi / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:84:65: error: linarith failed to find a contradiction
+case true
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+τ₀ : ℝ
+hτ₀ : τ₀ ∈ Ioo 0 (1 / 2)
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+c : LCentre T w := ⟨(τ₀, 0), ⋯⟩
+r : Bool → ℝ
+hr : ∀ (inner : Bool), 0 < r inner
+hrπ : ∀ (inner : Bool), r inner ≤ Real.pi / 8
+n : Bool → ℕ
+e : (inner : Bool) → Fin (n inner) → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+K : (inner : Bool) → Fin (n inner) → Set ℂ
+he : ∀ (inner : Bool) (i : Fin (n inner)), ContMDiff IPlane JFour ∞ (e inner i)
+hK : ∀ (inner : Bool) (i : Fin (n inner)), IsCompact (K inner i)
+hL : Continuous (arcLongitudinal true)
+hcorner : arcLongitudinal true τ₀ = if true = true then 3 * Real.pi / 2 else Real.pi / 2
+hz : ∀ (inner : Bool) (A : ℝ), blowupPlane inner true { re := 0, im := A } = (↑(↑c).1, (↑c).2)
+hcover :
+  ∀ (inner : Bool) (R A : ℝ),
+    0 ≤ R →
+      R ≤ r inner →
+        A ∈ Icc 0 (Real.pi / 2) →
+          ∃ (hm : blowupPlane inner true { re := R, im := A } ∈ fSrc T ((T.children 1) w).fst (crossIndex T w c)),
+            fMap T ((T.children 1) w).fst (crossIndex T w c) ⟨blowupPlane inner true { re := R, im := A }, hm⟩ ∈
+              ⋃ i, e inner i '' K inner i
+hzero : ∀ (inner : Bool), pieceK inner true (0, τ₀) + arcDepth 0 τ₀ = 0
+O : Set ℝ :=
+  if true = true then {τ | Real.pi / 2 < arcLongitudinal true τ} else {τ | arcLongitudinal true τ < 3 * Real.pi / 2}
+hO : IsOpen O
+a✝ : (if true = true then 3 * Real.pi / 2 else Real.pi / 2) ≤ Real.pi / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:89:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pieceK ?inner right (0, τ₀) + arcDepth 0 τ₀
+in the target expression
+  (0, τ₀) ∈ {x | pieceK false right x + arcDepth x.1 x.2 < r false}
+
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+τ₀ : ℝ
+hτ₀ : τ₀ ∈ Ioo 0 (1 / 2)
+right : Bool
+hcorner : arcLongitudinal true τ₀ = if right = true then 3 * Real.pi / 2 else Real.pi / 2
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+c : LCentre T w := ⟨(τ₀, 0), ⋯⟩
+hz : ∀ (inner : Bool) (A : ℝ), blowupPlane inner right { re := 0, im := A } = (↑(↑c).1, (↑c).2)
+r : Bool → ℝ
+hr : ∀ (inner : Bool), 0 < r inner
+hrπ : ∀ (inner : Bool), r inner ≤ Real.pi / 8
+n : Bool → ℕ
+e : (inner : Bool) → Fin (n inner) → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+K : (inner : Bool) → Fin (n inner) → Set ℂ
+he : ∀ (inner : Bool) (i : Fin (n inner)), ContMDiff IPlane JFour ∞ (e inner i)
+hK : ∀ (inner : Bool) (i : Fin (n inner)), IsCompact (K inner i)
+hcover :
+  ∀ (inner : Bool) (R A : ℝ),
+    0 ≤ R →
+      R ≤ r inner →
+        A ∈ Icc 0 (Real.pi / 2) →
+          ∃ (hm : blowupPlane inner right { re := R, im := A } ∈ fSrc T ((T.children 1) w).fst (crossIndex T w c)),
+            fMap T ((T.children 1) w).fst (crossIndex T w c) ⟨blowupPlane inner right { re := R, im := A }, hm⟩ ∈
+              ⋃ i, e inner i '' K inner i
+hzero : ∀ (inner : Bool), pieceK inner right (0, τ₀) + arcDepth 0 τ₀ = 0
+O : Set ℝ :=
+  if right = true then {τ | Real.pi / 2 < arcLongitudinal true τ} else {τ | arcLongitudinal true τ < 3 * Real.pi / 2}
+hL : Continuous (arcLongitudinal true)
+hO : IsOpen O
+hτO : τ₀ ∈ O
+V : Set (ℝ × ℝ) :=
+  {x | pieceK false right x + arcDepth x.1 x.2 < r false} ∩ {x | pieceK true right x + arcDepth x.1 x.2 < r true} ∩
+    Prod.snd ⁻¹' O
+hV : IsOpen V
+⊢ (0, τ₀) ∈ {x | pieceK false right x + arcDepth x.1 x.2 < r false}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:89:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  pieceK ?inner right (0, τ₀) + arcDepth 0 τ₀
+in the target expression
+  (0, τ₀) ∈ {x | pieceK true right x + arcDepth x.1 x.2 < r true}
+
+T : LevelTree
+w : Vertex T 2
+hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true
+τ₀ : ℝ
+hτ₀ : τ₀ ∈ Ioo 0 (1 / 2)
+right : Bool
+hcorner : arcLongitudinal true τ₀ = if right = true then 3 * Real.pi / 2 else Real.pi / 2
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+c : LCentre T w := ⟨(τ₀, 0), ⋯⟩
+hz : ∀ (inner : Bool) (A : ℝ), blowupPlane inner right { re := 0, im := A } = (↑(↑c).1, (↑c).2)
+r : Bool → ℝ
+hr : ∀ (inner : Bool), 0 < r inner
+hrπ : ∀ (inner : Bool), r inner ≤ Real.pi / 8
+n : Bool → ℕ
+e : (inner : Bool) → Fin (n inner) → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+K : (inner : Bool) → Fin (n inner) → Set ℂ
+he : ∀ (inner : Bool) (i : Fin (n inner)), ContMDiff IPlane JFour ∞ (e inner i)
+hK : ∀ (inner : Bool) (i : Fin (n inner)), IsCompact (K inner i)
+hcover :
+  ∀ (inner : Bool) (R A : ℝ),
+    0 ≤ R →
+      R ≤ r inner →
+        A ∈ Icc 0 (Real.pi / 2) →
+          ∃ (hm : blowupPlane inner right { re := R, im := A } ∈ fSrc T ((T.children 1) w).fst (crossIndex T w c)),
+            fMap T ((T.children 1) w).fst (crossIndex T w c) ⟨blowupPlane inner right { re := R, im := A }, hm⟩ ∈
+              ⋃ i, e inner i '' K inner i
+hzero : ∀ (inner : Bool), pieceK inner right (0, τ₀) + arcDepth 0 τ₀ = 0
+O : Set ℝ :=
+  if right = true then {τ | Real.pi / 2 < arcLongitudinal true τ} else {τ | arcLongitudinal true τ < 3 * Real.pi / 2}
+hL : Continuous (arcLongitudinal true)
+hO : IsOpen O
+hτO : τ₀ ∈ O
+V : Set (ℝ × ℝ) :=
+  {x | pieceK false right x + arcDepth x.1 x.2 < r false} ∩ {x | pieceK true right x + arcDepth x.1 x.2 < r true} ∩
+    Prod.snd ⁻¹' O
+hV : IsOpen V
+⊢ (0, τ₀) ∈ {x | pieceK true right x + arcDepth x.1 x.2 < r true}
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:99:46: error: Application type mismatch: The argument
+  hx.right
+has type
+  (↑t, τ) ∈ Prod.snd ⁻¹' O
+but is expected to have type
+  if right = true then Real.pi / 2 < arcLongitudinal true τ else arcLongitudinal true τ < 3 * Real.pi / 2
+in the application
+  adjacent_piece right τ hx.right
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:121:4: error: Type mismatch: After simplification, term
+  hzK
+ has type
+  z ∈ K inner j
+but is expected to have type
+  z ∈ K (ix k).fst (ix k).snd
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_negative_local_zero_cover/source/NegativeLocalZeroCorners.lean:123:4: error: Type mismatch: After simplification, term
+  Eq.trans hzE hread
+ has type
+  e inner j z =
+    truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), htrunc⟩)
+but is expected to have type
+  e (ix k).fst (ix k).snd z =
+    truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), htrunc⟩)
