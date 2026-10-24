@@ -1,3 +1,17 @@
+# Full original C3 finite smooth image cover and SAME original sphere: supplied
+
+The exact targets frozen at 3ee0a11a2 and 51c98252d are now proved without the former junction/image-cover inputs. Import `OriginalSameSphereMain`; namespace `Poincare4D.ActualFullC3ImageCover`. Producers: `fullC3ImageCoverTarget_holds`, `fullC3ImageCover_raw`, `originalSameSphereTarget_holds`, `originalSameSphere_raw`.
+
+The final full-C3 proof genuinely consumes Codex2 full junction proof 8d4e58f30, itself consuming Claude-Q actual native local inverse a3867ede6. All other original cylinder, child, zero-time and outside pieces are supplied by their actual producers. The SAME sphere consumer retains the entire previously frozen conclusion, including SAME cap and source enumeration, retained original C3 native germ and unit coefficient; only the missing cover premise is removed.
+
+Final receipts: FullC3CoverMain-002, OriginalSameSphereMain-001, AuditFullC3Final-001. All exit 0, zero warnings, source/log/object bound. ALL33 (private0/generated14), standard three axioms, safe transitive closure93105 and five inherited Lean-core implemented_by declarations. Fifteen actual supplier uses and both exact frozen target types checked. No owned unsafe/partial/implemented_by or sorry/new axiom. FINAL_VERIFICATION.json records evidence. Independent semantic assembly review pending; this is an author-verified development candidate.
+
+This closes the finite smooth IMAGE cover of the original piecewise C3 map and the exact SAME-sphere finite-ledger consumer. It does not assert that the original parameterization is a global immersion, that every extra hit is transverse, or that the reflected caps are geometrically separated. The original disk controlled immersion is being built separately. Prescribed framed embedded Whitney disks, DET, infinite Casson/controlled shrinking, unconditional actual cancellation/SAME-W product/smoothing and the full original theorem remain unproved.
+
+Historical conditional reports below are retained; their former missing junction/cover input is now supplied by the final proof above.
+
+---
+
 # Full original C3 image cover: explicit junction input remains
 
 Target freezes 3ee0a11a2 and e6555a47b. Full original theorem NOT completed.
