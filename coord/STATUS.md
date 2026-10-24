@@ -1,3 +1,13 @@
+## Original negative planes and full C3 compactness assembly — 2026-10-24T18:57:16.239058+00:00
+
+Root negative collar four polar inverses/global smooth planes3de376271/handoff139248326 source-integratedb6f8634ac/b0c12cdf6. Seven final official435 zero warnings; ALL43/std3/exact targets/safety. Actual original crossParent formula and timezero values, no cover assumed. Codex4 consuming this for negative local zero cover. Codex2 endpoint finite compact cover and parameter-IFT leaf386b301c4/handoff267db22cd source-integratedf7289981a/4c183ab01; full junction neighborhood still open.
+
+Root full original C3 raw target frozen3ee0a11a2; conditional finite compactness Core compiled, explicit zero-angle and positive-time inputs remain. Codex3 positive entire-cylinder freeze6bd74797a/real ACK active. Codex4 negative zero source/control actual compiles active. Codex2 actual open-neighborhood IFT graph compiled, local-half assembly active. Claude-Q new OUTSIDE junction task005961bda ACTUALLY sent Message166, input empty/Working; real GitACK1ca0630a0/freeze850f7ccf9. Its full original local arc9ca5a5378/handoff128da03a8 already source-integrated7f8550c02/679722ed8. Distinct scopes, no duplicate writers, original checkpoint retained.
+
+No unconditional full original C3 cover yet; prescribed embedded Whitney/DET, infinite Casson/controlled shrinking, unconditional cancellation/SAME-W product/smoothing and original theorem remain open. No percentage inferred.
+
+---
+
 ## Actual whole child / local zero / same sphere transverse — 2026-10-24T18:42:42.760773+00:00
 
 Root original positive-time branch compact cover714dbf39b/2153472c8 source-integratedf1d27e62d/e7390fd0e, consuming actual Claude235b98763 compact-chart producer (no helper premise). Codex4 entire original child covere062f76a1 integratedf5e5fd77b; positive-sign local arc at timezero0775744b2/4c8ce97a2 integratedbbebc632d/bbe549780, includes original corner and closed t0. Author official435/std3, no independent full assembly acceptance claimed.
