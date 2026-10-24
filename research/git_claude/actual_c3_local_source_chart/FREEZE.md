@@ -9,3 +9,10 @@
   - every source point satisfies `0 < t < 1/4` and `1/8 < r < 1/4`, and `χ x = Sum.inr (t, radialSource … r)` with existential subtype proofs;
   - `fVal (truncC3Map (χ x)) = thirdCoreTrack T w t (radialSource … r)`.
 - `radialSource`, `crossingSource`, `TruncatedC3Source` and `truncC3Map` are unchanged.
+
+## Same-map interface (integration `e38a03ae7`)
+
+- `source/TruncC3CanonicalTarget.lean`: built by `environment/build.py` into `build/TruncC3CanonicalTarget-001.json`, exit 0, zero warnings, std3. It is byte-identical to probe run `004`. Committed BEFORE its proof.
+- Frozen: `Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3MapSingleTorusIncidenceTarget`, with its raw consumer.
+- Statement: the LITERAL `truncC3Map T w` (with `t₁ = 1/4`) has `OriginalSingleTorusIncidence` at `Sum.inr (1/8, crossingSource m s)`, with phases `u = (crossingAngles s).1` and `β = betaPt s`.
+- The old existential target and every old definition are unchanged. The old module `TruncatedC3Incidence.lean` is NOT edited: its olean `20c8b09e…` stays pinned.
