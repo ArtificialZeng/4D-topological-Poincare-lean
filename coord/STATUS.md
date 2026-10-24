@@ -1,3 +1,13 @@
+## Original incidence closed; actual finite cap preparation — 2026-10-24T17:45:31.409224+00:00
+
+Root22cfcabaf and Codex3cbf9d065d are source-integrated71c9ab308/1a2caed01; independent L2 PASS_WITH_SCOPE recorded in coord/milestones/L2-ACTUAL-VARIABLE-ORIGINAL-INCIDENCE-20261025. SAME original homotopy retains all-time original unique torus intersection and local germ. Claude terminal negative boundary560407abc/handoff2aa1c6bf9 source-integratedf81f771eb/6d2dcacd3; exact original boundary nonsmoothness is a parameterization fact, not a counterexample to original theorem.
+
+Codex3 cap source enumeration2ce8494ed/handoff6d035b2fe author-compiled: actual lower cap-coordinate injectivity, finite disk hits -> reflected source enumeration -> exact full preimage -> actual paired ledger consumer. Actual finite C3 intersections and BoundaryData remain inputs.
+
+Current nonconflicting work: root codex-desk actual_incoming_generic_cap (freeze9019f3017, Core002/Main001 compiled, gate running) genuinely removes initial self-transversality/no-triples inputs while preserving whole original collar. Codex3 CX-RESUME-CROSS-PREPARATION-OPEN-CONTROL dff78b219 explicitly ACKed; arbitrary compact B/open O preservation inside Sard selection. Claude-Q actual_c3_negative_piece_cover Message158 sent, input empty/Working, GitACK39d22c594 and freezed98bf8c75; actual original negative finite smooth image cover. These serve finite cap intersections directly; no unnecessary global C3 smoothness prerequisite. All full Whitney/DET/Casson/unconditional cancellation/product/smoothing obligations remain open. No numerical completion inferred.
+
+---
+
 ## Original outside seam closed; original torus incidence preservation — 2026-10-24T17:19:20.357239+00:00
 
 Original outside time-zero seam is now source-integrated: Claude proof3c3369bc3 supplies literal original child/parent readouts in the OLD depth1↔2 native chart; Codex3 source homeomorphism5a692a22c and root original same-map assemblyfdcac2977 (integrationa8fdbe41d) supply actual native smooth immersion in the outside angular arc. Bounded independent review8a9df3bec integrated5bd0f3aa0 PASS_WITH_OUTSIDE_SEAM_LOCAL_SCOPE. Codex3 strict-side source transition9e49d32e4 integrated5c413099d, handofff05055ee1: natural complex coordinates and the new source chart compatible away from depth0, no global atlas claimed.
