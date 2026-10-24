@@ -1,3 +1,11 @@
+# Current execution ACK — 2026-10-24T02:18:57.497527+00:00
+
+- Claude-Q CL-ACTUAL-SMOOTH-PIECE-LOCALIZATION IN_PROGRESS, GitACK46773c210, existingMessage98.
+- Root CX-ACTUAL-CHART-TARGET-CORE-CLEARING SPECIFIED, exact contract and exclusive new scope registered; new Lean target/proof pending.
+- No duplicate producer or writer; previous author candidates usable; original theorem OPEN.
+
+---
+
 # Actual complementary finite-clearing work — 2026-10-24T02:17:14.502030+00:00
 
 - Root CP1/CP2 AUTHOR_VERIFIED8a1aaa86d/06e3707c9, handoffs019cb43cd/182728012; compact pair protection and SAME-isotopy smooth-chart maintenance supplied. Do not repeat.

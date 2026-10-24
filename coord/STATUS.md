@@ -1,3 +1,9 @@
+# Actual successor ACK — 2026-10-24T02:18:57.497527+00:00
+
+Claude-Q ACK46773c210 confirms the exact current-piece localization contract c5f25f7f4 and accepts the support-cover consumption correction. Existing Message98 really running; no duplicate writer. Root target-core clearing is precisely specified in coord/lead/tasks/CX-ACTUAL-CHART-TARGET-CORE-CLEARING/TASK.md; its new Lean target/proof is not yet written. Previous author-verified packets unchanged; original theorem OPEN.
+
+---
+
 # Actual relative clearing and native support cover — 2026-10-24T02:17:14.502030+00:00
 
 Codex proof8a1aaa86d/handoff019cb43cd supplies all-time forward/inverse preservation of any compact separated ORIGINAL point-pair relation during the actual chart clearing. Proof06e3707c9/handoff182728012 strengthens the SAME isotopy with compact chart-piece transport: at most two compact subsets cover each entire old source domain, exact SAME-source-point marks and jointly smooth time/source coordinates. Ten final official435 receipts, ALL14/private0/generated0/closure48178/std3/safety/both exactRaw/zero warnings. AUTHOR_VERIFIED, no independent assembly acceptance yet.
