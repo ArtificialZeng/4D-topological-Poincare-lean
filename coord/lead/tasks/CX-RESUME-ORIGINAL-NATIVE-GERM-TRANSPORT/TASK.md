@@ -1,0 +1,11 @@
+# CX-RESUME-ORIGINAL-NATIVE-GERM-TRANSPORT
+Owner: Codex4, /Users/zeng/Lean4D-worktrees/codex-4, agent/codex-4.
+Exclusive new scope: research/git_codex/actual_original_native_germ_transport/.
+
+Mathematical consumer: root is producing a globally smooth immersion d of the ORIGINAL expanded C3 disk. The actual homotopy fixes a positive neighborhood of its retained point. Transfer the ORIGINAL native chart and transverse tangent to this SAME d; do not choose a different crossing or sign.
+
+Freeze exact raw first. For T,hT,w and native instances as OriginalDiskNativeTarget, let z0 be originalDiskGluing(originalHit) in C. For ANY F:C->ieSet with literal original gluing agreement, internally supply ONE original psi with all existing OriginalDiskNativeTarget source, center, collar formula and positive sourcePlaneDet fields. For EVERY G:C->ieSet with G =ᶠ[nhds z0] F, prove diskChartedC3(T,w,(fun y:OriginalExpandedDisk => G y),psi) =ᶠ[nhds nativeCrossing] nativeTrack c negative; MDifferentiableAt and full original NativeSheetTransverse conclusion. Preserve both signs/original marked chart/angles/indices. No supplied native/transverse/germ conclusion; G=eventually F is the exact proven preservation input of root's same homotopy. Do not assume global smooth F, G or G immersed. Include literal raw consumer.
+
+Reuse actual originalDiskNativeTarget_holds and compact original gluing surjectivity; reuse prior elementary germ lemmas if already present. Owner's protected germ proof 3b9c94a54 is available but this is a different post-modification native tangent consumer, not a reproof of the open smooth-rank germ. Exact d/H comes from root original_disk_foldback f9ae55d95 + Codex3 protected_disk_immersion (freeze9c65bbd04, Core002 already compiled) + Claude actual torus compact incidence (freezeec9a11591, running).
+
+Source references: Freedman1982 Lemma4.2 p388; existing OriginalDiskNativeTarget/Core actual source formula. Read only necessary exact imports. Ordinary author builds and all-owned/private/generated std3/safety gate, exact frozen raw and actual supplier USES. Freeze commit, proof commit, separate handoff with receipt/source binding. No other authors' writes, new models, push, sorry/new axioms or hidden desired output premises. This does not prove embedded Whitney/DET or boundary-fixed disk regularization.
