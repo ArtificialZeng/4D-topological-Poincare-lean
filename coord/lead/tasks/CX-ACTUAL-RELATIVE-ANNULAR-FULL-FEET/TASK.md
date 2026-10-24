@@ -1,0 +1,7 @@
+# CX-ACTUAL-RELATIVE-ANNULAR-FULL-FEET
+
+Owner Codex desktop, agent/codex-desk. Exclusive reserved research/git_codex/actual_relative_annular_full_feet/. SPECIFIED, not yet newLeanproof. Depends root1800e0943 and Claude CL-ACTUAL-NATIVE-ANNULAR-FULL-DISK.
+
+Real consumer: upgrade relative annular movement from fixedENDCIRCLES to fixedENTIRE smallnormal endFEET, retaining the actual productcoordinates. Given samefiniteoriginalbands with0<r<s<1 and compactoriginalsmootharcimageA disjointoriginalendcircles, first deriveuniformpositivenormalradius δ_l beloworiginalradii such that ENTIREendfeet avoidA (compactparameter tubelemma). Excludecompactfullendfeet fromallowedU and call original09707401c. Afterinverseisotopy clearsbandcenters, compactnessagain shrinksnormalradius uniformly so wholemovedclosedthickenings avoidA; keepδ'≤δ tofixoriginalendfeetpointwise. Allfullparameters/zero/clockendmarks retained. No suppliedradius/separation ofwholefeet orsuccessfulisotopyinput. The givenA/endcircleseparation remains explicit andnecessary.
+
+Freeze exactoriginaltarget/raw afterreadingClaude'sactualcommittedF. Do notsubstitute a newthickening; ifits actualdefinition differs, resolvebeforeproof. Kernel/std3/safety/exactRaw andhonesthandoff required. Open-neighborhood/localflatness andprescribedzero-frame are NOT automatic fromclosedembedding. Original4.3/DET/fulltheoremOPEN. No extra author currently writing this scope.
