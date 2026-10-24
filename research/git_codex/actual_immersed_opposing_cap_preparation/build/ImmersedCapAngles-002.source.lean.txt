@@ -1,0 +1,12 @@
+import TruncatedC3Incidence
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualImmersedOpposingCapPreparation
+open ActualTruncatedThirdCoreIncidence ActualThirdCoreTrack
+/-- Exact original angle equality, including its Circle parameter. -/
+theorem betaPt_eq_neg_crossing (s : Bool) : betaPt s = -(crossingAngles s).2 := by
+  apply Subtype.ext
+  rw [betaPt, Circle.coe_mul, Circle.coe_exp, Complex.exp_pi_mul_I, Circle.coe_neg]
+  exact neg_one_mul _
+end Poincare4D.ActualImmersedOpposingCapPreparation
+#print axioms Poincare4D.ActualImmersedOpposingCapPreparation.betaPt_eq_neg_crossing

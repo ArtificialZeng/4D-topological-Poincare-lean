@@ -1,0 +1,116 @@
+import ImmersedCapTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.style.haveILetI false
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualImmersedOpposingCapPreparation
+open Set Metric Function Filter Topology TopologicalSpace unitInterval
+open scoped Manifold ContDiff Classical
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ManifoldRelativeImmersion
+open ActualImmersionSelfPairs ActualFiniteTripleExclusion ActualIncomingImmersedCap
+open ActualTruncatedThirdCoreIncidence (betaPt)
+open ActualOriginalC3TransverseAssembly
+open ActualThirdCoreTrack ActualPhaseLiftCompression ActualIncomingNativeCutNextSpec
+open ActualIncomingGenericCap ActualCollaredFiniteHits
+
+/-- The original cap angle is exactly the negative retained second angle,
+as a Circle equality, not only equality of images. -/
+theorem betaPt_eq_neg_crossing (s : Bool) : betaPt s = -(crossingAngles s).2 := by
+  apply Subtype.ext
+  have h := ActualTruncatedThirdCoreIncidence.neg_betaPt s
+  simpa only [neg_neg, Circle.coe_neg] using congrArg Neg.neg h
+
+/-- Prepare a fresh generic cap against the new SAME-disk g; the finite smooth
+image cover is constructed internally from g and the literal expanded disk. -/
+theorem immersedOpposingCapPreparationTarget_holds : immersedOpposingCapPreparationTarget := by
+  intro T hT w
+  let v := (T.children 1 w).1
+  let j := (T.children 1 w).2
+  letI := lChartedSpace (ieFamily T v)
+  letI := lIsManifold (ieFamily T v)
+  let β := betaPt (T.sign 1 v j)
+  dsimp only
+  intro g hg _hgRank _hgInt hgInc
+  let c := ieMarkedChart T v hT j
+  let f : OriginalExpandedDisk T w → ieSet T v := fun y => g (y:ℂ)
+  have hf : Continuous f := hg.continuous.comp continuous_subtype_val
+  obtain ⟨d0,d,ε0,hε0,hε0R,hd0,hr0,hd,hr,hi,hcol0,hrel0,ht,hn,hpairs,
+    hinvolution,himages,hcollarinj0,hunit⟩ :=
+    actualIncomingGenericCapTarget_holds T hT v j β
+  have hR : 0<TorusNeighborhood.collarWidth/2 := by norm_num [TorusNeighborhood.collarWidth]
+  have hs : ∀ z : ℂ × ℂ, ‖z.1‖=1 → ‖z.2‖=1 → z∈c.source := by
+    intro z h1 h2
+    apply incoming_marked_chart_annulus T hT v j
+    constructor <;> simpa only [h1,h2,sub_self,abs_zero] using hR
+  obtain ⟨r,hradius,havoidRaw⟩ := exists_transition_annulus_avoiding_opposing c
+    (crossingAngles (T.sign 1 v j)).1 β f
+    (originalDiskGluing T w (originalHit T w)) hf hs hgInc
+  let ε : ℝ := min (ε0/2) (r/2)
+  have hε : 0<ε := lt_min (half_pos hε0) (half_pos hradius)
+  have hεε0 : ε<ε0 := (min_le_left _ _).trans_lt (half_lt_self hε0)
+  have hεr : ε<r := (min_le_right _ _).trans_lt (half_lt_self hradius)
+  have hεR : ε<TorusNeighborhood.collarWidth/2 := hεε0.trans hε0R
+  have hcol (z : ℂ) (hz : |‖z‖-1|<ε) :
+      d0 z=c.toPartialEquiv (z,(β:ℂ)) ∧ d z=c.toPartialEquiv (z,(β:ℂ)) :=
+    hcol0 z (hz.trans hεε0)
+  have hrel : RelativeReplacement d0 d (ball (0:ℂ) (1-ε)) :=
+    relativeReplacement_mono hrel0 (ball_subset_ball (by linarith))
+  have hcollarinj : InjOn d (compactSourceCollar (ε/2)) := by
+    apply hcollarinj0.mono
+    intro z hz
+    change |‖z‖-1|≤ε0/2
+    exact hz.trans (by linarith)
+  have havoid (z : ℂ) (hz : |‖z‖-1|<ε) : ∀ y, d z≠f y := by
+    intro y
+    rw [(hcol z hz).2]
+    apply havoidRaw (z,(β:ℂ))
+    · exact ⟨hz.trans hεr,by simpa only [Circle.norm_coe,sub_self,abs_zero] using hradius⟩
+    · simp [relativePhaseRe]
+  have hcover : range f ⊆ ⋃ _ : Unit, g '' (OriginalExpandedDisk T w : Set ℂ) := by
+    rintro _ ⟨y,rfl⟩
+    exact mem_iUnion.mpr ⟨(),(y:ℂ),y.property,rfl⟩
+  obtain ⟨a,ha,haε,ha1,preparedCap,hpc,hpcr,hpciS,hpct,hpcn,hrelpc,
+    heqpc,hannulus,hfinite⟩ := collaredFiniteHitsTarget_holds
+      (ieSet T v) (OriginalExpandedDisk T w) f hf
+      Unit (fun _ => g) (fun _ => (OriginalExpandedDisk T w : Set ℂ))
+      (fun _ => hg) (fun _ => isCompact_closedBall _ _) hcover d hd hr (fun z _=>hi z) ht hn ε hε havoid
+  have hpci (z : ℂ) : JFour.IsInteriorPoint (preparedCap z) :=
+    lIsInteriorPoint (ieFamily T v) (preparedCap z)
+  obtain ⟨_hlocal,hpcpairs,hpcinvolution,hpcimages⟩ :=
+    finiteTransverseSelfPairsTarget_holds (ieSet T v) preparedCap hpc
+      (closedBall (0:ℂ) 1) (isCompact_closedBall _ _) hpcr hpciS hpct
+  have hhalf : a/2<ε := by linarith
+  have hrel0pc : RelativeReplacement d0 preparedCap (ball (0:ℂ) (1-a/2)) := by
+    apply relativeReplacement_mono (relativeReplacement_trans hd0.continuous hrel hrelpc)
+    exact union_subset (ball_subset_ball (by linarith)) (Subset.refl _)
+  have hpcmark (z : ℂ) (hz : |‖z‖-1|<a/2) :
+      preparedCap z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ)) :=
+    (heqpc z hz).trans ((hcol z (hz.trans hhalf)).2)
+  have hpcinj : InjOn preparedCap (compactSourceCollar (a/4)) := by
+    intro x hx y hy heq
+    have hx' : |‖x‖-1|<a/2 := hx.trans_lt (by linarith)
+    have hy' : |‖y‖-1|<a/2 := hy.trans_lt (by linarith)
+    have hxd : x∈compactSourceCollar (ε/2) := by
+      change |‖x‖-1|≤ε/2
+      exact hx.trans (by linarith)
+    have hyd : y∈compactSourceCollar (ε/2) := by
+      change |‖y‖-1|≤ε/2
+      exact hy.trans (by linarith)
+    exact hcollarinj hxd hyd ((heqpc x hx').symm.trans (heq.trans (heqpc y hy')))
+  have hpcunit (z : Circle) : fVal T v (preparedCap (z:ℂ))=
+      TorusNeighborhood.innerTorPoint T v j (z,β) := by
+    rw [heqpc (z:ℂ) (by simpa only [Circle.norm_coe,sub_self,abs_zero] using half_pos ha)]
+    exact hunit z
+  have hpcavoid (z : ℂ) (hz : |‖z‖-1|<a/2) : ∀ y, preparedCap z≠f y := by
+    rw [heqpc z hz]
+    exact havoid z (hz.trans hhalf)
+  exact ⟨d0,d,ε,hε,hεR,hd0,hr0,hd,hr,hi,hcol,hrel,ht,hn,hpairs,hinvolution,himages,
+    hcollarinj,hunit,havoid,a,ha,haε,ha1,preparedCap,hpc,hpcr,hpci,hpct,hpcn,
+    hpcpairs,hpcinvolution,hpcimages,hrelpc,hrel0pc,heqpc,hpcmark,hpcinj,hpcunit,hpcavoid,
+    hannulus,hfinite⟩
+
+end Poincare4D.ActualImmersedOpposingCapPreparation
+#print axioms Poincare4D.ActualImmersedOpposingCapPreparation.immersedOpposingCapPreparationTarget_holds
