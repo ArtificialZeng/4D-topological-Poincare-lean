@@ -1,3 +1,15 @@
+# Original ambient-neighborhood / compact opposing-piece control — 2026-10-24T05:29:32.990838+00:00
+
+Codex proof f1bae393e / handoff e34f07300 (freeze20e4a6697) closes ambientWholeImageTarget. For EVERY open ambient neighborhood of the ORIGINAL marked unit torus, internally choose a radius and construct ONE native smooth immersed compression sphere: every source point is in its original nonempty deep caps or in that neighborhood. No supplied successful radius. The new actual consumer compact_opposing_piece_incidence_pairing handles ALL incidences with ANY continuous compact opposing piece disjoint from the original torus, preserving BOTH original source parameters; fixed-point-free involution and native signed cap data. This does not assert the entire opposing surface is disjoint when it has a distinguished torus hit.
+
+Five final new official435 module receipts exit0/zero warnings/current source-object-log matches. Strict gate ALL39/private0/generated14/closure89311/std3/raw/safety/required actual suppliers PASS. Prior controlled collar8dd24d408 and all old geometry are reused unchanged, not recounted. Independent substantial-assembly semantic review pending. Report: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compression_whole_image_ledger/AMBIENT_REPORT.md.
+
+Claude-Q was actually paused at the offered P-S continuation after milestone e2ca57c3f. Root selected its existing specific continuation; input sent as Message116, old prompt disappeared and a NEW running turn/Stop control appeared. Follow-up observed original chart/jointPush/segment replacement source reads and real command executions. Same exclusive actual_low_spine_complement_pi1, no new model/scope/process or duplicate writer. No new Claude successor proof is claimed.
+
+Remaining: distinguished torus/surface meeting and its relative control, actual transverse perturbation preserving full incidence pairing, finite/group-labelled intersections and Whitney-loop nullity. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET and unconditional actual handle cancellation/product/smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred. Current turn PROGRESS.
+
+---
+
 # Whole original sphere image ledger and arbitrary collar control — 2026-10-24T05:16:46.157119+00:00
 
 Codex proof e2a51180a / handoff ccd66b7a0 closes actualWholeImageTarget and original_outside_incidence_involution: EVERY source point of ONE actual rounded immersed sphere is in the original closed deep caps or explicit original-chart annulus. All outside-chart incidences with any opposing map form a fixed-point-free homeomorphic involution preserving BOTH source parameters. Positive native source frames/opposite coefficient data belong to the same witness. ALL20/closure89291/std3/safety/raw PASS.

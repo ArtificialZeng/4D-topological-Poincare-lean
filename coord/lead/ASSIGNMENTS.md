@@ -1,3 +1,11 @@
+# Current ambient control and complement work — 2026-10-24T05:29:32.990838+00:00
+
+- Codex CX-ACTUAL-COMPRESSION-WHOLE-IMAGE-LEDGER ambient continuation AUTHOR_VERIFIED f1bae393e/e34f07300; ALL39/std3/raw/safety. Next direct gap: actual distinguished-meeting control, transverse perturbation and Whitney loops. No full dual or DET claimed.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 original scope, actual Message116 RUNNING on P-N/P-S after specific continuation click and observed source reads/commands. Previous milestone a20ff8a92/e2ca57c3f remains partial; unconditional surjectivity/injectivity not yet supplied.
+- No new model, provider fallback or overlapping writer. All WIP preserved. Original theorem OPEN.
+
+---
+
 # Current actual full-image / complement proof status — 2026-10-24T05:16:46.157119+00:00
 
 - Codex CX-ACTUAL-COMPRESSION-WHOLE-IMAGE-LEDGER AUTHOR_VERIFIED e2a51180a/ccd66b7a0 and strengthened arbitrary thin collar8dd24d408/ff0e488d3; all-owned raw/std3/safety gates passed. Same original sphere/filling, no new completed full dual or DET.
