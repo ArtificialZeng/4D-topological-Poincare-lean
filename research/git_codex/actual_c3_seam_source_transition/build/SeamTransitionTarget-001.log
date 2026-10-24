@@ -1,0 +1,24 @@
+def Poincare4D.ActualC3SeamSourceTransition.seamTransitionTarget : Prop :=
+∀ (m : ℕ),
+  (∀ x ∈ Poincare4D.ActualC3OutsideSeamSource.sourceBox,
+      Poincare4D.ActualC3SeamSourceTransition.inverseMap m (Poincare4D.ActualC3OutsideSeamSource.sourceMap m x) = x) ∧
+    (∀ (z : ℂ),
+        Poincare4D.FiniteKinkPorts.outerRadius m - 1 / 64 < ‖z‖ →
+          ‖z‖ < 9 / 8 * Poincare4D.FiniteKinkPorts.outerRadius m →
+            z.im < 0 →
+              Poincare4D.ActualC3SeamSourceTransition.inverseMap m z ∈ Poincare4D.ActualC3OutsideSeamSource.sourceBox ∧
+                Poincare4D.ActualC3OutsideSeamSource.sourceMap m
+                    (Poincare4D.ActualC3SeamSourceTransition.inverseMap m z) =
+                  z) ∧
+      ∀ x ∈ Poincare4D.ActualC3OutsideSeamSource.sourceBox,
+        x.1 ≠ 0 →
+          ContDiffAt ℝ (↑⊤) (Poincare4D.ActualC3OutsideSeamSource.sourceMap m) x ∧
+            DifferentiableAt ℝ (Poincare4D.ActualC3OutsideSeamSource.sourceMap m) x ∧
+              Function.Injective ⇑(fderiv ℝ (Poincare4D.ActualC3OutsideSeamSource.sourceMap m) x) ∧
+                ContDiffAt ℝ (↑⊤) (Poincare4D.ActualC3SeamSourceTransition.inverseMap m)
+                    (Poincare4D.ActualC3OutsideSeamSource.sourceMap m x) ∧
+                  DifferentiableAt ℝ (Poincare4D.ActualC3SeamSourceTransition.inverseMap m)
+                      (Poincare4D.ActualC3OutsideSeamSource.sourceMap m x) ∧
+                    Function.Injective
+                      ⇑(fderiv ℝ (Poincare4D.ActualC3SeamSourceTransition.inverseMap m)
+                          (Poincare4D.ActualC3OutsideSeamSource.sourceMap m x))
