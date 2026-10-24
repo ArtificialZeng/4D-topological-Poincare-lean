@@ -1,3 +1,12 @@
+# SAME original C3 cap pairing and original boundary orientation — 2026-10-24T09:18:54.080843+00:00
+
+- Earlier assembly5478f334b has independent Claude review3bebe8621/handoffd5d539c42: Q1–Q3 PASS_WITH_SCOPE, no defect. Root f207bd4d5 explicitly restricts the full non-cap ledger to original TRUNCATED source t≤1/4. Native unit8f2e2d618 remains author verified, not silently included in that review.
+- Review correction: SignedPair already entails reflected cap incidences with arbitrary opposing f; finite/generic incidence does not follow. New exact task CL-ACTUAL-C3-PAIRED-CAP-LEDGER df20b1e1b was ACTUALLY sent to existing Claude-Q as Message132; input cleared and running/Working/Stop observed. Git ACK18a48eab9 accepts the correction and task. New exclusive actual_c3_paired_cap_ledger; preserve same witnesses and export cap rank/collar/formulas/null paths/incidence homeomorphism. No new models.
+- Root directly computes the original child-disk boundary derivative and its orientation in the fixed (1,i) basis, with the literal time-zero seam. Exact OriginalBoundaryOrientationTarget created in existing owned actual_original_c3_transverse_assembly; target compilation underway, proof not yet claimed. This identifies an actual source-orientation precursor, not a global smooth structure on doubled Sum.
+- Generic finite cap intersections, remaining full track/ramified cores, embedded framed Whitney disks/DET, infinite Casson/shrinking, actual unconditional cancellation/product/smoothing remain OPEN. No global percentage inferred; full theorem incomplete.
+
+---
+
 # Original C3 retained native coefficient computed — 2026-10-24T09:09:03.527066+00:00
 
 - Root proof8f2e2d618 / handofff5c401cda / freeze2f0cf4d50 strengthens actual assembly5478f334b: the SAME original compact C3/local source chart and SAME sphere retain the entire non-cap incidence ledger, and their literal native derivative matrix has nonzero determinant with computed integer coefficient +1 or -1. Four new final official435 receipts exit0/zero warnings; combined ALL37/private0/generated20/closure89819/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED.
