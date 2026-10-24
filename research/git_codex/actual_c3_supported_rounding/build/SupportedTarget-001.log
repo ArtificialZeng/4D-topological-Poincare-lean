@@ -1,0 +1,26 @@
+def Poincare4D.ActualC3SupportedRounding.supportedRoundingTarget : Prop :=
+ContDiff ℝ (↑⊤) Poincare4D.ActualC3SupportedRounding.chi ∧
+  Continuous Poincare4D.ActualC3SupportedRounding.chi ∧
+    (∀ (t : ℝ), 0 ≤ Poincare4D.ActualC3SupportedRounding.chi t ∧ Poincare4D.ActualC3SupportedRounding.chi t ≤ 1) ∧
+      (∀ (t : ℝ), t ≤ 5 / 64 ∨ 11 / 64 ≤ t → Poincare4D.ActualC3SupportedRounding.chi t = 0) ∧
+        (∀ (t : ℝ), 6 / 64 ≤ t → t ≤ 10 / 64 → Poincare4D.ActualC3SupportedRounding.chi t = 1) ∧
+          IsCompact Poincare4D.ActualC3SupportedRounding.K ∧
+            Poincare4D.ActualC3SupportedRounding.K ⊆ Poincare4D.ActualC3NativeRadiusReadout.readoutRect ∧
+              (1 / 8, 1 / 8) ∈ Poincare4D.ActualC3SupportedRounding.K ∧
+                (∀ (s : ↑unitInterval) (t q : ℝ), |Poincare4D.ActualC3SupportedRounding.beta s t q| ≤ |q|) ∧
+                  Continuous Poincare4D.ActualC3SupportedRounding.H ∧
+                    (∀ (x : ℝ × ℝ),
+                        Poincare4D.ActualC3SupportedRounding.H (0, x) =
+                          Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+                      (∀ (s : ↑unitInterval),
+                          ∀ x ∉ Poincare4D.ActualC3SupportedRounding.K,
+                            Poincare4D.ActualC3SupportedRounding.H (s, x) =
+                              Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+                        ∀ (x : ℝ × ℝ),
+                          6 / 64 ≤ x.1 →
+                            x.1 ≤ 10 / 64 →
+                              Poincare4D.ActualC3SupportedRounding.H (1, x) =
+                                Poincare4D.ActualC3SmoothCrease.creaseMap
+                                  (Poincare4D.ActualC3SmoothCrease.smoothCrease
+                                    Poincare4D.ActualC3SupportedRounding.eps)
+                                  x
