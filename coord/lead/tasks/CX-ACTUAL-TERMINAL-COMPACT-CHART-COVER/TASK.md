@@ -1,0 +1,7 @@
+# CX-ACTUAL-TERMINAL-COMPACT-CHART-COVER
+
+Owner Codex desktop, IN_PROGRESS. Exclusive codex-desk/research/git_codex/actual_terminal_compact_chart_cover/. Claude owns original block-boundary exclusion; do not duplicate it. Same original Freedman p389 terminal circles and positive-band rays; intended consumer is native smooth chart pieces for already-supplied supported arc-annulus isotopy9fa54d4a3.
+
+Freeze an unconditional target: for every original finite sign/k and 0<r<s<1, the WHOLE native annular parameter space loopCircle×I admits a finite compact closed refinement subordinated to the original local/outside/seam interior chart images, with continuous chart coordinates and exact pointwise same-block marking. Include finiteness of canonical chart index. No given cover, replacement annulus or location success premise in final target. Generic intermediate assembly may take location explicitly; final producer must discharge using Claude CL-ACTUAL-TERMINAL-RAY-BLOCK-INTERIOR.
+
+Reuse Mathlib shrinking lemma on compact parameter space, canonical isOpenEmbedding_chartMap and root7f21f0039 original physical ray identities. This does not itself assert differentiability of inverse chart coordinates: physical affine-readout refinement is the next missing precise consumer, followed by native changed-C_j arcs/localization/Stage transport. Full theorem OPEN. Freeze/raw then proof, official4.35 compile/std3/allowned/safety/exactraw, actual receipts and separate proof/handoff commits. No other-scope edits, dependency rebuild, new model, sorry/axiom/unsafe/push.
