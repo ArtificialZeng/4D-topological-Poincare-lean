@@ -1,0 +1,90 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_closed_seam_halfspace_ps
+M.lean:116:44: error: tactic failed, resulting expression contains metavariables
+  Mathlib.Tactic.Linarith.lt_irrefl
+    (Eq.mp
+      (congrArg (fun _a => _a < 0)
+        (Mathlib.Tactic.Ring.of_eq
+          (Mathlib.Tactic.Ring.Common.add_congr
+            (Mathlib.Tactic.Ring.Common.sub_congr
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+              (Mathlib.Tactic.Ring.Common.neg_congr
+                (Mathlib.Tactic.Ring.Common.atom_pf Real.pi rfl
+                  (Eq.mpr
+                    (id
+                      (congrArg (fun _a => Real.pi ^ Nat.rawCast 1 * Nat.rawCast 1 = Real.pi ^ Nat.rawCast 1 * _a)
+                        (Eq.symm rfl)))
+                    (Eq.refl (Real.pi ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                (Mathlib.Tactic.Ring.Common.neg_add
+                  (Mathlib.Tactic.Ring.Common.neg_mul Real.pi (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                      (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.negOfNat 1)))))
+                  Mathlib.Tactic.Ring.Common.neg_zero))
+              (Mathlib.Tactic.Ring.Common.sub_pf
+                (Mathlib.Tactic.Ring.Common.neg_add
+                  (Mathlib.Tactic.Ring.Common.neg_mul Real.pi (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsNat.to_raw_eq
+                      (Mathlib.Meta.NormNum.IsInt.to_isNat
+                        (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                          (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 1))))))
+                  Mathlib.Tactic.Ring.Common.neg_zero)
+                (Mathlib.Tactic.Ring.Common.add_pf_zero_add (Real.pi ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+            (Mathlib.Tactic.Ring.Common.sub_congr
+              (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))
+              (Mathlib.Tactic.Ring.Common.atom_pf Real.pi rfl
+                (Eq.mpr
+                  (id
+                    (congrArg (fun _a => Real.pi ^ Nat.rawCast 1 * Nat.rawCast 1 = Real.pi ^ Nat.rawCast 1 * _a)
+                      (Eq.symm rfl)))
+                  (Eq.refl (Real.pi ^ Nat.rawCast 1 * Nat.rawCast 1))))
+              (Mathlib.Tactic.Ring.Common.sub_pf
+                (Mathlib.Tactic.Ring.Common.neg_add
+                  (Mathlib.Tactic.Ring.Common.neg_mul Real.pi (Nat.rawCast 1)
+                    (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                      (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                        (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                        (Eq.refl (Int.negOfNat 1)))))
+                  Mathlib.Tactic.Ring.Common.neg_zero)
+                (Mathlib.Tactic.Ring.Common.add_pf_zero_add (Real.pi ^ Nat.rawCast 1 * (Int.negOfNat 1).rawCast + 0))))
+            (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+              (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero Real.pi (Nat.rawCast 1)
+                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+              (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+          (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+      (Mathlib.Tactic.Linarith.add_lt_of_le_of_neg (Mathlib.Tactic.Linarith.sub_nonpos_of_le a✝)
+        (Mathlib.Tactic.Linarith.sub_neg_of_lt Real.pi_pos)))
+M.lean:115:26: error: Application type mismatch: The argument
+  le_rfl
+has type
+  ?m.83 ≤ ?m.83
+but is expected to have type
+  0 ∈ Ici 0
+in the application
+  ⟨0, ⋯⟩
+M.lean:198:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+M.lean:199:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+M.lean:200:8: warning: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'Poincare4D.ActualClosedSeamHalfspaceProof.closedSeamHalfspaceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.46GB time=2.8s
