@@ -1,0 +1,7 @@
+# CX-ACTUAL-FINITE-REGULAR-BOUNDARY-ATLAS handoff
+
+Proof `2c4d9ba5df5eb7e8d244f666d3102184c7b0efda`; freezeb121dbdd4 unchanged. AUTHOR_VERIFIED:7final/ALL97/private0/generated43/closure38069/std3/safety/exactRaw/zero warnings. VERIFICATION.json inventory; build/AuditRegularBoundary-002.json final gate. Independent assembled semantics pending.
+
+Import RegularBoundaryMain. Namespace Poincare4D.ActualFiniteRegularBoundaryAtlas. `regularBoundaryAtlasTarget_holds` / `every_boundary_point` cover EVERY original finite physical boundary point (all n) with an actual open halfspace chart, exact boundary law, two closed covering pieces, actual original physical representatives, smooth full-rank extensions and their smooth local inverses. Constructors concave/outer/outside/seam retain original geometry. There is no remaining closed-port alternative. Claude supplier057141356 is consumed by seam.
+
+NEXT: actual overlap finite closed refinement. Claude owns closedReadout finite-affine transition theorem (dispatchb5f0bd04d, actually sentMessage74); root owns the analytic actual coordinate-change construction using inverse0790df73e. Root's PhysicalReadout is literal quotient data, not a compatibility axiom. Do not yet claim full overlap-compatible StagePS, specified framing, GP, controlled infiniteCasson, WhitneyDET, actual unconditional handle cancellation or SAME-W product. Original theorem OPEN.
