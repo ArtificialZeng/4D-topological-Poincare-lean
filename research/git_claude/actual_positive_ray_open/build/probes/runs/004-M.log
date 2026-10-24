@@ -1,0 +1,31 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_positive_ray_open
+M.lean:96:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ⟨timeIn sign _a, hx⟩ = ⟨timeIn sign q, hy⟩
+Error: Application type mismatch: The argument
+  hx
+has type
+  timeIn sign p ∈ ⇑(blockRay sign) ⁻¹' coreCompl sign
+but is expected to have type
+  timeIn sign _a ∈ ⇑(blockRay sign) ⁻¹' coreCompl sign
+in the application
+  ⟨timeIn sign _a, hx⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case refine_1
+n : ℕ
+sign : Fin n → Bool
+p : ↑(PositiveBoundary sign) × ↑PositiveTime
+hx : timeIn sign p ∈ ⇑(blockRay sign) ⁻¹' coreCompl sign
+q : ↑(PositiveBoundary sign) × ↑PositiveTime
+hy : timeIn sign q ∈ ⇑(blockRay sign) ⁻¹' coreCompl sign
+hxy : restricted sign ⟨timeIn sign p, hx⟩ = restricted sign ⟨timeIn sign q, hy⟩
+he : positiveRay sign p = positiveRay sign q
+⊢ ⟨timeIn sign p, hx⟩ = ⟨timeIn sign q, hy⟩
+'Poincare4D.ActualPositiveRayOpenProof.positiveRayOpenTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.40GB time=3.3s
