@@ -1,0 +1,52 @@
+import StageAnnularClearingRaw
+import NormalProductBoundaryMain
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualStageAnnularClearing
+attribute [local instance] ActualFiniteChartRelativeAvoidance.blockTopology
+open Set Metric Topology unitInterval
+open GlobalSelfPlumbing (Plane)
+open DifferentialGeometry.Topology (loopCircle)
+open FiniteBranchingPlumbingTower CassonDesignRealization.ArbitraryTree
+open ActualCorrectedInfiniteCasson ActualFiniteStageMappingCylinder ActualFiniteStageRays
+open ActualTerminalAnnularShadows ActualTerminalNormalProducts ActualNormalProductBoundary
+open ActualNativeAnnularFullDiskNext (fullBand)
+
+/-- The already proved ORIGINAL Stage normal product is exactly the original
+terminal block ray at EVERY original circle/normal/time parameter. No chosen
+replacement normal coordinates or successful comparison is supplied. -/
+theorem originalProduct_eq_block (T : LevelTree) (N : ℕ) (i : TerminalPort T N)
+    (p : loopCircle × NormalDisk T N i) (t : ActualPositiveStageCollar.PositiveTime) :
+    originalProduct T N i (p,t) = stageBlock T N N le_rfl i.1
+      (ActualKinkyBlockMappingCylinder.blockRay (T.sign N i.1)
+        (ActualAttachingCoreNDR.originalPositiveTube (T.sign N i.1) i.2
+          (p.1,⟨p.2,ball_subset_closedBall p.2.property⟩),t.val)) := by
+  let b := ActualAttachingCoreNDR.originalPositiveTube (T.sign N i.1) i.2
+    (p.1,⟨p.2,ball_subset_closedBall p.2.property⟩)
+  let a := positiveToLocal T N N i.1 (Nat.lt_irrefl N) b
+  let idx : BlockIndex T N := ⟨⟨N,Nat.lt_succ_self N⟩,i.1⟩
+  have hbase : (originalProducts T N).tube i p = indexIn T N idx a := by
+    apply Subtype.ext
+    exact (originalProducts T N).marked i p
+  change actualRay T N ((originalProducts T N).tube i p,t.val) = _
+  rw [hbase,actualRay_local]
+  change stageBlock T N N le_rfl i.1 (localRay T N N i.1 (a,t.val)) = _
+  exact congrArg (stageBlock T N N le_rfl i.1)
+    (localRay_positive T N N i.1 (Nat.lt_irrefl N) b t.val)
+
+/-- Full normal-parameter comparison, including BOTH original clock ends and
+any closed subdisk strictly below the original radius. -/
+theorem originalProduct_eq_fullBand (T : LevelTree) (N : ℕ) (i : TerminalPort T N)
+    (r s : I) (hr : 0 < r) (hrs : r < s) (q : loopCircle × I)
+    (w : closedBall (0 : Plane) (ExplicitFiniteGeneratorTubes.radius (T.sign N i.1) i.2))
+    (hw : ‖(w : Plane)‖ < ExplicitFiniteGeneratorTubes.radius (T.sign N i.1) i.2) :
+    originalProduct T N i
+      ((q.1,⟨w,mem_ball_zero_iff.mpr hw⟩),
+        ⟨Icc.convexComb r s q.2,ActualStageBoundaryLayers.clock_ne_zero hr hrs.le q.2⟩) =
+      stageBlock T N N le_rfl i.1 (fullBand (T.sign N i.1) i.2 r s (q,w)) := by
+  exact originalProduct_eq_block T N i _ _
+
+end Poincare4D.ActualStageAnnularClearing
