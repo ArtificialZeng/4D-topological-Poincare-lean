@@ -1,0 +1,16 @@
+RUN mine SideMine.lean exit 0 10.8s CLOSURE 83120 MISSING 0 [] 
+RUN c4 SideC4.lean exit 0 16.5s CLOSURE 51139 MISSING 0 [] 
+RUN final Final.lean exit 0 19.0s CLOSURE 88928 MISSING 0 [] 
+RUN c4 FullC4.lean exit 0 69.6s  
+RUN final ModsCombined.lean exit 0 13.4s sed) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ns
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false` 
+FINAL closure 88928; in a side closure 88920; extra {'owned': 8}; MISMATCH/UNVERIFIED 0 []
+SIDE closures mine 83120 c4 51139
+MODULES byte-different vs mine: ['ActualNativeClusterComparisons', 'ActualWPackage', 'CappedBoundary', 'CappedEndTransfer']; byte-identical 7953
+MODULES byte-different vs c4: ['NativeInteriorCharts']; byte-identical 9352
+MODULES final 9471; mine-closure modules not loaded: 18; c4: 0
+RELOCATED {('c4', 'NativeInteriorCharts', 'CapPairingCompletionCharts'): 24}
+FULL-EXPR c4 NativeInteriorCharts vs CapPairingCompletionCharts (modulo hygiene prefix): 27/27 equal; same names True
+RESULT PASS

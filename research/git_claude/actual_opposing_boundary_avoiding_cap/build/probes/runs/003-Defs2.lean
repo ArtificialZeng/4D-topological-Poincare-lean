@@ -1,0 +1,6 @@
+import OppBoundary
+import FixedCurveCapCore
+open Poincare4D
+#print ManifoldRelativeImmersion.RelativeReplacement
+#print ActualImmersionSelfPairs.NativeSelfTransverse
+#print ActualFiniteTripleExclusion.selfTriples

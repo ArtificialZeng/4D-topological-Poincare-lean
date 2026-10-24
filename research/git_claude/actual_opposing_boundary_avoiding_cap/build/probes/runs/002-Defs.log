@@ -1,0 +1,47 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_opposing_boundary_avoiding_cap
+build/probes/Defs.lean:4:7: error(lean.unknownIdentifier): Unknown constant `ManifoldRelativeCompletion.RelativeReplacement`
+@ActualImmersionSelfPairs.NativeSelfTransverse : {X : Type} →
+  [inst : TopologicalSpace X] → [ChartedSpace (EuclideanHalfSpace 4) X] → (ℂ → X) → Set ℂ → Prop
+@ActualFiniteTripleExclusion.selfTriples : {X : Type} → (ℂ → X) → Set ℂ → Set ActualLocalTripleExclusion.Triple
+@[reducible] def Poincare4D.ActualOriginalC3TransverseAssembly.OriginalExpandedDisk : (T :
+    FiniteBranchingPlumbingTower.LevelTree) →
+  FiniteBranchingPlumbingTower.Vertex T 2 → Set ℂ :=
+fun T w =>
+  Metric.closedBall 0 ((1 + ActualTruncatedThirdCoreIncidence.t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+ThreeStageSmoothAtlas.Incoming.ieSet : (T : FiniteBranchingPlumbingTower.LevelTree) →
+  FiniteBranchingPlumbingTower.Vertex T 1 → Set (ThreeStageMeridian.ThreeStageLowSpineComplement T)
+build/probes/Defs.lean:9:8: error(lean.unknownIdentifier): Unknown identifier `ThreeStageSmoothAtlas.Incoming.lChartedSpace`
+build/probes/Defs.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `ThreeStageSmoothAtlas.Incoming.lIsManifold`
+ManifoldRelativeImmersion.JFour : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4)) (EuclideanHalfSpace 4)
+ManifoldRelativeImmersion.IPlane : ModelWithCorners ℝ ℂ ℂ
+def Poincare4D.ActualOriginalOpposingBoundaryCurve.opposingBoundaryCurveTarget : Prop :=
+∀ (T : FiniteBranchingPlumbingTower.LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2),
+  ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w =
+      Metric.closedBall 0 (ActualOriginalOpposingBoundaryCurve.boundaryRadius T w) ∧
+    0 < ActualOriginalOpposingBoundaryCurve.boundaryRadius T w ∧
+      ‖↑(ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+                (ActualOriginalC3TransverseAssembly.originalHit T w))‖ <
+          ActualOriginalOpposingBoundaryCurve.boundaryRadius T w ∧
+        ∀ (g : ℂ → ↑(ThreeStageSmoothAtlas.Incoming.ieSet T ((T.children 1) w).fst)),
+          ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) g →
+            ContMDiff (modelWithCornersSelf ℝ ℝ) ManifoldRelativeImmersion.JFour (↑⊤)
+                (ActualOriginalOpposingBoundaryCurve.boundaryCurve T w g) ∧
+              ActualOriginalOpposingBoundaryCurve.boundaryCurve T w g '' Set.Icc 0 (2 * Real.pi) =
+                  g '' Metric.sphere 0 (ActualOriginalOpposingBoundaryCurve.boundaryRadius T w) ∧
+                IsCompact (g '' Metric.sphere 0 (ActualOriginalOpposingBoundaryCurve.boundaryRadius T w)) ∧
+                  IsClosed (g '' Metric.sphere 0 (ActualOriginalOpposingBoundaryCurve.boundaryRadius T w)) ∧
+                    (ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+                        (ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT
+                          ((T.children 1) w).snd)
+                        (ActualThirdCoreTrack.crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                        (-(ActualThirdCoreTrack.crossingAngles
+                              (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)
+                        (fun y => g ↑y)
+                        (ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+                          (ActualOriginalC3TransverseAssembly.originalHit T w)) →
+                      Disjoint (g '' Metric.sphere 0 (ActualOriginalOpposingBoundaryCurve.boundaryRadius T w))
+                        (↑(ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT
+                                ((T.children 1) w).snd).toPartialEquiv ''
+                          ActualOriginalTorusCompactIncidence.unitTorus))
+### exit=1 reason=None peak=4.29GB time=14.5s

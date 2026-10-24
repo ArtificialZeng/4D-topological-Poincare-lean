@@ -1,0 +1,13 @@
+import OppBoundary
+import FixedCurveCapCore
+open Poincare4D
+#print ManifoldRelativeCompletion.RelativeReplacement
+#check @ActualImmersionSelfPairs.NativeSelfTransverse
+#check @ActualFiniteTripleExclusion.selfTriples
+#print ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+#check @ThreeStageSmoothAtlas.Incoming.ieSet
+#check @ThreeStageSmoothAtlas.Incoming.lChartedSpace
+#check @ThreeStageSmoothAtlas.Incoming.lIsManifold
+#check @ManifoldRelativeImmersion.JFour
+#check @ManifoldRelativeImmersion.IPlane
+#print Poincare4D.ActualOriginalOpposingBoundaryCurve.opposingBoundaryCurveTarget
