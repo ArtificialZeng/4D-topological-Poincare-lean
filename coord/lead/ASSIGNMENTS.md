@@ -1,3 +1,11 @@
+# Current corrected retained-hit and complement work — 2026-10-24T06:15:47.136294+00:00
+
+- Codex CX-ACTUAL-PHASE-LIFT-COMPRESSION-REPAIR: AUTHOR_VERIFIED91cd0734a/e9d3a9ae2, corrected full-imagef05cfe05a and transition exclusion33ccce562 closed. Earlier native/image independent review82d23e23b PASS_WITH_SCOPE; newest two continuations await milestone semantics. Exclusive actual_phase_lift_compression_repair. Next true gap: same original opposing normal disk/surface, transverse sign and group-labelled Whitney-loop ledger.
+- Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1: surjectivity AUTHOR_VERIFIED16cd1c460/b0e605aeb. Existing Message118 ACTUALLY running exact injectivity continuation after review82d23e23b/e947fb02e; ACK/source/commands observed. Same exclusive actual_low_spine_complement_pi1; no duplicate author.
+- Preserve all WIP/history/provider limits. No new model/account fallback. Original theorem OPEN.
+
+---
+
 # Current two-lift repair / complement work — 2026-10-24T05:48:39.836600+00:00
 
 - Codex CX-ACTUAL-PHASE-LIFT-COMPRESSION-REPAIR AUTHOR_VERIFIED b8a6b52f0/cbaea9890, exact native target closed. Full dual-class and corrected full-incidence consumers still open; independent semantic review pending. Do not promote the historical single-phase model (proved nullhomotopic398996d62) to an algebraic dual.

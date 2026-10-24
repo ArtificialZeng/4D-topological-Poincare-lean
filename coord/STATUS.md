@@ -1,3 +1,15 @@
+# Corrected sphere retained hit and actual complement surjectivity — 2026-10-24T06:15:47.136294+00:00
+
+Codex proof91cd0734a / handoffe9d3a9ae2 closes twoLiftUniqueOppositeTorusTarget_holds: from original inputs, ONE corrected native smooth immersed sphere, arbitrary collar bound and SAME signed nonempty deep caps; EVERY original opposite-phase torus point chart(u,-beta) has exactly ONE preimage outside those caps. No uniqueness inside caps or embedded sphere claimed. Four final unique receipts official435 exit0/zero warnings; combined ALL58/private0/generated13/closure89447/std3/raw/safety PASS. Earlier corrected full-image/signed-incidence f05cfe05a and actual transition exclusion33ccce562 are also closed. Native source cylinder reused unchanged, not reproved.
+
+Independent Claude review82d23e23b / handoffe947fb02e gives PASS_WITH_SCOPE to nullity diagnostic398996d62, native repairb8a6b52f0 and whole-image/incidencef05cfe05a; no defect found. New window/unique continuation is author verified, not yet independently accepted. Compact opposing-piece sphere is chosen AFTER that piece; never identify existential witnesses from separate applications. The historical old-model nullity remains a defect of our formula, not a disproof of Freedman.
+
+Claude-Q proof16cd1c460 / handoffb0e605aeb actually closes lowSpineSurjectivityTarget_holds at EVERY basepoint with no supplied successful input, author ALL214/std3. Injectivity and full Lemma4.1 are still OPEN. Existing Message118 ACTUALLY resumed exact CollarInjObligation after the bounded review: ACKd98e37da5 and source/command activity observed; UI Working, no permission wait. No duplicate/provider-limited model started.
+
+Next root work: actual transverse normal-disk/opposing-surface localization and distinguished sign, finite/group-labelled intersections and Whitney loops on this SAME sphere. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET, unconditional actual handle cancellation/product and smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred.
+
+---
+
 # Single-phase model defect and verified two-lift construction repair — 2026-10-24T05:48:39.836600+00:00
 
 Root diagnostic398996d62 proves the historical roundedCompressionMap is nullhomotopic, including the original-data producer. Its local smooth/rank/sign/incidence facts remain true, but they do not certify the desired algebraic-dual class. This is our model defect, not a counterexample to Freedman. Historical files and all WIP preserved.
