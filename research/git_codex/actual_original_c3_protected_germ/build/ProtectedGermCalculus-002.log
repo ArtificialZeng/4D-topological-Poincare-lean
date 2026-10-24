@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_c3_protected_germ/source/ProtectedGermCalculus.lean:62:16: error(lean.invalidField): Invalid field `contMDiffAt`: The environment does not contain `PartialDiffeomorph.contMDiffAt`, so it is not possible to project the field `contMDiffAt` from an expression
+  c
+of type
+  PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_original_c3_protected_germ/source/ProtectedGermCalculus.lean:57:91: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+negative : Bool
+e : OpenPartialHomeomorph (ℝ × ℝ) ℂ
+he : ContDiffOn ℝ ∞ (↑e) e.source
+hs : ContDiffOn ℝ ∞ (↑e.symm) e.target
+z : ℂ
+hz : z ∈ e.target
+ht : -1 < (↑e.symm z).1
+hc : markedTrack negative (↑e.symm z) ∈ c.source
+hsm : ContDiffAt ℝ ∞ (↑e.symm) z
+hm : ContDiffAt ℝ ∞ (markedTrack negative) (↑e.symm z)
+hm' : ContMDiffAt 𝓘(ℝ, ℝ × ℝ) ICoord ∞ (markedTrack negative) (↑e.symm z)
+hs' : ContMDiffAt IPlane 𝓘(ℝ, ℝ × ℝ) ∞ (↑e.symm) z
+⊢ ContMDiffAt IPlane JFour ∞ (fun a => ↑c.toPartialEquiv (markedTrack negative (↑e.symm a))) z ∧
+    Injective ⇑((mfderiv% fun a => ↑c.toPartialEquiv (markedTrack negative (↑e.symm a))) z)
