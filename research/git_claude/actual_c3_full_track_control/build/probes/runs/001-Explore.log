@@ -1,0 +1,29 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_full_track_control
+def Poincare4D.NativeImmersedCap.annulus : ℝ → Set CoreReembedding.WhitneyGeneralPosition.Ambient :=
+fun ε => {p | |‖p.1‖ - 1| < ε ∧ |‖p.2‖ - 1| < ε}
+ActualIncomingNativeCutNextSpec.incoming_marked_chart_annulus : ∀ (T : LevelTree)
+  (hT : CoreCassonTarget.NoTerminalVertices T) (v : Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+  NativeImmersedCap.annulus (TorusNeighborhood.collarWidth / 2) ⊆
+    (ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j).source
+ActualIncomingNativeCutNextSpec.incoming_marked_chart_unit : ∀ (T : LevelTree)
+  (hT : CoreCassonTarget.NoTerminalVertices T) (v : Vertex T 1) (j : Fin (T.kinkCount 1 v)) (z β : Circle),
+  ThreeStageSmoothAtlas.Incoming.fVal T v
+      (↑(ThreeStageSmoothAtlas.Incoming.ieMarkedChart T v hT j).toPartialEquiv (↑z, ↑β)) =
+    TorusNeighborhood.innerTorPoint T v j (z, β)
+ThreeStageSmoothAtlas.Incoming.fVal : (T : LevelTree) →
+  (v : Vertex T 1) →
+    ↑(ThreeStageSmoothAtlas.Incoming.ieSet T v) → CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T
+@[reducible] def Poincare4D.ThreeStageSmoothAtlas.Incoming.fVal : (T : LevelTree) →
+  (v : Vertex T 1) →
+    ↑(ThreeStageSmoothAtlas.Incoming.ieSet T v) →
+      CassonDesignRealization.ArbitraryTree.InfiniteCorrected.BlockUnion T :=
+fun T v x => ↑↑x
+def Poincare4D.ThreeStageSmoothAtlas.Incoming.ieSet : (T : LevelTree) →
+  Vertex T 1 → Set (ThreeStageMeridian.ThreeStageLowSpineComplement T) :=
+fun T v => ThreeStageSmoothAtlas.saSet T v ∪ {x | ∃ n p, ↑x = ThreeStageSmoothAtlas.Incoming.nMap0 T v n p}
+ActualTruncatedThirdCoreIncidence.continuous_thirdCoreTrack : ∀ (T : LevelTree) (w : Vertex T 2),
+  Continuous fun p => ActualThirdCoreTrack.thirdCoreTrack T w p.1 p.2
+TorusNeighborhood.collarWidth : ℝ
+def Poincare4D.TorusNeighborhood.collarWidth : ℝ :=
+1 / 32
+### exit=0 reason=None peak=4.03GB time=15.2s
