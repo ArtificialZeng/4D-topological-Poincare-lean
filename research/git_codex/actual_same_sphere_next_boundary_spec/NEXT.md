@@ -2,6 +2,8 @@
 
 Task `CX-RESUME-SAME-SPHERE-NEXT-BOUNDARY-SPEC`, contract integration `48b93da9eaf22eb17e050bf0538ffa3ab8a66cc3`. This is bounded specification/dependency work. **No new mathematical theorem is proved, and no completion percentage changes.**
 
+Follow-up requested by root: [IMMERSION_ROUTE.md](IMMERSION_ROUTE.md) inspects a different upstream consumer—replace the literal continuous C3 by a genuine smooth immersed disk while retaining its unique transverse torus germ. It identifies exact reusable finite smoothing/rank machinery, the missing compact/open-control and independent-rank-set adapters, and the still separate attaching-boundary requirement. It does not invalidate or silently transfer the SAME-map ledger below.
+
 ## Decision for the next dispatch
 
 The next substantive gap is **relative separation of the actual coincident cap copies, with control of the ORIGINAL C3 image at the affected intersections and a complete new intersection ledger**. It is not another source-arc existence theorem or another opposite-sign matrix calculation.
