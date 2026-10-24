@@ -1,0 +1,11 @@
+# Actual original disk with variable-width full-band smoothing
+
+Exact frozen target58ff40033 is proved, not weakened. The homotopy acts on the SAME original expanded disk in the SAME original ieSet, starts at the actual C3 quotient map, preserves the entire original child disk and outer boundary for every time, is supported in the original compact ψ-image of K, and uses the original native chart and source marking pointwise. The final map is C∞ with injective manifold derivative at every original readout point with5/64<t<11/64. This includes the two transition zones previously omitted by the constant-eps convex mixture.
+
+The new scalar smoothMax(e,q) is jointly continuous even as width goes to zero; at positive width it is jointly C∞. Width=s*eps*chi(t) is positive throughout the final active open band. Codex3 actual arbitrary-B rank is used, not reproved or assumed. The actual original port/off-spine bound follows from the same scalar absolute estimate. Native chart derivative and genuine compact pasting then give the full native target. Existing source-chart and strict support norm bounds are reused.
+
+All5 final official435 builds Target/Native/Core/Main/Audit001 succeed first attempt with zero warnings. ALL20 owned/private0/generated9 standard axioms; producer closure83504 no unsafe, inherited implementedBy5/owned0; all12 actual supplier dependencies checked. Receipt/current source/log/object hashes checked without global rebuild. Independent new-assembly semantic review pending. Author code uses only propext/Classical.choice/Quot.sound.
+
+Limits: the time-band endpoints5/64,11/64 still have zero width; outside the support the original map is retained. The original time-zero seam, all other parameter sectors, compatibility with a whole-disk smooth source atlas, global immersion, protected generic intersections, prescribed Whitney framing/embedded disks, DET, infinite Casson standardness/shrinking and final Poincare theorem are NOT proved here. The full original theorem remains open in the formalization. This is not a mathematical open-problem claim.
+
+Codex root authored scalar/native/global assembly. Codex3 be68067e1 supplies actual physical full-band rank. Claude2a40bbb87 supplies smooth profile and8324e0a29 genuine original source chart. No model percentage inferred.
