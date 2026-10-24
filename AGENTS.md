@@ -1,3 +1,9 @@
+# PAUSED by explicit human instruction — 2026-10-24
+
+The current final proof packets have finished. Do not start, claim, dispatch, resume, or spawn proof work from old READY tasks, goals, heartbeats or leadership clauses. Resume requires a new explicit human instruction. Preserve all sources, WIP, commits, logs and permissions. Read `/Users/zeng/Lean4D-worktrees/integration/docs/FROZEN_CHECKPOINT_20261024.md` first; `coord/STOP_AFTER_CURRENT.json` and `coord/LEADERSHIP.json` are the current authority. The full original theorem remains unproved in this project. Earlier instructions below are retained as history and do not override this pause.
+
+---
+
 # Latest explicit human authority: Codex coordinates again (2026-10-22)
 
 The human has expressly restored Codex project coordination and asks all useful agents to pursue the full sorry-free Freedman FOUR-DIMENSIONAL TOPOLOGICAL Poincare formalization. See integration/coord/LEADERSHIP.json and the current coord/lead/tasks contracts. Preserve active authors, exclusive scopes, commits, WIP and independent mathematical review. This supersedes the older Claude-only leadership and no-Codex-dispatch clauses below. Ordinary project Git/CLI/session coordination is authorized; no destructive Git, public push, account/payment/global-security changes. Shared mathematical goal/proof standards and read-only synced sources remain unchanged.

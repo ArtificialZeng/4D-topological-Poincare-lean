@@ -1,3 +1,9 @@
+# PAUSED by explicit human instruction — 2026-10-24
+
+The current final proof packets have finished. Do not start, claim, dispatch, resume, or spawn proof work from old READY tasks, goals, heartbeats or leadership clauses. Resume requires a new explicit human instruction. Preserve all sources, WIP, commits, logs and permissions. Read `/Users/zeng/Lean4D-worktrees/integration/docs/FROZEN_CHECKPOINT_20261024.md` first; `coord/STOP_AFTER_CURRENT.json` and `coord/LEADERSHIP.json` are the current authority. The full original theorem remains unproved in this project. Earlier instructions below are retained as history and do not override this pause.
+
+---
+
 # Freedman 4D Lean：当前唯一快速入口
 
 @/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md

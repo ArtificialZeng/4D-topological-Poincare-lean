@@ -1,3 +1,886 @@
+# 已暂停并冻结最后一轮 — 2026-10-24
+
+用户明确要求停止，等待未来模型。不得从下方旧记录恢复任务或启动模型。入口：`docs/FROZEN_CHECKPOINT_20261024.md`；控制：`coord/STOP_AFTER_CURRENT.json`。
+
+- Codex 最后证明 `c2c567daf`，交接 `ce0899257`，已结束。
+- Claude 最后证明 `d0f565b1d`（第一阶段 `7dddb35fb`），交接 `c4b91ed01`，已明确回复停止；未领取后继。
+- DeepSeek 无新调用；现有源码、计数、历史任务状态保持。
+- App heartbeat 已 PAUSED；本地 launchd 调度已 disable/bootout，配置保留；scheduler enabled=false、jobs=0。
+- 作者编译收据与当前源/日志/对象绑定已核对；未重复全库编译，未将作者候选升级为独立语义验收。
+- 原题未完成；只恢复明确人类授权之后的新契约。
+
+以下全部为历史记录，不代表活跃作者或当前派单。
+
+---
+
+# Genuine disk native chart and child interior germs — 2026-10-24T10:06:48.503783+00:00
+
+- Root proofc2c567daf/handoffce0899257/freeze9f96c67bd: same genuine glued C3 disk map and source chart, original positive determinant, native retained transversality and incidence. 4final435/zero warnings; cumulative ALL100/private0/generated36/closure89887/std3/safety/exact raw. AUTHOR_VERIFIED, independent new semantics pending. Not global smooth immersion.
+- Claude-Q proof2c2d671b8/handoffa09ddf691/freeze4e8debe71: every original child-core interior native smooth immersed germ, including kink branches and port transition. 4author435/zero warnings/ALL20/std3. Root read Main/report; no duplicate daily rebuild/independent acceptance claim.
+- Successor CL-ACTUAL-C3-CORNER-FORMULA510c6e18c ACTUALLY_SENT Message138, input empty/Working, GitACKf57b85ab7; actual radial/polar/coefficient reads and new environment. Exclusive claude-q actual_c3_corner_formula. Compute original positive SDR on BOTH sides r=1/8 before any global C∞ claim. A suspected parameter corner is not a counterexample to Freedman; native/global/rounding consequences require proof.
+- Original theorem remains OPEN. Global cylinder/seam, finite generic incidence, prescribed embedded Whitney/DET, infinite Casson/shrinking, unconditional cancellation/SAME-W properproduct remain. Progress report docs/PROGRESS_REPORT_20261024_1805.md; old53/82-10-8 retired, no reliable replacement total. No new models/provider fallback or WIP cleanup.
+
+---
+
+# Original C3 genuine disk source and full-track control — 2026-10-24T09:49:42.168403+00:00
+
+- Root proof388a16cf3 / handoff5d4b24c4f (freezes6f7be4356,77c4d3238) supplies the actual closed disk obtained by gluing the original child disk to its original t≤1/4 cylinder. Explicit quotient map, exact original time-zero seam, continuous descent keeping BOTH parameterized pieces and whole image, original retained-point uniqueness and original single-torus incidence. Same-sphere non-cap ledger transports without choosing a new sphere. Six final435 receipts exit0/zero warnings; ALL88/private0/generated30/closure89871/std3/safety/raw types. AUTHOR_VERIFIED, independent semantics pending. Not a proof of global smooth immersed C3.
+- Claude-Q proof342c0b82e / handoffb80324f47 (freeze35ae13712) closes the actual full-track tail[1/4,1] annulus avoidance in ORIGINAL BlockUnion (endpoint included), then SAME sphere outside-caps tail avoidance, retaining the entire paired-cap target. Five author435 receipts exit0/zero warnings; ALL22/std3/closure90924/retention. Root read Main/report, no duplicate daily build or independent-acceptance claim.
+- Successor CL-ACTUAL-CHILD-CORE-NATIVE-GERMS f2711516f was ACTUALLY sent in existing Message136, input empty/Working verified, GitACKb8cb67cde, freeze4e8debe71/Target001 exit0; real ChildCoreBlock.lean/probe activity. Exclusive claude-q actual_child_core_native_germs. All original interior points including kink branches/port boundaries, no successful smoothness/rank premise. Root owns source gluing/local chart transport. No new models/provider fallback.
+- OPEN: global smooth oriented seam/cylinder, finite generic cap intersections and other ramified cores, prescribed embedded framed Whitney disks/DET, infinite Casson/controlled shrinking, actual unconditional cancellation/product/smoothing. Full original theorem OPEN. No defensible overall percentage increment inferred. Formalization difficulty or defects in our chosen intermediate model are not evidence disproving Freedman.
+
+---
+
+# Original source orientation and SAME C3 paired-cap ledger closed — 2026-10-24T09:29:16.945925+00:00
+
+- Codex proof37b7c8145 (freeze8ae6f8481) computes the ORIGINAL child-circle derivative γ′=ω i γ with ω>0 and det[γ,γ′]=ωR²>0, plus literal time-zero C3/core seam. Proof61aaf4c9f (freeze4c6aca1f5) computes actual outward collar F(t,r)=(1+t)γ(r), positive determinant (1+t)ωR² for t>-1 and exact norm/boundary restriction. Handofffd0b86355. Eight final435 receipts exit0/zero warnings across both continuations; final cumulative ALL64/private0/generated25/closure89847/std3/safety/exact raw PASS. AUTHOR_VERIFIED, independent semantics pending. No global oriented smooth seam inferred.
+- Claude-Q proofe68dc8c79/handofff6589ed31/freeze132a82f2a closes the SAME original truncated-C3 cap ledger: actual cap rank/collar/two formulas, CapPairPathsNull, fixed-point-free reflection pairing and source-parameter-preserving cap-incidence homeomorphism; old native unit/ledger retained. Four author435 receipts exit0/zero warnings, ALL16/std3/closure90918/retention. Root read Main/report and observed receipts, no duplicate daily build or claim of completed independent semantics.
+- Immediate successor CL-ACTUAL-C3-FULL-TRACK-CONTROL specified80467249c and ACTUALLY sent in existing Message134; empty composer/new running verified; GitACK3e81ad6bb. Exact original tail [1/4,1] compact image in BlockUnion, uniform annulus avoidance and SAME-sphere tail consumer. Exclusive actual_c3_full_track_control; no new model/provider fallback.
+- Remaining: global oriented seam, generic finite cap positioning, other ramified cores, prescribed embedded framed Whitney disks/DET, infinite Casson/controlled shrinking, actual unconditional handle cancellation/product/smoothing. Original theorem OPEN; no defensible percentage increment from module count. These engineering gaps are not evidence against Freedman's theorem.
+
+---
+
+# SAME original C3 cap pairing and original boundary orientation — 2026-10-24T09:18:54.080843+00:00
+
+- Earlier assembly5478f334b has independent Claude review3bebe8621/handoffd5d539c42: Q1–Q3 PASS_WITH_SCOPE, no defect. Root f207bd4d5 explicitly restricts the full non-cap ledger to original TRUNCATED source t≤1/4. Native unit8f2e2d618 remains author verified, not silently included in that review.
+- Review correction: SignedPair already entails reflected cap incidences with arbitrary opposing f; finite/generic incidence does not follow. New exact task CL-ACTUAL-C3-PAIRED-CAP-LEDGER df20b1e1b was ACTUALLY sent to existing Claude-Q as Message132; input cleared and running/Working/Stop observed. Git ACK18a48eab9 accepts the correction and task. New exclusive actual_c3_paired_cap_ledger; preserve same witnesses and export cap rank/collar/formulas/null paths/incidence homeomorphism. No new models.
+- Root directly computes the original child-disk boundary derivative and its orientation in the fixed (1,i) basis, with the literal time-zero seam. Exact OriginalBoundaryOrientationTarget created in existing owned actual_original_c3_transverse_assembly; target compilation underway, proof not yet claimed. This identifies an actual source-orientation precursor, not a global smooth structure on doubled Sum.
+- Generic finite cap intersections, remaining full track/ramified cores, embedded framed Whitney disks/DET, infinite Casson/shrinking, actual unconditional cancellation/product/smoothing remain OPEN. No global percentage inferred; full theorem incomplete.
+
+---
+
+# Original C3 retained native coefficient computed — 2026-10-24T09:09:03.527066+00:00
+
+- Root proof8f2e2d618 / handofff5c401cda / freeze2f0cf4d50 strengthens actual assembly5478f334b: the SAME original compact C3/local source chart and SAME sphere retain the entire non-cap incidence ledger, and their literal native derivative matrix has nonzero determinant with computed integer coefficient +1 or -1. Four new final official435 receipts exit0/zero warnings; combined ALL37/private0/generated20/closure89819/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED.
+- This computes the coefficient in native pointwise coordinates. Prescribed outward/source/global ambient orientation matching remains explicit; no framing, generic finite intersection, algebraic dual package or DET claim.
+- Claude-Q exact bounded assembly review actually started in existing Message130 (sent, input cleared, Working observed), GitACKc97b82055. Actual six source/receipt/native supplier/nonvacuity reads observed, no permission wait. Review scope is earlier5478f334b; new unit strengthening is not silently labelled reviewed. Previous genuine local chart ec1455a02 and canonical incidence2a5a5f3eb remain consumed.
+- Continue actual orientation/controlled generic pairing then framed Whitney/DET. Infinite Casson/controlled shrinking, unconditional actual handle cancellation/product/smoothing remain OPEN. No global percentage increase inferred. No new model/provider fallback; all WIP preserved.
+
+---
+
+# SAME original compact C3 native transverse assembly — 2026-10-24T08:59:41.226524+00:00
+
+- Codex proof `5478f334b` / handoff `091a914e4`, freeze383ba1279: originalC3TransverseAssemblyTarget_holds closes the SAME literal compact truncC3Map, actual local source chart/germ, native compression sphere transversality and full non-cap incidence ledger. Six final435 receipts exit0/zero warnings; ALL24/private0/generated13/closure89722/std3/safety/exact literal raw PASS. AUTHOR_VERIFIED, new independent semantics pending.
+- Claude-Q proof ec1455a02 gives actual original local source OpenPartialHomeomorph; proof2a5a5f3eb supplies canonical single-torus incidence for the specified truncC3Map; combined handoff93b1874ed. Both actually consumed in root5478f334b. Existing session visibly finished; no permission wait. No source-map substitution or new global smooth structure on the compact Sum.
+- Next bounded milestone review CL-ACTUAL-ORIGINAL-C3-ASSEMBLY-REVIEW specified for the existing Claude-Q session; delivery/ACK pending at this write. Root continues original oriented retained unit coefficient. No new model/provider fallback or unchanged supplier recompile.
+- OPEN: prescribed original orientation/unit sign; controlled finite generic cap perturbation; other ramified cores/global seam semantics; prescribed embedded Whitney disks/DET; infinite Casson/controlled shrinking; unconditional actual cancellation/product/smoothing. Full original theorem incomplete; no percentage increase inferred.
+
+---
+
+# Original C3 native torus-track transversality closed — 2026-10-24T08:41:16.335278+00:00
+
+- Codex proof ed153414f / handoff536588294, target0c00acd6e: `ActualThirdCoreTrack.thirdCoreNativeTarget_holds` supplies native differentiability, actual torus/track tangent direct-sum equivalence in the SAME original ieMarkedChart, and pointwise ORIGINAL quotient equality on an OPEN parameter neighbourhood. Six final official435 receipts zero warnings; ALL55/private0/generated28/closure83419/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED; independent new assembly semantics pending.
+- The original marking is additive and used literally. Native transversality is proved from actual angular/radial derivatives and the actual chart inverse; no successful transverse input. This is still a LOCAL native parametrization, not a smooth structure on the entire compact Sum source or an oriented coefficient.
+- Claude-Q proof5f3988c1a / report42818f437 / handofff5177dbe8 closes BOTH frozen compact original C3-incidence and actual same-map sphere ledger targets. Author ALL49/std3; no footprint or desired incidence input. Original child core + track up to1/4, continuous into SAME ieSet, literal seam, actual unique hit. Independent new assembly semantics pending. Sum seam remains doubled, not a global manifold.
+- Exact nonconflicting successor CL-ACTUAL-C3-LOCAL-SOURCE-CHART, shared7f4e72887, actually sent to existing session as Message126; input cleared, Working/Stop observed. GitACK5d7e504ae; freeze654581fe0, official Target001 exit0 at08:37:16Z; actual new source/probes observed. Constructs original source local OpenPartialHomeomorph and same truncC3Map consumer. Target compilation is not its proof. No duplicate/new model/provider fallback.
+- Next root consumer: same local-source/native map transport and oriented unit, then controlled actual generic finite intersections and prescribed Whitney data. Infinite Casson/controlled shrinking/DET, unconditional actual handle cancellation/product and smoothing remain OPEN. No global percent change inferred; full original theorem incomplete.
+
+---
+
+# Original C3 moving-source radial derivative proved — 2026-10-24T08:20:36.231935+00:00
+
+- Codex proof2d055245d / handoffb9c172546 / freezee670652ac closes `ActualThirdCoreTrack.thirdCoreRadialTarget_holds`: for the literal original attachment circle parameter over an open radius interval, the actual SDR/quotient track has radii((1-t)/8,(1+t)r-t/4). Its computed radial derivative is bijective for t>-1, and r=7/36 is the SAME earlier crossingSource. Six final official435 receipts zero warnings; ALL54/private0/generated27/closure38547/std3/safety/exact-frozen-raw PASS. AUTHOR_VERIFIED, independent new-continuation semantics pending.
+- This is a real moving-original-source computation, not a substituted radial disk. It still needs transport through the SAME native marked chart/source chart before claiming native torus/extended-C3 transversality. Important existing marking: annulusMark uses ADDITIVE offsets norm(p)-1, so use(1+R1-7/64,1+R2-3/16), NOT division by physical radii. Compact extended C3, unit sign, other ramified pieces, perturbed framed Whitney disks/DET remain open.
+- Claude review39d951e87 / handoff0a0d90fbe: earlier cbcec10a7/509f08e1e Q1–Q3 PASS_WITH_SCOPE, no defect; Q4 original C3 OPEN with exact elaborated producer. Does not review new radial proof,724f track or4cd paired loops. No same-model consensus substitutes for kernel proof or independent source semantics.
+- Exact nonconflicting successor CL-ACTUAL-TRUNCATED-C3-INCIDENCE committed69edef73b, actually sent in existing session Message124/input cleared/Working/Stop; actual GitACK7b620ac9e. New TruncatedC3Target.lean and TargetProbe written; official TruncatedC3Target001 exit0 observed. Target compilation is NOT its proof. Claude owns compact original disk+truncated-track map in SAME ieSet plus OriginalSingleTorusIncidence; root owns local native derivative transport. No duplicate/new model or provider fallback.
+- Original theorem OPEN. This formalization difficulty and our earlier single-phase model defect are not evidence against Freedman's theorem. Literature PRT2006.05209v3 (2025) repairs the FQ geometric-dual construction gap; it does not refute the topological Poincare conclusion. No percentage increase inferred. Report: codex-desk/research/git_codex/actual_phase_lift_compression_repair/THIRD_CORE_RADIAL_REPORT.md.
+
+---
+
+# Original C3 attachment-track torus incidence proved — 2026-10-24T08:01:18.216277+00:00
+
+- Codex proof724f370fc / handofff88321fbe (freeze d3cfa6719) closes `ActualThirdCoreTrack.thirdCoreTrackTarget_holds`: the literal original parent-to-depth-two attachment track meets the SAME innerTorPoint iff time=1/8, original child-circle source=crossingSource, and phases=original facePuncture. Explicit hit supplied, no successful intersection premise. Boundary precursor radius7/36 derived under the original SDR. Six final435 receipts zero warnings; ALL46/private0/generated17/closure81245/std3/safety/exact frozen raw PASS. AUTHOR_VERIFIED; independent semantics pending.
+- This supplies actual C3 TRACK incidence, not the complete compact extended-core map, native transverse tangent/unit coefficient, control of other ramified core pieces, generic perturbed framed Whitney disks or DET. These are exact next consumers. Original full theorem OPEN; no percentage increase inferred from new modules.
+- Claude-Q existing bounded opposing review remains active. Observed3/4 existing read-only reviewers done, one running; no permission wait. Git progress pointer05fc4cf4b actually sent through the SAME session as Message122, input cleared and new Working/Stop observed. Request was to incorporate the newly proved track for Q4 and finish the existing report without additional models or repeated review. No independent acceptance inferred from preliminary summaries. Earlier actual complement pi1 proof17558d6d8 remains author verified.
+- All WIP/history and live authors preserved; no new provider-limited Codex worker or account fallback. Reports: codex-desk/research/git_codex/actual_phase_lift_compression_repair/THIRD_CORE_REPORT.md and THIRD_CORE_VERIFICATION.json.
+
+---
+
+# Actual paired-cap loops closed; original complement pi1 closed by author — 2026-10-24T07:37:34.630331+00:00
+
+- Codex proof4cd24e9cf / handoff f4b14dd24 closes original-data twoLiftWhitneyLoopTarget (freeze445fa7f57) and SAME opposing-sphere strengthening twoLiftOpposingWhitneyTarget (freezea87fedb13). Every source path q -> capReflect q for a closed deep-cap point maps to a null loop in the SAME ieSet. Explicit lower/reflected-upper lifts, original torus longitude nullity and source-sphere simple connectivity supply the proof. ONE witness also retains complete opposing incidence, native transversality and signed caps. Ten final official435 receipts zero warnings; ALL195/private0/generated61/closure90662/std3/raw/safety PASS. Author verified, independent semantics pending.
+- This does NOT construct embedded framed Whitney disks or perturb coincident caps to finite generic position. Original C3 input instantiation, unit sign, controlled perturbation/group labels, infinite Casson/shrinking/DET, actual unconditional cancellation/product/smoothing remain OPEN. No overall percentage increase inferred.
+- Claude-Q proof17558d6d8 / report83d3233ed / handoff2d1df27fb closes its EXACT frozen lowSpineComplementPi1Target at every basepoint (original T3-C12 -> T3-C1 actual inclusion), including injectivity and nonemptiness. Author evidence14 official435 receipts zero warnings, ALL388/std3; independent semantic acceptance pending. No free basis, reembedding4.2-5.1 or DET claimed.
+- Existing Claude session actually started Message120 on bounded root opposing/transverse milestone review and original C3 exact-input identification under shared0fd4a1237; input cleared, Working observed, Git ACK738d87a37. No new model, duplicate writer or provider/account fallback. Root continues direct mathematics; all WIP preserved.
+
+---
+
+# Same actual opposing map: full incidence and native transversality — 2026-10-24T07:09:40.221565+00:00
+
+- Codex AUTHOR_VERIFIED full actual opposing-map ledger cbcec10a7 / handoff04a3e4944, then native SAME sphere/f transversality509f08e1e / handoff4e673f63b. Target0ebf66974; six final official435 receipts zero warnings, ALL134/private0/generated34/closure89543/std3/raw/safety. Exact original torus/f transversality and original single torus hit remain explicit inputs; the target does not assume new-sphere transversality. One sphere witness retains the entire incidence ledger and signed cap data.
+- Actual cap residual involution preserves both original source parameters. The caps still coincide as maps: this is NOT generic position/finiteness, group-labelled Whitney-loop nullity, an embedded framed disk, DET or full dual construction. Original C3 instantiation and oriented unit coefficient remain open. Next direct gap is actual Whitney-loop identification, reusing already-proved original torus pi1-nullity.
+- Claude-Q86fc7bbec remains ACTUALLY working on original low-spine complement injectivity in Message118. New GridPushoff, SourceMeridian and ProductLoopDead author compilation observed; ProductPieces actively written/repaired, Thinking35.8k. No permission wait and no duplicated writer. Previously closed surjectivity16cd1c460 remains available; full injectivity not claimed.
+- Previous independent review82d23e23b covers earlier native/image construction only. New full-incidence/transverse milestone semantics pending. No new model/provider fallback, no full original theorem or overall percentage increase claimed.
+
+---
+
+# Same original normal-disk NATIVE transversality closed — 2026-10-24T06:44:09.801274+00:00
+
+Codex proof2b1df09d6 / handoff71b4d4bdf (freeze fba2900dc) closes twoLiftNormalTransverseTarget_holds. From ONE original corrected native sphere, every original radial normal disk has the same unique non-cap intersection and the actual two mfderiv maps form a continuous linear equivalence onto the ambient four-dimensional tangent space. Actual chart-radius germ proof supplies DR DS=0, DR DN=2id; native immersion and dimensions finish. No transverse-success premise; not inferred from unique incidence. Seven final official435 receipts zero warnings; combined ALL98/private0/generated24/closure89505/std3/raw/safety PASS. Independent new-continuation semantic acceptance pending.
+
+Still OPEN: required oriented coefficient, ACTUAL opposing-surface straightening (literal radial disk is not assumed to equal it), finite/group-labelled ledger/Whitney loops, prescribed framing/embedded Whitney/DET, infinite Casson/shrinking, unconditional actual cancellation/product/smoothing. Full original theorem incomplete; no global percentage increase inferred. Report codex-desk/research/git_codex/actual_phase_lift_compression_repair/NATIVE_TRANSVERSE_REPORT.md.
+
+Claude-Q existing Message118 genuinely active: new CollarInjTarget.lean created, probe reported clean/std3, official target freeze build running; original injectivity NOT yet closed. Existing surjectivity16cd1c460 retained. No new model/duplicate writer/provider fallback; all WIP preserved. Previous import-closure comparison was author's choice; use its now-passed result without repeating a whole-library scan for each leaf.
+
+---
+
+# Original normal-disk incidence closed on corrected sphere — 2026-10-24T06:22:25.317031+00:00
+
+Codex proof767c19204 / handoffc7f4c5892 (freeze74b794170) closes twoLiftNormalDiskTarget_holds: ONE original native smooth immersed sphere, arbitrary collar bound and same signed caps; for every original u, ALL non-cap incidences with the literal original radial normal disk chart((1+s)u,-(1+t)beta) satisfy exactly q=p,s=t=0, and conversely. Four new final official435 receipts001 zero warnings; combined ALL72/private0/generated17/closure89461/std3/raw/safety PASS. This strengthens unique torus-point91cd0734a. It does NOT assert that an arbitrary actual opposing surface is already straightened or that a unique intersection is transverse. Native transverse sign and actual opposing-surface/finite/group-labelled Whitney data remain OPEN.
+
+Claude-Q actual Message118 continues the precise injectivity route, with new reads/command groups on original block charts/ports and meridian transport from the CP2 meridian to all core points. HEADe947fb02e; no permission wait. Prior unconditional surjectivity16cd1c460 remains author verified; injectivity/full comparison unproved. Prior independent native/image repair review82d23e23b PASS_WITH_SCOPE remains scoped, not extended automatically to current normal-disk proof.
+
+No new model/provider fallback. All WIP/history preserved. Full original theorem OPEN; no global percentage change inferred. Detailed report: codex-desk/research/git_codex/actual_phase_lift_compression_repair/NORMAL_DISK_REPORT.md.
+
+---
+
+# Corrected sphere retained hit and actual complement surjectivity — 2026-10-24T06:15:47.136294+00:00
+
+Codex proof91cd0734a / handoffe9d3a9ae2 closes twoLiftUniqueOppositeTorusTarget_holds: from original inputs, ONE corrected native smooth immersed sphere, arbitrary collar bound and SAME signed nonempty deep caps; EVERY original opposite-phase torus point chart(u,-beta) has exactly ONE preimage outside those caps. No uniqueness inside caps or embedded sphere claimed. Four final unique receipts official435 exit0/zero warnings; combined ALL58/private0/generated13/closure89447/std3/raw/safety PASS. Earlier corrected full-image/signed-incidence f05cfe05a and actual transition exclusion33ccce562 are also closed. Native source cylinder reused unchanged, not reproved.
+
+Independent Claude review82d23e23b / handoffe947fb02e gives PASS_WITH_SCOPE to nullity diagnostic398996d62, native repairb8a6b52f0 and whole-image/incidencef05cfe05a; no defect found. New window/unique continuation is author verified, not yet independently accepted. Compact opposing-piece sphere is chosen AFTER that piece; never identify existential witnesses from separate applications. The historical old-model nullity remains a defect of our formula, not a disproof of Freedman.
+
+Claude-Q proof16cd1c460 / handoffb0e605aeb actually closes lowSpineSurjectivityTarget_holds at EVERY basepoint with no supplied successful input, author ALL214/std3. Injectivity and full Lemma4.1 are still OPEN. Existing Message118 ACTUALLY resumed exact CollarInjObligation after the bounded review: ACKd98e37da5 and source/command activity observed; UI Working, no permission wait. No duplicate/provider-limited model started.
+
+Next root work: actual transverse normal-disk/opposing-surface localization and distinguished sign, finite/group-labelled intersections and Whitney loops on this SAME sphere. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET, unconditional actual handle cancellation/product and smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred.
+
+---
+
+# Single-phase model defect and verified two-lift construction repair — 2026-10-24T05:48:39.836600+00:00
+
+Root diagnostic398996d62 proves the historical roundedCompressionMap is nullhomotopic, including the original-data producer. Its local smooth/rank/sign/incidence facts remain true, but they do not certify the desired algebraic-dual class. This is our model defect, not a counterexample to Freedman. Historical files and all WIP preserved.
+
+Root freeze b1f95f50a, proof b8a6b52f0, handoff cbaea9890 now close actualTwoLiftCompressionTarget_holds: SAME original filling and profiles, arbitrary collar bound, actual smoothness/native immersion, lower J(delta), upper J(-delta), and the original central angular sweep. Overlap uses actual radial plateau and phase periodicity; both branch rank premises are internally discharged. Six final official435 receipts zero warnings, ALL22/private0/generated5/closure89026/std3/raw/safety PASS (includes diagnostic). AUTHOR_VERIFIED, independent semantic review pending. This does NOT yet prove the correct surgery/dual class or transfer old full-image/signed-incidence theorems to the new witness.
+
+Claude-Q existing Message116 is ACTUALLY RUNNING in actual_low_spine_complement_pi1. Observed PathPushoff001 author build exit0, new Q probes and original core-chart/flat-piece work, with no permission prompt; HEAD remains e2ca57c3f. These are intermediate author results, not a final unconditional pi1 theorem. No duplicate/provider-limited model was launched.
+
+Next root obligation: full-image and signed-incidence ledger on THIS corrected sphere, then actual distinguished intersection and group-labelled Whitney-loop argument. Claude continues independent complement work. Infinite Casson/shrinking, prescribed framing/embedded Whitney/DET, actual unconditional handle cancellation/product and smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred.
+
+---
+
+# Semantic barrier: historical single-phase sphere is nullhomotopic
+
+Root398996d62 actually proves single_phase_rounded_nullhomotopic and original_single_phase_producer_is_nullhomotopic (official435 CompressionNullDiagnostic002 exit0, zero warnings, both std3). The historical roundedCompressionMap factors through contractible R x C. Its compiled smoothness/rank/sign/compact-incidence statements remain valid, but it cannot be silently promoted to the intended general algebraic dual. Root owns the new exact two-lift repair task: preserve central angular sweep while upper cap uses -delta. No old source or history changed. Original theorem not contradicted or completed.
+
+---
+
+# Original ambient-neighborhood / compact opposing-piece control — 2026-10-24T05:29:32.990838+00:00
+
+Codex proof f1bae393e / handoff e34f07300 (freeze20e4a6697) closes ambientWholeImageTarget. For EVERY open ambient neighborhood of the ORIGINAL marked unit torus, internally choose a radius and construct ONE native smooth immersed compression sphere: every source point is in its original nonempty deep caps or in that neighborhood. No supplied successful radius. The new actual consumer compact_opposing_piece_incidence_pairing handles ALL incidences with ANY continuous compact opposing piece disjoint from the original torus, preserving BOTH original source parameters; fixed-point-free involution and native signed cap data. This does not assert the entire opposing surface is disjoint when it has a distinguished torus hit.
+
+Five final new official435 module receipts exit0/zero warnings/current source-object-log matches. Strict gate ALL39/private0/generated14/closure89311/std3/raw/safety/required actual suppliers PASS. Prior controlled collar8dd24d408 and all old geometry are reused unchanged, not recounted. Independent substantial-assembly semantic review pending. Report: /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compression_whole_image_ledger/AMBIENT_REPORT.md.
+
+Claude-Q was actually paused at the offered P-S continuation after milestone e2ca57c3f. Root selected its existing specific continuation; input sent as Message116, old prompt disappeared and a NEW running turn/Stop control appeared. Follow-up observed original chart/jointPush/segment replacement source reads and real command executions. Same exclusive actual_low_spine_complement_pi1, no new model/scope/process or duplicate writer. No new Claude successor proof is claimed.
+
+Remaining: distinguished torus/surface meeting and its relative control, actual transverse perturbation preserving full incidence pairing, finite/group-labelled intersections and Whitney-loop nullity. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET and unconditional actual handle cancellation/product/smoothing remain OPEN. Original theorem incomplete; no new global percentage inferred. Current turn PROGRESS.
+
+---
+
+# Whole original sphere image ledger and arbitrary collar control — 2026-10-24T05:16:46.157119+00:00
+
+Codex proof e2a51180a / handoff ccd66b7a0 closes actualWholeImageTarget and original_outside_incidence_involution: EVERY source point of ONE actual rounded immersed sphere is in the original closed deep caps or explicit original-chart annulus. All outside-chart incidences with any opposing map form a fixed-point-free homeomorphic involution preserving BOTH source parameters. Positive native source frames/opposite coefficient data belong to the same witness. ALL20/closure89291/std3/safety/raw PASS.
+
+Strengthened Codex proof 8dd24d408 / handoff ff0e488d3 closes controlledRoundedTarget and controlledWholeImageTarget (freeze4afb082aa): for EVERY requested positive rho, keep the original filling d, internally shrink its collar width and construct the native smooth immersed sphere. Every non-deep-cap point has coordinates in BOTH annulus(rho) and the original source annulus. Outside the image of this arbitrarily thin original neighborhood, all incidences have actual signed pairing. Final all-owned controlled gate ALL30/private0/generated12/closure89301/std3/safety/raw/required producers PASS;10 final source-object-log matched official435 receipts exit0/zero warnings. Author verified; independent substantial-assembly semantics pending.
+
+Claude-Q proof a20ff8a92 / report003e48927 / handoffe2ca57c3f: actual root-collar deformation preserving the low-spine complement, actual nonemptiness, and both pi1 checkpoints reduced at EVERY basepoint to exact collar-free path/disk obligations. Author gate ALL108/private0/generated27/closure81602/std3; main pi1 and both unconditional checkpoints explicitly NOT_CLAIMED. Existing Message114 remains ACTUALLY RUNNING after this handoff, now child-local surjectivity/normal-chart work in the original scope. No duplicate process, UI prompt or foreign source edit. Proposed CL-ACTUAL-LOW-SPINE-SURJECTIVITY is a next-obligation pointer, NOT a second claim or scope migration.
+
+Next remaining geometric input: isolate/control the actual opposing surface inside the arbitrarily thin original torus neighborhood, preserve the full incidence ledger under actual transverse perturbation, and identify pi1 labels/Whitney loops. Generic sign algebra, prior cap jets and Stage annular clearing are not rebuilt. Neither arbitrary collar control nor opposite coefficients implies full algebraic/geometric duality. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET and unconditional actual handle cancellation/product/smoothing remain OPEN. No new global percentage inferred. Previous and current goal turns are PROGRESS; no completion claim.
+
+---
+
+# Actual CLOSED-cap oriented coefficients completed — 2026-10-24T04:57:12.400263+00:00
+
+Codex proof `c1cf21e2d` / handoff `1623d5579` closes actualClosedCapSignTarget: ONE original rounded smooth immersed sphere, internally produced nonempty cap region, actual outward-positive tangent frames on BOTH whole closed deep caps including their edges, same ambient image, equal/opposite actual derivative columns and opposite local intersection coefficients against every common opposing-sheet matrix. Open target retained. Native closed-ball uniqueness and original sphere-inclusion tangent range are actually consumed. All9 final official435 receipts exit0/zero warnings/current source-object-log matches; ALL42/private0/generated12/closure89284, std3/safety/exact raw targets/required suppliers PASS. Author verified; independent assembly semantic review pending. This is NOT an embedded disk/sphere or a full algebraic/geometric dual.
+
+Claude-Q actual existing Message114 remains RUNNING on CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1: ACK0264dad11 / freeze5edbad90b, original root-collar ray-homeomorphism probe Part1 compiled; now source editing/compilation for deformation and low-spine preservation. Probe progress is not a final committed pi1 proof. No permission/auth wait observed, no duplicate/new model launched.
+
+Next actual gap: complete outer-collar/transition incidence ledger on the SAME selected sphere, transverse perturbation separating duplicated caps, fundamental-group label/Whitney-loop control. Never silently identify existential sphere witnesses from separate theorems. Generic sign algebra and closed Stage clearing efd6f18ad already exist. Infinite Casson/design/shrinking, prescribed framing/embedded Whitney/DET and unconditional actual same-W cancellation/product/smoothing remain OPEN. No defensible new global percentage inferred.
+
+---
+
+# Actual compression cap pairing completed — 2026-10-24T04:35:19.783365+00:00
+
+Codex proof `932b28e05` / handoff `1440cdcdb`: actualCapPairingTarget and original_cap_incidence_pairing compiled from original rounded-sphere data. Nonempty entire closed deep cap cores are paired by literal fixed-point-free reflection, preserving original cap coordinate and ambient image. Incidence homeomorphism preserves BOTH source parameters for every opposing map. The specific duplicate-cap immersed sphere is proved NON-injective; embedded/geometric-dual conclusions are not claimed. Six final current-source official435 receipts exit0/zero warnings; ALL68 (27 are prior chart declarations restored under unique module basename, NOT new work), private0/generated39/closure89044, std3/safety/exactRaw/required suppliers PASS. Author verified; independent final semantic acceptance pending.
+
+Concrete audit defect repaired locally: NativeInteriorCharts basename collision between actual_native_interior_pair and manifold_relative_completion. Strict audit rejected unknown constants; original author-compiled bytes restored as CapPairingCompletionCharts, owned chain rebuilt, no unknown-name exemption. See actual_compression_cap_pairing/IMPORT_REPAIR.json; no foreign sources/global paths changed. Failed receipts retained.
+
+Claude-Q CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 is ACTUALLY running in existing Message114: Git ACK0264dad11, Target/Raw freeze5edbad90b, both official435 exit0. UI shows source reads and proof planning for root-collar deformation, child-local surjectivity and injectivity. No permission/auth wait observed. No new or duplicate model started. Actual full pi1 comparison remains unproved.
+
+Previously closed SAME-Stage clearing efd6f18ad/9a133357c remains usable. Root's next exact gap is oriented signs and full collar/perturbation ledger for the SAME original compressed sphere; existing generic sign algebra is reused. Claude independently owns complement comparison. Full original theorem, controlled4.2–5.1/infinite Casson/shrinking, prescribed geometric framing/embedded Whitney/DET, unconditional same-W cancellation/product/smoothing remain OPEN. No global percentage inferred.
+
+---
+
+# Actual SAME-Stage annular clearing closed — 2026-10-24T04:09:34.088747+00:00
+
+Codex proof `efd6f18ad` / handoff `9a133357c`: frozen stageAnnularClearingTarget and expanded originalProductWindowClearing now proved with the actual lift premise DISCHARGED. Actual local producer4ff274fa4 plus Claude-Q actual Stage extension7dd3b6a1a/9434c0705 are internally consumed. Whole-other-block, retained physical boundary, whole end feet and all original normal parameters remain; compact support and joint inverse/forward controls retained. Eight final official435 receipts exit0 zero warnings; ALL14/private0/generated0/closure86947/std3/safety/exactRaw/required suppliers PASS. Author verified; final assembly independent review not claimed.
+
+Claude completed Message113/clean worktree and handoff9434c0705 actually observed. New precise task CL-ACTUAL-LOW-SPINE-COMPLEMENT-PI1 specifies Freedman Lemma4.1 actual unfilled three-stage low-spine-to-root-core complement inclusion, every basepoint, nonempty output. Reuses actual meridian filling160623043 rather than redoing it. Contract recorded; UI delivery/ACK still pending at this snapshot. Root independently investigates actual compression-sphere algebraic-dual incidence; no new proof of that consumer is claimed. No new provider-limited models or duplicate authors.
+
+Full theorem OPEN. Stage arc data is still in one selected original terminal block, with original end separation; this does not construct changed-C_j/Casson moves or a geometric dual. Prescribed framing, controlled reembedding/infinite standardness/shrinking, embedded Whitney/DET, unconditional same-W cancellation/product/smoothing remain unclosed. No global completion percentage inferred.
+
+---
+
+# Original normal-window identification; Stage extension active — 2026-10-24T03:55:39.901585+00:00
+
+Codex checkpoint `7d0763abe` / handoff `0f131ef36`: existing ORIGINAL Stage normal products are now proved equal, at every circle/normal/positive-clock parameter, to literal selected-block fullBand. Entire closed normal windows agree as SETS including both clock ends and normal edge. Moved original products remain OPEN embeddings; windows ending before clock1 avoid the WHOLE retained Stage boundary. No successful comparison input or replacement coordinate object. Seven current-source official435 receipts zero warnings; ALL11/private0/generated0/closure86923/std3/safety PASS. This is author verification, not independent semantic acceptance.
+
+Exact adapter to Claude's frozen StageBlockIsotopyTarget63757c511 and the full-control original-window consumer both compile. They are still CONDITIONAL. Final StageAnnularClearing Main has not yet discharged the actual extension input; do not count this as the completed Stage target.
+
+Claude-Q actual ACK `fca492e32`, freeze `63757c511`; original Message112 remains running. Actual seam/closed-cover proof is being compiled in isolated probes. Initial combined probe and seam probe hit bounded time limits; the author is now isolating the adjacent-seam branch (real new edits/probes), not waiting for permission. Diagnostic probes with admitted branches are NOT accepted mathematics and are not consumed. No new model or duplicate writer. Root's exact adapter fits the frozen contract without added premises. Codex CLI/subagent provider limit remains respected; no model/account fallback was launched.
+
+Previously closed original open neighborhood `3b361e753` / `45a8376c9` and Claude actual positiveRay producer `f83202f09` / `777ec9c37` remain usable. No repeated library rebuild. The original theorem, changed-C_j/Casson moves, controlled4.3–5.1/infinite standardness/shrinking, prescribed geometric framing/Whitney/DET and unconditional same-W cancellation/product/smoothing remain OPEN. No global completion percentage inferred.
+
+---
+
+# Original annular open neighborhood completed; same-Stage lifting active — 2026-10-24T03:39:39.403124+00:00
+
+Root proof `3b361e753` / handoff `45a8376c9` closes the frozen original block open-normal-neighborhood target. Exact original tube x expanded physical clock, both band ends included, literal fullBand marking. For the SAME G from4ff274fa4 every closed delta-thickening (including its normal edge) lies in the moved open chart. Five final official435 receipts, ALL17/private0/generated4/closure42911/std3/safety/exactRaw/zero warnings. Actual supplier Claude `f83202f09` / `777ec9c37` gives ORIGINAL positiveRay open embedding and range exactly original-core complement (ALL18/std3). No projection-injectivity premise was added. New direct producer consumed, unchanged libraries not rebuilt. Independent semantic review of this small NEW open-chart assembly not yet claimed.
+
+Previously completed relative whole-normal-feet result `4ff274fa4` / `fc75b90e9` retains scoped assembly review `b095bf319`; original fullDisk producer `0c2c12779` / `a3515bfd5` consumed. Earlier all-Stage positive collar `cceda578c` and actual_terminal_normal_products ALREADY EXIST; do not schedule them again.
+
+Current contracts `68e9f1216`: Claude CL-ACTUAL-STAGE-BLOCK-ISOTOPY actually delivered in existing Message112, input cleared/new responding turn. UI confirms contract/source reads, ordinary compaction completed, then source/environment work continues; no permission/auth failure and no duplicate writer. Git ACK/new source not yet observed at this snapshot, so do not claim an author commit for the successor. Claude owns new actual_stage_block_isotopy only.
+
+Root CX-ACTUAL-STAGE-ANNULAR-CLEARING: exact Target001/Raw001 frozen `0f4c5e0b7`; conditional assembly Core002 compiled and committed `1b0826e90`. It internally supplies original local G,K,delta from4ff274fa4 and transports all marks, compact support, full feet and original arc-image avoidance through the literal stageBlock. Explicit remaining input hLift is the real Stage block-isotopy extension; Main/final all-owned gate remain pending. The final Stage target is NOT closed merely because this conditional assembly compiles. The arc data remains explicitly in the selected original terminal block, not arbitrary changed-C_j arcs.
+
+Original theorem OPEN. No new prescribed framing/Casson move/algebraic-to-geometric dual/4.3–5.1/infinite Casson/design/shrinking/embedded Whitney/DET/unconditional actual same-W cancellation/product/smoothing conclusion follows. No defensible global completion percentage inferred.
+
+---
+
+# Original thickened annuli and actual open-neighborhood assembly — 2026-10-24T03:26:23.915332+00:00
+
+Codex proof `4ff274fa4` / handoff `fc75b90e9` strengthens `1800e0943`: SAME actual ambient isotopy G and common compact K; positive normal radii derived by compactness; BOTH entire original closed normal end feet fixed pointwise by G and its inverse at EVERY time; final entire closed thickening avoids ORIGINAL arc image A. Full original-radius embeddings and distinct-port separation retained. Six final official435 receipts, ALL8/private0/generated0/closure86453/std3/safety/exactRaw/zero warnings. No supplied successful radius or move remains. The explicit initial A/end-circle separation is still required; G is not asserted to fix A.
+
+Claude actual full-disk producer `0c2c12779` / handoff `a3515bfd5`: literal original full normal disk x circle x clock is closed embedded, both end disks and zero-section marked pointwise, distinct ports disjoint. ALL13/std3/safety/raw, four final receipts; actually consumed by root. Scoped semantic review `b095bf319` (DELTA_ANNULAR.md) passes root `1800e0943` and `4ff274fa4`. Independence covers root assembly only: reviewer authored nativeBand/fullBand suppliers; no whole-chain/human-expert acceptance inferred.
+
+Current complementary tasks, contract `a4d8e0e5f`: Claude CL-ACTUAL-POSITIVE-RAY-OPEN IN_PROGRESS, real existing Message110 and Git ACK `cf52f2956`; Target/probe files are being written in actual_positive_ray_open. Prove openness of the ORIGINAL positive ray (no projection-injectivity assumption), not another full-disk embedding. Root CX-ACTUAL-NATIVE-ANNULAR-OPEN-NEIGHBORHOOD has frozen Target001/Raw001 at `81dbc6f08`; Core001 actually compiled zero warnings. It reuses the canonical original open normal tube, enlarges the clock interval to contain both ends, and proves the exact fullBand marking. Final Main awaits Claude's actual positive-ray openness. Root Core is conditional at this snapshot and is not counted as a closed target. No duplicate/provider-limited model launched.
+
+Original theorem OPEN. Actual changed-C_j/Casson moves, algebraic-to-geometric duals, controlled4.2/4.3/six-stage reembedding, specified generator K4 framing, infinite Casson/design/shrinking, embedded Whitney/DET, unconditional actual cancellation/SAME-W product/smoothing remain unclosed. No defensible global completion percentage inferred.
+
+---
+
+# Original finite multiband and relative annular avoidance — 2026-10-24T03:07:05.624576+00:00
+
+Codex proof `09707401c` / handoff `61828afbe`: simultaneous clearing for a finite union of ORIGINAL native bands by ONE same-space ambient isotopy, common compact support inside arbitrary allowed open U, physical boundary fixed, terminal smooth curve-image data retained. Five final official435 receipts, ALL5/private0/generated0/closure86307/std3/safety/exactRaw, zero warnings. Claude review delta `eb83419f8` is PASS_WITH_SCOPE for root body/assembly; reviewer authored upstream suppliers, so this is not whole-dependency or human-expert acceptance. It supersedes the older pending review status for this assembly and the earlier single-band/core assembly reviewed in `a958644c8`.
+
+Codex proof `1800e0943` / handoff `a8f322671`: move the actual embedded annuli off the ORIGINAL given arc-image A while fixing BOTH entire end circles pointwise at EVERY time. Same-space inverse isotopy, compact support disjoint from ends, all boundary/time controls, closed embedding and distinct-port separation supplied. Given A/end-circle separation is explicit and necessary. No supplied successful move or original embedding remains in Main. Five final official435 receipts Target002/Raw001/Core002/Main001/Audit001; ALL7/private0/generated0/closure86435/std3/safety/exactRaw, zero warnings. AUTHOR_VERIFIED; independent semantic review of THIS new relative extension pending. G is NOT asserted to fix A pointwise.
+
+Actually consumes Claude `ec0811eef` / handoff `65b310e3d`: literal original positive native bands are closed embeddings, and distinct ports have disjoint whole bands. Four final receipts, ALL11/private0/generated0/closure42731/std3/safety/exactRaw. Root read the producer proof and consumed it; no unchanged library rebuild.
+
+Next complementary tasks registered in integration `579dd741d`: Claude CL-ACTUAL-NATIVE-ANNULAR-FULL-DISK was actually delivered in existing Message108, input cleared, new responding/running turn observed, then real tube/source/environment reads observed. Git ACK `b7e9161fa` was read and matches the exact contract; no duplicate model. Root CX-ACTUAL-RELATIVE-ANNULAR-FULL-FEET is SPECIFIED (new Lean target not yet frozen): derive small full normal end feet avoiding A by compactness, fix them throughout, and shrink the final moved full thickening off A. Root waits only for the exact literal F definition, not a routine peer-review gate.
+
+Original theorem OPEN. Closed embedding is not automatically an open locally-flat normal neighborhood or the prescribed Kirby/Whitney framing. Actual changed-C_j/Casson moves, algebraic-to-geometric duals,4.2/4.3/six-stage control, infinite Casson/design/shrinking, embedded Whitney/DET, unconditional actual cancellation/SAME-W product/smoothing remain unclosed. These commits do not justify a global completion percentage.
+
+---
+
+# Actual finite original-band clearing — 2026-10-24T02:42:43.390685+00:00
+
+Root d08bf1215/handoff6420b0630 proves target-core clearing of ALL current smooth arcs, including inverse-displacement exclusion of incoming shell points (ALL4/std3). Root87965154a/handoffc4ad4290e proves the COMPLETE finite-chart iteration for ONE entire original positive band: any openU containing initial intersection, one actual same-space ambient isotopy with compact support inU, whole physical boundary fixed, endpoint disjointness. Six final receipts, ALL12/private0/generated0/closure86308/std3/safety/exactRaw/zero warnings. Generic step actually discharged; compact residual and prior cores protected. AUTHOR_VERIFIED, independent semantic review pending.
+
+Claude e95956e5f/fe55f5cd4 current-source localization and bce3e76d3/ada0310c0 whole finite-image transport actually consumed. Claude06f540abb now supplies ONE common local move against FINITELY MANY original bands plus finite-band support cover, ALL9/std3/four final receipts; author handoff recorded in actual_finite_native_band_core. Existing author Message102, ACK75e85f9c9; no duplicate model. Root next extends the same finite induction to that finite union, no new generic induction.
+
+Original theorem OPEN. This is1+2<4 original-quotient general position, not2+2Whitney. Actual changed-C_j arcs/regions,4.2/4.3/six-stage control, general generator K4 framing, infiniteCasson/design/shrinking, embeddedWhitney/DET and unconditional same-W cancellation/product/smoothing remain unclosed. No defensible global percentage.
+
+---
+
+# Actual successor ACK — 2026-10-24T02:18:57.497527+00:00
+
+Claude-Q ACK46773c210 confirms the exact current-piece localization contract c5f25f7f4 and accepts the support-cover consumption correction. Existing Message98 really running; no duplicate writer. Root target-core clearing is precisely specified in coord/lead/tasks/CX-ACTUAL-CHART-TARGET-CORE-CLEARING/TASK.md; its new Lean target/proof is not yet written. Previous author-verified packets unchanged; original theorem OPEN.
+
+---
+
+# Actual relative clearing and native support cover — 2026-10-24T02:17:14.502030+00:00
+
+Codex proof8a1aaa86d/handoff019cb43cd supplies all-time forward/inverse preservation of any compact separated ORIGINAL point-pair relation during the actual chart clearing. Proof06e3707c9/handoff182728012 strengthens the SAME isotopy with compact chart-piece transport: at most two compact subsets cover each entire old source domain, exact SAME-source-point marks and jointly smooth time/source coordinates. Ten final official435 receipts, ALL14/private0/generated0/closure48178/std3/safety/both exactRaw/zero warnings. AUTHOR_VERIFIED, no independent assembly acceptance yet.
+
+Claude92f1f4d70/93eab82e8 supplies finite globally smooth chart pieces of the ENTIRE original native annulus, including endpoints. Claude cf1c23d39/984b6c7dd supplies its exact restriction to ANY chosen compact original chart region. Claude06f377a51/b3f9f9257 supplies a finite nested original-chart support cover for the actual A∩range(nativeBand), inside arbitrary allowed open U; four receipts/ALL8/std3/safety/exactRaw. These are author candidates; no full theorem acceptance inferred.
+
+Concrete consumption correction: the support theorem covers the entire intersection by the UNION of inner balls, not separately by every ball. The original per-chart old-intersection premise cannot be inferred from that union. Root's next target-core step must localize all current arcs to a larger compact ball and bound inverse displacement to exclude incoming shell points; finite induction must preserve prior target cores and the compact residual. This corrects handoff usage, not the proved support-cover theorem.
+
+Claude successor CL-ACTUAL-SMOOTH-PIECE-LOCALIZATION, contractc5f25f7f4, actually sent in existing Message98 after completed prior response; input cleared and new running turn observed. Supplies exact original-parameter localization of arbitrary current smooth chart pieces, complementary to root target-core clearing. New Git ACK not yet observed at this snapshot. No duplicate writer or provider-limited new model call.
+
+Original theorem OPEN. These are genuine1+2<4 arc/annulus prerequisites, not2+2Whitney. Native changed-C_j arcs and controlled4.2/4.3/six-stage reembedding, general original generator-disk framing/K4, infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditional actual2/3cancellation/SAME-Wproduct/smoothing remain unclosed. No defensible global completion percentage.
+
+---
+
+# Confirmed native annular assembly execution — 2026-10-24T01:48:05.916927+00:00
+
+Claude-Q has committed actual ACK `ab08aa951` for `CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES` (contract `322cda278`). ACK records exact original-object target, independent exclusive scope, direct supplier SHAs and affine-clock / compact-refinement route. Existing session Message92 is running and has performed source reads/environment setup; this is no longer merely a queued dispatch. No duplicate writer launched. Proof/compilation of this successor is still pending.
+
+Root completed source commits `7f21f0039` and `b8153fb6f`, handoffs `15a929967` and `9e2630f50`; Claude prior original block-interior proof `af868319e` / handoff `32655e229` has been consumed. Full original theorem remains OPEN; local author verification is not whole-theorem acceptance.
+
+---
+
+# Actual successor execution observation — 2026-10-24T01:44:59.997128+00:00
+
+Existing Claude-Q Message92 for task322cda278 was visibly sent, input cleared and a new running response appeared. Git ACK not yet observed at this moment; no duplicate model launched. All prior source/commits remain.
+
+Root bounded reuse check: `Poincare4D.ActualIntegerFramingObstruction.actualIntegerFramingTarget` in codex-3/research/git_codex/actual_integer_framing_obstruction ALREADY constructs the genuine integer obstruction and exact nonzero extension iff zero for a native immersed disk with independently prescribed section (REPORT ALL170). It must be reused; general integer obstruction is not a zero-infrastructure gap. The later K4 geometric self-intersection/Euler/normalization statement still needs its exact same-object bridge and must not be inferred from this extension criterion. No new task or completion asserted by this observation.
+
+---
+
+# Native annular compact chart cover and actual block interior supplied — 2026-10-24T01:43:08.911362+00:00
+
+Codex b8153fb6f/handoff9e2630f50: the entire ORIGINAL positive-band annular parameter space has finite compact cover in canonical interior charts, continuous chart coordinates, exact SAME-block and SAME-Stage marks. No supplied cover/interior success premise. Also finite globally smooth affine physical-to-chart readouts, both seam halves, plus compact equality refinement. Eight final receipts, ALL33/private9/generated10/closure82656/std3/safety/exactRaw/zero warnings.
+
+Actually consumes Claude af868319e/reportb958e5900/handoff32655e229: original finite BLOCK ray boundary exactly at t=1, all t<1 are interior, same original marks; four final receipts/ALL19/std3. Root previous physical annular smooth pieces7f21f0039/15a929967 supplied, ALL44/std3. Independent semantic review of this NEW native assembly not yet done; author candidates immediately usable.
+
+Next exact assembly CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES queued and activated322cda278 AFTER completed Claude handoff, not yet delivered/ACK at this snapshot. It pulls original local/outside squares through affine band clock and compact cover, uses finite affine readout refinement, retains all circle/clock endpoints. No repeated supplier census/141-module pins or generic GP construction requested. Existing actual session preserved.
+
+Full original theorem OPEN; unchanged deep gaps: native changed-C_j arcs/4.2 reembedding, whole Stage PS/general prescribed generator disks and framing, six-stage control/infinite Casson/design/shrinking, embedded Whitney/DET, unconditional original handle cancellation/same-W product/smoothing. No defensible global completion percentage.
+
+---
+
+# Native terminal annulus physical smooth pieces supplied — 2026-10-24T01:36:58.518355+00:00
+
+Root proof7f21f0039/handoff15a929967: ORIGINAL local and outside core-circle rays have finite compact globally smooth physical pieces; exact half-circle and SAME-Stage all-parameter markings, six final zero-warning receipts, ALL44/closure82532/std3/safety/raw. This closes physical geometry, not yet whole chart-native GP or Casson standardness.
+
+Claude reviewd6d2a1063/handoff240523625 PASS_WITH_SCOPE on ee6c86481/4416b6a3f/eb97d202e/9fa54d4a3; independence is root-body/assembly only since reviewer authored upstream suppliers. New complementary author task CL-ACTUAL-TERMINAL-RAY-BLOCK-INTERIOR actually running: Message90 sent/input empty/responding; GitACKd2593de04 and real Target/probe activity. Stage boundary law9d285a504 already exists; finite BLOCK law is a distinct obligation and must not be inferred from it alone.
+
+Root CX-ACTUAL-TERMINAL-COMPACT-CHART-COVER active: targetseeca7af2a/7b55d9c2c frozen. Compact cover assembly Core002 and actual finite affine physical-to-interior-chart readout+compact equality refinement003 already compile. Final unconditional native cover awaits Claude's original block law. No new provider-limited model calls.
+
+Full theorem OPEN. Native changed-C_j arcs, localization/multi-chart application, whole Stage PS/prescribed generator disks, controlled six-stage/infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditional actual2/3cancellation/SAME-Wproduct/smoothing remain unclosed. No global completion percentage inferred.
+
+---
+
+# Actual original finite-chart avoiding ambient isotopy supplied — 2026-10-24T01:09:19.055737+00:00
+
+Codex9fa54d4a3/handofffc68b897a closes the frozen actual finite-quotient consumer: for compact differentiated arc/annulus pieces in the original chart, old intersections localized in the open core ball and support ball inside chart, construct the actual SAME-space ambient isotopy, joint forward/inverse continuity, original full pointwise coordinate marks, common compact support, whole physical boundary fixed at all times and terminal simultaneous disjointness. No successful local/ambient move or numerical shell input.4final/ALL4/std3/safety/exactRaw/zero warnings. AUTHOR_VERIFIED, not independent whole-chain acceptance.
+
+Actual suppliers: Codex ee6c86481/0991b520e supported move (ALL15),4416b6a3f/91f9be91b compact localization (ALL7),eb97d202e/e0d4ce28a genuine cutoff isotopy with jointly smooth inverse (ALL7); Claude110cc9b61/4bec3b748 bad-vector selection (ALL28),cd351e59a/12b0a5327 original chart extension (ALL14),ba6b9c38b/d14fc3d2f family extension (ALL6). DG addLipschitzIsotopy was already proved in reference library and reused byte-identically, not new Codex mathematics. Missing olean built only for that module; isolated namespace overlay documented.
+
+Claude bounded assembly review CL-SUPPORTED-AVOIDING-ISOTOPY-MILESTONE-REVIEW ACTUALLY active: dispatchfddc2c63c, existing UIMessage88/inputempty/newrunning/GitACK9f7fb82ce. Reviewer authored upstream suppliers, so only root-assembly independence. No duplicate model/provider retries. Next exact missing consumer is native changed-C_j arc/annulus construction, chart differentiability/location and old-intersection localization (finite-family theorem does not supply them).
+
+Original full theorem OPEN: whole gluedStagePS/prescribedframing, controlledsixstage/infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditionalactual2/3cancellation/SAME-Wproduct/smoothing unclosed. No reliable global completion percentage. This is local1+2<4 general position, not a4D2+2Whitney solution.
+
+---
+
+# Actual supported arc-annulus move supplied — 2026-10-24T00:50:21.458125+00:00
+
+Codex proofee6c86481/handoff0991b520e: literal cutoff homeomorphism, exact core translation/outside identity, smooth forward map, compact support and both displacement bounds; actual R4 ball cutoff; one supported move avoiding countable arc/annulus families from explicit shell separation.5final/ALL15/std3/safety/exactRaw/zero warnings. Claude GP-a110cc9b61/handoff4bec3b748 actually consumed, four current-source receipts matched; author candidates, not independent milestone acceptance.
+
+Complementary next tasks ACTUALLY active: Claude CL-ACTUAL-FINITE-CHART-SUPPORTED-EXTENSION dispatchd7d5e09b3, existing UIMessage84/inputempty/newrunning/GitACK72a4167bc. Literal original finite-quotient extension preserving entire physical boundary; reuse existing generic compact extension. Root CX-ACTUAL-COMPACT-SUPPORTED-AVOIDANCE removes quantitative shell/cutoff inputs using genuine finite compact geometry. No duplicated model/provider retries.
+
+Original theorem OPEN. Actual changed-C_j arcs/annuli and their localization, prescribed framing, six-stage/infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditional actual2/3 cancellation/SAME-W product/smoothing still open. No reliable global percentage.
+
+---
+
+# Actual boundary dimension invariant and reviewed finite atlas — 2026-10-24T00:36:56.424159+00:00
+
+Codex83acbf90c/handoff463b1f43c proves dimH(coordChange C D '' S)=dimH S for EVERY subset S of the real original overlap, no convexity/measurability/Lipschitz premise.4final/ALL7/std3/safety/exactRaw/zero warnings. Complete frozen target includes original atlas+transitions. This consumes current Mathlib arbitrary-set DifferentiableOn.dimH_image_le and avoids a redundant local-Lipschitz dependency.
+
+Claude reviewf237892df/f5d7234bc PASS_WITH_SCOPE for root atlas2c4d9ba5d, inverse0790df73e, transition1b90d576c. Root-assembly independence only: Claude authored seam/readout suppliers; not human-expert or whole-tree acceptance. His interim Lipschitz/convexity gap was withdrawn after current API check. No defect found in actual atlas/transition construction.
+
+Next complementary proofs ACTUALLY aligned: Claude CL-ACTUAL-ARC-ANNULUS-BAD-DIFFERENCE, dispatch57ad2c736/UIMessage82/inputempty/running/GitACK634413940; genuine1+2<4 bad-difference set and simultaneous small translation. Root CX-ACTUAL-SUPPORTED-TRANSLATION: compactly supported literal cutoff move, reusing Mathlib's existing global perturbation inverse. Root math scope pending source creation; API inspection complete, not yet a proved new target. No duplicate providers/models.
+
+Original full theorem still OPEN. These are exact general-position prerequisites; actual arcs/annuli in changed C_j, prescribed framing, six-stage/infiniteCasson/design/shrinking, embeddedWhitney/DET, actual unconditional2/3 cancellation/SAME-W product/smoothing remain unclosed. No reliable overall workload percentage.
+
+---
+
+# Actual finite boundary transition compatibility supplied — 2026-10-24T00:27:06.172162+00:00
+
+Codex proof1b90d576c/handoffd5da9ccf1 freezes37cd0955a unchanged: SAME original quotient and full four-family boundary atlas, actual coordinate changes continuous/inverse on exact overlaps, finite closed-relative refinements covering ALL overlaps, C∞ within EVERY whole refinement including boundaries/corners. Sixfinal/ALL37/private0/generated2/closure38119/std3/safety/exactRaw/zero warnings. Consumes Claude actual closed-readout relation769544b3d/ce9ed2298 (ALL19, new four receipt bytes matched) and actual inverse0790df73e. Author candidate, not yet independent semantic acceptance.
+
+Claude CL-ACTUAL-FINITE-REGULAR-ATLAS-REVIEW actually active: dispatche0be3e1ed, UIMessage76/inputclear/newrunning, GitACKd54b3ac64. Bounded root assembly review, authorship limits disclosed. No duplicated model. Root next consumes genuine Stage/general-position specification, preserving original marked maps. Finite closed-piece compatibility is not automatically triangulation, whole StagePS or prescribed framing.
+
+Original theorem still OPEN: actual GP/generator immersed disks and specified framing, Casson moves/geometric duals, six-stage control/infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional actual2/3 cancellation/SAME-W product/smoothing. No reliable overall completion percentage. Provider-limited histories and all WIP preserved.
+
+---
+
+# Full original finite regular boundary cover supplied — 2026-10-24T00:17:17.033138+00:00
+
+Codex2c4d9ba5d/handoff9b70a1ee5 closes the FOUR-family actual finite boundary cover, consuming Claude057141356/3b13a59fd. Every original finite physical boundary point (all n) has a real open halfspace chart, exact boundary law, two closed covering pieces, original physical representatives and smooth full-rank extensions with local smooth inverses. No remaining port alternative.7final/ALL97/std3/safety/raw/zero warnings. Root inverse0790df73e/4bd65fcbe supplies the closed-piece analytic transition criterion (ALL9). Author candidates, not independent whole-chain acceptance.
+
+Claude CL-ACTUAL-CLOSED-READOUT-TRANSITIONS actually running: dispatchb5f0bd04d/UIMessage74/inputclear, GitACK0064cadc7/freezebf94d26f3 and successful Target/Raw compiles. Supplies finite affine relations between any two actual closed physical readouts, reusing original closed-port proof. Root CX-ACTUAL-FINITE-BOUNDARY-TRANSITIONS now owns real coordinate changes and finite closed-refinement smoothness; no overlap. Existing provider limits preserved, no new model call.
+
+This is still NOT the full glued Stage PS/general-position theory or specified Kirby frame. Controlled infiniteCasson/design/shrinking, embedded prescribedWhitney/DET, actual unconditional2/3 cancellation/SAME-W product/smoothing and full original theorem OPEN. No reliable global percentage.
+
+---
+
+# Exhaustive original finite boundary cover + closed-normal seam supplied — 2026-10-23T23:59:16.510064+00:00
+
+Codex local coverage d9c962a68/handoff3dc97114e (ALL10) and outside sheets/full boundary classification6bbdd0c86/handoff10c4b031a (8final/ALL77/std3/safety/exactRaw/zero warnings) are author-compiled. Same original finite quotient/radii/physical boundary; every boundary point is in the proved regular concave/outside/outer-rim charts OR the literal original closed port. No successful coverage/rank input.
+
+Claude completed closed-normal seam977e69632/report8390ac8ef/handoff3c1d312e9: full original closed normal disk, genuine relative open embedding, literal low/high coordinates, exact physical boundary law and finite common-quotient transport.4final/ALL106/std3/safety/exactRaw/zero warnings. Author receipt/current-source match checked; not independent whole-chain acceptance or redundant recompile.
+
+Complementary successor CL-ACTUAL-CLOSED-SEAM-HALFSPACE-PS dispatchf9c177a64 ACTUALLY sent in existing Claude-Q Message72; input cleared/new running turn observed. Git ACK pending at this timestamp. Exact halfspace collar parameterization of the same closed seam, original all-port coverage and regular physical branches; reuse root global radial/Cartesian kernel. No new model/quota bypass.
+
+Remaining: whole same-object finite/Stage PS coordinate transition compatibility, general position and prescribed Kirby/Whitney framing, actual Casson moves/geometric duals, six-stage control/infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional actual2/3 cancellation and SAME-W properproduct/smoothing. Original theorem OPEN. Prior53% is not a reliable measurement; no new global percentage.
+
+---
+
+# Actual original concave-collar regularity supplied — 2026-10-23T23:33:56.588802+00:00
+
+Codex proofdc7c6852c/handofff57bba286, frozen86861131a unchanged. SAME canonical inward collar gives actual open half-space angle charts into SAME finite quotient, all original0≤t<1/-r<s<r, literal closedRealization and original localHomotopy, physical boundary iff t=0, every original concave torus point covered. Both physical branches globally smooth, derivative injective on the full original pieces including t=0/s=0.8final/ALL73/private0/generated26/closure31583/std3/safety/exactRaw/zero warnings. Author candidate; no independent whole-chain acceptance.
+
+Claude completed seam geometry/rank reviewa66b204d9/b69bfbe2c PASS_WITH_SCOPE, upstream authorship disclosed. His K1/K3 missing claims are withdrawn: canonical finite marked cap/signedCount/winding suppliers already exist; they do not supply general generator-disk K4. New exact CL-ACTUAL-CLOSED-PORT-TRANSITIONS dispatch5b933549d actually delivered via existing Message68, input cleared/new running turn, GitACK83cdb3b69/freezede404b1f2 and successful Target/Raw compiles observed. Preserve live author; no duplicate/new model calls.
+
+Remaining: complete same-object Stage PS compatibility, general position/prescribed Kirby frame, actual Casson moves/geometric duals, six-stage control/infiniteCasson/shrinking, prescribed embeddedWhitney/DET, unconditional actual2/3 cancellation and SAME-W properproduct. Original theorem OPEN; no valid overall workload percentage. Prior provider-limit histories preserved. Report: codex-desk/research/git_codex/actual_finite_concave_collar_ps/HANDOFF.md.
+
+---
+
+# Actual original outer-rim regular corner charts supplied — 2026-10-23T23:16:36.751650+00:00
+
+Codex proof12e327baf/handoff8423cf9c5, frozen6df9a3e55 unchanged. Every finite signed original kink block has genuine open outer-corner charts into the SAME quotient, exact physical outside representatives/original radii, physical boundary iff zero height, EVERY original outer-rim point covered. Two actual physical globally smooth extensions have injective real derivative including corners; no successful chart/rank input. Eight final modules/ALL90/private0/generated31/union31075/std3/safety/exactRaw/zero warnings. Author candidate; not independent whole-chain acceptance. Report: codex-desk/research/git_codex/actual_finite_outer_corner_ps/HANDOFF.md.
+
+Claude existing joint seam geometry/rank review remains active; actual Git ACK06db5e56e verified. Current source checks discovered existing finite framing/signed-count machinery and are narrowing the real missing K-interface, with scoped probes being written. No new or overlapping model call. Provider-limited Codex child histories remain preserved.
+
+This supplies the outer-rim part of B1/B2; it does not finish all finite/Stage PS transition compatibility or assert global smoothness across a piece boundary. Specified Kirby-frame realization, actual Casson moves/geometric duals, controlled six-stage/infiniteCasson/shrinking, prescribed embeddedWhitney/DET, unconditional actual cancellation and SAME-W product remain OPEN. Original theorem OPEN. No valid overall completion percentage.
+
+---
+
+# Original corrected seam geometry and rank supplied — 2026-10-23T22:56:57.888162+00:00
+
+Codex17de6e6a4/handoffe79945b96, frozenafcfa1870 unchanged: actual original parent19closedpieces AND actual corrected child physical map have injective real derivative, all original radii/full closed normal disk/both endpoints retained. Main additionally consumes Claude actual geometryad9765a2d/da011ceff: exact original quotient representatives and coherence, covering closed convex smooth pieces, same physical maps. No successful geometry/rank premise. Seven final modules/ALL46/private0/generated10/union42667/std3/safety/exactRaw/zero warnings, author candidate.
+
+Claude's preceding geometry task is genuinely completed in Git and UI. Bounded joint assembly review CL-ACTUAL-SEAM-GEOMETRY-RANK-REVIEW is actually running: existing UI Message66, input empty, explicit textual ACK and contract/source reads. Git ACK not yet verified. Root remains direct proof author. Provider-limited existing Codex children preserved; no retries/new model calls to evade limits.
+
+Piecewise rank is not global smoothness across corners, Stage PS, specified Kirby zero framing, Casson moves/geometric duals, infinite Casson/shrinking, prescribed embedded Whitney/DET, actual unconditional handle cancellation or SAME-W product. Those and original theorem remain OPEN. No valid overall workload percentage.
+
+---
+
+# Whole original outside strip regularity proved — 2026-10-23T22:41:37.688513+00:00
+
+Codex d48480b97/handoff76ccf1da8, frozen80649708a: original outsidePhysical has injective real derivative for BOTH signs, all t∈[0,1], |u|≤gap/2 and EVERY v; exact original periodic transverse consumer proved. No old radius or map changed, both ports retained. Explicit full-strip Jacobian positive plus phase recovery.6final/ALL35/private0/generated10/union29169/std3/safety/exactRaw/zero warnings; author candidate. Complements original18-piece rank734ef6144/b82e16899.
+
+Claude current original19-piece corrected-seam task: ACKfef929640/freezea783cd097; actual UI compaction complete and running command, local/corridor/outside chains probe003 compiled, full main still being assembled. Correct outside2-2*t accepted inec98e2013. Preserve healthy exclusive author; no duplicated model call.
+
+Full StagePS/Kirby framing, actual Casson moves/geometric duals, infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional actual handle cancellation and SAME-W properproduct, original theorem OPEN. No reliable global workload percentage. No provider-limit retry/account/security change/push. Source evidence codex-desk/research/git_codex/actual_outside_strip_immersion/HANDOFF.md.
+
+---
+
+# Original18-piece immersion rank closed — 2026-10-23T22:31:53.712097+00:00
+
+Codex734ef6144/handoffb82e16899: SAME full original local physical extensions have injective derivative at every point of all18 closed cells, both signs/all3 coordinates/corners.6final/ALL45/private0/generated14/union28223/std3/safety/exactRaw/zero warnings; author candidate. Claudecd9fbf30d/5a869d65b supplies original child corrected-mark smooth lift and physical coordinates, authorALL14/std3.
+
+Claude current CL-ACTUAL-CORRECTED-SEAM-SMOOTH-PIECES actually deliveredMessage64, ACKfef929640/source reads/running observed. His exact outside-leg correction2-2*t accepted from canonical periodicFamily_second_half; previous2*t-1 was root task typo, preserved in history. Root continues outside branch rank using existing coreJacobian supplier; no duplicate writer. Full StagePS/Kirby/generalposition/infiniteCasson/prescribedWhitney/DET/unconditional SAME-W cancellation-product and original theorem remain OPEN. No reliable overall workload percentage; no provider-limit retry/account change/push.
+
+---
+
+# Full original boundary smooth pieces and corner preimage supplied — 2026-10-23T22:17:06.098633+00:00
+
+Codex proofc76c08247/handoff82a4e72fc, frozen940a302f3: BOTH signs, FULL original R³ local boundary family,18closed convex pieces covering all parameters; global smooth extensions equal the original map on each whole closed piece, outside branch globally smooth. Actual original patch/closedBoundaryPoint and outsidePoint consumers proved.6final/ALL69/private0/generated14/union29235/std3/safety/exactRaw/zero warnings; author candidate, no independent whole-chain acceptance.
+
+Claude proof3576b7b30/handoff910e7c963: original explicit finite tube's complete closed-normal-disk corner preimage and other-kink exclusion; ALL23/std3/zero warnings. Complementary child corrected-mark smooth lift task78581def5 ACTUALLY sent viaMessage62: input empty/new running turn, source reads, GitACK39b0ed007. No new model process or provider-limit bypass. Smooth-piece extension does not yet prove immersion rank, Stage PS compatibility, general position or prescribed Kirby frame. InfiniteCasson/shrinking, embedded prescribedWhitney/DET, unconditional SAME-W cancellation-product and original theorem OPEN. No valid global workload percentage.
+
+---
+
+# Original finite plumbing interior smooth atlas proved — 2026-10-23T21:58:23.238860+00:00
+
+Codex proof0464d6044/handoff235286524, frozen351cac9bb: same original physical-interior subtype/topology, actual ChartedSpace and IsManifold∞, exact whole original local/outside/seam coordinate marks, all n including zero. Canonical affine overlaps/full cover reused.4final/ALL23/private0/generated6/union28720/std3/safety/exactRaw/zero warnings; author candidate, not independent whole-chain acceptance.
+
+Claude bounded specde7e33b7b revisedd64b094c4 after actual Message58 receipt: avoids duplicate interior affine work; identifies boundary corners, Stage seam and specified Kirby-frame obligations. Exact successor CL-ACTUAL-SEAM-CORNER-LOCUS actually deliveredMessage60: input empty, new streaming turn and task source read observed; Git ACK pending. Spec handoff4a5f63ece delivered. No new model or quota bypass. Full original theorem/infiniteCasson/prescribedWhitney/DET/unconditional SAME-W cancellation-product remain OPEN. No reliable global workload percentage.
+
+---
+
+# Original product physical-boundary law closed — 2026-10-23T21:46:00.925157+00:00
+
+Codex proof9d285a504/handoff6650ae7ca, frozen74c6cfec1 unchanged: for every original positive ray, positive-boundary iff t=1 and retained physical-boundary iff t=1 OR original edge; internally supplied original terminal normal products meet physical boundary exactly at t=1. Fourfinal/ALL9/private0/generated0/union83004/std3/safety/exactRaw/zero warnings. This supplies actual intermediate-time interior placement, not smooth/prescribed-framed geometry.
+
+Root collarcceda578c + normal products03e1642af received Claude bounded assembly reviewf25bc2c7b/handoff898e5f0b7 PASS_WITH_SCOPE. Reviewer authored upstream suppliers; independent of root proof bodies only, not entire chain/L3. Claude current exact task CL-ACTUAL-MARKED-SMOOTH-COMPATIBILITY-SPEC actually deliveredMessage56, input empty/running, GitACK949d28485 and direct source/paper reads observed. No duplicate call or active compiler left in root scopes. Earlier provider-limited Codex and DeepSeek histories preserved.
+
+Still OPEN: same-object smooth/piecewise-smooth compatibility and specified Kirby zero framing; Casson moves/geometric duals and annuli placement in changed C_j;4.3–5.1;infiniteCasson/design/shrinking;prescribed embeddedWhitney/DET;unconditional handle cancellation and SAME-W product. Original full theorem OPEN; no reliable overall workload percentage. No public push or account/security change.
+
+---
+
+# Actual original terminal ambient normal products supplied — 2026-10-23T21:39:37.852843+00:00
+
+Codex proof03e1642af/handoff83c203eae discharges the complete frozen7d78e130e target for every original T,N: actual open product neighbourhoods of original positive annuli, full tube and normal/time marks, original zero section, entire negative/spine avoidance and pairwise product disjointness. Consumes Claude open tubes0022c78f8/5262cea09 and root positive collarcceda578c/906cb11e7. Five final modules/ALL34/private0/generated5/union83015/std3/safety/exactRaw/zero warnings. Root collar independently author-built4final/ALL25. Author candidates; scoped assembly review is prepared but not yet sent.
+
+Claude original-circle task now deliveredb543a9ca8 + negative-port zero-time collision04813b84e / handoff7c0b733c6. The collision is a limitation of this particular collapse at0, not a counterexample to Freedman. Positive products remain valid; they do not claim smoothness or specified Kirby/Whitney framing.
+
+Same-object smooth/piecewise-smooth compatibility, actual Casson moves/geometric duals in changed C_j,4.3–5.1,infiniteCasson/design/shrinking,prescribed embeddedWhitney/DET,unconditional handle cancellation and SAME-W product OPEN. Original theorem OPEN. No reliable whole-project workload percentage. Existing prior Codex provider limits/WIP retained; no new model process, account change or push.
+
+---
+
+# Original terminal annular shadows supplied — 2026-10-23T21:22:13.835611+00:00
+
+Codex proof1ea969c9a/handoff083d11666 supplies every original finite Stage terminal circle and its whole positive-band annulus, using Claude actual-circle producerb543a9ca8. No supplied successful circle/embedding/annulus input. Pointwise original marks, endpoints, actual closed embedding, whole root-negative/spine avoidance, exact intermediate-layer intersections and pairwise disjointness. Four final modules/ALL44/private0/generated13/union82971/std3/safety/exactRaw/zero warnings. Frozen Target/Rawe502616ab unchanged. Upstream rootlayers2af944111/b7b44ab70:6final/ALL22/std3. Author verified, not whole-chain independent semantic acceptance.
+
+Claude full MC assembly review6bbf7ceb6/handofff2e338a83 is PASS_WITH_SCOPE, upstream supplier authorship disclosed. Current existing Claude author is investigating the literal original zero-time projection (freeze3ed454508); firstpackagecircleb543a9ca8 already consumed. Positive-band embedding does not prove zero-time embedding. A collision for this particular collapse would be a specification/model issue, not a counterexample to Freedman's theorem.
+
+Same-object smooth/local-flat/Kirby/general-position compatibility,4.3–5.1, infiniteCasson/design/shrinking, prescribed embeddedWhitney/DET, unconditional cancellation and SAME-W properproduct OPEN. Full original theorem OPEN. No valid whole-project workload percentage. No new provider/model process or push. Details: codex-desk/research/git_codex/actual_terminal_annular_shadows/HANDOFF.md.
+
+---
+
+# Full original finite Stage relative topological MC closed — 2026-10-23T20:59:51.195468+00:00
+
+Codex proof a46667d9a9fdb8a9b24814b463758c6c9521ea01 / handoff4634b3ec0, frozen Target/Raw1f97ff261 unchanged; every original T,N, all10 ray fields internally supplied.15final/ALL226/std3/safety/exactRaw/zero warnings. Claude injection6898962dc/handoff0ca30d0ae actually consumed. Author proof; whole-chain independent semantic acceptance NOT claimed. Bounded assembly review CL-FINITE-STAGE-MC-ASSEMBLY-REVIEW actually delivered via Message48, Git ACK 439d89183, current root-source reading observed; review not complete.
+
+Same-object smooth/Kirby,4.3–5.1,infiniteCasson/design,embedded prescribedWhitney/DET,unconditional cancellation and SAME-W properproduct OPEN; original theorem OPEN. Current progress and confidence docs/PROGRESS_REPORT_20261024_0500.md. No reliable overall workload percentage. Current15packet window7Codex/8Claude/0DeepSeek only counts packages. Provider limits/WIP/history preserved; no new model or push.
+
+---
+
+# Original relative block cylinder and all-height boundary cover supplied — 2026-10-23T20:11:35.594549+00:00
+
+Codex fa183027d / handoffeb6e6bf0f: SAME original all-port block mapping-cylinder homeomorphism, WHOLE negative image and preimage, core/free-boundary laws; 3new final modules, jointALL106/std3/safety/exactraw, zero warnings. Consumes Claude cd6042b6a. Base1ffbb2aa8 bounded readingf0cfae30a found no concrete defect, upstream-authorship limits disclosed; not full independent certification.
+
+Claude356d37626 / handoffe09df33ed: original all-height Stage positive-boundary exact per-block preimages and finite closed cover,4final/ALL22/std3/raw/zero warnings. Task SUBMITTED, no successor startup claimed. Root full finiteStageMC remains IN_PROGRESS on pointwise seam compatibility and global ray pasting. InfiniteCasson, embedded prescribedWhitney/DET, unconditional cancellation, same-W properproduct and original theorem OPEN. Current report: docs/PROGRESS_REPORT_20261024_0411.md. No reliable overall workload percentage; current9packet count4Codex/5Claude/0DeepSeek is not an effort share. PriorCodex childprovider-limit records preserved, no new calls or quota bypass.
+
+---
+
+# Original local rays and annular closed cover supplied - 2026-10-23T19:34:32.543247+00:00
+
+Codex proof ed9cc6236678930c9dcd37be5b4860a4284180c3 / handoff b35be6827a6b47416acf702ebc6c906e4c1727ac: SAME original Block/tubes/spines/negative face, all8 local clauses,9final/ALL75/std3/safety/raw, zero warnings. Claude retiming35ac5dce3 actually consumed; square f1a2c6b0b is committed. Claude annular proof f8e988d4fa38e7b9e37a792a4c2d2c4f6e8f5922 / handoff a2c396dce07d0e672df58dacfa3da05e0fb44bfa: original closed cover and full parametrization,4final/ALL49/std3/exactRaw, zero warnings. Task SUBMITTED; no next startup claimed.
+
+Full all-height MC remains IN_PROGRESS: actual local/exterior gluing and whole-face-compatible induction. Infinite Casson, prescribed embedded Whitney/DET, unconditional cancellation, proper SAME-W product and original theorem remain OPEN. Latest scoped percentages and confidence: docs/PROGRESS_REPORT_20261024_0335.md. No reliable overall workload percentage. Two existing Codex children provider-limited; DeepSeek no new delivery.
+
+---
+
+# Positive-boundary successor supplied; relative MC ray construction continues — 2026-10-23T19:05:23.374134+00:00
+
+Claude `277c1cada` / handoff `c3eae2d35` proves all four original finite-Stage positive-boundary successor clauses for every T,n, with no success input. Four final modules/ALL34/std3/exactraw/zero warnings. Main/Gate source bytes match successful receipts; no new rebuild or independent milestone acceptance claimed. Task SUBMITTED, scope delivered; no successor startup claimed.
+
+Codex partial relative MC proof remains `8b58acfa6` / `81b32f2bc`. New `PortRaySquare`003 and `PortRaySquareHomeomorph`002 actually compile (zero warnings; homeomorph std3) but are uncommitted development, not yet linked to the actual original block rays or all-height MC producer. Full target remains open. DeepSeek latest observed `4fe45cc35`, no new confirmed delivery. Previous Codex child provider-limit returns unchanged.
+
+Current report: docs/PROGRESS_REPORT_20261024.md. Historical53%/82:10:8 are not valid current workload measurements. No infiniteCasson/embeddedWhitney/DET/unconditional cancellation/SAME-W product/full original theorem completion.
+
+---
+
+# Actual finite Stage atlas/corner closed; partial relative MC checkpoint — 2026-10-23T18:48:20.866419+00:00
+
+Claude atlas proof `4f238add9d891af2b13817accbf04a0ee0f43ec2` / handoff3688f9a8a: all original T,N, full C0 boundary atlas,6final/ALL47. Claude corner proof `1c05fca8c65f61a4d618b2b109d8945ff30e8be0` / handoff5a99abd90: exact root rim/corner for every original parameter,4final/ALL12. Both author std3/safety/exactraw/zero warnings; independent milestone review pending.
+
+Codex partial proof `8b58acfa6784ed656ef38967f731eb25f57f2d8d` / handoff `81b32f2bc9ecf7e8c4698244ba1565a7ae3db444`:10final/ALL131/std3/safety/height-zero raw/zero warnings; full relative height-zero MC, all-height spine compactness/closedness and exact successor spine equality, conditional ray assembly. Full all-height producer remains IN_PROGRESS/OPEN, exclusive scope retained. No infiniteCasson/embeddedWhitney/DET/unconditional cancellation/proper SAME-W product completion. No overall workload percentage; report docs/PROGRESS_REPORT_20261024.md. Two prior child provider-limit errors remain; no quota bypass/new DeepSeek call. Claude completed current task; no new successor startup claimed.
+
+---
+
+# Original star neighbourhood proved; full finite Stage atlas running — 2026-10-23T18:15:45.632796+00:00
+
+Codex proof `ce4bad56b67c5e4aac48982613d2c39f8361527b` / handoff `62df57f257f473bf0113371850fa24cf4680379e`: SAME original Stage and literal parent/all-children CorrectedNext; actual closed embedding, open neighbourhood containing EVERY whole seam parameter including rim, restricted open embedding, whole-source retained boundary iff.7final/ALL64/private0/generated19/std3/safety/exactraw/zero warnings. No new premise; full original theorem unproved.
+
+Claude local finite corrected atlas proof23a1f4c23/handoff2825a374d now SUBMITTED (7final/ALL156/std3/raw); current full-Stage atlas task CL-ACTUAL-FINITE-STAGE-ATLAS integration762e8acee actually executing in same claude-q author, ACKc3c89b095/freezeb94b1c86b, frozen Target/Raw both pass. Root star producer now available; pointer Message26 submitted but initially UNREAD, so receipt not assumed. Root does not duplicate off-seam cover/atlas. Smooth/Kirby,4.3-5.1,infiniteCasson,embeddedWhitney/DET,proper SAME-W product still open. Earlier Codex provider limits preserved; no new DeepSeek call or quota bypass. Evidence coord/checkpoints/20261023-claude-assessment/refresh-star-transport.
+
+---
+
+# Original finite Stage retained boundary closed — 2026-10-23T17:49:30.397305+00:00
+
+Codex proof `d6dc3bf600eadc32255cc95b11a4197aab74dbb7` / handoff `160451e8446609c07320551bd2ce53482f7d2449`: original T/N only; SAME corrected Stage quotient; exact full preimage and every-block iff, compact/closed retained subset, exact internal seam rim, height-zero boundary, whole root mark and whole terminal ports retained.6final/ALL38/private0/generated5/std3/safety/exact raw/zero warnings. Author candidate, full-Stage-atlas milestone review pending; no manifold-boundary or smooth/framing assertion hidden in definitions. Independent full theorem acceptance not claimed.
+
+Claude CL-ACTUAL-CORRECTED-FINITE-ATLAS actual ACKde103627c/freeze230343ac2; existing session live, Target/Raw official builds pass, real parent-common-coordinate probes observed. Full atlas not yet complete; no permission wait, no duplicate writer. Root next exact consumer is open-neighborhood transport/coverage on original Stage (not yet frozen/dispatched); completed boundary/SDR will not be repeated. Earlier Codex provider-limit errors retained, no fallback; DeepSeek no new call. Infinite Casson/WhitneyDET/proper SAME-W product still OPEN. Evidence `coord/checkpoints/20261023-claude-assessment/refresh-1747Z`.
+
+---
+
+# Finite conditional relative cancellation closed — 2026-10-23T17:26:18.564166+00:00
+
+Claude proof `afb918990f7464625d6a60f03c4edfe70801b4d2` / handoff `bd364c4d11b4bdc2625192b9d22d11564b4e69ea`: SAME original upper sublevel to original lower set, each end separately preserved, common deep threshold fixed in both directions;5final/ALL30/std3/safety/raw/retains/zero warnings. Codex bounded assembly review `91f47a1b8caba926339d8d800977e4848e736170` PASS_WITH_SCOPE (upstream authorship disclosed, not entire-chain independent certification). Remaining original psi/Psi and single-cell/gap hypotheses NOT discharged. Root literal corrected boundary ec859a7d3/7770971ad also sealed5final/ALL24; not yet full corrected atlas. Claude successor CL-ACTUAL-CORRECTED-FINITE-ATLAS actually sent/read in existing session, source reads observed; Git ACK pending. No idle-permission claim, no duplicate writer. Full infiniteCasson/WhitneyDET/proper SAME-W product OPEN. No reliable global/model workload percentage. Checkpoint `coord/checkpoints/20261023-claude-assessment/refresh-1725Z`.
+
+---
+
+# Literal corrected boundary proved; finite relative cancellation main compiled — 2026-10-23T17:18:12.764849+00:00
+
+Codex `ec859a7d3` / handoff `7770971ad`: closed retained boundary on SAME explicit CorrectedNext, full quotient preimage and exact marked rim iff; five final/ALL24/std3/safety/exact raw/zero warnings. No new premise. Full corrected atlas/smooth framing remain OPEN. Claude finite relative cancellation Main001 actually exit0 at17:10:41Z, retention/whole gate still running; no proof commit/full acceptance claimed. Preserve active author. Checkpoint `coord/checkpoints/20261023-claude-assessment/refresh-1717Z` records original hypotheses and remaining original Whitney/DET/normalization/infinite Casson/proper SAME-W product. No percentages, new models, quota bypass, or public push.
+
+---
+
+# Actual lower identification and relative replacement closed — 2026-10-23T16:57:49.628152+00:00
+
+Claude X3 `4bc896039` / handoff `a196bec58`: marked E from original lower to Y,6final/ALL31. Codex X4a `a6c267caa` / handoff `10842f9d0`: actual Z avoids physical ends; SAME K fixes ends and common deep part both directions,7final/ALL63. All author std3/safety/raw/zero warnings, no new premise. Final finite original X→lower relative assembly actually dispatched via existing session, input empty/new running turn/Git ACK `9ece01d35` in Claude exclusive scope; no overlap. Full Whitney/DET/normalization/infinite Casson/proper SAME-W product OPEN. Checkpoint refresh-1656Z, no percentages or whole-theorem claim. Root sealed X4a; next root task must be an exact upstream consumer, not duplicate active assembly. No quota bypass/new DeepSeek call.
+
+---
+
+# Actual X1 and X2 discharged; X3 actually ACKed — 2026-10-23T16:33:13.879419+00:00
+
+Claude b5013ab0b/handoffdd1553f20 proves original X1 (5final/ALL32). Codex generic78c953c06 is actually consumed by original X2 proof4fec80db1/handoff66d599e37 (6final/ALL69): SAME J extends in SAME upper sublevel, exact original raw and all old hypotheses retained, no new premise. All author std3/safety/zero warnings. Claude X3 actually delivered via existing session and Git ACKdc8fc210c, independent scope actual_replacement_lower_identification. Root inspects X4; no duplicate lower-identification writer. X3/X4, supplied ψ/Ψ and normalization, infinite Casson/embedded Whitney/DET/proper product remain OPEN. Checkpoint coord/checkpoints/20261023-claude-assessment/refresh-163313Z; no percentages or original completion claim.
+
+---
+
+# Compact-piece replacement proved; actual extension underway — 2026-10-23T16:21:42.611115+00:00
+
+Codex proof78c953c06/handoffa5ff4414e: compact-piece exterior replacement with both directions continuous, no global-ambient compactness assumption; five final receipts/ALL9/std3/safety/exactraw/zero warnings. New exclusive root actual_pair_exterior_replacement consumes SAME original X1 and placedCP3; full original target generated, Def001 compiled, Target build active. Claude actual X1 Main001 exit0 at16:18:29Z, full gate/projections still author work; existing session genuinely running, no permission wait or duplicate dispatch. No new DeepSeek call or provider-limit retry. X3 lower identification/X4 ends, embedded Whitney/DET, infinite Casson and SAME-W product remain OPEN; no overall completion percentages.
+
+---
+
+# Original placed CP3 consumer closed — 2026-10-23T16:00:45.619503+00:00
+
+Codex proof59e40b830/handoffff4207a78: full original same-witness raw consumer, actual union→SAME placed lower block,9 final/ALL82/std3/safety/zero warnings. Inherited ψ/Ψ/only-cell/gap remain; exterior/actual cancellation/DET/CH/SAME-W product OPEN. Claude bounded assessment8c57440e6 received; original-proof cutoff and unsupported global-X compactness corrected. Claude actual X1 task CL-ACTUAL-PAIR-EXTERIOR-OPEN sent and running (reads observed), root new X2 compact_piece_replacement Target compiled/implementation next. Existing two child quota errors preserved, no retry/bypass; DeepSeek no new call. Checkpoint updated refresh-1600Z; no completion percentages.
+
+---
+
+# Recovery observation — 2026-10-23T15:25:56.561085+00:00
+
+Checkpoint docs/CHECKPOINT_DECISION_20261023.md now includes original-parent collar68ce13097, actual seam1029549e (host-sealed exact author bytes after quota error), and Claude boxed chartc6e27d7c6/handoff4b6a62e31. Extra26 final receipts, no new rebuild. Two Codex child agents returned provider usage-limit errors; do not report continuous healthy parallel execution. No bypass/paid fallback. Claude proof is delivered; successor not yet actually started. Full theorem/CH/DET/cancellation/product OPEN.
+
+---
+
+# Current fixed checkpoint — 2026-10-23T12:15:20.699832+00:00
+
+Read docs/CHECKPOINT_DECISION_20261023.md; latest fixed evidence refresh-1210Z. Three newly sealed packages /20 final author receipts: Codex actual Stage successor1ad4c5ef and corrected child6f5c155a; Claude LB2a7f85f435, scoped reviewa28aaba98. Full theorem, infinite Casson/DET/actual cancellation/SAME-W product remain OPEN. No overall/model percentages. Existing old finite multi-block C0 atlas is real; current explicit/corrected Stage transport, smooth and prescribed framing remain gaps.
+
+Claude next boxed chart actually ACKf27c6ef24; A parent collar author gate passed/seal underway, B actual two-sided neighborhood implementing; root checkpoint, C bounded reuse review completed. DeepSeek no new confirmed proof call. Preserve live writers/WIP; no new processes or push for checkpoint.
+
+---
+
+# Checkpoint与路线评估更新 — 2026-10-23T11:46:18.105652+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md，最新证据 refresh-1142Z/CHECKPOINT.json。原题未完成，旧53%及模型贡献比例撤下。新增Codex联合原Block e881d219a、有限附着族5841c7d05均作者编译/std3/safety/完整raw通过，17份final receipt；独立全链验收未冒认。4.4源码调查f3e47bd2明确：通用整塔SDR不是原证明显式输入，4.3还需MC边界层/嵌入环带、同一对象光滑/物理边界及Kirby零标架认证。停止按旧理由扩张SDR分支。
+
+Root原Stage successor部分checkpoint4c8f67cd2，Geometry002通过，完整target/raw/ALL仍未闭合。Claude实际LB-2 ACK0a9ffd7a8/freeze cbeb05a6a，仅目标编译，未冒认LB-2证明；保留活动作者。新图册叶子仅提案，未派发。DeepSeek无新调用。评估请求已Git持久化，不代表Claude已读。所有WIP/历史保留，无push。
+
+---
+
+# Current exact continuation — 2026-10-23T11:30:29.646508+00:00
+
+Previous turn PROGRESS: original two-block fa652246 sealed/limited-reviewed. Root now original successor Stage adjunction; A edge-plus-all-port relative data; B finite sigma-adjunction SDR; C honest full4.4 source/specification gap audit. All four actually ACK/read/write, mutually exclusive scopes; no repeated prior producer. Claude actual new LB2 ACK0a9ffd7a/freezecbeb05a6, original UI live, no approval wait. Full theorem OPEN.
+
+---
+
+# 最新checkpoint与已完成原两块消费者 — 2026-10-23T11:22:02.662821+00:00
+
+快速入口 docs/CHECKPOINT_DECISION_20261023.md；CLAUDE.md已引用。refresh-1120Z固定本轮4包/36份官方最终receipt：原edge NDR f749a180（完整证据9ef7151a）、全port b1d51d2e、整负面85049235、原两块whole-solid-torus相对收缩fa652246。最后一项无成功前提，9final/ALL31，限定装配审查c4a1792e PASS_WITH_SCOPE（供应者参与已披露）。先前7包/55receipt保留于1045Z。作者编译/限定审查不等于全链canonical验收。
+
+四个Codex独占任务均已实际交付/index释放，本checkpoint不另派扩大任务。Claude-Q最新交付仍LB1 ac875fc56/cfd3239f6；11:01Z原会话实测LB2研究，未见新证明提交，非权限卡住。DeepSeek无新调用/提交。下一评估点为全Stage/4.4或LB2/cp3精确consumer；已关闭两块不再重复计未来里程碑。
+
+无限Casson/受控收缩、规定framed embedded Whitney/DET、实际柄消去、同一W product仍OPEN，原题未完成。旧53%与模型份额撤下。所有WIP/历史/锁/账号不动，未远程推送。
+
+---
+
+# 当前直接证明 — 2026-10-23T11:01:38.604085+00:00
+
+上一goal turn为PROGRESS：固定checkpoint并封存实际原Q/NDR/单port/LB1。当前root/A/B/C继续原两块完整seam收缩及其真实edge/multiport供应者，四个精确独占task已实际ACK/源码或编译。Claude-Q原会话实测正在LB2的level/collar推导，未卡权限、没有重复启动。完整原题仍OPEN；不重用53%。
+
+---
+
+# 最新固定checkpoint — 2026-10-23T10:43:58.603898+00:00
+
+用户要求的当前评估入口 docs/CHECKPOINT_DECISION_20261023.md；CLAUDE.md已引用。
+refresh-1045Z固定7个作者证明包及55份最终成功receipt：原族Q985d4ef、扩大管3a6c39a3、紧参数continuity e536d8fb、相对MC b3347a61、实际NDR9c0060d9、原单port收缩4093bc2d、Claude LB-1 ac875fc56。
+每项记录精确SHA、原类型和剩余假设；作者门禁不等于全项目独立语义验收。本次只是核对既有编译证据，未全库重编或推送。
+Q显式保留原上游hfg；LB-1显式保留c₂仅指定柄；单port未证明整负面固定或父子完整接缝。无限Casson、嵌入Whitney/DET、实际消去、同一W product仍OPEN。旧53%/模型贡献比例撤下。
+Codex本批root/A/B/C均已真实提交交接；Claude-Q已交付LB-1，LB-2未计启动；DeepSeek无新调用。本checkpoint不新派任务、不改变领导权，保留活动作者与WIP。新有界评估请求在文档第7节，可读不等于Claude已收到新请求。
+
+---
+
+# checkpoint：Claude新评估已实际返回 — 2026-10-23T10:10:07.498506+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md。固定补充在coord/checkpoints/20261023-claude-assessment/assessment-return-1015Z/。Claude评估930510eb及勘误29c640ea已收到；whole3交接54d79edc、Codex限定审查98e89ddb/handoff e28a79ee。评估只对其自身柄侧作证明体判断，Casson/族A未独立重审。原product/无限Casson/嵌入Whitney/DET/实际消去仍未完成。LB-1提案需显式原层唯一柄前提，未算已证。旧53及模型贡献百分比继续撤下；未全库重编或远程推送。
+
+---
+
+# 用户要求的继续投入评估 checkpoint — 2026-10-23T09:49Z
+
+唯一入口 docs/CHECKPOINT_DECISION_20261023.md；增量证据 coord/checkpoints/20261023-claude-assessment/UPDATE_LATEST.json，最新评估请求 REVIEW_NEXT.md。本次实际固定原Stage连接脊97ec805e（8final/ALL65）、原Block保纤维收缩50123c16（6/25）、同原族唯一原像与FamilyPosition消费者1e39823c（11/25）、Claude whole原三柄e46436ec（6/71，层同痕仍输入）。31个final receipt与源/提交/日志一致，作者std3/raw/safety；不是全库重编或独立全项目验收。MC装配限定审查2ddc17cd PASS_WITH_SCOPE（供应者参与披露）。完整Q/clearing、整Stage相容几何、4.4/5.1、无限Casson/嵌入Whitney/DET/lower block/cp3/实际消去/同一W product仍OPEN。旧53%与模型总量比例已撤下，无新精确百分比。Claude新评估尚未收到；不冒称Git文件即送达。所有WIP/历史保留，未推远程。
+
+---
+
+# 当前checkpoint与实际新增终端 — 2026-10-23T09:08:54.419547+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md；固定证据 refresh-0900Z/CHECKPOINT.json。六包45份最终source-bound成功receipt（非全库fresh build），新增原完整单块MC dbd9f723、原族mixed149cf500、原Outside9b07639f、局部plumbing457b8b90及Claude一般ψ的T1 15af2953。T1限定源码审查244a715a PASS；MC/族结果为作者候选，不自动canonical验收。原多阶连接脊、完整Position/Q、ψ生产者/原whole三柄/lower block、无限Casson/嵌入Whitney/DET/消去/product仍OPEN。旧53与模型比例退役。Codex三子任务已交付，本checkpoint未重派；Claude后继cbf3c1db已ACK并有Target/Raw，不能算证明完成；DeepSeek无新调用。最新Claude增量评估请求在Git可读，未冒称已送达或已评估。
+
+---
+
+# 用户要求的增量checkpoint — 2026-10-23T08:03:55.211389+00:00
+
+入口 docs/CHECKPOINT_DECISION_20261023.md；固定证据 refresh-0800Z/CHECKPOINT.json。新增原族边界7217b3c6、未填帽Stage/colimit237efa53、原块角点bf16a16b、同一W拓扑同痕延拓bae14180，后者限定审查7b3bcbb3 PASS。映射柱c14ad62a仅规格/一致性；Claude Overlap/Package作者编译WIP，非完整T1收尾。原题/无限Casson/嵌入Whitney/DET/实际消去/同一W乘积仍OPEN。旧53及模型百分比退役；本次无fresh全库build，无自动canonical验收。
+
+---
+
+# 最新 checkpoint 与 Claude 评估交接 — 2026-10-23T07:08:43.134505+00:00
+
+入口 `docs/CHECKPOINT_DECISION_20261023.md`；固定基准91ae1cd43。Claude评估ff5b22852已返回，源码有界反核见followup/REVIEW_RESPONSE.md：确认N5/拓扑管桥缺失，标架歧义不等于候选被反证。新增Codex1f926d4f/48a4fea3/8f8139b4/5dc93b0f实际作者编译/std3/raw安全门通过；第四包同一原B全盘目标曲线避让，原边界分离仍显式，all-family/DET/CH/cancellation/product仍OPEN。无新百分比、无全库fresh build、无原题完成。
+
+---
+# User-requested checkpoint and decision review — 2026-10-23
+
+Start `docs/CLAUDE_CHECKPOINT_REVIEW_20261023.md`; exact refs/WIP/evidence in `coord/checkpoints/20261023-claude-assessment/`. Original theorem INCOMPLETE; no full clean build claimed. Historical53 planning index and82/10/8 attribution are retired as current progress measures, not replaced by fabricated coverage. New compact cross-disk proof60e00ac7f/review61c27c5c, original source ledger e3d5cbad/handoff794ed771, Claude closed gluing ff4e0a9b/handoffb48f7c4 are actual author-gated results, with explicit original-family/N5/embedding/product gaps. This assessment does not transfer authority or start overlapping authors. Existing WIP and histories remain intact.
+
+---
+# Latest actual progress — 2026-10-23T05:59:57.602927+00:00
+
+Report: coord/milestones/PROGRESS-20261023-055957Z.md. Full original theorem INCOMPLETE0/1. New fixed proof packets Codex a7afd3538,a355510df,5166300f3,630ec07ba,a5afa4b93; Claude original incidence5ae5ce1db ALL46/std3/zero warnings. Protected finite clearing scoped PASS60337ad32/handoff26d7f5021. Original cross-disk geometry, embedded Whitney/DET, infinite Casson, actual cancellation and same-W product still OPEN. Historical planning53 unchanged, not measured coverage. This window fixed-proof packet counts5/1/0, not mathematical-effort shares. DeepSeek no new call. Source-control Core002 compiled but full gate pending; not counted complete.
+
+---
+# Latest actual progress — 2026-10-23T05:29:03.619193+00:00
+
+Report: coord/milestones/PROGRESS-20261023-052903Z.md. Original theorem INCOMPLETE(0/1). Codex original local native BoundaryData proof1fc369a28, scoped assembly PASS1edeca1f3, handofffb83d3e0b; actual Target/Core/Raw/ALL6 std3/safety/zero warnings. Source-open control c2b56ddc9/handoffcd46a6f14 ALL7 passed. Claude original two-handle lowerd461ec76e/handoffda95e2429 scoped PASSbcea04563; successor INCIDENCE genuinely ACK2520ce63b/frozen89e099df0, proof remains open. DeepSeek no new call/commit. Common-cleared finite family/source protection/hlast, embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN. Historical53 planning and82/10/8 rough attribution unchanged, not measured coverage.
+
+---
+# Latest actual progress — 2026-10-23T04:48:52.403630+00:00
+
+Report: coord/milestones/PROGRESS-20261023-044852Z.md. Original theorem INCOMPLETE(0/1). New Codex sealed moving clean ca6e06e6, original clock geometry e129c193, endpoint clocks3b23f3aa, actual smooth domainsb92eb1aee, ORIGINAL signed corner producer05afdb887 (ALL91/std3/safety/raw). Full original boundary-band Core003 now exit0/std3/zero warnings; raw/ALL and scoped semantic acceptance pending, not yet sealed. Claude7b417 lower-adjunction scoped PASSa35ea5e53; successor3eb9b1dce genuinely sent/read/running in existing session. DeepSeek no new call/commit. Historic53 planning and82/10/8 attribution remain unmeasured, not proof coverage. Embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN.
+
+---
+# Latest observed progress — 2026-10-23T04:17:55.070648+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0417Z.md. Original theorem INCOMPLETE(0/1). New Codex author-compiled/std3/safety proofs: original right chart9df36749a, local circular band paira499c090b, uniform moving sign normalization1d2c6c44f. Original geometric positive-volume-product input remains unproved; full embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN. Original moving clean Main/raw/ALL18 compiled; exact Git seal in progress.  Claude actual ACKe44ec27fd and frozen7828413d0; new original lower adjunction and ALL79 gate actually exit0 at04:14:15Z, proof7b417b70d/handoffc48c6048d now actually checked. Historical53 planning index,82/10/8 rough attribution and15 confidence unchanged/unmeasured. No new DeepSeek proof call/commit. This supersedes older runtime rows without deleting history.
+
+---
+# Latest actual progress — 2026-10-23T03:54:40.403129+00:00
+
+Report: coord/milestones/PROGRESS-20261023-035440Z.md. Original theorem INCOMPLETE(0/1). New Codex native physical band4a1ba78f3 and full original physical assemblyb7443b091 author-compiled/std3/safety; prior62de scoped reviewd05da4885 PASS. Claude SAME actual-W 5D pullback4fba70f19/handoff1cfdaee25 compiled ALL58 and assembly-scope PASSb22746c6b; explicit N5 remains. New original lower-adjunction/full attaching-face task5fde5f214 actually delivered to original Claude-Q session, responding observed; new GitACK pending. Root local circular pair, original moving chart and actual signed corner coordinates active; Target compilation not proof. DeepSeek no new call/commit. Historic53 planning and82/10/8 attribution unchanged and unmeasured. Infinite Casson/embedded Whitney/DET/actual cancellation/same-W product OPEN.
+
+---
+# Latest actual progress — 2026-10-23T03:24:24.683425+00:00
+
+Report: coord/milestones/PROGRESS-20261023-032424Z.md. Original theorem INCOMPLETE(0/1). New Codex author-compiled/std3/safety/zero-warning proof commits: native coordinate-column transport ddb83fd993; same original open domains40fb05663; full original same-witness stationary adapted chart62de1d7ae, handoff1a368dc9e. Exact legacy d205 consumer passes; one bounded semantic assembly review now running, not yet accepted. Claude model5D bicollar independently MODEL_SCOPE_PASS f9d6208ca; actual original-W successor now genuinely ACKe2ec01947 and target freezeefde2c604, proof still OPEN. DeepSeek and oldCLI no new proof activity. Historical53 planning index and82/10/8 attribution unchanged/unmeasured. Moving/corner, prescribed frame, embedded Whitney/DET, infinite Casson and actual SAME-W product remain OPEN.
+
+---
+# Latest actual progress — 2026-10-23T02:59:40.088217+00:00
+
+Report: coord/milestones/PROGRESS-20261023-025940Z.md. Original theorem INCOMPLETE (0/1). New author-compiled candidates: Codex closed endpoint sheet line b43972ec0, clean-three-column algebra d3d6db556, genuine-open-domain stationary chart b1bf78e20, same cleared source tangent 131bd0389, original halfdisk range/intersection 12a18690e; Claude-Q model FIVE-dimensional bicollar a2bef042a/handoff8cf07b0a8, ALL112/std3/zero warnings. Claude task genuinely completed; original-W pullback/relative protection still open. Actual original native clean3 ee9bcea733 and native adapted chart a09a9ae2a now author-compiled/std3/safety and proof-committed; full original witness assembly remains open. DeepSeek and oldCLI no new proof activity. Historical53 planning index and82/10/8 subjective attribution unchanged/unmeasured. No embedded Whitney/DET/infinite Casson/actual same-W product completion.
+
+---
+# Latest progress report — 2026-10-23T02:30:15.766751+00:00
+
+Report: coord/milestones/PROGRESS-20261023-023015Z.md. Original theorem INCOMPLETE (0/1). New Codex author-compiled/std3/safety/zero-warning packets0d43812d8,d205388d9,a0429d551 with exact raw consumers. Same-original open halfdisk package now assembled; actual adapted D0 still missing. Historical53 planning index and82/10/8 attribution unchanged/unmeasured. Two new actual author ACKs7589cda9c: endpoint closed sheet-line (source+Target build) and clean-three-column algebra (direct API reads). Claude-Q Opus5.5 Extra shows Working/read2 commands; no new ACK/scope/build observed, no approval wait. DeepSeek and oldCLI no new proof activity. Infinite Casson, embedded/disjoint Whitney, DET and actual same-W product remain OPEN.
+
+---
+# Latest progress report — 2026-10-23T02:08:52.775815+00:00
+
+Report: coord/milestones/PROGRESS-20261023-100852.md. Original theorem INCOMPLETE (0/1). Five new Codex author-compiled/std3/safety/zero-warning packets sealed: actual halfdisk geometry c51931691, original source chart b99bee2a9, global smooth germ5f110b163, interior/frontier44db36e7b, true original open germcf76f1be1. Historical53 planning index and82/10/8 rough attribution are unmeasured and unchanged. Root same-cleared original closed primitive Main002 compiled; full open assembly pending. Claude-Q new actual5D collar2e90a5c61 visibly reading task/Working, not permission-blocked; GitACK/new source pending. Other Claude/oldCodexCLI/DeepSeek no new proof activity observed. Infinite Casson, embedded/disjoint Whitney, DET and actual SAME-W product remain OPEN.
+
+---
+# Latest progress report — 2026-10-23T01:39:39.760138+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0940.md. Full original theorem INCOMPLETE (0/1). Historical planning index53/100 and rough82/10/8 attribution unchanged; no fresh measured mathematical coverage or model-contribution denominator. Claude original-radius same-Fh handle square4afc1d6c1/handoff9781d0ee9 is genuinely compiled/std3/zero warnings; N5 and 5D relative extension/cancellation/product remain open. Codex actual lens edge exchange c6db01390/handoffde2aef51b is compiled and sealed ALL27. Root halfdisk lens geometry/actual boundary consumer/regularity compiled with zero warnings; final owned audit and commit pending. Codex original source-chart Main002 and global smooth-domain original Consumer002 now both exit0 with unchanged source hashes; raw/full-owned gates and final seals pending. DeepSeek no new call or commit. Infinite Casson standardness, embedded/disjoint Whitney disks, DET and actual SAME-W product remain OPEN.
+
+---
+# Latest progress report — 2026-10-23T01:16:35Z
+
+Report: coord/milestones/PROGRESS-20261023-0916.md. Original theorem INCOMPLETE (0/1); historical planning index53/100 and rough82/10/8 attribution unchanged, not freshly measured mathematical coverage. New author-compiled/std3/safety/zero-final-warning Codex results: same original cleared boundary chart8baf07aaf, exact original cleared fibers007f7245d, local-domain native band12243a63c. Claude open collared footprint3e4606bdd/handoff8fff3b6ab is now sealed and independently scoped PASS6044b9b7f. N5/relative5D adjunction/actual cancellation/product remain open. New original-radius same-Fh target is only a compiled specification, not a proof or confirmed new author task. Three Codex child packets have completed; no new DeepSeek proof call observed. Full embedded Whitney/DET/infinite Casson/actual SAME-W product remain unproved.
+
+---
+# Latest progress report — 2026-10-23T00:55:07.592055+00:00
+
+Report: coord/milestones/PROGRESS-20261023-085507.md. Full original theorem INCOMPLETE (0/1). Historical planning index53/100 unchanged; not measured mathematical coverage. New author-verified Codex proofs: whole-boundary native chart c66fc3255 (ALL8), same-g normal/boundary c5d6578e0 (ALL9), round/lens images198d0b69c (ALL11), native stationary-chart cleaning60cf09e52 (ALL13). All final gates std3/safety/zero warnings; new independent semantic acceptance not claimed. Claude-Q original CollaredFootprint-001 actually exit0 at00:51:52Z; final audit/commit pending in this observation. DeepSeek no new call. Full BoundaryData/embedded Whitney/DET/infinite Casson/actual SAME-W product remain unproved.
+
+---
+# Latest actual progress — 2026-10-23T00:33:09.235600+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0833.md. Full original theorem INCOMPLETE (0/1). Original single-disk regular clearing8a08e78af now genuinely compiled/std3/safety and independently scoped PASS e1e7b9015; this supersedes the older import-failure row. Entire-boundary ambient fiber germ adf5f06ee ALL17 author-compiled and sealed. Same-cleared-map normal enhancement4dfca68b7 ALL18 actual audit002 passed and sealed (handoff b2e63e533). Root actual native whole boundary chart in preparation. Claude-Q actual CollarCore-001 passed and original enlarged-radius producer work active, no permission wait. Old C1-C4 CLI ended; DeepSeek no new proof call. Embedded Whitney/DET, infinite Casson and actual cancellation/SAME-W product OPEN. Historical53% and82/10/8 unchanged; not newly measured coverage/contribution.
+
+---
+# Actual progress report — 2026-10-23T00:12:17.124762+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0811.md. Original theorem INCOMPLETE (0/1). Historical subjective estimate53% unchanged, not measured coverage. New sealed: actual Position2bc872667, C2 smooth source saturation0f0964093, finite native interior working region6e0b9a397, singleton clearing5fc3ca158, original-manifold pushforward2984c6cc6. std3/safety author records passed. Root native clearing Core002 compiled; full original Main001 currently fails at a module import, so no final original clearing acceptance yet. Claude-Q current native UI actually responding/compiling open collar gluing, no permission wait; new target proof not yet committed. C2 ended; DeepSeek no new call. Embedded Whitney/DET/infinite Casson/actual cancellation/SAME-W product OPEN. No new model contribution measurement;82/10/8 remains historical rough attribution.
+
+---
+# Latest actual progress — 2026-10-22T23:50:17.125396+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0750.md. Original theorem INCOMPLETE; historical subjective53% unchanged. Newly sealed original round transport c00b3a482, full original StartData6b6cd3020, true2D original ExitData2944e275b are author-compiled/std3/safety. q-regularity1131272f2 ALL8 passed and sealed. C2 source saturation Main/Germs compiled; ALL audit not yet passed at observation; actual runner84850 and source/compiler activity. Claude-Q true ACK5a9da15c2 and frozen compiled target1517cadd2 observed; not a proved open footprint. DeepSeek no new call. Actual Position assembly and finite-chart interior working region ongoing; no added global SecondCountable X premise. Embedded Whitney/DET/infinite Casson/actual cancellation/same-W product remain OPEN.
+
+---
+# Latest actual progress — 2026-10-22T23:28:38.917523+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0730.md. Original theorem INCOMPLETE; historical subjective53% unchanged (not measured theorem coverage). Original mixed-position proof843bb8683 now independently scoped PASS955aafefd. C2 exact round-lens source0d80b748 ALL57 is compiled and committed; runner ended. Root actual round position transport/Main/raw/ALL29 passed; sealing pending. Native sphere StartData268fc73b8 ALL32 compiled/committed with handoff21179db52. Exact lower exit germ5d841813 ALL38 is proved, not full ExitData. Claude-Q actual current UI reads annular/radius laws for dispatched39a016bfc open collared footprint; no new source/Git ACK or permission wait observed. DeepSeek no new call. Embedded/disjoint Whitney disks, DET, infinite Casson, actual cancellation/SAME-W product remain OPEN.
+
+---
+# Latest original mixed-position proof — 2026-10-22T23:06:02.658406+00:00
+
+Report: coord/milestones/PROGRESS-20261023-0705.md. Original theorem INCOMPLETE; historical subjective53% unchanged. Codex originalRelativeMixedPositionTarget_holds PROVED as author candidate843bb8683: two actual producer premises discharged byb18486ebf/248274fa6, original raw consumer and ALL5/std3/safety/0warnings, independent milestone review IN_PROGRESS. Whole-lens unique disk preimages of fixed-sphere hits do not imply embedded disks/DET. C2 actual finite cover92eaa0838 sealed; NEW round-lens source task actually runningPID79369 with new source/compile observed. Claude-Q closed-face union3728f4860 completed; true open collared footprint successor SPEC only, not proof or received dispatch. DeepSeek no new call. Infinite Casson/embedded Whitney/DET/actual cancellation/SAME-W product remain OPEN. This supersedes older runtime and producer-open rows without deleting history.
+
+---
+# Latest actual progress — 2026-10-22T22:42:55.290107+00:00
+
+Original theorem INCOMPLETE. Report: coord/milestones/PROGRESS-20261023-064255.md. Historical53% remains subjective, unchanged. New compiled/sealed Codex f2ad78ac7 fixed-sheet finite preparation (bounded review bbed385fb), fb8080b57 finite mixed Sard choice, 0a6831c4f local mixed-triple avoidance, c3ef13143 actual retained transverse meeting, 5a9448e66 boundary stability/original protected replacement consumer. Claude-Q actual original marked closed face union PROVED at3728f4860, handoff6c05232c9; explicit N5 and relative 5D footprint/remote protection/product remain OPEN. New actual mixed-triple finite chooser and mixed master stability raw consumers compile, all gates/seals in progress; C2 actual finite cover raw/Audit001 pass with runner76814 still observed. Root enhanced protected preparation TARGET only compiled; no producer claimed. DeepSeek no new call. Original embedded Whitney/DET/infinite Casson/actual cancellation/same-W product remain OPEN. Author candidates vs independent acceptance kept separate. This timestamp supersedes older runtime rows.
+
+---
+# 最新实际进度核对 — 2026-10-22T22:19:20.284298+00:00
+
+报告：coord/milestones/PROGRESS-20261023-061920.md。原题INCOMPLETE，历史工作量估计53%未调整。新已提交Codex collar75071813e、固定球面Sard c2c54e4d6、有限覆盖9040ca494、原圆柱6dfeefbf4/环面b9913d11e、原base adjunction06602a056；整球b3f30fd21独立限定审查31ccd1ce5 PASS，仍为帽片可重合的浸入球。C2当前有限mixed chooser Main/raw/ALL21实际编译通过，runner73812在交接整理；Claude-Q真实Git ACK76f121f4e和目标冻结eb8ae1479，当前证明不是已完成。完整mixed-position/混合三重交点、无限Casson、embedded Whitney/DET、实际消去与同一W乘积仍未证。
+
+---
+# Latest report and genuine new proofs — 2026-10-22T21:39:52.155838+00:00
+
+Report: coord/milestones/PROGRESS-20261023-053952.md. C2 hemisphere rank3bd748fb ALL37 completed and consumed by the actual rounded sphere author. Original whole rounded-sphere raw Main001 now compiled/std3, final owned gate pending. Claude-Q reference caps96d2cc560 ALL386 author-compiled and report6d5a9fc5d committed; N5/relative adjunction/protection/product remain open. Root313e8a4a marked-core bounded review ongoing. No original-theorem completion or percentage increase.
+
+---
+# Actual original marked-core milestone candidate — 2026-10-22T21:33:34.988018+00:00
+
+Root313e8a4a: all four original same-Z full-marked finite-core targets, actual-level orientation internally supplied, exact raw consumers, ALL35/std3/safety/0warnings. C1 same-G consumer7ca77260 ALL21 complete. Fresh scoped semantic review underway; no final theorem acceptance. C2 new hemisphere-rank task091078c9 actually launched and source/compiler observed (runner68198); internal rounded-sphere author has actual profile/margin proofs. Claude-Q reference-cap actual probe/gate work healthy. Finite→Casson necessary target1035d583 is only a specification, not reembedding proof. Full infinite Casson/embedded Whitney/DET/actual cancellation remain OPEN. Handoff coord/handoffs/ACTUAL-ORIGINAL-MARKED-CORE-20261023.json.
+
+---
+# Actual progress checkpoint — 2026-10-22T21:17:08.903766+00:00
+
+Latest report: coord/milestones/PROGRESS-20261023-051708.md. Full theorem INCOMPLETE. Original signed normalization/global assembly12f7c2ca, same-map actual compatible datafa179917, original native sheet indexba52d2b3 are author-compiled/std3. Finite full-marked-core successor dispatchedaa1f5c96 with real runner66546; first author activity pending. Claude-Q actual UI proofs/probes progressing; no permission wait. DeepSeek no new call. Historical53% planning estimate unchanged; not verified theorem coverage.
+
+---
+# Actual main-chain observation — 2026-10-22T20:59:41.080207+00:00
+
+Author-compiled fixed candidates: genuine source-normal transport0fc8b9587 ALL14; actual global signed collision classificationd6350fa0 ALL20; original incoming immersed cap8af1298f ALL7 consuming Claude4a0dad20c. Embedded caps/Whitney/DET/infinite Casson and actual SAME-W cancellation/product remain OPEN. Root original level internally-oriented signed normalization Core001 passed; new full global consumer in progress, no full scope acceptance yet. C2 exact new original sphere derivative/index Target001 passed and actual source work observed (runner64011); prior orientation not redone. Claude-Q frozen2b8c59692 and actual homogeneous-map source/probe/UI work, no permission wait. C1 previous writer ended and host sealed; DeepSeek no new call. Internal authors construct SAME-F compatible data and genuine compression-sphere next geometry; one scoped semantic review of the substantial global signed-collision milestone. Historical percentages unchanged. Handoff: coord/handoffs/ACTUAL-SIGNED-GEOMETRY-20261022T205941Z.json.
+
+---
+# Latest actual proof report — 2026-10-22T20:38:31.297220+00:00
+
+Original theorem INCOMPLETE. Report: coord/milestones/PROGRESS-20261023-043831.md. Historical53% remains a subjective planning estimate, not measured proof completion. New Codex actual signs870f7028, actual normalized quotient3cd8e24d, same-J triangular endpointb0c0e0f9, full actual native endpoint orientation0fdeb69a are author-compiled/std3/safety. Claude incoming cut nullity4a0dad20c/report19c0849c3 now genuinely closed in SAME ieSet. Claude-Q new fixed-reference-caps task8ac8c342a actually sent: cleared input and responding UI observed; Git ACK pending. C1 new frame-transport contract being sealed; C2 prior process ended; Claude-L prior proof ended; DeepSeek no new call. No final infinite Casson/embedded Whitney/DET/actual cancellation/SAME-W product. Older rows below retain historical states; this observation supersedes their runtime claims.
+
+---
+# Current proof observation — 2026-10-22T20:12:47.632950+00:00
+
+Original theorem INCOMPLETE. Latest report: coord/milestones/PROGRESS-20261023-041247.md. Historical53% estimate unchanged, not a measured proof percentage. New actual prescribed open quotient732ebd2f9 (ALL19), relative identity germcda564421 (ALL8), actual SAME-H branch extension5820eea12 (ALL68). Original open quotient assembly ALL14 and supplied SAME-J finite global assembly ALL52 author-compiled; administrative seals pending. Claude-Q signed whole belt disk normalizationfc76dc6b7 ALL253 author-compiled, N5/reference-pair/remote protection/cancellation remain open. C2 partial actual endpoint orientationbcb3daea ALL63 host sealed and genuine same-session continuation ACK observed (PID58509), full constancy target still open. Claude-L cf491aa76 actual UI/source work observed, full incoming cut unproved. DeepSeek no new call. Infinite Casson/embedded Whitney/DET/actual same-W product remain unproved. See fresh evidence rather than historical task rows below.
+
+---
+# Progress observation — 2026-10-22T19:30:09.460401+00:00
+
+Original theorem INCOMPLETE. Report: coord/milestones/PROGRESS-20261023-0330.md. Historical estimate53%, unchanged and not measured proof percentage. New C1 global SAME-H collisions b6a37f449 ALL28; actual sphere identification edc0a07b1 ALL36; root same-Z local assembly ALL14 compiled/scoped-reviewed but not sealed; C4 incoming range ALL69 author compiled and handing off. Claude incoming atlas9aefa02ef ALL305 and full-handle031965174 ALL251 submitted. Claude-q successor681635215 actually received/read via original session, new running turn. C1 previous task ended, C2/C3/DeepSeek not falsely counted active. Embedded Whitney/DET/infinite Casson/actual SAME-W cancellation-product remain open.
+
+---
+# Actual progress report — 2026-10-22T19:08:22.060257+00:00
+
+Original theorem INCOMPLETE. Latest report: coord/milestones/PROGRESS-20261023-0307.md. Historical planning estimate remains53%, not a new measured percentage. Codex same-Z packet72d2bc317, literal producer53aeeeaed, SAME-H finite nonlinear plumbing9a2f5690d ALL79 (12 style warnings), native signed crossing5ff4d7db3 ALL31. Claude full marked attaching-handle reparam031965174 ALL251 submitted; N5/reference-pair/support/cancellation remain. C1 successor PID49315 and C4 successor PID48934 are actually live and have read current contracts. C2 and Claude-q previous proof packets have ended; no false active count. DeepSeek has no new model call. Embedded Whitney disks, DET, infinite Casson standardness and SAME-W cancellation/product remain OPEN.
+
+---
+# Actual checkpoint — 2026-10-22T18:43:49.495593+00:00
+
+Original theorem INCOMPLETE. Root original same-Z prescribed normal thickening assembly ea89240a5 passed exact target/raw and ALL10 std3/safety; scoped review98682c14e with author-overlap disclosure. Same disk carries the original zero correction, full incidence ledger, genuine collar, canonical boundary class and actual prescribed normal tube. Embedded/disjoint disks, DET, infinite Casson standardness and same-W cancellation/product remain unproved.
+
+C1 actually running SAME-H nonlinear plumbing PID45161; C2 actually running original native signed crossings PID45162, both gpt-6.1-sol. Target/source activity observed, not mere READY. Claude Casson incoming seam atlas has actual compilation; Claude-q marked whole-handle reparam has real source and target commit7e45450c3. C4 previous packet finished. DeepSeek DS213 is consumed, no active model call. Exact scopes in current task contracts; preserve existing writers.
+
+Historical percentages are unchanged planning estimates, not a new census. Detailed report: coord/milestones/PROGRESS-20261023-0242.md. No full-bank rebuild or original-theorem completion claim.
+
+---
+# Actual hard-chain checkpoint — 2026-10-22T18:00:52.459653+00:00
+
+Full original theorem INCOMPLETE. New original prescribed obstruction zero producer8aceb56e and Euler17dcf5d are actual compiled proofs, not assumed zero. Output is continuous nonzero quotient extension on the full original disk/physicalfrontier. Smooth full prescribed frame, embedded/disjoint Whitney disks, DET, infinite Casson standardness and actual cancellation/SAMEWproduct remain OPEN.
+
+| Author | Current actual work | Evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF_AND_COMPILED_MILESTONE: original allinteger prescribed Euler and actual zero obstruction | Original zero producer actual Main/raw/ALL63 gate passed; full physical-frontier CONTINUOUS nonzero quotient extension. Euler ALL10. Scoped semantics PASS with reviewer upstream authorship disclosed. Not smooth full framing/embedded/DET. |
+| codex_cli1 | RUNNING_SOURCE_READ_OBSERVED: CX-CODEX1-ACTUAL-INTEGER-SMOOTH-GERM | Actual current contract/source/API reading in stderr; no duplicate writer. Full predecessor author compiled and host sealed. |
+| codex_cli2 | AUTHOR_COMPILED_ENDED_HOST_SEALED: integer original postinsertion ledger | ALL38/13 true old selfPairs and full sheet incidence/native crossings. Next nonduplicate prescribed thickening specification being prepared; not falsely counted running. |
+| codex_cli4 | RUNNING_SOURCE_READ_OBSERVED: CX-CODEX4-ACTUAL-HOMOTOPY-ZERO-EXTENSION | Actual current contract/source/API reading in stderr; no duplicate writer. Full predecessor author compiled and host sealed. |
+| claude_casson | RUNNING_UI_AUDIT_OBSERVED: CL-ACTUAL-INTERIOR-MARKED-LINE-NULLITY | Actual original cut in saSet and signed slope child-line nullity proved/committed; actual official audit in progress; preserve same working space. Prior actualseam c42c3d0e9. Pure markedcut/nullity and infinitecontrol remain. |
+| claude_w11 | AUTHOR_COMPILED_ENDED: CL-ACTUAL-MARKED-ANNULAR-COMPARISON | Official Annular/Gate ALL254 passed0warnings; wholeoldradius actual pointwise comparison SAMEW via radial conjugation, N5 explicit. Does not use cornercompression. Next standardpair/nonlinear marking target being derived from realconsumer. |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS213 loopratio | Actual consumer in original Euler/zero. No unrelated filler proof or idle-model count. |
+
+Author-compiled candidates are usable; no wholebank recompile/repeated ordinary review. Current root milestone semantic review discloses upstream trace authorship. Exact successors preserve scopes and original objects. Historical percentages are not remeasured; no numeric change inferred from declaration counts. Timestamped observation, not a continuous-process guarantee.
+
+---
+# Actual hard-chain checkpoint — 2026-10-22T17:04:46.918615+00:00
+
+Full original theorem INCOMPLETE. Actual ±1 prescribed unit twist9ca403f1f ALL15 and bounded review12faa592 PASS. All-integer local geometryc6b3d6d0e ALL56; true winding source powers/compositionc2dc78d1f ALL26. These do not prove arbitrary framing-zero, embedded Whitney disks or DET.
+
+| Author | Current task/state | Actual evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF: integer source powers and actual circle composition; full original prescribed unit twist | Unit ALL15 scoped review12faa592 PASS; source power/composition ALL26 zero warnings/std3/safety. Arbitrary framing zero remains open. |
+| codex_cli1 | RETURNED_success: CX-CODEX1-ACTUAL-INTEGER-FREQUENCY-QUOTIENT | Actual frozen CP1/CP2/full quotient and raw consumer compiled; ALL gate in progress. |
+| codex_cli2 | RUNNING_SOURCE_AND_COMPILER_OBSERVED: CX-CODEX2-ACTUAL-INTEGER-GLOBAL-INSERTION | Actual new exact contract1c22bae read; frozen Target001 exit0; IntegerFitting source and compiler invocation observed. |
+| codex_cli4 | AUTHOR_PARTIAL_ENDED_HOST_COMMITTED: smooth prescribed boundary germs | ALL65 real corner coefficient germs/margin/continuous extension; 14 failed builds retained; full target OPEN. Exact middle scalar germ continuation being frozen; no live duplicate. |
+| claude_casson | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-SEAM-WORKING-NULLITY | Actual ACK1cf24d6 and original definitions read, Target official exit0, freeze commit command in progress; no project permission wait. |
+| claude_w11 | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-OVERLAP-CORNER-COMPRESSION | Actual ACK0f5b785, freeze0f31ae017; generic corner proof probe passed with2 warnings to fix; SAME-W corollary in progress. Not final acceptance. |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS-213 loop ratio winding ALL9 | Already consumed by root actual quotient proof; no invented wrapper task while exact independent consumer absent. |
+
+Internal authors independently prove actual universal boundary reading winding, exact rectangle circle clock and smooth middle-germ successor. Existing exclusivity and WIP preserved. Infinite Casson control, zero prescribed framing, embedded/disjoint Whitney disks, DET and actual marked cancellation/SAME-W product remain OPEN. Observed runtime only; no unmeasured percentage increase.
+
+---
+
+# Actual hard-chain checkpoint — 2026-10-22T16:09:41.870828+00:00
+
+Original theorem INCOMPLETE. Original-source scalar excision a5f39ba43 ALL46 and native old-baseline zero winding fccb08cff ALL15 are proved. Native two-sign crossing08374368 and relative coordinate matchingc8804b42 are proved. The full-V original G assembler was disproved atae630ccb5: root now uses distinct produced Vg inside cutoff plateau, preserving all original types and supportV/D. Never count this refuted assembler as geometry completion.
+
+| Author | Actual current state | Evidence |
+|---|---|---|
+| codex_root | DIRECT_PROOF: actual original source scalar excision; actual old-baseline winding zero; assembled prescribedRelativeEulerTarget native supplier discharge compiling | Direct proof source/receipts |
+| codex_cli1 | STARTING: CX-CODEX1-ACTUAL-RELATIVE-TWIST-GEOMETRY | New distinct Vg continuation actual read of 8ea088111; old impossible full-V target preserved ae630ccb5 |
+| codex_cli2 | STARTING: CX-CODEX2-ACTUAL-INSERTED-WHOLE-COLLAR | New WholeCollar original corner/regular-room source read; no old collar success |
+| codex_cli4 | STARTING: CX-CODEX4-ACTUAL-NATIVE-BOUNDARY-RATIO-TRACES | NativeRatioTraceFinal002 exit0, CP2 ALL69; final all-owned gate in progress |
+| claude_casson | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-SEAM-JUNCTION-ATLAS | UI junction CP1 e780433da official build passed; actual seamAtlas assembly commands running; no permission wait |
+| claude_w11 | RUNNING_UI_TOOLS_OBSERVED: CL-ACTUAL-REGULAR-COLLAR-ISOTOPY-EXTENSION | UI frozen target c16ceec84 and actual Collar.lean 236 lines; ordinary compiler repair running, no permission wait |
+| deepseek4 | COMPLETED_NO_DUPLICATE_CALL: DS-213 loop ratio winding ALL9 | Await exact nonduplicative mathematical consumer; root directly reused quotient theorem |
+
+Infinite Casson control, zero prescribed framing, embedded/disjoint Whitney disks, DET and actual marked cancellation/SAME-W product remain OPEN. This is a timestamped observation, not a constant-running guarantee. Historical rows below are not current author assignments.
+
+---
+
 # Latest actual proof checkpoint
 
 Observed at: 2026-10-22T14:58:15.041533+00:00
@@ -19,8 +902,8 @@ This is a timestamped observation, not a live process claim. Historical schedule
 
 # Freedman 4D orchestration status
 
-Updated: 2026-10-24T10:16:17.219863+00:00
-Scheduler enabled: False. Original theorem complete: **false**.
+Updated: 2026-10-22T15:32:48.097468+00:00
+Scheduler enabled: True. Original theorem complete: **false**.
 
 | Worker | Availability | Last observation | Reason |
 |---|---|---|---|

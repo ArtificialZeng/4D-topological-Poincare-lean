@@ -1,3 +1,18 @@
+# 已暂停并冻结最后一轮 — 2026-10-24
+
+用户明确要求停止，等待未来模型。不得从下方旧记录恢复任务或启动模型。入口：`docs/FROZEN_CHECKPOINT_20261024.md`；控制：`coord/STOP_AFTER_CURRENT.json`。
+
+- Codex 最后证明 `c2c567daf`，交接 `ce0899257`，已结束。
+- Claude 最后证明 `d0f565b1d`（第一阶段 `7dddb35fb`），交接 `c4b91ed01`，已明确回复停止；未领取后继。
+- DeepSeek 无新调用；现有源码、计数、历史任务状态保持。
+- App heartbeat 已 PAUSED；本地 launchd 调度已 disable/bootout，配置保留；scheduler enabled=false、jobs=0。
+- 作者编译收据与当前源/日志/对象绑定已核对；未重复全库编译，未将作者候选升级为独立语义验收。
+- 原题未完成；只恢复明确人类授权之后的新契约。
+
+以下全部为历史记录，不代表活跃作者或当前派单。
+
+---
+
 # Current original disk / cylinder corner split — 2026-10-24T10:06:48.503783+00:00
 
 - Root AUTHOR_VERIFIEDc2c567daf/ce0899257 same genuine disk native chart. Continue actual global regularity/relative smoothing consumer; do not repeat child germs or corner arithmetic assigned to Claude.
