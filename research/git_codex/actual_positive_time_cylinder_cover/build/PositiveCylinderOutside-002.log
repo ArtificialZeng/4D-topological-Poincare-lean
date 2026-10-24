@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:42:2: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun x => ({ re := x.im, im := -x.re * normalRadius }, 0)`
+
+Issues:
+  No theorems found for `Complex.mk` in order to prove `ContDiff ℝ ∞ fun x0x1 => { re := x0x1.1, im := x0x1.2 }`
+  No theorems found for `Complex.mk` in order to prove `ContDiff ℝ ∞ fun x => { re := x.im, im := -x.re * normalRadius }`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:62:30: error: Application type mismatch: The argument
+  hp'
+has type
+  (↑o.1, ↑o.2) = parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑τ, 0)
+but is expected to have type
+  (↑(FiniteKinkRetraction.outsideHomotopy (T.kinkCount 1 ((T.children 1) w).fst) (t, o)).1,
+      ↑(FiniteKinkRetraction.outsideHomotopy (T.kinkCount 1 ((T.children 1) w).fst) (t, o)).2) =
+    outsideCoord T w { re := ↑t, im := τ }
+in the application
+  congrArg Prod.fst hp'
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:64:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑o.1, ↑o.2).2
+in the target expression
+  (1 - ↑t) • ↑o.2 = (outsideCoord T w { re := ↑t, im := τ }).2
+
+case refine_2.snd
+T : LevelTree
+w : Vertex T 2
+t : ↑I
+τ : ℝ
+hτ : τ ∈ Icc (1 / 2) 1
+o : FiniteKinkPorts.Outside (T.kinkCount 1 ((T.children 1) w).fst)
+ha :
+  (CoreFramedTubeBridge.explicitAttachMap (T.sign 1 ((T.children 1) w).fst) (fun x => T.kinkCount 2 w)
+        ((T.children 1) w).snd)
+      ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ, GlobalPlumbingCore.normalZero) =
+    FiniteKinkPlumbing.outsideInclusion (T.sign 1 ((T.children 1) w).fst) o
+hp :
+  (↑o.1, ↑o.2) =
+    parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd
+      (↑τ,
+        (ExplicitFiniteGeneratorTubes.radius (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd / normalRadius) •
+          ↑GlobalPlumbingCore.normalZero)
+hp' : (↑o.1, ↑o.2) = parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑τ, 0)
+⊢ (1 - ↑t) • ↑o.2 = (outsideCoord T w { re := ↑t, im := τ }).2
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:121:42: error: Type mismatch
+  blockMap ?m.96 j ?m.97
+has type
+  ↑(blockInterior ?m.96)
+but is expected to have type
+  FiniteKinkPlumbing.Space (T.sign 1 ((T.children 1) w).fst)

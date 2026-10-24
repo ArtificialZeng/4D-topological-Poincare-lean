@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:43:82: error: unsolved goals
+T : LevelTree
+w : Vertex T 2
+z : ℂ
+⊢ { re := z.im, im := -(z.re * 8⁻¹) } = ↑z.im + -(↑z.re * 8⁻¹ * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:46:93: error: unsolved goals
+case fst
+T : LevelTree
+w : Vertex T 2
+hm : (fun z => { re := z.im, im := -z.re * normalRadius }) = fun z => ↑z.im + ↑(-z.re * normalRadius) * Complex.I
+z : ℂ
+⊢ { re := z.im, im := -(z.re * 8⁻¹) } = ↑z.im + -(↑z.re * 8⁻¹ * Complex.I)
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:47:2: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun z => (↑z.im + ↑(-z.re * normalRadius) * Complex.I, 0)`
+
+Issues:
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ ∞ fun x0 => ↑x0`
+  No theorems found for `Complex.ofReal` in order to prove `ContDiff ℝ ∞ fun x => ↑x.im`

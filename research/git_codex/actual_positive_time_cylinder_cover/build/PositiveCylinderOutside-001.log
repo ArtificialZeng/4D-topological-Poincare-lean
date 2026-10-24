@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:34:6: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:42:9: error(lean.unknownIdentifier): Unknown constant `Complex.contDiff_reCLM.prodMk`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:54:15: error(lean.unknownIdentifier): Unknown identifier `GlobalPlumbingCore.normalContraction`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:55:2: error: unsolved goals
+case refine_1
+T : LevelTree
+w : Vertex T 2
+t : ↑I
+τ : ℝ
+hτ : τ ∈ Icc (1 / 2) 1
+o : FiniteKinkPorts.Outside (T.kinkCount 1 ((T.children 1) w).fst)
+ha :
+  (CoreFramedTubeBridge.explicitAttachMap (T.sign 1 ((T.children 1) w).fst) (fun x => T.kinkCount 2 w)
+        ((T.children 1) w).snd)
+      ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ, GlobalPlumbingCore.normalZero) =
+    FiniteKinkPlumbing.outsideInclusion (T.sign 1 ((T.children 1) w).fst) o
+hp :
+  (↑o.1, ↑o.2) =
+    parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd
+      (↑τ,
+        (ExplicitFiniteGeneratorTubes.radius (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd / normalRadius) •
+          ↑GlobalPlumbingCore.normalZero)
+⊢ (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.outsideInclusion (T.sign 1 ((T.children 1) w).fst)
+        (FiniteKinkRetraction.outsideHomotopy (T.kinkCount 1 ((T.children 1) w).fst) (t, o))) =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.outsideInclusion (T.sign 1 ((T.children 1) w).fst) (o.1, sorry))
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:81:6: error: linarith failed to find a contradiction
+case right
+T : LevelTree
+w : Vertex T 2
+t : ↑I
+τ : ℝ
+hτ : τ ∈ Icc (1 / 2) 1
+ht : 0 < ↑t
+a✝ : t ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:88:41: warning: Variable name `sign` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _sign
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_positive_time_cylinder_cover/source/PositiveCylinderOutside.lean:121:42: error: Application type mismatch: The argument
+  blockMap ?m.91 j ?m.92
+has type
+  ↑(blockInterior ?m.91)
+but is expected to have type
+  FiniteKinkPlumbing.Space (T.sign 1 ((T.children 1) w).fst)
+in the application
+  (blockIn T 1 ((T.children 1) w).fst) (blockMap ?m.91 j ?m.92)
