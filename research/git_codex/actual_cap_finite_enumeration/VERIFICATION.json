@@ -1,0 +1,91 @@
+{
+  "task": "CX-RESUME-CAP-FINITE-ENUMERATION",
+  "checked_at": "2026-10-24T17:39:22.372727+00:00",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY_EXACT_RAW",
+  "task_integration": "3e16b5e9b",
+  "enumeration_freeze": "68b007da2",
+  "consumer_freeze": "392a0d41e",
+  "builds": [
+    {
+      "receipt": "build/CapEnumerationTarget-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "f866d5e3f8898a3d31f56a1d67392073709c02e2b466dcc90ed4d8b6287e54ec",
+      "log_sha256": "79d3f95cf28cbd1b5a5e850bded02aba7c02648f18266ae28989bdabea0e69f2",
+      "finished_at": "2026-10-24T17:34:51.768265+00:00"
+    },
+    {
+      "receipt": "build/CapLedgerConsumerTarget-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "54866e894ed0c37c0b38774756327a6dc543c43b7aec7c27628ca7a42e30a136",
+      "log_sha256": "575f9b59de32d79e3054a1c4ad3c63b6f15e6002b58f74280582370227622679",
+      "finished_at": "2026-10-24T17:36:55.130428+00:00"
+    },
+    {
+      "receipt": "build/CapEnumerationCore-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "dd072da42fa4f496735b6432eb64a93acf71922f872b1bb478e2ae96abcc61cf",
+      "log_sha256": "30f84eb85b0f104578bf0a8d31a5d4ab1afa1b06019d6de0f89876a85e1cd363",
+      "finished_at": "2026-10-24T17:36:31.633616+00:00"
+    },
+    {
+      "receipt": "build/CapEnumerationMain-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "a34deef4b5c23c5ad737b4323c41841a5839780fa00e10905d85b33888d1a560",
+      "log_sha256": "ec90edaa39acb75e336c49745ddf5daec7403d5a3298f6c69f2df1202d776049",
+      "finished_at": "2026-10-24T17:37:38.346264+00:00"
+    },
+    {
+      "receipt": "build/AuditCapEnumeration-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "17055b65c38381ced9ec77beb2c30c3a3f9804a7f0a4300c666422ce703f8488",
+      "log_sha256": "2218d3199ac149f7b411799a5fa74488ac37946726f42ecb3dd188707e356dc4",
+      "finished_at": "2026-10-24T17:38:08.271360+00:00"
+    }
+  ],
+  "all_owned": {
+    "count": 21,
+    "private": 0,
+    "generated": 6,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axioms": 0,
+    "unsafe_partial_override": 0
+  },
+  "terminal_closure": {
+    "constants": 36684,
+    "unsafe": 0,
+    "core_implementation_annotations": 5,
+    "required_actual_suppliers": 8
+  },
+  "exact_targets": 4,
+  "literal_raw_consumers": [
+    "capDiskEnumeration_raw",
+    "capDiskLedgerConsumer_raw"
+  ],
+  "geometric_finiteness_input": "{z : Complex | norm z <= 1-epsilon/2 and d z in range F}.Finite",
+  "not_assumed": [
+    "input enumeration",
+    "finite lower source hits in final disk/ledger consumers",
+    "finite opposing-source fibers"
+  ],
+  "remaining": [
+    "Actual finite-piece cover of the opposing source/image",
+    "Actual cap general-position preparation supplying finite disk hits for the unchanged construction",
+    "Actual BoundaryData and protected pairwise disjoint supports",
+    "Whole original C3/Whitney/DET/Poincare completion"
+  ],
+  "preserved_failures": [
+    "CapEnumerationTarget-001 namespace missing",
+    "CapLedgerConsumerTarget-001 name shadowing in raw target adaptation",
+    "CapEnumerationCore-001 PiLp extensionality and substitution binder naming"
+  ],
+  "semantic_review": "AUTHOR_SCOPE_CHECK_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
+}
