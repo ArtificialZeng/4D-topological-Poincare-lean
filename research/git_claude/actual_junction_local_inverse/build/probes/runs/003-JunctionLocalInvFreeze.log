@@ -1,0 +1,52 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+def Poincare4D.ActualJunctionTrackPieceCover.junctionLocalInverseTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (j : Bool) (ε : ℝ),
+  0 < ε →
+    ∃ δ,
+      0 < δ ∧
+        δ < Poincare4D.ActualTruncatedThirdCoreIncidence.t₁ ∧
+          δ < 1 / 8 ∧
+            ∀ (t : ↑unitInterval),
+              ↑t ≤ δ →
+                ∀ (τ : ℝ),
+                  |τ - Poincare4D.ThreeStageSmoothAtlas.jTau j| ≤ δ →
+                    0 ≤ Poincare4D.ThreeStageSmoothAtlas.jSide j * (τ - Poincare4D.ThreeStageSmoothAtlas.jTau j) →
+                      ∀ (ht : ↑t ≤ Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+                        have q := Poincare4D.ActualJunctionTrackPieceCover.junctionReadout T w j t τ ht;
+                        ∃ (hq :
+                          q ∈
+                            Poincare4D.ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst
+                              (Poincare4D.ActualJunctionTrackPieceCover.junctionIndex T w j)),
+                          Poincare4D.ThreeStageSmoothAtlas.Incoming.fMap T ((T.children 1) w).fst
+                                (Poincare4D.ActualJunctionTrackPieceCover.junctionIndex T w j) ⟨q, hq⟩ =
+                              Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w
+                                (Sum.inr
+                                  ⟨(t, (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ),
+                                    ht⟩) ∧
+                            q.1.im ≤ 0 ∧
+                              (Poincare4D.ThreeStageSmoothAtlas.jPolarC (Poincare4D.ThreeStageSmoothAtlas.jNeg T w) j
+                                      q).2 =
+                                  ↑Real.pi / 2 ∧
+                                dist q (Poincare4D.ActualJunctionTrackPieceCover.endpointCoord j 0) < ε
+'Poincare4D.ActualJunctionLocalInverse.junctionLocalInverseRaw' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Poincare4D.ActualJunctionTrackPieceCover.endpoint_readout : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) (t : ↑unitInterval)
+  (ht : ↑t ≤ Poincare4D.ActualTruncatedThirdCoreIncidence.t₁)
+  (hm :
+    Poincare4D.ActualJunctionTrackPieceCover.endpointCoord j ↑t ∈
+      Poincare4D.ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst
+        (Poincare4D.ActualJunctionTrackPieceCover.junctionIndex T w j)),
+  Poincare4D.ThreeStageSmoothAtlas.Incoming.fMap T ((T.children 1) w).fst
+      (Poincare4D.ActualJunctionTrackPieceCover.junctionIndex T w j)
+      ⟨Poincare4D.ActualJunctionTrackPieceCover.endpointCoord j ↑t, hm⟩ =
+    Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w
+      (Sum.inr
+        ⟨(t,
+            (Poincare4D.FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm
+              ↑(Poincare4D.ThreeStageSmoothAtlas.jTau j)),
+          ht⟩)
+Poincare4D.ActualFullLocalArcFormula.fullLocalArcTarget_holds : Poincare4D.ActualFullLocalArcFormula.fullLocalArcTarget
+### exit=0 reason=None peak=4.27GB time=19.3s

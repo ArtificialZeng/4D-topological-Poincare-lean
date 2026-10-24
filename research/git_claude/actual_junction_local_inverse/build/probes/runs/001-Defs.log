@@ -1,0 +1,84 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+def Poincare4D.KinkyPlumbing.signedSwap : Bool → KinkyPlumbing.Ambient ≃L[ℝ] KinkyPlumbing.Ambient :=
+fun negative =>
+  (ContinuousLinearEquiv.prodComm ℝ KinkyPlumbing.Plane KinkyPlumbing.Plane).trans
+    ((KinkyPlumbing.planeTwist negative).prodCongr (KinkyPlumbing.planeTwist negative))
+def Poincare4D.KinkyPlumbing.planeTwist : Bool → KinkyPlumbing.Plane ≃L[ℝ] KinkyPlumbing.Plane :=
+fun negative => if negative = true then Complex.conjCLE else ContinuousLinearEquiv.refl ℝ KinkyPlumbing.Plane
+@[reducible] def Poincare4D.ThreeStageSmoothAtlas.homeo : {n : ℕ} →
+  (sign : Fin n → Bool) →
+    (k : Fin n) →
+      KinkyPlumbing.ClosedPlumbing (sign k) ⋯ ≃ₜ
+        ↑(KinkyPlumbing.closedCrossSet GlobalSelfPlumbing.normalRadius GlobalSelfPlumbing.portRadius) :=
+fun {n} sign k => KinkyPlumbing.closedPlumbingHomeomorph (sign k) ThreeStageSmoothAtlas.homeo._proof_1
+def Poincare4D.ThreeStageSmoothAtlas.cReg : {n : ℕ} → FiniteKinkPorts.Label n → Set GlobalSelfPlumbing.Ambient :=
+fun {n} a =>
+  {p |
+    GlobalSelfPlumbing.normalRadius < dist p.1 (FiniteKinkPorts.center a) ∧
+      dist p.1 (FiniteKinkPorts.center a) < 1 / 2 ∧ ‖p.2‖ ≤ GlobalSelfPlumbing.normalRadius}
+def Poincare4D.ThreeStageSmoothAtlas.jPolarOK : Bool → ℂ × ℂ → Prop :=
+fun negative y =>
+  GlobalSelfPlumbing.normalRadius < y.1.re ∧
+    y.1.re < 1 / 2 ∧
+      0 < y.1.im ∧
+        |y.2.re - Real.pi / 2| < Real.pi / 2 ∧ |ThreeStageSmoothAtlas.jTheta negative y - Real.pi / 2| < Real.pi / 2
+def Poincare4D.FiniteKinkBoundary.boundarySet : {n : ℕ} → (sign : Fin n → Bool) → Set (FiniteKinkPlumbing.Space sign) :=
+fun {n} sign =>
+  MarkedAdjunctionBoundary.quotientSet (FiniteKinkPlumbing.localPorts sign) FiniteKinkPorts.outsidePort
+    (FiniteKinkBoundary.localBoundary sign) FiniteKinkBoundary.outsideBoundary
+ThreeStageSmoothAtlas.blockIn_eq_iff : ∀ (T : FiniteBranchingPlumbingTower.LevelTree) {d d' : ℕ}
+  (u : FiniteBranchingPlumbingTower.Vertex T d) (u' : FiniteBranchingPlumbingTower.Vertex T d')
+  (p : FiniteKinkPlumbing.Space (T.sign d u)) (p' : FiniteKinkPlumbing.Space (T.sign d' u')),
+  (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d u) p =
+      (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T d' u') p' ↔
+    (CassonDesignRealization.ArbitraryTree.nodeBlock T d u) p =
+      (CassonDesignRealization.ArbitraryTree.nodeBlock T d' u') p'
+build/probes/Defs.lean:11:8: error(lean.unknownIdentifier): Unknown identifier `CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn_injective`
+@ThreeStageSmoothAtlas.cdisk_le : ∀ {n : ℕ} (sign : Fin n → Bool) (a : FiniteKinkPorts.Label n)
+  (p : ↑(ThreeStageSmoothAtlas.cReg a)) (h : dist (↑p).1 (FiniteKinkPorts.center a) ≤ GlobalSelfPlumbing.portRadius),
+  ThreeStageSmoothAtlas.cdisk sign a p =
+    FiniteKinkPlumbing.localInclusion sign a.1
+      ((ThreeStageSmoothAtlas.homeo sign a.1).symm ⟨ThreeStageSmoothAtlas.patchCoord sign a ↑p, ⋯⟩)
+ThreeStageSmoothAtlas.jChart_child : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) (q : ↑(ThreeStageSmoothAtlas.jSW T w j)) (h : 0 ≤ (↑q).1.im),
+  ThreeStageSmoothAtlas.jChart T w j q =
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+      (FiniteKinkPlumbing.outsideInclusion (T.sign 2 w) (ThreeStageSmoothAtlas.jChildOut T w j ⋯ h))
+ActualJunctionTrackPieceCover.endpoint_readout : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) (t : ↑unitInterval)
+  (ht : ↑t ≤ ActualTruncatedThirdCoreIncidence.t₁)
+  (hm :
+    ActualJunctionTrackPieceCover.endpointCoord j ↑t ∈
+      ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst (ActualJunctionTrackPieceCover.junctionIndex T w j)),
+  ThreeStageSmoothAtlas.Incoming.fMap T ((T.children 1) w).fst (ActualJunctionTrackPieceCover.junctionIndex T w j)
+      ⟨ActualJunctionTrackPieceCover.endpointCoord j ↑t, hm⟩ =
+    ActualTruncatedThirdCoreIncidence.truncC3Map T w
+      (Sum.inr
+        ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑(ThreeStageSmoothAtlas.jTau j)), ht⟩)
+ActualJunctionTrackPieceCover.endpoint_mem : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (j : Bool) (t : ℝ),
+  0 ≤ t →
+    t < 8 * ThreeStageSmoothAtlas.jEta T w j →
+      ActualJunctionTrackPieceCover.endpointCoord j t ∈
+        ThreeStageSmoothAtlas.Incoming.fSrc T ((T.children 1) w).fst (ActualJunctionTrackPieceCover.junctionIndex T w j)
+def Poincare4D.ActualJunctionTrackPieceCover.endpointCoord : Bool → ℝ → ℂ × ℂ :=
+fun j t => ({ re := ThreeStageSmoothAtlas.jTau j, im := -t / 8 }, 0)
+@ThreeStageSmoothAtlas.lChartDiffeo_apply : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M}
+  (h : ThreeStageSmoothAtlas.LocalFamily src map) (i : ι) (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ src i),
+  ↑(ThreeStageSmoothAtlas.lChartDiffeo h i).toPartialEquiv p = map i ⟨p, hp⟩
+@ThreeStageSmoothAtlas.argAt_polar : ∀ {c a r : ℝ},
+  0 < r → |a - c| < Real.pi → ThreeStageSmoothAtlas.argAt c (r • ↑(Circle.exp a)) = a
+ActualTruncatedThirdCoreIncidence.continuous_truncC3Map : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2), Continuous (ActualTruncatedThirdCoreIncidence.truncC3Map T w)
+@[reducible] def Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source : (T :
+    FiniteBranchingPlumbingTower.LevelTree) →
+  FiniteBranchingPlumbingTower.Vertex T 2 → ℝ → Type :=
+fun T w t₁ => ↑(FiniteKinkCore.SourceDisk (T.kinkCount 2 w)) ⊕ { p // ↑p.1 ≤ t₁ }
+def Poincare4D.FiniteKinkPlumbing.localInclusion : {n : ℕ} →
+  (sign : Fin n → Bool) → (k : Fin n) → GlobalSelfPlumbing.LocalPatch (sign k) → FiniteKinkPlumbing.Space sign :=
+fun {n} sign k x => FiniteKinkPlumbing.localsInclusion sign ⟨k, x⟩
+def Poincare4D.KinkyPlumbing.closedRealization : (negative : Bool) →
+  {r R : ℝ} → (hrR : r ≤ R) → KinkyPlumbing.ClosedPlumbing negative hrR → KinkyPlumbing.Ambient :=
+fun negative {r R} hrR p => ↑((KinkyPlumbing.closedPlumbingHomeomorph negative hrR) p)
+### exit=1 reason=None peak=4.28GB time=15.7s
