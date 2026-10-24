@@ -1,0 +1,2 @@
+import OutsideSeamTarget
+#check Poincare4D.ActualC3OutsideTimeZero.seamQ
