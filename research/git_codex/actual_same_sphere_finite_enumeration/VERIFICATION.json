@@ -1,0 +1,98 @@
+{
+  "task": "CX-RESUME-SAME-SPHERE-FINITE-ENUMERATION",
+  "checked_at": "2026-10-24T18:27:56.834060+00:00",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY_EXACT_RAW",
+  "task_integration": "021e16ae4",
+  "target_freeze": "1f756f708",
+  "dependency_proofs": [
+    "def76eea6",
+    "2ce8494ed"
+  ],
+  "builds": [
+    {
+      "receipt": "build/SameSphereEnumerationTarget-003.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "2d8c047dec5f4cdcfa100c7cd80e3b3a97bd44e352318d34ddeb303691e34ae3",
+      "log_sha256": "4652c96c18671018b341e81ffea8aa597eab9dd41524bad02a166b8f16d1feea",
+      "finished_at": "2026-10-24T18:22:18.092732+00:00"
+    },
+    {
+      "receipt": "build/SameSphereEnumerationCore-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "b074965043034bbc9039e020b4de6175b93781e0e68351e077c71b5a800fad69",
+      "log_sha256": "49ce068fa23f2df0da757bdf38e62ebb7e919f651e777b9728ebb5468e7d2226",
+      "finished_at": "2026-10-24T18:23:19.289507+00:00"
+    },
+    {
+      "receipt": "build/SameSphereEnumerationMain-005.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "f928314e3ef75afedf03bf5958aee609d963b83e81c48c0a30a489eff9781694",
+      "log_sha256": "665e01bdaa928fdaf7bd420b14e38fac0dfa94498857530f6d7c9b155fc5125e",
+      "finished_at": "2026-10-24T18:26:48.697271+00:00"
+    },
+    {
+      "receipt": "build/AuditSameSphereEnumeration-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "35a57640199a0d4946e69ed9825abc41bbafb4da4f53f77afae7f55d01d27b22",
+      "log_sha256": "c399827d5a10679183df9f39f19a733dd9ecb58efe573cd1c846b3a70845046f",
+      "finished_at": "2026-10-24T18:27:17.995784+00:00"
+    }
+  ],
+  "all_owned": {
+    "count": 11,
+    "private": 0,
+    "generated": 6,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axioms": 0,
+    "unsafe_partial_override": 0
+  },
+  "terminal_closure": {
+    "constants": 92380,
+    "unsafe": 0,
+    "core_implementation_annotations": 5,
+    "required_actual_suppliers": 10
+  },
+  "excluded_old_existential_sphere_producers": [
+    "Poincare4D.ActualPhaseLiftCompression.actualTwoLiftCompressionTarget_holds",
+    "Poincare4D.ActualPhaseLiftCompression.twoLiftOpposingLedgerTarget_holds"
+  ],
+  "exact_targets": 1,
+  "literal_raw_consumers": [
+    "sameSphereFiniteEnumeration_raw",
+    "sameSpherePairedLedgerConsumer_raw"
+  ],
+  "source_invariants": "SOURCE_INVARIANTS.json",
+  "original_inputs": [
+    "T : LevelTree",
+    "hT : NoTerminalVertices T",
+    "w : Vertex T 2",
+    "0<delta<pi/4 and 0<rho",
+    "finite globally smooth compact-plane image cover of original truncC3Map T w"
+  ],
+  "same_map_outputs": [
+    "All def76eea6 output clauses and witnesses retained literally",
+    "Same retained p0 with original noncap uniqueness",
+    "Finite injective sphere-source enum in exact reflected pairs",
+    "S preimage(range originalF) = insert p0(range enum)",
+    "Direct actual-sphere relative source-ledger consumer with explicit patch/path/disjoint/protection inputs"
+  ],
+  "transversality_scope": "Retained NativeNormalTransverse is to the original radial disk, not automatically the original opposing C3",
+  "remaining": [
+    "Full original-C3 finite smooth compact-plane image cover",
+    "Actual source paths and disjoint BoundaryData for clearing",
+    "Original opposing-map transversality where required; Whitney/DET/Casson/global theorem completion"
+  ],
+  "preserved_failures": [
+    "Target001 missing existing dependency path; Target002 missing CellBoundary namespace",
+    "Main001 notation collision; Main002 leading let binder; Main003 redundant dsimp; Main004 succeeded with intro style warning"
+  ],
+  "semantic_review": "AUTHOR_SCOPE_CHECK_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
+}
