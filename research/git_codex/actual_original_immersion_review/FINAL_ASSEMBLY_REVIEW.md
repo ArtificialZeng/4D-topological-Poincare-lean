@@ -59,4 +59,3 @@ Root source SHA-256 values:
 The outer original disk boundary may move. This theorem supplies no relative attaching-collar or framed attaching-pair equivalence. Immersion does not imply embedding, and the continuous H is not asserted to be a regular homotopy from a smooth immersed F. Unique torus incidence is on K, not all of ℂ or S. The earlier SAME-sphere non-cap ledger concerns the old original map and cannot be transferred to new d merely from this theorem. A sphere/cap construction for that SAME new d, boundary avoidance as required by the eventual consumer, actual extra-hit transversality and intersection/sign control, and the subsequent Whitney/DET/Casson arguments remain distinct obligations. No original Poincare theorem completion follows.
 
 Per the latest stop instruction relayed by root, this review is the final bounded task: after its review and handoff commits, stop without accepting another task.
-
