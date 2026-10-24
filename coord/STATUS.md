@@ -1,3 +1,15 @@
+# Native annular compact chart cover and actual block interior supplied — 2026-10-24T01:43:08.911362+00:00
+
+Codex b8153fb6f/handoff9e2630f50: the entire ORIGINAL positive-band annular parameter space has finite compact cover in canonical interior charts, continuous chart coordinates, exact SAME-block and SAME-Stage marks. No supplied cover/interior success premise. Also finite globally smooth affine physical-to-chart readouts, both seam halves, plus compact equality refinement. Eight final receipts, ALL33/private9/generated10/closure82656/std3/safety/exactRaw/zero warnings.
+
+Actually consumes Claude af868319e/reportb958e5900/handoff32655e229: original finite BLOCK ray boundary exactly at t=1, all t<1 are interior, same original marks; four final receipts/ALL19/std3. Root previous physical annular smooth pieces7f21f0039/15a929967 supplied, ALL44/std3. Independent semantic review of this NEW native assembly not yet done; author candidates immediately usable.
+
+Next exact assembly CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES queued and activated322cda278 AFTER completed Claude handoff, not yet delivered/ACK at this snapshot. It pulls original local/outside squares through affine band clock and compact cover, uses finite affine readout refinement, retains all circle/clock endpoints. No repeated supplier census/141-module pins or generic GP construction requested. Existing actual session preserved.
+
+Full original theorem OPEN; unchanged deep gaps: native changed-C_j arcs/4.2 reembedding, whole Stage PS/general prescribed generator disks and framing, six-stage control/infinite Casson/design/shrinking, embedded Whitney/DET, unconditional original handle cancellation/same-W product/smoothing. No defensible global completion percentage.
+
+---
+
 # Native terminal annulus physical smooth pieces supplied — 2026-10-24T01:36:58.518355+00:00
 
 Root proof7f21f0039/handoff15a929967: ORIGINAL local and outside core-circle rays have finite compact globally smooth physical pieces; exact half-circle and SAME-Stage all-parameter markings, six final zero-warning receipts, ALL44/closure82532/std3/safety/raw. This closes physical geometry, not yet whole chart-native GP or Casson standardness.

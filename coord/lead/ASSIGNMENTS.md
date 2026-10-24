@@ -1,9 +1,18 @@
+# Native annular assembly handoff — 2026-10-24T01:43:08.911362+00:00
+
+- Root compact cover/readout SUBMITTEDb8153fb6f/9e2630f50; root physical smooth pieces SUBMITTED7f21f0039/15a929967.
+- Claude original block-interior SUBMITTEDaf868319e/32655e229, consumed. Old reviewd6d2a1063 remains scoped to earlier GP assembly.
+- Claude successor exact whole native smooth chart pieces READY322cda278, previous handoff complete; actual new execution not yet verified at this snapshot. New exclusive actual_terminal_shadow_chart_pieces.
+- Root keeps mathematical scope on exact original consumer and next prescribed generator-disk/reembedding gap. No new model or provider-limited retry; all previous WIP preserved.
+
+---
+
 # Actual native annular chart inputs — 2026-10-24T01:36:58.518355+00:00
 
 - Root smooth physical annular pieces SUBMITTED7f21f0039/15a929967, ALL44/std3. Do not repeat.
 - Claude GP assembly milestone review SUBMITTEDd6d2a1063/240523625, PASS_WITH_SCOPE.
 - Claude block-interior proof IN_PROGRESS, dispatchc9a29a2ee, realMessage90/GitACKd2593de04/source+probe activity; exclusive actual_terminal_ray_block_interior.
-- Root compact chart cover and finite affine readout refinement IN_PROGRESS, dispatche3de68f385 (actual commit3de68f385), frozen eeca7af2a/7b55d9c2c; exclusive actual_terminal_compact_chart_cover. Physical/readout pieces not duplicated by Claude. Complete same native annulus consumer, then return to remaining prescribed generator-disk/reembedding obligations.
+- Root compact chart cover and finite affine readout refinement IN_PROGRESS, dispatch3de68f385, frozen eeca7af2a/7b55d9c2c; exclusive actual_terminal_compact_chart_cover. Physical/readout pieces not duplicated by Claude. Complete same native annulus consumer, then return to remaining prescribed generator-disk/reembedding obligations.
 - Original theorem OPEN; preserve all WIP and provider-limited authors. No new model started.
 
 ---
