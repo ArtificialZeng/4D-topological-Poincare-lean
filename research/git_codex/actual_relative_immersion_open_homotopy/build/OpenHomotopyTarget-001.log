@@ -1,0 +1,35 @@
+def Poincare4D.ActualRelativeImmersionOpenHomotopy.relativeImmersionOpenHomotopyTarget : Prop :=
+∀ (X : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) X] (δ : ℂ → X),
+  Continuous δ →
+    ∀ (S K N U : Set ℂ),
+      IsCompact S →
+        IsCompact K →
+          IsCompact N →
+            IsOpen U →
+              K ⊆ S →
+                N ⊆ U →
+                  U ⊆ S →
+                    (∀ z ∉ N,
+                        ContMDiffAt Poincare4D.ManifoldRelativeImmersion.IPlane
+                          Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) δ z) →
+                      (∀ z ∈ K, z ∉ U → Function.Injective ⇑(mfderiv% δ z)) →
+                        (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (δ z)) →
+                          ∀ (ι : Type) [Fintype ι] (A : ι → Set ℂ) (O : ι → Set X),
+                            (∀ (i : ι), IsCompact (A i)) →
+                              (∀ (i : ι), IsOpen (O i)) →
+                                (∀ (i : ι), Set.MapsTo δ (A i) (O i)) →
+                                  ∃ d,
+                                    ContMDiff Poincare4D.ManifoldRelativeImmersion.IPlane
+                                        Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) d ∧
+                                      (∀ z ∈ K, Function.Injective ⇑(mfderiv% d z)) ∧
+                                        (∀ z ∈ S, Poincare4D.ManifoldRelativeImmersion.JFour.IsInteriorPoint (d z)) ∧
+                                          Continuous d ∧
+                                            ∃ C,
+                                              IsCompact C ∧
+                                                C ⊆ U ∧
+                                                  (∀ z ∉ C, d =ᶠ[nhds z] δ) ∧
+                                                    ∃ H,
+                                                      (∀ (z : ℂ), H (0, z) = δ z ∧ H (1, z) = d z) ∧
+                                                        (∀ (t : ↑unitInterval), ∀ z ∉ U, H (t, z) = δ z) ∧
+                                                          ∀ (i : ι) (t : ↑unitInterval), ∀ z ∈ A i, H (t, z) ∈ O i
