@@ -1,0 +1,42 @@
+import ChartIsotopyTarget
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualFiniteChartIsotopyNext
+open Set Metric Topology
+open GlobalSelfPlumbing (Ambient)
+open FiniteOrientationTransitions (ChartIndex sourceSet chartMap)
+
+/-- Literal complete specification, conditional on a future producer. This is NOT a proof. -/
+theorem exactRaw (hT : finiteChartIsotopyTarget) :
+  ∀ (n : ℕ) (sign : Fin n → Bool) (i : ChartIndex n) (K : Set Ambient), IsCompact K → K ⊆ sourceSet i →
+    ∀ h : ℝ → Ambient ≃ₜ Ambient, (∀ t, ∀ x ∉ K, h t x = x) →
+      Continuous (fun p : ℝ × Ambient => h p.1 p.2) → Continuous (fun p : ℝ × Ambient => (h p.1).symm p.2) →
+      h 0 = Homeomorph.refl Ambient →
+      ∃ (hmem : ∀ t (p : sourceSet i), h t (p : Ambient) ∈ sourceSet i)
+        (hmem' : ∀ t (p : sourceSet i), (h t).symm (p : Ambient) ∈ sourceSet i)
+        (H : ℝ → FiniteKinkPlumbing.Space sign ≃ₜ FiniteKinkPlumbing.Space sign),
+        -- full pointwise original coordinate marking, both directions, EVERY time and source point
+        (∀ t (p : sourceSet i), H t (chartMap sign i p) = chartMap sign i ⟨h t (p : Ambient), hmem t p⟩) ∧
+        (∀ t (p : sourceSet i),
+          (H t).symm (chartMap sign i p) = chartMap sign i ⟨(h t).symm (p : Ambient), hmem' t p⟩) ∧
+        -- joint forward AND inverse continuity, and H 0 = id
+        Continuous (fun p : ℝ × FiniteKinkPlumbing.Space sign => H p.1 p.2) ∧
+        Continuous (fun p : ℝ × FiniteKinkPlumbing.Space sign => (H p.1).symm p.2) ∧
+        H 0 = Homeomorph.refl (FiniteKinkPlumbing.Space sign) ∧
+        -- ONE common literal compact support, each moved closure inside it, the WHOLE boundary fixed at all times
+        IsCompact (chartMap sign i '' (Subtype.val ⁻¹' K)) ∧
+        (∀ t x, x ∉ chartMap sign i '' (Subtype.val ⁻¹' K) → H t x = x ∧ (H t).symm x = x) ∧
+        (∀ t, closure {x | H t x ≠ x} ⊆ chartMap sign i '' (Subtype.val ⁻¹' K)) ∧
+        (∀ t, ∀ x ∈ FiniteKinkBoundary.boundarySet sign, H t x = x ∧ (H t).symm x = x) ∧
+        -- all-time exact image transport and genuine disjointness transport
+        (∀ t (A : Set Ambient), A ⊆ sourceSet i →
+          H t '' (chartMap sign i '' (Subtype.val ⁻¹' A)) = chartMap sign i '' (Subtype.val ⁻¹' (h t '' A))) ∧
+        (∀ t (A B : Set Ambient), A ⊆ sourceSet i → B ⊆ sourceSet i → Disjoint (h t '' A) B →
+          Disjoint (H t '' (chartMap sign i '' (Subtype.val ⁻¹' A))) (chartMap sign i '' (Subtype.val ⁻¹' B))) ∧
+        -- terminal stationarity, DERIVED
+        ((∀ t, 1 ≤ t → h t = h 1) → ∀ t, 1 ≤ t → H t = H 1) := hT
+
+end Poincare4D.ActualFiniteChartIsotopyNext
+
+#print axioms Poincare4D.ActualFiniteChartIsotopyNext.exactRaw
