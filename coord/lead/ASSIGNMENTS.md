@@ -1,3 +1,14 @@
+# Current complementary original-annulus tasks — 2026-10-24T03:07:05.624576+00:00
+
+- Codex finite multiband assembly SUBMITTED `09707401c` / `61828afbe`, root-body semantic review PASS_WITH_SCOPE `eb83419f8`.
+- Codex relative embedded annular avoidance SUBMITTED `1800e0943` / `a8f322671`, author kernel/axiom verified; new relative semantic review pending.
+- Claude original band embedding SUBMITTED `ec0811eef` / `65b310e3d`, actually consumed. Do not repeat.
+- Claude-Q CL-ACTUAL-NATIVE-ANNULAR-FULL-DISK IN_PROGRESS: contract `579dd741d`, existing Message108 delivered/input cleared/new running turn, actual tube/source/environment reads. Exclusive `research/git_claude/actual_native_annular_full_disk/`. No new model.
+- Codex CX-ACTUAL-RELATIVE-ANNULAR-FULL-FEET SPECIFIED, exclusive reserved `research/git_codex/actual_relative_annular_full_feet/`. Exact native target to be frozen after reading Claude's literal full F; no new proof claimed.
+- Preserve all WIP and other author/provider states. Original theorem OPEN.
+
+---
+
 # Actual finite original-band clearing — 2026-10-24T02:42:43.390685+00:00
 
 Root d08bf1215/handoff6420b0630 proves target-core clearing of ALL current smooth arcs, including inverse-displacement exclusion of incoming shell points (ALL4/std3). Root87965154a/handoffc4ad4290e proves the COMPLETE finite-chart iteration for ONE entire original positive band: any openU containing initial intersection, one actual same-space ambient isotopy with compact support inU, whole physical boundary fixed, endpoint disjointness. Six final receipts, ALL12/private0/generated0/closure86308/std3/safety/exactRaw/zero warnings. Generic step actually discharged; compact residual and prior cores protected. AUTHOR_VERIFIED, independent semantic review pending.
