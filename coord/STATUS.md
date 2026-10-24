@@ -1,3 +1,15 @@
+# Actual boundary dimension invariant and reviewed finite atlas — 2026-10-24T00:36:56.424159+00:00
+
+Codex83acbf90c/handoff463b1f43c proves dimH(coordChange C D '' S)=dimH S for EVERY subset S of the real original overlap, no convexity/measurability/Lipschitz premise.4final/ALL7/std3/safety/exactRaw/zero warnings. Complete frozen target includes original atlas+transitions. This consumes current Mathlib arbitrary-set DifferentiableOn.dimH_image_le and avoids a redundant local-Lipschitz dependency.
+
+Claude reviewf237892df/f5d7234bc PASS_WITH_SCOPE for root atlas2c4d9ba5d, inverse0790df73e, transition1b90d576c. Root-assembly independence only: Claude authored seam/readout suppliers; not human-expert or whole-tree acceptance. His interim Lipschitz/convexity gap was withdrawn after current API check. No defect found in actual atlas/transition construction.
+
+Next complementary proofs ACTUALLY aligned: Claude CL-ACTUAL-ARC-ANNULUS-BAD-DIFFERENCE, dispatch57ad2c736/UIMessage82/inputempty/running/GitACK634413940; genuine1+2<4 bad-difference set and simultaneous small translation. Root CX-ACTUAL-SUPPORTED-TRANSLATION: compactly supported literal cutoff move, reusing Mathlib's existing global perturbation inverse. Root math scope pending source creation; API inspection complete, not yet a proved new target. No duplicate providers/models.
+
+Original full theorem still OPEN. These are exact general-position prerequisites; actual arcs/annuli in changed C_j, prescribed framing, six-stage/infiniteCasson/design/shrinking, embeddedWhitney/DET, actual unconditional2/3 cancellation/SAME-W product/smoothing remain unclosed. No reliable overall workload percentage.
+
+---
+
 # Actual finite boundary transition compatibility supplied — 2026-10-24T00:27:06.172162+00:00
 
 Codex proof1b90d576c/handoffd5da9ccf1 freezes37cd0955a unchanged: SAME original quotient and full four-family boundary atlas, actual coordinate changes continuous/inverse on exact overlaps, finite closed-relative refinements covering ALL overlaps, C∞ within EVERY whole refinement including boundaries/corners. Sixfinal/ALL37/private0/generated2/closure38119/std3/safety/exactRaw/zero warnings. Consumes Claude actual closed-readout relation769544b3d/ce9ed2298 (ALL19, new four receipt bytes matched) and actual inverse0790df73e. Author candidate, not yet independent semantic acceptance.

@@ -1,3 +1,13 @@
+# Current GP work — 2026-10-24T00:36:56.424159+00:00
+
+- Root boundary dimension SUBMITTED83acbf90c/463b1f43c; no duplicate exporter.
+- Finite atlas/inverse/transitions reviewed PASS_WITH_SCOPE f237892df/f5d7234bc, with upstream-authorship limits.
+- Claude GP-a CL-ACTUAL-ARC-ANNULUS-BAD-DIFFERENCE IN_PROGRESS, real ACK634413940/UIMessage82. Exclusive actual_arc_annulus_bad_difference.
+- Root GP-b CX-ACTUAL-SUPPORTED-TRANSLATION IN_PROGRESS in exact contract: actual cutoff homeomorphism and support/displacement controls. Exclusive actual_supported_translation, sources not yet created.
+- Deep original theorem dependencies OPEN; no global progress percentage.
+
+---
+
 # Current exact boundary assembly — 2026-10-24T00:27:06.172162+00:00
 
 - Root CX-ACTUAL-FINITE-BOUNDARY-TRANSITIONS SUBMITTED1b90d576c/d5da9ccf1, all37/std3/raw/safety. Do not repeat.
