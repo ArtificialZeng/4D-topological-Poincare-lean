@@ -1,3 +1,4 @@
+import CapPairingCompletionCharts
 import RoundedCompressionMain
 
 noncomputable section

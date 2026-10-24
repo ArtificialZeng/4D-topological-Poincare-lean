@@ -1,0 +1,9 @@
+import CapPairingIncidence
+import Lean
+open Lean Elab Command in
+run_cmd do
+ let env := (← getEnv).setExporting false
+ for m in #[`ManifoldCompletionTarget,`ManifoldRelativeFinal,`ManifoldCompletionConsumer] do
+  liftIO <| IO.println s!"OBJECT {m}: {← findOLean m}"
+ for n in #[`Poincare4D.ManifoldRelativeCompletion.rawTarget,`Poincare4D.ManifoldRelativeCompletion.rawTarget_holds,`Poincare4D.ManifoldRelativeCompletion.nativeChartTarget] do
+  liftIO <| IO.println s!"CONSTANT {n}: {env.contains n} MODULE {env.getModuleIdxFor? n}"
