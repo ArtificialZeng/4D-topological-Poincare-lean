@@ -1,0 +1,17 @@
+structure BoundaryData (S : Set M) (f : C(X,M)) where
+  η : ℝ
+  positive : 0 < η
+  U : Set (Base η)
+  open_U : IsOpen U
+  contains_boundary : boundaryRegion η ⊆ U
+  disk : C(Base η,M)
+  collar : C(U × ball (0 : ℂ) (2*η),M)
+  zero : ∀ p : U, collar (p,⟨0,mem_ball_self (mul_pos (by norm_num) positive)⟩) = disk p.val
+  stationary : ∀ p : U, ∀ z, collar (p,z) ∈ S ↔ p.val ∈ fixedArc η ∧ z.val.re = 0
+  interior : ∀ p, p ∉ U → disk p ∉ S
+  patch : Patch η → X
+  open_patch : IsOpenEmbedding patch
+  moving : ∀ y : Patch η, f (patch y) = collar
+    (⟨basePoint positive ⟨y.val,y.property.2⟩,contains_boundary (patch_base_mem positive y)⟩,
+      normalPoint positive ⟨y.val,y.property.2⟩)
+
