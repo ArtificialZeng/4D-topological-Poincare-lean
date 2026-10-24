@@ -10,7 +10,7 @@ At time1, on the strict central time region 6/64<t<10/64 inside readoutRect, yâ†
 
 ## Validation and limits
 
-Final Target002/NativeHomotopy003/Core005/Main001/Audit001 are official Lean435, zero warnings, source-bound receipts. Cumulative owned21/private0/generated9 std3; closure83502 no unsafe, inherited core implementedBy5 and owned0; ten required actual suppliers found. Exact consumer equals unchanged frozen target. Independent bounded assembly review preliminarily PASS; final source delta closure pending at this proof commit. Not human expert acceptance.
+Final Target002/NativeHomotopy003/Core005/Main001/Audit001 are official Lean435, zero warnings, source-bound receipts. Cumulative owned21/private0/generated9 std3; closure83502 no unsafe, inherited core implementedBy5 and owned0; ten required actual suppliers found. Exact consumer equals unchanged frozen target. Independent bounded assembly review FINAL_PASS_WITH_LOCAL_REGULARITY_SCOPE, including final source delta closure (review/independent-final.md). Not human expert acceptance.
 
 Failed earlier runs remain recorded. Native instance inference and explicit chart source annotation corrected. Core001 had a named-argument parser error and elaboration timeout; Core002/003 localized repeated unfolding of nativeH. Defining the identical h as an explicit composition fixed elaboration; Core004 passed with diagnostic-trace lints, removed in clean Core005. Current core uses a LOWER800000 heartbeat limit, no limit increase or source weakening.
 
