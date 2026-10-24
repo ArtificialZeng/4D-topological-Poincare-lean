@@ -1,0 +1,149 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_local_inverse
+build/probes/BisectM4.lean:420:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑⟨jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+        (jPolarC (jNeg T w) j
+          (↑φ.symm
+            (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)))),
+      ⋯⟩
+in the target expression
+  (jDiskInv (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+        (jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+          (jPolarC (jNeg T w) j
+            (↑φ.symm
+              (truncC3Map T w
+                (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)))))).2 =
+    ↑Real.pi / 2
+
+T : LevelTree
+w : Vertex T 2
+j : Bool
+ε : ℝ
+hε : 0 < ε
+this : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+φ : PartialDiffeomorph 𝓘(ℝ, Ambient) (𝓡∂ 4) Ambient ↑(ieSet T ((T.children 1) w).fst) ∞ :=
+  lChartDiffeo ⋯ (junctionIndex T w j)
+hsrc : φ.source = fSrc T ((T.children 1) w).fst (junctionIndex T w j)
+happ :
+  ∀ (q : ℂ × ℂ) (hq : q ∈ fSrc T ((T.children 1) w).fst (junctionIndex T w j)),
+    ↑φ.toPartialEquiv q = fMap T ((T.children 1) w).fst (junctionIndex T w j) ⟨q, hq⟩
+hη : 0 < jEta T w j
+hm0 : endpointCoord j 0 ∈ fSrc T ((T.children 1) w).fst (junctionIndex T w j)
+ht00 : ↑0 ≤ t₁
+hY0 : ↑φ.toPartialEquiv (endpointCoord j 0) = trackG T w (↑0, jTau j)
+hs0 : endpointCoord j 0 ∈ φ.source
+hO : IsOpen (φ.target ∩ ↑φ.symm ⁻¹' ball (endpointCoord j 0) ε)
+hmemO : trackG T w (↑0, jTau j) ∈ φ.target ∩ ↑φ.symm ⁻¹' ball (endpointCoord j 0) ε
+r : ℝ
+hr : r > 0
+hball : ball (↑0, jTau j) r ⊆ trackG T w ⁻¹' (φ.target ∩ ↑φ.symm ⁻¹' ball (endpointCoord j 0) ε)
+δ : ℝ := min (min (r / 2) (1 / 100)) (jEta T w j / 2)
+hδ : δ = min (min (r / 2) (1 / 100)) (jEta T w j / 2)
+hδ0 : 0 < δ
+hδr : δ < r
+hδc : δ ≤ 1 / 100
+hδη : δ < jEta T w j
+t : ↑I
+htδ : ↑t ≤ δ
+τ : ℝ
+hτ : |τ - jTau j| ≤ δ
+hloc : 0 ≤ jSide j * (τ - jTau j)
+ht : ↑t ≤ t₁
+htgt :
+  truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩) ∈ φ.target
+hdist :
+  truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩) ∈
+    ↑φ.symm ⁻¹' ball (endpointCoord j 0) ε
+hqsrc :
+  ↑φ.symm (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)) ∈
+    φ.source
+hqf :
+  ↑φ.symm (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)) ∈
+    fSrc T ((T.children 1) w).fst (junctionIndex T w j)
+hφq :
+  fMap T ((T.children 1) w).fst (junctionIndex T w j)
+      ⟨↑φ.symm
+          (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)),
+        hqf⟩ =
+    truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)
+hτI : τ ∈ Icc 0 (1 / 2)
+p : GlobalSelfPlumbing.LocalPatch (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)
+htrack :
+  ActualThirdCoreTrack.thirdCoreTrack T w t ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ) =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p)
+hsmall :
+  ‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).1‖ = (1 - ↑t) / 8 ∨
+    ‖(KinkyPlumbing.closedRealization (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ⋯ p).2‖ = (1 - ↑t) / 8
+R : ℝ
+hR1 : normalRadius < R
+hR2 : R < 1 / 2
+hx1 :
+  (diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p).1 - FiniteKinkPorts.center (jLab T w j) =
+    R • ↑(Circle.exp (Real.pi / 2))
+hx2 : (diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p).2 = ((1 - ↑t) / 8) • ↑(Circle.exp (Real.pi / 2))
+hchart :
+  jChart T w j
+      ⟨↑φ.symm
+          (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)),
+        hqf⟩ =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p)
+him :
+  (↑φ.symm
+          (truncC3Map T w
+            (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩))).1.im ≤
+    0
+hc :
+  (blockIn T 1 ((T.children 1) w).fst)
+      (cdisk (T.sign 1 ((T.children 1) w).fst) (jLab T w j)
+        ⟨jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+            (jPolarC (jNeg T w) j
+              ↑⟨↑φ.symm
+                    (truncC3Map T w
+                      (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)),
+                  hqf⟩),
+          ⋯⟩) =
+    (blockIn T 1 ((T.children 1) w).fst)
+      (FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p)
+hc' :
+  cdisk (T.sign 1 ((T.children 1) w).fst) (jLab T w j)
+      ⟨jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+          (jPolarC (jNeg T w) j
+            ↑⟨↑φ.symm
+                  (truncC3Map T w
+                    (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)),
+                hqf⟩),
+        ⋯⟩ =
+    FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p
+hreg : diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p ∈ cReg (jLab T w j)
+hcd :
+  cdisk (T.sign 1 ((T.children 1) w).fst) (jLab T w j)
+      ⟨diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p, hreg⟩ =
+    FiniteKinkPlumbing.localInclusion (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd p
+hX :
+  ⟨jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+        (jPolarC (jNeg T w) j
+          (↑φ.symm
+            (truncC3Map T w (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)))),
+      ⋯⟩ =
+    ⟨diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p, hreg⟩
+hX' :
+  ↑⟨jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+          (jPolarC (jNeg T w) j
+            (↑φ.symm
+              (truncC3Map T w
+                (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)))),
+        ⋯⟩ =
+    ↑⟨diskPoint (T.sign 1 ((T.children 1) w).fst) (jLab T w j) p, hreg⟩
+⊢ (jDiskInv (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+        (jDisk (jNeg T w) (FiniteKinkPorts.center (jLab T w j))
+          (jPolarC (jNeg T w) j
+            (↑φ.symm
+              (truncC3Map T w
+                (Sum.inr ⟨(t, (FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ), ht⟩)))))).2 =
+    ↑Real.pi / 2
+'Poincare4D.ActualJunctionLocalInverse.junctionLocalInverseTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.41GB time=18.5s
