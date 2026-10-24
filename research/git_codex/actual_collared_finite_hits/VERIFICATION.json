@@ -1,0 +1,94 @@
+{
+  "task": "CX-RESUME-COLLARED-FINITE-HITS",
+  "checked_at": "2026-10-24T17:56:14.085044+00:00",
+  "status": "AUTHOR_COMPILED_STD3_SAFETY_EXACT_RAW",
+  "task_integration": "eee365384",
+  "target_freeze": "c5d38e718",
+  "dependency_proof": "018ade847",
+  "builds": [
+    {
+      "receipt": "build/CollaredHitsTarget-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "db1c61c8750ba79d2d68c2f3132bc1d2c12c269e5860c8464ba7a4a2e57620d8",
+      "log_sha256": "06e355e1734eec81e0a815509102870be4b44460ae770c3f93966b400907b864",
+      "finished_at": "2026-10-24T17:52:35.092308+00:00"
+    },
+    {
+      "receipt": "build/CollaredHitsCore-002.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "7f8afae40fe57f89f5876f46e5ad4269e9d1ee082e53469ae9c4036b3648d811",
+      "log_sha256": "75f0ecaf5d1539038d9a51cbfa2172970af56a25df970fd1da23e7088f50a7b2",
+      "finished_at": "2026-10-24T17:54:12.369369+00:00"
+    },
+    {
+      "receipt": "build/CollaredHitsMain-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "1825181e201c4a6265ca398a4fd3a405357b89ae9a7fbb69901a34622aba81fc",
+      "log_sha256": "05d14506c146e57af35fdfede4f65b684aba551d6d261d8c6d67283f1078b005",
+      "finished_at": "2026-10-24T17:54:42.198570+00:00"
+    },
+    {
+      "receipt": "build/AuditCollaredHits-001.json",
+      "exit_code": 0,
+      "warnings": 0,
+      "source_sha256": "f4c18fe43683aa2f338e424d22d7c4f2bbff7d99df117932e73d48491888a5a4",
+      "log_sha256": "70470699240be7cbffc52645cbc5527fa76e47ecb0848b4d25fc143387f81a00",
+      "finished_at": "2026-10-24T17:55:51.028553+00:00"
+    }
+  ],
+  "all_owned": {
+    "count": 8,
+    "private": 0,
+    "generated": 3,
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "owned_axioms": 0,
+    "unsafe_partial_override": 0
+  },
+  "terminal_closure": {
+    "constants": 51724,
+    "unsafe": 0,
+    "core_implementation_annotations": 5,
+    "required_actual_suppliers": 8
+  },
+  "exact_targets": 1,
+  "literal_raw_consumers": [
+    "collaredFiniteHits_raw"
+  ],
+  "actual_chosen_geometry": {
+    "a": "min (epsilon/4) (1/4)",
+    "S": "closedBall 0 1",
+    "C": "closedBall 0 (1-a)",
+    "U": "ball 0 (1-a/2)",
+    "B": "{z | 1-a <= norm z and norm z <= 1}",
+    "O": "(range F).compl"
+  },
+  "not_assumed": [
+    "preselected support/core/band",
+    "finite actual hit set",
+    "boundary cleanliness against whole disk",
+    "auxiliary sphere-image collar avoidance",
+    "successful perturbation parameter"
+  ],
+  "actual_input_obligations": [
+    "original d genericity on unit closed disk",
+    "original epsilon-collar avoidance against actual F",
+    "continuous F with compact domain",
+    "finite compact smooth plane-image cover of range F"
+  ],
+  "remaining": [
+    "Root original-data cap and annular-avoidance input discharge",
+    "Whole actual opposing C3 finite smooth compact-piece cover",
+    "Global C3/Whitney/DET/Casson/Poincare completion"
+  ],
+  "preserved_failures": [
+    "CollaredHitsCore-001: local S let binding missing from simp in compactness subset proof; repaired without target changes"
+  ],
+  "semantic_review": "AUTHOR_SCOPE_CHECK_ONLY_NOT_INDEPENDENT_ACCEPTANCE"
+}
