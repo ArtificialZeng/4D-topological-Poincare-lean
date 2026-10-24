@@ -1,3 +1,12 @@
+# Current exact overlap work — 2026-10-24T00:17:17.033138+00:00
+
+- Root regular boundary cover SUBMITTED2c4d9ba5d/9b70a1ee5; inverse SUBMITTED0790df73e/4bd65fcbe.
+- Claude seam halfspace SUBMITTED057141356/3b13a59fd. Current CL-ACTUAL-CLOSED-READOUT-TRANSITIONS IN_PROGRESS, ACK0064cadc7/freezebf94d26f3; actual frozen builds observed.
+- Root CX-ACTUAL-FINITE-BOUNDARY-TRANSITIONS IN_PROGRESS: actual coordinate changes/finite closed smooth overlap refinements. Independent scope; consumes Claude geometric relation, does not duplicate it.
+- No full StagePS/K4/infiniteCasson/DET/cancellation/product completion; original theorem OPEN.
+
+---
+
 # Current bounded complementary work — 2026-10-23T23:59:16.510064+00:00
 
 - Codex desktop local coverage d9c962a68/3dc97114e and actual outside/full finite boundary cover6bbdd0c86/10c4b031a SUBMITTED; immediately usable.
