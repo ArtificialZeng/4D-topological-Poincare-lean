@@ -1,0 +1,62 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_local_source_chart
+source/C3LocalChart.lean:141:97: warning: Variable name `r` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _r
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+source/C3LocalChart.lean:152:46: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SProd (TopologicalSpace.Opens ℝ) (TopologicalSpace.Opens ℝ) ?m.8
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+source/C3LocalChart.lean:152:72: error: unsolved goals
+⊢ ↑timeOpen ×ˢ ↑radialOpen = sorry ()
+source/C3LocalChart.lean:153:19: warning: This simp argument is unused:
+  OpenPartialHomeomorph.prod_source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [boxCoords]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/C3LocalChart.lean:155:8: warning: declaration uses `sorry`
+source/C3LocalChart.lean:155:35: warning: Variable name `hx` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hx
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+source/C3LocalChart.lean:170:34: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SProd (TopologicalSpace.Opens ℝ) (TopologicalSpace.Opens ℝ) ?m.10
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+source/C3LocalChart.lean:171:22: warning: This simp argument is unused:
+  OpenPartialHomeomorph.trans_source
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [c3LocalChart, boxCoords_source]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/C3LocalChart.lean:201:34: error: don't know how to synthesize placeholder for argument `r`
+context:
+T : LevelTree
+_hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+s : Bool := ⋯
+hsrc : (c3LocalChart T w s).source = sorry
+hmem : ∀ x ∈ (c3LocalChart T w s).source, x ∈ boxCoords.source
+hform :
+  ∀ x ∈ (c3LocalChart T w s).source,
+    0 < x.1 ∧
+      x.1 < 1 / 4 ∧
+        1 / 8 < x.2 ∧
+          x.2 < 1 / 4 ∧
+            ∃ (h0 : x.1 ∈ I) (h1 : ↑⟨x.1, h0⟩ ≤ t₁),
+              ↑(c3LocalChart T w s) x = Sum.inr ⟨(⟨x.1, h0⟩, radialSource (T.kinkCount 2 w) s x.2), h1⟩
+hx₀ : (1 / 8, 7 / 36) ∈ (c3LocalChart T w s).source
+hb : ↑(↑boxCoords (1 / 8, 7 / 36)).1 = (1 / 8, 7 / 36).1 ∧ ↑(↑boxCoords (1 / 8, 7 / 36)).2 = (1 / 8, 7 / 36).2
+⊢ ℝ
+'Poincare4D.ActualC3LocalSourceChart.c3LocalSourceChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.06GB time=17.0s
