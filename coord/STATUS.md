@@ -1,3 +1,13 @@
+# Actual supported arc-annulus move supplied — 2026-10-24T00:50:21.458125+00:00
+
+Codex proofee6c86481/handoff0991b520e: literal cutoff homeomorphism, exact core translation/outside identity, smooth forward map, compact support and both displacement bounds; actual R4 ball cutoff; one supported move avoiding countable arc/annulus families from explicit shell separation.5final/ALL15/std3/safety/exactRaw/zero warnings. Claude GP-a110cc9b61/handoff4bec3b748 actually consumed, four current-source receipts matched; author candidates, not independent milestone acceptance.
+
+Complementary next tasks ACTUALLY active: Claude CL-ACTUAL-FINITE-CHART-SUPPORTED-EXTENSION dispatchd7d5e09b3, existing UIMessage84/inputempty/newrunning/GitACK72a4167bc. Literal original finite-quotient extension preserving entire physical boundary; reuse existing generic compact extension. Root CX-ACTUAL-COMPACT-SUPPORTED-AVOIDANCE removes quantitative shell/cutoff inputs using genuine finite compact geometry. No duplicated model/provider retries.
+
+Original theorem OPEN. Actual changed-C_j arcs/annuli and their localization, prescribed framing, six-stage/infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditional actual2/3 cancellation/SAME-W product/smoothing still open. No reliable global percentage.
+
+---
+
 # Actual boundary dimension invariant and reviewed finite atlas — 2026-10-24T00:36:56.424159+00:00
 
 Codex83acbf90c/handoff463b1f43c proves dimH(coordChange C D '' S)=dimH S for EVERY subset S of the real original overlap, no convexity/measurability/Lipschitz premise.4final/ALL7/std3/safety/exactRaw/zero warnings. Complete frozen target includes original atlas+transitions. This consumes current Mathlib arbitrary-set DifferentiableOn.dimH_image_le and avoids a redundant local-Lipschitz dependency.

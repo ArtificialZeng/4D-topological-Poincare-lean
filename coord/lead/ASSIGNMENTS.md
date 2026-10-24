@@ -1,3 +1,12 @@
+# Actual local GP assembly — 2026-10-24T00:50:21.458125+00:00
+
+- Root CX-ACTUAL-SUPPORTED-TRANSLATION SUBMITTED ee6c86481/0991b520e, ALL15/std3.
+- Claude GP-a SUBMITTED110cc9b61/4bec3b748, consumed. Current finite-chart supported extension IN_PROGRESS, GitACK72a4167bc, UIMessage84.
+- Root compact supported avoidance IN_PROGRESS: quantitative shell bound and cutoff existence derived from finite compact source geometry; new exclusive actual_compact_supported_avoidance.
+- Preserve existing provider-limited authors/WIP. Full original theorem OPEN, no global percentage.
+
+---
+
 # Current GP work — 2026-10-24T00:36:56.424159+00:00
 
 - Root boundary dimension SUBMITTED83acbf90c/463b1f43c; no duplicate exporter.
