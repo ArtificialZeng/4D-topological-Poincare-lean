@@ -64,4 +64,32 @@ shares one environment.
 | 038-LowSpinePi1 | exit 0 | Milestone 2. `LowSpinePi1-003` is byte-identical. |
 | 039-GateProbe | exit 0 | Gate revision 2. `GateLowSpinePi1-002` is byte-identical. |
 
-No run was deleted.
+
+## Milestone 3 (injectivity and the main target): runs 040–061
+
+| run | result | what failed / changed |
+|---|---|---|
+| 040-InjTargetProbe | exit 0, 0 warnings | Leaf freeze. `CollarInjTarget-001` is byte-identical; committed in `86fc7bbec` before any proof. |
+| 041-G | exit 1 | `δ.Homotopic` is `Nonempty`: an anonymous constructor was fed to the wrong `.trans`. Explicit `have` steps were used instead. |
+| 042-G | exit 0 | Generic grid lemmas: ladder over `Path.concat`, cast lemmas, subspace flat pieces, vertex/edge pushoffs. |
+| 043-G | exit 1 | Grid points of the edge base paths were left implicit (`rfl` against an unknown point). They are now explicit. |
+| 044-G | exit 0 | `gridPushoffTarget_holds`. |
+| 045-G | exit 0, 0 warnings | Plus `#print axioms` (std3). `GridPushoff-001` is byte-identical. |
+| 046-M | exit 1 | Several slips: a superfluous `rfl`; deprecated `if_pos`/`if_neg`; comma layout of a structure instance; `meridianBase_mem` gives the closed-ball form; `congr` over a pair; an untyped anonymous `Homotopic`. |
+| 047-M | exit 1 | `JoinedIn` is already the existential (no `.exists_path`). |
+| 048-M | exit 0, 0 warnings | `sourceMeridianNullTarget_holds`. `SourceMeridian-001` is byte-identical. |
+| 049-L | exit 1 | `Nonempty.symm` on an ascribed homotopy; `nlinarith` on the radial norm bound (split by `s = 1`); section variables used only in proofs were not included (made explicit). |
+| 050-L | exit 0 | Product loop death; one unused-section-variable lint. `ProductLoopDead-001` is this text plus the single `omit [TopologicalSpace B] in` line (zero warnings in the receipt). |
+| 051-PP | exit 1 | `not_mem_empty`/`diff_empty` renamed; `linarith` on a norm bound (replaced by an explicit `≤` chain); `NormalDisk` cast in the seam low piece (by `subst`); `highCorridor` lives in `FiniteOrientationTransitions`. |
+| 052-PP | exit 0 | Chart identifications with `jointPush` (outside, seam low/high, both local sheets). |
+| 053-PP | exit 1 | Anonymous subtype proof in `chart_ball`; `▸` motive failures. Replaced by explicit `rw`. |
+| 054-PP | exit 0 | Generic chart-ball product piece. |
+| 055-PP | exit 0 | Per-chart slice lemmas. |
+| 056-PP | exit 0 | Interior product pieces. |
+| 057-PP | exit 1 | Band range bound: `rw` on a `ball` membership; it became `change dist … < ε`. |
+| 058-PP | exit 0 | `core_productPiece` (std3). `ProductPieces-001` is byte-identical. |
+| 059-CI | exit 1 | Sphere-map continuity placeholder; slice equations needed `congrArg (blockIn T 1 w)`. |
+| 060-CI | exit 0 | Leaf E, `collarInjObligation_holds`, `lowSpineComplementPi1Target_holds` (std3). `CollarInj-001` is byte-identical. |
+| 061-GateProbe | exit 0 | Gate revision 3. `GateLowSpinePi1-003` is byte-identical. |
+
+No run was deleted. Failing runs 041, 043, 046, 047, 049, 051, 053, 057 and 059 are retained.
