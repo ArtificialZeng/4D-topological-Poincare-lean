@@ -1,0 +1,9 @@
+# Semantic defect in the historical single-phase compression formula
+
+Theorem `Poincare4D.ActualCompressionWholeImage.single_phase_rounded_nullhomotopic` is actually kernel-compiled, and `original_single_phase_producer_is_nullhomotopic` internally discharges its inputs from the original-data producer. Receipt CompressionNullDiagnostic-002: exit0, zero warnings, both printed axiom lists exactly propext/Classical.choice/Quot.sound. Diagnostic001 failed and is retained, not accepted.
+
+The historical map factors through the contractible space R x C: S(p)=jointCap(theta(height p),ell(height p) * xy(p)). Scaling this parameter pair to zero gives an explicit continuous null homotopy. Thus native smoothness, injective derivative and the signed deep-cap pairing do NOT make this model the intended torus-surgery algebraic dual. Its nullity is a verified property of OUR MODEL, not a counterexample to Freedman's theorem. Earlier compiled statements remain true with their exact types, but promotion of this producer to a general algebraic-dual claim is stopped.
+
+Repair under development: retain the original continuous angular sweep theta on the central cylinder, use the lower real lift theta in the lower cap and theta-2*pi in the upper cap. On the equatorial overlap the radial phase bump is identically one, so the two formulas agree by 2*pi periodicity. The resulting upper cap is J(-delta,z), not J(2*pi-delta,z). This prevents the single global real-lift factorization; it does not by itself prove the intended homology class or the entire Lemma4.2. Need re-prove smoothness/native rank, exact original markings and downstream controls on the corrected SAME witness, then Whitney-loop comparison. Preserve all historical source and receipts.
+
+Independent bounded mathematical review is requested at the next available author boundary; not claimed completed. Claude's independent low-spine complement proof is not affected or interrupted.
