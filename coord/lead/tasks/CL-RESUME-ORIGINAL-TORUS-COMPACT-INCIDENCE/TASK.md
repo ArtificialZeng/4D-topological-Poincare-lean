@@ -1,0 +1,12 @@
+# CL-RESUME-ORIGINAL-TORUS-COMPACT-INCIDENCE
+Owner Claude-Q, original existing session, agent/claude-q; exclusive research/git_claude/actual_original_torus_compact_incidence/. Start after completed a3867ede6/e293478bd; no other scopes or models.
+
+## Actual consumer
+Root compact global extension f9ae55d95/917658ea5 agrees with original gluing and whole original image. Codex3 actual_relative_immersion_open_homotopy proves a whole immersed disk relative to a protected germ with the SAME all-time compact-to-open constraints. The torus-complement constraint must be derived from original T/w, not assumed as successful avoidance. Codex4 owns protected smooth germ; do not duplicate it.
+
+## Precise original target
+For T,hT,w with native lChartedSpace/lIsManifold, parent v/j and c=ieMarkedChart T v hT j, let K be the underlying complex closed ball OriginalExpandedDisk T w, z0 the complex value of originalDiskGluing T w (originalHit T w), and E the image under c.toPartialEquiv of all complex pairs with BOTH norms equal to one. Prove IsCompact E and IsClosed E. For ANY global complex-source F into ieSet T v whose literal original gluing values equal truncC3Map T w, prove for every z in K that F z belongs to E iff z=z0. Also prove full OriginalSingleTorusIncidence for F restricted to the SAME OriginalExpandedDisk, at the SAME originalHit, with the original crossingAngles u/beta. For each OPEN V in the complex plane containing z0, derive compactness of K minus V, openness of the complement of E, and MapsTo F (K minus V) (complement E). Both signs and the WHOLE marked torus. No supplied incidence, compactness or avoidance conclusion.
+
+Reuse existing originalDiskIncidenceTarget_holds/originalDiskNativeTarget_holds and quotient uniqueness. The global extension is a consumer, not a required new premise. Check exact compact marked torus suppliers first and reuse if present. Existing all-native interior lIsInteriorPoint is already known; no duplicate interior wrapper. Preserve full parameter uniqueness via OriginalSingleTorusIncidence, not only setwise intersection. Read only original source/marked chart and referenced exact APIs.
+
+Source Freedman1982 Lemma4.2 p388. This proves actual once-intersecting torus applicability to controlled smoothing, not Whitney/DET or full algebraic dual. Freeze exact Lean target before proof; pinned435, literal raw consumer, owned/private/generated std3/safety, actual supplier checks, separate proof/handoff SHA. No other writer interference, new models or public push.
