@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compression_cap_sign/source/CapSignMain.lean:83:32: error: unsolved goals
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+v : Vertex T 1
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+j : Fin (T.kinkCount 1 v)
+β : Circle
+δ : ℝ
+hδ : 0 < δ
+hδπ : δ < Real.pi
+d : ℂ → ↑(ieSet T v)
+ε a b : ℝ
+θ ell : ℝ → ℝ
+hε : 0 < ε
+hεR : ε < TorusNeighborhood.collarWidth / 2
+hd : ContMDiff IPlane JFour ∞ d
+_hrank : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)
+_hcol : ∀ (z : ℂ), |‖z‖ - 1| < ε → d z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)
+ha : 0 < a
+hab : a < b
+hbh : b < 1 / 2
+hs : ContMDiff 𝓘(ℝ, E2) JFour ∞ (roundedCompressionMap (ieMarkedChart T v hT j) d ε β θ ell)
+hsi : ∀ (p : CellBoundary 3), Injective ⇑(mfderiv% (roundedCompressionMap (ieMarkedChart T v hT j) d ε β θ ell) p)
+_hlne : (lowerCore ε).Nonempty
+_hune : (upperCore ε).Nonempty
+_hiff : ∀ (p : CellBoundary 3), p ∈ lowerCore ε ↔ capReflect p ∈ upperCore ε
+hpair :
+  ∀ p ∈ lowerCore ε ∪ upperCore ε,
+    capReflect p ≠ p ∧
+      CompressionSphere.capCoord (capReflect p) = CompressionSphere.capCoord p ∧
+        roundedCompressionMap (ieMarkedChart T v hT j) d ε β θ ell p = d (CompressionSphere.capCoord p) ∧
+          roundedCompressionMap (ieMarkedChart T v hT j) d ε β θ ell (capReflect p) = d (CompressionSphere.capCoord p)
+hε2 : ε < 2
+hne : ∃ p, CompressionSphere.sh p < -1 / 2 ∧ ‖CompressionSphere.capCoord p‖ < 1 - ε / 2
+p : CellBoundary 3
+hp : CompressionSphere.sh p < -1 / 2
+hn : ‖CompressionSphere.capCoord p‖ < 1 - ε / 2
+S : CellBoundary 3 → ↑(ieSet T v) := roundedCompressionMap (ieMarkedChart T v hT j) d ε β θ ell
+hfact : ∀ q ∈ lowerCore ε ∪ upperCore ε, S q = d (CompressionSphere.capCoord q)
+hrp : 1 / 2 < CompressionSphere.sh (capReflect p)
+hrn : ‖CompressionSphere.capCoord (capReflect p)‖ < 1 - ε / 2
+hD : mfderiv% S p = mfderiv% d (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p
+hD' :
+  mfderiv% S (capReflect p) =
+    mfderiv% d (CompressionSphere.capCoord (capReflect p)) ∘SL mfderiv% CompressionSphere.capCoord (capReflect p)
+u w u' w' : E2
+ho : positiveFrame p u w
+ho' : positiveFrame (capReflect p) u' w'
+hx : (mfderiv% CompressionSphere.capCoord p) u = (2 / √3) • 1
+hy : (mfderiv% CompressionSphere.capCoord p) w = -((2 / √3) • Complex.I)
+hx' : (mfderiv% CompressionSphere.capCoord (capReflect p)) u' = (2 / √3) • 1
+hy' : (mfderiv% CompressionSphere.capCoord (capReflect p)) w' = (2 / √3) • Complex.I
+himg : S (capReflect p) = S p
+hL : mfderiv% d (CompressionSphere.capCoord (capReflect p)) = mfderiv% d (CompressionSphere.capCoord p)
+ex : (mfderiv% S p) u = (mfderiv% d (CompressionSphere.capCoord p)) ((2 / √3) • 1)
+ey : (mfderiv% S p) w = -(mfderiv% d (CompressionSphere.capCoord p)) ((2 / √3) • Complex.I)
+ex' : (mfderiv% S (capReflect p)) u' = (mfderiv% d (CompressionSphere.capCoord (capReflect p))) ((2 / √3) • 1)
+ey' : (mfderiv% S (capReflect p)) w' = (mfderiv% d (CompressionSphere.capCoord (capReflect p))) ((2 / √3) • Complex.I)
+h₀ : (mfderiv% S (capReflect p)) u' = (mfderiv% S p) u
+he :
+  (mfderiv% d (CompressionSphere.capCoord (capReflect p))) ((2 / √3) • Complex.I) =
+    (mfderiv% d (CompressionSphere.capCoord p)) ((2 / √3) • Complex.I)
+⊢ (mfderiv% d (CompressionSphere.capCoord p)) ((2 / √3) • Complex.I) =
+    (mfderiv% d (CompressionSphere.capCoord p)) ((2 / √3) • Complex.I)
+'Poincare4D.ActualCompressionCapSign.actualOpenCapSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

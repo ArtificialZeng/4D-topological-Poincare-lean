@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compression_cap_sign/source/CapSignClosedJets.lean:47:39: error: linarith failed to find a contradiction
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph ICoord JFour Ambient X ∞
+R ε : ℝ
+hR : 0 < R
+hε : 0 < ε
+hεR : ε < R
+hsmall : ε < 1 / 4
+hsrc : NativeImmersedCap.annulus R ⊆ c.source
+β : Circle
+d : ℂ → X
+hcol : ∀ (z : ℂ), |‖z‖ - 1| < ε → d z = ↑c.toPartialEquiv (z, ↑β)
+hd : ContMDiff IPlane JFour ∞ d
+t : ℝ
+z : ℂ
+hz : ‖z‖ ≤ 1 - ε / 2
+hj : ContMDiff IPlane JFour ∞ fun w => jointCap c d ε β (t, w)
+a✝ : ?m.327 ≤ 0
+⊢ False
+failed
