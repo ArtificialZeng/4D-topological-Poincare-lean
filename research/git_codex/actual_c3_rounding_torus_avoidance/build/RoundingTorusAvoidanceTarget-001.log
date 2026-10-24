@@ -1,0 +1,8 @@
+def Poincare4D.ActualC3RoundingTorusAvoidance.roundingTorusAvoidanceTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2)
+  (hk : T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd = true) (s : ↑unitInterval),
+  ∀ x ∈ Poincare4D.ActualC3NativeRadiusReadout.readoutRect,
+    ∀ (u : Circle × Circle),
+      Poincare4D.ThreeStageSmoothAtlas.Incoming.fVal T ((T.children 1) w).fst
+          (Poincare4D.ActualC3VariableGlobal.nativeH T w hk (s, x)) ≠
+        Poincare4D.TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd u
