@@ -1,0 +1,15 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_child_core_native_germs
+source/ChildCoreBlock.lean:62:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+source/ChildCoreBlock.lean:101:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+'Poincare4D.ActualChildCoreNativeGerms.core_blockChart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualChildCoreNativeGerms.exists_blockSrc' depends on axioms: [propext, Classical.choice, Quot.sound]
+### exit=0 reason=None peak=4.07GB time=5.3s

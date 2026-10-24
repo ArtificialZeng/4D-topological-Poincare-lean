@@ -1,0 +1,10 @@
+import ChildCoreBlock
+import ThirdCoreNativeTransverse
+open Poincare4D
+#print ManifoldRelativeImmersion.IPlane
+#print ManifoldRelativeImmersion.ICoord
+#print ManifoldRelativeImmersion.JFour
+#check @ActualThirdCoreTrack.chart_derivative_injective
+#check @ThreeStageSmoothAtlas.lChartDiffeo_apply
+#check @ThreeStageSmoothAtlas.lChartDiffeo_source
+#check @ActualTruncatedThirdCoreIncidence.truncC3Map_inl

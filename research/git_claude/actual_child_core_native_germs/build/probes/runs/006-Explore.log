@@ -1,0 +1,26 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_child_core_native_germs
+@[reducible] def Poincare4D.ManifoldRelativeImmersion.IPlane : ModelWithCorners ℝ ℂ ℂ :=
+modelWithCornersSelf ℝ ℂ
+@[reducible] def Poincare4D.ManifoldRelativeImmersion.ICoord : ModelWithCorners ℝ
+  CoreReembedding.WhitneyGeneralPosition.Ambient CoreReembedding.WhitneyGeneralPosition.Ambient :=
+modelWithCornersSelf ℝ CoreReembedding.WhitneyGeneralPosition.Ambient
+@[reducible] def Poincare4D.ManifoldRelativeImmersion.JFour : ModelWithCorners ℝ (EuclideanSpace ℝ (Fin 4))
+  (EuclideanHalfSpace 4) :=
+modelWithCornersEuclideanHalfSpace 4
+@ActualThirdCoreTrack.chart_derivative_injective : ∀ {X : Type} [inst : TopologicalSpace X]
+  [inst_1 : ChartedSpace (EuclideanHalfSpace 4) X]
+  (c : PartialDiffeomorph ManifoldRelativeImmersion.ICoord ManifoldRelativeImmersion.JFour (ℂ × ℂ) X ↑⊤) {z : ℂ × ℂ},
+  z ∈ c.source → Function.Injective ⇑(mfderiv% ↑c.toPartialEquiv z)
+@ThreeStageSmoothAtlas.lChartDiffeo_apply : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M}
+  (h : ThreeStageSmoothAtlas.LocalFamily src map) (i : ι) (p : GlobalSelfPlumbing.Ambient) (hp : p ∈ src i),
+  ↑(ThreeStageSmoothAtlas.lChartDiffeo h i).toPartialEquiv p = map i ⟨p, hp⟩
+@ThreeStageSmoothAtlas.lChartDiffeo_source : ∀ {M : Type u_1} [inst : TopologicalSpace M] {ι : Type u_2}
+  {src : ι → Set GlobalSelfPlumbing.Ambient} {map : (i : ι) → ↑(src i) → M}
+  (h : ThreeStageSmoothAtlas.LocalFamily src map) (i : ι), (ThreeStageSmoothAtlas.lChartDiffeo h i).source = src i
+ActualTruncatedThirdCoreIncidence.truncC3Map_inl : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) (x : ↑(FiniteKinkCore.SourceDisk (T.kinkCount 2 w))),
+  ThreeStageSmoothAtlas.Incoming.fVal T ((T.children 1) w).fst
+      (ActualTruncatedThirdCoreIncidence.truncC3Map T w (Sum.inl x)) =
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w) ((FiniteKinkCore.coreDisk (T.sign 2 w)) x)
+### exit=0 reason=None peak=4.02GB time=4.6s
