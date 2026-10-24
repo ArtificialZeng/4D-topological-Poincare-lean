@@ -1,3 +1,13 @@
+# Original normal-disk incidence closed on corrected sphere — 2026-10-24T06:22:25.317031+00:00
+
+Codex proof767c19204 / handoffc7f4c5892 (freeze74b794170) closes twoLiftNormalDiskTarget_holds: ONE original native smooth immersed sphere, arbitrary collar bound and same signed caps; for every original u, ALL non-cap incidences with the literal original radial normal disk chart((1+s)u,-(1+t)beta) satisfy exactly q=p,s=t=0, and conversely. Four new final official435 receipts001 zero warnings; combined ALL72/private0/generated17/closure89461/std3/raw/safety PASS. This strengthens unique torus-point91cd0734a. It does NOT assert that an arbitrary actual opposing surface is already straightened or that a unique intersection is transverse. Native transverse sign and actual opposing-surface/finite/group-labelled Whitney data remain OPEN.
+
+Claude-Q actual Message118 continues the precise injectivity route, with new reads/command groups on original block charts/ports and meridian transport from the CP2 meridian to all core points. HEADe947fb02e; no permission wait. Prior unconditional surjectivity16cd1c460 remains author verified; injectivity/full comparison unproved. Prior independent native/image repair review82d23e23b PASS_WITH_SCOPE remains scoped, not extended automatically to current normal-disk proof.
+
+No new model/provider fallback. All WIP/history preserved. Full original theorem OPEN; no global percentage change inferred. Detailed report: codex-desk/research/git_codex/actual_phase_lift_compression_repair/NORMAL_DISK_REPORT.md.
+
+---
+
 # Corrected sphere retained hit and actual complement surjectivity — 2026-10-24T06:15:47.136294+00:00
 
 Codex proof91cd0734a / handoffe9d3a9ae2 closes twoLiftUniqueOppositeTorusTarget_holds: from original inputs, ONE corrected native smooth immersed sphere, arbitrary collar bound and SAME signed nonempty deep caps; EVERY original opposite-phase torus point chart(u,-beta) has exactly ONE preimage outside those caps. No uniqueness inside caps or embedded sphere claimed. Four final unique receipts official435 exit0/zero warnings; combined ALL58/private0/generated13/closure89447/std3/raw/safety PASS. Earlier corrected full-image/signed-incidence f05cfe05a and actual transition exclusion33ccce562 are also closed. Native source cylinder reused unchanged, not reproved.
