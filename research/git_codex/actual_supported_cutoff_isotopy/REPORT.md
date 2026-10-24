@@ -1,0 +1,9 @@
+# Actual supported cutoff isotopy with terminal avoidance
+
+Frozen Target/Raw e1d66163e discharged unchanged. The family h(t)(x)=x+smoothTransition(t)•(ρ(x)•v) is an actual homeomorphism at EVERY real time, jointly smooth forward AND inverse, identity for t≤0, stationary for t≥1. Same original cutoff support works for all times, both directions. Move controls at every time are supplied by the already-proved small supported-translation theorem, using the exact forward formula and homeomorphism extensionality.
+
+`compactIsotopyAvoidanceTarget_holds` internally chooses cutoff, separation, vector and isotopy from finite compact parameter geometry/differentiability/dimension4 and old-intersection localization in the OPEN core ball. Its endpoint is proved equal to the already avoiding homeomorphism by the exact formula. No successful isotopy, bijectivity, inverse-continuity or quantitative shell input.
+
+Reuse: DG Topology/Diffeomorph/Perturbation.lean, especially addLipschitzIsotopy and its joint inverse theorem, is copied BYTE-IDENTICALLY into an isolated vendor overlay because its canonical olean was absent. Only that reference module was newly compiled; source and provenance in SUPPLIER.json. Its mathematics is NOT new Codex work. Initial missing-object build preserved. One old dotted receipt filename is retained as actually emitted; wrapper corrected for future fully-qualified names, no record overwritten.
+
+Four actual final435 builds/zero warnings, ALL7/private0/generated0/closure47412/std3/safety/exactRaw; plus the one exact reference compile. Semantic review pending. Full original theorem remains OPEN. Next consumer is Claude's ba6b9c38b same-original finite-quotient family extension. Actual native Stage pieces/localization, prescribed framing, Casson/WhitneyDET/cancellation/product/smoothing are not proved here.
