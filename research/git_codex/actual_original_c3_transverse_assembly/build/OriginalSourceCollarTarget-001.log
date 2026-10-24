@@ -1,0 +1,17 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollarTarget : Prop :=
+∀ (m : ℕ) (negative : Bool) (x : ℝ × ℝ),
+  -1 < x.1 →
+    DifferentiableAt ℝ (Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative) x ∧
+      Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+            ((fderiv ℝ (Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative) x) (1, 0))
+            ((fderiv ℝ (Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative) x) (0, 1)) =
+          (1 + x.1) * Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundarySpeed negative *
+            Poincare4D.FiniteKinkPorts.outerRadius m ^ 2 ∧
+        0 <
+            Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+              ((fderiv ℝ (Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative) x) (1, 0))
+              ((fderiv ℝ (Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative) x) (0, 1)) ∧
+          ‖Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative x‖ =
+              (1 + x.1) * Poincare4D.FiniteKinkPorts.outerRadius m ∧
+            Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar m negative (0, x.2) =
+              Poincare4D.ActualOriginalC3TransverseAssembly.originalBoundaryCurve m negative x.2
