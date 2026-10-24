@@ -1,0 +1,15 @@
+def Poincare4D.ActualC3VariableWidthPhysical.physicalRawTarget : Prop :=
+Continuous Poincare4D.ActualC3VariableWidth.H ∧
+  (∀ (x : ℝ × ℝ),
+      Poincare4D.ActualC3VariableWidth.H (0, x) = Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+    (∀ (s : ↑unitInterval),
+        ∀ x ∉ Poincare4D.ActualC3SupportedRounding.K,
+          Poincare4D.ActualC3VariableWidth.H (s, x) = Poincare4D.ActualC3NegativeNativeReadout.negativePhysical x) ∧
+      (∀ (s : ↑unitInterval) (t q : ℝ),
+          |Poincare4D.ActualC3VariableWidth.smoothMax (Poincare4D.ActualC3VariableWidth.width s t, q)| ≤ |q|) ∧
+        ∀ (x : ℝ × ℝ),
+          5 / 64 < x.1 →
+            x.1 < 11 / 64 →
+              ContDiffAt ℝ (↑⊤) (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x ∧
+                DifferentiableAt ℝ (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x ∧
+                  Function.Injective ⇑(fderiv ℝ (fun y => Poincare4D.ActualC3VariableWidth.H (1, y)) x)
