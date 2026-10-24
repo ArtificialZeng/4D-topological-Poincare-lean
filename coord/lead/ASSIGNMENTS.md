@@ -1,3 +1,11 @@
+# Actual successor ACK — 2026-10-24T01:48:05.916927+00:00
+
+- Claude-Q `CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES`: IN_PROGRESS, actual ACK `ab08aa951`, contract `322cda278`; existing Message92 running. Exclusive `research/git_claude/actual_terminal_shadow_chart_pieces/`. Successor proof pending.
+- Root compact chart/readout and physical pieces are author-verified committed suppliers; do not duplicate them.
+- Preserve all other author scopes/WIP and provider limits. Original theorem OPEN.
+
+---
+
 # Native annular assembly handoff — 2026-10-24T01:43:08.911362+00:00
 
 - Root compact cover/readout SUBMITTEDb8153fb6f/9e2630f50; root physical smooth pieces SUBMITTED7f21f0039/15a929967.
