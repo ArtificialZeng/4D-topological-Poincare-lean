@@ -1,3 +1,15 @@
+## Full original C3 cover and whole original disk immersion — 2026-10-24T19:55:37.901086+00:00
+
+Original full C3 image cover and SAME-sphere terminal c095cd588/43419fef0 source-integrated af812ca21/7a006a68f; exact frozen targets supplied, three final zero-warning receipts, ALL33/std3/safeclosure93105. Independent ROOT-assembly review33beb82c9/a79b3efab PASS_WITH_SCOPE integratedba13181a2/c6ec9f692; reviewer discloses own junction supplier authorship. Not every extra hit is thereby transverse, and original map is not thereby immersed.
+
+Root whole ORIGINAL expanded disk controlled immersion freeze8fdb134dd, native-strengthening2e9010827 now both actual Main001 compiled exit0/std3/zero warnings. Same global original extension F, same compactly supported H, full rank on original closed disk, same protected germ, ALL-TIME original whole-torus parameter uniqueness, and SAME original positive source chart/native transverse tangent. Owned final gate running. Outer disk boundary may move; not a boundary-fixed regularization, embedded disk, or complete Whitney/DET.
+
+Actual suppliers: root foldback f9ae55d95; Codex3 controlled finite-open homotopy623a9b7c9 and protected disk12ef00f70; Claude whole torus compact/original incidence6ba8eb8cb (integrated with handoff3a8f412e6); Codex4 actual protected open germ3b9c94a54 and postmodification native transportce042e689 (integrated49a10a27e/dfc9acf44). No successful geometric input remains in the new root original immersion Main.
+
+Current scopes: Codex3 new immersed-opposing cap task687d43ec6 ACK/freez4a6d3b5c8, factoring build after RSS protection, not auth failure. Codex4 finite simultaneous open controls task2a4fbc965 ACK (actual boundary/collar preservation consumer). Claude original opposing boundary taska6eb93bc3 actually SENT Message172/input empty/responding, next Git ACK pending. Root integrates exact new immersed disk; legacy queues remain held. Original prescribed framed embedded Whitney/DET, infinite Casson/controlled shrinking, unconditional actual cancellation/SAME-W product/smoothing and full theorem remain incomplete. Old percentage estimates remain withdrawn.
+
+---
+
 ## Original disk extension and actual junction inverse — 2026-10-24T19:38:14.503399+00:00
 
 Root frozenfe92c60c5/ef3e215f7 proves exact original expanded disk→all complex source compact foldback, continuous, pointwise original gluing and SAME image, native interior everywhere and smooth outside doubled disk. Core/Main and native consumer official435/std3 zero warnings; final owned gate in progress. No global immersion claimed yet.
