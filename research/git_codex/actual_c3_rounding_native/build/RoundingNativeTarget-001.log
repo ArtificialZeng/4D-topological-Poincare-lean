@@ -1,0 +1,9 @@
+def Poincare4D.ActualC3RoundingNative.leftPortOffSpineTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (v : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 1)
+  (k : Fin (T.kinkCount 1 v)) (p : ℂ × ℂ),
+  p.1 ≠ 0 →
+    p.2 ≠ 0 →
+      ‖p.1‖ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+        ‖p.2‖ < Poincare4D.GlobalSelfPlumbing.normalRadius →
+          p + (Poincare4D.FiniteKinkPorts.center (k, false), 0) ∈
+            Poincare4D.ThreeStageSmoothAtlas.wSrc T v (some (k, false))
