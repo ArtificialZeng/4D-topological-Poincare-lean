@@ -1,0 +1,57 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_finite_native_band_core
+M.lean:34:7: error: unexpected token 'σ'; expected '_' or identifier
+M.lean:73:12: error: unexpected token 'σ'; expected '⟩'
+M.lean:73:4: error: `obtain` requires either an expected type or a value.
+usage: `obtain ⟨patt⟩? : type (:= val)?` or `obtain ⟨patt⟩? (: type)? := val`
+M.lean:62:73: error: unsolved goals
+case refine_2
+⊢ ∀ (n : ℕ) (sign : Fin n → Bool) (κ : Type) [Finite κ] (k : κ → Fin n) (r s : κ → ↑I),
+    (∀ (l : κ), 0 < ↑(r l) ∧ r l < s l ∧ ↑(s l) < 1) →
+      ∀ (A U : Set (FiniteKinkPlumbing.Space sign)),
+        IsCompact A →
+          IsOpen U →
+            A ∩ ⋃ l, range (nativeBand sign (k l) (r l) (s l)) ⊆ U →
+              ∃ m i cc ρ₁ ρ₂ ρ₃,
+                (∀ (j : Fin m), 0 < ρ₁ j ∧ ρ₁ j < ρ₂ j ∧ ρ₂ j < ρ₃ j) ∧
+                  (∀ (j : Fin m), closedBall (cc j) (ρ₃ j) ⊆ sourceSet (i j)) ∧
+                    (∀ (j : Fin m), chartMap sign (i j) '' Subtype.val ⁻¹' closedBall (cc j) (ρ₃ j) ⊆ U) ∧
+                      A ∩ ⋃ l, range (nativeBand sign (k l) (r l) (s l)) ⊆
+                          ⋃ j, chartMap sign (i j) '' Subtype.val ⁻¹' ball (cc j) (ρ₁ j) ∧
+                        (∀ (j : Fin m),
+                            IsCompact (chartMap sign (i j) '' Subtype.val ⁻¹' closedBall (cc j) (ρ₃ j)) ∧
+                              Disjoint (chartMap sign (i j) '' Subtype.val ⁻¹' closedBall (cc j) (ρ₃ j))
+                                (FiniteKinkBoundary.boundarySet sign)) ∧
+                          ∀ (j : Fin m) (l : κ),
+                            ∃ m' Dl bl θ,
+                              ∃ (hb : ∀ (q : Fin m'), ∀ p ∈ Dl q, bl q p ∈ sourceSet (i j)),
+                                (∀ (q : Fin m'), IsCompact (Dl q)) ∧
+                                  (∀ (q : Fin m'), ContDiff ℝ ∞ (bl q)) ∧
+                                    (∀ (q : Fin m'), ContinuousOn (θ q) (Dl q)) ∧
+                                      (∀ (q : Fin m'),
+                                          Dl q ⊆ Icc 0 1 ×ˢ Icc 0 1 ∧
+                                            ((∀ (p : ℝ × ℝ),
+                                                θ q p =
+                                                  (↑(p.1 / 2), projIcc 0 1 finiteNativeBandCoreTarget._proof_2 p.2)) ∨
+                                              ∀ (p : ℝ × ℝ),
+                                                θ q p =
+                                                  (↑((1 + p.1) / 2),
+                                                    projIcc 0 1 finiteNativeBandCoreTarget._proof_2 p.2))) ∧
+                                        (∀ (q : Fin m'), bl q '' Dl q ⊆ closedBall (cc j) (ρ₃ j)) ∧
+                                          ⋃ q, θ q '' Dl q =
+                                              nativeBand sign (k l) (r l) (s l) ⁻¹'
+                                                chartMap sign (i j) '' Subtype.val ⁻¹' closedBall (cc j) (ρ₃ j) ∧
+                                            (∀ (q : Fin m') (p : ℝ × ℝ) (hp : p ∈ Dl q),
+                                                chartMap sign (i j) ⟨bl q p, ⋯⟩ =
+                                                  nativeBand sign (k l) (r l) (s l) (θ q p)) ∧
+                                              ⋃ q, chartMap sign (i j) '' Subtype.val ⁻¹' bl q '' Dl q =
+                                                range (nativeBand sign (k l) (r l) (s l)) ∩
+                                                  chartMap sign (i j) '' Subtype.val ⁻¹' closedBall (cc j) (ρ₃ j)
+'Poincare4D.ActualFiniteNativeBandCoreProof.finiteNativeBandCoreTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualFiniteNativeBandCoreProof.specializes_single_band' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.88GB time=4.6s
