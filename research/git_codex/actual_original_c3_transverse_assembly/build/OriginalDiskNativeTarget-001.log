@@ -1,0 +1,46 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskNativeTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  have negative := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+  have c := Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd;
+  ∃ f ψ,
+    Continuous f ∧
+      (∀
+          (y :
+            Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+              Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+          f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w y) =
+            Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w y) ∧
+        (1 / 8, 7 / 36) ∈ ψ.source ∧
+          ↑ψ (1 / 8, 7 / 36) =
+              Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+                (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w) ∧
+            (∀ x ∈ ψ.source,
+                0 < x.1 ∧
+                  x.1 < 1 / 4 ∧
+                    1 / 8 < x.2 ∧
+                      x.2 < 1 / 4 ∧
+                        ↑(↑ψ x) =
+                          Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar (T.kinkCount 2 w) negative
+                            x) ∧
+              0 <
+                  Poincare4D.ActualOriginalC3TransverseAssembly.sourcePlaneDet
+                    ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                    ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (0, 1)) ∧
+                Poincare4D.ActualOriginalC3TransverseAssembly.diskChartedC3 T w f
+                      ψ =ᶠ[nhds Poincare4D.ActualThirdCoreTrack.nativeCrossing]
+                    Poincare4D.ActualThirdCoreTrack.nativeTrack c negative ∧
+                  MDiffAt (Poincare4D.ActualOriginalC3TransverseAssembly.diskChartedC3 T w f ψ)
+                      Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+                    Poincare4D.ActualPhaseLiftCompression.NativeSheetTransverse (modelWithCornersSelf ℝ (ℝ × ℝ))
+                        (modelWithCornersSelf ℝ Poincare4D.ActualSmoothMorseNormalProducts.E2)
+                        (Poincare4D.ActualPhaseLiftCompression.originalTorusPatch c
+                          (Poincare4D.ActualThirdCoreTrack.crossingAngles negative).1
+                          (-(Poincare4D.ActualThirdCoreTrack.crossingAngles negative).2))
+                        (Poincare4D.ActualOriginalC3TransverseAssembly.diskChartedC3 T w f ψ) 0
+                        Poincare4D.ActualThirdCoreTrack.nativeCrossing ∧
+                      Poincare4D.ActualPhaseLiftCompression.OriginalSingleTorusIncidence c
+                        (Poincare4D.ActualThirdCoreTrack.crossingAngles negative).1
+                        (-(Poincare4D.ActualThirdCoreTrack.crossingAngles negative).2) f
+                        (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+                          (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w))
