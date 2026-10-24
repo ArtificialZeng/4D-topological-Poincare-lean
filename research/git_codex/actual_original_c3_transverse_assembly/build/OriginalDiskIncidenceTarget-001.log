@@ -1,0 +1,19 @@
+def Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskIncidenceTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (hT : Poincare4D.CoreCassonTarget.NoTerminalVertices T)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  have negative := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+  ∃ f,
+    Continuous f ∧
+      (∀
+          (x :
+            Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+              Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+          f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w x) =
+            Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w x) ∧
+        Set.range f = Set.range (Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w) ∧
+          Poincare4D.ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+            (Poincare4D.ThreeStageSmoothAtlas.Incoming.ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+            (Poincare4D.ActualThirdCoreTrack.crossingAngles negative).1
+            (-(Poincare4D.ActualThirdCoreTrack.crossingAngles negative).2) f
+            (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w
+              (Poincare4D.ActualOriginalC3TransverseAssembly.originalHit T w))
