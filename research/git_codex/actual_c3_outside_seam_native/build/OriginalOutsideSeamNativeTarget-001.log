@@ -1,0 +1,18 @@
+def Poincare4D.ActualC3OriginalOutsideSeamNative.originalOutsideSeamNativeTarget : Prop :=
+∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T 2),
+  ∃ f ψ,
+    Continuous f ∧
+      (∀
+          (y :
+            Poincare4D.ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w
+              Poincare4D.ActualTruncatedThirdCoreIncidence.t₁),
+          f (Poincare4D.ActualOriginalC3TransverseAssembly.originalDiskGluing T w y) =
+            Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w y) ∧
+        Set.range f = Set.range (Poincare4D.ActualTruncatedThirdCoreIncidence.truncC3Map T w) ∧
+          ψ.source = Poincare4D.ActualC3OutsideSeamSource.sourceBox ∧
+            ψ.target = Poincare4D.ActualC3OutsideSeamSource.targetSet T w ∧
+              (∀ x ∈ ψ.source, ↑(↑ψ x) = Poincare4D.ActualC3OutsideSeamSource.sourceMap (T.kinkCount 2 w) x) ∧
+                ∀ x ∈ Poincare4D.ActualC3OutsideSeamSource.sourceBox,
+                  ContMDiffAt (modelWithCornersSelf ℝ (ℝ × ℝ)) Poincare4D.ManifoldRelativeImmersion.JFour (↑⊤) (f ∘ ↑ψ)
+                      x ∧
+                    MDiffAt (f ∘ ↑ψ) x ∧ Function.Injective ⇑(mfderiv% (f ∘ ↑ψ) x)
