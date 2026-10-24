@@ -1,0 +1,34 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_junction_outside_cover
+source/JunctionOutside.lean:111:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑o.1, ↑o.2).2
+in the target expression
+  (1 - ↑t) • ↑o.2 =
+    ((parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).1,
+        (1 - ↑t) • (parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).2).2
+
+case refine_2.snd
+T : LevelTree
+w : Vertex T 2
+j : Bool
+t : ↑I
+τ : ℝ
+hl : outsideLift j τ ∈ Icc (1 / 2) 1
+ht : ↑t ≤ t₁
+o : FiniteKinkPorts.Outside (T.kinkCount 1 ((T.children 1) w).fst)
+hatt :
+  (CoreFramedTubeBridge.explicitAttachMap (T.sign 1 ((T.children 1) w).fst) (fun x => T.kinkCount 2 w)
+        ((T.children 1) w).snd)
+      ((FiniteOuterCoordinates.circleCoordinate (T.kinkCount 2 w)).symm ↑τ, GlobalPlumbingCore.normalZero) =
+    FiniteKinkPlumbing.outsideInclusion (T.sign 1 ((T.children 1) w).fst) o
+hpc : (↑o.1, ↑o.2) = parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)
+hz : ↑GlobalPlumbingCore.normalZero = 0
+hp1 : (↑o.1, ↑o.2).1 = (parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).1
+hp2 : (↑o.1, ↑o.2).2 = (parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).2
+⊢ (1 - ↑t) • ↑o.2 =
+    ((parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).1,
+        (1 - ↑t) • (parentCoord (T.sign 1 ((T.children 1) w).fst) ((T.children 1) w).snd (↑(outsideLift j τ), 0)).2).2
+'Poincare4D.ActualJunctionOutsideCover.junctionOutsideCoverTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.08GB time=11.3s
