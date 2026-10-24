@@ -1,0 +1,7 @@
+# Actual original positive-time local branch compact cover
+
+Frozen e82a1d046. Main supplies localTrackCompactCoverTarget with NO compact-chart helper premise: it consumes Claude235b98763 chartCompactPieceCoverTarget_holds and root0613dc923 original branch readouts. Every compact K in the literal branchRegion is covered by finitely many global native smooth complex planes with compact parameter sets. Pointwise labeled equality to ORIGINAL truncC3Map is retained; originalBranchImage inclusion is an explicit output. Both signs and both correct closed radial halves supported through actual branchIndex.
+
+Target001/Core001/Main001/Audit001: official4.35 exit0, zero warnings. ALL10/private0/generated3, standard three axioms; closure85973, no unsafe owned or new axiom; four actual supplier-use checks and exact frozen type. Source hashes bound to receipts, source snapshots and environment archives. Author-verified development candidate, no independent new semantic review claimed.
+
+This is compact positive-time branch coverage only. The hypotheses still require 0<t<=t1,0<r<1/4 and correct branch half. Negative radialSource covers only its actual terminal arc, not all negative local arc. No uniform t=0 coverage, junction neighborhoods, whole original C3 cover, framed embedded Whitney disks, DET, infinite Casson or final theorem inferred. Positive time-zero original arc is a separate Codex4 task; Claude constructs full original local arc formulas; root tackles negative cross-chart blow-up.
