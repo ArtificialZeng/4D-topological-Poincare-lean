@@ -1,3 +1,15 @@
+# Actual original finite-chart avoiding ambient isotopy supplied — 2026-10-24T01:09:19.055737+00:00
+
+Codex9fa54d4a3/handofffc68b897a closes the frozen actual finite-quotient consumer: for compact differentiated arc/annulus pieces in the original chart, old intersections localized in the open core ball and support ball inside chart, construct the actual SAME-space ambient isotopy, joint forward/inverse continuity, original full pointwise coordinate marks, common compact support, whole physical boundary fixed at all times and terminal simultaneous disjointness. No successful local/ambient move or numerical shell input.4final/ALL4/std3/safety/exactRaw/zero warnings. AUTHOR_VERIFIED, not independent whole-chain acceptance.
+
+Actual suppliers: Codex ee6c86481/0991b520e supported move (ALL15),4416b6a3f/91f9be91b compact localization (ALL7),eb97d202e/e0d4ce28a genuine cutoff isotopy with jointly smooth inverse (ALL7); Claude110cc9b61/4bec3b748 bad-vector selection (ALL28),cd351e59a/12b0a5327 original chart extension (ALL14),ba6b9c38b/d14fc3d2f family extension (ALL6). DG addLipschitzIsotopy was already proved in reference library and reused byte-identically, not new Codex mathematics. Missing olean built only for that module; isolated namespace overlay documented.
+
+Claude bounded assembly review CL-SUPPORTED-AVOIDING-ISOTOPY-MILESTONE-REVIEW ACTUALLY active: dispatchfddc2c63c, existing UIMessage88/inputempty/newrunning/GitACK9f7fb82ce. Reviewer authored upstream suppliers, so only root-assembly independence. No duplicate model/provider retries. Next exact missing consumer is native changed-C_j arc/annulus construction, chart differentiability/location and old-intersection localization (finite-family theorem does not supply them).
+
+Original full theorem OPEN: whole gluedStagePS/prescribedframing, controlledsixstage/infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditionalactual2/3cancellation/SAME-Wproduct/smoothing unclosed. No reliable global completion percentage. This is local1+2<4 general position, not a4D2+2Whitney solution.
+
+---
+
 # Actual supported arc-annulus move supplied — 2026-10-24T00:50:21.458125+00:00
 
 Codex proofee6c86481/handoff0991b520e: literal cutoff homeomorphism, exact core translation/outside identity, smooth forward map, compact support and both displacement bounds; actual R4 ball cutoff; one supported move avoiding countable arc/annulus families from explicit shell separation.5final/ALL15/std3/safety/exactRaw/zero warnings. Claude GP-a110cc9b61/handoff4bec3b748 actually consumed, four current-source receipts matched; author candidates, not independent milestone acceptance.
