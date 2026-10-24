@@ -1,0 +1,30 @@
+import TruncatedC3Target
+import ThirdCoreTrackMain
+import TwoLiftOpposingLedgerMain
+import MeridianFilling
+import SeamNullity
+import OutsideSeamAtlas
+import SeamAtlas
+import InnerChart
+open Poincare4D
+#check @FiniteKinkRetraction.homotopyFun_zero
+#check @FiniteKinkRetraction.continuous_homotopyFun
+#check @ThreeStageMeridian.seam_one
+#check @ThreeStageMeridian.depth2_mem
+#check @ThreeStageMeridian.child_point_not_mem_lowSpine
+#check @ThreeStageMeridian.track_props
+#check @ThreeStageMeridian.explicitAttach_ne_outerMark
+#check @CoreFramedTubeBridge.explicitAttachMap_mem_boundary
+#check @FiniteCorrectedOuterMark.markingTwist_center
+#check @FiniteKinkCore.core_outerCircle
+#check @FiniteNormalPushOff.pushOff_zero
+#check @ActualSeamAtlasNullityDispatch.pushOffInterior_holds
+#check @ThreeStageSmoothAtlas.seam_mem_saSet
+#check @ThreeStageSmoothAtlas.child_ne_parent
+#check @TorusNeighborhood.innerOpenPoint_eq
+#check @TorusNeighborhood.chart_not_boundary
+#check @TorusNeighborhood.innerChart_holds
+#check @ActualPhaseLiftCompression.twoLiftOpposingLedgerTarget_holds
+example (z : ℂ) (h : ‖z‖ = 1) : Circle := ⟨z, by simpa [Submonoid.unitSphere] using h⟩
+#check @Circle.coe_exp
+#check (inferInstance : CompactSpace (Metric.sphere (0:ℂ) 2))

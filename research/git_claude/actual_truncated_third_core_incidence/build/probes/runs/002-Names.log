@@ -1,0 +1,78 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_truncated_third_core_incidence
+@FiniteKinkRetraction.homotopyFun_zero : ∀ {n : ℕ} (sign : Fin n → Bool) (p : FiniteKinkPlumbing.Space sign),
+  FiniteKinkRetraction.homotopyFun sign (0, p) = p
+@FiniteKinkRetraction.continuous_homotopyFun : ∀ {n : ℕ} (sign : Fin n → Bool),
+  Continuous (FiniteKinkRetraction.homotopyFun sign)
+ThreeStageMeridian.seam_one : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (u : FiniteBranchingPlumbingTower.Vertex T 2) (a : FiniteKinkPorts.OuterTorus (T.kinkCount 2 u)),
+  (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 ((T.children 1) u).fst)
+      ((CoreFramedTubeBridge.explicitAttachMap (T.sign 1 ((T.children 1) u).fst) (fun x => T.kinkCount 2 u)
+          ((T.children 1) u).snd)
+        a) =
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 u)
+      (FiniteCorrectedOuterMark.correctedMark (T.sign 2 u) a)
+ThreeStageMeridian.depth2_mem : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (u : FiniteBranchingPlumbingTower.Vertex T 2) (q : FiniteKinkPlumbing.Space (T.sign 2 u)),
+  (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 u) q ∈
+    ThreeStageMeridian.threeStagePrefix T \ ThreeStageMeridian.lowSpine T
+ThreeStageMeridian.child_point_not_mem_lowSpine : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 1),
+  ∀ q ∉ FiniteKinkRetraction.coreSet (T.sign 1 v),
+    (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) q ∉ ThreeStageMeridian.lowSpine T
+@ThreeStageMeridian.track_props : ∀ {n : ℕ} (sign : Fin n → Bool),
+  ∀ p ∈ FiniteKinkBoundary.boundarySet sign,
+    (∀ (a : FiniteKinkPorts.OuterTorus n), p ≠ FiniteKinkPlumbing.outerMark sign a) →
+      ∀ (t : ↑unitInterval),
+        (↑t < 1 → FiniteKinkRetraction.homotopyFun sign (t, p) ∉ FiniteKinkRetraction.coreSet sign) ∧
+          (0 < ↑t → FiniteKinkRetraction.homotopyFun sign (t, p) ∉ FiniteKinkBoundary.boundarySet sign)
+@ThreeStageMeridian.explicitAttach_ne_outerMark : ∀ {n : ℕ} (sign : Fin n → Bool) (q : ℕ) (k : Fin n)
+  (a : FiniteKinkPorts.OuterTorus q) (b : FiniteKinkPorts.OuterTorus n),
+  (CoreFramedTubeBridge.explicitAttachMap sign (fun x => q) k) a ≠ FiniteKinkPlumbing.outerMark sign b
+@CoreFramedTubeBridge.explicitAttachMap_mem_boundary : ∀ {n : ℕ} (parentSign : Fin n → Bool) (count : Fin n → ℕ)
+  (k : Fin n) (a : FiniteKinkPorts.OuterTorus (count k)),
+  (CoreFramedTubeBridge.explicitAttachMap parentSign count k) a ∈ FiniteKinkBoundary.boundarySet parentSign
+@FiniteCorrectedOuterMark.markingTwist_center : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n))),
+  (FiniteCorrectedOuterMark.markingTwist sign) (z, GlobalPlumbingCore.normalZero) = (z, GlobalPlumbingCore.normalZero)
+@FiniteKinkCore.core_outerCircle : ∀ {n : ℕ} (sign : Fin n → Bool)
+  (z : ↑(Metric.sphere 0 (FiniteKinkPorts.outerRadius n))),
+  (FiniteKinkCore.coreDisk sign) ⟨↑z, ⋯⟩ = FiniteKinkPlumbing.outerMark sign (z, GlobalPlumbingCore.normalZero)
+@FiniteNormalPushOff.pushOff_zero : ∀ {n : ℕ} (sign : Fin n → Bool) (x : ↑(FiniteKinkCore.SourceDisk n)),
+  (FiniteNormalPushOff.pushOff sign GlobalPlumbingCore.normalZero) x = (FiniteKinkCore.coreDisk sign) x
+ActualSeamAtlasNullityDispatch.pushOffInterior_holds : ActualSeamAtlasNullityDispatch.pushOffInteriorTarget
+ThreeStageSmoothAtlas.seam_mem_saSet : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 1) (w : FiniteBranchingPlumbingTower.Vertex T 2),
+  ((T.children 1) w).fst = v →
+    ∀ (a : FiniteKinkPorts.OuterTorus (T.kinkCount 2 w)),
+      ‖↑a.2‖ < GlobalSelfPlumbing.normalRadius →
+        ∀
+          (h :
+            (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+                (FiniteCorrectedOuterMark.correctedMark (T.sign 2 w) a) ∈
+              ThreeStageMeridian.threeStagePrefix T \ ThreeStageMeridian.lowSpine T),
+          ⟨(CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w)
+                (FiniteCorrectedOuterMark.correctedMark (T.sign 2 w) a),
+              h⟩ ∈
+            ThreeStageSmoothAtlas.saSet T v
+ThreeStageSmoothAtlas.child_ne_parent : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (w : FiniteBranchingPlumbingTower.Vertex T 2) {u : FiniteBranchingPlumbingTower.Vertex T 1},
+  ((T.children 1) w).fst = u →
+    ∀ (y : FiniteKinkPlumbing.Space (T.sign 2 w)),
+      ∀ x ∈ ThreeStageSmoothAtlas.blockInterior (T.sign 1 u),
+        (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 2 w) y ≠
+          (CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 u) x
+TorusNeighborhood.innerOpenPoint_eq : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v)),
+  TorusNeighborhood.innerOpenPoint T v j =
+    ⇑(CassonDesignRealization.ArbitraryTree.InfiniteCorrected.blockIn T 1 v) ∘
+      FiniteNormalGerms.localChart (T.sign 1 v) j ∘ TorusNeighborhood.chartSrc
+TorusNeighborhood.chart_not_boundary : ∀ (T : FiniteBranchingPlumbingTower.LevelTree)
+  (v : FiniteBranchingPlumbingTower.Vertex T 1) (j : Fin (T.kinkCount 1 v))
+  (p : (Circle × Circle) × ↑(Metric.ball 0 (TorusNeighborhood.collarWidth / 2))),
+  FiniteNormalGerms.localChart (T.sign 1 v) j (TorusNeighborhood.chartSrc p) ∉
+    FiniteKinkBoundary.boundarySet (T.sign 1 v)
+TorusNeighborhood.innerChart_holds : TorusNeighborhood.innerChartTarget
+ActualPhaseLiftCompression.twoLiftOpposingLedgerTarget_holds : ActualPhaseLiftCompression.twoLiftOpposingLedgerTarget
+Circle.coe_exp : ∀ (t : ℝ), ↑(Circle.exp t) = Complex.exp (↑t * Complex.I)
+inferInstance : CompactSpace ↑(Metric.sphere 0 2)
+### exit=0 reason=None peak=4.02GB time=6.1s
