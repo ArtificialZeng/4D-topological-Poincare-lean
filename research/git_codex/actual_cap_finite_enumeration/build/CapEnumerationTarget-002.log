@@ -1,0 +1,48 @@
+def Poincare4D.ActualCapFiniteEnumeration.capFiniteEnumerationTarget : Prop :=
+∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : DifferentialGeometry.Topology.CellBoundary 3 → X)
+  (F : Y → X) (ε : ℝ) (p0 : DifferentialGeometry.Topology.CellBoundary 3),
+  0 < ε →
+    ε < 1 / 4 →
+      p0 ∉ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε →
+        (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+            S (Poincare4D.ActualCompressionCapPairing.capReflect q) = S q) →
+          (∀
+              q ∉
+                Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+              S q ∈ Set.range F ↔ q = p0) →
+            {q | q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∧ S q ∈ Set.range F}.Finite →
+              ∃ n e,
+                Function.Injective e ∧
+                  (∀ (i : Fin n), e (Sum.inl i) ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε) ∧
+                    (∀ (i : Fin n), e (Sum.inr i) = Poincare4D.ActualCompressionCapPairing.capReflect (e (Sum.inl i))) ∧
+                      (∀ (i : Fin n), S (e (Sum.inr i)) = S (e (Sum.inl i))) ∧
+                        p0 ∉ Set.range e ∧ S ⁻¹' Set.range F = insert p0 (Set.range e)
+def Poincare4D.ActualCapFiniteEnumeration.capDiskFinitenessTarget : Prop :=
+Set.InjOn Poincare4D.CompressionSphere.capCoord {q | Poincare4D.CompressionSphere.sh q ≤ -1 / 2} ∧
+  ∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : DifferentialGeometry.Topology.CellBoundary 3 → X)
+    (F : Y → X) (d : ℂ → X) (ε : ℝ),
+    (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε, S q = d (Poincare4D.CompressionSphere.capCoord q)) →
+      {z | ‖z‖ ≤ 1 - ε / 2 ∧ d z ∈ Set.range F}.Finite →
+        {q | q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∧ S q ∈ Set.range F}.Finite
+def Poincare4D.ActualCapFiniteEnumeration.capDiskEnumerationTarget : Prop :=
+∀ (X Y : Type) [TopologicalSpace X] [TopologicalSpace Y] (S : DifferentialGeometry.Topology.CellBoundary 3 → X)
+  (F : Y → X) (d : ℂ → X) (ε : ℝ) (p0 : DifferentialGeometry.Topology.CellBoundary 3),
+  0 < ε →
+    ε < 1 / 4 →
+      p0 ∉ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε →
+        (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+            S (Poincare4D.ActualCompressionCapPairing.capReflect q) = S q) →
+          (∀
+              q ∉
+                Poincare4D.ActualCompressionCapPairing.lowerCore ε ∪ Poincare4D.ActualCompressionCapPairing.upperCore ε,
+              S q ∈ Set.range F ↔ q = p0) →
+            (∀ q ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε,
+                S q = d (Poincare4D.CompressionSphere.capCoord q)) →
+              {z | ‖z‖ ≤ 1 - ε / 2 ∧ d z ∈ Set.range F}.Finite →
+                ∃ n e,
+                  Function.Injective e ∧
+                    (∀ (i : Fin n), e (Sum.inl i) ∈ Poincare4D.ActualCompressionCapPairing.lowerCore ε) ∧
+                      (∀ (i : Fin n),
+                          e (Sum.inr i) = Poincare4D.ActualCompressionCapPairing.capReflect (e (Sum.inl i))) ∧
+                        (∀ (i : Fin n), S (e (Sum.inr i)) = S (e (Sum.inl i))) ∧
+                          p0 ∉ Set.range e ∧ S ⁻¹' Set.range F = insert p0 (Set.range e)
