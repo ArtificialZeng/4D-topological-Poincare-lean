@@ -1,3 +1,13 @@
+# Actual complementary finite-clearing work — 2026-10-24T02:17:14.502030+00:00
+
+- Root CP1/CP2 AUTHOR_VERIFIED8a1aaa86d/06e3707c9, handoffs019cb43cd/182728012; compact pair protection and SAME-isotopy smooth-chart maintenance supplied. Do not repeat.
+- Claude native pieces92f1f4d70, single-chart localizationcf1c23d39 and nested support cover06f377a51 AUTHOR_VERIFIED, handoffs93eab82e8/984b6c7dd/b3f9f9257.
+- Claude CL-ACTUAL-SMOOTH-PIECE-LOCALIZATION IN_PROGRESS: exact contractc5f25f7f4, existingMessage98 sent/inputempty/newrunning; ACK pending. Exclusive research/git_claude/actual_smooth_piece_localization.
+- Root owns true target-core clearing, incoming-shell margin and finite composition; specification being prepared, not yet a new proved result. No overlap with arbitrary-piece localization.
+- Preserve all WIP and provider limits; original theorem OPEN, independent whole-chain semantic acceptance pending.
+
+---
+
 # Actual successor ACK — 2026-10-24T01:48:05.916927+00:00
 
 - Claude-Q `CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES`: IN_PROGRESS, actual ACK `ab08aa951`, contract `322cda278`; existing Message92 running. Exclusive `research/git_claude/actual_terminal_shadow_chart_pieces/`. Successor proof pending.

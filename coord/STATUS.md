@@ -1,3 +1,17 @@
+# Actual relative clearing and native support cover — 2026-10-24T02:17:14.502030+00:00
+
+Codex proof8a1aaa86d/handoff019cb43cd supplies all-time forward/inverse preservation of any compact separated ORIGINAL point-pair relation during the actual chart clearing. Proof06e3707c9/handoff182728012 strengthens the SAME isotopy with compact chart-piece transport: at most two compact subsets cover each entire old source domain, exact SAME-source-point marks and jointly smooth time/source coordinates. Ten final official435 receipts, ALL14/private0/generated0/closure48178/std3/safety/both exactRaw/zero warnings. AUTHOR_VERIFIED, no independent assembly acceptance yet.
+
+Claude92f1f4d70/93eab82e8 supplies finite globally smooth chart pieces of the ENTIRE original native annulus, including endpoints. Claude cf1c23d39/984b6c7dd supplies its exact restriction to ANY chosen compact original chart region. Claude06f377a51/b3f9f9257 supplies a finite nested original-chart support cover for the actual A∩range(nativeBand), inside arbitrary allowed open U; four receipts/ALL8/std3/safety/exactRaw. These are author candidates; no full theorem acceptance inferred.
+
+Concrete consumption correction: the support theorem covers the entire intersection by the UNION of inner balls, not separately by every ball. The original per-chart old-intersection premise cannot be inferred from that union. Root's next target-core step must localize all current arcs to a larger compact ball and bound inverse displacement to exclude incoming shell points; finite induction must preserve prior target cores and the compact residual. This corrects handoff usage, not the proved support-cover theorem.
+
+Claude successor CL-ACTUAL-SMOOTH-PIECE-LOCALIZATION, contractc5f25f7f4, actually sent in existing Message98 after completed prior response; input cleared and new running turn observed. Supplies exact original-parameter localization of arbitrary current smooth chart pieces, complementary to root target-core clearing. New Git ACK not yet observed at this snapshot. No duplicate writer or provider-limited new model call.
+
+Original theorem OPEN. These are genuine1+2<4 arc/annulus prerequisites, not2+2Whitney. Native changed-C_j arcs and controlled4.2/4.3/six-stage reembedding, general original generator-disk framing/K4, infiniteCasson/design/shrinking, embeddedWhitney/DET, unconditional actual2/3cancellation/SAME-Wproduct/smoothing remain unclosed. No defensible global completion percentage.
+
+---
+
 # Confirmed native annular assembly execution — 2026-10-24T01:48:05.916927+00:00
 
 Claude-Q has committed actual ACK `ab08aa951` for `CL-ACTUAL-TERMINAL-SHADOW-CHART-PIECES` (contract `322cda278`). ACK records exact original-object target, independent exclusive scope, direct supplier SHAs and affine-clock / compact-refinement route. Existing session Message92 is running and has performed source reads/environment setup; this is no longer merely a queued dispatch. No duplicate writer launched. Proof/compilation of this successor is still pending.
