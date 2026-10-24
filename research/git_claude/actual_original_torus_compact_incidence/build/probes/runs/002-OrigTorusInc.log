@@ -1,0 +1,71 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_original_torus_compact_incidence
+source/OrigTorusInc.lean:33:19: warning: This simp argument is unused:
+  mem_sphere_zero_iff_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [unitTorus]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+source/OrigTorusInc.lean:47:12: error(lean.unknownIdentifier): Unknown identifier `TorusNeighborhood.collarWidth_pos`
+source/OrigTorusInc.lean:103:96: error: unexpected token ')'; expected '⟩'
+source/OrigTorusInc.lean:102:14: error: Application type mismatch: The argument
+  ↑(crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+has type
+  ℂ
+but is expected to have type
+  GlobalSelfPlumbing.Ambient
+in the application
+  Exists.intro ↑(crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+source/OrigTorusInc.lean:69:75: error: unsolved goals
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+this : IsManifold (modelWithCornersEuclideanHalfSpace 4) ↑⊤ ↑(ieSet T ((T.children 1) w).fst) :=
+  lIsManifold (ieFamily T ((T.children 1) w).fst)
+hcomp : IsCompact (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+hclosed : IsClosed (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+F : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hF :
+  ∀ (x : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w ActualTruncatedThirdCoreIncidence.t₁),
+    F ↑(originalDiskGluing T w x) = truncC3Map T w x
+f : ↑(OriginalExpandedDisk T w) → ↑(ieSet T ((T.children 1) w).fst)
+hglue :
+  ∀ (x : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w ActualTruncatedThirdCoreIncidence.t₁),
+    f (originalDiskGluing T w x) = truncC3Map T w x
+hinc :
+  OriginalSingleTorusIncidence (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+    (crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+    (-(crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2) f
+    (originalDiskGluing T w (originalHit T w))
+hsurj : Surjective (originalDiskGluing T w)
+hFf : (fun y => F ↑y) = f
+hincF :
+  OriginalSingleTorusIncidence (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+    (crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+    (-(crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2) (fun y => F ↑y)
+    (originalDiskGluing T w (originalHit T w))
+hiff :
+  ∀ z ∈ OriginalExpandedDisk T w,
+    F z ∈ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ↔
+      z = ↑(originalDiskGluing T w (originalHit T w))
+⊢ (∀ z ∈ OriginalExpandedDisk T w,
+      F z ∈ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ↔
+        z = ↑(originalDiskGluing T w (originalHit T w))) ∧
+    OriginalSingleTorusIncidence (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+        (crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+        (-(crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2) (fun y => F ↑y)
+        (originalDiskGluing T w (originalHit T w)) ∧
+      ∀ (V : Set ℂ),
+        IsOpen V →
+          ↑(originalDiskGluing T w (originalHit T w)) ∈ V →
+            IsCompact (OriginalExpandedDisk T w \ V) ∧
+              IsOpen
+                  (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ ∧
+                MapsTo F (OriginalExpandedDisk T w \ V)
+                  (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+'Poincare4D.ActualOriginalTorusCompactIncidence.torusCompactIncidenceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=4.07GB time=5.1s
