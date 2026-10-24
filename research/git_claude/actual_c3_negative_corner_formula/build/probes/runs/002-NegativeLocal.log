@@ -1,0 +1,25 @@
+### scope=/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_c3_negative_corner_formula
+source/NegativeLocal.lean:33:13: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+source/NegativeLocal.lean:29:106: error: unsolved goals
+r : ℝ
+h0 : 0 < r
+h1 : r < 1 / 4
+hL : radialLongitudinal true r = 3 * Real.pi / 2 + r - 1 / 8
+⊢ ((BoundaryLocalFlowbox.graph (3 * Real.pi / 2 + r - 1 / 8) - (3 * Real.pi / 2 + r - 1 / 8)) / 2,
+      (BoundaryLocalFlowbox.graph (3 * Real.pi / 2 + r - 1 / 8) + (3 * Real.pi / 2 + r - 1 / 8)) / 2,
+      (BoundaryLocalFlowbox.graph (3 * Real.pi / 2 + r - 1 / 8) + (3 * Real.pi / 2 + r - 1 / 8)) / 2) =
+    if r ≤ 1 / 8 then (0, 3 * Real.pi / 2 + r - 1 / 8, 3 * Real.pi / 2 + r - 1 / 8)
+    else (1 / 8 - r, 3 * Real.pi / 2, 3 * Real.pi / 2)
+source/NegativeLocal.lean:43:67: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+source/NegativeLocal.lean:44:67: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+'Poincare4D.ActualC3NegativeCornerFormula.negativeLocalTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+### exit=1 reason=None peak=3.83GB time=4.1s
