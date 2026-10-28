@@ -117,26 +117,36 @@ Qc/old J retained, explicit refined Jc. ALL29/private0/generated7/closure92859/
 std3;9 clean modules,20 suppliers,4 literal targets. Independent major semantics
 pending; no prescribed frame/global regular-neighborhood claim.
 
+21. Actual ORIGINAL clean residual closed embeddings40b73e946/450d692c4,
+source-integratededf0c2a47 plus handoff integration in completed task.json.
+Delete explicit OPEN source feet (both branches per physical self-image, actual
+mixed labels), compact actual residual sources, SAME cap/g restrictions are
+closed embeddings with disjoint images and ALL original source boundary retained.
+No map/radius/chart/Jc rechoice. ONLY original T/hT/w; SAME full original F/g/
+cap/d0/a/Q/r/Qc/old J/refined Jc/all whole-union chart data retained. ALL30/
+private0/generated7/closure92885/std3;8 final clean modules,13 real suppliers,
+4 exact frozen targets. Independent major semantics pending; not normal bundle/
+framing/global regular neighborhood.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-EMBEDDINGS/TASK.md`, NEXT direct root
-scope codex-desk/research/git_codex/actual_original_joint_residual_embeddings.
-Status IN_PROGRESS:4 exact raw predicates/2 modules compiled clean/frozend9a9967cf.
-Actual generic residual proof sources and same-original-Jc adapter written;
-official proof builds active. No external worker awaited and no old queues to resume.
-Last completed WHOLE-union packet above is fully author-compiled/source-integrated,
-not merely raw definitions. Begin by freezing literal raw residual targets, then
-ACTUALLY prove: delete explicit OPEN source feet, BOTH remaining actual sources
-compact, SAME cap/g restrictions closed embeddings with disjoint images, original
-boundaries retained. Actual physical self all-preimages/mixed labels supply every
-singular preimage removal. Preserve SAME full original maps/r/Jc/all prior fields.
-No repeat of general position, full cut retyping, finite separation or whole-union
-recognition. Target is clean residual core for later global normal neighborhood.
+`coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-BOUNDARY/TASK.md`, next exclusive
+desktop scope codex-desk/research/git_codex/actual_original_joint_residual_boundary.
+Status READY exact DAG; scope/raw Lean NOT yet created/compiled, no compiler or
+external worker awaited. Last residual embedding packet above is FULL proved,
+not a generic-only/raw-target result. Direct root next freeze/prove actual marked
+source boundary-circle overlap with each SAME closed cell; BOTH branches at self
+cells, empty opposite source. Use real disjoint closed source feet (within self
+model AND across models), not merely distinct centers. Then literal native chart
+image equals coordinate-core boundary-circle union with original parameter
+marking. Retain SAME original maps/r/Jc/whole-union/residual embeddings/old ledger.
+Do not redo general position, full cut, finite separation or residual embeddings.
 
-Global marked plumbed/kinky-handle neighborhood, prescribed signs/Whitney framing,
-embedded Whitney/DET/infinite Casson/actual handle cancellation/SAME-W product/
-smoothing/full theorem incomplete. Independent major semantics pending; no
-whole-project percent recalibration from local gate counts.
+This is actual attachment overlap data for future GLOBAL normal/plumbed
+neighborhood assembly, not that whole assembly or prescribed Whitney framing.
+Signs/prescribed frame/embedded Whitney/DET/infinite Casson/actual cancellation/
+SAME-W product/smoothing/full theorem incomplete. Independent major semantics
+pending; no whole-project percentage recalibration from these local gate counts.
 
 ## Runtime and gates
 
