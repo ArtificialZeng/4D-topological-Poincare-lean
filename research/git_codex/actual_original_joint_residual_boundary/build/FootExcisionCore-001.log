@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_joint_residual_boundary/source/FootExcisionCore.lean:49:27: error: Ambiguous term
+  mem_sdiff
+Possible interpretations:
+  Filter.mem_sdiff : ?m.24 ∈ ?m.22 \ ?m.23 ↔ ∀ t ∈ ?m.23, ?m.24 ⊆ t → t ∈ ?m.22
+  
+  Set.mem_sdiff : ∀ (x : ?m.21), x ∈ ?m.22 \ ?m.23 ↔ x ∈ ?m.22 ∧ x ∉ ?m.23
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_joint_residual_boundary/source/FootExcisionCore.lean:50:2: error: Tactic `tauto` failed
+
+α β : Type
+f : α → β
+S U : Set α
+D : Set β
+z : α
+⊢ z ∈ S \ U ∧ f z ∈ D ↔ z ∈ (S ∩ f ⁻¹' D) \ U
+'Poincare4D.ActualOriginalResidualBoundary.disjoint_family_excision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
