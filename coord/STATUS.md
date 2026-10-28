@@ -1,3 +1,18 @@
+## 2026-10-29: original joint three-kind plumbing proved; WHOLE union recognition active
+
+462b7a21f/55b1821f1, integrated0982374df/563304599. Actual joint physical center
+injection, all-kind disjoint open neighborhoods/whole closed cells/source feet,
+ENTIRE closed feet interior, compact support; SAME original witnesses/old ledger.
+ALL76/private0/generated28/closure92822/std3;8 clean modules,19 suppliers,4 types.
+Independent semantics pending. Not yet WHOLE-both-disk-image recognition.
+
+Current CX-ORIGINAL-JOINT-WHOLE-SOURCE: compact-image exclusion and cap-only model
+refinement preserving actual mixed/g-self records, then whole-union/source formulas.
+Raw4 source written and compiling; desktop direct, no old worker. Original theorem,
+framing/Whitney/DET/Casson/actual cancellation/product/smoothing incomplete.
+
+---
+
 ## 2026-10-29: original whole-cut mixed source proved; joint all-sheet data active
 
 Codex02ca342ee/a0d8ea038, integrated447c1bbad/fb6eab3e0. Actual new whole-S/C

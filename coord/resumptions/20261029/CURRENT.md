@@ -97,22 +97,31 @@ whole-source S/C recognition and exact old/new mixed source-pair SET equality.
 ALL23/private0/generated10/closure92755/std3;8 final clean modules,14 actual
 suppliers,4 exact raw targets. Independent major semantics pending.
 
+19. Actual ORIGINAL joint all-three-kind chosen-branch plumbing462b7a21f/55b1821f1,
+source-integrated0982374df/563304599. Joint physical center injection SUPPLIED,
+actual simultaneous shrinking yields globally disjoint OPEN neighborhoods/whole
+closed cells/both source-foot families, ENTIRE closed feet in interior S/C and
+compact finite support. SAME original full witnesses and all old Q/r/Qc/atlases.
+ALL76/private0/generated28/closure92822/std3;8 clean modules,19 actual suppliers,
+4 exact raw targets. Independent mathematical semantics pending. NOT yet whole-
+UNION recognition: cap-self neighborhoods can still contain other g-image sheets.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-JOINT-PLUMBING/TASK.md`. Exclusive desktop
-codex-desk/research/git_codex/actual_original_joint_plumbing, direct Lean proof.
-Actual all-three-kind physical center injection must be proved from existing
-models/whole-cap obstacle avoidance. One finite open separation then shrink real
-mixed/cap-self/g-self models into jointly disjoint neighborhoods, full closed
-cells and both source-foot families; strict radii give interior closed footprints.
-Original adapter supplies actual inputs, preserves SAME original F/g/cap/d0/a/
-old Q/r/Qc/old atlases, ADDS new joint record with explicitly new radii/families.
-Raw predicates authoritative. No waiting for external worker or old queues.
+`coord/lead/tasks/CX-ORIGINAL-JOINT-WHOLE-SOURCE/TASK.md`, exclusive desktop
+codex-desk/research/git_codex/actual_original_joint_whole_source. Raw4/2 modules
+written, official builds active. No external worker/old queue. Actual cap-self
+centers miss g''C from mixed whole-source injection; compact actual C supplies
+closed bad image. Shrink ONLY cap-self models away from ENTIRE g-image, retain
+mixed/g-self records literally, all old global separation/interior/support fields.
+Then actual casewise WHOLE-two-original-image chart/core and BOTH source-preimage
+formulas; self cells require empty opposite preimage. Original T/hT/w consumer
+retains same maps/d0/a/Q/r/Qc/old joint J and adds new refined Jc explicitly.
+Do not repeat earlier general-position/separation/recognition on one chosen pair.
 
-This finite JOINT NORMAL-CROSSING CHART DATA is not global regular-neighborhood
-recognition or prescribed signs/frame. Whitney/DET/infinite Casson/actual handle
-cancellation/SAME-W product/smoothing/full theorem remain incomplete. Independent
-major mathematical semantics pending; no project percent inferred from local gates.
+Not global regular-neighborhood or prescribed signs/frame. Whitney/DET/infinite
+Casson/actual cancellation/SAME-W product/smoothing/full theorem incomplete.
+Independent major semantics pending; no whole-project percent from local gates.
 
 ## Runtime and gates
 
