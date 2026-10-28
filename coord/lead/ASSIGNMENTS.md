@@ -1,3 +1,18 @@
+## 2026-10-29: original whole-cut mixed source proved; joint all-sheet data active
+
+Codex02ca342ee/a0d8ea038, integrated447c1bbad/fb6eab3e0. Actual new whole-S/C
+mixed family, whole-source closed pair recognition, ENTIRE right feet in interior C,
+exact old/new pair-set equality. SAME maps/full witness/old Q/r/atlases preserved.
+ALL23/private0/generated10/closure92755/std3;8 clean modules,14 suppliers,4 raw types.
+Independent major semantics pending; original theorem unproved.
+
+Current CX-ORIGINAL-JOINT-PLUMBING: exact raw4, actual joint center injection then
+one finite disjoint open separation, actual shrinking all3 model kinds/full cells/
+source feet/interior feet/compact support. Direct desktop proof, no old worker.
+Not global regular-neighborhood/framing/Whitney/DET/Casson/cancellation/product.
+
+---
+
 ## 2026-10-29: FULL original cut g-self finite atlas proved
 
 Codex proofdf3d6dcbc/handoff5bfca9ee1, source-integratedb157a11cc/366424781.

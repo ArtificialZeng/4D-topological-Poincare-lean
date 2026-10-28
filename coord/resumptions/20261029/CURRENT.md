@@ -90,31 +90,29 @@ generated10/closure92733/std3;10 clean modules (6 new+4 old leaf/raw),16 supplie
 ALL4 exact raw targets. Earlier LEAF_ONLY state is HISTORICAL, not current status.
 Independent major mathematical semantics pending; original theorem incomplete.
 
+18. Actual ORIGINAL whole-cut mixed source02ca342ee/a0d8ea038,
+source-integrated447c1bbad/fb6eab3e0. SAME full F/g/cap/d0/a/Q/r/old atlases;
+explicit NEW Qc genuinely on S/C, ENTIRE right closed feet in interior C,
+whole-source S/C recognition and exact old/new mixed source-pair SET equality.
+ALL23/private0/generated10/closure92755/std3;8 final clean modules,14 actual
+suppliers,4 exact raw targets. Independent major semantics pending.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-CUT-MIXED-SOURCE/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cut_mixed_source`.
-Desktop root directly writes Lean. FOUR raw predicates in2 modules compiled/frozen4d57fe451. Actual cut/retyping
-and finite confinement proof sources written, official proof build running; no
-external worker awaited. All previous original
-cut g-self/cap-self/mixed/boundary/triple/radius producers are PROVED; no repeat.
+`coord/lead/tasks/CX-ORIGINAL-JOINT-PLUMBING/TASK.md`. Exclusive desktop
+codex-desk/research/git_codex/actual_original_joint_plumbing, direct Lean proof.
+Actual all-three-kind physical center injection must be proved from existing
+models/whole-cap obstacle avoidance. One finite open separation then shrink real
+mixed/cap-self/g-self models into jointly disjoint neighborhoods, full closed
+cells and both source-foot families; strict radii give interior closed footprints.
+Original adapter supplies actual inputs, preserves SAME original F/g/cap/d0/a/
+old Q/r/Qc/old atlases, ADDS new joint record with explicitly new radii/families.
+Raw predicates authoritative. No waiting for external worker or old queues.
 
-TRUE gap: old mixed Q's right source is old K. Shrink old models into complement
-of compact g''(K minus interior C), SUPPLY centre avoidance/unique preimage from
-old RIGHT-axis injectivity. Derive ENTIRE closed right feet in interior C; retype
-all source/isolation/axis fields to C and prove genuine whole-S/C recognition.
-Finite-family confinement into an actual caller open set must stay explicit in
-the output, not inferred from an existential construction. Build a coherent NEW
-Qc on S/C with whole-source recognitions and interior feet; exact old/new mixed
-source-pair equality comes from the actual original mixed source norm<r.
-Retain SAME original F/g/cap/d0/a/Q/r/atlas ledger, add Qc explicitly, no false
-same radius/family identity or relabeling K as C. Exact frozen raw types authoritative.
-
-Later g/cap self atlases must actually avoid NEW Qc support for a joint cut carrier;
-old-Q avoidance does not automatically transfer. Pairwise closed cells/global open
-neighborhoods/source feet, prescribed signs/frame/global kinky-handle/Whitney/DET/
-infinite Casson/cancellation/SAME-W/smoothing/full theorem still incomplete.
-Independent major semantics pending; no project percent inferred from local counts.
+This finite JOINT NORMAL-CROSSING CHART DATA is not global regular-neighborhood
+recognition or prescribed signs/frame. Whitney/DET/infinite Casson/actual handle
+cancellation/SAME-W product/smoothing/full theorem remain incomplete. Independent
+major mathematical semantics pending; no project percent inferred from local gates.
 
 ## Runtime and gates
 
