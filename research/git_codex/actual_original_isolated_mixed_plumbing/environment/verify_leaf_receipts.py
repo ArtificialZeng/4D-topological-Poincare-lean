@@ -50,6 +50,6 @@ verification=dict(all_owned='ALL'+match[1]+'/private'+match[2]+'/generated'+matc
 assert verification['actual_supplier_edges']==2
 assert verification['exact_frozen_targets_supplied']==1
 verification['leaf_only']=True
-verification['unproved_targets']=['isolatedMixedPlumbingTarget','originalIsolatedMixedCapReadyTarget','originalIsolatedMixedCapPairTarget']
+verification['unsupplied_by_this_leaf']=['isolatedMixedPlumbingTarget','originalIsolatedMixedCapReadyTarget','originalIsolatedMixedCapPairTarget']
 (root/'VERIFICATION-LEAF.json').write_text(json.dumps(verification,indent=2)+'\n')
 print(verification['all_owned'],len(final),'final clean modules',verification['actual_supplier_edges'],'actual suppliers')
