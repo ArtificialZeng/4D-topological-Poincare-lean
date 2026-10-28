@@ -1,3 +1,9 @@
+# Resumed by explicit human instruction - 2026-10-29
+
+The human resumed original-theorem Lean work. Read coord/resumptions/20261029/RESUME.json. Current scoped author: codex-desk, actual_original_immersion_cap_pair. Historical paused checkpoints stay immutable. Legacy automatic queues remain held; do not revive old READY tasks. Preserve all WIP/history and exact mathematics; no sorry/new axioms. Earlier pause instructions below are historical.
+
+---
+
 # PAUSED after final handoffs - 2026-10-25
 
 All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
