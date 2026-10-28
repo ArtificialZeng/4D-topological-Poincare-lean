@@ -1,3 +1,11 @@
+## 2026-10-29: actual original mixed-triple cap supplied
+
+Codex proof27361c0e6/handoffcf87e0677, source-integrated7b4cdb4ee/1915413d5. Only ORIGINAL T/hT/w gives the SAME full F/g witness and ONE marked cap with ALL earlier transverse/relative/pointwise-circle/collar/boundary/finiteness clauses, now excluding TWO cap sources / ONE opposing source mixed triples. Same explicit q_R has EXACT original disk range and whole-cap native surjectivity. ALL29/private0/generated15/closure92244/std3;11 final zero-warning modules;10 actual suppliers;5 frozen predicates. Author-compiled/source-integrated, independent mathematical review pending. Opposite ONE-cap/TWO-opposing pattern is not proved: g is not known self-transverse. Full original theorem remains incomplete.
+
+Current direct proof: CX-CONTROLLED-OPPOSING-SELF-TRANSVERSALITY, codex-desk/actual_controlled_self_transversality. Produce actual self-general-position perturbation with compact-open constraints retained at EVERY time of its actual compactly supported homotopy; then apply to original g retaining its full witness. Historical queues remain held; no duplicate agents were started.
+
+---
+
 ## 2026-10-29: actual original mixed-transverse cap proved
 
 Codex proof9ff8c5e00/handoffb2fac416f, source-integrated6b9bc12b7/f81d5440b. Original-only T/hT/w supplies SAME full F/g witness and SAME marked cap, whole opposing boundary avoidance, relative collar, finite actual source pairs, and now original-coordinate native mixed surjectivity/complementary planes at EVERY intersection. All old cap fields kept with same witnesses. ALL38/private0/generated20/std3/closure92119,11 final zero-warning modules, nine supplier uses, five exact target types. Author-compiled/source-integrated; independent mathematical milestone review pending. Next exact contract: coord/lead/tasks/CX-ORIGINAL-FIXED-SPHERE-MIXED-TRIPLES/TASK.md. Original theorem/Whitney framing/DET/infinite Casson/product remain unproved. Existing five-minute continuation heartbeat ACTIVE; old launchd/CLI queues remain held.
