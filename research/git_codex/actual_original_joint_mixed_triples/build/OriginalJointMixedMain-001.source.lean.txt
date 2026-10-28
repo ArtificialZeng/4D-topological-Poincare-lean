@@ -1,0 +1,39 @@
+import OriginalJointMixedCore
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.style.haveILetI false
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualOriginalJointMixedTriples
+open Set Metric Function Filter Topology
+open scoped Manifold ContDiff Classical
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualOriginalC3TransverseAssembly ActualPhaseLiftCompression ActualThirdCoreTrack
+open ActualTruncatedThirdCoreIncidence (betaPt)
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+
+/-- Select the original opposing immersion ONCE. Its entire witness and the
+new cap conclusions use this SAME selected map. No cap/cover/avoidance or
+successful geometric construction is an extra hypothesis. -/
+theorem originalJointMixedCapPairTarget_holds : originalJointMixedCapPairTarget := by
+  intro T hT w
+  letI := lChartedSpace (ieFamily T (T.children 1 w).1)
+  letI := lIsManifold (ieFamily T (T.children 1 w).1)
+  obtain ⟨F,g,hgfull,hgt,hgpairs,hginv,hgimages⟩ :=
+    ActualOriginalOpposingSelfTransversality.originalOpposingSelfTransverseTarget_holds T hT w
+  have hshape := hgfull
+  rcases hshape with ⟨_hF,_hFvalues,_hFimage,hg,hgRank,hgInt,_hgcont,hrest⟩
+  obtain ⟨r,_hr,_hrsub,_hgerm,C,_hC,_hCsub,_hfar,H,_hends,_hfix,_hout,
+    _htorus,_hincH,hinc,_hchart⟩ := hrest
+  refine ⟨F,g,hgfull,hgt,hgpairs,hginv,hgimages,
+    originalJointMixedCapReadyTarget_holds T hT w g hg hgRank hgInt ?_ hgimages⟩
+  simpa only [ActualImmersedOpposingCapPreparation.betaPt_eq_neg_crossing] using hinc
+
+/-- Actual producer through the literal frozen type. -/
+theorem originalJointMixedCapPair_exact : originalJointMixedCapPairTarget :=
+  originalJointMixedCapPairTarget_holds
+
+end Poincare4D.ActualOriginalJointMixedTriples
+#print axioms Poincare4D.ActualOriginalJointMixedTriples.originalJointMixedCapPairTarget_holds
