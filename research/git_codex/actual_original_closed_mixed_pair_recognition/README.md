@@ -1,23 +1,24 @@
-# Current next task: whole-source closed mixed pair recognition
+# Actual original whole-source closed mixed pair recognition
 
-CX-ORIGINAL-CLOSED-MIXED-PAIR-RECOGNITION. Desktop Codex exclusive direct proof.
-Raw definitions/targets only: producers are UNPROVED. No other worker is awaited.
-Preceding actual finite family bd837735e/ded63c0f9 is proved/source-integrated;
-do not repeat original genericity, pointwise isolation or simultaneous separation.
+PROVED exact current task CX-ORIGINAL-CLOSED-MIXED-PAIR-RECOGNITION.
+Read REPORT.md, VERIFICATION.json and source/OriginalClosedMixedPairMain.lean.
+Strongest import OriginalClosedMixedPairMain; namespace
+Poincare4D.ActualOriginalClosedMixedPairs;
+originalClosedMixedPairCapPairTarget_holds has the literal frozen original-only type.
 
-Start source/ClosedMixedPairTarget.lean and OriginalClosedMixedPairTarget.lean.
-Build `python3 environment/build.py ModuleName`. Parent provider order is unchanged
-with own unique module directory prefixed; preserve original inverse alias/caches.
+The SAME original F/g/full witness, SAME cap d0/cap/a and SAME actual finite
+plumbing family are retained. Every full physical closed cell has an actual
+native-chart Homeomorph onto its closed polydisk, exact WHOLE-source preimage
+and full-sheet coordinate-image identities, and common physical image {q}.
+No radius/neighborhood/family is reselected by recognition.
 
-Required actual geometry: the WHOLE original source disks inside each closed
-cell are exactly its two source footprints, and the ACTUAL chart yields a
-homeomorphism of the full closed physical cell with the closed polydisk,
-carrying its two whole original sheet images to the two coordinate core disks.
-The literal physical intersection inside this cell is the original singleton q.
-For the finite family preserve its existing radii/neighborhoods and all separation
-fields. Original-only consumer must keep SAME F/g/full witness/d0/cap/a and
-construct actual family plus recognitions without successful pair data as input.
+Official Lean435;10 final clean modules (8 new proof modules+2 prior raw targets),
+ALL73/private0/generated27/closure92496/std3,18 actual suppliers,4 exact target types.
+Target files frozen8a4e47cc3 unchanged. Independent mathematical review pending.
+Build one module with python3 environment/build.py ModuleName. Inherited provider
+order/aliases/cache recovery unchanged; environment/verify_receipts.py verifies
+exact author receipts and frozen target bytes without a library rebuild.
 
-Raw frozen targets are not proofs. This is not signed/framed global kinky-handle
-recognition, prescribed Whitney framing, DET, infinite Casson or the original theorem.
-Independent mathematical acceptance remains pending.
+Whole-source closed pair recognition is not prescribed oriented Whitney framing,
+global signed kinky-handle recognition, embedded Whitney/DET, infinite Casson,
+actual cancellation/SAME-W product or the full topological Poincare theorem.
