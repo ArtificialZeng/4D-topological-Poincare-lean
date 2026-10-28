@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_interior_self_plumbing/source/SelfSourceSeparation.lean:36:29: error: unsolved goals
+case hr
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : T2Space X
+f : ℂ → X
+hf : Continuous[_, inst✝¹] f
+S : Set ℂ
+hS : IsCompact S
+x y : ℂ
+q : X
+hxy : x ≠ y
+hx : x ∈ interior S
+hy : y ∈ interior S
+hTwo : ∀ z ∈ S, f z = q → z = x ∨ z = y
+δ : ℝ := dist x y / 4
+hδ : 0 < δ
+hδ2 : δ + δ < dist x y
+L : Set ℂ := S ∩ closedBall x δ
+R : Set ℂ := S ∩ closedBall y δ
+hL : L ⊆ S
+hR : R ⊆ S
+hLc : IsCompact L
+hRc : IsCompact R
+hD : Disjoint L R
+⊢ δ ≠ 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_interior_self_plumbing/source/SelfSourceSeparation.lean:40:29: error: unsolved goals
+case hr
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : T2Space X
+f : ℂ → X
+hf : Continuous[_, inst✝¹] f
+S : Set ℂ
+hS : IsCompact S
+x y : ℂ
+q : X
+hxy : x ≠ y
+hx : x ∈ interior S
+hy : y ∈ interior S
+hTwo : ∀ z ∈ S, f z = q → z = x ∨ z = y
+δ : ℝ := dist x y / 4
+hδ : 0 < δ
+hδ2 : δ + δ < dist x y
+L : Set ℂ := S ∩ closedBall x δ
+R : Set ℂ := S ∩ closedBall y δ
+hL : L ⊆ S
+hR : R ⊆ S
+hLc : IsCompact L
+hRc : IsCompact R
+hD : Disjoint L R
+hxL : x ∈ interior L
+⊢ δ ≠ 0
+'Poincare4D.ActualOriginalInteriorSelfPlumbing.self_source_separation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,222 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_interior_self_plumbing/source/OriginalInteriorSelfForget.lean:22:20: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_interior_self_plumbing/source/OriginalInteriorSelfForget.lean:15:79: error: unsolved goals
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+g d0 cap : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+a : ℝ
+ha : 0 < a
+haR : a < TorusNeighborhood.collarWidth / 2
+ha1 : a < 1
+hd0 : ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) d0
+hr0 : ∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% d0 z)
+hcap : ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) cap
+hcapRank : ∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% cap z)
+hcapInt : ∀ (z : ℂ), ManifoldRelativeImmersion.JFour.IsInteriorPoint (cap z)
+hcapT : ActualImmersionSelfPairs.NativeSelfTransverse cap (Metric.closedBall 0 1)
+hcapN : ActualFiniteTripleExclusion.selfTriples cap (Metric.closedBall 0 1) = ∅
+hself : (ActualImmersionSelfPairs.selfPairs cap (Metric.closedBall 0 1)).Finite
+hinv : ActualImmersionSelfPairs.ActualPairInvolution cap (Metric.closedBall 0 1)
+hdouble : (ActualImmersionSelfPairs.doublePointImages cap (Metric.closedBall 0 1)).Finite
+hrel : ManifoldRelativeImmersion.RelativeReplacement d0 cap (Metric.ball 0 (1 - a / 2))
+hmark :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < a / 2 →
+      d0 z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(ActualTruncatedThirdCoreIncidence.betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+        cap z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(ActualTruncatedThirdCoreIncidence.betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)))
+hcolinj : Set.InjOn cap (ActualIncomingImmersedCap.compactSourceCollar (a / 4))
+hunit :
+  ∀ (z : Circle),
+    fVal T ((T.children 1) w).fst (cap ↑z) =
+      TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd
+        (z, ActualTruncatedThirdCoreIncidence.betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))
+hAvoid :
+  ∀ (z : ℂ), |‖z‖ - 1| < a / 2 → ∀ (y : ↑(ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)), cap z ≠ g ↑y
+hband :
+  ∀ (z : ℂ),
+    1 - a ≤ ‖z‖ → ‖z‖ ≤ 1 → ∀ (y : ↑(ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)), cap z ≠ g ↑y
+hBoundary :
+  Disjoint (cap '' Metric.closedBall 0 1)
+    (g '' Metric.sphere 0 ((1 + ActualTruncatedThirdCoreIncidence.t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)))
+hhits :
+  {z | z ∈ Metric.closedBall 0 1 ∧ cap z ∈ g '' ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w}.Finite
+hpairs :
+  {p |
+      p.1 ∈ Metric.closedBall 0 1 ∧
+        p.2 ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w ∧ cap p.1 = g p.2}.Finite
+hplane :
+  ActualOriginalMixedTransversality.PlaneMixedSurjectiveOn cap g
+    (Metric.closedBall 0 1 ×ˢ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)
+hCompl :
+  ∀ x ∈ Metric.closedBall 0 1,
+    ∀ y ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w,
+      ∀ (h : g y = cap x),
+        IsCompl (↑(mfderiv% cap x)).range (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL mfderiv% g y)).range
+hsphere :
+  ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn cap
+    (g ∘ fun p =>
+      ((1 + ActualTruncatedThirdCoreIncidence.t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) •
+        CompressionSphere.sxy p)
+    (Metric.closedBall 0 1 ×ˢ Set.univ)
+hNoLeft :
+  ∀ x ∈ Metric.closedBall 0 1,
+    ∀ x' ∈ Metric.closedBall 0 1,
+      ∀ y ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w, x ≠ x' → cap x = cap x' → cap x = g y → False
+hDoubleAvoid :
+  Disjoint (cap '' Metric.closedBall 0 1)
+    (ActualImmersionSelfPairs.doublePointImages g (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w))
+hNoRight :
+  ∀ x ∈ Metric.closedBall 0 1,
+    ∀ y ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w,
+      ∀ y' ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w, y ≠ y' → g y = g y' → cap x = g y → False
+hIso :
+  ∀ x ∈ Metric.closedBall 0 1,
+    ∀ y ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w,
+      cap x = g y →
+        Nonempty
+          (ActualOriginalIsolatedMixedPlumbing.IsolatedMixedPlumbing cap g (Metric.closedBall 0 1)
+            (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w) x y (cap x))
+hInjective : Function.Injective fun z => cap (↑z).1
+Q :
+  ActualOriginalFiniteMixedPlumbing.FiniteMixedPlumbingFamily cap g (Metric.closedBall 0 1)
+    (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)
+hRec :
+  ∀
+    (p :
+      ActualOriginalFiniteMixedPlumbing.MixedPairs cap g (Metric.closedBall 0 1)
+        (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)),
+    Nonempty (ActualOriginalClosedMixedPairs.ClosedMixedPairRecognition (Q.localData p))
+_hSelf : InteriorSelfPlumbingOn cap (Metric.closedBall 0 1)
+⊢ 0 < a ∧
+    a < TorusNeighborhood.collarWidth / 2 ∧
+      a < 1 ∧
+        ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) d0 ∧
+          (∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% d0 z)) ∧
+            ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour (↑⊤) cap ∧
+              (∀ z ∈ Metric.closedBall 0 1, Function.Injective ⇑(mfderiv% cap z)) ∧
+                (∀ (z : ℂ), ManifoldRelativeImmersion.JFour.IsInteriorPoint (cap z)) ∧
+                  ActualImmersionSelfPairs.NativeSelfTransverse cap (Metric.closedBall 0 1) ∧
+                    ActualFiniteTripleExclusion.selfTriples cap (Metric.closedBall 0 1) = ∅ ∧
+                      (ActualImmersionSelfPairs.selfPairs cap (Metric.closedBall 0 1)).Finite ∧
+                        ActualImmersionSelfPairs.ActualPairInvolution cap (Metric.closedBall 0 1) ∧
+                          (ActualImmersionSelfPairs.doublePointImages cap (Metric.closedBall 0 1)).Finite ∧
+                            ManifoldRelativeImmersion.RelativeReplacement d0 cap (Metric.ball 0 (1 - a / 2)) ∧
+                              (∀ (z : ℂ),
+                                  |‖z‖ - 1| < a / 2 →
+                                    d0 z =
+                                        ↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                                ((T.children 1) w).snd).toPartialEquiv
+                                          (z,
+                                            ↑(ActualTruncatedThirdCoreIncidence.betaPt
+                                                (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+                                      cap z =
+                                        ↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                                ((T.children 1) w).snd).toPartialEquiv
+                                          (z,
+                                            ↑(ActualTruncatedThirdCoreIncidence.betaPt
+                                                (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)))) ∧
+                                Set.InjOn cap (ActualIncomingImmersedCap.compactSourceCollar (a / 4)) ∧
+                                  (∀ (z : Circle),
+                                      fVal T ((T.children 1) w).fst (cap ↑z) =
+                                        TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd
+                                          (z,
+                                            ActualTruncatedThirdCoreIncidence.betaPt
+                                              (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+                                    (∀ (z : ℂ),
+                                        |‖z‖ - 1| < a / 2 →
+                                          ∀ (y : ↑(ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)),
+                                            cap z ≠ g ↑y) ∧
+                                      (∀ (z : ℂ),
+                                          1 - a ≤ ‖z‖ →
+                                            ‖z‖ ≤ 1 →
+                                              ∀ (y : ↑(ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w)),
+                                                cap z ≠ g ↑y) ∧
+                                        Disjoint (cap '' Metric.closedBall 0 1)
+                                            (g ''
+                                              Metric.sphere 0
+                                                ((1 + ActualTruncatedThirdCoreIncidence.t₁) *
+                                                  FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+                                          {z |
+                                                z ∈ Metric.closedBall 0 1 ∧
+                                                  cap z ∈
+                                                    g ''
+                                                      ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T
+                                                        w}.Finite ∧
+                                            {p |
+                                                  p.1 ∈ Metric.closedBall 0 1 ∧
+                                                    p.2 ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w ∧
+                                                      cap p.1 = g p.2}.Finite ∧
+                                              ActualOriginalMixedTransversality.PlaneMixedSurjectiveOn cap g
+                                                  (Metric.closedBall 0 1 ×ˢ
+                                                    ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w) ∧
+                                                (∀ x ∈ Metric.closedBall 0 1,
+                                                    ∀ y ∈ ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T w,
+                                                      ∀ (h : g y = cap x),
+                                                        IsCompl (↑(mfderiv% cap x)).range
+                                                          (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL
+                                                                mfderiv% g y)).range) ∧
+                                                  ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn cap
+                                                      (g ∘ fun p =>
+                                                        ((1 + ActualTruncatedThirdCoreIncidence.t₁) *
+                                                            FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) •
+                                                          CompressionSphere.sxy p)
+                                                      (Metric.closedBall 0 1 ×ˢ Set.univ) ∧
+                                                    (∀ x ∈ Metric.closedBall 0 1,
+                                                        ∀ x' ∈ Metric.closedBall 0 1,
+                                                          ∀
+                                                            y ∈
+                                                              ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T
+                                                                w,
+                                                            x ≠ x' → cap x = cap x' → cap x = g y → False) ∧
+                                                      Disjoint (cap '' Metric.closedBall 0 1)
+                                                          (ActualImmersionSelfPairs.doublePointImages g
+                                                            (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk T
+                                                              w)) ∧
+                                                        (∀ x ∈ Metric.closedBall 0 1,
+                                                            ∀
+                                                              y ∈
+                                                                ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+                                                                  T w,
+                                                              ∀
+                                                                y' ∈
+                                                                  ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+                                                                    T w,
+                                                                y ≠ y' → g y = g y' → cap x = g y → False) ∧
+                                                          (∀ x ∈ Metric.closedBall 0 1,
+                                                              ∀
+                                                                y ∈
+                                                                  ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+                                                                    T w,
+                                                                cap x = g y →
+                                                                  Nonempty
+                                                                    (ActualOriginalIsolatedMixedPlumbing.IsolatedMixedPlumbing
+                                                                      cap g (Metric.closedBall 0 1)
+                                                                      (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+                                                                        T w)
+                                                                      x y (cap x))) ∧
+                                                            (Function.Injective fun z => cap (↑z).1) ∧
+                                                              ∃ Q,
+                                                                ∀
+                                                                  (p :
+                                                                    ActualOriginalFiniteMixedPlumbing.MixedPairs cap g
+                                                                      (Metric.closedBall 0 1)
+                                                                      (ActualOriginalC3TransverseAssembly.OriginalExpandedDisk
+                                                                        T w)),
+                                                                  Nonempty
+                                                                    (ActualOriginalClosedMixedPairs.ClosedMixedPairRecognition
+                                                                      (Q.localData p))
+'Poincare4D.ActualOriginalInteriorSelfPlumbing.originalInteriorSelfCapReady_forget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalInteriorSelfPlumbing.originalInteriorSelfCapPair_forget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
