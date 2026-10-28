@@ -1,3 +1,29 @@
+## 2026-10-29: GENERIC controlled circle boundary cleanup proved
+
+Codex proof0673d0748/handoff5a9ae546b, source-integrated0bf42c9af/0e619b582. ONE actual
+finite curve master/final beta, native/no-triple/finite data; compact support C/H,
+EVERY-TIME finite image controls and WHOLE chosen C confined to caller open A.
+Actual smooth unit-circle coverage supplied internally; same boundary pointwise
+fixed and clean against whole compact source. EVERY forbidden target q outside A
+has literally unchanged incidence and equality germs there; moved images stay A.
+ALL22/private0/generated5/closure51320/std3;8 clean final modules (6 new+2 raw),
+17 supplier edges,2 literal frozen types. Independent semantics pending. GENERIC
+result, full original marked-cap application still unproved; no percent remeasurement.
+
+Current root task CX-ORIGINAL-BOUNDARY-SELF-CLEANING, exclusive codex-desk/
+actual_original_boundary_self_cleaning. TWO original raw targets in one module
+compiled/frozenfe428c5f2, producers UNPROVED. Original-only F/g/d0 + explicitly
+perturbed final cap; actual protected-source injection/free target A supplied;
+shrink collar, transport native mixed derivatives by real fixed germs, retain
+finite/triple/avoidance ledger, build coherent geometric fields on ONE visible
+final cap and full self-plumbing without interiority input. Task.md gives detailed
+DAG and fixed-witness quantifier warning; no hidden existential cap replacement.
+Unordered self-family/frame/signs/global kinky-handle/Whitney/DET/infinite Casson/
+actual cancellation/SAME-W product/global smoothing/original theorem incomplete.
+Root directly proves; no external worker/Lean awaited, old queues held.
+
+---
+
 ## 2026-10-29: original SAME-cap INTERIOR self-plumbing proved
 
 Codex proof46ffb55ef/handoff66533d75c, source-integrated89a3317a8/b33d70645. Original-only

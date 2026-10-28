@@ -32,44 +32,49 @@ closed plumbing/recognition and whole-source two-footprint/two-core UNION laws;
 all original F/g/cap/mixed-family fields retained. Boundary cleanup and actual
 self-intersection removal are NOT claimed. Independent semantics pending.
 
+11. GENERIC controlled finite curves and actual unit-circle cleanup0673d0748/5a9ae546b,
+integrated0bf42c9af/0e619b582;ALL22/std3/closure51320,8 clean modules,17 suppliers,
+2 exact targets. SAME final map retains native/no-triple/finite data; actual compact
+support and EVERY-TIME support/image constraints; source circle fixed; forbidden
+incidences and equality germs unchanged. Full ORIGINAL marked-cap application is
+NOT supplied by this generic result. Independent semantics pending.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-CONTROLLED-BOUNDARY-SELF-CLEANING/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_controlled_boundary_self_cleaning`.
-TWO raw target predicates in two modules compiled clean/frozend64b61c83; producers
-UNPROVED. Desktop root directly proves; no external worker/Lean is awaited.
+`coord/lead/tasks/CX-ORIGINAL-BOUNDARY-SELF-CLEANING/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_self_cleaning`.
+TWO original raw target predicates in ONE module compiled clean/frozenfe428c5f2;
+producers UNPROVED. Desktop root directly proves; no external worker/Lean awaited.
 
-Actual original INTERIOR self-plumbing is NOW PROVED46ffb55ef/66533d75c,
-source-integrated89a3317a8/b33d70645. Import OriginalInteriorSelfMain, namespace
-Poincare4D.ActualOriginalInteriorSelfPlumbing, originalInteriorSelfCapPairTarget_holds.
-SAME F/g/full witness/d0/cap/a/all fields/SAME finite mixed family and closed
-recognitions. Every actual INTERIOR cap self-pair has true disjoint source branches,
-isolation from remaining whole compact source, genuine closed plumbing/recognition,
-disjoint source footprints and full-source preimage/model-image UNION identities.
-ALL51/private0/generated10/closure92521/std3;10 clean final modules (8 new+2 raw
-modules),16 actual suppliers,4 exact frozen target types; both same-witness forget
-consumers. Independent major semantics pending. No interior self-points were
-REMOVED and no boundary cleanliness/all-self-pair coverage was proved.
+GENERIC actual controlled circle boundary cleanup is NOW PROVED0673d0748/5a9ae546b,
+source-integrated0bf42c9af/0e619b582. Import ControlledBoundaryConsumer, namespace
+Poincare4D.ActualControlledBoundarySelfCleaning, controlledBoundary_with_consequences.
+ONE master/final beta, native/no-triple/finite data, actual compact support C and H;
+EVERY-TIME finite image constraints and WHOLE C image in caller target-free A;
+original unit circle pointwise fixed and clean against whole compact source.
+Moved images stay A; EVERY forbidden q outside A has unchanged incidence AND
+actual equality germs. ALL22/private0/generated5/closure51320/std3;8 clean modules
+(6 new+2 raw),17 actual suppliers,2 exact target predicates. Independent semantics
+pending. This is NOT YET the full original marked-cap application.
 
-Next needed boundary control: strengthen the EXISTING actual finite protected-
-curve master by shrinking its parameter ball to retain arbitrary finite compact-
-open constraints AND keep its chosen compact support inside caller's target-free
-region A at EVERY TIME of the actual homotopy. Reuse the same cover/Sard/master/
-generic stability and controlled-family homotopy; do not apply a second unrelated
-perturbation that could spoil cleanliness. Native unit-circle consumer must
-supply actual smooth circle coverage internally, and makes the boundary clean
-against the WHOLE compact source. Task.md gives exact sources and bounded DAG.
+Next actual original cap: select old full F/g/d0/d/a once; A=complement(g''K),
+U=ball(0,1-a/4) intersect d^(-1)(A). SUPPLY protected-source InjOn using old collar
+InjOn plus no-TWO-cap/ONE-g triples. Actual cleanup fixes forbidden g incidences
+and germs. Shrink a to a/2, compose relative support and retain original pointwise
+circle/marked collar. Transport native mixed/sphere information by the real germs;
+retain actual finite/mixed-triple/avoidance ledger. Rebuild pointwise/finite/closed/
+self geometry on ONE FIXED final beta using generic producers. Do not infer an
+existential enrichment's hidden cap equals beta; keep cleanliness tied to explicit
+fixed witnesses. Boundary clean makes every actual cap self-pair interior and
+supplies full self-plumbing without an interiority premise. Exact DAG in Task.md.
 
-These next raw targets are GENERIC boundary-cleaning infrastructure, not yet the
-full marked original cap/g/mixed-ledger consumer. That later consumer must supply
-protected-source injectivity/free target region from actual geometry and rebuild
-ALL original marking/collar/native/mixed/finite fields for the changed cap. Do not
-infer them from cleanliness alone. Collar InjOn is not whole-cap boundary
-avoidance; boundary self-control and simultaneous unordered self-families remain
-unfinished. g-only self-triples, prescribed framing/signs/algebraic pairing/global
-kinky-handle/embedded Whitney/DET/infinite Casson/shrinking/actual cancellation/
-SAME-W product/global smoothing/original theorem remain incomplete. No project
-percent inferred from local module counts. Independent semantic review pending.
+The cap is explicitly perturbed; SAME original F/g/d0 and source-circle marking
+remain. A coherent rebuilt final Q is not asserted to be old charts/radii. No
+interior self-points are claimed removed. Simultaneous unordered self-families,
+g-only self-triples, prescribed frame/signs/algebraic pairing/global kinky-handle,
+embedded Whitney/DET/infinite Casson/shrinking/actual cancellation/SAME-W product/
+global smoothing/original theorem remain incomplete. No project percentage
+inferred from local counts. Independent major semantic acceptance pending.
 
 ## Runtime and gates
 
