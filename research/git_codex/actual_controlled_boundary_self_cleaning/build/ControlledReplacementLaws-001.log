@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_controlled_boundary_self_cleaning/source/ControlledReplacementLaws.lean:33:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H (1, z)
+in the target expression
+  (fun z => H (1, z)) z ∈ A
+
+case pos
+X ι : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+d β : ℂ → X
+S U : Set ℂ
+A : Set X
+Bs : ι → Set ℂ
+Os : ι → Set X
+z : ℂ
+hne : β z ≠ d z
+_hβ : ContMDiff IPlane JFour ∞ β
+_hrank : ∀ z ∈ S, Injective ⇑(mfderiv% β z)
+_hint : ∀ z ∈ S, JFour.IsInteriorPoint (β z)
+_htrans : ActualImmersionSelfPairs.NativeSelfTransverse β S
+_hno : ActualFiniteTripleExclusion.selfTriples β S = ∅
+_hrel : ManifoldRelativeImmersion.RelativeReplacement d β U
+_hpairs : (ActualImmersionSelfPairs.selfPairs β S).Finite
+_hinv : ActualImmersionSelfPairs.ActualPairInvolution β S
+_himages : (ActualImmersionSelfPairs.doublePointImages β S).Finite
+C : Set ℂ
+_hC : IsCompact C
+_hCU : C ⊆ U
+_hGerm : ∀ z ∉ C, β =ᶠ[𝓝 z] d
+H : C(↑unitInterval × ℂ, X)
+hEnds : ∀ (z : ℂ), H (0, z) = d z ∧ H (1, z) = β z
+hFixed : ∀ (t : ↑unitInterval), ∀ z ∉ C, H (t, z) = d z
+hTarget : ∀ (t : ↑unitInterval), MapsTo (fun z => H (t, z)) C A
+_hOther : ∀ (t : ↑unitInterval) (j : ι), MapsTo (fun z => H (t, z)) (Bs j) (Os j)
+hzC : z ∈ C
+hm : (fun z => H (1, z)) z ∈ A
+⊢ β z ∈ A
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_controlled_boundary_self_cleaning/source/ControlledReplacementLaws.lean:42:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  _H (1, z)
+in the target expression
+  (fun z => _H (1, z)) z ∈ Os j
+
+X ι : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+d β : ℂ → X
+S U : Set ℂ
+A : Set X
+Bs : ι → Set ℂ
+Os : ι → Set X
+_hβ : ContMDiff IPlane JFour ∞ β
+_hrank : ∀ z ∈ S, Injective ⇑(mfderiv% β z)
+_hint : ∀ z ∈ S, JFour.IsInteriorPoint (β z)
+_htrans : ActualImmersionSelfPairs.NativeSelfTransverse β S
+_hno : ActualFiniteTripleExclusion.selfTriples β S = ∅
+_hrel : ManifoldRelativeImmersion.RelativeReplacement d β U
+_hpairs : (ActualImmersionSelfPairs.selfPairs β S).Finite
+_hinv : ActualImmersionSelfPairs.ActualPairInvolution β S
+_himages : (ActualImmersionSelfPairs.doublePointImages β S).Finite
+_C : Set ℂ
+_hC : IsCompact _C
+_hCU : _C ⊆ U
+_hGerm : ∀ z ∉ _C, β =ᶠ[𝓝 z] d
+_H : C(↑unitInterval × ℂ, X)
+hEnds : ∀ (z : ℂ), _H (0, z) = d z ∧ _H (1, z) = β z
+_hFixed : ∀ (t : ↑unitInterval), ∀ z ∉ _C, _H (t, z) = d z
+_hTarget : ∀ (t : ↑unitInterval), MapsTo (fun z => _H (t, z)) _C A
+hControl : ∀ (t : ↑unitInterval) (j : ι), MapsTo (fun z => _H (t, z)) (Bs j) (Os j)
+j : ι
+z : ℂ
+hz : z ∈ Bs j
+hm : (fun z => _H (1, z)) z ∈ Os j
+⊢ β z ∈ Os j
+'Poincare4D.ActualControlledBoundarySelfCleaning.controlled_moved_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

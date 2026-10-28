@@ -1,0 +1,45 @@
+import ControlledProtectedCurvesTarget
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualControlledBoundarySelfCleaning
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion (IPlane JFour)
+
+variable {X ι : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X]
+  {d β : ℂ → X} {S U : Set ℂ} {A : Set X} {Bs : ι → Set ℂ} {Os : ι → Set X}
+
+/-- Actual equality germs, not just equality at isolated source points. -/
+theorem controlled_fixed_germ (h : ControlledDiskReplacement d β S U A Bs Os)
+    (z : ℂ) (hz : z∉U) : β =ᶠ[𝓝 z] d := by
+  rcases h with ⟨_hβ,_hrank,_hint,_htrans,_hno,_hrel,_hpairs,_hinv,_himages,
+    C,_hC,hCU,hGerm,_hHomotopy⟩
+  exact hGerm z (fun hzC => hz (hCU hzC))
+
+theorem controlled_fixed_value (h : ControlledDiskReplacement d β S U A Bs Os)
+    (z : ℂ) (hz : z∉U) : β z=d z :=
+  (controlled_fixed_germ h z hz).eq_of_nhds
+
+/-- A genuinely moved source point cannot enter a forbidden target: its
+endpoint lies in the actual caller's target-free region. -/
+theorem controlled_moved_image (h : ControlledDiskReplacement d β S U A Bs Os)
+    (z : ℂ) (hne : β z≠d z) : β z∈A := by
+  rcases h with ⟨_hβ,_hrank,_hint,_htrans,_hno,_hrel,_hpairs,_hinv,_himages,
+    C,_hC,_hCU,_hGerm,H,hEnds,hFixed,hTarget,_hOther⟩
+  by_cases hzC : z∈C
+  · have hm := hTarget 1 hzC
+    rwa [(hEnds z).2] at hm
+  · exact False.elim (hne ((hEnds z).2.symm.trans (hFixed 1 z hzC)))
+
+theorem controlled_endpoint_images (h : ControlledDiskReplacement d β S U A Bs Os) :
+    ∀ j, MapsTo β (Bs j) (Os j) := by
+  rcases h with ⟨_hβ,_hrank,_hint,_htrans,_hno,_hrel,_hpairs,_hinv,_himages,
+    _C,_hC,_hCU,_hGerm,_H,hEnds,_hFixed,_hTarget,hControl⟩
+  intro j z hz
+  have hm := hControl 1 j hz
+  rwa [(hEnds z).2] at hm
+
+end Poincare4D.ActualControlledBoundarySelfCleaning
+#print axioms Poincare4D.ActualControlledBoundarySelfCleaning.controlled_moved_image
