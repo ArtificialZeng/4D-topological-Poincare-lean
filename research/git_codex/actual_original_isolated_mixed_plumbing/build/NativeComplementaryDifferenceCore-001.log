@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/NativeComplementaryDifferenceCore.lean:25:71: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+x y : ℂ
+h : g y = f x
+hc : IsCompl (↑(mfderiv% f x)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g y)).range
+A : ℂ →L[ℝ] TangentSpace JFour (f x) := mfderiv% f x
+B : ℂ →L[ℝ] TangentSpace JFour (f x) := ↑(tangentTransport h) ∘SL mfderiv% g y
+hsum : (↑A).range ⊔ (↑B).range = ⊤
+w : TangentSpace JFour (f x)
+hw : w ∈ (↑A).range ⊔ (↑B).range
+u v : ℂ
+hab : ↑A u + ↑B v = w
+⊢ (mfderiv% f x ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) (u, -v) -
+      ((↑(h ▸ ContinuousLinearEquiv.refl ℝ (TangentSpace JFour (g y))) ∘SL mfderiv% g y) ∘SL
+          ContinuousLinearMap.snd ℝ ℂ ℂ)
+        (u, -v) =
+    (mfderiv% f x) u + (↑(h ▸ ContinuousLinearEquiv.refl ℝ (TangentSpace JFour (g y))) ∘SL mfderiv% g y) v
+'Poincare4D.ActualOriginalIsolatedMixedPlumbing.nativeComplementaryDifferenceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
