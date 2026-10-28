@@ -1,3 +1,9 @@
+# Human resumed original-theorem work - 2026-10-29
+
+Current authority and precise proof route: coord/resumptions/20261029/CURRENT.md. Existing historical paused checkpoint is preserved. Current next proof task is CX-ORIGINAL-FIXED-SPHERE-MIXED-TRIPLES; prior stopped/READY tasks are historical, not automatic assignments. Continue exact scoped proofs, preserve all WIP and no-sorry standards. Five-minute app continuation is active; old launchd/CLI queues remain held.
+
+---
+
 # PAUSED after final handoffs - 2026-10-25
 
 All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
