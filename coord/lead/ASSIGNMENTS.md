@@ -1,3 +1,11 @@
+## 2026-10-29: ORIGINAL opposing disk self-transversality proved
+
+Proof4a5a0b869/handoffb1c2ba637, source-integrated8abbff1b5/f3606f8cb. The actual original g now has native self-transversality and finite actual pair/involution/double-image data, with SAME original F and ENTIRE OriginalImmersionWitness: all-time original torus incidence, fixed germ, compact supports, full homotopy and native source chart. No original protected injectivity or successful genericity input remains. Actual full marked cap is constructed against this SAME new g. ALL15/private0/generated4/closure92260/std3;9 final clean modules;11 actual suppliers;4 exact targets. Author compiled; independent semantics review pending.
+
+Current direct task CX-ORIGINAL-JOINT-MIXED-TRIPLES, exclusive codex-desk/actual_original_joint_mixed_triples: actual finite g-double-image avoidance plus BOTH distinct mixed triple exclusions while retaining every original cap field. Targets compiling; desktop root actually proving, no external worker. g-only self-triples/framing/embedded Whitney/DET/Casson/cancellation/SAME-W product/original theorem remain incomplete. No overall percentage recalibration from these module counts.
+
+---
+
 ## 2026-10-29: actual all-time controlled self-transversality proved
 
 Codex proof141d52108/handoff20b7e4ef9, source-integrated84c12d8d2/eaa2b712e. A true rank-two smooth disk with explicit protected injectivity and finite compact-open constraints now yields genuine self-transversality/finite actual pair data AND a constructed compactly supported homotopy preserving every constraint at EVERY time. ALL7/private0/generated2/closure51217/std3;5 final zero-warning modules;7 actual suppliers. Exact generic target unchanged. This is NOT yet the original-g application. Independent semantics review pending.

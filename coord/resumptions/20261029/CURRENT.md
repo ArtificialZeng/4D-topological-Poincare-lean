@@ -4,6 +4,8 @@ The 20261025 paused checkpoint is immutable. Human explicitly resumed the full s
 
 ## Completed this resumption
 
+5. Actual original opposing self-transversality4a5a0b869/b1c2ba637, integrated8abbff1b5/f3606f8cb; SAME F/full witness retained, actual same-g cap consumer; ALL15/std3/closure92260,9 clean modules.
+
 4. All-time controlled self-transversality141d52108/20b7e4ef9, integrated84c12d8d2/eaa2b712e; actual generic producer, original-g application not yet proved. ALL7/std3/closure51217,5 clean modules.
 
 1. Original same-g/cap pair b2ed4aefe/811378c78, integrated6fcb16f09/8c39a97b2.
@@ -12,13 +14,11 @@ The 20261025 paused checkpoint is immutable. Human explicitly resumed the full s
 
 ## Current single-owner task
 
-`coord/lead/tasks/CX-ORIGINAL-OPPOSING-SELF-TRANSVERSALITY/TASK.md`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_self_transversality`. OriginalOpposingSelfTarget-002 compiled; targets frozene91c07307, NOT yet proved. No live external worker/Lean to await. Desktop root continues the actual proof here next turn; do not duplicate a writer.
+`coord/lead/tasks/CX-ORIGINAL-JOINT-MIXED-TRIPLES/TASK.md`. Exclusive `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_joint_mixed_triples`; raw targets compiling, desktop root implementing. No external author/CLI to await. Original g self-transversality IS NOW PROVED4a5a0b869/b1c2ba637 (source integrated8abbff1b5/f3606f8cb), ALL15/std3/closure92260,9 clean modules. It keeps SAME F and ENTIRE OriginalImmersionWitness, with an actual same-g cap consumer. Do not repeat that producer or the generic141d52108 step.
 
-The generic all-time controlled producer is NOW PROVED141d52108/20b7e4ef9 (source-integrated84c12d8d2/eaa2b712e), import ControlledSelfMain. ALL7/private0/generated2/closure51217/std3,5 final clean modules. It supplies actual self-transversality/finite pair data AND all-time compact-open control in one actual compactly supported homotopy. No reason to re-prove it.
+Next missing ONE-cap/TWO-opposing pattern: avoid the now REAL FINITE actual g-double-image set by constant fixed curves, preserving the cap's actual whole opposing-boundary avoidance. Then use existing finite compact-open-preserving fixedSphereCollaredMixedTripleTarget_holds with both boundary-complement and double-image-complement controls; it supplies native mixed/transverse data and TWO-cap/ONE-opposing while retaining point avoidance. The latter excludes ONE-cap/TWO-opposing using the actual pair(y,y'). Task.md names exact sources. ALL old original cap fields must use SAME d0/cap/a, checked by forget theorem; final T/hT/w must discharge finiteness via4a5a0b869. No successful point-avoiding cap is an input.
 
-Next DISCHARGE its inputs for the ORIGINAL g while preserving FULL OriginalImmersionWitness with the SAME F: actual protected local injectivity at p, closed compact torus and avoidance on the compact source remainder, old/new homotopy concatenation, compact supports/fixed original germ/all-time original torus incidence/native original source chart. Task.md gives exact existing local-injectivity/composition/native-germ producer references. The original same-F refinement and T/hT/w-only terminal targets are frozen and need implementation. Do not replace the full witness by a weaker endpoint statement.
-
-ONE cap source / TWO opposing sources is still NOT supplied; g is only immersed until this actual original application. After genuine generic g with finite actual double-image set, avoid those actual points in the cap while retaining present compact-open/native/relative fields. TWO-cap/ONE-opposing is already proved27361c0e6 and must not be repeated. Framing/embedded Whitney/DET/Casson/actual cancellation/SAME-W product/full original theorem are incomplete formalization obligations, not open human mathematics.
+Original g-only self-triple absence is NOT proved. Both mixed patterns are distinct; the twofold sphere cannot certify g genericity. Framing/embedded Whitney/DET/Casson/actual cancellation/SAME-W product/full original theorem are incomplete formalization obligations, not open human mathematics. Independent mathematical milestone review pending.
 
 ## Runtime and acceptance
 
