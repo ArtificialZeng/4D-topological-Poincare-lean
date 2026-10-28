@@ -13,15 +13,45 @@ Human explicitly resumed the sorry-free TOPOLOGICAL Poincare theorem. Original t
 
 7. FULL actual ORIGINAL isolated closed mixed plumbingb4d63d47e/ca4219ad9, integrated42eabe218/fb51e8a9e;13 clean modules,ALL63/std3/closure92390,16 actual supplier edges and4 exact target producers. Same full witnesses retained; pointwise physical isolation is proved, simultaneous finite disjointness remains next. Independent mathematical milestone review pending.
 
+8. Actual ORIGINAL simultaneous finite disjoint closed mixed plumbingbd837735e/ded63c0f9,
+integrated20c74ccf6/b9f2619f9;ALL58/std3/closure92446,10 clean modules,15 actual suppliers,
+4 exact frozen targets. Both whole target cells and both source footprints disjoint,
+compact finite support, empty case included, all prior same witnesses retained.
+Independent milestone review pending.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-FINITE-MIXED-PLUMBING/TASK.md`. Exclusive `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_mixed_plumbing`. Four exact raw generic/original target predicates in two files compiled clean and frozen83f6fc393; producers UNPROVED. No old CLI/other author is awaited; desktop root continues actual proof here. Empty finite actual pair set must work.
+`coord/lead/tasks/CX-ORIGINAL-CLOSED-MIXED-PAIR-RECOGNITION/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition`.
+Four raw target predicates in two modules compiled clean/frozen8a4e47cc3; producers
+UNPROVED. Desktop root directly continues; no external worker/Lean is awaited.
 
-FULL original pointwise isolated plumbing is NOW PROVEDb4d63d47e/ca4219ad9, source-integrated42eabe218/fb51e8a9e;13 clean final modules,ALL63/std3/closure92390,16 actual suppliers,4 exact targets. Import OriginalIsolatedMixedMain, namespace Poincare4D.ActualOriginalIsolatedMixedPlumbing, originalIsolatedMixedCapPairTarget_holds. SAME original F/g/full witness and cap d0/cap/a, genuine closed physical plumbing at EVERY actual mixed pair inside original source disks and an actual open neighborhood excluding every other compact original source branch. Physical actual-pair image map injective. Both cap and full-original-pair forget proofs supplied. Historical c76121c5d/HANDOFF-LEAF/VERIFICATION-LEAF is only the earlier native algebra checkpoint; do NOT treat current original isolation targets as still unproved or repeat them.
+Actual simultaneous finite original plumbing is NOW PROVEDbd837735e/ded63c0f9,
+source-integrated20c74ccf6/b9f2619f9. Import OriginalFiniteMixedMain, namespace
+Poincare4D.ActualOriginalFiniteMixedPlumbing, originalFiniteMixedCapPairTarget_holds.
+SAME F/g/full witness/d0/cap/a/ALL old cap fields. Pairwise-disjoint open neighborhoods,
+ENTIRE CLOSED target cells and BOTH closed source footprints; compact finite support;
+empty actual mixed pair set included. Same-chart genuine closed subcells with strictly
+smaller radius. ALL58/private0/generated16/closure92446/std3;10 final clean modules
+(8 new proof modules+2 unchanged frozen target modules),15 actual suppliers,4 exact
+frozen types. Both cap/full-original-pair forget consumers. Independent semantics pending.
+Do not repeat pointwise isolation or simultaneous finite disjointness.
 
-Next genuinely missing geometry is SIMULTANEOUS finite disjointness, not pointwise chart existence. Shrink actual existing isolated P into caller open neighborhoods using SAME C and smaller actual subcells; old positive source disks supply interior without a new global compactness premise. Use finite injective physical centers and T2 separation to choose disjoint open Ui; shrink each P into Ui. Prove disjoint whole closed target cells and disjoint closed source footprints on BOTH original sheets, compact finite support. Literal actual mixed source-pair subtype and its existing finite/injective certificate must be retained. Original-only consumer must discharge every generic finite/injective/pointwise-success premise from b4d63d47e, keeping SAME F/g/cap/all previous fields. Task.md gives exact producer names and a finite T2 separation construction.
+Next WHOLE-source setwise pair recognition: each actual mixedCell is homeomorphic
+to its closed polydisk by its ORIGINAL chart, with full original source preimage
+equalities, full sheet images equal coordinate core disks and actual common image
+singleton {q}. This is stronger than tangent-axis statements or only model embeddings.
+Keep SAME existing family/radii/neighborhoods and original witnesses; no successful
+pair homeomorphism or setwise identities as original premises. Task.md gives the
+exact image/swap/chart-inverse/source-axis proof DAG. Four targets are only frozen,
+not proved; do not count them as progress on the next mathematical producer.
 
-Pointwise isolated plumbing alone does not give disjoint closed supports across all pairs. Native quotient bases are FREE, not prescribed Whitney boundary framing or global signed normal marking. g-only self-triples, signs/algebraic pairing, framed/global kinky-handle identification, embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product and original theorem remain incomplete. Independent mathematical milestone acceptance pending. No overall percentage inferred from module/constant counts.
+Free native bases still do not give prescribed Whitney boundary framing, oriented
+signs/algebraic pairing, g-only self-triple removal, signed/framed global kinky-handle
+identification, embedded Whitney/DET, infinite Casson/controlled shrinking, actual
+cancellation/SAME-W product/global smoothing or the original theorem. Independent
+mathematical milestone acceptance is pending. No global percentage inferred from
+local file/constant counts.
 
 ## Runtime and gates
 

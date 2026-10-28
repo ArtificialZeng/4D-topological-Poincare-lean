@@ -1,3 +1,27 @@
+## 2026-10-29: actual ORIGINAL simultaneous finite closed mixed plumbing proved
+
+Codex proofbd837735e/handoffded63c0f9, source-integrated20c74ccf6/b9f2619f9. Original-only
+T/hT/w preserves SAME F/g/full original witness and SAME d0/cap/a/ALL prior cap fields.
+The literal actual finite source-pair family now has pairwise-disjoint OPEN neighborhoods,
+ENTIRE CLOSED physical cells and BOTH closed source footprints; compact finite support.
+Empty pair set included. Same-chart actual closed subcells at strictly smaller radius
+are constructed, not assumed. ALL58/private0/generated16/closure92446/std3;10 final clean
+modules (8 new+2 prior raw targets),15 actual supplier edges,4 literal target predicates.
+Cap and full-original-pair forget consumers proved. Author compiled/source integrated;
+independent major semantics pending. No global percent recalibrated from local counts.
+
+Current root task CX-ORIGINAL-CLOSED-MIXED-PAIR-RECOGNITION; exclusive
+codex-desk/actual_original_closed_mixed_pair_recognition. Four raw targets compiled/frozen
+8a4e47cc3, producers UNPROVED. Next actual chart Homeomorphism of whole physical closed
+cell plus WHOLE original source preimage identities and full sheet image recognition
+as the two model axes; actual common-image singleton. Keep the same existing finite
+family and all original F/g/cap witnesses. Task.md gives exact proof DAG. Do not repeat
+finite separation or pointwise charts. Framing/signs/Whitney/DET/infinite Casson/global
+identification/cancellation/SAME-W product/global smoothing/original theorem remain
+incomplete. No external worker/Lean awaited; root directly proves, old queues held.
+
+---
+
 ## 2026-10-29: actual ORIGINAL whole-sheet-isolated closed mixed plumbing proved
 
 Codex proofb4d63d47e/handoffca4219ad9, source-integrated42eabe218/fb51e8a9e. Original-only T/hT/w preserves SAME F/g/full witness and SAME cap d0/cap/a, all prior fields. Every actual mixed pair now has genuine original-parameter native plumbing: BOTH CLOSED inverse/swap cell images inside an actual open whole-source-branch-isolating neighborhood, BOTH closed source disks inside TRUE original cap/opposing domains, literal all-source axis readouts/free native quotient bases, and actual source-label physical-image injectivity. Generic source uniqueness/interior inputs actually discharged from existing two mixed-triple/collar/boundary clauses. ALL63/private0/generated17/closure92390/std3;13 clean final modules (9 fresh+4 prior owned reused),16 actual suppliers,4 exact target predicates; cap AND entire-original-pair forget consumers proved. Author compiled/source integrated; independent milestone semantics pending.
