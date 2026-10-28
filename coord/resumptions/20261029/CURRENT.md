@@ -57,34 +57,37 @@ BOTH-footprint UNIONs, compact support, avoids ENTIRE old mixed support. Empty c
 included. ALL58/private0/generated10/closure92674/std3;9 final clean modules,
 18 actual supplier edges,4 frozen target types. Independent semantics pending.
 
+14. GENERIC actual controlled triple exclusion b9082a748/961fbb0b7,
+source-integratededf790449/a733ca211. SAME finite triple master and parameter,
+actual supported radial H, EVERY-TIME finite compact-open constraints, true equality
+germs and native/triple-free/finite data; NO initial no-triples input. ALL4/private0/
+generated1/closure51290/std3;3 clean modules,9 suppliers,1 literal raw type. This
+GENERIC result is not yet full original opposing application. Semantics pending.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-CONTROLLED-TRIPLE-EXCLUSION/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_controlled_triple_exclusion`.
-Desktop root actually writes Lean. Raw controlledTripleExclusionTarget compiled/frozen9357c6df9. Actual producer
-ControlledTripleCore-001 compiled exit0/std3/zero warnings; final audit running,
-not yet proof-committed or source-integrated. All previous original
-boundary cleanup and finite self models are proved; do not repeat them.
+`coord/lead/tasks/CX-ORIGINAL-OPPOSING-TRIPLE-EXCLUSION/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_triple_exclusion`.
+Desktop root actually writes Lean. FOUR raw targets in2 modules compiled clean/frozenb23de5e58; actual
+protected/FromWitness proof sources written, official proof builds in progress.
+No external worker awaited. Prior generic controlled triple H, original boundary
+cleanup, finite self models are PROVED; do not repeat these producers.
 
-TRUE next gap: existing finite triple exclusion lacks the actual all-time finite
-compact-open H controls needed by original g. Existing controlledSelfTarget has
-H but not triple-free output; controlledProtectedCurves REQUIRES initial no-triples
-and cannot circularly produce it. Keep SAME existing triple packet/master, shrink
-its parameter ball by actual compact-open controls, choose actual triple-free
-parameter in that smaller ball, reuse real radial family_controlled_homotopy.
-Support is actual finite bump-support union. Native/finite/germ/H fields on SAME
-beta; no successful packet/parameter/initial triple-free hypothesis.
+Apply actual controlled triple exclusion to original native g0: protected crossing
+injection supplied from old derivative, same old E closed torus and B=K minus
+small crossing ball controls. Compose actual new/old homotopies, retain SAME F
+and ENTIRE original witness/native source/germ/all-time torus fields, explicit
+new g. Original-only main supplies initial native g0 from earlier actual producer.
+Select resulting g ONCE; prepare cap/finite mixed+self families against THAT g via
+original ANY-g consumer and true original incidence. No old-g cap reuse.
+Pairwise self-transversality alone never implies no self-triples. Exact task/Lean
+raw targets authoritative, no initial triple-free success input in original main.
 
-Then full ORIGINAL opposing-g application must preserve entire original F witness/
-all-time torus crossing/protected native source germ while explicitly refining g;
-select that g ONCE before cap/families via existing ANY-g original producers.
-This subsequent original consumer is NOT supplied by the new GENERIC target.
-Native pairwise self-transversality alone does not imply no self-triples.
-
-No self-intersections removed. Prescribed framing/sign/algebraic pairing/global
-marked kinky-handle/embedded Whitney/DET/infinite Casson/controlled shrinking/
-actual cancellation/SAME-W product/global smoothing/full theorem incomplete.
-Independent major semantics pending. No percent recalibration from local counts.
+Prescribed frame/sign/algebraic pairing/global marked kinky-handle/embedded
+Whitney/DET/infinite Casson/controlled shrinking/actual cancellation/SAME-W product/
+global smoothing/full theorem remain incomplete. Opposing boundary/full finite
+g-self models not yet claimed. Independent major semantics pending; local gate
+counts do not measure full-project percentages.
 
 ## Runtime and gates
 

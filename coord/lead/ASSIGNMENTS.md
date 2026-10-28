@@ -1,3 +1,22 @@
+## 2026-10-29: actual controlled triple-free H proved; ORIGINAL g application active
+
+Codex proofb9082a748/handoff961fbb0b7, source-integratededf790449/a733ca211.
+Same finite triple master/parameter, actual radial supported H/every-time finite
+compact-open constraints; no initial no-self-triples input. ALL4/private0/generated1/
+closure51290/std3;3 clean modules,9 suppliers,1 exact frozen type. Generic, not yet
+full original application. Independent mathematical semantics pending.
+
+Current root CX-ORIGINAL-OPPOSING-TRIPLE-EXCLUSION, codex-desk exclusive
+actual_original_opposing_triple_exclusion.4 raw targets in2 modules compiled/frozenb23de5e58;
+actual proof sources written, official builds running. True protected/all-time crossing/full F
+witness preservation, explicitly new g, then coherent cap/finite self+mixed models
+against THAT g. No old cap reuse/native-pairwise=>no-triples inference. Previous
+boundary cleanup/finite self family proved. No external queue/worker restarted.
+Full theorem/frame/Whitney/DET/Casson/cancellation/SAME-W/smoothing incomplete.
+No percentage recalibration from local counts; independent major review pending.
+
+---
+
 ## 2026-10-29: actual ORIGINAL finite self-family proved, SAME mixed Q
 
 Codex proofa6b5029de/handoff733fbb4b9, source-integratedee438acb4/2c6be22d1.
