@@ -1,3 +1,29 @@
+## 2026-10-29: original SAME-cap INTERIOR self-plumbing proved
+
+Codex proof46ffb55ef/handoff66533d75c, source-integrated89a3317a8/b33d70645. Original-only
+T/hT/w keeps SAME F/g/full witness/d0/cap/a/all prior fields/SAME finite mixed family
+and closed recognitions. Each actual INTERIOR cap self-pair has genuine disjoint
+source branches, isolation from remaining whole source, closed plumbing/recognition,
+disjoint footprints and whole-source preimage/model-image UNION laws. ALL51/private0/
+generated10/closure92521/std3;10 clean final modules (8 new+2 raw targets),16 suppliers,
+4 literal frozen target types; same-witness cap/full-pair forget consumers. No actual
+self-points removed; boundary cleanliness/all-self-pair coverage not proved. Independent
+major semantics pending, no project percent recalibration from local declarations.
+
+Current root task CX-CONTROLLED-BOUNDARY-SELF-CLEANING; exclusive codex-desk/
+actual_controlled_boundary_self_cleaning. TWO raw targets compiled/frozend64b61c83,
+producers UNPROVED. Reuse SAME actual finite curve master and existing parameter-
+homotopy machinery; add all-time finite compact-open constraints and target-free
+compact-support confinement, then actual native unit-circle cleanup against WHOLE
+source. Exact Task.md gives sources/DAG. Full original marked-cap/mixed ledger
+consumer is subsequent work, not a hidden premise or a claimed output. Boundary
+self-control/unordered self-families, prescribed frame/signs/global kinky-handle/
+Whitney/DET/infinite Casson/actual cancellation/SAME-W product/global smoothing/
+original theorem remain incomplete. Root directly proves; no external worker/Lean
+awaited, old queues held.
+
+---
+
 ## 2026-10-29: ORIGINAL whole-source closed mixed pair recognition proved
 
 Codex proof23c37d32c/handoff56e68ea22, source-integrated168246993/2f9b37809. Original-only
