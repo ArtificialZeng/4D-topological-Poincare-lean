@@ -1,3 +1,24 @@
+## 2026-10-29: ORIGINAL clean source cut proved; cut g-self models active
+
+Codex proof3d0bdf421/handoff39609ea4e, source-integrated9898dd28d/763101d67.
+Actual r>outerRadius and r<expandedR, all mixed right sources norm<r; sphere r
+clean against WHOLE old K. SAME F/g/cap/d0/a/Q/all fields, old K not redefined.
+ALL18/private0/generated6/closure92700/std3;7 clean modules,9 suppliers,3 exact
+types; full original consumer, not numeric-only. Independent major semantics pending.
+
+Current root CX-ORIGINAL-CUT-OPPOSING-SELF-PLUMBING, exclusive codex-desk/
+actual_original_cut_opposing_self_plumbing.4 raw predicates/2 modules compiled/frozen485a9c385. Actual first cut-self
+producer PROVEDc5dac36ea/handoff9bbfd6e27, source-integrated2bc931389. LEAF ONLY
+ALL45/std3/closure37437;4 clean modules,2 suppliers,1 of4 targets. Remaining3
+finite/original producers unproved, whole task IN_PROGRESS; no repeat of leaf.
+Need actual finite g-self atlas avoiding WHOLE cap image/old mixed support, right-
+axis center avoidance supplied, same g/r/old fields. Later whole-C joint carrier
+must genuinely shrink/retype old mixed right feet into C; centers alone not enough.
+No external workers/old queues. Full theorem/framing/Whitney/DET/Casson/cancellation/
+SAME-W/smoothing incomplete. No project percentage update from local gate counts.
+
+---
+
 ## 2026-10-29: ORIGINAL opposing no-triples/full witness and same-new-g cap proved
 
 Codex proof04ccf1a6a/handoff576b3a703, source-integratedf3407a339/aea7dc2b0.

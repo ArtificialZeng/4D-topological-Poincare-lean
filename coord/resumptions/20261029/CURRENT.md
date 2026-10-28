@@ -72,31 +72,44 @@ THAT selected g, no predecessor's cap reused. ALL15/private0/generated3/closure9
 std3;8 clean modules,15 suppliers,4 exact raw types. Independent major semantics
 pending. No opposing-boundary clearance/full finite g-self family claimed yet.
 
+16. Actual ORIGINAL certified clean source radius3d0bdf421/39609ea4e,
+source-integrated9898dd28d/763101d67. SAME original F/g/cap/d0/a/Q/all old fields,
+old K never redefined. r strictly between outerRadius and expandedR, ALL actual
+mixed right sources strictly inside r, sphere r clean against WHOLE old K. Actual
+finite numeric bound/avoidance AND full original consumer proved. ALL18/private0/
+generated6/closure92700/std3;7 clean modules,9 suppliers,3 exact raw types.
+Independent major semantics pending; not just a numerical leaf.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-OPPOSING-CLEAN-RADIUS/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_clean_radius`.
-Desktop root actually writes Lean; THREE raw targets in2 modules compiled/frozenb9e6cf20b. Actual numerical
-FiniteRadiusCutCore-002 compiled exit0/std3; full original adapter proof source
-written/official build in progress. Numeric leaf alone is not original completion.
-No external worker awaited. Prior
-original g no-triples/full witness/cap finite family is PROVED; do not repeat it.
+`coord/lead/tasks/CX-ORIGINAL-CUT-OPPOSING-SELF-PLUMBING/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cut_opposing_self_plumbing`.
+Desktop root actually writes Lean. FOUR raw predicates in2 modules compiled/frozen485a9c385. Actual first raw
+cutFullSelfPlumbingTarget_holds PROVEDc5dac36ea/handoff9bbfd6e27, source-integrated
+2bc931389. LEAF ONLY: ALL45/private0/generated10/closure37437/std3;4 clean
+modules,2 suppliers,1 literal raw type of4. Remaining3 finite/original producers
+UNPROVED, whole task IN_PROGRESS. Do not redo this first pointwise producer. No external worker/old queue awaited; no redo of proven producers.
 
-SAME maps/full fields, add r strictly between old outerRadius and expanded R,
-above ALL actual finite mixed right-source norms and avoiding finite norms of ALL
-g ordered-self-pair first sources in old K. Genuine mixed source interiority from
-old Q supplies strict <R. Finite numeric bound plus Ioo infinite gives such r.
-A collision from sphere r to ANY point of WHOLE old K would be an actual old
-selfPair with bad radius r, contradiction. All mixed intersections remain strictly
-inside r. Old K/source definitions/ledger stay intact; no map or chart rechoice.
-Raw original-only terminal T/hT/w must retain same F/g/no-triples/native/finite/
-cap/d0/a/mixed Q/cap-self fields. A numeric leaf alone is NOT original consumer.
+SAME g/r, C=closedBall0 r. Actual cut-circle cleanliness vs whole old K supplies
+BOTH interior-C sources of every self-pair; restrict old native/no-triples, reuse
+genuine interior self-plumbing. NEXT actual source: finiteSelfAvoidingAtlasTarget_holds; finite self atlas with actual physical indices,
+full cells/BOTH-footprint UNION separation, compact support; obstacle is ENTIRE cap
+image UNION existing mixed support. Original cap avoidance of g double images and
+mixed RIGHT-axis injectivity SUPPLY physical-center avoidance. Generic free compact-
+obstacle atlas can reuse existing finiteSelfPlumbing via an INTERNAL genuine empty
+auxiliary mixed family and actual model shrinking; output has real self-indexed
+fields, no auxiliary Q/empty-index vacuity. Old actual mixed Q remains distinct.
 
-Then actual finite g-self/joint all-sheet models can use a certified clear source
-boundary. Prescribed frame/sign/global marked kinky-handle/embedded Whitney/DET/
-infinite Casson/controlled shrinking/actual cancellation/SAME-W product/global
-smoothing/full original theorem incomplete. Independent major semantics pending.
-No percentages inferred from local gates; no old queues/workers restarted.
+Original adapter must retain SAME F/g/cap/d0/a/Q/r and all old fields, add actual
+opposing atlas against THAT obstacle. A generic pointwise leaf alone is not this
+finite/original consumer. Exact raw targets/TASK authoritative.
+
+Future joint whole-C carrier must actually shrink/retype old mixed RIGHT footprints
+inside C; center norm bound does not identify old-K and cut-C full cores. Cap-self
+models may later shrink away from compact g-self support; no false radius identity.
+Prescribed signs/frame/global marked kinky-handle/embedded Whitney/DET/infinite
+Casson/controlled shrinking/actual cancellation/SAME-W/smoothing/full theorem
+incomplete, independent major semantics pending. No percent recalibration.
 
 ## Runtime and gates
 
