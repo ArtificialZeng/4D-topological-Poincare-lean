@@ -1,3 +1,11 @@
+## 2026-10-29: BOTH actual original mixed-triple patterns proved
+
+Codex proof0c1fffe85/handoff164be6a38, source-integrated851d17feb/9cc4b7415. Original-only T/hT/w keeps SAME F/g full original witness plus g native self-transversality/finite true pairs/involution/double images, and ONE original marked cap retaining ALL previous d0/cap/a clauses. It now avoids ACTUAL g-double images and excludes ONE-cap/TWO-opposing as well as the previously proved TWO-cap/ONE-opposing. Boundary/collar/pointwise-circle, native original mixed/complementary tangents, same exact q_R and finite source pairs retained. ALL18/private0/generated8/closure92263/std3;7 final clean modules;13 supplier edges;3 exact targets. Same-witness forget theorem proved. Independent semantics review pending; original theorem incomplete.
+
+Current direct task CX-ORIGINAL-ISOLATED-MIXED-PLUMBING. Targets eddac0790/4b015e553 frozen; native complementary-difference algebra actually compiled, isolated-plumbing/original application still UNPROVED. Next choose actual closed local plumbing cells inside original source domains and a genuinely whole-sheet-isolated chart neighborhood; do not pretend a model chart or a free quotient basis gives prescribed Whitney framing. Root direct scope codex-desk/actual_original_isolated_mixed_plumbing; no external worker awaited or old queue restarted. No overall percentage inferred from module counts.
+
+---
+
 ## 2026-10-29: ORIGINAL opposing disk self-transversality proved
 
 Proof4a5a0b869/handoffb1c2ba637, source-integrated8abbff1b5/f3606f8cb. The actual original g now has native self-transversality and finite actual pair/involution/double-image data, with SAME original F and ENTIRE OriginalImmersionWitness: all-time original torus incidence, fixed germ, compact supports, full homotopy and native source chart. No original protected injectivity or successful genericity input remains. Actual full marked cap is constructed against this SAME new g. ALL15/private0/generated4/closure92260/std3;9 final clean modules;11 actual suppliers;4 exact targets. Author compiled; independent semantics review pending.
