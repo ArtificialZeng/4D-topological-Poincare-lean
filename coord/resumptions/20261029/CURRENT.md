@@ -132,8 +132,9 @@ framing/global regular neighborhood.
 
 `coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-BOUNDARY/TASK.md`, next exclusive
 desktop scope codex-desk/research/git_codex/actual_original_joint_residual_boundary.
-Status READY exact DAG; scope/raw Lean NOT yet created/compiled, no compiler or
-external worker awaited. Last residual embedding packet above is FULL proved,
+Status IN_PROGRESS:4 raw predicates/2 modules compiled clean/frozene8621e6fc.
+Actual excision/source-boundary/native pointwise circle/image/original adapter
+proof sources written, official dependent builds active; no external worker awaited. Last residual embedding packet above is FULL proved,
 not a generic-only/raw-target result. Direct root next freeze/prove actual marked
 source boundary-circle overlap with each SAME closed cell; BOTH branches at self
 cells, empty opposite source. Use real disjoint closed source feet (within self
