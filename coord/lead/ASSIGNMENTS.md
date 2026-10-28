@@ -1,3 +1,28 @@
+## 2026-10-29: ORIGINAL whole-source closed mixed pair recognition proved
+
+Codex proof23c37d32c/handoff56e68ea22, source-integrated168246993/2f9b37809. Original-only
+T/hT/w retains SAME F/g/full witness/d0/cap/a/all fields and SAME finite family/radii/
+neighborhoods. Actual chart is the literal entire-closed-cell Homeomorphism onto
+closedPolydisk; exact WHOLE-source preimage laws, full original sheet images equal
+two model cores, actual common image {q}. ALL73/private0/generated27/closure92496/std3;
+10 clean final modules (8 new+2 prior raw targets),18 suppliers,4 literal frozen target
+types; both same-witness forget consumers. Independent semantics pending, no project
+percentage remeasurement from local declarations.
+
+Current root task CX-ORIGINAL-INTERIOR-SELF-PLUMBING; exclusive codex-desk/
+actual_original_interior_self_plumbing. Four raw targets compiled/frozen3747378dd,
+producers UNPROVED. Next actual SAME-cap self-double-point plumbing with TWO disjoint
+source branch sets, exclusion of remaining whole source, preimage/image UNION laws;
+only INTERIOR self-pairs. Do not apply mixed unique-preimage theorem with f=g,S=K.
+Do not infer full boundary self-cleanliness from collar InjOn. Original all prior
+cap/mixed-family witnesses retained; self property outside empty-family forall.
+Task.md has concrete construction/DAG. Boundary self-control/simultaneous unordered
+self-families, prescribed framing/signs/global kinky-handle/Whitney/DET/infinite
+Casson/cancellation/SAME-W product/global smoothing/original theorem still incomplete.
+Root directly proves; no external worker or Lean awaited; old queues held.
+
+---
+
 ## 2026-10-29: actual ORIGINAL simultaneous finite closed mixed plumbing proved
 
 Codex proofbd837735e/handoffded63c0f9, source-integrated20c74ccf6/b9f2619f9. Original-only

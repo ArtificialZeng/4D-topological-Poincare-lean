@@ -19,39 +19,50 @@ integrated20c74ccf6/b9f2619f9;ALL58/std3/closure92446,10 clean modules,15 actual
 compact finite support, empty case included, all prior same witnesses retained.
 Independent milestone review pending.
 
+9. Actual ORIGINAL whole-source closed mixed pair recognition23c37d32c/56e68ea22,
+integrated168246993/2f9b37809;ALL73/std3/closure92496,10 clean modules,18 suppliers,
+4 exact target predicates. Actual chart Homeomorphism of entire closed physical
+cell, full original source preimage/sheet image identities and common image {q};
+SAME existing finite family and all original witnesses. Independent semantics pending.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-CLOSED-MIXED-PAIR-RECOGNITION/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition`.
-Four raw target predicates in two modules compiled clean/frozen8a4e47cc3; producers
-UNPROVED. Desktop root directly continues; no external worker/Lean is awaited.
+`coord/lead/tasks/CX-ORIGINAL-INTERIOR-SELF-PLUMBING/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_interior_self_plumbing`.
+Four RAW target predicates in two modules compiled clean/frozen3747378dd;
+producers UNPROVED. Desktop root directly continues actual proof; no external
+worker/Lean is awaited. No prior queue automatically restarts.
 
-Actual simultaneous finite original plumbing is NOW PROVEDbd837735e/ded63c0f9,
-source-integrated20c74ccf6/b9f2619f9. Import OriginalFiniteMixedMain, namespace
-Poincare4D.ActualOriginalFiniteMixedPlumbing, originalFiniteMixedCapPairTarget_holds.
-SAME F/g/full witness/d0/cap/a/ALL old cap fields. Pairwise-disjoint open neighborhoods,
-ENTIRE CLOSED target cells and BOTH closed source footprints; compact finite support;
-empty actual mixed pair set included. Same-chart genuine closed subcells with strictly
-smaller radius. ALL58/private0/generated16/closure92446/std3;10 final clean modules
-(8 new proof modules+2 unchanged frozen target modules),15 actual suppliers,4 exact
-frozen types. Both cap/full-original-pair forget consumers. Independent semantics pending.
-Do not repeat pointwise isolation or simultaneous finite disjointness.
+WHOLE-source actual closed mixed pair recognition is NOW PROVED23c37d32c/56e68ea22,
+source-integrated168246993/2f9b37809. Import OriginalClosedMixedPairMain, namespace
+Poincare4D.ActualOriginalClosedMixedPairs, originalClosedMixedPairCapPairTarget_holds.
+SAME F/g/full witness/d0/cap/a/all cap fields and SAME actual finite family/radii/
+neighborhoods. The actual chart is the literal pointwise closed-cell Homeomorphism;
+full-source cell preimages are exactly the closed source footprints, full sheet
+coordinate images exactly the two model cores, actual common physical image {q}.
+ALL73/private0/generated27/closure92496/std3;10 clean final modules (8 new+2 raw
+target builds),18 actual suppliers,4 literal target types; both same-witness forget
+consumers. Independent mathematical semantics pending. Do not repeat this geometry.
 
-Next WHOLE-source setwise pair recognition: each actual mixedCell is homeomorphic
-to its closed polydisk by its ORIGINAL chart, with full original source preimage
-equalities, full sheet images equal coordinate core disks and actual common image
-singleton {q}. This is stronger than tangent-axis statements or only model embeddings.
-Keep SAME existing family/radii/neighborhoods and original witnesses; no successful
-pair homeomorphism or setwise identities as original premises. Task.md gives the
-exact image/swap/chart-inverse/source-axis proof DAG. Four targets are only frozen,
-not proved; do not count them as progress on the next mathematical producer.
+Next genuine singularity: SELF double points of the SAME cap. There are TWO
+preimages; plugging f=g and S=K=whole source into mixed uniqueness is invalid.
+Use compact DISJOINT actual source branch sets near x/y, exclude the whole
+remaining compact source image from a neighborhood, construct/restrict existing
+mixed plumbing on those branches, and recover whole-source preimage as UNION
+of both footprints and full image as UNION of model cores. The cap's actual
+no-self-triples and NativeSelfTransverse supply two-source uniqueness and native
+difference surjectivity. The original consumer must retain all existing cap and
+finite mixed-family fields with SAME witnesses. Task.md gives exact proof DAG.
 
-Free native bases still do not give prescribed Whitney boundary framing, oriented
-signs/algebraic pairing, g-only self-triple removal, signed/framed global kinky-handle
-identification, embedded Whitney/DET, infinite Casson/controlled shrinking, actual
-cancellation/SAME-W product/global smoothing or the original theorem. Independent
-mathematical milestone acceptance is pending. No global percentage inferred from
-local file/constant counts.
+IMPORTANT: only INTERIOR self-pairs are covered by the newly frozen target.
+Collar injectivity is not whole-cap boundary-image cleanliness. Do not infer
+all cap self-pairs are interior. Boundary self-control and simultaneous unordered
+self-plumbing families remain separate. g-only self-triples, prescribed Whitney
+framing/oriented signs/algebraic pairing, global signed/framed kinky-handle
+identification, embedded Whitney/DET, infinite Casson/controlled shrinking,
+actual cancellation/SAME-W product/global smoothing/original theorem remain
+incomplete. Independent major semantic acceptance pending. No global percentage
+inferred from local module/constant counts.
 
 ## Runtime and gates
 
