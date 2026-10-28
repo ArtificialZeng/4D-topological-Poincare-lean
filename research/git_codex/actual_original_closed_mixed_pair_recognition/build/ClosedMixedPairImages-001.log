@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedPairImages.lean:25:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedPairImages.lean:46:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedPairImages.lean:99:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H0 P.plumbing.normalForm (0, 0)
+in the target expression
+  H0 P.plumbing.normalForm 0 ∈ mixedCell P
+
+case mpr
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+f g : ℂ → X
+S K : Set ℂ
+x y : ℂ
+q : X
+P : IsolatedMixedPlumbing f g S K x y q
+heq : q = q
+h0 : 0 ∈ closedBall 0 P.plumbing.radius
+hx : x ∈ S
+hy : y ∈ K
+hfx : f x = q
+hgy : g y = q
+hmem : H0 P.plumbing.normalForm 0 ∈ mixedCell P
+⊢ q ∈ mixedCell P
+'Poincare4D.ActualOriginalClosedMixedPairs.closedMixed_common_image' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

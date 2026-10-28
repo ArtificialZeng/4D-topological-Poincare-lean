@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedCellHomeomorph.lean:36:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph.symm u)
+in the target expression
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (↑P.plumbing.normalForm.chart.symm.toPartialEquiv u) ∈
+    closedPolydisk P.plumbing.radius
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+f g : ℂ → X
+S K : Set ℂ
+x y : ℂ
+q : X
+P : IsolatedMixedPlumbing f g S K x y q
+u : Ambient
+hu : u ∈ closedPolydisk P.plumbing.radius
+⊢ ↑P.plumbing.normalForm.chart.toPartialEquiv (↑P.plumbing.normalForm.chart.symm.toPartialEquiv u) ∈
+    closedPolydisk P.plumbing.radius
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedCellHomeomorph.lean:55:32: error(lean.invalidField): Invalid field `continuous_restrict`: The environment does not contain `Function.continuous_restrict`, so it is not possible to project the field `continuous_restrict` from an expression
+  ContinuousOn.mono (ContMDiffOn.continuousOn (PartialDiffeomorph.contMDiffOn P.plumbing.normalForm.chart))
+    (mixedCell_chart_source P)
+of type
+  ∀ x_1 ∈ mixedCell P, ContinuousWithinAt (↑P.plumbing.normalForm.chart.toPartialEquiv) (mixedCell P) x_1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_closed_mixed_pair_recognition/source/ClosedMixedCellHomeomorph.lean:57:30: error(lean.invalidField): Invalid field `continuous_restrict`: The environment does not contain `Function.continuous_restrict`, so it is not possible to project the field `continuous_restrict` from an expression
+  ContinuousOn.mono (ContMDiffOn.continuousOn (PartialDiffeomorph.contMDiffOn P.plumbing.normalForm.chart.symm))
+    P.plumbing.closed_target
+of type
+  ∀ x_1 ∈ closedPolydisk P.plumbing.radius,
+    ContinuousWithinAt (↑P.plumbing.normalForm.chart.symm.toPartialEquiv) (closedPolydisk P.plumbing.radius) x_1
+'Poincare4D.ActualOriginalClosedMixedPairs.closedMixedCellHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
