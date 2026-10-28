@@ -1,3 +1,9 @@
+## 2026-10-29: actual same original immersion/cap pair compiled
+
+Desktop Codex proofb2ed4aefe, handoff811378c78, source-integrated6fcb16f09/8c39a97b2. Only original T/hT/w; same full original F/g witness and same marked cap with whole opposing boundary avoidance, relative collar, new finite actual source pairs. Interior source separation also proved. ALL17/std3/closure92106 plus interior ALL2, seven final zero-warning receipts. Six supplier environment closures match; no missing constants. This is author-compiled/source-integrated, not independent full mathematical acceptance. Precise next obligation: export NativeMixedSurjectiveOn through the existing sphere-cover to original-plane chain rule. Full Whitney/DET/Casson/product and original theorem remain incomplete. Prior frozen checkpoint stays immutable.
+
+---
+
 # PAUSED after final handoffs - 2026-10-25
 
 All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.

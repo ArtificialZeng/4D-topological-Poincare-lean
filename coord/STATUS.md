@@ -1,3 +1,9 @@
+## 2026-10-29: actual same original immersion/cap pair compiled
+
+Desktop Codex proofb2ed4aefe, handoff811378c78, source-integrated6fcb16f09/8c39a97b2. Only original T/hT/w; same full original F/g witness and same marked cap with whole opposing boundary avoidance, relative collar, new finite actual source pairs. Interior source separation also proved. ALL17/std3/closure92106 plus interior ALL2, seven final zero-warning receipts. Six supplier environment closures match; no missing constants. This is author-compiled/source-integrated, not independent full mathematical acceptance. Precise next obligation: export NativeMixedSurjectiveOn through the existing sphere-cover to original-plane chain rule. Full Whitney/DET/Casson/product and original theorem remain incomplete. Prior frozen checkpoint stays immutable.
+
+---
+
 # Resumed by explicit human instruction - 2026-10-29
 
 The human resumed original-theorem Lean work. Read coord/resumptions/20261029/RESUME.json. Current scoped author: codex-desk, actual_original_immersion_cap_pair. Historical paused checkpoints stay immutable. Legacy automatic queues remain held; do not revive old READY tasks. Preserve all WIP/history and exact mathematics; no sorry/new axioms. Earlier pause instructions below are historical.
