@@ -1,0 +1,142 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_self_cleaning/source/MixedGermTransport.lean:24:2: error: Type mismatch: After simplification, term
+  he
+ has type
+  @Eq (TangentSpace IPlane x →L[ℝ] TangentSpace JFour (β x)) (mfderiv% β x)
+    (ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 4)) ∘SL mfderiv% d x)
+but is expected to have type
+  @Eq (ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)) (mfderiv% β x) (mfderiv% d x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_self_cleaning/source/MixedGermTransport.lean:38:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% β p.1;
+  this
+in the target expression
+  Surjective
+    ⇑((have this := mfderiv% β p.1 ∘SL mfderiv% Prod.fst p;
+        this) -
+        have this := mfderiv% (g ∘ Prod.snd) p;
+        this)
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+d β g : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+hβ : ContMDiff IPlane JFour ∞ β
+V : Set (ℂ × ℂ)
+hOld : PlaneMixedSurjectiveOn d g V
+hGerm : ∀ p ∈ V, β p.1 = g p.2 → β =ᶠ[𝓝 p.1] d
+p : ℂ × ℂ
+hp : p ∈ V
+heq : β p.1 = g p.2
+h : β =ᶠ[𝓝 p.1] d
+hs :
+  Surjective
+    ⇑((have this := mfderiv% (d ∘ Prod.fst) p;
+        this) -
+        have this := mfderiv% (g ∘ Prod.snd) p;
+        this)
+hβfst : mfderiv% (β ∘ Prod.fst) p = mfderiv% β p.1 ∘SL mfderiv% Prod.fst p
+hdfst : mfderiv% (d ∘ Prod.fst) p = mfderiv% d p.1 ∘SL mfderiv% Prod.fst p
+⊢ Surjective
+    ⇑((have this := mfderiv% β p.1 ∘SL mfderiv% Prod.fst p;
+        this) -
+        have this := mfderiv% (g ∘ Prod.snd) p;
+        this)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    mfderiv% β p.1 ∘SL mfderiv% Prod.fst p
+  has type
+    TangentSpace (IPlane.prod IPlane) p →L[ℝ] TangentSpace JFour (β p.1)
+  but is expected to have type
+    ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_self_cleaning/source/MixedGermTransport.lean:54:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% β p.1;
+  this
+in the target expression
+  Surjective
+    ⇑((have this := mfderiv% β p.1 ∘SL mfderiv% Prod.fst p;
+        this) -
+        have this := mfderiv% (gs ∘ Prod.snd) p;
+        this)
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+d β : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+hβ : ContMDiff IPlane JFour ∞ β
+gs : DifferentialGeometry.Topology.CellBoundary 3 → X
+V : Set MixedSpace
+hOld : NativeMixedSurjectiveOn d gs V
+hGerm : ∀ p ∈ V, β p.1 = gs p.2 → β =ᶠ[𝓝 p.1] d
+p : MixedSpace
+hp : p ∈ V
+heq : β p.1 = gs p.2
+h : β =ᶠ[𝓝 p.1] d
+hs :
+  Surjective
+    ⇑((have this := mfderiv% (d ∘ Prod.fst) p;
+        this) -
+        have this := mfderiv% (gs ∘ Prod.snd) p;
+        this)
+hβfst : mfderiv% (β ∘ Prod.fst) p = mfderiv% β p.1 ∘SL mfderiv% Prod.fst p
+hdfst : mfderiv% (d ∘ Prod.fst) p = mfderiv% d p.1 ∘SL mfderiv% Prod.fst p
+⊢ Surjective
+    ⇑((have this := mfderiv% β p.1 ∘SL mfderiv% Prod.fst p;
+        this) -
+        have this := mfderiv% (gs ∘ Prod.snd) p;
+        this)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    mfderiv% β p.1 ∘SL mfderiv% Prod.fst p
+  has type
+    TangentSpace (IPlane.prod SphereModel) p →L[ℝ] TangentSpace JFour (β p.1)
+  but is expected to have type
+    MixedVector →L[ℝ] EuclideanSpace ℝ (Fin 4)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_boundary_self_cleaning/source/MixedGermTransport.lean:72:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% β x;
+  this
+in the target expression
+  IsCompl (↑(mfderiv% β x)).range (↑(mfderiv% g y)).range
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+d β g : ℂ → X
+x y : ℂ
+hGerm : β =ᶠ[𝓝 x] d
+h : g y = β x
+hOld : IsCompl (↑(mfderiv% d x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% g y)).range
+hleft : ↑(tangentTransport h) ∘SL mfderiv% g y = mfderiv% g y
+hright : ↑(tangentTransport ⋯) ∘SL mfderiv% g y = mfderiv% g y
+⊢ IsCompl (↑(mfderiv% β x)).range (↑(mfderiv% g y)).range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% g y
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace IPlane y) (instTopologicalSpaceTangentSpace IPlane y)
+      (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid (TangentSpace JFour (g y))
+      (instTopologicalSpaceTangentSpace JFour (g y)) (instAddCommGroupTangentSpace JFour (g y)).toAddCommMonoid
+      (instModuleTangentSpace IPlane y) (instModuleTangentSpace JFour (g y))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Real.semiring (RingHom.id ℝ) (TangentSpace IPlane y)
+      (instTopologicalSpaceTangentSpace IPlane y) (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid
+      (TangentSpace JFour (β x)) (instTopologicalSpaceTangentSpace JFour (β x))
+      (instAddCommGroupTangentSpace JFour (β x)).toAddCommMonoid (instModuleTangentSpace IPlane y)
+      (instModuleTangentSpace JFour (β x))
+  in the application
+    ↑(mfderiv% g y)
+'Poincare4D.ActualOriginalBoundarySelfCleaning.plane_mixed_of_germs' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalBoundarySelfCleaning.sphere_mixed_of_germs' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
