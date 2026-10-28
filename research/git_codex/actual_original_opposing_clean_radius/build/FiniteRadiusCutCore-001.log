@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_clean_radius/source/FiniteRadiusCutCore.lean:28:20: error(lean.unknownIdentifier): Unknown identifier `a`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_clean_radius/source/FiniteRadiusCutCore.lean:28:23: error(lean.unknownIdentifier): Unknown identifier `a`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_clean_radius/source/FiniteRadiusCutCore.lean:28:33: error: linarith failed to find a contradiction
+b R : ℝ
+A B : Set ℝ
+hbR : b < R
+hA : A.Finite
+hB : B.Finite
+hBelow : ∀ x ∈ A, x < R
+s✝ s : Set ℝ
+_hs : s.Finite
+ih : (∀ x ∈ s, x < R) → ∃ c, b < c ∧ c < R ∧ ∀ x ∈ s, x < c
+c : ℝ
+hbc : b < c
+hcR : c < R
+hsc : ∀ x ∈ s, x < c
+x : ℝ
+_ha : x ∉ s
+h : ∀ x_1 ∈ insert x s, x_1 < R
+haR : x < R
+a✝ : (sorry + R) / 2 ≤ sorry
+⊢ False
+failed
+'Poincare4D.ActualOriginalOpposingCleanRadius.finiteRadiusSelectionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
