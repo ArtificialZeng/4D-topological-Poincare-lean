@@ -1,3 +1,22 @@
+## 2026-10-29: ORIGINAL opposing no-triples/full witness and same-new-g cap proved
+
+Codex proof04ccf1a6a/handoff576b3a703, source-integratedf3407a339/aea7dc2b0.
+SAME F/ENTIRE original witness and all-time protected/native torus controls;
+explicit new triple-free g; cap/mixed+cap-self finite models prepared against THAT
+g. ALL15/private0/generated3/closure92686/std3;8 clean modules,15 suppliers,4 exact
+raw types. Independent mathematical semantics pending. No old-g cap reused.
+
+Current root CX-ORIGINAL-OPPOSING-CLEAN-RADIUS, codex-desk exclusive
+actual_original_opposing_clean_radius.3 raw targets/2 modules compiled/frozenb9e6cf20b; numerical proof
+FiniteRadiusCutCore-002 compiled, full original adapter actual source/build ongoing. Add actual r above all mixed right sources and
+avoiding finite old-g self source norms, sphere r clean against WHOLE old K. SAME
+maps/full old fields, old K not redefined; numeric leaf alone is not full original
+consumer. No workers/old queues restarted. Full theorem/framing/Whitney/DET/Casson/
+cancellation/SAME-W/smoothing incomplete, independent major semantics pending.
+No overall percentage remeasurement from these local modules.
+
+---
+
 ## 2026-10-29: actual controlled triple-free H proved; ORIGINAL g application active
 
 Codex proofb9082a748/handoff961fbb0b7, source-integratededf790449/a733ca211.

@@ -64,30 +64,39 @@ germs and native/triple-free/finite data; NO initial no-triples input. ALL4/priv
 generated1/closure51290/std3;3 clean modules,9 suppliers,1 literal raw type. This
 GENERIC result is not yet full original opposing application. Semantics pending.
 
+15. Actual ORIGINAL opposing no-self-triples/full original F witness and
+same-new-g cap04ccf1a6a/576b3a703, source-integratedf3407a339/aea7dc2b0. SAME F and
+ENTIRE original witness/native source/germ/all-time torus control, explicitly
+refined triple-free g; current cap/mixed+cap-self finite families prepared against
+THAT selected g, no predecessor's cap reused. ALL15/private0/generated3/closure92686/
+std3;8 clean modules,15 suppliers,4 exact raw types. Independent major semantics
+pending. No opposing-boundary clearance/full finite g-self family claimed yet.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-OPPOSING-TRIPLE-EXCLUSION/TASK.md`. Exclusive
-`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_triple_exclusion`.
-Desktop root actually writes Lean. FOUR raw targets in2 modules compiled clean/frozenb23de5e58; actual
-protected/FromWitness proof sources written, official proof builds in progress.
-No external worker awaited. Prior generic controlled triple H, original boundary
-cleanup, finite self models are PROVED; do not repeat these producers.
+`coord/lead/tasks/CX-ORIGINAL-OPPOSING-CLEAN-RADIUS/TASK.md`. Exclusive
+`/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_clean_radius`.
+Desktop root actually writes Lean; THREE raw targets in2 modules compiled/frozenb9e6cf20b. Actual numerical
+FiniteRadiusCutCore-002 compiled exit0/std3; full original adapter proof source
+written/official build in progress. Numeric leaf alone is not original completion.
+No external worker awaited. Prior
+original g no-triples/full witness/cap finite family is PROVED; do not repeat it.
 
-Apply actual controlled triple exclusion to original native g0: protected crossing
-injection supplied from old derivative, same old E closed torus and B=K minus
-small crossing ball controls. Compose actual new/old homotopies, retain SAME F
-and ENTIRE original witness/native source/germ/all-time torus fields, explicit
-new g. Original-only main supplies initial native g0 from earlier actual producer.
-Select resulting g ONCE; prepare cap/finite mixed+self families against THAT g via
-original ANY-g consumer and true original incidence. No old-g cap reuse.
-Pairwise self-transversality alone never implies no self-triples. Exact task/Lean
-raw targets authoritative, no initial triple-free success input in original main.
+SAME maps/full fields, add r strictly between old outerRadius and expanded R,
+above ALL actual finite mixed right-source norms and avoiding finite norms of ALL
+g ordered-self-pair first sources in old K. Genuine mixed source interiority from
+old Q supplies strict <R. Finite numeric bound plus Ioo infinite gives such r.
+A collision from sphere r to ANY point of WHOLE old K would be an actual old
+selfPair with bad radius r, contradiction. All mixed intersections remain strictly
+inside r. Old K/source definitions/ledger stay intact; no map or chart rechoice.
+Raw original-only terminal T/hT/w must retain same F/g/no-triples/native/finite/
+cap/d0/a/mixed Q/cap-self fields. A numeric leaf alone is NOT original consumer.
 
-Prescribed frame/sign/algebraic pairing/global marked kinky-handle/embedded
-Whitney/DET/infinite Casson/controlled shrinking/actual cancellation/SAME-W product/
-global smoothing/full theorem remain incomplete. Opposing boundary/full finite
-g-self models not yet claimed. Independent major semantics pending; local gate
-counts do not measure full-project percentages.
+Then actual finite g-self/joint all-sheet models can use a certified clear source
+boundary. Prescribed frame/sign/global marked kinky-handle/embedded Whitney/DET/
+infinite Casson/controlled shrinking/actual cancellation/SAME-W product/global
+smoothing/full original theorem incomplete. Independent major semantics pending.
+No percentages inferred from local gates; no old queues/workers restarted.
 
 ## Runtime and gates
 
