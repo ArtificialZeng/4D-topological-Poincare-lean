@@ -1,25 +1,26 @@
-# ORIGINAL marked-cap boundary self-cleaning and all-self-point coverage
+# ORIGINAL boundary-clean marked cap; full self-pair local geometry
 
-Current exact task CX-ORIGINAL-BOUNDARY-SELF-CLEANING. Desktop Codex exclusive
-root proof. TWO raw original predicates in OriginalBoundaryCleanTarget.lean;
-producers UNPROVED. No external writer/Lean awaited.
+Exact task CX-ORIGINAL-BOUNDARY-SELF-CLEANING, desktop Codex direct proof.
+OriginalBoundaryCleanMain imports the complete terminal; namespace
+Poincare4D.ActualOriginalBoundarySelfCleaning.
 
-Use the already-proved actual controlled circle cleanup0673d0748, not repeat it.
-The new raw original-only T/hT/w target retains SAME F/g/full original witness;
-choose an explicitly perturbed ONE FINAL cap with same original d0 and fixed
-source-circle marking, all prior collar/relative/native/finite/mixed/plumbing/
-family/closed recognition fields, plus whole-boundary cleanliness and actual
-plumbing of EVERY self-pair. No boundary-clean cap/partition/ledger as input.
+originalBoundaryCleanCapPairTarget_holds proves the literal frozen original-only
+T/hT/w target. SAME ENTIRE F/g witness and g native/finite data, SAME d0 and original
+source circle. Actual controlled cap perturbation, narrowed a/2 collar, retained
+native mixed/finite/triple/avoidance ledger; one coherent fixed-final-cap plumbing
+family and whole closed pair recognitions. Actual boundary clean against WHOLE
+source, hence every actual cap self-pair has both sources interior and genuine
+self-plumbing without a new interiority input. The ANY-g raw producer also holds.
+Forget consumers retain the SAME final cap and final Q.
 
-Choose source U=ball(0,1-a/4) intersect d^(-1)(complement(g''K)); old collar InjOn
-and mixed triple exclusions must SUPPLY protected-source injectivity. Preserve
-mixed incidence and derivative germs with the actual forbidden-target controls;
-shrink a to a/2. Reconstruct all fixed-final-map geometric fields on that beta.
-Do not infer that a cap hidden by an existential enrichment equals beta. A final
-reconstructed family is not claimed to have the old chart/radius unless proved.
-Boundary clean implies all self-pair sources are interior, then reuse the genuine
-interior self-plumbing producer, without adding interiority to the original target.
+See REPORT.md for precise proof/witness details, VERIFICATION.json and build/
+for source-bound official435/std3/closure gates. Raw targets fe428c5f2 unchanged.
+Independent mathematical milestone review pending; original theorem incomplete.
+Interior self-points are NOT removed, no embedded/Whitney/DET/Casson/handle/product
+claim. Next is actual finite unordered/physical self-image plumbing and joint
+mixed separation, not a repeat of the already-proved mixed models or cleanup.
 
-Raw target definitions are not proofs. No prescribed Whitney framing, signed
-normal comparison, unordered simultaneous self-family, embedded Whitney/DET,
-infinite Casson/cancellation/SAME-W product/global smoothing/full theorem claim.
+Reproduce a module with python3 environment/build.py MODULE; inherited verified
+parent providers and explicit original C3 smooth-inverse alias must remain.
+Run python3 environment/verify_receipts.py to check final local receipts without
+rebuilding the library. Preserve historical attempts, WIP and immutable checkpoints.

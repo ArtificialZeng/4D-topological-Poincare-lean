@@ -1,0 +1,77 @@
+import OriginalBoundaryCleanTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualOriginalBoundarySelfCleaning
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualOriginalMixedTransversality ActualFixedSheetTransverseStep ActualImmersionSelfPairs
+
+variable {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X]
+  {d β g : ℂ → X}
+
+/-- True equality germs preserve the actual native derivative; the displayed
+tangentSpaceCast in Mathlib is the literal identity in these native fibres. -/
+theorem native_mfderiv_eq_of_germ {x : ℂ} (h : β =ᶠ[𝓝 x] d) :
+    (show ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) from mfderiv IPlane JFour β x)=
+    mfderiv IPlane JFour d x := by
+  have he := h.mfderiv_eq (I:=IPlane) (I':=JFour)
+  have hc : (tangentSpaceCast JFour (d x) (β x)).toContinuousLinearMap=
+      ContinuousLinearMap.id ℝ (EuclideanSpace ℝ (Fin 4)) := rfl
+  simpa only [hc,ContinuousLinearMap.id_comp] using he
+
+theorem plane_mixed_of_germs
+    (hd : ContMDiff IPlane JFour ∞ d) (hβ : ContMDiff IPlane JFour ∞ β)
+    (V : Set (ℂ × ℂ)) (hOld : PlaneMixedSurjectiveOn d g V)
+    (hGerm : ∀ p∈V, β p.1=g p.2 → β =ᶠ[𝓝 p.1] d) :
+    PlaneMixedSurjectiveOn β g V := by
+  intro p hp heq
+  have h := hGerm p hp heq
+  have hs := hOld p hp (h.eq_of_nhds.symm.trans heq)
+  have hβfst := mfderiv_comp p (hβ.mdifferentiableAt (x:=p.1) (by simp))
+    (mdifferentiableAt_fst : MDifferentiableAt (IPlane.prod IPlane) IPlane Prod.fst p)
+  have hdfst := mfderiv_comp p (hd.mdifferentiableAt (x:=p.1) (by simp))
+    (mdifferentiableAt_fst : MDifferentiableAt (IPlane.prod IPlane) IPlane Prod.fst p)
+  rw [hβfst,native_mfderiv_eq_of_germ h]
+  rwa [hdfst] at hs
+
+theorem sphere_mixed_of_germs
+    (hd : ContMDiff IPlane JFour ∞ d) (hβ : ContMDiff IPlane JFour ∞ β)
+    (gs : DifferentialGeometry.Topology.CellBoundary 3 → X)
+    (V : Set MixedSpace) (hOld : NativeMixedSurjectiveOn d gs V)
+    (hGerm : ∀ p∈V, β p.1=gs p.2 → β =ᶠ[𝓝 p.1] d) :
+    NativeMixedSurjectiveOn β gs V := by
+  intro p hp heq
+  have h := hGerm p hp heq
+  have hs := hOld p hp (h.eq_of_nhds.symm.trans heq)
+  have hβfst := mfderiv_comp p (hβ.mdifferentiableAt (x:=p.1) (by simp))
+    (mdifferentiableAt_fst : MDifferentiableAt MixedModel IPlane Prod.fst p)
+  have hdfst := mfderiv_comp p (hd.mdifferentiableAt (x:=p.1) (by simp))
+    (mdifferentiableAt_fst : MDifferentiableAt MixedModel IPlane Prod.fst p)
+  rw [hβfst,native_mfderiv_eq_of_germ h]
+  rwa [hdfst] at hs
+
+theorem mixed_compl_of_germ {x y : ℂ} (hGerm : β =ᶠ[𝓝 x] d)
+    (h : g y=β x)
+    (hOld : IsCompl (mfderiv IPlane JFour d x).range
+      (((tangentTransport (h.trans hGerm.eq_of_nhds)).toContinuousLinearMap.comp
+        (mfderiv IPlane JFour g y)).range)) :
+    IsCompl (mfderiv IPlane JFour β x).range
+      (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour g y)).range) := by
+  have hleft : (tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour g y)=
+      mfderiv IPlane JFour g y := by
+    ext v
+    exact ActualLocalPairTransversality.tangentTransport_apply_native h _
+  have hright : (tangentTransport (h.trans hGerm.eq_of_nhds)).toContinuousLinearMap.comp
+      (mfderiv IPlane JFour g y)=mfderiv IPlane JFour g y := by
+    ext v
+    exact ActualLocalPairTransversality.tangentTransport_apply_native (h.trans hGerm.eq_of_nhds) _
+  rw [hleft,native_mfderiv_eq_of_germ hGerm]
+  simpa only [hright] using hOld
+
+end Poincare4D.ActualOriginalBoundarySelfCleaning
+#print axioms Poincare4D.ActualOriginalBoundarySelfCleaning.plane_mixed_of_germs
+#print axioms Poincare4D.ActualOriginalBoundarySelfCleaning.sphere_mixed_of_germs
