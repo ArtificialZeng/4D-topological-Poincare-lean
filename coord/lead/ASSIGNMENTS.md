@@ -1,3 +1,21 @@
+## 2026-10-29: SAME-original POINTWISE marked boundary attachments proved
+
+17b068979/fbdf251fc, source-integrated591ac80ac plus handoff in completed task.
+Every cell: EXACT original residual source boundary circles (both self branches,
+empty opposite), actual native coordinate boundary-core image union AND pointwise
+(z-x,0)/(0,z-y) parameter marking. SAME full F/g/cap/d0/a/Q/r/Qc/J/Jc and residual
+embeddings retained. ONLY original T/hT/w. ALL50/private0/generated18/closure92932/
+std3;10 clean modules,23 suppliers,4 literal types. Independent semantics pending.
+
+NEXT CX-ORIGINAL-RESIDUAL-NORMAL-TUBES READY exact contract; new raw scope not
+created. Build old free normal H on full original contractible disks, restrict SAME
+H/frame to actual compact embedded residual subcores, ambient open confinement
+and disjoint tube images. Residuals may have holes: NO residual contractibility
+assumption. Existing suppliers uniquely resolved/read only, no extra worker/queue.
+Whole theorem/global framing/DET/Casson/cancellation/product remain incomplete.
+
+---
+
 ## 2026-10-29: SAME-original clean residual closed embeddings proved
 
 40b73e946/450d692c4, source-integratededf0c2a47 plus handoff in completed task.

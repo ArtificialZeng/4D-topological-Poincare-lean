@@ -128,26 +128,43 @@ private0/generated7/closure92885/std3;8 final clean modules,13 real suppliers,
 4 exact frozen targets. Independent major semantics pending; not normal bundle/
 framing/global regular neighborhood.
 
+22. Actual ORIGINAL marked residual/cell boundary attachments17b068979/fbdf251fc,
+source-integrated591ac80ac plus handoff integration in task.json. EVERY same
+closed cell has EXACT original residual source boundary circles (BOTH self
+branches, empty opposite source), native chart boundary-core image union AND
+POINTWISE original source-circle marking (z-x,0)/(0,z-y). Actual across-model
+closed-foot disjointness AND within-self branch disjointness supply full excision.
+SAME original full F/g/cap/d0/a/Q/r/Qc/J/Jc/all fields/residual embeddings retained,
+only T/hT/w terminal. ALL50/private0/generated18/closure92932/std3;10 final clean
+modules,23 suppliers,4 literal types. Independent major semantics pending.
+Not a global normal neighborhood or prescribed oriented Whitney framing.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-BOUNDARY/TASK.md`, next exclusive
-desktop scope codex-desk/research/git_codex/actual_original_joint_residual_boundary.
-Status IN_PROGRESS:4 raw predicates/2 modules compiled clean/frozene8621e6fc.
-Actual excision/source-boundary/native pointwise circle/image/original adapter
-proof sources written, official dependent builds active; no external worker awaited. Last residual embedding packet above is FULL proved,
-not a generic-only/raw-target result. Direct root next freeze/prove actual marked
-source boundary-circle overlap with each SAME closed cell; BOTH branches at self
-cells, empty opposite source. Use real disjoint closed source feet (within self
-model AND across models), not merely distinct centers. Then literal native chart
-image equals coordinate-core boundary-circle union with original parameter
-marking. Retain SAME original maps/r/Jc/whole-union/residual embeddings/old ledger.
-Do not redo general position, full cut, finite separation or residual embeddings.
+`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-NORMAL-TUBES/TASK.md`, next direct desktop
+exclusive codex-desk/research/git_codex/actual_original_residual_normal_tubes.
+READY exact construction; new scope/raw Lean NOT created or compiled. No external
+worker/compiler awaited. Existing full-disk free H and actual native inverse/
+compact-injection APIs narrowly inspected; all UNIQUE resolution in inherited
+validated provider chain. No path precedence/alias change/rebuild needed.
 
-This is actual attachment overlap data for future GLOBAL normal/plumbed
-neighborhood assembly, not that whole assembly or prescribed Whitney framing.
-Signs/prescribed frame/embedded Whitney/DET/infinite Casson/actual cancellation/
+TRUE gap: residual compact source may have HOLES and is NOT known contractible.
+Do not invoke old contractible-source embedded-normal raw theorem on it. Build
+old actualImmersedNormalThickeningFinal on original full CONTRACTIBLE disk S/C,
+then for actual compact injected residual R use SAME H/frame/whole zero jet and
+compact_injection_room + native local inverses + compact product-radius shrink.
+Include caller ambient-open confinement; two actual residual images are disjoint
+compact, so real Hausdorff compact separation supplies disjoint ambient opens and
+ENTIRE tube-image disjointness. Original consumer supplies whole-disk convexity/
+contractibility, rank/interiority/compactness from original exact fields. Preserve
+SAME actual maps/Jc/r/local source marking and all previous fields, no unrelated H.
+No repetition of source embeddings/boundary formulas/general position/plumbing.
+
+This supplies FREE embedded normal geometry of the actual residual cores, not
+prescribed plumbing/Whitney frame matching or GLOBAL kinky-handle gluing. Signs/
+prescribed frame/embedded Whitney/DET/infinite Casson/actual marked cancellation/
 SAME-W product/smoothing/full theorem incomplete. Independent major semantics
-pending; no whole-project percentage recalibration from these local gate counts.
+pending; no project percentage recalibration from local gates.
 
 ## Runtime and gates
 
