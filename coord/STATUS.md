@@ -1,3 +1,11 @@
+## 2026-10-29: actual all-time controlled self-transversality proved
+
+Codex proof141d52108/handoff20b7e4ef9, source-integrated84c12d8d2/eaa2b712e. A true rank-two smooth disk with explicit protected injectivity and finite compact-open constraints now yields genuine self-transversality/finite actual pair data AND a constructed compactly supported homotopy preserving every constraint at EVERY time. ALL7/private0/generated2/closure51217/std3;5 final zero-warning modules;7 actual suppliers. Exact generic target unchanged. This is NOT yet the original-g application. Independent semantics review pending.
+
+Current direct task CX-ORIGINAL-OPPOSING-SELF-TRANSVERSALITY, exclusive codex-desk/actual_original_opposing_self_transversality. Raw original same-F/full-witness refinement and original-only terminal targets compiled/frozene91c07307; proofs remain to be written. Actual all-time torus control and protected original injectivity must be discharged, then all old homotopy/native fields retained. No external worker is running or being awaited at this handoff. Continue exact proof at next root turn; historical queues held. Original theorem incomplete; no percentage remeasurement from packet count/line volume.
+
+---
+
 ## 2026-10-29: actual original mixed-triple cap supplied
 
 Codex proof27361c0e6/handoffcf87e0677, source-integrated7b4cdb4ee/1915413d5. Only ORIGINAL T/hT/w gives the SAME full F/g witness and ONE marked cap with ALL earlier transverse/relative/pointwise-circle/collar/boundary/finiteness clauses, now excluding TWO cap sources / ONE opposing source mixed triples. Same explicit q_R has EXACT original disk range and whole-cap native surjectivity. ALL29/private0/generated15/closure92244/std3;11 final zero-warning modules;10 actual suppliers;5 frozen predicates. Author-compiled/source-integrated, independent mathematical review pending. Opposite ONE-cap/TWO-opposing pattern is not proved: g is not known self-transverse. Full original theorem remains incomplete.

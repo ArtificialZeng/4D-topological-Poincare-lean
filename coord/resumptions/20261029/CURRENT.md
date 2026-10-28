@@ -4,15 +4,21 @@ The 20261025 paused checkpoint is immutable. Human explicitly resumed the full s
 
 ## Completed this resumption
 
+4. All-time controlled self-transversality141d52108/20b7e4ef9, integrated84c12d8d2/eaa2b712e; actual generic producer, original-g application not yet proved. ALL7/std3/closure51217,5 clean modules.
+
 1. Original same-g/cap pair b2ed4aefe/811378c78, integrated6fcb16f09/8c39a97b2.
 2. Actual original mixed-transverse cap9ff8c5e00/b2fac416f, integrated6b9bc12b7/f81d5440b; ALL38/std3/closure92119,11 clean modules.
 3. Actual original TWO-cap/ONE-opposing mixed-triple exclusion27361c0e6/cf87e0677, integrated7b4cdb4ee/1915413d5; ALL29/private0/generated15/closure92244/std3,11 clean modules,10 actual suppliers,5 frozen targets. Import OriginalMixedTripleCapMain, namespace Poincare4D.ActualOriginalFixedSphereMixedTriples, originalMixedTripleCapPairTarget_holds. Only T/hT/w; SAME full original F/g and SAME marked cap, all old fields retained; same explicit q_R with EXACT original disk image and whole-cap native mixed surjectivity. Forget theorem retains SAME d0/cap/a. Independent mathematical milestone review pending.
 
 ## Current single-owner task
 
-`coord/lead/tasks/CX-CONTROLLED-OPPOSING-SELF-TRANSVERSALITY/TASK.md`. Scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_controlled_self_transversality`, current direct Codex writer. Target ControlledSelfTarget is being compiled/frozen. First prove actual controlled self-transversality with ALL finite compact-open constraints retained at EVERY time of an actual compactly supported parameter homotopy. Reuse existing finiteSelfTransversality actual master family and shrink its parameter ball before Sard selection. H(t,z)=f(t•v,z) must actually be built. Do not duplicate a live writer.
+`coord/lead/tasks/CX-ORIGINAL-OPPOSING-SELF-TRANSVERSALITY/TASK.md`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_opposing_self_transversality`. OriginalOpposingSelfTarget-002 compiled; targets frozene91c07307, NOT yet proved. No live external worker/Lean to await. Desktop root continues the actual proof here next turn; do not duplicate a writer.
 
-Next actual application must put ORIGINAL g in self-general position while retaining FULL OriginalImmersionWitness: all-time torus incidence/avoidance, compact source support, protected original germ, full homotopy, marked native source chart. ONE cap source / TWO opposing sources is a different condition and NOT currently supplied. g is only immersed; the auxiliary twofold sphere cannot certify g generic. After a genuine original generic-g producer, avoid its finite actual double images using a new cap perturbation preserving the present mixed/collar/relative fields. Framing, embedded Whitney disks, DET/Casson, actual cancellation and SAME-W product remain open FORMALIZATION obligations, not claims of open human mathematics.
+The generic all-time controlled producer is NOW PROVED141d52108/20b7e4ef9 (source-integrated84c12d8d2/eaa2b712e), import ControlledSelfMain. ALL7/private0/generated2/closure51217/std3,5 final clean modules. It supplies actual self-transversality/finite pair data AND all-time compact-open control in one actual compactly supported homotopy. No reason to re-prove it.
+
+Next DISCHARGE its inputs for the ORIGINAL g while preserving FULL OriginalImmersionWitness with the SAME F: actual protected local injectivity at p, closed compact torus and avoidance on the compact source remainder, old/new homotopy concatenation, compact supports/fixed original germ/all-time original torus incidence/native original source chart. Task.md gives exact existing local-injectivity/composition/native-germ producer references. The original same-F refinement and T/hT/w-only terminal targets are frozen and need implementation. Do not replace the full witness by a weaker endpoint statement.
+
+ONE cap source / TWO opposing sources is still NOT supplied; g is only immersed until this actual original application. After genuine generic g with finite actual double-image set, avoid those actual points in the cap while retaining present compact-open/native/relative fields. TWO-cap/ONE-opposing is already proved27361c0e6 and must not be repeated. Framing/embedded Whitney/DET/Casson/actual cancellation/SAME-W product/full original theorem are incomplete formalization obligations, not open human mathematics.
 
 ## Runtime and acceptance
 
