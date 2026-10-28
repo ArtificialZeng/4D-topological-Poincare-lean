@@ -1,3 +1,25 @@
+## 2026-10-29: FULL original cut g-self finite atlas proved
+
+Codex proofdf3d6dcbc/handoff5bfca9ee1, source-integratedb157a11cc/366424781.
+SAME full F/g/cap/d0/a/Q/r/all fields. Actual physical self-image atlas, whole-C
+models/all preimages, disjoint whole cells/both-source unions, compact support;
+ENTIRE neighborhoods avoid ENTIRE cap image plus OLD mixed support. Original
+obstacle supply uses cap/g-double exclusion and RIGHT-axis injectivity. ALL56/
+private0/generated10/closure92733/std3;10 clean modules,16 suppliers,4 exact types.
+Prior LEAF_ONLY is historical. Independent major semantics pending, theorem unproved.
+
+Current root CX-ORIGINAL-CUT-MIXED-SOURCE, exclusive codex-desk/
+actual_original_cut_mixed_source.4 raw targets/2 modules compiled/frozen4d57fe451; actual generic cut
+right-source/confinement proof sources and official proof build active.
+Need actual ENTIRE right-foot containment and genuine mixed source retyping K->C,
+finite open confinement/whole-C recognition, exact source-pair equality. Retain
+old Q/r/all witnesses, add NEW cut Qc; do not relabel old-K recognition whole-C.
+No workers/old queues. Old-Q atlas avoidance does not imply NEW-Qc avoidance.
+Full joint carrier/framing/Whitney/DET/Casson/cancellation/product/smoothing/full
+theorem incomplete. No project percentage recalibration from local gate counts.
+
+---
+
 ## 2026-10-29: ORIGINAL clean source cut proved; cut g-self models active
 
 Codex proof3d0bdf421/handoff39609ea4e, source-integrated9898dd28d/763101d67.
