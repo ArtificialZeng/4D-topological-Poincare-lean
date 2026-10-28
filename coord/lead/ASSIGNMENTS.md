@@ -1,3 +1,27 @@
+## 2026-10-29: ORIGINAL boundary-clean cap and every-self-pair plumbing proved
+
+Codex proof7511d52f1/handoff433bfe25e, source-integratedd858bdfe8/3a1d8d6b1.
+SAME ENTIRE F/g/d0/source circle; actual cap perturbation, narrowed a/2 collar;
+real protected-source injectivity, exact forbidden incidence/germs retain native
+mixed/finite/triple/avoidance ledger. Coherent fixed-final-map models/Q; boundary
+clean gives genuine self-plumbing of EVERY actual self-pair without an interiority
+input. ALL40/private0/generated13/closure92642/std3;10 clean modules,20 actual
+suppliers,2 literal raw targets. Same-final-cap/family forget consumers. Module
+name collision repaired/documented before accepted gate. Independent mathematical
+milestone acceptance pending, full original theorem incomplete.
+
+Current direct root task CX-ORIGINAL-FINITE-SELF-PLUMBING, exclusive codex-desk/
+actual_original_finite_self_plumbing. FOUR raw targets in2 source modules
+compiled clean/frozen64e2a3df5; producers unproved. Physical self-images
+avoid every old mixed neighborhood by entire-axis formulas; keep SAME existing
+mixed Q. Need real self-model shrinking, simultaneous full cell/two-footprint UNION
+separation, compact support, empty cases and original SAME-cap/Q consumers.
+No old queue/worker restarted. Exact task contract and CURRENT are authoritative.
+Prescribed frame/sign/global kinky-handle/Whitney/DET/infinite Casson/cancellation/
+SAME-W product/smoothing/full theorem incomplete. No percent remeasurement.
+
+---
+
 ## 2026-10-29: GENERIC controlled circle boundary cleanup proved
 
 Codex proof0673d0748/handoff5a9ae546b, source-integrated0bf42c9af/0e619b582. ONE actual
