@@ -1,3 +1,25 @@
+## 2026-10-29: actual ORIGINAL finite self-family proved, SAME mixed Q
+
+Codex proofa6b5029de/handoff733fbb4b9, source-integratedee438acb4/2c6be22d1.
+SAME full F/g/d0/cap/a/existing mixed Q/charts/radii. Physical self-images index
+actual local models, all original preimages; disjoint whole closed cells and BOTH
+source-footprint UNIONs, compact support, avoidance of entire old mixed support.
+Empty cases included. ALL58/private0/generated10/closure92674/std3;9 final clean
+modules,18 real suppliers,4 exact frozen types. Independent semantics pending.
+
+Current root CX-CONTROLLED-TRIPLE-EXCLUSION, exclusive codex-desk/
+actual_controlled_triple_exclusion. Raw target compiled/frozen9357c6df9; actual
+ControlledTripleCore-001 compiled exit0/std3/zero warnings, final audit running;
+not yet proof-committed/source-integrated. Extend actual finite triple master with SAME-parameter smaller
+compact-open ball and actual radial H/every-time finite controls. Existing curve
+cleanup requires initial no-triples, cannot supply it circularly for g. Full original
+g/witness application comes AFTER this generic result. Do not repeat finite self
+or boundary models. No external worker/old queue revived. Full theorem incomplete;
+prescribed frame/Whitney/DET/Casson/actual cancellation/SAME-W product/smoothing
+remain. No percentage remeasurement, author/source integration not independent review.
+
+---
+
 ## 2026-10-29: ORIGINAL boundary-clean cap and every-self-pair plumbing proved
 
 Codex proof7511d52f1/handoff433bfe25e, source-integratedd858bdfe8/3a1d8d6b1.
