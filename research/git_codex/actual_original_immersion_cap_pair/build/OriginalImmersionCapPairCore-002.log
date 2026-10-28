@@ -1,0 +1,108 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/source/OriginalImmersionCapPairCore.lean:77:59: error: linarith failed to find a contradiction
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+g : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hg : ContMDiff IPlane JFour ∞ g
+hgRank : ∀ z ∈ OriginalExpandedDisk T w, Injective ⇑(mfderiv% g z)
+hgInt : ∀ (z : ℂ), JFour.IsInteriorPoint (g z)
+hgInc :
+  OriginalSingleTorusIncidence (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+    (crossingAngles (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+    (betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)) (fun y => g ↑y)
+    (originalDiskGluing T w (originalHit T w))
+d0 d : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+ε : ℝ
+hε : 0 < ε
+hεR : ε < TorusNeighborhood.collarWidth / 2
+hd0 : ContMDiff IPlane JFour ∞ d0
+hr0 : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)
+hd : ContMDiff IPlane JFour ∞ d
+hr : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d z)
+hi : ∀ (z : ℂ), JFour.IsInteriorPoint (d z)
+hcol :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < ε →
+      d0 z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))) ∧
+        d z =
+          ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv
+            (z, ↑(betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)))
+hrel : RelativeReplacement d0 d (ball 0 (1 - ε))
+ht : NativeSelfTransverse d (closedBall 0 1)
+hn : selfTriples d (closedBall 0 1) = ∅
+_hpairs : (selfPairs d (closedBall 0 1)).Finite
+_hinvolution : ActualPairInvolution d (closedBall 0 1)
+_himages : (doublePointImages d (closedBall 0 1)).Finite
+hcollarinj : InjOn d (compactSourceCollar (ε / 2))
+hunit :
+  ∀ (z : Circle),
+    fVal T ((T.children 1) w).fst (d ↑z) =
+      TorusNeighborhood.innerTorPoint T ((T.children 1) w).fst ((T.children 1) w).snd
+        (z, betaPt (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd))
+havoid : ∀ (z : ℂ), |‖z‖ - 1| < ε → ∀ (y : ↑(OriginalExpandedDisk T w)), d z ≠ g ↑y
+b : ℝ
+hb : 0 < b
+hbε : b < ε
+hb1 : b < 1
+d1 : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hd1 : ContMDiff IPlane JFour ∞ d1
+hr1 : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d1 z)
+hi1 : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (d1 z)
+ht1 : NativeSelfTransverse d1 (closedBall 0 1)
+hn1 : selfTriples d1 (closedBall 0 1) = ∅
+hrel1 : RelativeReplacement d d1 (ball 0 (1 - b / 2))
+heq1 : ∀ (z : ℂ), |‖z‖ - 1| < b / 2 → d1 z = d z ∧ ∀ (y : ↑(OriginalExpandedDisk T w)), d1 z ≠ g ↑y
+_hband1 : ∀ (z : ℂ), 1 - b ≤ ‖z‖ → ‖z‖ ≤ 1 → ∀ (y : ↑(OriginalExpandedDisk T w)), d1 z ≠ g ↑y
+hboundary1 : Disjoint (d1 '' closedBall 0 1) (g '' sphere 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)))
+K : Set ℂ := OriginalExpandedDisk T w
+f : ↑(OriginalExpandedDisk T w) → ↑(ieSet T v) := fun y => g ↑y
+hf : Continuous f
+hcover : range f ⊆ ⋃ x, g '' K
+R : ℝ := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+O : Set ↑(ieSet T v) := (g '' sphere 0 R)ᶜ
+hO : IsOpen O
+hd1O : MapsTo d1 (closedBall 0 1) O
+a : ℝ
+ha : 0 < a
+hab : a < b / 2
+ha1 : a < 1
+cap : ℂ → ↑(ieSet T v)
+hcap : ContMDiff IPlane JFour ∞ cap
+hcapRank : ∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)
+hcapIntS : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (cap z)
+hcapT : NativeSelfTransverse cap (closedBall 0 1)
+hcapN : selfTriples cap (closedBall 0 1) = ∅
+hrel2 : RelativeReplacement d1 cap (ball 0 (1 - a / 2))
+heq2 : ∀ (z : ℂ), |‖z‖ - 1| < a / 2 → cap z = d1 z
+hband : ∀ (z : ℂ), 1 - a ≤ ‖z‖ → ‖z‖ ≤ 1 → ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ f y
+hfinite : {z | z ∈ closedBall 0 1 ∧ cap z ∈ range f}.Finite
+hcontrol : ∀ (j : Unit), MapsTo cap (closedBall 0 1) O
+haε : a < ε
+haR : a < TorusNeighborhood.collarWidth / 2
+hcapInt : ∀ (z : ℂ), JFour.IsInteriorPoint (cap z)
+heqd : ∀ (z : ℂ), |‖z‖ - 1| < a / 2 → cap z = d z
+hmark :
+  ∀ (z : ℂ),
+    |‖z‖ - 1| < a / 2 →
+      d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑(betaPt (T.sign 1 v j))) ∧
+        cap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑(betaPt (T.sign 1 v j)))
+hrel0 : RelativeReplacement d0 cap (ball 0 (1 - a / 2))
+x : ℂ
+hx : x ∈ compactSourceCollar (a / 4)
+y : ℂ
+hy : y ∈ compactSourceCollar (a / 4)
+hxy : cap x = cap y
+hx' : |‖x‖ - 1| < a / 2
+hy' : |‖y‖ - 1| < a / 2
+⊢ False
+failed
+'Poincare4D.ActualOriginalImmersionCapPair.originalCapReadyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -29,4 +29,4 @@ Freeze the compiled exact target before accepting Core/Main. Compile actual targ
 
 An old imported DS027 chain relied on `/tmp/ds27` and `/tmp/ds26fix`. Restore only exact saved legacy sources into this scope, with source hashes and receipts, not another agent's directories. Legacy restoration is not new mathematics or Codex proof credit. A separate legacy `Instantiation` probe fails because it mixes flat and canonical imports; it is not needed for `FinalAssembly`, and its failure is retained.
 
-Status: IN_PROGRESS; final proof commit and receipt paths will be recorded in HANDOFF.md.
+Status: SUBMITTED_AUTHOR_COMPILED; exact frozen targets supplied. Seven final source-bound modules are clean; all-owned gates and supplier environment certificate pass. Independent mathematical review remains pending. Commit and receipt paths are recorded in HANDOFF.md.
