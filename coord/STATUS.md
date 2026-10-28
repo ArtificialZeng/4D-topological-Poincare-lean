@@ -1,3 +1,22 @@
+## 2026-10-29: FULL original whole-two-disk union recognition proved
+
+9b3d3fc5c/67aa286d8, source-integrated597340fc2 plus handoff integration in task.
+Actual cap-only shrinking excludes ENTIRE opposing image, keeps mixed/g-self
+records literal and all joint disjointness/interior/support fields. EVERY cell:
+WHOLE original two-image union -> both coordinate cores, BOTH marked source
+preimages including empty opposite source at self cells. ONLY original T/hT/w,
+SAME complete F/g/cap/d0/a/Q/r/Qc/old J retained, explicit refined Jc.
+ALL29/private0/generated7/closure92859/std3;9 clean modules,20 suppliers,4 types.
+Independent major mathematical semantics pending. Not global neighborhood/framing.
+
+NEXT CX-ORIGINAL-JOINT-RESIDUAL-EMBEDDINGS is READY exact contract (raw Lean scope
+not yet created); direct root freeze/prove actual compact source residuals/SAME
+restricted-map embeddings/disjoint images/boundary retained. No compiler/worker
+left running, no old queues. Full theorem/Whitney/DET/Casson/cancellation/product
+incomplete. Older missing-whole-union reports below are historical snapshots.
+
+---
+
 ## 2026-10-29: original joint three-kind plumbing proved; WHOLE union recognition active
 
 462b7a21f/55b1821f1, integrated0982374df/563304599. Actual joint physical center

@@ -106,22 +106,36 @@ ALL76/private0/generated28/closure92822/std3;8 clean modules,19 actual suppliers
 4 exact raw targets. Independent mathematical semantics pending. NOT yet whole-
 UNION recognition: cap-self neighborhoods can still contain other g-image sheets.
 
+20. Actual ORIGINAL WHOLE-two-disk union recognition9b3d3fc5c/67aa286d8,
+source-integrated597340fc2 plus current handoff integration in task.json. Actual
+cap-self centers avoid ENTIRE g-image; compact actual cut gives real cap-only
+refinement preserving mixed/g-self records LITERALLY and every joint separation/
+interior/support field. EVERY joint cell recognizes WHOLE original cap-image
+UNION g-image in native coordinates, BOTH source preimages including empty
+opposite source at self cells. ONLY original T/hT/w; same full F/g/cap/d0/a/Q/r/
+Qc/old J retained, explicit refined Jc. ALL29/private0/generated7/closure92859/
+std3;9 clean modules,20 suppliers,4 literal targets. Independent major semantics
+pending; no prescribed frame/global regular-neighborhood claim.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-JOINT-WHOLE-SOURCE/TASK.md`, exclusive desktop
-codex-desk/research/git_codex/actual_original_joint_whole_source. Raw4/2 modules
-written, official builds active. No external worker/old queue. Actual cap-self
-centers miss g''C from mixed whole-source injection; compact actual C supplies
-closed bad image. Shrink ONLY cap-self models away from ENTIRE g-image, retain
-mixed/g-self records literally, all old global separation/interior/support fields.
-Then actual casewise WHOLE-two-original-image chart/core and BOTH source-preimage
-formulas; self cells require empty opposite preimage. Original T/hT/w consumer
-retains same maps/d0/a/Q/r/Qc/old joint J and adds new refined Jc explicitly.
-Do not repeat earlier general-position/separation/recognition on one chosen pair.
+`coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-EMBEDDINGS/TASK.md`, NEXT direct root
+scope codex-desk/research/git_codex/actual_original_joint_residual_embeddings.
+Status READY: precise source-excision DAG written; new Lean scope/raw targets
+NOT YET created/compiled. No external worker awaited and no old queues to resume.
+Last completed WHOLE-union packet above is fully author-compiled/source-integrated,
+not merely raw definitions. Begin by freezing literal raw residual targets, then
+ACTUALLY prove: delete explicit OPEN source feet, BOTH remaining actual sources
+compact, SAME cap/g restrictions closed embeddings with disjoint images, original
+boundaries retained. Actual physical self all-preimages/mixed labels supply every
+singular preimage removal. Preserve SAME full original maps/r/Jc/all prior fields.
+No repeat of general position, full cut retyping, finite separation or whole-union
+recognition. Target is clean residual core for later global normal neighborhood.
 
-Not global regular-neighborhood or prescribed signs/frame. Whitney/DET/infinite
-Casson/actual cancellation/SAME-W product/smoothing/full theorem incomplete.
-Independent major semantics pending; no whole-project percent from local gates.
+Global marked plumbed/kinky-handle neighborhood, prescribed signs/Whitney framing,
+embedded Whitney/DET/infinite Casson/actual handle cancellation/SAME-W product/
+smoothing/full theorem incomplete. Independent major semantics pending; no
+whole-project percent recalibration from local gate counts.
 
 ## Runtime and gates
 
