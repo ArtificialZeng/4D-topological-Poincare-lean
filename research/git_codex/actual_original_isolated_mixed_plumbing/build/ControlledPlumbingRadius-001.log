@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/ControlledPlumbingRadius.lean:31:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Membership (Set X) (?m.439 → Filter ?m.439)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/ControlledPlumbingRadius.lean:23:41: error: unsolved goals
+case hN0
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+x y : ℂ
+q : X
+C : DoublePointNormalForm f g x y q
+S K : Set ℂ
+hx : x ∈ interior S
+hy : y ∈ interior K
+N : Set X
+hN : IsOpen[inst✝³] N
+hqN : q ∈ N
+hzero : 0 ∈ C.chart.target
+hc0 : ↑C.chart.symm.toPartialEquiv 0 = q
+hci : ContinuousAt (↑C.chart.symm.toPartialEquiv) 0
+⊢ sorry
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+x y : ℂ
+q : X
+C : DoublePointNormalForm f g x y q
+S K : Set ℂ
+hx : x ∈ interior S
+hy : y ∈ interior K
+N : Set X
+hN : IsOpen[inst✝³] N
+hqN : q ∈ N
+hzero : 0 ∈ C.chart.target
+hc0 : ↑C.chart.symm.toPartialEquiv 0 = q
+hci : ContinuousAt (↑C.chart.symm.toPartialEquiv) 0
+hN0 : sorry
+⊢ ∃ r,
+    0 < r ∧
+      r < C.radius ∧
+        closedPolydisk r ⊆ C.chart.target ∧
+          MapsTo (H0 C) (closedPolydisk r) N ∧
+            MapsTo (H1 C) (closedPolydisk r) N ∧ (∀ u ∈ closedBall 0 r, x + u ∈ S) ∧ ∀ v ∈ closedBall 0 r, y + v ∈ K
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/ControlledPlumbingRadius.lean:31:16: error: unexpected token '('; expected command
+'Poincare4D.ActualOriginalIsolatedMixedPlumbing.controlled_mixed_plumbing_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
