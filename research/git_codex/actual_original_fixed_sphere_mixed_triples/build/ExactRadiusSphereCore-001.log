@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_fixed_sphere_mixed_triples/source/ExactRadiusSphereCore.lean:34:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  CompressionSphere.sxy p
+in the target expression
+  (fun p => R • CompressionSphere.sxy p) p = z
+
+case refine_2.h₂
+R : ℝ
+hR : 0 < R
+z : ℂ
+hz : z ∈ closedBall 0 R
+hzR : ‖R⁻¹ • z‖ ≤ 1
+p : CellBoundary 3
+hp : CompressionSphere.sxy p = R⁻¹ • z
+⊢ (fun p => R • CompressionSphere.sxy p) p = z
+'Poincare4D.ActualOriginalFixedSphereMixedTriples.exactRadiusSphereTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
