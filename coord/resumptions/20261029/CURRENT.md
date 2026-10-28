@@ -121,8 +121,9 @@ pending; no prescribed frame/global regular-neighborhood claim.
 
 `coord/lead/tasks/CX-ORIGINAL-JOINT-RESIDUAL-EMBEDDINGS/TASK.md`, NEXT direct root
 scope codex-desk/research/git_codex/actual_original_joint_residual_embeddings.
-Status READY: precise source-excision DAG written; new Lean scope/raw targets
-NOT YET created/compiled. No external worker awaited and no old queues to resume.
+Status IN_PROGRESS:4 exact raw predicates/2 modules compiled clean/frozend9a9967cf.
+Actual generic residual proof sources and same-original-Jc adapter written;
+official proof builds active. No external worker awaited and no old queues to resume.
 Last completed WHOLE-union packet above is fully author-compiled/source-integrated,
 not merely raw definitions. Begin by freezing literal raw residual targets, then
 ACTUALLY prove: delete explicit OPEN source feet, BOTH remaining actual sources
