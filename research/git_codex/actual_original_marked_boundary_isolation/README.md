@@ -11,8 +11,8 @@ and same original source point. SAME F/g/cap/a/r/normalization/D/U/cuts preserve
 hRefine actually discharged. ONLY original T/hT/w for the full Pair.
 
 ALL82/private0/generated32/closure99545/std3/no_unsafe;14 bound clean modules,
-17 actual suppliers,6 exact raws. Independent new-delta review pending at this
-fixed author checkpoint. Still no marker containment in old SDR U, prescribed
+17 actual suppliers,6 exact raws. Independent new-delta review PASS_WITH_SCOPE:
+0a03d9fb994bbe8e1efac96c917bb1fe946d8493. Still no marker containment in old SDR U, prescribed
 Whitney/zero obstruction/relative standard kinky-block map/DET/infinite Casson/
 actual cancellation/SAME-W product/full Poincare. The original theorem UNPROVED.
 

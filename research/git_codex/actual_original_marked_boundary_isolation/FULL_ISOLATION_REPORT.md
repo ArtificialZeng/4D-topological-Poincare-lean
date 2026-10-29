@@ -3,8 +3,8 @@
 The exact task CX-ORIGINAL-MARKED-BOUNDARY-ISOLATION is author-compiled.
 Official final gate ALL82/private0/generated32/closure99545/std3/no_unsafe;
 14 source-bound ZERO-warning modules;17 actual supplier edges;6 literal frozen
-raw producers. Independent scoped semantic review of this full delta is pending
-at this author checkpoint. The full Poincare theorem remains UNPROVED.
+raw producers. Independent scoped semantic review of this full delta PASS_WITH_SCOPE:
+0a03d9fb994bbe8e1efac96c917bb1fe946d8493. The full Poincare theorem remains UNPROVED.
 
 ## Exact actual geometry
 
