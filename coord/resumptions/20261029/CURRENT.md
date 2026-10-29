@@ -380,7 +380,7 @@ K task LEAF_ONLY/unproved-original notes are historical, not current.
 
 NEXT CX-ORIGINAL-FINITE-SUPPORTED-K-ISOTOPY. Exact TASK.md/task.json in shared
 coord/lead/tasks/. Reserved root scope codex-desk/research/git_codex/
-actual_original_finite_supported_k_isotopy, RAW/SCOPE NOT YET CREATED. This round
+actual_original_finite_supported_k_isotopy, generic raw11d46db66 COMPILED/FROZEN; actual root assembly active. This round
 actually closed the full previous original K task, not merely dispatched READY.
 No external author awaited. Root must directly write/freeze/compile next parent.
 
@@ -390,7 +390,7 @@ correctly tagged original source rooms6794893ca, finite CLOSED-support sum904d2c
 actual source-supported SAME K8b46e714f, actual BOTH-family aggregate3e58fb29a,
 actual compact residual physical roomd45621714. Exact producer/import/field data
 and proofs are in next TASK.md. The six fixed supported suppliers separately
-passed bounded semantic review292c1a2913; latest aggregate/room parent/original
+passed bounded semantic review292c1a2913; aggregate/room now separately passed bounded eafb2a849; concurrent original
 assembly is not included in that review. Do not redo these actual producers.
 
 Root supplies actual original compact residuals from hResidual fields and source

@@ -1,8 +1,8 @@
 # Original finite source-supported K coordinate and physical tube isotopies
 
 Root direct proof. NEW exclusive codex-desk/research/git_codex/
-actual_original_finite_supported_k_isotopy. SPEC_DEFINED_RAW_NOT_YET_FROZEN;
-root scope not created and no parent original consumer claimed yet. All named
+actual_original_finite_supported_k_isotopy. GENERIC_RAW11d46db66_FROZEN_PROOF_ACTIVE;
+root scope created and actual generic assembly compiling; original parent not yet supplied. All named
 suppliers below actually compiled/gated/committed, not merely READY. No external
 writer is awaited. Latest human leader/parallel-agent goal remains active.
 

@@ -9,7 +9,7 @@ Scoped independent core3ae5d181746d and original delta42cf5cad2e06 PASS. Not glo
 supported/ambient or whole-U proof, not old-normal-jet equality, full theorem UNPROVED.
 Actual next finite-supported aggregate3e58fb29a and residual physical roomd45621714
 already compiled/gated, along with real source cutoffs/rooms/time/germ suppliers;
-root next exact original parent TASK in CURRENT, scope/raw not created. No old
+root original parent TASK in CURRENT; generic raw11d46db66 frozen, actual assembly compiling. No old
 CLI queue revival or model merely dispatched as working. Previous52% estimate
 kept; no percentage extrapolation from local counts.
 
