@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_attaching_two_sided_collar/source/CollarRadialParameterCore.lean:11:25: error: Application type mismatch: The argument
+  footCircle_sphere c h u
+has type
+  c + ↑(r + t) * ↑u ∈ sphere c (r + t)
+but is expected to have type
+  c + (↑r + ↑t) * ↑u ∈ sphere c (r + t)
+in the application
+  mem_sphere_iff_norm.mp (footCircle_sphere c h u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_attaching_two_sided_collar/source/CollarRadialParameterCore.lean:16:57: warning: Unused tactic linter: `push_cast` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_attaching_two_sided_collar/source/CollarRadialParameterCore.lean:35:60: error: Application type mismatch: The argument
+  hfirst
+has type
+  c + (↑r + ↑↑p.2.1) * ↑p.1 = c + (↑r + ↑↑p.2.1) * ↑q.1
+but is expected to have type
+  (fun u => c + ↑(r + ↑p.2.1) * ↑u) ?m.209 = (fun u => c + ↑(r + ↑p.2.1) * ↑u) ?m.210
+in the application
+  footCircle_injective c (hpos (↑p.2.1) p.2.1.property) hfirst
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_attaching_two_sided_collar/source/CollarRadialParameterCore.lean:25:80: error: unsolved goals
+c : ℂ
+r eps eta : ℝ
+hpos : ∀ t ∈ Icc (-eps) eps, 0 < r + t
+p q : CollarParameters eps eta
+heq : collarSource c r eps eta p = collarSource c r eps eta q
+hnorm : r + ↑p.2.1 = r + ↑q.2.1
+ht : ↑p.2.1 = ↑q.2.1
+hfirst : c + (↑r + ↑↑p.2.1) * ↑p.1 = c + (↑r + ↑↑p.2.1) * ↑q.1
+⊢ p = q
