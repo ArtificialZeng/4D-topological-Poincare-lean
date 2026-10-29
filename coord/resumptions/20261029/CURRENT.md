@@ -226,37 +226,48 @@ SAME-witness forget. ALL119/private0/generated24/closure94813/std3;13 final clea
 modules,36 actual suppliers,4 frozen types. Independent major semantics PENDING.
 This single-branch collar does NOT yet prove disjoint entire collars as a family.
 
+30. Actual ORIGINAL finite disjoint ENTIRE closed attaching collars0a55c04f4/
+afd250480, source-integrated464602e37/9bd0cc32b. Actual SAME-map shrinking into ANY
+caller ambient OPEN containing original core, strict cuts and POINTWISE old collar
+parameter inclusion. Concrete JointIndex x Bool ORIGINAL dependent packets retain
+local self leftSource/rightSource (never whole-S substitution), same P/F/T/A/
+normal/native/E/loop/K/Q/O/L. True compact core Pairwise Disjoint: different cells
+by original J, SAME cell by distinct native TWO-axis circles/radius>0. Actual
+finite Hausdorff compact-set separation gives Pairwise Disjoint ambient OPEN V_i;
+ENTIRE closed collar images lie inside and are Pairwise Disjoint, finite union
+compact, EMPTY index included. Actual old witness selection not vacuous; ONLY
+T/hT/w terminal and SAME-witness forget. ALL179/private0/generated35/closure94914/
+std3;13 final clean modules,39 suppliers,4 literal raw types. Independent major
+semantics PENDING. Actual ambient OPEN window/exact whole range NOT yet proved.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-FINITE-DISJOINT-ATTACHING-COLLARS/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_finite_disjoint_attaching_collars.
-IN_PROGRESS exact direct-root task; four raw targets frozen22afee876/source014656b86.
-Actual open-controlled smaller collar room compiled; full shrink/branch geometry
-currently compiling, finite family/original MAIN/gate PENDING. Prior completed
-modulef8a1e3b4f/12d290792 remains fully author-compiled/source-integrated. Direct
-root actual scoped compilers live; no external author awaited, old queues held
-and immutable checkpoint preserved.
+`coord/lead/tasks/CX-ORIGINAL-OPEN-ATTACHING-WINDOWS/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_open_attaching_windows.
+READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
+module0a55c04f4/afd250480 fully author-compiled/source-integrated. No current
+compiler or external author awaited; old queues held/checkpoint preserved.
 
-TRUE next consumer: for EVERY selected SAME old P/E/K/Q/O/L, shrink its literal
-compact collar into ANY ambient OPEN V containing the actual original core circle.
-Use actual relative continuity on K-domain, compact sphere and strict closed cuts;
-retain old L by explicit parameter inclusions and pointwise equality. Then split
-BOTH actual branch labels for each original mixed/cap-self/g-self cell into a real
-finite dependent branch index. Supply core compactness and Pairwise Disjoint from
-old J disjoint cells and TWO distinct native axis circles in SAME cell (same
-physical centers are not sufficient). Genuinely disjoint ambient OPEN core
-neighborhoods and actual SAME-map shrink must give Pairwise Disjoint ENTIRE CLOSED
-collar images. Empty family included. Original selected full witnesses/maps/radii/
-ledger retained, no successful disjoint family assumed on original inputs.
+TRUE next consumer: SAME selected B/H.shrink collar and SAME eps/eta/K/chart,
+prove exact CLOSED range = chart-source with normalized abs(norm(v.1)-r)<=eps
+and norm(C^-1(v.2))<=eta. Strict inequalities define actual AMBIENT OPEN4D window;
+explicit u=v.1/norm(v.1), t=norm(v.1)-r, w=C^-1(v.2), with nonzero tangent DERIVED
+from eps<r, give genuine Homeomorph/open embedding of original Circle x Ioo x
+normal ball. Keep original parameters/native chart marks/physical side/frontier.
+Prove full ambient closure=open-window closure equals closed collar image,
+compact closure, original core contained. Finite windows AND closures must use
+EXACT same chosen cuts and inherit actual disjointness/caller containment from
+current whole-closed-image family. Supply original-only terminal/forget without
+a successful window family assumption. These claims are NOT YET PROVED.
 
-These ambient-control and finite-family claims are NOT YET PROVED. TASK has exact
-source-level DAG, branch index, matching requirements and real consumer. Do not
-redo compact single collar/native inverse/K/cell recognition/old residual overlap.
-Global neighborhood cover/isotopy/whole marked kinky-handle recognition,
-prescribed WHOLE Whitney frame/embedded Whitney/DET/infinite Casson/controlled
-shrinking/actual marked cancellation/SAME-W product/smoothing/full original
-theorem still incomplete. Independent major semantics pending. No percentages
-from local module/declaration counts.
+TASK contains exact target inequalities/actual source injection/dense parameter
+DAG. Do not redo finite disjoint closed collar/core separation, original witness
+selection, actual compact two-sided collar, nonlinear K or original cell models.
+Actual open windows still are not global regular-neighborhood cover/isotopy/
+whole marked kinky-handle recognition. Prescribed WHOLE Whitney frame/embedded
+Whitney/DET/infinite Casson/controlled shrinking/actual marked cancellation/
+SAME-W product/smoothing/full original theorem incomplete. Independent major
+semantics pending. No percentages from local module/declaration counts.
 
 ## Runtime and gates
 

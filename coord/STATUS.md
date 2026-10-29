@@ -1,3 +1,25 @@
+## 2026-10-29: actual ORIGINAL finite DISJOINT closed collars proved
+
+0a55c04f4/afd250480, source-integrated464602e37/9bd0cc32b. Actual SAME-map collar
+shrink into arbitrary caller ambient OPEN, concrete ORIGINAL JointIndex x Bool
+branch packets retaining self leftSource/rightSource and all old choices. True
+core compactness/disjointness (SAME-cell distinct native axis circles), finite
+Hausdorff disjoint OPEN V_i, ENTIRE CLOSED collar images Pairwise Disjoint and
+finite union compact, EMPTY index included. Nonvacuous actual old-witness supply,
+ONLY T/hT/w terminal/SAME-witness forget. ALL179/private0/generated35/closure94914/
+std3;13 final zero-warning modules,39 suppliers,4 literal types.
+Independent major mathematical semantics PENDING; original theorem incomplete.
+
+NEXT CX-ORIGINAL-OPEN-ATTACHING-WINDOWS READY; raw scope NOT CREATED. SAME chosen
+cuts/chart/K must give exact closed range and actual ambient OPEN4D strict window,
+explicit inverse/Homeomorph/open embedding/ambient closure recognition, then
+actual original finite disjoint windows AND closures. An embedding alone is not
+ambient openness or global coverage. No compiler/external author awaited; old
+queues held/immutable checkpoint preserved. Full global neighborhood/WHOLE
+Whitney/DET/infinite Casson/actual marked cancellation/product/theorem incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL compact TWO-SIDED marked collar proved
 
 f8a1e3b4f/12d290792, source-integrated738b3596c/75de8aa86. SAME P/chart/radius/F/H/
