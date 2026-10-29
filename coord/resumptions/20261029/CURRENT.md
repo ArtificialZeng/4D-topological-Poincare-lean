@@ -189,33 +189,45 @@ ALL149/private0/generated34/closure94590/std3;12 final clean modules,30 actual
 suppliers,4 literal frozen types. Independent major semantics remains PENDING.
 This LOCAL zero is NOT zero obstruction of prescribed WHOLE Whitney boundary.
 
+27. Actual ORIGINAL nonlinear full-foot product42f10f1d7/22902bc75,
+source-integrated02725ccda/af66de097. SAME normalized G=e composed H has actual
+smooth inverse on ENTIRE actual open image, actual compact target product coverage,
+C=actual center normal, and true K=G^{-1}(z-center,Cw). ENTIRE product native
+smooth/local diffeomorphism/OPEN EMBEDDING, K-image in old domain, both explicit
+reverse laws, EXACT pointwise zero/core/chart product marking. Actual full zero
+derivative and original native genuine normal quotient coefficients are OLD
+B(z)^{-1} C, with SAME complete original H jet/frame and pointwise transport.
+Every old selected full-foot E/loop witness in ALL original branches retained,
+ONLY T/hT/w terminal, SAME full F/g/cap/Jc/old ledger and forget. ALL152/private0/
+generated27/closure94672/std3;14 final clean modules,40 suppliers,4 literal targets.
+Independent major semantics PENDING. Not a global isotopy/physical cell intersection.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-FOOT-PRODUCT-REPARAMETRIZATION/TASK.md`, exclusive
-scope codex-desk/research/git_codex/actual_original_foot_product_reparametrization.
-IN_PROGRESS: exclusive scope created; raw4/two modules compiled/std3/frozen
-fb87491fa/source-integrated42811233c. Actual whole open-image smooth inverse
-producer compiled (1 of4 targets), compact target room building; full nonlinear
-product/native/original producers still pending. Old queues held/checkpoint preserved.
+`coord/lead/tasks/CX-ORIGINAL-FOOT-CELL-INTERSECTION/TASK.md`, exclusive scope
+codex-desk/research/git_codex/actual_original_foot_cell_intersection.
+READY exact direct-root task; raw scope NOT CREATED/COMPILED. No current compiler
+or external worker awaited; old queues held, immutable checkpoint preserved.
 
-TRUE next gap: turn SAME nonlinear normalized G=e composed H on full-foot product
-into an actual LOCAL product parametrization, not merely normal-derivative
-compatibility. Construct its actual smooth inverse on actual OPEN image; actual
-compact target zero-foot gives uniform smaller product radius. Let C be ACTUAL
-normal block at original center; K=G^{-1}(z-center,C(w)) must stay in old source,
-be genuinely smooth/local-diffeomorphic/open-embedded on entire new product,
-fix original zero section pointwise and satisfy literal chart product identity.
-Native zero derivative has normal block oldB(z)^{-1} C. Preserve all original
-F/g/cap/Jc/H/selected annular/D/full-foot/loop data; new smaller domain explicit.
-These inverse/coverage/product claims are NOT YET PROVED. Do not add them as
-successful original hypotheses or reselect unrelated charts/families.
+TRUE next gap: after actual positive CLOSED normal cut delta<old K.radius, prove
+norm(Cw)<original P.radius even on closedBall0delta. SAME fixed physical plumbing
+cell preimage under H composed SAME K must be EXACT original closed source foot
+times closed normal disk; ACTUAL ambient frontier preimage must be original source
+sphere times closed normal disk. Construct actual compact marked solid torus
+embedding with pointwise original Circle parameter/chart/zero-core marks. Do not
+substitute an unproved parameter face for ambient frontier or rechoose P.radius.
 
-Local product reparametrization is NOT a global isotopy extending K by identity,
-not a proof of standard full tube/cell intersections/covering or global marked
+Also produce an actual smaller explicit annular product whose ENTIRE K-image is
+inside SAME OLD residual tube domain, from old circle containment/K zero law and
+relative continuity/compactness. Shared H alone does not supply that domain fact.
+K can shear source base off zero; retain actual K(p), not a false fibrewise base
+identity. These physical intersection/frontier/old-tube claims are NOT YET PROVED.
+
+These local attachments do not supply a global cover/isotopy or full marked
 kinky-handle recognition. Prescribed WHOLE Whitney frame/embedded Whitney/DET,
 infinite Casson/controlled shrinking/actual marked cancellation/SAME-W product/
-smoothing/full theorem incomplete. No percentages from local declaration counts.
-Do not redo completed original geometry/normal/local-zero producers.
+smoothing/full theorem incomplete. Independent major semantics pending. No
+percentages from local declaration counts; do not redo completed inverse/product.
 
 ## Runtime and gates
 

@@ -1,3 +1,22 @@
+## 2026-10-29: actual ORIGINAL nonlinear full-foot product proved
+
+42f10f1d7/22902bc75, source-integrated02725ccda/af66de097. SAME e/H normalized actual
+open-image smooth inverse, compact whole-foot target control and genuine nonlinear
+K with entire product open embedding/both inverses/pointwise zero/chart marks.
+Actual native old-frame quotient coefficient B(z)^{-1} C and full derivative;
+ALL selected old foot witnesses/full original F/g/cap/Jc ledger retained, T/hT/w.
+ALL152/private0/generated27/closure94672/std3;14 clean modules,40 suppliers,4 types.
+Independent semantics pending. Not a global isotopy or full physical cell preimage.
+
+NEXT CX-ORIGINAL-FOOT-CELL-INTERSECTION READY exact direct-root contract, raw scope
+not created. SAME physical closed cell/ambient frontier preimage on a smaller
+CLOSED normal cut, compact marked attaching torus, and actual annular K-image
+inside SAME OLD residual tube. Strict norm/domain facts must be proved.
+No compiler/external writer awaited; old queues held/paused checkpoint unchanged.
+Full theorem/WHOLE Whitney/DET/infinite Casson/cancellation/product incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL full-foot normal extension/LOCAL zero proved
 
 b308e6aa2/f97908507, source-integrated0c381f8e1/1b084f1ee. SAME full original H/frame/
