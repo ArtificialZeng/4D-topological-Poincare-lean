@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialAlgebraCore.lean:30:2: error: Tactic `apply` failed: could not unify the type of `Continuous.smul ?m.20 continuous_id`
+  Continuous[?m.22, ?m.22] (?m.18 • id)
+with the goal
+  Continuous (outerProjection outer)
+
+outer : ℝ
+ho : 0 < outer
+⊢ Continuous (outerProjection outer)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialAlgebraCore.lean:64:2: error: Tactic `apply` failed: could not unify the type of `ContinuousOn.smul ?m.42
+  (Continuous.continuousOn (Continuous.sub continuous_id continuous_const))`
+  ContinuousOn (?m.39 • (id - fun x => ?m.57)) ?m.63
+with the goal
+  ContinuousOn (fun z => (max (P.radius i) ‖z - P.center i‖ / ‖z - P.center i‖) • (z - P.center i)) {P.center i}ᶜ
+
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+i : ι
+⊢ ContinuousOn (fun z => (max (P.radius i) ‖z - P.center i‖ / ‖z - P.center i‖) • (z - P.center i)) {P.center i}ᶜ
+'Poincare4D.ActualCanonicalResidualTubes.outer_projection_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCanonicalResidualTubes.hole_projection_dist' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
