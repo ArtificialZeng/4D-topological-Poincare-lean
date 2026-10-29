@@ -29,3 +29,6 @@ collapse. Open-time source-time zero jet e0854d73b and global cutoff-family
 and SAME-family source callers6794893ca are compiled actual geometric suppliers.
 They do not themselves prove the finite combined supported map/embedding.
 Do not restore legacy task queues or redo the completed original GP/plumbing.
+
+
+Independent original packet delta42cf5cad2e06: PASS_WITH_SCOPE for exact original all6/native/physical bridges/old ledger/main/forget and new8 receipt bindings. Prior fixed core review3ae5d181746d remains unchanged. This accepts the bounded current packet only; global supported isotopy/whole-U/full-chain theorem acceptance remain missing. Minor copied source comments refer to the preceding step; actual raw types/proof bodies and this REPORT define current scope.

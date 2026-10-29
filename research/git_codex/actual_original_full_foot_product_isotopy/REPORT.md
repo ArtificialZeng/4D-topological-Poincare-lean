@@ -118,3 +118,6 @@ whole-U deformation, global marked regular-neighborhood/kinky-handle recognition
 prescribed WHOLE Whitney frame/sign/winding, embedded Whitney/DET, infinite Casson
 standardness/controlled shrinking, actual marked2/3 cancellation/SAME-W proper
 product/smoothing and full original Poincare remain incomplete.
+
+
+Independent original packet delta42cf5cad2e06: PASS_WITH_SCOPE for exact original all6/native/physical bridges/old ledger/main/forget and new8 receipt bindings. Prior fixed core review3ae5d181746d remains unchanged. This accepts the bounded current packet only; global supported isotopy/whole-U/full-chain theorem acceptance remain missing. Minor copied source comments refer to the preceding step; actual raw types/proof bodies and this REPORT define current scope.
