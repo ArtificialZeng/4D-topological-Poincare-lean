@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_uniform_zero_family_room/source/ZeroFamilyJetCore.lean:43:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun s => Psi (s, z, 0)
+in the target expression
+  HasFDerivAt (Psi ∘ fun e => (e, z, 0)) (fderiv ℝ Psi (t, z, 0) ∘SL ContinuousLinearMap.inl ℝ ℝ (ℂ × ℂ)) t
+
+Psi : ℝ × ℂ × ℂ → ℂ × ℂ
+O : Set ℂ
+rho : ℝ
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Psi (univ ×ˢ O ×ˢ ball 0 rho)
+htrace : ∀ (t : ℝ), ∀ z ∈ O, Psi (t, z, 0) = (z, 0)
+t : ℝ
+z : ℂ
+hz : z ∈ O
+hq : (t, z, 0) ∈ univ ×ˢ O ×ˢ ball 0 rho
+hd : DifferentiableAt ℝ Psi (t, z, 0)
+hconst : (fun s => Psi (s, z, 0)) = fun x => (z, 0)
+ht : HasFDerivAt (Psi ∘ fun e => (e, z, 0)) (fderiv ℝ Psi (t, z, 0) ∘SL ContinuousLinearMap.inl ℝ ℝ (ℂ × ℂ)) t
+⊢ fderiv ℝ Psi (t, z, 0) = fderiv ℝ (fun p => Psi (t, p)) (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ)
+'Poincare4D.ActualUniformZeroFamilyRoom.zero_family_augmented_zero_hasFDeriv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
