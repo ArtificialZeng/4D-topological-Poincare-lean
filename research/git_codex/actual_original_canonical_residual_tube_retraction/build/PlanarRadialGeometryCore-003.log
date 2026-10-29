@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:45:90: error: unsolved goals
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+z : ℂ
+hz : z ∈ planarResidual P
+ho : ‖z‖ ≤ outer
+hi : ∀ (i : ι), P.radius i ≤ ‖z - P.center i‖
+⊢ z + ∑ x, z - z = z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:48:101: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_projection_fixed P.outer_pos ho, hole_projection_fixed P _ (hi _),
+    Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:49:4: warning: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_projection_fixed P.outer_pos ho, hole_projection_fixed P _ (hi _),
+    sub_self, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:49:26: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_projection_fixed P.outer_pos ho, hole_projection_fixed P _ (hi _),
+    sub_self, Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:52:52: error: unsolved goals
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+z : ℂ
+hz : outer ≤ ‖z‖
+⊢ outerProjection outer z + ∑ x, z - z = outerProjection outer z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:54:58: warning: This simp argument is unused:
+  sub_self
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_point_hole_fixed P hz, Finset.sum_const_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:54:67: warning: This simp argument is unused:
+  Finset.sum_const_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_point_hole_fixed P hz, sub_self, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:54:89: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [radialRetraction, outer_point_hole_fixed P hz, sub_self, Finset.sum_const_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:68:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a - ?a
+in the target expression
+  z = 0
+
+case h₀
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+i : ι
+z : ℂ
+hz : z ∈ closedBall (P.center i) (P.radius i)
+ho : ‖z‖ ≤ outer
+j : ι
+a✝ : j ∈ Finset.univ
+hji : j ≠ i
+⊢ z = 0
+'Poincare4D.ActualCanonicalResidualTubes.radial_range_distance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

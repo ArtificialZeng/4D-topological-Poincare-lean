@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:11:28: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  mem_s̲diff
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:10:49: error: unsolved goals
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+z : ℂ
+⊢ (‖z - 0‖ ≤ outer ∧ ∀ (x : ι), P.radius x ≤ ‖z - P.center x‖) ↔ ‖z‖ ≤ outer ∧ ∀ (i : ι), P.radius i ≤ ‖z - P.center i‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:11:52: warning: This simp argument is unused:
+  dist_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [planarResidual, mem_diff, mem_closedBall, mem_iUnion, mem_ball, dist_eq_norm, not_exists, not_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:16:26: warning: `Set.mem_diff` has been deprecated: Use `Set.mem_sdiff` instead
+
+Hint: Replace the deprecated name:
+  mem_s̲diff
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:15:61: error: unsolved goals
+outer : ℝ
+ι : Type
+P : PlanarHoles outer ι
+delta : ℝ
+z : ℂ
+⊢ (‖z - 0‖ < outer + delta ∧ ∀ (x : ι), P.radius x - delta < ‖z - P.center x‖) ↔
+    ‖z‖ < outer + delta ∧ ∀ (i : ι), P.radius i - delta < ‖z - P.center i‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:16:44: warning: This simp argument is unused:
+  dist_zero_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [planarCollar, mem_diff, mem_ball, mem_iUnion, mem_closedBall, dist_eq_norm, not_exists, not_le]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:24:8: error(lean.unknownIdentifier): Unknown constant `Metric.isOpen_ball.diff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:50:2: error: 'change' tactic failed, pattern
+  outerProjection outer z + (∑ i, holeProjection P i z - z) = z
+is not definitionally equal to target
+  radialRetraction P z = z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:59:2: error: 'change' tactic failed, pattern
+  outerProjection outer z + (∑ i, holeProjection P i z - z) = outerProjection outer z
+is not definitionally equal to target
+  radialRetraction P z = outerProjection outer z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:70:2: error: 'change' tactic failed, pattern
+  outerProjection outer z + (∑ j, holeProjection P j z - z) = holeProjection P i z
+is not definitionally equal to target
+  radialRetraction P z = holeProjection P i z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/PlanarRadialGeometryCore.lean:114:75: error(lean.invalidField): Invalid field `le`: The environment does not contain `Real.le.le`, so it is not possible to project the field `le` from an expression
+  le_of_not_ge ho
+of type `Real.le✝ ‖z‖ outer`
+'Poincare4D.ActualCanonicalResidualTubes.radial_range_distance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
