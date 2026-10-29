@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:25:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalAnnularNormalTransition.actualNormalBlock_apply`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:28:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalAnnularNormalTransition.actualNormalBlock_inverse`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:31:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalAnnularNormalTransition.actualNormalBlock_continuous`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:49:4: error: Type mismatch: After simplification, term
+  NormedRing.inverse_continuousAt ((ContinuousLinearEquiv.unitsEquiv ℝ ℂ).symm (actualNormalBlock A z))
+ has type
+  @ContinuousAt (ℂ →L[ℝ] ℂ) (ℂ →L[ℝ] ℂ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace Ring.inverse
+    ↑((ContinuousLinearEquiv.unitsEquiv ℝ ℂ).symm (actualNormalBlock A z))
+but is expected to have type
+  @ContinuousAt (ℂ →L[ℝ] ℂ) (ℂ →L[ℝ] ℂ) ContinuousLinearMap.topologicalSpace ContinuousLinearMap.topologicalSpace
+    Ring.inverse ↑(actualNormalBlock A z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:53:26: error: Application type mismatch: The argument
+  Continuous.continuousAt (actualNormalBlock_continuous A)
+has type
+  ContinuousAt (fun z => ↑(actualNormalBlock A z)) ?m.379
+but is expected to have type
+  ContinuousAt ContinuousLinearEquiv.toContinuousLinearMap (actualNormalBlock A z)
+in the application
+  ContinuousAt.comp (hAt z) (Continuous.continuousAt (actualNormalBlock_continuous A))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:53:13: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ℂ ≃L[ℝ] ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:54:17: error: Application type mismatch: The argument
+  fun x => Eq.symm (hInv x)
+has type
+  ∀ (x : ↑(sourceAnnulus center r A.width)), ↑(actualNormalBlock A x).symm = Ring.inverse ↑(actualNormalBlock A x)
+but is expected to have type
+  Ring.inverse ∘ ContinuousLinearEquiv.toContinuousLinearMap =ᶠ[𝓝 (actualNormalBlock A z)] ?m.388
+in the application
+  ContinuousAt.congr hc fun x => Eq.symm (hInv x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:54:8: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (ℂ ≃L[ℝ] ℂ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalBlockCore.lean:41:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalAnnularNormalTransition.actualNormalBlock_inverse_continuous`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualOriginalAnnularNormalTransition.annularNormalTransitionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

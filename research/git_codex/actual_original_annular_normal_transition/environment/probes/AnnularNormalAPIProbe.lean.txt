@@ -1,0 +1,24 @@
+import OriginalAnnularOverlapForget
+import NormalTransition
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+open Poincare4D ManifoldRelativeImmersion
+open scoped Manifold
+open CoreReembedding.WhitneyGeneralPosition
+#check tangentTransport
+#check IsUnit.continuousAt_inverse
+#check Ring.inverse
+#check ContinuousLinearMap.ringInverse_equiv
+#check ContinuousLinearMap.ringInverse_eq_inverse
+#check ContinuousLinearEquiv.isUnit
+#check ContinuousLinearEquiv.prodComm
+#check ContinuousLinearEquiv.contDiff
+#check IsOpen.mem_nhds
+#check ContinuousOn.comp
+#check ContMDiffOn.contMDiffAt
+#check ContDiffOn.differentiableAt
+#check mfderiv_eq_fderiv
+#check mfderiv_prod
+#check Poincare4D.ActualImmersionNormalFrame.frameColumn
+example : IPlane.prod IPlane = ICoord := by exact modelWithCornersSelf_prod.symm
