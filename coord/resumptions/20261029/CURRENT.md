@@ -307,9 +307,10 @@ Casson/actual cancellation/full theorem completion.
 CX-ORIGINAL-FINITE-SOURCE-GRAPH, exact contract
 `coord/lead/tasks/CX-ORIGINAL-FINITE-SOURCE-GRAPH/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_finite_source_graph.
-IN_PROGRESS direct root; new scope created, raw4 frozen44b7a09cc, THREE raw
-sources official/std3 ZERO-warning. Actual original endpoint/fiber producer
-compiling; image topology/closed marking/original MAIN/gate pending.
+IN_PROGRESS direct root; raw4 frozen44b7a09cc/source3abb6a781. Actual finite
+original endpoint/fiber theorem, compact source quotient/WHOLE image Homeomorph,
+SAME marked CLOSED realization/zero-foot diagrams and original MAIN/forget all
+compiled. Final owned/std3/actual closure audit RUNNING; submission pending.
 Previous marked patch quotient FULL4 proved3c00d03b2/handoffecc6c24ae,
 source-integratedf4bab3752/d9a769290. No compiler/external writer awaited; old
 CLI/GUI/DeepSeek queues HELD, all WIP/providers/immutable checkpoint preserved.
