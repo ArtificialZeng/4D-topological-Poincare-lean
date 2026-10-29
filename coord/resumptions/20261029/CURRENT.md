@@ -179,8 +179,10 @@ FREE real GL2 coordinate loop, NOT prescribed WHOLE Whitney frame/zero winding.
 
 `coord/lead/tasks/CX-ORIGINAL-PLUMBING-NORMAL-LOOP-OBSTRUCTION/TASK.md`, exclusive
 scope codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction.
-READY exact task, raw scope NOT YET CREATED/COMPILED. No external worker/compiler
-awaited; desktop root continues at next recovery, old queues held.
+IN_PROGRESS: new exclusive scope created, raw4/two modules compiled/std3/frozen
+fc75f683b/source-integratedd837831de. Actual whole-foot injection/tube room
+compiling; whole-room derivative/native/loop-extension sources implemented but not
+yet compiled. No successful producer yet, no external worker awaited; old queues held.
 
 TRUE next gap: extend actual SAME e/H real normal differential across ENTIRE
 original closed FOOT, using full original family F/frame/complete jet (not only
