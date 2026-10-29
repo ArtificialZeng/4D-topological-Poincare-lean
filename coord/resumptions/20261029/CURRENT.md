@@ -156,8 +156,9 @@ pending. Free normal frame, NOT prescribed Whitney frame or local-plumbing match
 
 `coord/lead/tasks/CX-ORIGINAL-RESIDUAL-PLUMBING-OVERLAP/TASK.md`, next exclusive
 direct desktop scope codex-desk/research/git_codex/actual_original_residual_plumbing_overlap.
-READY exact DAG; raw scope NOT created/compiled, no compiler/external worker
-awaited. Last original tube producer is FULL proved, not merely a generic leaf.
+IN_PROGRESS:4 raw predicates/2 modules compiled/frozen9ed9b14c0. Actual annular
+chart-room/left-right/original circle supply and complete adapters written;
+official dependent proof builds active, no external worker awaited. Last original tube producer is FULL proved, not merely a generic leaf.
 
 TRUE next gap: actual SAME tube H/frame and SAME local plumbing chart must have
 uniform ANNULAR4D overlap at every ORIGINAL source boundary circle. Left/right
