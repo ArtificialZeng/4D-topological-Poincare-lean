@@ -302,43 +302,56 @@ std3;14 ZERO-warning bound modules,75 actual suppliers,4 literal raw types.
 Independent major semantics PENDING; not canonical kinky-handle/framing/DET/
 Casson/actual cancellation/full theorem completion.
 
+35. Actual ORIGINAL finite SOURCE image graphe7ebc8dfb/6bc4e352d,
+source-integrated9bdde9825/f736d96a7. Literal original mixed/self endpoint graph,
+actual finite generators, equivalence iff original physical cap/g values equal
+PROVED from true all_preimages and real pairs, BOTH self orders/EMPTY index.
+Actual compact ORIGINAL source quotient Homeomorph onto WHOLE K=cap''S union g''C;
+SAME chosen marked patch quotient has actual CLOSED realization with exact range
+and POINTWISE original values. BOTH residual zero representatives EQUAL old cap/
+opposingZeroPoint, ALL6 actual open feet retain SAME z/family/native axis/cell
+representative. Original continuity SUPPLIED by SAME H.smooth_on/zero/source
+containment, compact actual closed balls supplied. SAME full F/g witness/cap/
+d0/a/Q/r/Qc/J/Jc/D/B/H/W/L/N/G/old maps/radii/frames/complete zero jets, ONLY T/hT/w
+MAIN/SAME-witness forget. ALL125/private0/generated30/closure95390/std3;11 ZERO-
+warning bound modules,61 actual suppliers,4 exact raw types. Independent major
+semantics PENDING; no CW/retraction/regular-neighborhood/whole framing claim.
+
 ## Current actual root task
 
-CX-ORIGINAL-FINITE-SOURCE-GRAPH, exact contract
-`coord/lead/tasks/CX-ORIGINAL-FINITE-SOURCE-GRAPH/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_finite_source_graph.
-IN_PROGRESS direct root; raw4 frozen44b7a09cc/source3abb6a781. Actual finite
-original endpoint/fiber theorem, compact source quotient/WHOLE image Homeomorph,
-SAME marked CLOSED realization/zero-foot diagrams and original MAIN/forget all
-compiled. Final owned/std3/actual closure audit RUNNING; submission pending.
-Previous marked patch quotient FULL4 proved3c00d03b2/handoffecc6c24ae,
-source-integratedf4bab3752/d9a769290. No compiler/external writer awaited; old
-CLI/GUI/DeepSeek queues HELD, all WIP/providers/immutable checkpoint preserved.
+CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION, exact contract
+`coord/lead/tasks/CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction.
+READY exact successor; raw scope NOT CREATED/COMPILED, actual producer not begun.
+Previous finite original source-image FULL4 provede7ebc8dfb/handoff6bc4e352d,
+source-integrated9bdde9825/f736d96a7. No compiler/external writer awaited; old
+CLI/GUI/DeepSeek queues HELD, WIP/providers/immutable checkpoint preserved.
 
-TRUE next consumer: finite explicit graph on ORIGINAL sourceSum=S SUM C, with
-SAME JointIndex labels and literal mixed source pairs/two actual cap-self/g-self
-preimages. Prove graph-generated equivalence iff original cap/g values equal;
-this must NOT be the definition of the relation. Supply actual finite indices
-and real all_preimages case analysis, EMPTY index allowed. With actual compact
-closed source balls and actual continuity, identify its genuine quotient
-homeomorphically with WHOLE physical K=cap''S union g''C. Give CLOSED pointwise
-realization inside SAME marked PatchQuotient L/U, retaining SAME G/N/L and zero/
-foot representatives. Family H.smooth_on+H(z,0)=d(z) can SUPPLY original d
-continuity, not a new original success input or residual contractibility.
+TRUE next consumer: actual residual source is ORIGINAL closed disk minus finite
+pairwise-disjoint strictly interior OPEN source balls, including BOTH self feet.
+Old tube bases are arbitrary open neighborhoods; no retraction follows merely
+from this. Supply positive delta and literal expanded-disk/minus-smaller-CLOSED-
+holes collar B_delta INSIDE selected OLD source base, then actual continuous
+radial strong retraction of that B_delta onto SAME original residual, with
+ALL-time membership/pointwise fixing/actual nonzero denominators proved.
 
-This is ORIGINAL2D source-image graph, not repeated4D patch quotient or the
-historical low-stage ThreeStageMeridian mapping-cylinder SpineFaithfulTarget.
-TASK has precise four intended raw contracts/DAG, currently UNPROVED. A faithful
-finite image model is not yet a deformation retract/CW/regular-neighborhood
-identification, canonical kinky handle or prescribed WHOLE framing.
+Restrict SAME H/free frame/COMPLETE native zero jets to EXACT normalized base
+and smaller old normal radius. Product homotopy (theta_t(z),(1-t)w) and actual
+H open-embedding inverse must give genuine physical strong deformation of EACH
+normalized SUBTUBE onto SAME residual zero image, inside SAME old U/patch quotient
+and with SAME source-image realization/zero marks. Old L/N/G/realization and old
+cells/radii/maps stay parameters. Do NOT assume old wide windows/inner collars
+all survive further shrinking or claim cell-homotopy compatibility/whole-U SDR.
+Actual r>0 supplier FiniteKinkPorts.outerRadius_pos trans hrLo is already known.
 
-Do not redo actual patch transitions/graph quotient/Homeomorph/pointwise marks,
-cell interior/whole-image open cover, tube-window localization or old nonlinear K.
-Canonical marked regular-neighborhood/kinky-handle identification/prescribed
-WHOLE Whitney frame/sign/winding, embedded Whitney/DET, infinite Casson standardness/
-controlled shrinking, actual marked2/3 cancellation/SAME-W product/smoothing/
-full theorem remain incomplete. Independent major mathematical semantics PENDING.
-No percentages follow from local module/declaration counts/source integration.
+TASK has exact four intended raw contracts/source-hole/radial/pasting/tube DAG;
+those new normalized-collar/SDR claims remain UNPROVED. Do not redo finite original
+source graph/image, native4D patch gluing, window localization or nonlinear K.
+Cell-compatible/global retraction, canonical marked regular-neighborhood/kinky-
+handle recognition, prescribed WHOLE Whitney frame/sign/winding, embedded Whitney/
+DET, infinite Casson standardness/controlled shrinking, actual marked2/3 cancellation/
+SAME-W product/smoothing/full theorem remain incomplete. Independent major
+mathematical semantic review PENDING. No percentages from local gates/counts.
 
 ## Runtime and gates
 
