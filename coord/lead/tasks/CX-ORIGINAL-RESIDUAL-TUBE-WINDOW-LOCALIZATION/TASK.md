@@ -1,7 +1,11 @@
 # Actual WHOLE residual tube/cell overlap localization in matching windows
 
 Direct desktop Codex, exclusive codex-desk/research/git_codex/actual_original_residual_tube_window_localization.
-READY exact next consumer; new raw scope NOT CREATED/COMPILED, no proof claimed.
+SUBMITTED actual FULL4 author proof89f69fd92/handoff83d39cc0a, sourcec6be6cde2/1e89b6091.
+13 source-bound modules:11 zero-warning proof/gate,2 frozen raw style warnings;
+ALL112/private0/generated19/closure95088/std3,43 real suppliers,4 literal types.
+Independent major semantics PENDING; original theorem UNPROVED.
+The following is the original pre-proof contract, now actually supplied.
 Read CURRENT/latest real Git first. No old CLI/GUI/model/launchd queue restart or
 external author awaited. Preserve all WIP/history/checkpoint/validated providers.
 

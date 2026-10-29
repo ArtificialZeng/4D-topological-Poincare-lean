@@ -255,42 +255,54 @@ generated32/closure95001/std3;13 final clean modules,41 suppliers,4 literal type
 Independent major semantics PENDING. WHOLE residual tube/cell overlap localization
 and global neighborhood cover NOT yet supplied.
 
+32. Actual ORIGINAL SAME-family OLD-domain residual tube-window localization
+89f69fd92/83d39cc0a, source-integratedc6be6cde2/1e89b6091. Actual compact residuals
+and exact original source-boundary formulas SUPPLY caller open/zero containment;
+new tube bases/products/radii restrict OLD ones with SAME H/frame/complete zero
+jets. ENTIRE new tube/cell overlaps lie in MATCHING OLD wide windows, using actual
+joint-neighborhood and cap/g tube-image disjointness, ALL6 source cases. Actual
+smaller INNER same-map closed collars lie wholly in NEW tubes intersect OLD
+windows; finite disjoint entire images/compact support, EMPTY case included.
+SAME old D/B/H/W/cells/radii/maps/ENTIRE original F/g witness/cap/d0/a/ledger and
+ONLY T/hT/w terminal/SAME-witness forget retained. ALL112/private0/generated19/
+closure95088/std3,43 ACTUAL suppliers,4 literal frozen targets.13 bound modules:
+11 zero-warning including ALL proof/gate,2 immutable raw unused-W style warnings
+explicitly retained; raw bytes unchanged, no unrecognized warnings or errors.
+Independent major mathematical semantics PENDING; full theorem incomplete.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-TUBE-WINDOW-LOCALIZATION/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_residual_tube_window_localization.
-IN_PROGRESS exact direct-root task; raw4 frozenfe358698d/sourcecd35cd0e4.
-Actual generic SAME-family old-domain refinement and window ownership compiled;
-boundary caller/WHOLE-image localization currently compiling. Inner/root/gate
-PENDING. Prior completed
-moduled5de48c78/88d4003d9 remains fully author-compiled/source-integrated.
-Direct scoped proof/compilers active; no external author awaited, old queues held
-and immutable checkpoint preserved.
+CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD, exact contract
+`coord/lead/tasks/CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_open_plumbing_neighborhood.
+READY exact successor; raw scope NOT CREATED/COMPILED, producer not begun.
+Previous WHOLE-tube localization FULL4 proved89f69fd92/handoff83d39cc0a and
+source-integratedc6be6cde2/1e89b6091. No compiler/external author awaited; old
+CLI/GUI/DeepSeek queues held, WIP/providers/immutable checkpoint preserved.
 
-TRUE next consumer: SAME free families/H/frames/complete zero jets and SAME old
-D/B/H/windows/cells/radii; refine actual residual tubes INSIDE OLD source products
-and radii. Original compact residuals/ResidualSourceBoundary/core-in-window must
-SUPPLY zero-section inclusion in (old closed joint support)-complement UNION old
-ambient windows. Actual compact-source tube refinement must then control ENTIRE
-new tube images, not just zero sections. For each old physical cell, overlaps
-must lie ONLY in matching source-family windows: different-cell windows excluded
-by old joint neighborhoods; same-cell wrong-source windows excluded by ACTUAL old
-cap/g tube image disjointness. Bool alone is not source ownership at self cells.
+TRUE next consumer: SAME actual original cell INTERIORS, literal old charts and
+radii, SAME selected refined tubes L.capRef/L.opposingRef, all old witnesses.
+Prove actual ambient cell interior = same chart-source preimage OPEN polydisk,
+true chart Homeomorph/closure and WHOLE original source preimages = literal open
+feet (BOTH self branches, empty absent source). Use actual old whole-source and
+native boundary data; do not assume successful original coverage.
 
-Also supply new smaller INNER same-map collars inside refined tube OPEN images
-intersect OLD windows, retaining literal old choices/parameter agreement and
-finite disjointness. Do NOT assume old WIDE windows survive arbitrary tube
-shrinking unchanged. Full original adapter/ONLY T/hT/w terminal/SAME-witness
-forget must discharge all compact/source/open/localization facts. These stronger
-WHOLE-tube localization/common inner collar claims are NOT YET PROVED.
+Then actual refined tube images UNION all actual cell INTERIORS must be an
+AMBIENT OPEN neighborhood covering WHOLE cap''S union g''C, including source
+outer boundaries. Every old residual point uses real new source_contains/zero;
+every excised OPEN-foot point uses true cell INTERIOR. Keep source marks and
+ENTIRE matching-window overlap localization/smaller common collars. Do not claim
+relative compactness of this U from compact residuals alone; tube bases can be
+noncompact. A union or equality quotient alone is not a fully marked kinky handle.
 
-TASK has exact scalar/domain/case-by-case ownership/source-boundary and real
-consumer DAG. Do not redo actual window openness/range/inverse/closure, finite
-collar separation, original source models or nonlinear K. Global cover/isotopy/
-whole marked kinky-handle recognition/prescribed WHOLE Whitney framing/embedded
-Whitney/DET/infinite Casson/controlled shrinking/actual marked cancellation/
-SAME-W product/smoothing/full theorem remain incomplete. Independent major
-semantics PENDING. No percentages from local modules/declarations.
+TASK gives exact cell IsImage/native-axis/source-foot/actual-cover DAG and FOUR
+intended raw contracts; those NEW claims are UNPROVED. Do not redo current actual
+window range/inverse/closure, whole-tube localization, finite collar separation,
+old source models or nonlinear K. Exact marked global gluing/regular-neighborhood
+identification/prescribed WHOLE Whitney frame/embedded Whitney/DET/infinite
+Casson/controlled shrinking/actual marked2/3 cancellation/SAME-W product/smoothing/
+full theorem remain incomplete. Independent major semantic review pending.
+No percentages follow from local module/declaration counts.
 
 ## Runtime and gates
 

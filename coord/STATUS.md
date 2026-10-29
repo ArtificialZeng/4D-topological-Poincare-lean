@@ -1,3 +1,28 @@
+## 2026-10-29: actual ORIGINAL WHOLE-tube matching-window localization proved
+
+89f69fd92/83d39cc0a, source-integratedc6be6cde2/1e89b6091. SAME H/frame/complete
+native zero jets, new compact-residual tube bases/products/radii INSIDE OLD ones.
+Original exact source-boundary circles SUPPLY zero caller inclusion. ENTIRE new
+tube/cell overlaps lie in MATCHING OLD windows by actual joint-neighborhood and
+tube-image separation (ALL6 source cases). Smaller INNER same-map CLOSED collars
+wholly in NEW tubes intersect OLD windows, entire images disjoint and compact
+finite support, EMPTY case included. SAME old D/B/H/W/cell charts/radii/maps and
+ENTIRE original F/g witness/cap/d0/a/ledger, ONLY T/hT/w terminal/forget retained.
+ALL112/private0/generated19/closure95088/std3;43 suppliers,4 literal raw types.
+13 bound modules:11 zero-warning ALL proof/gate,2 immutable raw unused-W STYLE
+warnings explicitly retained; raw bytes unchanged. Independent major semantic
+review PENDING; full original theorem UNPROVED.
+
+NEXT CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD READY, raw scope NOT CREATED.
+Prove SAME actual cell ambient INTERIOR/open-foot recognition and new tube-images
+UNION actual cell interiors is an OPEN neighborhood of WHOLE original cap/g image,
+with no source-boundary loss. Task has precise original-source/chart consumer;
+no compiler/external author awaited, queues HELD and checkpoint preserved.
+Global exact marked gluing/WHOLE Whitney/DET/infinite Casson/actual marked2/3
+cancellation/SAME-W product/smoothing/full theorem remain incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL AMBIENT OPEN4D windows proved
 
 d5de48c78/88d4003d9, source-integrated8c3fba925/c87223a9b. SAME chosen chart/K/cuts,
