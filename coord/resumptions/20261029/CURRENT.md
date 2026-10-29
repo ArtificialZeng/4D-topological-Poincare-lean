@@ -259,9 +259,13 @@ and global neighborhood cover NOT yet supplied.
 
 `coord/lead/tasks/CX-ORIGINAL-RESIDUAL-TUBE-WINDOW-LOCALIZATION/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_residual_tube_window_localization.
-READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
-moduled5de48c78/88d4003d9 fully author-compiled/source-integrated. No current
-compiler or external author awaited; old queues held/checkpoint preserved.
+IN_PROGRESS exact direct-root task; raw4 frozenfe358698d/sourcecd35cd0e4.
+Actual generic SAME-family old-domain refinement and window ownership compiled;
+boundary caller/WHOLE-image localization currently compiling. Inner/root/gate
+PENDING. Prior completed
+moduled5de48c78/88d4003d9 remains fully author-compiled/source-integrated.
+Direct scoped proof/compilers active; no external author awaited, old queues held
+and immutable checkpoint preserved.
 
 TRUE next consumer: SAME free families/H/frames/complete zero jets and SAME old
 D/B/H/windows/cells/radii; refine actual residual tubes INSIDE OLD source products
