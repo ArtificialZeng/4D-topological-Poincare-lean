@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_half_model_positive_determinant/source/HalfModelPositiveMain.lean:40:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (expMap ∘ (fun z => ambientEquiv (τ (ambientEquiv.symm z))) ∘ logMap) y
+in the target expression
+  0 < LinearMap.det ↑(fderiv ℝ (fun z => expMap (ambientEquiv (τ (ambientEquiv.symm (logMap z))))) y)
+
+τ : Ambient → Ambient
+y : E4
+hy : 0 < y.ofLp 0
+hτ : DifferentiableAt ℝ τ (ambientEquiv.symm (logMap y))
+hPositive : 0 < LinearMap.det ↑(fderiv ℝ τ (ambientEquiv.symm (logMap y)))
+L : E4 →L[ℝ] E4 := ambientConjugate (fderiv ℝ τ (ambientEquiv.symm (logMap y)))
+hL : 0 < LinearMap.det ↑L
+hPhysical : HasFDerivAt (fun z => ambientEquiv (τ (ambientEquiv.symm z))) L (logMap y)
+hAll :
+  HasFDerivAt (expMap ∘ (fun z => ambientEquiv (τ (ambientEquiv.symm z))) ∘ logMap)
+    (axisScale (Real.exp ((ambientEquiv (τ (ambientEquiv.symm (logMap y)))).ofLp 0)) ∘SL L ∘SL axisScale (y.ofLp 0)⁻¹) y
+⊢ 0 < LinearMap.det ↑(fderiv ℝ (fun z => expMap (ambientEquiv (τ (ambientEquiv.symm (logMap z))))) y)
+'Poincare4D.ActualHalfModelPositiveDeterminant.halfModelCoordinatePositiveTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
