@@ -1,3 +1,17 @@
+# Latest generic SAME E/K isotopy result, original ledger still pending
+
+FootProductIsotopyMain-001 is officially source-bound compiled, zero warnings,
+std3. footProductIsotopyTarget_holds supplies the ACTUAL old E/K isotopy with
+all native/physical hypotheses discharged using native f8e3a8998 and physical
+262cd42ed. This is no longer merely a free analytic-field conditional assembler.
+Current uncompleted task is ALL6 same-original ledger/main/forget packaging and
+combined owned/raw/original closure gate; full theorem remains unproved.
+The unique provider additions are explicit in environment/SCOPED_SUPPLIERS.json;
+parent aliases/order retained. Prior leaf evidence below is historical, not
+current generic FootProductIsotopy incompleteness.
+
+---
+
 # Actual K zero-jet leaf, full isotopy still in progress
 
 First raw freeze358bfbc85, FootIsotopyTarget-001; actual zero-jet producer
