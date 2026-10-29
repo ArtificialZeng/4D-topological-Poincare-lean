@@ -16,7 +16,7 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`OriginalSameCapRealizedReadyTarget, `OriginalSameCapRealizedForgetTarget, `OriginalSameCapCompatibleCore, `OriginalSameCapRealizedReadyCore, `OriginalSameCapRealizedMain, `OriginalSameCapRealizedForget, `AuditOriginalSameCapRealized, `RealizedCutInsideOpenTarget, `RealizedCutInsideOpenCore, `AuditRealizedCutInsideOpen]
+  let owned : Array Name := #[`OriginalSameCapRealizedReadyTarget, `OriginalSameCapRealizedForgetTarget, `OriginalSameCapCompatibleCore, `OriginalSameCapRealizedReadyCore, `OriginalSameCapRealizedMain, `OriginalSameCapRealizedForget, `AuditOriginalSameCapRealized, `RealizedCutInsideOpenTarget, `RealizedCutInsideOpenCore, `CallerCutOriginalContextCheck, `AuditRealizedCutInsideOpen]
   let mut count := 0
   let mut privateCount := 0
   let mut generated := 0
@@ -37,17 +37,19 @@ run_cmd do
       liftIO <| IO.println s!"AUDIT {m} {n} {axs}"
   for m in owned do
     if moduleCounts.getD m 0 == 0 then throwError "Missing owned module {m}"
+  if env.header.moduleNames.contains `OriginalCompletionNativeInteriorChartsCompat then
+    throwError "Rejected wholesale alias was imported into original context"
   let oldConstant := `Poincare4D.ManifoldRelativeCompletion.mem_nativeInteriorChart_source
   let currentConstant := `Poincare4D.ActualNativeInteriorPair.nativeInteriorPoint
   let some oldIdx := env.getModuleIdxFor? oldConstant | throwError "Missing exact restored old chart constant"
   let some currentIdx := env.getModuleIdxFor? currentConstant | throwError "Current native chart constant was lost"
   let oldModule := env.header.moduleNames[oldIdx.toNat]!
   let currentModule := env.header.moduleNames[currentIdx.toNat]!
-  unless oldModule == `OriginalCompletionNativeInteriorChartsCompat do
+  unless oldModule == `CapPairingCompletionCharts do
     throwError "Old chart constant came from unexpected module {oldModule}"
   unless currentModule == `NativeInteriorCharts do
     throwError "Current chart provider was substituted: {currentModule}"
-  liftIO <| IO.println s!"ADDITIVE_ALIAS {oldConstant} {oldModule} PRESERVED {currentConstant} {currentModule}"
+  liftIO <| IO.println s!"EXISTING_COMPATIBLE_PROVIDER {oldConstant} {oldModule} PRESERVED {currentConstant} {currentModule}"
   let mut seen : Std.HashSet Name := {}
   let mut stack : Array Name := #[`Poincare4D.ActualOriginalSameCapCompatibleRealization.originalSameCapRealizedPairTarget_holds, `Poincare4D.ActualOriginalSameCapCompatibleRealization.originalSameCapRealizedPairForgetTarget_holds]
   while !stack.isEmpty do

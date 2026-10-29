@@ -84,8 +84,24 @@ v['upstream_legacy_warning_preserved']=True
 v['no_generic_CP2_redo']=True
 v['same_cap_not_asserted_same_old_global_normal_map']=True
 v['original_ambient_orientation_supplied']=False
-v['old_missing_constant_policy']='FAIL_CLOSED: repaired only through explicit disjoint-namespace original NativeInteriorCharts compatibility alias in actual caller leaf'
-v['caller_compatibility_metadata']=str(root.parent/'actual_realized_cut_caller_confinement/environment/compatibility_aliases.json')
-assert pathlib.Path(v['caller_compatibility_metadata']).exists()
+v['old_missing_constant_policy']='FAIL_CLOSED: reused byte-identical existing CapPairingCompletionCharts, preserved currentNative, rejected wholesale alias NOT imported'
+# The compatible existing module is checked directly; the rejected alias is not active.
+compat_scope=root.parent/'actual_compression_cap_pairing'
+compat=compat_scope/'source/CapPairingCompletionCharts.lean'
+receipt=compat_scope/'build/CapPairingCompletionCharts-001.json'
+record=json.loads(receipt.read_text())
+assert record['exit_code']==0
+assert hashof(compat)==record['source_sha256']==record['source_sha256_after']
+assert hashof(pathlib.Path(record['source_snapshot']))==record['source_snapshot_sha256']==record['source_sha256']
+assert hashof(pathlib.Path(record['log_path']))==record['log_sha256']
+assert hashof(pathlib.Path(record['olean_path']))==record['olean_sha256']
+assert hashof(pathlib.Path(record['environment_snapshot']))==record['environment_sha256']
+original=pathlib.Path('/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/manifold_relative_completion/source/NativeInteriorCharts.lean')
+assert compat.read_bytes()==original.read_bytes()
+first=next(pathlib.Path(p)/'CapPairingCompletionCharts.olean' for p in current['LEAN_PATH'].split(':') if (pathlib.Path(p)/'CapPairingCompletionCharts.olean').exists())
+assert first==pathlib.Path(record['olean_path'])
+assert 'EXISTING_COMPATIBLE_PROVIDER' in gate
+v['byte_identical_existing_completion_provider']=dict(module='CapPairingCompletionCharts',source_sha256=hashof(compat),receipt=str(receipt),object_sha256=record['olean_sha256'])
+v['rejected_wholesale_alias_loaded']=False
 (root/'VERIFICATION.json').write_text(json.dumps(v,indent=2)+'\n')
 print(v['all_owned'],len(final),'bound ZERO-warning modules',len(suppliers),'actual suppliers',len(targets),'literal targets')
