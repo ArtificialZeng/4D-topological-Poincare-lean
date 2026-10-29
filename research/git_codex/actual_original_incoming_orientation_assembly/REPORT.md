@@ -48,8 +48,10 @@ matches its compiled object bytes. Parent provider order and explicit old C3
 SmoothInverse alias are preserved; the rejected wholesale native alias is absent.
 Verification runs environment/verify_receipts.py and records VERIFICATION.json.
 
-A fresh independent bounded original semantic review is PENDING. Author kernel
-compilation and source integration do not count as independent acceptance.
+Fresh independent bounded original semantic review fa61ef0bf375f649c8feea17a30449241cec44be PASSES
+this exact delta, including all physical cases and actual original native
+composition. It is independent of all supplying authors and is distinct from
+kernel/source-bound acceptance; it does not accept the whole theorem.
 
 ## Remaining gaps and next consumer
 
