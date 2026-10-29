@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_isolation/source/BoundaryObstacleCore.lean:13:32: error: unexpected token '\'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_isolation/source/BoundaryObstacleCore.lean:11:65: error: unsolved goals
+case hCore
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : T2Space X
+cap g : ℂ → X
+C : Set ℂ
+δ : ℝ
+hδ : 0 < δ
+hcap : ContinuousOn cap disk
+hg : ContinuousOn g C
+hC : IsCompact C
+hclean : BoundarySelfClean cap
+hcircle : Disjoint (cap '' sphere 0 1) (g '' C)
+⊢ IsCompact (disk \ sorry)
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : T2Space X
+cap g : ℂ → X
+C : Set ℂ
+δ : ℝ
+hδ : 0 < δ
+hcap : ContinuousOn cap disk
+hg : ContinuousOn g C
+hC : IsCompact C
+hclean : BoundarySelfClean cap
+hcircle : Disjoint (cap '' sphere 0 1) (g '' C)
+hCore : IsCompact (disk \ sorry)
+⊢ IsCompact (actualBoundaryObstacle cap g C δ) ∧ Disjoint (cap '' sphere 0 1) (actualBoundaryObstacle cap g C δ)
+'Poincare4D.ActualOriginalMarkedBoundaryIsolation.boundaryObstacleTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
