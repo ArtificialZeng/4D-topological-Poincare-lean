@@ -1,0 +1,13 @@
+# SAME original cap full compatible packet and actual realized quotient in SAME U
+
+Root exclusive codex-desk/research/git_codex/actual_original_same_cap_compatible_realization. Consume completed original SDR7630eafa6/b74ad61a2, bounded review1e18ed22d, sourcea81aa1311. Preserve ENTIRE SAME F/g/d0/cap/a/all finite/collar/native/support/Cx/Cs/inner/SDR ledger. Original input ONLY T/hT/w; explicit previousReady adapter allowed, same-witness forget.
+
+Freeze precise original raw target BEFORE bodies. Append to retained ledger an actual chosen existing SupportedTwoStageSDR sdr, Pcap:IsolatedDoublePointPacket cap(closedBall01), Gcap:CompatiblePlumbingData cap(closedBall01)Pcap, and for EVERY positive caller rmax, actual aCut/rCut/ha and RealizedCut Gcap aCut rCut ha with positive rCut<min rmax Gcap.rho and ENTIRE realization range inside sdr's literal canonical supportedOpenUnion. Keep old choices; do not assert Gcap.H=D.capFamily.H or same Jc chart/normal frame/prescribed section.
+
+Reuse ALREADY PROVED finite_isolated_double_point_packet cap with current hcap/hcapInt/hcapT/hcapN/hself/hinv/hdouble. hClean with boundary_clean_pair_interior supplies hcenters of arbitrary chosen Pcap, using its actual selfPairs property. Reuse FULL ActualGlobalPlumbingPasting.exact_old_full_raw_target_holds (PlumbingPastingUniform, not CP1-only GlobalPlumbingMain) with actual compact/contractible unit disk, hcapRank and hcapInt. These are applications to THIS cap, not a new missing generic CP2 proof.
+
+Apply separately authored exact realizedCutInsideOpenTarget_holds to Gcap and the SAME sdr open U. sdr.domain_open and core_subset supply openness/cap''S containment; no orientation needed for this unsigned exact realized-cut output. Caller author exclusive actual_realized_cut_caller_confinement; do not edit or duplicate.
+
+Official source-bound Lean4.35/rawbeforeproducer/std3/owned safety/full actual closure/exactraw/source receipt gates, no routine full-library rebuild/hash. Retain explicit aliases and old failed evidence. Proof+handoff/sourceintegration, bounded independent milestone delta as appropriate. Commit ONLY own scope, no push.
+
+This does NOT prove the actual original ieSet oriented atlas, canonical oriented signedSwap normalization, standard finite kinky model homeomorphism or preferred/Whitney framing integer. Existing protected-beta prescribed/global producer and blockMC are proved; SAME-map input links remain explicit. No DET/infinite Casson/shrinking/actual2-3/same-W/full theorem claim. Preserve immutable checkpoint/WIP/held legacy queues. No sorry/admit/newmathaxiom/unsafe/hidden successful input/destructiveGit/publicpush/account-security/extraAPI.
