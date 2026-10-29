@@ -65,7 +65,7 @@ v = dict(status=m['status'],all_owned=f'ALL{g[1]}/private{g[2]}/generated{g[3]}/
          original_same_cap_compatible_realization_task_complete=True,
          whole_U_deformation_complete=True,prescribed_Whitney_frame_complete=False,
          infinite_Casson_complete=False,original_poincare_complete=False,
-         independent_parent_review='Parent original SDR PASS_WITH_SCOPE 1e18ed22d; this shallow same-cap application has author gate and bounded targeted inherited-cache diagnosis; no full-chain review claimed')
+         independent_parent_review='PASS_WITH_SCOPE 71d1488abe9452b033a6fe7b4157c3df1c8edac5: exact same-cap realization and concrete composable chart dependency repair; no full-chain acceptance')
 # Bind exactly the old factories actually reused, not a library-wide hash census.
 evidence=json.loads((root.parent/'spec_same_cap_compatible_bridge/EVIDENCE.json').read_text())
 fixed=[]
