@@ -1,3 +1,19 @@
+## 2026-10-29: actual ORIGINAL EVERY supported overlap supplied; all-time gluing next
+
+570993bfeb/dd88f31b07/source699897696. Actual caller and matching-window producers
+consumed; EVERY actual tube/cell point has correct cell/family and true original
+u/cut/w recovered by real larger-domain endpoint Injectivity. BOTH old endpoint
+radii respected, SAME entire original ledger/ONLY T/hT/w main/forget. ALL246/std3/
+closure96370;20 clean modules,28 suppliers/9 literal raws. Independent scoped
+review08de857997 PASS. Earlier finite-supported K parent57f6b3d553 also proved.
+Original theorem UNPROVED; no whole-time/whole-U/canonical handle/wholeframe claim.
+Current exact cross-compatibility parent in CURRENT; two actual nonconflicting
+authors ACKed, cross rawbe383b942 frozen and real first producer compile; inner
+raw in preparation, actual evidence recorded without equating ACK and execution.
+No old queue reactivation or total-percentage extrapolation; approximate52% kept.
+
+---
+
 ## 2026-10-29: ORIGINAL finite supported K tubes/collars supplied; true overlap active
 
 Proof57f6b3d553/handoffa7491878e/source7893ab9a5. ONLY original T/hT/w main and
