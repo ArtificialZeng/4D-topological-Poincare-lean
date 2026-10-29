@@ -322,7 +322,9 @@ semantics PENDING; no CW/retraction/regular-neighborhood/whole framing claim.
 CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION, exact contract
 `coord/lead/tasks/CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction.
-READY exact successor; raw scope NOT CREATED/COMPILED, actual producer not begun.
+IN_PROGRESS direct root; scope created, first PLANAR raw target frozeneecc574f7,
+official/std3 ZERO-warning. Actual radial geometry compiling. Other actual tube/
+original raw contracts not yet frozen and FULL original task unproved.
 Previous finite original source-image FULL4 provede7ebc8dfb/handoff6bc4e352d,
 source-integrated9bdde9825/f736d96a7. No compiler/external writer awaited; old
 CLI/GUI/DeepSeek queues HELD, WIP/providers/immutable checkpoint preserved.
