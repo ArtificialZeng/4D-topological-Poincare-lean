@@ -364,39 +364,54 @@ linearizations. ALL210/private0/generated38/closure95784/std3;21 final ZERO-warn
 bound modules,45 actual suppliers,8 literal raw predicates. Independent major
 semantics PENDING. This does NOT supply compatible whole-U collapse.
 
+40. FULL actual ORIGINAL identity-to-SAME-K foot isotopiesb5b661623/6b78e8bd1,
+sourceb292e9e09. Actual radial REAL normal gauge with retained shear and smooth
+plateaux, exact endpoints/fixed zeros; ONE uniform full-foot time/base/radius
+whole-product native/physical embeddings. True old residual annulus/closed
+collar control (NO full-foot residual inclusion). ALL6 same original packets,
+explicit native/physical/horizontal bridges, ONLY T/hT/w main/SAME-witness
+forget retain ENTIRE old ledger/P/hNative/hCross. ALL298/private0/generated47/
+closure95978/std3;28 ZERO-warning bound modules(12root+16supplier),48 actual
+suppliers,11 exact raws. Independent core3ae5d181746d and original delta42cf5cad2e06
+PASS_WITH_SCOPE; full-chain semantics/global/theorem incomplete. Old original
+K task LEAF_ONLY/unproved-original notes are historical, not current.
+
 ## Current actual root task
 
-ACTIVE CX-ORIGINAL-FULL-FOOT-PRODUCT-ISOTOPY. Read exact shared TASK.md/task.json.
-Exclusive root scope codex-desk/research/git_codex/actual_original_full_foot_product_isotopy
-CREATED; literal raw358bfbc85 compiled/frozen. Actual K zero-jet/star-ball leaf
-83257e39b compiled, LEAF_ONLY ALL87/std3 EXACT_RAW1. Root now directly compiles
-actual FootProductIsotopyMain specialization (not merely READY).
-Fresh explicitly user-authorized nonconflicting Codex suppliers REALLY ACKed,
-edited/compiled/committed: generic uniform room912a2fb1b, actual old-tube annular
-control7c5f5dd60, literal native K family/zero invertibilityf8e3a8998 and actual
-physical assembler262cd42ed. Supplied/consumer dependencies recorded in tasks.
-No successful physical/native certificate is left as an original input once root
-assembles these; the full original all-branch ledger/main/forget is NOT YET
-supplied. Do not count this leaf or generic suppliers as full K-task completion.
-Bounded independent cell/collar reviewd8acbf76b PASS_WITH_SCOPE; full-chain
-semantics still pending. Old legacy CLI/Claude/DeepSeek queues remain HELD;
-fresh scoped Codex work follows latest human all-agent leader authorization.
+NEXT CX-ORIGINAL-FINITE-SUPPORTED-K-ISOTOPY. Exact TASK.md/task.json in shared
+coord/lead/tasks/. Reserved root scope codex-desk/research/git_codex/
+actual_original_finite_supported_k_isotopy, RAW/SCOPE NOT YET CREATED. This round
+actually closed the full previous original K task, not merely dispatched READY.
+No external author awaited. Root must directly write/freeze/compile next parent.
 
-Precise next gap: local cell normal scaling is not old H vertical collapse off
-zero in SAME nonlinear K coordinates. Supply genuine smooth full-foot product
-isotopy identity->SAME K. Keep its actual source shear and REAL normal block
-E.normal(z)^-1 centerNormal(E), use compact expanded source room/radial gauge
-and existing full-zero-jet interpolation plus compact augmented IFT. No assumed
-GL2 path/isotopy/successful embedding or convexity of arbitrary old base.
-Only THEN build a supported GLOBAL tube reparametrization, prove full overlaps
-match and descend to whole-U deformation. Task details specify exact source/
-normal/caller/all-time original consumer; no fixed historical CLI assignments.
+Compiled/gated immediate suppliers: OPEN-time source-time complete jete0854d73b,
+global localized family37e3d9d0, actual compact source cutoff99d37a046,
+correctly tagged original source rooms6794893ca, finite CLOSED-support sum904d2c687,
+actual source-supported SAME K8b46e714f, actual BOTH-family aggregate3e58fb29a,
+actual compact residual physical roomd45621714. Exact producer/import/field data
+and proofs are in next TASK.md. The six fixed supported suppliers separately
+passed bounded semantic review292c1a2913; latest aggregate/room parent/original
+assembly is not included in that review. Do not redo these actual producers.
 
-Global compatible collapse/kinky-handle recognition, prescribed WHOLE Whitney
-frame/sign/winding, embedded Whitney/DET, infinite Casson/controlled shrinking,
-actual marked2/3 cancellation/SAME-W proper product/smoothing/full Poincare remain
-incomplete. Independent major semantics PENDING. No percentages inferred from
-local declaration counts/compilation. Immutable checkpoint/all WIP preserved.
+Root supplies actual original compact residuals from hResidual fields and source
+circle inclusion from hSource. Correct family is branchIsCap, not right-side:
+cap-self has TWO cap branches and g-self TWO opposing branches. Empty finite
+indices handled by positive default common radius. Record new H composed Xi
+native derivatives honestly, not old-frame/normal-jet equality or fake SAME-H
+SubcoreTube. Whole-collar K match must hold POINTWISE in actual new tube domain.
+
+Whole tube/cell overlap localization and whole-U deformation remain later.
+Retain a larger endpoint embedding when shrinking into matching K windows to
+prove actual inverse parameters; old wide windows need not survive every shrink.
+Vertical collapse alone may fix extra zeros outside original closed S/C, while
+the full residual-hole SDR moves INNER original-image zeros the cells fix.
+Later outer-only source clip and actual overlap proof are needed; neither old
+SDR is an automatic whole-original-image retraction. Details in next TASK.md.
+
+Global marked regular-neighborhood/kinky handle, prescribed WHOLE Whitney frame/
+signs/DET/infinite Casson/shrinking/actual2-3 cancellation/SAME-W proper product/
+full theorem remain incomplete. Latest human Codex leader/parallel authorization
+is active; legacy external queues stay held. Preserve all WIP/checkpoint/providers.
 
 ## Runtime and gates
 

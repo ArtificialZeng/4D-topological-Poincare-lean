@@ -1,3 +1,20 @@
+## 2026-10-29: original ALL6 K-foot isotopy task fully supplied and reviewed
+
+b5b661623/6b78e8bd1, sourceb292e9e09. Actual identity-to-SAME-K isotopy retains
+real shear/normal gauge, supplies uniform full-foot product embeddings and true
+old residual annular control, explicit native/physical bridges, ALL6 same old
+branch packets and original-only main/forget/ENTIRE old ledger. ALL298/private0/
+generated47/closure95978/std3;28 clean bound modules,48 suppliers,11 exact raws.
+Scoped independent core3ae5d181746d and original delta42cf5cad2e06 PASS. Not global
+supported/ambient or whole-U proof, not old-normal-jet equality, full theorem UNPROVED.
+Actual next finite-supported aggregate3e58fb29a and residual physical roomd45621714
+already compiled/gated, along with real source cutoffs/rooms/time/germ suppliers;
+root next exact original parent TASK in CURRENT, scope/raw not created. No old
+CLI queue revival or model merely dispatched as working. Previous52% estimate
+kept; no percentage extrapolation from local counts.
+
+---
+
 ## 2026-10-29: actual ORIGINAL cell collapse and strict thin-collar formula proved
 
 6047741b8/a2b82296a, source067cf5755. SAME original closed cells continuously
