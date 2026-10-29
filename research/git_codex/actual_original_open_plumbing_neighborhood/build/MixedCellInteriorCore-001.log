@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_open_plumbing_neighborhood/source/MixedCellInteriorCore.lean:20:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_open_plumbing_neighborhood/source/MixedCellInteriorCore.lean:68:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph.symm u)
+in the target expression
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (↑P.plumbing.normalForm.chart.symm.toPartialEquiv u) ∈
+    openPolydisk P.plumbing.radius
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+f g : ℂ → X
+S C : Set ℂ
+x y : ℂ
+q : X
+P : IsolatedMixedPlumbing f g S C x y q
+u : CoreReembedding.WhitneyGeneralPosition.Ambient
+hu : u ∈ openPolydisk P.plumbing.radius
+ht : u ∈ P.plumbing.normalForm.chart.target
+hs :
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph.symm u ∈
+    P.plumbing.normalForm.chart.toOpenPartialHomeomorph.source
+⊢ ↑P.plumbing.normalForm.chart.toPartialEquiv (↑P.plumbing.normalForm.chart.symm.toPartialEquiv u) ∈
+    openPolydisk P.plumbing.radius
+'Poincare4D.ActualOriginalOpenNeighborhood.mixedInteriorHomeomorph' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalOpenNeighborhood.closure_mixed_interior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
