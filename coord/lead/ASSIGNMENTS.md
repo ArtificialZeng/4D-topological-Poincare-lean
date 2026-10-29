@@ -1,3 +1,27 @@
+## 2026-10-29: actual ORIGINAL WHOLE-image OPEN neighborhood proved
+
+e0bc2c27c/6272a18bf, source-integrated05d819012/01a5c05c6. Actual AMBIENT cell
+interiors recognized by SAME native chart/Open polydisk Homeomorph; full ambient
+closure(interior)=old closed cell. WHOLE original source preimages are actual
+OPEN feet in ALL6 cases (BOTH self branches, absent family EMPTY). SAME selected
+refined tubes UNION actual cell INTERIORS is AMBIENT OPEN and covers WHOLE original
+cap/g image, including foot circles/outer source boundary. Actual old-domain/
+neighborhood/matching-window confinement, SAME L/D/B/H/W/maps/radii/full original
+F/g witness/cap/d0/a/ledger, ONLY T/hT/w terminal/forget retained. ALL109/private0/
+generated30/closure95161/std3;12 ZERO-warning source-bound modules,40 real
+suppliers,4 literal raw targets. Independent major semantic acceptance PENDING;
+full original theorem UNPROVED.
+
+NEXT CX-ORIGINAL-MARKED-PATCH-GLUING READY; raw scope NOT CREATED. Actual SAME
+H/cell-chart transition graphs on REAL overlaps, generated equivalence and
+quotient-topology Homeomorph onto actual U with pointwise original marks.
+Inner collar cell-INTERIOR uses t<0; t=0 is actual FRONTIER, no false t<=0 claim.
+No compiler/external writer awaited, legacy queues HELD/checkpoint preserved.
+Canonical kinky-handle/WHOLE prescribed framing/embedded Whitney/DET/infinite
+Casson/actual2-3 cancellation/SAME-W product/smoothing/theorem still incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL WHOLE-tube matching-window localization proved
 
 89f69fd92/83d39cc0a, source-integratedc6be6cde2/1e89b6091. SAME H/frame/complete

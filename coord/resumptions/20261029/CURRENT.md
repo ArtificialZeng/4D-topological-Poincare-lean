@@ -270,42 +270,56 @@ closure95088/std3,43 ACTUAL suppliers,4 literal frozen targets.13 bound modules:
 explicitly retained; raw bytes unchanged, no unrecognized warnings or errors.
 Independent major mathematical semantics PENDING; full theorem incomplete.
 
+33. Actual ORIGINAL AMBIENT OPEN neighborhood of WHOLE two-disk image
+ e0bc2c27c/6272a18bf, source-integrated05d819012/01a5c05c6. SAME-cell actual AMBIENT
+interior equals SAME chart-source preimage OPEN polydisk, literal chart/inverse
+Homeomorph and FULL ambient closure(interior)=old closed cell. Actual WHOLE cap/g
+source preimages equal OPEN feet in ALL6 cases, BOTH true self branches and
+absent other family EMPTY; no whole-source f=g mixed uniqueness shortcut. SAME
+refined tube images UNION actual cell INTERIORS is AMBIENT OPEN and covers WHOLE
+cap''S union g''C, including foot circles/outer source boundaries; actual old
+image/neighborhood confinement and whole matching-window overlaps retained.
+SAME L/D/B/H/W/cell charts/radii/maps/ENTIRE original F/g witness/cap/d0/a/ledger,
+ONLY T/hT/w MAIN/SAME-witness forget. Compact WHOLE image only under explicit
+compact-source/ContinuousOn implication, no compact closure(U) claim. ALL109/
+private0/generated30/closure95161/std3;12 ZERO-warning bound modules,40 ACTUAL
+suppliers,4 literal unchanged raw types. Independent major semantics PENDING;
+no canonical kinky-handle/WHOLE Whitney/DET/Casson/theorem completion claim.
+
 ## Current actual root task
 
-CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD, exact contract
-`coord/lead/tasks/CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_open_plumbing_neighborhood.
-IN_PROGRESS direct root; raw4 frozen5f03253b6/source70f3a864c. Actual ambient
-cell interior/Homeomorph/closure and full-source OPEN-foot recognition compiled;
-WHOLE-image OPEN-neighborhood and full original MAIN/forget compiled. Final
-owned/std3/actual proof-closure gate RUNNING; not yet submitted.
-Previous WHOLE-tube localization FULL4 proved89f69fd92/handoff83d39cc0a and
-source-integratedc6be6cde2/1e89b6091. No compiler/external author awaited; old
+CX-ORIGINAL-MARKED-PATCH-GLUING, exact contract
+`coord/lead/tasks/CX-ORIGINAL-MARKED-PATCH-GLUING/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_marked_patch_gluing.
+READY exact successor; raw scope NOT CREATED/COMPILED, actual producer not begun.
+Previous whole-image OPEN-neighborhood FULL4 provede0bc2c27c/handoff6272a18bf,
+source-integrated05d819012/01a5c05c6. No compiler/external writer awaited; old
 CLI/GUI/DeepSeek queues held, WIP/providers/immutable checkpoint preserved.
 
-TRUE next consumer: SAME actual original cell INTERIORS, literal old charts and
-radii, SAME selected refined tubes L.capRef/L.opposingRef, all old witnesses.
-Prove actual ambient cell interior = same chart-source preimage OPEN polydisk,
-true chart Homeomorph/closure and WHOLE original source preimages = literal open
-feet (BOTH self branches, empty absent source). Use actual old whole-source and
-native boundary data; do not assume successful original coverage.
+TRUE next consumer: SAME two actual tube product domains/H maps and SAME finite
+old cell OPEN polydisks/native inverse charts. Real overlap domain is tube points
+whose image lies in actual cell INTERIOR; transition is chart_j composed H.
+Prove exact patch open embeddings/images/cover and actual transition/inverse,
+then explicit GRAPH-generated tube-cell equivalence, proving (not defining)
+equivalence iff physical images equal using real separation/injectivity.
+Construct genuine quotient-topology Homeomorph onto LITERAL U with POINTWISE
+original source/zero/inner-collar marks and SAME old chosen records.
 
-Then actual refined tube images UNION all actual cell INTERIORS must be an
-AMBIENT OPEN neighborhood covering WHOLE cap''S union g''C, including source
-outer boundaries. Every old residual point uses real new source_contains/zero;
-every excised OPEN-foot point uses true cell INTERIOR. Keep source marks and
-ENTIRE matching-window overlap localization/smaller common collars. Do not claim
-relative compactness of this U from compact residuals alone; tube bases can be
-noncompact. A union or equality quotient alone is not a fully marked kinky handle.
+IMPORTANT: inner collar cell-INTERIOR side is t<0. At t=0 it is actual cell
+frontier, so OPEN cell patch is unavailable; preserve tube/frontier marking,
+do not claim t<=0 lies in cell interior. Keep both actual self-source orders.
+Do not define canonical model as U or physical-image-equality relation and call
+it standard kinky-handle recognition. Actual patch gluing is still different
+from canonical regular-neighborhood/whole prescribed-frame classification.
 
-TASK gives exact cell IsImage/native-axis/source-foot/actual-cover DAG and FOUR
-intended raw contracts; those NEW claims are UNPROVED. Do not redo current actual
-window range/inverse/closure, whole-tube localization, finite collar separation,
-old source models or nonlinear K. Exact marked global gluing/regular-neighborhood
-identification/prescribed WHOLE Whitney frame/embedded Whitney/DET/infinite
-Casson/controlled shrinking/actual marked2/3 cancellation/SAME-W product/smoothing/
-full theorem remain incomplete. Independent major semantic review pending.
-No percentages follow from local module/declaration counts.
+TASK gives exact four intended raw contracts/DAG; these NEW gluing claims remain
+UNPROVED. Do not redo completed ambient interior/open-foot/WHOLE-image cover,
+window localization, finite collars, original source models or nonlinear K.
+Canonical marked kinky-handle/regular-neighborhood recognition, prescribed WHOLE
+Whitney frame/sign/winding, embedded Whitney/DET, infinite Casson standardness/
+controlled shrinking, actual marked2/3 cancellation/SAME-W product/smoothing/
+full theorem remain incomplete. Independent major semantic review PENDING.
+No percentage follows from local modules/declarations or source integration.
 
 ## Runtime and gates
 
