@@ -202,32 +202,45 @@ ONLY T/hT/w terminal, SAME full F/g/cap/Jc/old ledger and forget. ALL152/private
 generated27/closure94672/std3;14 final clean modules,40 suppliers,4 literal targets.
 Independent major semantics PENDING. Not a global isotopy/physical cell intersection.
 
+28. Actual ORIGINAL fixed foot-cell/frontier and compact marked torus82c1fb39f/
+268efe113, source-integrated4dea16e6c/c2efcb68b. SAME P/chart/radius/N/F/H/E/K,
+positive STRICT closed normal cut, exact WHOLE physical cell preimage = old closed
+foot x closed normal disk, ACTUAL AMBIENT frontier preimage = original sphere x
+closed disk. Entire original Circle-marked solid torus is actual compact embedding,
+pointwise native chart/zero core and EXACT frontier/tube slice image. Actual
+uniform annular K-image lies in SAME OLD residual source tube; both inverse laws.
+ALL selected A/D/E/local-loop/K across all original branches, ONLY T/hT/w terminal
+and SAME-witness forget. ALL136/private0/generated31/closure94742/std3;12 final
+zero-warning modules,30 suppliers,4 frozen types. Independent semantics PENDING.
+These separately produced normal cuts do NOT yet give a common two-sided collar.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-FOOT-CELL-INTERSECTION/TASK.md`, exclusive scope
-codex-desk/research/git_codex/actual_original_foot_cell_intersection.
-READY exact direct-root task; raw scope NOT CREATED/COMPILED. No current compiler
-or external worker awaited; old queues held, immutable checkpoint preserved.
+`coord/lead/tasks/CX-ORIGINAL-ATTACHING-TWO-SIDED-COLLAR/TASK.md`, exclusive scope
+codex-desk/research/git_codex/actual_original_attaching_two_sided_collar.
+READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Current completed
+module82c1fb39f/268efe113 is fully author-compiled/source-integrated. No compiler or
+external author awaited; old queues held, immutable paused checkpoint preserved.
 
-TRUE next gap: after actual positive CLOSED normal cut delta<old K.radius, prove
-norm(Cw)<original P.radius even on closedBall0delta. SAME fixed physical plumbing
-cell preimage under H composed SAME K must be EXACT original closed source foot
-times closed normal disk; ACTUAL ambient frontier preimage must be original source
-sphere times closed normal disk. Construct actual compact marked solid torus
-embedding with pointwise original Circle parameter/chart/zero-core marks. Do not
-substitute an unproved parameter face for ambient frontier or rechoose P.radius.
+TRUE next consumer: preserve EVERY old selected P/E/K/physical cut Q and old
+residual overlap O. Produce eps>0 below original r and O.width, eta>0 below BOTH
+old normal cuts. The literal actual compact collar map is
+  (u,t,w) -> SAME H(K(center+(r+t)*u,w)),
+  u:Circle, t:Icc(-eps,eps), w:closedBall0eta.
+Prove ENTIRE actual source in old K-domain AND K-image in SAME old residual tube;
+actual embedding/compact range/inverse parameter recovery/pointwise chart/native
+and zero-core original marks. Use genuine norm r+t>0 and current physical
+preimage identities to show ACTUAL cell membership iff t<=0 and ACTUAL ambient
+frontier membership iff t=0. Preserve pointwise t=0 old marked torus via literal
+normal-subtype inclusion; every original branch and original-only terminal.
+These stronger compatible TWO-SIDED collar claims are NOT YET PROVED. TASK.md
+contains exact source-level DAG and radius/thickening constraints. Do not reprove
+already completed cell recognition/K/old residual overlap.
 
-Also produce an actual smaller explicit annular product whose ENTIRE K-image is
-inside SAME OLD residual tube domain, from old circle containment/K zero law and
-relative continuity/compactness. Shared H alone does not supply that domain fact.
-K can shear source base off zero; retain actual K(p), not a false fibrewise base
-identity. These physical intersection/frontier/old-tube claims are NOT YET PROVED.
-
-These local attachments do not supply a global cover/isotopy or full marked
-kinky-handle recognition. Prescribed WHOLE Whitney frame/embedded Whitney/DET,
-infinite Casson/controlled shrinking/actual marked cancellation/SAME-W product/
-smoothing/full theorem incomplete. Independent major semantics pending. No
-percentages from local declaration counts; do not redo completed inverse/product.
+Local collar is still not global cover/isotopy/marked kinky-handle recognition.
+Prescribed WHOLE Whitney frame, embedded Whitney/DET, infinite Casson/controlled
+shrinking, actual marked cancellation/SAME-W product/smoothing/full theorem
+incomplete. Independent major semantics pending. No percentages from local counts.
 
 ## Runtime and gates
 

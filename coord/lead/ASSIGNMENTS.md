@@ -1,3 +1,24 @@
+## 2026-10-29: actual ORIGINAL physical foot-cell/frontier/marked torus proved
+
+82c1fb39f/268efe113, source-integrated4dea16e6c/c2efcb68b. SAME P/radius/chart/F/H/
+E/K, strict CLOSED normal cut: exact whole physical-cell and ACTUAL AMBIENT-frontier
+preimages, entire compact original Circle-marked solid torus, native chart/zero
+core/EXACT frontier-slice range. Real whole annular K-image inside SAME OLD residual
+tube with both inverse laws, every original selected witness and ONLY T/hT/w
+terminal/SAME-witness forget. ALL136/private0/generated31/closure94742/std3;
+12 final zero-warning modules,30 real suppliers,4 literal raw types.
+Independent mathematical semantics PENDING; whole theorem incomplete.
+
+NEXT CX-ORIGINAL-ATTACHING-TWO-SIDED-COLLAR READY, raw scope not created. Choose
+normal cut below BOTH old cuts and prove SAME H(K(c+(r+t)u,w)) on entire compact
+Circle x Icc x CLOSED normal disk, ENTIRE image inside old residual tube, actual
+cell membership iff t<=0/ACTUAL ambient frontier iff t=0 and pointwise old torus
+mark. Not global cover/isotopy/WHOLE Whitney frame. No old external author/compiler
+awaited; legacy queues held/paused checkpoint unchanged. Full Whitney/DET/infinite
+Casson/actual cancellation/product/smoothing/original theorem still incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL nonlinear full-foot product proved
 
 42f10f1d7/22902bc75, source-integrated02725ccda/af66de097. SAME e/H normalized actual
