@@ -1,0 +1,147 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:31:4: error: Type mismatch
+  mixedCell_chart_mapsTo P
+has type
+  MapsTo (↑P.plumbing.normalForm.chart.toPartialEquiv) (mixedCell P) (closedPolydisk P.plumbing.radius)
+but is expected to have type
+  z ∈ mixedCell P → ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph z ∈ closedPolydisk P.plumbing.radius
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:39:76: error: unsolved goals
+case false
+r : ℝ
+hr : 0 < r
+v : ℂ × ℂ
+hn : ‖v.2‖ < r
+hclosed : v.2 ∈ closedBall 0 r
+hnot : v.2 ∉ sphere 0 r
+hFront : frontier (closedPolydisk r) = closedBall 0 r ×ˢ sphere 0 r ∪ sphere 0 r ×ˢ closedBall 0 r
+⊢ ‖v.1‖ ≤ r → ‖v.2‖ = r → ‖v.1‖ = r
+
+case true
+r : ℝ
+hr : 0 < r
+v : ℂ × ℂ
+hn : ‖v.2‖ < r
+hclosed : v.2 ∈ closedBall 0 r
+hnot : v.2 ∉ sphere 0 r
+hFront : frontier (closedPolydisk r) = closedBall 0 r ×ˢ sphere 0 r ∪ sphere 0 r ×ˢ closedBall 0 r
+⊢ ‖v.2‖ = r → ‖v.1‖ ≤ r → ‖v.1‖ = r
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:47:55: warning: This simp argument is unused:
+  hnot
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [outputNormalization, hFront, hclosed, mem_sphere_zero_iff_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:47:60: warning: This simp argument is unused:
+  mem_sphere_zero_iff_norm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [outputNormalization, hFront, hclosed, hnot]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:61:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (F.H (K.K p))
+in the target expression
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ closedPolydisk P.plumbing.radius
+
+case mp
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g d : ℂ → X
+A B S : Set ℂ
+x y center : ℂ
+q : X
+F : FullDiskNormalFamily d S
+right : Bool
+P : IsolatedMixedPlumbing f g A B x y q
+E :
+  FullFootNormalData F P.plumbing.normalForm.chart P.neighborhood center P.plumbing.radius P.plumbing.normalForm.radius
+    right
+K : FootProductReparam E
+L : StrictNormalCut E K
+p : ℂ × ℂ
+hp : p ∈ cutSource K L.delta
+hc : p ∈ F.H ∘ K.K ⁻¹' mixedCell P
+hcoord : ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ closedPolydisk P.plumbing.radius
+⊢ p ∈ closedBall center P.plumbing.radius ×ˢ closedBall 0 L.delta
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (F.H (K.K p))
+in the target expression
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ closedPolydisk P.plumbing.radius
+
+case mpr
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g d : ℂ → X
+A B S : Set ℂ
+x y center : ℂ
+q : X
+F : FullDiskNormalFamily d S
+right : Bool
+P : IsolatedMixedPlumbing f g A B x y q
+E :
+  FullFootNormalData F P.plumbing.normalForm.chart P.neighborhood center P.plumbing.radius P.plumbing.normalForm.radius
+    right
+K : FootProductReparam E
+L : StrictNormalCut E K
+p : ℂ × ℂ
+hp : p ∈ closedBall center P.plumbing.radius ×ˢ closedBall 0 L.delta
+hdom : p ∈ cutSource K L.delta
+⊢ ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ closedPolydisk P.plumbing.radius
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:78:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (F.H (K.K p))
+in the target expression
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ frontier (closedPolydisk P.plumbing.radius)
+
+case mp
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g d : ℂ → X
+A B S : Set ℂ
+x y center : ℂ
+q : X
+F : FullDiskNormalFamily d S
+right : Bool
+P : IsolatedMixedPlumbing f g A B x y q
+E :
+  FullFootNormalData F P.plumbing.normalForm.chart P.neighborhood center P.plumbing.radius P.plumbing.normalForm.radius
+    right
+K : FootProductReparam E
+L : StrictNormalCut E K
+p : ℂ × ℂ
+hp : p ∈ cutSource K L.delta
+hf : p ∈ F.H ∘ K.K ⁻¹' frontier (mixedCell P)
+hcoord :
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ frontier (closedPolydisk P.plumbing.radius)
+⊢ p ∈ sphere center P.plumbing.radius ×ˢ closedBall 0 L.delta
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_cell_intersection/source/FootCellChartCore.lean:86:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (F.H (K.K p))
+in the target expression
+  ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ frontier (closedPolydisk P.plumbing.radius)
+
+case mpr
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g d : ℂ → X
+A B S : Set ℂ
+x y center : ℂ
+q : X
+F : FullDiskNormalFamily d S
+right : Bool
+P : IsolatedMixedPlumbing f g A B x y q
+E :
+  FullFootNormalData F P.plumbing.normalForm.chart P.neighborhood center P.plumbing.radius P.plumbing.normalForm.radius
+    right
+K : FootProductReparam E
+L : StrictNormalCut E K
+p : ℂ × ℂ
+hp : p ∈ sphere center P.plumbing.radius ×ˢ closedBall 0 L.delta
+hdom : p ∈ cutSource K L.delta
+⊢ ↑P.plumbing.normalForm.chart.toOpenPartialHomeomorph (F.H (K.K p)) ∈ frontier (closedPolydisk P.plumbing.radius)
