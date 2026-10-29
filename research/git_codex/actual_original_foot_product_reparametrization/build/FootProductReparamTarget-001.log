@@ -1,0 +1,202 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_product_reparametrization/source/FootProductReparamTarget.lean:83:33: error: Tactic `assumption` failed
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+inverse : FootCoordinateInverse E
+base : Set ℂ
+base_open : IsOpen base
+foot_inside : closedBall center r ⊆ base
+base_subset : base ⊆ E.room.base
+radius : ℝ
+radius_pos : 0 < radius
+radius_lt : radius < E.room.normalRadius
+target_coverage :
+  MapsTo (standardFootProduct E) (base ×ˢ ball 0 radius) (actualAnnularCoordinate right e F.H '' footDomain E)
+K : ℂ × ℂ → ℂ × ℂ
+K_eq : ∀ (p : ℂ × ℂ), K p = ↑inverse.coordinates.symm.toPartialEquiv (standardFootProduct E p)
+K_maps : MapsTo K (base ×ˢ ball 0 radius) (footDomain E)
+smooth_K : ContDiffOn ℝ ∞ K (base ×ˢ ball 0 radius)
+native_smooth_K : ContMDiffOn (IPlane.prod IPlane) (IPlane.prod IPlane) ∞ K (base ×ˢ ball 0 radius)
+local_K : IsLocalDiffeomorphOn ICoord ICoord ∞ K (base ×ˢ ball 0 radius)
+open_embedding : IsOpenEmbedding fun p => K ↑p
+product_identity : ∀ p ∈ base ×ˢ ball 0 radius, actualAnnularCoordinate right e F.H (K p) = standardFootProduct E p
+zero : ∀ z ∈ base, K (z, 0) = (z, 0)
+ambient_zero : ∀ z ∈ base, F.H (K (z, 0)) = d z
+chart_product :
+  ∀ p ∈ base ×ˢ ball 0 radius,
+    ↑e.toPartialEquiv (F.H (K p)) = (outputNormalization right).symm (standardFootProduct E p)
+reverse_maps :
+  MapsTo (standardFootInverse E ∘ actualAnnularCoordinate right e F.H) (K '' base ×ˢ ball 0 radius)
+    (base ×ˢ ball 0 radius)
+reverse_left : ∀ p ∈ base ×ˢ ball 0 radius, standardFootInverse E (actualAnnularCoordinate right e F.H (K p)) = p
+reverse_right : ∀ p ∈ K '' base ×ˢ ball 0 radius, K (standardFootInverse E (actualAnnularCoordinate right e F.H p)) = p
+z : ℂ
+⊢ z ∈ base
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_product_reparametrization/source/FootProductReparamTarget.lean:86:31: error: Tactic `assumption` failed
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+inverse : FootCoordinateInverse E
+base : Set ℂ
+base_open : IsOpen base
+foot_inside : closedBall center r ⊆ base
+base_subset : base ⊆ E.room.base
+radius : ℝ
+radius_pos : 0 < radius
+radius_lt : radius < E.room.normalRadius
+target_coverage :
+  MapsTo (standardFootProduct E) (base ×ˢ ball 0 radius) (actualAnnularCoordinate right e F.H '' footDomain E)
+K : ℂ × ℂ → ℂ × ℂ
+K_eq : ∀ (p : ℂ × ℂ), K p = ↑inverse.coordinates.symm.toPartialEquiv (standardFootProduct E p)
+K_maps : MapsTo K (base ×ˢ ball 0 radius) (footDomain E)
+smooth_K : ContDiffOn ℝ ∞ K (base ×ˢ ball 0 radius)
+native_smooth_K : ContMDiffOn (IPlane.prod IPlane) (IPlane.prod IPlane) ∞ K (base ×ˢ ball 0 radius)
+local_K : IsLocalDiffeomorphOn ICoord ICoord ∞ K (base ×ˢ ball 0 radius)
+open_embedding : IsOpenEmbedding fun p => K ↑p
+product_identity : ∀ p ∈ base ×ˢ ball 0 radius, actualAnnularCoordinate right e F.H (K p) = standardFootProduct E p
+zero : ∀ z ∈ base, K (z, 0) = (z, 0)
+ambient_zero : ∀ z ∈ base, F.H (K (z, 0)) = d z
+chart_product :
+  ∀ p ∈ base ×ˢ ball 0 radius,
+    ↑e.toPartialEquiv (F.H (K p)) = (outputNormalization right).symm (standardFootProduct E p)
+reverse_maps :
+  MapsTo (standardFootInverse E ∘ actualAnnularCoordinate right e F.H) (K '' base ×ˢ ball 0 radius)
+    (base ×ˢ ball 0 radius)
+reverse_left : ∀ p ∈ base ×ˢ ball 0 radius, standardFootInverse E (actualAnnularCoordinate right e F.H (K p)) = p
+reverse_right : ∀ p ∈ K '' base ×ˢ ball 0 radius, K (standardFootInverse E (actualAnnularCoordinate right e F.H p)) = p
+zero_derivative : ∀ z ∈ base, fderiv ℝ K (z, 0) = ↑(E.derivative ⟨z, ⋯⟩).symm ∘SL standardFootLinear E
+z w : ℂ
+⊢ z ∈ base
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_product_reparametrization/source/FootProductReparamTarget.lean:95:65: error: Tactic `assumption` failed
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+inverse : FootCoordinateInverse E
+base : Set ℂ
+base_open : IsOpen base
+foot_inside : closedBall center r ⊆ base
+base_subset : base ⊆ E.room.base
+radius : ℝ
+radius_pos : 0 < radius
+radius_lt : radius < E.room.normalRadius
+target_coverage :
+  MapsTo (standardFootProduct E) (base ×ˢ ball 0 radius) (actualAnnularCoordinate right e F.H '' footDomain E)
+K : ℂ × ℂ → ℂ × ℂ
+K_eq : ∀ (p : ℂ × ℂ), K p = ↑inverse.coordinates.symm.toPartialEquiv (standardFootProduct E p)
+K_maps : MapsTo K (base ×ˢ ball 0 radius) (footDomain E)
+smooth_K : ContDiffOn ℝ ∞ K (base ×ˢ ball 0 radius)
+native_smooth_K : ContMDiffOn (IPlane.prod IPlane) (IPlane.prod IPlane) ∞ K (base ×ˢ ball 0 radius)
+local_K : IsLocalDiffeomorphOn ICoord ICoord ∞ K (base ×ˢ ball 0 radius)
+open_embedding : IsOpenEmbedding fun p => K ↑p
+product_identity : ∀ p ∈ base ×ˢ ball 0 radius, actualAnnularCoordinate right e F.H (K p) = standardFootProduct E p
+zero : ∀ z ∈ base, K (z, 0) = (z, 0)
+ambient_zero : ∀ z ∈ base, F.H (K (z, 0)) = d z
+chart_product :
+  ∀ p ∈ base ×ˢ ball 0 radius,
+    ↑e.toPartialEquiv (F.H (K p)) = (outputNormalization right).symm (standardFootProduct E p)
+reverse_maps :
+  MapsTo (standardFootInverse E ∘ actualAnnularCoordinate right e F.H) (K '' base ×ˢ ball 0 radius)
+    (base ×ˢ ball 0 radius)
+reverse_left : ∀ p ∈ base ×ˢ ball 0 radius, standardFootInverse E (actualAnnularCoordinate right e F.H (K p)) = p
+reverse_right : ∀ p ∈ K '' base ×ˢ ball 0 radius, K (standardFootInverse E (actualAnnularCoordinate right e F.H p)) = p
+zero_derivative : ∀ z ∈ base, fderiv ℝ K (z, 0) = ↑(E.derivative ⟨z, ⋯⟩).symm ∘SL standardFootLinear E
+native_normal : ∀ z ∈ base, ∀ (w : ℂ), ((mfderiv% K (z, 0)) (0, w)).2 = (E.normal ⟨z, ⋯⟩).symm ((centerNormal E) w)
+z : ℂ
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hTan : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+w : ℂ
+⊢ z ∈ base
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_foot_product_reparametrization/source/FootProductReparamTarget.lean:97:33: error: Tactic `assumption` failed
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+inverse : FootCoordinateInverse E
+base : Set ℂ
+base_open : IsOpen base
+foot_inside : closedBall center r ⊆ base
+base_subset : base ⊆ E.room.base
+radius : ℝ
+radius_pos : 0 < radius
+radius_lt : radius < E.room.normalRadius
+target_coverage :
+  MapsTo (standardFootProduct E) (base ×ˢ ball 0 radius) (actualAnnularCoordinate right e F.H '' footDomain E)
+K : ℂ × ℂ → ℂ × ℂ
+K_eq : ∀ (p : ℂ × ℂ), K p = ↑inverse.coordinates.symm.toPartialEquiv (standardFootProduct E p)
+K_maps : MapsTo K (base ×ˢ ball 0 radius) (footDomain E)
+smooth_K : ContDiffOn ℝ ∞ K (base ×ˢ ball 0 radius)
+native_smooth_K : ContMDiffOn (IPlane.prod IPlane) (IPlane.prod IPlane) ∞ K (base ×ˢ ball 0 radius)
+local_K : IsLocalDiffeomorphOn ICoord ICoord ∞ K (base ×ˢ ball 0 radius)
+open_embedding : IsOpenEmbedding fun p => K ↑p
+product_identity : ∀ p ∈ base ×ˢ ball 0 radius, actualAnnularCoordinate right e F.H (K p) = standardFootProduct E p
+zero : ∀ z ∈ base, K (z, 0) = (z, 0)
+ambient_zero : ∀ z ∈ base, F.H (K (z, 0)) = d z
+chart_product :
+  ∀ p ∈ base ×ˢ ball 0 radius,
+    ↑e.toPartialEquiv (F.H (K p)) = (outputNormalization right).symm (standardFootProduct E p)
+reverse_maps :
+  MapsTo (standardFootInverse E ∘ actualAnnularCoordinate right e F.H) (K '' base ×ˢ ball 0 radius)
+    (base ×ˢ ball 0 radius)
+reverse_left : ∀ p ∈ base ×ˢ ball 0 radius, standardFootInverse E (actualAnnularCoordinate right e F.H (K p)) = p
+reverse_right : ∀ p ∈ K '' base ×ˢ ball 0 radius, K (standardFootInverse E (actualAnnularCoordinate right e F.H p)) = p
+zero_derivative : ∀ z ∈ base, fderiv ℝ K (z, 0) = ↑(E.derivative ⟨z, ⋯⟩).symm ∘SL standardFootLinear E
+native_normal : ∀ z ∈ base, ∀ (w : ℂ), ((mfderiv% K (z, 0)) (0, w)).2 = (E.normal ⟨z, ⋯⟩).symm ((centerNormal E) w)
+z : ℂ
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hTan : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+w : ℂ
+⊢ z ∈ base
+'Poincare4D.ActualOriginalFootProduct.footCoordinateInverseTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalFootProduct.footProductReparamTarget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
