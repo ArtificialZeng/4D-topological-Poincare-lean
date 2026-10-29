@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_disjoint_attaching_collars/source/OriginalBranchGeometryCore.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(CollarBundle.P ?B).plumbing.normalForm.chart.toPartialEquiv (bundleCore ?B ?u)
+in the target expression
+  (fun z => ↑(branchBundle D i B).P.plumbing.normalForm.chart.toPartialEquiv z) (bundleCore (branchBundle D i B) u) =
+    axisValue i.2 (↑(cellRadius J i.1) * ↑u)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+i : BranchIndex cap g S C
+B : BranchPacket D i
+u : Circle
+⊢ (fun z => ↑(branchBundle D i B).P.plumbing.normalForm.chart.toPartialEquiv z) (bundleCore (branchBundle D i B) u) =
+    axisValue i.2 (↑(cellRadius J i.1) * ↑u)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑u
