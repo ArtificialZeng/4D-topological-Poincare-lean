@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_k_isotopy_native_zero_jet/source/KTriangularJetCore.lean:23:43: error: Type mismatch
+  congrArg Prod.snd hpq
+has type
+  ((triangularJet A B) p).2 = ((triangularJet A B) q).2
+but is expected to have type
+  b p.2 = b q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_k_isotopy_native_zero_jet/source/KTriangularJetCore.lean:50:56: error: unsolved goals
+case hr
+A : ℂ × ℂ → ℂ →L[ℝ] ℂ
+z : ℂ
+hA : DifferentiableAt ℝ A (z, 0)
+h :
+  HasFDerivAt (fun y => (A y) y.2) (A (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ + (fderiv ℝ A (z, 0)).flip (z, 0).2)
+    (z, 0)
+p : ℂ
+⊢ ((A (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ + (fderiv ℝ A (z, 0)).flip 0) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) p =
+    ((A (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_k_isotopy_native_zero_jet/source/KTriangularJetCore.lean:76:4: error: Type mismatch
+  ContDiffAt.differentiableAt (ContDiffAt.comp (z, 0) ?m.473 (ContDiff.contDiffAt hrad)) ?m.496
+has type
+  DifferentiableAt ℝ (?m.467 ∘ fun p => radialSource center t p.1) (z, 0)
+but is expected to have type
+  DifferentiableAt ℝ (fun p => kNormal K.K (radialSource center t p.1)) (z, 0)
+'Poincare4D.ActualKIsotopyNativeZeroJet.k_isotopy_early_zero_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualKIsotopyNativeZeroJet.k_radial_normal_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

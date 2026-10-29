@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_k_isotopy_native_zero_jet/source/KTriangularJetCore.lean:24:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑b
+in the target expression
+  b p.2 = b q.2
+
+A B : ℂ →L[ℝ] ℂ
+b : ℂ ≃L[ℝ] ℂ
+hb : ↑b = B
+p q : ℂ × ℂ
+hpq : (triangularJet A B) p = (triangularJet A B) q
+⊢ b p.2 = b q.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_k_isotopy_native_zero_jet/source/KTriangularJetCore.lean:83:4: error: Type mismatch
+  ContDiffAt.differentiableAt (ContDiffAt.comp (z, 0) ?m.498 (ContDiff.contDiffAt hrad)) ?m.521
+has type
+  DifferentiableAt ℝ (?m.492 ∘ fun p => radialSource center t p.1) (z, 0)
+but is expected to have type
+  DifferentiableAt ℝ (fun p => kNormal K.K (radialSource center t p.1)) (z, 0)
+'Poincare4D.ActualKIsotopyNativeZeroJet.k_isotopy_early_zero_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualKIsotopyNativeZeroJet.k_radial_normal_invertible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
