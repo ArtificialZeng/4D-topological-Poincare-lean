@@ -1,6 +1,6 @@
 # Original finite supported K tube and exact endpoint collars
 
-AUTHOR VALIDATED. The original Poincare theorem is UNPROVED. Bounded parent semantic delta is recorded separately; prior actual aggregate/physical supplier review eafb2a849 is PASS_WITH_SCOPE, not full-chain acceptance.
+AUTHOR VALIDATED. The original Poincare theorem is UNPROVED. Bounded independent parent delta1566ff32e53db105551be3f3dcfcaf2354179490 is PASS_WITH_SCOPE with no material defect. Prior actual aggregate/physical supplier review eafb2a849 is also PASS_WITH_SCOPE. Neither is full-chain acceptance.
 
 ## Actual result
 
