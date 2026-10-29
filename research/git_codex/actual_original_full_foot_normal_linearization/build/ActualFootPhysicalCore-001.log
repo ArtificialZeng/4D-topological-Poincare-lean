@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:20:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeNormalLinearization.physical_foot_smooth`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:25:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeNormalLinearization.physical_foot_in`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:26:45: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:38:51: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (↑e.toPartialEquiv (F.H (z, 0)))
+in the target expression
+  ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (F.H (z, 0))) = d z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+K :
+  UniformNativeLinearization (actualAnnularCoordinate right e F.H) center E.room.base E.room.normalRadius
+    (closedBall center r) (nativeFootCaller E)
+t : ℝ
+ht : t ∈ K.time
+z : ℂ
+hz : z ∈ K.base
+hb : z ∈ E.room.base
+hp : (z, 0) ∈ E.room.base ×ˢ ball 0 E.room.normalRadius
+⊢ ↑e.symm.toPartialEquiv (↑e.toPartialEquiv (F.H (z, 0))) = d z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:41:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeNormalLinearization.physical_foot_one`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/ActualFootPhysicalCore.lean:50:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeNormalLinearization.physical_foot_embedding`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualNativeNormalLinearization.physical_foot_embedding' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

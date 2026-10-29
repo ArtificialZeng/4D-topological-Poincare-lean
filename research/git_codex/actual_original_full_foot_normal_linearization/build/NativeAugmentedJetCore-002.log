@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeAugmentedJetCore.lean:31:2: error: 'change' tactic failed, pattern
+  (1 - t) • (fderiv ℝ Phi (z, 0)) v.2 + -v.1 • nativeLinear Phi center (z, 0) +
+      (t • (fderiv ℝ Phi (z, 0)) v.2 + v.1 • Phi (z, 0)) =
+    (fderiv ℝ Phi (z, 0)) v.2
+is not definitionally equal to target
+  ((1 - (t, z, 0).1) • fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ) +
+          (0 - ContinuousLinearMap.fst ℝ ℝ (ℂ × ℂ)).smulRight ((nativeLinear Phi center ∘ Prod.snd) (t, z, 0)) +
+        ((t, z, 0).1 • fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ) +
+          (ContinuousLinearMap.fst ℝ ℝ (ℂ × ℂ)).smulRight ((Phi ∘ Prod.snd) (t, z, 0))))
+      v =
+    (fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ)) v
+'Poincare4D.ActualNativeNormalLinearization.augmented_zero_hasFDeriv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
