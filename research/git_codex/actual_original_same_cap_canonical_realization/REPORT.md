@@ -72,9 +72,10 @@ No limit was raised, counter reset, target weakened, or unsafe bypass introduced
 Future authors should use this logical prefix transport when merely dropping
 an appended field instead of expanding the entire old ledger again.
 
-Independent bounded original consumer delta is pending this author checkpoint;
-its final source hashes must bind this proof commit. Kernel/source integration
-and independent semantic acceptance remain distinguished.
+Independent bounded original consumer delta b506cc5720c3cb124475884015aa8709c1e0753e PASSES this exact
+application, with all8 final root source hashes bound to author proof
+3809b71de1f06ed5766a6878dcdf9af469002a73. Kernel/source integration and
+independent semantic acceptance remain separate checks; no full-chain acceptance.
 
 ## Honest remaining gaps and next consumer
 
