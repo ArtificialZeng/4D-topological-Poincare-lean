@@ -152,35 +152,36 @@ retained. ALL110/private0/generated17/closure94263/std3;9 final clean modules,
 19 actual suppliers,4 literal targets. Independent major mathematical semantics
 pending. Free normal frame, NOT prescribed Whitney frame or local-plumbing match.
 
+24. Actual ORIGINAL SAME-H/SAME-chart annular4D overlaps6d7946706/f195eb73a,
+source-integrated66de88fe2/9dfb7beb3. Positive widths/radii per entire original
+circle, WHOLE product lies in SAME tube/chart/neighborhood; actual native smooth
+local diffeomorphisms and OPEN EMBEDDING, original pointwise zero-normal marking
+on ENTIRE OPEN annulus. ALL mixed/cap-self/g-self branches use SAME chosen H,
+free frame, local model/radius and full original F/g/cap/d0/a/Q/r/Qc/J/Jc/D ledger.
+ONLY original T/hT/w. ALL62/private0/generated16/closure94310/std3;9 final clean
+modules,23 actual suppliers,4 literal raw targets. Independent major semantics
+pending. Not yet normal derivative matching/sign/winding/prescribed Whitney frame.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-PLUMBING-OVERLAP/TASK.md`, next exclusive
-direct desktop scope codex-desk/research/git_codex/actual_original_residual_plumbing_overlap.
-IN_PROGRESS:4 raw predicates/2 modules compiled/frozen9ed9b14c0. Actual annular
-chart-room/left-right/original circle supply and complete adapters written;
-official dependent proof builds active, no external worker awaited. Last original tube producer is FULL proved, not merely a generic leaf.
+`coord/lead/tasks/CX-ORIGINAL-ANNULAR-NORMAL-TRANSITION/TASK.md`, exclusive direct
+scope codex-desk/research/git_codex/actual_original_annular_normal_transition.
+READY exact task, scope/raw not yet created or compiled. Desktop root continues
+actual proof; no external worker awaited, old queues held.
 
-TRUE next gap: actual SAME tube H/frame and SAME local plumbing chart must have
-uniform ANNULAR4D overlap at every ORIGINAL source boundary circle. Left/right
-generic producers: positive source width/normal radius, whole product inside
-actual chart room, actual native smooth transition/local diffeomorphisms/open
-embedding, original zero-normal formula on ENTIRE annulus. Original consumer
-supplies circle subset SAME residual from actual earlier source-boundary equality,
-all mixed and both cap/g self branches with SAME chosen family/tube/model/radius.
+TRUE next gap: actual REAL GL2 normal derivative/inverse/continuous circle loop
+of SAME annular transition, actual chain rule/native quotient comparison to SAME
+tube frame/complete NormalJet and actual local-chart normal directions. RIGHT
+output swap explicit, original source/branch marking unchanged. Horizontal column
+comes by differentiating proven equality on ENTIRE OPEN source annulus; no assumed
+complex-linearity/det sign/zero winding/zero framing obstruction. Reuse existing
+actual_normal_transition/source/NormalTransition.lean quotient algebra. Preserve
+SAME original full F/g/cap and chosen Jc/D/annular records in original adapter.
 
-Do NOT infer within-self branch set interiors from mere closed-foot inclusion.
-Use actual DoublePointNormalForm.left_axis/right_axis on OPEN radius ball and
-LocalPlumbing.radius_lt, which genuinely extend original parameterization across
-the circle without such an assumption. Supplier read in codex-3 normal-form
-DoublePointTarget and codex-desk actual_double_point_plumbing DoublePointPlumbingTarget.
-Existing validated providers uniquely resolve old native/chart modules; preserve
-aliases/no path substitution. No redo of source embedding/boundary/tube producers.
-
-This is FREE coordinate overlap, not prescribed normal derivative/sign/zero
-winding or global marked kinky-handle recognition. Prescribed frame/Whitney/DET/
-infinite Casson/actual marked cancellation/SAME-W product/smoothing/full theorem
-incomplete. Independent major semantics pending; no project percentage from
-local declaration/module counts.
+Free GL2 transition is not prescribed Whitney framing/global kinky-handle
+recognition. Prescribed frame/Whitney/DET/infinite Casson/actual marked
+cancellation/SAME-W product/smoothing/full theorem incomplete. Independent major
+semantics pending; no project percentage from local declaration/module counts.
 
 ## Runtime and gates
 
