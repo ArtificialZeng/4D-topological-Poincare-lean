@@ -1,0 +1,22 @@
+import BoundaryRefinementMain
+import OriginalBoundaryIsolationMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalMarkedBoundaryIsolation
+open ActualMarkedBoundaryRefinement ActualOriginalBoundaryIsolationAssembly
+
+theorem originalBoundaryIsolationFromReadyTarget_holds : originalBoundaryIsolationFromReadyTarget :=
+  originalBoundaryIsolationFromReady_of_refinement markedBoundaryRefinementTarget_holds
+
+theorem originalBoundaryIsolationPairTarget_holds : originalBoundaryIsolationPairTarget :=
+  originalBoundaryIsolationPair_of_refinement markedBoundaryRefinementTarget_holds
+
+theorem originalBoundaryIsolationForgetTarget_holds : originalBoundaryIsolationForgetTarget :=
+  originalBoundaryIsolationForget
+
+theorem originalBoundaryIsolationPairForgetTarget_holds : originalBoundaryIsolationPairForgetTarget :=
+  originalBoundaryIsolationPairForget
+
+end Poincare4D.ActualOriginalMarkedBoundaryIsolation
+#print axioms Poincare4D.ActualOriginalMarkedBoundaryIsolation.originalBoundaryIsolationPairTarget_holds
