@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:20:37: error: Application type mismatch: The argument
+  hasFDerivAt_prodMk_left z 0
+has type
+  HasFDerivAt (fun e => (e, 0)) (ContinuousLinearMap.inl ?m.180 ℂ ℂ) z
+but is expected to have type
+  HasFDerivAt ?m.175 ?m.176 z
+in the application
+  HasFDerivAt.comp z ?m.179 (hasFDerivAt_prodMk_left z 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:32:64: error: Application type mismatch: The argument
+  hasFDerivAt_fst
+has type
+  HasFDerivAt Prod.fst (ContinuousLinearMap.fst ?m.152 ?m.154 ?m.157) ?m.160
+but is expected to have type
+  HasFDerivAt ?m.143 ?m.144 (z, 0)
+in the application
+  HasFDerivAt.comp (z, 0) ?m.151 hasFDerivAt_fst
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:65:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?r • ?x + ?s • ?x
+in the target expression
+  (1 - t) • fderiv ℝ Phi (z, 0) + t • fderiv ℝ Phi (z, 0) = fderiv ℝ Phi (z, 0)
+
+Phi : ℂ × ℂ → ℂ × ℂ
+center : ℂ
+O : Set ℂ
+rho : ℝ
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Phi (O ×ˢ ball 0 rho)
+htrace : ∀ z ∈ O, Phi (z, 0) = nativeAxis center z
+t : ℝ
+z : ℂ
+hz : z ∈ O
+hp : (z, 0) ∈ O ×ˢ ball 0 rho
+hPhi : DifferentiableAt ℝ Phi (z, 0)
+hlin : HasFDerivAt (nativeLinear Phi center) (fderiv ℝ Phi (z, 0)) (z, 0)
+h :
+  HasFDerivAt ((1 - t) • nativeLinear Phi center + t • Phi) ((1 - t) • fderiv ℝ Phi (z, 0) + t • fderiv ℝ Phi (z, 0))
+    (z, 0)
+⊢ (1 - t) • fderiv ℝ Phi (z, 0) + t • fderiv ℝ Phi (z, 0) = fderiv ℝ Phi (z, 0)
+'Poincare4D.ActualNativeNormalLinearization.native_interpolation_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

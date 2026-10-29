@@ -1,0 +1,101 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/UniformNativeRoomCore.lean:56:42: error: Application type mismatch: The argument
+  center
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  (fun a => ?m.534 - a) ?m.535 = (fun a => ?m.534 - a) ?m.536
+of sort `Prop` in the application
+  sub_right_injective center
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/UniformNativeRoomCore.lean:96:71: error: Application type mismatch: The argument
+  hp.right
+has type
+  p.2 ∈ ball 0 rad
+but is expected to have type
+  ?m.1229.2 ∈ ball 0 (min eps ?m.1248)
+in the application
+  ball_subset_ball (min_le_left eps ?m.1248) hp.right
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/UniformNativeRoomCore.lean:111:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun p => nativeInterpolation Phi ?m.1510 (?m.1514.1, p)) ?m.1514.2
+in the target expression
+  (fderiv ℝ (fun q => nativeInterpolation Phi center (t, q)) p).IsInvertible
+
+Phi : ℂ × ℂ → ℂ × ℂ
+center : ℂ
+O : Set ℂ
+rho : ℝ
+S : Set ℂ
+V : Set (ℂ × ℂ)
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Phi (O ×ˢ ball 0 rho)
+htrace : ∀ z ∈ O, Phi (z, 0) = nativeAxis center z
+hInv : ∀ z ∈ O, (fderiv ℝ Phi (z, 0)).IsInvertible
+hS : IsCompact S
+hSO : S ⊆ O
+hV : IsOpen V
+hAV : nativeAxis center '' S ⊆ V
+T : Set (ℝ × ℂ × ℂ) := univ ×ˢ O ×ˢ ball 0 rho
+hT : IsOpen T
+hPsi : ContDiffOn ℝ ∞ (nativeInterpolation Phi center) (univ ×ˢ O ×ˢ ball 0 rho)
+hAug : ContDiffOn ℝ ∞ (augmentedInterpolation Phi center) (univ ×ˢ O ×ˢ ball 0 rho)
+K : Set (ℝ × ℂ × ℂ) := Icc 0 1 ×ˢ S ×ˢ {0}
+hK : IsCompact K
+hKT : K ⊆ T
+hKLocal : ∀ q ∈ K, ∃ A ∈ 𝓝 q, InjOn (augmentedInterpolation Phi center) A
+hKinj : InjOn (augmentedInterpolation Phi center) K
+Ui : Set (ℝ × ℂ × ℂ)
+hUi : IsOpen Ui
+hKUi : K ⊆ Ui
+hUinj : InjOn (augmentedInterpolation Phi center) Ui
+Di : Set (ℝ × ℂ × ℂ) := T ∩ nativeSliceDerivative Phi center ⁻¹' {L | L.IsInvertible}
+hDi : IsOpen Di
+Av : Set (ℝ × ℂ × ℂ) := T ∩ nativeInterpolation Phi center ⁻¹' V
+hAv : IsOpen Av
+Q : Set (ℝ × ℂ × ℂ) := Ui ∩ T ∩ Di ∩ Av
+hQ : IsOpen Q
+hKQ : K ⊆ Q
+assoc : (ℝ × ℂ) × ℂ → ℝ × ℂ × ℂ := fun p => (p.1.1, p.1.2, p.2)
+ha : Continuous assoc
+hRect : (Icc 0 1 ×ˢ S) ×ˢ {0} ⊆ assoc ⁻¹' Q
+C : Set (ℝ × ℂ)
+Z : Set ℂ
+hC : IsOpen C
+hZ : IsOpen Z
+hIC : Icc 0 1 ×ˢ S ⊆ C
+h0Z : {0} ⊆ Z
+hCZ : C ×ˢ Z ⊆ assoc ⁻¹' Q
+J : Set ℝ
+B : Set ℂ
+hJ : IsOpen J
+hB : IsOpen B
+hIJ : Icc 0 1 ⊆ J
+hSB : S ⊆ B
+hJB : J ×ˢ B ⊆ C
+eps : ℝ
+heps : eps > 0
+hBall : ball 0 eps ⊆ Z
+rad : ℝ := min eps (rho / 2)
+hrad : 0 < rad
+hradOld : rad < rho
+hroom : ∀ t ∈ J, ∀ p ∈ B ×ˢ ball 0 rad, (t, p) ∈ Q
+hBO : B ⊆ O
+hprod : J ×ˢ B ×ˢ ball 0 rad ⊆ T
+hinjAug : InjOn (augmentedInterpolation Phi center) (J ×ˢ B ×ˢ ball 0 rad)
+hsliceSmooth : ∀ t ∈ J, ContDiffOn ℝ ∞ (fun p => nativeInterpolation Phi center (t, p)) (B ×ˢ ball 0 rad)
+t : ℝ
+ht : t ∈ J
+p : ℂ × ℂ
+hp : p ∈ B ×ˢ ball 0 rad
+⊢ (fderiv ℝ (fun q => nativeInterpolation Phi center (t, q)) p).IsInvertible
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/UniformNativeRoomCore.lean:111:55: error: Application type mismatch: The argument
+  hp
+has type
+  p ∈ B ×ˢ ball 0 rad
+but is expected to have type
+  ?m.1514.2 ∈ B ×ˢ ball 0 rad
+in the application
+  ⟨?m.1517, hp⟩
+'Poincare4D.ActualNativeNormalLinearization.uniformNativeLinearizationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

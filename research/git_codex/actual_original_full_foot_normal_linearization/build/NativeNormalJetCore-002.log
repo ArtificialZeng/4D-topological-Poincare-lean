@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:23:4: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  IsOpen.mem_nhds hO hz
+has type `(𝓝 z).1 O` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:48:15: warning: `ContinuousLinearMap.add_apply` has been deprecated: Use `add_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.add_apply` to `add_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵a̲d̲d̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:49:6: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.fst_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:49:36: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.snd_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:51:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑p.re, 0)
+in the target expression
+  (((ContinuousLinearMap.fst ℝ ℂ ℂ) (p, 0), 0) +
+        ((fderiv ℝ Phi (z, 0)) (0, (ContinuousLinearMap.snd ℝ ℂ ℂ) (p, 0)) +
+          ((fderiv ℝ (fun p => fderiv ℝ Phi (p.1, 0)) (z, 0)) (p, 0)) (0, 0))).1 =
+    ((fderiv ℝ Phi (z, 0)) (p, 0)).1
+
+case hl.fst
+Phi : ℂ × ℂ → ℂ × ℂ
+center : ℂ
+O : Set ℂ
+rho : ℝ
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Phi (O ×ˢ ball 0 rho)
+htrace : ∀ z ∈ O, Phi (z, 0) = nativeAxis center z
+z : ℂ
+hz : z ∈ O
+hp : (z, 0) ∈ O ×ˢ ball 0 rho
+hD : DifferentiableAt ℝ (fun p => fderiv ℝ Phi (p.1, 0)) (z, 0)
+haxis :
+  HasFDerivAt (nativeAxis center ∘ Prod.fst) (ContinuousLinearMap.inl ℝ ℂ ℂ ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ) (z, 0)
+hvertical : HasFDerivAt (fun p => (0, p.2)) (ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ) (z, 0)
+happly :
+  HasFDerivAt (fun y => (fderiv ℝ Phi (y.1, 0)) (0, y.2))
+    (fderiv ℝ Phi ((z, 0).1, 0) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ +
+      (fderiv ℝ (fun p => fderiv ℝ Phi (p.1, 0)) (z, 0)).flip (0, (z, 0).2))
+    (z, 0)
+hsum :
+  HasFDerivAt (nativeAxis center ∘ Prod.fst + fun y => (fderiv ℝ Phi (y.1, 0)) (0, y.2))
+    (ContinuousLinearMap.inl ℝ ℂ ℂ ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ +
+      (fderiv ℝ Phi ((z, 0).1, 0) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ +
+        (fderiv ℝ (fun p => fderiv ℝ Phi (p.1, 0)) (z, 0)).flip (0, (z, 0).2)))
+    (z, 0)
+hhor : fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ = ContinuousLinearMap.inl ℝ ℂ ℂ
+p : ℂ
+hh : (fderiv ℝ Phi (z, 0)) (↑p.re, 0) = (↑p.re, 0)
+⊢ (((ContinuousLinearMap.fst ℝ ℂ ℂ) (p, 0), 0) +
+        ((fderiv ℝ Phi (z, 0)) (0, (ContinuousLinearMap.snd ℝ ℂ ℂ) (p, 0)) +
+          ((fderiv ℝ (fun p => fderiv ℝ Phi (p.1, 0)) (z, 0)) (p, 0)) (0, 0))).1 =
+    ((fderiv ℝ Phi (z, 0)) (p, 0)).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:50:67: warning: This simp argument is unused:
+  map_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.fst_apply,
+    ContinuousLinearMap.snd_apply, ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply,
+    ContinuousLinearMap.flip_apply, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean:50:76: warning: This simp argument is unused:
+  add_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.add_apply, ContinuousLinearMap.comp_apply, ContinuousLinearMap.fst_apply,
+    ContinuousLinearMap.snd_apply, ContinuousLinearMap.inl_apply, ContinuousLinearMap.inr_apply,
+    ContinuousLinearMap.flip_apply, map_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeNormalLinearization.native_interpolation_jet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

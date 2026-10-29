@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeAugmentedJetCore.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ ((fun q => 1 - q.1) • nativeLinear Phi center ∘ Prod.snd + Prod.fst • Phi ∘ Prod.snd) (t, z, 0)
+in the target expression
+  fderiv ℝ (nativeInterpolation Phi center) (t, z, 0) = fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ)
+
+Phi : ℂ × ℂ → ℂ × ℂ
+center : ℂ
+O : Set ℂ
+rho : ℝ
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Phi (O ×ˢ ball 0 rho)
+htrace : ∀ z ∈ O, Phi (z, 0) = nativeAxis center z
+t : ℝ
+z : ℂ
+hz : z ∈ O
+hp : (z, 0) ∈ O ×ˢ ball 0 rho
+hPhi : DifferentiableAt ℝ Phi (z, 0)
+hlin : HasFDerivAt (nativeLinear Phi center) (fderiv ℝ Phi (z, 0)) (z, 0)
+hl :
+  HasFDerivAt (nativeLinear Phi center ∘ Prod.snd) (fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ))
+    (t, z, 0)
+hf' : HasFDerivAt (Phi ∘ Prod.snd) (fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ)) (t, z, 0)
+ht : HasFDerivAt (fun q => 1 - q.1) (0 - ContinuousLinearMap.fst ℝ ℝ (ℂ × ℂ)) (t, z, 0)
+hh :
+  HasFDerivAt ((fun q => 1 - q.1) • nativeLinear Phi center ∘ Prod.snd + Prod.fst • Phi ∘ Prod.snd)
+    ((1 - (t, z, 0).1) • fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ) +
+        (0 - ContinuousLinearMap.fst ℝ ℝ (ℂ × ℂ)).smulRight ((nativeLinear Phi center ∘ Prod.snd) (t, z, 0)) +
+      ((t, z, 0).1 • fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ) +
+        (ContinuousLinearMap.fst ℝ ℝ (ℂ × ℂ)).smulRight ((Phi ∘ Prod.snd) (t, z, 0))))
+    (t, z, 0)
+⊢ fderiv ℝ (nativeInterpolation Phi center) (t, z, 0) = fderiv ℝ Phi (z, 0) ∘SL ContinuousLinearMap.snd ℝ ℝ (ℂ × ℂ)
+'Poincare4D.ActualNativeNormalLinearization.augmented_zero_hasFDeriv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
