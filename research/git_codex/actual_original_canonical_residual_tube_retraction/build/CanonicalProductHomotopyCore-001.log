@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/CanonicalProductHomotopyCore.lean:30:17: error: don't know how to synthesize implicit argument `f`
+  @Continuous.comp (↑I × ↑(planarCollar P C.delta ×ˢ ball 0 rho)) (↑I × ↑(planarCollar P C.delta))
+    (↑(planarCollar P C.delta)) instTopologicalSpaceProd instTopologicalSpaceProd instTopologicalSpaceSubtype
+    (fun x => (x.1, ⟨(↑x.2).1, ?m.185 x⟩)) C.homotopy C.homotopy_continuous
+    (Continuous.prodMk continuous_fst (Continuous.subtype_mk hz ?m.185))
+context:
+outer : ℝ
+ι : Type
+W : Set ℂ
+P : PlanarHoles outer ι
+C : PlanarStrongCollarV2 P W
+rho : ℝ
+hz : Continuous fun p => (↑p.2).1
+hw : Continuous fun p => (↑p.2).2
+ht : Continuous fun p => ↑p.1
+⊢ ↑I × ↑(planarCollar P C.delta ×ˢ ball 0 rho) → ↑I × ↑(planarCollar P C.delta)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/CanonicalProductHomotopyCore.lean:30:45: error: don't know how to synthesize implicit argument `g`
+  @Continuous.prodMk (↑I) (↑(planarCollar P C.delta)) (↑I × ↑(planarCollar P C.delta ×ˢ ball 0 rho))
+    instTopologicalSpaceSubtype instTopologicalSpaceSubtype instTopologicalSpaceProd Prod.fst
+    (fun x => ⟨(↑x.2).1, ?m.185 x⟩) continuous_fst (Continuous.subtype_mk hz ?m.185)
+context:
+outer : ℝ
+ι : Type
+W : Set ℂ
+P : PlanarHoles outer ι
+C : PlanarStrongCollarV2 P W
+rho : ℝ
+hz : Continuous fun p => (↑p.2).1
+hw : Continuous fun p => (↑p.2).2
+ht : Continuous fun p => ↑p.1
+⊢ ↑I × ↑(planarCollar P C.delta ×ˢ ball 0 rho) → ↑(planarCollar P C.delta)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/CanonicalProductHomotopyCore.lean:30:82: error: don't know how to synthesize placeholder for argument `hp`
+context:
+outer : ℝ
+ι : Type
+W : Set ℂ
+P : PlanarHoles outer ι
+C : PlanarStrongCollarV2 P W
+rho : ℝ
+hz : Continuous fun p => (↑p.2).1
+hw : Continuous fun p => (↑p.2).2
+ht : Continuous fun p => ↑p.1
+⊢ ∀ (x : ↑I × ↑(planarCollar P C.delta ×ˢ ball 0 rho)), (↑x.2).1 ∈ planarCollar P C.delta
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/CanonicalProductHomotopyCore.lean:30:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/CanonicalProductHomotopyCore.lean:23:80: error: unsolved goals
+outer : ℝ
+ι : Type
+W : Set ℂ
+P : PlanarHoles outer ι
+C : PlanarStrongCollarV2 P W
+rho : ℝ
+hz : Continuous fun p => (↑p.2).1
+hw : Continuous fun p => (↑p.2).2
+ht : Continuous fun p => ↑p.1
+⊢ Continuous (collarProductHomotopy P C rho)
+'Poincare4D.ActualCanonicalResidualTubes.collar_product_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCanonicalResidualTubes.collar_product_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

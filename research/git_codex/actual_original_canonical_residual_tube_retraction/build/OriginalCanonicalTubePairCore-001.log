@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalCanonicalTubePairCore.lean:67:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Kc.physicalHomotopy (t, ?m.831)
+in the target expression
+  ↑(Kc.physicalHomotopy (t, ⟨cap ↑z, ⋯⟩)) = ↑(G.toPhysical (R.toPatch ⟦capResidualSource J z⟧))
+
+case refine_1
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+r : ℝ
+hr : 0 < r
+J : JointFinitePlumbing cap g (closedBall 0 1) (closedBall 0 r)
+D : ResidualTubePair cap g (closedBall 0 1) (closedBall 0 r) J
+B : (i : BranchIndex cap g (closedBall 0 1) (closedBall 0 r)) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+L : WindowLocalizedResidualTubes D B H
+N : PhysicalOpenNeighborhood D B H L
+G : MarkedPatchGluing D B H L N
+R : SourceImageRealization D B H L N G
+Pc : PlanarHoles 1 (CapHoleIndex cap g (closedBall 0 1) (closedBall 0 r)) := originalCapHoles J
+Pg : PlanarHoles r (OpposingHoleIndex cap g (closedBall 0 1) (closedBall 0 r)) := originalOpposingHoles J hr
+Kc : CanonicalSubtube Pc L.capRef.tube
+Kg : CanonicalSubtube Pg L.opposingRef.tube
+hcU : canonicalImage Kc ⊆ openPlumbingUnion L
+hgU : canonicalImage Kg ⊆ openPlumbingUnion L
+cp : ↑I × ↑(canonicalImage Kc) → PatchQuotient L := fun p => G.toPhysical.symm ⟨↑(Kc.physicalHomotopy p), ⋯⟩
+gp : ↑I × ↑(canonicalImage Kg) → PatchQuotient L := fun p => G.toPhysical.symm ⟨↑(Kg.physicalHomotopy p), ⋯⟩
+hcc : Continuous[instTopologicalSpaceProd, _] cp
+hgc : Continuous[instTopologicalSpaceProd, _] gp
+hcv : ∀ (p : ↑I × ↑(canonicalImage Kc)), ↑(G.toPhysical (cp p)) = ↑(Kc.physicalHomotopy p)
+hgv : ∀ (p : ↑I × ↑(canonicalImage Kg)), ↑(G.toPhysical (gp p)) = ↑(Kg.physicalHomotopy p)
+t : ↑I
+z : ↑(capResidual J)
+⊢ ↑(Kc.physicalHomotopy (t, ⟨cap ↑z, ⋯⟩)) = ↑(G.toPhysical (R.toPatch ⟦capResidualSource J z⟧))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  function expected
+    Kc.zero_in_image
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalCanonicalTubePairCore.lean:67:52: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.841 = ?m.841
+but is expected to have type
+  cap ↑z = ↑?m.831
+in the application
+  ⟨z.property, rfl⟩
+'Poincare4D.ActualCanonicalResidualTubes.originalCanonicalTubePairTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
