@@ -1,0 +1,21 @@
+# Actual supported open-union first-stage homotopy
+
+The exact frozen contract is `SupportedOpenUnionTarget.lean` at raw freeze `076160ee7`. The actual producer is `Poincare4D.ActualSupportedOpenUnionHomotopy.supportedOpenUnionHomotopyTarget_holds`, imported from `SupportedOpenUnionCore`.
+
+For the same supplied original residual tubes, supported endpoint families, stored cell collapse Cx, and proven overlap agreement Cs, the producer accepts arbitrary open source sets Oc/Og containing the actual residuals and contained in the corresponding new physical-room bases, with one positive rho bounded by the new common radius. No successful global map, compatibility certificate, coverage conclusion, cell rechoice, or new embedding premise is accepted.
+
+The domain is literally the union of the two actual endpoint images of Oc/Og times the rho ball and all actual ambient cell interiors. Actual physical open embeddings restrict to the caller products; their images are ambient open. The resulting inverse homeomorphisms transport normal-input scaling to joint tube homotopies. The same stored Cx cell homotopy preserves actual interiors: its chart formula and models are combined with the already proved NativeCrossCollapse.open_maps field and the actual interior chart homeomorphisms. This uses open-polydisk preservation, rather than only closed-cell invariance.
+
+All actual open overlaps agree. Cap/opposing tube images are disjoint by containment in the true old disjoint tube images. Distinct cell interiors are disjoint by the supplied joint cells. Every tube/cell intersection uses Cs.cell_agreement at the actual source parameters in the smaller caller domain. ContinuousMap.liftCover then constructs a genuine jointly continuous I times U to U map. The cover construction also permits empty patch and empty-index cases.
+
+The map starts at identity, has the literal normal-scaling formula on every caller tube point, and equals the SAME stored Cx.cells.homotopy at every actual cell-interior point. It fixes the extended core `(cap image Oc union g image Og) union (K intersect cellInteriors)` pointwise and maps U into that extended core at time one. The compiled source-core producer supplies the actual residual-or-cell-interior cover from hWhole, so K is contained in the extended core and U, and is fixed. Arbitrary caller source zeros may lie outside S/C, so endpoint containment in original K is deliberately absent from the contract.
+
+## Validation
+
+All compilation uses the inherited official Lean 4.35.0 executable, unchanged inherited aliases/provider order, only this scope's unique module directory and the explicit compiled source-core provider prefixed. The source-bound build wrapper records exact source, source snapshot, environment snapshot, command, log, object hashes, watchdog outcome, and exit code for every attempt. The raw target compiled with zero warnings and the standard three axioms before its freeze and before any producer. Failed attempts and lint repairs are retained exactly.
+
+The author gate checks every owned declaration, including private and generated declarations, for only propext/Classical.choice/Quot.sound and no axiom declarations, unsafe/partial declarations, or implementedBy substitutions. It traverses the actual producer proof closure, requires the actual local/gluing/interior/source-cover suppliers, checks the exact frozen raw constant type, and excludes a fresh cell or cross-collapse choice. `VERIFICATION.json` records ALL110/private0/generated22/closure22734/std3, eight final zero-warning modules, 42 required actual supplier edges, and 13 committed source/object input bindings. Both fresh-cell/cross-choice exclusions pass. This is author verification, not an independent mathematical review.
+
+## Remaining scope
+
+The root must supply actual caller opens and compose the second-stage outer source clipping. This result does not assert that time one lies in original K, a whole-original strong deformation retract, a canonical handle neighborhood, an old-frame equality, a Whitney/DET/Casson conclusion, or the four-dimensional Poincare theorem. No fake SubcoreTube is introduced for the changed supported physical frame. Only this exclusive scope is edited or committed; no push is performed.
