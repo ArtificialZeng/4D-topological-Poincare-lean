@@ -1,3 +1,24 @@
+## 2026-10-29: actual ORIGINAL disjoint embedded4D residual normal tubes proved
+
+4f18647fb/e5d842e65, source-integrated77a1231c2 plus handoff in completed task.
+SAME actual full-disk H/genuine quotient frame/COMPLETE zero jet, actual compact
+injected residual SUBCORE -> uniform smaller tube, native local diffeomorphisms/
+OPEN EMBEDDING of ENTIRE4D product, caller ambient-open control. Real compact
+separation supplies disjoint ENTIRE cap/g tube images. NO residual contractibility;
+only original whole disks contractible, rank/interiority supplied by full F/g
+witness. SAME Jc/maps/old ledger/marked boundary retained. ALL110/private0/
+generated17/closure94263/std3;9 clean modules,19 suppliers,4 literal targets.
+Independent major semantics pending. FREE frame, not prescribed Whitney framing.
+
+NEXT CX-ORIGINAL-RESIDUAL-PLUMBING-OVERLAP READY exact contract, raw scope not yet
+created. Direct root actual uniform annular SAME-H/SAME-chart transition and native
+inverses/whole product embedding, all original branches. Use actual normal-form
+OPEN-radius axis laws; no false source-branch interior premise. No external
+compiler/worker awaited. Full theorem/global framing/DET/Casson/cancellation/
+product incomplete. Prior incomplete tube snapshots below are historical.
+
+---
+
 ## 2026-10-29: SAME-original POINTWISE marked boundary attachments proved
 
 17b068979/fbdf251fc, source-integrated591ac80ac plus handoff in completed task.

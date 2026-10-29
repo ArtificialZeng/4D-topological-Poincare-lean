@@ -139,34 +139,47 @@ only T/hT/w terminal. ALL50/private0/generated18/closure92932/std3;10 final clea
 modules,23 suppliers,4 literal types. Independent major semantics pending.
 Not a global normal neighborhood or prescribed oriented Whitney framing.
 
+23. Actual ORIGINAL disjoint embedded residual normal tubes4f18647fb/e5d842e65,
+source-integrated77a1231c2 plus handoff integration in task.json. Old actual free
+full-disk family H/frame/genuine quotient basis/COMPLETE zero jet retained; ANY
+actual compact injected residual subcore (NO residual contractibility) has a
+smaller uniform product tube with native local diffeomorphisms and actual OPEN
+EMBEDDING of ENTIRE product, ambient-open confinement. Real Hausdorff compact
+separation gives ENTIRE two4D tube images disjoint. ONLY original whole disks
+made contractible; original full F/g witness supplies g rank/interiority on cut C.
+SAME full original F/g/cap/d0/a/Q/r/Qc/J/Jc/local source POINTWISE boundary data
+retained. ALL110/private0/generated17/closure94263/std3;9 final clean modules,
+19 actual suppliers,4 literal targets. Independent major mathematical semantics
+pending. Free normal frame, NOT prescribed Whitney frame or local-plumbing match.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-NORMAL-TUBES/TASK.md`, next direct desktop
-exclusive codex-desk/research/git_codex/actual_original_residual_normal_tubes.
-IN_PROGRESS:4 exact raw predicates/2 modules compiled/frozen635e3c593. Actual
-SAME-H arbitrary compact subcore tube + full-disk family supplier compiled clean/
-std3. Disjoint-pair/original full-witness adapters written and compiling; no external
-worker awaited. Existing full-disk free H and actual native inverse/
-compact-injection APIs narrowly inspected; all UNIQUE resolution in inherited
-validated provider chain. No path precedence/alias change/rebuild needed.
+`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-PLUMBING-OVERLAP/TASK.md`, next exclusive
+direct desktop scope codex-desk/research/git_codex/actual_original_residual_plumbing_overlap.
+READY exact DAG; raw scope NOT created/compiled, no compiler/external worker
+awaited. Last original tube producer is FULL proved, not merely a generic leaf.
 
-TRUE gap: residual compact source may have HOLES and is NOT known contractible.
-Do not invoke old contractible-source embedded-normal raw theorem on it. Build
-old actualImmersedNormalThickeningFinal on original full CONTRACTIBLE disk S/C,
-then for actual compact injected residual R use SAME H/frame/whole zero jet and
-compact_injection_room + native local inverses + compact product-radius shrink.
-Include caller ambient-open confinement; two actual residual images are disjoint
-compact, so real Hausdorff compact separation supplies disjoint ambient opens and
-ENTIRE tube-image disjointness. Original consumer supplies whole-disk convexity/
-contractibility, rank/interiority/compactness from original exact fields. Preserve
-SAME actual maps/Jc/r/local source marking and all previous fields, no unrelated H.
-No repetition of source embeddings/boundary formulas/general position/plumbing.
+TRUE next gap: actual SAME tube H/frame and SAME local plumbing chart must have
+uniform ANNULAR4D overlap at every ORIGINAL source boundary circle. Left/right
+generic producers: positive source width/normal radius, whole product inside
+actual chart room, actual native smooth transition/local diffeomorphisms/open
+embedding, original zero-normal formula on ENTIRE annulus. Original consumer
+supplies circle subset SAME residual from actual earlier source-boundary equality,
+all mixed and both cap/g self branches with SAME chosen family/tube/model/radius.
 
-This supplies FREE embedded normal geometry of the actual residual cores, not
-prescribed plumbing/Whitney frame matching or GLOBAL kinky-handle gluing. Signs/
-prescribed frame/embedded Whitney/DET/infinite Casson/actual marked cancellation/
-SAME-W product/smoothing/full theorem incomplete. Independent major semantics
-pending; no project percentage recalibration from local gates.
+Do NOT infer within-self branch set interiors from mere closed-foot inclusion.
+Use actual DoublePointNormalForm.left_axis/right_axis on OPEN radius ball and
+LocalPlumbing.radius_lt, which genuinely extend original parameterization across
+the circle without such an assumption. Supplier read in codex-3 normal-form
+DoublePointTarget and codex-desk actual_double_point_plumbing DoublePointPlumbingTarget.
+Existing validated providers uniquely resolve old native/chart modules; preserve
+aliases/no path substitution. No redo of source embedding/boundary/tube producers.
+
+This is FREE coordinate overlap, not prescribed normal derivative/sign/zero
+winding or global marked kinky-handle recognition. Prescribed frame/Whitney/DET/
+infinite Casson/actual marked cancellation/SAME-W product/smoothing/full theorem
+incomplete. Independent major semantics pending; no project percentage from
+local declaration/module counts.
 
 ## Runtime and gates
 
