@@ -244,9 +244,13 @@ semantics PENDING. Actual ambient OPEN window/exact whole range NOT yet proved.
 
 `coord/lead/tasks/CX-ORIGINAL-OPEN-ATTACHING-WINDOWS/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_open_attaching_windows.
-READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
-module0a55c04f4/afd250480 fully author-compiled/source-integrated. No current
-compiler or external author awaited; old queues held/checkpoint preserved.
+IN_PROGRESS exact direct-root task; raw4 frozen870efbd48/sourcee6d3fec11.
+Actual closed/open range and explicit inverse reconstruction compiled, final
+warning cleanup; strict parameter embedding/density compiled. Actual Homeomorph/
+closure/original MAIN/gate PENDING. Prior completed
+module0a55c04f4/afd250480 remains fully author-compiled/source-integrated.
+Direct root scoped proof active; no external author awaited, old queues held
+and immutable checkpoint preserved.
 
 TRUE next consumer: SAME selected B/H.shrink collar and SAME eps/eta/K/chart,
 prove exact CLOSED range = chart-source with normalized abs(norm(v.1)-r)<=eps
