@@ -1,3 +1,26 @@
+## 2026-10-29: actual ORIGINAL AMBIENT OPEN4D windows proved
+
+d5de48c78/88d4003d9, source-integrated8c3fba925/c87223a9b. SAME chosen chart/K/cuts,
+exact closed and strict entire range, explicit derived-nonzero Circle/radial/
+normal inverse Homeomorph and actual IsOpenEmbedding. True parameter density and
+closed embedding give FULL ambient closure=compact old closed collar image;
+original core inside. SAME original finite B/H and cuts: windows AND closures
+disjoint/inside old H.V_i, compact finite closure support; physical/native/source
+marks and ONLY T/hT/w terminal/SAME-witness forget retained. ALL129/private0/
+generated32/closure95001/std3;13 final zero-warning modules,41 suppliers,4 types.
+Independent major mathematical semantics PENDING; original theorem incomplete.
+
+NEXT CX-ORIGINAL-RESIDUAL-TUBE-WINDOW-LOCALIZATION READY; raw scope NOT CREATED.
+SAME-family residual tubes must shrink in OLD source domains to localize ENTIRE
+cell overlaps in matching actual windows, using original source boundary/compact
+residuals and true neighborhood/tube-image separation. Then supply smaller INNER
+same-map common collars inside refined tubes and OLD windows. Old WIDE windows
+are NOT assumed retained after tube shrink. No compiler/external author awaited;
+old queues held/checkpoint preserved. Full global cover/WHOLE Whitney/DET/infinite
+Casson/actual marked cancellation/SAME-W product/smoothing/theorem incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL finite DISJOINT closed collars proved
 
 0a55c04f4/afd250480, source-integrated464602e37/9bd0cc32b. Actual SAME-map collar

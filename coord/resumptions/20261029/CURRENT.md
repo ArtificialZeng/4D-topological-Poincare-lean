@@ -240,38 +240,53 @@ T/hT/w terminal and SAME-witness forget. ALL179/private0/generated35/closure9491
 std3;13 final clean modules,39 suppliers,4 literal raw types. Independent major
 semantics PENDING. Actual ambient OPEN window/exact whole range NOT yet proved.
 
+31. Actual ORIGINAL same-cut ambient OPEN4D attaching windowsd5de48c78/
+88d4003d9, source-integrated8c3fba925/c87223a9b. EVERY selected B/c, SAME chart/P/
+radius/K/eps/eta, exact closed range by literal normalized inequalities and true
+chart SOURCE injection. Explicit Circle/radial/normal inverse with nonzero DERIVED
+from eps<r; strict entire range is actually AMBIENT OPEN, genuine Homeomorph and
+IsOpenEmbedding (no invariance-of-domain premise). True strict parameter density
+and closed embedding give FULL ambient closure=open-window closure equals SAME
+compact closed collar image, core contained. SAME original finite B/H/cuts gives
+disjoint windows AND closures, all inside old H.V_i, compact finite closure union,
+empty family included. Physical side/frontier/native/zero/source marks retained.
+ONLY T/hT/w terminal/SAME-witness forget uses SAME actual H. ALL129/private0/
+generated32/closure95001/std3;13 final clean modules,41 suppliers,4 literal types.
+Independent major semantics PENDING. WHOLE residual tube/cell overlap localization
+and global neighborhood cover NOT yet supplied.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-OPEN-ATTACHING-WINDOWS/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_open_attaching_windows.
-IN_PROGRESS exact direct-root task; raw4 frozen870efbd48/sourcee6d3fec11.
-Actual closed/open range and explicit inverse reconstruction compiled, final
-warning cleanup; strict parameter embedding/density compiled. Actual Homeomorph/
-closure/original MAIN/gate PENDING. Prior completed
-module0a55c04f4/afd250480 remains fully author-compiled/source-integrated.
-Direct root scoped proof active; no external author awaited, old queues held
-and immutable checkpoint preserved.
+`coord/lead/tasks/CX-ORIGINAL-RESIDUAL-TUBE-WINDOW-LOCALIZATION/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_residual_tube_window_localization.
+READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
+moduled5de48c78/88d4003d9 fully author-compiled/source-integrated. No current
+compiler or external author awaited; old queues held/checkpoint preserved.
 
-TRUE next consumer: SAME selected B/H.shrink collar and SAME eps/eta/K/chart,
-prove exact CLOSED range = chart-source with normalized abs(norm(v.1)-r)<=eps
-and norm(C^-1(v.2))<=eta. Strict inequalities define actual AMBIENT OPEN4D window;
-explicit u=v.1/norm(v.1), t=norm(v.1)-r, w=C^-1(v.2), with nonzero tangent DERIVED
-from eps<r, give genuine Homeomorph/open embedding of original Circle x Ioo x
-normal ball. Keep original parameters/native chart marks/physical side/frontier.
-Prove full ambient closure=open-window closure equals closed collar image,
-compact closure, original core contained. Finite windows AND closures must use
-EXACT same chosen cuts and inherit actual disjointness/caller containment from
-current whole-closed-image family. Supply original-only terminal/forget without
-a successful window family assumption. These claims are NOT YET PROVED.
+TRUE next consumer: SAME free families/H/frames/complete zero jets and SAME old
+D/B/H/windows/cells/radii; refine actual residual tubes INSIDE OLD source products
+and radii. Original compact residuals/ResidualSourceBoundary/core-in-window must
+SUPPLY zero-section inclusion in (old closed joint support)-complement UNION old
+ambient windows. Actual compact-source tube refinement must then control ENTIRE
+new tube images, not just zero sections. For each old physical cell, overlaps
+must lie ONLY in matching source-family windows: different-cell windows excluded
+by old joint neighborhoods; same-cell wrong-source windows excluded by ACTUAL old
+cap/g tube image disjointness. Bool alone is not source ownership at self cells.
 
-TASK contains exact target inequalities/actual source injection/dense parameter
-DAG. Do not redo finite disjoint closed collar/core separation, original witness
-selection, actual compact two-sided collar, nonlinear K or original cell models.
-Actual open windows still are not global regular-neighborhood cover/isotopy/
-whole marked kinky-handle recognition. Prescribed WHOLE Whitney frame/embedded
+Also supply new smaller INNER same-map collars inside refined tube OPEN images
+intersect OLD windows, retaining literal old choices/parameter agreement and
+finite disjointness. Do NOT assume old WIDE windows survive arbitrary tube
+shrinking unchanged. Full original adapter/ONLY T/hT/w terminal/SAME-witness
+forget must discharge all compact/source/open/localization facts. These stronger
+WHOLE-tube localization/common inner collar claims are NOT YET PROVED.
+
+TASK has exact scalar/domain/case-by-case ownership/source-boundary and real
+consumer DAG. Do not redo actual window openness/range/inverse/closure, finite
+collar separation, original source models or nonlinear K. Global cover/isotopy/
+whole marked kinky-handle recognition/prescribed WHOLE Whitney framing/embedded
 Whitney/DET/infinite Casson/controlled shrinking/actual marked cancellation/
-SAME-W product/smoothing/full original theorem incomplete. Independent major
-semantics pending. No percentages from local module/declaration counts.
+SAME-W product/smoothing/full theorem remain incomplete. Independent major
+semantics PENDING. No percentages from local modules/declarations.
 
 ## Runtime and gates
 
