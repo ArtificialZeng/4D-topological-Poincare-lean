@@ -1,3 +1,26 @@
+## 2026-10-29: actual ORIGINAL compact TWO-SIDED marked collar proved
+
+f8a1e3b4f/12d290792, source-integrated738b3596c/75de8aa86. SAME P/chart/radius/F/H/
+A/E/K/Q/O; strict cuts below BOTH previous normal cuts. ENTIRE compact original
+Circle x CLOSED radial interval x CLOSED normal disk lies in SAME old residual
+tube; actual embedding, compact range, full chart/zero/old-torus pointwise marks.
+ACTUAL cell iff t<=0/ACTUAL ambient frontier iff t=0, exact frontier slice image,
+genuine radial/Circle/normal inverse recovery and both old K inverse laws. Every
+old selected branch record and ONLY T/hT/w terminal/SAME-witness forget.
+ALL119/private0/generated24/closure94813/std3;13 final zero-warning modules,
+36 suppliers,4 literal types. Independent major semantics PENDING.
+
+NEXT CX-ORIGINAL-FINITE-DISJOINT-ATTACHING-COLLARS READY; raw scope NOT CREATED.
+Actual SAME-map shrink into caller ambient OPEN neighborhoods, then concrete
+finite ORIGINAL branch family with disjoint ENTIRE closed collar images. Separate
+same-cell TWO native axis circles as well as different old cells; same physical
+centers do not supply branch separation. Empty family included; no successful
+family assumed on original root. No compiler/external author awaited, old queues
+held, immutable pause preserved. Full Whitney/DET/infinite Casson/actual marked
+cancellation/SAME-W product/smoothing/original theorem remain incomplete.
+
+---
+
 ## 2026-10-29: actual ORIGINAL physical foot-cell/frontier/marked torus proved
 
 82c1fb39f/268efe113, source-integrated4dea16e6c/c2efcb68b. SAME P/radius/chart/F/H/

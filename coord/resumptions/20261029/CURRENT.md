@@ -214,36 +214,46 @@ and SAME-witness forget. ALL136/private0/generated31/closure94742/std3;12 final
 zero-warning modules,30 suppliers,4 frozen types. Independent semantics PENDING.
 These separately produced normal cuts do NOT yet give a common two-sided collar.
 
+29. Actual ORIGINAL compact TWO-SIDED marked attaching collarf8a1e3b4f/
+12d290792, source-integrated738b3596c/75de8aa86. SAME P/chart/N/radius/F/H/A/E/K/Q/O,
+strict normal/radial cuts below BOTH old cuts; ENTIRE closed Circle x Icc x closed
+normal disk maps inside SAME old residual tube. Actual embedding/compact range,
+pointwise native chart and every radial zero-core mark, t=0 SAME old marked torus
+via literal inclusion. ACTUAL cell iff t<=0 and ACTUAL AMBIENT frontier iff t=0,
+EXACT frontier slice range. Genuine radial/Circle/normal inverse recovery and both
+old K parameter laws. ALL selected old branch records, ONLY T/hT/w terminal and
+SAME-witness forget. ALL119/private0/generated24/closure94813/std3;13 final clean
+modules,36 actual suppliers,4 frozen types. Independent major semantics PENDING.
+This single-branch collar does NOT yet prove disjoint entire collars as a family.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-ATTACHING-TWO-SIDED-COLLAR/TASK.md`, exclusive scope
-codex-desk/research/git_codex/actual_original_attaching_two_sided_collar.
-IN_PROGRESS exact direct-root task; four raw targets frozen6913a5674/source18c5b71b7.
-Actual radial injection/strict closed collar room compiled; physical side/frontier
-and actual embedding compiling, full MAIN/gate PENDING. Prior completed
-module82c1fb39f/268efe113 remains fully author-compiled/source-integrated. Direct
-root actual local compilers running; no external author awaited, old queues held
-and immutable paused checkpoint preserved.
+`coord/lead/tasks/CX-ORIGINAL-FINITE-DISJOINT-ATTACHING-COLLARS/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_finite_disjoint_attaching_collars.
+READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
+modulef8a1e3b4f/12d290792 is fully author-compiled/source-integrated. No current
+compiler or external author awaited; old queues held/checkpoint preserved.
 
-TRUE next consumer: preserve EVERY old selected P/E/K/physical cut Q and old
-residual overlap O. Produce eps>0 below original r and O.width, eta>0 below BOTH
-old normal cuts. The literal actual compact collar map is
-  (u,t,w) -> SAME H(K(center+(r+t)*u,w)),
-  u:Circle, t:Icc(-eps,eps), w:closedBall0eta.
-Prove ENTIRE actual source in old K-domain AND K-image in SAME old residual tube;
-actual embedding/compact range/inverse parameter recovery/pointwise chart/native
-and zero-core original marks. Use genuine norm r+t>0 and current physical
-preimage identities to show ACTUAL cell membership iff t<=0 and ACTUAL ambient
-frontier membership iff t=0. Preserve pointwise t=0 old marked torus via literal
-normal-subtype inclusion; every original branch and original-only terminal.
-These stronger compatible TWO-SIDED collar claims are NOT YET PROVED. TASK.md
-contains exact source-level DAG and radius/thickening constraints. Do not reprove
-already completed cell recognition/K/old residual overlap.
+TRUE next consumer: for EVERY selected SAME old P/E/K/Q/O/L, shrink its literal
+compact collar into ANY ambient OPEN V containing the actual original core circle.
+Use actual relative continuity on K-domain, compact sphere and strict closed cuts;
+retain old L by explicit parameter inclusions and pointwise equality. Then split
+BOTH actual branch labels for each original mixed/cap-self/g-self cell into a real
+finite dependent branch index. Supply core compactness and Pairwise Disjoint from
+old J disjoint cells and TWO distinct native axis circles in SAME cell (same
+physical centers are not sufficient). Genuinely disjoint ambient OPEN core
+neighborhoods and actual SAME-map shrink must give Pairwise Disjoint ENTIRE CLOSED
+collar images. Empty family included. Original selected full witnesses/maps/radii/
+ledger retained, no successful disjoint family assumed on original inputs.
 
-Local collar is still not global cover/isotopy/marked kinky-handle recognition.
-Prescribed WHOLE Whitney frame, embedded Whitney/DET, infinite Casson/controlled
-shrinking, actual marked cancellation/SAME-W product/smoothing/full theorem
-incomplete. Independent major semantics pending. No percentages from local counts.
+These ambient-control and finite-family claims are NOT YET PROVED. TASK has exact
+source-level DAG, branch index, matching requirements and real consumer. Do not
+redo compact single collar/native inverse/K/cell recognition/old residual overlap.
+Global neighborhood cover/isotopy/whole marked kinky-handle recognition,
+prescribed WHOLE Whitney frame/embedded Whitney/DET/infinite Casson/controlled
+shrinking/actual marked cancellation/SAME-W product/smoothing/full original
+theorem still incomplete. Independent major semantics pending. No percentages
+from local module/declaration counts.
 
 ## Runtime and gates
 
