@@ -366,13 +366,21 @@ semantics PENDING. This does NOT supply compatible whole-U collapse.
 
 ## Current actual root task
 
-NEXT CX-ORIGINAL-FULL-FOOT-PRODUCT-ISOTOPY. Read exact TASK.md/task.json under
-shared coord/lead/tasks/. Exclusive reserved codex-desk/research/git_codex/
-actual_original_full_foot_product_isotopy. SPEC_DEFINED_RAW_NOT_YET_FROZEN;
-scope NOT CREATED and no new producer claimed. The preceding continuation
-actually completed proof6047741b8 and its full original gate/handoff/integration,
-not merely a READY administrative update. No compiler/external author awaited,
-old queues remain HELD. Continue actual Lean in the new reserved scope next.
+ACTIVE CX-ORIGINAL-FULL-FOOT-PRODUCT-ISOTOPY. Read exact shared TASK.md/task.json.
+Exclusive root scope codex-desk/research/git_codex/actual_original_full_foot_product_isotopy
+CREATED; literal raw358bfbc85 compiled/frozen. Actual K zero-jet/star-ball leaf
+83257e39b compiled, LEAF_ONLY ALL87/std3 EXACT_RAW1. Root now directly compiles
+actual FootProductIsotopyMain specialization (not merely READY).
+Fresh explicitly user-authorized nonconflicting Codex suppliers REALLY ACKed,
+edited/compiled/committed: generic uniform room912a2fb1b, actual old-tube annular
+control7c5f5dd60, literal native K family/zero invertibilityf8e3a8998 and actual
+physical assembler262cd42ed. Supplied/consumer dependencies recorded in tasks.
+No successful physical/native certificate is left as an original input once root
+assembles these; the full original all-branch ledger/main/forget is NOT YET
+supplied. Do not count this leaf or generic suppliers as full K-task completion.
+Bounded independent cell/collar reviewd8acbf76b PASS_WITH_SCOPE; full-chain
+semantics still pending. Old legacy CLI/Claude/DeepSeek queues remain HELD;
+fresh scoped Codex work follows latest human all-agent leader authorization.
 
 Precise next gap: local cell normal scaling is not old H vertical collapse off
 zero in SAME nonlinear K coordinates. Supply genuine smooth full-foot product

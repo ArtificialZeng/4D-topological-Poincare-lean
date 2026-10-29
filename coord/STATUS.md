@@ -1,3 +1,18 @@
+## 2026-10-29: fixed-weight progress52%; actual K isotopy assembly active
+
+Report docs/PROGRESS_ESTIMATE_20261029.md/json:51.5→about52% subjective engineering
+index, same100% weights as frozen10/25 estimate47.7. Seven-day full completion
+confidence5%; full theorem UNPROVED. New general-position/normal-tube/local
+cell progress does not close infinite Casson/WHOLE frame/DET/actual cancellation.
+Bounded independent cell/collar reviewd8acbf76b PASS_WITH_SCOPE; not full-chain
+review. Fresh user-authorized exact suppliers912a2fb1b/7c5f5dd60/f8e3a8998/
+262cd42ed actually compiled/gated/source-integrated; root actual zero-jet leaf
+83257e39b and literal raw358bfbc85 are NOT whole K task completion. Root compiles
+actual native/physical specialization, then same-original all-branch/main/forget.
+See CURRENT for live tasks. Old external queues held; no public push/account changes.
+
+---
+
 ## 2026-10-29: actual ORIGINAL cell collapse and strict thin-collar formula proved
 
 6047741b8/a2b82296a, source067cf5755. SAME original closed cells continuously
