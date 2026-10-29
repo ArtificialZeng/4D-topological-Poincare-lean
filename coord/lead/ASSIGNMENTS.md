@@ -1,3 +1,21 @@
+## 2026-10-29: actual ORIGINAL cell collapse and strict thin-collar formula proved
+
+6047741b8/a2b82296a, source067cf5755. SAME original closed cells continuously
+collapse onto WHOLE old cap/g-image intersection, every core point fixed. Actual
+thin common collars retain circle AND source cut POINTWISE and scale only normal
+parameter; true open-chart positive-cut extension, negative INTERIOR/zero FRONTIER.
+ALL6 actual cell/collar agreement, disjoint compact finite support inside old
+collars/EMPTY included. SAME ENTIRE original ledger/P/native linearizations,
+ONLY original T/hT/w and SAME-witness forget. ALL210/private0/generated38/closure95784/
+std3;21 ZERO-warning bound modules,45 suppliers,8 exact raw types. Independent
+major semantics PENDING; full theorem UNPROVED. See exact scope REPORT.md.
+NEXT full-foot identity-to-SAME-K product isotopy contract under CURRENT;
+raw/scope not yet created. Old H vertical homotopy is not automatically compatible
+off zero with K collar scaling. Whole-U compatible collapse/kinky handle/WHOLE
+frame/DET/Casson/actual cancellation/SAME-W product remain incomplete. Queues HELD.
+
+---
+
 ## 2026-10-29: ORIGINAL all-branch full-foot physical normal linearization proved
 
 b1f084c1c/79223c79f, sourcefcaaca304 plus handoff integration. SAME old full-foot

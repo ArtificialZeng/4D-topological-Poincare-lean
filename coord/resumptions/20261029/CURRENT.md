@@ -349,31 +349,46 @@ ALL118/private0/generated19/closure95677/std3;19 ZERO-warning bound modules,
 45 actual suppliers,6 literal raw types. Independent major semantics PENDING.
 Not constant center-frame normalization, global ambient isotopy or whole-U collapse.
 
+39. Actual ORIGINAL native cell and thin-collar collapse6047741b8/a2b82296a,
+source-integrated067cf5755. Literal model H continuous at origin by true norm
+control; EVERY core point fixed, BOTH coordinate norms nonincreasing, ALL-time
+closed/open polydisks retained. Dominant-axis law keeps major/source coordinate
+EXACT. SAME actual closed-cell models for mixed/cap-self/g-self, real disjoint
+self branches, WHOLE original image intersection exactly terminal RANGE. Actual
+strictly thinner positive common collars have all-parameter/all-time native AND
+physical normal scaling, with SAME circle/source cut. True open-chart extension
+for positive cuts, negative iff INTERIOR/zero iff FRONTIER. ALL6 original cell/
+collar agreement, disjoint compact support inside old common collars, EMPTY
+included. ONLY T/hT/w and SAME-witness forget retain ENTIRE old ledger/P/native
+linearizations. ALL210/private0/generated38/closure95784/std3;21 final ZERO-warning
+bound modules,45 actual suppliers,8 literal raw predicates. Independent major
+semantics PENDING. This does NOT supply compatible whole-U collapse.
+
 ## Current actual root task
 
-NEXT CX-ORIGINAL-NATIVE-CELL-CROSS-COLLAPSE. Exact TASK.md/task.json under shared
-coord/lead/tasks/. Reserved exclusive codex-desk/research/git_codex/
-actual_original_native_cell_cross_collapse. IN_PROGRESS direct author; scope CREATED. First exact NativeCrossCollapseTarget
-official001/std3 ZERO-warning frozen in author Git. Actual CrossWeightCore source
-compiling, not merely READY. Full original cell/collar consumer not yet supplied.
-No external writer awaited or legacy queue restarted.
+NEXT CX-ORIGINAL-FULL-FOOT-PRODUCT-ISOTOPY. Read exact TASK.md/task.json under
+shared coord/lead/tasks/. Exclusive reserved codex-desk/research/git_codex/
+actual_original_full_foot_product_isotopy. SPEC_DEFINED_RAW_NOT_YET_FROZEN;
+scope NOT CREATED and no new producer claimed. The preceding continuation
+actually completed proof6047741b8 and its full original gate/handoff/integration,
+not merely a READY administrative update. No compiler/external author awaited,
+old queues remain HELD. Continue actual Lean in the new reserved scope next.
 
-Literal coefficients min1(max0(2*(a-b)/max(a,b))) give continuous model collapse
-onto TWO axes; origin/nonzero denominators/norm bound/ALL-time polydisk membership
-must be proved. CRITICAL dominant-axis wedge law keeps major/source coordinate
-EXACT and only scales minor normal coordinate. Naive symmetric shrinking changes
-the attaching mark. Use SAME actual original closed-cell Homeomorph and WHOLE
-source recognition, actual disjoint self branches, then genuinely NEW controlled
-thin common collars/SAME full-foot product maps. Whole collar parameters/source
-cut retained, normal parameter alone scaled. Interior iff cut<0/frontier cut0;
-positive-cut extension justified in open chart, not closed cell. Full task in TASK.
+Precise next gap: local cell normal scaling is not old H vertical collapse off
+zero in SAME nonlinear K coordinates. Supply genuine smooth full-foot product
+isotopy identity->SAME K. Keep its actual source shear and REAL normal block
+E.normal(z)^-1 centerNormal(E), use compact expanded source room/radial gauge
+and existing full-zero-jet interpolation plus compact augmented IFT. No assumed
+GL2 path/isotopy/successful embedding or convexity of arbitrary old base.
+Only THEN build a supported GLOBAL tube reparametrization, prove full overlaps
+match and descend to whole-U deformation. Task details specify exact source/
+normal/caller/all-time original consumer; no fixed historical CLI assignments.
 
-Separate local cell/tube homotopies do NOT already supply global compatibility.
 Global compatible collapse/kinky-handle recognition, prescribed WHOLE Whitney
 frame/sign/winding, embedded Whitney/DET, infinite Casson/controlled shrinking,
 actual marked2/3 cancellation/SAME-W proper product/smoothing/full Poincare remain
 incomplete. Independent major semantics PENDING. No percentages inferred from
-local counts/compilation. Old queues HELD, immutable checkpoint and all WIP safe.
+local declaration counts/compilation. Immutable checkpoint/all WIP preserved.
 
 ## Runtime and gates
 

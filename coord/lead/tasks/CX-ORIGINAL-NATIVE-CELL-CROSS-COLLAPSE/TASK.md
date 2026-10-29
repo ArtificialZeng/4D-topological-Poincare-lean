@@ -1,3 +1,15 @@
+## Completed author result (2026-10-29)
+
+6047741b8 proof/a2b82296a handoff, source-integrated067cf5755.
+ALL210/private0/generated38/closure95784/std3;21 final zero-warning modules,
+45 actual suppliers,8 literal raw targets, SAME original-only main/forget.
+Full bounded task supplied, not only the model leaf. Independent major semantics
+PENDING; full theorem UNPROVED. `research/git_codex/actual_original_native_cell_cross_collapse/REPORT.md`
+is the exact scope/result. The initial task description below is retained as
+historical contract, including its original pre-creation status.
+
+---
+
 # Actual native cell cross collapse with source-preserving wedge laws
 
 Direct desktop Codex. Reserved exclusive codex-desk/research/git_codex/
