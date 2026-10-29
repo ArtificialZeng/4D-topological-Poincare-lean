@@ -1,3 +1,13 @@
+# Latest status: FULL bounded original K packet supplied
+
+OriginalKFootMain/Forget and AuditOriginalKFoot-002 now close the entire bounded
+original task: ALL298/private0/generated47/closure95978/std3,28 clean modules,
+48 actual suppliers,11 exact targets. Read REPORT.md/VERIFICATION.json.
+All earlier leaf-only/unproved-original notes below are HISTORICAL snapshots.
+They must not be reused as current status. The full global/theorem limits remain.
+
+---
+
 # Latest generic SAME E/K isotopy result, original ledger still pending
 
 FootProductIsotopyMain-001 is officially source-bound compiled, zero warnings,

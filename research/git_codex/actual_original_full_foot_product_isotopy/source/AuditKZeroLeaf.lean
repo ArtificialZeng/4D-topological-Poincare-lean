@@ -2,7 +2,7 @@ import KZeroJetCore
 import Lean
 
 namespace Poincare4D.ActualFootProductIsotopyLeafGate
-example : Poincare4D.ActualFootProductIsotopy.kZeroJetTarget :=
+theorem gate_k_zero : Poincare4D.ActualFootProductIsotopy.kZeroJetTarget :=
   Poincare4D.ActualFootProductIsotopy.kZeroJetTarget_holds
 end Poincare4D.ActualFootProductIsotopyLeafGate
 
@@ -26,4 +26,4 @@ run_cmd do
   let t := `Poincare4D.ActualFootProductIsotopy.kZeroJetTarget
   let some ci := env.find? p | throwError "Missing actual K zero jet producer"
   unless ci.type == mkConst t do throwError "Raw zero-jet type changed"
-  liftIO <| IO.println s!"LEAF_ONLY ALL{count} STD3 EXACT_RAW1 FULL_K_ISOTOPY_UNPROVED"
+  liftIO <| IO.println s!"HISTORICAL_LEAF_ONLY ALL{count} STD3 EXACT_RAW1 NO_FULL_CONSUMER_CHECK_IN_THIS_GATE"
