@@ -1,0 +1,32 @@
+Orientation.map_eq_iff_det_pos.{u_1, u_2, u_3} {R : Type u_1} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+  {M : Type u_2} [AddCommGroup M] [Module R M] {ι : Type u_3} [Fintype ι] [FiniteDimensional R M]
+  (x : Orientation R M ι) (f : M ≃ₗ[R] M) (h : Fintype.card ι = Module.finrank R M) :
+  (Orientation.map ι f) x = x ↔ 0 < LinearMap.det ↑f
+Complex.basisOneI.prod : Module.Basis ?m.2 ℝ ?m.5 → Module.Basis (Fin 2 ⊕ ?m.2) ℝ (ℂ × ?m.5)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingOrientationProbe.lean:7:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.prod_repr`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingOrientationProbe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `Complex.basisOneI_repr`
+Matrix.det_succ_row_zero.{v} {R : Type v} [CommRing R] {n : ℕ} (A : Matrix (Fin n.succ) (Fin n.succ) R) :
+  A.det = ∑ j, (-1) ^ ↑j * A 0 j * (A.submatrix Fin.succ j.succAbove).det
+Matrix.det_fin_three.{v} {R : Type v} [CommRing R] (A : Matrix (Fin 3) (Fin 3) R) :
+  A.det =
+    A 0 0 * A 1 1 * A 2 2 - A 0 0 * A 1 2 * A 2 1 - A 0 1 * A 1 0 * A 2 2 + A 0 1 * A 1 2 * A 2 0 +
+        A 0 2 * A 1 0 * A 2 1 -
+      A 0 2 * A 1 1 * A 2 0
+LinearMap.toMatrix_apply.{u_1, u_3, u_4, u_5, u_6} {R : Type u_1} [CommSemiring R] {m : Type u_3} {n : Type u_4}
+  [Fintype n] [Finite m] [DecidableEq n] {M₁ : Type u_5} {M₂ : Type u_6} [AddCommMonoid M₁] [AddCommMonoid M₂]
+  [Module R M₁] [Module R M₂] (v₁ : Module.Basis n R M₁) (v₂ : Module.Basis m R M₂) (f : M₁ →ₗ[R] M₂) (i : m) (j : n) :
+  (LinearMap.toMatrix v₁ v₂) f i j = (v₂.repr (f (v₁ j))) i
+finSumFinEquiv {m n : ℕ} : Fin m ⊕ Fin n ≃ Fin (m + n)
+DifferentialGeometry.tangentChartEquiv.{u_1, u_2, u_3} {E : Type u_1} [NormedAddCommGroup E] [NormedSpace ℝ E]
+  {H : Type u_2} [TopologicalSpace H] (I : ModelWithCorners ℝ E H) (M : Type u_3) [TopologicalSpace M]
+  [ChartedSpace H M] [IsManifold I ∞ M] (p x : M) (hx : x ∈ (trivializationAt E (TangentSpace I) p).baseSet) :
+  TangentSpace I x ≃ₗ[ℝ] E
+def Poincare4D.ThreeStageSmoothAtlas.parentCoord : {n : ℕ} → (Fin n → Bool) → Fin n → ℂ × ℂ → ℂ × ℂ :=
+fun {n} sign k q =>
+  (Poincare4D.FiniteKinkGeneratorTubes.blockCenter k + Poincare4D.BoundaryPeriodicOutside.gamma (2 - 2 * q.1.re) q.2.re,
+    (Poincare4D.GlobalSelfPlumbing.normalRadius + q.1.im) •
+      ↑(Circle.exp (Poincare4D.BoundaryPeriodicFamily.normalAngle (sign k) (2 - 2 * q.1.re) q.2.re q.2.im)))
+def Poincare4D.ThreeStageSmoothAtlas.childCoord : ℕ → ℤ → ℝ → ℂ × ℂ → ℂ × ℂ :=
+fun nC m δ q =>
+  ((Poincare4D.FiniteKinkPorts.outerRadius nC - q.1.im) • Poincare4D.ThreeStageSmoothAtlas.eArg q.1.re,
+    Poincare4D.ThreeStageSmoothAtlas.eArg q.1.re ^ m * (Poincare4D.GlobalSelfPlumbing.normalRadius / δ) • q.2)

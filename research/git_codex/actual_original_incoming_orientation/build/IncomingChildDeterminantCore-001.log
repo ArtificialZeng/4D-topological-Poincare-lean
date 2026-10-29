@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantCore.lean:14:64: error: unsolved goals
+case e'_8
+x : ℝ
+h : HasDerivAt (expI ∘ HMul.hMul (2 * Real.pi)) ((2 * Real.pi * 1) • (Complex.I * expI (2 * Real.pi * x))) x
+⊢ eArg = expI ∘ HMul.hMul (2 * Real.pi)
+
+case e'_9
+x : ℝ
+h : HasDerivAt (expI ∘ HMul.hMul (2 * Real.pi)) ((2 * Real.pi * 1) • (Complex.I * expI (2 * Real.pi * x))) x
+⊢ (2 * Real.pi) • (Complex.I * eArg x) = (2 * Real.pi * 1) • (Complex.I * expI (2 * Real.pi * x))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantCore.lean:41:23: error: Type mismatch: After simplification, term
+  hf
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (r • eArg ∘ HAdd.hAdd q.1.re) (↑r * (2 * ↑Real.pi * (Complex.I * eArg q.1.re))) 0
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯
+    (fun s => ↑r * eArg (q.1.re + s)) (↑r * (2 * ↑Real.pi * (Complex.I * eArg q.1.re))) 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantCore.lean:57:8: error: Type mismatch
+  fun s => ((outerRadius nC - q.1.im) • E, A * (q.2 + s))
+has type
+  ℂ → ℂ × ℂ
+but is expected to have type
+  ℝ → ℂ × ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantCore.lean:69:8: error: Type mismatch
+  fun s => ((outerRadius nC - q.1.im) • E, A * (q.2 + s * Complex.I))
+has type
+  ℂ → ℂ × ℂ
+but is expected to have type
+  ℝ → ℂ × ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantCore.lean:98:39: warning: This simp argument is unused:
+  norm_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [A, E, norm_zpow, norm_eArg]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualOriginalIncomingOrientation.child_coordinate_det_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalIncomingOrientation.childCoordinateSeamOrientationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

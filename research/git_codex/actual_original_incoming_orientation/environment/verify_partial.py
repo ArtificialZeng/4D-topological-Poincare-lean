@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Verify an honest partial checkpoint; never label the global raw supplied."""
+import json,pathlib,hashlib,re,subprocess
+root=pathlib.Path(__file__).resolve().parent.parent
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+config=root/'environment/environment.json'
+e=json.loads(config.read_text());parent=json.loads((root/'environment/parent_environment.json').read_text())
+assert e['LEAN_PATH']==str(root/'objects')+':'+parent['LEAN_PATH']
+assert e['explicit_module_aliases']==parent['explicit_module_aliases']
+mods=['OriginalIncomingOrientationTarget','IncomingNativeOrientationCore','IncomingParentDeterminantCore','IncomingOrientationProbe','AuditIncomingOrientationPartial','IncomingChildDeterminantTarget','IncomingChildDeterminantCore','AuditIncomingChildOrientation']
+final=[]
+for m in mods:
+ f=sorted((root/'build').glob(m+'-*.json'))[-1];d=json.loads(f.read_text())
+ assert d['exit_code']==0 and not d.get('watchdog_reason'),f
+ for key,p in [('source_sha256',root/'source'/(m+'.lean')),('source_sha256_after',root/'source'/(m+'.lean')),('source_snapshot_sha256',pathlib.Path(d['source_snapshot'])),('log_sha256',pathlib.Path(d['log_path'])),('olean_sha256',pathlib.Path(d['olean_path'])),('environment_sha256',config),('environment_sha256_after',config),('environment_sha256',pathlib.Path(d['environment_snapshot'])),('wrapper_sha256',root/'environment/build.py')]:
+  assert sha(p)==d[key],(m,key)
+ log=pathlib.Path(d['log_path']).read_text();assert not re.search(r'warning:|error:|sorryAx',log),m
+ final.append({'module':m,'receipt':str(f.relative_to(root)),'source_sha256':d['source_sha256'],'olean_sha256':d['olean_sha256'],'warnings':0})
+child='research/git_codex/actual_original_incoming_orientation/source/IncomingChildDeterminantTarget.lean'
+assert subprocess.check_output(['git','show','caaf0dd91:'+child],cwd=root)==(root/'source/IncomingChildDeterminantTarget.lean').read_bytes()
+raw='research/git_codex/actual_original_incoming_orientation/source/OriginalIncomingOrientationTarget.lean'
+assert subprocess.check_output(['git','show','02274239d:'+raw],cwd=root)==(root/'source/OriginalIncomingOrientationTarget.lean').read_bytes()
+log=(root/'build/AuditIncomingChildOrientation-001.log').read_text()
+match=re.search(r'PARTIAL_ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3',log);assert match
+assert 'UNSUPPLIED Poincare4D.ActualOriginalIncomingOrientation.originalIncomingOrientationTarget' in log
+assert 'NO_REJECTED_NATIVE_INTERIOR_ALIAS' in log
+assert 'CHILD_SUPPLIED Poincare4D.ActualOriginalIncomingOrientation.childCoordinateSeamOrientationTarget_holds' in log
+bindings=[]
+for scope,modules in [('actual_three_stage_smooth_atlas',['LocalAtlas','SeamJacobian','SeamCoords']),('actual_explicit_incoming_seam_atlas',['IncomingAtlas'])]:
+ base=pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude')/scope
+ for m in modules:
+  f=sorted((base/'build').glob(m+'-*.json'))[-1];d=json.loads(f.read_text());assert d['exit_code']==0 and not d.get('watchdog_kill')
+  assert sha(base/'source'/(m+'.lean'))==d['source_sha256']==d['source_sha256_after']==sha(pathlib.Path(d['source_snapshot']))
+  assert sha(pathlib.Path(d['olean_path']))==d['olean_sha256'];assert sha(pathlib.Path(d['log_path']))==d['log_sha256']
+  actual=next(pathlib.Path(p)/(m+'.olean') for p in e['LEAN_PATH'].split(':') if (pathlib.Path(p)/(m+'.olean')).exists())
+  assert actual==pathlib.Path(d['olean_path'])
+  bindings.append({'module':m,'receipt':str(f),'source_sha256':d['source_sha256'],'olean_sha256':d['olean_sha256']})
+out={'status':'PARTIAL_NATIVE_CONSTRUCTOR_PARENT_AND_CHILD_4D_SIGNS','global_original_orientation_target_supplied':False,'global_original_orientation_still_unsupplied':True,'raw_freeze':'02274239d','raw_unchanged':True,'all_owned':'ALL'+match[1]+'/private'+match[2]+'/generated'+match[3]+'/closure'+match[4]+'/std3','actual_supplier_edges':len(re.findall(r'^USES ',log,re.M)),'no_rejected_native_interior_alias':True,'final_zero_warning_modules':final,'actual_input_bindings':bindings,'remaining':'Physical junction/root/cross/all-overlap signs and root LocalFamily-native bridge remain; original orientation still unsupplied, unchanged raw.','child_raw_freeze':'caaf0dd91','exact_child_target_supplied':True,'next_physical_inverse_overlap_leaf_authorized':True,'original_theorem_proved':False}
+(root/'VERIFICATION.json').write_text(json.dumps(out,indent=2)+'\n')
+print(out['all_owned'],len(final),'zero-warning modules','GLOBAL ORIENTATION UNSUPPLIED')

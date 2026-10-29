@@ -1,0 +1,97 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingParentDeterminantCore.lean:106:55: error: unsolved goals
+case «2».«3»
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : ℂ × ℂ
+hre : q.1.re ∈ Icc (1 / 2) 1
+hρ : 0 < normalRadius + q.1.im
+L : ℂ × ℂ →L[ℝ] ℂ × ℂ := fderiv ℝ (parentCoord sign k) q
+hLdef : L = fderiv ℝ (parentCoord sign k) q
+hF : HasFDerivAt (parentCoord sign k) L q
+hdir : ∀ (e : ℂ × ℂ), HasDerivAt (fun s => parentCoord sign k (q + s • e)) (L e) 0
+t : ℝ := 2 - 2 * q.1.re
+ht : t = 2 - 2 * q.1.re
+u : ℝ := q.2.re
+hu : |u| < 1 / 16
+φ0 : ℝ := BoundaryPeriodicFamily.normalAngle (sign k) t u q.2.im
+htI : t ∈ Icc 0 1
+e1 : (L (1, 0)).1 = -2 • gT t u
+e3 : (L (0, 1)).1 = gU t u
+e2 : L (Complex.I, 0) = (0, expI φ0)
+e4 : L (0, Complex.I) = (0, (normalRadius + q.1.im) • (Complex.I * expI φ0))
+E : ℂ := expI φ0
+r : ℝ := normalRadius + q.1.im
+B : Module.Basis (Fin 4) ℝ (ℂ × ℂ) := (Complex.basisOneI.prod Complex.basisOneI).reindex finSumFinEquiv
+hb0 : finSumFinEquiv.symm 0 = Sum.inl 0
+hb1 : finSumFinEquiv.symm 1 = Sum.inl 1
+hb2 : finSumFinEquiv.symm 2 = Sum.inr 0
+hb3 : finSumFinEquiv.symm 3 = Sum.inr 1
+⊢ -((8⁻¹ + q.1.im) * (expI φ0).im) = (-q.1.im + -8⁻¹) * (expI φ0).im
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingParentDeterminantCore.lean:115:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  ‖expI φ0‖ * ‖expI φ0‖ = 1 * 1
+but is expected to have type
+  E.re * E.re + E.im * E.im = 1
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingParentDeterminantCore.lean:118:65: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+q : ℂ × ℂ
+hre : q.1.re ∈ Icc (1 / 2) 1
+hρ : 0 < normalRadius + q.1.im
+L : ℂ × ℂ →L[ℝ] ℂ × ℂ := fderiv ℝ (parentCoord sign k) q
+hLdef : L = fderiv ℝ (parentCoord sign k) q
+hF : HasFDerivAt (parentCoord sign k) L q
+hdir : ∀ (e : ℂ × ℂ), HasDerivAt (fun s => parentCoord sign k (q + s • e)) (L e) 0
+t : ℝ := 2 - 2 * q.1.re
+ht : t = 2 - 2 * q.1.re
+u : ℝ := q.2.re
+hu : |u| < 1 / 16
+φ0 : ℝ := BoundaryPeriodicFamily.normalAngle (sign k) t u q.2.im
+htI : t ∈ Icc 0 1
+e1 : (L (1, 0)).1 = -2 • gT t u
+e3 : (L (0, 1)).1 = gU t u
+e2 : L (Complex.I, 0) = (0, expI φ0)
+e4 : L (0, Complex.I) = (0, (normalRadius + q.1.im) • (Complex.I * expI φ0))
+E : ℂ := expI φ0
+r : ℝ := normalRadius + q.1.im
+B : Module.Basis (Fin 4) ℝ (ℂ × ℂ) := (Complex.basisOneI.prod Complex.basisOneI).reindex finSumFinEquiv
+hb0 : finSumFinEquiv.symm 0 = Sum.inl 0
+hb1 : finSumFinEquiv.symm 1 = Sum.inl 1
+hb2 : finSumFinEquiv.symm 2 = Sum.inr 0
+hb3 : finSumFinEquiv.symm 3 = Sum.inr 1
+hM :
+  (LinearMap.toMatrix B B) ↑L =
+    !![-2 * dXt t u, 0, dXu t u, 0;
+      -2 * dYt t u, 0, dYu t u, 0;
+      (L (1, 0)).2.re, E.re, (L (0, 1)).2.re, -r * E.im;
+      (L (1, 0)).2.im, E.im, (L (0, 1)).2.im, r * E.re]
+hE : E.re ^ 2 + E.im ^ 2 = 1
+⊢ dXt t u * dYu t u * E.re ^ 2 * r * 2 + dXt t u * dYu t u * r * E.im ^ 2 * 2 -
+            E.re * dXu t u * dYt t u * ![(L (1, 0)).2.im, E.im, (L (0, 1)).2.im, E.re * r] (Fin.succAbove 2 2) * 2 -
+          E.re * dXu t u * ![-(dYt t u * 2), 0, dYu t u, 0] (Fin.succAbove 2 2) * (L (1, 0)).2.im +
+        E.im * dXu t u * dYt t u * ![(L (1, 0)).2.re, E.re, (L (0, 1)).2.re, -(r * E.im)] (Fin.succAbove 2 2) * 2 +
+      E.im * dXu t u * ![-(dYt t u * 2), 0, dYu t u, 0] (Fin.succAbove 2 2) * (L (1, 0)).2.re =
+    dXt t u * dYu t u * E.re ^ 2 * r * 2 + dXt t u * dYu t u * r * E.im ^ 2 * 2 - E.re ^ 2 * r * dXu t u * dYt t u * 2 -
+      r * E.im ^ 2 * dXu t u * dYt t u * 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingParentDeterminantCore.lean:109:66: warning: This simp argument is unused:
+  Module.Basis.repr_reindex_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [B, LinearMap.toMatrix_apply, Module.Basis.reindex_apply, hb0, hb1, hb2, hb3, Module.Basis.prod_apply,
+    Module.Basis.prod_repr_inl, Module.Basis.prod_repr_inr, Complex.coe_basisOneI_repr, Complex.coe_basisOneI, e1, e2,
+    e3, e4, E, r, gT, gU, Complex.real_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualOriginalIncomingOrientation.parent_coordinate_det_positive' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
