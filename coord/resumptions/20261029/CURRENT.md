@@ -286,43 +286,56 @@ private0/generated30/closure95161/std3;12 ZERO-warning bound modules,40 ACTUAL
 suppliers,4 literal unchanged raw types. Independent major semantics PENDING;
 no canonical kinky-handle/WHOLE Whitney/DET/Casson/theorem completion claim.
 
+34. Actual ORIGINAL marked native GRAPH patch quotient3c00d03b2/ecc6c24ae,
+source-integratedf4bab3752/d9a769290. EVERY literal tube/cell patch is actual OPEN
+embedding, ranges/ENTIRE U cover exact. REAL open overlaps have genuine native
+transition Homeomorph with pointwise chart_j composed H and inverse. Explicit
+GRAPH edges generate setoid; equivalence iff physical equality PROVED using true
+patch injection/separation, not defined as kernel. Actual quotient topology gives
+continuous/open/bijective Homeomorph onto SAME U and every quotient patch OPEN
+embedding. BOTH original residual zeros/ALL6 true source-foot native axes/ALL
+inner collar parameters preserved POINTWISE, with actual interior iff STRICT
+t<0/frontier iff t=0 and real graph identification only on t<0. SAME old full
+F/g witness/cap/d0/a/Q/r/Qc/J/Jc/D/B/H/W/L/N/maps/radii/frames/COMPLETE zero jets,
+ONLY T/hT/w MAIN/SAME-witness forget. ALL180/private0/generated43/closure95296/
+std3;14 ZERO-warning bound modules,75 actual suppliers,4 literal raw types.
+Independent major semantics PENDING; not canonical kinky-handle/framing/DET/
+Casson/actual cancellation/full theorem completion.
+
 ## Current actual root task
 
-CX-ORIGINAL-MARKED-PATCH-GLUING, exact contract
-`coord/lead/tasks/CX-ORIGINAL-MARKED-PATCH-GLUING/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_marked_patch_gluing.
-IN_PROGRESS direct root; raw4 frozen9ed2fb044/sourced8da12c5e. Actual native
-patches/transitions, graph equivalence theorem, genuine quotient-topology
-Homeomorph, ALL original pointwise zero/foot/inner marks and original MAIN/forget
-compiled. Final owned/std3/actual closure audit RUNNING; submission pending.
-Previous whole-image OPEN-neighborhood FULL4 provede0bc2c27c/handoff6272a18bf,
-source-integrated05d819012/01a5c05c6. No compiler/external writer awaited; old
-CLI/GUI/DeepSeek queues held, WIP/providers/immutable checkpoint preserved.
+CX-ORIGINAL-FINITE-SOURCE-GRAPH, exact contract
+`coord/lead/tasks/CX-ORIGINAL-FINITE-SOURCE-GRAPH/TASK.md`, exclusive
+codex-desk/research/git_codex/actual_original_finite_source_graph.
+READY exact successor; raw scope NOT CREATED/COMPILED, actual producer not begun.
+Previous marked patch quotient FULL4 proved3c00d03b2/handoffecc6c24ae,
+source-integratedf4bab3752/d9a769290. No compiler/external writer awaited; old
+CLI/GUI/DeepSeek queues HELD, all WIP/providers/immutable checkpoint preserved.
 
-TRUE next consumer: SAME two actual tube product domains/H maps and SAME finite
-old cell OPEN polydisks/native inverse charts. Real overlap domain is tube points
-whose image lies in actual cell INTERIOR; transition is chart_j composed H.
-Prove exact patch open embeddings/images/cover and actual transition/inverse,
-then explicit GRAPH-generated tube-cell equivalence, proving (not defining)
-equivalence iff physical images equal using real separation/injectivity.
-Construct genuine quotient-topology Homeomorph onto LITERAL U with POINTWISE
-original source/zero/inner-collar marks and SAME old chosen records.
+TRUE next consumer: finite explicit graph on ORIGINAL sourceSum=S SUM C, with
+SAME JointIndex labels and literal mixed source pairs/two actual cap-self/g-self
+preimages. Prove graph-generated equivalence iff original cap/g values equal;
+this must NOT be the definition of the relation. Supply actual finite indices
+and real all_preimages case analysis, EMPTY index allowed. With actual compact
+closed source balls and actual continuity, identify its genuine quotient
+homeomorphically with WHOLE physical K=cap''S union g''C. Give CLOSED pointwise
+realization inside SAME marked PatchQuotient L/U, retaining SAME G/N/L and zero/
+foot representatives. Family H.smooth_on+H(z,0)=d(z) can SUPPLY original d
+continuity, not a new original success input or residual contractibility.
 
-IMPORTANT: inner collar cell-INTERIOR side is t<0. At t=0 it is actual cell
-frontier, so OPEN cell patch is unavailable; preserve tube/frontier marking,
-do not claim t<=0 lies in cell interior. Keep both actual self-source orders.
-Do not define canonical model as U or physical-image-equality relation and call
-it standard kinky-handle recognition. Actual patch gluing is still different
-from canonical regular-neighborhood/whole prescribed-frame classification.
+This is ORIGINAL2D source-image graph, not repeated4D patch quotient or the
+historical low-stage ThreeStageMeridian mapping-cylinder SpineFaithfulTarget.
+TASK has precise four intended raw contracts/DAG, currently UNPROVED. A faithful
+finite image model is not yet a deformation retract/CW/regular-neighborhood
+identification, canonical kinky handle or prescribed WHOLE framing.
 
-TASK gives exact four intended raw contracts/DAG; these NEW gluing claims remain
-UNPROVED. Do not redo completed ambient interior/open-foot/WHOLE-image cover,
-window localization, finite collars, original source models or nonlinear K.
-Canonical marked kinky-handle/regular-neighborhood recognition, prescribed WHOLE
-Whitney frame/sign/winding, embedded Whitney/DET, infinite Casson standardness/
+Do not redo actual patch transitions/graph quotient/Homeomorph/pointwise marks,
+cell interior/whole-image open cover, tube-window localization or old nonlinear K.
+Canonical marked regular-neighborhood/kinky-handle identification/prescribed
+WHOLE Whitney frame/sign/winding, embedded Whitney/DET, infinite Casson standardness/
 controlled shrinking, actual marked2/3 cancellation/SAME-W product/smoothing/
-full theorem remain incomplete. Independent major semantic review PENDING.
-No percentage follows from local modules/declarations or source integration.
+full theorem remain incomplete. Independent major mathematical semantics PENDING.
+No percentages follow from local module/declaration counts/source integration.
 
 ## Runtime and gates
 
