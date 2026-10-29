@@ -291,9 +291,10 @@ no canonical kinky-handle/WHOLE Whitney/DET/Casson/theorem completion claim.
 CX-ORIGINAL-MARKED-PATCH-GLUING, exact contract
 `coord/lead/tasks/CX-ORIGINAL-MARKED-PATCH-GLUING/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_marked_patch_gluing.
-IN_PROGRESS direct root; actual scope created, raw4 frozen9ed2fb044, THREE raw
-sources official/std3 ZERO-warning. Native actual patch-map producer compiling;
-full transition/graph quotient/marks/original MAIN/gate still pending.
+IN_PROGRESS direct root; raw4 frozen9ed2fb044/sourced8da12c5e. Actual native
+patches/transitions, graph equivalence theorem, genuine quotient-topology
+Homeomorph, ALL original pointwise zero/foot/inner marks and original MAIN/forget
+compiled. Final owned/std3/actual closure audit RUNNING; submission pending.
 Previous whole-image OPEN-neighborhood FULL4 provede0bc2c27c/handoff6272a18bf,
 source-integrated05d819012/01a5c05c6. No compiler/external writer awaited; old
 CLI/GUI/DeepSeek queues held, WIP/providers/immutable checkpoint preserved.
