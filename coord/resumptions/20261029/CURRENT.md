@@ -162,28 +162,44 @@ ONLY original T/hT/w. ALL62/private0/generated16/closure94310/std3;9 final clean
 modules,23 actual suppliers,4 literal raw targets. Independent major semantics
 pending. Not yet normal derivative matching/sign/winding/prescribed Whitney frame.
 
+25. Actual ORIGINAL REAL annular normal transition/native quotientcdd2dc1b5/4f198ff03,
+source-integrated331ddd53d/29d13425d. SAME actual normalized e composed H derivative,
+horizontal identity from ENTIRE OPEN annulus, real normal block/inverse/operator
+continuity and SAME original source-circle loop with actual fderiv formula.
+For EVERY original native tangent vector, SAME normal quotient coefficient changes
+by SAME B, via actual native chain rule/pointwise H(z,0)=d(z) transport and SAME
+complete original zero jet/frame. ALL original mixed/cap/g-self branches, SAME
+chosen annular records/D/Jc/all prior full F/g/cap/ledger, ONLY original T/hT/w;
+forget drops only new certificates. ALL83/private0/generated20/closure94429/std3;
+10 final clean modules,22 suppliers,4 literal frozen targets. Circle companion
+separately included in actual gate closure. Independent major semantics PENDING.
+FREE real GL2 coordinate loop, NOT prescribed WHOLE Whitney frame/zero winding.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-ANNULAR-NORMAL-TRANSITION/TASK.md`, exclusive direct
-scope codex-desk/research/git_codex/actual_original_annular_normal_transition.
-IN_PROGRESS: actual raw4/two modules compiled/std3/frozen3a0f0af8f, source-integrated
-fb022a0fd. Actual native/Euclidean derivative/horizontal-column/continuity core
-compiling; real block/native chain quotient sources written but not yet compiled.
-No full producer supplied yet. Desktop root proving, no external worker awaited.
+`coord/lead/tasks/CX-ORIGINAL-PLUMBING-NORMAL-LOOP-OBSTRUCTION/TASK.md`, exclusive
+scope codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction.
+READY exact task, raw scope NOT YET CREATED/COMPILED. No external worker/compiler
+awaited; desktop root continues at next recovery, old queues held.
 
-TRUE next gap: actual REAL GL2 normal derivative/inverse/continuous circle loop
-of SAME annular transition, actual chain rule/native quotient comparison to SAME
-tube frame/complete NormalJet and actual local-chart normal directions. RIGHT
-output swap explicit, original source/branch marking unchanged. Horizontal column
-comes by differentiating proven equality on ENTIRE OPEN source annulus; no assumed
-complex-linearity/det sign/zero winding/zero framing obstruction. Reuse existing
-actual_normal_transition/source/NormalTransition.lean quotient algebra. Preserve
-SAME original full F/g/cap and chosen Jc/D/annular records in original adapter.
+TRUE next gap: extend actual SAME e/H real normal differential across ENTIRE
+original closed FOOT, using full original family F/frame/complete jet (not only
+residual tube), genuine closed-foot injection and SAME native open-radius axis
+law. Existing sameFamilySubcoreTubeTarget applies to compact injected foot.
+Original joint cap_feet_interior/opposing_feet_interior supply containment.
+Prove agreement with OLD selected annular normal D on SAME original circle from
+literal SAME coordinate fderiv. Actual local chart-normal coefficient is inverse
+B_z(1), with native inverse chart derivative/quotient and transport explicitly.
+True continuous nonzero foot extension would imply LOCAL loop nullity and actual
+integer winding0, to be DERIVED using existing IntegerLoopData, never assumed.
+This FULL-FOOT extension/zero result is NOT YET PROVED. Annular width<radius leaves
+center out, so completed annular result alone does not supply it.
 
-Free GL2 transition is not prescribed Whitney framing/global kinky-handle
-recognition. Prescribed frame/Whitney/DET/infinite Casson/actual marked
-cancellation/SAME-W product/smoothing/full theorem incomplete. Independent major
-semantics pending; no project percentage from local declaration/module counts.
+Local foot-loop zero is NOT zero obstruction for separately prescribed WHOLE
+Whitney boundary. Global marked kinky-handle recognition/prescribed frame/embedded
+Whitney/DET/infinite Casson/actual marked cancellation/SAME-W product/smoothing/
+full theorem incomplete. Independent major semantics pending; no percentages
+inferred from local declaration/module counts. Do not redo completed producers.
 
 ## Runtime and gates
 
