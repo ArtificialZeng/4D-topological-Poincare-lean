@@ -143,8 +143,10 @@ Not a global normal neighborhood or prescribed oriented Whitney framing.
 
 `coord/lead/tasks/CX-ORIGINAL-RESIDUAL-NORMAL-TUBES/TASK.md`, next direct desktop
 exclusive codex-desk/research/git_codex/actual_original_residual_normal_tubes.
-READY exact construction; new scope/raw Lean NOT created or compiled. No external
-worker/compiler awaited. Existing full-disk free H and actual native inverse/
+IN_PROGRESS:4 exact raw predicates/2 modules compiled/frozen635e3c593. Actual
+SAME-H arbitrary compact subcore tube + full-disk family supplier compiled clean/
+std3. Disjoint-pair/original full-witness adapters written and compiling; no external
+worker awaited. Existing full-disk free H and actual native inverse/
 compact-injection APIs narrowly inspected; all UNIQUE resolution in inherited
 validated provider chain. No path precedence/alias change/rebuild needed.
 

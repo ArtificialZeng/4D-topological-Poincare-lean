@@ -68,3 +68,9 @@ NOT match prescribed local plumbing/Whitney frames, prove global kinky-handle
 standardness, embedded Whitney/DET/infinite Casson/actual cancellation/product.
 No sorry/new axiom/unsafe/public push/destructive Git/account/payment/security
 changes, old queues or new model calls. Preserve all WIP/history/paused checkpoint.
+
+Frozen raw adapter correction: originalResidualTubesFromWitnessTarget explicitly
+takes F/g and ENTIRE OriginalImmersionWitness in addition to prior boundary-ready
+cap. Opposing rank/interiority are in THAT full witness, not in cap-ready alone.
+Original-only terminal supplies that SAME witness. No additional geometric
+success premise or residual contractibility is introduced. Raw4 frozen635e3c593.
