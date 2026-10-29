@@ -1,3 +1,17 @@
+## 2026-10-29: original SAME-image open-neighborhood SDR proved and scoped reviewed
+
+7630eafa6/b74ad61a2, sourcea81aa1311/f902ec3a3, review1e18ed22d PASS_WITH_SCOPE.
+Actual same-U continuous two-stage contraction onto literal cap/g closed-disk
+image, every core point fixed every time; ONLY T/hT/w and SAME entire old ledger.
+ALL364/std3/closure96661;32 bound clean modules,50 suppliers/10 exact raws.
+Whole theorem UNPROVED. Actual next SAME-cap compatible realized-cut root raw
+compiling, one nonconflicting compact-caller author ACKed with real source/compile.
+FULL generic compatible producer already EXISTS and will be reused; no CP2 redo.
+Actual original ieSet orientation/relative standard-block comparison still unsupplied.
+No old queue reactivation or total percent extrapolation; estimate about52% kept.
+
+---
+
 ## 2026-10-29: actual ORIGINAL EVERY supported overlap supplied; all-time gluing next
 
 570993bfeb/dd88f31b07/source699897696. Actual caller and matching-window producers

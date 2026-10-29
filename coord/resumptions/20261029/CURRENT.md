@@ -413,51 +413,62 @@ Bounded independent overlap delta08de857997 PASS_WITH_SCOPE; full-chain/whole-U
 not accepted. Actual matching1d00ba2f2/11ba7e6b8 source50973a6a4, callerf6f99dfd52
 and outerclip784f6cb5c all compiled/integration. Do NOT redo these producers.
 
+43. Actual ORIGINAL all-time supported overlap/cell compatibility and real inner
+collars 0a0a05df58/86b90a3f81, source48933de422. SAME complete original ledger,
+ONLY T/hT/w, same-witness forget. SAME Cx cells at EVERY contraction time;
+new domains invariant and entire inner CLOSED collars in NEW tubes and OUTER
+OPEN windows. ALL115/private0/generated19/closure96437/std3;15 clean modules,
+24 real supplier edges/6 frozen raws. Independent scoped review0ac884e8f8 PASS.
+This original parent is COMPLETE; do not repeat it.
+
+44. FULL actual ORIGINAL two-stage SAME-image neighborhood SDR
+7630eafa6e175b9bc8841f85fe474c601d5f7e35/b74ad61a2; sourcea81aa1311,
+review1e18ed22d80366f90aa91a328ddfddfa42d3d679 accepted/integratedf902ec3a3.
+ONLY T/hT/w; SAME full F/g/d0/cap/a/all cells/radii/source marks/Cx/Cs/endpoint
+ledger; same-witness forget drops ONLY SDR. Literal K=cap''closedBall01 union
+g''closedBall0r lies in actual ambient OPEN U. JOINT continuous same-U H1/H2 and
+true concatenation start identity, end in literal K, fix EVERY K point EVERYtime.
+Actual source-cover/overlap membership and invariant outer-only clip, no hidden
+successful map or extra source-preimage premise. ALL364/private0/generated59/
+closure96661/std3;32 bound zero-warning modules(6root+26reused),50 real suppliers,
+10 exact frozen targets. Bounded independent original SDR semantics PASS_WITH_SCOPE;
+NOT full-chain/canonical handle/framing/DET/Casson/Poincare acceptance.
+Generic source-control2edd7f63e7, H1f88a5d9414, localZf8be39a340 and genericSDR
+b1ca90e202 are completed, gated and reviewed in this delta. Do not repeat them.
+
 ## Current actual root task
 
-CX-ORIGINAL-SUPPORTED-CROSS-COMPATIBILITY, exact TASK.md/task.json in shared
-coord/lead/tasks/. Root composite scope actual_original_supported_cross_compatibility
-CREATED, exact original raweba480cae COMPILED/FROZEN; actual original adapter compiling.
-This is NOT yet a completed original compatible-homotopy parent.
-Previous real original-overlap parent42 is complete/reviewed; no old external
-CLI author awaited and no stale READY task automatically resumed.
+CX-ORIGINAL-SAME-CAP-COMPATIBLE-REALIZATION, exact TASK.md/task.json in shared
+coord/lead/tasks/. New root scope actual_original_same_cap_compatible_realization
+CREATED; actual original raw source official compiling. Full previous ledger
+will be retained and appended SAME selected SDR/Pcap/Gcap and actual full
+realized quotient confined in its SAME open U. No successP/G/cut added as original
+input; no assertion Gcap.H equals old D.capFamily.H or same prescribed frame.
 
-Two exact authorized nonconflicting Codex authors actually ACKed; current file/
-compiler/PID details in RESUME.json/current_direct_observation and monitoring:
-- CX-SUPPORTED-CROSS-OVERLAP-SCALING, own actual_supported_cross_overlap_scaling.
-  Actual rawbe383b942 frozen; normal001/agreement002/final main001 compiled,
-  final safety gate in progress. Preserve SAME stored Cx.cells. Construct bounded M/Loc from actual
-  hResidual/hSource, then prove ALL-time physical cell/tube agreement on EVERY
-  actual recovered overlap. Numeric bounds are SAME Cx collar cuts. No extra
-  successful agreement premise; actual new common-domain invariance required.
-- CX-SUPPORTED-INNER-ENDPOINT-COLLARS, own actual_supported_inner_endpoint_collars.
-  Actual raw797a4ce0e frozen; adaptation002/main001 compiled, final gate
-  in progress. Use actual latest source/PID/receipt, never equate mere ACK with execution. Apply old
-  endpoint producer to NEW Loc rooms using hSource, then bounded matching with
-  OUTER M cuts as caller bounds. Prove ENTIRE closed inner physical images lie
-  in correct NEW tube AND OUTER OPEN windows with exact parameters/strict cuts.
-  Old H/P/outerM/Loc unchanged. No assumed inner/sphere success.
+Exact nonconflicting author CX-REALIZED-CUT-CALLER-CONFINEMENT ACKed, new scope
+actual_realized_cut_caller_confinement, actual raw source/official compile.
+Proves true uniform compact-source caller confinement for already-selected G,
+then actualRealizedCut with smaller r and quotient induction ENTIRE range in U.
+No orientation/nonempty/successful confined-cut input. Observe source/PID/receipt,
+not merely task files; no duplicate writer or old queue reactivation.
 
-Root must consume actual latest supplier raws/compiled commits and append an
-original-only compatible normal homotopy/inner-collar certificate to SAME full
-original witness, then SAME-witness forget. Healthy authors must not be duplicated
-or their scopes edited. If no healthy actual author exists, root directly proves
-the exact missing part. Do not stop at a READY file or revive old queues.
+Important verified dependency reuse d7301b9a4: FULL generic compatibility EXISTS
+in ActualGlobalPlumbingPasting.exact_old_full_raw_target_holds (beyond CP1), and
+finite_isolated_double_point_packet supplies SAME cap packet. Current hClean
+supplies both interior source centers. Reuse these immediately, do not redo
+CP2/free frame/global thickening. Existing protected-beta prescribed/global
+producer3e75e436 and blockMCdbd9f723 are proved. Their SAME-current-cap linkage
+and relative signed standard-model comparison are still separate requirements.
 
-Later whole-U work needs actual full-original-image tube preimage/fixed-core laws,
-true invariant outer-only source bases and honest continuous two-stage patch
-gluing. NativeCrossCollapse.open_maps already supplies open-polydisk invariance;
-do not reprove it. Normal collapse alone fixes extra outside-S/C zeros; old
-residual-hole SDR moves inner zeros. Actual outer-only source clip784f6cb5c fixes
-ALL original closed-disk points and is already proved; its original application
-is not automatic. Actual recovered nonpositive collar cuts lie in original
-closed feet; use real J/source-foot records to supply source membership.
+Read-only orientation/caller report474d631b2: original ieFamily smooth atlas
+alone does NOT supply ManifoldOrientation. Seam determinant positivity is only
+a partial supplier; FullLevel orientation requires a real SAME-atlas bridge.
+This orientation debt is not needed for the current unsigned realized cut,
+but remains explicit before oriented canonical normalization is consumed.
 
-Global canonical regular-neighborhood/kinky handle, prescribed WHOLE Whitney
-frame/signs/embedded Whitney/DET/infinite Casson/shrinking/marked2-3 cancellation/
-SAME-W proper product/full theorem remain incomplete. Preserve all WIP/immutable
-checkpoint/provider aliases/legacy held queues. Whole-project about52% estimate
-not changed by local proof counts. Latest human resume/parallel authority active.
+Infinite Casson standardness/controlled shrinking, embedded Whitney/DET, actual
+marked cancellation/SAME-W proper product and full theorem remain unfinished.
+Whole-project about52% subjective estimate is unchanged by local module counts.
 
 ## Runtime and gates
 
