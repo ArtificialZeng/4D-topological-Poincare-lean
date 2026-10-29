@@ -322,9 +322,15 @@ semantics PENDING; no CW/retraction/regular-neighborhood/whole framing claim.
 CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION, exact contract
 `coord/lead/tasks/CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction.
-IN_PROGRESS direct root; scope created, first PLANAR raw target frozeneecc574f7,
-official/std3 ZERO-warning. Actual radial geometry compiling. Other actual tube/
-original raw contracts not yet frozen and FULL original task unproved.
+IN_PROGRESS direct root. Actual generic planar V2 strong collar proved0e817987f,
+source-integratede96865de5: ALL179/private7/generated56/closure17055/std3,9 clean
+bound modules,23 actual suppliers,1 literal raw. V1 raw eecc574f7 has an actual
+proved EMPTY-hole parsing defect; preserved unchanged. Corrected literal radial
+DISPLACEMENT sum V2 separately frozen4510dc57f with same mathematical requirements.
+Generic SAME-H subtube strong-deformation leaf raw7c5557305 frozen, actual
+restriction/product/physical proof in progress. BOTH actual original hole families/
+source equalities, original adapter/terminal/forget are NOT yet supplied; FULL
+original task UNPROVED. See PLANAR_LEAF_REPORT.md/RAW_TARGET_CORRECTION.md in scope.
 Previous finite original source-image FULL4 provede7ebc8dfb/handoff6bc4e352d,
 source-integrated9bdde9825/f736d96a7. No compiler/external writer awaited; old
 CLI/GUI/DeepSeek queues HELD, WIP/providers/immutable checkpoint preserved.
