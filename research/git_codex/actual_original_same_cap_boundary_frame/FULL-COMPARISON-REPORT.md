@@ -83,4 +83,7 @@ missing. Old protected-beta zero theorems refer to another actual disk and canno
 be transplanted merely because both sources are disks. Embedded Whitney disks,
 DET, infinite Casson standardness/controlled shrinking, actual marked handle
 cancellation and SAME-W product/full Poincare theorem remain UNPROVED.
-Independent semantic review of this full new delta is separate from author gates.
+Independent semantic review of this full new delta PASS_WITH_SCOPE:
+0cad0df15d236a1aba00b4676fa12b929cb94d3d. Its source/receipt/provider evidence
+is in review_original_same_cap_marked_boundary/FULL-COMPARISON-REVIEW.json.
+It independently accepts ONLY this new actual marked comparison/criterion delta.
