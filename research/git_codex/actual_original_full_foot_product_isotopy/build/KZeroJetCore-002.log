@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_product_isotopy/source/KZeroJetCore.lean:46:87: error: unsolved goals
+case hz
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S : Set ℂ
+F : FullDiskNormalFamily d S
+e : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+N : Set X
+center : ℂ
+r coordRadius : ℝ
+right : Bool
+E : FullFootNormalData F e N center r coordRadius right
+K : FootProductReparam E
+z : ℂ
+hz : z ∈ K.base
+A : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ := (ContinuousLinearEquiv.refl ℝ ℂ).prodCongr (centerNormal E)
+L : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ := A.trans (E.derivative ⟨z, ⋯⟩).symm
+⊢ z ∈ K.base
+'Poincare4D.ActualFootProductIsotopy.kZeroJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
