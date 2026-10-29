@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_fixed_source_time_jet/source/SourceTimeJetMain.lean:51:45: error: Application type mismatch: The argument
+  hmapD
+has type
+  HasFDerivAt (fun p => (kappa (s, p.1), p)) (A.prod (ContinuousLinearMap.id ℝ (ℂ × ℂ))) (z, 0)
+but is expected to have type
+  HasFDerivAt (Prod.mk (kappa (s, z))) ?m.464 (z, 0)
+in the application
+  HasFDerivAt.comp (z, 0) (DifferentiableAt.hasFDerivAt hPhi) hmapD
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_fixed_source_time_jet/source/SourceTimeJetMain.lean:37:55: error: unsolved goals
+Phi : ℝ × ℂ × ℂ → ℂ × ℂ
+kappa : ℝ × ℂ → ℝ
+J : Set ℝ
+O : Set ℂ
+rho : ℝ
+hJ : IsOpen J
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ Phi (J ×ˢ O ×ˢ ball 0 rho)
+htrace : ∀ t ∈ J, ∀ z ∈ O, Phi (t, z, 0) = (z, 0)
+hk : ContDiffOn ℝ ∞ kappa (univ ×ˢ O)
+hmap : MapsTo kappa (univ ×ˢ O) J
+s : ℝ
+z : ℂ
+hz : z ∈ O
+ht : kappa (s, z) ∈ J
+hq : (kappa (s, z), z, 0) ∈ J ×ˢ O ×ˢ ball 0 rho
+hPhi : DifferentiableAt ℝ Phi (kappa (s, z), z, 0)
+hk0 : ContDiffAt ℝ ∞ kappa (s, z)
+hkP : DifferentiableAt ℝ (fun p => kappa (s, p.1)) (z, 0)
+A : ℂ × ℂ →L[ℝ] ℝ := fderiv ℝ (fun p => kappa (s, p.1)) (z, 0)
+hmapD : HasFDerivAt (fun p => (kappa (s, p.1), p)) (A.prod (ContinuousLinearMap.id ℝ (ℂ × ℂ))) (z, 0)
+⊢ fderiv ℝ (fun p => sourceTimeSubstitution Phi kappa (s, p)) (z, 0) = fderiv ℝ (fun p => Phi (kappa (s, z), p)) (z, 0)
+'Poincare4D.ActualZeroFixedSourceTimeJet.sourceTimeZeroJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

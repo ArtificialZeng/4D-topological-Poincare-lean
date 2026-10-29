@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_product_isotopy/source/OriginalKFootCore.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% ?f ?p;
+  this
+in the target expression
+  ((mfderiv% fun p => kIsotopy B.selected.product.K B.center (t, p)) (z, 0)) (a, 0) = (a, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+B : CollarBundle X
+E : FullFootNormalData B.F B.P.plumbing.normalForm.chart B.P.neighborhood B.center B.P.plumbing.radius
+  B.P.plumbing.normalForm.radius B.side :=
+  B.selected.foot
+K : FootProductReparam B.selected.foot := B.selected.product
+hV : IsOpen (footDomain E)
+hFoot : (fun z => (z, 0)) '' closedBall B.center B.P.plumbing.radius ⊆ footDomain E
+P : FootProductIsotopy E K (footDomain E)
+A : FootIsotopyAnnularControl B (footDomain E) P
+C : ClosedFootIsotopyAnnularControl B (footDomain E) P A
+t : ℝ
+ht : t ∈ P.time
+z : ℂ
+hz : z ∈ P.base
+a : ℂ
+⊢ ((mfderiv% fun p => kIsotopy B.selected.product.K B.center (t, p)) (z, 0)) (a, 0) = (a, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (a, 0)
+  has type
+    ℂ × ℂ
+  but is expected to have type
+    TangentSpace (IPlane.prod IPlane) (z, 0)
+  in the application
+    ((mfderiv% fun p => kIsotopy B.selected.product.K B.center (t, p)) (z, 0)) (a, 0)
+'Poincare4D.ActualFootProductIsotopy.allOriginalKFootIsotopiesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
