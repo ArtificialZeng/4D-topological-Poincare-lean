@@ -7,7 +7,7 @@ config=root/'environment/environment.json'
 e=json.loads(config.read_text());parent=json.loads((root/'environment/parent_environment.json').read_text())
 assert e['LEAN_PATH']==str(root/'objects')+':'+parent['LEAN_PATH']
 assert e['explicit_module_aliases']==parent['explicit_module_aliases']
-mods=['OriginalIncomingOrientationTarget','IncomingNativeOrientationCore','IncomingParentDeterminantCore','IncomingOrientationProbe','AuditIncomingOrientationPartial','IncomingChildDeterminantTarget','IncomingChildDeterminantCore','AuditIncomingChildOrientation','IncomingChildInverseTarget','IncomingChildInverseCore','AuditIncomingChildInverse','IncomingSeamSignsTarget','IncomingSeamInverseCalculusCore','IncomingChildSeamCore','IncomingParentSeamCore','AuditIncomingSeamSigns','IncomingChildCrossTarget','IncomingChildCrossCore','AuditIncomingChildCross']
+mods=['OriginalIncomingOrientationTarget','IncomingNativeOrientationCore','IncomingParentDeterminantCore','IncomingOrientationProbe','AuditIncomingOrientationPartial','IncomingChildDeterminantTarget','IncomingChildDeterminantCore','AuditIncomingChildOrientation','IncomingChildInverseTarget','IncomingChildInverseCore','AuditIncomingChildInverse','IncomingSeamSignsTarget','IncomingSeamInverseCalculusCore','IncomingChildSeamCore','IncomingParentSeamCore','AuditIncomingSeamSigns','IncomingChildCrossTarget','IncomingChildCrossCore','AuditIncomingChildCross','IncomingJunctionParentTarget','IncomingJunctionParentCore','AuditIncomingJunctionParent']
 final=[]
 for m in mods:
  f=sorted((root/'build').glob(m+'-*.json'))[-1];d=json.loads(f.read_text())
@@ -26,14 +26,16 @@ raw='research/git_codex/actual_original_incoming_orientation/source/OriginalInco
 assert subprocess.check_output(['git','show','02274239d:'+raw],cwd=root)==(root/'source/OriginalIncomingOrientationTarget.lean').read_bytes()
 cross='research/git_codex/actual_original_incoming_orientation/source/IncomingChildCrossTarget.lean'
 assert subprocess.check_output(['git','show','9cf26f042:'+cross],cwd=root)==(root/'source/IncomingChildCrossTarget.lean').read_bytes()
-log=(root/'build/AuditIncomingChildCross-001.log').read_text()
+junction='research/git_codex/actual_original_incoming_orientation/source/IncomingJunctionParentTarget.lean'
+assert subprocess.check_output(['git','show','9a34ab44b:'+junction],cwd=root)==(root/'source/IncomingJunctionParentTarget.lean').read_bytes()
+log=(root/'build/AuditIncomingJunctionParent-001.log').read_text()
 match=re.search(r'PARTIAL_ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3',log);assert match
 assert 'UNSUPPLIED Poincare4D.ActualOriginalIncomingOrientation.originalIncomingOrientationTarget' in log
 assert 'NO_REJECTED_NATIVE_INTERIOR_ALIAS' in log
-assert len(re.findall(r'^OVERLAP_SUPPLIED ',log,re.M))==6
+assert len(re.findall(r'^OVERLAP_SUPPLIED ',log,re.M))==8
 assert 'CHILD_SUPPLIED Poincare4D.ActualOriginalIncomingOrientation.childCoordinateSeamOrientationTarget_holds' in log
 bindings=[]
-for scope,modules in [('actual_three_stage_smooth_atlas',['LocalAtlas','SeamJacobian','SeamCoords','JunctionChart','SeamChart']),('actual_explicit_incoming_seam_atlas',['IncomingAtlas','IncomingCompat','IncomingJunctionChart','IncomingSeamChart','IncomingCrossing','IncomingCrossingAtlas'])]:
+for scope,modules in [('actual_three_stage_smooth_atlas',['LocalAtlas','SeamJacobian','SeamCoords','JunctionChart','SeamChart','JunctionFormula','JunctionBlend']),('actual_explicit_incoming_seam_atlas',['IncomingAtlas','IncomingCompat','IncomingJunctionChart','IncomingSeamChart','IncomingCrossing','IncomingCrossingAtlas'])]:
  base=pathlib.Path('/Users/zeng/Lean4D-worktrees/claude/research/git_claude')/scope
  for m in modules:
   f=sorted((base/'build').glob(m+'-*.json'))[-1];d=json.loads(f.read_text());assert d['exit_code']==0 and not d.get('watchdog_kill')
@@ -42,6 +44,6 @@ for scope,modules in [('actual_three_stage_smooth_atlas',['LocalAtlas','SeamJaco
   actual=next(pathlib.Path(p)/(m+'.olean') for p in e['LEAN_PATH'].split(':') if (pathlib.Path(p)/(m+'.olean')).exists())
   assert actual==pathlib.Path(d['olean_path'])
   bindings.append({'module':m,'receipt':str(f),'source_sha256':d['source_sha256'],'olean_sha256':d['olean_sha256']})
-out={'status':'PARTIAL_NATIVE_CONSTRUCTOR_PARENT_CHILD_AND_ACTUAL_JUNCTION_OUTSIDE_SEAM_CHILD_CROSS_SIGNS','global_original_orientation_target_supplied':False,'global_original_orientation_still_unsupplied':True,'raw_freeze':'02274239d','raw_unchanged':True,'all_owned':'ALL'+match[1]+'/private'+match[2]+'/generated'+match[3]+'/closure'+match[4]+'/std3','actual_supplier_edges':len(re.findall(r'^USES ',log,re.M)),'no_rejected_native_interior_alias':True,'final_zero_warning_modules':final,'actual_input_bindings':bindings,'remaining':'Physical parent junction/cross and all-overlap signs remain; original orientation still unsupplied, unchanged raw.','child_raw_freeze':'caaf0dd91','exact_child_target_supplied':True,'inverse_raw_freeze':'6277b857f','exact_actual_overlap_targets_supplied':6,'child_cross_raw_freeze':'9cf26f042','seam_raw_freeze':'a6865f61a','next_physical_inverse_overlap_leaf_authorized':True,'original_theorem_proved':False}
+out={'status':'PARTIAL_NATIVE_CONSTRUCTOR_AND_ACTUAL_CHILD_PARENT_JUNCTION_SIGNS','global_original_orientation_target_supplied':False,'global_original_orientation_still_unsupplied':True,'raw_freeze':'02274239d','raw_unchanged':True,'all_owned':'ALL'+match[1]+'/private'+match[2]+'/generated'+match[3]+'/closure'+match[4]+'/std3','actual_supplier_edges':len(re.findall(r'^USES ',log,re.M)),'no_rejected_native_interior_alias':True,'final_zero_warning_modules':final,'actual_input_bindings':bindings,'remaining':'Cross parent signs (separate author), unchanged old-family adaptation and full physical-all-overlap closure remain; original orientation still unsupplied, unchanged raw.','child_raw_freeze':'caaf0dd91','exact_child_target_supplied':True,'inverse_raw_freeze':'6277b857f','exact_actual_overlap_targets_supplied':8,'junction_parent_raw_freeze':'9a34ab44b','child_cross_raw_freeze':'9cf26f042','seam_raw_freeze':'a6865f61a','next_physical_inverse_overlap_leaf_authorized':True,'original_theorem_proved':False}
 (root/'VERIFICATION.json').write_text(json.dumps(out,indent=2)+'\n')
 print(out['all_owned'],len(final),'zero-warning modules','GLOBAL ORIENTATION UNSUPPLIED')

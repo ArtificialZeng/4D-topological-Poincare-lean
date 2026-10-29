@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingJunctionParentCore.lean:56:4: error: 'change' tactic failed, pattern
+  |x.1.re - jTau j| < η ∧ |x.1.im| < η ∧ ‖x.2‖ < Incoming.seamDelta T v ∧ x.1.im < 0
+is not definitionally equal to target
+  x ∈ U
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingJunctionParentCore.lean:66:23: error: `fun_prop` was unable to prove `Continuous[?m.728, ?m.729] ?m.723`
+
+Issues:
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingJunctionParentCore.lean:78:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (parentCoord (T.sign 0 ((T.children 0) v).fst) ((T.children 0) v).snd ∘ fun q => q + jLift j) x
+in the target expression
+  0 <
+    LinearMap.det
+      ↑(fderiv ℝ (fun q => parentCoord (T.sign 0 ((T.children 0) v).fst) ((T.children 0) v).snd (q + jLift j)) x)
+
+T : FiniteBranchingPlumbingTower.LevelTree
+v : FiniteBranchingPlumbingTower.Vertex T 1
+j : Bool
+η : ℝ := Incoming.jEta T v j
+F : ℂ × ℂ → GlobalSelfPlumbing.Ambient := Incoming.jParent T v j
+U : Set (ℂ × ℂ) := Incoming.jSW T v j ∩ {q | q.1.im < 0}
+hη : 0 < η
+hηle : η ≤ 1 / 32
+hδ : 0 < Incoming.seamDelta T v
+hUo : IsOpen U
+hUc : IsPreconnected U
+Q : GlobalSelfPlumbing.Ambient → ℂ × ℂ
+hQ : ∀ q ∈ Incoming.jSW T v j ∩ {q | q.1.im < 0}, ContDiffAt ℝ ∞ Q (Incoming.jParent T v j q)
+hQl : ∀ q ∈ Incoming.jSW T v j ∩ {q | q.1.im < 0}, Q (Incoming.jParent T v j q) = q
+hF : ∀ q ∈ U, DifferentiableAt ℝ F q
+hn : ∀ q ∈ U, LinearMap.det ↑(fderiv ℝ F q) ≠ 0
+hc : ContinuousOn (fun q => LinearMap.det ↑(fderiv ℝ F q)) U
+x : ℂ × ℂ := ({ re := jTau j - jSide j * η / 2, im := -η / 2 }, 0)
+hx : x ∈ U
+hside : jSide j * (x.1.re - jTau j) < 0
+heq : F =ᶠ[𝓝 x] fun q => parentCoord (T.sign 0 ((T.children 0) v).fst) ((T.children 0) v).snd (q + jLift j)
+hP : DifferentiableAt ℝ (parentCoord (T.sign 0 ((T.children 0) v).fst) ((T.children 0) v).snd) (x + jLift j)
+hshift : HasFDerivAt (fun q => q + jLift j) (ContinuousLinearMap.id ℝ (ℂ × ℂ)) x
+⊢ 0 <
+    LinearMap.det
+      ↑(fderiv ℝ (fun q => parentCoord (T.sign 0 ((T.children 0) v).fst) ((T.children 0) v).snd (q + jLift j)) x)
+'Poincare4D.ActualOriginalIncomingOrientation.incomingJunctionParentOrientationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalIncomingOrientation.incomingJunctionParentInverseOrientationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
