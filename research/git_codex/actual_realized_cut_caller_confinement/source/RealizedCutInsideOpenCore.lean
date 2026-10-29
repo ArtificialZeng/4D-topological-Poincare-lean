@@ -1,4 +1,4 @@
-import OriginalCompletionNativeInteriorChartsCompat
+import CapPairingCompletionCharts
 import RealizedCutInsideOpenTarget
 
 noncomputable section

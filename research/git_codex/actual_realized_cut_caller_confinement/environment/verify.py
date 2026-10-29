@@ -51,22 +51,30 @@ def verify(receipt,own=False,load_name=None):
       })
     assert all(checks.values()),(str(receipt),checks)
     return {'module':module,'historical_environment_current_matches':H(d['environment'])==d['environment_sha256'],'historical_environment_archive':d.get('environment_snapshot'),'receipt':str(receipt),'receipt_sha256':H(receipt),'source_sha256':H(source),'object_sha256':H(d['olean_path']),'checks':checks,'fresh_compile':own}
-final_names=['RealizedCutInsideOpenTarget-006','RealizedCutInsideOpenCore-004','AuditRealizedCutInsideOpen-002']
+final_names=['RealizedCutInsideOpenTarget-007','RealizedCutInsideOpenCore-005','CallerCutOriginalContextCheck-001','AuditRealizedCutInsideOpen-003']
 final=[verify(scope/'build'/(n+'.json'),True) for n in final_names]
 raw=subprocess.check_output(['git','show','6a3b6ea01:research/git_codex/actual_realized_cut_caller_confinement/source/RealizedCutInsideOpenTarget.lean'],cwd=repo)
 assert raw==(scope/'source/RealizedCutInsideOpenTarget.lean').read_bytes()
-log=(scope/'build/AuditRealizedCutInsideOpen-002.log').read_text()
+log=(scope/'build/AuditRealizedCutInsideOpen-003.log').read_text()
 m=re.search(r'ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3',log);assert m
 assert len(re.findall(r'^SUPPLIED ',log,re.M))==1
 assert 'STD3 #[propext, Classical.choice, Quot.sound]' in log
-assert 'ADDITIVE_ALIAS' in log and 'PRESERVED' in log
+assert 'EXACT_EXISTING_PROVIDER' in log and 'PRESERVED' in log
+assert aliases=={}
+reused=J(scope/'environment/reused_completion_chart_module.json')
+assert c['explicit_reused_completion_chart_module']==reused
+assert H(reused['source'])==reused['source_sha256']==H(reused['old_source'])
+assert H(reused['source_snapshot'])==reused['source_snapshot_sha256']==reused['source_sha256']
+assert H(reused['object'])==reused['object_sha256']==H(resolve('CapPairingCompletionCharts'))
+assert H(reused['receipt'])==reused['receipt_sha256']
 supplier_specs=[
  (scope.parent/'actual_realized_plumbing_cut','RealizedCutCore',None),
  (scope.parent/'actual_realized_plumbing_cut','RealizedCutTarget',None),
  (Path('/Users/zeng/Lean4D-worktrees/codex-4/research/git_codex/actual_immersed_normal_thickening'),'ConstructedNormalFamily',None),
  (Path('/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility'),'GlobalPlumbingTarget',None),
  (Path('/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_plumbing_collision_classification'),'PlumbingCollisionQuotientTarget',None),
- (Path('/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/manifold_relative_completion'),'NativeInteriorCharts','OriginalCompletionNativeInteriorChartsCompat'),
+ (scope.parent/'actual_compression_cap_pairing','CapPairingCompletionCharts',None),
+ (scope.parent/'actual_original_supported_whole_image_sdr','OriginalWholeImageSDRForget',None),
 ]
 suppliers=[]
 for root,module,load in supplier_specs:
@@ -84,7 +92,7 @@ r={
  'allowed_axioms':['propext','Classical.choice','Quot.sound'],'literal_raw_types':1,
  'required_actual_suppliers':len(re.findall(r'^USES ',log,re.M)),
  'final_builds':final,'source_bound_existing_suppliers':suppliers,
- 'environment_additions':a,'explicit_byte_exact_additive_aliases':aliases,
+ 'environment_additions':a,'active_additive_aliases':aliases,'exact_existing_completion_chart_provider':reused,'rejected_alias_history':'environment/rejected_compatibility_aliases.json','full_accepted_original_import_context_checked':True,
  'original_NativeInteriorCharts_first_provider_preserved':str(first),
  'original_NativeInteriorCharts_first_provider_sha256':H(first),
  'all_parent_provider_order_and_aliases_preserved':True,'same_name_substitution':False,
@@ -99,4 +107,4 @@ r={
 }
 assert r['required_actual_suppliers']==21
 (scope/'VERIFICATION.json').write_text(json.dumps(r,indent=2)+'\n')
-print('VERIFIED',r['owned_declarations'],'owned',r['generated_declarations'],'generated',r['actual_proof_closure'],'closure',r['required_actual_suppliers'],'suppliers',len(final),'clean own receipts',len(suppliers),'source-bound existing modules and additive alias')
+print('VERIFIED',r['owned_declarations'],'owned',r['generated_declarations'],'generated',r['actual_proof_closure'],'closure',r['required_actual_suppliers'],'suppliers',len(final),'clean own receipts',len(suppliers),'source-bound existing modules; direct existing provider, no active alias')

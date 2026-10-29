@@ -39,44 +39,52 @@ paths are APPENDED, documented with source environment digests. Own unique
 objects prefix is the only new leading provider.
 
 The first full-closure gate found an OLD homonymous-module issue:
-NativeInteriorCharts first resolves to the retained ActualNativeInteriorPair
-provider (a264341c...), while old realcut NativeRankCore's body references
-ManifoldRelativeCompletion.mem_nativeInteriorChart_source from the DIFFERENT
-old NativeInteriorCharts module. No gate check was weakened.
+NativeInteriorCharts first resolves to retained ActualNativeInteriorPair, while
+old realcut NativeRankCore references ManifoldRelativeCompletion chart facts.
+An exact historical whole-module alias passed the isolated generic gate but was
+REJECTED in root's full original context because CapPairingCompletionCharts
+already provides EFour and the same original chart declarations. That failed
+approach, its exact metadata/bytes/receipts and initial gate are preserved as
+rejected history. It is NOT active in the final implementation.
 
-Following explicit root authorization, the exact source/snapshot/receipt-bound
-old NativeInteriorCharts bytes from codex-2/manifold_relative_completion,
-author4314ab28f5a39b5aae46fc12397c0f1d4a37c1a0, sourceSHAe05608b3147368c360573b43d4c194891ff5f655e09f30db9fd5a82295578f5f,
-objectSHA3ff893f81eee09b34b2817d15f38b8bb666b5bd4fc85aecd3d9dfd33369d98a6,
-are loaded ADDITIVELY as OriginalCompletionNativeInteriorChartsCompat. Core
-explicitly imports that unique alias. The old/current source namespaces are
-disjoint. Current NativeInteriorCharts provider/order/bytes are unchanged.
-Environment metadata binds original module/author/source/snapshot/receipt/log/
-object hashes; restore_aliases.py recreates only that unique byte-identical
-alias. Gate checks old constant originates in the unique alias AND current
-ActualNativeInteriorPair.nativeInteriorPoint still originates in NativeInteriorCharts,
-then traverses the full actual proof closure failclosed. No unknown constant,
-unsafe constant or same-name substitution is accepted.
+The decisive existing reuse is CapPairingCompletionCharts from
+actual_compression_cap_pairing, author932b28e05bdab82ce224bb6e8cecb61d19759e1c.
+Its source SHAe05608b3147368c360573b43d4c194891ff5f655e09f30db9fd5a82295578f5f
+is BYTE-IDENTICAL to old NativeInteriorCharts source, and its accepted001 object
+SHA5726c6c5cb1b341e9334f9ef802c49e05220e326fc09fbe4e0f6cd63ec37a964
+matches the existing first provider. It ALREADY proves all required old facts.
+Core now explicitly imports THIS existing module; no new theorem, cloned
+constant, wholesale alias, redefinition or provider substitution is used.
+
+CallerCutOriginalContextCheck imports the entire accepted
+OriginalWholeImageSDRForget ledger BEFORE callerCore, reproducing the full
+original import order. Final audit imports that composition check and checks
+all owned declarations. It requires the old missing constant originate in
+CapPairingCompletionCharts, the retained ActualNativeInteriorPair constant
+originate in NativeInteriorCharts, and the rejected wholesale alias NOT appear
+in the loaded modules. Full actual closure remains failclosed.
+
+Environment records exact reused module/source/snapshot/object/receipt and old
+source identity, while preserving every inherited path and alias. Rejected alias
+metadata/restore script/generic verification are archived under environment/
+history. No alias restoration is needed or performed by the final code.
 
 ## Verification and boundary
 
-Final clean receipts are RealizedCutInsideOpenTarget-006,
-RealizedCutInsideOpenCore-004 and AuditRealizedCutInsideOpen-002: exit0 and zero
-warnings. Audit: 6 owned / 0 private / 1 generated declarations; 37,239 actual
-closure constants; 21 actual suppliers; 1 exact literal frozen raw; std3 only.
-
-VERIFICATION.json records all source/snapshot/object/log/environment/wrapper
-bindings. Own final receipts match CURRENT own config and its archived digest.
-The old NativeInteriorCharts supplier config has since changed; its ORIGINAL
-archived environment73e5df9d... is preserved and matches its receipt. Original
-source/snapshot/object/log bytes match exactly. The verifier discloses that
-historical current-config mismatch and checks the original archive instead;
-no historical provider or bytes were silently changed. It rehashes six actual old
-supplier modules, inherited environments/aliases and the exact additive repair.
-Run environment/restore_aliases.py then environment/verify.py to reproduce.
+Final clean receipts are RealizedCutInsideOpenTarget-007,
+RealizedCutInsideOpenCore-005, CallerCutOriginalContextCheck-001 and
+AuditRealizedCutInsideOpen-003: all exit0 with zero warnings. Final audit is
+7 owned / 0 private / 1 generated declarations; 37,239 actual closure constants;
+21 actual supplier checks; 1 exact frozen raw; standard three axioms only.
+Own final receipts match CURRENT own config/archive/wrapper and exact unchanged
+raw. The verifier rehashes seven real supplier modules and direct CapPairing source/
+snapshot/object/receipt identity; no historical alias is an active dependency.
+Run environment/verify.py. The historical restore_aliases.py entry point only
+verifies that no active alias exists and checks the exact existing provider.
 Failed raw namespace attempts, style-warning builds and the first strict gate
-failure remain preserved, excluded from final clean proof receipts. No dependency
-bank was rebuilt, and no foreign source/object was edited.
+failure and rejected noncomposable alias attempt remain preserved and excluded
+from final clean proof receipts. No dependency bank was rebuilt, and no foreign
+source/object was edited.
 
 Independent semantic review remains pending. Root owns the separate original
 SAME-cap compatible-packet/realized-cut caller application. This generic supplier

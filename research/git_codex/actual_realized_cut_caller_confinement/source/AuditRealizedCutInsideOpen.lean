@@ -1,4 +1,4 @@
-import RealizedCutInsideOpenCore
+import CallerCutOriginalContextCheck
 import Lean
 
 noncomputable section
@@ -12,7 +12,7 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`RealizedCutInsideOpenTarget, `RealizedCutInsideOpenCore, `AuditRealizedCutInsideOpen]
+  let owned : Array Name := #[`RealizedCutInsideOpenTarget, `RealizedCutInsideOpenCore, `CallerCutOriginalContextCheck, `AuditRealizedCutInsideOpen]
   let mut count := 0
   let mut privateCount := 0
   let mut generated := 0
@@ -39,11 +39,13 @@ run_cmd do
   let some currentIdx := env.getModuleIdxFor? currentConstant | throwError "Current native chart constant was lost"
   let oldModule := env.header.moduleNames[oldIdx.toNat]!
   let currentModule := env.header.moduleNames[currentIdx.toNat]!
-  unless oldModule == `OriginalCompletionNativeInteriorChartsCompat do
-    throwError "Old chart constant came from unexpected module {oldModule}"
+  unless oldModule == `CapPairingCompletionCharts do
+    throwError "Completion chart constant came from unexpected module {oldModule}"
   unless currentModule == `NativeInteriorCharts do
     throwError "Current chart provider was substituted: {currentModule}"
-  liftIO <| IO.println s!"ADDITIVE_ALIAS {oldConstant} {oldModule} PRESERVED {currentConstant} {currentModule}"
+  if env.header.moduleNames.contains `OriginalCompletionNativeInteriorChartsCompat then
+    throwError "Rejected wholesale chart alias was loaded"
+  liftIO <| IO.println s!"EXACT_EXISTING_PROVIDER {oldConstant} {oldModule} PRESERVED {currentConstant} {currentModule}"
   let mut seen : Std.HashSet Name := {}
   let mut stack : Array Name := #[`Poincare4D.ActualRealizedCutCallerConfinement.realizedCutInsideOpenTarget_holds]
   while !stack.isEmpty do

@@ -1,0 +1,13 @@
+import OriginalWholeImageSDRForget
+import RealizedCutInsideOpenCore
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualRealizedCutCallerConfinementComposition
+open ActualRealizedCutCallerConfinement
+/-- Exact generic supplier remains available after the entire accepted original
+SDR/forget ledger is imported first. This asserts no new original result. -/
+theorem caller_cut_after_original_ledger : realizedCutInsideOpenTarget :=
+  realizedCutInsideOpenTarget_holds
+end Poincare4D.ActualRealizedCutCallerConfinementComposition
+#print axioms Poincare4D.ActualRealizedCutCallerConfinementComposition.caller_cut_after_original_ledger
