@@ -58,6 +58,6 @@ v = dict(status=m['status'],all_owned=f'ALL{g[1]}/private{g[2]}/generated{g[3]}/
          generic_physical_to_native_orientation_bridge_complete=True,
          actual_original_orientation_complete=False,prescribed_Whitney_frame_complete=False,
          infinite_Casson_complete=False,original_poincare_complete=False,
-         independent_parent_review='PENDING bounded native transport semantic check; original physical-all-overlap input unsupplied')
+         independent_parent_review='PASS_WITH_SCOPE a7bbac1b18f5b0a304a63fd49a984d23f9e2a2f5; generic physical-positive to SAME native orientation only; actual original all-overlap input still required')
 (root/'VERIFICATION.json').write_text(json.dumps(v,indent=2)+'\n')
 print(v['all_owned'],len(final),'bound ZERO-warning modules',len(suppliers),'actual suppliers',len(targets),'literal targets')
