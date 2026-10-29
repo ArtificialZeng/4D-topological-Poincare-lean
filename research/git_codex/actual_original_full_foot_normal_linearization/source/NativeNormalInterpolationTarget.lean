@@ -5,6 +5,7 @@ noncomputable section
 set_option autoImplicit false
 namespace Poincare4D.ActualNativeNormalLinearization
 open Set Function Metric Topology
+open scoped ContDiff
 
 /-- SAME original complex source parameter, in normalized left-axis coordinates. -/
 def nativeAxis (center : ℂ) (z : ℂ) : ℂ × ℂ := (z-center,0)
