@@ -1,0 +1,94 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:30:4: error: Application type mismatch: The argument
+  J.cap_source_disjoint
+has type
+  Pairwise fun i j => Disjoint (capFootprints J.mixed J.capSelf i) (capFootprints J.mixed J.capSelf j)
+but is expected to have type
+  Pairwise fun i j =>
+    Disjoint
+      (splitGroup (fun p => ?m.66) (fun p => (J.mixed.localData p).plumbing.radius) J.capSelf.leftPoint
+        J.capSelf.rightPoint (fun q => (J.capSelf.localData q).localData.plumbing.radius) i)
+      (splitGroup (fun p => ?m.66) (fun p => (J.mixed.localData p).plumbing.radius) J.capSelf.leftPoint
+        J.capSelf.rightPoint (fun q => (J.capSelf.localData q).localData.plumbing.radius) j)
+in the application
+  split_closed_disjoint (fun p => ?m.66) (fun p => (J.mixed.localData p).plumbing.radius) J.capSelf.leftPoint
+    J.capSelf.rightPoint (fun q => (J.capSelf.localData q).localData.plumbing.radius) J.cap_source_disjoint
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:31:19: error: Type mismatch
+  split_closed_inside (fun p => ?m.199) (fun p => (J.mixed.localData p).plumbing.radius) J.capSelf.leftPoint
+    J.capSelf.rightPoint (fun q => (J.capSelf.localData q).localData.plumbing.radius) fun i => ?m.302
+has type
+  ∀ (i : MixedPairs cap g (closedBall 0 1) (closedBall 0 r) ⊕ SelfCenters cap (closedBall 0 1) × Bool),
+    closedBall (splitCenter (fun p => ?m.199) J.capSelf.leftPoint J.capSelf.rightPoint i)
+        (splitRadius (fun p => (J.mixed.localData p).plumbing.radius)
+          (fun q => (J.capSelf.localData q).localData.plumbing.radius) i) ⊆
+      ball 0 ?m.300
+but is expected to have type
+  ∀ (i : CapHoleIndex cap g (closedBall 0 1) (closedBall 0 r)),
+    closedBall (capHoleCenter J i) (capHoleRadius J i) ⊆ ball 0 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:34:17: error: Type mismatch: After simplification, term
+  J.cap_feet_interior i
+ has type
+  @LE.le (Set ℂ) instLE (capFootprints J.mixed J.capSelf i) (ball 0 1)
+but is expected to have type
+  @LE.le (Set ℂ) instLE
+    (splitGroup (fun p => (↑p).1) (fun p => (J.mixed.localData p).plumbing.radius) J.capSelf.leftPoint
+      J.capSelf.rightPoint (fun q => (J.capSelf.localData q).localData.plumbing.radius) i)
+    (ball 0 1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:52:4: error: Application type mismatch: The argument
+  J.opposing_source_disjoint
+has type
+  Pairwise fun i j =>
+    Disjoint (opposingFootprints J.mixed J.opposingSelf i) (opposingFootprints J.mixed J.opposingSelf j)
+but is expected to have type
+  Pairwise fun i j =>
+    Disjoint
+      (splitGroup (fun p => ?m.67) (fun p => (J.mixed.localData p).plumbing.radius) J.opposingSelf.leftPoint
+        J.opposingSelf.rightPoint (fun q => (J.opposingSelf.localData q).localData.plumbing.radius) i)
+      (splitGroup (fun p => ?m.67) (fun p => (J.mixed.localData p).plumbing.radius) J.opposingSelf.leftPoint
+        J.opposingSelf.rightPoint (fun q => (J.opposingSelf.localData q).localData.plumbing.radius) j)
+in the application
+  split_closed_disjoint (fun p => ?m.67) (fun p => (J.mixed.localData p).plumbing.radius) J.opposingSelf.leftPoint
+    J.opposingSelf.rightPoint (fun q => (J.opposingSelf.localData q).localData.plumbing.radius)
+    J.opposing_source_disjoint
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:53:19: error: Type mismatch
+  split_closed_inside (fun p => ?m.200) (fun p => (J.mixed.localData p).plumbing.radius) J.opposingSelf.leftPoint
+    J.opposingSelf.rightPoint (fun q => (J.opposingSelf.localData q).localData.plumbing.radius) fun i => ?m.303
+has type
+  ∀ (i : MixedPairs cap g (closedBall 0 1) (closedBall 0 r) ⊕ SelfCenters g (closedBall 0 r) × Bool),
+    closedBall (splitCenter (fun p => ?m.200) J.opposingSelf.leftPoint J.opposingSelf.rightPoint i)
+        (splitRadius (fun p => (J.mixed.localData p).plumbing.radius)
+          (fun q => (J.opposingSelf.localData q).localData.plumbing.radius) i) ⊆
+      ball 0 ?m.301
+but is expected to have type
+  ∀ (i : OpposingHoleIndex cap g (closedBall 0 1) (closedBall 0 r)),
+    closedBall (opposingHoleCenter J i) (opposingHoleRadius J i) ⊆ ball 0 r
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:56:17: error: Type mismatch: After simplification, term
+  J.opposing_feet_interior i
+ has type
+  @LE.le (Set ℂ) instLE (opposingFootprints J.mixed J.opposingSelf i) (ball 0 r)
+but is expected to have type
+  @LE.le (Set ℂ) instLE
+    (splitGroup (fun p => (↑p).2) (fun p => (J.mixed.localData p).plumbing.radius) J.opposingSelf.leftPoint
+      J.opposingSelf.rightPoint (fun q => (J.opposingSelf.localData q).localData.plumbing.radius) i)
+    (ball 0 r)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:58:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCanonicalResidualTubes.cap_open_holes_eq`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction/source/OriginalPlanarHolesCore.lean:76:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCanonicalResidualTubes.opposing_open_holes_eq`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualCanonicalResidualTubes.original_cap_source_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCanonicalResidualTubes.original_opposing_source_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

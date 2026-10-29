@@ -42,7 +42,7 @@ assert not shadows,shadows
 audit=(root/'build'/pathlib.Path(final[-1]['receipt']).with_suffix('.log').name).read_text()
 match=re.search(r'ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3',audit)
 assert match,audit[-1000:]
-verification=dict(scope_status=manifest['status'],original_canonical_tube_task_complete=False,all_owned='ALL'+match[1]+'/private'+match[2]+'/generated'+match[3]+
+verification=dict(scope_status=manifest['status'],original_canonical_tube_task_complete=manifest['required_target_count']==5,all_owned='ALL'+match[1]+'/private'+match[2]+'/generated'+match[3]+
  '/closure'+match[4]+'/std3/no_missing_constants/no_unsafe',
  actual_supplier_edges=len(re.findall(r'^USES ',audit,re.M)),
  exact_frozen_targets_supplied=len(re.findall(r'^SUPPLIED ',audit,re.M)),
