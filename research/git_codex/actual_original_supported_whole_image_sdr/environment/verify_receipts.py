@@ -58,6 +58,6 @@ v = dict(status=m['status'],all_owned=f'ALL{g[1]}/private{g[2]}/generated{g[3]}/
          original_supported_whole_image_sdr_task_complete=True,
          whole_U_deformation_complete=True,prescribed_Whitney_frame_complete=False,
          infinite_Casson_complete=False,original_poincare_complete=False,
-         independent_parent_review='PENDING bounded same-map original SDR review; full-chain excluded')
+         independent_parent_review='PASS_WITH_SCOPE 1e18ed22d80366f90aa91a328ddfddfa42d3d679; actual same-U original SDR accepted; full-chain excluded')
 (root/'VERIFICATION.json').write_text(json.dumps(v,indent=2)+'\n')
 print(v['all_owned'],len(final),'bound ZERO-warning modules',len(suppliers),'actual suppliers',len(targets),'literal targets')
