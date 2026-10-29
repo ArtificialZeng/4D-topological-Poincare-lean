@@ -175,33 +175,45 @@ forget drops only new certificates. ALL83/private0/generated20/closure94429/std3
 separately included in actual gate closure. Independent major semantics PENDING.
 FREE real GL2 coordinate loop, NOT prescribed WHOLE Whitney frame/zero winding.
 
+26. Actual ORIGINAL FULL-foot normal extension/local loop zerob308e6aa2/f97908507,
+source-integrated0c381f8e1/1b084f1ee. SAME full F/H/frame/complete zero jet and SAME
+native plumbing axes give actual branch injection and new entire-foot subcore
+tube/4D room/normal differential with continuous REAL inverse, CENTER included.
+On ENTIRE common old annulus/new room, SAME actual fderiv gives SAME normal block
+for EVERY old selected D. Actual inverse-native-chart first normal's genuine
+quotient coordinate is inverseB(1). Its true continuous nonzero extension across
+the FOOT (not punctured residual) proves local loop nullity, then existing
+IntegerLoopData supplies actual lifted argument and DERIVED integer0. ALL original
+mixed/cap/g self branches, ONLY T/hT/w terminal, SAME full old ledger and forget.
+ALL149/private0/generated34/closure94590/std3;12 final clean modules,30 actual
+suppliers,4 literal frozen types. Independent major semantics remains PENDING.
+This LOCAL zero is NOT zero obstruction of prescribed WHOLE Whitney boundary.
+
 ## Current actual root task
 
-`coord/lead/tasks/CX-ORIGINAL-PLUMBING-NORMAL-LOOP-OBSTRUCTION/TASK.md`, exclusive
-scope codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction.
-IN_PROGRESS: new exclusive scope created, raw4/two modules compiled/std3/frozen
-fc75f683b/source-integratedd837831de. Actual whole-foot injection/tube room
-compiling; whole-room derivative/native/loop-extension sources implemented but not
-yet compiled. No successful producer yet, no external worker awaited; old queues held.
+`coord/lead/tasks/CX-ORIGINAL-FOOT-PRODUCT-REPARAMETRIZATION/TASK.md`, exclusive
+scope codex-desk/research/git_codex/actual_original_foot_product_reparametrization.
+READY exact direct-root task, scope/raw NOT YET CREATED/COMPILED. No current
+compiler or external worker awaited; old queues held, paused checkpoint preserved.
 
-TRUE next gap: extend actual SAME e/H real normal differential across ENTIRE
-original closed FOOT, using full original family F/frame/complete jet (not only
-residual tube), genuine closed-foot injection and SAME native open-radius axis
-law. Existing sameFamilySubcoreTubeTarget applies to compact injected foot.
-Original joint cap_feet_interior/opposing_feet_interior supply containment.
-Prove agreement with OLD selected annular normal D on SAME original circle from
-literal SAME coordinate fderiv. Actual local chart-normal coefficient is inverse
-B_z(1), with native inverse chart derivative/quotient and transport explicitly.
-True continuous nonzero foot extension would imply LOCAL loop nullity and actual
-integer winding0, to be DERIVED using existing IntegerLoopData, never assumed.
-This FULL-FOOT extension/zero result is NOT YET PROVED. Annular width<radius leaves
-center out, so completed annular result alone does not supply it.
+TRUE next gap: turn SAME nonlinear normalized G=e composed H on full-foot product
+into an actual LOCAL product parametrization, not merely normal-derivative
+compatibility. Construct its actual smooth inverse on actual OPEN image; actual
+compact target zero-foot gives uniform smaller product radius. Let C be ACTUAL
+normal block at original center; K=G^{-1}(z-center,C(w)) must stay in old source,
+be genuinely smooth/local-diffeomorphic/open-embedded on entire new product,
+fix original zero section pointwise and satisfy literal chart product identity.
+Native zero derivative has normal block oldB(z)^{-1} C. Preserve all original
+F/g/cap/Jc/H/selected annular/D/full-foot/loop data; new smaller domain explicit.
+These inverse/coverage/product claims are NOT YET PROVED. Do not add them as
+successful original hypotheses or reselect unrelated charts/families.
 
-Local foot-loop zero is NOT zero obstruction for separately prescribed WHOLE
-Whitney boundary. Global marked kinky-handle recognition/prescribed frame/embedded
-Whitney/DET/infinite Casson/actual marked cancellation/SAME-W product/smoothing/
-full theorem incomplete. Independent major semantics pending; no percentages
-inferred from local declaration/module counts. Do not redo completed producers.
+Local product reparametrization is NOT a global isotopy extending K by identity,
+not a proof of standard full tube/cell intersections/covering or global marked
+kinky-handle recognition. Prescribed WHOLE Whitney frame/embedded Whitney/DET,
+infinite Casson/controlled shrinking/actual marked cancellation/SAME-W product/
+smoothing/full theorem incomplete. No percentages from local declaration counts.
+Do not redo completed original geometry/normal/local-zero producers.
 
 ## Runtime and gates
 
