@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction/source/FullFootRoomCore.lean:104:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (f z)
+in the target expression
+  ↑P.plumbing.normalForm.chart.toPartialEquiv ((if false = true then g else f) z) =
+    ↑P.plumbing.normalForm.chart.toPartialEquiv ((if false = true then g else f) w)
+
+case false.hInjective
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+A B : Set ℂ
+x y : ℂ
+q : X
+P : IsolatedMixedPlumbing f g A B x y q
+S : Set ℂ
+hAxisL :
+  ∀ z ∈ ball x P.plumbing.normalForm.radius, ↑P.plumbing.normalForm.chart.toPartialEquiv (f z) = axisValue false (z - x)
+hAxisR :
+  ∀ z ∈ ball y P.plumbing.normalForm.radius, ↑P.plumbing.normalForm.chart.toPartialEquiv (g z) = axisValue true (z - y)
+F : FullDiskNormalFamily (if false = true then g else f) S
+hFoot : closedBall (if false = true then y else x) P.plumbing.radius ⊆ S
+z : ℂ
+hz : z ∈ closedBall x P.plumbing.radius
+w : ℂ
+hw : w ∈ closedBall x P.plumbing.radius
+heq : (if false = true then g else f) z = (if false = true then g else f) w
+h :
+  ↑P.plumbing.normalForm.chart.toPartialEquiv ((if false = true then g else f) z) =
+    ↑P.plumbing.normalForm.chart.toPartialEquiv ((if false = true then g else f) w)
+⊢ z = w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction/source/FullFootRoomCore.lean:116:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑P.plumbing.normalForm.chart.toPartialEquiv (g z)
+in the target expression
+  ↑P.plumbing.normalForm.chart.toPartialEquiv ((if true = true then g else f) z) =
+    ↑P.plumbing.normalForm.chart.toPartialEquiv ((if true = true then g else f) w)
+
+case true.hInjective
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+A B : Set ℂ
+x y : ℂ
+q : X
+P : IsolatedMixedPlumbing f g A B x y q
+S : Set ℂ
+hAxisL :
+  ∀ z ∈ ball x P.plumbing.normalForm.radius, ↑P.plumbing.normalForm.chart.toPartialEquiv (f z) = axisValue false (z - x)
+hAxisR :
+  ∀ z ∈ ball y P.plumbing.normalForm.radius, ↑P.plumbing.normalForm.chart.toPartialEquiv (g z) = axisValue true (z - y)
+F : FullDiskNormalFamily (if true = true then g else f) S
+hFoot : closedBall (if true = true then y else x) P.plumbing.radius ⊆ S
+z : ℂ
+hz : z ∈ closedBall y P.plumbing.radius
+w : ℂ
+hw : w ∈ closedBall y P.plumbing.radius
+heq : (if true = true then g else f) z = (if true = true then g else f) w
+h :
+  ↑P.plumbing.normalForm.chart.toPartialEquiv ((if true = true then g else f) z) =
+    ↑P.plumbing.normalForm.chart.toPartialEquiv ((if true = true then g else f) w)
+⊢ z = w

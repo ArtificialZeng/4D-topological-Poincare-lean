@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction/source/FootLoopNativeCore.lean:39:2: error: 'change' tactic failed, pattern
+  (D.normal z)
+      ((trueNormalQuotientEquiv
+          (have this := mfderiv% d ↑z;
+          this)
+          (have this := L;
+          this)
+          hTan)
+        (Submodule.Quotient.mk (nativeChartNormalVector A u))) =
+    ((outputNormalization right)
+        ((actualChartDifferential e (F.H (↑z, 0)) ⋯)
+          ((actualChartDifferential e (F.H (↑z, 0)) ⋯).symm ((outputNormalization right).symm (0, 1))))).2
+is not definitionally equal to target
+  (D.normal z)
+      ((trueNormalQuotientEquiv (mfderiv% d ↑z) L hTan)
+        (Submodule.Quotient.mk
+          ((tangentTransport ⋯)
+            ((actualChartDifferential e (F.H (↑(annularCirclePoint A u), 0)) ⋯).symm
+              ((outputNormalization right).symm (0, 1)))))) =
+    ((outputNormalization right)
+        ((mfderiv% ↑e.toPartialEquiv (F.H (↑z, 0)))
+          ((tangentTransport ⋯)
+            ((tangentTransport ⋯)
+              ((actualChartDifferential e (F.H (↑(annularCirclePoint A u), 0)) ⋯).symm
+                ((outputNormalization right).symm (0, 1))))))).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_plumbing_normal_loop_obstruction/source/FootLoopNativeCore.lean:38:37: warning: This simp argument is unused:
+  ActualDoublePointNormalForm.transport_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [nativeChartNormalVector] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualOriginalPlumbingNormalLoop.footLoopCertificateTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
