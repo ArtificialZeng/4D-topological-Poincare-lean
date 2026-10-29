@@ -193,8 +193,10 @@ This LOCAL zero is NOT zero obstruction of prescribed WHOLE Whitney boundary.
 
 `coord/lead/tasks/CX-ORIGINAL-FOOT-PRODUCT-REPARAMETRIZATION/TASK.md`, exclusive
 scope codex-desk/research/git_codex/actual_original_foot_product_reparametrization.
-READY exact direct-root task, scope/raw NOT YET CREATED/COMPILED. No current
-compiler or external worker awaited; old queues held, paused checkpoint preserved.
+IN_PROGRESS: exclusive scope created; raw4/two modules compiled/std3/frozen
+fb87491fa/source-integrated42811233c. Actual whole open-image smooth inverse
+producer compiled (1 of4 targets), compact target room building; full nonlinear
+product/native/original producers still pending. Old queues held/checkpoint preserved.
 
 TRUE next gap: turn SAME nonlinear normalized G=e composed H on full-foot product
 into an actual LOCAL product parametrization, not merely normal-derivative
