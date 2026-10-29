@@ -328,24 +328,38 @@ source retained, correct separate V24510dc57f supplied. Earlier PLANAR_LEAF_ONLY
 report is historical; REPORT.md is current full limited task. Independent major
 semantics PENDING. No whole-U/cell-compatible SDR/kinky handle/whole frame claim.
 
+37. Actual ORIGINAL canonical marked patch rebuilde15dbf0d2/56dba6739,
+source-integrated3c50ef4b7 plus handoff integration. SAME already-chosen canonical
+subtubes EXACTLY (no arbitrary base rechoice), actual NEW smaller common collars,
+whole-overlap localization/disjoint/compact support, genuine new N/G/R and OPEN
+Qnew->Qold embedding preserving EVERY original source parameter. ONLY T/hT/w,
+all prior K/maps/frames/jets/ledger retained, SAME-witness forget. ALL53/private0/
+generated17/closure95597/std3;8 final clean bound modules,15 actual suppliers,
+3 literal raw types. Independent major mathematical semantics PENDING.
+
 ## Current actual root task
 
-CX-ORIGINAL-CANONICAL-PATCH-REBUILD; exact TASK.md/task.json in coord/lead/tasks/.
-Exclusive codex-desk/research/git_codex/actual_original_canonical_patch_rebuild.
-IN_PROGRESS direct author: new precise raw CanonicalPatchRebuildTarget compiling.
-Actual proof next: compose refinements and build Lnew with EXACT existing canonical
-subtubes and real NEW common inner collars; old inner/wide collars need not survive.
-Then actual Nnew/Gnew/Rnew on THAT Lnew, NEW U subset OLD U, genuine open inclusion
-Qnew->Qold preserving EVERY original source point and SAME canonical maps/jets.
-Original raw/adapter/ONLY T/hT/w terminal/forget still to freeze/supply. Do not
-reselect arbitrary bases or redo prior radial/retraction/old arbitrary-base gluing.
-No external author awaited. Legacy queues HELD, immutable checkpoint preserved.
+NEXT CX-ORIGINAL-FULL-FOOT-NORMAL-LINEARIZATION. Exact TASK.md/task.json in
+coord/lead/tasks/. Reserved exclusive codex-desk/research/git_codex/
+actual_original_full_foot_normal_linearization. SPEC_DEFINED_RAW_NOT_YET_FROZEN,
+scope NOT CREATED, no producer/current compiler/external author is running or
+awaited. Next continuation must freeze actual joint normal divided-difference raw
+and directly prove it against SAME full-foot OPEN native room/zero axis/native
+complete jet, not restart old queues or rewrite completed tube/patch producers.
 
-Global cell-compatible retraction/canonical kinky-handle recognition, prescribed
+Actual nonlinear transition e composed H must be isotoped to its linear normal
+jet with joint t/z/w regularity, SAME original source marks/complete zero jet at
+ALL times, genuine uniform product embeddings/caller-OPEN confinement. Source
+circle boundary has no automatic positive normal room INSIDE old closed cell;
+use existing true full-foot OPEN room. Scalar dslope continuity alone does not
+supply joint smoothness. Mathematical raw must be checked before its producer.
+See exact TASK.md; whole-original adapter/ONLY T/hT/w/forget remains to supply.
+
+Global cell-compatible collapse/canonical kinky-handle recognition, prescribed
 WHOLE Whitney framing/sign/winding, embedded Whitney/DET, infinite Casson/controlled
 shrinking, actual marked2/3 cancellation/SAME-W proper product/smoothing/original
-Poincare remain incomplete. Independent major semantics PENDING; no percent change
-inferred merely from local counts/compilation.
+Poincare remain incomplete. Independent major semantics PENDING. No global percent
+change inferred from local counts/compilation. Old queues HELD/checkpoint/WIP safe.
 
 ## Runtime and gates
 

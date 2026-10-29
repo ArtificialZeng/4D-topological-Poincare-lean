@@ -1,3 +1,22 @@
+## 2026-10-29: original canonical subtubes AND canonical marked patch rebuilt
+
+Canonical strong deformation766609d4c/ed598212f, source21cd54a60/51b0f517b:
+BOTH actual original finite hole families/BOTH self feet, exact collars inside old
+bases, all-time fixed SAME-H product/physical/old-patch homotopies, ONLY T/hT/w.
+ALL319/std3/closure95561;22 clean modules,55 suppliers,4 intended+1 generic raw.
+V1 parentheses defect PROVED false/preserved; separately corrected V2 supplied.
+
+Canonical patch e15dbf0d2/56dba6739, source3c50ef4b7 plus handoff integration:
+EXACT same-canonical tubes with NEW common collars, real normalized N/G/R and OPEN
+Qnew->Qold preserving EVERY original source parameter. ALL53/std3/closure95597;
+8 clean modules,15 suppliers,3 raw types. Both SAME-witness forgets proved.
+Author validation/source integration, independent major semantics PENDING.
+Full Poincare UNPROVED; no compatible whole-U collapse/WHOLE framing/DET/Casson/
+actual2-3 cancellation/SAME-W product claimed. Next exact full-foot normal
+linearization spec under CURRENT; scope/raw not yet created, queues remain HELD.
+
+---
+
 ## 2026-10-29: actual ORIGINAL finite source image/CLOSED realization proved
 
 e7ebc8dfb/6bc4e352d, source-integrated9bdde9825/f736d96a7. Explicit finite ORIGINAL
