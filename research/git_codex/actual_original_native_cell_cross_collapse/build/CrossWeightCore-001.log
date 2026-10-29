@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:18:55: warning: Variable name `hb` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hb
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:63:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (ℂ × ℂ) (crossRetraction p) (p.swap.1, 0).swap
+but is expected to have type
+  @Eq (ℂ × ℂ) (crossRetraction p) (0, p.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:68:94: error: typeclass instance problem is stuck
+  SeminormedAddGroup ?m.35
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `SeminormedAddGroup` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:69:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  crossRetraction (x, y) = (x, 0)
+but is expected to have type
+  crossRetraction (x, y) = (x, y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:70:89: error: Type mismatch
+  norm_nonneg ?m.53
+has type
+  0 ≤ ‖?m.53‖
+but is expected to have type
+  2 * ‖x‖ ≤ ‖y‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:71:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  crossRetraction (x, y) = (0, y)
+but is expected to have type
+  crossRetraction (x, y) = (x, y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:68:64: warning: This simp argument is unused:
+  hy
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:68:67: warning: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hy, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:68:77: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hy, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:70:65: warning: This simp argument is unused:
+  hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [norm_zero, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:70:68: warning: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, mul_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CrossWeightCore.lean:70:78: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [hx, norm_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeCellCollapse.cross_maps_axes' depends on axioms: [propext, Classical.choice, Quot.sound]
+@[reducible] def Poincare4D.ActualDoublePointPlumbing.closedPolydisk : ℝ →
+  Set Poincare4D.CoreReembedding.WhitneyGeneralPosition.Ambient :=
+fun r => Metric.closedBall 0 r ×ˢ Metric.closedBall 0 r
