@@ -275,7 +275,9 @@ Independent major mathematical semantics PENDING; full theorem incomplete.
 CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD, exact contract
 `coord/lead/tasks/CX-ORIGINAL-OPEN-PLUMBING-NEIGHBORHOOD/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_open_plumbing_neighborhood.
-READY exact successor; raw scope NOT CREATED/COMPILED, producer not begun.
+IN_PROGRESS direct root; actual new scope/environment and THREE raw sources created.
+Cell-interior/neighborhood raw official/std3 compiled; original raw namespace
+correction compiling. Raw freeze/actual producer pending.
 Previous WHOLE-tube localization FULL4 proved89f69fd92/handoff83d39cc0a and
 source-integratedc6be6cde2/1e89b6091. No compiler/external author awaited; old
 CLI/GUI/DeepSeek queues held, WIP/providers/immutable checkpoint preserved.
