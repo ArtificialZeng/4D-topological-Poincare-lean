@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:45:6: warning: Variable name `Cc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _Cc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:120:43: error: Application type mismatch: The argument
+  p.1
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  ?m.895 ∈ univ
+of sort `Prop` in the application
+  Cg.geometry.clip_range p.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:127:43: error: Application type mismatch: The argument
+  p.1
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  ?m.1168 ∈ univ
+of sort `Prop` in the application
+  Cc.geometry.clip_range p.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:137:8: error(lean.unknownIdentifier): Unknown identifier `SC.zero_value`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:147:13: error(lean.unknownIdentifier): Unknown identifier `SC.overlap_source`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_outer_clip_zero_family/source/OuterZeroGeometryCore.lean:145:84: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+rc rg : ℝ
+cap g : ℂ → X
+J : JointFinitePlumbing cap g (closedBall 0 rc) (closedBall 0 rg)
+D : ResidualTubePair cap g (closedBall 0 rc) (closedBall 0 rg) J
+B : (i : BranchIndex cap g (closedBall 0 rc) (closedBall 0 rg)) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g (closedBall 0 rc) (closedBall 0 rg)) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g (closedBall 0 rc) (closedBall 0 rg)) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Cc : OuterOnlyInvariantRoom rc (capResidual J) Cs.localization.refinements.cap.room.coordinate.base
+Cg : OuterOnlyInvariantRoom rg (opposingResidual J) Cs.localization.refinements.opposing.room.coordinate.base
+rho : ℝ
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+hc : 0 < rc
+hg : 0 < rg
+tag : Bool
+j : JointIndex cap g (closedBall 0 rc) (closedBall 0 rg)
+p : ℂ × ℂ
+hp : p ∈ callerSourceDomain Cc.U Cg.U rho tag
+hx : supportedFamilyEndpoint D B H Q P tag p ∈ jointCells J.mixed J.capSelf J.opposingSelf j
+s : ↑I
+hpNew :
+  p ∈
+    overlapFamilyDomain D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements tag
+⊢ localZeroClip rc rg D B H Q P tag (s, p) = ↑(Cx.cells.homotopy j (1, ⟨supportedFamilyEndpoint D B H Q P tag p, hx⟩))
+'Poincare4D.ActualSupportedOuterClipZeroFamily.local_zero_clip_cell_agreement' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
