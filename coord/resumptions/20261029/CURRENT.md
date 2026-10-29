@@ -339,21 +339,20 @@ generated17/closure95597/std3;8 final clean bound modules,15 actual suppliers,
 
 ## Current actual root task
 
-NEXT CX-ORIGINAL-FULL-FOOT-NORMAL-LINEARIZATION. Exact TASK.md/task.json in
-coord/lead/tasks/. Reserved exclusive codex-desk/research/git_codex/
-actual_original_full_foot_normal_linearization. SPEC_DEFINED_RAW_NOT_YET_FROZEN,
-scope NOT CREATED, no producer/current compiler/external author is running or
-awaited. Next continuation must freeze actual joint normal divided-difference raw
-and directly prove it against SAME full-foot OPEN native room/zero axis/native
-complete jet, not restart old queues or rewrite completed tube/patch producers.
+CX-ORIGINAL-FULL-FOOT-NORMAL-LINEARIZATION. Scope CREATED exclusive
+codex-desk/research/git_codex/actual_original_full_foot_normal_linearization.
+Direct author IN_PROGRESS, actual NativeNormalSmoothCore compiling. Successful
+first raw002 official/std3 compiled/frozen in current author Git; raw001 notation
+scope error is preserved as FAILED, never accepted. No external writer awaited.
 
-Actual nonlinear transition e composed H must be isotoped to its linear normal
-jet with joint t/z/w regularity, SAME original source marks/complete zero jet at
-ALL times, genuine uniform product embeddings/caller-OPEN confinement. Source
-circle boundary has no automatic positive normal room INSIDE old closed cell;
-use existing true full-foot OPEN room. Scalar dslope continuity alone does not
-supply joint smoothness. Mathematical raw must be checked before its producer.
-See exact TASK.md; whole-original adapter/ONLY T/hT/w/forget remains to supply.
+Explicit pre-freeze route improvement: use literal straight interpolation of
+actual Phi and A(z)+D_normal Phi(z,0)w. It retains SAME complete zero jet at ALL
+real times, linear endpoint0/original endpoint1 and joint C∞; UNFROZEN t^-1 plan
+is superseded, no radial divided-difference theorem claimed. See ROUTE_NOTE.md and
+current TASK.md. Actual uniform compact all-time product embeddings/caller-OPEN
+control and whole-original adapter/terminal still UNPROVED; do not infer them
+from merely smooth interpolation. Native full-foot OPEN room required, not the
+old closed cell at source-circle boundary. No source/H/frame/witness replacement.
 
 Global cell-compatible collapse/canonical kinky-handle recognition, prescribed
 WHOLE Whitney framing/sign/winding, embedded Whitney/DET, infinite Casson/controlled

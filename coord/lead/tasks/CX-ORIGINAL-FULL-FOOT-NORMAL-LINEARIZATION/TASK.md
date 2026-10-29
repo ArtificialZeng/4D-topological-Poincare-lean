@@ -1,3 +1,22 @@
+# Explicit pre-freeze route refinement, current2026-10-29
+
+Scope CREATED, direct source proofs in progress. First raw
+NativeNormalInterpolationTarget.lean has passed official/std3 compilation; exact
+successful freeze is in codex-desk Git. The earlier7bfd26229 raw001 was a failed
+notation-scope attempt and is NOT accepted; raw002 is the accepted source.
+
+UNFROZEN t^-1 divided-difference proposal below is replaced by literal joint
+straight interpolation (1-t)*[A(z)+D_normal Phi(z,0)w]+t*Phi(z,w).
+Same actual zero axis, SAME complete first derivative at EVERY real time,
+linear endpoint0/original endpoint1, joint smoothness and true compact/all-time
+embedding/caller-open requirements retained. This avoids a parametric Hadamard
+lemma, not a missing geometric assumption. No radial divided-difference theorem
+claimed. No previously frozen target changed. ROUTE_NOTE.md explains exact formula.
+Uniform embeddings, actual full-foot/original consumers remain UNPROVED until
+actual further producer gates. Historical planned formula below is superseded.
+
+---
+
 # Actual full-foot normal transition linearization
 
 Direct desktop Codex, next precise mathematical consumer. Reserved exclusive
