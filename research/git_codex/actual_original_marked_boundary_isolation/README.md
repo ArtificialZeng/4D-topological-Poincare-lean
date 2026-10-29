@@ -1,3 +1,12 @@
+Current additional compiled supplier: markedBoundaryActualAvoidanceRoom proves
+STRICT positive smaller radii and the ENTIRE smaller physical product inside
+old domain and outside the entire compact cap/g obstacle. RoomCore002 and
+AuditBoundaryAvoidanceRoom001 CLEAN; ROOM_PARTIAL_VERIFICATION.json records
+ALL29/private0/generated5/closure21261/std3/no_unsafe,4 clean modules/8 actual
+suppliers. New full generic refinement75ead4c67 and conditional originalcaa53d4d3
+are actually compiled externally; ROOT FINAL ORIGINAL ASSEMBLY is next, not
+claimed supplied by this historical room checkpoint.
+
 # ACTIVE actual original marked-boundary isolation
 
 Only the first compact-obstacle leaf is currently supplied. See
