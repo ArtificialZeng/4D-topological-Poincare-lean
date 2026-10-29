@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusCore.lean:18:61: error: unsolved goals
+case fst
+β : ℂ
+p : ℂ × ℂ
+⊢ ({ toEquiv := Equiv.addRight (0, β), contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ } p).1 = p.1
+
+case snd
+β : ℂ
+p : ℂ × ℂ
+⊢ ({ toEquiv := Equiv.addRight (0, β), contMDiff_toFun := ⋯, contMDiff_invFun := ⋯ } p).2 = β + p.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusCore.lean:19:62: warning: This simp argument is unused:
+  add_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [markedBoundaryShift, markedBoundaryTranslation]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusCore.lean:29:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝓘(?m.79, ?m.81 × ?m.84)
+in the target expression
+  ContMDiffOn ICoord JFour ∞ F S
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+F : ℂ × ℂ → X
+S : Set (ℂ × ℂ)
+h : ContMDiffOn ICoord JFour ∞ F S
+⊢ ContMDiffOn (IPlane.prod IPlane) JFour ∞ F S
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusCore.lean:36:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝓘(?m.79, ?m.81 × ?m.84)
+in the target expression
+  IsLocalDiffeomorphAt ICoord JFour ∞ F p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+F : ℂ × ℂ → X
+p : ℂ × ℂ
+h : IsLocalDiffeomorphAt ICoord JFour ∞ F p
+⊢ IsLocalDiffeomorphAt (IPlane.prod IPlane) JFour ∞ F p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusCore.lean:40:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualMarkedComparisonPhysicalRoom.markedBoundary_uniform_source`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualMarkedComparisonPhysicalRoom.markedBoundary_uniform_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualMarkedComparisonPhysicalRoom.marked_product_local_diffeomorphism_of_self' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
