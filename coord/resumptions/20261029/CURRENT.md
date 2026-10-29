@@ -218,9 +218,12 @@ These separately produced normal cuts do NOT yet give a common two-sided collar.
 
 `coord/lead/tasks/CX-ORIGINAL-ATTACHING-TWO-SIDED-COLLAR/TASK.md`, exclusive scope
 codex-desk/research/git_codex/actual_original_attaching_two_sided_collar.
-READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Current completed
-module82c1fb39f/268efe113 is fully author-compiled/source-integrated. No compiler or
-external author awaited; old queues held, immutable paused checkpoint preserved.
+IN_PROGRESS exact direct-root task; four raw targets frozen6913a5674/source18c5b71b7.
+Actual radial injection/strict closed collar room compiled; physical side/frontier
+and actual embedding compiling, full MAIN/gate PENDING. Prior completed
+module82c1fb39f/268efe113 remains fully author-compiled/source-integrated. Direct
+root actual local compilers running; no external author awaited, old queues held
+and immutable paused checkpoint preserved.
 
 TRUE next consumer: preserve EVERY old selected P/E/K/physical cut Q and old
 residual overlap O. Produce eps>0 below original r and O.width, eta>0 below BOTH
