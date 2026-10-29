@@ -317,49 +317,35 @@ MAIN/SAME-witness forget. ALL125/private0/generated30/closure95390/std3;11 ZERO-
 warning bound modules,61 actual suppliers,4 exact raw types. Independent major
 semantics PENDING; no CW/retraction/regular-neighborhood/whole framing claim.
 
+36. Actual ORIGINAL canonical residual source collars and SAME-H subtube strong
+retraction766609d4c/ed598212f, source21cd54a60/51b0f517b. BOTH actual original labeled
+hole families (BOTH self feet/EMPTY), literal old residual equality, exact positive
+collar inside OLD base, ALL-time fixed radial/product/physical strong homotopy,
+SAME original G/R marks, ONLY T/hT/w and SAME-witness forget. ALL319/private7/
+generated91/closure95561/std3;22 clean bound modules,55 actual suppliers,4 intended
+raw types+1 generic leaf. V1eecc574f7 parsing defect PROVED false; immutable old
+source retained, correct separate V24510dc57f supplied. Earlier PLANAR_LEAF_ONLY
+report is historical; REPORT.md is current full limited task. Independent major
+semantics PENDING. No whole-U/cell-compatible SDR/kinky handle/whole frame claim.
+
 ## Current actual root task
 
-CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION, exact contract
-`coord/lead/tasks/CX-ORIGINAL-CANONICAL-RESIDUAL-TUBE-RETRACTION/TASK.md`, exclusive
-codex-desk/research/git_codex/actual_original_canonical_residual_tube_retraction.
-IN_PROGRESS direct root. Actual generic planar V2 strong collar proved0e817987f,
-source-integratede96865de5: ALL179/private7/generated56/closure17055/std3,9 clean
-bound modules,23 actual suppliers,1 literal raw. V1 raw eecc574f7 has an actual
-proved EMPTY-hole parsing defect; preserved unchanged. Corrected literal radial
-DISPLACEMENT sum V2 separately frozen4510dc57f with same mathematical requirements.
-Generic SAME-H subtube strong-deformation leaf raw7c5557305 frozen, actual
-restriction/product/physical proof in progress. BOTH actual original hole families/
-source equalities, original adapter/terminal/forget are NOT yet supplied; FULL
-original task UNPROVED. See PLANAR_LEAF_REPORT.md/RAW_TARGET_CORRECTION.md in scope.
-Previous finite original source-image FULL4 provede7ebc8dfb/handoff6bc4e352d,
-source-integrated9bdde9825/f736d96a7. No compiler/external writer awaited; old
-CLI/GUI/DeepSeek queues HELD, WIP/providers/immutable checkpoint preserved.
+CX-ORIGINAL-CANONICAL-PATCH-REBUILD; exact TASK.md/task.json in coord/lead/tasks/.
+Exclusive codex-desk/research/git_codex/actual_original_canonical_patch_rebuild.
+IN_PROGRESS direct author: new precise raw CanonicalPatchRebuildTarget compiling.
+Actual proof next: compose refinements and build Lnew with EXACT existing canonical
+subtubes and real NEW common inner collars; old inner/wide collars need not survive.
+Then actual Nnew/Gnew/Rnew on THAT Lnew, NEW U subset OLD U, genuine open inclusion
+Qnew->Qold preserving EVERY original source point and SAME canonical maps/jets.
+Original raw/adapter/ONLY T/hT/w terminal/forget still to freeze/supply. Do not
+reselect arbitrary bases or redo prior radial/retraction/old arbitrary-base gluing.
+No external author awaited. Legacy queues HELD, immutable checkpoint preserved.
 
-TRUE next consumer: actual residual source is ORIGINAL closed disk minus finite
-pairwise-disjoint strictly interior OPEN source balls, including BOTH self feet.
-Old tube bases are arbitrary open neighborhoods; no retraction follows merely
-from this. Supply positive delta and literal expanded-disk/minus-smaller-CLOSED-
-holes collar B_delta INSIDE selected OLD source base, then actual continuous
-radial strong retraction of that B_delta onto SAME original residual, with
-ALL-time membership/pointwise fixing/actual nonzero denominators proved.
-
-Restrict SAME H/free frame/COMPLETE native zero jets to EXACT normalized base
-and smaller old normal radius. Product homotopy (theta_t(z),(1-t)w) and actual
-H open-embedding inverse must give genuine physical strong deformation of EACH
-normalized SUBTUBE onto SAME residual zero image, inside SAME old U/patch quotient
-and with SAME source-image realization/zero marks. Old L/N/G/realization and old
-cells/radii/maps stay parameters. Do NOT assume old wide windows/inner collars
-all survive further shrinking or claim cell-homotopy compatibility/whole-U SDR.
-Actual r>0 supplier FiniteKinkPorts.outerRadius_pos trans hrLo is already known.
-
-TASK has exact four intended raw contracts/source-hole/radial/pasting/tube DAG;
-those new normalized-collar/SDR claims remain UNPROVED. Do not redo finite original
-source graph/image, native4D patch gluing, window localization or nonlinear K.
-Cell-compatible/global retraction, canonical marked regular-neighborhood/kinky-
-handle recognition, prescribed WHOLE Whitney frame/sign/winding, embedded Whitney/
-DET, infinite Casson standardness/controlled shrinking, actual marked2/3 cancellation/
-SAME-W product/smoothing/full theorem remain incomplete. Independent major
-mathematical semantic review PENDING. No percentages from local gates/counts.
+Global cell-compatible retraction/canonical kinky-handle recognition, prescribed
+WHOLE Whitney framing/sign/winding, embedded Whitney/DET, infinite Casson/controlled
+shrinking, actual marked2/3 cancellation/SAME-W proper product/smoothing/original
+Poincare remain incomplete. Independent major semantics PENDING; no percent change
+inferred merely from local counts/compilation.
 
 ## Runtime and gates
 
