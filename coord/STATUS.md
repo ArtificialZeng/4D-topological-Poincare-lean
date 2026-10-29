@@ -1,3 +1,20 @@
+## 2026-10-29: ORIGINAL finite supported K tubes/collars supplied; true overlap active
+
+Proof57f6b3d553/handoffa7491878e/source7893ab9a5. ONLY original T/hT/w main and
+SAME-witness forget, actual tag-filtered finite sums/compact cutoffs, both actual
+physical tube rooms/common time/radius, ALL6 source-circle/new-domain closed
+collars and exact K/old/native parameters. Actual larger endpoint injection.
+ALL193/std3/closure96212;21 clean bound modules,22 suppliers/8 literal raws;
+bounded original-parent review1566ff32e PASS_WITH_SCOPE. Full theorem UNPROVED.
+Outer-only ALL-disk-fixed source clip784f6cb5c and SAME-map caller refinement
+f6f99dfd52 also compiled/source-integrated528968b22; no whole-U claim.
+Root CURRENT exact true supported overlap scope created; generic recovery raw
+actually compiling. Matching-window author ACKed actual new bounded-cut scope.
+No old queue revival. Estimated whole-project about52% remains subjective and
+unchanged by local module counts; all deep original gaps still tracked.
+
+---
+
 ## 2026-10-29: original ALL6 K-foot isotopy task fully supplied and reviewed
 
 b5b661623/6b78e8bd1, sourceb292e9e09. Actual identity-to-SAME-K isotopy retains

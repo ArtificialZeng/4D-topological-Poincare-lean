@@ -376,42 +376,61 @@ suppliers,11 exact raws. Independent core3ae5d181746d and original delta42cf5cad
 PASS_WITH_SCOPE; full-chain semantics/global/theorem incomplete. Old original
 K task LEAF_ONLY/unproved-original notes are historical, not current.
 
+41. FULL actual ORIGINAL finite supported K tube isotopies and endpoint collars
+57f6b3d553/a7491878e, source7893ab9a5. Correct branchIsCap literal finite sums,
+actual compact source cutoffs/supports and EMPTY family positive radius supplied.
+Both actual compact residuals supply physical/native whole-product embeddings,
+true derivative chain and old-domain separation. ONE common time/radius. ALL6
+source circles enter correct residual/new bases FROM old hSource; positive WHOLE
+CLOSED collars in COMMON strip, SAME original u/cut/w/K/native chart and true
+larger endpoint injection/parameter uniqueness. ONLY T/hT/w main and SAME-witness
+forget preserve ENTIRE old ledger. ALL193/private0/generated27/closure96212/std3,
+21 ZERO-warning bound modules(8root+13providers),22 actual suppliers/8 literal
+raws. Independent original-parent delta1566ff32e and supplier eafb2a849 PASS_WITH_SCOPE.
+Not whole-U/ambient isotopy, prescribed frame, DET/Casson or original theorem.
+
+Separate actual next suppliers now completed/source-integrated528968b22:
+outer-only source clip784f6cb5c/b23481e75 (ALL64/std3/closure16055,4 clean modules)
+fixes EVERY original closed-disk point, literal radial semigroup and actual OPEN
+invariant caller for compact/holey/EMPTY residual; not old hole SDR.
+SAME-supported-map caller refinementf6f99dfd52/c66c3ab44 (ALL57/std3/closure21251,
+4 clean modules) supplies actual uniform compact-time caller cuts, same maps/time,
+strict domain inside LARGER original endpoint embedding, true native/rank/chains.
+These are real author-compiled suppliers; actual original gluing still needed.
+
 ## Current actual root task
 
-NEXT CX-ORIGINAL-FINITE-SUPPORTED-K-ISOTOPY. Exact TASK.md/task.json in shared
-coord/lead/tasks/. Reserved root scope codex-desk/research/git_codex/
-actual_original_finite_supported_k_isotopy, generic raw11d46db66 COMPILED/FROZEN; actual root assembly active. This round
-actually closed the full previous original K task, not merely dispatched READY.
-No external author awaited. Root must directly write/freeze/compile next parent.
+CX-ORIGINAL-SUPPORTED-OVERLAP-LOCALIZATION. Exact TASK.md/task.json in shared
+coord/lead/tasks/. Root exclusive codex-desk/research/git_codex/
+actual_original_supported_overlap_localization CREATED. Generic true source
+parameter recovery raw now actually compiling, not whole original localization.
+Use actual window inverse and larger endpoint Injectivity to recover p=q on EVERY
+matching overlap. This is a LEAF until actual callers/windows/original adapter
+are supplied. No external legacy author awaited.
 
-Compiled/gated immediate suppliers: OPEN-time source-time complete jete0854d73b,
-global localized family37e3d9d0, actual compact source cutoff99d37a046,
-correctly tagged original source rooms6794893ca, finite CLOSED-support sum904d2c687,
-actual source-supported SAME K8b46e714f, actual BOTH-family aggregate3e58fb29a,
-actual compact residual physical roomd45621714. Exact producer/import/field data
-and proofs are in next TASK.md. The six fixed supported suppliers separately
-passed bounded semantic review292c1a2913; aggregate/room now separately passed bounded eafb2a849; concurrent original
-assembly is not included in that review. Do not redo these actual producers.
+Current exact independent supplier CX-SUPPORTED-ENDPOINT-MATCHING-WINDOWS actually
+ACKed/source drafting: preserve old H bound in aggregate; append explicit smaller
+NEW separated/windows with SAME old ambient V, genuine original K pointwise
+endpoint/domain/inverse laws. Arbitrary positive caller cut bounds let later
+actual hCross thin-collar cuts be supplied before cell-compatible collapse.
+Use actual newest runtime/Git, do not repeat already completed producers.
 
-Root supplies actual original compact residuals from hResidual fields and source
-circle inclusion from hSource. Correct family is branchIsCap, not right-side:
-cap-self has TWO cap branches and g-self TWO opposing branches. Empty finite
-indices handled by positive default common radius. Record new H composed Xi
-native derivatives honestly, not old-frame/normal-jet equality or fake SAME-H
-SubcoreTube. Whole-collar K match must hold POINTWISE in actual new tube domain.
+Root reuses existing BoundaryWindowSupplyCore with NEW explicit metadata to
+supply caller openness and zero containment FROM hSource (ALL6, EMPTY included).
+Apply completed SAME-map caller refinement to cap/opposing actual compact
+residuals. EVERY tube/cell intersection must be in matching SAME-cell/SAME-family
+window by actual disjoint neighborhoods/old source-tube separation; then actual
+larger endpoint Injectivity gives true original u/cut/w, native and cell/frontier
+laws. Do not assume entire old wide windows survive new tube shrinking. Retain
+larger embedding and supply separately actual smaller inner collars.
 
-Whole tube/cell overlap localization and whole-U deformation remain later.
-Retain a larger endpoint embedding when shrinking into matching K windows to
-prove actual inverse parameters; old wide windows need not survive every shrink.
-Vertical collapse alone may fix extra zeros outside original closed S/C, while
-the full residual-hole SDR moves INNER original-image zeros the cells fix.
-Later outer-only source clip and actual overlap proof are needed; neither old
-SDR is an automatic whole-original-image retraction. Details in next TASK.md.
-
-Global marked regular-neighborhood/kinky handle, prescribed WHOLE Whitney frame/
-signs/DET/infinite Casson/shrinking/actual2-3 cancellation/SAME-W proper product/
-full theorem remain incomplete. Latest human Codex leader/parallel authorization
-is active; legacy external queues stay held. Preserve all WIP/checkpoint/providers.
+Whole-U compatible deformation still needs true cross-collar cuts and application
+of actual outer-only source clip fixing ALL original S/C points. Old residual-hole
+SDR moves inner foot zeros; naive vertical collapse fixes extra outside-disk zeros.
+No automatic whole-image retraction. Global regular-neighborhood/kinky handle,
+prescribed WHOLE Whitney frame/signs/DET/infinite Casson/shrinking/actual2-3
+cancellation/SAME-W proper product/full theorem remain incomplete. Latest human
+Codex/parallel authorization active; legacy queues held. Preserve WIP/checkpoint.
 
 ## Runtime and gates
 
