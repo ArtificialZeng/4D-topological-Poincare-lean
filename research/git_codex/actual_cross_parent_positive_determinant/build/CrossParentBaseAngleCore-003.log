@@ -1,0 +1,57 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:38:6: error: unsolved goals
+case e'_11
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h3 : HasFDerivAt (⇑c3) c3 p
+G : ℝ × ℝ → ℝ := fun r => smoothGraph r.1 r.2
+g : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ G (p.2.im, p.1.re + p.1.im / 2)
+hg : HasFDerivAt G g (p.2.im, p.1.re + p.1.im / 2)
+dg : D := g ∘SL ContinuousLinearMap.prod c3 (c0 + 2⁻¹ • c1)
+⊢ (fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) = G ∘ fun x => (c3 x, (⇑c0 + fun q => c1 q / 2) x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:45:50: error: unsolved goals
+case e'_11
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h3 : HasFDerivAt (⇑c3) c3 p
+G : ℝ × ℝ → ℝ := fun r => smoothGraph r.1 r.2
+g : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ G (p.2.im, p.1.re + p.1.im / 2)
+hg : HasFDerivAt G g (p.2.im, p.1.re + p.1.im / 2)
+dg : D := g ∘SL ContinuousLinearMap.prod c3 (c0 + 2⁻¹ • c1)
+hG : HasFDerivAt (fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) dg p
+h :
+  HasFDerivAt
+    (fun x =>
+      ({ re := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) - ⇑c0 + fun q => c1 q / 2) x / 2,
+          im := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) + ⇑c0 + fun q => 3 * c1 q / 2) x / 2 },
+        (ContinuousLinearMap.snd ℝ ℂ ℂ) x))
+    ((mkD (2⁻¹ • (dg - c0 + 2⁻¹ • c1)) (2⁻¹ • (dg + c0 + 2⁻¹ • 3 • c1))).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+⊢ baseStage true = fun x =>
+    ({ re := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) - ⇑c0 + fun q => c1 q / 2) x / 2,
+        im := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) + ⇑c0 + fun q => 3 * c1 q / 2) x / 2 },
+      (ContinuousLinearMap.snd ℝ ℂ ℂ) x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:72:74: error: unsolved goals
+case e'_11
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+⊢ (fun q => smoothWeight q.2.im q.1.re) = W ∘ fun x => (c3 x, c0 x)
+'Poincare4D.ActualCrossParentPositiveDeterminant.base_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCrossParentPositiveDeterminant.angle_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

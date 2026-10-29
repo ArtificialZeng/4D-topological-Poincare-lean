@@ -1,0 +1,256 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:21:31: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  h1
+of type
+  HasFDerivAtFilter (⇑c1) c1 (nhds p ×ˢ pure p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:35:39: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  h1
+of type
+  HasFDerivAtFilter (⇑c1) c1 (nhds p ×ˢ pure p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:35:6: error: Application type mismatch: The argument
+  hg
+has type
+  HasFDerivAt G g (p.2.im, p.1.re + p.1.im / 2)
+but is expected to have type
+  HasFDerivAt ?m.381 ?m.382 (c3 p, (⇑c0 + ?m.409) p)
+in the application
+  HasFDerivAt.comp p hg
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:66:74: error: Type mismatch
+  HasFDerivAt.comp p ?m.260 (HasFDerivAt.prodMk h3 h0)
+has type
+  HasFDerivAt (?m.258 ∘ fun x => (c3 x, c0 x)) (?m.259 ∘SL ContinuousLinearMap.prod c3 c0) p
+but is expected to have type
+  HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:78:6: error: Tactic `rfl` failed: The left-hand side
+  angleStage negative
+is not definitionally equal to the right-hand side
+  fun x =>
+    ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+      { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+        im := c3 x })
+
+case e'_11
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+⊢ angleStage negative = fun x =>
+    ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+      { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+        im := c3 x })
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:79:4: error: unsolved goals
+case e'_12.hl.fst
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z : ℂ
+⊢ (mkD c0 (c1 + (p.2.re • epsilon negative • dw + (epsilon negative * smoothWeight p.2.im p.1.re) • c2))) (z, 0) =
+    (mkD c0 (c1 + ((epsilon negative * smoothWeight p.2.im p.1.re) • c2 + p.2.re • epsilon negative • dw))) (z, 0)
+
+case e'_12.hl.snd
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z : ℂ
+⊢ (mkD (-epsilon negative • c1 + (-(p.2.re • dw) + (1 - smoothWeight p.2.im p.1.re) • c2)) c3) (z, 0) =
+    (mkD (-(epsilon negative • c1) + ((1 - smoothWeight p.2.im p.1.re) • c2 + -(p.2.re • dw))) c3) (z, 0)
+
+case hr.fst
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z : ℂ
+⊢ (mkD c0 (c1 + (p.2.re • epsilon negative • dw + (epsilon negative * smoothWeight p.2.im p.1.re) • c2))) (0, z) =
+    (mkD c0 (c1 + ((epsilon negative * smoothWeight p.2.im p.1.re) • c2 + p.2.re • epsilon negative • dw))) (0, z)
+
+case hr.snd
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+z : ℂ
+⊢ (mkD (-epsilon negative • c1 + (-(p.2.re • dw) + (1 - smoothWeight p.2.im p.1.re) • c2)) c3) (0, z) =
+    (mkD (-(epsilon negative • c1) + ((1 - smoothWeight p.2.im p.1.re) • c2 + -(p.2.re • dw))) c3) (0, z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:82:12: warning: Possibly looping simp theorem: `pair_linear`
+
+Hint: You can disable a simp theorem from the default simp set by passing `- theoremName` to `simp`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:82:2: error: Tactic `simp` failed with a nested error:
+maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+'Poincare4D.ActualCrossParentPositiveDeterminant.base_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCrossParentPositiveDeterminant.angle_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

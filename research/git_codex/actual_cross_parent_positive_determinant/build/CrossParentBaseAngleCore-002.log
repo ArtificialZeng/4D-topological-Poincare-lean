@@ -1,0 +1,172 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:25:6: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ℂ × ℂ) Prod.instAddCommGroup
+    Prod.instModule instTopologicalSpaceProd
+    (fun x => ({ re := (-⇑c0) x, im := Real.pi / 2 + x.1.im / 2 }, (ContinuousLinearMap.snd ℝ ℂ ℂ) x))
+    ((mkD (-c0) (2⁻¹ • c1)).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd V Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd (baseStage false)
+    ((mkD (-c0) (2⁻¹ • c1)).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:35:9: error: Type mismatch: After simplification, term
+  HasFDerivAt.comp p hg (HasFDerivAt.prodMk h3 (HasFDerivAt.add h0 (hdiv h1 2)))
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    Real.normedAddCommGroup.toAddCommGroup RCLike.toInnerProductSpaceReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => smoothGraph x.2.im ((⇑c0 + fun q => q.1.im / 2) x))
+    (g ∘SL ContinuousLinearMap.prod c3 (c0 + 2⁻¹ • c1)) p
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField V Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2))
+    (g ∘SL ContinuousLinearMap.prod c3 (c0 + 2⁻¹ • c1)) p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:43:50: error: Type mismatch
+  h
+has type
+  HasFDerivAt
+    (fun x =>
+      ({ re := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) - ⇑c0 + fun q => c1 q / 2) x / 2,
+          im := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) + ⇑c0 + fun q => 3 * c1 q / 2) x / 2 },
+        (ContinuousLinearMap.snd ℝ ℂ ℂ) x))
+    ((mkD (2⁻¹ • (dg - c0 + 2⁻¹ • c1)) (2⁻¹ • (dg + c0 + 2⁻¹ • (3 : ℝ) • c1))).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+but is expected to have type
+  HasFDerivAt (baseStage true)
+    ((mkD (2⁻¹ • (dg - c0 + 2⁻¹ • c1)) (2⁻¹ • (dg + c0 + 2⁻¹ • (3 : ℕ) • c1))).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:29:2: error: unsolved goals
+case true
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h3 : HasFDerivAt (⇑c3) c3 p
+G : ℝ × ℝ → ℝ := fun r => smoothGraph r.1 r.2
+g : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ G (p.2.im, p.1.re + p.1.im / 2)
+hg : HasFDerivAt G g (p.2.im, p.1.re + p.1.im / 2)
+dg : D := g ∘SL ContinuousLinearMap.prod c3 (c0 + 2⁻¹ • c1)
+hG : HasFDerivAt (fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) dg p
+h :
+  HasFDerivAt
+    (fun x =>
+      ({ re := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) - ⇑c0 + fun q => c1 q / 2) x / 2,
+          im := ((fun q => smoothGraph q.2.im (q.1.re + q.1.im / 2)) + ⇑c0 + fun q => 3 * c1 q / 2) x / 2 },
+        (ContinuousLinearMap.snd ℝ ℂ ℂ) x))
+    ((mkD (2⁻¹ • (dg - c0 + 2⁻¹ • c1)) (2⁻¹ • (dg + c0 + 2⁻¹ • 3 • c1))).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+hf :
+  HasFDerivAt (baseStage true)
+    ((mkD (2⁻¹ • (dg - c0 + 2⁻¹ • c1)) (2⁻¹ • (dg + c0 + 2⁻¹ • 3 • c1))).prod (ContinuousLinearMap.snd ℝ ℂ ℂ)) p
+hgHalf : g (0, 2⁻¹) = 2⁻¹ * g (0, 1)
+⊢ -3 / 8 + g (0, 1) * (1 / 4) + g (0, 1) * ![0, 0, 0, 1] (Fin.succAbove 1 2) * (-1 / 4) + g (0, 1) ^ 2 * (1 / 8) +
+        g (0, 1) ^ 2 * ![0, 0, 0, 1] (Fin.succAbove 1 2) * (-1 / 8) +
+      ![0, 0, 0, 1] (Fin.succAbove 1 2) * (-1 / 8) =
+    -1 / 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:49:6: warning: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dg, hgHalf, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:80:58: error: unsolved goals
+case e'_12
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := ⋯
+w : ℝ × ℝ →L[ℝ] ℝ := ⋯
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := ⋯
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := ⋯
+a : ℝ := ⋯
+e : ℝ := ⋯
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+⊢ (mkD c0 (c1 + ((e * a) • c2 + v • e • dw))).prod (mkD (-e • c1 + ((1 - a) • c2 + v • -dw)) c3) =
+    (mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:96:2: error: linarith failed to find a contradiction
+case h1
+negative : Bool
+p : V
+hd : p.2.im ≠ 0
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+W : ℝ × ℝ → ℝ := fun r => smoothWeight r.1 r.2
+w : ℝ × ℝ →L[ℝ] ℝ := fderiv ℝ W (p.2.im, p.1.re)
+hw : HasFDerivAt W w (p.2.im, p.1.re)
+dw : D := w ∘SL ContinuousLinearMap.prod c3 c0
+hW : HasFDerivAt (fun q => smoothWeight q.2.im q.1.re) dw p
+v : ℝ := p.2.re
+a : ℝ := smoothWeight p.2.im p.1.re
+e : ℝ := epsilon negative
+hA :
+  HasFDerivAt (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2)
+    (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw)) p
+hB :
+  HasFDerivAt ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2)
+    (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) p
+hf :
+  HasFDerivAt
+    (fun x =>
+      ({ re := c0 x, im := (⇑c1 + (fun y => e * smoothWeight y.2.im y.1.re) * ⇑c2) x },
+        { re := ((fun x => phaseConstant negative + -e * c1 x) + (fun x => 1 - smoothWeight x.2.im x.1.re) * ⇑c2) x,
+          im := c3 x }))
+    ((mkD c0 (c1 + ((e * smoothWeight p.2.im p.1.re) • c2 + c2 p • e • dw))).prod
+      (mkD (-e • c1 + ((1 - smoothWeight p.2.im p.1.re) • c2 + c2 p • -dw)) c3))
+    p
+hFF :
+  HasFDerivAt (angleStage negative)
+    ((mkD c0 (c1 + ((e * a) • c2 + v • e • dw))).prod (mkD (-e • c1 + ((1 - a) • c2 + v • -dw)) c3)) p
+he : epsilon negative * epsilon negative = 1
+a✝ :
+  (1 + v * (epsilon negative * w (0, 0))) * (1 - a + -(v * w (0, 0))) +
+      -((epsilon negative * a + v * (epsilon negative * w (0, 0))) * (-epsilon negative + -(v * w (0, 0)))) <
+    1
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentBaseAngleCore.lean:93:4: warning: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [dw, Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualCrossParentPositiveDeterminant.base_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCrossParentPositiveDeterminant.angle_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
