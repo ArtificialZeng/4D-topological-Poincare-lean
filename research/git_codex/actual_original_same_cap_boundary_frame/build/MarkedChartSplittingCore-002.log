@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:27:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tangentTransport ?h) ?v
+in the target expression
+  (markedChartSplit cap c β hsource u) p = (tangentTransport ⋯) ((mfderiv% ↑c.toPartialEquiv (↑u, β)) p)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+hb : ∀ (u : Circle), cap ↑u = ↑c.toPartialEquiv (↑u, β)
+hsource : ∀ (u : Circle), (↑u, β) ∈ c.source
+u : Circle
+p : ℂ × ℂ
+⊢ (markedChartSplit cap c β hsource u) p = (tangentTransport ⋯) ((mfderiv% ↑c.toPartialEquiv (↑u, β)) p)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:44:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.prodMk (hasFDerivAt_id ↑u) (hasFDerivAt_const β ↑u)
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.instNormedAddCommGroup.toAddCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ℂ × ℂ)
+    Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd (fun x => (x, β))
+    ((ContinuousLinearMap.id ℝ ℂ).prod 0) ↑u
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ℂ × ℂ)
+    Prod.instAddCommGroup Prod.instModule instTopologicalSpaceProd (fun z => (z, β)) (ContinuousLinearMap.inl ℝ ℂ ℂ) ↑u
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedChartSplit_horizontal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,33 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:27:6: error(lean.unknownIdentifier): Unknown identifier `transport_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:26:61: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+hb : ∀ (u : Circle), cap ↑u = ↑c.toPartialEquiv (↑u, β)
+hsource : ∀ (u : Circle), (↑u, β) ∈ c.source
+u : Circle
+p : ℂ × ℂ
+⊢ (markedChartSplit cap c β hsource u) p = (tangentTransport ⋯) ((mfderiv% ↑c.toPartialEquiv (↑u, β)) p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:44:46: error: Application type mismatch: The argument
+  hasFDerivAt_const (↑u) β
+has type
+  HasFDerivAt (fun x => ↑u) 0 β
+but is expected to have type
+  HasFDerivAt (fun z => β) 0 ↑u
+in the application
+  HasFDerivAt.prodMk (hasFDerivAt_id ↑u) (hasFDerivAt_const (↑u) β)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedChartSplittingCore.lean:46:4: error: Type mismatch
+  ContMDiff.prodMk contMDiff_id contMDiff_const
+has type
+  ContMDiff ?m.392 (ModelWithCorners.prod ?m.392 ?m.400) ?m.405 fun x => (id x, ?m.406)
+but is expected to have type
+  ContMDiff IPlane ICoord ∞ fun z => (z, β)
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedChartSplit_horizontal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,48 @@
+import MarkedChartSplittingCore
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualOriginalSameCapBoundaryFrame
+open Set Function Metric Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualImmersionSelfPairs
+open ActualNormalTransition
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+/-- Literal normal quotient basis from the marked derivative and standard real
+complex basis. It does not originate from the global free frame. -/
+def markedQuotientBasis (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)
+    (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : ℂ)
+    (a : ℝ) (ha : 0<a)
+    (hcol : ∀ z : ℂ, |‖z‖-1|<a → cap z=c.toPartialEquiv (z,β))
+    (hsource : ∀ u : Circle, ((u:ℂ),β)∈c.source) (u : Circle) :
+    Module.Basis (Fin 2) ℝ (DiskNormalQuotient cap (u:ℂ)) :=
+  Complex.basisOneI.map
+    (trueNormalQuotientEquiv (mfderiv IPlane JFour cap (u:ℂ))
+      (markedChartSplit cap c β hsource u)
+      (markedChartSplit_horizontal cap hd c β a ha hcol hsource u)).symm
+
+theorem markedQuotientBasis_actual (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)
+    (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : ℂ)
+    (a : ℝ) (ha : 0<a)
+    (hcol : ∀ z : ℂ, |‖z‖-1|<a → cap z=c.toPartialEquiv (z,β))
+    (hsource : ∀ u : Circle, ((u:ℂ),β)∈c.source)
+    (hb : ∀ u : Circle, cap (u:ℂ)=c.toPartialEquiv ((u:ℂ),β)) (u : Circle) (i : Fin 2) :
+    markedQuotientBasis cap hd c β a ha hcol hsource u i =
+      Submodule.Quotient.mk (markedColumn cap c β hb u i) := by
+  let L := markedChartSplit cap c β hsource u
+  let q := trueNormalQuotientEquiv (mfderiv IPlane JFour cap (u:ℂ)) L
+    (markedChartSplit_horizontal cap hd c β a ha hcol hsource u)
+  change q.symm (Complex.basisOneI i) = _
+  apply q.injective
+  rw [q.apply_symm_apply, trueNormalQuotientEquiv_mk]
+  change Complex.basisOneI i = (L.symm (markedColumn cap c β hb u i)).2
+  have hcolEq : markedColumn cap c β hb u i=L (0,Complex.basisOneI i) :=
+    (markedChartSplit_actual cap c β hb hsource u (0,Complex.basisOneI i)).symm
+  rw [hcolEq,L.symm_apply_apply]
+
+end Poincare4D.ActualOriginalSameCapBoundaryFrame
+#print axioms Poincare4D.ActualOriginalSameCapBoundaryFrame.markedQuotientBasis_actual

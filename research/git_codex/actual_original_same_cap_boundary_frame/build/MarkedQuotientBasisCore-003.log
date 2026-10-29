@@ -1,0 +1,8 @@
+Poincare4D.ActualOriginalSameCapBoundaryFrame.markedQuotientBasis {X : Type} [TopologicalSpace X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)
+  (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : ℂ) (a : ℝ) (ha : 0 < a)
+  (hcol : ∀ (z : ℂ), |‖z‖ - 1| < a → cap z = ↑c.toPartialEquiv (z, β)) (hsource : ∀ (u : Circle), (↑u, β) ∈ c.source)
+  (u : Circle) : Module.Basis (Fin 2) ℝ (DiskNormalQuotient cap ↑u)
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedQuotientBasis_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
