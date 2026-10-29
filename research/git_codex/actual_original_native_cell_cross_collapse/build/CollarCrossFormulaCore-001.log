@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/CollarCrossFormulaCore.lean:31:2: error: Tactic `generalize` failed: result is not type correct
+  ∀ (x : Bool),
+    crossHomotopy
+        (↑t,
+          (outputNormalization x).symm
+            ((↑B.P.plumbing.radius + ↑↑p.2.1) * ↑p.1, (centerNormal B.selected.foot) ↑p.2.2)) =
+      (outputNormalization x).symm
+        ((↑B.P.plumbing.radius + ↑↑(normalScale t p).2.1) * ↑(normalScale t p).1,
+          (centerNormal B.selected.foot) ↑(normalScale t p).2.2)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+B : CollarBundle X
+c : TwoSidedAttachingCollar B.P B.selected.annular B.selected.foot B.selected.product B.selected.cell B.selected.overlap
+hw :
+  ∀ (p : CollarParameters c.room.eps c.room.eta),
+    ↑B.P.plumbing.normalForm.chart.toPartialEquiv (bundleMap B c.room.eps c.room.eta p) ∈ dominantWedge B.side
+t : ↑I
+p : CollarParameters c.room.eps c.room.eta
+hp :
+  (outputNormalization B.side).symm ((↑B.P.plumbing.radius + ↑↑p.2.1) * ↑p.1, (centerNormal B.selected.foot) ↑p.2.2) ∈
+    dominantWedge B.side
+⊢ crossHomotopy
+      (↑t,
+        (outputNormalization B.side).symm
+          ((↑B.P.plumbing.radius + ↑↑p.2.1) * ↑p.1, (centerNormal B.selected.foot) ↑p.2.2)) =
+    (outputNormalization B.side).symm
+      ((↑B.P.plumbing.radius + ↑↑(normalScale t p).2.1) * ↑(normalScale t p).1,
+        (centerNormal B.selected.foot) ↑(normalScale t p).2.2)
+'Poincare4D.ActualNativeCellCollapse.collar_physical_cross_formula' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/JointCellCollapseCore.lean:23:2: error: 'change' tactic failed, pattern
+  crossHomotopy (0, ↑((M.toModel j) z)) = ↑((M.toModel j) z)
+is not definitionally equal to target
+  ↑((M.toModel j) (cellConjugate M j (0, z))) = ↑((M.toModel j) z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/JointCellCollapseCore.lean:32:2: error: 'change' tactic failed, pattern
+  crossHomotopy (↑t, ↑((M.toModel j) z)) = ↑((M.toModel j) z)
+is not definitionally equal to target
+  ↑((M.toModel j) (cellConjugate M j (t, z))) = ↑((M.toModel j) z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_cell_cross_collapse/source/JointCellCollapseCore.lean:40:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  crossHomotopy (1, ?p)
+in the target expression
+  crossHomotopy (↑1, cellChart J j ↑z) ∈ coreAxes
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+M : JointCellModels J
+hWhole : WholeSourceRecognition J
+j : JointIndex cap g S C
+z : ↑(jointCells J.mixed J.capSelf J.opposingSelf j)
+⊢ crossHomotopy (↑1, cellChart J j ↑z) ∈ coreAxes
+'Poincare4D.ActualNativeCellCollapse.jointCellCollapseTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
