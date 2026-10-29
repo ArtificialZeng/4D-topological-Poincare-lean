@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonDerivativeBridge.lean:23:2: error: Type mismatch
+  h
+has type
+  mfderiv% F p = fderiv ℝ F p
+but is expected to have type
+  (have this := mfderiv% F p;
+    this) =
+    fderiv ℝ F p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonDerivativeBridge.lean:41:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+M : MarkedBoundaryFrame cap c β
+hsource : ∀ (u : Circle), (↑u, β) ∈ c.source
+u : Circle
+D : (ℂ × ℂ) ≃L[ℝ] EuclideanSpace ℝ (Fin 4) := ⋯
+⊢ ⇑(have this := M.split u;
+      this) =
+    ⇑D
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedSplitInverse_actual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

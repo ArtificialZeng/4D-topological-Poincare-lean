@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonDerivativeBridge.lean:18:79: error: unsolved goals
+F : ℂ × ℂ → ℂ × ℂ
+p : ℂ × ℂ
+⊢ ↑(NormedSpace.fromTangentSpace (F p)).symm ∘SL fderiv ℝ F p ∘SL ↑(NormedSpace.fromTangentSpace p) = fderiv ℝ F p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonDerivativeBridge.lean:21:25: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  𝓘(?m.115, ?m.117 × ?m.120)
+in the target expression
+  mfderiv% F p = fderiv ℝ F p
+
+F : ℂ × ℂ → ℂ × ℂ
+p : ℂ × ℂ
+h : mfderiv% F p = fderiv ℝ F p
+⊢ (have this := mfderiv% F p;
+    this) =
+    fderiv ℝ F p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    instTopologicalSpaceTangentSpace ICoord p
+  has type
+    TopologicalSpace (TangentSpace ICoord p)
+  but is expected to have type
+    TopologicalSpace (TangentSpace ICoord p)
+  in the application
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace ICoord p) (instTopologicalSpaceTangentSpace ICoord p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonDerivativeBridge.lean:40:4: error: Type mismatch
+  Eq.trans (M.split_actual u p)
+    (nativeTransport_model (Eq.symm (M.boundary_eq u)) ((mfderiv% ↑c.toPartialEquiv (↑u, β)) p))
+has type
+  (M.split u) p =
+    have this := (mfderiv% ↑c.toPartialEquiv (↑u, β)) p;
+    this
+but is expected to have type
+  ((have this := M.split u;
+          this)
+          p).ofLp
+      i✝ =
+    (D p).ofLp i✝
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedSplitInverse_actual' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

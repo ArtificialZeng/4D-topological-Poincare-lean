@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:29:22: error(lean.unknownIdentifier): Unknown identifier `R.room`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:29:32: error(lean.unknownIdentifier): Unknown identifier `R.whole_circle_room`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:28:81: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+M : MarkedBoundaryFrame cap c β
+E : (u : Circle) → (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (cap ↑u)
+u : Circle
+⊢ fderiv ℝ (fun p => ↑c.symm.toPartialEquiv (G.H p)) (↑u, 0) = ↑(M.split u).symm ∘SL ↑(E u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:58:85: error: Application type mismatch: The argument
+  u
+has type
+  Circle
+but is expected to have type
+  PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+in the application
+  markedNormalTransition cap u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:59:6: error: Type mismatch
+  ((fderiv ℝ (fun p => ↑c.symm.toPartialEquiv (G.H p)) (↑u, 0)) (0, w)).2
+has type
+  ℂ
+but is expected to have type
+  Circle → ℂ ≃L[ℝ] ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:30: error(lean.unknownIdentifier): Unknown identifier `cap`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:34: error(lean.unknownIdentifier): Unknown identifier `P`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:36: error(lean.unknownIdentifier): Unknown identifier `G`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:38: error(lean.unknownIdentifier): Unknown identifier `c`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:40: error(lean.unknownIdentifier): Unknown identifier `β`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:42: error(lean.unknownIdentifier): Unknown identifier `M`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:44: error(lean.unknownIdentifier): Unknown identifier `hsource`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:60:52: error(lean.unknownIdentifier): Unknown identifier `R`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:59:87: error: unsolved goals
+u : Circle
+w : ℂ
+⊢ sorry
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:65:68: error: Application type mismatch: The argument
+  M
+has type
+  MarkedBoundaryFrame cap c β
+but is expected to have type
+  MarkedBoundaryFrame cap u ?m.181
+in the application
+  markedNormalTransition cap u ?m.181 M
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:65:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:66:13: error(lean.unknownIdentifier): Unknown identifier `R.room_smooth.continuousOn_fderiv_of_isOpen`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean:65:136: error: unsolved goals
+⊢ sorry
+'Poincare4D.ActualOriginalSameCapBoundaryFrame.markedNormalTransition_continuous' depends on axioms: [sorryAx]

@@ -1,3 +1,28 @@
+# Current: full SAME-original marked boundary comparison author-compiled
+
+Read FULL-COMPARISON-REPORT.md and FULL_COMPARISON_VERIFICATION.json first.
+The actual SAME normalized G to marked GL2 transition, same native quotient
+diagram, literal inverse reading C^-1(1), and actual G-coordinate integer
+extension criterion now have unconditional original T/hT/w producers.
+The conditional assembly helper hypothesis is discharged by the real root proof.
+SAME original F/g/cap, normalization/G', full ledger and every old cut in SAME U
+are retained. Exact forget producers are proved.
+
+Official final audit ALL189/private0/generated47/closure99429/std3/no_unsafe;
+32 owned modules across root and two explicit helper scopes.21 newly bound
+ZERO-warning modules (including frozen raws/leafs),27 actual suppliers,5 exact
+full generic/original raw producers. Earlier accepted stage1 evidence is retained
+separately, with its one inherited old raw's three unused-binder lints reported.
+No claim that all inherited modules are warning-free.
+
+Independent semantic review of the FULL comparison is pending at this author
+checkpoint. Prescribed Whitney identification, actual integer vanishing or an
+allowed relative correction, full relative standard kinky-block map, DET,
+infinite Casson/shrinking, actual marked cancellation/SAME-W product and full
+Poincare theorem remain UNPROVED. No extra successful framing input was added.
+
+## Historical first-stage checkpoint follows unchanged
+
 # SAME original cap marked boundary normal frame — STAGE1 ONLY
 
 Read REPORT.md, source/OriginalMarkedBoundaryMain.lean and VERIFICATION.json.

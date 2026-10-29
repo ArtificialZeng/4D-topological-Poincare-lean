@@ -1,0 +1,26 @@
+import NormalizedMarkedComparisonMain
+import OriginalMarkedComparisonAssembly
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalSameCapBoundaryFrame
+open ActualOriginalMarkedComparisonAssembly
+
+/-- SAME original package, now with the actual normalized G comparison supplied. -/
+theorem originalSameCapMarkedComparisonFromReadyTarget_holds :
+    originalSameCapMarkedComparisonFromReadyTarget :=
+  originalSameCapMarkedComparisonFromReady_of_compare normalizedMarkedComparisonTarget_holds
+
+/-- Original tree inputs only; no successful comparison/framing input remains. -/
+theorem originalSameCapMarkedComparisonPairTarget_holds :
+    originalSameCapMarkedComparisonPairTarget :=
+  originalSameCapMarkedComparisonPair_of_compare normalizedMarkedComparisonTarget_holds
+
+theorem originalSameCapMarkedComparisonForgetTarget_holds :
+    originalSameCapMarkedComparisonForgetTarget := originalSameCapMarkedComparisonForget
+
+theorem originalSameCapMarkedComparisonPairForgetTarget_holds :
+    originalSameCapMarkedComparisonPairForgetTarget := originalSameCapMarkedComparisonPairForget
+
+end Poincare4D.ActualOriginalSameCapBoundaryFrame
+#print axioms Poincare4D.ActualOriginalSameCapBoundaryFrame.originalSameCapMarkedComparisonPairTarget_holds
