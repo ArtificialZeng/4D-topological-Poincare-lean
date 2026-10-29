@@ -417,21 +417,22 @@ and outerclip784f6cb5c all compiled/integration. Do NOT redo these producers.
 
 CX-ORIGINAL-SUPPORTED-CROSS-COMPATIBILITY, exact TASK.md/task.json in shared
 coord/lead/tasks/. Root composite scope actual_original_supported_cross_compatibility
-NOT YET CREATED/RAW NOT FROZEN. This is NOT a completed compatible homotopy.
+CREATED, exact original raweba480cae COMPILED/FROZEN; actual original adapter compiling.
+This is NOT yet a completed original compatible-homotopy parent.
 Previous real original-overlap parent42 is complete/reviewed; no old external
 CLI author awaited and no stale READY task automatically resumed.
 
 Two exact authorized nonconflicting Codex authors actually ACKed; current file/
 compiler/PID details in RESUME.json/current_direct_observation and monitoring:
 - CX-SUPPORTED-CROSS-OVERLAP-SCALING, own actual_supported_cross_overlap_scaling.
-  Actual raw be383b942 compiled/frozen; first normal-scaling producer compiler
-  started. Preserve SAME stored Cx.cells. Construct bounded M/Loc from actual
+  Actual rawbe383b942 frozen; normal001/agreement002/final main001 compiled,
+  final safety gate in progress. Preserve SAME stored Cx.cells. Construct bounded M/Loc from actual
   hResidual/hSource, then prove ALL-time physical cell/tube agreement on EVERY
   actual recovered overlap. Numeric bounds are SAME Cx collar cuts. No extra
   successful agreement premise; actual new common-domain invariance required.
 - CX-SUPPORTED-INNER-ENDPOINT-COLLARS, own actual_supported_inner_endpoint_collars.
-  ACK/type design complete and first raw writing; use ACTUAL latest source/compile
-  observation, do not count ACK-only as a completed/startup compiler. Apply old
+  Actual raw797a4ce0e frozen; adaptation002/main001 compiled, final gate
+  in progress. Use actual latest source/PID/receipt, never equate mere ACK with execution. Apply old
   endpoint producer to NEW Loc rooms using hSource, then bounded matching with
   OUTER M cuts as caller bounds. Prove ENTIRE closed inner physical images lie
   in correct NEW tube AND OUTER OPEN windows with exact parameters/strict cuts.
