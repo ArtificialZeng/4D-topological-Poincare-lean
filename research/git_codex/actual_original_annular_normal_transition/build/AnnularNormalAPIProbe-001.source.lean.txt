@@ -1,0 +1,23 @@
+import OriginalAnnularOverlapForget
+import NormalTransition
+import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
+import Mathlib.Geometry.Manifold.MFDeriv.FDeriv
+import Mathlib.Analysis.Calculus.ContDiff.Operations
+open Poincare4D ManifoldRelativeImmersion
+open scoped Manifold
+#check ModelWithCorners.prod_self
+#check modelWithCornersSelf_prod
+#check IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv
+#check ContDiffOn.continuousOn_fderiv_of_isOpen
+#check ContinuousLinearMap.continuousAt_inverse
+#check ContinuousLinearEquiv.continuous_symm
+#check ContinuousLinearMap.inverse
+#check ContinuousLinearEquiv.toContinuousLinearMap_injective
+#check HasFDerivAt.congr_of_eventuallyEq
+#check HasFDerivAt.comp
+#check ContinuousLinearMap.hasFDerivAt
+#check HasFDerivAt.prodMk
+#check mfderiv_comp
+#check tangentTransport
+#check Poincare4D.ActualDoublePointNormalForm.tangentTransport_apply
+example : IPlane.prod IPlane = ICoord := by rfl

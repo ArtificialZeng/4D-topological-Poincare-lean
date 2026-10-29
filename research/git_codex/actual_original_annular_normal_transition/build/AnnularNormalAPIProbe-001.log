@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ModelWithCorners.prod_self`
+modelWithCornersSelf_prod.{u_1, u_2, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_4} [NormedAddCommGroup F] [NormedSpace 𝕜 F] :
+  𝓘(𝕜, E × F) = 𝓘(𝕜, E).prod 𝓘(𝕜, F)
+IsLocalDiffeomorphAt.mfderivToContinuousLinearEquiv.{u_1, u_2, u_3, u_5, u_6, u_8, u_9} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type u_3}
+  [NormedAddCommGroup F] [NormedSpace 𝕜 F] {H₁ : Type u_5} [TopologicalSpace H₁] {H₂ : Type u_6} [TopologicalSpace H₂]
+  {I : ModelWithCorners 𝕜 E H₁} {J : ModelWithCorners 𝕜 F H₂} {M : Type u_8} [TopologicalSpace M] [ChartedSpace H₁ M]
+  {N : Type u_9} [TopologicalSpace N] [ChartedSpace H₂ N] {n : WithTop ℕ∞} {f : M → N} {x : M}
+  (hf : IsLocalDiffeomorphAt I J n f x) (hn : n ≠ 0) : TangentSpace I x ≃L[𝕜] TangentSpace J (f x)
+ContDiffOn.continuousOn_fderiv_of_isOpen.{u, uE, uF} {𝕜 : Type u} [NontriviallyNormedField 𝕜] {E : Type uE}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {s : Set E}
+  {f : E → F} {n : WithTop ℕ∞} (h : ContDiffOn 𝕜 n f s) (hs : IsOpen s) (hn : 1 ≤ n) : ContinuousOn (fderiv 𝕜 f) s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:12:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.continuousAt_inverse`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.continuous_symm`
+ContinuousLinearMap.inverse.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] :
+  (M →L[R] M₂) → M₂ →L[R] M
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:15:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearEquiv.toContinuousLinearMap_injective`
+HasFDerivAt.congr_of_eventuallyEq.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  {f f₁ : E → F} {f' : E →L[𝕜] F} {x : E} (h : HasFDerivAt f f' x) (h₁ : f₁ =ᶠ[nhds x] f) : HasFDerivAt f₁ f' x
+HasFDerivAt.comp.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f : E → F} {f' : E →L[𝕜] F} (x : E) {g : F → G} {g' : F →L[𝕜] G} (hg : HasFDerivAt g g' (f x))
+  (hf : HasFDerivAt f f' x) : HasFDerivAt (g ∘ f) (g' ∘SL f') x
+ContinuousLinearMap.hasFDerivAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [AddCommGroup E] [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F]
+  (f : E →L[𝕜] F) {x : E} : HasFDerivAt (⇑f) f x
+HasFDerivAt.prodMk.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_4} [NormedAddCommGroup G]
+  [NormedSpace 𝕜 G] {f₁ : E → F} {f₁' : E →L[𝕜] F} {x : E} {f₂ : E → G} {f₂' : E →L[𝕜] G} (hf₁ : HasFDerivAt f₁ f₁' x)
+  (hf₂ : HasFDerivAt f₂ f₂' x) : HasFDerivAt (fun x => (f₁ x, f₂ x)) (f₁'.prod f₂') x
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:21:7: error(lean.unknownIdentifier): Unknown identifier `tangentTransport`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:22:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualDoublePointNormalForm.tangentTransport_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalAPIProbe.lean:23:44: error: Tactic `rfl` failed: The left-hand side
+  IPlane.prod IPlane
+is not definitionally equal to the right-hand side
+  ICoord
+
+⊢ IPlane.prod IPlane = ICoord

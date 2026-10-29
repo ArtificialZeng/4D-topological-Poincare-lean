@@ -1,0 +1,66 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:22:4: error: Type mismatch: After simplification, term
+  A.smooth_transition
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (prodChartedSpace ℂ ℂ ℂ ℂ) CoreReembedding.WhitneyGeneralPosition.Ambient Prod.normedAddCommGroup Prod.normedSpace
+    CoreReembedding.WhitneyGeneralPosition.Ambient PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient) (ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient) ∞ (↑e.toPartialEquiv ∘ F.H)
+    (sourceAnnulus center r A.width ×ˢ ball 0 A.normalRadius)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField CoreReembedding.WhitneyGeneralPosition.Ambient
+    Prod.normedAddCommGroup Prod.normedSpace CoreReembedding.WhitneyGeneralPosition.Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient) (ℂ × ℂ)
+    instTopologicalSpaceProd (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient)
+    CoreReembedding.WhitneyGeneralPosition.Ambient Prod.normedAddCommGroup Prod.normedSpace
+    CoreReembedding.WhitneyGeneralPosition.Ambient PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient) (ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient) ∞ (↑e.toPartialEquiv ∘ F.H)
+    (sourceAnnulus center r A.width ×ˢ ball 0 A.normalRadius)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:31:4: error: Type mismatch: After simplification, term
+  A.local_diffeomorph ⟨(↑z, 0), hIn⟩
+ has type
+  @IsLocalDiffeomorphAt ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    CoreReembedding.WhitneyGeneralPosition.Ambient Prod.normedAddCommGroup Prod.normedSpace (ModelProd ℂ ℂ)
+    (instTopologicalSpaceModelProd ℂ ℂ) CoreReembedding.WhitneyGeneralPosition.Ambient
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient)
+    (ℂ × ℂ) instTopologicalSpaceProd (prodChartedSpace ℂ ℂ ℂ ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient) ∞ (↑e.toPartialEquiv ∘ F.H) (↑z, 0)
+but is expected to have type
+  @IsLocalDiffeomorphAt ℝ DenselyNormedField.toNontriviallyNormedField CoreReembedding.WhitneyGeneralPosition.Ambient
+    Prod.normedAddCommGroup Prod.normedSpace CoreReembedding.WhitneyGeneralPosition.Ambient Prod.normedAddCommGroup
+    Prod.normedSpace CoreReembedding.WhitneyGeneralPosition.Ambient PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    CoreReembedding.WhitneyGeneralPosition.Ambient PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient) 𝓘(ℝ, CoreReembedding.WhitneyGeneralPosition.Ambient) (ℂ × ℂ)
+    instTopologicalSpaceProd (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient) (ℂ × ℂ)
+    instTopologicalSpaceProd (chartedSpaceSelf CoreReembedding.WhitneyGeneralPosition.Ambient) ∞
+    (↑e.toPartialEquiv ∘ F.H) (↑z, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:34:4: error: Application type mismatch: The argument
+  Diffeomorph.isLocalDiffeomorph (outputNormalization right).toDiffeomorph
+has type
+  IsLocalDiffeomorph 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℂ × ℂ) ∞ ⇑(outputNormalization right).toDiffeomorph
+but is expected to have type
+  IsLocalDiffeomorphAt ICoord ICoord ∞ ?m.285 ((↑e.toPartialEquiv ∘ F.H) (↑z, 0))
+in the application
+  IsLocalDiffeomorphAt.comp ICoord (ℂ × ℂ) h (Diffeomorph.isLocalDiffeomorph (outputNormalization right).toDiffeomorph)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:48:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalAnnularNormalTransition.normalized_zero`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:71:6: error: Application type mismatch: The argument
+  hasFDerivAt_const (↑z) 0
+has type
+  HasFDerivAt (fun x => ↑z) 0 0
+but is expected to have type
+  HasFDerivAt (fun y => 0) 0 ↑z
+in the application
+  HasFDerivAt.prodMk (HasFDerivAt.sub_const center (hasFDerivAt_id ↑z)) (hasFDerivAt_const (↑z) 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_annular_normal_transition/source/AnnularNormalDerivativeCore.lean:82:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Continuous (fderiv ℝ (actualAnnularCoordinate right e F.H) ∘ fun x => (↑x, 0))
+but is expected to have type
+  Continuous fun z => ↑(actualDerivative A z)
