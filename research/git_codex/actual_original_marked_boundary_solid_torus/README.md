@@ -2,8 +2,8 @@
 
 The precise task CX-ORIGINAL-MARKED-BOUNDARY-SOLID-TORUS is author-compiled with
 ALL71/private0/generated17/closure99486/std3/no_unsafe,8 source-bound ZERO-warning
-modules,13 actual suppliers and5 exact raw targets. Independent scoped semantics
-of this new full-parameter marking delta is pending at this author checkpoint.
+modules,13 actual suppliers and5 exact raw targets. Independent scoped semantics of this new full-parameter marking delta:
+PASS_WITH_SCOPE32c6e52c3f4c2f80dfeeafd7623f4a303867e208.
 The full Poincare theorem remains UNPROVED.
 
 Import OriginalMarkedBoundarySolidTorusMain, namespace
