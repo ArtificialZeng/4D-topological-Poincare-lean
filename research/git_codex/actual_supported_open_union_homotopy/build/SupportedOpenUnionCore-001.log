@@ -1,0 +1,384 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:51:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P true p, ?m.522⟩))
+in the target expression
+  ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩)) = ↑⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩
+
+case inl.inl
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+p : ℂ × ℂ
+hp : p ∈ callerSourceDomain Oc Og rho true
+⊢ ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩)) = ↑⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P true p)⟩
+  has type
+    ∃ a ∈ callerSourceDomain Oc Og rho true,
+      supportedFamilyEndpoint D B H Q P true a = supportedFamilyEndpoint D B H Q P true p
+  but is expected to have type
+    supportedFamilyEndpoint D B H Q P true p ∈ callerTubeImage D B H Q P Oc Og rho true
+  in the application
+    Or.inl (Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P true p)⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:53:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P false p, ?m.566⟩))
+in the target expression
+  ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩)) = ↑⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩
+
+case inl.inr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+p : ℂ × ℂ
+hp : p ∈ callerSourceDomain Oc Og rho false
+⊢ ↑(F.homotopy (0, ⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩)) = ↑⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P false p)⟩
+  has type
+    ∃ a ∈ callerSourceDomain Oc Og rho false,
+      supportedFamilyEndpoint D B H Q P false a = supportedFamilyEndpoint D B H Q P false p
+  but is expected to have type
+    supportedFamilyEndpoint D B H Q P false p ∈ callerTubeImage D B H Q P Oc Og rho false
+  in the application
+    Or.inr (Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P false p)⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:55:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (0, ⟨x, ?m.605⟩))
+in the target expression
+  ↑(F.homotopy (0, ⟨x, ⋯⟩)) = ↑⟨x, ⋯⟩
+
+case inr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+x : X
+hj✝ : x ∈ cellInteriors J
+j : JointIndex cap g S C
+hj : x ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+⊢ ↑(F.homotopy (0, ⟨x, ⋯⟩)) = ↑⟨x, ⋯⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Or.inr hj✝
+  has type
+    x ∈ callerTubeImage D B H Q P Oc Og rho true ∪ callerTubeImage D B H Q P Oc Og rho false ∨ x ∈ cellInteriors J
+  but is expected to have type
+    x ∈ supportedOpenUnion D B H Q P Oc Og rho
+  in the application
+    ⟨x, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:63:6: error: Type mismatch: After simplification, term
+  hf
+ has type
+  @Eq X (↑(F.homotopy (t, ⟨familyMap cap g true z, ⋯⟩))) (familyMap cap g true z)
+but is expected to have type
+  @Eq X (↑(F.homotopy (t, ⟨cap z, hx⟩))) (cap z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:67:6: error: Type mismatch: After simplification, term
+  hf
+ has type
+  @Eq X (↑(F.homotopy (t, ⟨familyMap cap g false z, ⋯⟩))) (familyMap cap g false z)
+but is expected to have type
+  @Eq X (↑(F.homotopy (t, ⟨g z, hx⟩))) (g z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:75:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P true p, ?m.1044⟩))
+in the target expression
+  ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+case inl.inl
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+hStart : ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)), F.homotopy (0, x) = x
+hFixed :
+  ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)),
+    ↑x ∈ extendedCore cap g S C Oc Og J → ∀ (t : ↑I), F.homotopy (t, x) = x
+p : ℂ × ℂ
+hp : p ∈ callerSourceDomain Oc Og rho true
+⊢ ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P true p, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P true p)⟩
+  has type
+    ∃ a ∈ callerSourceDomain Oc Og rho true,
+      supportedFamilyEndpoint D B H Q P true a = supportedFamilyEndpoint D B H Q P true p
+  but is expected to have type
+    supportedFamilyEndpoint D B H Q P true p ∈ callerTubeImage D B H Q P Oc Og rho true
+  in the application
+    Or.inl (Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P true p)⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:79:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P false p, ?m.1088⟩))
+in the target expression
+  ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+case inl.inr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+hStart : ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)), F.homotopy (0, x) = x
+hFixed :
+  ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)),
+    ↑x ∈ extendedCore cap g S C Oc Og J → ∀ (t : ↑I), F.homotopy (t, x) = x
+p : ℂ × ℂ
+hp : p ∈ callerSourceDomain Oc Og rho false
+⊢ ↑(F.homotopy (1, ⟨supportedFamilyEndpoint D B H Q P false p, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P false p)⟩
+  has type
+    ∃ a ∈ callerSourceDomain Oc Og rho false,
+      supportedFamilyEndpoint D B H Q P false a = supportedFamilyEndpoint D B H Q P false p
+  but is expected to have type
+    supportedFamilyEndpoint D B H Q P false p ∈ callerTubeImage D B H Q P Oc Og rho false
+  in the application
+    Or.inr (Exists.intro p ⟨hp, Eq.refl (supportedFamilyEndpoint D B H Q P false p)⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_supported_open_union_homotopy/source/SupportedOpenUnionCore.lean:83:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(F.homotopy (1, ⟨x, ?m.1127⟩))
+in the target expression
+  ↑(F.homotopy (1, ⟨x, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+case inr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Lold : WindowLocalizedResidualTubes D B H
+Cx : AllOriginalCrossCollapses D B H Lold
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+E : (i : BranchIndex cap g S C) → OriginalSupportedEndpointCollar D B H Q P RC RO i
+Cs : SupportedCrossOverlapScaling D B H Lold Cx Q P RC RO E
+Oc Og : Set ℂ
+rho : ℝ
+hWhole : WholeSourceRecognition J
+hOc : IsOpen Oc
+hOg : IsOpen Og
+hResC : capResidual J ⊆ Oc
+hResO : opposingResidual J ⊆ Og
+hC : Oc ⊆ Cs.localization.refinements.cap.room.coordinate.base
+hO : Og ⊆ Cs.localization.refinements.opposing.room.coordinate.base
+hRho : 0 < rho
+hRhoLe :
+  rho ≤
+    overlapCommonRadius D B H Q P RC RO E (crossEpsBound D B H Lold Cx) (crossEtaBound D B H Lold Cx) Cs.matching
+      Cs.localization.refinements
+A : JointCellInteriors J
+SC : SupportedSourceCoreControl D B H Lold Cx Q P RC RO E Cs
+F : SupportedUnionFlow D B H Lold Cx Q P Oc Og rho
+hExt : extendedCore cap g S C Oc Og J ⊆ supportedOpenUnion D B H Q P Oc Og rho
+hCoreExt : originalCore cap g S C ⊆ extendedCore cap g S C Oc Og J
+hStart : ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)), F.homotopy (0, x) = x
+hFixed :
+  ∀ (x : ↑(supportedOpenUnion D B H Q P Oc Og rho)),
+    ↑x ∈ extendedCore cap g S C Oc Og J → ∀ (t : ↑I), F.homotopy (t, x) = x
+x : X
+hj✝ : x ∈ cellInteriors J
+j : JointIndex cap g S C
+hj : x ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+⊢ ↑(F.homotopy (1, ⟨x, ⋯⟩)) ∈ extendedCore cap g S C Oc Og J
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Or.inr hj✝
+  has type
+    x ∈ callerTubeImage D B H Q P Oc Og rho true ∪ callerTubeImage D B H Q P Oc Og rho false ∨ x ∈ cellInteriors J
+  but is expected to have type
+    x ∈ supportedOpenUnion D B H Q P Oc Og rho
+  in the application
+    ⟨x, ⋯⟩
+'Poincare4D.ActualSupportedOpenUnionHomotopy.supportedOpenUnionHomotopyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
