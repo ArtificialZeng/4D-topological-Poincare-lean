@@ -353,9 +353,10 @@ Not constant center-frame normalization, global ambient isotopy or whole-U colla
 
 NEXT CX-ORIGINAL-NATIVE-CELL-CROSS-COLLAPSE. Exact TASK.md/task.json under shared
 coord/lead/tasks/. Reserved exclusive codex-desk/research/git_codex/
-actual_original_native_cell_cross_collapse. SPEC_DEFINED_RAW_NOT_YET_FROZEN;
-scope NOT CREATED, no actual producer/compiler/external author awaited or running.
-Next continuation must freeze and PROVE actual native cross/wedge collapse.
+actual_original_native_cell_cross_collapse. IN_PROGRESS direct author; scope CREATED. First exact NativeCrossCollapseTarget
+official001/std3 ZERO-warning frozen in author Git. Actual CrossWeightCore source
+compiling, not merely READY. Full original cell/collar consumer not yet supplied.
+No external writer awaited or legacy queue restarted.
 
 Literal coefficients min1(max0(2*(a-b)/max(a,b))) give continuous model collapse
 onto TWO axes; origin/nonzero denominators/norm bound/ALL-time polydisk membership
