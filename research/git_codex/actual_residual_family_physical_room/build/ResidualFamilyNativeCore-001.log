@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_residual_family_physical_room/source/ResidualFamilyNativeCore.lean:32:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% ?f ?p;
+  this
+in the target expression
+  ((mfderiv% fun q => Psi (t, q)) ↑p).IsInvertible
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S R : Set ℂ
+U : Set X
+F : FullDiskNormalFamily d S
+Psi : ℝ × ℂ × ℂ → ℂ × ℂ
+rho : ℝ
+T : SubcoreTube F R U
+C : UniformZeroFamilyRoom Psi T.base rho R (T.base ×ˢ ball 0 T.radius)
+t : ℝ
+ht : t ∈ C.time
+p : ↑(C.base ×ˢ ball 0 C.radius)
+⊢ ((mfderiv% fun q => Psi (t, q)) ↑p).IsInvertible
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_residual_family_physical_room/source/ResidualFamilyNativeCore.lean:59:4: error: Application type mismatch: The argument
+  T.local_diffeomorph ⟨Psi (t, ↑p), C.image_in t ht p.property⟩
+has type
+  IsLocalDiffeomorphAt (IPlane.prod IPlane) JFour ∞ F.H ↑⟨Psi (t, ↑p), ⋯⟩
+but is expected to have type
+  IsLocalDiffeomorphAt (IPlane.prod IPlane) (IPlane.prod IPlane) ∞ ?m.185 (Psi (t, ↑p))
+in the application
+  IsLocalDiffeomorphAt.comp (IPlane.prod IPlane) (ℂ × ℂ) (residual_coordinate_local T C t ht p)
+    (T.local_diffeomorph ⟨Psi (t, ↑p), C.image_in t ht p.property⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_residual_family_physical_room/source/ResidualFamilyNativeCore.lean:93:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := (mfderiv% fun q => F.H (Psi (t, q))) p;
+  this
+in the target expression
+  Injective
+    (have this := (mfderiv% fun q => F.H (Psi (t, q))) p;
+    ⇑this)
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S R : Set ℂ
+U : Set X
+F : FullDiskNormalFamily d S
+Psi : ℝ × ℂ × ℂ → ℂ × ℂ
+rho : ℝ
+T : SubcoreTube F R U
+C : UniformZeroFamilyRoom Psi T.base rho R (T.base ×ˢ ball 0 T.radius)
+t : ℝ
+ht : t ∈ C.time
+p : ℂ × ℂ
+hp : p ∈ C.base ×ˢ ball 0 C.radius
+L : (ℂ × ℂ) ≃L[ℝ] ℂ × ℂ
+hL : ↑L = fderiv ℝ (fun q => Psi (t, q)) p
+hi : Injective ⇑(fderiv ℝ (fun q => Psi (t, q)) p)
+⊢ Injective
+    (have this := (mfderiv% fun q => F.H (Psi (t, q))) p;
+    ⇑this)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    (mfderiv% fun q => F.H (Psi (t, q))) p
+  has type
+    TangentSpace (IPlane.prod IPlane) p →L[ℝ] TangentSpace JFour (F.H (Psi (t, p)))
+  but is expected to have type
+    ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)
+'Poincare4D.ActualResidualFamilyPhysicalRoom.residual_physical_zero_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualResidualFamilyPhysicalRoom.residual_physical_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
