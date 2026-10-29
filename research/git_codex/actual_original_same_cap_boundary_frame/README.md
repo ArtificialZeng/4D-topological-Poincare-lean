@@ -15,8 +15,8 @@ full generic/original raw producers. Earlier accepted stage1 evidence is retaine
 separately, with its one inherited old raw's three unused-binder lints reported.
 No claim that all inherited modules are warning-free.
 
-Independent semantic review of the FULL comparison is pending at this author
-checkpoint. Prescribed Whitney identification, actual integer vanishing or an
+Independent semantic review of the FULL comparison PASS_WITH_SCOPE:
+0cad0df15d236a1aba00b4676fa12b929cb94d3d. Prescribed Whitney identification, actual integer vanishing or an
 allowed relative correction, full relative standard kinky-block map, DET,
 infinite Casson/shrinking, actual marked cancellation/SAME-W product and full
 Poincare theorem remain UNPROVED. No extra successful framing input was added.
