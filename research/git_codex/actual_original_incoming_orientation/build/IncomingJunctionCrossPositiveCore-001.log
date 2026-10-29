@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation/source/IncomingJunctionCrossPositiveCore.lean:125:15: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑q').1.im
+in the target expression
+  ↑q' ∈ {x | -x.1.im < 2 * (jSide j * (x.1.re - jTau j))}
+
+T : FiniteBranchingPlumbingTower.LevelTree
+v : FiniteBranchingPlumbingTower.Vertex T 1
+D : Incoming.HalfCollarData T v
+j : Bool
+Q : ℂ × ℂ → ℂ × ℂ
+hQ : ContDiffOn ℝ ∞ Q (Incoming.jParent T v j '' (Incoming.jSW T v j ∩ {q | q.1.im < 0}))
+hQl : ∀ q ∈ Incoming.jSW T v j ∩ {q | q.1.im < 0}, Q (Incoming.jParent T v j q) = q
+hIP : ∀ q ∈ Incoming.jSW T v j ∩ {q | q.1.im < 0}, 0 < LinearMap.det ↑(fderiv ℝ Q (Incoming.jParent T v j q))
+w✝ : Ambient → ℂ × ℂ
+hO : IsOpen (Incoming.jParent T v j '' (Incoming.jSW T v j ∩ {q | q.1.im < 0}))
+left✝ : ContDiffOn ℝ ∞ w✝ (Incoming.jParent T v j '' (Incoming.jSW T v j ∩ {q | q.1.im < 0}))
+right✝ : ∀ q ∈ Incoming.jSW T v j ∩ {q | q.1.im < 0}, w✝ (Incoming.jParent T v j q) = q
+q' : ↑(crossSrc D.V (Incoming.crossEps D))
+q : ↑(Incoming.jSW T v j)
+h : Incoming.crossChart D q' = Incoming.jChart T v j q
+heq : (↑q').1.im = 0
+hq : ↑q' = ↑q
+hX : 0 < jSide j * ((↑q).1.re - jTau j)
+hN :
+  IsOpen
+    (Incoming.jSW T v j ∩ ({x | 0 < jSide j * (x.1.re - jTau j)} ∩ {x | -x.1.im < 2 * (jSide j * (x.1.re - jTau j))}))
+⊢ ↑q' ∈ {x | -x.1.im < 2 * (jSide j * (x.1.re - jTau j))}
+'Poincare4D.ActualOriginalIncomingOrientation.incomingJunctionCrossPositiveCompatibilityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
