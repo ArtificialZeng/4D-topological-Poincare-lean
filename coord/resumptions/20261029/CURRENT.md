@@ -476,6 +476,13 @@ exp/log transport producers are not supplied. Raw asks ONLY T/hT/w for literal i
 lIsManifold. No successful orientation/orientability/simpleconnectivity premise,
 no unrelated FullLevel substitution. Actual orientation producer NOT YET proved.
 
+Already-authorized concrete continuation in GUIDANCE-CHILD-SEAM.md: after honest
+partial native/parent checkpoint, SAME author continues exact childCoord real4D
+determinant positivity on ACTUAL seamSrc delta epsilon with delta>0 and
+ epsilon<=outerRadius. Expected native determinant formula is only a proof goal,
+not supplied success. Child raw must compile/freeze before producer. All actual
+overlap sign/coherence remains a genuine missing proof, not a stop/no-task reason.
+
 REAL consumer is existing actualCanonicalPlumbingRealizationTarget c09e962bc:
 its oX is needed to normalize both actual SAME-cap Gcap branch changes to correct
 oriented signedSwap. Smooth incoming LocalFamily alone is not orientation proof;
