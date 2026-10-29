@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:42:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:43:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:44:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:51:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => ⟨y, (b y) i⟩
+in the target expression
+  ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+hd : ContMDiff IPlane JFour ∞ cap
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+Ω : Opens ℂ := { carrier := G.jets.free.Omega, is_open' := ⋯ }
+R : RegularRoom cap disk := { omega := Ω, contains := ⋯, injective_derivative := ⋯, native_interior := ⋯ }
+C : (z : ↥R.omega) → ImmersionChart cap ↑z := roomCharts hd R
+b : (z : ↥Ω) → Module.Basis (Fin 2) ℝ (DiskNormalQuotient cap ↑z) := fun z => Classical.choose ⋯
+heq : ∀ (z : ↥Ω) (i : Fin 2), (b z) i = Submodule.Quotient.mk (G.jets.free.v i ↑z)
+this✝¹ : FiberBundle ℂ (NormalFiber cap ↑Ω) := normalFiberBundle hd (↑Ω) C
+this✝ : VectorBundle ℝ ℂ (NormalFiber cap ↑Ω) := normalVectorBundle hd (↑Ω) C
+this : ContMDiffVectorBundle ∞ ℂ (NormalFiber cap ↑Ω) IPlane := quotient_contMDiffVectorBundle hd Ω C
+i : Fin 2
+z : ↑↑Ω
+hsection : (fun y => ⟨y, (b y) i⟩) = fun y => ⟨y, Submodule.Quotient.mk (G.jets.free.v i ↑y)⟩
+⊢ ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:55:0: error: Not a definitional equality: the left-hand side
+  (gFrameCoordinates cap hd P G).frame
+is not definitionally equal to the right-hand side
+  G.jets.free.v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:57:60: error: Type mismatch
+  rfl
+has type
+  ?m.85 = ?m.85
+but is expected to have type
+  (gFrameCoordinates cap hd P G).frame = G.jets.free.v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean:98:4: error: Type mismatch
+  B.basis_eq ((diskInclusion B) z) i
+has type
+  (B.basis ((diskInclusion B) z)) i = Submodule.Quotient.mk (B.frame i ↑((diskInclusion B) z))
+but is expected to have type
+  b i = Submodule.Quotient.mk (G.jets.free.v i ↑u)
+'Poincare4D.ActualGFrameBoundaryObstruction.gFrameCoordinates_boundary_reading' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
