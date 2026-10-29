@@ -230,9 +230,12 @@ This single-branch collar does NOT yet prove disjoint entire collars as a family
 
 `coord/lead/tasks/CX-ORIGINAL-FINITE-DISJOINT-ATTACHING-COLLARS/TASK.md`, exclusive
 codex-desk/research/git_codex/actual_original_finite_disjoint_attaching_collars.
-READY exact direct-root task; new raw scope NOT CREATED/COMPILED. Prior completed
-modulef8a1e3b4f/12d290792 is fully author-compiled/source-integrated. No current
-compiler or external author awaited; old queues held/checkpoint preserved.
+IN_PROGRESS exact direct-root task; four raw targets frozen22afee876/source014656b86.
+Actual open-controlled smaller collar room compiled; full shrink/branch geometry
+currently compiling, finite family/original MAIN/gate PENDING. Prior completed
+modulef8a1e3b4f/12d290792 remains fully author-compiled/source-integrated. Direct
+root actual scoped compilers live; no external author awaited, old queues held
+and immutable checkpoint preserved.
 
 TRUE next consumer: for EVERY selected SAME old P/E/K/Q/O/L, shrink its literal
 compact collar into ANY ambient OPEN V containing the actual original core circle.
