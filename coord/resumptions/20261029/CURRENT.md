@@ -166,8 +166,10 @@ pending. Not yet normal derivative matching/sign/winding/prescribed Whitney fram
 
 `coord/lead/tasks/CX-ORIGINAL-ANNULAR-NORMAL-TRANSITION/TASK.md`, exclusive direct
 scope codex-desk/research/git_codex/actual_original_annular_normal_transition.
-READY exact task, scope/raw not yet created or compiled. Desktop root continues
-actual proof; no external worker awaited, old queues held.
+IN_PROGRESS: actual raw4/two modules compiled/std3/frozen3a0f0af8f, source-integrated
+fb022a0fd. Actual native/Euclidean derivative/horizontal-column/continuity core
+compiling; real block/native chain quotient sources written but not yet compiled.
+No full producer supplied yet. Desktop root proving, no external worker awaited.
 
 TRUE next gap: actual REAL GL2 normal derivative/inverse/continuous circle loop
 of SAME annular transition, actual chain rule/native quotient comparison to SAME
