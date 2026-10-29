@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:47:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ↑z ∈ _a
+Error: Application type mismatch: The argument
+  z
+has type
+  { z // z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j) }
+but is expected to have type
+  { z // z ∈ _a }
+in the application
+  ↑z
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+L : WindowLocalizedResidualTubes D B H
+N : PhysicalOpenNeighborhood D B H L
+j : JointIndex cap g S C
+v : ↑(openPolydisk (cellRadius J j))
+z : { z // z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j) } := (N.cells.toModel j).symm v
+hc : cellChart J j ↑z = ↑v
+hz : ↑z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+⊢ ↑z ∈ cellChartSource J j
+'Poincare4D.ActualOriginalPatchGluing.actual_patch_embedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalPatchGluing.actual_patch_onto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:44:41: error: Invalid projection: Type of
+  Eq.mp ?m.254 z.property
+is not known; cannot resolve projection `1`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:44:42: error: Application type mismatch: The argument
+  N.cells.interior_chart j
+has type
+  interior (jointCells J.mixed J.capSelf J.opposingSelf j) =
+    cellChartSource J j ∩ cellChart J j ⁻¹' openPolydisk (cellRadius J j)
+but is expected to have type
+  (↑z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)) = ?m.253
+in the application
+  Eq.mp (N.cells.interior_chart j)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:64:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cellInverse J j ↑v
+in the target expression
+  (fun v => cellInverse J j ↑v) v ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+
+case h₁
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+L : WindowLocalizedResidualTubes D B H
+N : PhysicalOpenNeighborhood D B H L
+j : JointIndex cap g S C
+v : ↑(openPolydisk (cellRadius J j))
+⊢ (fun v => cellInverse J j ↑v) v ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:69:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  cellInverse J j ↑v
+in the target expression
+  (fun v => cellInverse J j ↑v) v = z
+
+case h₂
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+L : WindowLocalizedResidualTubes D B H
+N : PhysicalOpenNeighborhood D B H L
+j : JointIndex cap g S C
+z : X
+hz : z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+v : { v // v ∈ openPolydisk (cellRadius J j) } := (N.cells.toModel j) ⟨z, hz⟩
+⊢ (fun v => cellInverse J j ↑v) v = z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:103:15: error: Application type mismatch: The argument
+  tube_patch_range L t
+has type
+  (range fun u => tubeMap D t ↑u) = tubeImage L t
+but is expected to have type
+  (?m.151 u ∈ range ?m.151) = ?m.147
+in the application
+  Eq.mp (tube_patch_range L t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:107:36: error: Application type mismatch: The argument
+  cell_patch_range N j
+has type
+  (range fun v => cellInverse J j ↑v) = interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+but is expected to have type
+  (?m.183 u ∈ range ?m.183) = (physical L ⟨Sum.inr j, u⟩ ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j))
+in the application
+  Eq.mp (cell_patch_range N j)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_patch_gluing/source/NativePatchMapCore.lean:118:21: error: Application type mismatch: The argument
+  cell_patch_range N j
+has type
+  (range fun v => cellInverse J j ↑v) = interior (jointCells J.mixed J.capSelf J.opposingSelf j)
+but is expected to have type
+  ?m.230 = (z ∈ interior (jointCells J.mixed J.capSelf J.opposingSelf j))
+in the application
+  Eq.mpr (cell_patch_range N j)
+'Poincare4D.ActualOriginalPatchGluing.actual_patch_embedding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalPatchGluing.actual_patch_onto' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
