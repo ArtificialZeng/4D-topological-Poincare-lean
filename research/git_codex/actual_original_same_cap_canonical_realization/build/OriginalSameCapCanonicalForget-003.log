@@ -1,0 +1,212 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_canonical_realization/source/OriginalSameCapCanonicalForget.lean:51:25: error: unexpected identifier; expected '=>'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_canonical_realization/source/OriginalSameCapCanonicalForget.lean:43:93: error: unsolved goals
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+g : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T ((T.children 1) w).fst) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T ((T.children 1) w).fst) := lIsManifold (ieFamily T ((T.children 1) w).fst)
+⊢ (let v := ((T.children 1) w).fst;
+    have j := ((T.children 1) w).snd;
+    have β := betaPt (T.sign 1 v j);
+    ∃ d0 cap a,
+      0 < a ∧
+        a < TorusNeighborhood.collarWidth / 2 ∧
+          a < 1 ∧
+            ContMDiff IPlane JFour ∞ d0 ∧
+              (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                ContMDiff IPlane JFour ∞ cap ∧
+                  (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                    (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                      ActualImmersionSelfPairs.NativeSelfTransverse cap (closedBall 0 1) ∧
+                        ActualFiniteTripleExclusion.selfTriples cap (closedBall 0 1) = ∅ ∧
+                          (ActualImmersionSelfPairs.selfPairs cap (closedBall 0 1)).Finite ∧
+                            ActualImmersionSelfPairs.ActualPairInvolution cap (closedBall 0 1) ∧
+                              (ActualImmersionSelfPairs.doublePointImages cap (closedBall 0 1)).Finite ∧
+                                ManifoldRelativeImmersion.RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                  (∀ (z : ℂ),
+                                      |‖z‖ - 1| < a / 2 →
+                                        d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                          cap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                    InjOn cap (ActualIncomingImmersedCap.compactSourceCollar (a / 4)) ∧
+                                      (∀ (z : Circle),
+                                          fVal T v (cap ↑z) = TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                        (∀ (z : ℂ),
+                                            |‖z‖ - 1| < a / 2 → ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                          (∀ (z : ℂ),
+                                              1 - a ≤ ‖z‖ →
+                                                ‖z‖ ≤ 1 → ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                            Disjoint (cap '' closedBall 0 1)
+                                                (g ''
+                                                  sphere 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+                                              {z | z ∈ closedBall 0 1 ∧ cap z ∈ g '' OriginalExpandedDisk T w}.Finite ∧
+                                                {p |
+                                                      p.1 ∈ closedBall 0 1 ∧
+                                                        p.2 ∈ OriginalExpandedDisk T w ∧ cap p.1 = g p.2}.Finite ∧
+                                                  ActualOriginalMixedTransversality.PlaneMixedSurjectiveOn cap g
+                                                      (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                    (∀ x ∈ closedBall 0 1,
+                                                        ∀ y ∈ OriginalExpandedDisk T w,
+                                                          ∀ (h : g y = cap x),
+                                                            IsCompl (↑(mfderiv% cap x)).range
+                                                              (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL
+                                                                    mfderiv% g y)).range) ∧
+                                                      ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn cap
+                                                          (g ∘ fun p =>
+                                                            ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) •
+                                                              CompressionSphere.sxy p)
+                                                          (closedBall 0 1 ×ˢ univ) ∧
+                                                        (∀ x ∈ closedBall 0 1,
+                                                            ∀ x' ∈ closedBall 0 1,
+                                                              ∀ y ∈ OriginalExpandedDisk T w,
+                                                                x ≠ x' → cap x = cap x' → cap x = g y → False) ∧
+                                                          Disjoint (cap '' closedBall 0 1)
+                                                              (ActualImmersionSelfPairs.doublePointImages g
+                                                                (OriginalExpandedDisk T w)) ∧
+                                                            (∀ x ∈ closedBall 0 1,
+                                                                ∀ y ∈ OriginalExpandedDisk T w,
+                                                                  ∀ y' ∈ OriginalExpandedDisk T w,
+                                                                    y ≠ y' → g y = g y' → cap x = g y → False) ∧
+                                                              (∀ x ∈ closedBall 0 1,
+                                                                  ∀ y ∈ OriginalExpandedDisk T w,
+                                                                    cap x = g y →
+                                                                      Nonempty
+                                                                        (IsolatedMixedPlumbing cap g (closedBall 0 1)
+                                                                          (OriginalExpandedDisk T w) x y (cap x))) ∧
+                                                                (Injective fun z => cap (↑z).1) ∧
+                                                                  ∃ Q,
+                                                                    (∀
+                                                                        (p :
+                                                                          MixedPairs cap g (closedBall 0 1)
+                                                                            (OriginalExpandedDisk T w)),
+                                                                        Nonempty
+                                                                          (ClosedMixedPairRecognition
+                                                                            (Q.localData p))) ∧
+                                                                      InteriorSelfPlumbingOn cap (closedBall 0 1) ∧
+                                                                        BoundarySelfClean cap ∧
+                                                                          FullSelfPlumbingOn cap (closedBall 0 1) ∧
+                                                                            Nonempty
+                                                                                (FiniteSelfPlumbingFamily cap g
+                                                                                  (closedBall 0 1)
+                                                                                  (OriginalExpandedDisk T w) Q) ∧
+                                                                              ∃ r,
+                                                                                FiniteKinkPorts.outerRadius
+                                                                                      (T.kinkCount 2 w) <
+                                                                                    r ∧
+                                                                                  r <
+                                                                                      (1 + t₁) *
+                                                                                        FiniteKinkPorts.outerRadius
+                                                                                          (T.kinkCount 2 w) ∧
+                                                                                    (∀
+                                                                                        (p :
+                                                                                          MixedPairs cap g
+                                                                                            (closedBall 0 1)
+                                                                                            (OriginalExpandedDisk T w)),
+                                                                                        ‖⋯‖ < r) ∧
+                                                                                      CutBoundaryClean g r
+                                                                                          (OriginalExpandedDisk T w) ∧
+                                                                                        Nonempty ⋯ ∧ ∃ Qc, ⋯) →
+    let v := ((T.children 1) w).fst;
+    have j := ((T.children 1) w).snd;
+    have β := betaPt (T.sign 1 v j);
+    ∃ d0 cap a,
+      0 < a ∧
+        a < TorusNeighborhood.collarWidth / 2 ∧
+          a < 1 ∧
+            ContMDiff IPlane JFour ∞ d0 ∧
+              (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                ContMDiff IPlane JFour ∞ cap ∧
+                  (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                    (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                      ActualImmersionSelfPairs.NativeSelfTransverse cap (closedBall 0 1) ∧
+                        ActualFiniteTripleExclusion.selfTriples cap (closedBall 0 1) = ∅ ∧
+                          (ActualImmersionSelfPairs.selfPairs cap (closedBall 0 1)).Finite ∧
+                            ActualImmersionSelfPairs.ActualPairInvolution cap (closedBall 0 1) ∧
+                              (ActualImmersionSelfPairs.doublePointImages cap (closedBall 0 1)).Finite ∧
+                                ManifoldRelativeImmersion.RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                  (∀ (z : ℂ),
+                                      |‖z‖ - 1| < a / 2 →
+                                        d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                          cap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                    InjOn cap (ActualIncomingImmersedCap.compactSourceCollar (a / 4)) ∧
+                                      (∀ (z : Circle),
+                                          fVal T v (cap ↑z) = TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                        (∀ (z : ℂ),
+                                            |‖z‖ - 1| < a / 2 → ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                          (∀ (z : ℂ),
+                                              1 - a ≤ ‖z‖ →
+                                                ‖z‖ ≤ 1 → ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                            Disjoint (cap '' closedBall 0 1)
+                                                (g ''
+                                                  sphere 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+                                              {z | z ∈ closedBall 0 1 ∧ cap z ∈ g '' OriginalExpandedDisk T w}.Finite ∧
+                                                {p |
+                                                      p.1 ∈ closedBall 0 1 ∧
+                                                        p.2 ∈ OriginalExpandedDisk T w ∧ cap p.1 = g p.2}.Finite ∧
+                                                  ActualOriginalMixedTransversality.PlaneMixedSurjectiveOn cap g
+                                                      (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                    (∀ x ∈ closedBall 0 1,
+                                                        ∀ y ∈ OriginalExpandedDisk T w,
+                                                          ∀ (h : g y = cap x),
+                                                            IsCompl (↑(mfderiv% cap x)).range
+                                                              (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL
+                                                                    mfderiv% g y)).range) ∧
+                                                      ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn cap
+                                                          (g ∘ fun p =>
+                                                            ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) •
+                                                              CompressionSphere.sxy p)
+                                                          (closedBall 0 1 ×ˢ univ) ∧
+                                                        (∀ x ∈ closedBall 0 1,
+                                                            ∀ x' ∈ closedBall 0 1,
+                                                              ∀ y ∈ OriginalExpandedDisk T w,
+                                                                x ≠ x' → cap x = cap x' → cap x = g y → False) ∧
+                                                          Disjoint (cap '' closedBall 0 1)
+                                                              (ActualImmersionSelfPairs.doublePointImages g
+                                                                (OriginalExpandedDisk T w)) ∧
+                                                            (∀ x ∈ closedBall 0 1,
+                                                                ∀ y ∈ OriginalExpandedDisk T w,
+                                                                  ∀ y' ∈ OriginalExpandedDisk T w,
+                                                                    y ≠ y' → g y = g y' → cap x = g y → False) ∧
+                                                              (∀ x ∈ closedBall 0 1,
+                                                                  ∀ y ∈ OriginalExpandedDisk T w,
+                                                                    cap x = g y →
+                                                                      Nonempty
+                                                                        (IsolatedMixedPlumbing cap g (closedBall 0 1)
+                                                                          (OriginalExpandedDisk T w) x y (cap x))) ∧
+                                                                (Injective fun z => cap (↑z).1) ∧
+                                                                  ∃ Q,
+                                                                    (∀
+                                                                        (p :
+                                                                          MixedPairs cap g (closedBall 0 1)
+                                                                            (OriginalExpandedDisk T w)),
+                                                                        Nonempty
+                                                                          (ClosedMixedPairRecognition
+                                                                            (Q.localData p))) ∧
+                                                                      InteriorSelfPlumbingOn cap (closedBall 0 1) ∧
+                                                                        BoundarySelfClean cap ∧
+                                                                          FullSelfPlumbingOn cap (closedBall 0 1) ∧
+                                                                            Nonempty
+                                                                                (FiniteSelfPlumbingFamily cap g
+                                                                                  (closedBall 0 1)
+                                                                                  (OriginalExpandedDisk T w) Q) ∧
+                                                                              ∃ r,
+                                                                                FiniteKinkPorts.outerRadius
+                                                                                      (T.kinkCount 2 w) <
+                                                                                    r ∧
+                                                                                  r <
+                                                                                      (1 + t₁) *
+                                                                                        FiniteKinkPorts.outerRadius
+                                                                                          (T.kinkCount 2 w) ∧
+                                                                                    (∀
+                                                                                        (p :
+                                                                                          MixedPairs cap g
+                                                                                            (closedBall 0 1)
+                                                                                            (OriginalExpandedDisk T w)),
+                                                                                        ‖⋯‖ < r) ∧
+                                                                                      CutBoundaryClean g r
+                                                                                          (OriginalExpandedDisk T w) ∧
+                                                                                        Nonempty ⋯ ∧ ∃ Qc, ⋯
+'Poincare4D.ActualOriginalSameCapCanonicalRealization.originalSameCapCanonicalForgetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
