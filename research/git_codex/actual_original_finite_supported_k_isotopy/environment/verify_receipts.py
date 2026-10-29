@@ -58,6 +58,6 @@ v = dict(status=m['status'],all_owned=f'ALL{g[1]}/private{g[2]}/generated{g[3]}/
          original_supported_K_tube_and_endpoint_task_complete=True,
          whole_U_deformation_complete=False,prescribed_Whitney_frame_complete=False,
          infinite_Casson_complete=False,original_poincare_complete=False,
-         independent_parent_review='pending; actual supplier review eafb2a849 PASS_WITH_SCOPE')
+         independent_parent_review='PASS_WITH_SCOPE 1566ff32e53db105551be3f3dcfcaf2354179490; whole-U/full-chain excluded')
 (root/'VERIFICATION.json').write_text(json.dumps(v,indent=2)+'\n')
 print(v['all_owned'],len(final),'bound ZERO-warning modules',len(suppliers),'actual suppliers',len(targets),'literal targets')
