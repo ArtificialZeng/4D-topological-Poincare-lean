@@ -1,0 +1,5 @@
+# Bounded semantic review actual aggregate and physical-room suppliers
+
+Owner existing native_cell_semantic_review agent. Exclusive report scope codex-desk research/git_codex/review_actual_supported_aggregate_physical. Read-only mathematical source.
+
+Review actual aggregate3e58fb29a and actual physical roomd45621714 plus only necessary dependencies. Consumer root CX-ORIGINAL-FINITE-SUPPORTED-K-ISOTOPY. Verify branchIsCap covers all6 including cap-self right, literal supported finite sums not GL addition, EMPTY family positive radius, true global smooth/zero/zero derivative invertibility assumptions discharged by actual supported suppliers, compact holey residual room and actual physical embedding/chain supplied not assumed, local manifold/native conversion, unchanged source-bound receipts. No root parent acceptance before authored; no full-chain/global ambient/whole-U/Whitney acceptance. No routine rebuild/hash census. Report PASS_WITH_SCOPE or concrete defects plus exact paths/types. Preserve all source/WIP, commit --only own report scope, no new model calls/public push. Return ACK and review commit.
