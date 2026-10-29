@@ -1,3 +1,20 @@
+## 2026-10-29: ORIGINAL all-branch full-foot physical normal linearization proved
+
+b1f084c1c/79223c79f, sourcefcaaca304 plus handoff integration. SAME old full-foot
+room/e/H/frame/source parameters. JOINT smooth ALL-time complete native jet,
+ONE uniform product/radius/time room per original branch, genuine physical OPEN
+embeddings/caller-OPEN containment, original H endpoint1, actual z-dependent
+normal-jet endpoint0, fixed original d zeros. ALL6 branch cases, ONLY T/hT/w and
+SAME-witness forget. ALL118/std3/closure95677;19 final clean bound modules,
+45 actual suppliers,6 literal raw types. Route improved explicitly BEFORE raw
+freeze; no radial divided-difference result or constant-frame endpoint claimed.
+Independent major semantics PENDING, full original theorem UNPROVED.
+NEXT exact native cell cross/wedge collapse TASK defined; scope/raw not yet created.
+Whole-U compatible deformation/kinky handle/WHOLE frame/DET/Casson/actual2-3
+cancellation/SAME-W product remain incomplete. No old queues restarted.
+
+---
+
 ## 2026-10-29: original canonical subtubes AND canonical marked patch rebuilt
 
 Canonical strong deformation766609d4c/ed598212f, source21cd54a60/51b0f517b:

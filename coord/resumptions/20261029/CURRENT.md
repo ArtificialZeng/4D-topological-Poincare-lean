@@ -337,28 +337,42 @@ all prior K/maps/frames/jets/ledger retained, SAME-witness forget. ALL53/private
 generated17/closure95597/std3;8 final clean bound modules,15 actual suppliers,
 3 literal raw types. Independent major mathematical semantics PENDING.
 
+38. Actual ORIGINAL all-branch full-foot native/physical normal linearization
+b1f084c1c/79223c79f, sourcefcaaca304 plus handoff integration. Explicit pre-freeze
+straight interpolation replaced UNFROZEN t^-1 plan; no divided-difference theorem
+claimed. JOINT C-infinity, SAME complete zero mfderiv at ALL times, actual
+z-dependent normal-jet endpoint0 and SAME original H endpoint1. ONE uniform OPEN
+time/source/product radius per branch, genuine all-time whole-product physical
+OPEN embeddings into SAME old plumbing neighborhood. ALL6 original branch cases,
+SAME selected foot e/H/frame/source/ledger, ONLY T/hT/w and SAME-witness forget.
+ALL118/private0/generated19/closure95677/std3;19 ZERO-warning bound modules,
+45 actual suppliers,6 literal raw types. Independent major semantics PENDING.
+Not constant center-frame normalization, global ambient isotopy or whole-U collapse.
+
 ## Current actual root task
 
-CX-ORIGINAL-FULL-FOOT-NORMAL-LINEARIZATION. Scope CREATED exclusive
-codex-desk/research/git_codex/actual_original_full_foot_normal_linearization.
-Direct author IN_PROGRESS, actual NativeNormalSmoothCore compiling. Successful
-first raw002 official/std3 compiled/frozen in current author Git; raw001 notation
-scope error is preserved as FAILED, never accepted. No external writer awaited.
+NEXT CX-ORIGINAL-NATIVE-CELL-CROSS-COLLAPSE. Exact TASK.md/task.json under shared
+coord/lead/tasks/. Reserved exclusive codex-desk/research/git_codex/
+actual_original_native_cell_cross_collapse. SPEC_DEFINED_RAW_NOT_YET_FROZEN;
+scope NOT CREATED, no actual producer/compiler/external author awaited or running.
+Next continuation must freeze and PROVE actual native cross/wedge collapse.
 
-Explicit pre-freeze route improvement: use literal straight interpolation of
-actual Phi and A(z)+D_normal Phi(z,0)w. It retains SAME complete zero jet at ALL
-real times, linear endpoint0/original endpoint1 and joint C∞; UNFROZEN t^-1 plan
-is superseded, no radial divided-difference theorem claimed. See ROUTE_NOTE.md and
-current TASK.md. Actual uniform compact all-time product embeddings/caller-OPEN
-control and whole-original adapter/terminal still UNPROVED; do not infer them
-from merely smooth interpolation. Native full-foot OPEN room required, not the
-old closed cell at source-circle boundary. No source/H/frame/witness replacement.
+Literal coefficients min1(max0(2*(a-b)/max(a,b))) give continuous model collapse
+onto TWO axes; origin/nonzero denominators/norm bound/ALL-time polydisk membership
+must be proved. CRITICAL dominant-axis wedge law keeps major/source coordinate
+EXACT and only scales minor normal coordinate. Naive symmetric shrinking changes
+the attaching mark. Use SAME actual original closed-cell Homeomorph and WHOLE
+source recognition, actual disjoint self branches, then genuinely NEW controlled
+thin common collars/SAME full-foot product maps. Whole collar parameters/source
+cut retained, normal parameter alone scaled. Interior iff cut<0/frontier cut0;
+positive-cut extension justified in open chart, not closed cell. Full task in TASK.
 
-Global cell-compatible collapse/canonical kinky-handle recognition, prescribed
-WHOLE Whitney framing/sign/winding, embedded Whitney/DET, infinite Casson/controlled
-shrinking, actual marked2/3 cancellation/SAME-W proper product/smoothing/original
-Poincare remain incomplete. Independent major semantics PENDING. No global percent
-change inferred from local counts/compilation. Old queues HELD/checkpoint/WIP safe.
+Separate local cell/tube homotopies do NOT already supply global compatibility.
+Global compatible collapse/kinky-handle recognition, prescribed WHOLE Whitney
+frame/sign/winding, embedded Whitney/DET, infinite Casson/controlled shrinking,
+actual marked2/3 cancellation/SAME-W proper product/smoothing/full Poincare remain
+incomplete. Independent major semantics PENDING. No percentages inferred from
+local counts/compilation. Old queues HELD, immutable checkpoint and all WIP safe.
 
 ## Runtime and gates
 
