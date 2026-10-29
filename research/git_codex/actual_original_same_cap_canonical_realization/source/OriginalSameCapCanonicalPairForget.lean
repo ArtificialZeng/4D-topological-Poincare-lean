@@ -1,0 +1,52 @@
+import OriginalSameCapCanonicalTarget
+import OriginalSameCapCanonicalForget
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalSameCapCanonicalRealization
+open ActualOriginalSupportedWholeImageSDR ActualSupportedTwoStageSDR
+open OriginalRawGenericWhitneyFilling ActualGlobalPlumbingCompatibility ActualRealizedPlumbingCut ActualPlumbingCutPresentation
+open ActualRealizedCutCallerConfinement ActualSupportedOpenUnionHomotopy
+open ActualOriginalSupportedOverlap ActualSupportedCrossOverlapScaling ActualSupportedInnerEndpointCollars
+open ActualOriginalFiniteSupportedKIsotopy ActualSupportedEndpointMatchingWindows
+open ActualFootProductIsotopy ActualOriginalSupportedEndpointCollars
+open Set Function Filter Metric Topology
+open scoped Manifold ContDiff Classical
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ActualOriginalC3TransverseAssembly ActualTruncatedThirdCoreIncidence
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ActualSmoothMorseNormalProducts DifferentialGeometry.Topology
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualOriginalIsolatedMixedPlumbing ActualOriginalFiniteMixedPlumbing
+open ActualOriginalClosedMixedPairs ActualOriginalInteriorSelfPlumbing
+open ActualOriginalFiniteSelfPlumbing ActualOriginalBoundarySelfCleaning
+open ActualOriginalCutOpposingSelfPlumbing ActualOriginalOpposingCleanRadius
+
+open ActualNativeCellCollapse
+open ActualNativeNormalLinearization
+open ActualCanonicalPatchRebuild
+open ActualCanonicalResidualTubes
+open ActualOriginalPatchGluing
+open ActualOriginalOpenNeighborhood
+open ActualOriginalTubeWindows
+open ActualOriginalJointPlumbing
+open ActualOriginalJointWholeSource
+open ActualOriginalJointResidual
+open ActualOriginalResidualBoundary
+open ActualOriginalResidualNormalTubes
+open ActualOriginalResidualPlumbingOverlap
+open ActualOriginalAnnularNormalTransition
+open ActualOriginalPlumbingNormalLoop ActualOriginalFootProduct ActualOriginalFootCell ActualOriginalAttachingCollar ActualOriginalFiniteCollars ActualOriginalOpenWindows
+
+/-- SAME full original F/g witness, dropping only appended canonical data. -/
+theorem originalSameCapCanonicalPairForgetTarget_holds : originalSameCapCanonicalPairForgetTarget := by
+  intro h T hT w
+  let := lChartedSpace (ieFamily T (T.children 1 w).1)
+  let := lIsManifold (ieFamily T (T.children 1 w).1)
+  obtain ⟨F,g,hFull,ht,hNo,hpairs,hinv,himages,hReady⟩ := h T hT w
+  exact ⟨F,g,hFull,ht,hNo,hpairs,hinv,himages,
+    originalSameCapCanonicalForgetTarget_holds T hT w g hReady⟩
+
+
+end Poincare4D.ActualOriginalSameCapCanonicalRealization
+#print axioms Poincare4D.ActualOriginalSameCapCanonicalRealization.originalSameCapCanonicalPairForgetTarget_holds

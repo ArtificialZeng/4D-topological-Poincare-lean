@@ -1,0 +1,101 @@
+/- UNCOMPILED SPECIFICATION TEXT. No theorem, axiom, sorry, or acceptance claim.
+   Proposed generic helper; the original consumer must internally supply its
+   structural inputs from the SAME retained cap/c/β/G' witnesses. -/
+import OriginalSameCapCanonicalTarget
+import NormalTransitionConsumer
+import IntegerFramingConsumers
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.SpecOriginalSameCapBoundaryFrame
+open Set Metric Function Bundle Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion ActualImmersionNormalFrame
+open ActualGlobalPlumbingCompatibility ActualNormalQuotientBundle
+open ActualImmersionSelfPairs ActualNormalTransition
+open ActualWhitneyBoundaryFraming ActualWhitneyCircle
+open ActualIntegerFramingObstruction
+
+abbrev S : Set ℂ := closedBall (0 : ℂ) 1
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+/-- Quotient of the literal marked normal first column, with actual base cast.
+    hb is cap u = c(u,β), so hb.symm transports the chart vector TO cap u. -/
+def markedFirst (cap : ℂ → X)
+    (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : ℂ)
+    (hb : ∀ u : Circle, cap (u : ℂ) = c.toPartialEquiv ((u : ℂ),β))
+    (u : Circle) : DiskNormalQuotient cap (u : ℂ) :=
+  Submodule.Quotient.mk
+    (tangentTransport (hb u).symm
+      (mfderiv ICoord JFour c.toPartialEquiv ((u : ℂ),β) (0,1)))
+
+/-- All fields are OUTPUTS; none is an admissible original tree-only premise.
+    sigma is independently fixed by markedFirst, never chosen from G's frame.
+    The marked full splitting also specifies the second column (0,i). -/
+structure SameCapMarkedBoundaryComparison (cap : ℂ → X)
+    (P : IsolatedDoublePointPacket cap S) (G : CompatiblePlumbingData cap S P)
+    (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : ℂ)
+    (hb : ∀ u : Circle, cap (u : ℂ) = c.toPartialEquiv ((u : ℂ),β)) where
+  sigma : ActualBoundarySection cap S (Homeomorph.refl _)
+  sigma_value : ∀ u, sigma.value u = markedFirst cap c β hb u
+  freeSplit : ∀ u : Circle, (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (cap (u : ℂ))
+  markedSplit : ∀ u : Circle, (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (cap (u : ℂ))
+  free_horizontal : ∀ (u : Circle) (z : ℂ),
+    freeSplit u (z,0) = mfderiv IPlane JFour cap (u : ℂ) z
+  marked_horizontal : ∀ (u : Circle) (z : ℂ),
+    markedSplit u (z,0) = mfderiv IPlane JFour cap (u : ℂ) z
+  free_actual : ∀ u : Circle,
+    (freeSplit u).toContinuousLinearMap =
+      mfderiv ICoord JFour G.H ((u : ℂ),0)
+  marked_actual : ∀ (u : Circle) (p : ℂ × ℂ),
+    markedSplit u p = tangentTransport (hb u).symm
+      (mfderiv ICoord JFour c.toPartialEquiv ((u : ℂ),β) p)
+  transition : Circle → ℂ ≃L[ℝ] ℂ
+  continuous_transition : Continuous (fun u => (transition u).toContinuousLinearMap)
+  continuous_inverse : Continuous (fun u => (transition u).symm.toContinuousLinearMap)
+  actual_operator : ∀ (u : Circle) (w : ℂ), transition u w =
+    (fderiv ℝ (fun p : ℂ × ℂ => c.symm.toPartialEquiv (G.H p))
+      ((u : ℂ),0) (0,w)).2
+  quotient_diagram : ∀ (u : Circle) (q : DiskNormalQuotient cap (u : ℂ)),
+    trueNormalQuotientEquiv (mfderiv IPlane JFour cap (u : ℂ))
+      (markedSplit u) (marked_horizontal u) q =
+    transition u (trueNormalQuotientEquiv (mfderiv IPlane JFour cap (u : ℂ))
+      (freeSplit u) (free_horizontal u) q)
+  reading : C(Circle,Punctured)
+  reading_value : ∀ u, (reading u).val = (transition u).symm 1
+  sigma_free_value : ∀ u : Circle,
+    trueNormalQuotientEquiv (mfderiv IPlane JFour cap (u : ℂ))
+      (freeSplit u) (free_horizontal u) (sigma.value u) = (reading u).val
+  integer : IntegerLoopData reading
+  extension_iff : HasNonzeroExtension sigma ↔ integer.value = 0
+
+/-- Proposed structural helper target. This is NOT an original result and
+    NOT an existence proof. The future original specialization must output
+    the comparison for the exact same normalized G' of the canonical ledger.
+    hfree is supplied by G'.jets.free.H = finalMap Z = G'.H.
+    Source/target neighborhoods and quotient coordinate trivialization must
+    be proved internally, not appended as successful original assumptions. -/
+def sameCapMarkedBoundaryComparisonTarget : Prop :=
+  ∀ (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)
+    (P : IsolatedDoublePointPacket cap S) (G : CompatiblePlumbingData cap S P)
+    (hfree : G.jets.free.H = G.H)
+    (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞)
+    (β : ℂ) (a : ℝ) (ha : 0 < a)
+    (hcol : ∀ z : ℂ, |‖z‖-1| < a → cap z = c.toPartialEquiv (z,β))
+    (hsource : ∀ u : Circle, ((u : ℂ),β) ∈ c.source)
+    (hb : ∀ u : Circle, cap (u : ℂ) = c.toPartialEquiv ((u : ℂ),β)),
+      Nonempty (SameCapMarkedBoundaryComparison cap P G c β hb)
+
+/- Further ORIGINAL obligation, deliberately not asserted here:
+   derive sigma = the actual prescribed Whitney/attaching section on this
+   cap, or its precisely permitted relative framed equivalence; then compute
+   the actual obstruction. No field "integer.value = 0" is licensed above.
+   No source-homeomorphism identification with old Z.disk.beta is supplied.
+   The proof must construct positive physical collar witnesses rather than
+   differentiating totalized partial charts outside their domains. Syntax,
+   imports, native casts, and definitional source identifications must be
+   compiler-checked before the real raw target is frozen; this text is not
+   that freeze. -/
+end Poincare4D.SpecOriginalSameCapBoundaryFrame
