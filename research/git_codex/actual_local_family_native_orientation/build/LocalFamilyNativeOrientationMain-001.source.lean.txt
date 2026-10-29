@@ -1,0 +1,17 @@
+import LocalFamilyOrientationCore
+import HalfModelPositiveMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualLocalFamilyNativeOrientation
+
+theorem localFamilyNativePositiveTarget_holds : localFamilyNativePositiveTarget :=
+  localFamilyNativePositive_from_model
+    ActualHalfModelPositiveDeterminant.halfModelCoordinatePositiveTarget_holds
+
+theorem localFamilyOrientationTarget_holds : localFamilyOrientationTarget :=
+  localFamilyOrientation_from_native localFamilyNativePositiveTarget_holds
+
+end Poincare4D.ActualLocalFamilyNativeOrientation
+#print axioms Poincare4D.ActualLocalFamilyNativeOrientation.localFamilyNativePositiveTarget_holds
+#print axioms Poincare4D.ActualLocalFamilyNativeOrientation.localFamilyOrientationTarget_holds

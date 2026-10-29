@@ -1,0 +1,9 @@
+# Native transport generic proof handoff
+
+Proof5035bb1355741a43b89b86e7beccd7458bdec5ae; raw360752c3dc209f766b9ded50829755a67b4d23c1.
+Independent bounded review a7bbac1b18f5b0a304a63fd49a984d23f9e2a2f5.
+Import LocalFamilyNativeOrientationMain. ActualLocalFamilyNativeOrientation.localFamilyNativePositiveTarget_holds and localFamilyOrientationTarget_holds use explicit PositivePhysicalChanges on SAME LocalFamily map/source sets and return native tangent determinant sign/ManifoldOrientation on SAME lChartedSpace/lIsManifold. Real analytic supplier1c71f6c7e/c23531076, import HalfModelPositiveMain. No original all-overlap input is claimed supplied by these generic modules.
+
+Final Audit003: ALL32/private0/generated8/closure38176/std3/no_unsafe;10 bound ZERO-warning modules,45 actual supplier edges,3 literal raw targets. Source/Git/environment/provider binding PASS. Actual physical-point tau derivative and exp/log/Aconjugation, true preferred-chart overlap germs and positive interior neighbor range are used; no smoothness→orientation shortcut, arbitrary extension equality, new frame/atlas or successful orientation input. All failed attempts retained. Original prescribed Whitney frame/DET/Casson/cancellation/full theorem unproved.
+
+Next physical ieFamily all-index assembly is EXCLUSIVELY foot author actual_original_incoming_orientation. Exact full PHYSICAL raw6bd02114e (forallT v1, PositivePhysicalChanges Incoming.fMap) compiled/frozen before body, no extra hypothesis. Root now owns distinct actual_original_incoming_orientation_assembly for the ONLY T/hT/w original native orientation producer, applying actual physical whole-family result and this native transport. Preserve current physical writer and all WIP; no duplicate old queue. Individual scalar/base signs available from crossParent6ec20ae02 and block9baa6892d. Final orientation/full Poincare are separate targets, no completion inferred from this conditional generic bridge.

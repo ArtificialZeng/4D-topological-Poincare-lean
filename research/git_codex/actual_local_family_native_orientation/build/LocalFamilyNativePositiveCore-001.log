@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:19:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:20:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:46:4: error: Type mismatch: After simplification, term
+  hzPre
+ has type
+  ↑(chartAt (EuclideanHalfSpace 4) x).symm (↑(𝓡∂ 4).symm z) ∈ (chartAt (EuclideanHalfSpace 4) p).source
+but is expected to have type
+  ↑(𝓡∂ 4).symm z ∈ ↑(chartAt (EuclideanHalfSpace 4) x).symm.symm.symm ⁻¹' (chartAt (EuclideanHalfSpace 4) p).source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:56:4: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp at hPositive
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:67:4: error: Type mismatch: After simplification, term
+  hf
+ has type
+  @Eq (EuclideanSpace ℝ (Fin 4)) (↑(𝓡∂ 4) (↑(lHalfChart h j) (↑(lHalfChart h i).symm (↑(𝓡∂ 4).symm z))))
+    (expMap (ambientEquiv (τ (ambientEquiv.symm (logMap z)))))
+but is expected to have type
+  @Eq E4 (↑(𝓡∂ 4) (↑(chartAt (EuclideanHalfSpace 4) p) (↑(chartAt (EuclideanHalfSpace 4) x).symm (↑(𝓡∂ 4).symm z))))
+    (expMap (ambientEquiv (τ (ambientEquiv.symm (logMap z)))))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_local_family_native_orientation/source/LocalFamilyNativePositiveCore.lean:75:19: error: Application type mismatch: The argument
+  hz
+has type
+  z ∈ {z | 0 < z.ofLp 0}
+but is expected to have type
+  ?m.997 < ?m.998
+in the application
+  le_of_lt hz
+'Poincare4D.ActualLocalFamilyNativeOrientation.localFamilyNativePositive_from_model' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:83:2: error: unsolved goals
+case e'_12.hl.fst
+negative : Bool
+p : V
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+hs :
+  HasFDerivAt (fun x => leftParameter negative + 2 * c0 x * (rightParameter negative - leftParameter negative))
+    ((rightParameter negative - leftParameter negative) • 2 • c0) p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e : ℂ
+⊢ (mkD (2 • (rightParameter negative - leftParameter negative) • c0) c2) (e, 0) =
+    (mkD ((rightParameter negative - leftParameter negative) • 2 • c0) c2) (e, 0)
+
+case hr.fst
+negative : Bool
+p : V
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+hs :
+  HasFDerivAt (fun x => leftParameter negative + 2 * c0 x * (rightParameter negative - leftParameter negative))
+    ((rightParameter negative - leftParameter negative) • 2 • c0) p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e : ℂ
+⊢ (mkD (2 • (rightParameter negative - leftParameter negative) • c0) c2) (0, e) =
+    (mkD ((rightParameter negative - leftParameter negative) • 2 • c0) c2) (0, e)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:83:30: warning: This simp argument is unused:
+  mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualCrossParentPositiveDeterminant.source_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:36:59: error: unsolved goals
+case e'_12
+f g : V → ℝ
+a b : D
+p : V
+hf : HasFDerivAt f a p
+hg : HasFDerivAt g b p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝¹ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Complex.addCommGroup = Complex.instNormedAddCommGroup.toAddCommGroup
+he✝ : instInnerProductSpaceRealComplex.toModule = instInnerProductSpaceRealComplex.toModule
+⊢ mkD a b = ↑Complex.equivRealProdCLM.symm ∘SL ContinuousLinearMap.prod a b
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:61:43: error: unsolved goals
+L : ℝ × ℝ →L[ℝ] ℝ
+a b : ℝ
+h : (a, b) = a • (1, 0) + b • (0, 1)
+⊢ L (a, b) = a * L (1, 0) + b * L (0, 1)
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:73:102: error: unsolved goals
+case e'_12
+negative : Bool
+p : V
+h0 : HasFDerivAt (⇑c0) c0 p
+h1 : HasFDerivAt (⇑c1) c1 p
+h2 : HasFDerivAt (⇑c2) c2 p
+h3 : HasFDerivAt (⇑c3) c3 p
+hs :
+  HasFDerivAt (fun x => leftParameter negative + 2 * c0 x * (rightParameter negative - leftParameter negative))
+    ((rightParameter negative - leftParameter negative) • 2 • c0) p
+e_4✝ : Prod.instAddCommGroup = Prod.normedAddCommGroup.toAddCommGroup
+he✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+⊢ (mkD (2 • (rightParameter negative - leftParameter negative) • c0) c2).prod (mkD c3 (-c1)) =
+    (mkD ((rightParameter negative - leftParameter negative) • 2 • c0) c2).prod (mkD c3 (-c1))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:80:10: warning: This simp argument is unused:
+  sourceStage
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [mul_smul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:89:2: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cross_parent_positive_determinant/source/CrossParentJacobianTools.lean:88:77: warning: This simp argument is unused:
+  Matrix.det_fin_three
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualCrossParentPositiveDeterminant.source_stage_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
