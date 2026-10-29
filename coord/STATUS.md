@@ -1,3 +1,18 @@
+## 2026-10-29: same-original-cap marked boundary section accepted; comparison active
+
+Proof9ae5c87b0/handoffe3602d187, sourced20ad6a6a; independent review32a7785f7
+PASS_STAGE1. Actual native chart-derived quotient basis and continuous nonzero
+boundary section, SAME whole original ledger, ONLY T/hT/w. ALL63/std3/closure99243,
+11 new clean modules,23 suppliers/5raws. Full task is NOT complete.
+Actual comparison raw6108889289/originalrawedb5fa547 frozen; native jet901bd4f44,
+real room400c45923 and SAME-G obstruction criterion106936fde author-compiled.
+Root proving actual fderiv/GL2/same quotient reading; precise internal helper
+continuations ACK, no legacy queue revival. No prescribed-Whitney/zero-obstruction/
+DET/Casson/cancellation claim. Original theorem UNPROVED, fixed estimate52% unchanged.
+Latest exact state/current proof in CURRENT/RESUME, not historical lines below.
+
+---
+
 ## 2026-10-29: SAME ORIGINAL cap canonical signed realization accepted
 
 Proof3809b71de/handoff4374ffd5ba, sourceb8b8eb415/1c8cf2892; fresh independent
