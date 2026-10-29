@@ -1,6 +1,6 @@
 # Actual original supported endpoint overlap localization
 
-AUTHOR COMPILED, full original Poincare still UNPROVED. Bounded independent overlap delta pending final report; prior supported K review1566ff32e retained, no routine library rebuild or full-chain acceptance claimed.
+AUTHOR COMPILED, full original Poincare still UNPROVED. Bounded independent overlap delta08de85799798c3f7394ec5552aee284891b0c6a3 is PASS_WITH_SCOPE with no material defect; prior supported K review1566ff32e retained. No routine library rebuild or full-chain acceptance claimed.
 
 ## Proved actual geometry
 
