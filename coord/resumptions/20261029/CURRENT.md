@@ -483,29 +483,54 @@ Ambient orientation is NOT prescribed Whitney frame/standard kinky handle/DET/
 infinite Casson/actual cancellation/SAME-W product. Original theorem UNPROVED.
 Earlier leaf-only/unsupplied orientation notes describe historical checkpoints.
 
+48. FULL actual ORIGINAL SAME-cap canonical signed realization
+3809b71de1f06ed5766a6878dcdf9af469002a73/handoff4374ffd5ba6144de69421a049a928294566a2229,
+sourceb8b8eb415/1c8cf2892; fresh bounded independent reviewb506cc572 PASS.
+Frozen main/from-ready5349c69a1 and forget6ef1f2448 supplied. ONLY original
+T/hT/w, ENTIRE same F/g/d0/cap/a/old ledger/selectedSDR/Pcap/Gcap/old caller cuts
+preserved. Actual original oX512833 internally supplied. NEW G' has BOTH branch
+changes exactly canonical at original sign, literal signedSwap, original source
+frontier fixed for ALL normal parameters. Choose NEW G' FIRST, then ACTUAL cut
+for THAT G' SECOND; ENTIRE new quotient range in SAME SDR U, EVERY positive bound.
+No new successful orientation/normalization/realization input; actual same-witness
+forgets preserve old values via ordinary Exists.imp/And.imp_right/And.left.
+Eight new owned modules ZEROwarning/std3. ALL22/private0/generated8/closure99202/
+no_unsafe,19 actual suppliers/4 literal raws.94 bound modules=93ZEROwarning plus
+one unchanged canonical frozen raw with3 known unused-binder lints, retained and
+NOT misreported ZERO. Old raw env archive/legacy post-exit guard explicitly bound.
+Forget001/002240s timeouts,003parser failure preserved/unaccepted;004 logical
+prefix proof actually passes with unchanged finite limits. Not old-H/Jc frame
+equality, prescribed Whitney frame, WHOLE relative standard-handle map/DET/
+Casson/cancellation/SAME-W product/Poincare. This task is COMPLETE, not waiting.
+
 ## Current actual root task
 
-CX-ORIGINAL-SAME-CAP-CANONICAL-REALIZATION. Exact TASK.md/task.json; exclusive
-actual_original_same_cap_canonical_realization, desktop Codex ROOT directly proves.
-Raw5349c69a19286a46c53d411bac4f5e4259cbdb3d Target001 CLEAN/std3 before producers.
-SameCapCanonicalInsideOpenCore001 CLEAN; actual original full-ledger ReadyCore
-and main are compiling. No old author queue restarted. The actual orientation
-is SUPPLIED above; do not re-open its signs/native bridge or old packet/SDR.
+CX-ORIGINAL-SAME-CAP-MARKED-BOUNDARY-FRAME. Exclusive fresh scope
+actual_original_same_cap_boundary_frame, desktop Codex ROOT direct proof.
+EXACT raw not yet frozen; current phase AUTHOR_SPECIFICATION. Previous task
+finished author gates AND bounded independent acceptance; no nonexistent author
+or permission/goal wait. Next recovery must directly resolve real native types,
+freeze the actual marked section target then prove, not only write READY.
+Read exact TASK.md and bounded unproved SPEC1f7f8fade33aa1679f7d10b09b51c7cc4c7eabf6.
+Its TargetSketch.lean.txt is NOT compiled or accepted Lean evidence.
 
-Actual precise next conclusion: preserve ENTIRE old SAME cap/F/g/d0/a/SDR/Pcap/
-Gcap ledger. Supply NEW normalized G' with BOTH native branch changes canonical
-and literal signedSwap transition at old sign; preserve frontier pointwise for
-ALL normal parameters. Normalize FIRST, then actual realizedCutInsideOpen for
-fixed G' puts ENTIRE quotient range into SAME selected old SDR U for EVERY
-positive caller bound. Old Gcap realization remains retained. No successful
-orientation/normalized packet/cut is an original T/hT/w input. No equality of
-NEW G'.H and old residual/Jc frame is asserted; relative standard block/mark/
-prescribed Whitney framing and all deep DET/Casson/cancellation remain gaps.
+Nearest actual consumer: SAME cap with original ieMarkedChart/beta collar.
+Produce marked quotient section/basis via genuine chart derivative on actual
+common room; compare NEW G'.H normal derivative with it by real GL2 loop C,
+actual quotient diagram and continuous inverse. Marked first-vector coordinates
+are ell(u)=C(u)^(-1)(1), NOT C(u)(1). Existing normal transition and integer/
+extension iff zero machinery is ALREADY proved, do not repeat. Supply actual
+same-object link first, do not assume sign positivity/complex-linearity/zero
+integer. Old protected-beta3e75 result belongs to Z.disk.beta, not yet linked to
+this cap; whole foot loops are local, not whole cap boundary obstruction.
 
-Fixed approximate52% engineering estimate unchanged; local counts do not justify
-an automatic bump. Legacy CLI/Claude/DeepSeek/launchd queues held, checkpoint
-preserved, no duplicate author. Next physical standard-model relative comparison
-must get a precise raw contract from actual existing DAG, not vague activity.
+Still missing actual marked=prescribed Whitney section/allowed obstruction
+correction and full relative map into explicit standard finite kinky block.
+Explicit blockMC dbd9 is proved, do not redo it. These must lead genuinely toward
+Whitney/DET/infinite Casson/shrinking/actual marked cancellation/SAME-W product;
+all remain incomplete and full Poincare is UNPROVED. About52% subjective fixed
+weight estimate unchanged; local counts do not imply an automatic percent bump.
+Old CLI/Claude/DeepSeek/launchd queues HELD; checkpoint/all WIP preserved.
 
 ## Runtime and gates
 

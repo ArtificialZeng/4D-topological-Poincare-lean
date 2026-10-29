@@ -1,3 +1,14 @@
+## Latest direct root handoff — original canonical realization COMPLETE
+
+CX-ORIGINAL-SAME-CAP-CANONICAL-REALIZATION3809b71de/4374ffd5ba independently
+acceptedb506cc572, sourceb8b8eb415/1c8cf2892. Orientation512833/5730 plus physical
+3de and generic5035 already accepted. No author waits for routine review.
+Desktop ROOT next CX-ORIGINAL-SAME-CAP-MARKED-BOUNDARY-FRAME, fresh exclusive
+actual_original_same_cap_boundary_frame; SPECIFICATION phase, no frozen raw or
+proof PID claimed yet. Must directly freeze/prove true marked section/normal
+comparison per unproved SPEC1f7, not redo existing abstract integer/foot loops.
+All legacy external queues stay HELD; previous scopes source committed/released.
+
 ## Current resumption2026-10-29 updated original orientation handoff
 
 Desktop ROOT: CX-ORIGINAL-SAME-CAP-CANONICAL-REALIZATION, exclusive

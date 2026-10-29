@@ -1,3 +1,19 @@
+## 2026-10-29: SAME ORIGINAL cap canonical signed realization accepted
+
+Proof3809b71de/handoff4374ffd5ba, sourceb8b8eb415/1c8cf2892; fresh independent
+reviewb506cc572 PASS_WITH_SCOPE. ONLY original T/hT/w; SAME whole ledger/cap/
+Pcap/Gcap/selectedSDR U. Real oX512833 supplied internally, BOTH new branch
+changes canonical/signedSwap, frontier ALLnormal parameters fixed; fixed NEW G'
+chosen BEFORE actual caller cut, ENTIRE normalized quotient inside SAME U.
+ALL22/std3/closure99202,8newZEROwarning;19suppliers/4raws.94bound=93clean+one
+unchanged old raw3unused-binder lints honestly retained. All failed/finite guard
+history preserved; logical forget004 actualstd3, same witnesses unchanged.
+Original theorem UNPROVED. Current root exact next marked boundary comparison
+TASK/CURRENT; bounded1f7 SPEC unproved/uncompiled, no zero-winding assumption.
+No old queue restart or percentage inflation; fixed estimate about52% unchanged.
+
+---
+
 ## 2026-10-29: FULL actual original incoming native orientation accepted
 
 Proof5128333c1/handoff5730e60a3, source0c276dd2d/3cd50e1f4; fresh independent
