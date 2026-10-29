@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_supported_k_isotopy/source/SupportedKTubeCore.lean:36:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  taggedKAggregate D B H Q P.rooms P.single ?tag (0, ?p)
+in the target expression
+  p ∈ RC.coordinate.time ∩ RO.coordinate.time →
+    Disjoint
+      ((fun p_1 => D.capFamily.H (taggedKAggregate D B H Q P.rooms P.single true (p, p_1))) ''
+        RC.coordinate.base ×ˢ ball 0 RC.coordinate.radius)
+      ((fun p_1 => D.opposingFamily.H (taggedKAggregate D B H Q P.rooms P.single false (p, p_1))) ''
+        RO.coordinate.base ×ˢ ball 0 RO.coordinate.radius)
+
+case refine_1
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+hResidual : ResidualEmbedded J
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+p : ℝ
+⊢ p ∈ RC.coordinate.time ∩ RO.coordinate.time →
+    Disjoint
+      ((fun p_1 => D.capFamily.H (taggedKAggregate D B H Q P.rooms P.single true (p, p_1))) ''
+        RC.coordinate.base ×ˢ ball 0 RC.coordinate.radius)
+      ((fun p_1 => D.opposingFamily.H (taggedKAggregate D B H Q P.rooms P.single false (p, p_1))) ''
+        RO.coordinate.base ×ˢ ball 0 RO.coordinate.radius)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_supported_k_isotopy/source/SupportedKTubeCore.lean:39:12: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+S C : Set ℂ
+J : JointFinitePlumbing cap g S C
+D : ResidualTubePair cap g S C J
+B : (i : BranchIndex cap g S C) → BranchPacket D i
+H : SeparatedOriginalCollars D B
+Q : (i : BranchIndex cap g S C) → OriginalKFootBranch (branchBundle D i (B i))
+hResidual : ResidualEmbedded J
+P : OriginalFiniteSupportedKAggregate D B H Q
+RC : ResidualFamilyPhysicalRoom D.capTube (taggedKAggregate D B H Q P.rooms P.single true) P.radius
+RO : ResidualFamilyPhysicalRoom D.opposingTube (taggedKAggregate D B H Q P.rooms P.single false) P.radius
+t : ℂ × ℂ
+⊢ D.opposingFamily.H (taggedKAggregate D B H Q P.rooms P.single false (0, t)) = D.opposingFamily.H t
+'Poincare4D.ActualOriginalFiniteSupportedKIsotopy.supportedKTubePairTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalFiniteSupportedKIsotopy.commonSupportedKRoomTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
