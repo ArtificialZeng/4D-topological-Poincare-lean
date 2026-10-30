@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean:40:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  e.source
+in the target expression
+  (z, 0) ∈ e.toOpenPartialHomeomorph.source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+hfree : G.jets.free.H = G.H
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+hU : IsOpen[inst✝³] U
+hcircle : cap '' sphere 0 1 ⊆ U
+T : SubcoreTube (sameGDiskFamily cap P G) (sphere 0 1) U
+e : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+hs : e.source = T.base ×ˢ ball 0 T.radius
+he : ↑e.toPartialEquiv = G.H
+z : ℂ
+hz : z ∈ sphere 0 1
+hzero : G.H (z, 0) = cap z
+⊢ (z, 0) ∈ e.toOpenPartialHomeomorph.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean:77:36: error: Function expected at
+  M.product_in_open ?m.1454
+but this term has type
+  markedBoundaryPhysical c β ?m.1453 ∈ U ∩ e.target
+
+Note: Expected a function because this term is being applied to the argument
+  (@hSub p hp)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean:80:13: error: Function expected at
+  M.product_in_open ?m.1623
+but this term has type
+  markedBoundaryPhysical c β ?m.1616 ∈ U ∩ e.target
+
+Note: Expected a function because this term is being applied to the argument
+  (@hSub ((p.1 : ℂ), (p.2 : ℂ)) (closed_parameters_mem_room hδ hr p))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean:80:31: error: Application type mismatch: The argument
+  (↑p.1, ↑p.2)
+has type
+  ℂ × ℂ
+of sort `Type` but is expected to have type
+  ?m.1616 ∈ markedBoundaryAnnulus M.placed.child.delta ×ˢ ball 0 M.placed.child.radius
+of sort `Prop` in the application
+  M.product_in_open (↑p.1, ↑p.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean:77:54: error: Application type mismatch: The argument
+  p
+has type
+  ℂ × ℂ
+of sort `Type` but is expected to have type
+  ?m.1453 ∈ markedBoundaryAnnulus M.placed.child.delta ×ˢ ball 0 M.placed.child.radius
+of sort `Prop` in the application
+  M.product_in_open p
+'Poincare4D.ActualOriginalMarkedBoundaryNonlinearOverlap.sameGMarkedOverlapRoom' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
