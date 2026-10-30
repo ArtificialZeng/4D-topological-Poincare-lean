@@ -1,0 +1,7 @@
+# CX-REVIEW-ANNULAR-MARKED-COLLAR-20261031
+
+Fresh substantive semantic review of NEW annular chain, not repeated review of49-module finite-cut baseline. Exact fixed generic proofdb770fc516fff71c1654383337fe21e5e17f9ed6, actual same-G proof5cdb2d110e6b7f0e22031cb5f37363e01e628abc. Parent root original-only assembly actual_original_annular_marked_collar raw19d71aa9a761df65f2d83422f8e6897c55eb9697 compiling; inspect this part only after root supplies final proof SHA.
+
+Read actual generic/actual proof bodies and exact native endpoints, especially OPEN O horizontal derivative, derived A invertibility, all-real-time triangular jet, compact S no contractible-loop assumption, actual common room/whole-image control, genuine physical joint smoothness/all-time open embeddings in SAME U, retained hfree and same actual Xi/G. Test shear diagnostic and variable ellipse limitation: no claim of globally diffeomorphic convex interpolation, fixed round torus, ambient supported extension, integer zero or original theorem.
+
+Exclusive read/write report scope only /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/review_annular_marked_collar_20261031/REVIEW.md and REVIEW.json. No mathematical source/integration edits, no commits or spawning. Source/receipt/log/effective object bindings at fixed SHAs, reusing actual author compiles; no unnecessary full rebuild. Return real ACK, then PASS_WITH_SCOPE or precise defect. Root will host scoped commit. The original full theorem remains unproved.
