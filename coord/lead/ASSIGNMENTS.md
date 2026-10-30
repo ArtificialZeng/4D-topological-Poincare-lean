@@ -1,3 +1,27 @@
+# 2026-10-30 actual assignments
+
+Root placement f560e2570 FULL author-compiled/source-integrated. ALL52/std3/closure99572,
+10ZERO/15suppliers/5raws. Original Pair only T/hT/w; entire product/closed torus
+in SAME old sdr U with old whole-cap iff/isolation and full ledger preserved.
+Independent scoped review actually running; supplied-H nonlinear overlap diagnosis
+explicitly ACKed in fresh spec scope. Root directly continues full-map bridge;
+source drift permitted, no zero/prescribed-Whitney/cut-frontier assumption.
+All prior local task producers COMPLETE. Old external queues HELD. Full theorem
+UNPROVED, fixed estimate52% unchanged. Latest CURRENT/RESUME/task is authority.
+
+---
+
+# Current direct author snapshot —2026-10-29 UTC
+
+Root Codex directly owns CX-ORIGINAL-MARKED-BOUNDARY-PLACEMENT in codex-desk/
+actual_original_marked_boundary_placement; actual Raw001 and open-carrier proof
+source/official compile. Parent full marked isolation7d86d45e independently
+0a03d9fb9 COMPLETE; fresh refinement75ead4c and originalcaa53d4 authors COMPLETE,
+no duplicate writer/restart. Old external CLI/Claude/DeepSeek/launchd remain held.
+Original theorem UNPROVED. Current exact tasks/JSON override historical rows.
+
+---
+
 ## Latest direct root handoff — original canonical realization COMPLETE
 
 CX-ORIGINAL-SAME-CAP-CANONICAL-REALIZATION3809b71de/4374ffd5ba independently

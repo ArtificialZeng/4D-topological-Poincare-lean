@@ -1,3 +1,65 @@
+# 2026-10-30: actual SAME-U whole marking placement compiled
+
+Root placement f560e2570 FULL author-compiled/source-integrated. ALL52/std3/closure99572,
+10ZERO/15suppliers/5raws. Original Pair only T/hT/w; entire product/closed torus
+in SAME old sdr U with old whole-cap iff/isolation and full ledger preserved.
+Independent scoped review actually running; supplied-H nonlinear overlap diagnosis
+explicitly ACKed in fresh spec scope. Root directly continues full-map bridge;
+source drift permitted, no zero/prescribed-Whitney/cut-frontier assumption.
+All prior local task producers COMPLETE. Old external queues HELD. Full theorem
+UNPROVED, fixed estimate52% unchanged. Latest CURRENT/RESUME/task is authority.
+
+---
+
+## 2026-10-29: whole actual original boundary isolation scoped accepted
+
+7d86d45e/6c89a5536, source3457dc853; independent0a03d9fb9 PASS_WITH_SCOPE.
+Actual same-S strict child, ENTIRE product/closed mark avoid whole cap-core/g-cut,
+WHOLE cap source iff normal0/same source; ONLY T/hT/w, SAME full ledger/old S/
+r/normalization/D/U/cuts. ALL82/std3/closure99545,14clean/17suppliers/6raws.
+Prior full marked collar/closed torus29e82d5/b0d7621798 independently32c6e52c3;
+GL2/inverse reading and canonical boundary jets also COMPLETE. No repeated work.
+Root direct NEXT CX-ORIGINAL-MARKED-BOUNDARY-PLACEMENT: raw7aac Target001 frozen,
+actual uniform open-carrier room source compiling; full placement not supplied.
+SAME sdr U open/core coverage already has concrete fields; must apply internally.
+No prescribed Whitney/zero/relative standard block/DET/Casson/cancellation/full
+Poincare claim. Full theorem UNPROVED; last fixed estimate52% unchanged.
+Latest CURRENT/RESUME/TASK controls actual phase; all old external queues held.
+
+---
+
+## 2026-10-29: original boundary-jet complete; actual marked solid torus active
+
+9e779ebf9/f2a12b24f, source19c91d4d9: genuine whole vertical derivative preserved
+by boundary-fixed normalization, SAME actual C is old-map normal operator; ONLY
+T/hT/w, SAME ledger/normalization/D/U/cuts. ALL32/std3/closure99453,6clean,
+13real suppliers/6exact raws. Parent full marked comparison independently
+accepted0cad; no zero/Whitney/full-chain claim. These two tasks COMPLETE.
+Root next CX-ORIGINAL-MARKED-BOUNDARY-SOLID-TORUS: original raw576237135 frozen,
+conditional original Assembly001 actually CLEAN/std3; success hGeometry remains.
+Actual new generic geometry writer has raw330c818ff and Core source active in
+exclusive helper scope; real all-parameter collar/solid-torus embedding next.
+Root must supply actual factory then original full gate, no legacy queue restart.
+Full theorem UNPROVED; fixed estimate52% unchanged. Latest CURRENT/RESUME/TASK.
+
+---
+
+## 2026-10-29: FULL original marked comparison scoped accepted; boundary jet active
+
+ced548a00/handoff234253288; independent0cad0df15 PASS_WITH_SCOPE; sourcefdf4c3206/
+acceptancea742fdc207. Actual real C G'→marked, continuous inverse, same quotient
+reading C^-1(1), SAME-G integer/extension criterion; ONLY T/hT/w, SAME full ledger/
+normalization/U/every cut. ALL189/std3/closure99429,21newclean/27suppliers/5raws.
+This exact task is COMPLETE, not waiting. Does not prove zero/Whitney/DET/Casson.
+Root direct next CX-ORIGINAL-CANONICAL-BOUNDARY-JET: frozen leaf4c8053403 and
+original5dd4913fa; real geometric Core002 CLEAN/std3, SAME-boundary entire vertical
+jet/old-map normal operator. Original full consumer/gate still active, not yet
+supplied. Explicit narrow internal assembly writer compiler PID32480 observed;
+no old external queue restart. Full theorem UNPROVED; estimate52% unchanged.
+Newest details in CURRENT/RESUME/current precise TASK; historical entries follow.
+
+---
+
 ## 2026-10-29: same-original-cap marked boundary section accepted; comparison active
 
 Proof9ae5c87b0/handoffe3602d187, sourced20ad6a6a; independent review32a7785f7

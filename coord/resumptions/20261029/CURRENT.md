@@ -511,32 +511,91 @@ ALL63/private0/generated16/closure99243/std3;23 real suppliers,5 exact raws;
 11 new clean modules,105 bound=104 clean plus one retained old raw3 lints.
 This is MARKED SECTION ONLY, not full G comparison/prescribed Whitney/zero.
 
+50. FULL SAME original marked G comparison ced548a004a50cd44a2f02aabf22882a3abd9b9d,
+handoff234253288b076b0081c354a2e6086d4844ad74d4. Sourcefdf4c3206, acceptance
+sourcea742fdc207. Independent0cad0df15d236a1aba00b4676fa12b929cb94d3d PASS_WITH_SCOPE.
+Actual G'→marked realGL2C with genuine uniform open room, native/product chart
+chain/fderiv identity, operator/inverse continuity, SAME native quotient diagram,
+marked coefficient1 therefore actual G reading ell=C^-1(1), and SAME actualG
+full-disk coordinates giving extension iff actual integer=0. ONLY original T/hT/w;
+SAME whole F/g/cap/normalization epsilon/N/Z/G'/ledger/U/every old caller cut,
+exact same-witness forgets. ALL189/private0/generated47/closure99429/std3;
+32owned,21new bound clean,27actualsuppliers,5 exact full generic/original raws.
+Stage1 old evidence preserved separately. Full marked-comparison task COMPLETE,
+not pending proof/review. No sign/complex-linearity/zero/Whitney input/conclusion.
+
+51. FULL actual original canonical boundary vertical-jet preservation
+9e779ebf9b991d12525240b09c6e8496fe40500d/handofff2a12b24fe80ed82c6423ea74aa8982369c28916,
+source19c91d4d957d2549fdf22d72a203ad644be02bc0. BOTH actual smooth rooms and
+real vertical-line chain rule, exact ENTIRE boundary/all-normal map equality
+supply full vertical derivative equality. SAME actual comparison D.transition is
+literally OLD G map marked normal operator. No old-free H equality assumption,
+no full derivative inference from zero-section equality. ONLY original T/hT/w,
+SAME F/g/cap/d0/a/epsilon/N/Z/G'/D/full ledger/U/every cut, exact forgets.
+ALL32/private0/generated10/closure99453/std3,6clean/13actualsuppliers/6exactraws.
+This task COMPLETE, not generic-leaf-only; parent review0cad retained, no new
+independent acceptance of whole chain asserted. Do not repeat this producer.
+
+52. FULL actual ORIGINAL full-parameter marked boundary geometry
+29e82d5ce6765dcb5dede5b608f3b995ad21b9ac/handoffb0d7621798ca3725e8e206895fb20bfdeee063cd,
+sourcea7bad1a90. Independent32c6e52c3 PASS_WITH_SCOPE. Entire original chart
+collar×normal ball source-valid, native smooth/every-point localdiffeomorphism,
+WHOLE product OPEN EMBEDDING; literal Circle×closedBall CLOSED EMBEDDING/compact
+range; SAME original ledger/cap/a/normalization/D/U/cuts. ONLY T/hT/w full Pair,
+hGeometry eliminated. ALL71/private0/generated17/closure99486/std3,8clean,
+13suppliers/5raws. Exact task COMPLETE, do not redo.
+
+53. FULL actual ORIGINAL marked boundary WHOLE cap/g isolation
+7d86d45e34526186f5b77d1dd5fbd1c19241e995/handoff6c89a5536dd0c4ec93943f1cf687019e3bed5cc8,
+source3457dc853fdfb5ca3db25d6e42c728ddcba85a52. Independent0a03d9fb994bbe8e1efac96c917bb1fe946d8493
+PASS_WITH_SCOPE. Compact whole cap-outside-half-annulus UNION whole opposing
+SAME cut source image, true boundary disjointness and actual open source room
+before strictly smaller radii. Child restricts EVERY caller's SAME old marker.
+ENTIRE product/closed solid torus avoid ENTIRE obstacle; EVERY x in whole cap
+source satisfies exact physical(z,w)=cap x IFF w=0 AND z=x. Uses both actual
+chart-source memberships/global c.injectivity, not finite sample clearance.
+ONLY original T/hT/w full Pair; SAME F/g/cap/a/r/normalization/D/U/cuts/old S,
+hRefine eliminated, g continuity from existing full hFull. ALL82/private0/
+generated32/closure99545/std3;14clean/17suppliers/6exactraws. Generic75ead4c67,
+original assemblycaa53d4d3 COMPLETE, no old author/review wait. Old LEAF_ONLY/
+ROOM_PARTIAL reports are history, not current status. Do NOT redo suppliers.
+
+54. FULL actual ORIGINAL SAME-U marked boundary placement f560e2570,
+original assemblyf7407172/handoff08464e02. Whole product and literal closed solid
+torus inside SAME actual old sdr supportedOpenUnion, derived from actual domain_open
+and core_subset, not extra successful containment. EVERY same S/R strictly
+restricted with whole-cap iff/whole obstacle avoidance inherited. ONLY original
+T/hT/w; ENTIRE old Ready/callbacks and SAME full ledger/normalization/U/cuts.
+ALL52/private0/generated12/closure99572/std3;10clean/15suppliers/5exactraws.
+Independent scoped placement review pending; original theorem UNPROVED.
+
 ## Current actual root task
 
-CX-ORIGINAL-SAME-CAP-MARKED-BOUNDARY-FRAME remains ACTIVE in exclusive
-actual_original_same_cap_boundary_frame. Stage1 above COMPLETE, do not redo.
-Generic/full-original comparison raws6108889289/edb5fa547 are frozen, but full
-producers UNSUPPLIED. Actual G native jet901bd4f44 is compiled LEAF only.
-Physical common-room factory400c45923/83c4fb169 and actual SAME-G boundary
-extension iff reading-nullhomotopic106936fde/5d13ab40c are author-compiled;
-strict official std3/source gates PASS, available immediately to root.
-Root actual derivative bridge has passed003 with one unused-section lint being
-removed by004; failed attempts retained. Root normal block/chain proof is now
-written. New narrow internal continuations explicitly ACK: inverse-operator
-continuity (room owner) and conditional SAME-witness original assembly (G-frame
-owner). These are precise internal work, no old external queue restart.
-Next prove actual real GL2 transition, operator and inverse continuity, SAME
-normal quotient diagram and literal reading ell=C^-1(1), then apply existing
-integer criterion and supply full original same-object consumer/forget. Do not
-assume sign positivity, complex linearity, nullity or zero integer.
-Independent full-comparison milestone review remains pending.
+CX-ORIGINAL-MARKED-BOUNDARY-PLACEMENT is now FULL AUTHOR-COMPILED f560e2570,
+source-integrated with original assembly08464e02/f7407172. Full generic hPlace is
+actually discharged in the original Pair (ONLY T/hT/w). Entire same marker
+product/closed solid torus lies in SAME old sdr U; all old isolation and whole
+cap recognition, SAME F/g/cap/a/r/normalization/D/U/cuts and caller S/R preserved.
+ALL52/private0/generated12/closure99572/std3;10 bound ZERO-warning modules,
+15 real supplier edges,5 exact raw types. Independent scoped placement review
+is ACTUALLY RUNNING in the assigned review scope; previous isolation accepted.
+No live Lean compiler or old external proof author is awaited. Root directly
+prepares exact nonlinear full-map bridge after this compiled consumer.
 
-Marked=prescribed Whitney section/allowed obstruction correction, full relative
-finite standard kinky-block map, embedded Whitney/DET, infinite Casson/controlled
-shrinking, actual marked2/3 cancellation/SAME-W product/full original theorem
-remain UNPROVED. Last subjective fixed-weight estimate about52% unchanged;
-local verification counts do not justify a percentage increase. Prior immutable
-checkpoint and all WIP preserved; old CLI/Claude/DeepSeek/launchd queues HELD.
+Next concrete gap: SAME normalized G-prime.H true embedded boundary tube and
+actual inverse composed with the SAME marked Gamma on a strict whole product;
+full pointwise physical equality and zero-section equality, permitting source
+base drift. Existing compact injected subcore theorem is being inspected for
+supplied SAME H reuse. No unproved fibre-preserving identity or cut-frontier
+identity may be assumed from the already proved normal derivative comparison.
+Fresh read-only helper diagnosis explicitly ACKed; no old queue revival.
+
+Still MISSING: prescribed Whitney/attaching identification, actual integer value
+or legitimate repair; relative actual finite standard kinky-block map; embedded
+Whitney/DET; infinite Casson standardness/controlled shrinking; actual marked2/3
+cancellation/SAME-W product/full Poincare. Fixed subjective estimate about52%
+unchanged. Current source/receipts are exact evidence, declaration counts are not
+percent completion. Original full theorem UNPROVED.
 
 ## Runtime and gates
 
