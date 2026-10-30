@@ -1,0 +1,20 @@
+import ActualUnitWholeCutMain
+import OriginalUnitWholeCutMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalFiniteSourceFootNormalization
+open ActualOriginalUnitWholeCutAssembly
+
+theorem originalUnitWholeCutFromReadyTarget_holds : originalUnitWholeCutFromReadyTarget :=
+  originalUnitWholeCutFromReady_of_inside unitWholeCutInsideOpenTarget_holds
+
+theorem originalUnitWholeCutPairTarget_holds : originalUnitWholeCutPairTarget :=
+  originalUnitWholeCutPair_of_inside unitWholeCutInsideOpenTarget_holds
+
+theorem originalUnitWholeCutForgetTarget_holds : originalUnitWholeCutForgetTarget := originalUnitWholeCutForget
+
+theorem originalUnitWholeCutPairForgetTarget_holds : originalUnitWholeCutPairForgetTarget := originalUnitWholeCutPairForget
+
+end Poincare4D.ActualOriginalFiniteSourceFootNormalization
+#print axioms Poincare4D.ActualOriginalFiniteSourceFootNormalization.originalUnitWholeCutPairTarget_holds

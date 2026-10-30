@@ -1,0 +1,22 @@
+import UnitWholeCutInsideOpenCore
+import ActualSourceFootNormalizationAssembly
+import FinitePlanarClosedDiskMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalFiniteSourceFootNormalization
+
+theorem actualSourceFootNormalizationTarget_holds : actualSourceFootNormalizationTarget :=
+  actualSourceFootNormalization_of_planar
+    ActualFinitePlanarClosedDiskMotion.finitePlanarClosedDiskTarget_holds
+
+theorem unitWholeCutTarget_holds : unitWholeCutTarget :=
+  unitWholeCut_of_sourceFoot actualSourceFootNormalizationTarget_holds
+
+theorem unitWholeCutInsideOpenTarget_holds : unitWholeCutInsideOpenTarget :=
+  unitWholeCutInsideOpen_of_whole unitWholeCutTarget_holds
+
+end Poincare4D.ActualOriginalFiniteSourceFootNormalization
+#print axioms Poincare4D.ActualOriginalFiniteSourceFootNormalization.actualSourceFootNormalizationTarget_holds
+#print axioms Poincare4D.ActualOriginalFiniteSourceFootNormalization.unitWholeCutTarget_holds
+#print axioms Poincare4D.ActualOriginalFiniteSourceFootNormalization.unitWholeCutInsideOpenTarget_holds

@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/PlanarTranslationMotion.lean:19:35: error(lean.invalidField): Invalid field `continuousAt`: The environment does not contain `Homeomorph.continuousAt`, so it is not possible to project the field `continuousAt` from an expression
+  F.symm
+of type `ℂ ≃ₜ ℂ`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/PlanarTranslationMotion.lean:34:65: error(lean.invalidField): Invalid field `continuousAt`: The environment does not contain `Homeomorph.continuousAt`, so it is not possible to project the field `continuousAt` from an expression
+  F
+of type `ℂ ≃ₜ ℂ`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/PlanarTranslationMotion.lean:47:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (⇑G ∘ ⇑F) z
+in the target expression
+  G (F z) = z + (r - p)
+
+U : Set ℂ
+p q r : ℂ
+F : ℂ ≃ₜ ℂ
+K : Set ℂ
+hK : IsCompact K
+hKU : K ⊆ U
+hfix : ∀ z ∉ K, F z = z ∧ F.symm z = z
+hf : ⇑F =ᶠ[𝓝 p] fun z => z + (q - p)
+G : ℂ ≃ₜ ℂ
+L : Set ℂ
+hL : IsCompact L
+hLU : L ⊆ U
+hgfix : ∀ z ∉ L, G z = z ∧ G.symm z = z
+hg : ⇑G =ᶠ[𝓝 q] fun z => z + (r - q)
+hFp : F p = q
+ht : Tendsto (⇑F) (𝓝 p) (𝓝 q)
+hpull : ⇑G ∘ ⇑F =ᶠ[𝓝 p] (fun z => z + (r - q)) ∘ ⇑F
+z : ℂ
+hfz : F z = z + (q - p)
+hgz : (⇑G ∘ ⇑F) z = ((fun z => z + (r - q)) ∘ ⇑F) z
+⊢ G (F z) = z + (r - p)
+'Poincare4D.ActualFinitePlanarClosedDiskMotion.finite_point_translation_motion' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,42 @@
+import ActualFiniteSourceFootTarget
+import DifferentialGeometry.Topology.Connected.BallComplement
+import DifferentialGeometry.Topology.PiecewiseLinear.HandleDecompositionOfEdgeCollars
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualFinitePlanarClosedDiskMotion
+open Set Function Metric Topology
+open DifferentialGeometry.Topology
+
+/-- Genuine finite protected corridor: no PL hypothesis is placed on round balls. -/
+theorem protected_room_preconnected {ι : Type} [Finite ι]
+    (c : ι → ℂ) (r : ι → ℝ) (R : ℝ) (hR : 0<R)
+    (hInside : ∀ i, closedBall (c i) (r i) ⊆ ball (0:ℂ) R)
+    (hDis : Pairwise (fun i j => Disjoint (closedBall (c i) (r i)) (closedBall (c j) (r j)))) :
+    IsPreconnected (ball (0:ℂ) R \ ⋃ i, closedBall (c i) (r i)) := by
+  let C : Option ι → Set ℂ := fun i => Option.elim i (ball (0:ℂ) R)ᶜ (fun j => closedBall (c j) (r j))
+  have hC : ∀ i, IsClosed (C i) := by
+    rintro (_ | i)
+    · exact isOpen_ball.isClosed_compl
+    · exact isClosed_closedBall
+  have hCd : Pairwise (fun i j => Disjoint (C i) (C j)) := by
+    rintro (_ | i) (_ | j) hne
+    · exact (hne rfl).elim
+    · exact disjoint_left.mpr (fun _ hx hxD => hx (hInside j hxD))
+    · exact disjoint_left.mpr (fun _ hxD hx => hx (hInside i hxD))
+    · exact hDis (fun hij => hne (congrArg some hij))
+  have hdim : 1<Module.rank ℝ ℂ := Module.one_lt_rank_of_one_lt_finrank (by simp)
+  have hCc : ∀ i, IsPreconnected (C i)ᶜ := by
+    rintro (_ | i)
+    · change IsPreconnected ((ball (0:ℂ) R)ᶜ)ᶜ
+      simpa only [compl_compl] using (isPathConnected_ball hR).isConnected.isPreconnected
+    · exact (isPathConnected_compl_closedBall hdim (c i) (r i)).isConnected.isPreconnected
+  have h := PiecewiseLinear.isPreconnected_compl_iUnion_of_isPreconnected_compl hC hCd hCc
+  have heq : (⋃ i, C i)ᶜ = ball (0:ℂ) R \ ⋃ i, closedBall (c i) (r i) := by
+    rw [iUnion_option]
+    change ((ball (0:ℂ) R)ᶜ ∪ ⋃ i, closedBall (c i) (r i))ᶜ = _
+    simp only [compl_union,compl_compl,sdiff_eq]
+  exact heq ▸ h
+
+end Poincare4D.ActualFinitePlanarClosedDiskMotion
+#print axioms Poincare4D.ActualFinitePlanarClosedDiskMotion.protected_room_preconnected

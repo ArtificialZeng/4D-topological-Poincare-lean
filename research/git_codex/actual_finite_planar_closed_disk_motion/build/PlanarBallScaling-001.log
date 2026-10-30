@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/PlanarBallScaling.lean:59:6: error: Type mismatch: After simplification, term
+  hD (c i + u) hx
+ has type
+  @Eq ℂ (D (c i + u)) (c i + (B / A) • u)
+but is expected to have type
+  @Eq ℂ (D.toHomeomorph (c i + u)) (c i + (B / A) • u)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/PlanarBallScaling.lean:91:14: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (F i) (c j + if j ∈ s then (B / A) • u else u) = c j + if _a then (B / A) • u else u
+Error: Application type mismatch: The argument
+  Finset.decidableMem j (insert i s)
+has type
+  Decidable (j ∈ insert i s)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℂ _a (Finset.decidableMem j (insert i s))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case neg
+ι : Type
+inst✝ : Fintype ι
+c : ι → ℂ
+U : Set ℂ
+hU : IsOpen U
+A B L : ℝ
+hA : 0 < A
+hB : 0 < B
+hAL : A ≤ L
+hBL : B ≤ L
+hcU : ∀ (i : ι), closedBall (c i) L ⊆ U
+hd : Pairwise fun i j => Disjoint (closedBall (c i) L) (closedBall (c j) L)
+hL : 0 ≤ L
+F : ι → ℂ ≃ₜ ℂ
+K : ι → Set ℂ
+hK : ∀ (i : ι), IsCompact (K i)
+hKU : ∀ (i : ι), K i ⊆ U
+hfix : ∀ (i : ι), ∀ z ∉ K i, (F i) z = z ∧ (F i).symm z = z
+hval : ∀ (i : ι) (u : ℂ), ‖u‖ ≤ A → (F i) (c i + u) = c i + (B / A) • u
+hother : ∀ (i j : ι), j ≠ i → ∀ z ∈ closedBall (c j) L, (F i) z = z
+i : ι
+s : Finset ι
+hi : i ∉ s
+G : ℂ ≃ₜ ℂ
+J : Set ℂ
+hJ : IsCompact J
+hJU : J ⊆ U
+hGfix : ∀ z ∉ J, G z = z ∧ G.symm z = z
+hGval : ∀ (i : ι) (u : ℂ), ‖u‖ ≤ A → G (c i + u) = c i + if i ∈ s then (B / A) • u else u
+j : ι
+u : ℂ
+hu : ‖u‖ ≤ A
+hji : ¬j = i
+hm : j ∈ insert i s ↔ j ∈ s
+⊢ (F i) (c j + if j ∈ s then (B / A) • u else u) = c j + if j ∈ insert i s then (B / A) • u else u
+'Poincare4D.ActualFinitePlanarClosedDiskMotion.finite_ball_scaling' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
