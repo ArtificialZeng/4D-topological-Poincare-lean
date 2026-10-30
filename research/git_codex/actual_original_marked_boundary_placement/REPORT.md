@@ -38,7 +38,7 @@ actual final Pair/forget closure, rejects unsafe and nonstandard axioms.
 FULL_PLACEMENT_VERIFICATION.json binds source bytes, snapshots, logs, environment,
 wrapper, effective first-provider objects, immutable raw Git blobs and accepted
 parent isolation handoff. Finite guards and aliases unchanged. No whole-library
-rebuild or provider substitution. Independent scoped placement review pending.
+rebuild or provider substitution. Independent scoped placement review PASS_WITH_SCOPE 043b29c812e4d8a6c3dbcfd531f2e50a45b1cd8b. No substantive defect; scoped to actual placement and original ledger, not whole original theorem.
 
 ## Honest remaining gaps
 
