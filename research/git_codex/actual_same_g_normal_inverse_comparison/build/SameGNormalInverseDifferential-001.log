@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_inverse_comparison/source/SameGNormalInverseDifferential.lean:44:26: error(lean.unknownIdentifier): Unknown identifier `D.room`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_inverse_comparison/source/SameGNormalInverseDifferential.lean:45:4: error(lean.unknownIdentifier): Unknown identifier `D.whole_circle_room`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_inverse_comparison/source/SameGNormalInverseDifferential.lean:43:89: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+u : Circle
+⊢ HasFDerivAt (markedInverseCoordinates G c β) (fderiv ℝ (fun p => ↑c.symm.toPartialEquiv (G.H p)) (↑u, 0)) (↑u, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_inverse_comparison/source/SameGNormalInverseDifferential.lean:70:38: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_inverse_comparison/source/SameGNormalInverseDifferential.lean:63:79: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+u : Circle
+O : Set ℂ := markedBoundaryAnnulus Dov.placed.placed.child.delta
+rho : ℝ := Dov.placed.placed.child.radius
+hu : ↑u ∈ O
+hp : (↑u, 0) ∈ O ×ˢ ball 0 rho
+ho : IsOpen (O ×ˢ ball 0 rho)
+hx : DifferentiableAt ℝ ↑Dov.coordinates.toPartialEquiv (↑u, 0)
+⊢ fderiv ℝ (fun p => ↑c.symm.toPartialEquiv (G.H p)) (↑u, 0) ∘SL fderiv ℝ ↑Dov.coordinates.toPartialEquiv (↑u, 0) =
+    ContinuousLinearMap.id ℝ (ℂ × ℂ)
