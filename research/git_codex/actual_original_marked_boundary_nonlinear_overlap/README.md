@@ -1,6 +1,6 @@
 # Actual ORIGINAL SAME-G full nonlinear marked overlap
 
-FULL scoped task author-compiled; independent fixed original review pending.
+FULL scoped task author-compiled; independent fixed original review PASS_WITH_SCOPE58d32b50.
 Read FULL_REPORT.md and FULL_OVERLAP_VERIFICATION.json first.
 Actual original Pair only T/hT/w: hOverlap DISCHARGED. SAME epsilon/N/Z/G-prime,
 full ledger/old placement/S/R/U/cuts preserved. Real full inverse-coordinate
