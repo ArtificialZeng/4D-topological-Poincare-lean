@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_annular_compact_supported_isotopy/source/AnnularAugmentedCore.lean:60:39: error: Invalid argument name `x` for function `hasFDerivAt_fst`
+
+Hint: Perhaps you meant one of the following parameter names:
+  • `E`: x̵E̲
+  • `F`: x̵F̲
+  • `p`: x̵p̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_annular_compact_supported_isotopy/source/AnnularAugmentedCore.lean:52:59: error: unsolved goals
+Psi : ℝ × ℂ × ℂ → ℂ × ℂ
+W : Set (ℝ × ℂ × ℂ)
+hW : IsOpen W
+hf : ContDiffOn ℝ ∞ Psi W
+q : ℝ × ℂ × ℂ
+hq : q ∈ W
+hSlice : (fderiv ℝ (fun p => Psi (q.1, p)) q.2).IsInvertible
+hd : DifferentiableAt ℝ Psi q
+hcomp : fderiv ℝ (Psi ∘ fun f => (q.1, f)) q.2 = fderiv ℝ Psi q ∘SL ContinuousLinearMap.inr ℝ ℝ (ℂ × ℂ)
+hSlice' : (fderiv ℝ Psi q ∘SL ContinuousLinearMap.inr ℝ ℝ (ℂ × ℂ)).IsInvertible
+⊢ (fderiv ℝ (augmentedZeroFamily Psi) q).IsInvertible

@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_annular_compact_supported_isotopy/source/AnnularReflectingChartCore.lean:75:45: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_annular_compact_supported_isotopy/source/AnnularReflectingChartCore.lean:110:4: error: Type mismatch
+  B2.zero q.1 hq.left.right q.2.1 hq.right.left
+has type
+  Psi (q.1, q.2.1, 0) = (q.2.1, 0)
+but is expected to have type
+  Psi q = (q.2.1, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_annular_compact_supported_isotopy/source/AnnularReflectingChartCore.lean:126:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  annularJetFamily f (q.1, (Psi q).1, 0)
+in the target expression
+  Psi q = Psi (q.1, (Psi q).1, 0)
+
+case snd
+f : ℂ × ℂ → ℂ × ℂ
+O : Set ℂ
+rho : ℝ
+S : Set ℂ
+V : Set (ℂ × ℂ)
+hO : IsOpen O
+hr : 0 < rho
+hf : ContDiffOn ℝ ∞ f (O ×ˢ ball 0 rho)
+hzero : ∀ z ∈ O, f (z, 0) = (z, 0)
+hInv : ∀ z ∈ O, (fderiv ℝ f (z, 0)).IsInvertible
+hS : IsCompact S
+hSO : S ⊆ O
+hV : IsOpen V
+hAxis : (fun z => (z, 0)) '' S ⊆ V
+A : AnnularNormalJetData f O rho S V
+B1 : UniformZeroFamilyRoom (annularJetFamily f) O rho S V := A.room
+Psi : ℝ × ℂ × ℂ → ℂ × ℂ := annularJetFamily f
+hPsi2 : ContDiffOn ℝ ∞ Psi (univ ×ˢ B1.base ×ˢ ball 0 B1.radius)
+V2 : Set (ℂ × ℂ) := V ∩ B1.base ×ˢ ball 0 B1.radius
+hV2 : IsOpen V2
+hAxis2 : (fun z => (z, 0)) '' S ⊆ V2
+B2 : UniformZeroFamilyRoom Psi B1.base B1.radius S V2
+W : Set (ℝ × ℂ × ℂ) := (B1.time ∩ B2.time) ×ˢ B2.base ×ˢ ball 0 B2.radius
+hW : IsOpen W
+hPsiW : ContDiffOn ℝ ∞ Psi W
+hAug : ContDiffOn ℝ ∞ (augmentedZeroFamily Psi) W
+hLocal : IsLocalDiffeomorphOn 𝓘(ℝ, ℝ × ℂ × ℂ) 𝓘(ℝ, ℝ × ℂ × ℂ) ∞ (augmentedZeroFamily Psi) W
+hInj : InjOn (augmentedZeroFamily Psi) W
+e : PartialDiffeomorph 𝓘(ℝ, ℝ × ℂ × ℂ) 𝓘(ℝ, ℝ × ℂ × ℂ) (ℝ × ℂ × ℂ) (ℝ × ℂ × ℂ) ∞
+hs : e.source = W
+_ht : e.target = augmentedZeroFamily Psi '' W
+he : ↑e.toPartialEquiv = augmentedZeroFamily Psi
+sigma : ℝ := B2.radius / 2
+hsigma : 0 < sigma
+hsigma2 : sigma < B2.radius
+hsigmaOld : sigma < rho
+hCore : Icc 0 1 ×ˢ S ×ˢ closedBall 0 sigma ⊆ e.source
+q : ℝ × ℂ × ℂ
+hq : q ∈ W
+haxis : Psi q ∈ univ ×ˢ {0}
+hOut : (fun p => Psi (q.1, p)) q.2 ∈ V2
+hy : (Psi q).1 ∈ B1.base
+hw : (Psi q).2 = 0
+hqBig : q ∈ B1.time ×ˢ B1.base ×ˢ ball 0 B1.radius
+hyBig : (q.1, (Psi q).1, 0) ∈ B1.time ×ˢ B1.base ×ˢ ball 0 B1.radius
+⊢ Psi q = Psi (q.1, (Psi q).1, 0)
