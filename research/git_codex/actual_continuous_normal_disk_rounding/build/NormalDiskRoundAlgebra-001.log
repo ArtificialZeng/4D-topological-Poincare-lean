@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundAlgebra.lean:31:58: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖c‖
+in the target expression
+  (c * ‖w‖ / (c * ‖L w‖)) • c • L w = c • (‖w‖ / ‖L w‖) • L w
+
+case neg
+L : ℂ →L[ℝ] ℂ
+c : ℝ
+hc : 0 ≤ c
+w : ℂ
+hc0 : ¬c = 0
+⊢ (c * ‖w‖ / (c * ‖L w‖)) • c • L w = c • (‖w‖ / ‖L w‖) • L w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundAlgebra.lean:49:41: error: unsolved goals
+E : ℂ ≃L[ℝ] ℂ
+w : ℂ
+hw : ¬w = 0
+hEw : E w ≠ 0
+hratio : ‖w‖ / ‖E w‖ * (‖E w‖ / ‖w‖) = 1
+⊢ ↑‖w‖ / ↑‖E w‖ * (↑‖E w‖ / ↑‖w‖ * w) = ↑‖w‖ / ↑‖E w‖ * (↑‖E w‖ / ↑‖w‖) * w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundAlgebra.lean:50:24: warning: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [radialRound]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

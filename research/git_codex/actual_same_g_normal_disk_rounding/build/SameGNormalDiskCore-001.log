@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_normal_disk_rounding/source/SameGNormalDiskCore.lean:89:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.427 = ?m.427
+with the goal
+  E (θ, ⟨0, ⋯⟩) = (θ, ⟨0, ⋯⟩)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.427.2 = ?m.427.2 → ?m.427 = ?m.427
+
+hGeneric : continuousNormalDiskRoundingTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+hfree : G.jets.free.H = G.H
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+Q : ContinuousNormalDiskRounding (circleNormalBlock Dov)
+σ : ℝ := Dov.tube.radius / 2
+hσ : 0 < σ
+hσlt : σ < Dov.tube.radius
+E : Circle × ↑(closedBall 0 σ) ≃ₜ Circle × ↑(closedBall 0 σ) :=
+  let __Equiv := Equiv.prodCongrRight fun θ => (Q.disk σ hσ θ).toEquiv;
+  { toEquiv := __Equiv, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+hE : ∀ (p : Circle × ↑(closedBall 0 σ)), E p = (p.1, (Q.disk σ hσ p.1) p.2)
+hEi : ∀ (p : Circle × ↑(closedBall 0 σ)), E.symm p = (p.1, (Q.disk σ hσ p.1).symm p.2)
+θ : Circle
+⊢ E (θ, ⟨0, ⋯⟩) = (θ, ⟨0, ⋯⟩)
+'Poincare4D.ActualSameGNormalDiskRounding.sameGNormalDiskRounding_of_rounding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

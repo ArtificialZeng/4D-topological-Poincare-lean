@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:17:45: error: expected token
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:36:4: error: Type mismatch: After simplification, term
+  Continuous.continuousAt (Continuous.comp continuous_norm continuous_snd)
+ has type
+  ContinuousAt ((fun a => ‖a‖) ∘ Prod.snd) p
+but is expected to have type
+  Tendsto (fun q => ‖q.2‖) (𝓝 p) (𝓝 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:51:10: error: don't know how to synthesize implicit argument `f`
+  @Continuous.comp ℂ (Unit × ℂ) ℂ PseudoMetricSpace.toUniformSpace.toTopologicalSpace instTopologicalSpaceProd
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => (?m.76, id x))
+    (fun p => radialized (fun x => L) p.1 p.2) h (Continuous.prodMk continuous_const continuous_id)
+context:
+B : Type
+inst✝ : TopologicalSpace B
+A : B → ℂ →L[ℝ] ℂ
+L : ℂ →L[ℝ] ℂ
+hL : L.IsInvertible
+h : Continuous fun p => radialized (fun x => L) p.1 p.2
+⊢ ℂ → Unit × ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:51:18: error: don't know how to synthesize implicit argument `f`
+  @Continuous.prodMk Unit ℂ ℂ instTopologicalSpacePUnit PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun x => ?m.76) id continuous_const continuous_id
+context:
+B : Type
+inst✝ : TopologicalSpace B
+A : B → ℂ →L[ℝ] ℂ
+L : ℂ →L[ℝ] ℂ
+hL : L.IsInvertible
+h : Continuous fun p => radialized (fun x => L) p.1 p.2
+⊢ ℂ → Unit
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:51:35: error: don't know how to synthesize placeholder
+context:
+B : Type
+inst✝ : TopologicalSpace B
+A : B → ℂ →L[ℝ] ℂ
+L : ℂ →L[ℝ] ℂ
+hL : L.IsInvertible
+h : Continuous fun p => radialized (fun x => L) p.1 p.2
+⊢ Unit
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:49:22: error: unsolved goals
+B : Type
+inst✝ : TopologicalSpace B
+A : B → ℂ →L[ℝ] ℂ
+L : ℂ →L[ℝ] ℂ
+hL : L.IsInvertible
+h : Continuous fun p => radialized (fun x => L) p.1 p.2
+⊢ Continuous (radialRound L)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_continuous_normal_disk_rounding/source/NormalDiskRoundContinuous.lean:52:23: error: unsolved goals
+B : Type
+inst✝ : TopologicalSpace B
+A : B → ℂ →L[ℝ] ℂ
+L : ℂ →L[ℝ] ℂ
+hL : L.IsInvertible
+h : Continuous fun p => radialized (fun x => L.inverse) p.1 p.2
+⊢ Continuous (radialRound L.inverse)
