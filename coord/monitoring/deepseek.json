@@ -3,7 +3,7 @@
   "last_observed_head": "6bc4e352d",
   "automation_id": "deepseek",
   "cadence_minutes": 5,
-  "mode": "FROZEN_BY_USER",
+  "mode": "ACTIVE_SCOPED_RESUMPTION",
   "last_corrections": {
     "unreachable_wording": "3c62634bb292245c4a4c064f85dd842cea7424ca",
     "desktop_scope_ack": "4543347832640e4ddf0f3c02626431bbb1edf8b7",
@@ -564,7 +564,7 @@
   },
   "last_observed_claude_head": "b86c4241c148f14bc3179a7481a65c0b4031ebe6",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-30T03:02:57.317712+00:00",
+  "last_checked_at": "2026-10-30T18:31:44.917100+00:00",
   "last_observed_commit": "e8b72364728975fb283682380ed02adf53416e19",
   "last_guidance": "8bd362342",
   "last_delivery": {
@@ -598,7 +598,7 @@
     "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUMPTION"
   },
   "monitor_policy": "PAUSED; no automatic dispatch or proof continuation; historical state below is not runtime",
-  "current_task": null,
+  "current_task": "CX-UNIT-CAP-WHOLE-OUTER-MARK",
   "accepted_candidates": {
     "DS-061-ENUMERATION": {
       "sha": "8736b498fea96c7c65af5b103b883b4a71623eda",
@@ -1142,7 +1142,7 @@
     "actual_official435_build": true,
     "not_an_auth_failure": true
   },
-  "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUMPTION",
+  "next_action": "Actual unit outer mark proof and independent milestone review; old queues HELD",
   "current_worker_availability": {
     "root": "STOPPED_AFTER_CHECKPOINT",
     "legacy_authors": "HELD_NO_NEW_DISPATCH",
@@ -3801,7 +3801,20 @@
     }
   ],
   "leader": "codex",
-  "actual_workers": {},
+  "actual_workers": {
+    "root": {
+      "task": "CX-UNIT-CAP-WHOLE-OUTER-MARK",
+      "status": "ACTUAL_SOURCE_COMPILE"
+    },
+    "review_unit_whole_cut_20261031": {
+      "task": "CX-REVIEW-UNIT-WHOLE-CUT-20261031",
+      "status": "ACK_RECEIVED_REVIEWING"
+    },
+    "marked_frontier_spec_20261031": {
+      "task": "CX-ACTUAL-MARKED-FRONTIER-SPEC-20261031",
+      "status": "ACK_RECEIVED_READING"
+    }
+  },
   "latest_author_candidates": {
     "original_Whitney_generic_filling": {
       "author": "37302f238464077bfd6d3b56254fc01da850660c",
@@ -3973,7 +3986,7 @@
       "original_theorem_complete": false
     }
   },
-  "current_source_of_truth": "coord/checkpoints/20261030-frozen/README.md",
+  "current_source_of_truth": "coord/resumptions/20261031/CURRENT.md",
   "last_poll_summary": "READY_EXACT_NEXT_SCOPE_NOT_CREATED",
   "latest_progress_report": {
     "path": "docs/PROGRESS_ESTIMATE_20261029.md",
@@ -4473,7 +4486,7 @@
     "common_reflection": "e8f7e182d"
   },
   "current_root_task": null,
-  "current_root_scope": null,
+  "current_root_scope": "research/git_codex/actual_unit_cap_whole_outer_mark",
   "observed_at": "2026-10-30T03:02:57.317712+00:00",
   "current_canonical_bounded_compiler_repair": {
     "status": "RESOLVED_AND_ACCEPTED",
