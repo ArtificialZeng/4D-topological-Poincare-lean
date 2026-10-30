@@ -3,7 +3,7 @@
   "last_observed_head": "6bc4e352d",
   "automation_id": "deepseek",
   "cadence_minutes": 5,
-  "mode": "ACTIVE_SCOPED_RESUMPTION",
+  "mode": "FROZEN_BY_USER",
   "last_corrections": {
     "unreachable_wording": "3c62634bb292245c4a4c064f85dd842cea7424ca",
     "desktop_scope_ack": "4543347832640e4ddf0f3c02626431bbb1edf8b7",
@@ -16,7 +16,7 @@
     "duplicate_work_ack": "1303e090",
     "ds025_claim_and_open_chart_correction": "abc2b84dd4cdbd1afa3b701cc40a60d4eb44c870"
   },
-  "active_cli_tasks": {},
+  "active_cli_tasks": [],
   "next_checks": [],
   "original_theorem_complete": false,
   "author_candidates": {
@@ -564,7 +564,7 @@
   },
   "last_observed_claude_head": "b86c4241c148f14bc3179a7481a65c0b4031ebe6",
   "installed_application_path": "/Applications/DeepSeek Harness.app",
-  "last_checked_at": "2026-10-30T19:50:03.786134+00:00",
+  "last_checked_at": "2026-10-30T20:14:43.853392+00:00",
   "last_observed_commit": "e8b72364728975fb283682380ed02adf53416e19",
   "last_guidance": "8bd362342",
   "last_delivery": {
@@ -598,7 +598,7 @@
     "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUMPTION"
   },
   "monitor_policy": "PAUSED; no automatic dispatch or proof continuation; historical state below is not runtime",
-  "current_task": "CX-SAME-G-SUPPORTED-AMBIENT-COLLAR",
+  "current_task": null,
   "accepted_candidates": {
     "DS-061-ENUMERATION": {
       "sha": "8736b498fea96c7c65af5b103b883b4a71623eda",
@@ -788,19 +788,8 @@
     "global_security_or_accounts_changed": false
   },
   "current_execution": {
-    "at": "2026-10-30T02:57:36.267132+00:00",
-    "authority": "Latest explicit human request: finish current checkpoint, freeze project, detailed previous/current module percentages. No new proof work.",
-    "mode": "FROZEN_BY_USER",
-    "resume_requires_explicit_human_request": true,
-    "original_theorem_complete": false,
-    "proof": "0900a3e2ef661d5d15ac45e3b1813a9706f9cf21",
-    "handoff": "84e3a95ada30ddb73fd38e62d664d49c30893975",
-    "source_integration": "d891782f5f9ab172bb027c40cdf082ba6fe75380",
-    "checkpoint_readme": "coord/checkpoints/20261030-frozen/README.md",
-    "independent_review": "PENDING_MODEL_CAPACITY_NO_PASS",
-    "automation_id": "deepseek",
-    "automation_status": "PAUSED",
-    "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUMPTION"
+    "status": "FROZEN_BY_USER",
+    "active_proof_pids": []
   },
   "previous_execution_terminal": {
     "task": "DS-150-ORIGINAL-FINITE-PROPER-COLLAPSE",
@@ -1140,7 +1129,7 @@
     "actual_official435_build": true,
     "not_an_auth_failure": true
   },
-  "next_action": "Actual SAME-X ambient collar from constructed Phi plus exact existing extension API; protected trajectories/relative block still missing",
+  "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUME",
   "current_worker_availability": {
     "root": "STOPPED_AFTER_CHECKPOINT",
     "legacy_authors": "HELD_NO_NEW_DISPATCH",
@@ -3799,14 +3788,7 @@
     }
   ],
   "leader": "codex",
-  "actual_workers": {
-    "CX-COMPACT-CHART-AMBIENT-EXTENSION": {
-      "status": "ACKED_ACTIVE_SOURCE_COMPILER_REUSE"
-    },
-    "CX-SAME-G-SUPPORTED-AMBIENT-COLLAR": {
-      "status": "ACKED_ACTIVE_SOURCE_COMPILER_REUSE"
-    }
-  },
+  "actual_workers": {},
   "latest_author_candidates": {
     "original_Whitney_generic_filling": {
       "author": "37302f238464077bfd6d3b56254fc01da850660c",
@@ -3978,7 +3960,7 @@
       "original_theorem_complete": false
     }
   },
-  "current_source_of_truth": "coord/resumptions/20261031/CURRENT.md",
+  "current_source_of_truth": "coord/checkpoints/20261031-frozen/README.md",
   "last_poll_summary": "READY_EXACT_NEXT_SCOPE_NOT_CREATED",
   "latest_progress_report": {
     "path": "docs/PROGRESS_ESTIMATE_20261029.md",
@@ -3989,11 +3971,41 @@
     "current_unfinished_K_excluded": true
   },
   "actual_runtime_observation": {
-    "checked_at": "2026-10-30T03:02:57.317712+00:00",
-    "active_proof_or_project_supervisor_processes": [],
+    "at": "2026-10-30T20:18:32.560255+00:00",
     "mode": "FROZEN_BY_USER",
-    "automation_status": "PAUSED",
-    "legacy_queues": "HELD"
+    "observed_lean_lake_processes": [],
+    "app_internal_author_states": "Both final author tasks completed and writer released; review completed; root stopped with raw-only WIP",
+    "legacy_cli_hosts": [
+      {
+        "pid": 4068,
+        "process": "4068  4058 03-02:32:50 S    /Users/zeng/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-arm64/bin/macos-aarch64/codex",
+        "cwd": "p4068\nfcwd\nn/",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 9355,
+        "process": "9355  9354 15:17:04 S    /Users/zeng/Library/Application Support/Claude/claude-code/2.1.309/5af865b9901c/claude.app/Contents/MacOS/claude",
+        "cwd": "p9355\nfcwd\nn/Users/zeng/Library/Application Support/Claude/scratch-workspaces/1e363ddd-5f60-476f-bf20-f5ad038e4cda/857eb600-6054-4e62-af5f-bc7890cd12d4/scratch-2026-10-30-6a7b5b",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 9388,
+        "process": "9388  9373 15:17:02 S    /Users/zeng/.cache/uv/archive-v0/vqHGjVQRsKfOY7cu/bin/python",
+        "cwd": "p9388\nfcwd\nn/Users/zeng/Library/Application Support/Claude/scratch-workspaces/1e363ddd-5f60-476f-bf20-f5ad038e4cda/857eb600-6054-4e62-af5f-bc7890cd12d4/scratch-2026-10-30-6a7b5b",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 93622,
+        "process": "93622 93128 05:03:41 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+        "cwd": "p93622\nfcwd\nn/Users/zeng",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      }
+    ],
+    "automation_deepseek_persisted_status": "PAUSED",
+    "legacy_launchd": "Existing disabled/unloaded status preserved, not restarted",
+    "no_author_session_killed": true,
+    "no_new_model_started": true,
+    "original_theorem_complete": false
   },
   "runtime_observation_history": [
     {
@@ -4454,8 +4466,44 @@
   },
   "current_leaf_proof": "0e817987f",
   "current_scope": null,
-  "current_direct_observation": "Actual inverse/reading5ZERO/ALL16/std3 completed; actual compact-supported coordinatePhi5ZERO/ALL66/std3 completed. Both committed, source mirrored as author candidates. New general ambient-X extension reuses existing exact library theorem; actual SAME-G supported ambient collar author ACKed, source/compiler activity to be read from exact tasks. No full-cap/g protection/zero/relative block/DET/Casson/full original claim.",
-  "last_author_head": "6bc4e352d",
+  "current_direct_observation": {
+    "at": "2026-10-30T20:18:32.560255+00:00",
+    "mode": "FROZEN_BY_USER",
+    "observed_lean_lake_processes": [],
+    "app_internal_author_states": "Both final author tasks completed and writer released; review completed; root stopped with raw-only WIP",
+    "legacy_cli_hosts": [
+      {
+        "pid": 4068,
+        "process": "4068  4058 03-02:32:50 S    /Users/zeng/.vscode/extensions/openai.chatgpt-26.1021.22027-darwin-arm64/bin/macos-aarch64/codex",
+        "cwd": "p4068\nfcwd\nn/",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 9355,
+        "process": "9355  9354 15:17:04 S    /Users/zeng/Library/Application Support/Claude/claude-code/2.1.309/5af865b9901c/claude.app/Contents/MacOS/claude",
+        "cwd": "p9355\nfcwd\nn/Users/zeng/Library/Application Support/Claude/scratch-workspaces/1e363ddd-5f60-476f-bf20-f5ad038e4cda/857eb600-6054-4e62-af5f-bc7890cd12d4/scratch-2026-10-30-6a7b5b",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 9388,
+        "process": "9388  9373 15:17:02 S    /Users/zeng/.cache/uv/archive-v0/vqHGjVQRsKfOY7cu/bin/python",
+        "cwd": "p9388\nfcwd\nn/Users/zeng/Library/Application Support/Claude/scratch-workspaces/1e363ddd-5f60-476f-bf20-f5ad038e4cda/857eb600-6054-4e62-af5f-bc7890cd12d4/scratch-2026-10-30-6a7b5b",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      },
+      {
+        "pid": 93622,
+        "process": "93622 93128 05:03:41 S    /Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex",
+        "cwd": "p93622\nfcwd\nn/Users/zeng",
+        "classification": "PRESERVED_EXISTING_HOST_NOT_EVIDENCE_OF_ACTIVE_PROOF"
+      }
+    ],
+    "automation_deepseek_persisted_status": "PAUSED",
+    "legacy_launchd": "Existing disabled/unloaded status preserved, not restarted",
+    "no_author_session_killed": true,
+    "no_new_model_started": true,
+    "original_theorem_complete": false
+  },
+  "last_author_head": "86879b35ec17b9db709f6777d9488f05747bfe30",
   "last_author_completed_at": "2026-10-29T05:25:34.372886+00:00",
   "current_generic_K_isotopy_proof": "32f76d1c17fd77c7e3664a3c7411b53feac3e481",
   "current_generic_K_isotopy_receipt": "research/git_codex/actual_original_full_foot_product_isotopy/build/FootProductIsotopyMain-001.json",
@@ -4464,7 +4512,7 @@
     "common_reflection": "e8f7e182d"
   },
   "current_root_task": null,
-  "current_root_scope": "research/git_codex/actual_original_annular_marked_collar",
+  "current_root_scope": null,
   "observed_at": "2026-10-30T03:02:57.317712+00:00",
   "current_canonical_bounded_compiler_repair": {
     "status": "RESOLVED_AND_ACCEPTED",
@@ -4516,7 +4564,7 @@
     }
   ],
   "last_independent_scoped_review": "0f56e4c5d2875d5a4e9334860071cece062166aa",
-  "last_source_integration": "d891782f5f9ab172bb027c40cdf082ba6fe75380",
+  "last_source_integration": "adef60ad1baf0d213d91ff41201e0b220ccfe773",
   "source_integration": "d891782f5f9ab172bb027c40cdf082ba6fe75380",
   "author_validation": "49finalZERO;ALL284/std3;closure99940;23suppliers/9exactraws",
   "independent_review": "PENDING_MODEL_CAPACITY_NO_PASS",
@@ -4539,5 +4587,16 @@
     "automation_status": "PAUSED",
     "next_action": "WAIT_FOR_NEW_EXPLICIT_HUMAN_RESUMPTION"
   },
-  "last_completed_supported_coordinate": "02f64a5c16293a105101821b6cb977eea14e002d"
+  "last_completed_supported_coordinate": "02f64a5c16293a105101821b6cb977eea14e002d",
+  "freeze_20261031": {
+    "at": "2026-10-30T20:14:43.853392+00:00",
+    "automation_persisted_status": "PAUSED",
+    "last_two_author_tasks": "COMPLETE_WRITER_RELEASED",
+    "root_protected_task": "RAW_COMPILED_UNPROVED_NO_PRODUCER",
+    "source": "adef60ad1baf0d213d91ff41201e0b220ccfe773",
+    "new_modules": 49,
+    "independent_scoped": 21,
+    "review_pending": 28,
+    "current_proof_pids": []
+  }
 }

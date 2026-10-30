@@ -1,3 +1,11 @@
+# FROZEN BY USER — 2026-10-31
+
+用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+
+最后已派两个内部作者任务已完成并释放；根保护任务只有已编译raw，producer未证，按WIP冻结。原定理UNPROVED。整体主观54.4%→56.2%；新49最终模块中21限定独立PASS、后28待独审。已有旧检查点完整保留。自动deepseek已核实PAUSED；旧CLI/launchd队列保持HELD；没有Lean编译器在运行。不要把空闲Desktop/CLI宿主PID算作活跃证明。
+
+---
+
 # ACTIVE full original 4D TOPOLOGICAL Poincare goal - 2026-10-31
 
 Latest explicit user set goal ACTIVE and requests full original sorry-free Lean formalization. Prior frozen checkpoints unchanged, old external queues/launchd not auto-revived, old app heartbeat remains PAUSED while foreground goal continues. This is not project completion or another pause.
