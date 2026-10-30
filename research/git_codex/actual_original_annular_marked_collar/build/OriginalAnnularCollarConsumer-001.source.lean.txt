@@ -1,0 +1,20 @@
+import OriginalAnnularCollarMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalAnnularMarkedCollar
+
+theorem originalAnnularMarkedCollarFromReadyTarget_holds : originalAnnularMarkedCollarFromReadyTarget :=
+  originalAnnularMarkedCollarFromReady_of_annular ActualSameGAnnularJetRoom.sameGAnnularJetRoomTarget_holds
+
+theorem originalAnnularMarkedCollarPairTarget_holds : originalAnnularMarkedCollarPairTarget :=
+  originalAnnularMarkedCollarPair_of_annular ActualSameGAnnularJetRoom.sameGAnnularJetRoomTarget_holds
+
+theorem originalAnnularMarkedCollarForgetTarget_holds : originalAnnularMarkedCollarForgetTarget :=
+  originalAnnularMarkedCollarForget
+
+theorem originalAnnularMarkedCollarPairForgetTarget_holds : originalAnnularMarkedCollarPairForgetTarget :=
+  originalAnnularMarkedCollarPairForget
+
+end Poincare4D.ActualOriginalAnnularMarkedCollar
+#print axioms Poincare4D.ActualOriginalAnnularMarkedCollar.originalAnnularMarkedCollarPairTarget_holds
