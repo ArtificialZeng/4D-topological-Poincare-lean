@@ -1,0 +1,185 @@
+{
+  "schema": "freedman4d/bounded-next-mathematical-spec/v1",
+  "checked_at": "2026-10-30T18:43:18.975255+00:00",
+  "agent": "marked_frontier_spec_20261031",
+  "task_id": "CX-ACTUAL-MARKED-FRONTIER-SPEC-20261031",
+  "dependency_author_proof": "0900a3e2ef661d5d15ac45e3b1813a9706f9cf21",
+  "status": "PRECISE_NEXT_SPEC_AND_INVALID_SHORTCUT_DIAGNOSIS",
+  "actual_ack_sent": true,
+  "new_lean_proof": false,
+  "new_lean_compile": false,
+  "independent_full_math_acceptance": false,
+  "write_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_frontier_next_spec_20261031",
+  "only_outputs": [
+    "REPORT.md",
+    "REPORT.json"
+  ],
+  "prior_frozen_checkpoints_changed": false,
+  "foreign_proof_files_changed": false,
+  "git_commit_performed": false,
+  "naive_fixed_cut_Gamma_identity": {
+    "derivable": false,
+    "diagnostic": "Actual Xi has only open-axis fixation and full nonlinear equality, not first-coordinate unit norm away from zero. Local smooth shear Xi(z,w)=(z+epsilon*w,w), cap(z)=(z,0), G=id shows fixed-cut containment can fail even with A=id; no machine-checked counterexample to original theorem claimed."
+  },
+  "recommended_new_generic_target": {
+    "author_scope_registered_by_parent": "actual_annular_normal_jet_isotopy",
+    "inputs": [
+      "f smooth on OPEN O times ball0rho",
+      "f(z,0)=(z,0) for EVERY z in OPEN O",
+      "full Df(z,0) invertible on O",
+      "compact S subset O",
+      "open caller V containing axisS"
+    ],
+    "actual_normal_block": "A_f(z)=snd.comp(Df(z,0).comp inr)",
+    "actual_shear_block": "B_f(z)=fst.comp(Df(z,0).comp inr)",
+    "explicit_start": "J_f(z,w)=(z,A_f(z)w)",
+    "explicit_family": "Psi_f(t,p)=(1-t)smul J_f(p)+t smul f(p)",
+    "derivative": "D Psi_f(t)(z,0)(u,v)=(u+t smul B_f(z)v,A_f(z)v)",
+    "normal_block_invertibility": "DERIVED_OUTPUT_FROM_FULL_TRIANGULAR_JET_NOT_SUCCESS_INPUT",
+    "normal_smoothness": "DERIVED_FROM_OPEN_PRODUCT_SMOOTH_FDERIV",
+    "normal_inverse_smoothness": "DERIVED_USING_ACTUAL_MAP_INVERSE_AT_INVERTIBLE_OPERATORS",
+    "real_room_output": "ActualUniformZeroFamilyRoom.UniformZeroFamilyRoom Psi_f O rho S V",
+    "loop_nullhomotopy_assumed": false,
+    "all_real_time_zero_jets_invertible": true,
+    "global_interpolation_diffeomorphism_asserted": false,
+    "reuses_existing_uniform_IFT": true
+  },
+  "actual_instantiation": {
+    "f": "overlap.coordinates",
+    "O": "markedBoundaryAnnulus overlap.placed.placed.child.delta",
+    "rho": "overlap.placed.placed.child.radius",
+    "S": "sphere0 1",
+    "V": "overlap.tube.base times ball0 overlap.tube.radius",
+    "open_axis_supplier": "SameGMarkedOverlap.zero plus coordinates_source on entire OPEN annulus product",
+    "physical_U_requires_retained": "hfree:G.jets.free.H=G.H supplied internally by original normalization, because tube.H is sameGDiskFamily.H",
+    "physical_endpoint": "G.H(Psi_1(z,w))=Gamma(z,w), G.H(Psi_0(z,w))=G.H(z,A_f(z)w)",
+    "normal_boundary_comparison_next": "A_f(theta)=(NormalizedMarkedComparison.transition theta).symm, by actual inverse chain rule; then A_f(theta)1 is actual reading",
+    "original_same_witness_required": true
+  },
+  "remaining_after_generic_and_actual_family": [
+    "The normal disk is generally sent to an ellipse; whole round-fibre normalization retaining loop class is still real geometry",
+    "Ambient compactly supported extension requires actual spacetime partial chart and fixed-set reflection/track/support; not supplied merely by local embedding family",
+    "Exact actual relative marked-block identification must transport the moved cut/parameters rather than rename the old cut",
+    "Actual prescribed framing zero / allowed same-object repair is not proved",
+    "Relative Euler/native signed push-off accounting, embedded Whitney/DET, infinite Casson shrinking/standardness, actual handle cancellation and same-W proper product remain unproved"
+  ],
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapTarget.lean",
+      "sha256": "fe99a374843ee101164f529748e3c429139e3b6d8332aec1e686e3f66330caf0",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapMain.lean",
+      "sha256": "6025dc3ff3617af5f6a875999ef0661a3ea3e0a3f26ff83e2fafb76b9e95b208",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGBoundaryTubeChartCore.lean",
+      "sha256": "f8d24fc43019dfdab4903a50a16ae1dff7335c11c7b42ef9d7ddf890c702d4b5",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapRoomCore.lean",
+      "sha256": "ebfd792e0f8f5bd324da8aa0dc9c3ba9981f80bae67b5cf49b5ca6f23dcf843b",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusTarget.lean",
+      "sha256": "a0ba38d03e2d74f6542c839decca95bac1ddf44e1af34a975a2ecc01435943ab",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_isolation/source/MarkedBoundaryIsolationTarget.lean",
+      "sha256": "5df1f1fc40cf59b6dea75f92894744390f416e14120ebe93a065e5b8ef61c939",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_placement/source/MarkedBoundaryPlacementTarget.lean",
+      "sha256": "bc46b2b5bf6161cea0eb8f4a4472d681df4f98833e276bc95907686a7568e669",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_normal_tubes/source/ResidualNormalTubeTarget.lean",
+      "sha256": "c9059f6d1df713061717cc727b9f02cdbe4295cc8c8a9056450f59da59bf8f2e",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/NormalizedMarkedComparisonTarget.lean",
+      "sha256": "2c547882601663eaa511b65d4921ccb6fefef4bb718316098af166d82e7d41e1",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedComparisonNormalCore.lean",
+      "sha256": "9d5f9946d50c4a12c353cda87325ddc7f68879bc150c7c77ef6be30e82e5b038",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_product_isotopy/source/FootIsotopyTarget.lean",
+      "sha256": "6153764e61de71aa51abc5ff60561bd5a5f3329fba438eed14f13ffd30f3892b",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalJetCore.lean",
+      "sha256": "98a86276e78452cdf45d68b0e57d6bbb165cbf28f53d419a65e7be5d8d92eb01",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_full_foot_normal_linearization/source/NativeNormalSmoothCore.lean",
+      "sha256": "a243cb3000f709e99cb94298344611f38eee3a06265ca1892a852e7287bc15fe",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_uniform_zero_family_room/source/ZeroFamilyRoomTarget.lean",
+      "sha256": "8c0aa091e17f7c5e2b1efa3236340338d6fc90d89999c595f1d299027d4c5ff4",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_uniform_zero_family_room/source/ZeroFamilyRoomCore.lean",
+      "sha256": "bdb72c762bf9e9397f19d76657ac5cebf99f081ebd7182367f5940f19b917fcd",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_unit_whole_cut_assembly/source/OriginalUnitWholeCutTarget.lean",
+      "sha256": "2b900bffb8c43dfdf01ee60d3c05e9bf2696d2190fb39de2c509ebfdefa32462",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_reembedding_contract/source/ReembeddingCoreTarget.lean",
+      "sha256": "3e9f9c1b2610476f6792ea002b3f8e6d86355a2903b8eaea8042baf2fb251e58",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_kinky_block_mapping_cylinder/source/KinkyBlockCylinderTarget.lean",
+      "sha256": "dba78cc493e868439f22657bbebefaa89263a1fae6a9850e2383dd14b5f1302f",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_whole_outer_mark/source/UnitCapOuterTarget.lean",
+      "sha256": "69bc524a6f76d6598f2f99815332d4c82d31231191ea1bb90f8e218e585a3aa5",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Diffeomorph/CompactLocalIsotopy.lean",
+      "sha256": "14dbf3d68325f5af439ef2fd1e5e2e4545db9c56e469c2baab581e53f3370844",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Calculus/ContDiff/Operations.lean",
+      "sha256": "295a9046dc10940e75f63cab7cd2d14f6b2b76c00b96821e5e5840941abcabfd",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/FiniteOuterTorusTwist.lean",
+      "sha256": "f85201f16ee9a3425a561c88f01b2689b722cd0baa8002300f500cb1d75fbd45",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    },
+    {
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/Poincare4D/FiniteCorrectedOuterMark.lean",
+      "sha256": "8ae0493e990f10491274320f73e159c322aa349a8915bcd3420c85394d826bc9",
+      "evidence": "READ_SOURCE_NOT_FRESH_COMPILE"
+    }
+  ],
+  "report_sha256": "2b49f9fc9cc48b0868dcc3729dfa38a57ecadecb2e85f8859f4accdff71ac8e2",
+  "original_poincare_complete": false
+}

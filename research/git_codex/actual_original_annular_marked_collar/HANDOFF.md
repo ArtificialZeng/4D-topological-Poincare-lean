@@ -1,0 +1,3 @@
+# Actual original annular marked-collar handoff
+
+Proof4e661bfb709ee94593c760540384a1b4abe61644; independent scoped PASS0816f60f489b5d459e6fd1569f375ac3cc414d50. Exact original-only Pair supplies actual SAME-G physical isotopy to prescribed Gamma, retaining SAME old witnesses/U/all whole-outer cut callbacks and possibly nonzero GL2 loop. Incremental21sourceZERO/ALL173/std3; full original closure100037/10supplier/4raws. No round-fibre/ambient extension/zero framing/relative block/DET/Casson/cancellation/full-original claim. See latest active integration/coord/resumptions/20261031/CURRENT.md; original frozen checkpoint untouched.

@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_annular_jet_room/source/SameGAnnularJetCore.lean:35:89: error: Invalid field notation: Identifier or numeral expected
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_annular_jet_room/source/SameGAnnularJetCore.lean:30:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+z : ℂ
+hz : z ∈ markedBoundaryAnnulus Dov.placed.placed.child.delta
+hp : (z, 0) ∈ Dov.coordinates.source
+⊢ (fderiv ℝ ↑Dov.coordinates.toPartialEquiv (z, 0)).IsInvertible
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_annular_jet_room/source/SameGAnnularJetCore.lean:81:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (ℝ × ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ℝ × ℂ × ℂ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ × ℂ × ℂ) (ℝ × ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf (ℝ × ℂ × ℂ)) (EuclideanSpace ℝ (Fin 4)) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4) (instTopologicalSpaceEuclideanHalfSpace 4) JFour X inst✝³
+    inst✝¹ ∞ (G.H ∘ annularJetFamily ↑Dov.coordinates.toPartialEquiv)
+    (J.room.time ×ˢ J.room.base ×ˢ ball 0 J.room.radius)
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (ℝ × ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ℝ × ℂ × ℂ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℝ × ℂ × ℂ) (ℝ × ℂ × ℂ) instTopologicalSpaceProd
+    (chartedSpaceSelf (ℝ × ℂ × ℂ)) (EuclideanSpace ℝ (Fin 4)) (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) (EuclideanHalfSpace 4) (instTopologicalSpaceEuclideanHalfSpace 4) JFour X inst✝³
+    inst✝¹ ∞ (fun q => G.H (annularJetFamily (↑Dov.coordinates.toPartialEquiv) q))
+    (J.room.time ×ˢ J.room.base ×ˢ ball 0 J.room.radius)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_annular_jet_room/source/SameGAnnularJetCore.lean:103:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  annularJetFamily ↑Dov.coordinates.toPartialEquiv (t, z, 0)
+in the target expression
+  ((fun p => annularJetFamily ↑Dov.coordinates.toPartialEquiv (t, p)) (z, 0)).1 ∈ Dov.tube.base
+
+case refine_4
+hGeneric : annularNormalJetTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+hfree : G.jets.free.H = G.H
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+J :
+  AnnularNormalJetData (↑Dov.coordinates.toPartialEquiv) (markedBoundaryAnnulus Dov.placed.placed.child.delta)
+    Dov.placed.placed.child.radius (sphere 0 1) (Dov.tube.base ×ˢ ball 0 Dov.tube.radius)
+t : ℝ
+ht : t ∈ J.room.time
+z : ℂ
+hz : z ∈ J.room.base
+hzTube : ((fun p => annularJetFamily ↑Dov.coordinates.toPartialEquiv (t, p)) (z, 0)).1 ∈ Dov.tube.base
+⊢ G.H (z, 0) = cap z
+'Poincare4D.ActualSameGAnnularJetRoom.sameGAnnularJetRoom_of_annular' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

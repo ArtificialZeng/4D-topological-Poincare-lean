@@ -1,0 +1,22 @@
+import UnitCapOuterCore
+import OriginalUnitWholeOuterMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualUnitCapWholeOuterMark
+open ActualOriginalUnitWholeOuterAssembly
+
+theorem originalUnitWholeOuterFromReadyTarget_holds : originalUnitWholeOuterFromReadyTarget :=
+  originalUnitWholeOuterFromReady_of_inside unitWholeOuterInsideOpenTarget_holds
+
+theorem originalUnitWholeOuterPairTarget_holds : originalUnitWholeOuterPairTarget :=
+  originalUnitWholeOuterPair_of_inside unitWholeOuterInsideOpenTarget_holds
+
+theorem originalUnitWholeOuterForgetTarget_holds : originalUnitWholeOuterForgetTarget :=
+  originalUnitWholeOuterForget
+
+theorem originalUnitWholeOuterPairForgetTarget_holds : originalUnitWholeOuterPairForgetTarget :=
+  originalUnitWholeOuterPairForget
+
+end Poincare4D.ActualUnitCapWholeOuterMark
+#print axioms Poincare4D.ActualUnitCapWholeOuterMark.originalUnitWholeOuterPairTarget_holds
