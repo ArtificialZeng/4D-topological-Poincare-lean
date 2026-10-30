@@ -52,8 +52,9 @@ modules ZERO warnings, official Lean4.35 source-bound receipts; failed attempts
 retained and excluded from accepted final module list. Finite240s/8GiB/8M guards
 unchanged; explicit prior aliases/cache providers retained. Full source/receipt/
 snapshot/log/environment/wrapper/object and fixed raw/provider binding is in
-FULL_OVERLAP_VERIFICATION.json. Independent scoped fixed original review pending
-at this proof checkpoint; earlier generic review substantively passed.
+FULL_OVERLAP_VERIFICATION.json. Independent scoped fixed original review PASS_WITH_SCOPE
+58d32b50fb7d2318fb2585de7475a2078a770817, no substantive defect. The review
+accepts this exact original nonlinear consumer, not the whole original theorem.
 
 These counts include generated definitions/projections and are NOT a theorem
 count or percent completion of original Poincare. Last whole-project estimate
