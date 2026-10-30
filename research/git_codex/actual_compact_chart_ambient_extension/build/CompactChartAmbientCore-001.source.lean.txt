@@ -1,0 +1,95 @@
+import CompactChartAmbientTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualCompactChartAmbientExtension
+open Set Function Filter Metric Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion
+
+/-- Public set-complement API exposes the coordinate invariance needed by
+the actual consumer. The native extension/gluing theorem is reused unchanged. -/
+theorem coordinate_preserves_carrier {Y : Type} {f : Y → Y}
+    (hinj : Injective f) {K V : Set Y} (hKV : K⊆V)
+    (hfix : ∀ p,p∉K → f p=p) : MapsTo f V V := by
+  have hsurj : SurjOn f Vᶜ Vᶜ := by
+    intro p hp
+    exact ⟨p,hp,hfix p (fun h => hp (hKV h))⟩
+  simpa only [compl_compl] using hsurj.mapsTo_compl hinj
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+variable (e : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞)
+  (Phi : ℝ → ((ℂ × ℂ) ≃ₘ[ℝ] (ℂ × ℂ)))
+
+/-- Exact all-source-parameter equation from the EXISTING explicit extension. -/
+theorem explicit_extension_conjugate (t : ℝ) (p : ℂ × ℂ) (hp : p∈e.source) :
+    OpenPartialHomeomorph.extendById e.symm.toOpenPartialHomeomorph (Phi t) (e p)=e (Phi t p) := by
+  change (if e p∈e.target then e (Phi t (e.symm (e p))) else e p)=e (Phi t p)
+  rw [if_pos (e.map_source hp),e.toPartialEquiv.left_inv hp]
+
+theorem explicit_extension_inverse_conjugate (t : ℝ) (p : ℂ × ℂ) (hp : p∈e.source) :
+    OpenPartialHomeomorph.extendById e.symm.toOpenPartialHomeomorph (Phi t).symm (e p)=
+      e ((Phi t).symm p) := by
+  change (if e p∈e.target then e ((Phi t).symm (e.symm (e p))) else e p)=e ((Phi t).symm p)
+  rw [if_pos (e.map_source hp),e.toPartialEquiv.left_inv hp]
+
+theorem explicit_extension_initial
+    (hPhi0 : Phi 0=Diffeomorph.refl 𝓘(ℝ,ℂ × ℂ) (ℂ × ℂ) ∞) (x : X) :
+    OpenPartialHomeomorph.extendById e.symm.toOpenPartialHomeomorph (Phi 0) x=x := by
+  rw [hPhi0]
+  change (if x∈e.target then e (e.symm x) else x)=x
+  split_ifs with hx
+  · exact e.toPartialEquiv.right_inv hx
+  · rfl
+
+/-- Only the already proved joint smooth partial-chart extension theorem is
+invoked here. No chart-frontier or smooth gluing argument is duplicated. -/
+theorem compactChartAmbientExtensionTarget_holds : compactChartAmbientExtensionTarget := by
+  intro X _ _ _ _ e Phi hPhi hPhiInv hPhi0 K hK hKs hFix U hKU
+  have hPhiM : ContMDiff ((𝓘(ℝ,ℝ)).prod ICoord) ICoord ∞
+      (fun q : ℝ × (ℂ × ℂ) => Phi q.1 q.2) := hPhi.contMDiff
+  have hPhiIM : ContMDiff ((𝓘(ℝ,ℝ)).prod ICoord) ICoord ∞
+      (fun q : ℝ × (ℂ × ℂ) => (Phi q.1).symm q.2) := hPhiInv.contMDiff
+  obtain ⟨H,hH,hHI,hFormula,hImageCompact,hImageTarget,hOutside⟩ :=
+    e.exists_diffeomorph_family_extension Phi hPhiM hPhiIM hK hKs
+      (fun t p hp => (hFix t p hp).1)
+  have hConj : ∀ t p,p∈e.source → H t (e p)=e (Phi t p) := by
+    intro t p hp
+    rw [(hFormula t (e p)).1]
+    exact explicit_extension_conjugate e Phi t p hp
+  refine ⟨{
+    H := H
+    joint_forward := hH
+    joint_inverse := hHI
+    initial := ?_
+    coordinate_source := fun t => coordinate_preserves_carrier (Phi t).injective hKs
+      (fun p hp => (hFix t p hp).1)
+    coordinate_inverse_source := fun t => coordinate_preserves_carrier (Phi t).symm.injective hKs
+      (fun p hp => (hFix t p hp).2)
+    coordinate_K := fun t => coordinate_preserves_carrier (Phi t).injective (Subset.refl K)
+      (fun p hp => (hFix t p hp).1)
+    coordinate_inverse_K := fun t => coordinate_preserves_carrier (Phi t).symm.injective (Subset.refl K)
+      (fun p hp => (hFix t p hp).2)
+    chart_formula := fun t x => (hFormula t x).1
+    inverse_chart_formula := fun t x => (hFormula t x).2
+    conjugate := hConj
+    conjugate_inverse := ?_
+    fixed_coordinate := ?_
+    support_compact := hImageCompact
+    support_closed := hImageCompact.isClosed
+    support_in_U := hKU
+    outside_support := hOutside }⟩
+  · apply Diffeomorph.ext
+    intro x
+    rw [(hFormula 0 x).1]
+    exact explicit_extension_initial e Phi hPhi0 x
+  · intro t p hp
+    rw [(hFormula t (e p)).2]
+    exact explicit_extension_inverse_conjugate e Phi t p hp
+  · intro t p hp hfixed
+    rw [hConj t p hp,hfixed]
+
+end Poincare4D.ActualCompactChartAmbientExtension
+#print axioms Poincare4D.ActualCompactChartAmbientExtension.compactChartAmbientExtensionTarget_holds

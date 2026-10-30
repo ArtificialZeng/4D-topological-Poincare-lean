@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_ambient_extension/source/CompactChartAmbientCore.lean:31:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_ambient_extension/source/CompactChartAmbientCore.lean:31:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (↑e.toPartialEquiv p)
+in the target expression
+  ↑e.toPartialEquiv ((Phi t) (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p))) = ↑e.toPartialEquiv ((Phi t) p)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+e : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+Phi : ℝ → (ℂ × ℂ) ≃ₘ[ℝ] ℂ × ℂ
+t : ℝ
+p : ℂ × ℂ
+hp : p ∈ e.source
+⊢ ↑e.toPartialEquiv ((Phi t) (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p))) = ↑e.toPartialEquiv ((Phi t) p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_ambient_extension/source/CompactChartAmbientCore.lean:38:6: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_ambient_extension/source/CompactChartAmbientCore.lean:38:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.symm (↑e.toPartialEquiv p)
+in the target expression
+  ↑e.toPartialEquiv ((Phi t).symm (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p))) = ↑e.toPartialEquiv ((Phi t).symm p)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+e : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+Phi : ℝ → (ℂ × ℂ) ≃ₘ[ℝ] ℂ × ℂ
+t : ℝ
+p : ℂ × ℂ
+hp : p ∈ e.source
+⊢ ↑e.toPartialEquiv ((Phi t).symm (↑e.symm.toPartialEquiv (↑e.toPartialEquiv p))) = ↑e.toPartialEquiv ((Phi t).symm p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_ambient_extension/source/CompactChartAmbientCore.lean:40:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactChartAmbientExtension.explicit_extension_initial`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
