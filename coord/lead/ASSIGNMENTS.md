@@ -1,3 +1,11 @@
+# ACTIVE explicit user-goal resumption - 2026-10-31
+
+User explicitly set the goal active and requested continued full original sorry-free4D topological Poincare formalization. This supersedes the previous operational freeze prospectively; immutable frozen checkpoints remain unchanged.
+
+Root: CX-UNIT-CAP-WHOLE-OUTER-MARK, actual_unit_cap_whole_outer_mark. Independent review and precise marked-frontier spec have separate nonconflicting report scopes. Verify actual ACK/PID/source, do not treat dispatch as execution. No old READY/CLI/DS/Claude queues are revived. App heartbeat remains PAUSED; active goal/foreground continuation is current runtime. Full original theorem UNPROVED.
+
+---
+
 # FROZEN BY HUMAN - 2026-10-30
 
 The latest human instruction requests checkpoint and freeze. The final current task is AUTHOR COMPLETE: proof0900a3e2e, handoff84e3a95ad, source candidated891782f5. Final49ZERO/ALL284/std3/closure99940/23suppliers/9literalraws. Newest independent milestone review remains PENDING_MODEL_CAPACITY, not PASS. Original full topological Poincare UNPROVED.
