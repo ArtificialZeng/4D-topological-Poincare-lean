@@ -1,0 +1,22 @@
+import SameGMarkedOverlapMain
+import OriginalBoundaryNonlinearMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalMarkedBoundaryNonlinearOverlap
+open ActualOriginalBoundaryNonlinearAssembly
+
+theorem originalBoundaryNonlinearFromReadyTarget_holds : originalBoundaryNonlinearFromReadyTarget :=
+  originalBoundaryNonlinearFromReady_of_overlap sameGMarkedOverlapTarget_holds
+
+theorem originalBoundaryNonlinearPairTarget_holds : originalBoundaryNonlinearPairTarget :=
+  originalBoundaryNonlinearPair_of_overlap sameGMarkedOverlapTarget_holds
+
+theorem originalBoundaryNonlinearForgetTarget_holds : originalBoundaryNonlinearForgetTarget :=
+  originalBoundaryNonlinearForget
+
+theorem originalBoundaryNonlinearPairForgetTarget_holds : originalBoundaryNonlinearPairForgetTarget :=
+  originalBoundaryNonlinearPairForget
+
+end Poincare4D.ActualOriginalMarkedBoundaryNonlinearOverlap
+#print axioms Poincare4D.ActualOriginalMarkedBoundaryNonlinearOverlap.originalBoundaryNonlinearPairTarget_holds
