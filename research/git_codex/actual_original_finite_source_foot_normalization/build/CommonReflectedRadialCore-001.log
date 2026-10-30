@@ -1,0 +1,169 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:16:23: error: Type mismatch
+  Continuous.smul continuous_const continuous_id
+has type
+  Continuous[?m.59, ?m.59] ((fun x => ?m.47) • id)
+but is expected to have type
+  Continuous fun z => s⁻¹ • z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:20:2: error: 'change' tactic failed, pattern
+  ‖s • z‖ = s * ‖z‖
+is not definitionally equal to target
+  ‖(commonScale s hs) z‖ = s * ‖z‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:77:18: error: unexpected token '*'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:68:4: error: 'change' tactic failed, pattern
+  T (s • star z) = star (T (s • z))
+is not definitionally equal to target
+  ψ (star z) = star (ψ z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:73:6: error: Tactic `rfl` failed: The left-hand side
+  L z
+is not definitionally equal to the right-hand side
+  (B / b) • z
+
+r a : ℝ
+hr : 0 < r
+hra : r / 2 < a
+b : ℝ := r / 2
+B : ℝ := 1 / 8
+A : ℝ := 1 / 4
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+s : ℝ := scale b B
+k : ℝ := TwoRadiusRadial.slope b a B A
+hs : 0 < s
+hk : 0 < k
+ha : 0 < a
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B k z
+_hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / k) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + k * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := commonScale s hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+χ : ℂ ≃ₜ ℂ := Complex.conjCLE.toHomeomorph.trans ψ
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+hχnorm : ∀ (z : ℂ), ‖χ z‖ = outputRadius b a B A ‖z‖
+hconjψ : ∀ (z : ℂ), ψ (star z) = star (ψ z)
+z : ℂ
+hz : ‖z‖ ≤ b
+⊢ L z = (B / b) • z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:77:15: error: Application type mismatch: The argument
+  B
+has type
+  ℝ
+but is expected to have type
+  Graph ?m.358 ?m.359
+in the application
+  Graph.IsSpanningSubgraph B
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:76:54: error: unsolved goals
+case hsa
+r a : ℝ
+hr : 0 < r
+hra : r / 2 < a
+b : ℝ := r / 2
+B : ℝ := 1 / 8
+A : ℝ := 1 / 4
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+s : ℝ := scale b B
+k : ℝ := TwoRadiusRadial.slope b a B A
+hs : 0 < s
+hk : 0 < k
+ha : 0 < a
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B k z
+_hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / k) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + k * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := commonScale s hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+χ : ℂ ≃ₜ ℂ := Complex.conjCLE.toHomeomorph.trans ψ
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+hχnorm : ∀ (z : ℂ), ‖χ z‖ = outputRadius b a B A ‖z‖
+hconjψ : ∀ (z : ℂ), ψ (star z) = star (ψ z)
+hInner : ∀ (z : ℂ), ‖z‖ ≤ b → ψ z = (B / b) • z
+z : ℂ
+hz : ‖z‖ = a
+⊢ sorry ≤s sorry
+
+r a : ℝ
+hr : 0 < r
+hra : r / 2 < a
+b : ℝ := r / 2
+B : ℝ := 1 / 8
+A : ℝ := 1 / 4
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+s : ℝ := scale b B
+k : ℝ := TwoRadiusRadial.slope b a B A
+hs : 0 < s
+hk : 0 < k
+ha : 0 < a
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B k z
+_hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / k) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + k * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := commonScale s hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+χ : ℂ ≃ₜ ℂ := Complex.conjCLE.toHomeomorph.trans ψ
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+hχnorm : ∀ (z : ℂ), ‖χ z‖ = outputRadius b a B A ‖z‖
+hconjψ : ∀ (z : ℂ), ψ (star z) = star (ψ z)
+hInner : ∀ (z : ℂ), ‖z‖ ≤ b → ψ z = (B / b) • z
+z : ℂ
+hz : ‖z‖ = a
+hsa : sorry ≤s sorry
+⊢ ψ z = (A / a) • z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_source_foot_normalization/source/CommonReflectedRadialCore.lean:38:75: error: unsolved goals
+r a : ℝ
+hr : 0 < r
+hra : r / 2 < a
+b : ℝ := r / 2
+B : ℝ := 1 / 8
+A : ℝ := 1 / 4
+hb : 0 < b
+hba : b < a
+hB : 0 < B
+hBA : B < A
+s : ℝ := scale b B
+k : ℝ := TwoRadiusRadial.slope b a B A
+hs : 0 < s
+hk : 0 < k
+ha : 0 < a
+T : ℂ ≃ₜ ℂ
+hTmap : ∀ (z : ℂ), T z = RadialThreshold.thresholdMap B k z
+_hTinv : ∀ (z : ℂ), T.symm z = RadialThreshold.thresholdMap B (1 / k) z
+hfix : ∀ (z : ℂ), ‖z‖ ≤ B → T z = z
+hout : ∀ (z : ℂ), B ≤ ‖z‖ → ‖T z‖ = B + k * (‖z‖ - B)
+hzero : T 0 = 0
+hconj : ∀ (z : ℂ), T (star z) = star (T z)
+L : ℂ ≃ₜ ℂ := commonScale s hs
+ψ : ℂ ≃ₜ ℂ := L.trans T
+χ : ℂ ≃ₜ ℂ := Complex.conjCLE.toHomeomorph.trans ψ
+hnorm : ∀ (z : ℂ), ‖ψ z‖ = outputRadius b a B A ‖z‖
+hχnorm : ∀ (z : ℂ), ‖χ z‖ = outputRadius b a B A ‖z‖
+hconjψ : ∀ (z : ℂ), ψ (star z) = star (ψ z)
+hInner : ∀ (z : ℂ), ‖z‖ ≤ b → ψ z = (B / b) • z
+hOuter : ∀ (z : ℂ), ‖z‖ = a → ψ z = (A / a) • z
+⊢ ∃ χ,
+    χ 0 = 0 ∧
+      ⇑χ '' closedBall 0 a = closedBall 0 GlobalSelfPlumbing.portRadius ∧
+        ⇑χ '' closedBall 0 (r / 2) = closedBall 0 GlobalSelfPlumbing.normalRadius ∧
+          (∀ (z : ℂ), χ (star z) = star (χ z)) ∧
+            (∀ (z : ℂ), ‖z‖ = a → χ z = (GlobalSelfPlumbing.portRadius / a) • star z) ∧
+              ∀ (z : ℂ), ‖z‖ ≤ r / 2 → χ z = (GlobalSelfPlumbing.normalRadius / (r / 2)) • star z
+'Poincare4D.ActualOriginalFiniteSourceFootNormalization.commonReflectedRadialTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
