@@ -1,0 +1,1 @@
+Exact isolated scope and producer are defined in ../CX-ORIGINAL-FINITE-SOURCE-FOOT-NORMALIZATION/TASK.md. User authorized fresh internal parallel proof; historical external queues held. Read current root raw, wait successful immutable freeze before supplier. Do not duplicate other scope or replace providers. No full theorem claim.

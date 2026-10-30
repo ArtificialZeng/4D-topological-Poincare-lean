@@ -1,3 +1,11 @@
+# FROZEN BY HUMAN - 2026-10-30
+
+The latest human instruction requests checkpoint and freeze. The final current task is AUTHOR COMPLETE: proof0900a3e2e, handoff84e3a95ad, source candidated891782f5. Final49ZERO/ALL284/std3/closure99940/23suppliers/9literalraws. Newest independent milestone review remains PENDING_MODEL_CAPACITY, not PASS. Original full topological Poincare UNPROVED.
+
+Start at coord/checkpoints/20261030-frozen/README.md, PROGRESS.md and NEXT_MODEL.md. Fixed-weight estimate51.5% (about52%) ->54.4% (about54%); deep Casson/DET/cancellation bins unchanged. Automation deepseek PAUSED via app tool; no active proof compiler/supervisor observed; legacy launchd/CLI queues remain HELD. Do not create/claim/dispatch/resume proof tasks, revive old READY/ACTIVE entries or start model calls without a NEW explicit human resume. All source/WIP/history/counters/permissions and prior immutable checkpoints preserved. Historical records below are not current assignments.
+
+---
+
 # Human resumed original-theorem work - 2026-10-29
 
 Current authority and precise proof route: coord/resumptions/20261029/CURRENT.md. Existing historical paused checkpoint is preserved. Current next proof task is CX-ORIGINAL-FIXED-SPHERE-MIXED-TRIPLES; prior stopped/READY tasks are historical, not automatic assignments. Continue exact scoped proofs, preserve all WIP and no-sorry standards. Five-minute app continuation is active; old launchd/CLI queues remain held.

@@ -1,3 +1,24 @@
+# FROZEN BY HUMAN - 2026-10-30
+
+The latest human instruction requests checkpoint and freeze. The final current task is AUTHOR COMPLETE: proof0900a3e2e, handoff84e3a95ad, source candidated891782f5. Final49ZERO/ALL284/std3/closure99940/23suppliers/9literalraws. Newest independent milestone review remains PENDING_MODEL_CAPACITY, not PASS. Original full topological Poincare UNPROVED.
+
+Start at coord/checkpoints/20261030-frozen/README.md, PROGRESS.md and NEXT_MODEL.md. Fixed-weight estimate51.5% (about52%) ->54.4% (about54%); deep Casson/DET/cancellation bins unchanged. Automation deepseek PAUSED via app tool; no active proof compiler/supervisor observed; legacy launchd/CLI queues remain HELD. Do not create/claim/dispatch/resume proof tasks, revive old READY/ACTIVE entries or start model calls without a NEW explicit human resume. All source/WIP/history/counters/permissions and prior immutable checkpoints preserved. Historical records below are not current assignments.
+
+---
+
+## 2026-10-30: actual original nonlinear overlap independently accepted; finite source feet active
+
+d6860f98a/e2f06b281, review58d32b50, source327be4254 COMPLETE.
+ALL77/std3/closure99614,12ZERO/19suppliers/5raws; original Pair onlyT/hT/w,
+SAME G-prime/whole nonlinear coordinates/full ledger/U/cuts retained.
+Root direct next finiteSourceFoot raw compiling, exact disjoint finite planar
+motion and actual G/outside assembly fresh ACKs; no historical K_t writer revival.
+Whole closed-foot parameters and consistent reversing boundary essential.
+No prescribedWhitney/zero/relativeblock/DET/Casson/cancellation/fullPoincare claim.
+Full theorem UNPROVED, fixed estimate52% unchanged. Latest CURRENT/TASK controls.
+
+---
+
 # 2026-10-30 actual assignments
 
 Root placement f560e2570 FULL author-compiled/source-integrated. ALL52/std3/closure99572,

@@ -1,3 +1,11 @@
+# FROZEN BY HUMAN - 2026-10-30
+
+The latest human instruction requests checkpoint and freeze. The final current task is AUTHOR COMPLETE: proof0900a3e2e, handoff84e3a95ad, source candidated891782f5. Final49ZERO/ALL284/std3/closure99940/23suppliers/9literalraws. Newest independent milestone review remains PENDING_MODEL_CAPACITY, not PASS. Original full topological Poincare UNPROVED.
+
+Start at coord/checkpoints/20261030-frozen/README.md, PROGRESS.md and NEXT_MODEL.md. Fixed-weight estimate51.5% (about52%) ->54.4% (about54%); deep Casson/DET/cancellation bins unchanged. Automation deepseek PAUSED via app tool; no active proof compiler/supervisor observed; legacy launchd/CLI queues remain HELD. Do not create/claim/dispatch/resume proof tasks, revive old READY/ACTIVE entries or start model calls without a NEW explicit human resume. All source/WIP/history/counters/permissions and prior immutable checkpoints preserved. Historical records below are not current assignments.
+
+---
+
 # Current direct proof — resumed2026-10-29
 
 Human explicitly resumed the sorry-free TOPOLOGICAL Poincare theorem. Original theorem is UNPROVED. The immutable20261025 paused checkpoint remains preserved. Desktop Codex owns its exclusive codex-desk scope; no old READY/CLI/DeepSeek/Claude queue automatically restarts. Preserve all WIP, history and other authors.
@@ -567,36 +575,21 @@ and core_subset, not extra successful containment. EVERY same S/R strictly
 restricted with whole-cap iff/whole obstacle avoidance inherited. ONLY original
 T/hT/w; ENTIRE old Ready/callbacks and SAME full ledger/normalization/U/cuts.
 ALL52/private0/generated12/closure99572/std3;10clean/15suppliers/5exactraws.
-Independent scoped placement review pending; original theorem UNPROVED.
+Independent scoped placement review043b29c812 PASS_WITH_SCOPE; handoffb7c0d9765/source6253f0365. Full original theorem UNPROVED.
 
-## Current actual root task
+55. FULL actual ORIGINAL SAME-normalized-G nonlinear overlap d6860f98a,
+handoffe2f06b281, source327be4254; independent58d32b50 PASS_WITH_SCOPE. SAME
+G.free H/frame fieldcopy, true whole inverse chart, entire source annulus in
+same tube base AND entire marked product in true chart target/SAME U, actual
+Xi=shift->c->chart.symm. Whole product physical identity, whole annuluszero;
+source drift allowed. SAME epsilon/N/Z/G-prime/old comparisons/oldcuts/fullReady/
+F/g/cap/a/r/D/U preserved, hfree derived hFH.trans hH.symm internally. Actual
+hOverlap DISCHARGED; original Pair onlyT/hT/w, exact same-witness forgets.
+ALL77/private0/generated23/closure99614/std3,12boundclean/19suppliers/5exactraws.
+Generic1f511/helper81080 COMPLETE. Explicit byte-identical upstream chart alias
+owned/std3 audited, no replaced provider. Task COMPLETE, do not reprove.
 
-CX-ORIGINAL-MARKED-BOUNDARY-PLACEMENT is now FULL AUTHOR-COMPILED f560e2570,
-source-integrated with original assembly08464e02/f7407172. Full generic hPlace is
-actually discharged in the original Pair (ONLY T/hT/w). Entire same marker
-product/closed solid torus lies in SAME old sdr U; all old isolation and whole
-cap recognition, SAME F/g/cap/a/r/normalization/D/U/cuts and caller S/R preserved.
-ALL52/private0/generated12/closure99572/std3;10 bound ZERO-warning modules,
-15 real supplier edges,5 exact raw types. Independent scoped placement review
-is ACTUALLY RUNNING in the assigned review scope; previous isolation accepted.
-No live Lean compiler or old external proof author is awaited. Root directly
-prepares exact nonlinear full-map bridge after this compiled consumer.
 
-Next concrete gap: SAME normalized G-prime.H true embedded boundary tube and
-actual inverse composed with the SAME marked Gamma on a strict whole product;
-full pointwise physical equality and zero-section equality, permitting source
-base drift. Existing compact injected subcore theorem is being inspected for
-supplied SAME H reuse. No unproved fibre-preserving identity or cut-frontier
-identity may be assumed from the already proved normal derivative comparison.
-Fresh read-only helper diagnosis explicitly ACKed; no old queue revival.
+## Final current task / frozen runtime
 
-Still MISSING: prescribed Whitney/attaching identification, actual integer value
-or legitimate repair; relative actual finite standard kinky-block map; embedded
-Whitney/DET; infinite Casson standardness/controlled shrinking; actual marked2/3
-cancellation/SAME-W product/full Poincare. Fixed subjective estimate about52%
-unchanged. Current source/receipts are exact evidence, declaration counts are not
-percent completion. Original full theorem UNPROVED.
-
-## Runtime and gates
-
-Five-minute app continuation heartbeat ACTIVE. Legacy launchd/CLI queues remain held; timer is recovery, not a resident proof process. Backend goal badge may retain old paused status; no unsupported database manipulation is claimed. Preserve live writer scopes. Actual source-bound official4.35 builds and owned std3/safety/full actual-closure checks per proof packet; no repeated whole-library audits/hash rituals. Standard3 only, no sorry/admit/new mathematical axioms/unsafe bypass/hidden success inputs. Use validated parent path plus unique modules; preserve recovered legacy caches and explicit original C3 inverse alias, no silent same-name provider substitution. Healthy progress quiet, substantial mathematics/faults notify. No destructive Git/public push/account/billing/global-security change.
+CX-ORIGINAL-FINITE-SOURCE-FOOT-NORMALIZATION AUTHOR_COMPLETE_FROZEN. Actual original Pair and same-witness forgets supplied; no successful map/radius/cut/comparison/U-confinement assumption added. Same old F/g/cap/epsilon/N/Z/G-prime/Ready/labels/signs/U/all fields preserved. See checkpoint/LAST_TASK.md and source VERIFICATION.json. Independent latest review PENDING. No current writer or next task. Wait for new explicit human resume.
