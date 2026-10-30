@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/FinitePlanarClosedDiskMain.lean:10:91: error: unsolved goals
+case this
+ι : Type
+inst✝ : Fintype ι
+c t : ι → ℂ
+R Q a b : ℝ
+hR : 0 < R
+hQ : 0 < Q
+ha : 0 < a
+hb : 0 < b
+hc : ∀ (i : ι), closedBall (c i) a ⊆ ball 0 R
+ht : ∀ (i : ι), closedBall (t i) b ⊆ ball 0 Q
+hcd : Pairwise fun i j => Disjoint (closedBall (c i) a) (closedBall (c j) a)
+htd : Pairwise fun i j => Disjoint (closedBall (t i) b) (closedBall (t j) b)
+⊢ ?m.34
+
+ι : Type
+inst✝ : Fintype ι
+c t : ι → ℂ
+R Q a b : ℝ
+hR : 0 < R
+hQ : 0 < Q
+ha : 0 < a
+hb : 0 < b
+hc : ∀ (i : ι), closedBall (c i) a ⊆ ball 0 R
+ht : ∀ (i : ι), closedBall (t i) b ⊆ ball 0 Q
+hcd : Pairwise fun i j => Disjoint (closedBall (c i) a) (closedBall (c j) a)
+htd : Pairwise fun i j => Disjoint (closedBall (t i) b) (closedBall (t j) b)
+this : ?m.34 := ?this
+⊢ ∃ h, (∀ z ∉ ball 0 R, h z = (Q / R) • star z) ∧ ∀ (i : ι) (u : ℂ), ‖u‖ ≤ a → h (c i + u) = t i + (b / a) • star u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/FinitePlanarClosedDiskMain.lean:9:8: error: (kernel) declaration has metavariables 'Poincare4D.ActualFinitePlanarClosedDiskMotion.finitePlanarClosedDiskTarget_holds'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_finite_planar_closed_disk_motion/source/FinitePlanarClosedDiskMain.lean:12:6: error: unexpected token 'λ'; expected command
+'Poincare4D.ActualFinitePlanarClosedDiskMotion.finitePlanarClosedDiskTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ Poincare4D.ActualFinitePlanarClosedDiskMotion.finitePlanarClosedDiskTarget_holds]
