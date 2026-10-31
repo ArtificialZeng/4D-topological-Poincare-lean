@@ -1,0 +1,78 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:18:30: error: Application type mismatch: The argument
+  1 / 2
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  (fun a => ?m.41 - a) ?m.42 = (fun a => ?m.41 - a) ?m.43
+of sort `Prop` in the application
+  sub_right_injective (1 / 2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:51:34: error: unexpected token '+'; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:51:14: error: Function expected at
+  ‖q - sourceCenter‖
+but this term has type
+  ℝ
+
+Note: Expected a function because this term is being applied to the argument
+  M
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:51:9: error: Missing cases:
+_
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:48:56: error: unsolved goals
+theta0 : Circle
+a : ℝ
+D : SourcePolarData theta0 a
+bound : ℝ
+hb : 0 < bound
+K : Set Plane := Icc 0 1 ×ˢ Icc 0 2
+hK : IsCompact K
+M : ℝ
+hM : (id - fun x => sourceCenter) '' K ⊆ ball 0 M
+d : ℝ
+hd : d > 0
+hball : ball sourceCenter d ⊆ D.chart.source
+eps : ℝ := min (bound / 2) (min (1 / 8) (d / (2 * (|M| + 1))))
+he : 0 < eps
+heb : eps < bound
+hequarter : eps < 1 / 4
+hed : eps * (2 * (|M| + 1)) ≤ d
+q : Plane
+hq : q ∈ K
+hm : q - sourceCenter ∈ ball 0 M
+hn : sorry
+⊢ sourceScale eps q ∈ D.chart.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_polar_coordinates/source/UnitSourcePolarFit.lean:34:73: error: unsolved goals
+theta0 : Circle
+a : ℝ
+D : SourcePolarData theta0 a
+bound : ℝ
+hb : 0 < bound
+K : Set Plane := Icc 0 1 ×ˢ Icc 0 2
+hK : IsCompact K
+M : ℝ
+hM : (id - fun x => sourceCenter) '' K ⊆ ball 0 M
+d : ℝ
+hd : d > 0
+hball : ball sourceCenter d ⊆ D.chart.source
+eps : ℝ := min (bound / 2) (min (1 / 8) (d / (2 * (|M| + 1))))
+he : 0 < eps
+heb : eps < bound
+hequarter : eps < 1 / 4
+hed : eps * (2 * (|M| + 1)) ≤ d
+hfit : ∀ q ∈ K, sourceScale eps q ∈ D.chart.source
+⊢ ∃ eps,
+    0 < eps ∧
+      eps < bound ∧
+        eps < 1 / 4 ∧
+          ∃ V,
+            IsOpen V ∧
+              Icc 0 1 ×ˢ Icc 0 2 ⊆ V ∧
+                (∀ q ∈ V, sourceScale eps q ∈ D.chart.source) ∧
+                  (∀ q ∈ V, ↑D.chart.toPartialEquiv (sourceScale eps q) = scaledSourcePolar theta0 eps q) ∧
+                    (∀ q ∈ V, ↑D.chart.symm.toPartialEquiv (scaledSourcePolar theta0 eps q) = sourceScale eps q) ∧
+                      InjOn (scaledSourcePolar theta0 eps) V ∧
+                        (∀ q ∈ V, scaledSourcePolar theta0 eps q ∈ closedBall 0 1 ↔ 0 ≤ q.2) ∧
+                          (∀ q ∈ V, scaledSourcePolar theta0 eps q ∈ ball 0 1 ↔ 0 < q.2) ∧
+                            ∀ q ∈ V, scaledSourcePolar theta0 eps q ∈ sphere 0 1 ↔ q.2 = 0
+'Poincare4D.ActualUnitSourcePolarCoordinates.source_scaled_fit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
