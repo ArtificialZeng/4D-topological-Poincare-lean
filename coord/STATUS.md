@@ -1,3 +1,20 @@
+# ACTIVE hard prescribed-framing route — actual protected-field milestone
+
+The real protected whole-disk field is now SUPPLIED internally, not a successful premise. Proof2d2a2b17fc43499b8e575fff2ebd27127f017ab4 preserves SAME cap/G/GD/B and original theta, builds local germ→global seed→protected Sard mask→true smooth small field with finite regular zeros and both whole G.delta feet. Actual native total = D.integer.value + 2*sum original native tags; actual boundary graph and SAME-radius physical Gamma are joined inside whole cap/g complement in SAME U. Integer0/linking0/Whitney applicability are NOT supplied. No Casson/DET/cancellation/product/original-theorem completion or automatic percent increase.
+
+Fresh independent20 PASS_WITH_SCOPE5c34b76e9edb1c1e582be725cddd33eb18d24e59 covers seed5/germ5/mask4/assembly6,131owned/private0/generated13/5raw; no blocking defects. Fresh prior independent27 PASS_WITH_SCOPE covers actual variable collision/Euler/degree/Gamma/Sard; diagonal5/polar7 excluded as reviewer-owned. Scope limitations, legacy cache/provider provenance and RelativeNormal naming risk remain explicit. Latest six scopes source-integrated31141b38d277a54f522bdd939d2ffd231c804093; source integration is distinct from additional semantic acceptance.
+
+CURRENT root actual proof: CX-UNIT-SOURCE-POLAR-COORDINATES-20261101, exclusive actual_unit_source_polar_coordinates. Literal unit source theta*exp(I(u-1/2))*(1-v), genuine smooth local inverse, whole scaled rectangle/source-disk/inside/boundary iff. Exact2raw compiled/frozen6e51e28542c2b2b296c4ec011e108b68ca5b822c; sourceJet actual compiler started. Needed by actual unit source paste, no cap repair/zero claimed.
+
+Actual annular ACK: CX-UNIT-POLAR-ACTUAL-TWIST-PATCH-20261101, exclusive actual_unit_polar_twist_patch. SAME real PolarRoom and true scaled integer multiPatch: entire physical rectangle/source fitting, actual immersed/embedded patch and actual old c prescribed first-ray vector non-tangent to modified disk. Existing model bottom_e1_not_range is REUSED. Root separately handles source inverse; no overlap. Old full annulus/normal2disk/MarkedBoundaryFrame cannot silently survive twist.
+
+Actual marked ACK: CX-ORIGINAL-PROTECTED-FIELD-EULER-20261101, exclusive actual_original_protected_field_euler. Exact T/hT/w-only full old normalized/Ready append, same chosen witnesses and SAME U whole-field containment, actual original orientation supplied internally; four raw and two expanded literal consumers. Full closure hard fails missing legacy constants; no weaker callback or provider shadowing. Actual raw generation/compile reported, not READY-only.
+
+All frozen checkpoints immutable. Legacy external queues/launchd and app heartbeat HELD/PAUSED; current work is foreground goal ACTIVE, not daemon. Protection and all WIP/counters/author ownership remain. Deep required chain: valid actual prescribed zero/repair and Whitney identity, embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product. Original theorem UNPROVED.
+
+---
+Historical observations below are superseded by this header where applicable.
+
 # ACTIVE explicit human continuation — 2026-11-01
 
 Latest human said “继续” after the freeze. Current authority: coord/resumptions/20261101-return/CURRENT.md and RESUME.json. Immutable frozen checkpoints remain unchanged. Root proves only fresh CX-ACTUAL-ROUND-MARKER-PULLBACK-20261101 in codex-desk/actual_round_marker_pullback; one fresh independent39-module radial/round milestone review has a separate report-only scope. Verify actual ACK/source/compiler, no duplicated writers. Old external queues/launchd and app heartbeat remain HELD/PAUSED. Preserve all WIP/history/counters/attribution/finite guards. Original theorem UNPROVED. Historical FROZEN/ACTIVE text below does not override this new human continuation.

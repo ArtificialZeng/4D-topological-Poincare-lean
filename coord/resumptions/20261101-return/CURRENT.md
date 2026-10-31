@@ -1,3 +1,33 @@
+# ACTIVE hard prescribed-framing route — actual protected-field milestone
+
+The real protected whole-disk field is now SUPPLIED internally, not a successful premise. Proof2d2a2b17fc43499b8e575fff2ebd27127f017ab4 preserves SAME cap/G/GD/B and original theta, builds local germ→global seed→protected Sard mask→true smooth small field with finite regular zeros and both whole G.delta feet. Actual native total = D.integer.value + 2*sum original native tags; actual boundary graph and SAME-radius physical Gamma are joined inside whole cap/g complement in SAME U. Integer0/linking0/Whitney applicability are NOT supplied. No Casson/DET/cancellation/product/original-theorem completion or automatic percent increase.
+
+Fresh independent20 PASS_WITH_SCOPE5c34b76e9edb1c1e582be725cddd33eb18d24e59 covers seed5/germ5/mask4/assembly6,131owned/private0/generated13/5raw; no blocking defects. Fresh prior independent27 PASS_WITH_SCOPE covers actual variable collision/Euler/degree/Gamma/Sard; diagonal5/polar7 excluded as reviewer-owned. Scope limitations, legacy cache/provider provenance and RelativeNormal naming risk remain explicit. Latest six scopes source-integrated31141b38d277a54f522bdd939d2ffd231c804093; source integration is distinct from additional semantic acceptance.
+
+CURRENT root actual proof: CX-UNIT-SOURCE-POLAR-COORDINATES-20261101, exclusive actual_unit_source_polar_coordinates. Literal unit source theta*exp(I(u-1/2))*(1-v), genuine smooth local inverse, whole scaled rectangle/source-disk/inside/boundary iff. Exact2raw compiled/frozen6e51e28542c2b2b296c4ec011e108b68ca5b822c; sourceJet actual compiler started. Needed by actual unit source paste, no cap repair/zero claimed.
+
+Actual annular ACK: CX-UNIT-POLAR-ACTUAL-TWIST-PATCH-20261101, exclusive actual_unit_polar_twist_patch. SAME real PolarRoom and true scaled integer multiPatch: entire physical rectangle/source fitting, actual immersed/embedded patch and actual old c prescribed first-ray vector non-tangent to modified disk. Existing model bottom_e1_not_range is REUSED. Root separately handles source inverse; no overlap. Old full annulus/normal2disk/MarkedBoundaryFrame cannot silently survive twist.
+
+Actual marked ACK: CX-ORIGINAL-PROTECTED-FIELD-EULER-20261101, exclusive actual_original_protected_field_euler. Exact T/hT/w-only full old normalized/Ready append, same chosen witnesses and SAME U whole-field containment, actual original orientation supplied internally; four raw and two expanded literal consumers. Full closure hard fails missing legacy constants; no weaker callback or provider shadowing. Actual raw generation/compile reported, not READY-only.
+
+All frozen checkpoints immutable. Legacy external queues/launchd and app heartbeat HELD/PAUSED; current work is foreground goal ACTIVE, not daemon. Protection and all WIP/counters/author ownership remain. Deep required chain: valid actual prescribed zero/repair and Whitney identity, embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product. Original theorem UNPROVED.
+
+---
+Historical observations below are superseded by this header where applicable.
+
+# Latest actual hard-route checkpoint — 2026-11-01 foreground ACTIVE
+
+The newly assembled four packets have now passed ONE genuine independent scoped semantic review: 31final modules,277owned/private0/generated72,6exactraw; reviewb07474289/source review record in integration. Covers entire-source free push-off count, actual shifted native derivative signs and true hit sum, and physical nonlinear Gamma inverse normal-loop winding. Does NOT accept ambient free-frame factor removal, prescribed Whitney identity, relative Euler/linking0 or integer0. Root Gamma fullgate0275ee2e source integrated82d8a890c,6ZERO/ALL57/closure33365/17suppliers. Native19cde79b/signedec3851c6c remain same fixed bytes. Original full theorem UNPROVED; frozen checkpoints unchanged; no automatic percentage increase.
+
+CURRENT root actual proof: CX-ACTUAL-BOUNDARY-INTEGER-DEGREE-BRIDGE-20261101, exclusive actual_boundary_integer_degree_bridge, exact targets elaborating. Compare existing scalar boundary-degree/native fundamental winding with actual obstruction integer using literal real covering lift and pointwise original circle loops; then actual regular zero-index=actual boundary integer. This is needed by real variable-field Euler, no reproof of existing degree and no zero claim.
+
+Actual annular ACK/raw frozenb20a0905: CX-SAME-G-VARIABLE-PUSH-OFF-DIAGONAL-20261101, exclusive actual_same_g_variable_push_off_diagonal; now real graph/native derivative computation at h(z)=0, actual quotient operator=Dh, true nativeDifference surjectivity iff detDh nonzero. Source membership and room supplied by G; no derivative-success input. Actual marked ACK/raw frozenb3a401a0: CX-SAME-G-VARIABLE-PUSH-OFF-COLLISIONS-20261101, exclusive actual_same_g_variable_push_off_collisions; Zeros002 ZERO, zero-source cap injection via real P orbit completeness; actual full classification running. Field h is uniformly small and CONSTANT NONZERO delta on both G.delta closedfeet (not only cells.s). Output true diag zeros plus fixed offdiag hits and actual physical/source count, no successful collision premise. Do not claim original protected field exists yet. No author duplication.
+
+Exact remaining assembly: genuine variable-field diagonal/native signs + complete physical zero/offdiag collision split + degree convention bridge + actual nonlinear Gamma boundary homotopy; original same-mark linking/total intersection zero or valid cap repair AND correct Whitney applicability still required. Existing generic/model Euler equation alone and core nullity do not discharge them. No DET/Casson/actual cancellation/SAME-W product completion. Legacy queues and app heartbeat HELD/PAUSED, ACTIVE foreground work only.
+
+---
+Earlier snapshots, superseded where above advances them:
+
 # ACTIVE actual prescribed-Gamma/relative-Euler route — 2026-11-01
 
 Latest human asks hardest prescribed Whitney zero-obstruction route first. Original theorem UNPROVED; all frozen checkpoints immutable; legacy external queues/app heartbeat/launchd HELD/PAUSED. Foreground proof active, not a claimed daemon. Existing old headings below are history.
