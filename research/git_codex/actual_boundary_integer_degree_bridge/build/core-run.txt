@@ -1,0 +1,79 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_integer_degree_bridge/source/BoundaryIntegerDegreeCore.lean:18:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(AddCircle.windingNumber { asHom := Path.Homotopic.Quotient.mk (turnLoopPath g) })
+in the target expression
+  ↑(turnWinding g) = ↑(AddCircle.windingNumber (FundamentalGroup.fromPath ⟦turnLoopPath g⟧))
+
+g : C(Turns, Turns)
+hl : QuotientAddGroup.mk ∘ ⇑(turnLift g) = ⇑(turnLoopPath g)
+hw :
+  ↑(AddCircle.windingNumber { asHom := Path.Homotopic.Quotient.mk (turnLoopPath g) }) =
+    ((turnLift g) 1 - (turnLift g) 0) / 1
+⊢ ↑(turnWinding g) = ↑(AddCircle.windingNumber (FundamentalGroup.fromPath ⟦turnLoopPath g⟧))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ⟦turnLoopPath g⟧
+  has type
+    Quotient (Path.Homotopic.setoid (g 0) (g 0))
+  but is expected to have type
+    Path.Homotopic.Quotient (g 0) (g 0)
+  in the application
+    FundamentalGroup.fromPath ⟦turnLoopPath g⟧
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_integer_degree_bridge/source/BoundaryIntegerDegreeCore.lean:32:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    _a.symm (FramingInvariant.phase (f (r • ↑(_a θ))) ⋯) =
+      circleParameter.symm (phase ((boundaryLoop hr hf hb) (circleParameter θ)))
+Error: Application type mismatch: The argument
+  ComplexBoundaryDegree.boundary_value_ne_zero hr hb θ
+has type
+  f (r • ↑(FiniteOuterTorusTwist.phaseCoordinate θ)) ≠ 0
+but is expected to have type
+  f (r • ↑(_a θ)) ≠ 0
+in the application
+  FramingInvariant.phase (f (r • ↑(_a θ))) ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+r : ℝ
+f : ℂ → ℂ
+hr : 0 < r
+hf : ContinuousOn f (closedBall 0 r)
+hb : ∀ z ∈ sphere 0 r, f z ≠ 0
+θ : DifferentialGeometry.Topology.loopCircle
+hc : FiniteOuterTorusTwist.phaseCoordinate = circleParameter
+⊢ FiniteOuterTorusTwist.phaseCoordinate.symm
+      (FramingInvariant.phase (f (r • ↑(FiniteOuterTorusTwist.phaseCoordinate θ))) ⋯) =
+    circleParameter.symm (phase ((boundaryLoop hr hf hb) (circleParameter θ)))
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    FiniteOuterTorusTwist.phaseCoordinate θ
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑(FiniteOuterTorusTwist.phaseCoordinate θ)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_integer_degree_bridge/source/BoundaryIntegerDegreeCore.lean:43:6: error: Type mismatch
+  turnLoopPath (phaseTurns (boundaryLoop hr hf hb))
+has type
+  Path ((phaseTurns (boundaryLoop hr hf hb)) 0) ((phaseTurns (boundaryLoop hr hf hb)) 0)
+but is expected to have type
+  Path ((ComplexBoundaryDegree.boundaryAngle hr hf hb) 0) ((ComplexBoundaryDegree.boundaryAngle hr hf hb) 0)
+'Poincare4D.ActualBoundaryIntegerDegreeBridge.turnWindingNativeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualBoundaryIntegerDegreeBridge.boundaryWindingIntegerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualBoundaryIntegerDegreeBridge.normalIndexIntegerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_boundary_integer_degree_bridge/build/BoundaryIntegerDegreeCore-001.json
