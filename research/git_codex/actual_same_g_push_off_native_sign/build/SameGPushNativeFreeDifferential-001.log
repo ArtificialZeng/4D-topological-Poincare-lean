@@ -1,0 +1,122 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeFreeDifferential.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p - a
+in the target expression
+  p ∈ (fun q => q - a) ⁻¹' ball 0 G.delta ×ˢ ball 0 G.rho
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+i : ↑P.representatives
+v : ℂ
+hv : ‖v‖ < G.delta
+hz : (↑↑i).1 + v ∈ unitDisk
+x : ℂ := ⋯
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := ⋯
+T : Ambient ≃L[ℝ] Ambient := ⋯
+p : Ambient := ⋯
+a : Ambient := ⋯
+hvC : v ∈ ball 0 (P.normal_form i).radius
+hs : cap (x + v) ∈ c.source
+ha : ↑c.toPartialEquiv (cap (x + v)) = (v, 0)
+hshift : p - a = (v, 0)
+haxis : T (v, 0) = (v, 0)
+⊢ p ∈ (fun q => q - a) ⁻¹' ball 0 G.delta ×ˢ ball 0 G.rho
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeFreeDifferential.lean:58:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p - a
+in the target expression
+  p ∈ (⇑T ∘ fun q => q - a) ⁻¹' c.target
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+i : ↑P.representatives
+v : ℂ
+hv : ‖v‖ < G.delta
+hz : (↑↑i).1 + v ∈ unitDisk
+x : ℂ := ⋯
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := ⋯
+T : Ambient ≃L[ℝ] Ambient := ⋯
+p : Ambient := ⋯
+a : Ambient := ⋯
+hvC : v ∈ ball 0 (P.normal_form i).radius
+hs : cap (x + v) ∈ c.source
+ha : ↑c.toPartialEquiv (cap (x + v)) = (v, 0)
+hshift : p - a = (v, 0)
+haxis : T (v, 0) = (v, 0)
+hdom : ∀ᶠ (q : Ambient) in 𝓝 p, q - a ∈ ball 0 G.delta ×ˢ ball 0 G.rho
+⊢ p ∈ (⇑T ∘ fun q => q - a) ⁻¹' c.target
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeFreeDifferential.lean:119:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p - a
+in the target expression
+  p ∈ (fun q => q - a) ⁻¹' ball 0 G.delta ×ˢ ball 0 G.rho
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+i : ↑P.representatives
+v : ℂ
+hv : ‖v‖ < G.delta
+hz : (↑↑i).2 + v ∈ unitDisk
+x : ℂ := ⋯
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := ⋯
+T : Ambient ≃L[ℝ] Ambient := ⋯
+p : Ambient := ⋯
+a : Ambient := ⋯
+hvC : v ∈ ball 0 (P.normal_form i).radius
+hs : cap (x + v) ∈ c.source
+ha : ↑c.toPartialEquiv (cap (x + v)) = (0, v)
+hshift : p - a = (v, 0)
+haxis : T (v, 0) = (0, v)
+⊢ p ∈ (fun q => q - a) ⁻¹' ball 0 G.delta ×ˢ ball 0 G.rho
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeFreeDifferential.lean:125:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  p - a
+in the target expression
+  p ∈ (⇑T ∘ fun q => q - a) ⁻¹' c.target
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+i : ↑P.representatives
+v : ℂ
+hv : ‖v‖ < G.delta
+hz : (↑↑i).2 + v ∈ unitDisk
+x : ℂ := ⋯
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := ⋯
+T : Ambient ≃L[ℝ] Ambient := ⋯
+p : Ambient := ⋯
+a : Ambient := ⋯
+hvC : v ∈ ball 0 (P.normal_form i).radius
+hs : cap (x + v) ∈ c.source
+ha : ↑c.toPartialEquiv (cap (x + v)) = (0, v)
+hshift : p - a = (v, 0)
+haxis : T (v, 0) = (0, v)
+hdom : ∀ᶠ (q : Ambient) in 𝓝 p, q - a ∈ ball 0 G.delta ×ˢ ball 0 G.rho
+⊢ p ∈ (⇑T ∘ fun q => q - a) ⁻¹' c.target
+'Poincare4D.ActualSameGPushOffNativeSign.native_left_free_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGPushOffNativeSign.native_right_free_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

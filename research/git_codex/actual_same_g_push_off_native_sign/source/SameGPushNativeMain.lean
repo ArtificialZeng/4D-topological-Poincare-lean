@@ -1,0 +1,15 @@
+import SameGPushNativeSign
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualSameGPushOffNativeSign
+
+theorem actual_same_g_push_native_operator : sameGPushNativeOperatorTarget :=
+  sameGPushNativeOperatorTarget_holds
+
+theorem actual_same_g_push_native_sign : sameGPushNativeSignTarget :=
+  sameGPushNativeSignTarget_holds
+
+end Poincare4D.ActualSameGPushOffNativeSign
+#print axioms Poincare4D.ActualSameGPushOffNativeSign.actual_same_g_push_native_operator
+#print axioms Poincare4D.ActualSameGPushOffNativeSign.actual_same_g_push_native_sign

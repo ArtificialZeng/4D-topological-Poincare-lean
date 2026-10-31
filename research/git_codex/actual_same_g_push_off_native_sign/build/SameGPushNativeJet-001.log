@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeJet.lean:22:9: error(nested.lean.propRecLargeElim): Tactic `cases` failed with a nested error:
+Tactic `induction` failed: recursor `Exists.casesOn` can only eliminate into `Prop`
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+z : ℂ
+hz : z ∈ unitDisk
+x✝ :
+  ∃ b,
+    (∀ (i : Fin 2), b i = Submodule.Quotient.mk (G.jets.free.v i z)) ∧
+      ∃ L,
+        mfderiv% G.jets.free.H (z, 0) = ↑L ∧
+          (∀ (a : ℂ), L (a, 0) = (mfderiv% cap z) a) ∧
+            ∀ (w : ℂ), L (0, w) = (ActualImmersedNormalThickening.frameColumn fun i => G.jets.free.v i z) w
+⊢ { E // ↑E = mfderiv% G.jets.free.H (z, 0) ∧ ∀ (v : ℂ), E (v, 0) = (mfderiv% cap z) v }
+'Poincare4D.ActualSameGPushOffNativeSign.actualFreeJet' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
