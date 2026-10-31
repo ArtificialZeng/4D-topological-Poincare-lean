@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarJetCore.lean:19:4: error: Type mismatch
+  ContinuousLinearMap.contDiff (Complex.ofRealCLM ∘SL ?m.51)
+has type
+  ContDiff ℝ ?m.60 ⇑(Complex.ofRealCLM ∘SL ?m.51)
+but is expected to have type
+  ContDiff ℝ ∞ fun q => ↑(q i)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarJetCore.lean:37:2: error: unsolved goals
+case e'_12.fst
+theta0 : Circle
+beta : ℂ
+D : Fin 4 → Four →L[ℝ] ℂ := fun i => Complex.ofRealCLM ∘SL ContinuousLinearMap.proj i
+hD : ∀ (i : Fin 4), HasFDerivAt (fun q => ↑(q i)) (D i) nativeCenter
+he :
+  HasFDerivAt (fun x => Complex.exp (Complex.I * (↑(x 0) - 1 / 2)))
+    (Complex.exp (Complex.I * (↑(nativeCenter 0) - 1 / 2)) • Complex.I • D 0) nativeCenter
+hfirst :
+  HasFDerivAt ((fun y => ↑theta0 * Complex.exp (Complex.I * (↑(y 0) - 1 / 2))) * fun x => 1 - ↑(x 2))
+    ((↑theta0 * Complex.exp (Complex.I * (↑(nativeCenter 0) - 1 / 2))) • -D 2 +
+      (1 - ↑(nativeCenter 2)) • ↑theta0 • Complex.exp (Complex.I * (↑(nativeCenter 0) - 1 / 2)) • Complex.I • D 0)
+    nativeCenter
+hsecond :
+  HasFDerivAt (fun x => beta + ((fun q => ↑(q 1)) + fun y => Complex.I * ↑(y 3)) x) (D 1 + Complex.I • D 3) nativeCenter
+e_4✝ : Pi.addCommGroup = Pi.normedAddCommGroup.toAddCommGroup
+he✝ : Pi.Function.module (Fin 4) ℝ ℝ = Pi.normedSpace.toModule
+e_6✝ : Pi.topologicalSpace = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+q : Four
+⊢ ↑theta0 * (Complex.I * ↑(q 0) - ↑(q 2)) = -(↑theta0 * ↑(q 2)) + ↑theta0 * (Complex.I * ↑(q 0))
+'Poincare4D.ActualUnitBoundaryPolarRoom.unitBoundaryPolarJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

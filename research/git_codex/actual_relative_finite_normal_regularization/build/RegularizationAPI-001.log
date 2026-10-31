@@ -1,0 +1,48 @@
+DifferentialGeometry.Manifold.exists_norm_lt_regular_value_on_partialDiffeomorph.{u_1, u_2, u_3, u_4} {E : Type u_1}
+  {F : Type u_2} {H : Type u_3} {Q : Type u_4} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
+  [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
+  [TopologicalSpace Q] [ChartedSpace H Q] (a : PartialDiffeomorph I (modelWithCornersSelf ℝ E) Q E ↑⊤) {f : Q → F}
+  {U : Set Q} (hf : ContMDiffOn I (modelWithCornersSelf ℝ F) (↑⊤) f U) (hU : IsOpen U) {ε : ℝ} (hε : 0 < ε) :
+  ∃ v, ‖v‖ < ε ∧ ∀ q ∈ U ∩ a.source, f q = v → Function.Surjective ⇑(mfderiv% f q)
+Diffeomorph.refl.{u_1, u_2, u_5, u_9} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {H : Type u_5} [TopologicalSpace H] (I : ModelWithCorners 𝕜 E H) (M : Type u_9) [TopologicalSpace M]
+  [ChartedSpace H M] (n : WithTop ℕ∞) : Diffeomorph I I M M n
+ContinuousLinearEquiv.refl.{u_1, u_4} (R₁ : Type u_1) [Semiring R₁] (M₁ : Type u_4) [TopologicalSpace M₁]
+  [AddCommMonoid M₁] [Module R₁ M₁] : M₁ ≃L[R₁] M₁
+ContinuousLinearEquiv.toDiffeomorph.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {E' : Type u_3} [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] (e : E ≃L[𝕜] E') :
+  Diffeomorph (modelWithCornersSelf 𝕜 E) (modelWithCornersSelf 𝕜 E') E E' ↑⊤
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:6:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.refl`
+ContDiffOn.inv.{uE, u_1, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {s : Set E} {n : WithTop ℕ∞} {𝕜' : Type u_4} [NormedField 𝕜'] [NormedAlgebra 𝕜 𝕜'] {f : E → 𝕜'}
+  (hf : ContDiffOn 𝕜 n f s) (h : ∀ x ∈ s, f x ≠ 0) : ContDiffOn 𝕜 n f⁻¹ s
+ContDiffOn.smul.{uE, uF, u_1, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type uE} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type uF} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : WithTop ℕ∞} {𝕜' : Type u_3}
+  [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F] [IsScalarTower 𝕜 𝕜' F] {s : Set E}
+  {f : E → 𝕜'} {g : E → F} (hf : ContDiffOn 𝕜 n f s) (hg : ContDiffOn 𝕜 n g s) : ContDiffOn 𝕜 n (f • g) s
+HasFDerivAt.smul.{u_1, u_2, u_3, u_4} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕜 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {f : E → F} {f' : E →L[𝕜] F} {x : E}
+  {𝕜' : Type u_4} [NormedRing 𝕜'] [NormedAlgebra 𝕜 𝕜'] [Module 𝕜' F] [IsBoundedSMul 𝕜' F] [IsScalarTower 𝕜 𝕜' F]
+  {c : E → 𝕜'} {c' : E →L[𝕜] 𝕜'} (hc : HasFDerivAt c c' x) (hf : HasFDerivAt f f' x) :
+  HasFDerivAt (c • f) (c x • f' + c'.smulRight (f x)) x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:10:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.det_ne_zero_iff`
+LinearMap.ker_eq_bot.{u_1, u_2, u_5, u_6} {R : Type u_1} {R₂ : Type u_2} {M : Type u_5} {M₂ : Type u_6} [Ring R]
+  [Ring R₂] [AddCommGroup M] [AddCommGroup M₂] [Module R M] [Module R₂ M₂] {τ₁₂ : R →+* R₂} {f : M →ₛₗ[τ₁₂] M₂} :
+  f.ker = ⊥ ↔ Function.Injective ⇑f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:12:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.surjective_iff_injective`
+LinearMap.injective_iff_surjective.{u, v} {K : Type u} {V : Type v} [DivisionRing K] [AddCommGroup V] [Module K V]
+  [FiniteDimensional K V] {f : V →ₗ[K] V} : Function.Injective ⇑f ↔ Function.Surjective ⇑f
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:14:7: error(lean.unknownIdentifier): Unknown constant `LinearMap.smul_det`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:15:7: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.det_smul`
+HasFDerivAt.hasFDerivWithinAt.{u_1, u_2, u_3} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [AddCommGroup E]
+  [Module 𝕜 E] [TopologicalSpace E] {F : Type u_3} [AddCommGroup F] [Module 𝕜 F] [TopologicalSpace F] {f : E → F}
+  {f' : E →L[𝕜] F} {x : E} {s : Set E} (h : HasFDerivAt f f' x) : HasFDerivWithinAt f f' s x
+IsCompact.finite.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (hs' : IsDiscrete s) : s.Finite
+isDiscrete_iff_forall_mem_exists_isOpen.{u_2} {Y : Type u_2} [TopologicalSpace Y] {s : Set Y} :
+  IsDiscrete s ↔ ∀ y ∈ s, ∃ u, IsOpen u ∧ u ∩ s = {y}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:19:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.toOpenPartialHomeomorph`
+ContDiffAt.toOpenPartialHomeomorph.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] (f : E → F)
+  {f' : E ≃L[𝕂] F} {a : E} {n : WithTop ℕ∞} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  OpenPartialHomeomorph E F
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_relative_finite_normal_regularization/source/RegularizationAPI.lean:21:7: error(lean.unknownIdentifier): Unknown constant `HasFDerivAt.isInvertible`

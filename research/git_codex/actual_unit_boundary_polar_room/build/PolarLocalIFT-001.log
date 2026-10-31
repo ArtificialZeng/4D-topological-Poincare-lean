@@ -1,0 +1,64 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarLocalIFT.lean:34:20: error: linarith failed to find a contradiction
+case left
+theta0 : Circle
+beta : ℂ
+a : ℝ
+ha : 0 < a
+V : Set (ℂ × ℂ)
+hV : IsOpen V
+hV0 : (↑theta0, beta) ∈ V
+F : Four → ℂ × ℂ := polarParam theta0 beta
+A : Four ≃L[ℝ] ℂ × ℂ := polarCLE theta0
+hf : ContDiffAt ℝ ∞ F nativeCenter
+hd : HasFDerivAt F (↑A) nativeCenter
+he : {q | ∃ B, ↑B = fderiv ℝ F q} ∈ 𝓝 nativeCenter
+D : Set Four
+hD : D ⊆ {q | ∃ B, ↑B = fderiv ℝ F q}
+hDo : IsOpen D
+hD0 : nativeCenter ∈ D
+C : Set Four := {q | |q 2| < min (a / 2) (1 / 2)}
+hC : IsOpen C
+a✝ : a / 2 ≤ |Matrix.vecHead (Matrix.vecTail ![0, 0, 0])|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarLocalIFT.lean:34:20: error: linarith failed to find a contradiction
+case right
+theta0 : Circle
+beta : ℂ
+a : ℝ
+ha : 0 < a
+V : Set (ℂ × ℂ)
+hV : IsOpen V
+hV0 : (↑theta0, beta) ∈ V
+F : Four → ℂ × ℂ := polarParam theta0 beta
+A : Four ≃L[ℝ] ℂ × ℂ := polarCLE theta0
+hf : ContDiffAt ℝ ∞ F nativeCenter
+hd : HasFDerivAt F (↑A) nativeCenter
+he : {q | ∃ B, ↑B = fderiv ℝ F q} ∈ 𝓝 nativeCenter
+D : Set Four
+hD : D ⊆ {q | ∃ B, ↑B = fderiv ℝ F q}
+hDo : IsOpen D
+hD0 : nativeCenter ∈ D
+C : Set Four := {q | |q 2| < min (a / 2) (1 / 2)}
+hC : IsOpen C
+a✝ : 1 / 2 ≤ |Matrix.vecHead (Matrix.vecTail ![0, 0, 0])|
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarLocalIFT.lean:33:64: warning: This simp argument is unused:
+  Matrix.cons_val_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ActualNativeTwistRoom.center, Matrix.cons_val_two, abs_zero, lt_min_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarLocalIFT.lean:33:85: warning: This simp argument is unused:
+  abs_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ActualNativeTwistRoom.center, Matrix.cons_val_two, Matrix.cons_val_zero, lt_min_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualUnitBoundaryPolarRoom.polar_partial_room' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

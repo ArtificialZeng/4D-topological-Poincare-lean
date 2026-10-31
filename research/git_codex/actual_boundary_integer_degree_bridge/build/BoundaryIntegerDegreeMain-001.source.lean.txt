@@ -1,0 +1,13 @@
+import BoundaryIntegerDegreeCore
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualBoundaryIntegerDegreeBridge
+
+theorem actual_turn_winding_native : turnWindingNativeTarget := turnWindingNativeTarget_holds
+theorem actual_boundary_winding_integer : boundaryWindingIntegerTarget := boundaryWindingIntegerTarget_holds
+theorem actual_normal_index_integer : normalIndexIntegerTarget := normalIndexIntegerTarget_holds
+
+end Poincare4D.ActualBoundaryIntegerDegreeBridge
+#print axioms Poincare4D.ActualBoundaryIntegerDegreeBridge.actual_turn_winding_native
+#print axioms Poincare4D.ActualBoundaryIntegerDegreeBridge.actual_boundary_winding_integer
+#print axioms Poincare4D.ActualBoundaryIntegerDegreeBridge.actual_normal_index_integer
