@@ -1,3 +1,9 @@
+# ACTIVE explicit human continuation — 2026-11-01
+
+Latest human said “继续” after the freeze. Current authority: coord/resumptions/20261101-return/CURRENT.md and RESUME.json. Immutable frozen checkpoints remain unchanged. Root proves only fresh CX-ACTUAL-ROUND-MARKER-PULLBACK-20261101 in codex-desk/actual_round_marker_pullback; one fresh independent39-module radial/round milestone review has a separate report-only scope. Verify actual ACK/source/compiler, no duplicated writers. Old external queues/launchd and app heartbeat remain HELD/PAUSED. Preserve all WIP/history/counters/attribution/finite guards. Original theorem UNPROVED. Historical FROZEN/ACTIVE text below does not override this new human continuation.
+
+---
+
 # FROZEN BY USER — 2026-11-01
 
 最新人类要求冻结项目并归档逐模块旧新百分比。唯一入口：coord/checkpoints/20261101-frozen/README.md。最后原始整圆whole-cut候选860790eba已完成；62新最终模块中23限定独审通过、39作者编译待独审；原题UNPROVED。所有本轮作者已交接，当前无证明编译进程。不得新证明/派单/模型调用或从旧ACTIVE/READY/goal/心跳自动恢复；需要新的人类明确恢复。旧检查点、全部WIP/历史/计数/作者归属与权限保留。app deepseek PAUSED、shared Engine disabled，旧外部队列HELD。
