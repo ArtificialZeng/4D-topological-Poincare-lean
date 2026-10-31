@@ -1,0 +1,3 @@
+# TRUE variable-field native Euler handoff
+
+Start with [REPORT.md](REPORT.md). The real physical derivative on every actual variable hit is connected to native Dh/offdiagonal derivatives, and its actual finsum equals normalIndex plus offdiag = actual boundary integer plus the SAME offdiag term. Seven modules/strict intrinsic gate are author-compiled; the full original theorem and prescribed integer zero remain unproved. Actual suppliers are in `source/ActualVariableEulerMain.lean`. `VERIFICATION.json` and `HANDOFF.json` contain exact evidence and remaining gaps. `python3 environment/verify_receipts.py` verifies existing receipts/raw/provider pins without rebuilding; inherited library-cache provenance limitations are explicit. Writer released; root hosts commits.
