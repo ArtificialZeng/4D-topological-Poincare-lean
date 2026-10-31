@@ -1,0 +1,6 @@
+{
+  "old_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_round_marked_whole_cut",
+  "old_callback": "\u2200 rmax : \u211d, 0 < rmax \u2192\n              \u2203 (aCut rCut : \u211d) (haCut : CutRadius G' aCut),\n                0 < rCut \u2227 rCut < min rmax G'.rho \u2227 rCut/2 < aCut \u2227\n                \u2203 Rc : RealizedCut G' aCut rCut haCut,\n                  Nonempty (ProtectedRoundMarkedWholeCutData Dov B W n \u03ba sign aCut rCut haCut Rc)",
+  "old_callback_sha256": "d702c18cac58c949566dcaf107d9e488d83ae835d1f5f010497922f016722943",
+  "new_marker_callback": "\u2200 rmax : \u211d, 0 < rmax \u2192\n              \u2203 (aCut rCut : \u211d) (haCut : CutRadius G' aCut) (hrCut : 0 < rCut),\n                rCut < min rmax G'.rho \u2227 rCut/2 < aCut \u2227\n                \u2203 Rc : RealizedCut G' aCut rCut haCut,\n                  \u2203 Q : ProtectedRoundMarkedWholeCutData Dov B W n \u03ba sign aCut rCut haCut Rc,\n                    \u2200 (M : MarkedBoundaryFrame cap c \u03b2)\n                      (D : NormalizedMarkedComparison cap P G' c \u03b2 M),\n                      Nonempty (RoundMarkerPullbackData Q hrCut D)"
+}
