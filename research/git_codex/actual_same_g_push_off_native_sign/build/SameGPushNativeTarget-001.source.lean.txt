@@ -1,0 +1,119 @@
+import ActualJetSigns
+import NormalTransition
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualSameGPushOffNativeSign
+open Set Function Metric Topology
+open scoped Manifold ContDiff
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualImmersionSelfPairs
+open ActualGlobalPlumbingCompatibility OriginalRawGenericWhitneyFilling
+open ActualNormalTransition ActualTriangularPlumbingIsotopy ActualOrientedPlumbingSigns
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+  {cap : ℂ → X} {P : IsolatedDoublePointPacket cap disk}
+
+/-- The split is selected from the SAME actual free jets, with its literal
+native derivative and horizontal differential. No favorable frame is chosen. -/
+def actualFreeJet (G : CompatiblePlumbingData cap disk P) (z : ℂ) (hz : z∈disk) :
+    {E : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (cap z) //
+      E.toContinuousLinearMap = mfderiv (IPlane.prod IPlane) JFour G.jets.free.H (z,0) ∧
+      ∀ v : ℂ, E (v,0)=mfderiv IPlane JFour cap z v} := by
+  obtain ⟨_b,_hb,E,hE,horizontal,_vertical⟩ :=
+    G.jets.free.jets z (G.jets.free.source_sub hz)
+  exact ⟨E,hE.symm,horizontal⟩
+
+def actualNormalRead (G : CompatiblePlumbingData cap disk P) (z : ℂ) (hz : z∈disk) :
+    DiskNormalQuotient cap z ≃ₗ[ℝ] ℂ :=
+  trueNormalQuotientEquiv (mfderiv IPlane JFour cap z)
+    (actualFreeJet G z hz).val (actualFreeJet G z hz).property.2
+
+def leftPush (G : CompatiblePlumbingData cap disk P) (i : P.representatives)
+    (δ : ℂ) (u : ℂ) : X := G.H (i.val.val.1+u,δ)
+def rightPush (G : CompatiblePlumbingData cap disk P) (i : P.representatives)
+    (δ : ℂ) (v : ℂ) : X := G.H (i.val.val.2+v,δ)
+def leftOffset (G : CompatiblePlumbingData cap disk P) (i : P.representatives) (δ : ℂ) : ℂ :=
+  -(G.jets.left i).change.A δ
+def rightOffset (G : CompatiblePlumbingData cap disk P) (i : P.representatives) (δ : ℂ) : ℂ :=
+  -(G.jets.right i).change.A δ
+def leftBase (G : CompatiblePlumbingData cap disk P) (i : P.representatives) (δ : ℂ) : ℂ :=
+  i.val.val.2+(G.jets.left i).change.B δ
+def rightBase (G : CompatiblePlumbingData cap disk P) (i : P.representatives) (δ : ℂ) : ℂ :=
+  i.val.val.1+(G.jets.right i).change.B δ
+
+/-- Primitive actual numeric bounds, supplied by the finite geometry packet.
+No intersection, matrix identity, orientation sign, Euler or zero input. -/
+structure NativePushBounds (G : CompatiblePlumbingData cap disk P)
+    (i : P.representatives) (δ : ℂ) : Prop where
+  nonzero : δ≠0
+  normal : ‖δ‖<G.rho
+  left_source : ‖leftOffset G i δ‖<G.delta
+  right_source : ‖rightOffset G i δ‖<G.delta
+  left_other : ‖(G.jets.left i).change.B δ‖<G.delta
+  right_other : ‖(G.jets.right i).change.B δ‖<G.delta
+
+/-- The actual derivative, transported by the real physical intersection
+equality, and then projected into the SAME G-free normal quotient. -/
+def leftNativeOperator (G : CompatiblePlumbingData cap disk P)
+    (i : P.representatives) (δ : ℂ) (hz : leftBase G i δ∈disk)
+    (h : leftPush G i δ (leftOffset G i δ)=cap (leftBase G i δ)) : ℂ →ₗ[ℝ] ℂ :=
+  (actualNormalRead G _ hz).toLinearMap.comp
+    ((Submodule.mkQ (mfderiv IPlane JFour cap (leftBase G i δ)).range).comp
+      ((tangentTransport h).toLinearMap.comp
+        (mfderiv IPlane JFour (leftPush G i δ) (leftOffset G i δ)).toLinearMap))
+
+def rightNativeOperator (G : CompatiblePlumbingData cap disk P)
+    (i : P.representatives) (δ : ℂ) (hz : rightBase G i δ∈disk)
+    (h : rightPush G i δ (rightOffset G i δ)=cap (rightBase G i δ)) : ℂ →ₗ[ℝ] ℂ :=
+  (actualNormalRead G _ hz).toLinearMap.comp
+    ((Submodule.mkQ (mfderiv IPlane JFour cap (rightBase G i δ)).range).comp
+      ((tangentTransport h).toLinearMap.comp
+        (mfderiv IPlane JFour (rightPush G i δ) (rightOffset G i δ)).toLinearMap))
+
+def nativeSign (A : ℂ →ₗ[ℝ] ℂ) : ℤ :=
+  ((SignType.sign (LinearMap.det A) : SignType) : ℤ)
+
+structure NativePushOperators (G : CompatiblePlumbingData cap disk P)
+    (i : P.representatives) (δ : ℂ) where
+  left_mem : leftBase G i δ∈disk
+  right_mem : rightBase G i δ∈disk
+  left_eq : leftPush G i δ (leftOffset G i δ)=cap (leftBase G i δ)
+  right_eq : rightPush G i δ (rightOffset G i δ)=cap (rightBase G i δ)
+  left_operator : leftNativeOperator G i δ left_mem left_eq =
+    (G.jets.right i).change.B.symm.toLinearMap
+  right_operator : rightNativeOperator G i δ right_mem right_eq =
+    (G.jets.left i).change.B.symm.toLinearMap
+
+/-- Full shifted native operator. The input hfree is the actual old ledger
+identity, not a successful normal operator hypothesis. -/
+def sameGPushNativeOperatorTarget : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (cap : ℂ → X) (_hd : ContMDiff IPlane JFour ∞ cap)
+    (P : IsolatedDoublePointPacket cap disk) (G : CompatiblePlumbingData cap disk P)
+    (_hfree : G.jets.free.H=G.H) (i : P.representatives) (δ : ℂ),
+    NativePushBounds G i δ → Nonempty (NativePushOperators G i δ)
+
+/-- Native signs are in the actual G quotient coordinates. Ambient oX is
+used for consistency of the two source orders; its mere existence is NOT a
+claim that this selected free frame is positively oriented. -/
+def sameGPushNativeSignTarget : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (cap : ℂ → X) (_hd : ContMDiff IPlane JFour ∞ cap)
+    (P : IsolatedDoublePointPacket cap disk) (G : CompatiblePlumbingData cap disk P)
+    (_hfree : G.jets.free.H=G.H)
+    (_oX : DifferentialGeometry.ManifoldOrientation JFour X 4)
+    (i : P.representatives) (δ : ℂ), NativePushBounds G i δ →
+    ∃ D : NativePushOperators G i δ,
+      LinearMap.det (leftNativeOperator G i δ D.left_mem D.left_eq)≠0 ∧
+      LinearMap.det (rightNativeOperator G i δ D.right_mem D.right_eq)≠0 ∧
+      nativeSign (leftNativeOperator G i δ D.left_mem D.left_eq)=
+        (if normalDet (G.jets.left i).change<0 then (-1:ℤ) else 1) ∧
+      nativeSign (rightNativeOperator G i δ D.right_mem D.right_eq)=
+        (if normalDet (G.jets.left i).change<0 then (-1:ℤ) else 1)
+
+end Poincare4D.ActualSameGPushOffNativeSign
+#print axioms Poincare4D.ActualSameGPushOffNativeSign.sameGPushNativeOperatorTarget
+#print axioms Poincare4D.ActualSameGPushOffNativeSign.sameGPushNativeSignTarget
