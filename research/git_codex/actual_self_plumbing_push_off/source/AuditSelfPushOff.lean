@@ -1,0 +1,76 @@
+import SelfPushOffMain
+import Lean
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualSelfPlumbingPushOffGate
+theorem actual_push_off_target : ActualSelfPlumbingPushOff.selfPushOffCellTarget :=
+  ActualSelfPlumbingPushOff.selfPushOffCellTarget_holds
+end Poincare4D.ActualSelfPlumbingPushOffGate
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
+  let owned : Array Name := #[`SelfPushOffTarget, `SelfPushOffCore, `SelfPushOffMain, `AuditSelfPushOff]
+  let mut count := 0
+  let mut priv := 0
+  let mut gen := 0
+  let mut modules : Std.HashMap Name Nat := {}
+  for (n,ci) in env.constants.toList do
+    let m := match env.getModuleIdxFor? n with
+      | some i => env.header.moduleNames[i.toNat]!
+      | none => `AuditSelfPushOff
+    if owned.contains m then
+      let axs ← collectAxioms n
+      unless axs.all allowed.contains do throwError "Nonstandard axioms {n}: {axs}"
+      if ci.isAxiom || ci.isUnsafe || ci.isPartial || (Lean.Compiler.getImplementedBy? env n).isSome then
+        throwError "Unaccepted owned declaration {n}"
+      count := count+1
+      if isPrivateName n then priv := priv+1
+      if n.isInternalDetail then gen := gen+1
+      modules := modules.insert m (modules.getD m 0+1)
+      liftIO <| IO.println s!"AUDIT {m} {n} {axs}"
+  for m in owned do
+    if modules.getD m 0 == 0 then throwError "Missing owned module {m}"
+
+  let producers : Array Name := #[`Poincare4D.ActualSelfPlumbingPushOff.selfPushOffCellTarget_holds]
+  let targets : Array Name := #[`Poincare4D.ActualSelfPlumbingPushOff.selfPushOffCellTarget]
+  for i in [:producers.size] do
+    let some ci := env.find? producers[i]! | throwError "Missing actual producer"
+    unless ci.type == mkConst (targets[i]!) do throwError "Changed frozen raw"
+    liftIO <| IO.println s!"SUPPLIED {producers[i]!} {targets[i]!}"
+  let mut seen : Std.HashSet Name := {}
+  let mut stack := producers.push `Poincare4D.ActualSelfPlumbingPushOff.existing_finite_family_push_off
+  while !stack.isEmpty do
+    let n := stack.back!
+    stack := stack.pop
+    unless seen.contains n do
+      seen := seen.insert n
+      let some ci := env.find? n | throwError "Unknown closure constant {n}"
+      if ci.isUnsafe then throwError "Unsafe closure {n}"
+      let vals : Array Expr := match ci with
+        | .thmInfo v => #[v.value]
+        | .defnInfo v => #[v.value]
+        | .opaqueInfo v => #[v.value]
+        | _ => #[]
+      for e in vals.push ci.type do
+        for k in e.getUsedConstants do
+          unless seen.contains k do stack := stack.push k
+  let required : Array Name := #[
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_in,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_in,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_chart,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_chart,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_actual,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_actual,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_source,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_source,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_collision,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_collision,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_physical_distinct,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_left_hits,
+    `Poincare4D.ActualSelfPlumbingPushOff.push_right_hits]
+  for n in required do
+    unless seen.contains n do throwError "Missing actual supplier {n}"
+    liftIO <| IO.println s!"USES {n}"
+  liftIO <| IO.println "REAL_WHOLE_SOURCE_PUSH_OFF_INTERSECTION_SINGLETONS_AND_DISTINCT_PHYSICAL_POINTS_NO_EULER_ZERO_CLAIM"
+  liftIO <| IO.println s!"ALL {count} private {priv} generated {gen} CLOSURE {seen.size} STD3 {allowed}"
