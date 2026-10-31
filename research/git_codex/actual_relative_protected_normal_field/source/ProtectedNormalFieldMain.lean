@@ -1,0 +1,11 @@
+import ProtectedNormalFieldCore
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualRelativeProtectedNormalField
+
+theorem actual_protected_normal_mask : protectedNormalMaskTarget := protectedNormalMaskTarget_holds
+theorem actual_protected_finite_normal_field : protectedFiniteNormalFieldTarget := protectedFiniteNormalFieldTarget_holds
+
+end Poincare4D.ActualRelativeProtectedNormalField
+#print axioms Poincare4D.ActualRelativeProtectedNormalField.actual_protected_normal_mask
+#print axioms Poincare4D.ActualRelativeProtectedNormalField.actual_protected_finite_normal_field

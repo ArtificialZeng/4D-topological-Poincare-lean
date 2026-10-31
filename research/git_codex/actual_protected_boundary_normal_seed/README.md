@@ -1,0 +1,3 @@
+# Protected local-germ boundary seed handoff
+
+Read [REPORT.md](REPORT.md) first. The actual locally smooth germ is glued to a GLOBAL infinitely smooth h0 with uniform quarter bound, whole-foot nonzero delta and exact original-theta r*f boundary trace. Final producer: `source/ProtectedBoundarySeedMain.lean`, `protectedBoundarySeedTarget_holds`; 5 ZERO modules, strict gate and source/provider verifier PASS. `VERIFICATION.json`/`HANDOFF.json` give exact evidence. Run `python3 environment/verify_receipts.py` to verify existing receipts and raw/library pins without rebuilding. Writer released; root hosts commits. Physical Gamma complement homotopy is already complete; no obstruction zero or full original theorem is claimed.
