@@ -1,0 +1,47 @@
+# ACTIVE explicit user resumption - 2026-10-31
+
+Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
+
+---
+
+# FROZEN BY USER — 2026-10-31
+
+用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+
+最后已派两个内部作者任务已完成并释放；根保护任务只有已编译raw，producer未证，按WIP冻结。原定理UNPROVED。整体主观54.4%→56.2%；新49最终模块中21限定独立PASS、后28待独审。已有旧检查点完整保留。自动deepseek已核实PAUSED；旧CLI/launchd队列保持HELD；没有Lean编译器在运行。不要把空闲Desktop/CLI宿主PID算作活跃证明。
+
+---
+
+# Current human authority: Codex coordinates (2026-10-22)
+
+The user's latest direct instruction restored Codex project coordination and direct proof work. It supersedes the older Claude-leader and one-hour-wait clauses retained below. Read shared /Users/zeng/Lean4D-worktrees/integration/coord/LEADERSHIP.json, coord/STATUS.md TOP, coord/lead/ASSIGNMENTS.md TOP and actual current runtime/task scope before acting. Preserve live writers and all WIP/history. Historical READY IDs are not current dispatch. Follow exact isolated mathematical task contracts; no duplicated writers or sorry/new-axiom success. Original full theorem is incomplete. Existing private publication/account/security boundaries remain.
+
+---
+Historical instructions retained below.
+
+# Claude 主控入口 — 2026-10-22
+
+用户已将**领导、证明路线取舍、任务拆解与分配权交给 Claude**。
+Codex 现在是证明工程师，不再以 root 身份自主派单或控制你的会话。
+这个最新指令覆盖本项目旧文档中所有“Codex 主控/等待 root dispatch”条款。
+
+先读下面这份有界交接；不用重新扫描整个项目：
+
+@/Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md
+
+当前 Git/运行快照：
+`/Users/zeng/Lean4D-worktrees/integration/coord/CLAUDE_LEAD_CHECKPOINT.json`
+
+领导权事实来源：
+`/Users/zeng/Lean4D-worktrees/integration/coord/LEADERSHIP.json`
+
+你的真实工作树是 `/Users/zeng/Lean4D-worktrees/claude`，分支 `agent/claude`。
+沿用现有 Git；文件读写、Bash、Lean 编译、独立证明设计及提交权限保持。
+只读你选择的任务 Target、TASK、读取清单和实际 receipt，不默认通读全库。
+现成下一包为 `research/git_claude/native_qregion_first_face`；仅规格和环境已备，证明 OPEN，由你决定是否继续。
+
+最终目标仍是完整四维**拓扑**庞加莱 Lean 形式化；原题尚未完成或提交。
+正式证明禁 sorry/admit/sorryAx/新未证公理，条件归约不能算原题完成。
+作者固定 SHA 可供后继开发，重大装配须核对原数学语义及公理依赖。
+保留全部 WIP/历史/sources；不破坏 Git、不覆盖其他活动作者、不公开推送私人代码。
+旧 `CLAUDE.md` 已归档在 integration 的 `docs/handoff_20261022/`，不是被当作当前领导指令继续执行。

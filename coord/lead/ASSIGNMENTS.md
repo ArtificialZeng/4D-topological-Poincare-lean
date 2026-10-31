@@ -1,3 +1,11 @@
+# FROZEN BY USER — 2026-11-01
+
+最新人类要求冻结项目并归档逐模块旧新百分比。唯一入口：coord/checkpoints/20261101-frozen/README.md。最后原始整圆whole-cut候选860790eba已完成；62新最终模块中23限定独审通过、39作者编译待独审；原题UNPROVED。所有本轮作者已交接，当前无证明编译进程。不得新证明/派单/模型调用或从旧ACTIVE/READY/goal/心跳自动恢复；需要新的人类明确恢复。旧检查点、全部WIP/历史/计数/作者归属与权限保留。app deepseek PAUSED、shared Engine disabled，旧外部队列HELD。
+
+整体主观估计56.2%→57.1%，仅第7项80→82、第8项55→60；深层Casson/DET/实际消去未闭合。完整文档及恢复边界见检查点。下文全部ACTIVE/READY/待编译等记录为历史，不能覆盖本条。
+
+---
+
 # ACTIVE explicit user resumption - 2026-10-31
 
 Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.

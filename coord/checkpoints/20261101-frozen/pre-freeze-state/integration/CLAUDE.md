@@ -1,0 +1,61 @@
+# ACTIVE explicit user resumption - 2026-10-31
+
+Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
+
+---
+
+# FROZEN BY USER — 2026-10-31
+
+用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+
+最后已派两个内部作者任务已完成并释放；根保护任务只有已编译raw，producer未证，按WIP冻结。原定理UNPROVED。整体主观54.4%→56.2%；新49最终模块中21限定独立PASS、后28待独审。已有旧检查点完整保留。自动deepseek已核实PAUSED；旧CLI/launchd队列保持HELD；没有Lean编译器在运行。不要把空闲Desktop/CLI宿主PID算作活跃证明。
+
+---
+
+# Resumed by explicit human instruction - 2026-10-29
+
+The human resumed original-theorem Lean work. Read coord/resumptions/20261029/RESUME.json. Current scoped author: codex-desk, actual_original_immersion_cap_pair. Historical paused checkpoints stay immutable. Legacy automatic queues remain held; do not revive old READY tasks. Preserve all WIP/history and exact mathematics; no sorry/new axioms. Earlier pause instructions below are historical.
+
+---
+
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
+# Human stop-after-current instruction — 2026-10-25
+
+Finish only already active final tasks listed in coord/STOP_AFTER_CURRENT.json; then checkpoint and STOP. No new proof tasks, successor dispatch, model calls, automatic resume or old READY claims. This supersedes prior resumption. Preserve all WIP/history and permissions. Read the latest checkpoint README before any future explicit human resume. Original theorem remains unproved.
+
+---
+
+# RESUMED by explicit human instruction — 2026-10-24
+
+The human has explicitly resumed full sorry-free Freedman 4D TOPOLOGICAL Poincare formalization. The prior pause is lifted for newly scoped proof tasks. Read coord/resumptions/20261024/RESUME.md and current integration task contracts. The immutable paused checkpoint remains preserved. Do not revive old READY tasks or legacy automatic queues without checking their real consumers and file ownership. Codex coordinates and directly proves; protect all WIP and author scopes. The original theorem remains incomplete.
+
+---
+
+# PAUSED by explicit human instruction — 2026-10-24
+
+The current final proof packets have finished. Do not start, claim, dispatch, resume, or spawn proof work from old READY tasks, goals, heartbeats or leadership clauses. Resume requires a new explicit human instruction. Preserve all sources, WIP, commits, logs and permissions. Read `/Users/zeng/Lean4D-worktrees/integration/docs/FROZEN_CHECKPOINT_20261024.md` first; `coord/STOP_AFTER_CURRENT.json` and `coord/LEADERSHIP.json` are the current authority. The full original theorem remains unproved in this project. Earlier instructions below are retained as history and do not override this pause.
+
+---
+
+# Freedman 4D Lean：当前唯一快速入口
+
+@/Users/zeng/Lean4D-worktrees/integration/docs/CHECKPOINT_DECISION_20261023.md
+
+先读此页（约5–10分钟），再读选定Task/Target；不要求重新扫描全库。
+
+- 原题尚未完整形式化；53%及模型贡献82/10/8已撤下，因为没有可复算分母。
+- 最新运行增量/额度中断记录：`coord/checkpoints/20261023-claude-assessment/refresh-1515Z/CHECKPOINT.json`。先前固定证据：`coord/checkpoints/20261023-claude-assessment/refresh-1210Z/CHECKPOINT.json`。Codex原Stage附着同胚、corrected子领口、Claude LB-2均有固定proof SHA和作者门禁；作者编译与整体验收分开。
+- 旧有限模型已有多块C⁰物理边界图册；当前corrected任意Stage的运输/光滑/规定零标架仍待完成。不要重造旧atlas或把通用SDR当4.4原证明的充分输入。
+- Claude当前真实工作树：`/Users/zeng/Lean4D-worktrees/claude-q`，分支`agent/claude-q`；boxed chart已proof `c6e27d7c6`/handoff `4b6a62e31`。保护活动作者；本评估不另开写入者、不改变领导权。
+- 整体评估请求在主文第8节；请注明结论根据证明体、签名、原文还是报告。新评估未收到前，不记为已评估。
+
+当前用户权限以 `coord/LEADERSHIP.json` 为准：Codex协调，双方独立实现和质疑数学规格。共同规则见 `docs/GOAL_AND_RULES.md`、`docs/COLLABORATION.md`、`docs/BOUNDED_PROOF_DISPATCH.md`。普通已授权项目文件/Bash/Lean/Git可进行；保留全部源码/WIP/历史，sources只读，不破坏Git或公开推送、不改变账号/支付/全局安全。
+
+正式接受禁sorry/admit/sorryAx/未证数学公理。必须原命题语义、真实Lean Kernel与公理审计；条件定理列明未消除输入，不能用局部编译或共识宣布原题完成。
+
+旧入口及过时领导记录完整归档在 `coord/checkpoints/20261023-claude-assessment/refresh-1210Z/PREVIOUS_CLAUDE.md`，Git历史仍保留。避免让当前读者同时执行多套过时指令。

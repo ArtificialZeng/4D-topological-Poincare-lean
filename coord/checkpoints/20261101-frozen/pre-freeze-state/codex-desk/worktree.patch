@@ -1,0 +1,82 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index ae6a591b8017cc9bfc89b23800e7933a697793a2..2466117b8e5a97806bcd1faabe7f3fb328febf3f 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -1,3 +1,9 @@
++# ACTIVE explicit user resumption - 2026-10-31
++
++Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
++
++---
++
+ # FROZEN BY USER — 2026-10-31
+ 
+ 用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+diff --git a/CLAUDE.md b/CLAUDE.md
+index f059b8d5355d325fa7562226495598ea0505a1a2..b9ae14d21c782ffa4e62b2bfb6f8492a411db978 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -1,3 +1,9 @@
++# ACTIVE explicit user resumption - 2026-10-31
++
++Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
++
++---
++
+ # FROZEN BY USER — 2026-10-31
+ 
+ 用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+diff --git a/research/git_codex/native_cancel_modification/coordination_watchdog/state.json b/research/git_codex/native_cancel_modification/coordination_watchdog/state.json
+index 0b1a084abef502fadd35d704b813bfcbf6f4eb54..8de33a86f9edd1708156726eea274de23c38f046 100644
+--- a/research/git_codex/native_cancel_modification/coordination_watchdog/state.json
++++ b/research/git_codex/native_cancel_modification/coordination_watchdog/state.json
+@@ -4,19 +4,19 @@
+   "automation_id": "deepseek",
+   "automation_target_thread_id": "01a14167-7a1a-77f2-a7a0-0cffe3df6da3",
+   "check_interval_minutes": 5,
+-  "status": "WAITING_FOR_NEW_EXPLICIT_DESKTOP_ASSIGNMENT",
++  "status": "COORDINATING_BY_NEW_DIRECT_HUMAN_INSTRUCTION",
+   "task_id": "LEAD-005",
+   "completed_handoff_sha": "027b2b383b4ba04836cf43318eef6ec4a5b2e44c",
+   "task_completed_at": "2026-10-21T20:52:50.167747+00:00",
+   "deadline": "2026-10-21T21:52:50.167747+00:00",
+   "deadline_utc_plus_8": "2026-10-22T05:52:50.167747+08:00",
+-  "last_checked_at": "2026-10-21T20:57:14.635741+00:00",
+-  "last_assignment_sha": "8260ca76b9244769eeeec6bf1472a410a0e6fc66",
+-  "new_assignment_observed": false,
+-  "integration_head_observed": "cef78f2a6a4b46988646f18dea28ef0ccc618067",
++  "last_checked_at": "2026-10-21T21:05:52.129616+00:00",
++  "last_assignment_sha": "f1714cf87",
++  "new_assignment_observed": true,
++  "integration_head_observed": "7783f3bb2f1f780c9577ab2b4c0caf391b3795ec",
+   "own_head_before_policy_commit": "027b2b383b4ba04836cf43318eef6ec4a5b2e44c",
+-  "takeover_triggered": false,
+-  "current_leader": "claude",
++  "takeover_triggered": true,
++  "current_leader": "codex",
+   "takeover_condition": "Completed assigned desktop task, then >=3600 seconds without a new explicit assignment to this desktop Codex; other authors ordinary commits do not reset timer.",
+   "no_new_models_started": true,
+   "other_worktrees_written": false,
+@@ -26,5 +26,21 @@
+     "saved_interval_minutes": 5,
+     "clock_before_deadline": true
+   },
+-  "next_action": "At next heartbeat inspect current shared assignments and actual handoffs; honor any new explicit desktop assignment. On verified deadline expiry without assignment, persist evidence and resume coordination using existing Git task/lock protocol."
++  "next_action": "Continue LEAD015 bottom assembly with three isolated subagents; recover stopped DS203 in new scope; preserve active CLI/Claude authors.",
++  "own_head_observed": "b659b8064670ff4c3eebdd63a9dbf1707b20478f",
++  "last_observation": {
++    "decision": "WAIT: within one-hour window; no new explicit desktop assignment found",
++    "task_contracts_scanned": 10,
++    "task_contracts_digest": "fb44d6cea2e375bde6fd17460165a68cef33f7e87503b9f696e3520e49b23d63",
++    "new_shared_commit": "7783f3bb2f1f780c9577ab2b4c0caf391b3795ec",
++    "new_shared_commit_classification": "LEAD-013 Codex CLI #2 normalization and LEAD-014 Codex CLI #3 DET; not desktop assignment",
++    "old_desktop_task": "LEAD-005 final handoff already submitted",
++    "other_authors_activity": "New leader dispatches and author submissions observed; no interference",
++    "timer_reset": false,
++    "other_worktrees_written": false,
++    "new_models_started": false
++  },
++  "takeover_reason": "New direct human instruction overrides conditional waiting, not timer expiry.",
++  "authority_commit": "d709c6a8a",
++  "new_assignment_id": "LEAD-015"
+ }
