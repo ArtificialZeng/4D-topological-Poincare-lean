@@ -1,0 +1,13 @@
+# Tie the actual whole-cut physical marker to its exact remaining integer
+
+Owner existing /root/review_unit_whole_cut_20261031, fresh sole WRITE scope codex-desk/research/git_codex/actual_current_marker_integer. This is an author task after prior review completion, not a review of own code. No commits/spawns/foreign source edits.
+
+Real consumer: current physical Q marker/Root RoundMarkerPullbackData K, not an unrelated abstract loop. Dependencies actual marker68dd69f0b49a26b08b916342521768154b3ea5fb; original-only eb559b4cde0476521cb3910eb1a791df2028584c; reflected integer proof HOST_COMMIT.json at actual_reflected_loop_integer (root has hosted final). The entire original Ready currently internally supplies real Q, hr, arbitrary actual M/D and K; no new successful geometry input may be hidden.
+
+Define actualSourceLoop K literally from the actual K.source_direction as a punctured-complex continuous map, with val exactly that actual source unit marker (not a chosen proxy loop). Freeze actual Lean raw before Core: for SAME Q/hr/M/D and K, produce E:IntegerLoopData(actualSourceLoop K) with E.value=D.integer.value; also exact HasNonzeroExtension M.sigma iff E.value=0, using existing D.extension_iff. Compute actual canonical integerWinding(actualSourceLoop K)=D.integer.value if possible from true lift uniqueness. No asserted zero or Whitney identity.
+
+Proof must show pointwise actualSourceLoop K equals the already supplied literal reflectedNormalizedLoop D.reading via K.source_direction_value and direction_value, matching both conjugateCircle definitions and actual real-smul/complex-division normalization. Do not merely assume winding equality or ignore a conjugation sign. Then consume real reflected integer/real lift endpoint theorem. Preserve actual model-source marker identity; do not extend boundary reparameterization over whole block.
+
+Keep exact original cap/G/B/W/Rc/rCut/chi and Q/K values. Output may be a record retaining SAME K plus actual loop and integer, but does not silently select a new physical cut. This is the exact integer input for main SAME-G push-off/native sign/Euler route now active, not full zero theorem. Root direct actual_self_plumbing_push_off; other authors actual_same_g_push_off_cells and native_sign; no overlaps.
+
+Official inherited Lean4.35, unchanged aliases/240s/8GiB/8M; raw official compile then root host before Core. Owned std3/safety/all declarations including private/generated/actual supplier closure/literalraw gate, source-bound receipts/REPORT, all failed attempts retained. Modern provider pins and prior provenance limits remain honest. Notify Main immediately and release on final handoff.
