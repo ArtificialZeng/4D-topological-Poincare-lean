@@ -1,0 +1,13 @@
+# Actual reflected source-marker integer: double conjugation, not assumed zero
+
+Owner existing /root/review_unit_whole_cut_20261031, now author of NEW disjoint actual_reflected_loop_integer. Prior independent39 review completed/committed; no overlap. Sole WRITE codex-desk/research/git_codex/actual_reflected_loop_integer. No child commits, foreign edits, extra models or old tasks.
+
+True consumer root actual_round_marker_pullback proof68dd69f0b49a26b08b916342521768154b3ea5fb now identifies actual physical marker with model source unit loop conj(normalized(D.reading(conj(phi)))). To attack the actual remaining framing obstruction, compute the ACTUAL integer of that loop exactly, not infer nullity from image or overlook a sign.
+
+Reuse existing codex-3/research/git_codex/actual_integer_framing_obstruction sources (IntegerFramingTarget/PuncturedWinding/PuncturedPhase/CircleLiftWinding/WindingTwists) read-only; all imported objects already in marker environment. Do not reimplement general covering theory. Choose new exact module names and clone official marker env with own exact object prefix, same aliases/240s/8GiB/8M guards.
+
+Freeze Lean raw before Core and report actual Target success for root commit. Define reflectedNormalizedLoop c literally as continuous punctured loop u -> conjugate(normalizedValue(c(conjugate(u)))); normalizedValue is actual old complex z/norm z. No arbitrary chosen loop with desired integer. Exact raw for every c:C(Circle,Punctured) and D:IntegerLoopData c: produce E:IntegerLoopData(reflectedNormalizedLoop c) with E.value=D.value. If also proving canonical integerWinding equality, derive it from real lift endpoint uniqueness, no new zero assumption. Treat unit-argument rotation/basepoint correctly.
+
+Suggested genuine proof: actual real argument of new loop is minus D.argument at reversed unit-interval time; conjugate circle parameter t equals original parameter 1-t modulo period. Both reversal signs cancel. Prove literal phase equation via complex conjugate exp and norm; use existing actual integerLoop producer/lift_independence to identify values. Preserve actual phase/norm continuity and nonzero, no winding stub or axiom. Generic lemma is a required consumer for the actual current-cut source marker; no unrelated wrappers.
+
+After raw host confirmation, official compile Core/Main, owned std3/safety/generated/private and exact raw/supplier closure gate, modern receipt verifier/report, notify root. Existing actual marker K can be instantiated by root with actual D.reading, adding no successful geometry input. No assertion D.value=0, no presumption marked frame is Whitney. One bounded task, three unchanged failures require concrete relay; keep all failed attempts and root hosts commits.
