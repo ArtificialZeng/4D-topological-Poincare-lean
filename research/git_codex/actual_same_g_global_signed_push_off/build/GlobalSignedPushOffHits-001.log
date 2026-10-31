@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_signed_push_off/source/GlobalSignedPushOffHits.lean:65:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (let a := _a;
+      if a.2 = true then rightNativeOperator G a.1 δ ⋯ ⋯ else leftNativeOperator G a.1 δ ⋯ ⋯) =
+      leftNativeOperator G i δ hz he
+Error: Application type mismatch: The argument
+  hitNativeOperator._proof_1 G δ N e (e (i, false))
+has type
+  rightBase G (e.symm (e (i, false))).1 δ ∈ unitDisk
+but is expected to have type
+  rightBase G a.1 δ ∈ unitDisk
+in the application
+  rightNativeOperator G a.1 δ ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+δ : ℂ
+N : ∀ (i : ↑P.representatives), NativePushOperators G i δ
+e : ↑P.representatives × Bool ≃ ↑(globalSourceHits G δ)
+i : ↑P.representatives
+hz : leftBase G i δ ∈ unitDisk
+he : leftPush G i δ (leftOffset G i δ) = cap (leftBase G i δ)
+⊢ (let a := e.symm (e (i, false));
+    if a.2 = true then rightNativeOperator G a.1 δ ⋯ ⋯ else leftNativeOperator G a.1 δ ⋯ ⋯) =
+    leftNativeOperator G i δ hz he
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_signed_push_off/source/GlobalSignedPushOffHits.lean:74:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (let a := _a;
+      if a.2 = true then rightNativeOperator G a.1 δ ⋯ ⋯ else leftNativeOperator G a.1 δ ⋯ ⋯) =
+      rightNativeOperator G i δ hz he
+Error: Application type mismatch: The argument
+  hitNativeOperator._proof_1 G δ N e (e (i, true))
+has type
+  rightBase G (e.symm (e (i, true))).1 δ ∈ unitDisk
+but is expected to have type
+  rightBase G a.1 δ ∈ unitDisk
+in the application
+  rightNativeOperator G a.1 δ ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap unitDisk
+G : CompatiblePlumbingData cap unitDisk P
+δ : ℂ
+N : ∀ (i : ↑P.representatives), NativePushOperators G i δ
+e : ↑P.representatives × Bool ≃ ↑(globalSourceHits G δ)
+i : ↑P.representatives
+hz : rightBase G i δ ∈ unitDisk
+he : rightPush G i δ (rightOffset G i δ) = cap (rightBase G i δ)
+⊢ (let a := e.symm (e (i, true));
+    if a.2 = true then rightNativeOperator G a.1 δ ⋯ ⋯ else leftNativeOperator G a.1 δ ⋯ ⋯) =
+    rightNativeOperator G i δ hz he
+'Poincare4D.ActualSameGGlobalSignedPushOff.sourceHitEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualSameGGlobalSignedPushOff.sourceHitEquiv_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGGlobalSignedPushOff.hitNativeOperator_left' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGGlobalSignedPushOff.hitNativeOperator_right' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
