@@ -1,4 +1,5 @@
 import SameGGlobalPushOffMain
+import CapPairingCompletionCharts
 import Lean
 noncomputable section
 set_option autoImplicit false
@@ -38,6 +39,17 @@ run_cmd do
     let some ci := env.find? producers[i]! | throwError "Missing actual producer"
     unless ci.type == mkConst (targets[i]!) do throwError "Changed frozen raw"
     liftIO <| IO.println s!"SUPPLIED {producers[i]!} {targets[i]!}"
+  let old := `Poincare4D.ManifoldRelativeCompletion.mem_nativeInteriorChart_source
+  let current := `Poincare4D.ActualNativeInteriorPair.nativeInteriorPoint
+  let some oi := env.getModuleIdxFor? old | throwError "Missing exact existing completion chart"
+  let some ni := env.getModuleIdxFor? current | throwError "Current native chart lost"
+  unless env.header.moduleNames[oi.toNat]! == `CapPairingCompletionCharts do
+    throwError "Unexpected restored completion chart provider"
+  unless env.header.moduleNames[ni.toNat]! == `NativeInteriorCharts do
+    throwError "Current native chart provider was replaced"
+  if env.header.moduleNames.contains `OriginalCompletionNativeInteriorChartsCompat then
+    throwError "Rejected wholesale chart alias"
+  liftIO <| IO.println "EXACT_EXISTING_COMPLETION_CHART_ADDITION_CURRENT_NATIVE_CHART_PRESERVED"
   let mut seen : Std.HashSet Name := {}
   let mut stack := producers
   while !stack.isEmpty do
