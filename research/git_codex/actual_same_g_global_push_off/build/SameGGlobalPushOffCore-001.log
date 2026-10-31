@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffCore.lean:109:13: error(lean.unknownIdentifier): Unknown identifier `image_range`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffCore.lean:107:56: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+S : Set ℂ
+P : IsolatedDoublePointPacket cap S
+G : CompatiblePlumbingData cap S P
+D : SameGPushOffCellsData G
+delta : ℂ
+hd : delta ∈ ball 0 D.epsilon
+hPairs : globalSourceHits G delta = range (indexedSourcePair G delta)
+⊢ cap '' Prod.fst '' range (indexedSourcePair G delta) = physicalUnion G delta
+'Poincare4D.ActualSameGGlobalPushOff.global_collision_from_room' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGGlobalPushOff.global_source_count' depends on axioms: [propext, Classical.choice, Quot.sound]
