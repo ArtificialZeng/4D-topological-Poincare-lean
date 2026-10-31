@@ -1,0 +1,32 @@
+import OriginalProtectedMarkedWholeCutMain
+import ProtectedMarkedWholeCutCore
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalProtectedMarkedWholeCut
+
+/-- Actual root producer supplied here: no protected-extension success input
+remains in the original-only target. -/
+theorem originalProtectedMarkedWholeCutFromReadyTarget_holds :
+    originalProtectedMarkedWholeCutFromReadyTarget :=
+  originalProtectedMarkedWholeCutFromReady_of_factory
+    ActualProtectedMarkedWholeCut.protectedMarkedWholeCutFactoryTarget_holds
+
+theorem originalProtectedMarkedWholeCutPairTarget_holds :
+    originalProtectedMarkedWholeCutPairTarget :=
+  originalProtectedMarkedWholeCutPair_of_factory
+    ActualProtectedMarkedWholeCut.protectedMarkedWholeCutFactoryTarget_holds
+
+theorem originalProtectedMarkedWholeCutForgetTarget_holds :
+    originalProtectedMarkedWholeCutForgetTarget :=
+  originalProtectedMarkedWholeCutForget
+
+theorem originalProtectedMarkedWholeCutPairForgetTarget_holds :
+    originalProtectedMarkedWholeCutPairForgetTarget :=
+  originalProtectedMarkedWholeCutPairForget
+
+end Poincare4D.ActualOriginalProtectedMarkedWholeCut
+#print axioms Poincare4D.ActualOriginalProtectedMarkedWholeCut.originalProtectedMarkedWholeCutFromReadyTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedMarkedWholeCut.originalProtectedMarkedWholeCutPairTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedMarkedWholeCut.originalProtectedMarkedWholeCutForgetTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedMarkedWholeCut.originalProtectedMarkedWholeCutPairForgetTarget_holds
