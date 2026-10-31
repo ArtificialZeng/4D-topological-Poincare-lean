@@ -1,0 +1,327 @@
+{
+  "task": "CX-REVIEW-RADIAL-ROUND-ORIGINAL-20261101",
+  "reviewer": "/root/review_unit_whole_cut_20261031",
+  "independent_of_proof_authors": true,
+  "completed_at": "2026-10-31T19:26:39.969171+00:00",
+  "verdict": "PASS_WITH_SCOPE",
+  "concrete_defects": [],
+  "scope_released": true,
+  "resume_task_registration": "cac6f863587d45a829f3634b697edb40efb49d03",
+  "source_integration": "5b4f835ca60c2be44191cabb4c27d50bf88c00e8",
+  "latest_original_proof": "860790eba8a5d2d36655546285887ad9aa7a10e3",
+  "new_packets": 7,
+  "new_final_modules": 39,
+  "owned_declarations": 384,
+  "private": 0,
+  "generated": 76,
+  "inherited_prior_scoped_acceptances": [
+    28,
+    10,
+    13
+  ],
+  "prior_modules_reaudited_as_new": false,
+  "packet_verdicts": [
+    {
+      "scope": "actual_parametric_radial_shell",
+      "proof_commit": "4c99a5802faa75e013f6bdba7822e52c2ed4914e",
+      "raw_freeze": "36cb8f0acffc7ef96fa422e2c882d7ee0a66e506",
+      "modules": 5,
+      "owned": 61,
+      "generated": 17,
+      "private": 0,
+      "gate_closures": [
+        16027
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_compact_chart_top_extension",
+      "proof_commit": "e733bf34bd10e39d10908bd593d1f69a78c1bb0c",
+      "raw_freeze": "3df653c2d97f5abcebf6433b5d4a2ff70739ec2d",
+      "modules": 4,
+      "owned": 47,
+      "generated": 4,
+      "private": 0,
+      "gate_closures": [
+        3043
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_marked_radial_gauge_parameters",
+      "proof_commit": "6a026ba697933fe01ca91fd81cd5f221c8525b01",
+      "raw_freeze": "bcb581de1de27dca701ec8f3d5f2fa7146049b4c",
+      "modules": 6,
+      "owned": 47,
+      "generated": 6,
+      "private": 0,
+      "gate_closures": [
+        31455
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_marked_radial_gauge_ambient",
+      "proof_commit": "c97f5fa390fce2346ab05b7e8cddf7d6f5901e8b",
+      "raw_freeze": "02a832a7ace94e57761fa41ced9e683bcb836073",
+      "modules": 4,
+      "owned": 33,
+      "generated": 19,
+      "private": 0,
+      "gate_closures": [
+        29414
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_same_g_marked_radial_gauge",
+      "proof_commit": "adbef417e49bf542f989f460b4b4510dcacb3d1c",
+      "raw_freeze": {
+        "SameGMarkedRadialGaugeTarget": "6e44076e67c14fe11060217c3ed3d9558c2b9037",
+        "SameGMarkedCoordinateGaugeTarget": "e2602d3b7ad172fd37840a0155c3fc7f7b64fbd1"
+      },
+      "modules": 10,
+      "owned": 111,
+      "generated": 14,
+      "private": 0,
+      "gate_closures": [
+        31614,
+        31282,
+        31893
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_protected_round_marked_whole_cut",
+      "proof_commit": "d3796a91c2c4a64740862c49aca59f720e49c80f",
+      "raw_freeze": "347c7b1099e394cd3ab2ce9ee7d36326be6332bc",
+      "modules": 5,
+      "owned": 57,
+      "generated": 8,
+      "private": 0,
+      "gate_closures": [
+        32515,
+        null
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    },
+    {
+      "scope": "actual_original_protected_round_marked_whole_cut",
+      "proof_commit": "860790eba8a5d2d36655546285887ad9aa7a10e3",
+      "raw_freeze": "da78b22776bdc95cb607068e1a710eae886b1f5b",
+      "modules": 5,
+      "owned": 28,
+      "generated": 8,
+      "private": 0,
+      "gate_closures": [
+        100523
+      ],
+      "verdict": "PASS_WITH_SCOPE"
+    }
+  ],
+  "mathematical_findings": [
+    {
+      "id": "SHELL_INVERSE_SEAMS_ZERO",
+      "status": "PASS",
+      "sources": [
+        "actual_parametric_radial_shell/source/RadialDirectionCore.lean:60",
+        "actual_parametric_radial_shell/source/RadialShellContinuous.lean:12",
+        "actual_parametric_radial_shell/source/RadialShellMain.lean:19"
+      ],
+      "finding": "True radius-swap inverse, both seam formulas, own uniform forward/inverse zero estimates, arbitrary topological B including empty; TOP only."
+    },
+    {
+      "id": "PURE_TOP_EXTENSION",
+      "status": "PASS",
+      "sources": [
+        "actual_compact_chart_top_extension/source/CompactChartTopCore.lean:18",
+        "actual_compact_chart_top_extension/source/CompactChartTopMain.lean:11"
+      ],
+      "finding": "Actual source restriction and compact-image TOP family extension, joint inverse gluing, all source/K preservation derived; no successful MapsTo or smooth extension input."
+    },
+    {
+      "id": "ACTUAL_BUMP_BOUNDS_PHASE",
+      "status": "PASS",
+      "sources": [
+        "actual_same_g_marked_radial_gauge/source/SameGMarkedGaugeGeometry.lean:27",
+        "actual_same_g_marked_radial_gauge/source/SameGMarkedGaugeGeometry.lean:52",
+        "actual_marked_radial_gauge_parameters/source/MaskedPhaseScaleContinuity.lean:11"
+      ],
+      "finding": "Actual compact bump equals one on original circle and vanishes on a neighbourhood of base zero; actual positive norm bounds derived, convex clipped-time scale continuous including phase singularity without falsely normalizing zero."
+    },
+    {
+      "id": "ACTUAL_CLOSED_DISK_COORDINATE_GAUGE",
+      "status": "PASS",
+      "sources": [
+        "actual_same_g_marked_radial_gauge/source/SameGMarkedCoordinateCore.lean:27",
+        "actual_same_g_marked_radial_gauge/source/SameGMarkedCoordinateCore.lean:64"
+      ],
+      "finding": "Rout and sigma explicitly derived; real compact support inside old marked domain; full closed-disk tracking including normal zero and image-domain validity."
+    },
+    {
+      "id": "TWO_ENVIRONMENT_STAGES",
+      "status": "PASS",
+      "finding": "Receipt chronology early88d65e to late37bd3f; only two new nonshadowing prefixes added, old order/data retained; all39 direct historical/current imported objects identical."
+    },
+    {
+      "id": "LITERAL_GAMMA_RELATIVE_PROTECTION",
+      "status": "PASS",
+      "sources": [
+        "actual_marked_radial_gauge_ambient/source/MarkedGaugeAmbientCore.lean:20",
+        "actual_marked_radial_gauge_ambient/source/MarkedGaugeAmbientCore.lean:66",
+        "actual_marked_radial_gauge_ambient/source/MarkedGaugeAmbientMain.lean:26"
+      ],
+      "finding": "Uses exact shift+c Gamma chart and its own full-cap source recognition; whole cap and selected g(C) fixed forward/inverse all real times; physical sigma identical to supplied coordinate sigma; actual root supplies conditional coordinate premise."
+    },
+    {
+      "id": "ACTUAL_COMBINED_WHOLE_MODEL",
+      "status": "PASS",
+      "sources": [
+        "actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutCore.lean:28",
+        "actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutMain.lean:19"
+      ],
+      "finding": "Same W.J after B.H, common compact support in same U, whole model closed/in U and relative protection all real times. Genuine parent cut selected below actual inverse bound at W.sigma."
+    },
+    {
+      "id": "RCUT_HALF_ROUND_PARAMETER_ANGULAR_RESIDUAL",
+      "status": "PASS",
+      "sources": [
+        "actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutCore.lean:74",
+        "actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutCore.lean:87",
+        "actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutMain.lean:35"
+      ],
+      "finding": "Pure inverse rounding parameter constructed on actual rCut/2 disk, explicit zero branch, exact radialRound(A_actual^-1,w) pointwise formula and whole round range; no plain Gamma or angular-loop contraction."
+    },
+    {
+      "id": "FULL_ORIGINAL_LEDGER_PARENT_CALLBACK",
+      "status": "PASS",
+      "sources": [
+        "actual_original_protected_round_marked_whole_cut/source/OriginalProtectedRoundWholeCutCore.lean:22",
+        "actual_original_protected_round_marked_whole_cut/source/OriginalProtectedRoundWholeCutConsumer.lean:10"
+      ],
+      "finding": "Same Dov/J/B, single W for every bound, entire old hParent and hwhole retained as data and supply actual premises; original G enumeration/signs, all old F/g/cap normalization witnesses and fields preserved; final inputs only T/hT/w; strong forget immediate old pair."
+    }
+  ],
+  "evidence": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/review_radial_round_original_20261101/EVIDENCE.json",
+    "sha256": "b259ac820287a5ef4c26c0c7d076b9ff7c2e76eb330c5c4e3bdcec0d635bd976",
+    "binding_digest": "a6887d445b8635d8f8a3d5c86dff133f683854d48f347736c402a983cefe9fac",
+    "all39_checkpoint_fixed_source_receipt_object_rows_validated": true,
+    "all10_owned_gates_source_and_success_logs_read": true,
+    "direct_provider_rows_checked": 42,
+    "provenance_limits": [
+      {
+        "module": "RadialCollarFormula",
+        "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/RadialCollarFormula.lean",
+        "source_sha256": "bb23c23dec396729d4a462859a57e11de9fdb3df04e25685329aa802e6fb0ec8",
+        "effective_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/objects/RadialCollarFormula.olean",
+        "object_sha256": "14b15f46756735e0e034f73d1405e48b26fcd21b4257e47f660be8bf4277e6ae",
+        "original_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/build/RadialCollarFormula-004.json",
+        "original_receipt_sha256": "9db48a350760811fe8f6ccea7436c336f122f43c5fc192391c9bc99bcdb40f9e",
+        "existing_provider_replaced": false,
+        "original_receipt_has_source_snapshot_and_object_hash": false,
+        "limitation": "Legacy receipt binds source hash and success; current effective object pinned separately. No fresh rebuild or retroactive modern source/object binding claimed.",
+        "provenance": "LEGACY_SOURCE_HASH_SUCCESS_PLUS_SEPARATE_CURRENT_OBJECT_PIN_NO_ARCHIVED_SOURCE_OR_OBJECT_HASH"
+      },
+      {
+        "module": "RadialCollarHomeomorph",
+        "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/RadialCollarHomeomorph.lean",
+        "source_sha256": "adf14627c2c7e4ccbe0898d6c9169244d83a4a39e35826057d49bc32056546bc",
+        "effective_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/objects/RadialCollarHomeomorph.olean",
+        "object_sha256": "1e506a6cebab57bfe065a71e516699812a70061df378d0e806a466806731300f",
+        "original_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/positive_radial_compact_collar/build/RadialCollarHomeomorph-004.json",
+        "original_receipt_sha256": "e4b02540b390a8489cd5b0f4df04eb56045555dc0504fa83d0a3d5e726ce57a1",
+        "existing_provider_replaced": false,
+        "original_receipt_has_source_snapshot_and_object_hash": false,
+        "limitation": "Legacy receipt binds source hash and success; current effective object pinned separately. No fresh rebuild or retroactive modern source/object binding claimed.",
+        "provenance": "LEGACY_SOURCE_HASH_SUCCESS_PLUS_SEPARATE_CURRENT_OBJECT_PIN_NO_ARCHIVED_SOURCE_OR_OBJECT_HASH"
+      },
+      {
+        "module": "DifferentialGeometry/Topology/Homeomorph/CompactSupportExtension",
+        "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Homeomorph/CompactSupportExtension.lean",
+        "source_sha256": "8e5e765603ecf434f74a91729947e95353639a994e5ae923a805d41d3ae58c00",
+        "effective_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/Topology/Homeomorph/CompactSupportExtension.olean",
+        "object_sha256": "e83eb5ed51bbff6bdcb88322fe09ce3aba5dfff213c299df18c8df5b8972b059",
+        "provenance": "EXISTING_PINNED_LAKE_CACHE_NOT_NEW_SOURCE_BOUND_BUILD",
+        "library_source_commit": "fd2f07fba4c6c102ba626c59153ad98da8f0d442",
+        "trace_sha256": "5e4c54e2ee4b12d55cbf0011492abcd6bc05f3a88c4ca8709dc53eec7f5f35cc"
+      },
+      {
+        "module": "DifferentialGeometry/Topology/Manifold/ChartSupportedExtension",
+        "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Manifold/ChartSupportedExtension.lean",
+        "source_sha256": "0d63e70bf425fe2789bd0f704b70329dd1101f02f7ccd998b7dd5f57a677d942",
+        "effective_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/Topology/Manifold/ChartSupportedExtension.olean",
+        "object_sha256": "e76a8e131e8baa8ed31ba2966e80fc91bbc2a6e4a0845f62ec72006988ee43c2",
+        "provenance": "EXISTING_PINNED_LAKE_CACHE_NOT_NEW_SOURCE_BOUND_BUILD",
+        "library_source_commit": "fd2f07fba4c6c102ba626c59153ad98da8f0d442",
+        "trace_sha256": "58cab35490fba48eda73368412c6ecaa8615af4a8759b4c190327eb429672c59"
+      },
+      {
+        "module": "Mathlib/Topology/UrysohnsLemma",
+        "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/UrysohnsLemma.lean",
+        "source_sha256": "1a822919ca604e6a50d27d87efe291f6c63632b19f92b5bfb101c94c1c777568",
+        "source_commit": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+        "effective_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/dependency_objects/Mathlib/Topology/UrysohnsLemma.olean",
+        "resolved_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/UrysohnsLemma.olean",
+        "object_sha256": "3d702beffe646a9f39bd971e8483835bfa0a505a17a25536924811efd4638c5d",
+        "trace": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/Topology/UrysohnsLemma.trace",
+        "trace_sha256": "17252ffcc48d6f568485f7dd2d9173a4c5efca0e5edbbd708998acfe46a3df82",
+        "provenance": "EXISTING_PINNED_MATHLIB_CACHE_NOT_NEW_SOURCE_BOUND_BUILD"
+      }
+    ],
+    "root_environment_stages": {
+      "early": "88d65e8a3deca0da44130ddd5d0d3c54ed50821ee5a0a9777838752992e4696d",
+      "late": "37bd3fdb00f4fb50ef9e57c9a98541c5e17cb0f33d0a5e178a071cfd05b572af",
+      "only_added_prefixes": [
+        "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_radial_gauge_parameters/objects",
+        "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_radial_gauge_ambient/objects"
+      ],
+      "old_order_preserved": true,
+      "no_changed_old_provider_bytes": true,
+      "all39_direct_imports_archive_vs_current_identical": true
+    },
+    "complete_ready_body_comparison": true,
+    "normalized_prefix_hwhole_comparison": true,
+    "entire_prior_parent_callback_preserved": true,
+    "new_Lean_compile_or_all_library_rebuild": false,
+    "author_manifest_mutating_verifier_run": false,
+    "guard_seconds": 240,
+    "guard_rss_bytes": 8589934592,
+    "guard_heartbeats": 8000000,
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "scope_limits": {
+    "TOP_joint_forward_inverse_continuity": true,
+    "smoothness_at_normal_zero_claimed": false,
+    "all_real_time_relative_protection": true,
+    "tracking_interval": [
+      0,
+      1
+    ],
+    "selected_g_C_only": true,
+    "whole_round_outer_image_proved": true,
+    "pointwise_parameter": "radialRound(A_actual(theta).inverse,w)",
+    "pointwise_plain_Gamma_theta_w_proved": false,
+    "angular_normal_loop_retained": true,
+    "prescribed_framing_zero_or_repair_proved": false,
+    "fully_prescribed_relative_standard_block_proved": false,
+    "Euler_push_off_signed_accounting_proved": false,
+    "embedded_Whitney_DET_proved": false,
+    "infinite_Casson_standardness_controlled_shrinking_proved": false,
+    "actual_handle_cancellation_same_W_product_proved": false,
+    "full_original_theorem_complete": false,
+    "module_count_project_progress_percentage_inferred": false
+  },
+  "changes": {
+    "only_review_md_json_and_scoped_evidence_written": true,
+    "math_source_edits": false,
+    "integration_edits": false,
+    "immutable_checkpoint_edits": false,
+    "commits": false,
+    "new_authors_models_or_dispatch": false
+  }
+}
