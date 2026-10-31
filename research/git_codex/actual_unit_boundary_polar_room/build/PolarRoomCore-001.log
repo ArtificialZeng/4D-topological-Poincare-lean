@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarRoomCore.lean:13:76: error: unsolved goals
+theta0 : Circle
+u v : ℝ
+hv : |v| < 1 / 2
+hp : 0 ≤ 1 - v
+hn : ‖Complex.exp (Complex.I * (↑u - 1 / 2))‖ = 1
+hr : 1 - ↑v = ↑(1 - v)
+⊢ ‖1 - ↑v‖ = 1 - v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarRoomCore.lean:19:8: warning: This simp argument is unused:
+  Complex.norm_real
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Real.norm_eq_abs, abs_of_nonneg hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarRoomCore.lean:19:26: warning: This simp argument is unused:
+  Real.norm_eq_abs
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, abs_of_nonneg hp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarRoomCore.lean:19:43: warning: This simp argument is unused:
+  abs_of_nonneg hp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Complex.norm_real, Real.norm_eq_abs]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_boundary_polar_room/source/PolarRoomCore.lean:44:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑C.toOpenPartialHomeomorph (↑C.toOpenPartialHomeomorph.symm x)
+in the target expression
+  ↑C.toPartialEquiv (↑C.symm.toPartialEquiv x) ∈ U
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+ha : 0 < a
+hc : (↑theta0, beta) ∈ c.source
+hU : IsOpen[inst✝³] U
+hU0 : ↑c.toPartialEquiv (↑theta0, beta) ∈ U
+hcollar : ∀ (z : ℂ), |‖z‖ - 1| < a → cap z = ↑c.toPartialEquiv (z, beta)
+V : Set (ℂ × ℂ) := c.source ∩ ↑c.toPartialEquiv ⁻¹' U
+hV : IsOpen V
+hV0 : (↑theta0, beta) ∈ V
+P : PartialDiffeomorph sourceModel ICoord Four (ℂ × ℂ) ∞
+hP0 : nativeCenter ∈ P.source
+hP : ∀ (q : Four), ↑P.toPartialEquiv q = polarParam theta0 beta q
+hPV : ∀ q ∈ P.source, ↑P.toPartialEquiv q ∈ V
+hclock : ∀ q ∈ P.source, |q 2| < min (a / 2) (1 / 2)
+C : PartialDiffeomorph sourceModel JFour Four X ∞ := P.trans c
+hC0 : nativeCenter ∈ C.source
+hformula : ∀ (q : Four), ↑C.toPartialEquiv q = ↑c.toPartialEquiv (polarParam theta0 beta q)
+hsource : ∀ q ∈ C.source, ↑P.toPartialEquiv q ∈ V
+hvalue : ∀ q ∈ C.source, ↑C.toPartialEquiv q ∈ U
+x : X
+hx : x ∈ C.target
+h : ↑C.toPartialEquiv (↑C.symm.toPartialEquiv x) ∈ U
+⊢ x ∈ U
+'Poincare4D.ActualUnitBoundaryPolarRoom.unitBoundaryPolarRoomTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
