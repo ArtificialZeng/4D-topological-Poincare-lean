@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutCore.lean:38:42: warning: Variable name `x` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _x
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_protected_round_marked_whole_cut/source/ProtectedRoundWholeCutCore.lean:46:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (W.J t) x
+in the target expression
+  (W.J t) (id x) = x ∧ (B.H t).symm ((W.J t).symm x) = x
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+B : ProtectedAmbientCollar Dov
+W : SameGMarkedRadialGauge Dov
+t : ℝ
+x : X
+hx : x ∉ B.support ∪ W.support
+hb : x ∉ B.support
+hw : x ∉ W.support
+⊢ (W.J t) (id x) = x ∧ (B.H t).symm ((W.J t).symm x) = x
+'Poincare4D.ActualProtectedRoundMarkedWholeCut.normal_inverse_radial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualProtectedRoundMarkedWholeCut.inverseRoundParameter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

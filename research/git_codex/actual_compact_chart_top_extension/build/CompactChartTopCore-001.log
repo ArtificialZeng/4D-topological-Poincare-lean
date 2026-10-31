@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_top_extension/source/CompactChartTopCore.lean:11:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactChartTopExtension.inverse_fixed_outside`:
+  [TopologicalSpace P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_top_extension/source/CompactChartTopCore.lean:25:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactChartTopExtension.sourceFamily_apply`:
+  [TopologicalSpace P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_top_extension/source/CompactChartTopCore.lean:30:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualCompactChartTopExtension.sourceFamily_inverse_apply`:
+  [TopologicalSpace P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_compact_chart_top_extension/source/CompactChartTopCore.lean:57:2: error: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`
+  ?a1 = ?a2
+with the goal
+  ↑((sourceFamily e Phi hmap hmi p) z) = ↑((Homeomorph.refl ↑e.source) z)
+
+Note: The full type of `@Subtype.ext` is
+  ∀ {α : Sort ?u.52} {p : α → Prop} {a1 a2 : { x // p x }}, ↑a1 = ↑a2 → a1 = a2
+
+E X P : Type
+inst✝² : TopologicalSpace E
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace P
+e : OpenPartialHomeomorph E X
+Phi : P → E ≃ₜ E
+hmap : ∀ (p : P), MapsTo (⇑(Phi p)) e.source e.source
+hmi : ∀ (p : P), MapsTo (⇑(Phi p).symm) e.source e.source
+p : P
+hp : Phi p = Homeomorph.refl E
+z : ↑e.source
+⊢ ↑((sourceFamily e Phi hmap hmi p) z) = ↑((Homeomorph.refl ↑e.source) z)
+'Poincare4D.ActualCompactChartTopExtension.sourceFamily_joint_forward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualCompactChartTopExtension.sourceFamily_joint_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
