@@ -1,0 +1,7 @@
+{
+  "old_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_ambient_collar/source/OriginalProtectedAmbientTarget.lean",
+  "old_source_sha256": "053951a01e2328d220b12889246c8398f1e4348d2ed6043dfa48aa666c2bfa91",
+  "old_callback_fragment": "          Nonempty (ProtectedAmbientCollar Dov)) \u2227",
+  "new_callback_fragment": "          (\u2203 B : ProtectedAmbientCollar Dov,\n            letI : Fintype P.representatives := P.representatives_finite.fintype\n            let n := Fintype.card P.representatives\n            let \u03ba : P.representatives \u2243 Fin n := Fintype.equivFin P.representatives\n            let sign : Fin n \u2192 Bool := fun k =>\n              decide (normalDet (G.jets.left (\u03ba.symm k)).change < 0)\n            \u2200 rmax : \u211d, 0 < rmax \u2192\n              \u2203 (aCut rCut : \u211d) (haCut : CutRadius G' aCut),\n                0 < rCut \u2227 rCut < min rmax G'.rho \u2227 rCut/2 < aCut \u2227\n                \u2203 Rc : RealizedCut G' aCut rCut haCut,\n                  Nonempty (ProtectedMarkedWholeCutData Dov B n \u03ba sign aCut rCut haCut Rc))) \u2227",
+  "only_delta": "Normalized callback retains same Dov/J and chosen B and appends all caller-bound transport for that B with original n/kappa/sign"
+}
