@@ -1,0 +1,2006 @@
+{
+  "task": "CX-PRESCRIBED-GAMMA-EULER-SPEC-20261101",
+  "observed_at": "2026-10-31T21:14:27.802725+00:00",
+  "status": "SOURCE_ONLY_DIAGNOSIS_NOT_LEAN_PROOF",
+  "heads": {
+    "codex-desk": "cac137126b17d51f32dbe0efacbf5b5bf58f038e",
+    "integration": "bb30b9ff5d101a433cfb534c208e0a6a72697e06",
+    "claude": "19c0849c3432012f7330f252b9fd21ee252f2b83",
+    "codex-3": "a9ee501961b6d950251c0e0134566ca351a13ad3"
+  },
+  "fixed_original_global_proof": "1e3f3323ffdbdb01966d5a7ddd176e52fe31afe6",
+  "no_compilation": true,
+  "no_commit": true,
+  "source_pins": [
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_zero_bridge_20261101/REPORT.md",
+      "sha256": "c1ca36f5fe2b68973ed3d060ce005ed995f54c867f0d7ed4d801d87b56f31e75",
+      "anchors": [
+        {
+          "line": 22,
+          "text": "普遍断言任意 MarkedBoundaryFrame 的 integer=0 不成立：在标准盘的环形 collar 上，保持零轴的真实法向图卡可用 (z,w)↦(z,(z/|z|)^k w) 扭转；这仍是环带上的光滑图卡，但对应 reading 绕数可以是 k。此为结构假设不足的数学诊断，尚非当前具体 ieMarkedChart 的 Lean 反例，也不判定当前具体整数是否为零。"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_zero_bridge_20261101/SAME_G_PUSH_OFF_RAW.md",
+      "sha256": "66943233233c66f8c3c9a60a49ac701eb763d6b817ab134bf412ec6e377f386a",
+      "anchors": []
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/MarkedBoundaryFrameTarget.lean",
+      "sha256": "21eaeeadec756ed21478bb13f53f57558acd5da38be84b905653bbf96d749674",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def markedColumn (cap : ℂ → X)"
+        },
+        {
+          "line": 30,
+          "text": "structure MarkedBoundaryFrame (cap : ℂ → X)"
+        },
+        {
+          "line": 50,
+          "text": "def markedBoundaryFrameTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/NormalizedMarkedComparisonTarget.lean",
+      "sha256": "2c547882601663eaa511b65d4921ccb6fefef4bb718316098af166d82e7d41e1",
+      "anchors": [
+        {
+          "line": 20,
+          "text": "structure NormalizedMarkedComparison (cap : ℂ → X)"
+        },
+        {
+          "line": 40,
+          "text": "actual_operator : ∀ (u : Circle) (w : ℂ), transition u w ="
+        },
+        {
+          "line": 50,
+          "text": "reading_value : ∀ u : Circle, (reading u).val=(transition u).symm 1"
+        },
+        {
+          "line": 51,
+          "text": "sigma_free_value : ∀ u : Circle,"
+        },
+        {
+          "line": 56,
+          "text": "extension_iff : HasNonzeroExtension M.sigma ↔ integer.value=0"
+        },
+        {
+          "line": 63,
+          "text": "def normalizedMarkedComparisonTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_marked_comparison_physical_room/source/MarkedBoundarySolidTorusTarget.lean",
+      "sha256": "a0ba38d03e2d74f6542c839decca95bac1ddf44e1af34a975a2ecc01435943ab",
+      "anchors": [
+        {
+          "line": 11,
+          "text": "def markedBoundaryAnnulus (δ : ℝ) : Set ℂ := thickening δ (sphere (0:ℂ) 1)"
+        },
+        {
+          "line": 14,
+          "text": "def markedBoundaryTranslation (β : ℂ) (p : ℂ × ℂ) : ℂ × ℂ := (p.1,β+p.2)"
+        },
+        {
+          "line": 19,
+          "text": "def markedBoundaryPhysical (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞)"
+        },
+        {
+          "line": 22,
+          "text": "def markedBoundaryClosedMap (c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞)"
+        },
+        {
+          "line": 27,
+          "text": "structure MarkedBoundarySolidTorus (cap : ℂ → X)"
+        },
+        {
+          "line": 42,
+          "text": "zero : ∀ z∈markedBoundaryAnnulus delta, markedBoundaryPhysical c β (z,0)=cap z"
+        },
+        {
+          "line": 49,
+          "text": "def markedBoundarySolidTorusTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_boundary_nonlinear_overlap/source/SameGMarkedOverlapTarget.lean",
+      "sha256": "fe99a374843ee101164f529748e3c429139e3b6d8332aec1e686e3f66330caf0",
+      "anchors": [
+        {
+          "line": 20,
+          "text": "def sameGDiskFamily (cap : ℂ → X) (P : IsolatedDoublePointPacket cap disk)"
+        },
+        {
+          "line": 33,
+          "text": "zero := G.jets.free.zero"
+        },
+        {
+          "line": 39,
+          "text": "structure SameGMarkedOverlap (cap g : ℂ → X) (C : Set ℂ)"
+        },
+        {
+          "line": 61,
+          "text": "physical : ∀ p∈markedBoundaryAnnulus placed.placed.child.delta ×ˢ"
+        },
+        {
+          "line": 63,
+          "text": "zero : ∀ z∈markedBoundaryAnnulus placed.placed.child.delta, coordinates (z,0)=(z,0)"
+        },
+        {
+          "line": 65,
+          "text": "def sameGMarkedOverlapTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_round_marker_pullback/source/RoundMarkerTarget.lean",
+      "sha256": "de8f5b1831447ca232cedded2d2d724bf4d8ac1302aac77e397718fa92893c80",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def conjugateCircle (theta : Circle) : Circle :="
+        },
+        {
+          "line": 27,
+          "text": "def unitNormalPoint (r : ℝ) (hr : 0 < r) : closedBall (0:ℂ) (r/2) :="
+        },
+        {
+          "line": 44,
+          "text": "def pulledOuter"
+        },
+        {
+          "line": 51,
+          "text": "structure RoundMarkerPullbackData"
+        },
+        {
+          "line": 58,
+          "text": "physical : ∀ p,combinedAmbient B W 1"
+        },
+        {
+          "line": 71,
+          "text": "source_direction_value : ∀ phi,(source_direction phi).val="
+        },
+        {
+          "line": 80,
+          "text": "def roundMarkerPullbackTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/source/CurrentMarkerIntegerTarget.lean",
+      "sha256": "0a80636f689d02dcb25bdf3ce15513efc052da0d22bb06b35bfa2509327c7479",
+      "anchors": [
+        {
+          "line": 39,
+          "text": "def actualSourceLoop (K : RoundMarkerPullbackData Q hr D) : C(Circle,Punctured) where"
+        },
+        {
+          "line": 46,
+          "text": "structure CurrentMarkerIntegerData (K : RoundMarkerPullbackData Q hr D) where"
+        },
+        {
+          "line": 50,
+          "text": "extension_iff : HasNonzeroExtension M.sigma ↔ integer.value=0"
+        },
+        {
+          "line": 53,
+          "text": "def currentMarkerIntegerTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/source/CurrentMarkerIntegerMain.lean",
+      "sha256": "dea9ba9a195ad64bc8f3d427b3d3872a1963775b993b82c6af752529cab2a7eb",
+      "anchors": [
+        {
+          "line": 7,
+          "text": "theorem currentMarkerIntegerTarget_holds : currentMarkerIntegerTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/source/OriginalGlobalPushOffTarget.lean",
+      "sha256": "1ae79f65dbb5116da118a375614cdaa3719b51a1cd29d5ac1efbdebcf6012a47",
+      "anchors": [
+        {
+          "line": 85,
+          "text": "def NormalizedRealizedWithGlobalPushOff (cap g : ℂ → X) (C : Set ℂ)"
+        },
+        {
+          "line": 153,
+          "text": "def OriginalGlobalPushOffReady (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T)"
+        },
+        {
+          "line": 174,
+          "text": "d0 z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ)) ∧"
+        },
+        {
+          "line": 175,
+          "text": "cap z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ))) ∧"
+        },
+        {
+          "line": 271,
+          "text": "sdr.zeroFamily.capRoom.U sdr.zeroFamily.opposingRoom.U sdr.zeroFamily.rho) (ieMarkedChart T v hT j) (β:ℂ) (a/2) ∧"
+        },
+        {
+          "line": 272,
+          "text": "Nonempty (MarkedBoundaryFrame cap (ieMarkedChart T v hT j) (β:ℂ)) ∧"
+        },
+        {
+          "line": 273,
+          "text": "Nonempty (MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2)) ∧"
+        },
+        {
+          "line": 274,
+          "text": "(∀ S : MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2),"
+        },
+        {
+          "line": 276,
+          "text": "(ieMarkedChart T v hT j) (β:ℂ) (a/2) S)) ∧"
+        },
+        {
+          "line": 277,
+          "text": "∀ (S : MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2))"
+        },
+        {
+          "line": 279,
+          "text": "(ieMarkedChart T v hT j) (β:ℂ) (a/2) S),"
+        },
+        {
+          "line": 281,
+          "text": "(ieMarkedChart T v hT j) (β:ℂ) (a/2) S R"
+        },
+        {
+          "line": 287,
+          "text": "def originalGlobalPushOffFromReadyTarget : Prop :="
+        },
+        {
+          "line": 294,
+          "text": "def originalGlobalPushOffPairTarget : Prop :="
+        },
+        {
+          "line": 307,
+          "text": "def originalGlobalPushOffForgetTarget : Prop :="
+        },
+        {
+          "line": 312,
+          "text": "def originalGlobalPushOffPairForgetTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/source/OriginalGlobalPushOffMain.lean",
+      "sha256": "ca300366cf8ea800124f2ea50d8c695c97b5a4b97e36d48857192af2569e4069",
+      "anchors": [
+        {
+          "line": 25,
+          "text": "theorem originalGlobalPushOffFromReady_of_global"
+        },
+        {
+          "line": 48,
+          "text": "(ieMarkedChart T v hT j) (β:ℂ) (a/2) hTail.1,hTail.2⟩"
+        },
+        {
+          "line": 52,
+          "text": "theorem originalGlobalPushOffPair_of_global"
+        },
+        {
+          "line": 62,
+          "text": "theorem originalGlobalPushOffForget : originalGlobalPushOffForgetTarget := by"
+        },
+        {
+          "line": 74,
+          "text": "theorem originalGlobalPushOffPairForget : originalGlobalPushOffPairForgetTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffCore.lean",
+      "sha256": "a63934473cc13d44ee742b8aafdf9d840dccdafcee9fdb3183b9be89255b9e38",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "def GlobalCollisionLaw (delta : ℂ) : Prop :="
+        },
+        {
+          "line": 27,
+          "text": "theorem global_collision_from_room (D : SameGPushOffCellsData G)"
+        },
+        {
+          "line": 49,
+          "text": "theorem indexed_sources_mem (D : SameGPushOffCellsData G) (delta : ℂ)"
+        },
+        {
+          "line": 65,
+          "text": "theorem indexed_physical (D : SameGPushOffCellsData G) (delta : ℂ)"
+        },
+        {
+          "line": 73,
+          "text": "theorem indexed_sources_injective (D : SameGPushOffCellsData G) (delta : ℂ)"
+        },
+        {
+          "line": 83,
+          "text": "theorem global_hits_eq_range (D : SameGPushOffCellsData G) (delta : ℂ)"
+        },
+        {
+          "line": 104,
+          "text": "theorem global_physical_eq_union (D : SameGPushOffCellsData G) (delta : ℂ)"
+        },
+        {
+          "line": 125,
+          "text": "theorem global_source_finite (delta : ℂ)"
+        },
+        {
+          "line": 132,
+          "text": "theorem global_source_count (D : SameGPushOffCellsData G) (delta : ℂ)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffTarget.lean",
+      "sha256": "660af049a98d270fc87d64e73f620a6046964b17c722a16fb9163061b9a39f20",
+      "anchors": [
+        {
+          "line": 18,
+          "text": "def indexedSourcePair (G : CompatiblePlumbingData cap S P) (delta : ℂ)"
+        },
+        {
+          "line": 23,
+          "text": "def globalSourceHits (G : CompatiblePlumbingData cap S P) (delta : ℂ) : Set (ℂ × ℂ) :="
+        },
+        {
+          "line": 26,
+          "text": "def globalPhysicalHits (G : CompatiblePlumbingData cap S P) (delta : ℂ) : Set X :="
+        },
+        {
+          "line": 31,
+          "text": "structure SameGGlobalPushOffData (G : CompatiblePlumbingData cap S P) where"
+        },
+        {
+          "line": 55,
+          "text": "def sameGGlobalPushOffTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeTarget.lean",
+      "sha256": "1aff20bf1e583df28ef278d86715bf4a19cd7894aeac4be357fd5ac741e5901d",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "def leftNativeOperator (G : CompatiblePlumbingData cap unitDisk P)"
+        },
+        {
+          "line": 31,
+          "text": "def rightNativeOperator (G : CompatiblePlumbingData cap unitDisk P)"
+        },
+        {
+          "line": 43,
+          "text": "def nativeSign (A : ℂ →ₗ[ℝ] ℂ) : ℤ :="
+        },
+        {
+          "line": 46,
+          "text": "structure NativePushOperators (G : CompatiblePlumbingData cap unitDisk P)"
+        },
+        {
+          "line": 59,
+          "text": "def sameGPushNativeOperatorTarget : Prop :="
+        },
+        {
+          "line": 70,
+          "text": "def sameGPushNativeSignTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeJet.lean",
+      "sha256": "165fb8d6235c42748494148abc494e5acc016e65416c09bb8f313510a7dc7f3e",
+      "anchors": [
+        {
+          "line": 18,
+          "text": "def actualFreeJet (G : CompatiblePlumbingData cap unitDisk P) (z : ℂ) (hz : z∈unitDisk) :"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeQuotient.lean",
+      "sha256": "b885340e3b868e48179860269ceccd4d1a936dee73fdcff5eb061719c3d807dc",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "def actualNormalRead (G : CompatiblePlumbingData cap unitDisk P)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeCalculus.lean",
+      "sha256": "0d21fb06ba27d523fea0260fe9fd9b5596ebf7545cec66d332ded8839ea98227",
+      "anchors": [
+        {
+          "line": 20,
+          "text": "theorem native_chart_derivative {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]"
+        },
+        {
+          "line": 35,
+          "text": "theorem native_product_mfderiv (F : Ambient → X) (p : Ambient) :"
+        },
+        {
+          "line": 45,
+          "text": "theorem native_G_mdiff (p : Ambient) (hp : p.1∈G.Omega)"
+        },
+        {
+          "line": 53,
+          "text": "theorem native_leftPush_mdiff (i : P.representatives) (δ u : ℂ)"
+        },
+        {
+          "line": 62,
+          "text": "theorem native_rightPush_mdiff (i : P.representatives) (δ u : ℂ)"
+        },
+        {
+          "line": 71,
+          "text": "theorem native_shifted_linear_hasFDeriv (T : Ambient ≃L[ℝ] Ambient)"
+        },
+        {
+          "line": 76,
+          "text": "theorem native_left_affine_hasFDeriv (a b u : ℂ) :"
+        },
+        {
+          "line": 81,
+          "text": "theorem native_right_affine_hasFDeriv (a b u : ℂ) :"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeMain.lean",
+      "sha256": "2a3466db267ba8e9f4ba555c55ac4a22f486983c14fdfd621f7ef0a1d160992a",
+      "anchors": [
+        {
+          "line": 7,
+          "text": "theorem actual_same_g_push_native_operator : sameGPushNativeOperatorTarget :="
+        },
+        {
+          "line": 10,
+          "text": "theorem actual_same_g_push_native_sign : sameGPushNativeSignTarget :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_signed_push_off/source/GlobalSignedPushOffTarget.lean",
+      "sha256": "6e0e42f27ecc272998628f6ab3d6df157c0e85681e49a2f42d3c69c2db8fc23e",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def originalNativeTag (G : CompatiblePlumbingData cap unitDisk P)"
+        },
+        {
+          "line": 29,
+          "text": "def hitNativeOperator (G : CompatiblePlumbingData cap unitDisk P) (δ : ℂ)"
+        },
+        {
+          "line": 39,
+          "text": "def globalHitNativeSum {G : CompatiblePlumbingData cap unitDisk P}"
+        },
+        {
+          "line": 50,
+          "text": "structure GlobalSignedHitData {G : CompatiblePlumbingData cap unitDisk P}"
+        },
+        {
+          "line": 86,
+          "text": "def globalSignedPushOffFromDataTarget : Prop :="
+        },
+        {
+          "line": 100,
+          "text": "def sameGGlobalSignedPushOffTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionCore.lean",
+      "sha256": "09a47988d1f830e23d657c706f1bd4fb9e33d60632f28a6dc411e09e97784ecd",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def gFrameCoordinates (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)"
+        },
+        {
+          "line": 56,
+          "text": "theorem gFrameCoordinates_frame (cap : ℂ → X) (hd : ContMDiff IPlane JFour ∞ cap)"
+        },
+        {
+          "line": 62,
+          "text": "theorem gFrameCoordinates_boundary_reading"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionMain.lean",
+      "sha256": "e529cb39ff64894c60b2abfa30f9205705c0b7fc19b0f1531ae0f5d99f570779",
+      "anchors": [
+        {
+          "line": 17,
+          "text": "theorem actualGFrameBoundaryObstructionTarget_holds : actualGFrameBoundaryObstructionTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/source/IncomingImmersedCapCore.lean",
+      "sha256": "6602d1bb12afe4db6a7fc3aaa3911e3cbd7468cd91fd716e6bee7febc4f4b9c9",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "theorem isCompact_source_collar (κ : ℝ) : IsCompact (compactSourceCollar κ) := by"
+        },
+        {
+          "line": 27,
+          "text": "theorem actualIncomingImmersedCapTarget_holds : actualIncomingImmersedCapTarget := by"
+        },
+        {
+          "line": 32,
+          "text": "let c := ieMarkedChart T v hT j"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/source/OriginalImmersionCapPairTarget.lean",
+      "sha256": "fcd5a864da877711632247e45610e069003ab43ab345fd87017435f669f75d07",
+      "anchors": [
+        {
+          "line": 24,
+          "text": "def OriginalImmersionWitness (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T)"
+        },
+        {
+          "line": 30,
+          "text": "let c := ieMarkedChart T (T.children 1 w).1 hT (T.children 1 w).2"
+        },
+        {
+          "line": 75,
+          "text": "def OriginalCapReady (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T)"
+        },
+        {
+          "line": 96,
+          "text": "d0 z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ)) ∧"
+        },
+        {
+          "line": 97,
+          "text": "cap z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ))) ∧"
+        },
+        {
+          "line": 110,
+          "text": "def originalCapReadyTarget : Prop :="
+        },
+        {
+          "line": 118,
+          "text": "OriginalSingleTorusIncidence (ieMarkedChart T (T.children 1 w).1 hT (T.children 1 w).2)"
+        },
+        {
+          "line": 126,
+          "text": "def originalImmersionCapPairTarget : Prop :="
+        },
+        {
+          "line": 132,
+          "text": "theorem originalWitness_contract_iff :"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_framing_consumer_spec/source/PrescribedRelativeEulerTarget.lean",
+      "sha256": "f2f934626dfce14864992132c2bfba38fc763f452108efcf3809c40312c7a628",
+      "anchors": [
+        {
+          "line": 42,
+          "text": "def sourcePoint (τ ε : ℝ) (q : ActualBoundaryTwistStrip.Plane) : ℂ :="
+        },
+        {
+          "line": 47,
+          "text": "def relativePatchInterior (τ ε : ℝ) : Set ℂ :="
+        },
+        {
+          "line": 50,
+          "text": "def interiorSheetIncidences (f : ℂ→X) : Set ℂ :="
+        },
+        {
+          "line": 53,
+          "text": "def LiteralTheta {B : ProtectedGenericDisk W.collar F N}"
+        },
+        {
+          "line": 60,
+          "text": "structure InsertedDisk where"
+        },
+        {
+          "line": 68,
+          "text": "def transportedPrescribedLift"
+        },
+        {
+          "line": 77,
+          "text": "structure RelativeTwistGeometry"
+        },
+        {
+          "line": 94,
+          "text": "literal_old : LiteralTheta theta"
+        },
+        {
+          "line": 123,
+          "text": "def insertedSigma"
+        },
+        {
+          "line": 139,
+          "text": "def RelativeCoordinateAgreement"
+        },
+        {
+          "line": 154,
+          "text": "def modelReading (sg : Bool) (q : ActualBoundaryTwistStrip.Plane) :"
+        },
+        {
+          "line": 160,
+          "text": "def modelIndex (sg : Bool) : ℤ := if sg then 1 else -1"
+        },
+        {
+          "line": 164,
+          "text": "def nativeReading"
+        },
+        {
+          "line": 182,
+          "text": "def relativeCoordinateMatchingTarget : Prop :="
+        },
+        {
+          "line": 196,
+          "text": "def prescribedRelativeEulerTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/source/PrescribedEulerMain.lean",
+      "sha256": "fd18bcc5d1c9aeb11243d1b3b560383c6125e80560ce34c717e8e81d662291b3",
+      "anchors": [
+        {
+          "line": 44,
+          "text": "theorem prescribedRelativeEulerTarget_holds :"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_lower_whitney_representative/source/SameOriginalGamma.lean",
+      "sha256": "180494288b2937ac28374984f41ced1cc7f3958c6fe4162c1eae098d78db9960",
+      "anchors": [
+        {
+          "line": 23,
+          "text": "theorem actual_ribbon_curve_smooth {γ : ℝ → CellBoundary 3} {u v : E2}"
+        },
+        {
+          "line": 38,
+          "text": "theorem same_original_left_gamma_regular"
+        },
+        {
+          "line": 54,
+          "text": "theorem same_original_left_arc_velocity"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/source/ZeroPrescribedMain.lean",
+      "sha256": "3699decab03b8c17d91c40a5694645c6c23c32805f4e23b65398cbf478ad6c98",
+      "anchors": [
+        {
+          "line": 48,
+          "text": "theorem originalZeroPrescribedFramingTarget_holds : originalZeroPrescribedFramingTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_zero_correction_ledger/source/ZeroLedgerCore.lean",
+      "sha256": "cbd0cc98269ab490939f60bba4107ad2f751bbe14cc9490d0afb87be405a30e0",
+      "anchors": [
+        {
+          "line": 60,
+          "text": "theorem originalZeroLedgerTarget_holds : originalZeroLedgerTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/casson_cap_free_boundary/ProductBoundaryDegree.lean",
+      "sha256": "2c2e1654e7e3f7b5f34575f9c554f3de703975d48cea7029b87c90866dde6e41",
+      "anchors": [
+        {
+          "line": 94,
+          "text": "theorem circle_degree_zero_of_cone_boundary_nullhomotopic"
+        },
+        {
+          "line": 123,
+          "text": "theorem circle_nullhomotopic_of_degree_zero"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_explicit_incoming_seam_atlas/source/IncomingAtlas.lean",
+      "sha256": "b26722f2b51155acfd5cb206d03b1ee4ecfb890eb9cb27fd5929efc56e260124",
+      "anchors": [
+        {
+          "line": 62,
+          "text": "def OldKind (x : BlockUnion T) : Prop :="
+        },
+        {
+          "line": 71,
+          "text": "def NewKind (x : BlockUnion T) : Prop :="
+        },
+        {
+          "line": 80,
+          "text": "theorem big_ne_local {n : ℕ} (sign : Fin n → Bool) (o : FiniteKinkPorts.Outside n)"
+        },
+        {
+          "line": 96,
+          "text": "theorem old_new_ne {x : BlockUnion T} (ho : OldKind T v x) (hn : NewKind T v x) : False := by"
+        },
+        {
+          "line": 127,
+          "text": "theorem blockCenter_norm_le {n : ℕ} (k : Fin n) :"
+        },
+        {
+          "line": 138,
+          "text": "theorem parentCoord_base_lt {n : ℕ} (sign : Fin n → Bool) (k : Fin n) {δ : ℝ} (hδ : δ < 1 / 16) {q : ℂ × ℂ}"
+        },
+        {
+          "line": 148,
+          "text": "theorem childCoord_fst_norm (nC : ℕ) (m : ℤ) (δ : ℝ) {q : ℂ × ℂ} (hR : q.1.im < outerRadius nC) :"
+        },
+        {
+          "line": 156,
+          "text": "theorem oldKind_seam (w : ThreeStageSmoothAtlas.ChildOf T v)"
+        },
+        {
+          "line": 170,
+          "text": "theorem oldKind_crossD {w : Vertex T 2} (hw : (T.children 1 w).1 = v) (D : ThreeStageSmoothAtlas.HalfCollarData T w)"
+        },
+        {
+          "line": 182,
+          "text": "theorem oldKind_junction (w : ThreeStageSmoothAtlas.ChildOf T v) (j : Bool) (q : ThreeStageSmoothAtlas.jSW T w.1 j) :"
+        },
+        {
+          "line": 207,
+          "text": "theorem newKind_root (i : Option (Label (T.kinkCount 0 (T.children 0 v).1))) (p : blockSrc i) :"
+        },
+        {
+          "line": 211,
+          "text": "theorem newKind_seam (q : seamSrc (seamDelta T v) seamEps) : NewKind T v (seamChart T v q) := by"
+        },
+        {
+          "line": 225,
+          "text": "theorem newKind_cross (D : HalfCollarData T v) (q : crossSrc D.V (crossEps D)) : NewKind T v (crossChart D q) := by"
+        },
+        {
+          "line": 239,
+          "text": "theorem newKind_junction (j : Bool) (q : jSW T v j) : NewKind T v (jChart T v j q) := by"
+        },
+        {
+          "line": 262,
+          "text": "theorem compat_root_seam (i : Option (Label (T.kinkCount 0 (T.children 0 v).1))) (S : Set Ambient)"
+        },
+        {
+          "line": 280,
+          "text": "theorem compat_root_cross (i : Option (Label (T.kinkCount 0 (T.children 0 v).1))) (S : Set Ambient)"
+        },
+        {
+          "line": 321,
+          "text": "theorem win_seam_child {y : ℝ} (hy : y ∈ Ioo (1 / 2 : ℝ) 1) :"
+        },
+        {
+          "line": 327,
+          "text": "theorem win_cross_child {y : ℝ} (hy : y ∈ Ioo (0 : ℝ) (1 / 2)) :"
+        },
+        {
+          "line": 334,
+          "text": "theorem compat_v_seam (b : Option (Label (T.kinkCount 1 v))) (S : Set Ambient) (hS : S ⊆ blockSrc b) :"
+        },
+        {
+          "line": 356,
+          "text": "theorem compat_v_cross (b : Option (Label (T.kinkCount 1 v))) (S : Set Ambient) (hS : S ⊆ blockSrc b)"
+        },
+        {
+          "line": 379,
+          "text": "theorem compat_root_root (i i' : Option (Label (T.kinkCount 0 (T.children 0 v).1))) (S S' : Set Ambient)"
+        },
+        {
+          "line": 387,
+          "text": "theorem compat_seam_seam : compatOn (seamChart T v) (seamChart T v) :="
+        },
+        {
+          "line": 390,
+          "text": "theorem compat_cross_cross (D D' : HalfCollarData T v) : compatOn (crossChart D) (crossChart D') :="
+        },
+        {
+          "line": 393,
+          "text": "theorem compat_seam_cross (D : HalfCollarData T v) :"
+        },
+        {
+          "line": 409,
+          "text": "def nSrc0 : NIdx T v → Set Ambient"
+        },
+        {
+          "line": 415,
+          "text": "def nMap0 : ∀ n : NIdx T v, nSrc0 T v n → BlockUnion T"
+        },
+        {
+          "line": 421,
+          "text": "theorem isOpen_nSrc0 (n : NIdx T v) : IsOpen (nSrc0 T v n) := by"
+        },
+        {
+          "line": 428,
+          "text": "theorem isOpenEmbedding_nMap0 (n : NIdx T v) : IsOpenEmbedding (nMap0 T v n) := by"
+        },
+        {
+          "line": 440,
+          "text": "theorem nMap0_prefix (n : NIdx T v) (p : nSrc0 T v n) : nMap0 T v n p ∈ threeStagePrefix T := by"
+        },
+        {
+          "line": 453,
+          "text": "theorem nMap0_newKind (n : NIdx T v) (p : nSrc0 T v n) : NewKind T v (nMap0 T v n p) := by"
+        },
+        {
+          "line": 461,
+          "text": "def nRsrc (n : NIdx T v) : Set Ambient := {q | ∃ hq : q ∈ nSrc0 T v n, nMap0 T v n ⟨q, hq⟩ ∉ lowSpine T}"
+        },
+        {
+          "line": 463,
+          "text": "theorem nRsrc_sub (n : NIdx T v) : nRsrc T v n ⊆ nSrc0 T v n := fun _ hq => hq.1"
+        },
+        {
+          "line": 465,
+          "text": "theorem nRsrc_spec (n : NIdx T v) (q : nRsrc T v n) : nMap0 T v n ⟨q, nRsrc_sub T v n q.2⟩ ∉ lowSpine T := by"
+        },
+        {
+          "line": 469,
+          "text": "theorem isOpen_nRsrc (n : NIdx T v) : IsOpen (nRsrc T v n) := by"
+        },
+        {
+          "line": 479,
+          "text": "def nMapR (n : NIdx T v) (q : nRsrc T v n) : BlockUnion T := nMap0 T v n ⟨q, nRsrc_sub T v n q.2⟩"
+        },
+        {
+          "line": 481,
+          "text": "theorem isOpenEmbedding_nMapR (n : NIdx T v) : IsOpenEmbedding (nMapR T v n) := by"
+        },
+        {
+          "line": 496,
+          "text": "def ieSet : Set (ThreeStageLowSpineComplement T) :="
+        },
+        {
+          "line": 499,
+          "text": "theorem isOpen_ieSet : IsOpen (ieSet T v) := by"
+        },
+        {
+          "line": 508,
+          "text": "def fSrc : FIndex T v → Set Ambient"
+        },
+        {
+          "line": 512,
+          "text": "def fMap : ∀ a : FIndex T v, fSrc T v a → ieSet T v"
+        },
+        {
+          "line": 518,
+          "text": "theorem isOpenEmbedding_saVal (i : SIndex T v) :"
+        },
+        {
+          "line": 524,
+          "text": "theorem compatOn_mono {S₁ S₂ S₁' S₂' : Set Ambient} {X : Type*} {f : S₁ → X} {g : S₂ → X} (h₁ : S₁' ⊆ S₁)"
+        },
+        {
+          "line": 532,
+          "text": "theorem fam_trans_of_compat {a b : FIndex T v}"
+        },
+        {
+          "line": 542,
+          "text": "theorem compat_old_new (i : SIndex T v) (n : NIdx T v) :"
+        },
+        {
+          "line": 565,
+          "text": "theorem compat_new_new (n n' : NIdx T v) : compatOn (nMap0 T v n) (nMap0 T v n') := by"
+        },
+        {
+          "line": 585,
+          "text": "theorem ieFamily : LocalFamily (fSrc T v) (fMap T v) where"
+        },
+        {
+          "line": 634,
+          "text": "theorem footprint_sub : ActualSameSeamMeridianNextSpec.explicitIncomingFootprint T v ⊆ ieSet T v := by"
+        },
+        {
+          "line": 679,
+          "text": "theorem incl_smooth (hsub : saSet T v ⊆ ieSet T v) :"
+        },
+        {
+          "line": 709,
+          "text": "def ieMarkedChart (hT : CoreCassonTarget.NoTerminalVertices T) (k : Fin (T.kinkCount 1 v)) :"
+        },
+        {
+          "line": 751,
+          "text": "theorem explicitIncomingAtlas_holds : explicitIncomingAtlasTarget := by"
+        },
+        {
+          "line": 756,
+          "text": "lIsInteriorPoint h, incl_smooth T v subset_union_left, fun k => ⟨ieMarkedChart T v hT k, ?_, ?_⟩⟩"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_three_stage_smooth_atlas/source/MarkedAtlas.lean",
+      "sha256": "f7cee5aa797f8da73f868d0c8b3b4ea8bfcec6f5f67b21285e1983bd0ebf8e19",
+      "anchors": [
+        {
+          "line": 47,
+          "text": "theorem isCompact_lowSpine (T : LevelTree) : IsCompact (lowSpine T) := by"
+        },
+        {
+          "line": 54,
+          "text": "theorem isClosed_lowSpine (T : LevelTree) : IsClosed (lowSpine T) := (isCompact_lowSpine T).isClosed"
+        },
+        {
+          "line": 63,
+          "text": "def depthOneSet : Set (ThreeStageLowSpineComplement T) :="
+        },
+        {
+          "line": 66,
+          "text": "theorem isOpen_depthOneSet : IsOpen (depthOneSet T v) :="
+        },
+        {
+          "line": 70,
+          "text": "theorem blockIn_mem_prefix (x : FiniteKinkPlumbing.Space (T.sign 1 v)) : blockIn T 1 v x ∈ threeStagePrefix T :="
+        },
+        {
+          "line": 75,
+          "text": "theorem isOpenEmbedding_blockIn_comp {X : Type*} [TopologicalSpace X] {φ : X → FiniteKinkPlumbing.Space (T.sign 1 v)}"
+        },
+        {
+          "line": 82,
+          "text": "def gMap (i : Option (Label (T.kinkCount 1 v))) (x : blockSrc i) : BlockUnion T :="
+        },
+        {
+          "line": 85,
+          "text": "theorem isOpenEmbedding_gMap (i : Option (Label (T.kinkCount 1 v))) : IsOpenEmbedding (gMap T v i) := by"
+        },
+        {
+          "line": 92,
+          "text": "def wSrc (i : Option (Label (T.kinkCount 1 v))) : Set Ambient :="
+        },
+        {
+          "line": 95,
+          "text": "theorem wSrc_sub (i : Option (Label (T.kinkCount 1 v))) : wSrc T v i ⊆ blockSrc i := by"
+        },
+        {
+          "line": 99,
+          "text": "theorem mem_wSrc {i : Option (Label (T.kinkCount 1 v))} {p : Ambient} (hp : p ∈ wSrc T v i) :"
+        },
+        {
+          "line": 104,
+          "text": "theorem isOpen_wSrc (i : Option (Label (T.kinkCount 1 v))) : IsOpen (wSrc T v i) :="
+        },
+        {
+          "line": 112,
+          "text": "def wMap (i : WIndex T v) (p : wSrc T v i.1) : depthOneSet T v :="
+        },
+        {
+          "line": 118,
+          "text": "theorem continuous_wMap (i : WIndex T v) : Continuous (wMap T v i) :="
+        },
+        {
+          "line": 122,
+          "text": "theorem wFamily : SmoothFamily (fun i : WIndex T v => wSrc T v i.1) (wMap T v) where"
+        },
+        {
+          "line": 183,
+          "text": "def rs (a : ℝ) (z : ℂ) : ℂ := ((a + ‖z‖) / ‖z‖) • z"
+        },
+        {
+          "line": 185,
+          "text": "theorem norm_rs {a : ℝ} {z : ℂ} (hz : z ≠ 0) (ha : 0 ≤ a + ‖z‖) : ‖rs a z‖ = a + ‖z‖ := by"
+        },
+        {
+          "line": 189,
+          "text": "theorem rs_ne_zero {a : ℝ} {z : ℂ} (hz : z ≠ 0) (ha : 0 < a + ‖z‖) : rs a z ≠ 0 := by"
+        },
+        {
+          "line": 195,
+          "text": "theorem rs_rs {a b : ℝ} {z : ℂ} (hz : z ≠ 0) (hb : 0 < b + ‖z‖) : rs a (rs b z) = rs (a + b) z := by"
+        },
+        {
+          "line": 204,
+          "text": "theorem rs_zero {z : ℂ} (hz : z ≠ 0) : rs 0 z = z := by"
+        },
+        {
+          "line": 207,
+          "text": "theorem contDiffAt_rs (a : ℝ) {z : ℂ} (hz : z ≠ 0) : ContDiffAt ℝ ∞ (rs a) z := by"
+        },
+        {
+          "line": 212,
+          "text": "theorem rs_eq_dir {a : ℝ} {z : ℂ} (hz : z ≠ 0) : rs a z = (a + ‖z‖) • (z / (‖z‖ : ℂ)) := by"
+        },
+        {
+          "line": 219,
+          "text": "def markFwd (neg : Bool) (c : ℂ) (p : Ambient) : Ambient :="
+        },
+        {
+          "line": 224,
+          "text": "def markInv (neg : Bool) (c : ℂ) (q : Ambient) : Ambient :="
+        },
+        {
+          "line": 228,
+          "text": "theorem radii_vals : normalRadius = 1 / 8 ∧ collarWidth = 1 / 32 ∧ TorusNeighborhood.innerRadius = 7 / 64 ∧"
+        },
+        {
+          "line": 234,
+          "text": "theorem annulus_facts {p : Ambient} (hp : p ∈ annulus (collarWidth / 2)) :"
+        },
+        {
+          "line": 247,
+          "text": "theorem markInv_markFwd (neg : Bool) (c : ℂ) {p : Ambient} (hp : p ∈ annulus (collarWidth / 2)) :"
+        },
+        {
+          "line": 258,
+          "text": "def markTarget (neg : Bool) (c : ℂ) : Set Ambient :="
+        },
+        {
+          "line": 261,
+          "text": "theorem markFwd_markInv (neg : Bool) (c : ℂ) {q : Ambient} (hq : q ∈ markTarget neg c) :"
+        },
+        {
+          "line": 275,
+          "text": "theorem contDiffOn_markFwd (neg : Bool) (c : ℂ) : ContDiffOn ℝ ∞ (markFwd neg c) (annulus (collarWidth / 2)) := by"
+        },
+        {
+          "line": 284,
+          "text": "theorem contDiffOn_markInv (neg : Bool) (c : ℂ) :"
+        },
+        {
+          "line": 297,
+          "text": "theorem isOpen_annulus (ε : ℝ) : IsOpen (annulus ε) :="
+        },
+        {
+          "line": 301,
+          "text": "theorem isOpen_markTarget (neg : Bool) (c : ℂ) : IsOpen (markTarget neg c) := by"
+        },
+        {
+          "line": 310,
+          "text": "theorem markFwd_mem (neg : Bool) (c : ℂ) {p : Ambient} (hp : p ∈ annulus (collarWidth / 2)) :"
+        },
+        {
+          "line": 324,
+          "text": "def markPE (neg : Bool) (c : ℂ) : PartialEquiv Ambient Ambient where"
+        },
+        {
+          "line": 338,
+          "text": "theorem dir_coe {z : ℂ} (hz : z ≠ 0) : (dir z : ℂ) = z / (‖z‖ : ℂ) := by"
+        },
+        {
+          "line": 342,
+          "text": "theorem markFwd_disk (j : Fin (T.kinkCount 1 v)) {p : Ambient} (hp : p ∈ annulus (collarWidth / 2)) :"
+        },
+        {
+          "line": 360,
+          "text": "theorem gMap_markFwd (j : Fin (T.kinkCount 1 v)) {p : Ambient} (hp : p ∈ annulus (collarWidth / 2)) :"
+        },
+        {
+          "line": 379,
+          "text": "theorem markFwd_wSrc (hT : CoreCassonTarget.NoTerminalVertices T) (j : Fin (T.kinkCount 1 v)) {p : Ambient}"
+        },
+        {
+          "line": 387,
+          "text": "theorem one_mem_annulus : ((1, 1) : Ambient) ∈ annulus (collarWidth / 2) := by"
+        },
+        {
+          "line": 391,
+          "text": "def markIndex (hT : CoreCassonTarget.NoTerminalVertices T) (j : Fin (T.kinkCount 1 v)) : WIndex T v :="
+        },
+        {
+          "line": 395,
+          "text": "def markedChart (hT : CoreCassonTarget.NoTerminalVertices T) (j : Fin (T.kinkCount 1 v)) :"
+        },
+        {
+          "line": 425,
+          "text": "theorem depthOneMarkedAtlas_holds : depthOneMarkedAtlasTarget := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_incoming_native_cut_nullity/source/IncomingMarkedCut.lean",
+      "sha256": "0df47438554198a87519cd1f2c77f4e504afdf7e016ed61a090cb0d96d438158",
+      "anchors": [
+        {
+          "line": 39,
+          "text": "theorem ieWLoop_null (α β : Circle) : (lineLoop (ieTor T v j) α β 0 1).Nullhomotopic :="
+        },
+        {
+          "line": 45,
+          "text": "theorem ieChildLine_null (α β : Circle) :"
+        },
+        {
+          "line": 59,
+          "text": "theorem ieZLoop_null (α β : Circle) : (lineLoop (ieTor T v j) α β 1 0).Nullhomotopic :="
+        },
+        {
+          "line": 66,
+          "text": "theorem actualIncomingMarkedCutNullity_holds : actualIncomingMarkedCutNullityTarget := by"
+        },
+        {
+          "line": 81,
+          "text": "theorem actualIncomingNativeCutNullity_holds : actualIncomingNativeCutNullityTarget :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/native_torus_generator_immersed_cap/source/ImmersedCapTarget.lean",
+      "sha256": "1fae1339ab69e76dd9d568cf66a402affa78cce82ba543880cf5c6d4963105e5",
+      "anchors": [
+        {
+          "line": 46,
+          "text": "def annulus (ε : ℝ) : Set Ambient := {p | |‖p.1‖ - 1| < ε ∧ |‖p.2‖ - 1| < ε}"
+        },
+        {
+          "line": 48,
+          "text": "theorem cut_mem_annulus {ε : ℝ} (hε : 0 < ε) (u β : Circle) : ((u : ℂ), (β : ℂ)) ∈ annulus ε := by"
+        },
+        {
+          "line": 55,
+          "text": "def cutLoop (Y : Opens X) (c : PartialDiffeomorph ICoord JFour Ambient X ∞) {ε : ℝ} (hε : 0 < ε)"
+        },
+        {
+          "line": 64,
+          "text": "def immersedCapTarget : Prop :="
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/WindingTwists.lean",
+      "sha256": "23c4720fbe97613ec93084ceb5568c49d01108e7d25130226a66e71f58ce2d7d",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "theorem turnWinding_homotopy {g h : C(Turns,Turns)} (hh : g.Homotopic h) :"
+        },
+        {
+          "line": 50,
+          "text": "theorem integerWinding_homotopy {c c' : C(Circle,Punctured)} (hh : c.Homotopic c') :"
+        },
+        {
+          "line": 57,
+          "text": "def standardTwist (n : ℤ) : C(Circle,Punctured) :="
+        },
+        {
+          "line": 60,
+          "text": "theorem phaseTurns_standardTwist (n : ℤ) (θ : Turns) :"
+        },
+        {
+          "line": 69,
+          "text": "theorem integerWinding_standardTwist (n : ℤ) : integerWinding (standardTwist n)=n := by"
+        },
+        {
+          "line": 80,
+          "text": "theorem positive_standard_twist : integerWinding (standardTwist 1)=1 := integerWinding_standardTwist 1"
+        },
+        {
+          "line": 81,
+          "text": "theorem negative_standard_twist : integerWinding (standardTwist (-1))= -1 := integerWinding_standardTwist (-1)"
+        },
+        {
+          "line": 83,
+          "text": "theorem standardTwist_null_iff (n : ℤ) : (standardTwist n).Nullhomotopic ↔ n=0 := by"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_integer_framing_obstruction/source/ActualIntegerFraming.lean",
+      "sha256": "6b420a8c14a7814a61129f064ac63b442b57d198055724fce3d9a49092fb0486",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "theorem IntegerLoopData.value_eq_integerWinding {c : C(Circle,Punctured)} (W : IntegerLoopData c) :"
+        },
+        {
+          "line": 30,
+          "text": "theorem actualIntegerFramingTarget_holds : actualIntegerFramingTarget := by"
+        },
+        {
+          "line": 76,
+          "text": "theorem actual_extension_iff_integer_zero (D : ActualIntegerFramingData d hd S E sigma) :"
+        },
+        {
+          "line": 83,
+          "text": "theorem integer_zero_coordinate_independent"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/ComplexNormalIndex.lean",
+      "sha256": "e9618cd9d2c467865fd42606d1296c741a7155b7a55a1d9be63af4e89fbed81c",
+      "anchors": [
+        {
+          "line": 17,
+          "text": "theorem euclidean_boundary_nonzero {r : ℝ} {f : ℂ → ℂ}"
+        },
+        {
+          "line": 25,
+          "text": "theorem euclidean_eqOn_sphere {r : ℝ} {f g : ℂ → ℂ}"
+        },
+        {
+          "line": 34,
+          "text": "theorem normalIndex_eq_euclidean_localDegrees {r : ℝ} {f : ℂ → ℂ}"
+        },
+        {
+          "line": 60,
+          "text": "theorem normalIndex_eq_of_eqOn_sphere {r : ℝ} {f g : ℂ → ℂ}"
+        },
+        {
+          "line": 79,
+          "text": "def boundaryCoordinates (r : ℝ) (x : sphere (0 : E) r) : sphere (0 : ℂ) r :="
+        },
+        {
+          "line": 83,
+          "text": "theorem continuous_boundaryCoordinates (r : ℝ) : Continuous (boundaryCoordinates r) :="
+        },
+        {
+          "line": 86,
+          "text": "def boundaryHomotopyCoordinates (r : ℝ) (H : C(I × sphere (0 : ℂ) r, ℂ)) :"
+        },
+        {
+          "line": 92,
+          "text": "theorem normalIndex_eq_of_boundaryHomotopy {r : ℝ} {f g : ℂ → ℂ}"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/ComplexBoundaryDegree.lean",
+      "sha256": "1b77fd9dbda55bfb6156a1bcde4333496f3b25ee9cfbaa7996e4f37b7053f468",
+      "anchors": [
+        {
+          "line": 19,
+          "text": "def ballMap {r : ℝ} {f : ℂ → ℂ} (hf : ContinuousOn f (closedBall 0 r)) :"
+        },
+        {
+          "line": 23,
+          "text": "theorem ballMap_boundary_nonzero {r : ℝ} {f : ℂ → ℂ}"
+        },
+        {
+          "line": 28,
+          "text": "def boundarySphereMap {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 33,
+          "text": "theorem boundarySphereMap_apply {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 43,
+          "text": "theorem normalIndex_eq_ballDegree {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 54,
+          "text": "theorem normalIndex_eq_boundarySphereDegree {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 64,
+          "text": "def circleCoordinates : loopCircle ≃ₜ EuclideanSphere 1 :="
+        },
+        {
+          "line": 67,
+          "text": "theorem circleCoordinates_apply (θ : loopCircle) :"
+        },
+        {
+          "line": 70,
+          "text": "def boundaryAngle {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 76,
+          "text": "theorem boundarySphereMap_circleCoordinates {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 83,
+          "text": "theorem boundary_value_ne_zero {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 90,
+          "text": "theorem boundaryAngle_apply {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 105,
+          "text": "theorem boundarySphereMap_eq_conjugate {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 117,
+          "text": "def boundaryWinding {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/CircleDegreeWinding.lean",
+      "sha256": "f89a7a924a21259a9869d32ad177d8abf41f08b348666e2bbc3b090103fc0355",
+      "anchors": [
+        {
+          "line": 15,
+          "text": "def centeringHomotopy {p : ℝ} [Fact (0 < p)]"
+        },
+        {
+          "line": 27,
+          "text": "def conjugateCenteringHomotopy (e : loopCircle ≃ₜ EuclideanSphere 1)"
+        },
+        {
+          "line": 34,
+          "text": "theorem degree_eq_native_winding (e : loopCircle ≃ₜ EuclideanSphere 1)"
+        },
+        {
+          "line": 46,
+          "text": "theorem standardCircleLoop_eq_baseCircleLoop :"
+        },
+        {
+          "line": 51,
+          "text": "theorem boundarySphereDegree_eq_winding {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        },
+        {
+          "line": 61,
+          "text": "theorem normalIndex_eq_boundaryWinding {r : ℝ} {f : ℂ → ℂ} (hr : 0 < r)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/FiniteSignedCount.lean",
+      "sha256": "33cc24c066733970dbe7823f43466597f95e92dbc643a9a5318bb80f0fd2cc61",
+      "anchors": [
+        {
+          "line": 24,
+          "text": "def point (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk) :"
+        },
+        {
+          "line": 29,
+          "text": "theorem point_injective (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 46,
+          "text": "theorem range_point (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 64,
+          "text": "def pointFrame (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk) :"
+        },
+        {
+          "line": 69,
+          "text": "theorem pointFrame_zero_eq_actual (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 73,
+          "text": "theorem pointFrame_crossing_eq_actual (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 77,
+          "text": "theorem pointFrame_bijective (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk)"
+        },
+        {
+          "line": 88,
+          "text": "def pointSign (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk)"
+        },
+        {
+          "line": 95,
+          "text": "def signedCount (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk) : ℤ :="
+        },
+        {
+          "line": 98,
+          "text": "theorem signedCount_eq_actual_intersection_sum (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 108,
+          "text": "theorem pointSign_point (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 124,
+          "text": "theorem signedCount_eq_parameter_sum (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 135,
+          "text": "theorem zero_frame_sign (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk)"
+        },
+        {
+          "line": 141,
+          "text": "theorem crossing_frame_sign (sign : Fin n → Bool) (f : Plane → Plane) (w : NormalDisk)"
+        },
+        {
+          "line": 150,
+          "text": "theorem signedCount_eq_normalIndex (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 181,
+          "text": "theorem signedCount_with_actual_charts (sign : Fin n → Bool) (f : Plane → Plane)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/FiniteBoundaryWinding.lean",
+      "sha256": "478ef4ae09c8e167f2ed3912f18182b41d87c40fe57f2e1470c0424f67fe4b53",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def outerSource (n : ℕ) :"
+        },
+        {
+          "line": 26,
+          "text": "def boundaryMap (n : ℕ) (f : Plane → Plane)"
+        },
+        {
+          "line": 38,
+          "text": "theorem boundaryMap_apply (f : Plane → Plane)"
+        },
+        {
+          "line": 45,
+          "text": "theorem boundaryMap_canonical (f : Plane → Plane)"
+        },
+        {
+          "line": 54,
+          "text": "theorem actual_push_boundary (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 65,
+          "text": "theorem normalAngle_boundaryMap (f : Plane → Plane)"
+        },
+        {
+          "line": 82,
+          "text": "theorem boundaryWinding_eq_actual_normalWinding (f : Plane → Plane)"
+        },
+        {
+          "line": 102,
+          "text": "theorem signedCount_eq_actual_normalWinding (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 118,
+          "text": "theorem signedCount_zero_iff_winding (sign : Fin n → Bool) (f : Plane → Plane)"
+        },
+        {
+          "line": 133,
+          "text": "theorem signedCount_eq_iff_winding_eq (sign : Fin n → Bool) (f g : Plane → Plane)"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/FiniteCorrectedOuterMark.lean",
+      "sha256": "8ae0493e990f10491274320f73e159c322aa349a8915bcd3420c85394d826bc9",
+      "anchors": [
+        {
+          "line": 21,
+          "text": "def correction (sign : Fin n → Bool) : ℤ :="
+        },
+        {
+          "line": 24,
+          "text": "theorem correction_eq_actual_normalIndex (sign : Fin n → Bool) (w : Plane) (hw : w ≠ 0) :"
+        },
+        {
+          "line": 32,
+          "text": "def markingTwist (sign : Fin n → Bool) :"
+        },
+        {
+          "line": 36,
+          "text": "theorem markingTwist_base (sign : Fin n → Bool) (p : FiniteKinkPorts.OuterTorus n) :"
+        },
+        {
+          "line": 39,
+          "text": "theorem markingTwist_normal (sign : Fin n → Bool) (p : FiniteKinkPorts.OuterTorus n) :"
+        },
+        {
+          "line": 44,
+          "text": "theorem markingTwist_norm (sign : Fin n → Bool) (p : FiniteKinkPorts.OuterTorus n) :"
+        },
+        {
+          "line": 48,
+          "text": "theorem markingTwist_center (sign : Fin n → Bool)"
+        },
+        {
+          "line": 52,
+          "text": "theorem markingTwist_boundary_iff (sign : Fin n → Bool) (p : FiniteKinkPorts.OuterTorus n) :"
+        },
+        {
+          "line": 56,
+          "text": "theorem markingTwist_normal_parameter (sign : Fin n → Bool) (θ : loopCircle) (w : NormalDisk) :"
+        },
+        {
+          "line": 61,
+          "text": "def correctedMark (sign : Fin n → Bool) : FiniteKinkPorts.OuterTorus n → FiniteKinkPlumbing.Space sign :="
+        },
+        {
+          "line": 64,
+          "text": "theorem isClosedEmbedding_correctedMark (sign : Fin n → Bool) : IsClosedEmbedding (correctedMark sign) :="
+        },
+        {
+          "line": 68,
+          "text": "theorem correctedMark_product_formula (sign : Fin n → Bool)"
+        },
+        {
+          "line": 76,
+          "text": "theorem correctedMark_center (sign : Fin n → Bool) (z : sphere (0 : Plane) (outerRadius n)) :"
+        },
+        {
+          "line": 81,
+          "text": "theorem range_correctedMark (sign : Fin n → Bool) :"
+        },
+        {
+          "line": 91,
+          "text": "def torusBoundary (n : ℕ) : Set (FiniteKinkPorts.OuterTorus n) :="
+        },
+        {
+          "line": 94,
+          "text": "theorem correctedMark_mem_boundary_iff (sign : Fin n → Bool) (p : FiniteKinkPorts.OuterTorus n) :"
+        },
+        {
+          "line": 104,
+          "text": "theorem correctedMark_boundary_image (sign : Fin n → Bool) :"
+        },
+        {
+          "line": 119,
+          "text": "theorem correctedMark_zero_kinks (sign : Fin 0 → Bool) (p : FiniteKinkPorts.OuterTorus 0) :"
+        },
+        {
+          "line": 124,
+          "text": "def normalCircle (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) :"
+        },
+        {
+          "line": 127,
+          "text": "theorem normalCircle_coe (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) (θ : loopCircle) :"
+        },
+        {
+          "line": 131,
+          "text": "theorem normalCircle_zero (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) :"
+        },
+        {
+          "line": 134,
+          "text": "theorem normalWinding_cast {r : ℝ} {x y : PuncturedDisk r} (p : Path x x) (h : y = x) :"
+        },
+        {
+          "line": 139,
+          "text": "theorem normalCircle_winding_positive (sign : Fin n → Bool) (a : ℝ) (ha : 0 < a)"
+        },
+        {
+          "line": 148,
+          "text": "def correctedParallel (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) :"
+        },
+        {
+          "line": 152,
+          "text": "theorem correctedParallel_apply (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) (θ : loopCircle) :"
+        },
+        {
+          "line": 165,
+          "text": "theorem isClosedEmbedding_correctedParallel (sign : Fin n → Bool) (w : PuncturedDisk normalRadius) :"
+        }
+      ]
+    },
+    {
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/stable435/formal/Poincare4D/FiniteMarkedPushOff.lean",
+      "sha256": "61b3765c1adee69ffdb8bedeb616bfd53bab882e0a393368c5c29a02e1f0609d",
+      "anchors": [
+        {
+          "line": 22,
+          "text": "theorem hole_values (sign : Fin n → Bool) (w : NormalDisk) (a : Label n) (z : Plane)"
+        },
+        {
+          "line": 26,
+          "text": "def push (sign : Fin n → Bool) (w : NormalDisk) :"
+        },
+        {
+          "line": 30,
+          "text": "theorem push_eq_fieldPush (sign : Fin n → Bool) (w : NormalDisk) :"
+        },
+        {
+          "line": 38,
+          "text": "theorem signedCount_eq_zero (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0) :"
+        },
+        {
+          "line": 46,
+          "text": "theorem ncard_intersections (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0) :"
+        },
+        {
+          "line": 55,
+          "text": "theorem chartRead_sum_eq_zero (sign : Fin n → Bool) (w : NormalDisk) (hw : (w : Plane) ≠ 0)"
+        },
+        {
+          "line": 71,
+          "text": "theorem continuous_push_joint (sign : Fin n → Bool) :"
+        },
+        {
+          "line": 76,
+          "text": "theorem push_zero (sign : Fin n → Bool) (x : FiniteKinkCore.SourceDisk n) :"
+        },
+        {
+          "line": 83,
+          "text": "theorem push_outerCircle (sign : Fin n → Bool) (w : NormalDisk)"
+        },
+        {
+          "line": 97,
+          "text": "theorem push_boundaryMap_eq_correctedMark (sign : Fin n → Bool) :"
+        },
+        {
+          "line": 107,
+          "text": "theorem signedCount_eq_zero_of_marked_boundary (sign : Fin n → Bool) (f : Plane → Plane)"
+        }
+      ]
+    }
+  ],
+  "selected_success_receipts": [
+    {
+      "module": "CurrentMarkerIntegerMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/build/CurrentMarkerIntegerMain-001.json",
+      "receipt_sha256": "472398711b8ef34e2e1f1d68174de7d750bc1031d9dbafabe174ebaabe225caa",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/source/CurrentMarkerIntegerMain.lean",
+      "source_sha256": "dea9ba9a195ad64bc8f3d427b3d3872a1963775b993b82c6af752529cab2a7eb",
+      "finished_at": "2026-10-31T20:06:45.707563+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/build/CurrentMarkerIntegerMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "dea9ba9a195ad64bc8f3d427b3d3872a1963775b993b82c6af752529cab2a7eb",
+        "sha256": "dea9ba9a195ad64bc8f3d427b3d3872a1963775b993b82c6af752529cab2a7eb",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/build/CurrentMarkerIntegerMain-001.log",
+        "exists": true,
+        "expected_sha256": "ff1d4f8c8530afca3e439cd1a572a160cd0e5077123c98c64b21b5a8ab02601b",
+        "sha256": "ff1d4f8c8530afca3e439cd1a572a160cd0e5077123c98c64b21b5a8ab02601b",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_current_marker_integer/objects/CurrentMarkerIntegerMain.olean",
+        "exists": true,
+        "expected_sha256": "7c9c9f1c77105d76de96978b236c5e568ee8c3d8a6d72c0149d39d75284951cd",
+        "sha256": "7c9c9f1c77105d76de96978b236c5e568ee8c3d8a6d72c0149d39d75284951cd",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "GFrameBoundaryObstructionMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/build/GFrameBoundaryObstructionMain-001.json",
+      "receipt_sha256": "55c0bc76b1f3c3aa8e2439b6ea9572a3a8d24c31c960b9eb03daccf902583f45",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/source/GFrameBoundaryObstructionMain.lean",
+      "source_sha256": "e529cb39ff64894c60b2abfa30f9205705c0b7fc19b0f1531ae0f5d99f570779",
+      "finished_at": "2026-10-29T21:05:14.952152+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/build/GFrameBoundaryObstructionMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "e529cb39ff64894c60b2abfa30f9205705c0b7fc19b0f1531ae0f5d99f570779",
+        "sha256": "e529cb39ff64894c60b2abfa30f9205705c0b7fc19b0f1531ae0f5d99f570779",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/build/GFrameBoundaryObstructionMain-001.log",
+        "exists": true,
+        "expected_sha256": "a6f8a9348020d67ce75cf9dc7c5f5219c989399300485f79429c8dd22cd249ae",
+        "sha256": "a6f8a9348020d67ce75cf9dc7c5f5219c989399300485f79429c8dd22cd249ae",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_g_frame_boundary_obstruction/objects/GFrameBoundaryObstructionMain.olean",
+        "exists": true,
+        "expected_sha256": "ddc343b2426028cbff5e7300ffa9b7930f373cd8d171638abfc07a6bf520b3a3",
+        "sha256": "ddc343b2426028cbff5e7300ffa9b7930f373cd8d171638abfc07a6bf520b3a3",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "SameGPushNativeMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/build/SameGPushNativeMain-001.json",
+      "receipt_sha256": "7af91b16968fcd3df3e1f30159a6f4bfd0506cff692b0ec0324905bd2091e2fd",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/source/SameGPushNativeMain.lean",
+      "source_sha256": "2a3466db267ba8e9f4ba555c55ac4a22f486983c14fdfd621f7ef0a1d160992a",
+      "finished_at": "2026-10-31T21:00:54.279789+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/build/SameGPushNativeMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "2a3466db267ba8e9f4ba555c55ac4a22f486983c14fdfd621f7ef0a1d160992a",
+        "sha256": "2a3466db267ba8e9f4ba555c55ac4a22f486983c14fdfd621f7ef0a1d160992a",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/build/SameGPushNativeMain-001.log",
+        "exists": true,
+        "expected_sha256": "5dae23a9f434856d7cc16f1eebf256b50ef0fc23ff766b27ff5d93641e815b82",
+        "sha256": "5dae23a9f434856d7cc16f1eebf256b50ef0fc23ff766b27ff5d93641e815b82",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_native_sign/objects/SameGPushNativeMain.olean",
+        "exists": true,
+        "expected_sha256": "cab2553c1b799ca9dcb75661f6de123ed6dcf06b5ae60a9c9a2570bb7fa72fed",
+        "sha256": "cab2553c1b799ca9dcb75661f6de123ed6dcf06b5ae60a9c9a2570bb7fa72fed",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "SameGGlobalPushOffMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/build/SameGGlobalPushOffMain-001.json",
+      "receipt_sha256": "4f2b6013b5bb837f84b665dd2651c6c475402ae771a9ecd7ab64528d80cc8f7f",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffMain.lean",
+      "source_sha256": "4f142ea571d2c66d1c87486f9ac1ba304f0cbafe0715d42424a5bc1a465a901f",
+      "finished_at": "2026-10-31T20:41:30.627039+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/build/SameGGlobalPushOffMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "4f142ea571d2c66d1c87486f9ac1ba304f0cbafe0715d42424a5bc1a465a901f",
+        "sha256": "4f142ea571d2c66d1c87486f9ac1ba304f0cbafe0715d42424a5bc1a465a901f",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/build/SameGGlobalPushOffMain-001.log",
+        "exists": true,
+        "expected_sha256": "ba017277637992366828c598aca65b889479ff1eac46690f66243b808a46dd8a",
+        "sha256": "ba017277637992366828c598aca65b889479ff1eac46690f66243b808a46dd8a",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/objects/SameGGlobalPushOffMain.olean",
+        "exists": true,
+        "expected_sha256": "ea96f4f3c29e5113b9037ac3cd31e6b6782af028df9a45ba318bab42f80b2bf4",
+        "sha256": "ea96f4f3c29e5113b9037ac3cd31e6b6782af028df9a45ba318bab42f80b2bf4",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "OriginalGlobalPushOffMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffMain-001.json",
+      "receipt_sha256": "32c0797e501f07a0dc74e5a34d78e6ad78ba1d966e28b7716d6618e36c2b88e1",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/source/OriginalGlobalPushOffMain.lean",
+      "source_sha256": "ca300366cf8ea800124f2ea50d8c695c97b5a4b97e36d48857192af2569e4069",
+      "finished_at": "2026-10-31T20:47:44.036654+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "ca300366cf8ea800124f2ea50d8c695c97b5a4b97e36d48857192af2569e4069",
+        "sha256": "ca300366cf8ea800124f2ea50d8c695c97b5a4b97e36d48857192af2569e4069",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffMain-001.log",
+        "exists": true,
+        "expected_sha256": "e72e3bf877bbd308e88d6d75341e13de6699d2c975821f92c6e0a7d7ca83c734",
+        "sha256": "e72e3bf877bbd308e88d6d75341e13de6699d2c975821f92c6e0a7d7ca83c734",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/objects/OriginalGlobalPushOffMain.olean",
+        "exists": true,
+        "expected_sha256": "1ad1ca84050dcedce0e444091a4dd655b0d5b2684a368bb9883f3f06adeea6b7",
+        "sha256": "1ad1ca84050dcedce0e444091a4dd655b0d5b2684a368bb9883f3f06adeea6b7",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "OriginalGlobalPushOffConsumer",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffConsumer-001.json",
+      "receipt_sha256": "e7c2bba6829b203743f5dcdfc5eb7875b31ddb3236b3726f7f6b9a844c7ac85b",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/source/OriginalGlobalPushOffConsumer.lean",
+      "source_sha256": "412f2e091a8066f7b353574d56de0460606b15305bc3aab1af7702918ad45ca9",
+      "finished_at": "2026-10-31T20:48:26.827896+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffConsumer-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "412f2e091a8066f7b353574d56de0460606b15305bc3aab1af7702918ad45ca9",
+        "sha256": "412f2e091a8066f7b353574d56de0460606b15305bc3aab1af7702918ad45ca9",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/OriginalGlobalPushOffConsumer-001.log",
+        "exists": true,
+        "expected_sha256": "16f6fdffc3ef82bcc1f6569be9c8c19479393c2ef22971c091ba20e426f0ff5a",
+        "sha256": "16f6fdffc3ef82bcc1f6569be9c8c19479393c2ef22971c091ba20e426f0ff5a",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/objects/OriginalGlobalPushOffConsumer.olean",
+        "exists": true,
+        "expected_sha256": "e24178f67695d457aab7643252fa794510c07e3b3ba9e1144dcebb529a577cf2",
+        "sha256": "e24178f67695d457aab7643252fa794510c07e3b3ba9e1144dcebb529a577cf2",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "AuditOriginalGlobalPushOff",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/AuditOriginalGlobalPushOff-001.json",
+      "receipt_sha256": "c2e76c28d0274204e2c3b9199ccf79b099e733a9fde37765e2103ee016f6fa27",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/source/AuditOriginalGlobalPushOff.lean",
+      "source_sha256": "75898fba8a34a3748a46fecf5e9dd52afb992c7f7e9343f1be0d08f8fdaa5425",
+      "finished_at": "2026-10-31T20:50:56.453066+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/AuditOriginalGlobalPushOff-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "75898fba8a34a3748a46fecf5e9dd52afb992c7f7e9343f1be0d08f8fdaa5425",
+        "sha256": "75898fba8a34a3748a46fecf5e9dd52afb992c7f7e9343f1be0d08f8fdaa5425",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/build/AuditOriginalGlobalPushOff-001.log",
+        "exists": true,
+        "expected_sha256": "5b605933e985d5ebd7104dc28a160ec1122fbb3c8fdb78100a2bacdd58402b1c",
+        "sha256": "5b605933e985d5ebd7104dc28a160ec1122fbb3c8fdb78100a2bacdd58402b1c",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_global_push_off/objects/AuditOriginalGlobalPushOff.olean",
+        "exists": true,
+        "expected_sha256": "64393611a81b1e798ecd81f446217450ed4f07114c59dd23ab486c237b47bde3",
+        "sha256": "64393611a81b1e798ecd81f446217450ed4f07114c59dd23ab486c237b47bde3",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "PrescribedEulerMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/build/PrescribedEulerMain-001.json",
+      "receipt_sha256": "4148bb5cf8c32a854239618c9773e3954ae2f0bdaecdcbf49315a770465bcb1b",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/source/PrescribedEulerMain.lean",
+      "source_sha256": "fd18bcc5d1c9aeb11243d1b3b560383c6125e80560ce34c717e8e81d662291b3",
+      "finished_at": "2026-10-22T16:08:25.165422+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/build/PrescribedEulerMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "fd18bcc5d1c9aeb11243d1b3b560383c6125e80560ce34c717e8e81d662291b3",
+        "sha256": "fd18bcc5d1c9aeb11243d1b3b560383c6125e80560ce34c717e8e81d662291b3",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/build/PrescribedEulerMain-001.log",
+        "exists": true,
+        "expected_sha256": "584f4b76497ddb705ebf81adfb8b2b4f578352cbb7412f5c426c73e7e5dad0f3",
+        "sha256": "584f4b76497ddb705ebf81adfb8b2b4f578352cbb7412f5c426c73e7e5dad0f3",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_relative_euler_assembly/objects/PrescribedEulerMain.olean",
+        "exists": true,
+        "expected_sha256": "70105e9aed962437c5380dd12e3f8a6ba0c71a14b5f3c83d3d20a4d6e63a7b4b",
+        "sha256": "70105e9aed962437c5380dd12e3f8a6ba0c71a14b5f3c83d3d20a4d6e63a7b4b",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "ZeroPrescribedMain",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/build/ZeroPrescribedMain-001.json",
+      "receipt_sha256": "882d0ad70e86f4408fc4e4c700bd4792cf1133f44771b5aae607811add7bdff2",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/source/ZeroPrescribedMain.lean",
+      "source_sha256": "3699decab03b8c17d91c40a5694645c6c23c32805f4e23b65398cbf478ad6c98",
+      "finished_at": "2026-10-22T17:52:58.021973+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/build/ZeroPrescribedMain-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "3699decab03b8c17d91c40a5694645c6c23c32805f4e23b65398cbf478ad6c98",
+        "sha256": "3699decab03b8c17d91c40a5694645c6c23c32805f4e23b65398cbf478ad6c98",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/build/ZeroPrescribedMain-001.log",
+        "exists": true,
+        "expected_sha256": "7d4bf358945a0b4a4da43f7e31d423c9f3a614010256c06d1ba02a12a2e3e3eb",
+        "sha256": "7d4bf358945a0b4a4da43f7e31d423c9f3a614010256c06d1ba02a12a2e3e3eb",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/objects/ZeroPrescribedMain.olean",
+        "exists": true,
+        "expected_sha256": "b217409c587b23ed6ac02525f4729452b43491827e23bbf9e82217c94297cd93",
+        "sha256": "b217409c587b23ed6ac02525f4729452b43491827e23bbf9e82217c94297cd93",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 0
+    },
+    {
+      "module": "IncomingImmersedCapCore",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/build/IncomingImmersedCapCore-001.json",
+      "receipt_sha256": "23dd63b0c16bd593d9fb13e2952e5b79996dc90108f57f0af11d0c5c8233c18f",
+      "exit_code": 0,
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/source/IncomingImmersedCapCore.lean",
+      "source_sha256": "6602d1bb12afe4db6a7fc3aaa3911e3cbd7468cd91fd716e6bee7febc4f4b9c9",
+      "finished_at": "2026-10-22T20:46:29.411113+00:00",
+      "source_snapshot": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/build/IncomingImmersedCapCore-001.source.lean.txt",
+        "exists": true,
+        "expected_sha256": "6602d1bb12afe4db6a7fc3aaa3911e3cbd7468cd91fd716e6bee7febc4f4b9c9",
+        "sha256": "6602d1bb12afe4db6a7fc3aaa3911e3cbd7468cd91fd716e6bee7febc4f4b9c9",
+        "receipt_binding": true
+      },
+      "log_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/build/IncomingImmersedCapCore-001.log",
+        "exists": true,
+        "expected_sha256": "bc9cf55a133b6331ab850e9726179016f1073b5a21ba047fdddc0fc1d03d125f",
+        "sha256": "bc9cf55a133b6331ab850e9726179016f1073b5a21ba047fdddc0fc1d03d125f",
+        "receipt_binding": true
+      },
+      "olean_path": {
+        "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_incoming_immersed_cap_next_spec/objects/IncomingImmersedCapCore.olean",
+        "exists": true,
+        "expected_sha256": "fdb028b9f169862c0c9b952a3a3ffecb07841f56befad23ddb4870e876fb41e9",
+        "sha256": "fdb028b9f169862c0c9b952a3a3ffecb07841f56befad23ddb4870e876fb41e9",
+        "receipt_binding": true
+      },
+      "current_source_receipt_binding": true,
+      "warning_lines": 3
+    }
+  ],
+  "baseline_first_provider_objects": [
+    {
+      "module": "Poincare4D.ComplexNormalIndex",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/ComplexNormalIndex.olean",
+      "first_object_sha256": "ab81ab01bd13a3ad73c7f7fd831715b890e8ca774ac3717a4d1a30b4fcb61039",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.ComplexBoundaryDegree",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/ComplexBoundaryDegree.olean",
+      "first_object_sha256": "edb8a8198610e5326bb99d30dd9df60b7c13c366fc8f46960ce1ddf7d85236f1",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.CircleDegreeWinding",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/CircleDegreeWinding.olean",
+      "first_object_sha256": "ed5e10a06e34f2548000334633b65d90bf868b67302de945f472b5ca68d19d68",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.FiniteSignedCount",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/FiniteSignedCount.olean",
+      "first_object_sha256": "c23b5bf7705627134b2c448c42e2879a700fdfdb440b2fa6e87be4f7f738d38e",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.FiniteBoundaryWinding",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/FiniteBoundaryWinding.olean",
+      "first_object_sha256": "241843f1c9a77b46c8e25fb4151cf424e653294ef234625ec736ca2fd933f5dc",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.FiniteCorrectedOuterMark",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/FiniteCorrectedOuterMark.olean",
+      "first_object_sha256": "6dbfdfc5f7a87a6439c2850f2f2a3026f9739b26f3fd0ec1c12c927ab6a96782",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    },
+    {
+      "module": "Poincare4D.FiniteMarkedPushOff",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_immersion_cap_pair/environment/overlay/Poincare4D/FiniteMarkedPushOff.olean",
+      "first_object_sha256": "064f13031db242169b05d492117c41decd7070faf5e1f0175ede9facd34d25a4",
+      "other_resolution_count": 10,
+      "source_binding_status": "baseline source inspected; selected object pinned; original source-build receipt not re-audited in this source-only task"
+    }
+  ],
+  "historical_evidence": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_prescribed_zero_bridge_20261101/evidence/SOURCE_PINS.json",
+    "sha256": "c1d89a750fa65e8a5433add5ac13f6b4e40530bda02da7a992f742f9b6475537",
+    "reported_success_receipts": 0
+  },
+  "active_external_work_read_only": [
+    "actual_prescribed_gamma_nonlinear_winding",
+    "actual_same_g_global_signed_push_off"
+  ],
+  "original_theorem": "UNPROVED"
+}
