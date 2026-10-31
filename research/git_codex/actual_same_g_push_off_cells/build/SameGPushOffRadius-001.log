@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_cells/source/SameGPushOffRadius.lean:39:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_cells/source/SameGPushOffRadius.lean:82:2: error: Type mismatch: After simplification, term
+  (radii G).small (i, false, false) delta hd
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(if false = true then if false = true then ↑(G.jets.right i).change.B else (G.jets.right i).change.A
+        else if false = true then ↑(G.jets.left i).change.B else (G.jets.left i).change.A)
+        delta‖
+    (radii G).s
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(G.jets.left i).change.A delta‖ (radii G).s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_cells/source/SameGPushOffRadius.lean:86:2: error: Type mismatch: After simplification, term
+  (radii G).small (i, true, false) delta hd
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(if True then if false = true then ↑(G.jets.right i).change.B else (G.jets.right i).change.A
+        else if false = true then ↑(G.jets.left i).change.B else (G.jets.left i).change.A)
+        delta‖
+    (radii G).s
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(G.jets.right i).change.A delta‖ (radii G).s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_cells/source/SameGPushOffRadius.lean:90:2: error: Type mismatch: After simplification, term
+  (radii G).small (i, false, true) delta hd
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(if false = true then if True then ↑(G.jets.right i).change.B else (G.jets.right i).change.A
+        else if True then ↑(G.jets.left i).change.B else (G.jets.left i).change.A)
+        delta‖
+    (radii G).s
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(G.jets.left i).change.B delta‖ (radii G).s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_push_off_cells/source/SameGPushOffRadius.lean:94:2: error: Type mismatch: After simplification, term
+  (radii G).small (i, true, true) delta hd
+ has type
+  @LT.lt ℝ Real.instLT
+    ‖(if True then if True then ↑(G.jets.right i).change.B else (G.jets.right i).change.A
+        else if True then ↑(G.jets.left i).change.B else (G.jets.left i).change.A)
+        delta‖
+    (radii G).s
+but is expected to have type
+  @LT.lt ℝ Real.instLT ‖(G.jets.right i).change.B delta‖ (radii G).s
+'Poincare4D.ActualSameGPushOffCells.actual_push_off_radii' depends on axioms: [propext, Classical.choice, Quot.sound]
