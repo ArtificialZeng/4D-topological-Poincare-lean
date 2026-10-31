@@ -1,0 +1,29 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_parametric_radial_shell/source/RadialDirectionCore.lean:28:16: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_parametric_radial_shell/source/RadialDirectionCore.lean:28:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (r • ↑u = 0) ?m.41 ?m.42
+in the target expression
+  ↑(if hw : r • ↑u = 0 then 1 else ⟨‖r • ↑u‖⁻¹ • r • ↑u, ⋯⟩) = ↑u
+
+r : ℝ
+hr : 0 < r
+u : Circle
+hw : r • ↑u ≠ 0
+⊢ ↑(if hw : r • ↑u = 0 then 1 else ⟨‖r • ↑u‖⁻¹ • r • ↑u, ⋯⟩) = ↑u
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑u
+'Poincare4D.ActualParametricRadialShell.radialLift_swap_left' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

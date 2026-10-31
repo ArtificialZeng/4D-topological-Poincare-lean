@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_parametric_radial_shell/source/RadialShellMain.lean:71:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if r ≤ r0 then ?m.457 else ?m.458
+in the target expression
+  (if r ≤ (p b u).a then (p b u).b / (p b u).a * r else if r ≤ (p b u).outer then middle (p b u) r else r) • ↑u =
+    (r * k b u) • ↑u
+
+case refine_1
+B : Type
+inst✝ : TopologicalSpace B
+k : B → Circle → ℝ
+hk : Continuous[instTopologicalSpaceProd, _] fun p => k p.1 p.2
+r0 m M R : ℝ
+hr0 : 0 < r0
+hm : 0 < m
+_h_mM : m ≤ M
+hBound : ∀ (b : B) (u : Circle), m ≤ k b u ∧ k b u ≤ M
+hRoom : r0 * max 1 M < R
+hkPos : ∀ (b : B) (u : Circle), 0 < k b u
+hr0R : r0 < R
+hkR : ∀ (b : B) (u : Circle), r0 * k b u < R
+p : B → Circle → Parameters := fun b u => ⟨(r0, r0 * k b u, R), ⋯⟩
+hp : Continuous[instTopologicalSpaceProd, _] fun q => p q.1 q.2
+hForward : Continuous[instTopologicalSpaceProd, _] fun q => radialLift (p q.1) q.2
+hInverse : Continuous[instTopologicalSpaceProd, _] fun q => radialLift (fun u => (p q.1 u).swap) q.2
+H : B → ℂ ≃ₜ ℂ := liftedHomeomorph p hForward hInverse
+hFix : ∀ (b : B) (w : ℂ), R ≤ ‖w‖ → (H b) w = w
+hFixI : ∀ (b : B) (w : ℂ), R ≤ ‖w‖ → (H b).symm w = w
+b : B
+u : Circle
+r : ℝ
+hr : 0 ≤ r
+hrr : r ≤ r0
+⊢ (if r ≤ (p b u).a then (p b u).b / (p b u).a * r else if r ≤ (p b u).outer then middle (p b u) r else r) • ↑u =
+    (r * k b u) • ↑u
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑u
+'Poincare4D.ActualParametricRadialShell.parametricRadialShellTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
