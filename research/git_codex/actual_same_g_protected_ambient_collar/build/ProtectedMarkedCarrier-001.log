@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_protected_ambient_collar/source/ProtectedMarkedCarrier.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Dov.chart.toPartialEquiv (z, 0)
+in the target expression
+  (fun z => (z, 0)) z ∈ ↑Dov.chart.toPartialEquiv ⁻¹' protectedPhysical Dov
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : ℂ
+a : ℝ
+S : MarkedBoundarySolidTorus cap c β a
+R : MarkedBoundaryRefinement cap g C c β a S
+U : Set X
+Dov : SameGMarkedOverlap cap g C P G c β a S R U
+z : ℂ
+hz : z ∈ sphere 0 1
+hzann : z ∈ markedBoundaryAnnulus Dov.placed.placed.child.delta
+hs : (z, 0) ∈ Dov.chart.source
+hzero : ↑Dov.chart.toPartialEquiv (z, 0) = cap z
+⊢ (fun z => (z, 0)) z ∈ ↑Dov.chart.toPartialEquiv ⁻¹' protectedPhysical Dov
+'Poincare4D.ActualSameGProtectedAmbientCollar.protectedMarkedCarrierTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
