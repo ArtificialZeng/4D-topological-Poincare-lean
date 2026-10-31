@@ -1,3 +1,9 @@
+# ACTIVE explicit user resumption - 2026-10-31
+
+Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
+
+---
+
 # FROZEN BY USER — 2026-10-31
 
 用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。

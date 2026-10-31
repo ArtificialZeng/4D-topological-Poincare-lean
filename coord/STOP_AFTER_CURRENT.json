@@ -2,10 +2,10 @@
   "schema": "freedman4d/stop-after-current/v1",
   "authority": "Latest explicit human request: finish current checkpoint, freeze project, detailed previous/current module percentages. No new proof work.",
   "observed_at": "2026-10-30T02:57:36.267132+00:00",
-  "mode": "FROZEN_BY_USER",
+  "mode": "ACTIVE_SCOPED_RESUMPTION",
   "seven_day_completion_confidence_estimate_percent": 5,
-  "no_new_proof_tasks": true,
-  "no_new_model_calls": true,
+  "no_new_proof_tasks": false,
+  "no_new_model_calls": false,
   "resume_requires_explicit_human_request": true,
   "preserve_all_sources_WIP_history_and_permissions": true,
   "original_theorem_complete": false,
@@ -15,13 +15,13 @@
   "checkpoint_readme": "coord/checkpoints/20261031-frozen/README.md",
   "completed_at": "2026-10-30T02:57:36.267132+00:00",
   "final_checkpoint_ref": "refs/tags/checkpoint/freedman4d-frozen-20261030",
-  "operating_mode": "FROZEN_BY_USER",
-  "effective_at": "2026-10-30T20:14:43.853392+00:00",
-  "current_resumption": "coord/resumptions/20261031/RESUME.json",
-  "source": "User requests continuation of checkpoint preparation, project freeze and detailed previous/current module percentages, 2026-10-31. No new proof work.",
-  "codex_autonomous_new_dispatch": false,
+  "operating_mode": "ACTIVE_SCOPED_RESUMPTION",
+  "effective_at": "2026-10-31T15:12:08.823169+00:00",
+  "current_resumption": "coord/resumptions/20261031-return/RESUME.json",
+  "source": "User explicitly set goal ACTIVE again and requests continuing full original sorry-free 4D topological Poincare formalization; supersedes operational freeze prospectively, preserves immutable checkpoint.",
+  "codex_autonomous_new_dispatch": true,
   "active_current_task": null,
-  "current_source_of_truth": "coord/checkpoints/20261031-frozen/README.md",
+  "current_source_of_truth": "coord/resumptions/20261031-return/CURRENT.md",
   "historical_paused_final_tasks": {
     "codex-desk": "COMPLETED_STOPPED 8a59877ae/2aeb15270",
     "codex-2": "COMPLETED_STOPPED review30262f592/handoff9d2a99382",
@@ -44,11 +44,16 @@
       "at": "2026-10-30T20:14:43.853392+00:00",
       "source": "User requests continuation of checkpoint preparation, project freeze and detailed previous/current module percentages, 2026-10-31. No new proof work.",
       "mode": "FROZEN_BY_USER"
+    },
+    {
+      "at": "2026-10-31T15:12:08.823169+00:00",
+      "source": "User explicitly set goal ACTIVE again and requests continuing full original sorry-free 4D topological Poincare formalization; supersedes operational freeze prospectively, preserves immutable checkpoint.",
+      "mode": "ACTIVE_SCOPED_RESUMPTION"
     }
   ],
-  "last_checked_at": "2026-10-30T20:14:43.853392+00:00",
+  "last_checked_at": "2026-10-31T15:12:08.823169+00:00",
   "active_math_tasks": [],
-  "current_task": null,
+  "current_task": "CX-SAME-G-PROTECTED-AMBIENT-COLLAR",
   "current_root_task": null,
   "current_root_scope": null,
   "automation": "deepseek confirmed PAUSED; legacy queues HELD",
@@ -61,5 +66,8 @@
     "original_theorem_complete": false
   },
   "checkpoint": "coord/checkpoints/20261031-frozen/CHECKPOINT.json",
-  "main_handoff": "coord/checkpoints/20261031-frozen/README.md"
+  "main_handoff": "coord/checkpoints/20261031-frozen/README.md",
+  "codex_role": "active_coordinator_and_core_proof_engineer",
+  "route_decisions": "codex_with_independent_mathematical_review",
+  "task_decomposition_and_allocation": "codex"
 }
