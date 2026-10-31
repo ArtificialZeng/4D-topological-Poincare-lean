@@ -1,3 +1,22 @@
+# ACTIVE actual prescribed-Gamma/relative-Euler route — 2026-11-01
+
+Latest human asks hardest prescribed Whitney zero-obstruction route first. Original theorem UNPROVED; all frozen checkpoints immutable; legacy external queues/app heartbeat/launchd HELD/PAUSED. Foreground proof active, not a claimed daemon. Existing old headings below are history.
+
+Actual new source candidates: root entire-source free-normal global push-off d134d62fd (Main710d4699a), final5ZERO/ALL51/private0/generated9/closure37009/std3/16suppliers/1raw; aggregate9492fbfc6 actual physical union count2*card incl empty; original same-G same-U full-cap consumer1e3f3323f,5ZERO/ALL43/closure100761/22suppliers/4raw/2literal. Source integrated b76ec3315. Root Audit001 missing old chart constant is retained and repaired explicitly in Audit002 by source-bound existing CapPairingCompletionCharts; current NativeInteriorCharts unchanged; no constants skipped. Independent new semantic acceptance pending.
+
+Native actual shifted derivative author reports real Main001, Sign003 and both full gates ZERO:14final modules,ALL107/private0/generated30/std3,proof closure38916/28suppliers/2raw. Source-binding/handoff finalization live; no duplicate writer. This retains actual tangentTransport and ambient free-frame orientation factor, not an absolute positive frame.
+
+Marked author ACKed CX-SAME-G-GLOBAL-SIGNED-PUSH-OFF-20261101, exclusive actual_same_g_global_signed_push_off. Two exact rawscbeb794b5 actual Target001 ZERO; now proving actual derivative sign on literal entire-source global hit set via its true label inverse, internal native bounds, nondegeneracy and actual finite sum=2*sum native tags. No successful sign/sum input, including empty family. Does not prove prescribed Gamma Euler/zero.
+
+ROOT directly proves CX-PRESCRIBED-GAMMA-NONLINEAR-WINDING-20261101, exclusive actual_prescribed_gamma_nonlinear_winding. Actual target compile under finite guards: uniformly shrink the real annular-jet room so OUTPUT base remains in SAME injection domain, exclude normal-axis zeros by real injectivity, build actual punctured homotopy from r*D.reading to the nonlinear Gamma inverse normal loop, preserve physical endpoint and whole homotopy in SAME U, derive its genuine winding=D.integer.value and exact extension criterion. Base drift remains explicit; no claim whole-disk normal section, relative total-intersection zero or Whitney identity. Initial target scalar-continuity elaboration error corrected with explicit types; all failure logs retained.
+
+Reviewer SOURCE-ONLY CX-PRESCRIBED-GAMMA-EULER-SPEC-20261101 (exclusive actual_prescribed_gamma_euler_spec_20261101) is checking next actual boundary/diagonal/linking/cap-repair leaf; not independently accepting its own current integer sources. Preliminary generic diagnosis: correct equation retains prescribed total intersection I_Gamma = e_Gamma +2sum ambient self signs; free push count does not supply I_Gamma=0. Twisted generic chart test is not a counterexample to original fixed ieMarkedChart.
+
+Deep blockers unchanged: prescribed Whitney applicability/relative Euler and zero or valid geometric repair; embedded Whitney/DET, infinite Casson standardness/controlled shrinking, actual handle cancellation/SAME-W product, final original theorem. Do not raise these bins from local compiles. Last fixed-weight estimate57.1% not re-estimated this run. Latest39 grouped independent review previously PASS_WITH_SCOPE e50635fec/c94f00990; no repeated full rebuild/hash or review of already accepted history.
+
+---
+Historical snapshots follow:
+
 # ACTIVE hard prescribed-framing/Euler route — 2026-11-01
 
 Latest user explicitly restored goal ACTIVE and asks hardest angular/prescribed-zero route first. All frozen checkpoints unchanged; legacy external queues/app heartbeat/launchd HELD/PAUSED. Original full theorem UNPROVED. This is foreground actual proof work, not a claimed daemon.
