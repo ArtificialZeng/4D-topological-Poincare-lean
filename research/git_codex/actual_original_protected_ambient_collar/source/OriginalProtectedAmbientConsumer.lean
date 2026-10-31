@@ -1,0 +1,32 @@
+import OriginalProtectedAmbientMain
+import ProtectedAmbientMain
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalProtectedAmbientCollar
+
+/-- Actual root producer supplied here: no protected-extension success input
+remains in the original-only target. -/
+theorem originalProtectedAmbientCollarFromReadyTarget_holds :
+    originalProtectedAmbientCollarFromReadyTarget :=
+  originalProtectedAmbientCollarFromReady_of_protected
+    ActualSameGProtectedAmbientCollar.protectedAmbientCollarTarget_holds
+
+theorem originalProtectedAmbientCollarPairTarget_holds :
+    originalProtectedAmbientCollarPairTarget :=
+  originalProtectedAmbientCollarPair_of_protected
+    ActualSameGProtectedAmbientCollar.protectedAmbientCollarTarget_holds
+
+theorem originalProtectedAmbientCollarForgetTarget_holds :
+    originalProtectedAmbientCollarForgetTarget :=
+  originalProtectedAmbientCollarForget
+
+theorem originalProtectedAmbientCollarPairForgetTarget_holds :
+    originalProtectedAmbientCollarPairForgetTarget :=
+  originalProtectedAmbientCollarPairForget
+
+end Poincare4D.ActualOriginalProtectedAmbientCollar
+#print axioms Poincare4D.ActualOriginalProtectedAmbientCollar.originalProtectedAmbientCollarFromReadyTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedAmbientCollar.originalProtectedAmbientCollarPairTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedAmbientCollar.originalProtectedAmbientCollarForgetTarget_holds
+#print axioms Poincare4D.ActualOriginalProtectedAmbientCollar.originalProtectedAmbientCollarPairForgetTarget_holds
