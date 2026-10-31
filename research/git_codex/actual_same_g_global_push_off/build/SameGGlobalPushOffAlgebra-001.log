@@ -1,0 +1,192 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:15:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  T2Space X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:16:7: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  T2Space X
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:21:5: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:23:2: warning: Unused tactic linter: `obtain ⟨i, _hu, _hz, he⟩ := h` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:24:2: warning: Unused tactic linter: `let L := (G.jets.left i).change` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:25:2: warning: Unused tactic linter: `let R := (G.jets.right i).change` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:26:2: warning: Unused tactic linter: `have hv : R.Lambda (z - i.val.val.2, 0) = (L.Lambda (u - i.val.val.1, delta)).swap := by
+  calc
+    R.Lambda (z - i.val.val.2, 0) = R.Lambda (plumbingTransition L R (u - i.val.val.1, delta)) := congrArg R.Lambda he
+    _ = (L.Lambda (u - i.val.val.1, delta)).swap :=
+      by
+      change R.Lambda (R.Lambda.symm ((L.Lambda (u - i.val.val.1, delta)).swap)) = _
+      exact R.Lambda.apply_symm_apply _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:33:2: warning: Unused tactic linter: `rw [R.formula, L.formula] at hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:34:2: warning: Unused tactic linter: `simp only [map_zero, add_zero, Prod.swap_prod_mk] at hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:35:2: warning: Unused tactic linter: `have hu : u - i.val.val.1 + L.A delta = 0 := (congrArg Prod.snd hv).symm` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:36:2: warning: Unused tactic linter: `have huz : u - i.val.val.1 = -(L.A delta) :=
+  add_right_cancel (hu.trans (neg_add_cancel _).symm)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:38:2: warning: Unused tactic linter: `have hz : z - i.val.val.2 = L.B delta := congrArg Prod.fst hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:39:2: warning: Unused tactic linter: `refine ⟨i, ?_, ?_⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:40:2: warning: Unused tactic linter: `·
+  change u = i.val.val.1 + -(L.A delta)
+  rw [← huz]
+  abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:43:2: warning: Unused tactic linter: `·
+  change z = i.val.val.2 + L.B delta
+  rw [← hz]
+  abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:23:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:24:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:25:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:26:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:33:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:34:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:35:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:36:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:38:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:39:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:40:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:43:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:48:5: warning: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:50:2: warning: Unused tactic linter: `obtain ⟨i, _hz, _hu, he⟩ := h` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:51:2: warning: Unused tactic linter: `let L := (G.jets.left i).change` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:52:2: warning: Unused tactic linter: `let R := (G.jets.right i).change` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:53:2: warning: Unused tactic linter: `have hv : R.Lambda (u - i.val.val.2, delta) = (L.Lambda (z - i.val.val.1, 0)).swap := by
+  calc
+    R.Lambda (u - i.val.val.2, delta) = R.Lambda (plumbingTransition L R (z - i.val.val.1, 0)) := congrArg R.Lambda he
+    _ = (L.Lambda (z - i.val.val.1, 0)).swap :=
+      by
+      change R.Lambda (R.Lambda.symm ((L.Lambda (z - i.val.val.1, 0)).swap)) = _
+      exact R.Lambda.apply_symm_apply _` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:60:2: warning: Unused tactic linter: `rw [R.formula, L.formula] at hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:61:2: warning: Unused tactic linter: `simp only [map_zero, add_zero, Prod.swap_prod_mk] at hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:62:2: warning: Unused tactic linter: `have hu : u - i.val.val.2 + R.A delta = 0 := congrArg Prod.fst hv` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:63:2: warning: Unused tactic linter: `have huz : u - i.val.val.2 = -(R.A delta) :=
+  add_right_cancel (hu.trans (neg_add_cancel _).symm)` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:65:2: warning: Unused tactic linter: `have hz : z - i.val.val.1 = R.B delta := (congrArg Prod.snd hv).symm` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:66:2: warning: Unused tactic linter: `refine ⟨i, ?_, ?_⟩` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:67:2: warning: Unused tactic linter: `·
+  change u = i.val.val.2 + -(R.A delta)
+  rw [← huz]
+  abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:70:2: warning: Unused tactic linter: `·
+  change z = i.val.val.1 + R.B delta
+  rw [← hz]
+  abel` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:50:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:51:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:52:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:53:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:60:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:61:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:62:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:63:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:65:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:66:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:67:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:70:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:75:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualSameGGlobalPushOff.step_push_to_zero`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_global_push_off/source/SameGGlobalPushOffAlgebra.lean:76:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualSameGGlobalPushOff.step_zero_to_push`
