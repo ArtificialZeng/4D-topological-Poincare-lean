@@ -1,0 +1,7 @@
+# CX-SAME-G-INVERSE-NORMAL-DISK-CONTROL
+
+Exclusive CD/research/git_codex/actual_same_g_inverse_normal_disk_control. Exact raw InverseNormalDiskTarget.lean prepared by root; compile raw and request host freeze before Core. SAME original Dov and arbitrary caller rho>0 only. Supply actual continuous inverse family of the literal circleNormalBlock Dov, true left/right inverse identities, and a uniform POSITIVE input radius mapping each ENTIRE closed normal disk into closedBall0rho, uniformly for all original Circle parameters. No chosen norm bound, successful homeomorphism/isotopy or zero-framing input. Derive continuity/invertibility from existing circle_normal_continuous/circle_normal_invertible; reuse actual CLM inverse continuity and compact-circle boundedness. Original hfree unnecessary.
+
+Real consumer root CX-PROTECTED-MARKED-WHOLE-CUT: apply at rho=B.sigma, choose a genuine smaller old whole-cut using radius control, then H1(G.H(theta,w))=Gamma(theta,A(theta)^-1w) for every entire original free outer normal disk. This is inverse-linear anisotropic marking, NOT round Gamma(theta,w), NOT radialRound(A^-1) and NOT framing zero. No duplicate native inverse/readout proof.
+
+Use inherited validated435 environment plus own prefix, exact aliases/240s/8GiB/8M unchanged; actual source-bound builds and all-owned std3/safety/exact raw/actual suppliers/closure gate. No other-scope source writes, no commits/spawns. Root hosts commits; immediately notify actual ACK/first compile/raw success/Main success. Original theorem UNPROVED; frozen checkpoints immutable.
