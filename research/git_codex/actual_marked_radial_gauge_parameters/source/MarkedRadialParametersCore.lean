@@ -1,4 +1,4 @@
-import MarkedRadialParametersScalar
+import MaskedPhaseScaleContinuity
 import Mathlib.Tactic
 
 noncomputable section
@@ -39,35 +39,13 @@ singularity. This proves joint continuity there without normalizing zero. -/
 theorem actual_scale_continuous (base : MarkedGaugeBaseData Dov)
     (hNorm : Continuous (fun p : Circle × Circle => ‖circleNormalBlock Dov p.1 p.2.val‖)) :
     Continuous (fun q : (ℝ × ℂ) × Circle => markedGaugeScale Dov base q.1 q.2) := by
-  apply continuous_iff_continuousAt.mpr
-  intro p
-  have hZC : Continuous (fun q : (ℝ × ℂ) × Circle => q.1.2) :=
-    continuous_snd.comp continuous_fst
-  by_cases hz : p.1.2=0
-  · have hLocal : ∀ᶠ z : ℂ in 𝓝 0,base.bump z=0 :=
-      notMem_tsupport_iff_eventuallyEq.mp (actual_base_zero_not_support Dov base)
-    have hZ : Tendsto (fun q : (ℝ × ℂ) × Circle => q.1.2) (𝓝 p) (𝓝 p.1.2) :=
-      hZC.continuousAt
-    rw [hz] at hZ
-    have hBump : ∀ᶠ q : (ℝ × ℂ) × Circle in 𝓝 p,base.bump q.1.2=0 := hZ.eventually hLocal
-    have hEq : (fun q : (ℝ × ℂ) × Circle => markedGaugeScale Dov base q.1 q.2)
-        =ᶠ[𝓝 p] (fun _ : (ℝ × ℂ) × Circle => (1:ℝ)) := by
-      filter_upwards [hBump] with q hq
-      simp only [markedGaugeScale,hq,mul_zero,zero_mul,add_zero]
-    exact (continuousAt_const : ContinuousAt
-      (fun _ : (ℝ × ℂ) × Circle => (1:ℝ)) p).congr_of_eventuallyEq hEq
-  · have hDir : ContinuousAt (fun q : (ℝ × ℂ) × Circle => direction q.1.2) p :=
-      (direction_continuousAt hz).comp hZC.continuousAt
-    have hNormal : ContinuousAt
-        (fun q : (ℝ × ℂ) × Circle => ‖circleNormalBlock Dov (direction q.1.2) q.2.val‖) p :=
-      hNorm.continuousAt.comp (hDir.prodMk continuous_snd.continuousAt)
-    have hTime : ContinuousAt (fun q : (ℝ × ℂ) × Circle => clippedTime q.1.1) p :=
-      clippedTime_continuous.continuousAt.comp
-        (continuous_fst.comp continuous_fst).continuousAt
-    have hBump : ContinuousAt (fun q : (ℝ × ℂ) × Circle => base.bump q.1.2) p :=
-      base.bump.continuous.continuousAt.comp hZC.continuousAt
-    have hOne : ContinuousAt (fun _ : (ℝ × ℂ) × Circle => (1:ℝ)) p := continuousAt_const
-    exact hOne.add ((hTime.mul hBump).mul (hNormal.sub hOne))
+  have hLocal : ∀ᶠ z : ℂ in 𝓝 0,base.bump z=0 :=
+    notMem_tsupport_iff_eventuallyEq.mp (actual_base_zero_not_support Dov base)
+  simpa only [markedGaugeScale] using
+    (continuous_masked_phase_scale
+      (fun q : Circle × Circle => ‖circleNormalBlock Dov q.1 q.2.val‖)
+      hNorm base.bump hLocal)
+
 
 
 #check actual_scale_continuous

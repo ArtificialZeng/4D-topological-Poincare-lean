@@ -13,7 +13,7 @@ open Lean Elab Command in
 run_cmd do
   let env := (← getEnv).setExporting false
   let allowed : Array Name := #[`propext, `Classical.choice, `Quot.sound]
-  let owned : Array Name := #[`MarkedRadialParametersTarget, `MarkedRadialParametersScalar, `MarkedRadialParametersCore, `MarkedRadialParametersMain, `AuditMarkedRadialParameters]
+  let owned : Array Name := #[`MarkedRadialParametersTarget, `MarkedRadialParametersScalar, `MaskedPhaseScaleContinuity, `MarkedRadialParametersCore, `MarkedRadialParametersMain, `AuditMarkedRadialParameters]
   let mut count := 0
   let mut priv := 0
   let mut gen := 0
@@ -53,7 +53,8 @@ run_cmd do
       for e in vals.push ci.type do
         for k in e.getUsedConstants do
           unless seen.contains k do stack := stack.push k
-  let required : Array Name := #[`Poincare4D.ActualMarkedRadialGaugeParameters.clippedTime_continuous,
+  let required : Array Name := #[`Poincare4D.ActualMarkedRadialGaugeParameters.continuous_masked_phase_scale,
+    `Poincare4D.ActualMarkedRadialGaugeParameters.clippedTime_continuous,
     `Poincare4D.ActualMarkedRadialGaugeParameters.clippedTime_bounds,
     `Poincare4D.ActualMarkedRadialGaugeParameters.clippedTime_on_unit,
     `Poincare4D.ActualMarkedRadialGaugeParameters.convex_scale_bounds,

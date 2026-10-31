@@ -1,0 +1,18 @@
+Poincare4D.ActualMarkedRadialGaugeParameters.actual_base_zero_not_support {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] {cap g : ℂ → X} {C : Set ℂ}
+  {P : IsolatedDoublePointPacket cap disk} {G : CompatiblePlumbingData cap disk P}
+  {c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞} {β : ℂ} {a : ℝ} {S : MarkedBoundarySolidTorus cap c β a}
+  {R : MarkedBoundaryRefinement cap g C c β a S} {U : Set X} (Dov : SameGMarkedOverlap cap g C P G c β a S R U)
+  (base : MarkedGaugeBaseData Dov) : 0 ∉ tsupport ⇑base.bump
+PASSED actual_base_zero_not_support
+Poincare4D.ActualMarkedRadialGaugeParameters.actual_scale_continuous {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] {cap g : ℂ → X} {C : Set ℂ}
+  {P : IsolatedDoublePointPacket cap disk} {G : CompatiblePlumbingData cap disk P}
+  {c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞} {β : ℂ} {a : ℝ} {S : MarkedBoundarySolidTorus cap c β a}
+  {R : MarkedBoundaryRefinement cap g C c β a S} {U : Set X} (Dov : SameGMarkedOverlap cap g C P G c β a S R U)
+  (base : MarkedGaugeBaseData Dov) (hNorm : Continuous fun p => ‖(circleNormalBlock Dov p.1) ↑p.2‖) :
+  Continuous fun q => markedGaugeScale Dov base q.1 q.2
+PASSED actual_scale_continuous
+'Poincare4D.ActualMarkedRadialGaugeParameters.actual_scale_continuous' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

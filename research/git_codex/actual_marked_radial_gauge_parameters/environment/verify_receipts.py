@@ -13,7 +13,7 @@ config = json.loads((root / 'environment/environment.json').read_text())
 parent = json.loads((root / 'environment/parent_environment.json').read_text())
 assert config['watchdog'] == parent['watchdog']
 paths = [Path(p) for p in config['LEAN_PATH'].split(':')]
-modules = ['MarkedRadialParametersTarget', 'MarkedRadialParametersScalar', 'MarkedRadialParametersCore',
+modules = ['MarkedRadialParametersTarget', 'MarkedRadialParametersScalar', 'MaskedPhaseScaleContinuity', 'MarkedRadialParametersCore',
            'MarkedRadialParametersMain', 'AuditMarkedRadialParameters']
 rows = []
 for module in modules:
@@ -62,13 +62,13 @@ log = Path(audit['log_path']).read_text()
 g = re.search(r'ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3', log)
 assert g
 uses = re.findall(r'^USES (.+)$', log, re.M)
-assert len(uses) == 16 and len(set(uses)) == 16
+assert len(uses) == 17 and len(set(uses)) == 17
 assert 'SUPPLIED Poincare4D.ActualMarkedRadialGaugeParameters.markedRadialParametersTarget_holds Poincare4D.ActualMarkedRadialGaugeParameters.markedRadialParametersTarget' in log
 geometry_git = '31865f7a72347047c34859976aa53e329a230a02'
 geometry_path = 'research/git_codex/actual_same_g_marked_radial_gauge/source/SameGMarkedGaugeGeometry.lean'
 assert subprocess.check_output(['git','show',geometry_git+':'+geometry_path],cwd=root) == (base/'actual_same_g_marked_radial_gauge/source/SameGMarkedGaugeGeometry.lean').read_bytes()
 v = dict(status='AUTHOR_COMPILED_ACTUAL_MARKED_RADIAL_GAUGE_PARAMETERS',
-    task_id='CX-MARKED-RADIAL-GAUGE-PARAMETERS', final_zero_warning_module_count=5, final_modules=rows,
+    task_id='CX-MARKED-RADIAL-GAUGE-PARAMETERS', final_zero_warning_module_count=6, final_modules=rows,
     owned=int(g[1]), private=int(g[2]), generated=int(g[3]), actual_closure=int(g[4]),
     actual_suppliers=uses, exact_raw_supplier_count=1, raw_freeze=raw,
     explicit_source_bound_providers=providers, geometry_source_git=geometry_git,
@@ -90,5 +90,5 @@ v = dict(status='AUTHOR_COMPILED_ACTUAL_MARKED_RADIAL_GAUGE_PARAMETERS',
     independent_semantic_review='PENDING', whole_library_recompiled=False,
     finite_guards_unchanged=True, all_failed_attempts_preserved=True)
 (root / 'VERIFICATION.json').write_text(json.dumps(v, indent=2)+'\n')
-print('5 finalZERO; ALL'+str(v['owned'])+'/private'+str(v['private'])+'/generated'+str(v['generated'])+
-      '/std3; closure'+str(v['actual_closure'])+';16suppliers/1exactraw; original theorem UNPROVED')
+print('6 finalZERO; ALL'+str(v['owned'])+'/private'+str(v['private'])+'/generated'+str(v['generated'])+
+      '/std3; closure'+str(v['actual_closure'])+';17suppliers/1exactraw; original theorem UNPROVED')
