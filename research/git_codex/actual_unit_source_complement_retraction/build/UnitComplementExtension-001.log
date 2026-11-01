@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementExtension.lean:19:28: error: unsolved goals
+P : OpenPartialHomeomorph Plane ℂ
+hrect : rectangle ⊆ P.source
+hside : ∀ q ∈ P.source, ↑P q ∈ UnitDisk ↔ 0 ≤ q.2
+Y : Type
+inst✝ : TopologicalSpace Y
+U0 : Set ℂ
+g : ℂ → Y
+hg : ContinuousOn g U0
+hU : unchanged P ⊆ U0
+R : ↑UnitDisk → ↑(UnitComplement P)
+hR : Continuous R
+hfix : ∀ (z : ↑(UnitComplement P)), R ↑z = z
+r : ↑UnitDisk → ℂ := fun z => ↑↑(R z)
+hr : Continuous r
+hmem : ∀ (z : ↑UnitDisk), r z ∈ unchanged P
+hgr : Continuous[_, inst✝] fun z => g (r z)
+f : ℂ → Y := fun z => if hz : z ∈ UnitDisk then g (r ⟨z, hz⟩) else g z
+z : ↑UnitDisk
+⊢ 1 < ‖↑z‖ → g (r z) = g ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementExtension.lean:26:2: error: unsolved goals
+case refine_3
+P : OpenPartialHomeomorph Plane ℂ
+hrect : rectangle ⊆ P.source
+hside : ∀ q ∈ P.source, ↑P q ∈ UnitDisk ↔ 0 ≤ q.2
+Y : Type
+inst✝ : TopologicalSpace Y
+U0 : Set ℂ
+g : ℂ → Y
+hg : ContinuousOn g U0
+hU : unchanged P ⊆ U0
+R : ↑UnitDisk → ↑(UnitComplement P)
+hR : Continuous R
+hfix : ∀ (z : ↑(UnitComplement P)), R ↑z = z
+r : ↑UnitDisk → ℂ := fun z => ↑↑(R z)
+hr : Continuous r
+hmem : ∀ (z : ↑UnitDisk), r z ∈ unchanged P
+hgr : Continuous[_, inst✝] fun z => g (r z)
+f : ℂ → Y := fun z => if hz : z ∈ UnitDisk then g (r ⟨z, hz⟩) else g z
+z : ℂ
+hz : z ∈ UnitDisk
+⊢ 1 < ‖z‖ → g (r ⟨z, hz⟩) = g z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementExtension.lean:19:39: warning: This simp argument is unused:
+  z.property
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementExtension.lean:28:12: warning: This simp argument is unused:
+  hz
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [f]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualUnitSourceComplementRetraction.unitSourceComparisonExtensionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

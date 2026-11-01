@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:13:2: error: Type mismatch: After simplification, term
+  ActualThreeSideFrameExtension.retractPoint_mem ⟨↑q, hq⟩
+ has type
+  @Membership.mem (ℝ × ℝ) (Set ActualBoundaryTwistStrip.Plane) Set.instMembership
+    ActualThreeSideFrameExtension.Rectangle
+    (ActualThreeSideFrameExtension.unscale
+      (ActualThreeSideFrameExtension.foot
+        (SquareThreeSideStraightening.straighten (ActualThreeSideFrameExtension.scale ↑q)).1))
+but is expected to have type
+  @Membership.mem (ℝ × ℝ) (Set Plane) Set.instMembership rectangle
+    (ActualThreeSideFrameExtension.unscale
+      (ActualThreeSideFrameExtension.foot
+        (SquareThreeSideStraightening.straighten (ActualThreeSideFrameExtension.scale ↑q)).1))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:18:84: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:36:10: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:39:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ↑(halfInverse P hside z) ∈ rectangle then ?m.65 else ?m.66
+in the target expression
+  (if ↑(halfInverse P hside z) ∈ ActualThreeSideFrameExtension.Rectangle then innerPoint ↑(halfInverse P hside z)
+    else ↑(halfInverse P hside z)) ∈
+    P.source
+
+case neg
+P : OpenPartialHomeomorph Plane ℂ
+hside : ∀ q ∈ P.source, ↑P q ∈ UnitDisk ↔ 0 ≤ q.2
+z : ↑(SourceDisk P)
+hq : ↑(halfInverse P hside z) ∉ rectangle
+⊢ (if ↑(halfInverse P hside z) ∈ ActualThreeSideFrameExtension.Rectangle then innerPoint ↑(halfInverse P hside z)
+    else ↑(halfInverse P hside z)) ∈
+    P.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:43:26: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:46:80: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:53:28: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:63:18: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:63:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  if ↑(halfInverse P hside ⟨z, ht⟩) ∈ rectangle then ?m.83 else ?m.84
+in the target expression
+  ↑P
+      (if ↑(halfInverse P hside ⟨z, ht⟩) ∈ ActualThreeSideFrameExtension.Rectangle then
+        innerPoint ↑(halfInverse P hside ⟨z, ht⟩)
+      else ↑(halfInverse P hside ⟨z, ht⟩)) =
+    ↑z
+
+case pos
+P : OpenPartialHomeomorph Plane ℂ
+hside : ∀ q ∈ P.source, ↑P q ∈ UnitDisk ↔ 0 ≤ q.2
+z : ↑UnitDisk
+hz : ↑z ∉ ↑P '' rectangle
+ht : ↑z ∈ P.target
+hq : ↑(halfInverse P hside ⟨z, ht⟩) ∉ rectangle
+⊢ ↑P
+      (if ↑(halfInverse P hside ⟨z, ht⟩) ∈ ActualThreeSideFrameExtension.Rectangle then
+        innerPoint ↑(halfInverse P hside ⟨z, ht⟩)
+      else ↑(halfInverse P hside ⟨z, ht⟩)) =
+    ↑z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ht
+  has type
+    ↑z ∈ P.target
+  but is expected to have type
+    z ∈ SourceDisk P
+  in the application
+    ⟨z, ht⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:67:80: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:72:10: warning: `continuousOn_iff_continuous_restrict` has been deprecated: Use `continuousOn_iff_continuous_domRestrict` instead
+
+Hint: Replace the deprecated name:
+  continuousOn_iff_continuous_r̵d̲o̲m̲R̲estrict
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:73:37: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:74:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:82:36: error(lean.unknownIdentifier): Unknown identifier `hrect`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementGeometry.lean:83:43: error(lean.unknownIdentifier): Unknown identifier `hrect`
+'Poincare4D.ActualUnitSourceComplementRetraction.continuous_physicalPoint' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
