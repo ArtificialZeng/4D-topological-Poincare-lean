@@ -1,0 +1,26 @@
+import OriginalBandOutwardCountMain
+import ActualSphereCoorientation
+import NativeMeetingFrameCoordinates
+open scoped Manifold
+#check Module.Basis.det_apply
+#check Module.Basis.det_apply_coords
+#check Module.Basis.det_apply
+#check Module.Basis.det_self
+#check Module.Basis.det_eq_det
+#check LinearMap.det_toMatrix
+#check LinearMap.det_comp
+#check Module.Basis.orientation_eq_iff_det_pos
+#check Module.Basis.orientation_map
+#check Trivialization.continuousLinearEquivAt_coe
+#check Trivialization.coe_continuousLinearEquivAt
+#check Trivialization.continuousLinearEquivAt_apply
+#check Trivialization.continuousLinearMapAt_apply
+#check mfderiv_const
+#check PiLp.basisFun_repr
+#check EuclideanSpace.basisFun_repr
+#check Poincare4D.ActualSphereCoorientationIndex.ambientVelocity_ne_zero
+#check Poincare4D.ActualEndpointIntersectionCoefficients.integerSign
+#check Poincare4D.ActualWhitneyMeetingEndpointSignComparison.sourceJacobianMatrix
+#check Poincare4D.ActualTransverseSphereCornerChart.normalDet
+#check Manifold.mfderiv_eq_fderiv
+#check TangentBundle.continuousLinearMapAt_trivializationAt_eq_core

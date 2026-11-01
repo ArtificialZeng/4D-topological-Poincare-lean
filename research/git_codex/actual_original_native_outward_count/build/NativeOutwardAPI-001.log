@@ -1,0 +1,45 @@
+Module.Basis.det_apply.{u_1, u_2, u_4} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  {ι : Type u_4} [DecidableEq ι] [Fintype ι] (e : Module.Basis ι R M) (v : ι → M) : e.det v = (e.toMatrix v).det
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:6:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.det_apply_coords`
+Module.Basis.det_apply.{u_1, u_2, u_4} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  {ι : Type u_4} [DecidableEq ι] [Fintype ι] (e : Module.Basis ι R M) (v : ι → M) : e.det v = (e.toMatrix v).det
+Module.Basis.det_self.{u_1, u_2, u_4} {R : Type u_1} [CommRing R] {M : Type u_2} [AddCommGroup M] [Module R M]
+  {ι : Type u_4} [DecidableEq ι] [Fintype ι] (e : Module.Basis ι R M) : e.det ⇑e = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:9:7: error(lean.unknownIdentifier): Unknown constant `Module.Basis.det_eq_det`
+LinearMap.det_toMatrix.{u_2, u_4, u_5} {M : Type u_2} [AddCommGroup M] {ι : Type u_4} [DecidableEq ι] [Fintype ι]
+  {A : Type u_5} [CommRing A] [Module A M] (b : Module.Basis ι A M) (f : M →ₗ[A] M) :
+  ((LinearMap.toMatrix b b) f).det = LinearMap.det f
+LinearMap.det_comp.{u_2, u_5} {M : Type u_2} [AddCommGroup M] {A : Type u_5} [CommRing A] [Module A M]
+  (f g : M →ₗ[A] M) : LinearMap.det (f ∘ₗ g) = LinearMap.det f * LinearMap.det g
+Module.Basis.orientation_eq_iff_det_pos.{u_1, u_2, u_3} {R : Type u_1} [CommRing R] [LinearOrder R]
+  [IsStrictOrderedRing R] {M : Type u_2} [AddCommGroup M] [Module R M] {ι : Type u_3} [Fintype ι] [DecidableEq ι]
+  (e₁ e₂ : Module.Basis ι R M) : e₁.orientation = e₂.orientation ↔ 0 < e₁.det ⇑e₂
+Module.Basis.orientation_map.{u_1, u_2, u_3, u_4} {R : Type u_1} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R]
+  {M : Type u_2} {N : Type u_3} [AddCommGroup M] [AddCommGroup N] [Module R M] [Module R N] {ι : Type u_4} [Fintype ι]
+  [DecidableEq ι] (e : Module.Basis ι R M) (f : M ≃ₗ[R] N) : (e.map f).orientation = (Orientation.map ι f) e.orientation
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:14:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.continuousLinearEquivAt_coe`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:15:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.coe_continuousLinearEquivAt`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:16:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.continuousLinearEquivAt_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:17:7: error(lean.unknownIdentifier): Unknown identifier `Trivialization.continuousLinearMapAt_apply`
+mfderiv_const.{u_1, u_2, u_3, u_4, u_5, u_6, u_7} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2}
+  [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H}
+  {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5} [NormedAddCommGroup E'] [NormedSpace 𝕜 E']
+  {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'} {M' : Type u_7} [TopologicalSpace M']
+  [ChartedSpace H' M'] {x : M} {c : M'} : (mfderiv% fun x => c) x = 0
+PiLp.basisFun_repr.{u_1, u_2} (p : ENNReal) (𝕜 : Type u_1) (ι : Type u_2) [Finite ι] [Ring 𝕜] (x : PiLp p fun x => 𝕜)
+  (i : ι) : ((PiLp.basisFun p 𝕜 ι).repr x) i = x.ofLp i
+EuclideanSpace.basisFun_repr.{u_1, u_3} (ι : Type u_1) (𝕜 : Type u_3) [RCLike 𝕜] [Fintype ι] (x : EuclideanSpace 𝕜 ι)
+  (i : ι) : ((EuclideanSpace.basisFun ι 𝕜).repr x).ofLp i = x.ofLp i
+Poincare4D.ActualSphereCoorientationIndex.ambientVelocity_ne_zero (γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3)
+  (hγ : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, Poincare4D.ActualSmoothMorseNormalProducts.E2) (↑⊤) γ) (t : ℝ)
+  (hr : Function.Injective ⇑(mfderiv% γ t)) : Poincare4D.CanonicalSphereArcNormal.ambientVelocity γ t ≠ 0
+Poincare4D.ActualEndpointIntersectionCoefficients.integerSign (x : ℝ) : ℤ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:23:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualWhitneyMeetingEndpointSignComparison.sourceJacobianMatrix`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:24:7: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.ActualTransverseSphereCornerChart.normalDet`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/NativeOutwardAPI.lean:25:7: error(lean.unknownIdentifier): Unknown identifier `Manifold.mfderiv_eq_fderiv`
+TangentBundle.continuousLinearMapAt_trivializationAt_eq_core.{u_1, u_2, u_4, u_6} {𝕜 : Type u_1}
+  [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_4}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_6} [TopologicalSpace M] [ChartedSpace H M]
+  [IsManifold I 1 M] {b₀ b : M} (hb : b ∈ (chartAt H b₀).source) :
+  Bundle.Trivialization.continuousLinearMapAt 𝕜 (trivializationAt E (TangentSpace I) b₀) b =
+    (tangentBundleCore I M).coordChange (achart H b) (achart H b₀) b
