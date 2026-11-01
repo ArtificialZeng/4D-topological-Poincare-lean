@@ -1,3 +1,7 @@
+Actual proof commit: 33156437187ed6852d1e6d6ea659b8ce586a0846
+Actual source integration: 565c729c7859f578f1bd53ca25b02d5edccad836
+Formal handoff: 2026-11-01T09:54:51.837685+00:00
+
 # Original-only same-cap angular repair factory
 
 AUTHOR COMPILED / full actual closure / source-bound / std3. Independent new semantic review PENDING; full original Poincare theorem UNPROVED.
