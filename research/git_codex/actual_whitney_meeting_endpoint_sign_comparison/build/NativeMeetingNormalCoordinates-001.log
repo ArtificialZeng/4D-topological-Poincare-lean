@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingNormalCoordinates.lean:47:6: error: Ambiguous term
+  wholeTube_smooth
+Possible interpretations:
+  NormalTubeParallelTransversality.wholeTube_smooth Q
+    S : ContMDiff NormalProductModel (𝓡∂ 4) ∞ (NormalTubeParallelTransversality.wholeTube Q S)
+  
+  ActualMorseSphereNormalFraming.wholeTube_smooth Q
+    S : ContMDiff NormalProductModel JFour ∞ (ActualMorseSphereNormalFraming.wholeTube Q S)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingNormalCoordinates.lean:46:4: error: Application type mismatch: The argument
+  ContMDiffAt.mdifferentiableAt (ambientNormal_smoothAt Q S (S w).property)
+    (of_eq_true
+      (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true))
+has type
+  MDiffAt (ambientNormal Q S) ↑(S w)
+but is expected to have type
+  MDiffAt ?m.171 (?m.170 w)
+in the application
+  mfderiv_comp w
+    (ContMDiffAt.mdifferentiableAt (ambientNormal_smoothAt Q S (S w).property)
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+'Poincare4D.ActualWhitneyMeetingEndpointSignComparison.normal_read_tube_inverse' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
