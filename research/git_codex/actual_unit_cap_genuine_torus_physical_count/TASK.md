@@ -1,0 +1,3 @@
+# Actual same-L genuine curved torus physical count
+
+Root exclusive new consumer of existing exact raw165500ecf9bacfc07fcd7e15bf892f2f8fbc9d5f, not a new mathematical target. Parent source-transfer proof19f1f582d; actual new model core001 ZERO source/object receipt. Use model delta BEFORE all X/E/L/m, same actual epsilon positive, identity source/model equivalence and injective physical image equivalence. Supply exact frozen physical raw without assuming successful count/regularity. Keep true coordinate normal-reading regularity scope; native ambient torus transversality, entire cap avoidance and independent Whitney remain unproved. Guard240/8GiB/8M unchanged; parent config immutable; all source and failed attempts retained.
