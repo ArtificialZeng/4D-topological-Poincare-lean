@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_native_bottom_coordinates/source/UnitCapBottomJet.lean:40:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualUnitCapNativeBottomCoordinates.transport_symm_native`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_native_bottom_coordinates/source/UnitCapBottomJet.lean:86:113: error: Application type mismatch: The argument
+  Continuous.continuousAt hq
+has type
+  ContinuousAt (fun u => (↑u, 0)) ?m.300
+but is expected to have type
+  ContinuousAt (Prod.mk ↑u) 0
+in the application
+  ContinuousAt.comp
+    (ContMDiffAt.continuousAt
+      (ContMDiffOn.contMDiffAt (PartialDiffeomorph.contMDiffOn L.sourceChart)
+        (IsOpen.mem_nhds L.sourceChart.open_source (L.V_source (L.rectangle_in (bottom_rectangle u))))))
+    (Continuous.continuousAt hq)
+'Poincare4D.ActualUnitCapNativeBottomCoordinates.actualA_inverse_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_prescribed_section/source/UnitCapSectionRay.lean:55:6: error: Type mismatch
+  congrArg (fun A => A 1) hchain2
+has type
+  (have this := mfderiv% (↑c.toPartialEquiv ∘ line) 0;
+      this)
+      1 =
+    (C (line 0) ∘SL ContinuousLinearMap.prod 0 (Complex.ofRealCLM ∘SL (epsilon • ContinuousLinearMap.id ℝ ℝ))) 1
+but is expected to have type
+  (have this := ((mfderiv% fun r => ↑c.toPartialEquiv (z, beta + ↑(epsilon * r))) 0) 1;
+    this) =
+    (C (line 0)) (0, ↑epsilon)
+'Poincare4D.ActualUnitCapPrescribedSection.actual_old_ray_is_literal_column' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

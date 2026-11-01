@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_native_bottom_coordinates/source/UnitCapBottomAlgebra.lean:43:67: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(fderiv ℝ (multiPatch m) q) w
+in the target expression
+  (chartJet L q hq) ((fderiv ℝ (multiPatch m) q) w) = v
+
+case mp
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+m : ℤ
+caller : ℝ
+L : UnitCapIntegerInsertionData E m caller
+q : Plane
+hq : q ∈ L.V
+hv : 0 ≤ q.2
+v : Native
+hzero : (multiReading m q) ((chartJet L q hq).symm v) = 0
+w : ActualBoundaryTwistStrip.Plane
+hw : ↑(fderiv ℝ (multiPatch m) q) w = (chartJet L q hq).symm v
+hScale : (fderiv ℝ (multiPatch m) q) (L.P.epsilon⁻¹ • w) = L.P.epsilon⁻¹ • (fderiv ℝ (multiPatch m) q) w
+⊢ (chartJet L q hq) ((fderiv ℝ (multiPatch m) q) w) = v
+'Poincare4D.ActualUnitCapNativeBottomCoordinates.actualQ_symm' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

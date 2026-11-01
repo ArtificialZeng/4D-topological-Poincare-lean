@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_prescribed_section/source/UnitCapSectionRay.lean:43:8: warning: `ext` did not consume the patterns `t`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_prescribed_section/source/UnitCapSectionRay.lean:44:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% line 0;
+  this
+in the target expression
+  (mfderiv% ↑c.toPartialEquiv (line 0) ∘SL mfderiv% line 0) 1 = epsilon • (mfderiv% ↑c.toPartialEquiv (z, beta)) (0, 1)
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+z beta : ℂ
+epsilon : ℝ
+hs : (z, beta) ∈ c.source
+line : ℝ → ℂ × ℂ := fun r => (z, beta + ↑(epsilon * r))
+hline :
+  HasFDerivAt (fun r => (z, beta + ↑(epsilon * r)))
+    (ContinuousLinearMap.prod 0 (Complex.ofRealCLM ∘SL (epsilon • ContinuousLinearMap.id ℝ ℝ))) 0
+h0 : line 0 = (z, beta)
+hmd : MDiffAt line 0
+hc : MDiffAt ↑c.toPartialEquiv (line 0)
+hL :
+  (have this := mfderiv% line 0;
+    this) =
+    ContinuousLinearMap.prod 0 (Complex.ofRealCLM ∘SL (epsilon • ContinuousLinearMap.id ℝ ℝ))
+⊢ (mfderiv% ↑c.toPartialEquiv (line 0) ∘SL mfderiv% line 0) 1 = epsilon • (mfderiv% ↑c.toPartialEquiv (z, beta)) (0, 1)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (0, 1)
+  has type
+    ℂ × ℂ
+  but is expected to have type
+    TangentSpace ICoord (z, beta)
+  in the application
+    (mfderiv% ↑c.toPartialEquiv (z, beta)) (0, 1)
+'Poincare4D.ActualUnitCapPrescribedSection.actual_old_ray_is_literal_column' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

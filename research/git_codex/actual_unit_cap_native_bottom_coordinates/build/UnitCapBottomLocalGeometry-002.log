@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_native_bottom_coordinates/source/UnitCapBottomLocalGeometry.lean:45:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑L.sourceChart.symm (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z))
+in the target expression
+  L.capNew (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z)) =
+    physicalPatch E L.P.epsilon m
+      (↑L.sourceChart.symm.toPartialEquiv (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z)))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+m : ℤ
+caller : ℝ
+L : UnitCapIntegerInsertionData E m caller
+z : ↑disk
+hz : z ∈ localDomain L
+h :
+  ↑L.sourceChart.symm.toPartialEquiv ↑z ∈ L.V ∧
+    ↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z) = ↑z
+hv : 0 ≤ (↑L.sourceChart.symm.toPartialEquiv ↑z).2
+hg :
+  L.capNew (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z)) =
+    physicalPatch E L.P.epsilon m
+      (↑L.sourceChart.symm.toPartialEquiv (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z)))
+hi :
+  ↑L.sourceChart.symm (↑L.sourceChart.toPartialEquiv (↑L.sourceChart.symm.toPartialEquiv ↑z)) =
+    ↑L.sourceChart.symm.toPartialEquiv ↑z
+⊢ ↑E.chart.toPartialEquiv (chartPoint L (↑L.sourceChart.symm.toPartialEquiv ↑z)) = L.capNew ↑z
+'Poincare4D.ActualUnitCapNativeBottomCoordinates.local_physical_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
