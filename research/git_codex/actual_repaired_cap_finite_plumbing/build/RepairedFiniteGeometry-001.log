@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_finite_plumbing/source/RepairedFiniteGeometry.lean:38:6: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour (f x)) (TangentSpace JFour (g y)) ?m.668
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_finite_plumbing/source/RepairedFiniteGeometry.lean:42:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := nativeDifference f g x y (f x) ⋯ ⋯;
+  this
+in the target expression
+  Surjective
+    (have this := nativeDifference f g x y (f x) ⋯ ⋯;
+    ⇑this)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f g : ℂ → X
+hf : ContMDiff IPlane JFour ∞ f
+hg : ContMDiff IPlane JFour ∞ g
+C : Set ℂ
+ht : PlaneMixedSurjectiveOn f g (disk ×ˢ C)
+x y : ℂ
+hx : x ∈ disk
+hy : y ∈ C
+heq : f x = g y
+hs :
+  Surjective
+    ⇑((have this :=
+          mfderiv% f (x, y).1 ∘SL
+            ContinuousLinearMap.fst ℝ (TangentSpace IPlane (x, y).1) (TangentSpace IPlane (x, y).2);
+        this) -
+        have this :=
+          mfderiv% g (x, y).2 ∘SL
+            ContinuousLinearMap.snd ℝ (TangentSpace IPlane (x, y).1) (TangentSpace IPlane (x, y).2);
+        this)
+hfst : mfderiv% (f ∘ Prod.fst) (x, y) = mfderiv% f (x, y).1 ∘SL mfderiv% Prod.fst (x, y)
+hsnd : mfderiv% (g ∘ Prod.snd) (x, y) = mfderiv% g (x, y).2 ∘SL mfderiv% Prod.snd (x, y)
+hd :
+  (have this := nativeDifference f g x y (f x) ⋯ ⋯;
+    this) =
+    (have this := mfderiv% f x;
+        this) ∘SL
+        ContinuousLinearMap.fst ℝ ℂ ℂ -
+      (have this := mfderiv% g y;
+        this) ∘SL
+        ContinuousLinearMap.snd ℝ ℂ ℂ
+⊢ Surjective
+    (have this := nativeDifference f g x y (f x) ⋯ ⋯;
+    ⇑this)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  invalid have declaration, term
+    nativeDifference f g x y (f x) ⋯ ⋯
+  has type
+    CoreReembedding.WhitneyGeneralPosition.Ambient →L[ℝ] TangentSpace JFour (f x)
+  but is expected to have type
+    ℂ × ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)
