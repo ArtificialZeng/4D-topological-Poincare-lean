@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_native_rectangle_ratio/source/UnitRatioSides.lean:35:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := (oldA ?L ?q) ?v;
+  this
+in the target expression
+  (mfderiv% ↑E.chart.toPartialEquiv (rectPoint L q)) v = (oldA L q) v
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+m : ℤ
+caller : ℝ
+L : UnitCapIntegerInsertionData E m caller
+Sec : UnitCapPrescribedSectionData L
+R : UnitCapRectangleCoordinatesData L Sec
+q : ↑NativeRect
+hs : threeSides q
+he : cap (rectSource L q) = L.capNew (rectSource L q)
+v : V4
+⊢ (mfderiv% ↑E.chart.toPartialEquiv (rectPoint L q)) v = (oldA L q) v
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    V4
+  but is expected to have type
+    TangentSpace ActualUnitPolarTwistPatch.sourceModel (rectPoint L q)
+  in the application
+    (mfderiv% ↑E.chart.toPartialEquiv (rectPoint L q)) v
+'Poincare4D.ActualUnitCapNativeRectangleRatio.newReading_sides' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
