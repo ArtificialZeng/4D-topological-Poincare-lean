@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_native_ledger/source/RepairedNativeCore.lean:37:10: error: invalid `▸` notation, expected result type of cast is 
+  (selfPairs (R.repaired.F.L m).capNew disk).Finite
+however, the equality 
+  Eq.symm S.source_pairs
+of type 
+  {p | p.1 ∈ disk ∧ p.2 ∈ disk ∧ p.1 ≠ p.2 ∧ cap p.1 = cap p.2} =
+    {p | p.1 ∈ disk ∧ p.2 ∈ disk ∧ p.1 ≠ p.2 ∧ (R.repaired.F.L m).capNew p.1 = (R.repaired.F.L m).capNew p.2}
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_native_ledger/source/RepairedNativeCore.lean:41:10: error: invalid `▸` notation, expected result type of cast is 
+  (mixedPairs (R.repaired.F.L m).capNew g C).Finite
+however, the equality 
+  Eq.symm (R.repaired.mixed_pairs m)
+of type 
+  {p | p.1 ∈ disk ∧ p.2 ∈ C ∧ cap p.1 = g p.2} = {p | p.1 ∈ disk ∧ p.2 ∈ C ∧ (R.repaired.F.L m).capNew p.1 = g p.2}
+does not contain the expected result type on either the left or the right hand side
+'Poincare4D.ActualRepairedCapNativeLedger.repairedNativeLedgerChosenTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRepairedCapNativeLedger.repairedNativeLedgerPrimitiveTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

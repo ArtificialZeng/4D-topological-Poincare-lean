@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_phase_local_implicit/source/CurvedLocalCore.lean:33:20: error: Function expected at
+  eq_comm
+but this term has type
+  ?m.328 = ?m.329 ↔ ?m.329 = ?m.328
+
+Note: Expected a function because this term is being applied to the argument
+  (psi x.1)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_phase_local_implicit/source/CurvedLocalCore.lean:33:4: error: Type mismatch: After simplification, term
+  hx
+ has type
+  f x = (0, 0) ↔ psi x.1 = x.2
+but is expected to have type
+  phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_phase_local_implicit/source/CurvedLocalCore.lean:51:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Filter.Eventually ℝ (fun x => dist (psi x) phaseBase < r) (𝓝 0)
+but is expected to have type
+  @Filter.Eventually ℝ (fun epsilon => psi epsilon ∈ ball phaseBase r) (𝓝 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_phase_local_implicit/source/CurvedLocalCore.lean:55:4: error: Type mismatch: After simplification, term
+  ball_mem_nhds 0 hrho
+ has type
+  ball 0 rho ∈ 𝓝 0
+but is expected to have type
+  ∀ᶠ (epsilon : ℝ) in 𝓝 0, |epsilon| < rho
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_phase_local_implicit/source/CurvedLocalCore.lean:73:4: error: Tactic `apply` failed: could not unify the conclusion of `hrho_room`
+  ?a ∈ {x | (fun x => (phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1) ∧ (phasePartial beta x).IsInvertible) x}
+with the goal
+  (phaseLift beta epsilon p = (0, 0) ↔ p = psi epsilon) ∧ (phasePartial beta (epsilon, p)).IsInvertible
+
+Note: The full type of `hrho_room` is
+  ball (0, phaseBase) rho ⊆
+    {x | (fun x => (phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1) ∧ (phasePartial beta x).IsInvertible) x}
+
+beta : ℂ
+hbeta : ‖beta‖ = 1
+hreal : beta.re = 0
+hb : beta.im ≠ 0
+f : ℝ × Plane → Plane := fun x => phaseLift beta x.1 x.2
+hc : ContDiffAt ℝ ∞ f (0, phaseBase)
+hi : (fderiv ℝ f (0, phaseBase) ∘SL ContinuousLinearMap.inr ℝ ℝ Plane).IsInvertible
+psi : ℝ → Plane := hc.implicitFunction ⋯ hi
+hpsi0 : psi 0 = phaseBase
+hpsismooth : ContDiffAt ℝ ∞ psi 0
+hf0 : f (0, phaseBase) = (0, 0)
+hroot : ∀ᶠ (epsilon : ℝ) in 𝓝 0, phaseLift beta epsilon (psi epsilon) = (0, 0)
+hlocal : ∀ᶠ (x : ℝ × Plane) in 𝓝 (0, phaseBase), phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1
+hroom :
+  ∀ᶠ (x : ℝ × Plane) in 𝓝 (0, phaseBase),
+    (phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1) ∧ (phasePartial beta x).IsInvertible
+rho : ℝ
+hrho : rho > 0
+hrho_room :
+  ball (0, phaseBase) rho ⊆
+    {x | (fun x => (phaseLift beta x.1 x.2 = (0, 0) ↔ x.2 = psi x.1) ∧ (phasePartial beta x).IsInvertible) x}
+r : ℝ := min (rho / 2) (min (Real.pi / 8) (1 / 8))
+hr : 0 < r
+hr_rho : r < rho
+hr_small : r < min (Real.pi / 4) (1 / 4)
+hlocbranch : ∀ᶠ (epsilon : ℝ) in 𝓝 0, psi epsilon ∈ ball phaseBase r
+hc1 : ∀ᶠ (epsilon : ℝ) in 𝓝 0, ContDiffAt ℝ 1 psi epsilon
+heps : ∀ᶠ (epsilon : ℝ) in 𝓝 0, |epsilon| < rho
+eta : ℝ
+heta : eta > 0
+heta_good :
+  ball 0 eta ⊆
+    {x | (fun x => (|x| < rho ∧ psi x ∈ ball phaseBase r) ∧ ContDiffAt ℝ 1 psi x ∧ phaseLift beta x (psi x) = (0, 0)) x}
+delta : ℝ := min (eta / 2) (1 / 2)
+hd : 0 < delta
+hdeta : delta < eta
+hdone : delta < 1
+good :
+  ∀ epsilon ∈ Ioo (-delta) delta,
+    (|epsilon| < rho ∧ psi epsilon ∈ ball phaseBase r) ∧
+      ContDiffAt ℝ 1 psi epsilon ∧ phaseLift beta epsilon (psi epsilon) = (0, 0)
+epsilon : ℝ
+he : epsilon ∈ Ioo (-delta) delta
+p : Plane
+hp : p ∈ ball phaseBase r
+⊢ (phaseLift beta epsilon p = (0, 0) ↔ p = psi epsilon) ∧ (phasePartial beta (epsilon, p)).IsInvertible
