@@ -1,0 +1,52 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:48:86: error: unexpected token ':='; expected term
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:40:24: error(lean.unknownIdentifier): Unknown identifier `hds`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:40:17: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+s : ℝ
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+e : OnePoint (NormalBall s) ≃ₜ ↑Sphere
+b₀ : NormalBall s
+d : OpenPartialHomeomorph (↑Sphere) E := actualFiniteSphereChart e b₀
+f : C(↑Sphere, X)
+v : NormalBall s
+hf : {z | f z ∈ range ⇑(sliceMap Q S v)}.Finite
+p : ↑{z | f z ∈ range ⇑(sliceMap Q S v)}
+c : OpenPartialHomeomorph (↑Sphere) E
+hc : ↑p ∈ c.source
+n : E → ActualSmoothMorseNormalProducts.E2 := fun z => ambientNormal Q S (f (↑c.symm z)) - ↑v
+hi : isolatedZero n (↑c ↑p)
+⊢ e ↑v ∈ d.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:47:26: error(lean.unknownIdentifier): Unknown identifier `hds`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:47:19: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+s : ℝ
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+e : OnePoint (NormalBall s) ≃ₜ ↑Sphere
+b₀ : NormalBall s
+d : OpenPartialHomeomorph (↑Sphere) E := actualFiniteSphereChart e b₀
+f : C(↑Sphere, X)
+v : NormalBall s
+hf : {z | f z ∈ range ⇑(sliceMap Q S v)}.Finite
+p : ↑{z | f z ∈ range ⇑(sliceMap Q S v)}
+c : OpenPartialHomeomorph (↑Sphere) E
+hc : ↑p ∈ c.source
+n : E → ActualSmoothMorseNormalProducts.E2 := fun z => ambientNormal Q S (f (↑c.symm z)) - ↑v
+hi : isolatedZero n (↑c ↑p)
+_hn : DifferentiableAt ℝ n (↑c ↑p)
+⊢ e ↑v ∈ d.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/OriginalFiniteTargetChartCore.lean:94:8: warning: declaration uses `sorry`
+'Poincare4D.ActualOriginalFiniteSphereChart.originalFiniteTargetChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalFiniteSphereChart.originalFiniteTargetChart_canonical' does not depend on any axioms
