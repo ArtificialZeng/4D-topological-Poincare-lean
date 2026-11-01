@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementCore.lean:33:31: error: Type mismatch: After simplification, term
+  hqz
+ has type
+  @Eq ℂ (↑P q) (if h : False then insidePoint P hside ⟨z, ⋯⟩ else ↑z)
+but is expected to have type
+  @Eq ℂ (↑P q) ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementCore.lean:47:2: error: unsolved goals
+case neg
+P : OpenPartialHomeomorph Plane ℂ
+hside : ∀ q ∈ P.source, ↑P q ∈ UnitDisk ↔ 0 ≤ q.2
+z : ↑(UnitComplement P)
+ht : ↑↑z ∉ P.target
+⊢ (if h : False then insidePoint P hside ⟨↑z, ⋯⟩ else ↑↑z) = ↑↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_source_complement_retraction/source/UnitComplementCore.lean:47:32: warning: This simp argument is unused:
+  dite_eq_right
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [physicalPoint, ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualUnitSourceComplementRetraction.unitSourceComplementRetractionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

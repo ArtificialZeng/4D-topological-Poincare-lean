@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+import datetime,hashlib,json,pathlib,re,subprocess
+root=pathlib.Path(__file__).resolve().parent.parent
+sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+cfg=root/'environment/environment.json';e=json.loads(cfg.read_text());repo=root.parents[2]
+mods=['UnitComplementTarget','UnitComplementGeometry','UnitComplementCore','UnitComplementCompact','UnitComplementExtension','UnitComplementMain','AuditUnitComplement'];out=[]
+parent=root/'environment/parent_environment.json';pe=json.loads(parent.read_text())
+assert e['LEAN_PATH'].split(':')==[str(root/'objects'),str(root/'source')]+pe['LEAN_PATH'].split(':')
+assert e['watchdog']==pe['watchdog'] and e['explicit_module_aliases']==pe['explicit_module_aliases']
+for m in mods:
+ src=root/'source'/(m+'.lean');obj=root/'objects'/(m+'.olean');rs=[]
+ for p in (root/'build').glob(m+'-*.json'):
+  j=json.loads(p.read_text())
+  if j['exit_code']==0 and j['source_sha256']==sha(src)==j['source_sha256_after'] and j.get('olean_sha256')==sha(obj):rs.append((p,j))
+ assert rs,m
+ p,j=max(rs,key=lambda t:t[0].name)
+ first=next(pathlib.Path(d)/(m+'.olean') for d in e['LEAN_PATH'].split(':') if (pathlib.Path(d)/(m+'.olean')).exists())
+ checks={'snapshot':sha(pathlib.Path(j['source_snapshot']))==sha(src)==j['source_snapshot_sha256'],'log':sha(pathlib.Path(j['log_path']))==j['log_sha256'],'zero_warning':'warning:' not in pathlib.Path(j['log_path']).read_text(),'environment':sha(cfg)==j['environment_sha256']==j['environment_sha256_after']==sha(pathlib.Path(j['environment_snapshot'])),'wrapper':sha(root/'environment/build.py')==j['wrapper_sha256'],'first_object':first==obj,'guard':j['raw_exit_code']==0 and j['watchdog_reason'] is None and j['peak_rss_bytes']<=e['watchdog']['rss_limit_bytes']}
+ assert all(checks.values()),(m,checks)
+ out.append({'module':m,'source':str(src),'source_sha256':sha(src),'receipt':str(p),'receipt_sha256':sha(p),'object':str(obj),'object_sha256':sha(obj),'log':j['log_path'],'log_sha256':j['log_sha256'],'checks':checks,'elapsed_seconds':(datetime.datetime.fromisoformat(j['finished_at'])-datetime.datetime.fromisoformat(j['started_at'])).total_seconds(),'peak_rss_bytes':j['peak_rss_bytes']})
+frozen=[]
+for m,commit in [('UnitComplementTarget','157409e8c80c537a14a73769ff392bc966275627')]:
+ p=root/'source'/(m+'.lean');b=subprocess.check_output(['git','-C',str(repo),'show',commit+':'+p.relative_to(repo).as_posix()]);assert hashlib.sha256(b).hexdigest()==sha(p)
+ frozen.append({'module':m,'freeze':commit,'source_sha256':sha(p),'git_bytes_match':True})
+providers=[]
+for m in ['HalfPlaneRetraction','ThreeSideFrameCore','UnitSourcePolarMain']:
+ obj=next(pathlib.Path(d)/(m+'.olean') for d in e['LEAN_PATH'].split(':') if (pathlib.Path(d)/(m+'.olean')).exists());p=obj.parent.parent;src=p/'source'/(m+'.lean')
+ commit=subprocess.check_output(['git','-C',str(repo),'log','-1','--format=%H','--',src.relative_to(repo).as_posix()],text=True).strip()
+ b=subprocess.check_output(['git','-C',str(repo),'show',commit+':'+src.relative_to(repo).as_posix()]);assert hashlib.sha256(b).hexdigest()==sha(src)
+ matches=[]
+ for f in (p/'build').glob(m+'-*.json'):
+  j=json.loads(f.read_text())
+  if j['exit_code']==0 and j['source_sha256']==sha(src)==j['source_sha256_after'] and j.get('olean_sha256')==sha(obj):matches.append((f,j))
+ assert matches,m
+ f,j=max(matches,key=lambda t:t[0].name)
+ assert sha(pathlib.Path(j['source_snapshot']))==sha(src) and sha(pathlib.Path(j['log_path']))==j['log_sha256'] and not j.get('watchdog_reason')
+ assert sha(pathlib.Path(j['environment_snapshot']))==j['environment_sha256'] and sha(p/'environment/build.py')==j['wrapper_sha256']
+ providers.append({'module':m,'source':str(src),'source_sha256':sha(src),'first_object':str(obj),'object_sha256':sha(obj),'receipt':str(f),'receipt_sha256':sha(f),'git_commit':commit,'historical_warning_count':pathlib.Path(j['log_path']).read_text().count('warning:')})
+log=pathlib.Path(out[-1]['log']).read_text();mt=re.search(r'ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) STD3',log);assert mt
+v=dict(zip(['owned','private','generated','closure'],map(int,mt.groups())));v.update(suppliers=len(re.findall(r'^USES ',log,re.M)),exact_targets=len(re.findall(r'^SUPPLIED ',log,re.M)))
+attempts=[]
+for p in sorted((root/'build').glob('*.json')):
+ j=json.loads(p.read_text());assert sha(pathlib.Path(j['log_path']))==j['log_sha256'] and sha(pathlib.Path(j['source_snapshot']))==j['source_sha256'];attempts.append({'receipt':str(p),'exit_code':j['exit_code'],'watchdog_reason':j['watchdog_reason'],'source_sha256':j['source_sha256']})
+r={'status':'PASS_7_ZERO_2_RAW_PARTIAL_UNIT_SOURCE_RETRACTION_AND_COMPARISON_ACTUAL_CLOSURE','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'task':'CX-UNIT-SOURCE-COMPLEMENT-RETRACTION-20261101',**v,'accepted':out,'frozen':frozen,'selected_providers':providers,'attempts':attempts,'failed_attempts':sum(x['exit_code']!=0 for x in attempts),'guard_hits':sum(x['watchdog_reason'] is not None for x in attempts),'environment_sha256':sha(cfg),'source_prefix_and_guards_unchanged':True,'standard_axioms':['propext','Classical.choice','Quot.sound'],'independent_review':'PENDING_APPROPRIATE_ASSEMBLY_MILESTONE','cap_repair_proved':False,'integer_zero_proved':False,'original_theorem_complete':False,'legacy_limits':'Inherited compatibility objects/aliases unchanged; no fresh all-library rebuild asserted'}
+(root/'VERIFICATION.json').write_text(json.dumps(r,indent=2)+'\n');print(json.dumps({k:r[k] for k in ['status','owned','private','generated','closure','suppliers','exact_targets','failed_attempts','guard_hits']},indent=2))
