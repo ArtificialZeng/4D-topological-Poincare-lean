@@ -1,3 +1,10 @@
+# CURRENT root chart-local index bridge source integrated — 2026-11-01T15:24:16.704572+00:00
+
+CX-SPHERE-CHART-LOCAL-INDEX-20261101: root research/git_codex/actual_sphere_chart_local_index AUTHOR_COMPILED_SOURCE_INTEGRATED, proof 2f49f20efd6fdf8fab86deb70776a93122f1813a, source 0f0d780bf349286b6f14f9745b519dd7ab9cbe54, handoff 6ec390b350aaab5c8efcc0bcb2882306cdb12798.9finalZERO/no warnings/std3;1exactraw+literal; true chart factors/local degree and conditional derivative sign. Actual coordinate regularity is retained, not automatic for arbitrary continuous F. Independent substantive review pending. Actual proof compilers [].
+
+Root next actual proof specification: NEXT_ORIGINAL_FINITE_CHART.md, compatible SAME-e finite chart, source restriction canonical factor preservation, actual original regularity/native orientation supply, then handle zero/UNIT and prescribed Whitney applicability. DESIGN only, not READY or dispatched; no external model/provider/old queue restarted. Full original goal ACTIVE and UNPROVED. Preserve all old authors/WIP/history/checkpoints/aliases/counters/guards. Historical assignments below do not automatically revive.
+
+---
 # CURRENT root local proof completed, next native-comparison specification required — 2026-11-01T14:27:58.276869+00:00
 
 CX-SPHERE-FINITE-LOCAL-DEGREE-20261101: root research/git_codex/actual_sphere_finite_local_degree AUTHOR_COMPILED_SOURCE_INTEGRATED; proof dc235b2d29805dd517138992a52e276ac7af51cf, source d37c1d28467ead77630cf6d038066fb26aa2eb35, handoff 00aa36f6b9236adce7b2a3a9a2a30a2878ffc6bc. All12ZERO/std3,3exactraws+3literals, full original consumer/old-spec preservation. New independent semantic review pending. Actual Lean processes []. No external model/queue restarted.
