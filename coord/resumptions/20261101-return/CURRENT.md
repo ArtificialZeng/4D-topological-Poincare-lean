@@ -1,3 +1,14 @@
+# CURRENT actual original homological incidence in proof — 2026-11-01T13:26:26.398128+00:00
+
+Previous goal turn PROGRESS0c9d998e6/source0d407899f. Root current exact task CX-ORIGINAL-HOMOLOGICAL-INCIDENCE-20261101, exclusive research/git_codex/actual_original_homological_incidence, root local Lean only. Genuine DifferentialGeometry reduced-singular sphere degree/generators were located and are REUSED; earlier PoincareLib/Mathlib scoped filename checks were not library-wide absence claims. Intrinsic definition is actual homology action of SAME original collapse, never a desired local-sign sum.
+
+Generic raw11584ab8e and FULL original-band raw5152d9f7d compiled/frozen unchanged. SphereGeometry002/Core002/Main001 plus actual original-band Core001/Main001 all ZERO/std3/no warnings: real punctured-sphere contraction proves omission-degreezero, nonzero degree forces actual hits, actual target-change has one true +/-1 factor before ALL spheres, actual parallel replacement preserves degree, full original Morse-band internally constructs coefficient function. Exact all-owned/actual-closure/intrinsic-H2 audit is actually compiling; not yet a completed final gate. Actual compiler observation: ['5199  5195       00:01 /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean'].
+
+No original degree/local-native-sign formula, normalized actual handle boundary vanishing/unit entry, prescribed original Whitney applicability or full theorem completion claimed. Old given-lens8ace, true variableEuler7a55 and original orientation/index remain proved within scope and must not be redone. Existing source/WIP/history/checkpoints/counts/HELD queues/PAUSED app+launchd/finite guards preserved; terminal provider workers not restarted. Full original goal ACTIVE.
+
+Historical snapshots below superseded.
+
+---
 # CURRENT actual original parallel replacement and collapse homotopy proved — 2026-11-01T13:04:58.425712+00:00
 
 Previous goal turn PROGRESS b4a8ef830/source778842cc6; this turn PROGRESS actual proof 0c9d998e68d3a602750a2b614afcbdc9b01ee0ce, exact source integration 0d407899f5e74a57a74efffc9beba07302171b99, formal handoff dcea430483bfccf3128108af0b16e37169f6790e. Root completed CX-ORIGINAL-PARALLEL-COLLAPSE-HOMOTOPY-20261101 in exclusive research/git_codex/actual_original_parallel_collapse_homotopy; full original theorem UNPROVED, goal ACTIVE. All7finalmodules ZERO/no warnings; ALL38/private0/generated17/actualclosure50944/std3/20actualsuppliers/2exact frozenraws+2expandedliterals. Source/object/snapshot/log/environment/driver binderPASS,6selectedexistingproviders with1explicitold-schema limit.9compiler calls/2ordinaryfailures/0guardhits retained; no frozen raw or premise weakened. New substantive independent semantic review PENDING.
