@@ -1,3 +1,10 @@
+# CURRENT root global outward homology convention and actual original signed count source integrated — 2026-11-01T17:07:34.080627+00:00
+
+CX-SPHERE-HOMOLOGY-OUTWARD-COMPARISON-20261102: root research/git_codex/actual_sphere_homology_outward_comparison AUTHOR_COMPILED_SOURCE_INTEGRATED_HANDOFF_COMPLETE. Proof 9c9c648fb2d2d14e69b240b18c7d5dc29ae3bd27, source ae8c779208e2db268cc6b7505546c44142e4f574, handoff 575616b39650c5e13302d6cae90f39f94887feaf.17finalZERO/no warnings/std3/4exactraws+4expandedliterals; ONE genuine canonical/outward unit before ALL points/charts; full retained original-band true local/global count normalized to SAME-e/target unit times complete actual outward-normal sign sum. Full old raw retained. Actual compilers []. New independent substantive reviewPENDING.
+
+Root next actual proof: SAME native marked-arc/canonicalNativeNormal/outwardNormalIndex actual positive-frame and full source derivative dictionary, then original actual cellular/handle ZERO-or-UNIT/residual ledger and prescribed Whitney zero applicability. See NEXT_ORIGINAL_NATIVE_COUNT_AND_ZERO.md, DESIGN not frozen/dispatched; root must freeze/execute next exact raw, not wait on nonexistent old workers. A/B/C/D done, do not redo. Full goalACTIVE/original theoremUNPROVED, deep Casson/DET/cancellation unchanged. Preserve WIP/history/checkpoints/attribution/aliases/primarysource provenance/counters/guards/terminal workers/HELD queues; no restart.
+
+---
 # CURRENT root full original finite-chart index bridge source integrated — 2026-11-01T16:19:21.304673+00:00
 
 CX-ORIGINAL-FINITE-SPHERE-CHART-20261101: root research/git_codex/actual_original_finite_sphere_chart AUTHOR_COMPILED_SOURCE_INTEGRATED_HANDOFF_COMPLETE, proof fa09943dbf642efd0a26667f1876666765e2cb52, source 4452acb1cc44cd21829464e45c0bce9623180eb7, handoff 0998ba1436060a3be323498571a824c9dedd728a.17finalZERO/no warnings/std3;4exactraws+4literals; full old raw preservation; original transverse regularity internally supplied at every complete source hit. BOTH canonical chart factors retained. New independent substantive review PENDING. Actual Lean processes [].
