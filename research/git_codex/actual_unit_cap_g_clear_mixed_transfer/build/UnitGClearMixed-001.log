@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_g_clear_mixed_transfer/source/UnitGClearMixed.lean:27:22: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_g_clear_mixed_transfer/source/UnitGClearMixed.lean:28:4: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑L.sourceChart.symm (↑L.sourceChart.toPartialEquiv q)
+in the target expression
+  ↑E.chart.toPartialEquiv
+      (ActualUnitPolarTwistPatch.centeredScale L.P.epsilon
+        (ActualIntegerGlobalInsertionSpec.multiCut L.eta m
+          (↑L.sourceChart.symm.toPartialEquiv (↑L.sourceChart.toPartialEquiv q)))) ∈
+    O
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+O : Set X
+E : PolarRoom cap c theta0 beta a O
+m : ℤ
+caller : ℝ
+L : UnitCapIntegerInsertionData E m caller
+q : Plane
+hq : q ∈ L.V
+⊢ ↑E.chart.toPartialEquiv
+      (ActualUnitPolarTwistPatch.centeredScale L.P.epsilon
+        (ActualIntegerGlobalInsertionSpec.multiCut L.eta m
+          (↑L.sourceChart.symm.toPartialEquiv (↑L.sourceChart.toPartialEquiv q)))) ∈
+    O
+'Poincare4D.ActualUnitCapGClearMixedTransfer.unitGClearMixedTransferTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUnitCapGClearMixedTransfer.mixed_native_derivative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

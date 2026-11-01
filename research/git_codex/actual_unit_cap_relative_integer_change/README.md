@@ -1,0 +1,5 @@
+# Start here: actual unit-cap angular obstruction repair
+
+Read REPORT.md, then source/UnitRelativeIntegerTarget.lean and source/UnitRelativeIntegerMain.lean. Public actual_unit_relative_integer_family and actual_unit_prescribed_section_repair supply exact frozen targets and two literal interfaces. Same actual family: new integer=old integer-s*m; s=±1 is actual common orientation; m=s*old integer gives HasNonzeroExtension of SAME literal chart-first-column Sec.sigma. No hidden zero input. This is not independent whole Whitney identification or full new geometric ledger/original theorem.
+
+Run `/opt/anaconda3/bin/python3 environment/verify_receipts.py` for precise source/object/success-receipt/Git binding. All eight final modules official Lean4.35 ZERO/std3, complete closure55069; preserve every attempt/cache/alias. Fresh independent semantic review pending until final root proof SHA supplied. Next original consumer must keep SAME actual original cap/g/marking, choose real g-clear room before family, retain full actual mixed relations, and rebuild changed self/plumbing/collar fields; do not copy an old full Ready with a replaced cap.

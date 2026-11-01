@@ -1,0 +1,40 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_relative_integer_change/source/UnitRelativeWinding.lean:35:93: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+hc : ContMDiff IPlane JFour ∞ cap
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+caller : ℝ
+m : ℤ
+M : MarkedBoundaryFrame cap c beta
+Dold : ActualIntegerFramingData cap hc disk (Homeomorph.refl ↑disk) M.sigma
+L : UnitCapIntegerInsertionData E m caller
+Sec : UnitCapPrescribedSectionData L
+Mat : UnitCapRelativeNormalMatchingData Dold.coordinates L Sec.sigma
+R : UnitCapRectangleCoordinatesData L Sec
+tau : ℝ
+I : UnitRectangleIndexData L Sec R Mat tau
+D : UnitRectangleRatioData M Dold L Sec Mat R
+z : Circle
+⊢ (↑Mat.integer.diskCoordinates
+          ⟨rectDisk L (frontRect (scalarFront (I.b z))),
+            Submodule.Quotient.mk ((R.A (frontRect (scalarFront (I.b z)))) ClosedBoundaryTwistPatch.e1)⟩).2 /
+      ↑(D.gOld (frontRect (scalarFront (I.b z)))) =
+    (↑Mat.integer.diskCoordinates
+          ⟨rectDisk L ((ActualNativePatchBoundaryIndex.boundaryBase I.b) z),
+            Submodule.Quotient.mk
+              ((R.A ((ActualNativePatchBoundaryIndex.boundaryBase I.b) z)) ClosedBoundaryTwistPatch.e1)⟩).2 /
+      ↑(D.gOld ((ActualNativePatchBoundaryIndex.boundaryBase I.b) z))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_relative_integer_change/source/UnitRelativeWinding.lean:44:77: error: unexpected token 'include'; expected 'lemma'
+'Poincare4D.ActualUnitCapRelativeIntegerChange.actual_relative_winding' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
