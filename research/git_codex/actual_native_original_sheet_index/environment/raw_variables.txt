@@ -1,0 +1,8 @@
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+variable {r s : ℝ} {O : Opens X}
+  {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel,JFour⟯ O}
+  {Q : Opens X} {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel,JFour⟯ Q}
+  {a : NormalBall r} {b : NormalBall s}
+  {A : TubeArcData O T Q S a b} {γL γR : ℝ → CellBoundary 3}
