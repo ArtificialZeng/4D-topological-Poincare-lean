@@ -1,3 +1,18 @@
+# CURRENT actual native meeting/sign comparison and explicit source models — 2026-11-01T10:51:11.046610+00:00
+
+Goal ACTIVE, full original theorem UNPROVED. Previous goal turn classified PROGRESS: actual original/angular repair331564371, curved physical torus9d8ca0009, selected-seed20ae61075 and genuine endpoint33ec30f18 proofs/source integration changed authoritative state. Root now exclusively writes actual_whitney_meeting_endpoint_sign_comparison. No live external model or restarted queue, prior providerUSAGE_LIMIT preserved; all WIP/immutable checkpoints/finite guards/counters unchanged.
+
+CURRENT exact task CX-WHITNEY-MEETING-ENDPOINT-SIGN-COMPARISON-20261101, raw frozena99c52e7a0dcf83a6180d5a81f20081e0c77539c: NativeMeetingSignTarget005ZERO/std3. Matrices are actual inverse second tube C, original selected gamma/canonical normal first-source frame P, existing normalBallValueDerivative K, and actual original computed meetingCoefficient. Raw asks true determinant identity and corrected integer sign formula; NO positive chart/sign/desired block identity/negative endpoint product/successful frame input. Full producer not proved yet.
+
+Important real source-model repair found BEFORE freeze: CellBoundary3 is norm=1 subtype, existing meeting coefficient uses metric SphereTwo subtype; these are not definitionally identical. The raw now uses an explicit canonical equal-set diffeomorphism, actual metric-domain original slice maps, exact same physical source evaluation and its real derivative in P. NativeMeetingSourceTransport002 ZERO/std3 proves represented source derivative identity in BOTH directions by the true canonical atlas transport, not arbitrary homeomorphism. Actual NativeMeetingSliceCoordinates002 compiling; NativeMeetingNormalCoordinates and FrameCoordinates source authored, no success claimed. Reuse existing representedSliceDerivative and normalBallValueDerivative; actual full ambient normal-row chain is the needed stronger comparison (old normalReading_derivative is source-restricted).
+
+Previous genuine endpoint raw33ec30f18/source800ec24da remains complete (10ZERO/24owned/39792closure/std3/22sup/1raw1literal, own sourcebound plus2explicit old parent receipt schema limits). It proves actual endpoint continuity/nonzero and EndpointCompatibility iff actual endpoint determinant product negative, NOT that negative product itself. New candidates independently semantic reviewPENDING; earlier66d926 review scope unchanged.
+
+After actual local comparison, global orientation/correction transport across paired points, original geometric opposite pairing/group-ring zero, SAME prescribed Whitney field/integer zero still require proofs. EmbeddedWhitney/DET/infiniteCasson/controlledshrinking/actualhandle cancellation/SAME-W product/original theorem remain incomplete. No percentages upgraded from source counts. Ordinary compile errors are not provider quota/auth faults.
+
+Historical snapshots below superseded.
+
+---
 # CURRENT genuine Whitney endpoint criterion proved — 2026-11-01T10:24:16.449233+00:00
 
 Full original Poincare theorem UNPROVED; foreground goal ACTIVE, no project freeze. Root local Lean only; all old immutable checkpoints/legacyHELD/appPAUSED preserved. No external model restarted after actual providerUSAGE_LIMIT; no provider/account/payment/security changes or counters/limits reset.
