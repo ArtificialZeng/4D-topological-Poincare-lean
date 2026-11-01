@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_parallel_collapse_homotopy/source/OriginalBandParallelCore.lean:52:75: error: unsolved goals
+case snd
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+a b : ℝ
+R : RegularBand U g a b
+c₂ c₃ : ℝ
+D₂ : MorseChart 5 2 two_le_five c₂ fiveModel g
+h₂ : c₂ + handleRadius D₂ ^ 2 / 2 ∈ Icc a b
+D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g
+h₃ : c₃ - handleHeight D₃ ∈ Icc a b
+B : SmoothTransportFamily U g hg a b R
+t : ℝ
+ht : t ∈ Icc a b
+x✝³ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₂ + handleRadius D₂ ^ 2 / 2)) := ⋯
+x✝² : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₃ - handleHeight D₃)) := ⋯
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := ⋯
+x✝ : IsManifold JFour ∞ (FullLevel U g t) := ⋯
+O : Opens (FullLevel U g t) := ⋯
+_T : have x := bandLevelChartedSpace R hg t ht;
+NormalSphereProduct (handleRadius D₂) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯
+  ↥(transportedTubeOpen (B.maps (c₂ + handleRadius D₂ ^ 2 / 2) h₂ t ht) (beltTubeOpen U g D₂)) := ⋯
+Q : Opens (FullLevel U g t) := ⋯
+S : have x := bandLevelChartedSpace R hg t ht;
+NormalSphereProduct (handleRadius D₃) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯
+  ↥(transportedTubeOpen (B.maps (c₃ - handleHeight D₃) h₃ t ht) (attachingTubeOpen U g D₃)) := ⋯
+z₃ : NormalBall (handleRadius D₃) := ⋯
+e : OnePoint (NormalBall (handleRadius D₃)) ≃ₜ ↑CleanSphereArcs.SphereTwo := ⋯
+v₀ v₁ : NormalBall (handleRadius D₂)
+f₀ : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t) := ⋯
+f₁ : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t) := ⋯
+k : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t) := ⋯
+v : NormalBall (handleRadius D₂)
+z : ↑CleanSphereArcs.SphereTwo
+⊢ ↑(↑↑((nativeTubeSphere O _T v) z)).2 = ↑(↑↑((originalParallelBeltFamily D₂ h₂ B t ht v) z)).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_parallel_collapse_homotopy/source/OriginalBandParallelCore.lean:90:4: error: Type mismatch: After simplification, term
+  hall u z₃
+ has type
+  And
+    ({z | K₀ (u, z) = e ↑z₃} = {z | (originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) z ∈ range ⇑k})
+    (range ⇑(originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) ∩ range ⇑k =
+      (fun a_1 => (originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) a_1) '' {z | K₀ (u, z) = e ↑z₃})
+but is expected to have type
+  And
+    ({z | K (u, z) = e ↑⟨0, ⋯⟩} =
+      {z |
+        (originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) z ∈
+          range ⇑(originalAttachingFamily D₃ h₃ B t ht)})
+    (range ⇑(originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) ∩
+        range ⇑(originalAttachingFamily D₃ h₃ B t ht) =
+      ⇑(originalParallelBeltFamily D₂ h₂ B t ht (normalInterpolate v₀ v₁ u)) '' {z | K (u, z) = e ↑⟨0, ⋯⟩})
+'Poincare4D.ActualOriginalParallelCollapseHomotopy.originalBandParallelHomotopyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
