@@ -1,3 +1,18 @@
+# CURRENT actual unit-cap integer-change assembly — 2026-11-01T03:42:38.834214+00:00
+
+ACTIVE foreground proof; original full theorem UNPROVED, independent Whitney zero/applicability UNPROVED. Frozen checkpoints/legacy HELD queues/app PAUSED unchanged. No automatic Casson/DET/actual cancellation increase.
+
+NEW complete real packets: actual angular positive-circle clock incl wrapc82ffb98518155a85789ae883b51a17ab36286a1(4ZERO/ALL41/closure21168/23sup/1raw/1literal); actual signed native rectangle index family3521b67f262867704c54cc9e0c00c70054f44e80(8ZERO/ALL82/closure54790/33sup/3raw/2literal/78providerpins), actual whole-circle native ratio localization924ac4b79088536088845512246e5e188e2784ea(8ZERO/ALL51/closure32518/20sup/1raw/1literal/16pins). All std3/source-bound, source integratedad8394f83316e0620c48479efe1720bd1a541f99; full independent semantic acceptance pending substantive integer assembly. Prior independent36 PASS_WITH_SCOPE7a04fc0e remains limited to its five earlier scopes.
+
+ROOT DIRECT CX-UNIT-CAP-RELATIVE-INTEGER-CHANGE-20261101, new exclusive actual_unit_cap_relative_integer_change, actual raw compiling. Internally combine actual SAME-family rectangle rho, positive unit-circle excision, actual new native index and zero-winding old denominator extending over entire rectangle. Must explicitly transport real-plane frontier to complex rectangle frontier, preserve same R and actual common sign; target actual new integer=old integer-s*m then actual frequency s*oldinteger yields nonzero extension of literal chart-prescribed Sec.sigma. Raw is target only until proof succeeds. No successful integer-change/zero/extension premise.
+
+ACTUAL annular CX-UNIT-CAP-NATIVE-RECTANGLE-RATIO-20261101: real denominator/nonzero, actual newreading, bottom literal loopquotient/three side1, chosen+primitive Main/Consumer ZERO; finalgate/binder running. ACTUAL marked CX-UNIT-CIRCLE-RATIO-EXCISION-20261101 raw6849c3ce; abstract+actualchosen Main ZERO, real rotation homotopy/interval lifts give PLUS excision, finalgate/binder running. Both source authors healthy, no duplicate writer. Their compiled Main candidates immediately usable, sourcehost pins follow actual finished manifests.
+
+SOURCE-ONLY exact-next-consumer diagnosis CX-UNIT-PRESCRIBED-WHITNEY-APPLICABILITY-SPEC-20261101 ACKed: real whole Whitney section conditional endpoint producer exists for SAME lens/two-sheet/corner source, but current unit-cap Ready does not carry those role/parameter adapters. Chart first-column Sec is not automatically full independentWhitney. Cap/g roles differ (actual cap attaching annulus avoids g), do not relabel cap as a two-sheet Whitney disk. Exact comparison/ledger leafDAG being written; not a proof completion.
+
+Actual global integer-change/zero not yet claimed, newcap full self/mixed/gavoidance ledger and independently applicableWhitney section must still be supplied; embeddedWhitney/DET/infiniteCasson/controlled shrinking/actual cancellation/SAME-W product/original theorem remain open FORMALIZATION work. Mathematical theorem not called open or false. Historical headings below superseded.
+
+---
 # CURRENT hard prescribed-framing route — 2026-11-01T03:14:55.285515+00:00
 
 Original theorem UNPROVED; actual integer-change/zero obstruction UNPROVED; no automatic Casson/DET/cancellation percentage increase. ACTIVE foreground direct Lean proof, immutable checkpoints and legacy HELD/PAUSED queues untouched.
