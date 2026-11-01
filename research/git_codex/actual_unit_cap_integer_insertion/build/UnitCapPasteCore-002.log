@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_integer_insertion/source/UnitCapPasteCore.lean:112:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑S.symm (↑S.toPartialEquiv p)
+in the target expression
+  ↑E.chart.toPartialEquiv (centeredScale epsilon (multiCut eta m p)) =
+    physicalPatch E epsilon m (↑S.symm.toPartialEquiv (↑S.toPartialEquiv p))
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+epsilon eta : ℝ
+m : ℤ
+S : PartialDiffeomorph planeModel IPlane Plane ℂ ∞
+V : Set Plane
+heta : 0 < eta
+hV : IsOpen V
+hVS : V ⊆ S.source
+q : Plane
+hq : q ∈ V
+hp : -eta / 2 < q.2
+W : Set Plane := V ∩ {p | -eta / 2 < p.2}
+hW : IsOpen W
+hWS : W ⊆ S.source
+p : Plane
+hp0 : p ∈ W
+⊢ ↑E.chart.toPartialEquiv (centeredScale epsilon (multiCut eta m p)) =
+    physicalPatch E epsilon m (↑S.symm.toPartialEquiv (↑S.toPartialEquiv p))
+'Poincare4D.ActualUnitCapIntegerInsertion.paste_smooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualUnitCapIntegerInsertion.paste_plateau_germ' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
