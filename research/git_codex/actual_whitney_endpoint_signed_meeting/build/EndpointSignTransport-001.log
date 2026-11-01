@@ -1,0 +1,54 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_endpoint_signed_meeting/source/EndpointSignTransport.lean:79:41: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+h0 : 0 ∈ Ico 0 (endpointRoom E)
+hm : endpointRoom E / 2 ∈ Ico 0 (endpointRoom E)
+t : ℝ
+ht : t ∈ Ico 0 (endpointRoom E)
+he : ¬t = 0
+a✝ : t ≤ 0
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_endpoint_signed_meeting/source/EndpointSignTransport.lean:98:45: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+W : OpenWholeCollar O T Q S a b E
+h1 : 1 ∈ Ioc (1 - endpointRoom E) 1
+hm : 1 - endpointRoom E / 2 ∈ Ioc (1 - endpointRoom E) 1
+t : ℝ
+ht : t ∈ Ioc (1 - endpointRoom E) 1
+he : ¬t = 1
+a✝ : 1 ≤ t
+⊢ False
+failed
+'Poincare4D.ActualWhitneyEndpointSignedMeeting.endpoint_compatibility_iff_actual_endpoint_product' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
