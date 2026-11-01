@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_normal_tube_collapse/source/OriginalBandCollapseConsumer.lean:61:49: error(lean.unknownIdentifier): Unknown identifier `ambientNormal`
+
+Note: It is not possible to treat `ambientNormal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_normal_tube_collapse/source/OriginalBandCollapseConsumer.lean:63:37: error(lean.unknownIdentifier): Unknown identifier `ambientNormal`
+
+Note: It is not possible to treat `ambientNormal` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_normal_tube_collapse/source/OriginalBandCollapseConsumer.lean:91:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  tubeZeroSphere ⋯
+    (transportedTubeOpen (SmoothTransportFamily.maps ?B (?m.1094 - handleHeight ?D) ?hs ?t ?ht)
+      (attachingTubeOpen ?m.1088 ?m.1089 ?D))
+    (bandAttachingTube ?D ?hs ?B ?t ?ht)
+in the target expression
+  range (normalSlice Q S z₃) = range ⇑k
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+a b : ℝ
+R : RegularBand U g a b
+c₂ c₃ : ℝ
+D₂ : MorseChart 5 2 two_le_five c₂ fiveModel g
+h₂ : c₂ + handleRadius D₂ ^ 2 / 2 ∈ Icc a b
+D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g
+h₃ : c₃ - handleHeight D₃ ∈ Icc a b
+B : SmoothTransportFamily U g hg a b R
+t : ℝ
+ht : t ∈ Icc a b
+x✝³ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₂ + handleRadius D₂ ^ 2 / 2)) :=
+  bandLevelChartedSpace R hg (c₂ + handleRadius D₂ ^ 2 / 2) h₂
+x✝² : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₃ - handleHeight D₃)) :=
+  bandLevelChartedSpace R hg (c₃ - handleHeight D₃) h₃
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace R hg t ht
+x✝ : IsManifold JFour ∞ (FullLevel U g t) :=
+  actualFullLevel_isManifold U g hg t (bandInteriorRegular R t ht) (bandBottomRegular R t ht) (bandTopRegular R t ht)
+O : Opens (FullLevel U g t) := transportedTubeOpen (B.maps (c₂ + handleRadius D₂ ^ 2 / 2) h₂ t ht) (beltTubeOpen U g D₂)
+_T : have x := bandLevelChartedSpace R hg t ht;
+NormalSphereProduct (handleRadius D₂) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯
+  ↥(transportedTubeOpen (B.maps (c₂ + handleRadius D₂ ^ 2 / 2) h₂ t ht) (beltTubeOpen U g D₂)) :=
+  bandBeltTube D₂ h₂ B t ht
+Q : Opens (FullLevel U g t) := transportedTubeOpen (B.maps (c₃ - handleHeight D₃) h₃ t ht) (attachingTubeOpen U g D₃)
+S : have x := bandLevelChartedSpace R hg t ht;
+NormalSphereProduct (handleRadius D₃) ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯
+  ↥(transportedTubeOpen (B.maps (c₃ - handleHeight D₃) h₃ t ht) (attachingTubeOpen U g D₃)) :=
+  bandAttachingTube D₃ h₃ B t ht
+z₃ : NormalBall (handleRadius D₃) := ⟨0, ⋯⟩
+e : OnePoint (NormalBall (handleRadius D₃)) ≃ₜ ↑CleanSphereArcs.SphereTwo
+he :
+  ∀ (f : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t)),
+    ∃ F G,
+      (∀ (z : ↑CleanSphereArcs.SphereTwo), F z = normalTubeCollapse Q S (f z)) ∧
+        (∀ (z : ↑CleanSphereArcs.SphereTwo), G z = e (F z)) ∧
+          ⇑G ⁻¹' {e ↑z₃} = {z | f z ∈ range ⇑(sliceMap Q S z₃)} ∧
+            range ⇑f ∩ range ⇑(sliceMap Q S z₃) = ⇑f '' ⇑G ⁻¹' {e ↑z₃}
+v : NormalBall (handleRadius D₂)
+f : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t) := originalParallelBeltFamily D₂ h₂ B t ht v
+k : C(↑CleanSphereArcs.SphereTwo, FullLevel U g t) := originalAttachingFamily D₃ h₃ B t ht
+F : C(↑CleanSphereArcs.SphereTwo, OnePoint (NormalBall (handleRadius D₃)))
+G : C(↑CleanSphereArcs.SphereTwo, ↑CleanSphereArcs.SphereTwo)
+hF : ∀ (z : ↑CleanSphereArcs.SphereTwo), F z = normalTubeCollapse Q S (f z)
+hG : ∀ (z : ↑CleanSphereArcs.SphereTwo), G z = e (F z)
+hfibre : ⇑G ⁻¹' {e ↑z₃} = {z | f z ∈ range ⇑(sliceMap Q S z₃)}
+hphysical : range ⇑f ∩ range ⇑(sliceMap Q S z₃) = ⇑f '' ⇑G ⁻¹' {e ↑z₃}
+hk : range ⇑k = range (bandAttachingSphere D₃ h₃ B t ht)
+⊢ range (normalSlice Q S z₃) = range ⇑k
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_normal_tube_collapse/source/OriginalBandCollapseConsumer.lean:99:57: error(lean.unknownIdentifier): Unknown identifier `ambientNormal`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_normal_tube_collapse/source/OriginalBandCollapseConsumer.lean:104:14: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualOriginalNormalTubeCollapse.actual_original_band_collapse_consumer`
