@@ -1,0 +1,149 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:18:34: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [betaPt, ActualThirdCoreTrack.crossingAngles, ThreeStageMeridian.facePuncture, Bool.false_eq_true,
+    ↓reduceIte, Circle.coe_mul, Circle.coe_exp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:27:15: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [betaPt, ActualThirdCoreTrack.crossingAngles, ThreeStageMeridian.facePuncture, ↓reduceIte,
+    Circle.coe_mul, Circle.coe_exp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:50:4: error: Type mismatch: After simplification, term
+  HasDerivAt.const_mul (↑beta)
+    (HasDerivAt.cexp (HasDerivAt.mul_const (ContinuousLinearMap.hasDerivAt Complex.ofRealCLM) Complex.I))
+ has type
+  HasDerivAt (fun y => ↑beta * Complex.exp (Complex.ofRealCLM y * Complex.I))
+    (↑beta * (Complex.exp (Complex.ofRealCLM 0 * Complex.I) * (Complex.ofRealCLM 1 * Complex.I))) 0
+but is expected to have type
+  HasDerivAt (fun r => ↑beta * Complex.exp (↑r * Complex.I)) (↑beta * Complex.I) 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:71:62: error: unsolved goals
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+beta u : Circle
+hs : (↑u, ↑beta) ∈ c.source
+line : ℝ → ℂ × ℂ := fun r => (↑u, ↑beta * ↑(Circle.exp r))
+hd :
+  HasFDerivAt (fun r => (↑u, ↑beta * ↑(Circle.exp r)))
+    (ContinuousLinearMap.prod 0 (ContinuousLinearMap.smulRight 1 (↑beta * Complex.I))) 0
+h0 : line 0 = (↑u, ↑beta)
+hmd : MDiffAt line 0
+hc : MDiffAt ↑c.toPartialEquiv (line 0)
+⊢ (have this :=
+      ↑(NormedSpace.fromTangentSpace (line 0)).symm ∘SL
+        ContinuousLinearMap.prod 0 (ContinuousLinearMap.smulRight 1 (↑beta * Complex.I)) ∘SL
+          ↑(NormedSpace.fromTangentSpace 0);
+    this) =
+    ContinuousLinearMap.prod 0 (ContinuousLinearMap.smulRight 1 (↑beta * Complex.I))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:82:50: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @Eq (EuclideanSpace ℝ (Fin 4)) ((mfderiv% (↑c.toPartialEquiv ∘ line) 0) 1) ((D (line 0)) (0, ↑beta * Complex.I))
+but is expected to have type
+  @Eq (EuclideanSpace ℝ (Fin 4)) ((mfderiv% (originalTorusAngularCurve c beta u) 0) 1)
+    ((D (line 0)) (0, ↑beta * Complex.I))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:101:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := (mfderiv% (originalTorusAngularCurve c (betaPt negative) u) 0) 1;
+  this
+in the target expression
+  (mfderiv% (originalTorusAngularCurve c (betaPt negative) u) 0) 1 =
+    originalTorusAngularSign negative • markedColumn cap c ↑(betaPt negative) ⋯ u 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+negative : Bool
+M : MarkedBoundaryFrame cap c ↑(betaPt negative)
+u : Circle
+hs : (↑u, ↑(betaPt negative)) ∈ c.source
+he : originalTorusAngularCurve c (betaPt negative) u 0 = cap ↑u
+hcol :
+  (have this := markedColumn cap c ↑(betaPt negative) ⋯ u 0;
+    this) =
+    (mfderiv% ↑c.toPartialEquiv (↑u, ↑(betaPt negative))) (0, 1)
+hvec : (0, ↑(originalTorusAngularSign negative)) = originalTorusAngularSign negative • (0, 1)
+⊢ (mfderiv% (originalTorusAngularCurve c (betaPt negative) u) 0) 1 =
+    originalTorusAngularSign negative • markedColumn cap c ↑(betaPt negative) ⋯ u 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    u
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:107:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:108:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:114:13: error: Type mismatch
+  u
+has type
+  PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T cap) ∞
+but is expected to have type
+  ℂ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:116:58: error: Application type mismatch: The argument
+  u
+has type
+  PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T cap) ∞
+but is expected to have type
+  Circle
+in the application
+  ActualCassonMarkedNullityNextSpec.unit_mem_annulus u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:117:45: error: Application type mismatch: The argument
+  u
+has type
+  PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T cap) ∞
+but is expected to have type
+  Circle
+in the application
+  originalTorusAngularCurve c beta u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:117:49: error: Function expected at
+  cap
+but this term has type
+  Fin (T.width 1)
+
+Note: Expected a function because this term is being applied to the argument
+  (u : ℂ)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:118:91: error(lean.invalidField): Invalid field `boundary_eq`: The environment does not contain `Fin.boundary_eq`, so it is not possible to project the field `boundary_eq` from an expression
+  M
+of type
+  Fin (T.kinkCount 1 ((T.children 1) w).fst)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_longitude/source/OriginalTorusLongitudeCore.lean:119:58: error: Application type mismatch: The argument
+  M
+has type
+  Fin (T.kinkCount 1 ((T.children 1) w).fst)
+but is expected to have type
+  MarkedBoundaryFrame ?m.118 c ↑(betaPt (T.sign 1 v j))
+in the application
+  original_angular_column ?m.118 c (T.sign 1 v j) M
+'Poincare4D.ActualOriginalMarkedTorusLongitude.originalMarkedTorusLongitudeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
