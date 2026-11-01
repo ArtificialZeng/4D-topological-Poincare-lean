@@ -1,0 +1,14 @@
+import UnitRectangleIndexFamilyCore
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualUnitCapNativeRectangleIndex
+theorem actual_unit_rectangle_native_index : unitRectangleIndexChosenTarget :=
+  unitRectangleIndexChosenTarget_holds
+theorem actual_unit_rectangle_family_index : unitRectangleIndexFamilyTarget :=
+  unitRectangleIndexFamilyTarget_holds
+theorem actual_unit_rectangle_primitive_index : unitRectangleIndexPrimitiveTarget :=
+  unitRectangleIndexPrimitiveTarget_holds
+end Poincare4D.ActualUnitCapNativeRectangleIndex
+#print axioms Poincare4D.ActualUnitCapNativeRectangleIndex.actual_unit_rectangle_native_index
+#print axioms Poincare4D.ActualUnitCapNativeRectangleIndex.actual_unit_rectangle_family_index
+#print axioms Poincare4D.ActualUnitCapNativeRectangleIndex.actual_unit_rectangle_primitive_index

@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_circle_angular_clock/source/UnitCircleAngularCore.lean:78:27: error: Invalid `⟨...⟩` notation: The expected type
+  instDistribLatticeOfLinearOrder.toSemilatticeInf.toLE.1 ?m.277 ?m.278
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_circle_angular_clock/source/UnitCircleAngularCore.lean:79:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(projIcc 0 1 ⋯ (clockRate L * ↑t))
+in the target expression
+  bottomTheta L 0 * Circle.exp (L.P.epsilon * ↑0) * Circle.exp (2 * Real.pi * ↑t) =
+    bottomTheta L (projIcc 0 1 ⋯ (clockRate L * ↑t))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+m : ℤ
+caller : ℝ
+L : UnitCapIntegerInsertionData E m caller
+t : ↑Arc
+ht : clockRate L * ↑t ≤ 1
+hk : 0 < clockRate L
+hn : 0 ≤ clockRate L * ↑t
+hp : ↑(projIcc 0 1 ⋯ (clockRate L * ↑t)) = clockRate L * ↑t
+⊢ bottomTheta L 0 * Circle.exp (L.P.epsilon * ↑0) * Circle.exp (2 * Real.pi * ↑t) =
+    bottomTheta L (projIcc 0 1 ⋯ (clockRate L * ↑t))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_circle_angular_clock/source/UnitCircleAngularCore.lean:98:63: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+'Poincare4D.ActualUnitCircleAngularClock.clock_early' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUnitCircleAngularClock.clock_late' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
