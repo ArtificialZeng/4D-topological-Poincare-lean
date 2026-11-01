@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPatchDifferential.lean:19:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualUnitPolarTwistPatch.chart_jet_injective`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPatchDifferential.lean:34:88: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+epsilon : ℝ
+m : ℤ
+q : Plane
+hs : centeredScale epsilon (multiPatch m q) ∈ E.chart.source
+hc : MDiffAt ↑E.chart.toPartialEquiv (centeredScale epsilon (multiPatch m q))
+hi : MDiffAt (centeredScale epsilon ∘ multiPatch m) q
+hd :
+  HasFDerivAt (centeredScale epsilon ∘ multiPatch m)
+    ((epsilon • ContinuousLinearMap.id ℝ Four) ∘SL fderiv ℝ (multiPatch m) q) q
+⊢ mfderiv% ↑E.chart.toPartialEquiv ((centeredScale epsilon ∘ multiPatch m) q) ∘SL
+      ↑(NormedSpace.fromTangentSpace ((centeredScale epsilon ∘ multiPatch m) q)).symm ∘SL
+        ((epsilon • ContinuousLinearMap.id ℝ Four) ∘SL fderiv ℝ (multiPatch m) q) ∘SL
+          ↑(NormedSpace.fromTangentSpace q) =
+    mfderiv% ↑E.chart.toPartialEquiv (centeredScale epsilon (multiPatch m q)) ∘SL
+      (epsilon • ContinuousLinearMap.id ℝ Four) ∘SL fderiv ℝ (multiPatch m) q
+'Poincare4D.ActualUnitPolarTwistPatch.physical_patch_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUnitPolarTwistPatch.scaled_e1_not_tangent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,75 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPrescribedRay.lean:59:6: warning: `ext` did not consume the patterns `v`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPrescribedRay.lean:87:30: warning: `ext` did not consume the patterns `v`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPrescribedRay.lean:97:51: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+epsilon : ℝ
+m : ℤ
+u : ℝ
+hs : centeredScale epsilon (multiPatch m (u, 0)) ∈ E.chart.source
+h0 : rayCoordinates epsilon u 0 ∈ E.chart.source
+hnear : oldPrescribedRay c theta0 beta epsilon u =ᶠ[𝓝 0] chartRay E epsilon u
+hd :
+  (have this := mfderiv% (oldPrescribedRay c theta0 beta epsilon u) 0;
+    this) =
+    have this := mfderiv% (chartRay E epsilon u) 0;
+    this
+he : oldPrescribedRay c theta0 beta epsilon u 0 = physicalPatch E epsilon m (u, 0)
+⊢ epsilon •
+      (mfderiv% ↑E.chart.toPartialEquiv (rayCoordinates epsilon u 0) ∘SL
+          (ContinuousLinearMap.id ℝ ℝ).smulRight ClosedBoundaryTwistPatch.e1)
+        1 =
+    epsilon • (mfderiv% ↑E.chart.toPartialEquiv (rayCoordinates epsilon u 0)) ClosedBoundaryTwistPatch.e1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPrescribedRay.lean:100:13: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+epsilon : ℝ
+m : ℤ
+u : ℝ
+hs : centeredScale epsilon (multiPatch m (u, 0)) ∈ E.chart.source
+h0 : rayCoordinates epsilon u 0 ∈ E.chart.source
+hnear : oldPrescribedRay c theta0 beta epsilon u =ᶠ[𝓝 0] chartRay E epsilon u
+hd :
+  (have this := mfderiv% (oldPrescribedRay c theta0 beta epsilon u) 0;
+    this) =
+    have this := mfderiv% (chartRay E epsilon u) 0;
+    this
+he : oldPrescribedRay c theta0 beta epsilon u 0 = physicalPatch E epsilon m (u, 0)
+⊢ epsilon • (mfderiv% ↑E.chart.toPartialEquiv (centeredScale epsilon ![u, 0, 0, 0])) ClosedBoundaryTwistPatch.e1 =
+    epsilon •
+      (mfderiv% ↑E.chart.toPartialEquiv (centeredScale epsilon (multiPatch m (u, 0)))) ClosedBoundaryTwistPatch.e1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_polar_twist_patch/source/UnitPolarPrescribedRay.lean:102:32: warning: This simp argument is unused:
+  multi_bottom
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [rayCoordinates]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualUnitPolarTwistPatch.actual_prescribed_normal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
