@@ -1,3 +1,12 @@
+# CURRENT actual finite local-to-global degree proved, original consumers compiling — 2026-11-01T14:17:10.703698+00:00
+
+Root exact CX-SPHERE-FINITE-LOCAL-DEGREE-20261101, exclusive research/git_codex/actual_sphere_finite_local_degree. Generic SphereFiniteLocalCore005 ZERO/no warnings/std3: actual canonical relative-homology local index now sums to the genuine global sphere H2 degree, complete finite fibre/empty case retained. Isomorphism002/naturality002 ZERO. Generic Main001 actually compiling; original tube supplier authored. Prospective FULL original-band raw e2e9c7f943d68a22bf7c8d69274ac75ca30d097a compiled/frozen before proof, retains EVERY old original sphere-identification field and internally derives actual source finiteness from same finite native pairs; its supplier authored, NOT yet compiled. First two raws unchanged. Actual Lean observations: [].
+
+This has not yet identified true homological local indices with actual native oriented derivatives, normalized the SAME original handle coefficient to zero/unit, or supplied original prescribed Whitney disk/section applicability. No deep percentage raised. Old given-lens zero/ledger and variable Euler stay already proved within scope. Full original theorem UNPROVED, goal ACTIVE; terminal provider workers/old queues remain held with no restart. All WIP/history/checkpoints/aliases/counters/finite guards preserved.
+
+Historical snapshots below superseded.
+
+---
 # CURRENT real finite local-to-global sphere degree in proof — 2026-11-01T14:00:24.364685+00:00
 
 Previous goal turn PROGRESS f1d12b161/source488aaea00. Root exact CX-SPHERE-FINITE-LOCAL-DEGREE-20261101, exclusive research/git_codex/actual_sphere_finite_local_degree, local Lean only. Generic raw038dd03e3 and actual original-tube/source raw49aae9912 compiled ZERO/std3 and frozen unchanged. Local index is actual finite-puncture inclusion -> true relative map of F -> canonical local-generator read, never global degree/native tag. Canonical puncture-map bijectivity and true inverse coefficient characterization actually proved SphereLocalIsomorphism002 ZERO/no warnings/std3, from genuine punctured-sphere contractibility and actual pair sequence. Naturality002 compiling after concrete quotient/functor transparency repair; finite-sum source authored, entire raw supplier still unproved. Actual compiler observation: ['10995 10992       00:01 /Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/bin/lean'].
