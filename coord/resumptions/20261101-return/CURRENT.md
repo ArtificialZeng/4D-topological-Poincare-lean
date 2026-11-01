@@ -1,3 +1,18 @@
+# CURRENT original-only angular repair and true physical curved torus — 2026-11-01T09:43:56.759379+00:00
+
+Goal ACTIVE; full original theorem UNPROVED. Root local Lean only; three prior workers terminal USAGE_LIMIT, no model/account/payment/API fallback or restart. Frozen checkpoints and legacyHELD/appPAUSED unchanged.
+
+Actual new real physical curved-torus proof9d8ca0009797bd8a19296bcd6ddac7c2a0f282ca/source integration124b348c54e781966ca9c439109d67e57617bc02:10finalZERO/no warnings, ALL52/private0/generated18/closure34621/std3/16actualsuppliers/2exactfrozenraw+2literal; source/object/log/env/driver and10selectedprovider binderPASS. One delta BEFORE all integers/epsilon and actualX/E/L. Literal model and same-L physical sources/images have true Nat.card |m| incl0; every actual root has invertible two-normal-reading derivative. This is not yet native ambient-torus transversality, entirecap outside-patch clearance or full independent Whitney.
+
+Actual original-only witness factory Core001/Main001 ZERO/std3: from T/hT/w+arbitrarypositivecaller, SAME F/g/fulloldbody/local d0/cap/aOld, actualR/F allm native ledger/interiority and actualfrequency angularzero/nonzeroextension. Raw/bodyfold a32c2c56ee1c1600477d4363e93eb4521924ca7a has kernel exact Iff.rfl to ENTIRE oldReady. Earlier frozenchoice raw4638 and ready-only15f stay unchanged/unproved. New full actual closure audit001 correctly REJECTED a missing original finite-normal declaration caused by same short RelativeNormalTarget/Consumer resolving to different repair modules. No unknown symbol is skipped. Root now has explicit unique OriginalFiniteNormalTargetCompat/ConsumerCompat001 ZERO with originalconstant namespaces/source/Git provenance, preserving BOTH existing first providers and unchanged frozen env. Audit002 actual compiler; original factory final acceptance/host still pending this recovery.
+
+Prescribed selected-seed globalG proof20ae610754ec5948002e8fab8db8d59eb630b88a/source de10da02068e7bf72413f5928b9d39926651b93b:15finalZERO/ALL98/closure50101/std3/41sup/49bindingsPASS with13explicit legacy driver-schema limits. SAME selected cells/charts/radii/labels/B.frame; not final wholefootH/canonicalGprime equality or full Whitney. New15 and physical10 independently reviewPENDING; earlier66reviewd92686cb remains bounded to its exact prior scopes.
+
+Next hard bottleneck remains actual original sheet/arc pairing, opposite oriented intersections to genuine corner EndpointCompatibility, SAME disk/source/native-range/corner prescription identification and allowed nonzero comparison. A unit surgery cap with attaching circle disjoint from g is not a cap/g Whitney disk. Do not relabel it or feed successful desired comparisons. EmbeddedWhitney/DET/infiniteCasson/controlledshrinking/actualhandlecancel/SAME-W product/originaltheorem remain incomplete.
+
+Historical snapshots below are superseded by this header.
+
+---
 # CURRENT root-only recovery and real selected-seed global G — 2026-11-01T09:20:08.258161+00:00
 
 Original full theorem UNPROVED; foreground goal ACTIVE, immutable checkpoints/legacyHELD/appPAUSED unchanged. Three existing subagents terminated with actual provider USAGE_LIMIT (literal reset Nov4th2026 2:35PM, timezone unspecified). All their sources/receipts/objects/counters/WIP preserved; no account/payment/API fallback/model restart. Root confirmed no live compiler before taking their scopes explicitly. Root can still make actual local Lean progress; this is not global goal blocked/completed.
