@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/SphereOriginalChartCore.lean:22:6: error: Type mismatch: After simplification, term
+  hdegree
+ has type
+  @Eq ℤ (actualSphereLocalIndex F y hZ p)
+    (sphereChartFactor c (↑p) hpc * sphereChartFactor d y hyd *
+      euclideanLocalDegree (sphereCoordinateCentered F (c.restrOpen ↑U ⋯) d ↑p) (↑(c.restrOpen ↑U ⋯) ↑p) hi)
+but is expected to have type
+  @Eq ℤ (actualSphereLocalIndex F y hZ p)
+    (sphereChartFactor c (↑p) hpc * sphereChartFactor d y hyd *
+      euclideanLocalDegree (sphereCoordinateCentered F c d ↑p) (↑c ↑p) hi)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_sphere_chart/source/SphereOriginalChartCore.lean:24:6: error: Type mismatch: After simplification, term
+  hsign hn hdet
+ has type
+  @Eq ℤ (actualSphereLocalIndex F y hZ p)
+    (sphereChartFactor c (↑p) hpc * sphereChartFactor d y hyd *
+      ↑(SignType.sign
+          (LinearMap.det ↑(fderiv ℝ (sphereCoordinateCentered F (c.restrOpen ↑U ⋯) d ↑p) (↑(c.restrOpen ↑U ⋯) ↑p)))))
+but is expected to have type
+  @Eq ℤ (actualSphereLocalIndex F y hZ p)
+    (sphereChartFactor c (↑p) hpc * sphereChartFactor d y hyd *
+      ↑(SignType.sign (LinearMap.det ↑(fderiv ℝ (sphereCoordinateCentered F c d ↑p) (↑c ↑p)))))
+'Poincare4D.ActualOriginalFiniteSphereChart.originalSphereChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
