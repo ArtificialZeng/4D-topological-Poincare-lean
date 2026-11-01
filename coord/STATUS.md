@@ -1,3 +1,18 @@
+# CURRENT recover actual global orientation; compare metric conventions — 2026-11-01T11:26:54.379067+00:00
+
+Previous goal turn PROGRESS c794d2c23/source33172fe34. Full original theorem UNPROVED, goal ACTIVE. Root directly writes new exclusive actual_whitney_metric_global_orientation / CX-WHITNEY-METRIC-GLOBAL-ORIENTATION-20261101; no external model restarted, old providerUSAGE_LIMIT/queues/WIP/immutable checkpoints/guards preserved.
+
+IMPORTANT CORRECTION TO PRIOR HEADER: the genuine ambient orientation two-endpoint constancy target was ALREADY fully C2-proved0fdeb69a29d3a977f4bfc6cbfb7d09c0698dea24 (ALL72,16modules), and original Morse-band full two-sheet germ/geometric index comparison ALREADY C2-provedba52d2b36422c70367417543f2f09a5307c522e6 (ALL23,8modules). Root has NOW reverified all24selected source/object/receipt/log hashes plus their exact author Git source bytes. Source candidates recovered into integration3d803d4a562f9ecc1fbaa6568a274a22fd5d8b81 /419786d03096c2a619cdc79c98ea3407eb7cf92e. This is recovery/reuse of old mathematical results, NOT a new proof count. Do not redo them. Prior statements saying all global orientation transport or original full sheet germs remain unproved were too broad.
+
+The actual remaining global gap is original genuinely oriented incidence/group-ring vanishing and actual opposite pair supply, NOT arbitrary family labels. New root task compares the newest actual metric chart meetingCoefficient (c794d2c23) with the exact older original oriented native index through BOTH real original source frames. It will expose/prove the common explicit metric correction and same-W true global coefficient cancellation criterion. No vanishing, compatibility or desired frame is raw input; an iff criterion proves no vanishing itself.
+
+Actual source already written MetricGlobalOrientationTarget.lean; initial001 rejected before freeze due sourceJacobianMatrix namespace plus genuine short-module collision: new EndpointSignTransport shadows older same-named import, dropping old endpointDelta/suppliers. Root is compiling one exact-byte original LegacyEndpointSignTransportCompat alias, preserving both old/new original sources/objects/first providers; this is concrete compiler/environment repair, NOT auth/quota. Raw still UNFROZEN/unproved until actual source compiles; no proof success claimed. Named alias provenance and recovered receipts are in root scope. Actual compiler observation: [].
+
+Full prescribed Whitney zero, embeddedWhitney/DET/infiniteCasson/controlledshrinking/actualmarkedhandles/SAME-W product/original theorem remain incomplete. New package and recovered author candidates are not independently accepted; prior scoped reviews remain scoped.
+
+Historical snapshots below superseded.
+
+---
 # CURRENT actual native meeting/sign bridge proved — 2026-11-01T11:13:59.756073+00:00
 
 Full original topological Poincare theorem UNPROVED; foreground goal ACTIVE. Root completed exact CX-WHITNEY-MEETING-ENDPOINT-SIGN-COMPARISON-20261101: proofc794d2c2323bc641a667408df1100dd5e937c9bc, source integration33172fe3489eb2f9ee041f283ca9a21d97ba2d0d, formal handoffb6076180ddc78e96311a93be771044a9b655147d. Root local Lean only, no new model/CLI/agent after prior3 terminal providerUSAGE_LIMIT; all immutable checkpoints/legacyHELD/appPAUSED/WIP/counters/finite guards preserved.
