@@ -1,0 +1,26 @@
+import EndpointSignTransport
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace Metric
+open scoped Manifold ContDiff Classical unitInterval
+namespace Poincare4D.ActualWhitneyEndpointSignedMeeting
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualMatchedWhitneyCollar OpenEqOnWhitneyCollar
+open NormalTubeParallelTransversality ActualOpenEdgeWhitney ActualCornerCollarGerms
+open ActualLowerWhitneyRepresentative ActualZeroCornerLowerDeterminant
+open ActualZeroCornerSignConstancy ActualOneCornerLowerCoefficient
+open ManifoldRelativeImmersion ActualImmersionNormalFrame ActualNormalQuotientBundle
+open SameRichCollarGenericDisk ActualCollarImmersionBridge ActualTransverseSphereCornerChart
+open PrescribedCornerNormalFrame PrescribedLocalCornerPatch ActualWholeWhitneyBoundarySection
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+
+theorem endpointSignedMeetingTarget_holds : endpointSignedMeetingTarget := by
+  intro X _ _ _ _ r s O T Q S a b A γL γR E
+  have hc := actual_endpoint_forward_determinants_continuous E
+  have hn := actual_endpoint_forward_determinants_ne_zero E
+  exact ⟨hc.1,hc.2,hn.1,hn.2,fun W => endpoint_compatibility_iff_actual_endpoint_product E W⟩
+
+end Poincare4D.ActualWhitneyEndpointSignedMeeting
+#print axioms Poincare4D.ActualWhitneyEndpointSignedMeeting.endpointSignedMeetingTarget_holds
