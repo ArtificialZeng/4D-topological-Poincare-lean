@@ -1,3 +1,20 @@
+# CURRENT actual same repaired native ledger and common-epsilon root — 2026-11-01T05:51:34.285653+00:00
+
+Foreground original goal ACTIVE; full original theorem UNPROVED; immutable frozen checkpoints/HELD legacy queues/PAUSED app unchanged. No automatic Whitney/DET/Casson/actual cancellation percentage increase.
+
+NEW full author gates and source/receipt/provider binders PASS: SAME actual R/F ALLm native self+mixed generic ledger1ed35316437edffd4f142e0ce294660f202cd7d8 (9finalZERO/ALL74/private0/gen4/closure55233/24sup/2raw+2literal/44providers); actual uniform compact phase zero localization1e4000f665bfebb1feed9f6b6e49a613f322d7c1 (5ZERO/ALL11/private0/gen2/closure29347/19sup/2raw+literal); ROOT true common-epsilon local rootIFTcb4fc3fa403ebe1f0909fc2ec4a4463d998b7d02 (5ZERO/ALL49/private0/gen10/closure31394/22sup/1raw+literal). All std3, current frozen raw unchanged, failures fully retained, zero guards/source_changed. Root reran binders PASS; independent NEW geometry semantic review remains pending. Source integratedd2230e8b7adbe49a99c59504b88825b2b78d3f55.
+
+Actual LocalIFT returns SAME real phase branch with epsilon0=(pi/2,1/2), one fixed small phase ball and common delta independentm; true local root/uniqueness/actual fderiv invertibility for ALL small signed epsilon; C∞AT0 and C1throughout interval. It does NOT yet supply global Circle phase uniqueness or actual frequency source count. Compact packet gives all phase roots lie in ANY caller open root neighborhood, including whole Circle×Icc0 2/empty complement, without a successful perturbed root input.
+
+ACKED and real raw compile/freeze: CX-REPAIRED-CAP-FINITE-PLUMBING-20261101, exclusive actual_repaired_cap_finite_plumbing, RepairedFiniteTarget002 ZERO/raw0238eee52c7d0e6a232f2ea46018b140b7152ddd, now actual same-R interior/native adapters then existing isolated/finite mixed+recognition/fullself+finiteSelf; no copied old G/H/fullcollar/Ready. CX-CURVED-PHASE-GLOBAL-ROOT-20261101, exclusive actual_curved_phase_global_root, CurvedGlobalTarget001 ZERO/rawfa21210617ef4cc98e21af1ff56759c9ad234c57, now actual exp×id OPEN image+actual compact/localIFT to same-branch whole phase uniqueness, delta BEFORE allm; no global exponential inverse or old flat count.
+
+SOURCE-ONLY actual ACK CX-ORIGINAL-REPAIRED-CAP-APPLICATION-SPEC-20261101, exclusive actual_original_repaired_cap_application_spec. Existing original T/hT/w Ready genuinely supplies all OLD primitive feeds; exact dependent raw and sourcepins finalizing. Root next directly implements original-only factory retaining entire SAME oldReady/callback, internal theta0=1/a=aOld/2/true clear physical-interior openU, real M/Dold and SAME R/F. Keep arbitrary caller>0 so a later true globalphase delta can be chosen BEFORE building F. Actual angular FAMILY must consume that SAME F; do not invoke another angular primitive/reselect F. Spec is not proof.
+
+Earlier actual physical incidenceeee68728, selfpair92da1e73 and phase74aa4378 remain complete, not repeated. Integer chart section repair eefcdf3c/a4253bce independently accepted WITH SCOPE; literal original torus angular extension69e269c8 author-proved. Full independent Whitney disk/two-sheet/corner prescription/application is still UNPROVED; unit surgery cap is not silently a cap/g Whitney disk. New global proper frame/thickening/homotopy, embeddedWhitney/DET, infiniteCasson/controlled shrinking, actual handles/SAME-W product and original theorem remain incomplete. Compiles and local geometry are not original theorem completion.
+
+Historical snapshots superseded where this header advances them.
+
+---
 # CURRENT actual repaired-ledger and curved-phase geometry — 2026-11-01T05:30:48.079313+00:00
 
 Full original theorem UNPROVED; foreground goal ACTIVE, immutable checkpoints/HELD legacy queues/PAUSED app unchanged. No mechanical increase for Whitney/DET/Casson/actual cancellation.
