@@ -1,0 +1,13 @@
+import UnitRatioChosenCore
+import UnitCircleRatioMain
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualUnitCircleRatioExcision
+theorem actual_unit_circle_scalar_ratio_excision : unitCircleScalarRatioExcisionTarget :=
+  unitCircleScalarRatioExcisionTarget_holds
+/-- The actual root producer internally supplies ell/endpoints/whole clock. -/
+theorem actual_unit_circle_ratio_excision : unitCircleRatioExcisionChosenTarget :=
+  unitCircleRatioExcisionChosen_of_ratio ActualUnitCapCircleRatioTrace.actual_unit_circle_ratio
+end Poincare4D.ActualUnitCircleRatioExcision
+#print axioms Poincare4D.ActualUnitCircleRatioExcision.actual_unit_circle_scalar_ratio_excision
+#print axioms Poincare4D.ActualUnitCircleRatioExcision.actual_unit_circle_ratio_excision
