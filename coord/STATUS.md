@@ -1,3 +1,17 @@
+# CURRENT actual repaired-ledger and curved-phase geometry — 2026-11-01T05:30:48.079313+00:00
+
+Full original theorem UNPROVED; foreground goal ACTIVE, immutable checkpoints/HELD legacy queues/PAUSED app unchanged. No mechanical increase for Whitney/DET/Casson/actual cancellation.
+
+NEW complete author compiled/source-bound/std3 packets: true SAME-F ALLm self sourcepair/physical-image/native germ preservation92da1e7301e03c1fc98b1686d174892999cdad45 (10finalZERO/ALL85/closure55160/28sup/4raw+4literal); exact real chart curved-torus incidence and flat-model-versus-curved distinctioneee687281336fe3d1984558d341c01e5cc171404 (7ZERO/ALL26/closure20477/19sup/2raw+2literal); actual whole-rectangle phase factorization plus eps0 independent Circle root UNIQUE and true regular real derivative74aa4378f4e5ffcfc6879c141156315758f7376e (7ZERO/ALL49/closure34348/37sup/3raw+literal). Root reran author receipt binders PASS; independent NEW geometry review pending. Source integrated217e98f6676d2c4733c3389d77e51a4a62af501d.
+
+ROOT actual compiler started CurvedLocalTarget001 in NEW exclusive actual_curved_phase_local_implicit, taskCX-CURVED-PHASE-LOCAL-IMPLICIT-20261101: actual joint phase map, official parameterIFT, common small epsilon BEFORE all integer frequencies, fixed small real phase ball/root/uniqueness/transversality; producer not yet claimed. Child ACK CX-CURVED-PHASE-COMPACT-CONTROL-20261101 exclusive actual_curved_phase_compact_control: arbitrary open neighborhood of eps0 Circle root, compact Circle×Icc0 2 gives all perturbed zeros lie there, delta independentm. It does not duplicate rootIFT or assume a successful root.
+
+ACTUAL annular ACK CX-REPAIRED-CAP-NATIVE-LEDGER-20261101, exclusive actual_repaired_cap_native_ledger. RepairedNativeTarget001 ZERO/std3 rawfrozenc27e10da346974367e936a7f4868dee277d74605. Author now proving SAME R/repaired.F.L m true native difference/surjectivity, literal self/mixed source and physical double-image sets, no triples, finite sets, BoundarySelfClean and actual source-swap involution; primitive derives old boundary anchor uniqueness from OLD BoundarySelfClean then internally invokes actual selfrepair. Producer not yet claimed; no fictional Mnew or copied old Ready/full fixed collar/normal2disk. Generic isolated/finite plumbing is a real successor, not supplied by ledger alone.
+
+Prior independently reviewed integer repaireefcdf3c/a4253bce still proves chart-prescribed section repair at actual m=s*oldinteger. Actual original torus angular extension69e269c8 author-proved. Full independent Whitney disk/two-sheet/corner identity/application, new global thickening/proper collar, embeddedWhitney/DET/infiniteCasson/controlled shrinking/actual handles/SAME-W product and original theorem remain incomplete. Genuine curved roots at epsilon≠0 and all-frequency counts are NOT yet proved; old flat added-source count cannot be reused as actual torus count. All failures/limits/WIP/source attribution retained.
+
+
+---
 # CURRENT real torus-angular extension and exact next geometry — 2026-11-01T04:43:17.266614+00:00
 
 Full original Poincare theorem UNPROVED. Foreground goal ACTIVE, legacy queues/app/launchd HELD/PAUSED, all frozen checkpoints unchanged. Do not mechanically raise DET/Casson/actual-cancellation percentages from these local proofs.
