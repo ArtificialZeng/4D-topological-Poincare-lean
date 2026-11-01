@@ -1,0 +1,24 @@
+import OriginalRepairedApplicationCore
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+set_option backward.isDefEq.respectTransparency false
+namespace Poincare4D.ActualOriginalRepairedCapApplication
+open Set Function Filter Metric Topology
+open scoped Manifold ContDiff
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ManifoldRelativeImmersion ActualImmersionSelfPairs ActualFiniteTripleExclusion
+open ActualOriginalC3TransverseAssembly
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+open ActualOriginalProtectedFieldEuler
+open ActualOriginalSameCapBoundaryFrame ActualIntegerFramingObstruction
+open ActualUnitCapSelfPairPreservation ActualRepairedCapNativeLedger
+open ActualUnitCapTorusAngularExtension ActualWhitneyBoundaryFraming
+
+theorem actual_original_repaired_cap_application : originalRepairedCapApplicationTarget :=
+  originalRepairedCapApplicationTarget_holds
+
+end Poincare4D.ActualOriginalRepairedCapApplication
+#print axioms Poincare4D.ActualOriginalRepairedCapApplication.actual_original_repaired_cap_application

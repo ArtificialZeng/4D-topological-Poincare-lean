@@ -1,0 +1,7 @@
+# Exact old-witness interface, not a weakened original theorem
+
+The frozen choice-based raw4638c7a6 and ready-only15f016e5 stay unchanged and unproved. All failed/guard records stay. Eight composite/dependent extraction guard hits (read actual receipt count for latest total) prompted a genuinely different interface, not another unchanged retry.
+
+New OriginalRepairedWitnessTarget exposes d0/cap/aOld/full old proof hOld directly. It copies the ENTIRE actual old Ready body verbatim from fixed original source2169d07f, including all old geometry/normalization/cuts/callbacks. Kernel must compile original_old_ready_iff_witnesses = Iff.rfl; if it fails, do not claim equivalence. Only T/hT/w and arbitrary positive caller are input to the new final target. The same returned old cap is used by every M/Dold/R/F; no unrelated cap or new favourable success premise. Generic family proof already compiled. The intended final original Poincare goal has no mandate to use a particular Classical.choose proof representation. The earlier raw is not reported proved by this change.
+
+The new consumer should unpack original producer into LOCAL old cap witnesses, preserve full hOld untouched, derive small old-feed records by projections, and call true generic geometry/family. This avoids encoding the old map as a choice dependent on a large proof. It preserves old Ready semantically rather than copying its full old fields onto capNew. Actual compile/freeze precedes proof, same435/env/aliases/240s/8GiB/8M limits, no model restart/provider fallback.

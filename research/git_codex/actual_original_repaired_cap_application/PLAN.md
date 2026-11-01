@@ -1,0 +1,5 @@
+# Actual original-only repaired cap application
+
+Root exclusive task CX-ORIGINAL-REPAIRED-CAP-APPLICATION-20261101; proposed exact source contract036bb68d5bbba59cf9f1e4db1989da07dd995e48 internally removes all OLD primitive feeds on SAME original T/hT/w cap/g. Entire old hReady/callback retained and cap/a/hc chosen FROM that same hReady. Arbitrary positive caller retained, then one actual R/F ALLm and exact same-family angular repair at m=s*oldinteger. No copied old Ready/G/H/fullcollar/normal2disk on newcap; unit surgery cap is not silently an independent Whitney disk.
+
+Freeze actual official raw first, then honest old choice-prefix extraction, compact g/physical-interior clear U, actual M/Dold, native primitive, true SAME-F angular family. Source receipt/std3/allowned/actual proof+type closure/raw+literal/provider/Git gate. Parent aliases/guards240/8GiB/8M and every failed attempt retained. Missing provider directories APPEND after exact parent order, no silent same-name object replacement.
