@@ -1,0 +1,13 @@
+# Exact actual modified-cap angular extension DAG
+
+Three raws: chosen SAME L/Sec/Mat angular section and extension iff; supplied SAME F at literal repair frequency; primitive original chart feed→actual F/Repair/angular extension. No Mnew.
+
+1. Use actual Mat.integer.diskCoordinates on SAME capNew, full base and real linearity. Reuse root continuous_full_trivialization. Through the genuine inverse chart prove constant real scalar action on continuous native normal-total sections. This proves continuity in the existing coinduced topology, no new topology/global bundle assumption.
+2. For literal original negative flag, originalTorusAngularSign has square one and is nonzero. Scale actual Sec.sigma pointwise; construct actual ActualBoundarySection and both directions of HasNonzeroExtension equivalence by scaling a genuine extension, keeping base fixed.
+3. SAME original c=ieMarkedChart/betaPt: incoming_marked_chart_annulus+unit_mem_annulus supplies source at every u. Sec.boundary_eq supplies physical curve0=capNewu. Reuse previous true angular_curve_native and original_beta_angular_sign, without constructing any MarkedBoundaryFrame for capNew. Pass genuine native vector through mkQ and Sec.sigma_value to establish exact actual angular class=sign*Sec.sigma.
+4. Strong chosen target returns that actual class-valued section, native continuity/nonzero and extension iff for SAME L/Sec/Mat.
+5. Family target calls actual_unit_relative_integer_family on SAME old M/Dold/F and literal frequency F.common.s*Dold.winding.value; consumes actual Repair.repaired_section and chosen angular iff. Original torus sign and F.common.s are distinct and are not equated.
+6. Primitive target calls actual_unit_prescribed_section_repair with real old hc/himm/interior/U/collar/E/caller/M/Dold feeds, source supplied from original annulus, then actual chosen angular producer. F/Repair/extension are outputs, never success assumptions.
+7. Audit every owned/private/generated declaration, all three exact raw types and literal telescopes, actual proof+type closure (unknown constants fail), actual suppliers and standard three axioms/safety. Bind all selected providers and all 89 explicit missing-original objects to source/successful receipt/snapshot/Git. Root repair's two existing RelativeNormal first providers remain unchanged; only a concrete actual used hole could justify later explicit recovery.
+
+This does not rebuild new-cap old annular/normal-2-disk/Ready or self/plumbing ledger. It does not identify a full independently sheet/corner-defined Whitney prescription, nor prove original theorem. Original exact torus longitudinal angular class is the stated geometric prescription here.
