@@ -1,0 +1,15 @@
+# Actual original normal-tube Pontryagin–Thom collapse map, first geometric incidence leaf
+
+Root exclusive codex-desk/research/git_codex/actual_original_normal_tube_collapse. Previous turn PROGRESS45a774d97/source485ca4ef5; current original incidence vanishing remains unproved. No old worker/model restart after providerUSAGE_LIMIT, no live author/compiler at claim. Preserve all WIP/history/immutable checkpoints/guards.
+
+Local source inventory found no existing original handle-chain/incidenceMatrix/intersectionNumber/MorseComplex bridge in the active git_codex scopes or current formal-library sources. Do not claim mathematical openness or invent vanishing from arbitrary normal tubes. Construct the genuine global geometric map needed before cellular degree/incidence can be compared with the actual signed intersections.
+
+Freeze OriginalNormalCollapseTarget first. For SAME original open normal tube Q/S : NormalBall(s) × CellBoundary3 ≃ Q define the literal function c(x)=some((S^-1 x).first) on Q and infinity outside Q, valued in OnePoint(NormalBall s). Prove global continuity, exact original tube formula, infinity iff outside Q and the COMPLETE fibre c^-1{some b}=range(normalSlice Q S b) for EVERY original b. Use compactness of the actual S² factor; it makes preimages of compact sets in the normal disk compact in X. No chosen successful continuous extension is input.
+
+Also define the explicit finite-chart read (OnePoint.elim using b.val at infinity, subtype value on finite points). At every actual x∈Q prove its genuine open-neighborhood germ equals ambientNormal Q S, hence real local smoothness and mfderiv equality. Do not claim this finite read is globally continuous at infinity or give OnePoint an invented manifold atlas.
+
+Construct a true homeomorphism OnePoint(NormalBall s) ≃ SphereTwo from the actual positive-radius normal disk (positivity internally from b.property) and existing primary Mathlib ball/one-point sphere APIs. For SAME actual input sphere f output continuous F=c∘f and continuous S² map G=e∘F, retaining the exact physical preimage and intersection-image equations with the ORIGINAL sliceMap Q S b. This is the genuine future incidence-degree map, not a definition of degree to equal the desired signed count.
+
+DAG: generic open product compact-fibre collapse/preimages -> continuity via OnePoint open-set characterization and true compact-image closedness -> actual compact CellBoundary3/whole original normal tube -> finite-chart germ/smoothness/derivative -> actual disk/plane/one-point sphere homeomorphism -> original metric-sphere source/image consumer. Full geometric degree/local signed count/homological handle boundary and actual vanishing remain later UNSUPPLIED, not new raw inputs or renamed conclusions.
+
+Official435, unchanged240s/8GiB/8M guards, all failed attempts/snapshots retained; frozen raw+literal, all-owned/private/generated std3/safety/actual closure and source/object/receipt binding. New independent semantic review PENDING; original full theorem UNPROVED. Do not revive old queues or other authors.
