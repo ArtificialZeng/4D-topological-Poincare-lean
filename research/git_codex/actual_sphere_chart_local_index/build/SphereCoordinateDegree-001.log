@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_chart_local_index/source/SphereCoordinateDegree.lean:40:48: error: Application type mismatch: The argument
+  he
+has type
+  (ConcreteCategory.hom j) z ∈ {⟨x, ⋯⟩}
+but is expected to have type
+  z = ⟨x, ⋯⟩
+in the application
+  congrArg Subtype.val he
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_chart_local_index/source/SphereCoordinateDegree.lean:63:4: error: No goals to be solved
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_chart_local_index/source/SphereCoordinateDegree.lean:67:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (ConcreteCategory.hom (localTranslationHomologyIso (EuclideanSpace ℝ (Fin (?m.677 + 1))) ?p (↧ℤ) (?m.677 + 1)).hom)
+    (euclideanLocalGeneratorAt ?p)
+in the target expression
+  t.toLinearEquiv ((ConcreteCategory.hom (coordinateLocalMap F c d hm p hp honly)) (euclideanLocalGeneratorAt (↑c p))) =
+    euclideanLocalDegree (sphereCoordinateCentered F c d p) (↑c p) hi •
+      t.toLinearEquiv (euclideanLocalGeneratorAt (↑d (F p)))
+
+F : C(↑Sphere, ↑Sphere)
+c d : OpenPartialHomeomorph (↑Sphere) E
+hm : MapsTo (⇑F) c.source d.source
+p : ↑Sphere
+hp : p ∈ c.source
+honly : ∀ z ∈ c.source, F z = F p → z = p
+hi : isolatedZero (sphereCoordinateCentered F c d p) (↑c p)
+x : E := ↑c p
+q : E := ↑d (F p)
+Iu : relativeHomology ↧↑c.target {⟨x, ⋯⟩}ᶜ coeff 2 ≅ relativeHomology ↧E {x}ᶜ coeff 2 :=
+  puncturedNeighborhoodHomologyIso (↧E) c.target x ⋯ coeff ⋯ 2
+Iv : relativeHomology ↧↑d.target {⟨q, ⋯⟩}ᶜ coeff 2 ≅ relativeHomology ↧E {q}ᶜ coeff 2 :=
+  puncturedNeighborhoodHomologyIso (↧E) d.target q ⋯ coeff ⋯ 2
+t : relativeHomology ↧E {q}ᶜ coeff 2 ≅ relativeHomology ↧E {0}ᶜ coeff 2 := localTranslationHomologyIso E q coeff 2
+ε : ℝ
+hε : 0 < ε
+hεU : closedBall (↑c p) ε ⊆ c.target
+r : ℝ := min (Exists.choose hi) ε
+hr : 0 < r
+hrU : closedBall x r ⊆ c.target
+hR : IsolatingRadius (sphereCoordinateCentered F c d p) (↑c p) r
+j : ↧↑(ball x r) ⟶ ↧↑c.target := TopCat.ofHom { toFun := fun z => ⟨↑z, ⋯⟩, continuous_toFun := ⋯ }
+hj : MapsTo ⇑(ConcreteCategory.hom j) {⟨x, ⋯⟩}ᶜ {⟨x, ⋯⟩}ᶜ
+Ib : relativeHomology ↧↑(ball x r) {⟨x, ⋯⟩}ᶜ coeff 2 ≅ relativeHomology ↧E {x}ᶜ coeff 2 :=
+  puncturedNeighborhoodHomologyIso (↧E) (ball x r) x ⋯ coeff ⋯ 2
+hjmap : relativeHomologyMap coeff j hj 2 ≫ Iu.hom = Ib.hom
+hjgen :
+  (ConcreteCategory.hom (relativeHomologyMap coeff j hj 2)) (euclideanBallLocalGenerator x r hr) =
+    (ConcreteCategory.hom Iu.inv) (euclideanLocalGeneratorAt x)
+hcomp :
+  relativeHomologyMap coeff j hj 2 ≫ relativeHomologyMap coeff (coordinateChartMap F c d hm) ⋯ 2 ≫ Iv.hom ≫ t.hom =
+    hR.relativeHomologyMap coeff 2
+⊢ t.toLinearEquiv ((ConcreteCategory.hom (coordinateLocalMap F c d hm p hp honly)) (euclideanLocalGeneratorAt (↑c p))) =
+    euclideanLocalDegree (sphereCoordinateCentered F c d p) (↑c p) hi •
+      t.toLinearEquiv (euclideanLocalGeneratorAt (↑d (F p)))
+'Poincare4D.ActualSphereChartLocalIndex.coordinateLocalMap_generator' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
