@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_homology_outward_comparison/source/SphereOutwardConventionCore.lean:21:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?x * ?y) • ?b
+in the target expression
+  (fun k => k • integralCanonicalSphereClass) (m * κ) = (fun k => k • integralCanonicalSphereClass) 1
+
+a : ↑(integralSingularHomology 2 ↑Sphere)
+hprim : Bijective fun k => k • a
+hout :
+  ∀ (p x : ↑Sphere) (hx : x ∈ (chartAt E p).source),
+    (integralCenteredChart (chartAt E p) x hx) ((integralAbsoluteToRelative 2 {x}ᶜ) a) =
+      outwardChartSign p x hx • integralOriginGenerator
+_hpoint : ∀ (x : ↑Sphere), Bijective ⇑(integralAbsoluteToRelative 2 {x}ᶜ)
+κ : ℤ
+hcoef : (fun k => k • integralCanonicalSphereClass) κ = a
+m : ℤ
+hm : (fun k => k • a) m = integralCanonicalSphereClass
+⊢ (fun k => k • integralCanonicalSphereClass) (m * κ) = (fun k => k • integralCanonicalSphereClass) 1
+'Poincare4D.ActualSphereHomologyOutwardComparison.sphereOutwardConventionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_homology_outward_comparison/source/NativeCoefficientCore.lean:34:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_homology_outward_comparison/source/NativeCoefficientCore.lean:58:52: error: Application type mismatch: The argument
+  Eq.symm (integralRelativeSequenceMap (TopCat.Hom.hom f) hf).comm₂₃
+has type
+  (integralRelativeChainSequence A).g ≫ (integralRelativeSequenceMap (TopCat.Hom.hom f) hf).τ₃ =
+    (integralRelativeSequenceMap (TopCat.Hom.hom f) hf).τ₂ ≫ (integralRelativeChainSequence B).g
+but is expected to have type
+  integralSingularChainMap (TopCat.Hom.hom f) ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B)) =
+    cokernel.π (integralSingularChainMap (singularSubspaceInclusion A)) ≫ integralRelativeChainMap (TopCat.Hom.hom f) hf
+in the application
+  congrArg (fun q => (integerChainIso X).hom ≫ q) (Eq.symm (integralRelativeSequenceMap (TopCat.Hom.hom f) hf).comm₂₃)
+'Poincare4D.ActualSphereHomologyOutwardComparison.integer_projection_homology' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSphereHomologyOutwardComparison.integer_relative_homology_naturality' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

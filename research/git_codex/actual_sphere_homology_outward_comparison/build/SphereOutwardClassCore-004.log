@@ -1,0 +1,24 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_homology_outward_comparison/source/SphereOutwardClassCore.lean:75:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  (integralCenteredChart (chartAt E p) x hx) ((integralAbsoluteToRelative 2 {x}ᶜ) a) =
+    if
+        (Orientation.map (Fin 2)
+              ↑(Trivialization.continuousLinearEquivAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p) x ⋯))
+            (actualSphereOutwardOrientation x) =
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then
+      integralOriginGenerator
+    else -integralOriginGenerator
+but is expected to have type
+  (integralCenteredChart (chartAt E p) x hx) ((integralAbsoluteToRelative 2 {x}ᶜ) a) =
+    if
+        (Orientation.map (Fin 2)
+              ↑(Trivialization.continuousLinearEquivAt ℝ (trivializationAt E (TangentSpace 𝓘(ℝ, E)) p) x ⋯))
+            (actualSphereOutwardOrientation x) =
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then
+      integralOriginGenerator
+    else -1 • integralOriginGenerator
+'Poincare4D.ActualSphereHomologyOutwardComparison.sphereOutwardClassTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
