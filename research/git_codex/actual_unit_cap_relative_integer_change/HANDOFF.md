@@ -1,0 +1,3 @@
+# Handoff
+
+COMPLETE AUTHOR COMPILED + FULLGATE + BINDER PASS.8ZERO/ALL40/private0/generated7/closure55069/std3/24suppliers/2raw/2literal/30selectedproviders;10attempts2ordinaryfail0guard. Exact raw63cb5b8152f8aeb18e1f47f1ed62dd8a9ed9a4a5, public actual_unit_relative_integer_family / actual_unit_prescribed_section_repair. Mathematical source fixed; root exact HOST_COMMIT_FILES. Actual chart-first-section integer repair proved; independent Whitney/full new ledger/original theorem NOT proved. Fresh scoped independent review awaits final proof pin; frozen old checkpoints stay immutable. Next exact original geometric consumer is not an automatic old Ready replacement.
