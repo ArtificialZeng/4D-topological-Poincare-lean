@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:40:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (cutoff ∘ fun p => p.2) 0 phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => cutoff p.2) 0 phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:43:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Real.sin ∘ fun p => p.1) 0 phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => Real.sin p.1) 0 phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:46:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Real.cos ∘ fun p => p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ)
+    phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => Real.cos p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ)
+    phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:48:29: error(lean.invalidField): Invalid field `div_const`: The environment does not contain `HasFDerivAtFilter.div_const`, so it is not possible to project the field `div_const` from an expression
+  HasFDerivAt.neg hs
+of type
+  HasFDerivAtFilter (-fun p => Real.sin p.1) (-0) (𝓝 phaseBase ×ˢ pure phaseBase)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:33:69: error: unsolved goals
+beta : ℂ
+hu : HasFDerivAt (fun p => p.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hv : HasFDerivAt (fun p => p.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) phaseBase
+hk : HasFDerivAt (fun p => cutoff p.2) 0 phaseBase
+hs : HasFDerivAt (fun p => Real.sin p.1) 0 phaseBase
+hc : HasFDerivAt (fun p => Real.cos p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hA :
+  HasFDerivAt ((fun p => cutoff p.2) * fun p => Real.sin p.1) (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0)
+    phaseBase
+⊢ HasFDerivAt (phaseLift beta 0) (phaseJacobian beta) phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:74:2: error: No goals to be solved
+'Poincare4D.ActualCurvedTorusPhaseReduction.curvedPhaseJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
