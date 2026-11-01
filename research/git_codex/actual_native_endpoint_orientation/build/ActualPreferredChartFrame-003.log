@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/ActualPreferredChartFrame.lean:118:51: error: unsolved goals
+case snd
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+Y : Type
+inst✝ : TopologicalSpace Y
+τ : Y → ↑(Icc 0 1)
+hτ : Continuous[inst✝, _] τ
+p : X
+hp : ∀ (y : Y), wholeTube Q S (b, γR ↑(τ y)) ∈ (chartAt (EuclideanHalfSpace 4) p).source
+v : NativeFour
+w : ActualIntersectionSign.E2 × ActualIntersectionSign.E2 := splitEuclideanEquiv (euclideanCoordinates4 v)
+c₀ : ℝ := euclideanCoordinates2 w.2 0
+c₁ : ℝ := euclideanCoordinates2 w.2 1
+ht : Continuous[inst✝, _] fun y => ↑(τ y)
+hn :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)
+      ((wholeTubeDerivativeAt Q S (b, γR ↑(τ y))) ((ballInclusion b).symm w.1, 0))
+hv :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (normalSlice Q S b (γR ↑(τ y))) ⋯)
+      ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) ((mfderiv% γR ↑(τ y)) 1))
+hc :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (normalSlice Q S b (γR ↑(τ y))) ⋯)
+      ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) (canonicalNativeNormal γR ↑(τ y)))
+y : Y
+i✝ : Fin 2
+⊢ w.2.ofLp 0 * ((mfderiv% γR ↑(τ y)) 1).ofLp i✝ + w.2.ofLp 1 * (canonicalNativeNormal γR ↑(τ y)).ofLp i✝ =
+    (w.2.ofLp 0 • (mfderiv% γR ↑(τ y)) 1).ofLp i✝ + (w.2.ofLp 1 • canonicalNativeNormal γR ↑(τ y)).ofLp i✝
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/ActualPreferredChartFrame.lean:123:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => ((rightNativeFrame E ↑(τ y) ⋯).trans (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)) v
+in the target expression
+  Continuous[inst✝, _] fun y =>
+    ↑((rightNativeFrame E ↑(τ y) ⋯).trans (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)) v
+
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+Y : Type
+inst✝ : TopologicalSpace Y
+τ : Y → ↑(Icc 0 1)
+hτ : Continuous[inst✝, _] τ
+p : X
+hp : ∀ (y : Y), wholeTube Q S (b, γR ↑(τ y)) ∈ (chartAt (EuclideanHalfSpace 4) p).source
+v : NativeFour
+w : ActualIntersectionSign.E2 × ActualIntersectionSign.E2 := splitEuclideanEquiv (euclideanCoordinates4 v)
+c₀ : ℝ := euclideanCoordinates2 w.2 0
+c₁ : ℝ := euclideanCoordinates2 w.2 1
+ht : Continuous[inst✝, _] fun y => ↑(τ y)
+hn :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)
+      ((wholeTubeDerivativeAt Q S (b, γR ↑(τ y))) ((ballInclusion b).symm w.1, 0))
+hv :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (normalSlice Q S b (γR ↑(τ y))) ⋯)
+      ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) ((mfderiv% γR ↑(τ y)) 1))
+hc :
+  Continuous[inst✝, _] fun y =>
+    (preferredChartTangentEquiv JFour p (normalSlice Q S b (γR ↑(τ y))) ⋯)
+      ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) (canonicalNativeNormal γR ↑(τ y)))
+he :
+  (fun y =>
+      ((rightNativeFrame E ↑(τ y) ⋯).trans (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)) v) =
+    fun y =>
+    (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)
+          ((wholeTubeDerivativeAt Q S (b, γR ↑(τ y))) ((ballInclusion b).symm w.1, 0)) +
+        c₀ •
+          (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)
+            ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) ((mfderiv% γR ↑(τ y)) 1)) +
+      c₁ •
+        (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)
+          ((mfderiv% (normalSlice Q S b) (γR ↑(τ y))) (canonicalNativeNormal γR ↑(τ y)))
+⊢ Continuous[inst✝, _] fun y =>
+    ↑((rightNativeFrame E ↑(τ y) ⋯).trans (preferredChartTangentEquiv JFour p (wholeTube Q S (b, γR ↑(τ y))) ⋯)) v

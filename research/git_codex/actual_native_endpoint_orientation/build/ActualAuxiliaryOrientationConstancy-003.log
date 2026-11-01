@@ -1,0 +1,16 @@
+Poincare4D.ActualNativeEndpointOrientation.native_orientation_map_trans (F C : NativeFour ≃L[ℝ] NativeFour)
+  (o : Orientation ℝ NativeFour (Fin (Module.finrank ℝ NativeFour))) :
+  (Orientation.map (Fin (Module.finrank ℝ NativeFour)) ↑(F.trans C)) o =
+    (Orientation.map (Fin (Module.finrank ℝ NativeFour)) ↑C)
+      ((Orientation.map (Fin (Module.finrank ℝ NativeFour)) ↑F) o)
+Poincare4D.ActualNativeEndpointOrientation.auxiliary_sign_in_chart_locallyConstant {X : Type} [TopologicalSpace X]
+  [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] {r s : ℝ} {O : Opens X}
+  {T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O} {Q : Opens X}
+  {S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q} {a : NormalBall r} {b : NormalBall s}
+  {A : TubeArcData O T Q S a b} {γL γR : ℝ → CellBoundary 3} (oX : DifferentialGeometry.ManifoldOrientation JFour X 4)
+  (E : OpenTwoMatchedEdges O T Q S a b A γL γR) {Y : Type} [TopologicalSpace Y] (τ : Y → ↑(Icc 0 1)) (hτ : Continuous τ)
+  (p : X) (hp : ∀ (y : Y), wholeTube Q S (b, γR ↑(τ y)) ∈ (chartAt (EuclideanHalfSpace 4) p).source) :
+  IsLocallyConstant fun y => auxiliaryOrientationSign oX E ↑(τ y) ⋯
+'Poincare4D.ActualNativeEndpointOrientation.auxiliary_orientation_sign_locallyConstant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

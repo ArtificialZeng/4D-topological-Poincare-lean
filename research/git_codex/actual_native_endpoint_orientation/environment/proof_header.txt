@@ -1,0 +1,19 @@
+import NativeOrientationTarget
+import CanonicalSphereNormalSmooth
+
+noncomputable section
+set_option autoImplicit false
+set_option linter.unusedSectionVars false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical unitInterval
+namespace Poincare4D.ActualNativeEndpointOrientation
+open DifferentialGeometry.Topology ActualSmoothMorseNormalProducts
+open WholeWhitneyCollar ActualMatchedWhitneyCollar NormalTubeParallelTransversality
+open OpenEqOnWhitneyCollar ActualEndpointWhitneyDeterminants
+open ActualEndpointIntersectionCoefficients ActualSphereCoorientationIndex
+open ActualOrientedPlumbingSigns ActualIntersectionSign ManifoldRelativeImmersion
+open CleanSphereArcs ActualWhitneyCircle
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+
+open ActualNativeOrientationNextSpec

@@ -1,0 +1,21 @@
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/ActualFrameNormalContinuity.lean:47:4: error: Type mismatch
+  Continuous.comp (ContMDiff.continuous contMDiff_equivTangentBundleProd_symm) (Continuous.prodMk continuous_const hz)
+has type
+  Continuous
+    (⇑(equivTangentBundleProd 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) (NormalBall s)
+            𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) (CellBoundary 3)).symm ∘
+      fun x => (?m.349, ⟨γR x, 0⟩))
+but is expected to have type
+  Continuous fun t => ⟨(b, γR t), ((ballInclusion b).symm v, 0)⟩
+/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_endpoint_orientation/source/ActualFrameNormalContinuity.lean:53:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  Continuous[_, instTopologicalSpaceTangentBundle]
+    (tangentMap NormalProductModel (𝓡∂ 4) (wholeTube Q S) ∘ fun t => ⟨(b, γR t), ((ballInclusion b).symm v, 0)⟩)
+but is expected to have type
+  Continuous[_, instTopologicalSpaceTangentBundle] fun t =>
+    ⟨wholeTube Q S (b, γR t), (wholeTubeDerivativeAt Q S (b, γR t)) ((ballInclusion b).symm v, 0)⟩
+'Poincare4D.ActualNativeEndpointOrientation.right_normal_column_total_continuous' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
