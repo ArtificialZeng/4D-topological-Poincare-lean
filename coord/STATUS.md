@@ -1,3 +1,18 @@
+# CURRENT hard prescribed-framing route — 2026-11-01T03:14:55.285515+00:00
+
+Original theorem UNPROVED; actual integer-change/zero obstruction UNPROVED; no automatic Casson/DET/cancellation percentage increase. ACTIVE foreground direct Lean proof, immutable checkpoints and legacy HELD/PAUSED queues untouched.
+
+NEW actual complete author packets: whole new cap/source twist9c5e0f6e/fda60250, real source-complement retraction2bad52f0, exact prescribed first sectionb8d913c0, real old/new normal-coordinate matching58fc7788, SAME geometry/epsilon before all integers394d669c, actual bottom quotient coordinates5daf00ca, WHOLE rectangle native quotient+three-side germs0cbcc0141eb94c964dc0cc9e0d2fe04076b107d2, and all-integer common actual ±1 orientation with full LEFT anchor18cb8aca0500f614dc70d81c15485bfbcea4f9ce. Latest six/source review integrated81b10161458b39e681a545f302a62b25c6998b76. No hidden positive sign or favourable replacement section.
+
+One fresh independent review36 PASS_WITH_SCOPE7a04fc0e covers original-field5/source8/physical8/global8/retraction7 only,352owned/11raw/2literal. New section/matching/uniform/bottom/rectangle/common author gates passed, not independently semantically accepted yet. Do not repeatedly re-review old accepted chains.
+
+ROOT actual proof CX-UNIT-CAP-CIRCLE-RATIO-TRACE-20261101, exclusive actual_unit_cap_circle_ratio_trace. Exact raw686c2315e frozen/official ZERO; real producer NOT yet proved. Build actual outside-loop equality, genuine angular source iff/uniqueness and exact whole positive-circle clamp trace preserving SAME L/Sec/Match. Thin full-base trivialization continuity helper002 genuinely compiled and used to recover common-orientation compilation without changing guards/provider/raw.
+
+ACTUAL annular ACK CX-UNIT-CAP-NATIVE-RECTANGLE-RATIO-20261101, exclusive actual_unit_cap_native_rectangle_ratio: actual old whole-rectangle nonzero denominator, true new native global reading, physical frontier ratio bottom=actual global loop quotient and other3sides1. ACTUAL marked ACK CX-UNIT-CAP-NATIVE-RECTANGLE-INDEX-20261101, exclusive actual_unit_cap_native_rectangle_index: actual whole-rectangle transition and boundary winding=-(actual orientation sign)*m, actual bottom compatibility. Exact TASKs read, writers ACKed; no duplicate external models. Root combines global circle/excision after these suppliers.
+
+Still required: genuine integer-change/zero and new cap full self/mixed/avoidance ledger, independently valid Whitney framing identity/applicability, embedded Whitney/DET, infinite Casson standardness/controlled shrinking, actual handle cancellation/SAME-W proper product and full original theorem. Chart first-column prescription is not automatically Whitney. All historical headings below superseded by this current header.
+
+---
 # Latest actual checkpoint — unit-source inverse proved, genuine cap insertion ACTIVE
 
 Original T/hT/w-only protected-field full ledger consumer2169d07f2d31f47cb01dd682e5750843f29eba2a is actually complete:5ZERO/ALL30/private0/generated8/closure103165/std3/58suppliers/4raw/2expanded literals; complete old normalized/Ready bytes and all callback witnesses preserved, actual orientation internal, same GD/E/cells/eps and entire field image SAME U. 84 provider pins; explicit old RealizedCutTarget one-warning/legacy-schema, compatibility-cache/NativeInteriorCharts limits retained. Independent acceptance of this new original append is not claimed yet.
@@ -7,6 +22,11 @@ ROOT actual unit source inverse c4c23fd1a7e91ed8bac5a3f7d742fd1d862b51e8 complet
 CURRENT actual annular author ACK: CX-UNIT-POLAR-ACTUAL-TWIST-PATCH-20261101, exclusive actual_unit_polar_twist_patch; raw740d17fad, real Coordinates/Fitting compiles, actual derivative/native old c first-ray non-tangency now being proved. No duplicate writer. CURRENT marked author ACK: CX-UNIT-CAP-ACTUAL-INTEGER-INSERTION-20261101, new exclusive actual_unit_cap_integer_insertion; building exact raw/global actual source paste, negative-strip fit, globally smooth capNew/disk immersion/exact original boundary/compact unchanged germs. Final raw has no successful modified cap/fit/rank input. Physical supplier is ACTUALLY IN PROGRESS, not assumed; generic paste work may proceed while it finishes.
 
 The previous generic protected field is independently20 reviewed PASS_WITH_SCOPE; actual signed total remains prescribed D.integer+2sum native self tags, not zero. Integer-change/new cap ledger/marking, actual Whitney identity/applicability, DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product and full original theorem remain UNPROVED. Changing inward derivative cannot preserve old full annulus, old whole-normal2disk or old MarkedBoundaryFrame without a new proof. No automatic percentage increase from module counts. Frozen checkpoints/legacy HELD queues/app PAUSED untouched; goal ACTIVE foreground, no daemon claim.
+
+
+CURRENT ROOT actual proof CX-UNIT-SOURCE-COMPLEMENT-RETRACTION-20261101, exclusive actual_unit_source_complement_retraction. Exact2raw frozen157409e8c. Actual Geometry004/Core002/Compact002 ZERO/std3: genuinely transports existing half-plane three-side retraction through real partial source chart, uses inverse ONLY on target, fixes entire actual unchanged region, proves continuity at target exterior using actual compact rectangle image, and supplies unchanged set compact/closed. Comparison extension now actual compiling, Main/fullgate/sourcebinder still pending. Needed by actual new-cap normal-coordinate matching, not a new integer0 proof.
+
+Actual physical author PrescribedRay002 ZERO: literal old c first ray actual derivative with genuine tangentTransport equals eps times actual E chart-e1 and is non-tangent to actual modified patch; Core/Main building. Actual global insertion author Source003/Domain004/Paste004 ZERO: true global smooth capNew paste, compact footprint outside germs, SAME U and actual plateau; native inverse-derivative rank/assembly building. Do not duplicate these live writers.
 
 ---
 Historical observations below are superseded by this header where applicable.
