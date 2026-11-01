@@ -1,0 +1,3 @@
+# Start here
+
+Read REPORT.md then source/UnitCircleRatioTarget.lean and source/UnitCircleRatioMain.lean. Public supplier actual_unit_circle_ratio has exact frozen raw type, retains SAME old M/Dold and chosen L/Sec/Match. Complete genuine circle outside-loop agreement, strict source-arc uniqueness, endpoints1 and full positive-circle clamp trace. Next real consumer is actual_unit_circle_ratio_excision (PLUS orientation), then actual rectangle native ratio/index and global integer change. No integer-zero or Whitney identity claimed. Run `/opt/anaconda3/bin/python3 environment/verify_receipts.py`; formal compiler uses existing environment/build.py per module. Preserve all failed attempts and provider pins.
