@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_torus_angular_extension/source/UnitAngularTopology.lean:27:4: error: Type mismatch: After simplification, term
+  Continuous.smul hscont hc
+ has type
+  @Continuous A ℂ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    ((fun x => s) • fun a => (↑e ⟨b a, tau a⟩).2)
+but is expected to have type
+  @Continuous A ℂ inst✝ PseudoMetricSpace.toUniformSpace.toTopologicalSpace fun x => s • (↑e ⟨b x, tau x⟩).2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_torus_angular_extension/source/UnitAngularTopology.lean:39:47: error: Application type mismatch: The argument
+  Trivialization.mk_proj_snd' e ?m.345
+has type
+  @Prod.mk ↑K ℂ (TotalSpace.proj ?m.344) (↑e ?m.344).2 = ↑e ?m.344
+but is expected to have type
+  @Prod.mk ↑K ℂ (b x) (↑e ⟨b x, s • tau x⟩).2 = ↑e ⟨b x, s • tau x⟩
+in the application
+  Eq.trans (congrArg (Prod.mk (b x)) (Eq.symm hlin)) (Trivialization.mk_proj_snd' e ?m.345)
+'Poincare4D.ActualUnitCapTorusAngularExtension.scaledBoundarySection_extension_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

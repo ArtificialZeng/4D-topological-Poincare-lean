@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_torus_angular_extension/source/UnitAngularTopology.lean:26:14: error: Application type mismatch: The argument
+  Continuous.smul continuous_const hc
+has type
+  Continuous[inst✝, _] ((fun x => ?m.126) • fun a => (↑e ⟨b a, tau a⟩).2)
+but is expected to have type
+  Continuous[inst✝, _] fun x => s • (↑e ⟨b x, tau x⟩).2
+in the application
+  Continuous.prodMk hb (Continuous.smul continuous_const hc)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_torus_angular_extension/source/UnitAngularTopology.lean:66:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  tau (boundaryBase E ?u)
+in the target expression
+  (fun z => s • tau z) (boundaryBase E u) = sigma.value u
+
+case mp
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+K : Set ℂ
+E : ↑K ≃ₜ ↑ActualWhitneyCircle.ClosedDisk
+e : Trivialization ℂ TotalSpace.proj
+he : e.baseSet = univ
+hl : Trivialization.IsLinear ℝ e
+s : ℝ
+hs : s ≠ 0
+hss : s * s = 1
+sigma : ActualBoundarySection d K E
+tau : (z : ↑K) → DiskNormalQuotient d ↑z
+htau : Continuous[_, normalTotalTopology d K] fun z => ⟨z, tau z⟩
+hne : ∀ (z : ↑K), tau z ≠ 0
+hb : ∀ (u : Circle), tau (boundaryBase E u) = (scaledBoundarySection e he hl s hs sigma).value u
+u : Circle
+⊢ (fun z => s • tau z) (boundaryBase E u) = sigma.value u
+'Poincare4D.ActualUnitCapTorusAngularExtension.scaledBoundarySection_extension_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
