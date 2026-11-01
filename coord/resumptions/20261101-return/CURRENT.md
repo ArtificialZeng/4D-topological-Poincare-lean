@@ -1,3 +1,12 @@
+# CURRENT actual original parallel-replacement homotopy in proof — 2026-11-01T12:50:49.320755+00:00
+
+Previous goal turn PROGRESS b4a8ef830/source778842cc6. Root now exclusive research/git_codex/actual_original_parallel_collapse_homotopy / CX-ORIGINAL-PARALLEL-COLLAPSE-HOMOTOPY-20261101; root local source/Lean only, no model/queue restart. Generic raw c65e12b29 and full original-band raw 38d390f37 compiled ZERO/std3 and frozen. Generic ParallelCollapseCore001 already ZERO: actual normal straight path, joint original tube continuity, constructed source/collapse homotopies and complete fibre/physical intersection at every time. Actual full original-band supplier is compiling after concrete source/coercion repairs; no full original-band success claimed yet. Actual compiler observation: [].
+
+See the current task TASK.md/task.json and RESUME.json. Keep SAME original sphere parameters, both actual tubes and one fixed target before endpoint values. No successful homotopy, null-homotopy, degree, oriented cancellation or prescribed framing zero is input. The original incidence vanishing and full prescribed Whitney angular/integer zero, DET/Casson/actual marked cancellation/original theorem remain incomplete; full goal ACTIVE. Existing immutable checkpoints/WIP/history/provider usage/HELD queues/PAUSED app and finite guards preserved.
+
+Historical snapshots below superseded.
+
+---
 # CURRENT actual original global collapse and Morse-band incidence map proved — 2026-11-01T12:38:31.990486+00:00
 
 Full original topological four-dimensional Poincare theorem UNPROVED; goal ACTIVE. Root completed CX-ORIGINAL-NORMAL-TUBE-COLLAPSE-20261101: proof b4a8ef830195b48bf479e78a32664d8567604a34, exact source integration 778842cc6fc7f0b7362464291dec687cfab5d7e3, formal handoff 212927e2548a1c0fe34c5568c9e1698a5408ccdd. Root local Lean only; no external model/CLI/provider restarted after the preserved terminal USAGE_LIMIT records. Immutable checkpoints, all WIP/history/counters, old HELD queues, PAUSED app/launchd and finite guards unchanged. At this handoff actual proof compilers have ended; no daemon is claimed.
