@@ -1,6 +1,6 @@
 # Actual rectangle extension plan
 
-Raw001 has compiled with zero warnings; no Core implementation is begun before root freezes those exact two raw targets.
+Raw001 compiled with zero warnings and was actually frozen106e806676523b5e40297b6879db54b3cea98328 before Core. The mathematical route below has now been implemented and compiled; see STATUS/VERIFICATION for final evidence.
 
 - Actual A on the whole rectangle is the already genuine general chartJet L q, with the real rectangle-formula transport. General reading_kernel_source already applies because q is in L.V, q.v>=0 and eta>0; source_formula changes only the literal source point. Descend this actual operator to a real quotient equivalence and use the existing explicit model right inverse.
 - Reuse the prior actual localCoordinate_continuousOn on the genuine source-chart image for arbitrary normal sections. Its actual coinduced topology proof already covers all nonnegative source points. Joint inverse is the actual E.chart tangent map on Rect×Four composed with existing multiRightInverse_continuous and nativeQuotient_continuous. No new topology or atlas.
