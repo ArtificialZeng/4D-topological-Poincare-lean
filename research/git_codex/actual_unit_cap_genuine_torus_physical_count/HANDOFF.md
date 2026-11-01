@@ -1,3 +1,7 @@
+Actual proof commit: 9d8ca0009797bd8a19296bcd6ddac7c2a0f282ca
+Actual source integration: 124b348c54e781966ca9c439109d67e57617bc02
+Formal handoff: 2026-11-01T09:54:51.838524+00:00
+
 # Genuine curved torus: actual sources, physical images and regular normal reading
 
 AUTHOR COMPILED / source-bound / std3; independent new semantic review PENDING. Full original theorem UNPROVED.
