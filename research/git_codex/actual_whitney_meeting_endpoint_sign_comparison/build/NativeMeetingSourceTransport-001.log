@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingSourceTransport.lean:29:40: error: unsolved goals
+case left
+Y H F : Type
+inst✝⁵ : TopologicalSpace Y
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : TopologicalSpace H
+Imodel : ModelWithCorners ℝ F H
+U : Set Y
+inst✝¹ : ChartedSpace H ↑U
+inst✝ : IsManifold Imodel ∞ ↑U
+u : ↑U
+z : F
+⊢ (chartTangentEquiv Imodel u)
+      ((ContinuousLinearMap.id ℝ (TangentSpace Imodel u) ∘SL ↑(chartTangentEquiv Imodel u).symm) z) =
+    z
+
+case right
+Y H F : Type
+inst✝⁵ : TopologicalSpace Y
+inst✝⁴ : NormedAddCommGroup F
+inst✝³ : NormedSpace ℝ F
+inst✝² : TopologicalSpace H
+Imodel : ModelWithCorners ℝ F H
+U : Set Y
+inst✝¹ : ChartedSpace H ↑U
+inst✝ : IsManifold Imodel ∞ ↑U
+u : ↑U
+z : F
+⊢ (chartTangentEquiv Imodel u)
+      ((ContinuousLinearMap.id ℝ (TangentSpace Imodel u) ∘SL ↑(chartTangentEquiv Imodel u).symm) z) =
+    z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingSourceTransport.lean:42:34: warning: This simp argument is unused:
+  ContinuousLinearEquiv.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.id_apply, ContinuousLinearEquiv.coe_coe]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualWhitneyMeetingEndpointSignComparison.equalSet_chart_derivative_pair' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualWhitneyMeetingEndpointSignComparison.cell_source_chart_inverse_derivative' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

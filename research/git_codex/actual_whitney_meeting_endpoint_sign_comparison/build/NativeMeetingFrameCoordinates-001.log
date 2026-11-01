@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingFrameCoordinates.lean:46:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualWhitneyMeetingEndpointSignComparison.sourceArcFrame_eq_native`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingFrameCoordinates.lean:63:39: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+t : ℝ
+⊢ ((ContinuousLinearMap.proj 0).smulRight ((mfderiv% γL t) 1) ∘SL ↑euclideanCoordinates2) (PiLp.single 2 0 1) +
+      ((ContinuousLinearMap.proj 1).smulRight (CanonicalSphereArcNormal.canonicalNativeNormal γL t) ∘SL
+          ↑euclideanCoordinates2)
+        (PiLp.single 2 0 1) =
+    (mfderiv% γL t) 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingFrameCoordinates.lean:68:61: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+A : TubeArcData O T Q S a b
+γL γR : ℝ → CellBoundary 3
+E : OpenTwoMatchedEdges O T Q S a b A γL γR
+t : ℝ
+⊢ ((ContinuousLinearMap.proj 0).smulRight ((mfderiv% γL t) 1) ∘SL ↑euclideanCoordinates2) (PiLp.single 2 1 1) +
+      ((ContinuousLinearMap.proj 1).smulRight (CanonicalSphereArcNormal.canonicalNativeNormal γL t) ∘SL
+          ↑euclideanCoordinates2)
+        (PiLp.single 2 1 1) =
+    CanonicalSphereArcNormal.canonicalNativeNormal γL t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_whitney_meeting_endpoint_sign_comparison/source/NativeMeetingFrameCoordinates.lean:99:2: error: Type mismatch: After simplification, term
+  normal_det_ne_zero_of_independent (D ((mfderiv% γL t) 1)) (D (CanonicalSphereArcNormal.canonicalNativeNormal γL t)) hp
+ has type
+  normalDet (D ((mfderiv% γL t) 1)) (D (CanonicalSphereArcNormal.canonicalNativeNormal γL t)) ≠ 0
+but is expected to have type
+  normalDet ((chartTangentEquiv 𝓘(ℝ, E2) (γL t)) ((nativeArcColumns E t) (euclideanCoordinates2.symm (Pi.single 0 1))))
+      ((chartTangentEquiv 𝓘(ℝ, E2) (γL t)) ((nativeArcColumns E t) (euclideanCoordinates2.symm (Pi.single 1 1)))) ≠
+    0
+'Poincare4D.ActualWhitneyMeetingEndpointSignComparison.sourceArcMatrix_det_ne_zero' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
