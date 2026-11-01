@@ -1,0 +1,9 @@
+# 恢复与保留边界
+
+现在禁止自动恢复。原机87个Git工作树及所有源码/WIP/缓存保持原位。只有新的人类明确要求恢复后才继续。
+
+本检查点ref为`checkpoint/freedman4d-frozen-20261102`；最终SHA/备份校验见FINALIZATION.json与BACKUP_RECEIPT.json。额外本地备份目录`/Users/zeng/Lean4D-checkpoints/20261102-frozen`，保存Git增量bundle、各工作树二进制补丁与非忽略WIP内容寻址清单。增量bundle依赖20261101冻结提交2399cb4339bd416949201e58dbe9ff4f306adc5b；其前置备份又依赖20261030全baseline。不是独立整机镜像。
+
+异机在空的隔离仓库先依顺序恢复20261030 baseline和20261101增量，再导入本次bundle。当前dirty工作树不能reset/clean或盲目套重复patch。WIP根据worktree id/path/hash/权限/符号链接选择恢复，patch与单文件副本可能重叠。冻结回执的后续行政提交另导出receipt-admin.patch以避免自引用SHA。
+
+忽略缓存、工具链、凭据、外部嵌套参考库没有全部复制，仍原位保留；没有从空缓存异机全库构建通过的声明。恢复时用精确scope环境和收据；不要重新安装/切账户/移除provider或单轮保护来恢复活动。

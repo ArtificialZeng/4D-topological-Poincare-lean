@@ -1,3 +1,8 @@
+# FROZEN BY USER — 2026-11-02
+
+Latest human explicitly requested “先冻结检查点停止”. Goal tool confirmed PAUSED. Only checkpoint/admin preservation now; no new proofs, task claims, model dispatch or old queue/heartbeat restart. New explicit human resumption is required. Entry: /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261102-frozen/README.md. Full original topological Poincare theorem UNPROVED. Last completed proof b23633fcb9f9b11d02257b0f25374cadaee6770d/source0be2f311a0874d3de09b6fe1583d2d7c7f161e5b/handoffc5bafd0f2264ada6d75a3621b0c66e6c43e4c96b;11finalZERO/std3/source-bound, independent new semantic reviewPENDING. No live Lean/bounded proof writer. AllWIP/history/checkpoints/attribution/leases/counters/permissions preserved. Historical ACTIVE/READY/leadership/wait rules below cannot resume this project.
+
+---
 # ACTIVE explicit human continuation — 2026-11-01
 
 Latest human said “继续” after the freeze. Current authority: coord/resumptions/20261101-return/CURRENT.md and RESUME.json. Immutable frozen checkpoints remain unchanged. Root proves only fresh CX-ACTUAL-ROUND-MARKER-PULLBACK-20261101 in codex-desk/actual_round_marker_pullback; one fresh independent39-module radial/round milestone review has a separate report-only scope. Verify actual ACK/source/compiler, no duplicated writers. Old external queues/launchd and app heartbeat remain HELD/PAUSED. Preserve all WIP/history/counters/attribution/finite guards. Original theorem UNPROVED. Historical FROZEN/ACTIVE text below does not override this new human continuation.
