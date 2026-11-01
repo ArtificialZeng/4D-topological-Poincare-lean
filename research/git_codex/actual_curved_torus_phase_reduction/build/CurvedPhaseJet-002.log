@@ -1,0 +1,192 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:43:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (cutoff ∘ fun p => p.2) 0 phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule instTopologicalSpaceProd ℝ Real.normedAddCommGroup.toAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => cutoff p.2) 0 phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:46:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Real.sin ∘ fun p => p.1) 0 phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule instTopologicalSpaceProd ℝ Real.normedAddCommGroup.toAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => Real.sin p.1) 0 phaseBase
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:49:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup (NormedAlgebra.toNormedSpace ℝ).toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (Real.cos ∘ fun p => p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ)
+    phaseBase
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField Plane Prod.normedAddCommGroup.toAddCommGroup
+    Prod.instModule instTopologicalSpaceProd ℝ Real.normedAddCommGroup.toAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun p => Real.cos p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ)
+    phaseBase
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:58:2: error: unsolved goals
+case e'_12.fst
+beta : ℂ
+hu : HasFDerivAt (fun p => p.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hv : HasFDerivAt (fun p => p.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) phaseBase
+hk : HasFDerivAt (fun p => cutoff p.2) 0 phaseBase
+hs : HasFDerivAt (fun p => Real.sin p.1) 0 phaseBase
+hc : HasFDerivAt (fun p => Real.cos p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hA :
+  HasFDerivAt ((fun p => cutoff p.2) * fun p => Real.sin p.1) (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0)
+    phaseBase
+hB :
+  HasFDerivAt ((fun p => cutoff p.2) * ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+    (cutoff phaseBase.2 •
+        ((-1 / 2) • 0 +
+          (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+            (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+      ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0)
+    phaseBase
+hF :
+  HasFDerivAt (fun x => 1 + ((fun p => cutoff p.2) * fun x => Real.cos x.1 - 1) x)
+    (cutoff phaseBase.2 • -ContinuousLinearMap.fst ℝ ℝ ℝ + (Real.cos phaseBase.1 - 1) • 0) phaseBase
+hG :
+  HasFDerivAt
+    (fun y =>
+      2 *
+        ((fun y => beta.re * ((fun p => cutoff p.2) * fun p => Real.sin p.1) y) + fun y =>
+            beta.im *
+              ((fun p => cutoff p.2) * ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+                y)
+          y)
+    (2 •
+      (beta.re • (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0) +
+        beta.im •
+          (cutoff phaseBase.2 •
+              ((-1 / 2) • 0 +
+                (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+                  (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+            ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0)))
+    phaseBase
+hJet :
+  HasFDerivAt
+    (fun x =>
+      (1 + ((fun p => cutoff p.2) * fun x => Real.cos x.1 - 1) x,
+        2 *
+          ((fun y => beta.re * ((fun p => cutoff p.2) * fun p => Real.sin p.1) y) + fun y =>
+              beta.im *
+                ((fun p => cutoff p.2) *
+                    ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+                  y)
+            x))
+    ((cutoff phaseBase.2 • -ContinuousLinearMap.fst ℝ ℝ ℝ + (Real.cos phaseBase.1 - 1) • 0).prod
+      (2 •
+        (beta.re • (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0) +
+          beta.im •
+            (cutoff phaseBase.2 •
+                ((-1 / 2) • 0 +
+                  (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+                    (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+              ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0))))
+    phaseBase
+e_5✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Prod.normedAddCommGroup.toAddCommGroup = Prod.instAddCommGroup
+he✝ : Prod.instModule = Prod.instModule
+p : Plane
+⊢ p.1 = cutoff (1 / 2) * p.1
+
+case e'_12.snd
+beta : ℂ
+hu : HasFDerivAt (fun p => p.1) (ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hv : HasFDerivAt (fun p => p.2) (ContinuousLinearMap.snd ℝ ℝ ℝ) phaseBase
+hk : HasFDerivAt (fun p => cutoff p.2) 0 phaseBase
+hs : HasFDerivAt (fun p => Real.sin p.1) 0 phaseBase
+hc : HasFDerivAt (fun p => Real.cos p.1) (-ContinuousLinearMap.fst ℝ ℝ ℝ) phaseBase
+hA :
+  HasFDerivAt ((fun p => cutoff p.2) * fun p => Real.sin p.1) (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0)
+    phaseBase
+hB :
+  HasFDerivAt ((fun p => cutoff p.2) * ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+    (cutoff phaseBase.2 •
+        ((-1 / 2) • 0 +
+          (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+            (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+      ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0)
+    phaseBase
+hF :
+  HasFDerivAt (fun x => 1 + ((fun p => cutoff p.2) * fun x => Real.cos x.1 - 1) x)
+    (cutoff phaseBase.2 • -ContinuousLinearMap.fst ℝ ℝ ℝ + (Real.cos phaseBase.1 - 1) • 0) phaseBase
+hG :
+  HasFDerivAt
+    (fun y =>
+      2 *
+        ((fun y => beta.re * ((fun p => cutoff p.2) * fun p => Real.sin p.1) y) + fun y =>
+            beta.im *
+              ((fun p => cutoff p.2) * ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+                y)
+          y)
+    (2 •
+      (beta.re • (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0) +
+        beta.im •
+          (cutoff phaseBase.2 •
+              ((-1 / 2) • 0 +
+                (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+                  (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+            ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0)))
+    phaseBase
+hJet :
+  HasFDerivAt
+    (fun x =>
+      (1 + ((fun p => cutoff p.2) * fun x => Real.cos x.1 - 1) x,
+        2 *
+          ((fun y => beta.re * ((fun p => cutoff p.2) * fun p => Real.sin p.1) y) + fun y =>
+              beta.im *
+                ((fun p => cutoff p.2) *
+                    ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1))
+                  y)
+            x))
+    ((cutoff phaseBase.2 • -ContinuousLinearMap.fst ℝ ℝ ℝ + (Real.cos phaseBase.1 - 1) • 0).prod
+      (2 •
+        (beta.re • (cutoff phaseBase.2 • 0 + Real.sin phaseBase.1 • 0) +
+          beta.im •
+            (cutoff phaseBase.2 •
+                ((-1 / 2) • 0 +
+                  (phaseBase.2 • - -ContinuousLinearMap.fst ℝ ℝ ℝ +
+                    (1 - Real.cos phaseBase.1) • ContinuousLinearMap.snd ℝ ℝ ℝ)) +
+              ((fun y => -1 / 2 * Real.sin y.1) + (fun p => p.2) * fun x => 1 - Real.cos x.1) phaseBase • 0))))
+    phaseBase
+e_5✝ : Prod.instModule = Prod.normedSpace.toModule
+e_6✝ : instTopologicalSpaceProd = PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+e_8✝ : Prod.normedAddCommGroup.toAddCommGroup = Prod.instAddCommGroup
+he✝ : Prod.instModule = Prod.instModule
+p : Plane
+⊢ beta.im * p.1 + beta.im * p.2 * 2 = beta.im * p.1 * cutoff (1 / 2) + beta.im * p.2 * cutoff (1 / 2) * 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_curved_torus_phase_reduction/source/CurvedPhaseJet.lean:61:36: warning: This simp argument is unused:
+  cutoff_one (le_refl (1 / 2 : ℝ))
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phaseJacobian, phaseBase, Real.sin_pi_div_two, Real.cos_pi_div_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualCurvedTorusPhaseReduction.curvedPhaseJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

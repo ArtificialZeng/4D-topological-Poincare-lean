@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:13:45: error: unsolved goals
+epsilon : ℝ
+p : ActualUnitPolarTwistPatch.Four
+⊢ Matrix.vecHead (Matrix.vecTail p) = p 1 ∨ epsilon = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:14:51: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centeredScale, ActualNativeTwistRoom.center, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:17:45: error: unsolved goals
+epsilon : ℝ
+p : ActualUnitPolarTwistPatch.Four
+⊢ Matrix.vecHead (Matrix.vecTail (Matrix.vecTail p)) = p 2 ∨ epsilon = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:18:51: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centeredScale, ActualNativeTwistRoom.center, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:21:45: error: unsolved goals
+epsilon : ℝ
+p : ActualUnitPolarTwistPatch.Four
+⊢ Matrix.vecHead (Matrix.vecTail (Matrix.vecTail (Matrix.vecTail p))) = p 3 ∨ epsilon = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:22:51: warning: This simp argument is unused:
+  Pi.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [centeredScale, ActualNativeTwistRoom.center, smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_curved_torus_incidence/source/UnitCurvedTorusChart.lean:47:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖(polarParam theta0 beta p).1‖
+in the target expression
+  polarParam theta0 beta p ∈ {p | p ∈ c.source ∧ ‖p.1‖ = 1 ∧ ‖p.2‖ = 1}
+
+case mp
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+cap : ℂ → X
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+theta0 : Circle
+beta : ℂ
+a : ℝ
+U : Set X
+E : PolarRoom cap c theta0 beta a U
+p : ActualUnitPolarTwistPatch.Four
+hp : p ∈ E.chart.source
+hs : polarParam theta0 beta p ∈ c.source
+hv : |p 2| < 1 / 2
+hn : ‖(polarParam theta0 beta p).1‖ = 1 - p 2
+z : ℂ × ℂ
+hz : polarParam theta0 beta p ∈ {p | p ∈ c.source ∧ ‖p.1‖ = 1 ∧ ‖p.2‖ = 1}
+hzval : ↑c.toPartialEquiv z = ↑c.toPartialEquiv (polarParam theta0 beta p)
+he : z = polarParam theta0 beta p
+⊢ p 2 = 0
+'Poincare4D.ActualUnitCapCurvedTorusIncidence.chart_torus_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
