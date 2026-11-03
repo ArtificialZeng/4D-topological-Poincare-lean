@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualCarrierCollapse.lean:27:28: error: Failed to rewrite using equation theorems for `carrierCollapse`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualCarrierCollapse.lean:52:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((actualOpenHandleChart ?D ?hg) ?w)
+in the target expression
+  (fun w => ↑((actualOpenHandleChart D hg) w)) w = x
+
+case mp
+H X : Type
+inst✝³ : TopologicalSpace H
+inst✝² : TopologicalSpace X
+inst✝¹ : T2Space X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+g : X → ℝ
+c : ℝ
+D : MorseChart 5 2 ⋯ c I g
+hg : Continuous[inst✝², _] g
+u : ↑OpenCore
+hh :
+  openProductCollapse (carrierOpen D hg) (actualOpenHandleChart D hg) ⁻¹' {↑u} =
+    (fun w => ↑((actualOpenHandleChart D hg) w)) '' {u} ×ˢ univ
+x : ↑(carrier D)
+w : ↑OpenCore × ClosedCell 3
+hwx : (fun w => ↑((actualOpenHandleChart D hg) w)) w = x
+hw : w.1 ∈ {u}
+right✝ : w.2 ∈ univ
+hw' : w.1 = u
+⊢ (fun v => handlePoint D (closedCore u, v)) w.2 = x
