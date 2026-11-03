@@ -1,0 +1,43 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/ActualLiteralPairComparison.lean:61:23: error: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented
+  ₕ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/ActualLiteralPairComparison.lean:50:94: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+hsub : ∀ (d : ℝ), IsCompact {x | g x ≤ d}
+hbottom : ∀ (x : P), g ((bottom ↑U) x) = f₀ x
+htop : ∀ (x : ↥U), g ((top ↑U) x) = f₁ x
+hreg : lowerBandRegularity F A
+n : ℕ
+hab : c - A.b < c - A.b / 4
+hdeepUpper : c - A.b ≤ c + A.b / 4
+hlowerUpper : c - A.b / 4 ≤ c + A.b / 4
+S : StrongSublevelRetraction g (c - A.b) (c - A.b / 4) ⋯
+eD : ↑(deepCut F A) ≃ₜ SublevelSpace g (c - A.b) := nestedCutSublevelHomeomorph F A (c - A.b) hdeepUpper
+eL : ↑(literalLowerCut F A) ≃ₜ SublevelSpace g (c - A.b / 4) :=
+  nestedCutSublevelHomeomorph F A (c - A.b / 4) hlowerUpper
+E : ↑(deepCut F A) ≃ sorry := sorry
+hforward : sorry
+⊢ Bijective ⇑(integralSingularHomologyMap n (singularPairRestriction (ContinuousMap.id ↑(upperCarrier F A)) ⋯))
+'Poincare4D.ActualOriginalCommonDeepPair.nestedCutSublevelHomeomorph' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalCommonDeepPair.actualLiteralRestriction_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalCommonDeepPair.actualDeepLiteralComparison_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
