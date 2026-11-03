@@ -1,0 +1,305 @@
+{
+  "task": "CX-THREE-HANDLE-NATIVE-BOUNDARY-CONSUMER-SPEC-20261104",
+  "status": "READ_ONLY_EXACT_NEXT_CONSUMERS_SPEC_COMPLETE",
+  "at": "2026-11-03T23:16:50.633998+00:00",
+  "compiler_run": false,
+  "proof_or_environment_edit": false,
+  "git_commit": false,
+  "models_launched": false,
+  "independent_compilation_claim": false,
+  "new_targets_frozen": false,
+  "new_targets_proved": false,
+  "source3_proof_commit": "d7add980873c2186983c3bcdc88afb2d6491fcf3",
+  "prior_source2_iso": "75f5630dda9b8bb91345c29bb9e5cb6f3b33285f",
+  "source2_normalization_raw": "674d2d0595387b4447df19e98d5625a26fdb2a63",
+  "actual_source3_parameter_api": {
+    "existing": "Poincare4D.ActualOriginalHandleBoundary.coreBoundarySphere : CoreSphere ≃ₜ coreBoundary",
+    "source3BoundaryParam_existing": false,
+    "proposed_alias_type": "C(CoreSphere,CoreDisk)",
+    "proposed_alias_formula": "fun z => (coreBoundarySphere z).val; physical vector definitionally z.val"
+  },
+  "design_parameter_declarations": "-- DESIGN ONLY: new aliases are to be frozen before a proof; not existing/proved here.\n-- Existing source3 API is coreBoundarySphere : CoreSphere ≃ₜ coreBoundary.\ndef source3BoundaryParam : C(CoreSphere,CoreDisk) :=\n  ⟨fun z => (coreBoundarySphere z).val,\n    continuous_subtype_val.comp coreBoundarySphere.continuous⟩\n\n-- Canonical equality cast only, analogous to the existing index2 cast.\ndef threeHandleIndexHomeomorph (k : ℕ) (h : k=3) :\n    StandardHandle 3 2 ≃ₜ StandardHandle k (5-k) := by\n  subst k\n  exact Homeomorph.refl _\n\ndef threeCellParameters (F : JointFamily U g f₀ f₁ u v N)\n    (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₃ : F.interior.k p.val=3) :\n    StandardHandle 3 2 ≃ₜ cellSpace F c (.inl p) :=\n  threeHandleIndexHomeomorph (F.interior.k p.val) h₃",
+  "consumers": [
+    {
+      "id": "SAME_CUT_THREE_BOUNDARY_LITERAL_RADIAL_HOMOTOPY",
+      "priority": 1,
+      "raw_type_design": "-- DESIGN raw type; no compilation/proof is claimed in this report.\n∀ (P : Type) [TopologicalSpace P] [ChartedSpace Euclidean4 P] [T2Space P]\n  (U : Opens P) (g : CappedCylinder (U:Set P) → ℝ)\n  (f₀ : P → ℝ) (f₁ : U → ℝ) (u v c ε : ℝ)\n  (N : Set (CappedCylinder (U:Set P)))\n  (F : JointFamily U g f₀ f₁ u v N)\n  (T : CutFamily F c ε) (hg : Continuous g)\n  (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₃ : F.interior.k p.val=3),\n  let D₃ := indexThreeChart (F.interior.D p.val) h₃\n  let alpha := Real.sqrt (T.δ / handleHeight D₃)\n  0<alpha ∧ alpha<1 ∧\n  ∃ (cutBoundary oldBoundary : C(CoreSphere,T.lowerSet)),\n    (∀z, (cutBoundary z).val = T.cellMap (.inl p)\n      (threeCellParameters F p h₃ (source3BoundaryParam z,closedCellCenter 2))) ∧\n    (∀z, (oldBoundary z).val = (actualAttaching D₃ z).val) ∧\n    (∀z, g (cutBoundary z).val=c-T.δ) ∧\n    (∀z, g (oldBoundary z).val=c-handleHeight D₃) ∧\n    ∃ gamma : C(unitInterval × CoreSphere,CoreDisk),\n      (∀s z, (gamma (s,z)).val =\n        ((1-(s:ℝ))*alpha+(s:ℝ)) • z.val) ∧\n      ∃ H : cutBoundary.Homotopy oldBoundary,\n        (∀s z, (H (s,z)).val=handleCore D₃ (gamma (s,z))) ∧\n        (∀s z, g (H (s,z)).val =\n          c-handleHeight D₃*((1-(s:ℝ))*alpha+(s:ℝ))^2)",
+      "new_names_are_proposed": true,
+      "compiled": false,
+      "proved": false,
+      "scope": "One fresh nonconflicting original3 normalized-boundary comparison module; SAME F/p/h3/T old chart and true literal lower, no desired incidence input.",
+      "supplier_ids": [
+        "S3_TARGET",
+        "S3_CLASS",
+        "S3_DIAGRAM",
+        "S3_CORE",
+        "CUT_FAMILY",
+        "CUT_CELL",
+        "CUT_PARAMETERS",
+        "RADIAL_FACTOR",
+        "INDEX_CAST"
+      ],
+      "proof_difficulties": [
+        "Handle all h3 index equality and p.property critical-value casts without changing chart/source",
+        "Derive alpha=sqrt(delta/height) actual core-only reparam formula from CutData with zero cocore/time",
+        "Prove positive radial interpolation remains in closed source disk and actual literal lower at every time",
+        "Keep canonical sphere parameter and orientation literally unchanged",
+        "Use actual lowerCopy/a coherence then existing LES naturality for actual normalized source3 class, not old carrier equality"
+      ]
+    },
+    {
+      "id": "SAME_NATIVE_ATTACHING_ACTUAL_GAP_FLOW_HOMOTOPY",
+      "priority": 2,
+      "raw_type_design": "-- DESIGN raw type; no coefficient/desired count/working-level pi1 input.\n∀ (P : Type) [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n  [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]\n  (U : Opens P) (g : CappedCylinder (U:Set P) → ℝ)\n  (hg : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g)\n  (a b : ℝ) (R : RegularBand U g a b) (c₃ : ℝ)\n  (D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g)\n  (h₃ : c₃-handleHeight D₃∈Icc a b)\n  (B : SmoothTransportFamily U g hg a b R) (t : ℝ) (ht : t∈Icc a b)\n  (L : ℝ) (hLold : c₃-handleHeight D₃≤L) (hLt : t≤L),\n  let Y := ({x : CappedCylinder (U:Set P) | g x≤L}:Set _)\n  ∃ (oldInY nativeInY : C(CoreSphere,Y)),\n    (∀z, (oldInY z).val=(actualAttaching D₃ z).val) ∧\n    (∀z, (nativeInY z).val=(originalAttachingFamily D₃ h₃ B t ht z).val) ∧\n    ∃ H : oldInY.Homotopy nativeInY,\n      (∀s z, (H (s,z)).val = B.dynamics.flow (actualAttaching D₃ z).val\n        ((s:ℝ)*((c₃-handleHeight D₃)-t))) ∧\n      (∀s z, g (H (s,z)).val =\n        (1-(s:ℝ))*(c₃-handleHeight D₃)+(s:ℝ)*t) ∧\n      (∀s z,\n        (((H (s,z)).val∈Set.range (bottom (U:Set P))) ↔\n          (actualAttaching D₃ z).val∈Set.range (bottom (U:Set P))) ∧\n        (((H (s,z)).val∈Set.range (top (U:Set P))) ↔\n          (actualAttaching D₃ z).val∈Set.range (top (U:Set P)))) ∧\n      integralSingularHomologyMap 2 oldInY integralCanonicalSphereClass =\n        integralSingularHomologyMap 2 nativeInY integralCanonicalSphereClass",
+      "new_names_are_proposed": true,
+      "compiled": false,
+      "proved": false,
+      "scope": "Actual SAME B flow and SAME original counted attaching map, tracks in true sublevel L, preserves end membership.",
+      "supplier_ids": [
+        "BAND_FAMILY",
+        "BAND_FLOW",
+        "BAND_LAWS",
+        "LEVEL_SPHERES",
+        "SOURCE_SPHERE",
+        "NATIVE_SPHERE",
+        "NATIVE_TARGET",
+        "NATIVE_CORE"
+      ],
+      "proof_difficulties": [
+        "Prove exact source-level equality of coreBoundary/cellSphereDiffeomorph/cellBoundary3Sphere parameters",
+        "Check actual intermediate levels lie in original regular band before applying value law",
+        "Use exact original B.apply_flow at final time and preserve SAME native maps/tubes/derivatives",
+        "Internally supply real band and working-cut inequality in original wrapper; no crossing of true critical value"
+      ]
+    }
+  ],
+  "same_critical_regular_band_obstruction": {
+    "status": "REAL_TYPE_GEOMETRY_OBSTRUCTION_TO_SHORTCUT",
+    "facts": [
+      "same c belt2 cut=c+R2^2/2>c",
+      "same c attaching3 cut=c-E3<c",
+      "closed interval containing both contains critical c, contradicts RegularBand native regularity"
+    ],
+    "consequence": "Use true different critical stages and real regular-gap/interstage transport; SAME critical normalized cross2 read is not original3to2 incidence."
+  },
+  "old_native_fields_to_preserve": [
+    "ONE kappa unit chosen before every original geometry",
+    "SAME P/U/g/hg, real regular band R, distinct independent c2/c3 and actual D2/D3",
+    "actual belt and attaching native cut memberships h2/h3; SAME smooth family B/t/ht",
+    "SAME tube opens O/Q, full band tube diffeomorphisms T/S and zero normal z3",
+    "SAME e and computed common mu unit; SAME actual small parallel displacement v",
+    "full f/k source and slice equalities, BOTH native derivative equalities",
+    "whole actual marked-arc derivative/native cooriented index identity",
+    "true meet transversality for all source pairs and complete finite pair set",
+    "complete internally bound source hit set hf",
+    "actual degree equals complete local sum and common mu times complete outward sum",
+    "full Gamma/tau regular-source presentation branch and its complete native signed sum",
+    "all actual isolated-zero/fderiv-invertibility/determinant/localdegree/chart-factor/local sign/native pointwise formulas"
+  ],
+  "cap_scope_note": "Native count raw has no cap/d0/a fields; external cap ledger is not implicitly transported by these source3 leaves.",
+  "genuine_downstream_gaps": [
+    "earlier2read to later3stage actual relative/sublevel transport with intervening cells accounted",
+    "true attaching3-vs-belt2 cellular comparison and native belt2-vs-attaching3 swap/units",
+    "actual global basis/coefficient zero-or-unit geometric normalization",
+    "working-level pi1 and labelled residual ledger",
+    "prescribed Whitney applicability/post-insertion preservation",
+    "DET/infiniteCasson/actual cancellation/SAME-W/original theorem"
+  ],
+  "source_pins": [
+    {
+      "id": "TASK",
+      "path": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-THREE-HANDLE-NATIVE-BOUNDARY-CONSUMER-SPEC-20261104/TASK.md",
+      "sha256": "77427184098767de5eb24f1099314268be792778bba47da27dbf01d464bafec8",
+      "last_source_commit": "",
+      "bytes": 985
+    },
+    {
+      "id": "S3_TARGET",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_handle_boundary/source/HandleBoundaryTarget.lean",
+      "sha256": "7adc3db6813bde861fdcb722cbb5a3f2a7fe5b3850095718359a5968dd373bd2",
+      "last_source_commit": "a97f9b195c37f7090b2b897f1b8377d507c72b3e",
+      "bytes": 6928
+    },
+    {
+      "id": "S3_CLASS",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_handle_boundary/source/SourceDiskClass.lean",
+      "sha256": "1dccbd23b7687130303107f84841ef93549e6b07383309c2f775d5a15fcfa778",
+      "last_source_commit": "0352c78538c46c407c36584f37ce1f93b9eed658",
+      "bytes": 2498
+    },
+    {
+      "id": "S3_DIAGRAM",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_handle_boundary/source/OriginalCoreBoundaryDiagram.lean",
+      "sha256": "2e49398a40859f86b4e3af97b8cd558ba662308d2d109573ed3dccef4c184a66",
+      "last_source_commit": "0352c78538c46c407c36584f37ce1f93b9eed658",
+      "bytes": 2787
+    },
+    {
+      "id": "S3_CORE",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_handle_boundary/source/OriginalHandleBoundaryCore.lean",
+      "sha256": "47bd9c5a485e4a61d25b4d9f9c31b56d115c327e9279b2b8712ca46809e21271",
+      "last_source_commit": "0352c78538c46c407c36584f37ce1f93b9eed658",
+      "bytes": 2361
+    },
+    {
+      "id": "S3_MAIN",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_handle_boundary/source/OriginalHandleBoundaryMain.lean",
+      "sha256": "cfe28f7176e44d3e5dcef669dde7ef309e298c064ec94f059b6cd477b6b5598f",
+      "last_source_commit": "0352c78538c46c407c36584f37ce1f93b9eed658",
+      "bytes": 2160
+    },
+    {
+      "id": "CUT_FAMILY",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataCutFamily.lean",
+      "sha256": "3330057e562d4c210f9c7b5518651362733e1d79c65ec359472c204e25df979a",
+      "last_source_commit": "1e353c1193fd5add1da9bf68fe1524775b6c29f0",
+      "bytes": 3963
+    },
+    {
+      "id": "CUT_CELL",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataCells.lean",
+      "sha256": "cc5f581abc71c5f5bea4720657f36fe68fe5a0c69d7365f613d7076bc7fbdff4",
+      "last_source_commit": "1e353c1193fd5add1da9bf68fe1524775b6c29f0",
+      "bytes": 6023
+    },
+    {
+      "id": "CUT_PARAMETERS",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/InteriorCommonCut.lean",
+      "sha256": "f1feb8dce94f70043cdc2be56d4604b4ce149acabcc85feb5d809c3c9a1eae3c",
+      "last_source_commit": "1e353c1193fd5add1da9bf68fe1524775b6c29f0",
+      "bytes": 3039
+    },
+    {
+      "id": "RADIAL_FACTOR",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/common_end_cut_producer/CommonCutParameters.lean",
+      "sha256": "313042c63cadf54dcb9fd90c5493409c4e273eebc9e8d8b63fb4d6398d927f38",
+      "last_source_commit": "f4ec49bc979b171d18194dfc205599b00dd5c783",
+      "bytes": 4474
+    },
+    {
+      "id": "INDEX_CAST",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_original_smooth_sphere_tubes/ActualOriginalSmoothSphereTubes.lean",
+      "sha256": "b2b858996ac6ae12ba5386377263bb46980736f0714b64e591186e16069fe7fb",
+      "last_source_commit": "2ec0582fb23aef4cf0437a267c886ff9baffceae",
+      "bytes": 7895
+    },
+    {
+      "id": "LEVEL_SPHERES",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_morse_level_spheres/ActualLevelSpheres.lean",
+      "sha256": "3199953f36908432e1e7332f541193cbafa354a08c22bd2415a70c2e8adcc883",
+      "last_source_commit": "ef4cb442216f3afce458c88bec5077d75cdc0c4f",
+      "bytes": 3481
+    },
+    {
+      "id": "SOURCE_SPHERE",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_smooth_morse_normal_products/CanonicalCellSphere.lean",
+      "sha256": "63052eb91ee5d28c9842022dd9e3ca61ca4867f46c83c96451f3cebc9396f7c3",
+      "last_source_commit": "5c48557a36dd9eb26311fcc00a5d3a8b8915f34d",
+      "bytes": 2741
+    },
+    {
+      "id": "BAND_FAMILY",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/ActualSmoothLevelTransport.lean",
+      "sha256": "74d0071584e130785a6a8a78c3e675aeba572b2ef57b6eadd62a5f7eeb67b8aa",
+      "last_source_commit": "2223bed1e7ec0ad0f6666571ae0c88d6c7c6f09d",
+      "bytes": 4714
+    },
+    {
+      "id": "BAND_FLOW",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/NativeSmoothRegularFlow.lean",
+      "sha256": "bc1a6fc39ecc1df14a3e88ecd300343649dc2e54554cf782807582ac3cbf377e",
+      "last_source_commit": "2223bed1e7ec0ad0f6666571ae0c88d6c7c6f09d",
+      "bytes": 4600
+    },
+    {
+      "id": "BAND_LAWS",
+      "path": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_regular_level_smooth_transport/SmoothLevelTransportLaws.lean",
+      "sha256": "c8b1edb8d24a282bbc8bf77aff8d82db5382b40ad7b038046d807b7ac5d9dc76",
+      "last_source_commit": "2223bed1e7ec0ad0f6666571ae0c88d6c7c6f09d",
+      "bytes": 4673
+    },
+    {
+      "id": "NATIVE_SPHERE",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_sphere_identification/source/OriginalSphereIdentificationTarget.lean",
+      "sha256": "8f7e7311b1b503cb002dcf3f3706ab22f9ca2fd824321f69f9c4e3aa3c17ba72",
+      "last_source_commit": "edc0a07b1293da7fce3097d441b37db33af1f24c",
+      "bytes": 5684
+    },
+    {
+      "id": "NATIVE_TARGET",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/OriginalBandNativeCountTarget.lean",
+      "sha256": "7737e68a31d9765d68c90a88455c1cc1f3c266049cf72ace79ec650f04c4d9f5",
+      "last_source_commit": "64af693884bdb0c7c4855802ce65ca26a1e5d3ff",
+      "bytes": 8074
+    },
+    {
+      "id": "NATIVE_CORE",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/OriginalBandNativeCountCore.lean",
+      "sha256": "8cc1bfd87b8693980dd2a74794589050c1bcdf448cc3afeee9aa9b789269e47c",
+      "last_source_commit": "b23633fcb9f9b11d02257b0f25374cadaee6770d",
+      "bytes": 6106
+    },
+    {
+      "id": "NATIVE_MAIN",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_outward_count/source/OriginalBandNativeCountMain.lean",
+      "sha256": "83a73159e6042c65cf8c8524921dc4bd8feaf2402eee90c570c682f0cfddec66",
+      "last_source_commit": "b23633fcb9f9b11d02257b0f25374cadaee6770d",
+      "bytes": 7905
+    },
+    {
+      "id": "READ_TARGET",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/CellularReadNormalizationTarget.lean",
+      "sha256": "e1fba571c638bcdec10178b980658a1b975c19eec9184a833b877b5e782f5db2",
+      "last_source_commit": "674d2d0595387b4447df19e98d5625a26fdb2a63",
+      "bytes": 9534
+    },
+    {
+      "id": "READ_MAIN",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/OriginalCellularReadNormalizationMain.lean",
+      "sha256": "7743631c0786fd496867df8adf9a76b4141aa2e640505b692cb9ee95bb0583ca",
+      "last_source_commit": "",
+      "bytes": 6383
+    },
+    {
+      "id": "DEEP_TARGET",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/CommonDeepPairTarget.lean",
+      "sha256": "d829954300a37ba4b2a15653f308bad2a519b6577b17cf102a30fc842ddea762",
+      "last_source_commit": "e75b3d47ddd3f7b8af392dcde5642378b00086f3",
+      "bytes": 7475
+    },
+    {
+      "id": "LOWER_HOMEOMORPH",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/ActualLowerTransportHomeomorph.lean",
+      "sha256": "d79f182c35be3f0b125ec6c7a53d3f92d2bd0a187e8c57a1a359dea6cc4d1fef",
+      "last_source_commit": "0cb81a7ba65e032b5a44096e1d17c72501853971",
+      "bytes": 4832
+    }
+  ],
+  "original_theorem_complete": false,
+  "normalization_author_audit": {
+    "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/AuditOriginalCellularReadNormalization-001.json",
+    "sha256": "b9d823f9255be635e39406356944cb1b42c5623c2d4e5460084478c24d7774b0",
+    "exit_code": 0,
+    "source_sha256": "c9a5113a7365cbd4fc934424e10079affc0400b84123559d77d85dba1a682d48",
+    "log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/AuditOriginalCellularReadNormalization-001.log",
+    "log_sha256": "6857fad22a3264a4fed261293d001f775f9b18ee04f99afe6c847316e9e727c0",
+    "not_independent_review": true
+  },
+  "exact_declaration_lines": {
+    "source3_coreBoundarySphere": 26,
+    "source3_coreFundamentalClass": 31,
+    "source3_actualCore_boundary_naturality": 39,
+    "source3_actual_original_core_boundary": 21,
+    "CutFamily_cellMap": 63,
+    "interiorParameters": 18,
+    "interiorParameters_value": 35,
+    "CutData_factor": 31,
+    "CutData_parameters": 56,
+    "indexThreeChart": 32,
+    "SmoothTransportFamily": 23,
+    "SmoothRegularFlow": 41,
+    "originalAttachingFamily": 46,
+    "originalBandNativeCountTarget": 33,
+    "originalBandNativeCountTarget_holds": 33
+  }
+}
