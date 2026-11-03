@@ -70,7 +70,48 @@ ownmods={m for _,m in cfg['owned']}
 selected=set(re.findall(r'^PROVIDER (\S+) ',log,re.M))-ownmods
 selected.update(cfg.get('extra_providers',[]))
 provider_legacy_limits=[]
+def frozen_review_binding(m):
+ """Bind a selected old provider by its actual frozen fresh-build evidence schema."""
+ spec=cfg['frozen_review_providers'][m]
+ root=pathlib.Path(spec['root']);review=root/spec['review_directory']
+ freeze=review/'REVIEW_FREEZE.json'
+ assert sha(freeze)==spec['freeze_sha256']
+ git_pin(freeze,spec['freeze_commit'])
+ frozen=json.loads(freeze.read_text())
+ evidence={}
+ for rel in ['evidence/runs.json','evidence/verification.json','evidence/fresh-object-hashes.json',
+             'evidence/hashes-before.json','evidence/hashes-after.json','evidence/environment.json',
+             'evidence/'+m+'.log','verify.py']:
+  p=review/rel;key=str(p.relative_to(root))
+  assert key in frozen and sha(p)==frozen[key],('changed frozen peer evidence',m,rel)
+  evidence[rel]={'path':str(p),'sha256':sha(p)}
+ verification=json.loads((review/'evidence/verification.json').read_text())
+ assert verification['pass'] and verification['independent_review']
+ assert verification['new_target_objects_rebuilt_from_absent'] and not verification['new_target_fallbacks']
+ sr=verification['source_order'][m];src=root/sr;sh=sha(src)
+ assert verification['sources'][sr]==sh
+ before=json.loads((review/'evidence/hashes-before.json').read_text())
+ after=json.loads((review/'evidence/hashes-after.json').read_text())
+ assert before[sr]==after[sr]==sh
+ obj=first(m);oh=sha(obj)
+ fresh=json.loads((review/'evidence/fresh-object-hashes.json').read_text())
+ assert fresh[str(obj.relative_to(root))]==oh
+ runs=json.loads((review/'evidence/runs.json').read_text())
+ run=next(x for x in runs if x['stage']==m)
+ assert run['exit_code']==run['warnings']==run['diagnostic_bytes']==0
+ cmd=run['command'];assert str(src) in cmd and cmd[cmd.index('-o')+1]==str(obj)
+ assert cmd[0]==env['lean'] and not (review/('evidence/'+m+'.log')).read_bytes()
+ current=pathlib.Path(spec['current_source'])
+ assert sha(current)==sh
+ return {'module':m,'source':str(current),'source_sha256':sh,'source_git_commit':git_pin(current),
+  'historically_compiled_source':str(src),'historical_source_git_commit':git_pin(src),
+  'first_object':str(obj),'object_sha256':oh,'provider_not_rebuilt':True,
+  'binding_kind':'EXACT_FROZEN_INDEPENDENT_FRESH_BUILD_WITH_SOURCE_BEFORE_AFTER_AND_FRESH_OBJECT_HASH',
+  'review_freeze':str(freeze),'review_freeze_sha256':sha(freeze),'review_freeze_commit':spec['freeze_commit'],
+  'evidence':evidence,'historical_successful_command':cmd,
+  'boundary':'Selected provider genuinely source/object/log bound by old independent review. This is not a fresh provider rebuild or an independent review of the present six-module candidate.'}
 def parent_binding(m):
+ if m in cfg.get('frozen_review_providers',{}):return frozen_review_binding(m)
  try:return bind(m)
  except AssertionError as exc:
   msg=exc.args[0]
