@@ -1,3 +1,8 @@
+# Historical partial snapshot — superseded
+
+The below partial snapshot was true at its recorded commit, and is retained as history. Current relative-read isomorphism is actually proved; see REPORT.md and VERIFICATION.json. This does not complete the original Poincare theorem.
+
+---
 # Actual same-source2core relative read: in progress
 
 Exact raw 96eaa2d5678059f272c1b8eb6aad66e58cd1d785 frozen before supplier. Actual source2core (u,0) and genuine integral pair map defined. TwoCoreRelativeReadTarget002 and SourceCoreReadGeometry002 compiledZERO; source/object/snapshot/log/driver bytes checked; printed axioms only standard3. Three genuine geometry leaves are now proved: full interior formula, infinity iff exact source boundary, complete finite fibres singleton actual original source points. This supplies the unique-origin and finite-chart inputs for the actual local homology argument.
