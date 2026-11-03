@@ -1,3 +1,13 @@
+# ACTIVE current exact proof — 2026-11-04
+
+User full original goalACTIVE, theoremUNPROVED. Read integration/coord/resumptions/20261103-return2/CURRENT.md. Root exclusive actual_original_two_core_relative_read. Exactraw96eaa2d5678059f272c1b8eb6aad66e58cd1d785 and SAME source-core finite-chart/boundary/complete-fibre geometry compiled; true relative read iso still UNPROVED. Next actual punctured CLOSED2disk radial homotopy/localizer square. Prior original3handle boundary and actual2handle carrier read source-bound/source-integrated with scoped independent source semantics PASS, no fresh independent library rebuild. No pending external author/CLI to wait for. Preserve allWIP/history/checkpoints/locks/counters/attribution/aliases/finiteguards. Legacyqueues/appheartbeat/Engine remainHELD/PAUSED/disabled; active foreground goal only. Historical instructions below do not fix old scopes or restart old queues.
+
+---
+# ACTIVE current root scope — 2026-11-04
+
+Current user goalACTIVE; original full4D TOPOLOGICAL Poincare UNPROVED. Read integration/coord/resumptions/20261103-return2/CURRENT.md. Root current exclusive scope codex-desk/research/git_codex/actual_original_two_core_relative_read, exact SAME source2core true integral pair-read isomorphism; raw official compile actually started, producer not proved. Previous actual3handle boundary and true2handle carrier collapse source-bound/committed/source-integrated, separate scoped independent source semantics PASS; no fresh independent whole-library compile. Preserve all immutable checkpoints, WIP/history/locks/counters/attribution/aliases/240s8GiB8M guards. Oldexternalqueue/heartbeat/Engine not revived, no account/payment/security/API changes. Fresh exact nonconflicting internal work only. Historical scopes/statuses below do not override CURRENT.
+
+---
 # ACTIVE explicit human goal resumption — 2026-11-03 (after freeze)
 
 The user explicitly reactivated the full original theorem goal and requested continuation. Immutable checkpoint20261103-frozen stays unchanged. Current source of truth coord/resumptions/20261103-return2/CURRENT.md and RESUME.json. Root resumes exact original handle-boundary candidate0352c7853, exclusive codex-desk/actual_original_handle_boundary. Fresh nonconflicting read-only original-consumer specification/major source review may be delegated with exact contract; no duplicate proof writer. Old external queues, app heartbeat and Engine remain paused/disabled, no automatic revival or provider/account/payment/API/security fallback. Preserve allWIP/history/leases/counters/aliases/finite240s8GiB8M guards. Original theoremUNPROVED; new independent semantic review remains pending. Historical freeze/ACTIVE entries below do not override this new human instruction.
