@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualOpenHandleChart.lean:14:8: error: typeclass instance problem is stuck
+  TopologicalSpace ?m.10
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualOpenHandleChart.lean:22:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalTwoHandleCollapse.interiorHandle_above_lower`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualOpenHandleChart.lean:55:20: error: unexpected identifier; expected '⟩'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualOpenHandleChart.lean:55:6: error: typeclass instance problem is stuck
+  PartialOrder ?m.164
+
+Note: Lean will not try to resolve this typeclass instance problem because the type argument to `PartialOrder` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.
+
+Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_handle_collapse/source/ActualOpenHandleChart.lean:47:2: error: unsolved goals
+case inr
+H X : Type
+inst✝³ : TopologicalSpace H
+inst✝² : TopologicalSpace X
+inst✝¹ : T2Space X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+g : X → ℝ
+c : ℝ
+D : MorseChart 5 2 ⋯ c I g
+hg : Continuous[inst✝², _] g
+y : ↥(carrierOpen D hg)
+hy : c - handleHeight D < g ↑↑y
+p : StandardHandle 2 (5 - 2)
+hp : closedHandle D p = ↑↑y
+hnot : ‖↑p.1‖ ≠ 1
+hle : ‖↑p.1‖ ≤ 1
+u : ↑OpenCore := ⟨↑p.1, ⋯⟩
+⊢ ∃ a, physicalOpenPoint D hg a = y
