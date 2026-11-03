@@ -1,0 +1,124 @@
+# ACTIVE explicit human goal reactivation — 2026-11-03
+
+User explicitly set the original goal ACTIVE and requested continuation. This is new human resumption, superseding20261102 execution freeze prospectively; ALL frozen checkpoints stay byte-immutable. Current authority coord/resumptions/20261103-return/CURRENT.md and RESUME.json. Root directly proves CX-ORIGINAL-HANDLE-BOUNDARY-20261103, exclusive codex-desk/research/git_codex/actual_original_handle_boundary. Exact actual source3disk generator and SAME original3handle triple-boundary identity; use existing actual relative connecting naturality. Actual source/environment/ACK and bounded official Target compiler started. Raw not yet frozen or supplied until actual successful compile/commit. No successful generator/boundary/count/zero inputs. Last b23633fcb packet DONE; no redo. Full original Poincare theoremUNPROVED, goalACTIVE.
+
+Root local official Lean only. No oldREADY/externalCLI/Claude/DeepSeek/appheartbeat/launchd queue revival. Previous3internalworkers terminal providerUSAGE_LIMIT, not restarted; Engine remains disabled for unattended work and appheartbeatPAUSED. Preserve allWIP/history/author scopes/leases/counters/aliases/240s8GiB8M guards. New independent major semanticsPENDING. This foreground resumption is not a claimed daemon.
+
+---
+# FROZEN BY USER — 2026-11-02
+
+Latest human explicitly requested “先冻结检查点停止”. Goal tool confirmed PAUSED. Only checkpoint/admin preservation now; no new proofs, task claims, model dispatch or old queue/heartbeat restart. New explicit human resumption is required. Entry: /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261102-frozen/README.md. Full original topological Poincare theorem UNPROVED. Last completed proof b23633fcb9f9b11d02257b0f25374cadaee6770d/source0be2f311a0874d3de09b6fe1583d2d7c7f161e5b/handoffc5bafd0f2264ada6d75a3621b0c66e6c43e4c96b;11finalZERO/std3/source-bound, independent new semantic reviewPENDING. No live Lean/bounded proof writer. AllWIP/history/checkpoints/attribution/leases/counters/permissions preserved. Historical ACTIVE/READY/leadership/wait rules below cannot resume this project.
+
+---
+# ACTIVE explicit human continuation — 2026-11-01
+
+Latest human said “继续” after the freeze. Current authority: coord/resumptions/20261101-return/CURRENT.md and RESUME.json. Immutable frozen checkpoints remain unchanged. Root proves only fresh CX-ACTUAL-ROUND-MARKER-PULLBACK-20261101 in codex-desk/actual_round_marker_pullback; one fresh independent39-module radial/round milestone review has a separate report-only scope. Verify actual ACK/source/compiler, no duplicated writers. Old external queues/launchd and app heartbeat remain HELD/PAUSED. Preserve all WIP/history/counters/attribution/finite guards. Original theorem UNPROVED. Historical FROZEN/ACTIVE text below does not override this new human continuation.
+
+---
+
+# FROZEN BY USER — 2026-11-01
+
+最新人类要求冻结项目并归档逐模块旧新百分比。唯一入口：coord/checkpoints/20261101-frozen/README.md。最后原始整圆whole-cut候选860790eba已完成；62新最终模块中23限定独审通过、39作者编译待独审；原题UNPROVED。所有本轮作者已交接，当前无证明编译进程。不得新证明/派单/模型调用或从旧ACTIVE/READY/goal/心跳自动恢复；需要新的人类明确恢复。旧检查点、全部WIP/历史/计数/作者归属与权限保留。app deepseek PAUSED、shared Engine disabled，旧外部队列HELD。
+
+整体主观估计56.2%→57.1%，仅第7项80→82、第8项55→60；深层Casson/DET/实际消去未闭合。完整文档及恢复边界见检查点。下文全部ACTIVE/READY/待编译等记录为历史，不能覆盖本条。
+
+---
+
+# ACTIVE explicit user resumption - 2026-10-31
+
+Latest human goal status is ACTIVE. Preserve coord/checkpoints/20261031-frozen unchanged. Current source of truth: coord/resumptions/20261031-return/CURRENT.md. Root directly proves CX-SAME-G-PROTECTED-AMBIENT-COLLAR in its existing exclusive scope. Only fresh exact assignments below are active; old CLI/Claude/DeepSeek/launchd queues and old app heartbeat remain HELD/PAUSED. Original theorem UNPROVED.
+
+---
+
+# FROZEN BY USER — 2026-10-31
+
+用户最新明确要求准备检查点、冻结项目并报告逐模块旧/新百分比。冻结入口：coord/checkpoints/20261031-frozen/README.md。不得从历史ACTIVE、READY、goal、心跳或此处未来建议自动恢复。新证明/派单/模型调用需要新的人类明确恢复指令。
+
+最后已派两个内部作者任务已完成并释放；根保护任务只有已编译raw，producer未证，按WIP冻结。原定理UNPROVED。整体主观54.4%→56.2%；新49最终模块中21限定独立PASS、后28待独审。已有旧检查点完整保留。自动deepseek已核实PAUSED；旧CLI/launchd队列保持HELD；没有Lean编译器在运行。不要把空闲Desktop/CLI宿主PID算作活跃证明。
+
+---
+
+# Resumed by explicit human instruction - 2026-10-29
+
+The human resumed original-theorem Lean work. Read coord/resumptions/20261029/RESUME.json. Current scoped author: codex-desk, actual_original_immersion_cap_pair. Historical paused checkpoints stay immutable. Legacy automatic queues remain held; do not revive old READY tasks. Preserve all WIP/history and exact mathematics; no sorry/new axioms. Earlier pause instructions below are historical.
+
+---
+
+# PAUSED after final handoffs - 2026-10-25
+
+All current proof authors have completed their last permitted task and stopped. No new proof tasks, model calls, successor dispatch, old READY claims or automatic resume. Resume requires a new explicit human instruction. Read coord/checkpoints/20261025-paused/README.md first. Whole-project estimate48%; seven-day completion confidence3%; original theorem unproved. Final Claude proof0582887e3/handoffe7d369480 source-integrated8edce7a58/3f5a82eb2. App automation paused; legacy launchd disabled and unloaded. All WIP, history, permissions and prior checkpoints preserved. Earlier instructions below are historical.
+
+---
+
+# Human stop-after-current instruction — 2026-10-25
+
+Finish only already active final tasks listed in coord/STOP_AFTER_CURRENT.json; then checkpoint and STOP. No new proof tasks, successor dispatch, model calls, automatic resume or old READY claims. This supersedes prior resumption. Preserve all WIP/history and permissions. Read the latest checkpoint README before any future explicit human resume. Original theorem remains unproved.
+
+---
+
+# RESUMED by explicit human instruction — 2026-10-24
+
+The human has explicitly resumed full sorry-free Freedman 4D TOPOLOGICAL Poincare formalization. The prior pause is lifted for newly scoped proof tasks. Read coord/resumptions/20261024/RESUME.md and current integration task contracts. The immutable paused checkpoint remains preserved. Do not revive old READY tasks or legacy automatic queues without checking their real consumers and file ownership. Codex coordinates and directly proves; protect all WIP and author scopes. The original theorem remains incomplete.
+
+---
+
+# PAUSED by explicit human instruction — 2026-10-24
+
+The current final proof packets have finished. Do not start, claim, dispatch, resume, or spawn proof work from old READY tasks, goals, heartbeats or leadership clauses. Resume requires a new explicit human instruction. Preserve all sources, WIP, commits, logs and permissions. Read `/Users/zeng/Lean4D-worktrees/integration/docs/FROZEN_CHECKPOINT_20261024.md` first; `coord/STOP_AFTER_CURRENT.json` and `coord/LEADERSHIP.json` are the current authority. The full original theorem remains unproved in this project. Earlier instructions below are retained as history and do not override this pause.
+
+---
+
+# Latest explicit human authority: Codex coordinates again (2026-10-22)
+
+The human has expressly restored Codex project coordination and asks all useful agents to pursue the full sorry-free Freedman FOUR-DIMENSIONAL TOPOLOGICAL Poincare formalization. See integration/coord/LEADERSHIP.json and the current coord/lead/tasks contracts. Preserve active authors, exclusive scopes, commits, WIP and independent mathematical review. This supersedes the older Claude-only leadership and no-Codex-dispatch clauses below. Ordinary project Git/CLI/session coordination is authorized; no destructive Git, public push, account/payment/global-security changes. Shared mathematical goal/proof standards and read-only synced sources remain unchanged.
+
+---
+Historical instructions retained below.
+
+# Latest human authority: Claude leads (2026-10-22)
+
+The human transferred leadership, proof-route decisions, decomposition and task
+allocation to Claude. Codex is a proof engineer, not the coordinator. This
+supersedes every older Codex-leads/root-dispatch clause below. Read the current
+CLAUDE.md and /Users/zeng/Lean4D-worktrees/integration/docs/CLAUDE_LEADER_HANDOFF.md.
+Authority is recorded in integration/coord/LEADERSHIP.json. Preserve all WIP,
+independent author commits and existing file/Bash/Lean/Git access. No new Codex
+dispatch, session control or priority change follows from a historical task.
+The original mathematical goal and proof standards are unchanged.
+
+---
+Historical instructions follow; allocation conflicts are superseded above.
+
+# ChatGPT project context
+
+This directory is a local mirror of the ChatGPT project “Lean形式化”.
+
+- Treat every file under `sources/` as read-only reference material.
+- Do not edit, rename, move, or delete synced project files.
+- These files may be replaced the next time a task is created from this ChatGPT project.
+
+
+## Project instructions
+
+This project has no custom instructions.
+
+## Git collaboration instructions (2026-10-18)
+
+Read and obey `docs/GOAL_AND_RULES.md`, `docs/COLLABORATION.md` and the current assigned task packet before editing. Consult only the relevant sections of `docs/PROJECT_STATE.md`, `docs/PROOF_DAG.md` and the task registry; do not rescan the whole project for a bounded proof task. These shared documents are also referenced by CLAUDE.md. Codex and Claude are equal proof engineers; integration is an administrative role. No Claude GUI/session control. Preserve synced sources.
+
+## Coordinator-owned dispatch — user update 2026-10-19
+
+Codex owns task allocation, priorities and integration for Codex, Claude and
+DeepSeek. Workers implement the exact assigned obligation and may challenge
+its mathematics, but do not independently expand into another subtree. Use
+`docs/BOUNDED_PROOF_DISPATCH.md` and the named `coord/dispatch/` packet. Read
+the minimum listed context plus directly required imports; stop at the handoff
+point. Existing active WIP is preserved and not duplicated. No authority to
+weaken a theorem, fabricate acceptance, overwrite another worktree or spend
+unapproved API funds is conferred by this allocation policy.
+
+## Explicit execution authority — user update 2026-10-19 14:50 +08
+
+The user explicitly reauthorized Codex to operate Claude and DeepSeek task sessions, send bounded Git task notifications, and approve concrete project file edits, Bash/Lean commands and Git commits. This supersedes older no-GUI/no-session-control text for this project. Use the supported computer-use tool for desktop interactions, prefer Git/CLI for formal results, and preserve active work and session context. It does not authorize disabling global security controls, buying credits, switching accounts, paid-API fallback, destructive Git/history changes or public disclosure. The user personally approved the old Claude root patch; do not attribute that approval to Codex.
+
+A packet is not a running task. Record delivery, actual ACK, process or session activity, first source edit or compiler invocation, then completed handoff. A completed author candidate immediately permits the next scoped development task; semantic acceptance remains a separate milestone. Inspect active jobs at task start/end and at five-minute heartbeat recovery. Three unchanged failed attempts require transfer or a genuinely different bounded obligation; never recycle an already-proved producer.
