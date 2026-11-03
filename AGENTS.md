@@ -1,3 +1,8 @@
+# PROJECT FROZEN BY USER — 2026-11-04
+
+Latest explicit human stop has priority over all historical ACTIVE/READY/goal/heartbeat and conditional leadership instructions below. Goal PAUSED confirmed. No new proof edits, compilations, task claims, dispatch or model calls. Resume requires a NEW explicit human request. Read /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261104-frozen/README.md. All source/WIP/history/attribution/locks/counters/permissions preserved. Last actual selected-cell packet 3cc51bd682266590bfe8cf24725f740a8106b3b9 is compiled/source-bound with independent scoped source-semantics PASS; not a fresh independent build. Original 4D topological Poincare theorem UNPROVED. Existing queues HELD, heartbeat PAUSED, Engine disabled. No automatic next task.
+
+---
 # ACTIVE current exact proof — 2026-11-04
 
 User full original goalACTIVE, theoremUNPROVED. Read integration/coord/resumptions/20261103-return2/CURRENT.md. Root exclusive actual_original_two_core_relative_read. Exactraw96eaa2d5678059f272c1b8eb6aad66e58cd1d785 and SAME source-core finite-chart/boundary/complete-fibre geometry compiled; true relative read iso still UNPROVED. Next actual punctured CLOSED2disk radial homotopy/localizer square. Prior original3handle boundary and actual2handle carrier read source-bound/source-integrated with scoped independent source semantics PASS, no fresh independent library rebuild. No pending external author/CLI to wait for. Preserve allWIP/history/checkpoints/locks/counters/attribution/aliases/finiteguards. Legacyqueues/appheartbeat/Engine remainHELD/PAUSED/disabled; active foreground goal only. Historical instructions below do not fix old scopes or restart old queues.

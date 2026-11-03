@@ -1,0 +1,3 @@
+# Independent actual relative-read semantic milestone review
+
+Read all9 final current source files actual_original_two_core_relative_read, exact raw96eaa2d5 and inherited actual carrier. Check true integral map, SAME source2core originalg/D, complete finite chart/fibre, punctured CLOSED disk radial homotopies (radii0<r≤1), source LES/target contractible-subspace localizers, actual neighborhood open-embedding local homology and actual commuting square. No successful homology/basis/zero or replaced map inputs. Report-only review_actual_original_two_core_relative_read_20261104; no compiles/other edits/commits/models. No full original basis/cellular normalization/Whitney zero claim; fresh independent Lean rebuild not performed. Root allowned gate and sourcebinding separate.

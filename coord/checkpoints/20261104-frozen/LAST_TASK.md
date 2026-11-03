@@ -1,0 +1,12 @@
+# 最后完成结果与证据
+
+本次停止后仅核实已经结束的编译、源码绑定、报告及Git归档，没有续写Lean或启动编译/模型。
+
+1. 原始3柄真实connecting边界：proof d7add980873c2186983c3bcdc88afb2d6491fcf3 / source 8b73d5bae990784f01cffdcd03db9589ade96829。六模块、std3与源绑定、限定六源语义PASS；旧0352c7853待核验快照已被后续证据补齐，旧检查点保持原样。
+2. 原始2柄真实carrier读数：proof fe2a3e6fbe2a5f12d452469f78eb6bf8e6910516 / source e2118642b3eb0b02f5e7a1b698bfc5a02e55885e。五最终ZERO、ALL45、closure36382、15suppliers。
+3. 同一source2core真实相对同调读数同构：proof 75f5630dda9b8bb91345c29bb9e5cb6f3b33285f / source a36822e6ba6fc68aebeb1acb29da3e899044ee6f / handoff 4943d294175da3d5cfb18d6c2a4e0e16ee7c9092。九最终ZERO、ALL110/private7/generated48/closure46775/27suppliers/2raw+2literal/std3。实际闭盘穿孔径向同伦、双方localizer及真pair map交换方块；不是全原始上层basis。
+4. 完整原始指定胞腔压缩：proof 3cc51bd682266590bfe8cf24725f740a8106b3b9 / source ff8615ab77fbd2c12b4c0eac8e1eb983bd58e7d1 / handoff 858e45b583ea57d134b96ceeea91085680326f8d / handoff integration 5300880f87f42df5efd2b45ea40ed7e3d7666a4d。七最终ZERO、ALL59/private0/generated13/closure29392/29suppliers/2raw+2literal/std3。完整原下层和所有其他整胞腔被压掉；同一指定胞腔重参数与整闭cocore保留。12次编译、4次普通失败、0超限；失败及旧warning记录全部保留。
+
+第4项SOURCE核验：research/git_codex/actual_original_selected_cell_collapse/VERIFICATION.json。独立语义报告：research/git_codex/review_actual_original_selected_cell_collapse_20261104/REPORT.md，review d61337c23a46009d7fb2234ff629038b62cd17e2 / source d73ca5456b9eba8a2944843bb66c2f70f68c6c24。这是独立七源语义审查，不是新鲜独立Lean重编。各项作者编译、源集成、语义审查不可混称。
+
+完整原始4D拓扑庞加莱定理仍未完成；没有宣称无条件终端同胚或所有深输入已消去。
