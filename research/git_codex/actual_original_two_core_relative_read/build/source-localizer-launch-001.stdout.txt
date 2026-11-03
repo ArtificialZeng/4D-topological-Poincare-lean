@@ -1,0 +1,23 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/SourceReadLocalizer.lean:47:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralRelativeConnecting 1 sourcePuncturedDisk ∘ₗ
+    integralRelativeHomologyMap (1 + 1) (ContinuousMap.id (ClosedCell 2)) sourceBoundary_subset_punctured
+in the target expression
+  Bijective ⇑(integralRelativeConnecting 1 sourcePuncturedDisk ∘ₗ sourceLocalization)
+
+E : ↑(integralSingularHomology 1 ↑sourceBoundary) ≃ₗ[ℤ] ↑(integralSingularHomology 1 ↑sourcePuncturedDisk) :=
+  integralSingularHomologyHomotopyEquiv 1 puncturedClosedDiskBoundaryHomotopyEquiv
+EA : ↑(integralRelativeHomology (1 + 1) sourceBoundary) ≃ₗ[ℤ] ↑(integralSingularHomology 1 ↑sourceBoundary) :=
+  integralRelativeConnectingEquivOfContractible 1 ⋯ sourceBoundary
+EB : ↑(integralRelativeHomology (1 + 1) sourcePuncturedDisk) ≃ₗ[ℤ] ↑(integralSingularHomology 1 ↑sourcePuncturedDisk) :=
+  integralRelativeConnectingEquivOfContractible 1 ⋯ sourcePuncturedDisk
+hr : singularPairRestriction (ContinuousMap.id (ClosedCell 2)) sourceBoundary_subset_punctured = boundaryIntoPunctured
+hn :
+  integralSingularHomologyMap 1 boundaryIntoPunctured ∘ₗ integralRelativeConnecting 1 sourceBoundary =
+    integralRelativeConnecting 1 sourcePuncturedDisk ∘ₗ
+      integralRelativeHomologyMap (1 + 1) (ContinuousMap.id (ClosedCell 2)) sourceBoundary_subset_punctured
+⊢ Bijective ⇑(integralRelativeConnecting 1 sourcePuncturedDisk ∘ₗ sourceLocalization)
+'Poincare4D.ActualOriginalTwoCoreRelativeRead.sourceLocalization_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/SourceReadLocalizer-001.json

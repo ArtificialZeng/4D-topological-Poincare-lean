@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/TwoCoreRelativeReadCore.lean:22:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integralRelativeHomologyMap ?n ?g ?hg ∘ₗ integralRelativeHomologyMap ?n ?f ?hf
+in the target expression
+  integralRelativeHomologyMap 2 (ContinuousMap.id (OnePoint ↑ActualOriginalTwoHandleCollapse.OpenCore))
+        targetPoint_subset_punctured ∘ₗ
+      integralRelativeHomologyMap 2 (sourceCoreRead D hg) ⋯ =
+    integralRelativeHomologyMap 2 (sourceCoreRead D hg) ⋯ ∘ₗ
+      integralRelativeHomologyMap 2 (ContinuousMap.id (ClosedCell 2)) sourceBoundary_subset_punctured
+
+H X : Type
+inst✝³ : TopologicalSpace H
+inst✝² : TopologicalSpace X
+inst✝¹ : T2Space X
+inst✝ : ChartedSpace H X
+I : ModelWithCorners ℝ (MorseModel 5) H
+g : X → ℝ
+c : ℝ
+D : MorseChart 5 2 ⋯ c I g
+hg : Continuous[inst✝², _] g
+⊢ integralRelativeHomologyMap 2 (ContinuousMap.id (OnePoint ↑ActualOriginalTwoHandleCollapse.OpenCore))
+        targetPoint_subset_punctured ∘ₗ
+      integralRelativeHomologyMap 2 (sourceCoreRead D hg) ⋯ =
+    integralRelativeHomologyMap 2 (sourceCoreRead D hg) ⋯ ∘ₗ
+      integralRelativeHomologyMap 2 (ContinuousMap.id (ClosedCell 2)) sourceBoundary_subset_punctured
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    targetPoint_subset_punctured
+  has type
+    targetPoint ⊆ targetPunctured
+  but is expected to have type
+    MapsTo (⇑(ContinuousMap.id (OnePoint ↑ActualOriginalTwoHandleCollapse.OpenCore))) targetPoint targetPunctured
+  in the application
+    integralRelativeHomologyMap 2 (ContinuousMap.id (OnePoint ↑ActualOriginalTwoHandleCollapse.OpenCore))
+      targetPoint_subset_punctured
+'Poincare4D.ActualOriginalTwoCoreRelativeRead.sourceCoreRelativeRead_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadCore-001.json
