@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/RelativeImageZero.lean:24:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?m.102 ≫ 0
+in the target expression
+  integralSingularChainMap f ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B)) =
+    cokernel.π (integralSingularChainMap (singularSubspaceInclusion A)) ≫ 0
+
+X Y : Type u
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+f : C(X, Y)
+A : Set X
+B : Set Y
+hf : MapsTo (⇑f) A B
+hall : ∀ (x : X), f x ∈ B
+fB : C(X, ↑B) := { toFun := fun x => ⟨f x, ⋯⟩, continuous_toFun := ⋯ }
+hfactor : (singularSubspaceInclusion B).comp fB = f
+⊢ integralSingularChainMap f ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B)) =
+    cokernel.π (integralSingularChainMap (singularSubspaceInclusion A)) ≫ 0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    integralSingularChainMap f ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B))
+  has type
+    @Quiver.Hom (ChainComplex (ModuleCat ℤ) ℕ) HomologicalComplex.instCategory.toQuiver (integralSingularChains X)
+      (cokernel (integralSingularChainMap (singularSubspaceInclusion B)))
+  but is expected to have type
+    @Quiver.Hom (ChainComplex (ModuleCat ℤ) ℕ) HomologicalComplex.instCategory.toQuiver (integralSingularChains X)
+      (integralRelativeChains B)
+  in the application
+    Eq (integralSingularChainMap f ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B)))
