@@ -1,0 +1,15 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/RelativeImageZero.lean:24:33: error(lean.unknownIdentifier): Unknown constant `CategoryTheory.Category.comp_zero`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/RelativeImageZero.lean:17:39: error: unsolved goals
+X Y : Type u
+inst✝¹ : TopologicalSpace X
+inst✝ : TopologicalSpace Y
+f : C(X, Y)
+A : Set X
+B : Set Y
+hf : MapsTo (⇑f) A B
+hall : ∀ (x : X), f x ∈ B
+fB : C(X, ↑B) := { toFun := fun x => ⟨f x, ⋯⟩, continuous_toFun := ⋯ }
+hfactor : (singularSubspaceInclusion B).comp fB = f
+⊢ integralSingularChainMap f ≫ cokernel.π (integralSingularChainMap (singularSubspaceInclusion B)) =
+    cokernel.π (integralSingularChainMap (singularSubspaceInclusion A)) ≫ 0
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/RelativeImageZero-001.json

@@ -1,0 +1,28 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualCrossCellRead.lean:65:65: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+C : ReadGeometry F A a
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+q : InteriorAt c
+hᵩ : F.interior.k ↑q = 2
+K : MarkedSourceCore F A a q hᵩ
+hR : MapsTo (⇑(actualUpperSelectedRead A.cut a p h₂ ⋯)) (transportedLowerCut F A a) targetPoint
+z : ↑(integralRelativeHomology 2 sourceBoundary)
+⊢ (integralRelativeHomologyMap 2 (actualUpperSelectedRead A.cut a p h₂ ⋯) hR)
+      ((integralRelativeHomologyMap 2 K.map ⋯) z) =
+    (integralRelativeHomologyMap 2 (actualUpperSelectedRead A.cut a p h₂ ⋯) hR ∘ₗ integralRelativeHomologyMap 2 K.map ⋯)
+      z
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualCrossCellRead-001.json

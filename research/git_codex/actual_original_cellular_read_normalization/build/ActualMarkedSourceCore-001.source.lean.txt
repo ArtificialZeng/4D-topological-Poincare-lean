@@ -1,0 +1,102 @@
+import CellularReadNormalizationTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+
+namespace Poincare4D.ActualOriginalCellularReadNormalization
+
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Handle
+open ProperCobordism ProperJointHandles AllStrataCommonCut ActualJointRoundingContract
+open ActualOriginalUpperSelectedRead ActualOriginalSelectedCellCollapse
+open ActualOriginalCommonDeepPair ActualOriginalTwoCoreRelativeRead
+attribute [local instance] CappedBoundary.cappedChartedSpace
+  TopologicalSpace.Opens.instChartedSpace
+
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+  {U : Opens P} {g : CappedCylinder (U : Set P) → ℝ}
+  {f₀ : P → ℝ} {f₁ : U → ℝ} {u v c ρ : ℝ}
+  {N : Set (CappedCylinder (U : Set P))}
+
+/-- The entire SAME original closed source core, with the exact transported
+selected-cell point formula. Continuity comes from the actual physical cell
+and the actual union-to-adjunction inverse, not an assigned quotient read. -/
+def actualSourceCoreMap [T2Space P]
+    (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)
+    (a : A.cut.adjunction ≃ₜ upperCarrier F A) (hg : Continuous g)
+    (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₂ : F.interior.k p.val=2) :
+    C(ClosedCell 2,upperCarrier F A) := by
+  refine ⟨fun q => upperSelectedPoint A.cut a p h₂ (q,⟨0,by simp⟩), ?_⟩
+  let f : C(ClosedCell 2,fullPhysicalCarrier A.cut) := {
+    toFun := fun q =>
+      ⟨selectedPhysical A.cut p h₂ (q,⟨0,by simp⟩),
+        Or.inr ⟨⟨.inl p,selectedCellParameters F p h₂ (q,⟨0,by simp⟩)⟩,rfl⟩⟩
+    continuous_toFun :=
+      ((selectedPhysical_embedding A.cut p h₂).continuous.comp
+        (continuous_id.prodMk continuous_const)).subtype_mk _ }
+  have hpoint (q : ClosedCell 2) :
+      (A.cut.unionHomeomorph hg).symm (f q)=
+        selectedPoint A.cut p h₂ (q,⟨0,by simp⟩) := by
+    apply (A.cut.unionHomeomorph hg).injective
+    rw [(A.cut.unionHomeomorph hg).apply_symm_apply]
+    apply Subtype.ext
+    rfl
+  have hfun :
+      (fun q : ClosedCell 2 => upperSelectedPoint A.cut a p h₂ (q,⟨0,by simp⟩))=
+        fun q => a ((A.cut.unionHomeomorph hg).symm (f q)) := by
+    funext q
+    exact congrArg a (hpoint q).symm
+  rw [hfun]
+  exact a.continuous.comp ((A.cut.unionHomeomorph hg).symm.continuous.comp f.continuous)
+
+theorem actualSourceCoreMap_point_formula [T2Space P]
+    (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)
+    (a : A.cut.adjunction ≃ₜ upperCarrier F A) (hg : Continuous g)
+    (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₂ : F.interior.k p.val=2)
+    (q : ClosedCell 2) :
+    actualSourceCoreMap F A a hg p h₂ q=
+      upperSelectedPoint A.cut a p h₂ (q,⟨0,by simp⟩) := rfl
+
+/-- Every original source boundary point lies in the transported LOWER itself.
+This uses the actual first-face law and the union lower-copy equality; the
+larger infinity fibre, which also contains other cells, is not used. -/
+theorem actualSourceCoreMap_boundary_maps [T2Space P]
+    (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)
+    (a : A.cut.adjunction ≃ₜ upperCarrier F A) (hg : Continuous g)
+    (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₂ : F.interior.k p.val=2) :
+    MapsTo (actualSourceCoreMap F A a hg p h₂) sourceBoundary
+      (transportedLowerCut F A a) := by
+  intro q hq
+  have hlower : selectedPhysical A.cut p h₂ (q,⟨0,by simp⟩) ∈ A.cut.lowerSet :=
+    (selectedPhysical_lower_iff A.cut p h₂ (q,⟨0,by simp⟩)).mpr hq
+  let x : A.cut.lowerSet := ⟨selectedPhysical A.cut p h₂ (q,⟨0,by simp⟩),hlower⟩
+  have hcopy : selectedPoint A.cut p h₂ (q,⟨0,by simp⟩)=A.cut.lowerCopy x := by
+    apply (A.cut.unionHomeomorph hg).injective
+    apply Subtype.ext
+    calc
+      (A.cut.unionHomeomorph hg (selectedPoint A.cut p h₂ (q,⟨0,by simp⟩))).val =
+          selectedPhysical A.cut p h₂ (q,⟨0,by simp⟩) := rfl
+      _ = x.val := rfl
+      _ = (A.cut.unionHomeomorph hg (A.cut.lowerCopy x)).val :=
+        (A.cut.unionHomeomorph_lower hg x).symm
+  exact ⟨A.cut.lowerCopy x,⟨x,rfl⟩,congrArg a hcopy.symm⟩
+
+/-- Actual SAME-cell source map and the provenance of its entire attaching
+boundary, with no homological coefficient or basis statement as an input. -/
+def actualMarkedSourceCore [T2Space P]
+    (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)
+    (a : A.cut.adjunction ≃ₜ upperCarrier F A) (hg : Continuous g)
+    (p : InteriorAt (g:=g) (u:=u) (v:=v) c) (h₂ : F.interior.k p.val=2) :
+    MarkedSourceCore F A a p h₂ where
+  map := actualSourceCoreMap F A a hg p h₂
+  point_formula := actualSourceCoreMap_point_formula F A a hg p h₂
+  boundary_maps := actualSourceCoreMap_boundary_maps F A a hg p h₂
+
+#print axioms actualSourceCoreMap
+#print axioms actualSourceCoreMap_point_formula
+#print axioms actualSourceCoreMap_boundary_maps
+#print axioms actualMarkedSourceCore
+
+end Poincare4D.ActualOriginalCellularReadNormalization

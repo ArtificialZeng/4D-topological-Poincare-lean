@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualSameCoreRead.lean:32:9: error(lean.unknownIdentifier): Unknown identifier `MorseChart`
+
+Note: It is not possible to treat `MorseChart` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualSameCoreRead.lean:60:9: error(lean.unknownIdentifier): Unknown identifier `sourceCoreRead_normalized`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualSameCoreRead.lean:77:40: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => Bijective ⇑(integralRelativeHomologyMap 2 _a ⋯)
+Error: Application type mismatch: The argument
+  MapsTo.comp (actualReadMapsTo F A a C p h₂)
+    (actualMarkedSourceCore F A a (ContMDiff.continuous C.smooth) p h₂).boundary_maps
+has type
+  MapsTo (⇑(actualUpperSelectedRead A.cut a p h₂ ⋯) ∘ ⇑(actualMarkedSourceCore F A a ⋯ p h₂).map) sourceBoundary
+    targetPoint
+but is expected to have type
+  MapsTo (⇑_a) sourceBoundary targetPoint
+in the application
+  integralRelativeHomologyMap 2 _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+inst✝ : T2Space P
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+C : ReadGeometry F A a
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+⊢ Bijective
+    ⇑(integralRelativeHomologyMap 2
+        ((actualUpperSelectedRead A.cut a p h₂ ⋯).comp (actualMarkedSourceCore F A a ⋯ p h₂).map) ⋯)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    a
+  has type
+    @Homeomorph A.cut.adjunction (↑(upperCarrier F A)) instTopologicalSpaceQuot instTopologicalSpaceSubtype
+  but is expected to have type
+    @Homeomorph A.cut.adjunction (↑{x | g x ≤ c + A.b / 4}) instTopologicalSpaceQuot instTopologicalSpaceSubtype
+  in the application
+    actualUpperSelectedRead A.cut a
+'Poincare4D.ActualOriginalCellularReadNormalization.actualSameCoreRead_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
