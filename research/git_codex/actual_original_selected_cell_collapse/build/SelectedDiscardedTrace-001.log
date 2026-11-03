@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/source/SelectedDiscardedTrace.lean:59:36: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((T.unionHomeomorph ?hg) (T.cellCopy ?q))
+in the target expression
+  ↑x = ↑((T.unionHomeomorph hg) (Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)))
+
+case inl.mpr.inl
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+inst✝ : T2Space P
+T : CutFamily F c ε
+p : InteriorAt c
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+q : T.cells
+x : ↑T.lowerSet
+hx : T.lowerCopy x = Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)
+hv : ↑x = ↑((T.unionHomeomorph hg) (Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)))
+⊢ T.allCellMap q ∈ discardedPhysical T p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/source/SelectedDiscardedTrace.lean:62:35: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((T.unionHomeomorph ?hg) (T.cellCopy ?q))
+in the target expression
+  T.allCellMap ⟨j, r⟩ = ↑((T.unionHomeomorph hg) (Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)))
+
+case inl.mpr.inr
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+inst✝ : T2Space P
+T : CutFamily F c ε
+p : InteriorAt c
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+q : T.cells
+j : Index F c
+hj : j ≠ Sum.inl p
+r : cellSpace F c j
+hr : T.cellCopy ⟨j, r⟩ = Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)
+hv : T.allCellMap ⟨j, r⟩ = ↑((T.unionHomeomorph hg) (Quot.mk (adjunctionRel T.inclusion T.attaching) (Sum.inl q)))
+⊢ T.allCellMap q ∈ discardedPhysical T p
+'Poincare4D.ActualOriginalSelectedCellCollapse.unionHomeomorph_discarded_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
