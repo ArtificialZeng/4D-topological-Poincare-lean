@@ -1,3 +1,18 @@
+# ACTIVE original theorem continuation — 2026-11-05
+
+User explicitly reactivated the full original sorry-free 4D topological Poincare goal and asked continuous work. Goal ACTIVE confirmed by tool. Prior checkpoint coord/checkpoints/20261105-frozen is immutable historical evidence, not current execution hold. Do not pause merely because a child task or heartbeat turn completes. Original full theorem UNPROVED.
+
+Root task CX-SUSPENSION-ZERO-FINISH-20261105, exclusive codex-desk/research/git_codex/actual_suspension_zero_finish: prove same actual suspension arbitrary-start zero-fibre/time tracking and continuous-axis finish Homotopy. Raw must officially compile/freeze before suppliers. Parallel exact internal CX-ACTUAL-INITIAL-COCORE-AXIS-20261105 owns actual_initial_cocore_axis; registered packet is not yet author ACK or actual compile. Confirm delivery/activity; preserve all other WIP and completed sources. Read their existing exact TASK.md at coord/lead/tasks.
+
+Completed S8–S16 exact commits/41 finalZERO/source bindings and review boundaries: coord/checkpoints/20261105-frozen/COMPLETED_PACKETS.json and LAST_TASK.md. S8–S14 scoped independent SOURCE semantics PASS; S15/S16 author-compiled, no fresh independent review. S16 is generic actual working-level product; full original tuple application remains. No redo of these modules or earlier common-deep/selected2-read/cap/plumbing producers.
+
+Next actual consumer uses retained S: K(s,z)=fst(flow_S(axis(s,z),s)(1-s)); initial cocore radius sqrt(b)/2 and g=c+b/8, final level c+b/4. A stationary belt claim is false. Need full initial angle/axis identity and real zero-finish to get actual sphere Homotopy; no replacement S/a, desired outcome inputs, fake critical-point-free band, native smooth tube/role/orientation/Whitney-zero claim. Source-grounded dossier actual_cocore_axis_native_comparison_spec_20261105 is read-only completed analysis, not proof. Existing special radial producer should be reused explicitly where applicable.
+
+Deep inputs remain: native belt and cellular/source-role/orientation/coefficient dictionary, correct zero/unit/reserved-point signed ledger, prescribed Whitney applicability/zero, embedded Whitney/DET, infinite Casson/controlled shrinking, actual marked cancellation, SAME-W proper product and final original theorem. Do not infer completion from local compile/model agreement. Preserve Lean4.35/explicit aliases/240s8GiB8M protections/cumulative failure history/std3/all-owned/actualclosure/source binding. No sorry/admit/sorryAx/new unproved axioms/unsafe substitutes/hidden successful inputs.
+
+Five-minute existing heartbeat is being explicitly resumed as recovery, not a resident daemon or duplicate author. Healthy progress quiet, notify meaningful mathematical milestone/fault/human decision only. Legacy external queues stay HELD and Engine disabled; no overlapping author or supervisor. No account/payment/global-security change, paid API fallback, destructive Git or public push. Read actual Git/runtime every turn; bounded failure must lead to concrete repair or transfer, not unchanged infinite retry. New explicit human authority always controls.
+
+---
 # FROZEN BY USER — 2026-11-05
 
 Project goal PAUSED by the latest direct user stop. Read [coord/checkpoints/20261105-frozen/README.md](/Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261105-frozen/README.md). No proof/compilation/dispatch/model invocation or automatic recovery until NEW explicit human resumption. Three internal helpers are completed/released, actual Lean list empty; old app hosts preserved. The five-minute heartbeat was found ACTIVE during this inspection and was actually PAUSED through the supported app tool and persisted config verified.
