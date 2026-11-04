@@ -1,0 +1,114 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:30:74: error: unexpected token 'omit'; expected 'lemma'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:171:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g (gapPhysical D₃ B t (?s, ?z))
+in the target expression
+  gapPhysical D₃ B t q ∈ {x | g x ≤ L}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+a b c₃ : ℝ
+R : RegularBand U g a b
+D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g
+h₃ : c₃ - handleHeight D₃ ∈ Icc a b
+B : SmoothTransportFamily U g hg a b R
+t : ℝ
+ht : t ∈ Icc a b
+L : ℝ
+hLo : c₃ - handleHeight D₃ ≤ L
+hLt : t ≤ L
+q : ↑unitInterval × ↑CoreSphere
+⊢ gapPhysical D₃ B t q ∈ {x | g x ≤ L}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:178:23: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_zero`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:179:4: error: Tactic `rfl` failed: The left-hand side
+  B.dynamics.flow (↑((actualAttaching D₃) z)) (↑0 * (c₃ - handleHeight D₃ - t))
+is not definitionally equal to the right-hand side
+  ↑((oldGapMap D₃ L hLo) z)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+a b c₃ : ℝ
+R : RegularBand U g a b
+D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g
+h₃ : c₃ - handleHeight D₃ ∈ Icc a b
+B : SmoothTransportFamily U g hg a b R
+t : ℝ
+ht : t ∈ Icc a b
+L : ℝ
+hLo : c₃ - handleHeight D₃ ≤ L
+hLt : t ≤ L
+z : ↑CoreSphere
+⊢ B.dynamics.flow (↑((actualAttaching D₃) z)) (↑0 * (c₃ - handleHeight D₃ - t)) = ↑((oldGapMap D₃ L hLo) z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:185:23: error(lean.unknownIdentifier): Unknown constant `unitInterval.coe_one`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:180:18: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+a b c₃ : ℝ
+R : RegularBand U g a b
+D₃ : MorseChart 5 3 three_le_five c₃ fiveModel g
+h₃ : c₃ - handleHeight D₃ ∈ Icc a b
+B : SmoothTransportFamily U g hg a b R
+t : ℝ
+ht : t ∈ Icc a b
+L : ℝ
+hLo : c₃ - handleHeight D₃ ≤ L
+hLt : t ≤ L
+z : ↑CoreSphere
+⊢ B.dynamics.flow (↑((actualAttaching D₃) z)) (↑1 * (c₃ - handleHeight D₃ - t)) =
+    B.dynamics.flow (↑((actualAttaching D₃) z)) (c₃ - handleHeight D₃ - t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:164:4: error: unknown free variable `_fvar.48174`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:178:45: warning: This simp argument is unused:
+  zero_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gapTime, unitInterval.coe_zero, B.dynamics.zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:178:54: warning: This simp argument is unused:
+  B.dynamics.zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gapTime, unitInterval.coe_zero, zero_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:185:44: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [gapTime, unitInterval.coe_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:198:4: error(lean.unknownIdentifier): Unknown identifier `actualGapHomotopy`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:199:11: error(lean.unknownIdentifier): Unknown identifier `actualGapHomotopy`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:200:11: error(lean.unknownIdentifier): Unknown identifier `actualGapHomotopy`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:209:9: error(lean.unknownIdentifier): Unknown identifier `actualGapHomotopy`
+'Poincare4D.ActualNativeAttachingGapFlow.oldAttaching_same_angle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeAttachingGapFlow.gapPhysical_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNativeAttachingGapFlow.gapPhysical_maps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNativeAttachingGapFlow.nativeAttaching_flow' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_attaching_gap_flow/source/NativeAttachingGapFlowCore.lean:215:14: error(lean.unknownIdentifier): Unknown constant `actualGapHomotopy`
+'Poincare4D.ActualNativeAttachingGapFlow.nativeAttachingGapFlowProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
