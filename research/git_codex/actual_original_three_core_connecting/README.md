@@ -1,0 +1,9 @@
+# Actual original normalized3core connecting boundary
+
+Import OriginalThreeCoreConnectingMain; namespace Poincare4D.ActualOriginalThreeCoreConnecting. The actual normalized3core has its ENTIRE source boundary in SAME a(range lowerCopy). SAME original chart/angle radial Homotopy is transported pointwise inside that LOWER; genuine integral LES naturality on the canonical source3class gives the exact old attaching sphere H2 class. The original consumer retains every S8 rho/A/S/E/e/a/C/read/commondeep/normalization/positive-face field. No successful homotopy, basis or desired class is a premise.
+
+Raw0bb94db064d2b36dd4e1bfcd189114f5fc174a1d frozen before suppliers. Four finalZERO/std3 modules: raw002/Core003/Main001/Audit001. All30/private0/generated13/actualclosure66649/16real suppliers/2raw+2expandedliteral. All7 compiler calls/3ordinary failures/0guards retained. VERIFICATION binds source/object/snapshot/log/environment/driver/rawGit; S9 extra paths are explicitly appended and verified nonshadowing against exact parent9657… bytes. No parent/cache/library/guard change.
+
+Raw initially designed by internal handle_cellular_consumer_spec. Root explicitly took the stopped raw phase, fixed only its missing namespace and froze it; root authored actual Core/Main/audit/binder. All attribution and failed attempts preserved. Independent scoped SOURCE-semantics S10/S11 review PASS is separate from fresh independent compilation.
+
+This result concerns the transported old sphere. The SAME-B physical native flow is supplied separately by actual_native_attaching_gap_flow; the actual pointwise junction is the next rawb411279b. Original native/cellular3to2 coefficient, earlier2read transport/source-role dictionary, zero/unit, prescribed Whitney/DET/infinite Casson/actual cancellation/SAME-W/full theorem remain unproved.

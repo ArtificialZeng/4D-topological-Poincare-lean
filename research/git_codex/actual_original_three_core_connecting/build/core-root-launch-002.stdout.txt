@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/source/ThreeCoreConnectingCore.lean:48:2: error: Tactic `apply` failed: could not unify the conclusion of `Homeomorph.injective a`
+  ?a₁ = ?a₂
+with the goal
+  a (T.cellCopy ⟨Sum.inl p, (threeCellParameters F p h₃) (source3BoundaryParam z, closedCellCenter 2)⟩) =
+    a (T.lowerCopy ((cutBoundaryMap F T p h₃) z))
+
+Note: The full type of `Homeomorph.injective a` is
+  Injective ⇑a
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+Y : Set ↑(CappedCylinder ↑U)
+a : T.adjunction ≃ₜ ↑Y
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+z : ↑CoreSphere
+⊢ a (T.cellCopy ⟨Sum.inl p, (threeCellParameters F p h₃) (source3BoundaryParam z, closedCellCenter 2)⟩) =
+    a (T.lowerCopy ((cutBoundaryMap F T p h₃) z))
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.actualLowerTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_boundary_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_boundary_maps' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedBoundaryHomotopy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_connecting' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.threeCoreConnectingProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/build/ThreeCoreConnectingCore-002.json
