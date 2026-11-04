@@ -1,0 +1,981 @@
+{
+  "task": "CX-RETAINED-S-AXIS-ORIGINAL-CONSUMER-SPEC-20261105",
+  "status": "READONLY_CONSUMER_SPEC_COMPLETE_NOT_A_PROOF_OR_COMPILATION",
+  "at_utc": "2026-11-04T23:35:50.730880+00:00",
+  "task_contract": "/Users/zeng/Lean4D-worktrees/integration/coord/lead/tasks/CX-RETAINED-S-AXIS-ORIGINAL-CONSUMER-SPEC-20261105/TASK.md",
+  "task_contract_commit_recorded": "079b39096e72c7074536acbfe02f8097b958b2c0",
+  "task_contract_sha256": "fd1caefcceeac3528db3e040ca4f12a0b24b6681ce95c62dd955b1a1d982ad24",
+  "operations": {
+    "Lean_edits": false,
+    "compilation": false,
+    "Git_operations": false,
+    "new_models_or_subagents": false,
+    "environment_changes": false,
+    "old_report_changes": false,
+    "writes_only": [
+      "REPORT.md",
+      "SPEC.json"
+    ]
+  },
+  "original_theorem_complete": false,
+  "conclusion": {
+    "retained_construction_contract_sufficient": true,
+    "strengthen_original_tuple_contract_required": false,
+    "mere_zero_trace_sufficient": false,
+    "desired_a_formula_added_as_original_outer_assumption": false,
+    "Srad_replaces_current_S_or_a": false,
+    "missing_work": "Actual consumer implementation proving explicit axis continuity/H=0 and assembling same-S sphere homotopy, plus explicit nonshadowing donor/new-supplier dependency routing."
+  },
+  "construction_equations": {
+    "hE": "E=S.endpointHomeomorph",
+    "hevalue": "∀x,(e x).val=E(controlledAllStrataPastingHomeomorph A x).val",
+    "ha": "∀z,(a z).val=(e(A.cut.unionHomeomorph hg.continuous z)).val",
+    "derived_internal": "∀z,(a z).val=S.endpointHomeomorph(controlledAllStrataPastingHomeomorph A(A.cut.unionHomeomorph hg.continuous z)).val",
+    "S8_target_lines": [
+      82,
+      85,
+      94
+    ],
+    "S8_existing_local_derived_lines": [
+      77,
+      78,
+      79,
+      80
+    ],
+    "S14_target_lines": [
+      93,
+      96,
+      105
+    ],
+    "S15_target_lines": [
+      53,
+      56,
+      65
+    ]
+  },
+  "geometry": "In the unchanged geometric context (P,U,g,f₀,f₁,u,v,N,F,c,ρ,A), set\nW := CappedCylinder (U : Set P)\nI := unitInterval\nq := A.qI p\nhk := F.interior.hk p.val\nalpha := c + A.b/4\nH := normalizedFamily A\nzcell(z) := closedPositiveSphere z : ClosedCell 3\nx(z) := selectedCellParameters F p h₂ ((⟨0, by simp⟩ : ClosedCell 2), zcell z)\nv(z) := (x(z).2 : EuclideanSpace ℝ (Fin (5 - F.interior.k p.val)))\nradius(s) := Real.sqrt ((1 - (s : ℝ))*q.r^2 + 2*(s : ℝ)*q.ε)\ny(s,z) := recombine hk 0 (radius s • v z)\naxis(s,z) := (F.interior.D p.val).χ (y(s,z))\nselected(z) := upperSelectedPoint A.cut a p h₂\n                 ((⟨0, by simp⟩ : ClosedCell 2), closedPositiveSphere z)\nsmall(z) := (F.interior.D p.val).χ\n              (recombine hk 0 (Real.sqrt (2*q.ε) • v z))",
+  "property_uncompiled_design": "-- UNCOMPILED TARGET DESIGN; W/I/axis/selected/small expand exactly as above.\nretainedSphereFinishProperty F A a S p h₂ : Prop :=\n  ∃ γ : C(unitInterval × CoreSphere, CappedCylinder (U : Set P)),\n    (∀ s z, γ (s,z) = axis(s,z)) ∧\n    (∀ s z, normalizedFamily A (γ (s,z), (s : ℝ)) = 0) ∧\n    ∃ f₀ f₁ : C(CoreSphere, FullLevel U g (c + A.b/4)),\n      (∀ z, (f₀ z).val = (selected z).val) ∧\n      (∀ z, (f₁ z).val = small z) ∧\n      ∃ K : f₀.Homotopy f₁,\n        ∀ s z, (K (s,z)).val =\n          (S.dynamics.flow (γ (s,z), (s : ℝ)) (1 - (s : ℝ))).1",
+  "generic_uncompiled_design": "-- UNCOMPILED TARGET SIGNATURE, in the same P/manifold/topology instances\n-- as InitialCocoreAxisTarget; F : JointFamily U g f₀ f₁ u v N.\n∀ (c ρ : ℝ) (A : JointRoundings F c ρ) (hg : Continuous g)\n  (S : GeneralComparisonSuspension U (normalizedFamily A) (A.b/200))\n  (E : CappedCylinder (U : Set P) ≃ₜ CappedCylinder (U : Set P))\n  (hE : E = S.endpointHomeomorph)\n  (e : (A.cut.lowerSet ∪ range A.cut.allCellMap : Set (CappedCylinder (U : Set P))) ≃ₜ\n         ({x : CappedCylinder (U : Set P) | g x ≤ c + A.b/4} : Set _))\n  (hevalue : ∀ x, (e x).val = E (controlledAllStrataPastingHomeomorph A x).val)\n  (a : A.cut.adjunction ≃ₜ\n         ({x : CappedCylinder (U : Set P) | g x ≤ c + A.b/4} : Set _))\n  (ha : ∀ z, (a z).val = (e (A.cut.unionHomeomorph hg z)).val)\n  (p : InteriorAt (g:=g) (u:=u) (v:=v) c)\n  (h₂ : F.interior.k p.val = 2),\n  retainedSphereFinishProperty F A a S p h₂",
+  "generic_real_inputs": [
+    "P topology/chart/manifold/T2 and U",
+    "g,f₀,f₁,u,v,N,F,c,ρ",
+    "A:JointRoundings F c ρ",
+    "hg:Continuous g",
+    "S:GeneralComparisonSuspension U(normalizedFamily A)(A.b/200)",
+    "E,e,a and exactly original retained hE/hevalue/ha",
+    "p:InteriorAt c and h₂:k(p)=2; no nonempty index family required"
+  ],
+  "axis_internal_obligations": {
+    "cast": "Canonical selectedCellParameters index cast, retaining the exact positive vector v(z); ||v(z)||=1 for each z:CoreSphere.",
+    "bounds": "A.ratiosI gives r²=b/4, ε=b/4, δ=b/20. radius²=b*(1+s)/4∈[b/4,b/2]. q.big gives R₀²≥8b/5, q.R₀_nonneg yields radius<R₀<R₁. q.R₁_R₂ and q.R₂_le imply chart source.",
+    "continuity": "Prove continuous y first; prove image in original χ.source using A.sameI and q.R₂_le, then compose χ.continuousOn. Never assume partial-homeomorphism χ globally continuous.",
+    "zero": "negPart y=0, posPart y=radius•v; smoothCap(0)=r² using δ>0 and δ<r²; modelRoundedFunction=modelAttachedFunction for norm≤R₀. Full model family equals (radius²-(1-s)r²-2sε)/2=0. normalizedFamily_chart_formula and A.sameI transfer this to SAME original chart.",
+    "start": "sqrt(r²)=r from q.r_pos; initial supplier supplies PA(U(selected(0,z)))=axis0. Three retained equalities give CURRENT upperSelectedPoint=S.endpoint(axis0).",
+    "finish": "radius1=sqrt(2qε)=sqrt(b/2); flow duration1-s starts at axis(s,z), not axis0. normalizedFamily_one converts final H=0 to g=c+b/4 for every homotopy point.",
+    "angle": "No assumption that current S is radial or preserves positive directions. Only terminal small sphere uses exact original v(z); the same-S finish homotopy is constructed using arbitrary-start zero preservation."
+  },
+  "original_uncompiled_target_design": "def originalRetainedSphereFinishTarget : Prop :=\n∀ (P : Type) [TopologicalSpace P] [ChartedSpace Euclidean4 P]\n    [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]\n    (U : Opens P) (g : CappedCylinder (U:Set P)→ℝ) (f₀ : P→ℝ) (f₁ : U→ℝ)\n    (u v : ℝ) (N : Set (CappedCylinder (U:Set P)))\n    (F : JointFamily U g f₀ f₁ u v N)\n    (_hends : RegularEndpoints (U:=U) (g:=g) (f₀:=f₀) (f₁:=f₁) (u:=u) (v:=v))\n    (c : ℝ) (_hc : c∈allCriticalValues F) (η : ℝ) (_hη : 0<η)\n    (hg : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g)\n    (_hsub : ∀d : ℝ, IsCompact {x : CappedCylinder (U:Set P) | g x≤d})\n    (_hbottom : ∀x : P, g (bottom (U:Set P) x)=f₀ x)\n    (_htop : ∀x : U, g (top (U:Set P) x)=f₁ x),\n∃ρ : ℝ, 0<ρ ∧ ρ≤η ∧ ∃A : JointRoundings F c ρ,\n      ∃S : GeneralComparisonSuspension U (normalizedFamily A) (A.b/200),\n      ∃E : CappedCylinder (U:Set P)≃ₜCappedCylinder (U:Set P),\n        E=S.endpointHomeomorph ∧\n      ∃e : (A.cut.lowerSet∪range A.cut.allCellMap : Set (CappedCylinder (U:Set P))) ≃ₜ\n        ({x : CappedCylinder (U:Set P) | g x≤c+A.b/4} : Set _),\n        (∀x, (e x).val=E (controlledAllStrataPastingHomeomorph A x).val) ∧\n        (∀x, g x.val≤c-A.b → (e x).val=x.val) ∧\n        (∀y, g y.val≤c-A.b → (e.symm y).val=y.val) ∧\n        (∀x, ((e x).val∈range (bottom (U:Set P)) ↔ x.val∈range (bottom (U:Set P))) ∧\n          ((e x).val∈range (top (U:Set P)) ↔ x.val∈range (top (U:Set P)))) ∧\n        (∀y, ((e.symm y).val∈range (bottom (U:Set P)) ↔ y.val∈range (bottom (U:Set P))) ∧\n          ((e.symm y).val∈range (top (U:Set P)) ↔ y.val∈range (top (U:Set P)))) ∧\n        (∀x, g x≤c-A.b → E x=x ∧ E.symm x=x) ∧\n        ∃a : A.cut.adjunction≃ₜ({x : CappedCylinder (U:Set P) | g x≤c+A.b/4} : Set _),\n          (∀z, (a z).val=(e (A.cut.unionHomeomorph hg.continuous z)).val) ∧\n          (∀x : A.cut.lowerSet, (a (A.cut.lowerCopy x)).val=\n            (e ⟨x.val,Or.inl x.property⟩).val) ∧\n          (∀x : A.cut.lowerSet, g x.val≤c-A.b → (a (A.cut.lowerCopy x)).val=x.val) ∧\n          (∀q : A.cut.cells, (a (A.cut.cellCopy q)).val=\n            (e ⟨A.cut.allCellMap q,Or.inr ⟨q,rfl⟩⟩).val) ∧\n          (∀z, ((a z).val∈range (bottom (U:Set P)) ↔\n            (∃x : A.cut.lowerSet, x.val∈range (bottom (U:Set P)) ∧ z=A.cut.lowerCopy x) ∨\n            (∃q : A.cut.cells, A.cut.allCellMap q∈range (bottom (U:Set P)) ∧ z=A.cut.cellCopy q)) ∧\n            ((a z).val∈range (top (U:Set P)) ↔\n            (∃x : A.cut.lowerSet, x.val∈range (top (U:Set P)) ∧ z=A.cut.lowerCopy x) ∨\n            (∃q : A.cut.cells, A.cut.allCellMap q∈range (top (U:Set P)) ∧ z=A.cut.cellCopy q))) ∧\n          lowerBandRegularity F A ∧\n          commonDeepPairProperty F A a ∧\n          ∃C : ReadGeometry F A a,normalizedReadFamilyProperty F A a C ∧\n          constructedCellLevelTraceProperty F A a ∧\n          (∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₂ : F.interior.k p.val=2,\n            upperLevelNormalProductProperty F A a p h₂\n              (actualUpperSelectedRead A.cut a p h₂ hg.continuous)) ∧\n          (∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₂ : F.interior.k p.val=2,\n            ∃R : C(({x : CappedCylinder (U:Set P) | g x≤c+A.b/4}:Set _),OnePoint OpenCore),\n              upperSelectedReadSpecification A.cut a p h₂ R ∧\n              (∀y,g y.val≤c-A.b → R y=OnePoint.infty) ∧\n              upperLevelNormalProductProperty F A a p h₂ R ∧\n              ∀lo hi : ℝ,∀Rband : RegularBand U g lo hi,\n              ∀β : ℝ,∀hα : c+A.b/4∈Icc lo hi,∀hβ : β∈Icc lo hi,\n              ∀hαβ : c+A.b/4≤β,∀B : SmoothTransportFamily U g hg lo hi Rband,\n                sameBandReadExtensionProperty hg (c+A.b/4) β hα hβ hαβ B (c-A.b) R) ∧\n          (∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₂ : F.interior.k p.val=2,\n            retainedSphereFinishProperty F A a S p h₂) ∧\n          (∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₃ : F.interior.k p.val=3,\n            threeCoreConnectingProperty F A.cut a p h₃) ∧\n          ∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₃ : F.interior.k p.val=3,\n          ∀lo hi : ℝ,∀R : RegularBand U g lo hi,\n          ∀hband : g p.val.val-handleHeight (indexThreeChart (F.interior.D p.val) h₃)∈Icc lo hi,\n          ∀B : SmoothTransportFamily U g hg lo hi R,∀t : ℝ,∀ht : t∈Icc lo hi,\n            t≤c-A.cut.δ → nativeThreeBoundaryProperty F A.cut a hg p h₃ lo hi R hband B t ht\n",
+  "original_retention_mechanical_text_check": {
+    "base_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionTarget.lean",
+    "base_source_sha256": "412dca301971ac3ea785d6b36a302be2c257941bfa3572f1081be457ac7c1c35",
+    "base_definition_sha256": "a9b46ae8224451bc89ca5e49094e5b3866dc995963168dd337c3573ecce5d0ae",
+    "new_definition_sha256": "204a364b0a5deda1c05fc4a6ba3d3f6f13118222716ea34f11b76f6f975e7702",
+    "insert_before_original_line": 93,
+    "inserted_field": "(∀p : InteriorAt (g:=g) (u:=u) (v:=v) c,∀h₂ : F.interior.k p.val=2,\n            retainedSphereFinishProperty F A a S p h₂) ∧",
+    "remove_only_new_field_and_restore_name_recovers_exact_original_definition": true,
+    "SAME_witnesses": [
+      "ρ",
+      "A",
+      "S",
+      "E",
+      "e",
+      "a",
+      "C"
+    ],
+    "SAME_R_branch": "Original S15 chosen read existential remains byte-for-byte in the target design, including whole upper read, deep infinity, product and conditional SAME-band extension.",
+    "not_compiled": true
+  },
+  "DAG": [
+    {
+      "id": "R0",
+      "status": "EXISTING_ORIGINAL_AUTHOR_COMPILED",
+      "input": "Exactly the original S15 outer hypotheses, no new success premise",
+      "supplier": "actual_original_same_band_read_extension",
+      "output": "SAME ρ,A,S,E,e,a,C; all old fields, same chosen-read existential branch, native-three guarded band family"
+    },
+    {
+      "id": "R1",
+      "status": "MISSING_CONSUMER_ASSEMBLY_SPECIFIED",
+      "input": "R0.hE, R0.hevalue, R0.ha",
+      "supplier": "Internal equality composition, already occurs as local haconstruct in S8 Main77-80",
+      "output": "∀z,(a z).val=S.endpointHomeomorph (PA(U z)).val"
+    },
+    {
+      "id": "R2",
+      "status": "NEW_SUPPLIER_AUTHOR_SOURCE_BOUND_NOT_INDEPENDENTLY_REPROVED_HERE",
+      "input": "F,A,hg.continuous,p,h₂,b=closedPositiveSphere z",
+      "supplier": "actual_initial_cocore_axis",
+      "output": "PA(U(selectedPoint(0,z))).val=axis(0,z), same original chart and canonical index cast"
+    },
+    {
+      "id": "R3",
+      "status": "MISSING_CONSUMER_ASSEMBLY_SPECIFIED",
+      "input": "q.r_pos/q.ε_pos/q.δ_pos/q.δ_lt/q.big/q.R₀_nonneg/q.R₀_R₁/q.R₁_R₂/q.R₂_le, A.positive/A.ratiosI/A.sameI, norm(v z)=1 from canonical cast",
+      "supplier": "Explicit radius axis; original partial chart source containment and continuousOn composition",
+      "output": "γ:C(I×CoreSphere,W), exact axis formula; radius²=b*(1+s)/4; morseNorm y<R₀<R₁ and original chart source"
+    },
+    {
+      "id": "R4",
+      "status": "MISSING_CONSUMER_ASSEMBLY_SPECIFIED_DONOR_ROUTING_REQUIRED",
+      "input": "R3 exact axis/bounds, A.sameI, real model identities; no field/radial-S agreement",
+      "supplier": "normalizedFamily_chart_formula + modelRoundedFunction_eq_attached_of_norm_le + smoothCap_lower + modelSublevelFamily",
+      "output": "∀s z,normalizedFamily A(γ(s,z),s)=0"
+    },
+    {
+      "id": "R5",
+      "status": "NEW_SUPPLIER_AUTHOR_SOURCE_BOUND_NOT_INDEPENDENTLY_REPROVED_HERE",
+      "input": "SAME R0.S, γ from R3, hγ proved in R4; H=normalizedFamily A, εSusp=A.b/200",
+      "supplier": "actual_axis_finish_homotopy",
+      "output": "f₀,f₁:C(CoreSphere,{y|H(y,1)=0}), actual homotopy K with K(s,z).val=fst(flow_S(γ(s,z),s)(1-s))"
+    },
+    {
+      "id": "R6",
+      "status": "MISSING_CONSUMER_ASSEMBLY_SPECIFIED",
+      "input": "R1,R2,R5; normalizedFamily_one",
+      "supplier": "Point-preserving zero-final-level/FullLevel identification; extensional endpoint rewriting",
+      "output": "retainedSphereFinishProperty F A a S p h₂; current upperSelectedPoint at start, same-vector small original native sphere at end, all-time g=alpha"
+    },
+    {
+      "id": "R7",
+      "status": "MISSING_ORIGINAL_CONSUMER_ASSEMBLY_SPECIFIED",
+      "input": "R0 whole tuple; use generic R1-R6 for every p/h₂",
+      "supplier": "Return same original witnesses, append new ∀p ∀h₂ field inside same ∃C suffix",
+      "output": "originalRetainedSphereFinishTarget; all S15 fields and SAME R branch preserved; no new original outer inputs"
+    }
+  ],
+  "checkpoint_Git_references_recorded_not_queried": {
+    "actual_constructed_cell_level_trace": {
+      "proof_commit": "c63e03361df3a71e3cb68c3f17b3f686363b5161",
+      "source_integration_commit": "26a2c6d7e1ce378c9654903a5a8eca326611d053"
+    },
+    "actual_original_upper_level_normal_product": {
+      "proof_commit": "3740d7a4e954d6b29ca8e9f76bac4ec1a57871ee",
+      "source_integration_commit": "92627258ba3c9fae66b7aedc17208425bc6c7d59"
+    },
+    "actual_original_same_band_read_extension": {
+      "proof_commit": "1ebc3822ed196a0073676e6a9df46de60b765342",
+      "source_integration_commit": "2ec7508cadec306f2e50cfaad548a83d49d890ac"
+    }
+  },
+  "sources": [
+    {
+      "id": "s8_target",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ConstructedCellLevelTraceTarget.lean",
+      "sha256": "683183cfd4e5c6bda91899b610859fea94b177187e8c0df490ad6e069f8db621",
+      "apis_lines": "82,85,94: retained hE/hevalue/ha",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "s8_main",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/OriginalConstructedCellLevelTraceMain.lean",
+      "sha256": "4440e93e9ac8067656f0b49e6853330b7de4ec965ca434ba0a9c6a54bb5c8c26",
+      "apis_lines": "18: original theorem; 23-25: actual S/E; 35: hevalue; 56: constructed a; 77-82: local haconstruct and its trace consumer; 83-84: retain equations",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "s14_target",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/source/UpperLevelNormalProductTarget.lean",
+      "sha256": "e500e81db582c24b92cb2ad5a09429e5e90a6c76b484ddfdcb7ba1c1661c2b9f",
+      "apis_lines": "40: closedPositiveSphere; 93,96,105: same retained hE/hevalue/ha",
+      "git_provenance": {
+        "lastsourceGit": "92627258ba3c9fae66b7aedc17208425bc6c7d59",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/actual_original_upper_level_normal_product/source/UpperLevelNormalProductTarget.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/integration"
+      }
+    },
+    {
+      "id": "s14_main",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/source/OriginalUpperLevelNormalProductMain.lean",
+      "sha256": "4c4af43a9e8370fa84363ecf5497beda3499d3dc98accba7c49bb6ab3657ea00",
+      "apis_lines": "36: actual_original_upper_level_normal_product; 77,80,89: literal retained construction equations",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "s15_target",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionTarget.lean",
+      "sha256": "412dca301971ac3ea785d6b36a302be2c257941bfa3572f1081be457ac7c1c35",
+      "apis_lines": "38-99: exact whole original target; 53,56,65: construction equations; 79-99: full C/read/trace/product/three/native suffix",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "s15_main",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionMain.lean",
+      "sha256": "77f94e4bc82a48776869849b5778e3960843a31987d14392835d81b8d356621a",
+      "apis_lines": "38-52: consume same S14 tuple and return same S/E/e/a/C with SAME R; 73,76,85: literal equations",
+      "git_provenance": {
+        "lastsourceGit": "2ec7508cadec306f2e50cfaad548a83d49d890ac",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionMain.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/integration"
+      }
+    },
+    {
+      "id": "roundings",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_joint_rounding_contract/ActualJointRoundingContract.lean",
+      "sha256": "4af78e6a132c4f1135428c37228df817c7dc815a6dd86af1622023d312a483f1",
+      "apis_lines": "16-20: Ratios; 31-65: JointRoundings; 41: sameI; 53: ratiosI; 56: original handle bound",
+      "git_provenance": {
+        "lastsourceGit": "18be2aa1ac55f9dba8556f8653db4e6225dd14f2",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/actual_joint_rounding_contract/ActualJointRoundingContract.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/codex-desk"
+      }
+    },
+    {
+      "id": "normalization",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_joint_global_regular_family/NormalizedRegularFamily.lean",
+      "sha256": "02c59299424d1906fc77e638858979a93f56e8bdc59fa4a339d97283b52a62da",
+      "apis_lines": "20: normalizedFamily; 32: normalizedFamily_one",
+      "git_provenance": {
+        "lastsourceGit": "ad8368e18e6e9dbf12471c8191a7083b172815f3",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/actual_joint_global_regular_family/NormalizedRegularFamily.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/codex-desk"
+      }
+    },
+    {
+      "id": "selection",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/source/SelectedCellCollapseTarget.lean",
+      "sha256": "3e18a4381aa37e146f0765782c8bc96decca2458de744b377831b5f602d08507",
+      "apis_lines": "27: handleIndexHomeomorph; 32: selectedCellParameters; 38: selectedPoint",
+      "git_provenance": {
+        "lastsourceGit": "ff8615ab77fbd2c12b4c0eac8e1eb983bd58e7d1",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/actual_original_selected_cell_collapse/source/SelectedCellCollapseTarget.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/integration"
+      }
+    },
+    {
+      "id": "upper_selection",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/source/UpperSelectedReadTarget.lean",
+      "sha256": "49109f88d8c664a3ae40a2ae156da7bf325dfa0640fd085422e592b776adce8e",
+      "apis_lines": "29: upperSelectedPoint is actual a(selectedPoint)",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "endpoint",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/general_suspension_endpoint_transport/GeneralSublevelTransport.lean",
+      "sha256": "9af5c4915921ba3d1bfbeb267851ccd778410463f956efa498f3d5ff50d1bfb0",
+      "apis_lines": "56: actual dynamics chosen from SAME S; 62: endpointHomeomorph; 66: endpointHomeomorph_point",
+      "git_provenance": {
+        "lastsourceGit": "861fc5054fdf9e7fb19b3ae4de736b736cf90253",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_codex/general_suspension_endpoint_transport/GeneralSublevelTransport.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/codex-desk"
+      }
+    },
+    {
+      "id": "initial_target",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisTarget.lean",
+      "sha256": "9a0156008aab44960af387dd6aeea0e5ee6ec2c22cb7ab2d89ae0f72eacc517c",
+      "apis_lines": "25-49: full original closed disk axis, original chart/inverse/full vectors/norm/g energy",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "initial_core",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisCore.lean",
+      "sha256": "95f225962eabf6535620f545b52b90829dffdab5dbbc77d30c4712bf755534b0",
+      "apis_lines": "controlled_axis_coordinate and initialCocoreAxisTarget_holds; consumer uses first component only",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "initial_main",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisMain.lean",
+      "sha256": "e1e3826a08126668dd1ed71829547287ca86d38736342bc18834946e1af8c8b9",
+      "apis_lines": "22: actual_initial_cocore_axis; 27-49: exact literal supplier",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "finish_target",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishTarget.lean",
+      "sha256": "6bc9d9b3c2cdff3341cf2e751c576d9a06f1aab9524890e321894b6389fd75d2",
+      "apis_lines": "20: arbitrary-start zeroFinishProperty; 29: axisFinishHomotopyProperty; 48: axisFinishHomotopyTarget",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "finish_core",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishCore.lean",
+      "sha256": "989ac62f7d96a97df6b5eac5b02ec3d02faae00e0db05b64a9a0333315ced578",
+      "apis_lines": "zero_from: SAME S arbitrary-start zero/time preservation; supplier proof is not re-audited here",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "finish_homotopy",
+      "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishHomotopy.lean",
+      "sha256": "5c35ef8939613dca5e00fd7bb2292298261b2944f3c63d12b16b9d26ccae5012",
+      "apis_lines": "20: axisFinishHomotopyProperty_holds; 26-62: actual joint-flow formula and endpoints; 64: actual_axis_finish_homotopy",
+      "git_provenance": {
+        "lastsourceGit": null,
+        "status": "NO_PER_FILE_GIT_QUERY_THIS_TASK"
+      }
+    },
+    {
+      "id": "radial_donor",
+      "path": "/Users/zeng/Lean4D-worktrees/integration/research/git_claude/actual_free_face_level_isotopy/source/RadialSuspension.lean",
+      "sha256": "e785707a175164780c291117cd7c8ca751f6497273f9bc11a2637a2d88acbd4a",
+      "apis_lines": "520: radial_trajectory requires hV; 778: special existential Srad producer; 890: normalizedFamily_chart_formula needs only A/p/y/radius/time",
+      "git_provenance": {
+        "lastsourceGit": "a041b4f9ef2edc559a7d6ba5bea5307b7e219151",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "research/git_claude/actual_free_face_level_isotopy/source/RadialSuspension.lean",
+        "git_toplevel": "/Users/zeng/Lean4D-worktrees/integration"
+      }
+    },
+    {
+      "id": "model_cell",
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelCell.lean",
+      "sha256": "141f8dc30cc291ec0990f8d10c1d234f74ba1722294693f56af1163c493a472b",
+      "apis_lines": "2741: smoothCap_lower; 2831: modelAttachedFunction",
+      "git_provenance": {
+        "lastsourceGit": "fd2f07fba4c6c102ba626c59153ad98da8f0d442",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "DifferentialGeometry/Topology/Morse/Attachment/ModelCell.lean",
+        "git_toplevel": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry"
+      }
+    },
+    {
+      "id": "model_handle",
+      "path": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.lean",
+      "sha256": "6f711e655bfdd35c4beacf42916d6e9be6e8bfe797bf07487b4f36228ff128a5",
+      "apis_lines": "1561: modelRoundedFunction_eq_attached_of_norm_le; 2589: modelSublevelFamily",
+      "git_provenance": {
+        "lastsourceGit": "fd2f07fba4c6c102ba626c59153ad98da8f0d442",
+        "status": "PRIOR_DOSSIER_RECORDED_GIT_CURRENT_SOURCE_SHA_MATCH; NO_GIT_IN_THIS_TASK",
+        "prior_dossier": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cocore_axis_native_comparison_spec_20261105/SPEC.json",
+        "prior_dossier_sha256": "c8ba251153a1a516acbe28578da14c6bde22710abaccf449284340c7e0146537",
+        "git_path": "DifferentialGeometry/Topology/Morse/Attachment/ModelHandle.lean",
+        "git_toplevel": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry"
+      }
+    }
+  ],
+  "author_evidence": [
+    {
+      "scope": "actual_constructed_cell_level_trace",
+      "verification_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/VERIFICATION.json",
+      "verification_sha256": "54a03f104b3a1e56df67c29ff31c88bfe48e344b748157e0985fbd40f43618c5",
+      "reported_status": "AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW",
+      "reported_at": "2026-11-04T17:42:10.728599+00:00",
+      "reported_gate": {
+        "owned": 34,
+        "private": 8,
+        "generated": 15,
+        "actual_closure": 64908,
+        "suppliers": [
+          "Poincare4D.ActualConstructedCellLevelTrace.endpoint_zero_iff",
+          "Poincare4D.ActualConstructedCellLevelTrace.actual_initial_cell_level_trace",
+          "Poincare4D.ActualConstructedCellLevelTrace.constructed_trace_from_initial_model",
+          "Poincare4D.ActualConstructedCellLevelTrace.actual_constructed_cell_level_trace",
+          "Poincare4D.ActualOriginalCellularReadNormalization.actual_normalized_read_family",
+          "Poincare4D.ActualOriginalCommonDeepPair.actual_common_deep_pair",
+          "Poincare4D.ActualJointDeepTransport.exists_actual_joint_upper_transport_fixing_deep",
+          "Poincare4D.ActualOriginalUpperSelectedRead.lowerBandRegularity_of_isolation",
+          "Poincare4D.NativeSuspensionFlow.scalar_zero_of_band_derivative",
+          "Poincare4D.ActualJointGlobalRegularFamily.normalizedFamily_one",
+          "Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph_deep_fixed",
+          "Poincare4D.ActualOriginalUpperSelectedRead.actualUpperSelectedRead_specification"
+        ],
+        "exact_targets": 4,
+        "literal_consumers": 4,
+        "standard_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "official_compiler_calls": 13,
+        "failed_attempts": 5,
+        "guard_hits": 0
+      },
+      "selected_current_checks": [
+        {
+          "module": "ConstructedCellLevelTraceTarget",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ConstructedCellLevelTraceTarget.lean",
+          "source_sha256": "683183cfd4e5c6bda91899b610859fea94b177187e8c0df490ad6e069f8db621",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/build/ConstructedCellLevelTraceTarget-001.json",
+          "receipt_sha256": "ab3d378477b0ea424af89e48c855522459ac38a5367ea022dcd77524703ef270",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "OriginalConstructedCellLevelTraceMain",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/OriginalConstructedCellLevelTraceMain.lean",
+          "source_sha256": "4440e93e9ac8067656f0b49e6853330b7de4ec965ca434ba0a9c6a54bb5c8c26",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/build/OriginalConstructedCellLevelTraceMain-001.json",
+          "receipt_sha256": "ab22eb273a582152788658174569fa2833764e8d5ee9fecc2d7bbe8e3f5a31e2",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        }
+      ],
+      "inherited_provider_limits": [
+        {
+          "module": "ActualDeepUpperTransport",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_deep_transport/build/ActualDeepUpperTransport-002.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "ControlledAllPasting",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/build/ControlledAllPasting-002.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "NormalizedRegularFamily",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_joint_global_regular_family/build/NormalizedRegularFamily-002.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        }
+      ],
+      "raw_freeze_commit": null,
+      "own_supplier_commit_status": null,
+      "source_analysis_not_compilation": true
+    },
+    {
+      "scope": "actual_original_upper_level_normal_product",
+      "verification_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/VERIFICATION.json",
+      "verification_sha256": "78b9ad33cfb77016abd59b71346e92553bacba474ae8878c7e89dede46bd89f3",
+      "reported_status": "AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW",
+      "reported_at": "2026-11-04T19:00:20.684433+00:00",
+      "reported_gate": {
+        "owned": 55,
+        "private": 0,
+        "generated": 40,
+        "actual_closure": 67429,
+        "suppliers": [
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.sphereProductHomeomorph",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.levelSliceHomeomorph",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.normalLevelOpen",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.upperLevelInclusion",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.closedPositiveSphere",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.closedDiskRead_closedCore",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.upperLevelNormalProductProperty_holds",
+          "Poincare4D.ActualOriginalUpperSelectedRead.actualUpperSelectedRead_specification",
+          "Poincare4D.ActualOriginalHandleBoundary.coreBoundarySphere",
+          "Poincare4D.ActualOriginalNativeThreeBoundary.actual_original_native_three_boundary",
+          "Poincare4D.ActualConstructedCellLevelTrace.actual_constructed_cell_level_trace",
+          "Homeomorph.subtype",
+          "Continuous.isClosedEmbedding"
+        ],
+        "exact_targets": 2,
+        "literal_consumers": 2,
+        "standard_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "official_compiler_calls": 8,
+        "failed_attempts": 4,
+        "guard_hits": 0
+      },
+      "selected_current_checks": [
+        {
+          "module": "UpperLevelNormalProductTarget",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/source/UpperLevelNormalProductTarget.lean",
+          "source_sha256": "e500e81db582c24b92cb2ad5a09429e5e90a6c76b484ddfdcb7ba1c1661c2b9f",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/build/UpperLevelNormalProductTarget-002.json",
+          "receipt_sha256": "c08f09183e7a42cdf81192a5104f12b8cdbedcbc6df33a7f272a9057d5308564",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "OriginalUpperLevelNormalProductMain",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/source/OriginalUpperLevelNormalProductMain.lean",
+          "source_sha256": "4c4af43a9e8370fa84363ecf5497beda3499d3dc98accba7c49bb6ab3657ea00",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_level_normal_product/build/OriginalUpperLevelNormalProductMain-001.json",
+          "receipt_sha256": "e306a820a95fadb893efd11cbd0d42b8d53d1bcfa90ae6a4857d42b217a76528",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        }
+      ],
+      "inherited_provider_limits": [],
+      "raw_freeze_commit": null,
+      "own_supplier_commit_status": null,
+      "source_analysis_not_compilation": true
+    },
+    {
+      "scope": "actual_original_same_band_read_extension",
+      "verification_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/VERIFICATION.json",
+      "verification_sha256": "309624d76911ee195329a34977eab0b11b222e002b6b1767ed64fc39f0517669",
+      "reported_status": "AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW",
+      "reported_at": "2026-11-04T19:08:16.753012+00:00",
+      "reported_gate": {
+        "owned": 11,
+        "private": 0,
+        "generated": 7,
+        "actual_closure": 67485,
+        "suppliers": [
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.actual_original_upper_level_normal_product",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.actual_upper_level_normal_product",
+          "Poincare4D.ActualOriginalUpperLevelNormalProduct.upperLevelNormalProductProperty_holds",
+          "Poincare4D.ActualOriginalNativeThreeBoundary.actual_original_native_three_boundary",
+          "Poincare4D.ActualSameBandReadExtension.actual_same_band_read_extension",
+          "Poincare4D.ActualSameBandReadExtension.sameBandReadExtensionProperty_holds",
+          "Poincare4D.ActualSameBandReadExtension.actualSameBandRetraction",
+          "Poincare4D.ActualSameBandReadExtension.actualSameBandRetraction_specification",
+          "Poincare4D.ActualSameBandReadExtension.sameBand_flow_value",
+          "Poincare4D.ActualSameBandReadExtension.sameBand_relative_inclusion_bijective",
+          "Poincare4D.ActualSameBandReadExtension.deepSublevelsHomeomorph",
+          "DifferentialGeometry.Topology.integralRelativeHomologyMap_bijective_of_absolute_and_subspace",
+          "DifferentialGeometry.Topology.integralRelativeHomologyMap_comp"
+        ],
+        "exact_targets": 1,
+        "literal_consumers": 1,
+        "standard_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "official_compiler_calls": 3,
+        "failed_attempts": 0,
+        "guard_hits": 0
+      },
+      "selected_current_checks": [
+        {
+          "module": "OriginalSameBandReadExtensionTarget",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionTarget.lean",
+          "source_sha256": "412dca301971ac3ea785d6b36a302be2c257941bfa3572f1081be457ac7c1c35",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/build/OriginalSameBandReadExtensionTarget-001.json",
+          "receipt_sha256": "eca97f0a9e656d7221561d503e34fd4b95b5388368be122a3682ee1c0c26fa40",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "OriginalSameBandReadExtensionMain",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/source/OriginalSameBandReadExtensionMain.lean",
+          "source_sha256": "77f94e4bc82a48776869849b5778e3960843a31987d14392835d81b8d356621a",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/build/OriginalSameBandReadExtensionMain-001.json",
+          "receipt_sha256": "6798b48b1c4f802aae2838054663cc132837d52dc76208ce171f163eb321d502",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        }
+      ],
+      "inherited_provider_limits": [],
+      "raw_freeze_commit": null,
+      "own_supplier_commit_status": null,
+      "source_analysis_not_compilation": true
+    },
+    {
+      "scope": "actual_initial_cocore_axis",
+      "verification_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/VERIFICATION.json",
+      "verification_sha256": "7f6bfbac282913ac7e5fc79b1fadbdc91f5e5c280cb7821954b8663af77930dc",
+      "reported_status": "AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW",
+      "reported_at": "2026-11-04T23:30:14.590878+00:00",
+      "reported_gate": {
+        "owned": 24,
+        "private": 2,
+        "generated": 9,
+        "actual_closure": 37888,
+        "suppliers": [
+          "Poincare4D.ActualInitialCocoreAxis.gauge_axis",
+          "Poincare4D.ActualInitialCocoreAxis.capTransport_negative_zero",
+          "Poincare4D.ActualInitialCocoreAxis.comparisonCell_axis",
+          "Poincare4D.ActualInitialCocoreAxis.smoothCap_axis",
+          "Poincare4D.ActualInitialCocoreAxis.coneRound_axis",
+          "Poincare4D.ActualInitialCocoreAxis.bounded_initial_axis",
+          "Poincare4D.ActualInitialCocoreAxis.actual_cut_axis",
+          "Poincare4D.ActualInitialCocoreAxis.controlled_axis_coordinate",
+          "Poincare4D.ActualInitialCocoreAxis.initialCocoreAxisTarget_holds",
+          "Poincare4D.PositiveConeGauge.gaugeHomeomorph",
+          "Poincare4D.EndRoundingSameCut.capTransport",
+          "Poincare4D.EndRoundingSameCut.actualRectangularCapHomeomorph",
+          "Poincare4D.EndRoundingSameCut.coneRound",
+          "Poincare4D.BoundedModelEndPair.boundedModelEndPair_cell",
+          "Poincare4D.BoundedModelEndPair.boundedModelInitial_apply",
+          "Poincare4D.ActualNativeInteriorPair.nativeInteriorSource_original_cell",
+          "Poincare4D.ControlledAllStrataAttachment.controlledInteriorLiteralPair_apply",
+          "Poincare4D.ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph_on_region",
+          "DifferentialGeometry.Topology.Morse.CellAttachment.modelHandleMap_negPart",
+          "DifferentialGeometry.Topology.Morse.CellAttachment.modelHandleMap_posPart",
+          "DifferentialGeometry.Topology.Morse.CellAttachment.smoothCap_lower",
+          "DifferentialGeometry.Topology.Morse.CellAttachment.morseNorm_recombine_sq"
+        ],
+        "exact_targets": 1,
+        "literal_consumers": 1,
+        "standard_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "official_compiler_calls": 8,
+        "failed_attempts": 2,
+        "guard_hits": 0
+      },
+      "selected_current_checks": [
+        {
+          "module": "InitialCocoreAxisTarget",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisTarget.lean",
+          "source_sha256": "9a0156008aab44960af387dd6aeea0e5ee6ec2c22cb7ab2d89ae0f72eacc517c",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/build/InitialCocoreAxisTarget-001.json",
+          "receipt_sha256": "a6cdf2c7c081410a1b49d48bb14256de697ef0695a09388963e9c273978f556a",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "InitialCocoreAxisCore",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisCore.lean",
+          "source_sha256": "95f225962eabf6535620f545b52b90829dffdab5dbbc77d30c4712bf755534b0",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/build/InitialCocoreAxisCore-001.json",
+          "receipt_sha256": "7fd42d29cab636b61604f239ba37e21f3f3ed7f3b492244095696e3ff6e5db24",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "InitialCocoreAxisMain",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/source/InitialCocoreAxisMain.lean",
+          "source_sha256": "e1e3826a08126668dd1ed71829547287ca86d38736342bc18834946e1af8c8b9",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_initial_cocore_axis/build/InitialCocoreAxisMain-001.json",
+          "receipt_sha256": "27c4df8b7374785f4b80877127d8410fd01c17ed15b3903521adb1666a73e1df",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        }
+      ],
+      "inherited_provider_limits": [],
+      "raw_freeze_commit": "a2f0b816c7d31a58ee7e8a490dffce902fb88b9a",
+      "own_supplier_commit_status": "Root final Git publication pending; current own source/object/log/snapshot/environment/driver receipts verified without Git operations",
+      "source_analysis_not_compilation": true
+    },
+    {
+      "scope": "actual_suspension_zero_finish",
+      "verification_path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/VERIFICATION.json",
+      "verification_sha256": "933969b92b4ca044e5ac136311aea46a856897cb28ec6906b82508d9a9cff71f",
+      "reported_status": "AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW",
+      "reported_at": "2026-11-04T23:28:40.062105+00:00",
+      "reported_gate": {
+        "owned": 14,
+        "private": 0,
+        "generated": 0,
+        "actual_closure": 52301,
+        "suppliers": [
+          "Poincare4D.ActualSuspensionZeroFinish.time_from_bounds",
+          "Poincare4D.ActualSuspensionZeroFinish.active_of_zero",
+          "Poincare4D.ActualSuspensionZeroFinish.time_from_active",
+          "Poincare4D.ActualSuspensionZeroFinish.zero_from",
+          "Poincare4D.ActualSuspensionZeroFinish.axisFinishHomotopyProperty_holds",
+          "Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.dynamics",
+          "Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.time_derivative",
+          "Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.active_iff",
+          "Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.continuous",
+          "Poincare4D.NativeJointSuspension.GeneralSuspensionDynamics.initial",
+          "Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.χ_one",
+          "Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.time_bounds",
+          "Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.time_unit_active",
+          "Poincare4D.NativeJointSuspension.GeneralComparisonSuspension.level_rate_zero",
+          "Poincare4D.NativeSuspensionFlow.scalar_zero_of_band_derivative"
+        ],
+        "exact_targets": 2,
+        "literal_consumers": 2,
+        "standard_axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "official_compiler_calls": 7,
+        "failed_attempts": 2,
+        "guard_hits": 0
+      },
+      "selected_current_checks": [
+        {
+          "module": "ZeroFinishTarget",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishTarget.lean",
+          "source_sha256": "6bc9d9b3c2cdff3341cf2e751c576d9a06f1aab9524890e321894b6389fd75d2",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/build/ZeroFinishTarget-001.json",
+          "receipt_sha256": "63025f9bb20485658846d2f36d7aeaa5fc8b61d6ea5b370c99fceaf26107e6dc",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "ZeroFinishCore",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishCore.lean",
+          "source_sha256": "989ac62f7d96a97df6b5eac5b02ec3d02faae00e0db05b64a9a0333315ced578",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/build/ZeroFinishCore-004.json",
+          "receipt_sha256": "33f07e280d27e5c3de9c13fd08d9e7292a2ab4226de504694715e3a9f024755c",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        },
+        {
+          "module": "ZeroFinishHomotopy",
+          "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/source/ZeroFinishHomotopy.lean",
+          "source_sha256": "5c35ef8939613dca5e00fd7bb2292298261b2944f3c63d12b16b9d26ccae5012",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_zero_finish/build/ZeroFinishHomotopy-001.json",
+          "receipt_sha256": "3a377f5c6667d04e32df209b9afa8f7a4f7464c3ec3b62adba0d25421c003755",
+          "checks": {
+            "source": true,
+            "first_object": true,
+            "receipt": true,
+            "log": true,
+            "source_snapshot": true,
+            "environment_snapshot": true,
+            "receipt_exit_zero": true,
+            "receipt_source_before_after": true
+          }
+        }
+      ],
+      "inherited_provider_limits": [
+        {
+          "module": "GeneralComparisonSuspension",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/native_joint_suspension/build/GeneralComparisonSuspension-001.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "GeneralScalarTraces",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/build/GeneralScalarTraces-001.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "GeneralSublevelTransport",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/build/GeneralSublevelTransport-002.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "GeneralSuspensionDynamics",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/build/GeneralSuspensionDynamics-001.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        },
+        {
+          "module": "GeneralTimeTracking",
+          "receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/general_suspension_endpoint_transport/build/GeneralTimeTracking-001.json",
+          "limitations": [
+            "legacy receipt records stable successful source, but no historical object digest; current inherited first object pinned, no fresh source-to-object rebuild claimed",
+            "legacy receipt records no historical driver hash",
+            "legacy receipt has no immutable environment snapshot field; its original receipt bytes and current frozen parent environment preserved"
+          ]
+        }
+      ],
+      "raw_freeze_commit": null,
+      "own_supplier_commit_status": null,
+      "source_analysis_not_compilation": true
+    }
+  ],
+  "current_S15_environment": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/environment/environment.json",
+    "sha256": "bf1a8f9b7b8e455240cd224a4a526b8468ebe5496d889d3c6090f9c6a2bf9e19",
+    "resolver": {
+      "RadialSuspension": {
+        "first_object": null,
+        "all_matching_object_count": 0
+      },
+      "InitialCocoreAxisCore": {
+        "first_object": null,
+        "all_matching_object_count": 0
+      },
+      "InitialCocoreAxisMain": {
+        "first_object": null,
+        "all_matching_object_count": 0
+      },
+      "ZeroFinishHomotopy": {
+        "first_object": null,
+        "all_matching_object_count": 0
+      },
+      "OriginalSameBandReadExtensionMain": {
+        "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_read_extension/objects/OriginalSameBandReadExtensionMain.olean",
+        "all_matching_object_count": 1
+      }
+    },
+    "no_mutation": true,
+    "future_rule": "Keep full S15 parent; explicit leaf import/providers only; verify no same-name shadowing in the final consumer gate; do not claim new sources already resolve."
+  },
+  "radial_donor": {
+    "source_integration_path": "/Users/zeng/Lean4D-worktrees/integration/research/git_claude/actual_free_face_level_isotopy/source/RadialSuspension.lean",
+    "source_sha256": "e785707a175164780c291117cd7c8ca751f6497273f9bc11a2637a2d88acbd4a",
+    "receipt": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_level_isotopy/build/RadialSuspension-002.json",
+    "receipt_sha256": "a936b3b1537cf9df770f56629d3ce7a718bc4957820db1c887cfc38f98184406",
+    "receipt_exit_code": 0,
+    "source_snapshot": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_level_isotopy/build/RadialSuspension-002.source.lean.txt",
+    "object": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_level_isotopy/objects/RadialSuspension.olean",
+    "object_sha256": "11fff46788ee2fd805c6aa31c1f2df55b35f9e9a6a2bc9cc6295b2e56ae55023",
+    "log": "/Users/zeng/Lean4D-worktrees/claude-q/research/git_claude/actual_free_face_level_isotopy/build/RadialSuspension-002.log",
+    "log_sha256": "537fa9b735e8ee3136fd0bfb6e673cb8c101608865ae1b345d9152b357ce8ba1",
+    "checks": {
+      "author_source": true,
+      "source_snapshot": true,
+      "source_before_after": true,
+      "current_object": true,
+      "current_log": true,
+      "integration_source_same": true
+    },
+    "historical_environment_sha256": "a1c0ee6b9e766897295546f7c843a03969e9ef589b5c74d4b9b713eb562d5db6",
+    "limitations": [
+      "No fresh compile or full transitive compatibility check in this task.",
+      "Historical receipt has no immutable environment snapshot or historical driver-hash fields; no such binding claimed.",
+      "Current S15 does not resolve RadialSuspension. Use only an explicit nonshadowing provider or an explicit new source module retaining exact donor provenance; do not replace S15 parent or same-name objects.",
+      "radial_trajectory needs real same-S field agreement; radial_suspension_endpoint constructs another Srad. Neither gives the CURRENT S/a formula."
+    ]
+  },
+  "limitations": [
+    "No proof or compilation was performed in this task. Source/API design is not an independently compiled theorem.",
+    "Author binder artifacts are observed and selected current file hashes compared, not a new independent whole dependency-chain rebuild or full proof audit.",
+    "Inherited historical provider limitations in the author VERIFICATION artifacts remain; current object pins do not create absent historical source/object/driver/environment bindings.",
+    "Donor imports and new leaf imports require an explicit consumer environment and final gate; S15 currently contains none of those modules.",
+    "Small positive sphere at radius sqrt(b/2) is not the original handleRadius belt; no role/orientation/native smoothness or subsequent old-belt comparison is proved here.",
+    "No basis, count, matrix normalization, level pi1, Whitney, DET, Casson or full original theorem completion claim."
+  ]
+}
