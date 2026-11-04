@@ -1,0 +1,95 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_three_boundary/source/OriginalNativeThreeBoundaryCore.lean:39:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalNativeThreeBoundary.oldLevel_le_literalCut`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_native_three_boundary/source/OriginalNativeThreeBoundaryCore.lean:82:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  flowH.toFun (0, ?x)
+in the target expression
+  ℓ (flowH (0, z)) = bOld z
+
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+Y : Set ↑(CappedCylinder ↑U)
+a : T.adjunction ≃ₜ ↑Y
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+lo hi : ℝ
+R : RegularBand U g lo hi
+hband : g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃) ∈ Icc lo hi
+B : SmoothTransportFamily U g hg lo hi R
+t : ℝ
+ht : t ∈ Icc lo hi
+htLower : t ≤ c - T.δ
+D₃ : MorseChart 5 3 three_le_five (g ↑↑p) fiveModel g := indexThreeChart (F.interior.D ↑p) h₃
+hLo : g ↑↑p - handleHeight D₃ ≤ c - T.δ
+K : C(CoreDisk, ↑Y)
+hKpoint : ∀ (q : CoreDisk), K q = a (T.cellCopy ⟨Sum.inl p, (threeCellParameters F p h₃) (q, closedCellCenter 2)⟩)
+hK : MapsTo (⇑K) coreBoundary (transportedCutLower F T a)
+ℓ : C(↑T.lowerSet, ↑(transportedCutLower F T a))
+hℓ : ∀ (x : ↑T.lowerSet), ↑(ℓ x) = a (T.lowerCopy x)
+bOld : C(↑CoreSphere, ↑(transportedCutLower F T a))
+hbOld : ∀ (z : ↑CoreSphere), bOld z = ℓ ((oldBoundaryMap F T p h₃) z)
+radialH :
+  ((singularPairRestriction K hK).comp
+        { toFun := ⇑coreBoundarySphere, continuous_toFun := threeCoreConnectingProperty._proof_1 }).Homotopy
+    bOld
+hRadial : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), radialH (s, z) = ℓ ((actualBoundaryRadialHomotopy F T p h₃) (s, z))
+hOldLES :
+  (integralRelativeConnecting 2 (transportedCutLower F T a))
+      ((integralRelativeHomologyMap 3 K hK) coreFundamentalClass) =
+    (integralSingularHomologyMap 2 bOld) integralCanonicalSphereClass
+hgap : ∀ (s : ↑unitInterval), gapLevel (g ↑↑p - handleHeight D₃) t s ∈ Icc lo hi
+n : C(↑CoreSphere, ↑{x | g x ≤ c - T.δ})
+hn : ∀ (z : ↑CoreSphere), ↑(n z) = ↑((originalAttachingFamily D₃ hband B t ht) z)
+hnLevel : ∀ (z : ↑CoreSphere), g ↑(n z) = t
+hOldPoint : ∀ (z : ↑CoreSphere), ↑((oldBoundaryMap F T p h₃) z) = ↑((actualAttaching D₃) z)
+_hOldNative : ∀ (z : ↑CoreSphere), ↑((oldBoundaryMap F T p h₃) z) = ↑(attachingSphereAt D₃ (cellBoundary3Sphere.symm z))
+hOldLevel : ∀ (z : ↑CoreSphere), g ↑((oldBoundaryMap F T p h₃) z) = g ↑↑p - handleHeight D₃
+flowH : (oldBoundaryMap F T p h₃).Homotopy n
+hFlowZero : ∀ (z : ↑CoreSphere), flowH (0, z) = (oldBoundaryMap F T p h₃) z
+hFlowOne : ∀ (z : ↑CoreSphere), flowH (1, z) = n z
+hFlowPoint :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    ↑(flowH (s, z)) = B.dynamics.flow (↑((actualAttaching D₃) z)) (gapTime (g ↑↑p - handleHeight D₃) t s)
+hFlowMaps :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    have x := bandLevelChartedSpace R hg (gapLevel (g ↑↑p - handleHeight D₃) t s) ⋯;
+    ↑(flowH (s, z)) =
+      ↑((B.maps (g ↑↑p - handleHeight D₃) hband (gapLevel (g ↑↑p - handleHeight D₃) t s) ⋯)
+          (attachingSphereAt D₃ (cellBoundary3Sphere.symm z)))
+hFlowLevel : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), g ↑(flowH (s, z)) = gapLevel (g ↑↑p - handleHeight D₃) t s
+hFlowEnds :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    (↑(flowH (s, z)) ∈ range ⇑(bottom ↑U) ↔ ↑((actualAttaching D₃) z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑(flowH (s, z)) ∈ range ⇑(top ↑U) ↔ ↑((actualAttaching D₃) z) ∈ range ⇑(top ↑U))
+_hFlowClass :
+  (integralSingularHomologyMap 2 (oldBoundaryMap F T p h₃)) integralCanonicalSphereClass =
+    (integralSingularHomologyMap 2 n) integralCanonicalSphereClass
+trajectory : C(↑unitInterval × ↑CoreSphere, ↑T.lowerSet) := flowH.toContinuousMap
+bNative : C(↑CoreSphere, ↑(transportedCutLower F T a)) := ℓ.comp n
+H : C(↑unitInterval × ↑CoreSphere, ↑(transportedCutLower F T a)) := ℓ.comp trajectory
+z : ↑CoreSphere
+⊢ ℓ (flowH (0, z)) = bOld z
+'Poincare4D.ActualOriginalNativeThreeBoundary.oldLevel_le_literalCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalNativeThreeBoundary.nativeThreeBoundaryProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
