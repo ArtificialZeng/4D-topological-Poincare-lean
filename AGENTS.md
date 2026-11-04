@@ -1,3 +1,13 @@
+# PROJECT FROZEN BY USER — 2026-11-04 (second freeze)
+
+Latest explicit human stop overrides every historical ACTIVE/READY/resumption/heartbeat/conditional leadership instruction below. Goal PAUSED confirmed. No new proof edits, compiler launches, task claims, dispatch or model calls. Resume requires a NEW explicit human request. Read /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261104-frozen2/README.md. Preserve all source/WIP/history/authorship/locks/counters/aliases/permissions and all old immutable checkpoints. Last two candidate sources archived at 565e3817c439319752f6ee7d963647150bc156f9; one awaits full gate and both await independent source review. Original full 4D topological Poincare theorem UNPROVED. Automation PAUSED; Engine disabled; old external queues HELD. No automatic next task.
+
+---
+# ACTIVE current exact original pair task — 2026-11-04
+
+Full original goalACTIVE/UNPROVED. Read integration/coord/resumptions/20261104-return/CURRENT.md. Root exclusive actual_original_common_deep_pair_homology; exact actual common-deep relative maps, raw actual compiler. Previous full-upper/read/three-stratum regularity completed86ffb43c/sourcec391679d; independent scoped source-semantics separate from new Lean build. No false entire lower equality or ambient-W/working-level pi1 substitution. Preserve immutable checkpoint/allWIP/history/locks/counters/aliases/finiteguards. Oldexternalqueues/heartbeat/Engine stayheld/paused/disabled; fresh exact leases only.
+
+---
 # ACTIVE explicit human resumption — 2026-11-04
 
 User explicitly changed goal status to ACTIVE after freeze and requests full original theorem continuation. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261104-return/CURRENT.md. Immutable20261104 checkpoint unchanged. Root exclusive actual_original_upper_selected_read; exact original full-upper consumer, no assumed lower equality or basis/zero. Fresh nonconflicting scoped internal work authorized. Oldexternalqueues/appheartbeat/Engine remain held/paused/disabled; no automatic revival. Preserve allWIP/history/locks/counters/attribution/aliases/finite240s8GiB8M guards. Original theoremUNPROVED. This new human instruction prospectively supersedes the historical stop headers below.

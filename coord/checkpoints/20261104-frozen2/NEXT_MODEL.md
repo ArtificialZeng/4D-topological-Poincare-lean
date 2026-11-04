@@ -1,0 +1,13 @@
+# 后续模型快速读取与恢复门槛
+
+项目现为FROZEN_BY_USER。先确认有新的明确人类恢复指令；旧ACTIVE、READY、goal、心跳或一小时夺回协调规则均不能自动恢复。不要复活旧CLI/DeepSeek/Claude队列。
+
+读取README → LAST_TASK → LAST_CANDIDATE_RECEIPTS → 对应scope的raw/TASK、verification与HANDOFF。不要重做已证明的原始g一般位置、两种混合三重点、有限plumbing、角向修复、source2core真正相对读数同构、完整指定胞腔压缩、S5/S6/S7。旧CURRENT曾停留S6，已在顶部明确标为历史；真实最新状态以本检查点为准。
+
+恢复后的第一件事应是验收现有候选，而非启动更多作者：S8只有六个模块作者编译，需完整owned/private/generated/std3、安全及实际依赖闭包门禁、四个精确raw和展开消费者检查及源绑定；S9已有六模块作者门禁，需一次独立数学源码语义审查。两者均没有新鲜独立Lean重编。保留所有失败记录和有限240s/8GiB/8M保护，以及更严local200k历史设置；不重置计数、不改alias/同名库。
+
+接下来的真实consumer已拆解在actual_native_belt_read_consumer_spec_20261104和actual_three_handle_native_boundary_spec_20261104。S8用于实际上层positive cocore正面的层面追踪；S9用于规范化3core边界到旧同图attaching sphere的真实径向同伦。后续还需真实H2自然性、同一B.dynamics下跨真实无临界间隙的flow、native belt的小半径比较与角色互换字典。不能在同一critical c上把位于两侧的球面放进一个无临界regular band。旧native tube计数的read/source方向与当前selected2读数相反，不能替换名称即认为相同。旧belt能量可能在小上层之外，必须实际比较。
+
+重要类型边界：transported lower不等于literal lower，但S6已经给出它们通过真实common deep的全部度数相对同调比较。source primitive/核读数同构不等于完整basis或+1入射矩阵。native交点标签属于实际4维working LevelComponent的pi1，不能以ambient W单连通代替；任意regular level→W的pi1单射一般也不成立。完整正确零/单位、保留指定物理点的有向残余账本、规定Whitney标架零障碍/适用性、嵌入Whitney/DET、无限Casson标准性与受控收缩、实际柄消去/同一W乘积和最终原题仍缺。这是本库未闭合，不是数学开放或原证明错误的证据。
+
+重大装配做一次独立语义审查；作者编译/源集成/独立源码审查/新鲜独立重编四者区分。禁止sorry/admit/sorryAx/新未证数学公理/unsafe替换/隐藏成功输入。保护全部worktree/WIP/归属/锁/计数与旧冻结点，不clean/reset/push，不改账户/支付/安全、不启用额外收费API。
