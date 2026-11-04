@@ -1,0 +1,116 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/source/ThreeCoreConnectingCore.lean:45:2: error: Tactic `apply` failed: could not unify the conclusion of `Homeomorph.injective a`
+  ?a₁ = ?a₂
+with the goal
+  (normalizedThreeCore F T a p h₃) (source3BoundaryParam z) = a (T.lowerCopy ((cutBoundaryMap F T p h₃) z))
+
+Note: The full type of `Homeomorph.injective a` is
+  Injective ⇑a
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+Y : Set ↑(CappedCylinder ↑U)
+a : T.adjunction ≃ₜ ↑Y
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+z : ↑CoreSphere
+⊢ (normalizedThreeCore F T a p h₃) (source3BoundaryParam z) = a (T.lowerCopy ((cutBoundaryMap F T p h₃) z))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/source/ThreeCoreConnectingCore.lean:84:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H.toFun (0, ?x)
+in the target expression
+  l (H (0, z)) =
+    ((singularPairRestriction (normalizedThreeCore F T a p h₃) ⋯).comp
+        { toFun := ⇑coreBoundarySphere, continuous_toFun := ⋯ })
+      z
+
+case refine_1
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+Y : Set ↑(CappedCylinder ↑U)
+a : T.adjunction ≃ₜ ↑Y
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+H : (cutBoundaryMap F T p h₃).Homotopy (oldBoundaryMap F T p h₃) := actualBoundaryRadialHomotopy F T p h₃
+l : C(↑T.lowerSet, ↑(transportedCutLower F T a)) := actualLowerTransport F T a
+f : C(↑unitInterval × ↑CoreSphere, ↑(transportedCutLower F T a)) := l.comp H.toContinuousMap
+z : ↑CoreSphere
+⊢ l (H (0, z)) =
+    ((singularPairRestriction (normalizedThreeCore F T a p h₃) ⋯).comp
+        { toFun := ⇑coreBoundarySphere, continuous_toFun := ⋯ })
+      z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/source/ThreeCoreConnectingCore.lean:89:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  H.toFun (1, ?x)
+in the target expression
+  l (H (1, z)) = l ((oldBoundaryMap F T p h₃) z)
+
+case refine_2
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+Y : Set ↑(CappedCylinder ↑U)
+a : T.adjunction ≃ₜ ↑Y
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+H : (cutBoundaryMap F T p h₃).Homotopy (oldBoundaryMap F T p h₃) := actualBoundaryRadialHomotopy F T p h₃
+l : C(↑T.lowerSet, ↑(transportedCutLower F T a)) := actualLowerTransport F T a
+f : C(↑unitInterval × ↑CoreSphere, ↑(transportedCutLower F T a)) := l.comp H.toContinuousMap
+z : ↑CoreSphere
+⊢ l (H (1, z)) = l ((oldBoundaryMap F T p h₃) z)
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.actualLowerTransport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_boundary_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_boundary_maps' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedBoundaryHomotopy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.normalizedThreeCore_connecting' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreConnecting.threeCoreConnectingProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+exit_code=1 receipt=/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/build/ThreeCoreConnectingCore-001.json
