@@ -1,0 +1,9 @@
+# CX-NATIVE-ATTACHING-GAP-FLOW-20261105
+
+Exact main-line native bridge successor, first phase RAW ONLY. Read CURRENT20261105 and actual_three_handle_native_boundary_spec_20261104 REPORT Consumer2 entire RAW2. Own only codex-desk/research/git_codex/actual_native_attaching_gap_flow. No Git/shared state/model/parent modifications.
+
+Draft and officially compile exact generic raw for SAME actual D3, SAME existing SmoothTransportFamily B/dynamics, genuine RegularBand R, oldlevel=c3-handleHeightD3 and t both in real band; L>=both. Construct actual old/native sphere maps into literal g<=L and actual Homotopy with full point formula B.dynamics.flow old(s*(oldlevel-t)), exact linear g-value all times, BOTH-end membership iff original all times and exact endpoints. Actual native endpoint is originalAttachingFamily D3 h3 B t ht with identical angular parameters, not arbitrary sphere. No desired homotopy/input, coefficient/zero/unit/simple connectivity. Empty/gap ordering unrestricted except real R; cannot assume regular band across actualcriticalc. If source proves endpoint formula sign opposite design, diagnose actual source rather than silently changing endpoints.
+
+Proposed later original count consumer must append bridge retaining entire originalBandNativeCountTarget SAME kappa/e/mu/v/maps/derivatives/hitset/Gamma/tau/full signed sum; not required to fake entire globalgap existence. Generic B is a legitimate existing count input. No oldproducer redo.
+
+Use existing verified environment (S9 or S8 stable dependencies) exact own prefix/parent hash, inherited aliases240s8GiB8M and failures. Read and verify actual OriginalSphereIdentificationTarget, ActualSmoothLevelTransport and NativeSmoothRegularFlow source/first objects. No library/cache modifications. ONLY raw declarations/aliases and official raw compile now, stop for root Git freeze ACK before any supplier. Send exact proposed target and sources/actualACK/receipt. 

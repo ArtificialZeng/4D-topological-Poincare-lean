@@ -1,3 +1,8 @@
+# PROJECT FROZEN BY USER — 2026-11-05
+
+Latest explicit human stop overrides ALL historical ACTIVE/READY/resumption/heartbeat/conditional takeover instructions below. Goal PAUSED confirmed. No new proofs, compiler launches, task claims, dispatch or model calls. Resume requires a NEW explicit human request. Read /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261105-frozen/README.md. All current internal authors completed/released; no actual Lean or identified proof supervisor observed. Last completed working-level packet archived 3c71bdcd73f58aec3245e52719140c77de724ccf; author gate/source binding PASS, independent review and original full-tuple application NOT supplied. Full original 4D topological Poincare theorem UNPROVED. Preserve all source/WIP/history/attribution/locks/counters/aliases/permissions and immutable checkpoints. Automation PAUSED through supported app tool; Engine disabled; old external queues HELD. No automatic next task.
+
+---
 # ACTIVE explicit human resumption — 2026-11-05
 
 Full original goalACTIVE/UNPROVED. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261105-return/CURRENT.md. Latest human reactivation prospectively supersedes historical freeze instructions below; all immutable checkpoints remain unchanged. Root current S8 owned audit/source binding, independent S8/S9 source semantics, then real original/native source3 consumer. Exact new nonconflicting leases only; preserve WIP/history/locks/counters/aliases/finiteguards. Legacy queues/appheartbeat/Engine stayHELD/PAUSED/disabled. No old task revival or original completion claim.
