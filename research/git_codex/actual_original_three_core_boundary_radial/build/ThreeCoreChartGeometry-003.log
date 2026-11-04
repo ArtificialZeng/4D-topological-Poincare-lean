@@ -1,0 +1,131 @@
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_cut_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutData_three_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutData_three_alpha' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutCore_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreChartGeometry.lean:90:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    _a -
+        handleHeight (indexThreeChart (F.interior.D ↑p) h₃) *
+          ‖↑(scaledCore (T.d (Sum.inl p)) (source3BoundaryParam z))‖ ^ 2 =
+      c - T.δ
+Error: Application type mismatch: The argument
+  F.interior.D ↑p
+has type
+  MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p) fiveModel g
+but is expected to have type
+  MorseChart 5 (F.interior.k ↑p) ⋯ _a fiveModel g
+in the application
+  indexThreeChart (F.interior.D ↑p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+z : ↑CoreSphere
+⊢ g ↑↑p -
+      handleHeight (indexThreeChart (F.interior.D ↑p) h₃) *
+        ‖↑(scaledCore (T.d (Sum.inl p)) (source3BoundaryParam z))‖ ^ 2 =
+    c - T.δ
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutCoreBoundary_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.oldAttaching_core_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreChartGeometry.lean:116:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    _a - handleHeight (indexThreeChart (F.interior.D ↑p) h₃) * ‖↑(source3BoundaryParam z)‖ ^ 2 =
+      c - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)
+Error: Application type mismatch: The argument
+  F.interior.D ↑p
+has type
+  MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p) fiveModel g
+but is expected to have type
+  MorseChart 5 (F.interior.k ↑p) ⋯ _a fiveModel g
+in the application
+  indexThreeChart (F.interior.D ↑p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c : ℝ
+N : Set ↑(CappedCylinder ↑U)
+inst✝ : T2Space P
+F : JointFamily U g f₀ f₁ u v N
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+z : ↑CoreSphere
+⊢ g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃) * ‖↑(source3BoundaryParam z)‖ ^ 2 =
+    c - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.oldAttaching_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_chart' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.indexThreeChart_cut_core' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutData_three_height' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutData_three_alpha' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutCore_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.cutCoreBoundary_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.oldAttaching_core_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.oldAttaching_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.wholeCore_not_original_ends' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

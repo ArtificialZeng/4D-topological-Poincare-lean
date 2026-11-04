@@ -1,0 +1,80 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:23:68: error: unsolved goals
+d : CutData
+⊢ d.E * d.δ / d.E = d.δ
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:81:55: error: unsolved goals
+d : CutData
+q : CoreDisk
+⊢ d.δ * (d.R ^ 2 * ‖d.s • 0‖ ^ 2 + d.E * 2)⁻¹ * 2 + d.R ^ 2 * ‖d.s • 0‖ ^ 2 * (d.R ^ 2 * ‖d.s • 0‖ ^ 2 + d.E * 2)⁻¹ =
+    d.δ * d.E⁻¹
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:84:30: warning: This simp argument is unused:
+  zero_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [closedCellCenter, norm_zero, zero_pow (by decide : 2 ≠ 0), mul_zero, Set.Icc.coe_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:84:40: warning: This simp argument is unused:
+  norm_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [closedCellCenter, zero_smul, zero_pow (by decide : 2 ≠ 0), mul_zero, Set.Icc.coe_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:84:50: warning: This simp argument is unused:
+  zero_pow (by decide : 2 ≠ 0)
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [closedCellCenter, zero_smul, norm_zero, mul_zero, Set.Icc.coe_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:89:48: error: Type mismatch
+  (scaledCore d q, closedCellCenter 2)
+has type
+  CoreDisk × ClosedCell 2
+but is expected to have type
+  StandardHandle 3 (?m.1 - 3)
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.coreAlpha' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.coreAlpha_pos_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.coreAlpha_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.coreRadius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.coreRadius_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.source3BoundaryParam_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.source3_vector_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.scaledCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.radialSource' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.radialSource_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.radialSource_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.radialSource_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.radialSource_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalThreeCoreBoundaryRadial.factor_core' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_boundary_radial/source/ThreeCoreRadialScalars.lean:112:14: error(lean.unknownIdentifier): Unknown constant `interiorParameters_core`
