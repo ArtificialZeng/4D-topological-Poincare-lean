@@ -1,0 +1,12 @@
+import ConstructedTraceAssembly
+import ActualControlledCellInitialTrace
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualConstructedCellLevelTrace
+
+theorem actual_constructed_cell_level_trace : constructedCellLevelTraceTarget :=
+  constructed_trace_from_initial_model actual_initial_cell_level_trace
+
+end Poincare4D.ActualConstructedCellLevelTrace
+#print axioms Poincare4D.ActualConstructedCellLevelTrace.actual_constructed_cell_level_trace
