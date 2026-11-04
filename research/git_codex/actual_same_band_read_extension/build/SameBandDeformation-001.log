@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:24:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualSameBandReadExtension.sameBand_flow_value`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:76:8: error: Ambiguous term
+  sublevelInclusion
+Possible interpretations:
+  ActualNativeStageInclusionPi1.sublevelInclusion hαβ : C(SublevelSpace ?m.73 α, SublevelSpace ?m.73 β)
+  
+  Morse.sublevelInclusion ?m.73 : ?m.74 ≤ ?m.75 → C(SublevelSpace ?m.73 ?m.74, SublevelSpace ?m.73 ?m.75)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:115:41: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:115:9: error: Fields missing: `deformation`, `fixes_lower`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:131:38: error: Application type mismatch: The argument
+  sameBand_flow_value hg α β hα hβ B
+has type
+  ∀ (s : ↑unitInterval) (x : SublevelSpace g β),
+    g (B.dynamics.flow (↑x) (↑s * max 0 (g ↑x - α))) = g ↑x - ↑s * max 0 (g ↑x - α)
+but is expected to have type
+  ∀ (s : ↑unitInterval) (x : SublevelSpace g β),
+    g ↑((actualSameBandRetraction hg α β hα hβ hαβ B).deformation (s, x)) = g ↑x - ↑s * max 0 (g ↑x - α)
+in the application
+  And.intro (sameBand_flow_value hg α β hα hβ B)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandDeformation.lean:131:33: error: Type mismatch
+  rfl
+has type
+  ?m.128 = ?m.128
+but is expected to have type
+  ↑((actualSameBandRetraction hg α β hα hβ hαβ B).deformation (x✝¹, x✝)) =
+    B.dynamics.flow (↑x✝) (↑x✝¹ * max 0 (g ↑x✝ - α))
+'Poincare4D.ActualSameBandReadExtension.sameBand_flow_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualSameBandReadExtension.sameBand_retract_level' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameBandReadExtension.sameBandRetract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualSameBandReadExtension.sameBandDeformation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameBandReadExtension.actualSameBandRetraction' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameBandReadExtension.actualSameBandRetraction_specification' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
