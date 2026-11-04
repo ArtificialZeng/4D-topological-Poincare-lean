@@ -1,0 +1,96 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ActualControlledCellInitialTrace.lean:88:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  modelSublevelFamily hk c ε C.r₁ δ R₀ R₁ 0
+      (coneRound hk ε C.r₁ δ ↑((actualRectangularCapHomeomorph hk ε C.r₀ C.h C.r₁ hε ⋯ ⋯ ⋯) z)).1 =
+    0
+in the target expression
+  modelSublevelFamily hk c ε C.r₁ δ R₀ R₁ 0
+        (coneRound hk ε C.r₁ δ ↑⟨comparisonCell hk ε C.r₀ C.h C.r₁ hε ⋯ ⋯ ⋯ z, ⋯⟩).1 =
+      0 ↔
+    ‖CellAttachment.posPart hk (↑z).1‖ = C.r₀
+
+n k : ℕ
+hk : k ≤ n
+c ε : ℝ
+hε : 0 < ε
+C : PositiveConeCompactCollar.Config
+D : ℝ
+hD : 0 < D
+δ R₀ R₁ : ℝ
+hδ : 0 < δ
+hδr : δ < C.r₁ ^ 2
+hRR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hbig : 2 * (C.r₁ ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2
+z : ↑(OriginalCap hk ε C.r₀ C.h)
+hz : (↑z).2 = 0
+⊢ modelSublevelFamily hk c ε C.r₁ δ R₀ R₁ 0
+        (coneRound hk ε C.r₁ δ ↑⟨comparisonCell hk ε C.r₀ C.h C.r₁ hε ⋯ ⋯ ⋯ z, ⋯⟩).1 =
+      0 ↔
+    ‖CellAttachment.posPart hk (↑z).1‖ = C.r₀
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ((actualRectangularCapHomeomorph hk ε C.r₀ C.h C.r₁ hε C.r₀_pos C.h_pos C.r₁_pos) z).property
+  has type
+    @Membership.mem (MorseModel n × ℝ) (Set (MorseModel n × ℝ)) instMembership (halfEllipsoid hk ε C.r₁)
+      ↑((actualRectangularCapHomeomorph hk ε C.r₀ C.h C.r₁ hε ⋯ ⋯ ⋯) z)
+  but is expected to have type
+    @Membership.mem (MorseModel n × ℝ) (Set (MorseModel n × ℝ)) instMembership (halfEllipsoid hk ε C.r₁)
+      (comparisonCell hk ε C.r₀ C.h C.r₁ hε ⋯ ⋯ ⋯ z)
+  in the application
+    Or.inr ((actualRectangularCapHomeomorph hk ε C.r₀ C.h C.r₁ hε C.r₀_pos C.h_pos C.r₁_pos) z).property
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ActualControlledCellInitialTrace.lean:112:9: error(lean.unknownIdentifier): Unknown identifier `RoundingData`
+
+Note: It is not possible to treat `RoundingData` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ActualControlledCellInitialTrace.lean:117:52: error: unsolved goals
+n k : ℕ
+hk : k ≤ n
+c : ℝ
+d : CutData
+hR : 0 < d.R
+q : sorry
+S : CollarScaleData sorry sorry sorry (sourceEnergy d)
+heq : d.δ = sorry
+x : StandardHandle k (n - k)
+⊢ modelSublevelFamily hk c sorry sorry sorry sorry sorry 0
+        (↑((actualCutHomeomorph hk c d hR sorry sorry ⋯) ⟨parameterPoint d x, ⋯⟩)).1 =
+      0 ↔
+    ‖↑x.2‖ = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ActualControlledCellInitialTrace.lean:185:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalizedFamily A
+    (nativeInteriorPoint A p (interiorTargetCoordinate A p ((controlledInteriorFaceHomeomorph A p) z)), 0)
+in the target expression
+  normalizedFamily A (nativeInteriorTargetMap A p ((controlledInteriorFaceHomeomorph A p) z), 0) = 0 ↔ ‖↑b‖ = 1
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ρ : ℝ
+A : JointRoundings F c ρ
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+q : ClosedCell 2
+b : ClosedCell 3
+x : cellSpace F c (Sum.inl p) := (selectedCellParameters F p h₂) (q, b)
+z : interiorSourceFace A p := interiorCellPhysical A p x
+w : ↑(allAttachmentSource A) := ⟨nativeInteriorSourceMap A p z, ⋯⟩
+hw : (A.cut.unionHomeomorph hg) (selectedPoint A.cut p h₂ (q, b)) = w
+hr : ↑w ∈ allRegion A (Sum.inl p)
+hmap :
+  ↑((controlledAllStrataPastingHomeomorph A) w) = nativeInteriorTargetMap A p ((controlledInteriorFaceHomeomorph A p) z)
+⊢ normalizedFamily A (nativeInteriorTargetMap A p ((controlledInteriorFaceHomeomorph A p) z), 0) = 0 ↔ ‖↑b‖ = 1
+'Poincare4D.ActualConstructedCellLevelTrace.actual_initial_cell_level_trace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

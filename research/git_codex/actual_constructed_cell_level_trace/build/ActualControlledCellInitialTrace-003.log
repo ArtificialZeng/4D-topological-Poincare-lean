@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ActualControlledCellInitialTrace.lean:103:48: error: linarith failed to find a contradiction
+case h1
+n k : ℕ
+hk : k ≤ n
+c ε : ℝ
+hε : 0 < ε
+C : PositiveConeCompactCollar.Config
+D : ℝ
+hD : 0 < D
+δ R₀ R₁ : ℝ
+hδ : 0 < δ
+hδr : δ < C.r₁ ^ 2
+hRR : R₀ < R₁
+hR₀ : 0 ≤ R₀
+hbig : 2 * (C.r₁ ^ 2 + 2 * ε + δ) ≤ R₀ ^ 2
+z : ↑(OriginalCap hk ε C.r₀ C.h)
+hz : (↑z).2 = 0
+hr2 : 0 < C.r₁ ^ 2
+hn : 0 ≤ ‖CellAttachment.posPart hk (↑z).1‖ / C.r₀
+h : C.r₁ ^ 2 * (‖CellAttachment.posPart hk (↑z).1‖ / C.r₀) ^ 2 = C.r₁ ^ 2
+a✝ : ‖CellAttachment.posPart hk (↑z).1‖ / C.r₀ < 1
+⊢ False
+failed
+'Poincare4D.ActualConstructedCellLevelTrace.actual_initial_cell_level_trace' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

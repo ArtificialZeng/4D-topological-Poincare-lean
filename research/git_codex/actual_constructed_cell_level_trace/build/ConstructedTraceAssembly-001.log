@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ConstructedTraceAssembly.lean:24:12: error(lean.unknownIdentifier): Unknown identifier `controlledAllStrataPastingHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_constructed_cell_level_trace/source/ConstructedTraceAssembly.lean:20:82: error: unsolved goals
+hinitial : initialCellLevelTraceTarget
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ρ : ℝ
+A : JointRoundings F c ρ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+S : GeneralComparisonSuspension U (normalizedFamily A) (A.b / 200)
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+ha :
+  ∀ (z : A.cut.adjunction),
+    ↑(a z) =
+      S.endpointHomeomorph
+        ↑((ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph A) ((A.cut.unionHomeomorph ⋯) z))
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+q : DifferentialGeometry.Topology.ClosedCell 2
+b : DifferentialGeometry.Topology.ClosedCell 3
+z : A.cut.adjunction := selectedPoint A.cut p h₂ (q, b)
+⊢ g ↑(upperSelectedPoint A.cut a p h₂ (q, b)) = c + A.b / 4 ↔ ‖↑b‖ = 1
