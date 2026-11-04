@@ -1,0 +1,9 @@
+# Actual original upper-level open normal product
+
+Import OriginalUpperLevelNormalProductMain, namespace Poincare4D.ActualOriginalUpperLevelNormalProduct. The real finite-read locus in literal FullLevel U g (c+A.b/4) is OPEN and homeomorphic to OpenCore×canonical2sphere. Every angular/negative parameter is the SAME original selected-cell parameter. The actual read is the first coordinate, ENTIRE finite-value fibres are exactly the full positive boundary spheres, and EVERY fibre is a closed embedding.
+
+The proof restricts the already actual whole-upper OpenCore×Closed3 homeomorphism by S8's genuine positivefaceiff. sphereProductHomeomorph preserves the literal vector; levelSliceHomeomorph only rearranges actual level/open/sublevel subtypes. No differentiability of a or successful native normal tube is assumed. The original-only producer internally supplies trace/read under the ENTIRE SAME original S12 rho/A/S/E/e/a/C tuple and preserves every old field.
+
+Raw2b2b9fa4d775e824d7fdbb94af95a6cb9ab2d723 frozen before suppliers. Four finalZERO/std3 modules Raw002/Core004/Main001/Audit001, ALL55/private0/generated40/closure67429/13sup/2raw2literal. All8actual compiler calls/4ordinaryfailures/0guards retained. VERIFICATION binds actual source/object/snapshots/log/environment/driver/rawGit; finite240s8GiB8M and existing aliases/cache unchanged. Scoped independent SOURCE semantics PASS in review_read_extension_level_product_20261105; this is not a new independent compiler/library rebuild.
+
+This TOP product is not yet identified with the old native smooth belt tube/radius; true read/source-role/orientation comparison, incidencezero/unit, prescribedWhitney/DET/Casson/actual cancellation/SAME-W/full original theorem remain unproved. Next exact actual consumer is original_same_band_read_extension under the SAME chosen originalR.
