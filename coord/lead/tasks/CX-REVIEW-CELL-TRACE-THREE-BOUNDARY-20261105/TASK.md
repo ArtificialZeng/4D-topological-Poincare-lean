@@ -1,0 +1,7 @@
+# Independent source semantics: S9 then S8
+
+Explicit new human ACTIVE authority20261105. Owner internal review_common_deep_pair_20261104; readonly mathematics; output ONLY codex-desk/research/git_codex/review_actual_cell_trace_and_three_boundary_20261105/{REPORT.md,REVIEW.json}. No proof edits, Lean compiler, environment, Git, account/API or other model.
+
+S9 all six actual_original_three_core_boundary_radial sources, fixed raw1b9f6ecd3e7ca2a9eb8a29e87d39403f74eb1991 and candidate565e3817c439319752f6ee7d963647150bc156f9: independently assess actual same original F/D3/angle/literalT.lowerSet whole radial homotopy, internaldelta<height/2, originalconsumer no successful homotopy input, full end avoidance. Check final receipts/gate/binder but no fresh independent compilation claim. Report S9 first immediately.
+
+S8 actual_constructed_cell_level_trace six existing math modules + root new owned audit once ready: exactfourraws, actual zero-preserving flow (inside/outsideactive), whole source initial positiveface law, SAME S/E/a construction, entire previous original tuple and normalized read family retained, no arbitrary-homeomorphism substitution, no raw-negative-vector fix assumption. Actual source/object/log/env metadata. Root will signal final gate/binder. Source review is not independent rebuilding. Bound PASS to exact source hashes and list concrete unresolved gaps. Original incidencezero/unit/Whitney/DET/Casson/cancellation/original theorem unproved.
