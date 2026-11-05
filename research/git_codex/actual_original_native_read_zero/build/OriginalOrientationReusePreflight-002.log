@@ -1,0 +1,154 @@
+Poincare4D.ActualRegularLevelOrientation.original_puncture_simply_connected {P : Type} [TopologicalSpace P] [T2Space P]
+  [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P) (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) :
+  SimplyConnectedSpace P
+Poincare4D.ActualRegularLevelOrientation.exists_actual_full_level_orientation_of_simply_connected {P : Type}
+  [TopologicalSpace P] [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P]
+  [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P] [SimplyConnectedSpace P]
+  (U : TopologicalSpace.Opens P) (g : ↑(Poincare4D.ProperCobordism.CappedCylinder ↑U) → ℝ)
+  (hg : ContMDiff Poincare4D.NativeComparisonTransport.nativeModel (modelWithCornersSelf ℝ ℝ) (↑⊤) g)
+  (hsub : ∀ (t : ℝ), IsCompact {x | g x ≤ t}) (c : ℝ)
+  (hrI :
+    ∀ (w : Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c),
+      Poincare4D.NativeComparisonTransport.nativeModel.IsInteriorPoint ↑w →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt Poincare4D.NativeComparisonTransport.nativeModel g ↑w)
+  (hrB :
+    ∀ (p : P),
+      g ((Poincare4D.ProperCobordism.bottom ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.bottom ↑U) x)) p)
+  (hrT :
+    ∀ (p : ↥U),
+      g ((Poincare4D.ProperCobordism.top ↑U) p) = c →
+        ¬DifferentialGeometry.Topology.Morse.IsCriticalPointAt (modelWithCornersSelf ℝ Poincare4D.Euclidean4)
+            (fun x => g ((Poincare4D.ProperCobordism.top ↑U) x)) p) :
+  let x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U g hg c hrI hrB hrT;
+  have x_1 := ⋯;
+  Nonempty
+    (DifferentialGeometry.ManifoldOrientation (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U g c) 4)
+Poincare4D.ActualRegularLevelOrientation.actual_original_orientation_from_realization {P : Type} [TopologicalSpace P]
+  [T2Space P] [ChartedSpace Poincare4D.Euclidean4 P] [IsManifold (modelWithCornersSelf ℝ Poincare4D.Euclidean4) (↑⊤) P]
+  (U : TopologicalSpace.Opens P) (R : Poincare4D.OriginalCountableMorseDecomposition.OriginalRealization U) (c : ℝ)
+  (hr : Poincare4D.CountableMorseSupplier.RegularAt c) :
+  have hrI := ⋯;
+  have hrB := ⋯;
+  have hrT := ⋯;
+  let x := Poincare4D.ActualRegularMiddleLevelSmooth.actualFullLevelSmoothChartedSpace U R.function ⋯ c hrI hrB hrT;
+  have x_1 := ⋯;
+  Nonempty
+    (DifferentialGeometry.ManifoldOrientation (modelWithCornersEuclideanHalfSpace 4)
+      (Poincare4D.ActualRegularMiddleLevelBoundary.FullLevel U R.function c) 4)
+'Poincare4D.ActualRegularLevelOrientation.original_puncture_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRegularLevelOrientation.exists_actual_full_level_orientation_of_simply_connected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRegularLevelOrientation.actual_original_orientation_from_realization' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PRESERVED_PROVIDER NativeProductOrientationReuse DifferentialGeometry.productOrientation
+PRESERVED_PROVIDER RegularLevelOrientationNormal Poincare4D.ActualRegularLevelOrientation.exists_actual_level_normal
+PRESERVED_PROVIDER RegularLevelOrientationTarget Poincare4D.ActualRegularLevelOrientation.actualCappedOrientationTarget
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_10 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame._proof_2 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation_eq_iff #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseOriginal Poincare4D.ActualRegularLevelOrientation.originalBottomHomotopyEquiv._proof_2 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_3 #[propext]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_eq_iff #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitFrameBasis_det #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation._proof_2 #[propext, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitOrientationField #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_4 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.actualCappedOrientationTarget_holds #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.exists_actual_full_level_orientation_of_simply_connected #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_6 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseOriginal Poincare4D.ActualRegularLevelOrientation.originalBottomHomotopyEquiv #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.actual_original_realization_orientation_consumer #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_3 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_eventually_eq #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced _private.OriginalOrientationReuseSplitInduced.0.DifferentialGeometry.Topology.Manifold.prod_toMatrix_eq_fromBlocks #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_2 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_5 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplit_derivative_in_chart_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.original_morse_orientation_consumer #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.original_top_regular #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_one #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_apply_eq_trivialization_snd #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseOriginal Poincare4D.ActualRegularLevelOrientation.original_puncture_simply_connected #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_apply_of_lt #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_13 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain_mem_left #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_8 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_2 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_7 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.mfderiv_subtypeVal_Icc_single_of_lt #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitFrameBasis #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame_inr #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_7 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_6 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitFrameBasis.eq_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitOrientationField.eq_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_5 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitFrameBasis_apply_inr #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_7 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced _private.OriginalOrientationReuseSplitInduced.0.DifferentialGeometry.Topology.Manifold.orientation_cases_of_neg #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv._proof_2 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_basis_independent #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame_inl #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_8 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameInCharts #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitOrientationField._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplit_chart_representation #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.original_bottom_regular #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_3 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced _private.OriginalOrientationReuseSplitInduced.0.DifferentialGeometry.Topology.Manifold.prod_toMatrix_eq_fromBlocks._simp_1_1 #[propext]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_1 #[propext]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent _private.OriginalOrientationReuseIntervalTangent.0.DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_one_of_lt #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_4 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_change #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseCapped Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation._proof_4 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseConsumers Poincare4D.ActualRegularLevelOrientation.expanded_raw_orientation_consumer #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation._proof_3 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame._proof_3 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_9 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_map #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitFrameBasis_apply_inl #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrame #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseOriginal Poincare4D.ActualRegularLevelOrientation.actual_original_orientation_from_realization #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation_neg #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseMain Poincare4D.ActualRegularLevelOrientation.actualRegularLevelOrientationTarget_holds #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameInCharts_continuousAt #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_11 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain_mem_right #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_6 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseAmbientSplit DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_5 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc._proof_12 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseOriginal Poincare4D.ActualRegularLevelOrientation.originalBottomHomotopyEquiv._proof_1 #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseIntervalTangent DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_apply #[propext, Classical.choice, Quot.sound]
+REUSE_AUDIT OriginalOrientationReuseSplitInduced DifferentialGeometry.Topology.Manifold.splitInducedOrientation #[propext, Classical.choice, Quot.sound]
+REUSE_MODULE OriginalOrientationReuseIntervalTangent 21
+REUSE_MODULE OriginalOrientationReuseSplitInduced 16
+REUSE_MODULE OriginalOrientationReuseAmbientSplit 34
+REUSE_MODULE OriginalOrientationReuseCapped 10
+REUSE_MODULE OriginalOrientationReuseMain 1
+REUSE_MODULE OriginalOrientationReuseConsumers 6
+REUSE_MODULE OriginalOrientationReuseOriginal 5
+ORIGINAL_ORIENTATION_REUSE_FINAL_PASS ALL=93 PRIVATE=4 GENERATED=45 PUBLIC_FAMILIES=48 PRIVATE_FAMILIES=3 MODULES=7 STD3 SAFETY TRUE_PROVIDERS
