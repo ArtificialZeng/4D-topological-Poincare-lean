@@ -1,3 +1,13 @@
+# CURRENT original group-label ledger COMPLETE; clean physical arc geometry next
+
+Observation 2026-11-05T23:10:32.205906+00:00. User progress report: fixed-weight subjective workload58.84% (about59), previous58.56 (+0.28pp), Nov4 baseline57.66 (+1.18pp). Only controlled reembedding module66→68; prescribed Whitney zero/DET/infiniteCasson/actualcancellation/SAME-W not raised. Seven-day full completion subjective5% (2-10; not calibrated). Original theorem UNPROVED/goalACTIVE; no freeze or pause. Report coord/resumptions/20261105-return2/PROGRESS_20261106_071032.md and PROGRESS_20261106_071032.json.
+
+Full SAME-original T/hT/w group-label producer COMPLETE C4e18e8e0c / If089943cc / V4195908d: paired actual labels for every allowed parameter, retained label1, signed-unit group-ring sum; SAME original F/g/full witness/cap/marks/family/E/qUnit/etaSign/sigmaUnit retained. All23 mathematical+1audit finalZERO/std3; ALL114/private5/generated61/closure105307,17actualsup/9raw/6fullLiteral. All40calls,11failures,11historicalwarnings/0guards preserved. Main001/Audit001 current source/snapshot/object/log rechecked. Limited eight-source SOURCE_PASS C9226d3ab/Iaf75e03f; not whole-chain independent acceptance or independent fresh compile. Prior below statements that full labels/Literal/Core/Main or gate are unproved are HISTORICAL and superseded.
+
+Proof/audit/binding writers released. Existing next_clean_arc_spec_sublease author remains active and exclusive, investigating actual clean physical arcs and protected sphere self-overlap; do not treat current sphere as self-transverse/embedded or source paths as physical clean arcs. No next mathematical raw frozen/producer claimed yet. Root must convert this into a precise relative general-position/clean-arc consumer and continue actual Lean; generic label→source-loop nullity already exists and must not be reproved. Prescribed Whitney zero, embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W proper product and original theorem remain unproved. Old checkpoints/WIP/counts/guards retained; Engine disabled/external queues HELD.
+
+---
+
 # CURRENT progress report verified; full original group-label assembly ACTIVE
 
 Observation 2026-11-05T22:39:11.388520+00:00. Overall fixed-weight subjective workload58.56% (about59), unchanged vs05:50 report; +0.90pp vsNov4. Seven-day full-original completion subjective5% (2-10; not calibrated). Full original theorem UNPROVED/goalACTIVE, no pause/freeze. Report coord/resumptions/20261105-return2/PROGRESS_20261106_063911.json; actual HEAD/source/receipt evidence coord/resumptions/20261105-return2/observations/user-report-20261106_063911.json.
