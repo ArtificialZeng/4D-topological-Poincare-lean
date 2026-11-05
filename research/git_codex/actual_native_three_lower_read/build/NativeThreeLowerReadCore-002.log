@@ -1,0 +1,126 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_three_lower_read/source/NativeThreeLowerReadCore.lean:65:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeThreeLowerRead.wholeLowerHomeomorph_point`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_three_lower_read/source/NativeThreeLowerReadCore.lean:72:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeThreeLowerRead.wholeLowerHomeomorph_inverse_deep`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_three_lower_read/source/NativeThreeLowerReadCore.lean:143:4: error: Tactic `rfl` failed: The left-hand side
+  (integralSingularHomologyMap 2 Q ∘ₗ integralSingularHomologyMap 2 { toFun := ⇑Hlower.symm, continuous_toFun := ⋯ })
+    ((integralSingularHomologyMap 2 bNative) integralCanonicalSphereClass)
+is not definitionally equal to the right-hand side
+  (integralSingularHomologyMap 2 (Rtilde.comp bNative)) integralCanonicalSphereClass
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+hdeep : ∀ (x : ↑A.cut.lowerSet), g ↑x ≤ c - A.b → ↑(a (A.cut.lowerCopy x)) = ↑x
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+lo hi : ℝ
+R : RegularBand U g lo hi
+hband : g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃) ∈ Icc lo hi
+B : SmoothTransportFamily U g hg lo hi R
+t : ℝ
+ht : t ∈ Icc lo hi
+htDeep : t ≤ c - A.b
+Q : C(↑A.cut.lowerSet, OnePoint ↑OpenCore)
+D₃ : MorseChart 5 3 three_le_five (g ↑↑p) fiveModel g := indexThreeChart (F.interior.D ↑p) h₃
+L : Set ↑(upperCarrier F A) := transportedCutLower F A.cut a
+Hlower : ↑A.cut.lowerSet ≃ₜ ↑(transportedCutLower F A.cut a) := wholeLowerHomeomorph F A a ⋯
+Rtilde : C(↑L, OnePoint ↑OpenCore) := Q.comp { toFun := ⇑Hlower.symm, continuous_toFun := ⋯ }
+hHpoint : ∀ (x : ↑A.cut.lowerSet), ↑(Hlower x) = a (A.cut.lowerCopy x)
+hHdeep : ∀ (x : ↑A.cut.lowerSet), g ↑x ≤ c - A.b → ↑↑(Hlower x) = ↑x
+hinv : ∀ (y : ↑L), g ↑↑y ≤ c - A.b → ↑(Hlower.symm y) = ↑↑y
+hread : ∀ (x : ↑A.cut.lowerSet), Rtilde (Hlower x) = Q x
+htLower : t ≤ c - A.cut.δ
+hLo : g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃) ≤ c - A.cut.δ
+K : C(CoreDisk, ↑(upperCarrier F A))
+hKpoint : ∀ (q : CoreDisk), K q = a (A.cut.cellCopy ⟨Sum.inl p, (threeCellParameters F p h₃) (q, closedCellCenter 2)⟩)
+hK : MapsTo (⇑K) coreBoundary (transportedCutLower F A.cut a)
+ℓ : C(↑A.cut.lowerSet, ↑(transportedCutLower F A.cut a))
+hℓ : ∀ (x : ↑A.cut.lowerSet), ↑(ℓ x) = a (A.cut.lowerCopy x)
+n : C(↑CoreSphere, ↑A.cut.lowerSet)
+hn : ∀ (z : ↑CoreSphere), ↑(n z) = ↑((originalAttachingFamily (indexThreeChart (F.interior.D ↑p) h₃) hband B t ht) z)
+hnLevel : ∀ (z : ↑CoreSphere), g ↑(n z) = t
+bOld bNative : C(↑CoreSphere, ↑(transportedCutLower F A.cut a))
+hbOld : ∀ (z : ↑CoreSphere), bOld z = ℓ ((oldBoundaryMap F A.cut p h₃) z)
+hbNative : ∀ (z : ↑CoreSphere), bNative z = ℓ (n z)
+radialH :
+  ((singularPairRestriction K hK).comp
+        { toFun := ⇑coreBoundarySphere, continuous_toFun := nativeThreeBoundaryProperty._proof_4 }).Homotopy
+    bOld
+hRadial :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere), radialH (s, z) = ℓ ((actualBoundaryRadialHomotopy F A.cut p h₃) (s, z))
+hgap : ∀ (s : ↑unitInterval), gapLevel (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) t s ∈ Icc lo hi
+trajectory : C(↑unitInterval × ↑CoreSphere, ↑A.cut.lowerSet)
+hFlowZero : ∀ (z : ↑CoreSphere), trajectory (0, z) = (oldBoundaryMap F A.cut p h₃) z
+hFlowOne : ∀ (z : ↑CoreSphere), trajectory (1, z) = n z
+hFlowPoint :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    ↑(trajectory (s, z)) =
+      B.dynamics.flow (↑((actualAttaching (indexThreeChart (F.interior.D ↑p) h₃)) z))
+        (gapTime (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) t s)
+hFlowMaps :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    have x := bandLevelChartedSpace R hg (gapLevel (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) t s) ⋯;
+    ↑(trajectory (s, z)) =
+      ↑((B.maps (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) hband
+            (gapLevel (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) t s) ⋯)
+          (attachingSphereAt (indexThreeChart (F.interior.D ↑p) h₃) (cellBoundary3Sphere.symm z)))
+hFlowLevel :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    g ↑(trajectory (s, z)) = gapLevel (g ↑↑p - handleHeight (indexThreeChart (F.interior.D ↑p) h₃)) t s
+hFlowEnds :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    (↑(trajectory (s, z)) ∈ range ⇑(bottom ↑U) ↔
+        ↑((actualAttaching (indexThreeChart (F.interior.D ↑p) h₃)) z) ∈ range ⇑(bottom ↑U)) ∧
+      (↑(trajectory (s, z)) ∈ range ⇑(top ↑U) ↔
+        ↑((actualAttaching (indexThreeChart (F.interior.D ↑p) h₃)) z) ∈ range ⇑(top ↑U))
+transportedH : bOld.Homotopy bNative
+hTransported : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), transportedH (s, z) = ℓ (trajectory (s, z))
+hOldLES :
+  (integralRelativeConnecting 2 (transportedCutLower F A.cut a))
+      ((integralRelativeHomologyMap 3 K hK) coreFundamentalClass) =
+    (integralSingularHomologyMap 2 bOld) integralCanonicalSphereClass
+hNativeLES :
+  (integralRelativeConnecting 2 (transportedCutLower F A.cut a))
+      ((integralRelativeHomologyMap 3 K hK) coreFundamentalClass) =
+    (integralSingularHomologyMap 2 bNative) integralCanonicalSphereClass
+hℓpoint : ∀ (x : ↑A.cut.lowerSet), ℓ x = Hlower x
+hNative : ∀ (z : ↑CoreSphere), bNative z = Hlower (n z)
+hNativePhysical : ∀ (z : ↑CoreSphere), ↑↑(bNative z) = ↑((originalAttachingFamily D₃ hband B t ht) z)
+hReadNative : ∀ (z : ↑CoreSphere), Rtilde (bNative z) = Q (n z)
+hReadMap : Rtilde.comp bNative = Q.comp n
+⊢ (integralSingularHomologyMap 2 Q ∘ₗ integralSingularHomologyMap 2 { toFun := ⇑Hlower.symm, continuous_toFun := ⋯ })
+      ((integralSingularHomologyMap 2 bNative) integralCanonicalSphereClass) =
+    (integralSingularHomologyMap 2 (Rtilde.comp bNative)) integralCanonicalSphereClass
+'Poincare4D.ActualNativeThreeLowerRead.literalLowerIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNativeThreeLowerRead.wholeLowerHomeomorph' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualNativeThreeLowerRead.wholeLowerHomeomorph_point' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeThreeLowerRead.wholeLowerHomeomorph_inverse_deep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeThreeLowerRead.nativeThreeLowerReadProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
