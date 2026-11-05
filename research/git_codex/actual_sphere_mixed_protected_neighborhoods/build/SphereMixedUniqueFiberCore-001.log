@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_mixed_protected_neighborhoods/source/SphereMixedUniqueFiberCore.lean:18:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E j
+in the target expression
+  (fun i => S (↑(E i)).1) j = (fun i => S (↑(E i)).1) i
+
+X ι : Type
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+hPhysical : Injective fun i => S (↑(E i)).1
+i : ι
+p : CellBoundary 3
+hp : S p = S (↑(E i)).1
+z : expandedSphereHits S g R := ⟨(p, (↑(E i)).2), ⋯⟩
+j : ι
+hj : E j = z
+⊢ (fun i => S (↑(E i)).1) j = (fun i => S (↑(E i)).1) i
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_mixed_protected_neighborhoods/source/SphereMixedUniqueFiberCore.lean:25:42: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  E j
+in the target expression
+  (fun i => S (↑(E i)).1) j = (fun i => S (↑(E i)).1) i
+
+X ι : Type
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+hPhysical : Injective fun i => S (↑(E i)).1
+i : ι
+y : ↑(closedBall 0 R)
+hy : g ↑y = g ↑(↑(E i)).2
+z : expandedSphereHits S g R := ⟨((↑(E i)).1, y), ⋯⟩
+j : ι
+hj : E j = z
+⊢ (fun i => S (↑(E i)).1) j = (fun i => S (↑(E i)).1) i
+'Poincare4D.ActualSphereMixedProtectedNeighborhoods.actual_sphere_mixed_unique_fiber' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSphereMixedProtectedNeighborhoods.actual_sphere_mixed_unique_fiber_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
