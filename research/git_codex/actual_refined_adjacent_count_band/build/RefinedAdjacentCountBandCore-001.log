@@ -1,0 +1,399 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean:107:20: error: linarith failed to find a contradiction
+case refine_2.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+ρ₂ ρ₃ : ℝ
+A₂ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i) ρ₂
+A₃ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j) ρ₃
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+D₂ : MorseChart 5 2 ActualSmoothMorseNormalProducts.two_le_five (g ↑↑p₂) fiveModel g :=
+  indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 ActualSmoothMorseNormalProducts.three_le_five (g ↑↑p₃) fiveModel g :=
+  indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + A₂.b / 4
+β : ℝ := c₃ - A₃.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+δ₂ : ℝ := (selectedSphereChart A₀ F₀ ↑p₂).δ
+δ₃ : ℝ := (selectedSphereChart A₀ F₀ ↑p₃).δ
+hij : i < j
+hc : c₂ < c₃
+hp₂ : g ↑↑p₂ = c₂
+hp₃ : g ↑↑p₃ = c₃
+hd₂ : δ₂ ≤ c₃ - c₂
+hd₃ : δ₃ ≤ c₃ - c₂
+levels₂ :
+  g ↑↑p₂ < g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 ∧
+    g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 <
+        g ↑↑p₂ + (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 ∧
+      g ↑↑p₂ - (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 < g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart ∧
+        g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart < g ↑↑p₂
+levels₃ :
+  g ↑↑p₃ < g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 ∧
+    g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 <
+        g ↑↑p₃ + (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 ∧
+      g ↑↑p₃ - (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 < g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart ∧
+        g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart < g ↑↑p₃
+hσ₂ : σ₂ < c₂ + δ₂ / 2
+hσ₃ : c₃ - δ₃ / 2 < σ₃
+hσ₂t : σ₂ < t
+htσ₃ : t < σ₃
+hcα : c₂ < α
+hασ₂ : α < σ₂
+hσ₃β : σ₃ < β
+hβc : β < c₃
+hab : α < β
+hIn : ∀ d ∈ Icc α β, d ∈ Icc u v
+hnot : ∀ d ∈ Icc α β, d ∉ allCriticalValues F
+hnative : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc α β → ¬IsCriticalPointAt nativeModel g x
+hbottom : ∀ (x : P), f₀ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+htop : ∀ (x : ↥U), f₁ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+Rband : RegularBand U g α β := originalRegularBand A₀ hnative hbottom htop
+B : SmoothTransportFamily U g hg α β Rband
+a✝ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    value (refinedJointFamily A₀ F₀) i + A₂.b / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean:107:20: error: linarith failed to find a contradiction
+case refine_2.right
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+ρ₂ ρ₃ : ℝ
+A₂ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i) ρ₂
+A₃ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j) ρ₃
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+D₂ : MorseChart 5 2 ActualSmoothMorseNormalProducts.two_le_five (g ↑↑p₂) fiveModel g :=
+  indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 ActualSmoothMorseNormalProducts.three_le_five (g ↑↑p₃) fiveModel g :=
+  indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + A₂.b / 4
+β : ℝ := c₃ - A₃.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+δ₂ : ℝ := (selectedSphereChart A₀ F₀ ↑p₂).δ
+δ₃ : ℝ := (selectedSphereChart A₀ F₀ ↑p₃).δ
+hij : i < j
+hc : c₂ < c₃
+hp₂ : g ↑↑p₂ = c₂
+hp₃ : g ↑↑p₃ = c₃
+hd₂ : δ₂ ≤ c₃ - c₂
+hd₃ : δ₃ ≤ c₃ - c₂
+levels₂ :
+  g ↑↑p₂ < g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 ∧
+    g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 <
+        g ↑↑p₂ + (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 ∧
+      g ↑↑p₂ - (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 < g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart ∧
+        g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart < g ↑↑p₂
+levels₃ :
+  g ↑↑p₃ < g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 ∧
+    g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 <
+        g ↑↑p₃ + (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 ∧
+      g ↑↑p₃ - (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 < g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart ∧
+        g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart < g ↑↑p₃
+hσ₂ : σ₂ < c₂ + δ₂ / 2
+hσ₃ : c₃ - δ₃ / 2 < σ₃
+hσ₂t : σ₂ < t
+htσ₃ : t < σ₃
+hcα : c₂ < α
+hασ₂ : α < σ₂
+hσ₃β : σ₃ < β
+hβc : β < c₃
+hab : α < β
+hIn : ∀ d ∈ Icc α β, d ∈ Icc u v
+hnot : ∀ d ∈ Icc α β, d ∉ allCriticalValues F
+hnative : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc α β → ¬IsCriticalPointAt nativeModel g x
+hbottom : ∀ (x : P), f₀ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+htop : ∀ (x : ↥U), f₁ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+Rband : RegularBand U g α β := originalRegularBand A₀ hnative hbottom htop
+B : SmoothTransportFamily U g hg α β Rband
+a✝ :
+  value (refinedJointFamily A₀ F₀) j - A₃.cut.δ <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean:108:20: error: linarith failed to find a contradiction
+case refine_3.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+ρ₂ ρ₃ : ℝ
+A₂ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i) ρ₂
+A₃ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j) ρ₃
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+D₂ : MorseChart 5 2 ActualSmoothMorseNormalProducts.two_le_five (g ↑↑p₂) fiveModel g :=
+  indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 ActualSmoothMorseNormalProducts.three_le_five (g ↑↑p₃) fiveModel g :=
+  indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + A₂.b / 4
+β : ℝ := c₃ - A₃.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+δ₂ : ℝ := (selectedSphereChart A₀ F₀ ↑p₂).δ
+δ₃ : ℝ := (selectedSphereChart A₀ F₀ ↑p₃).δ
+hij : i < j
+hc : c₂ < c₃
+hp₂ : g ↑↑p₂ = c₂
+hp₃ : g ↑↑p₃ = c₃
+hd₂ : δ₂ ≤ c₃ - c₂
+hd₃ : δ₃ ≤ c₃ - c₂
+levels₂ :
+  g ↑↑p₂ < g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 ∧
+    g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 <
+        g ↑↑p₂ + (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 ∧
+      g ↑↑p₂ - (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 < g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart ∧
+        g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart < g ↑↑p₂
+levels₃ :
+  g ↑↑p₃ < g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 ∧
+    g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 <
+        g ↑↑p₃ + (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 ∧
+      g ↑↑p₃ - (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 < g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart ∧
+        g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart < g ↑↑p₃
+hσ₂ : σ₂ < c₂ + δ₂ / 2
+hσ₃ : c₃ - δ₃ / 2 < σ₃
+hσ₂t : σ₂ < t
+htσ₃ : t < σ₃
+hcα : c₂ < α
+hασ₂ : α < σ₂
+hσ₃β : σ₃ < β
+hβc : β < c₃
+hab : α < β
+hIn : ∀ d ∈ Icc α β, d ∈ Icc u v
+hnot : ∀ d ∈ Icc α β, d ∉ allCriticalValues F
+hnative : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc α β → ¬IsCriticalPointAt nativeModel g x
+hbottom : ∀ (x : P), f₀ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+htop : ∀ (x : ↥U), f₁ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+Rband : RegularBand U g α β := originalRegularBand A₀ hnative hbottom htop
+B : SmoothTransportFamily U g hg α β Rband
+a✝ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) i + A₂.b / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean:109:20: error: linarith failed to find a contradiction
+case refine_4.left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+ρ₂ ρ₃ : ℝ
+A₂ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i) ρ₂
+A₃ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j) ρ₃
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+D₂ : MorseChart 5 2 ActualSmoothMorseNormalProducts.two_le_five (g ↑↑p₂) fiveModel g :=
+  indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 ActualSmoothMorseNormalProducts.three_le_five (g ↑↑p₃) fiveModel g :=
+  indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + A₂.b / 4
+β : ℝ := c₃ - A₃.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+δ₂ : ℝ := (selectedSphereChart A₀ F₀ ↑p₂).δ
+δ₃ : ℝ := (selectedSphereChart A₀ F₀ ↑p₃).δ
+hij : i < j
+hc : c₂ < c₃
+hp₂ : g ↑↑p₂ = c₂
+hp₃ : g ↑↑p₃ = c₃
+hd₂ : δ₂ ≤ c₃ - c₂
+hd₃ : δ₃ ≤ c₃ - c₂
+levels₂ :
+  g ↑↑p₂ < g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 ∧
+    g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 <
+        g ↑↑p₂ + (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 ∧
+      g ↑↑p₂ - (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 < g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart ∧
+        g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart < g ↑↑p₂
+levels₃ :
+  g ↑↑p₃ < g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 ∧
+    g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 <
+        g ↑↑p₃ + (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 ∧
+      g ↑↑p₃ - (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 < g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart ∧
+        g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart < g ↑↑p₃
+hσ₂ : σ₂ < c₂ + δ₂ / 2
+hσ₃ : c₃ - δ₃ / 2 < σ₃
+hσ₂t : σ₂ < t
+htσ₃ : t < σ₃
+hcα : c₂ < α
+hασ₂ : α < σ₂
+hσ₃β : σ₃ < β
+hβc : β < c₃
+hab : α < β
+hIn : ∀ d ∈ Icc α β, d ∈ Icc u v
+hnot : ∀ d ∈ Icc α β, d ∉ allCriticalValues F
+hnative : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc α β → ¬IsCriticalPointAt nativeModel g x
+hbottom : ∀ (x : P), f₀ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+htop : ∀ (x : ↥U), f₁ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+Rband : RegularBand U g α β := originalRegularBand A₀ hnative hbottom htop
+B : SmoothTransportFamily U g hg α β Rband
+a✝ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) i + A₂.b / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean:110:4: error: linarith failed to find a contradiction
+case refine_5
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+ρ₂ ρ₃ : ℝ
+A₂ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i) ρ₂
+A₃ : JointRoundings (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j) ρ₃
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+D₂ : MorseChart 5 2 ActualSmoothMorseNormalProducts.two_le_five (g ↑↑p₂) fiveModel g :=
+  indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 ActualSmoothMorseNormalProducts.three_le_five (g ↑↑p₃) fiveModel g :=
+  indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + A₂.b / 4
+β : ℝ := c₃ - A₃.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+δ₂ : ℝ := (selectedSphereChart A₀ F₀ ↑p₂).δ
+δ₃ : ℝ := (selectedSphereChart A₀ F₀ ↑p₃).δ
+hij : i < j
+hc : c₂ < c₃
+hp₂ : g ↑↑p₂ = c₂
+hp₃ : g ↑↑p₃ = c₃
+hd₂ : δ₂ ≤ c₃ - c₂
+hd₃ : δ₃ ≤ c₃ - c₂
+levels₂ :
+  g ↑↑p₂ < g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 ∧
+    g ↑↑p₂ + handleRadius (selectedSphereChart A₀ F₀ ↑p₂).chart ^ 2 / 2 <
+        g ↑↑p₂ + (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 ∧
+      g ↑↑p₂ - (selectedSphereChart A₀ F₀ ↑p₂).δ / 2 < g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart ∧
+        g ↑↑p₂ - handleHeight (selectedSphereChart A₀ F₀ ↑p₂).chart < g ↑↑p₂
+levels₃ :
+  g ↑↑p₃ < g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 ∧
+    g ↑↑p₃ + handleRadius (selectedSphereChart A₀ F₀ ↑p₃).chart ^ 2 / 2 <
+        g ↑↑p₃ + (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 ∧
+      g ↑↑p₃ - (selectedSphereChart A₀ F₀ ↑p₃).δ / 2 < g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart ∧
+        g ↑↑p₃ - handleHeight (selectedSphereChart A₀ F₀ ↑p₃).chart < g ↑↑p₃
+hσ₂ : σ₂ < c₂ + δ₂ / 2
+hσ₃ : c₃ - δ₃ / 2 < σ₃
+hσ₂t : σ₂ < t
+htσ₃ : t < σ₃
+hcα : c₂ < α
+hασ₂ : α < σ₂
+hσ₃β : σ₃ < β
+hβc : β < c₃
+hab : α < β
+hIn : ∀ d ∈ Icc α β, d ∈ Icc u v
+hnot : ∀ d ∈ Icc α β, d ∉ allCriticalValues F
+hnative : ∀ (x : ↑(CappedCylinder ↑U)), g x ∈ Icc α β → ¬IsCriticalPointAt nativeModel g x
+hbottom : ∀ (x : P), f₀ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₀ x
+htop : ∀ (x : ↥U), f₁ x ∈ Icc α β → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) f₁ x
+Rband : RegularBand U g α β := originalRegularBand A₀ hnative hbottom htop
+B : SmoothTransportFamily U g hg α β Rband
+a✝ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) i + A₂.b / 4
+⊢ False
+failed
+'Poincare4D.ActualRefinedAdjacentCountBand.refinedAdjacentCountBandTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

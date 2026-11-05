@@ -1,0 +1,121 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentGapGeometry.lean:75:33: error(lean.unknownIdentifier): Unknown identifier `handleRadius_pos`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentGapGeometry.lean:76:21: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => c + A.b / 4 < _a + handleRadius (F.interior.D ↑p) ^ 2 / 2
+Error: Application type mismatch: The argument
+  F.interior.D ↑p
+has type
+  MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p) fiveModel g
+but is expected to have type
+  MorseChart 5 (F.interior.k ↑p) ⋯ _a fiveModel g
+in the application
+  handleRadius (F.interior.D ↑p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ρ : ℝ
+A : JointRoundings F c ρ
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+_γ : C(↑unitInterval × ↑ActualOriginalHandleBoundary.CoreSphere, ↑(CappedCylinder ↑U))
+hradius :
+  ∀ (s : ↑unitInterval),
+    0 < (fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) s ∧
+      (fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) s ≤ √(2 * (A.qI p).ε) ∧
+        √(2 * (A.qI p).ε) < (A.qI p).R₀ ∧ (A.qI p).R₀ < (A.qI p).R₁
+_hpoint :
+  ∀ (sz : ↑unitInterval × ↑ActualOriginalHandleBoundary.CoreSphere),
+    _γ sz =
+      ↑(F.interior.D ↑p).χ
+        (recombine ⋯ 0
+          ((fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) sz.1 •
+            ↑((fun z =>
+                    (ActualOriginalSelectedCellCollapse.selectedCellParameters F p h₂)
+                      (⟨0, modelZeroCocoreAxisProperty._proof_1⟩,
+                        ActualOriginalUpperLevelNormalProduct.closedPositiveSphere z))
+                  sz.2).2))
+_hzero :
+  ∀ (sz : ↑unitInterval × ↑ActualOriginalHandleBoundary.CoreSphere),
+    ActualJointGlobalRegularFamily.normalizedFamily A (_γ sz, ↑sz.1) = 0
+_hstart :
+  ∀ (z : ↑ActualOriginalHandleBoundary.CoreSphere),
+    _γ (0, z) =
+      ↑((ControlledAllStrataAttachment.controlledAllStrataPastingHomeomorph A)
+          ((A.cut.unionHomeomorph hg)
+            (ActualOriginalSelectedCellCollapse.selectedPoint A.cut p h₂
+              (⟨0, modelZeroCocoreAxisProperty._proof_1⟩,
+                ActualOriginalUpperLevelNormalProduct.closedPositiveSphere z))))
+_hend :
+  ∀ (z : ↑ActualOriginalHandleBoundary.CoreSphere),
+    _γ (1, z) =
+      ↑(F.interior.D ↑p).χ
+        (recombine ⋯ 0
+          (√(2 * (A.qI p).ε) •
+            ↑((fun z =>
+                    (ActualOriginalSelectedCellCollapse.selectedCellParameters F p h₂)
+                      (⟨0, modelZeroCocoreAxisProperty._proof_1⟩,
+                        ActualOriginalUpperLevelNormalProduct.closedPositiveSphere z))
+                  z).2))
+_hvalue : ∀ (z : ↑ActualOriginalHandleBoundary.CoreSphere), g (_γ (1, z)) = c + A.b / 4
+hr : √(2 * (A.qI p).ε) < (A.qI p).R₀
+hrOld : √(2 * (A.qI p).ε) < handleRadius (F.interior.D ↑p)
+hsqrt : √(2 * (A.qI p).ε) ^ 2 = 2 * (A.qI p).ε
+hp : 0 < (handleRadius (F.interior.D ↑p) - √(2 * (A.qI p).ε)) * (handleRadius (F.interior.D ↑p) + √(2 * (A.qI p).ε))
+⊢ c + A.b / 4 < g ↑↑p + handleRadius (F.interior.D ↑p) ^ 2 / 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentGapGeometry.lean:88:23: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => _a - handleHeight (F.interior.D ↑p) < c - A.cut.δ
+Error: Application type mismatch: The argument
+  F.interior.D ↑p
+has type
+  MorseChart 5 (F.interior.k ↑p) ⋯ (g ↑↑p) fiveModel g
+but is expected to have type
+  MorseChart 5 (F.interior.k ↑p) ⋯ _a fiveModel g
+in the application
+  handleHeight (F.interior.D ↑p)
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c ρ : ℝ
+A : JointRoundings F c ρ
+p : InteriorAt c
+h₃ : F.interior.k ↑p = 3
+⊢ g ↑↑p - handleHeight (F.interior.D ↑p) < c - A.cut.δ
+'Poincare4D.ActualRefinedAdjacentCountBand.castTwo_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRefinedAdjacentCountBand.castThree_height' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualRefinedAdjacentCountBand.selected_gap_le_other' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRefinedAdjacentCountBand.actual_small_level_lt_old' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRefinedAdjacentCountBand.actual_old_three_lt_cut' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
