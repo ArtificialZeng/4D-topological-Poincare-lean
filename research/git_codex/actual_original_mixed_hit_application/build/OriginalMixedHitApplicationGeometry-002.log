@@ -1,0 +1,70 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:15:30: error: Ambiguous term
+  mem_sdiff
+Possible interpretations:
+  Filter.mem_sdiff : ?m.24 ∈ ?m.22 \ ?m.23 ↔ ∀ t ∈ ?m.23, ?m.24 ⊆ t → t ∈ ?m.22
+  
+  Set.mem_sdiff : ∀ (x : ?m.21), x ∈ ?m.22 \ ?m.23 ↔ x ∈ ?m.22 ∧ x ∉ ?m.23
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:14:51: error: unsolved goals
+a : ℝ
+z : ℂ
+⊢ z ∈ closedBall 0 2 \ ball 0 (1 - a) ↔ ‖z‖ ≤ 2 ∧ 1 - a ≤ ‖z‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:15:41: warning: This simp argument is unused:
+  mem_closedBall_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [protectedSource, mem_sdiff, mem_ball_zero_iff, not_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:16:4: warning: This simp argument is unused:
+  mem_ball_zero_iff
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [protectedSource, mem_sdiff, mem_closedBall_zero_iff, not_lt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:16:23: warning: This simp argument is unused:
+  not_lt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [protectedSource, mem_sdiff, mem_closedBall_zero_iff, mem_ball_zero_iff]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:68:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalMixedHitApplication.protectedSource_clear_of_band`:
+  [TopologicalSpace X]
+  [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:78:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalMixedHitApplication.mixed_left_interior_of_band`:
+  [TopologicalSpace X]
+  [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [TopologicalSpace X] [T2Space X] [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationGeometry.lean:91:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualOriginalMixedHitApplication.mixed_right_interior_of_closed_feet`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'Poincare4D.ActualOriginalMixedHitApplication.originalProtectedSourceFactsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalMixedHitApplication.protectedSource_clear_of_band' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalMixedHitApplication.mixed_left_interior_of_band' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalMixedHitApplication.mixed_right_interior_of_closed_feet' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
