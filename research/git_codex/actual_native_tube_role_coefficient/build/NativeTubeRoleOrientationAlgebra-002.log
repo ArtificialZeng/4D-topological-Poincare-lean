@@ -1,0 +1,49 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationAlgebra.lean:53:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Orientation.map ?ι (LinearEquiv.refl ?m.168 ?m.172)
+in the target expression
+  (if
+        (Orientation.map (Fin 2) ↑(ContinuousLinearEquiv.refl ℝ NativeTwo)) (actualSphereOutwardOrientation p) =
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then
+      1
+    else -1) =
+    if id (actualSphereOutwardOrientation p) = actualStandardNormalPlaneBasis.orientation then 1 else -1
+
+p : ↑CleanSphereArcs.SphereTwo
+ht :
+  Bundle.Trivialization.continuousLinearEquivAt ℝ (trivializationAt NativeTwo (TangentSpace 𝓘(ℝ, NativeTwo)) p) p ⋯ =
+    ContinuousLinearEquiv.refl ℝ NativeTwo
+⊢ (if
+        (Orientation.map (Fin 2) ↑(ContinuousLinearEquiv.refl ℝ NativeTwo)) (actualSphereOutwardOrientation p) =
+          (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then
+      1
+    else -1) =
+    if id (actualSphereOutwardOrientation p) = actualStandardNormalPlaneBasis.orientation then 1 else -1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearEquiv.refl ℝ NativeTwo
+  has type
+    @ContinuousLinearEquiv ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (RingHom.id ℝ) ⋯ ⋯ NativeTwo
+      (PiLp.topologicalSpace 2 fun x => ℝ) (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      NativeTwo (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearEquiv ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) (RingHom.id ℝ)
+      outwardChartSign._proof_1 outwardChartSign._proof_1 (TangentSpace 𝓘(ℝ, E) p)
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, E) p) (instAddCommGroupTangentSpace 𝓘(ℝ, E) p).toAddCommMonoid E
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, E) p) (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+  in the application
+    ↑(ContinuousLinearEquiv.refl ℝ NativeTwo)
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_standard_product_basis_fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_ambient_matrix_det_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_outwardChartSign_self_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

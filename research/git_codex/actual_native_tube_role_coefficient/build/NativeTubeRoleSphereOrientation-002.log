@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleSphereOrientation.lean:44:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (Orientation.map (Fin ?m.208) (?f ≪≫ₗ ?g)) ?o
+in the target expression
+  (Orientation.map (Fin 2) ↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p ↑x ⋯))
+      ((Orientation.map (Fin 2) ↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) ↑x)) (actualSphereOutwardOrientation ↑x)) =
+    (Orientation.map (Fin 2)
+        ↑(Bundle.Trivialization.continuousLinearEquivAt ℝ (trivializationAt NativeTwo (TangentSpace 𝓘(ℝ, NativeTwo)) p)
+            ↑x ⋯))
+      (actualSphereOutwardOrientation ↑x)
+
+p : ↑CleanSphereArcs.SphereTwo
+h :
+  IsLocallyConstant fun x =>
+    (Orientation.map (Fin 2)
+        ↑(Bundle.Trivialization.continuousLinearEquivAt ℝ
+            (trivializationAt (EuclideanSpace ℝ (Fin 2)) (TangentSpace (𝓡 2)) p) ↑x ⋯))
+      (sphereOutwardOrientation 2 (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation ↑x)
+x : ↑(chartAt NativeTwo p).source
+⊢ (Orientation.map (Fin 2) ↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p ↑x ⋯))
+      ((Orientation.map (Fin 2) ↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) ↑x)) (actualSphereOutwardOrientation ↑x)) =
+    (Orientation.map (Fin 2)
+        ↑(Bundle.Trivialization.continuousLinearEquivAt ℝ (trivializationAt NativeTwo (TangentSpace 𝓘(ℝ, NativeTwo)) p)
+            ↑x ⋯))
+      (actualSphereOutwardOrientation ↑x)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    x.property
+  has type
+    @Membership.mem (↑CleanSphereArcs.SphereTwo) (Set ↑CleanSphereArcs.SphereTwo) Set.instMembership
+      (chartAt NativeTwo p).source ↑x
+  but is expected to have type
+    @Membership.mem (↑CleanSphereArcs.SphereTwo) (Set ↑CleanSphereArcs.SphereTwo) Set.instMembership
+      (trivializationAt NativeTwo (TangentSpace 𝓘(ℝ, NativeTwo)) p).baseSet ↑x
+  in the application
+    id x.property
+'Poincare4D.ActualNativeTubeRoleCoefficient.actualSphereSmoothOutwardOrientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actualCellSphereSmoothOutwardOrientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

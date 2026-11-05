@@ -1,0 +1,117 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:12:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (o = q)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:19:111: error: unsolved goals
+case inl.inl
+o q : Orientation ℝ NativeFour (Fin (Module.finrank ℝ NativeFour))
+hn : standardNativeOrientation ≠ -standardNativeOrientation
+ho : o = standardNativeOrientation
+hq : q = standardNativeOrientation
+⊢ sorry () = sorry () * sorry ()
+
+case inl.inr
+o q : Orientation ℝ NativeFour (Fin (Module.finrank ℝ NativeFour))
+hn : standardNativeOrientation ≠ -standardNativeOrientation
+ho : o = standardNativeOrientation
+hq : q = -standardNativeOrientation
+⊢ sorry () = sorry () * sorry ()
+
+case inr.inl
+o q : Orientation ℝ NativeFour (Fin (Module.finrank ℝ NativeFour))
+hn : standardNativeOrientation ≠ -standardNativeOrientation
+ho : o = -standardNativeOrientation
+hq : q = standardNativeOrientation
+⊢ sorry () = sorry () * sorry ()
+
+case inr.inr
+o q : Orientation ℝ NativeFour (Fin (Module.finrank ℝ NativeFour))
+hn : standardNativeOrientation ≠ -standardNativeOrientation
+ho : o = -standardNativeOrientation
+hq : q = -standardNativeOrientation
+⊢ sorry () = sorry () * sorry ()
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:23:10: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:23:32: warning: This simp argument is unused:
+  ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, hq, hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:23:35: warning: This simp argument is unused:
+  hq
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:23:38: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hq, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:23:41: warning: This simp argument is unused:
+  Ne.symm hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hq, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:30:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (o = (Orientation.map (Fin (Module.finrank ℝ NativeFour)) ↑D) standardNativeOrientation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:10: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:32: warning: This simp argument is unused:
+  ho
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, hd, Orientation.map_neg, hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:35: warning: This simp argument is unused:
+  hd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, Orientation.map_neg, hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:38: warning: This simp argument is unused:
+  Orientation.map_neg
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hd, hn, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:58: warning: This simp argument is unused:
+  hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hd, Orientation.map_neg, Ne.symm hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:36:61: warning: This simp argument is unused:
+  Ne.symm hn
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [nativeOrientationTest, ho, hd, Orientation.map_neg, hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationTests.lean:43:5: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (o = standardNativeOrientation)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'Poincare4D.ActualNativeTubeRoleCoefficient.native_orientation_test_reference' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.native_orientation_map_test' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.native_orientation_determinant_pushforward' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,93 @@
+import NativeTubeFixedNormalTarget
+import NativeTubeRoleNormalDictionary
+import NativeProductOrientationReuse
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTubeRoleCoefficient
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
+open ActualSmoothMorseNormalProducts ManifoldRelativeImmersion
+open NormalTubeParallelTransversality ActualTransverseSphereCornerChart
+open ActualWhitneyMeetingEndpointSignComparison ActualIntersectionSign
+open ActualSphereHomologyOutwardComparison ActualNativeOrientationNextSpec ActualNativeEndpointOrientation
+open ActualOrientedPlumbingSigns TransverseSphereIntersections ActualMorseSphereNormalFraming
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
+
+/-- The already-selected real outward sphere orientation, now with its genuine
+preferred-chart smooth locality. No donor sphere orientation is imported. -/
+def actualSphereSmoothOutwardOrientation :
+    SmoothOrientation 𝓘(ℝ,NativeTwo) CleanSphereArcs.SphereTwo := by
+  refine ⟨fun p => by simpa [NativeTwo] using actualSphereOutwardOrientation p,?_⟩
+  intro p
+  have h := sphereOutwardOrientation_chart_isLocallyConstant 2
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation p
+  simpa only [NativeTwo,finrank_euclideanSpace_fin,actualSphereOutwardOrientation,
+    continuousLinearEquivAt_trivializationAt_eq_preferredChartTangentEquiv] using h
+
+def actualCellSphereSmoothOutwardOrientation :
+    SmoothOrientation 𝓘(ℝ,NativeTwo) (CellBoundary 3) :=
+  pullbackSmoothOrientation 𝓘(ℝ,NativeTwo) 𝓘(ℝ,NativeTwo)
+    cellSphereDiffeomorph cellSphereDiffeomorph.contMDiff
+    (fun u => (cellSphereDiffeomorph.mfderivToContinuousLinearEquiv (by simp) u).bijective)
+    actualSphereSmoothOutwardOrientation
+
+def actualNormalBallSmoothOrientation (s : ℝ) :
+    SmoothOrientation 𝓘(ℝ,NativeTwo) (NormalBall s) :=
+  restrictSmoothOrientation 𝓘(ℝ,NativeTwo) (normalBallOpen s)
+    (euclideanSmoothOrientation NativeTwo (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation)
+
+/-- Genuine standard-normal times actual-outward-source product orientation,
+constructed through the already-selected real product orientation theorem. -/
+def actualNormalSphereProductSmoothOrientation (s : ℝ) :
+    SmoothOrientation NormalProductModel (NormalSphereProduct s) := by
+  let oB := Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation
+    𝓘(ℝ,NativeTwo) (actualNormalBallSmoothOrientation s))
+  let oC := Classical.choose (exists_manifoldOrientation_eq_of_smoothOrientation
+    𝓘(ℝ,NativeTwo) actualCellSphereSmoothOutwardOrientation)
+  let op := DifferentialGeometry.productOrientation 𝓘(ℝ,NativeTwo) 𝓘(ℝ,NativeTwo)
+    (by simp [NativeTwo]) (by simp [NativeTwo]) oB oC
+  have op' : DifferentialGeometry.ManifoldOrientation NormalProductModel (NormalSphereProduct s)
+      (Module.finrank ℝ (NativeTwo × NativeTwo)) := by
+    simpa [NativeTwo,Module.finrank_prod] using op
+  exact smoothOrientationOfManifoldOrientation NormalProductModel op'
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+  {s : ℝ} (oX : DifferentialGeometry.ManifoldOrientation JFour X 4)
+  (Q : Opens X) (S : NormalSphereProduct s ≃ₘ⟮NormalProductModel,JFour⟯ Q)
+
+/-- Actual whole-tube differential bijectivity; no successful frame is input. -/
+theorem actual_wholeTube_derivative_bijective (w : NormalSphereProduct s) :
+    Bijective (mfderiv NormalProductModel JFour (wholeTube Q S) w) := by
+  rw [←wholeTubeDerivativeAt_eq Q S w]
+  exact (wholeTubeDerivativeAt Q S w).bijective
+
+def actualWholeTubePullbackSmoothOrientation :
+    SmoothOrientation NormalProductModel (NormalSphereProduct s) :=
+  pullbackSmoothOrientation NormalProductModel JFour (wholeTube Q S)
+    (wholeTube_smooth Q S) (actual_wholeTube_derivative_bijective Q S)
+    (ambientSmoothOrientation oX)
+
+/-- The two REAL smooth orientations have a locally constant agreement
+predicate. Identifying this with the computed native correction remains the
+explicit chart/determinant step; this is not yet the frozen constancy supplier. -/
+theorem actual_product_orientation_agreement_locallyConstant :
+    IsLocallyConstant (fun w : NormalSphereProduct s =>
+      (actualWholeTubePullbackSmoothOrientation oX Q S).val w =
+        (actualNormalSphereProductSmoothOrientation s).val w) :=
+  smoothOrientation_agreement_locallyConstant NormalProductModel
+    (actualWholeTubePullbackSmoothOrientation oX Q S)
+    (actualNormalSphereProductSmoothOrientation s)
+
+#print axioms actualSphereSmoothOutwardOrientation
+#print axioms actualNormalSphereProductSmoothOrientation
+#print axioms actualWholeTubePullbackSmoothOrientation
+#print axioms actual_product_orientation_agreement_locallyConstant
+end Poincare4D.ActualNativeTubeRoleCoefficient

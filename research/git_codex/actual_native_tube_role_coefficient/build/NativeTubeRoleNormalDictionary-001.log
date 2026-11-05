@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleNormalDictionary.lean:44:23: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integerSign (Matrix.det (sourceJacobianMatrix ↑(normalBallValueDerivative b))) *
+    integerSign (Matrix.det (sourceJacobianMatrix ↑(normalBallValueDerivative b)))
+in the target expression
+  1 * (integerSign (Matrix.det (normalBallMatrix b)) * integerSign (Matrix.det (normalBallMatrix b))) *
+        (integerSign (Matrix.det (tubeAmbientMatrix Q S b v)) * integerSign (Matrix.det (tubeAmbientMatrix Q S b v))) *
+      (outwardChartSign (sourceSphere v) (sourceSphere v) ⋯ * outwardChartSign (sourceSphere v) (sourceSphere v) ⋯) =
+    1
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+s : ℝ
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+b : NormalBall s
+v : CellBoundary 3
+hn : nativeOrientationCorrection oX (normalSlice Q S b v) * nativeOrientationCorrection oX (normalSlice Q S b v) = 1
+hk :
+  integerSign (Matrix.det (sourceJacobianMatrix ↑(normalBallValueDerivative b))) *
+      integerSign (Matrix.det (sourceJacobianMatrix ↑(normalBallValueDerivative b))) =
+    1
+hc :
+  integerSign (Matrix.det (ambientJacobianMatrix ↑(tubeAmbientEquiv Q S b v))) *
+      integerSign (Matrix.det (ambientJacobianMatrix ↑(tubeAmbientEquiv Q S b v))) =
+    1
+ho : outwardChartSign (sourceSphere v) (sourceSphere v) ⋯ * outwardChartSign (sourceSphere v) (sourceSphere v) ⋯ = 1
+⊢ 1 * (integerSign (Matrix.det (normalBallMatrix b)) * integerSign (Matrix.det (normalBallMatrix b))) *
+        (integerSign (Matrix.det (tubeAmbientMatrix Q S b v)) * integerSign (Matrix.det (tubeAmbientMatrix Q S b v))) *
+      (outwardChartSign (sourceSphere v) (sourceSphere v) ⋯ * outwardChartSign (sourceSphere v) (sourceSphere v) ⋯) =
+    1
+'Poincare4D.ActualNativeTubeRoleCoefficient.nativeTubeOutwardCorrection_unit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_native_normal_outward_dictionary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_native_normal_role_ratio' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

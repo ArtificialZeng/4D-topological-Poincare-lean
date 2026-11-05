@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationAlgebra.lean:51:76: error: unsolved goals
+case hy
+p x : ↑CleanSphereArcs.SphereTwo
+hx : x ∈ (chartAt NativeTwo p).source
+z : TangentSpace 𝓘(ℝ, NativeTwo) x
+⊢ x ∈ (chartAt NativeTwo p).source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleOrientationAlgebra.lean:75:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (preferredChartTangentEquiv ?I ?p ?x ?hx) ?v
+in the target expression
+  ↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p p ?hy) z = (chartTangentEquiv 𝓘(ℝ, NativeTwo) p) z
+
+p : ↑CleanSphereArcs.SphereTwo
+z : TangentSpace 𝓘(ℝ, NativeTwo) p
+⊢ ↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p p ?hy) z = (chartTangentEquiv 𝓘(ℝ, NativeTwo) p) z
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p p ?hy)
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) NativeTwo
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommMonoid
+      NativeTwo PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+      (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommMonoid (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+      (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, NativeTwo) p) (instTopologicalSpaceTangentSpace 𝓘(ℝ, NativeTwo) p)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, NativeTwo) p).toAddCommMonoid NativeTwo
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, NativeTwo) p) (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+  in the application
+    ⇑↑(preferredChartTangentEquiv 𝓘(ℝ, NativeTwo) p p ?hy)
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_standard_product_basis_fold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_ambient_matrix_det_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_sphere_trivialization_chart_transport' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_outwardChartSign_self_eq' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

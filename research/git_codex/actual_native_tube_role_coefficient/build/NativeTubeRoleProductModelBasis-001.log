@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductModelBasis.lean:52:6: error: Application type mismatch: The argument
+  Eq.trans hN (Eq.symm (actual_normal_ball_manifold_native_value b))
+has type
+  @Basis.orientation ℝ Real.commRing Real.partialOrder Real.instIsStrictOrderedRing NativeTwo
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+      (Fin (finrank ℝ NativeTwo)) (Fin.fintype (finrank ℝ NativeTwo)) (instDecidableEqFin (finrank ℝ NativeTwo)) BN =
+    (Orientation.map (Fin (finrank ℝ NativeTwo)) ↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) b))
+      ((actualNormalBallManifoldOrientation s).orientation b)
+but is expected to have type
+  @Basis.orientation ℝ Real.commRing Real.partialOrder Real.instIsStrictOrderedRing NativeTwo
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)) (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+      (Fin (finrank ℝ NativeTwo)) (Fin.fintype (finrank ℝ NativeTwo)) (fun a b => Classical.propDecidable (a = b)) BN =
+    ?m.359
+in the application
+  Eq.trans (actual_inverse_chart_basis_read (↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) b)) BN)
+    (Eq.trans hN (Eq.symm (actual_normal_ball_manifold_native_value b)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductModelBasis.lean:57:6: error: Application type mismatch: The argument
+  Eq.trans hC (Eq.symm (actual_cell_sphere_manifold_native_value u))
+has type
+  @Basis.orientation ℝ Real.commRing Real.partialOrder Real.instIsStrictOrderedRing NativeTwo
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+      (Fin (finrank ℝ NativeTwo)) (Fin.fintype (finrank ℝ NativeTwo)) (instDecidableEqFin (finrank ℝ NativeTwo)) BC =
+    (Orientation.map (Fin (finrank ℝ NativeTwo)) ↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) u))
+      (actualCellSphereManifoldOrientation.orientation u)
+but is expected to have type
+  @Basis.orientation ℝ Real.commRing Real.partialOrder Real.instIsStrictOrderedRing NativeTwo
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)) (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule
+      (Fin (finrank ℝ NativeTwo)) (Fin.fintype (finrank ℝ NativeTwo)) (fun a b => Classical.propDecidable (a = b)) BC =
+    ?m.479
+in the application
+  Eq.trans (actual_inverse_chart_basis_read (↑(chartTangentEquiv 𝓘(ℝ, NativeTwo) u)) BC)
+    (Eq.trans hC (Eq.symm (actual_cell_sphere_manifold_native_value u)))
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_inverse_chart_basis_read' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_product_basis_rank_transport' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_product_smooth_from_model_bases' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

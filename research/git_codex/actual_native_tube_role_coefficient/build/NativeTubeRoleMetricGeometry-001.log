@@ -1,0 +1,118 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:44:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    nativeOrientationCorrection oX _a * outwardChartSign p p ⋯ * outwardChartSign q q ⋯ * meetingCoefficient f g p q h =
+      nativeOrientationCorrection oX (g q) * outwardChartSign q q ⋯ * outwardChartSign p p ⋯ *
+        meetingCoefficient g f q p ⋯
+Error: Application type mismatch: The argument
+  h
+has type
+  f p = g q
+but is expected to have type
+  _a = g q
+in the application
+  Eq.symm h
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+f g : C(↑CleanSphereArcs.SphereTwo, X)
+p q : ↑CleanSphereArcs.SphereTwo
+h : f p = g q
+⊢ nativeOrientationCorrection oX (f p) * outwardChartSign p p ⋯ * outwardChartSign q q ⋯ *
+      meetingCoefficient f g p q h =
+    nativeOrientationCorrection oX (g q) * outwardChartSign q q ⋯ * outwardChartSign p p ⋯ *
+      meetingCoefficient g f q p ⋯
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:52:59: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualIntersectionSign.E2 : Type
+  
+  ActualWhitneyMeetingEndpointSignComparison.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:52:68: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualIntersectionSign.E2 : Type
+  
+  ActualWhitneyMeetingEndpointSignComparison.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:60:57: error: Application type mismatch: The argument
+  O
+has type
+  Opens X
+but is expected to have type
+  CellBoundary 3
+in the application
+  nativeNormalReadingDerivative O
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:70:42: error: Application type mismatch: The argument
+  O
+has type
+  Opens X
+but is expected to have type
+  CellBoundary 3
+in the application
+  nativeNormalReadingDerivative O
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:72:36: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualIntersectionSign.E2 : Type
+  
+  ActualWhitneyMeetingEndpointSignComparison.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:72:39: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualIntersectionSign.E2 : Type
+  
+  ActualWhitneyMeetingEndpointSignComparison.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleMetricGeometry.lean:65:96: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+u v : CellBoundary 3
+h : normalSlice O T a u = normalSlice Q S b v
+A : ActualIntersectionSign.E2 →L[ℝ] ActualIntersectionSign.E4 := firstSheetDerivative (sliceMap O T a) (sourceSphere u)
+B : ActualIntersectionSign.E2 →L[ℝ] ActualIntersectionSign.E4 :=
+  secondSheetDerivative (sliceMap O T a) (sliceMap Q S b) (sourceSphere u) (sourceSphere v) ⋯
+C : ActualWhitneyMeetingEndpointSignComparison.E4 →L[ℝ] ActualWhitneyMeetingEndpointSignComparison.E4 :=
+  ↑(tubeAmbientEquiv Q S b v)
+⊢ Matrix.det (sourceJacobianMatrix sorry) =
+    Matrix.det (normalBallMatrix b) * Matrix.det (tubeAmbientMatrix Q S b v) *
+      Matrix.det
+        (jointMatrix
+          (sheetDerivativeMatrix (coordinateDerivative (firstSheetDerivative (sliceMap O T a) (sourceSphere u))))
+          (sheetDerivativeMatrix
+            (coordinateDerivative
+              (secondSheetDerivative (sliceMap O T a) (sliceMap Q S b) (sourceSphere u) (sourceSphere v) ⋯))))
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_meeting_coefficient_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_outward_meeting_coefficient_swap' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_native_normal_reading_det' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

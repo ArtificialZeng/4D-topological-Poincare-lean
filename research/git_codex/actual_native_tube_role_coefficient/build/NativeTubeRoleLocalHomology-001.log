@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleLocalHomology.lean:47:11: error(lean.unknownIdentifier): Unknown identifier `chartTangentEquiv`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleLocalHomology.lean:32:67: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+r s : ℝ
+O : Opens X
+T : NormalSphereProduct r ≃ₘ⟮NormalProductModel, JFour⟯ ↥O
+Q : Opens X
+S : NormalSphereProduct s ≃ₘ⟮NormalProductModel, JFour⟯ ↥Q
+a : NormalBall r
+b : NormalBall s
+u v : CellBoundary 3
+h : normalSlice O T a u = normalSlice Q S b v
+f : C(↑CleanSphereArcs.SphereTwo, X) := sliceMap O T a
+p : ↑CleanSphereArcs.SphereTwo := sourceSphere u
+M : ↑CleanSphereArcs.SphereTwo → ActualSmoothMorseNormalProducts.E2 := fun z => ambientNormal Q S (f z)
+c : OpenPartialHomeomorph (↑CleanSphereArcs.SphereTwo) NativeTwo := chartAt NativeTwo p
+hpoint : f p = normalSlice Q S b v
+hQ : f p ∈ Q
+hn : ContMDiffAt (𝓡∂ 4) 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) ∞ (ambientNormal Q S) (f p)
+hf : ContMDiff 𝓘(ℝ, NativeTwo) JFour ∞ ⇑f
+hM : ContMDiffAt 𝓘(ℝ, NativeTwo) 𝓘(ℝ, NativeTwo) ∞ M p
+hchain : mfderiv% (ambientNormal Q S ∘ ⇑f) p = mfderiv% (ambientNormal Q S) (f p) ∘SL mfderiv% ⇑f p
+⊢ nativeNormalReadingDerivative O T Q S a b u v =
+    fderiv ℝ (fun z => ambientNormal Q S ((sliceMap O T a) (↑(chartAt NativeTwo (sourceSphere u)).symm z)) - ↑b)
+      (↑(chartAt NativeTwo (sourceSphere u)) (sourceSphere u))
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_native_reading_eq_fderiv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_source_matrix_det_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
