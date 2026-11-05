@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:29:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (cellOtherParameters F c (Sum.inl val✝))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:30:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (cellOtherParameters F c (Sum.inr (Sum.inl val✝)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:31:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  TopologicalSpace (cellOtherParameters F c (Sum.inr (Sum.inr val✝)))
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:39:2: error: Type mismatch
+  Homeomorph.prodAssoc ?m.79 ?m.80 ?m.81
+has type
+  @Homeomorph ((?m.79 × ?m.80) × ?m.81) (?m.79 × ?m.80 × ?m.81) instTopologicalSpaceProd
+    (@instTopologicalSpaceProd ?m.79 (?m.80 × ?m.81) ?m.82 instTopologicalSpaceProd)
+but is expected to have type
+  @Homeomorph (cellSpace F c (Sum.inr (Sum.inr val✝)))
+    (ClosedCell (cellNegativeDimension F c (Sum.inr (Sum.inr val✝))) × cellOtherParameters F c (Sum.inr (Sum.inr val✝)))
+    (cellTopology F c (Sum.inr (Sum.inr val✝)))
+    (@instTopologicalSpaceProd (ClosedCell (cellNegativeDimension F c (Sum.inr (Sum.inr val✝))))
+      (cellOtherParameters F c (Sum.inr (Sum.inr val✝))) instTopologicalSpaceSubtype
+      (cellOtherTopology F c (Sum.inr (Sum.inr val✝))))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:44:32: error: Tactic `rfl` failed: The left-hand side
+  cellRadius F c (Sum.inl p) q
+is not definitionally equal to the right-hand side
+  ‖↑((cellProductHomeomorph F c (Sum.inl p)) q).1‖
+
+case inl
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : InteriorAt c
+q : cellSpace F c (Sum.inl p)
+⊢ cellRadius F c (Sum.inl p) q = ‖↑((cellProductHomeomorph F c (Sum.inl p)) q).1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:44:32: error: Tactic `rfl` failed: The left-hand side
+  cellRadius F c (Sum.inr (Sum.inl p)) q
+is not definitionally equal to the right-hand side
+  ‖↑((cellProductHomeomorph F c (Sum.inr (Sum.inl p))) q).1‖
+
+case inr.inl
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : BottomAt c
+q : cellSpace F c (Sum.inr (Sum.inl p))
+⊢ cellRadius F c (Sum.inr (Sum.inl p)) q = ‖↑((cellProductHomeomorph F c (Sum.inr (Sum.inl p))) q).1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:44:32: error: Tactic `rfl` failed: The left-hand side
+  cellRadius F c (Sum.inr (Sum.inr p)) q
+is not definitionally equal to the right-hand side
+  ‖↑((cellProductHomeomorph F c (Sum.inr (Sum.inr p))) q).1‖
+
+case inr.inr
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+p : TopAt c
+q : cellSpace F c (Sum.inr (Sum.inr p))
+⊢ cellRadius F c (Sum.inr (Sum.inr p)) q = ‖↑((cellProductHomeomorph F c (Sum.inr (Sum.inr p))) q).1‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:102:15: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.97 = ?m.97
+but is expected to have type
+  (↑((actualCellCollarHomotopy F c (Sum.inl p)) (t, q))).2 = (↑q).2
+in the application
+  ⟨?m.95, rfl⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:103:19: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.110 = ?m.110
+but is expected to have type
+  (↑((actualCellCollarHomotopy F c (Sum.inr (Sum.inl p))) (t, q))).2 = (↑q).2
+in the application
+  ⟨?m.108, rfl⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_all_strata_cell_face_collar/source/AllStrataCellFaceCollarCore.lean:104:19: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.123 = ?m.123
+but is expected to have type
+  (↑((actualCellCollarHomotopy F c (Sum.inr (Sum.inr p))) (t, q))).2 = (↑q).2
+in the application
+  ⟨?m.121, rfl⟩
+'Poincare4D.ActualAllStrataCellFaceCollar.actualCellFaceCollarTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
