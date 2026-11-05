@@ -1,0 +1,9 @@
+# Actual final three-stratum regularity from SAME suspension
+
+Root direct mathematical proof, exclusive C/research/git_codex/actual_suspension_final_regularity. Real caller CX-ACTUAL-RADIAL-READ-NORMAL-PRODUCT requires actual native4level smooth structure at SAME upper g=c+A.b/4, cannot add regularity as original success input.
+
+Freeze two exact raws: generic actual S:GeneralComparisonSuspension U H eps, smooth actual g and literal H(x,1)=g(x)-alpha give all native/bottom/top noncritical points at g=alpha, with actual bottom/top restrictions (not arbitrary f0/f1). Normalized original F/A/S application internally supplies the H1 formula using normalizedFamily_one, no successful regularity/band/flow/coordinate witness outer premise. No compactness premise needed beyond real S already containing its actual normalized spatial field.
+
+Proof: z=(x,1) atzero is in original compact strip; S.normalized.rate is -1. Final normalized derivative equals dg by actual scalar H1 identity. Native critical would make it0, contradiction. On actual physical bottom/top, S.normalized.tangent_ends gives height derivative0; use real end tangent-kernel/image derivative producer to lift V to sourceP/U tangent. Chain rule turns each end critical restriction into spatial rate0, contradict-1. Need actual physical native boundary derivative identity, not ambient/intrinsic tangent confusion. Search existing primary first; source helper exact task below. No substitute S/a or new regularity success assumptions. Supplies real smooth radial tube caller directly, no Whitney frame/coefficient/full theorem claim.
+
+Official raw freeze before mathematical suppliers, owned/std3/safety/closure/sourcebinding, all failures/240s8GiB8M/old stricter caps/aliases retained. No other worktrees/parent/cache/Git destruction/push/network/payment/security/API changes. Full original theorem UNPROVED.
