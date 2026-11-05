@@ -1,0 +1,177 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:89:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv h'
+ has type
+  @Eq (Ambient →L[ℝ] Ambient) (fderiv ℝ ((↑e.toPartialEquiv ∘ G.H) ∘ HAdd.hAdd (x, 0)) 0)
+    (fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0))
+but is expected to have type
+  @Eq (Ambient →L[ℝ] Ambient) (fderiv ℝ F 0) (fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:109:35: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:111:70: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P0 : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P0
+x : ℂ
+hx : x ∈ G.Omega
+hi : JFour.IsInteriorPoint (cap x)
+e : PartialDiffeomorph JFour ICoord X Ambient ∞ := nativeInteriorChart (cap x)
+a : Ambient → Ambient := fun z => (x, 0) + z
+D : Set Ambient := a ⁻¹' G.Omega ×ˢ ball 0 G.rho
+V : Set Ambient := D ∩ G.H ∘ a ⁻¹' e.source
+F : Ambient → Ambient := ↑e.toPartialEquiv ∘ G.H ∘ a
+hp : (x, 0) ∈ G.Omega ×ˢ ball 0 G.rho
+hG0 : G.H (x, 0) = cap x
+hGn : ContMDiffOn ICoord JFour ∞ G.H (G.Omega ×ˢ ball 0 G.rho)
+hRank : Injective ⇑(mfderiv% G.H (x, 0))
+he : cap x ∈ e.source
+ha : ContDiff ℝ ∞ a
+hD : IsOpen D
+hGs : ContMDiffOn ICoord JFour ∞ (G.H ∘ a) D
+hV : IsOpen V
+hV0 : 0 ∈ V
+hFs : ContDiffOn ℝ ∞ F V
+hGd : MDiffAt G.H (x, 0)
+hed : MDiffAt ↑e.toPartialEquiv (G.H (x, 0))
+hfg : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+Ce : TangentSpace JFour (cap x) ≃L[ℝ] TangentSpace ICoord (↑e.toPartialEquiv (cap x))
+hCe : ↑Ce = mfderiv% ↑e.toPartialEquiv (cap x)
+hchain : mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0) = mfderiv% ↑e.toPartialEquiv (G.H (x, 0)) ∘SL mfderiv% G.H (x, 0)
+hn :
+  (have this := mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0);
+    this) =
+    fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+hpost :
+  (have this := mfderiv% ↑e.toPartialEquiv (G.H (x, 0));
+    this) =
+    ↑Ce
+hchainN :
+  fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0) =
+    ↑Ce ∘SL
+      have this := mfderiv% G.H (x, 0);
+      this
+hderF : fderiv ℝ F 0 = fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+hinj : Injective ⇑(fderiv ℝ F 0)
+hsur : Surjective ⇑(fderiv ℝ F 0)
+hInv : (fderiv ℝ F 0).IsInvertible
+R : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+hR0 : 0 ∈ R.source
+hRF : ∀ (z : Ambient), ↑R.toPartialEquiv z = F z
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := e.trans R.symm
+hF0 : F 0 = ↑e.toPartialEquiv (cap x)
+hRq : ↑e.toPartialEquiv (cap x) ∈ R.target
+hc : cap x ∈ c.source
+hcz : ↑c.toPartialEquiv (cap x) = 0
+b : ℝ
+hb : b > 0
+hball : ball 0 b ⊆ R.source ∩ V
+r : ℝ := min b G.rho / 2
+hr : 0 < r
+hrb : r < b
+this : min b G.rho ≤ G.rho
+a✝ : G.rho ≤ min b G.rho / 2
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:118:4: error: Type mismatch: After simplification, term
+  hzv.right.right
+ has type
+  G.H ((x, 0) + z) ∈ e.source
+but is expected to have type
+  G.H (x + z.1, z.2) ∈ e.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:121:4: error: Tactic `rfl` failed: The left-hand side
+  ↑e.toPartialEquiv (G.H (x + z.1, z.2))
+is not definitionally equal to the right-hand side
+  F z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P0 : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P0
+x : ℂ
+hx : x ∈ G.Omega
+hi : JFour.IsInteriorPoint (cap x)
+e : PartialDiffeomorph JFour ICoord X Ambient ∞ := nativeInteriorChart (cap x)
+a : Ambient → Ambient := fun z => (x, 0) + z
+D : Set Ambient := a ⁻¹' G.Omega ×ˢ ball 0 G.rho
+V : Set Ambient := D ∩ G.H ∘ a ⁻¹' e.source
+F : Ambient → Ambient := ↑e.toPartialEquiv ∘ G.H ∘ a
+hp : (x, 0) ∈ G.Omega ×ˢ ball 0 G.rho
+hG0 : G.H (x, 0) = cap x
+hGn : ContMDiffOn ICoord JFour ∞ G.H (G.Omega ×ˢ ball 0 G.rho)
+hRank : Injective ⇑(mfderiv% G.H (x, 0))
+he : cap x ∈ e.source
+ha : ContDiff ℝ ∞ a
+hD : IsOpen D
+hGs : ContMDiffOn ICoord JFour ∞ (G.H ∘ a) D
+hV : IsOpen V
+hV0 : 0 ∈ V
+hFs : ContDiffOn ℝ ∞ F V
+hGd : MDiffAt G.H (x, 0)
+hed : MDiffAt ↑e.toPartialEquiv (G.H (x, 0))
+hfg : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+Ce : TangentSpace JFour (cap x) ≃L[ℝ] TangentSpace ICoord (↑e.toPartialEquiv (cap x))
+hCe : ↑Ce = mfderiv% ↑e.toPartialEquiv (cap x)
+hchain : mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0) = mfderiv% ↑e.toPartialEquiv (G.H (x, 0)) ∘SL mfderiv% G.H (x, 0)
+hn :
+  (have this := mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0);
+    this) =
+    fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+hpost :
+  (have this := mfderiv% ↑e.toPartialEquiv (G.H (x, 0));
+    this) =
+    ↑Ce
+hchainN :
+  fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0) =
+    ↑Ce ∘SL
+      have this := mfderiv% G.H (x, 0);
+      this
+hderF : fderiv ℝ F 0 = fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+hinj : Injective ⇑(fderiv ℝ F 0)
+hsur : Surjective ⇑(fderiv ℝ F 0)
+hInv : (fderiv ℝ F 0).IsInvertible
+R : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞
+hR0 : 0 ∈ R.source
+hRF : ∀ (z : Ambient), ↑R.toPartialEquiv z = F z
+c : PartialDiffeomorph JFour ICoord X Ambient ∞ := e.trans R.symm
+hF0 : F 0 = ↑e.toPartialEquiv (cap x)
+hRq : ↑e.toPartialEquiv (cap x) ∈ R.target
+hc : cap x ∈ c.source
+hcz : ↑c.toPartialEquiv (cap x) = 0
+b : ℝ
+hb : b > 0
+hball : ball 0 b ⊆ R.source ∩ V
+r : ℝ := min b G.rho / 2
+hr : 0 < r
+hrb : r < b
+hrr : r < G.rho
+z : Ambient
+hz : z ∈ ball 0 r
+hzv : z ∈ R.source ∩ V
+hDom : (x + z.1, z.2) ∈ G.Omega ×ˢ ball 0 G.rho
+heG : G.H (x + z.1, z.2) ∈ e.source
+⊢ ↑e.toPartialEquiv (G.H (x + z.1, z.2)) = F z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:123:9: error: invalid `▸` notation, expected result type of cast is 
+  G.H (x + z.1, z.2) ∈ ↑e.toOpenPartialHomeomorph.symm.symm ⁻¹' R.symm.toOpenPartialHomeomorph.source
+however, the equality 
+  Eq.symm hEq
+of type 
+  ↑R.toPartialEquiv z = ↑e.toPartialEquiv (G.H (x + z.1, z.2))
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:130:2: error: Type mismatch
+  PartialEquiv.left_inv c.toPartialEquiv hmem
+has type
+  ↑c.symm (↑c.toPartialEquiv (G.H (x + z.1, z.2))) = G.H (x + z.1, z.2)
+but is expected to have type
+  ↑c.symm.toPartialEquiv (↑c.toPartialEquiv (G.H (x + z.1, z.2))) =
+    G.H (x + (↑c.toPartialEquiv (G.H (x + z.1, z.2))).1, (↑c.toPartialEquiv (G.H (x + z.1, z.2))).2)
+'Poincare4D.ActualSameGMixedHitContinuation.same_g_zero_inverse_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

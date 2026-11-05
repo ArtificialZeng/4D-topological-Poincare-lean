@@ -1,0 +1,16 @@
+import SameGMixedHitTarget
+open Set Function Filter Metric Topology
+open scoped Manifold ContDiff Classical
+#check isLocalDiffeomorphAt_of_isInvertible_mfderiv'
+#check isLocalDiffeomorphAt_of_isInvertible_mfderiv
+#check IsLocalDiffeomorphAt
+#check IsLocalDiffeomorphAt.exists_partialDiffeomorph
+#check IsLocalDiffeomorphAt.exists_partialDiffeomorph_eqOn
+#check Manifold.IsLocalDiffeomorphAt
+#check Module.finrank_real_complex
+#check Complex.finrank_real_complex
+#check ContinuousLinearMap.IsInvertible
+#check ModelWithCorners.isInteriorPoint_iff
+#check ModelWithCorners.isInteriorPoint_model_space
+#check ModelWithCorners.isInteriorPoint_iff_mem_range
+#check ModelWithCorners.isInteriorPoint_modelWithCornersSelf
