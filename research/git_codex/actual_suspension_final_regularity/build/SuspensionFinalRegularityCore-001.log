@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_final_regularity/source/SuspensionFinalRegularityCore.lean:27:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualSuspensionFinalRegularity.final_spatial_rate`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_final_regularity/source/SuspensionFinalRegularityCore.lean:57:69: error: unsolved goals
+P : Type
+inst✝⁶ : TopologicalSpace P
+inst✝⁵ : ChartedSpace Euclidean4 P
+inst✝⁴ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝³ : T2Space P
+U : Opens P
+B : Type
+inst✝² : TopologicalSpace B
+inst✝¹ : ChartedSpace Euclidean4 B
+inst✝ : IsManifold 𝓘(ℝ, Euclidean4) ∞ B
+e : PartialDiffeomorph (𝓘(ℝ, Euclidean4).prod (𝓡∂ 1)) nativeModel (B × ↑unitInterval) ↑(CappedCylinder ↑U) ∞
+V : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x
+hV : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V x⟩
+hheight : ∀ q ∈ e.source, height U (↑e.toPartialEquiv q) = ↑q.2
+τ : ↑unitInterval
+hsource : ∀ (p : B), (p, τ) ∈ e.source
+htan : ∀ (p : B), (mfderiv% (height U) (↑e.toPartialEquiv (p, τ))) (V (↑e.toPartialEquiv (p, τ))) = 0
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+p : B
+hrate : (mfderiv% g (↑e.toPartialEquiv (p, τ))) (V (↑e.toPartialEquiv (p, τ))) = -1
+hh : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ (height U)
+w : (p : B) → TangentSpace 𝓘(ℝ, Euclidean4) p
+_hw : ContMDiff 𝓘(ℝ, Euclidean4) 𝓘(ℝ, Euclidean4).tangent ∞ fun p => ⟨p, w p⟩
+hpush : ∀ (p : B), (mfderiv% ↑e.toPartialEquiv (p, τ)) (w p, 0) = V (↑e.toPartialEquiv (p, τ))
+hm : MDiffAt (g ∘ ↑e.toPartialEquiv) (p, τ)
+hprod :
+  (mfderiv% (g ∘ ↑e.toPartialEquiv) (p, τ)) (w p, 0) =
+    (mfderiv% g (↑e.toPartialEquiv (p, τ)) ∘SL mfderiv% ↑e.toPartialEquiv (p, τ)) (w p, 0)
+hslice : ((mfderiv% fun x => g (↑e.toPartialEquiv (x, τ))) p) (w p) = (mfderiv% (g ∘ ↑e.toPartialEquiv) (p, τ)) (w p, 0)
+hc : (mfderiv% fun x => g (↑e.toPartialEquiv (x, τ))) p = 0
+hbaseRate : 1 = 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_final_regularity/source/SuspensionFinalRegularityCore.lean:102:2: error: unsolved goals
+case refine_1
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+H : ↑(CappedCylinder ↑U) × ℝ → ℝ
+ε : ℝ
+S : GeneralComparisonSuspension U H ε
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+α : ℝ
+hone : ∀ (x : ↑(CappedCylinder ↑U)), H (x, 1) = g x - α
+V : (x : ↑(CappedCylinder ↑U)) → TangentSpace nativeModel x := fun x => S.normalized.V (x, 1)
+hV : ContMDiff nativeModel nativeModel.tangent ∞ fun x => ⟨x, V x⟩
+x : ↑(CappedCylinder ↑U)
+hx : g x = α
+hc : mfderiv% g x = 0
+hr : 1 = 0
+⊢ False
+'Poincare4D.ActualSuspensionFinalRegularity.final_spatial_rate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSuspensionFinalRegularity.productEnd_noncritical_of_rate' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSuspensionFinalRegularity.suspensionFinalRegularityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSuspensionFinalRegularity.normalizedFinalRegularityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
