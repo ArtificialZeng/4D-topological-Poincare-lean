@@ -1,0 +1,29 @@
+radialTubeModel : ℝ → ℝ → NormalSphereProduct 1 → MorseModel 5
+normalSphereProduct_val_smooth : ∀ (r : ℝ), ContMDiff NormalProductModel 𝓘(ℝ, E2 × E3) ∞ fun w => (↑w.1, ↑w.2)
+Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel : ModelWithCorners ℝ (E2 × E2) (ModelProd E2 E2)
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 22, num: 1):
+    [reduction] PiLp ↦ 22
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialSmoothModelDiagnostics.lean:12:0: error: failed to synthesize
+  ChartedSpace (E2 × E2) (NormalSphereProduct 1)
+chartedSpaceSelf (MorseModel 5)
+@ContMDiff : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              ModelWithCorners 𝕜 E H →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                ModelWithCorners 𝕜 E' H' →
+                                  {M' : Type u_7} →
+                                    [inst : TopologicalSpace M'] → [ChartedSpace H' M'] → ℕ∞ω → (M → M') → Prop

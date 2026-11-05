@@ -1,0 +1,176 @@
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 59, num: 5):
+    [reduction] PiLp ↦ 59
+    [reduction] EuclideanSpace ↦ 42
+    [reduction] MorseModel ↦ 38
+    [reduction] E2 ↦ 34
+    [reduction] inferInstance ↦ 27
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeModelSmooth.lean:33:35: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.prodMap_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeModelSmooth.lean:34:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeModelSmooth.lean:31:64: error: unsolved goals
+ε a : ℝ
+hε : 0 < ε
+L : E2 × E3 →L[ℝ] E2 × E3 := (a • ContinuousLinearMap.id ℝ E2).prodMap (ContinuousLinearMap.id ℝ E3)
+f : E2 × E3 → MorseModel 5 := fun v => recombine two_le_five v.1 (√(√(2 * ε) ^ 2 + ‖v.1‖ ^ 2) • v.2)
+hf : ContDiff ℝ ∞ f
+hcomp : ContDiff ℝ ∞ (f ∘ ⇑L)
+h : ContMDiff NormalProductModel 𝓘(ℝ, MorseModel 5) ∞ ((f ∘ ⇑L) ∘ fun w => (↑w.1, ↑w.2))
+w : NormalSphereProduct 1
+⊢ recombine two_le_five (((a • ContinuousLinearMap.id ℝ E2).prodMap (ContinuousLinearMap.id ℝ E3)) (↑w.1, ↑w.2)).1
+      (√(√(2 * ε) ^ 2 +
+            ‖(((a • ContinuousLinearMap.id ℝ E2).prodMap (ContinuousLinearMap.id ℝ E3)) (↑w.1, ↑w.2)).1‖ ^ 2) •
+        (((a • ContinuousLinearMap.id ℝ E2).prodMap (ContinuousLinearMap.id ℝ E3)) (↑w.1, ↑w.2)).2) =
+    recombine two_le_five (a • ↑w.1) (√(√(2 * ε) ^ 2 + ‖a • ↑w.1‖ ^ 2) • ↑w.2)
+[diag] Diagnostics
+  [reduction] unfolded declarations (max: 118, num: 17):
+    [reduction] DFunLike.coe ↦ 118
+    [reduction] HSMul.hSMul ↦ 102
+    [reduction] SMul.smul ↦ 102
+    [reduction] norm ↦ 56
+    [reduction] SemilatticeInf.inf ↦ 54
+    [reduction] Add.add ↦ 38
+    [reduction] HAdd.hAdd ↦ 38
+    [reduction] OfNat.ofNat ↦ 36
+    [reduction] NSMul.nsmul ↦ 32
+    [reduction] Zero.zero ↦ 32
+    [reduction] min ↦ 30
+    [reduction] Lattice.inf ↦ 27
+    [reduction] Mul.mul ↦ 27
+    [reduction] EquivLike.coe ↦ 24
+    [reduction] HPow.hPow ↦ 24
+    [reduction] nnnorm ↦ 24
+    [reduction] Pow.pow ↦ 24
+  [reduction] unfolded reducible declarations (max: 747, num: 29):
+    [reduction] PiLp ↦ 747
+    [reduction] EuclideanSpace ↦ 637
+    [reduction] E2 ↦ 394
+    [reduction] outParam ↦ 267
+    [reduction] E3 ↦ 196
+    [reduction] Prod.fst ↦ 178
+    [reduction] inferInstance ↦ 170
+    [reduction] Equiv.invFun ↦ 112
+    [reduction] MorseModel ↦ 107
+    [reduction] Prod.snd ↦ 102
+    [reduction] AddHom.toFun ↦ 70
+    [reduction] NormalSphereProduct ↦ 62
+    [reduction] Subtype.val ↦ 49
+    [reduction] ContinuousLinearMap.toLinearMap ↦ 45
+    [reduction] LinearMap.toAddHom ↦ 45
+    [reduction] WithLp.ofLp ↦ 44
+    [reduction] Equiv.toFun ↦ 36
+    [reduction] Equiv.zero ↦ 36
+    [reduction] Injective.addMonoid ↦ 35
+    [reduction] CellBoundary ↦ 33
+    [reduction] Equiv.add ↦ 32
+    [reduction] NormalBall ↦ 32
+    [reduction] MetricSpace.ofT0PseudoMetricSpace ↦ 29
+    [reduction] Injective.subNegMonoid ↦ 28
+    [reduction] UniformSpace.ofCoreEq ↦ 25
+    [reduction] Equiv.addCommGroup ↦ 24
+    [reduction] Equiv.smul ↦ 24
+    [reduction] Injective.addCommGroup ↦ 24
+    [reduction] FunLike ↦ 21
+  [type_class] used instances (max: 25, num: 1):
+    [type_class] Lean.Grind.CommRing.OfCommSemiring.instOfNatQ ↦ 25
+  [def_eq] heuristic for solving `f a =?= f b` (max: 49, num: 8):
+    [def_eq] induced ↦ 49
+    [def_eq] Pi.topologicalSpace ↦ 39
+    [def_eq] instHAdd ↦ 36
+    [def_eq] Pi.addCommGroup ↦ 28
+    [def_eq] instOfNatAtLeastTwo ↦ 27
+    [def_eq] instHSMul ↦ 25
+    [def_eq] WithLp.instAddCommGroup ↦ 25
+    [def_eq] PiLp.instPseudoMetricSpace ↦ 22
+  [kernel] unfolded declarations (max: 423, num: 65):
+    [kernel] Add.add ↦ 423
+    [kernel] HAdd.hAdd ↦ 423
+    [kernel] SubNegMonoid.toAddMonoid ↦ 202
+    [kernel] AddCommMonoid.toAddMonoid ↦ 179
+    [kernel] instHAdd ↦ 167
+    [kernel] AddMonoid.toAdd ↦ 159
+    [kernel] AddGroup.toSubNegMonoid ↦ 139
+    [kernel] AddCommGroup.toAddGroup ↦ 136
+    [kernel] inferInstance ↦ 130
+    [kernel] AddSemigroup.toAdd ↦ 126
+    [kernel] Mul.mul ↦ 120
+    [kernel] HMul.hMul ↦ 116
+    [kernel] Real.instAdd ↦ 115
+    [kernel] WithLp.ofLp ↦ 108
+    [kernel] Equiv.invFun ↦ 104
+    [kernel] Real.instAddCommGroup ↦ 102
+    [kernel] Ring.toAddCommGroup ↦ 102
+    [kernel] HSMul.hSMul ↦ 88
+    [kernel] SMul.smul ↦ 88
+    [kernel] norm ↦ 87
+    [kernel] OfNat.ofNat ↦ 80
+    [kernel] NormedAddCommGroup.toAddCommGroup ↦ 79
+    [kernel] NormedAddCommGroup.toSeminormedAddCommGroup ↦ 75
+    [kernel] SeminormedAddCommGroup.toAddCommGroup ↦ 75
+    [kernel] AddMonoid.toAddSemigroup ↦ 74
+    [kernel] Equiv.toFun ↦ 72
+    [kernel] Neg.neg ↦ 70
+    [kernel] NormedAddCommGroup.toNorm ↦ 69
+    [kernel] Real.normedAddCommGroup ↦ 69
+    [kernel] MetricSpace.toPseudoMetricSpace ↦ 57
+    [kernel] SubNegMonoid.toNeg ↦ 51
+    [kernel] PseudoMetricSpace.toDist ↦ 49
+    [kernel] dist ↦ 46
+    [kernel] NSMul.nsmul ↦ 44
+    [kernel] Real.norm ↦ 42
+    [kernel] Ring.toNeg ↦ 42
+    [kernel] SeminormedAddCommGroup.toNorm ↦ 40
+    [kernel] AddMonoid.toZero ↦ 39
+    [kernel] HPow.hPow ↦ 38
+    [kernel] Pow.pow ↦ 38
+    [kernel] instHSMul ↦ 37
+    [kernel] SeminormedAddCommGroup.toPseudoMetricSpace ↦ 35
+    [kernel] LE.le ↦ 32
+    [kernel] NonUnitalSeminormedRing.toSeminormedAddCommGroup ↦ 32
+    [kernel] AddZeroClass.toZero ↦ 31
+    [kernel] Equiv.add ↦ 31
+    [kernel] Semiring.toAddCommMonoid ↦ 31
+    [kernel] Real.pseudoMetricSpace ↦ 30
+    [kernel] Real.instNeg ↦ 29
+    [kernel] NormedAddCommGroup.toMetricSpace ↦ 28
+    [kernel] Injective.addMonoid ↦ 28
+    [kernel] AddCommGroup.toAddCommMonoid ↦ 27
+    [kernel] AddMonoid.toAddZeroClass ↦ 25
+    [kernel] NSMul.toSMul ↦ 24
+    [kernel] NatCast.natCast ↦ 24
+    [kernel] NonUnitalNonAssocRing.toAddCommGroup ↦ 24
+    [kernel] Semiring.toMonoid ↦ 24
+    [kernel] UniformSpace.toTopologicalSpace ↦ 24
+    [kernel] AddZeroClass.toAddZero ↦ 23
+    [kernel] Ring.toSemiring ↦ 23
+    [kernel] PseudoMetricSpace.toUniformSpace ↦ 22
+    [kernel] MetricSpace.ofT0PseudoMetricSpace ↦ 21
+    [kernel] min ↦ 21
+    [kernel] Real.metricSpace ↦ 21
+    [kernel] SeminormedAddGroup.toPseudoMetricSpace ↦ 21
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeModelSmooth.lean:34:6: warning: This simp argument is unused:
+  ContinuousLinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, L, ContinuousLinearMap.prodMap_apply, ContinuousLinearMap.id_apply, f,
+    radialTubeModel, beltModelPoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeModelSmooth.lean:34:37: warning: This simp argument is unused:
+  ContinuousLinearMap.id_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Function.comp_def, L, ContinuousLinearMap.prodMap_apply, ContinuousLinearMap.smul_apply, f,
+    radialTubeModel, beltModelPoint]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualRadialReadNormalProduct.radialTubeModel_smooth' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

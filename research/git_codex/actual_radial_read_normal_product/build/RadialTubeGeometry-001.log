@@ -1,0 +1,144 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:32:23: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:33:15: error(lean.unknownIdentifier): Unknown identifier `ha`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:30:53: error: unsolved goals
+ε a : ℝ
+w : NormalSphereProduct 1
+⊢ recombine two_le_five (a • ↑w.1) (√(2 * ε + (|a| * ‖↑w.1‖) ^ 2) • ↑w.2) =
+    recombine two_le_five (a • ↑w.1) (√(a ^ 2 * ‖↑w.1‖ ^ 2 + 2 * ε) • ↑w.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:42:23: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:43:15: error(lean.unknownIdentifier): Unknown identifier `ha`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:38:65: error: unsolved goals
+ε a : ℝ
+w : NormalSphereProduct 1
+hn : 0 ≤ ‖↑w.1‖
+hx : ‖↑w.1‖ < 1
+hs : morseNorm 5 (beltModelPoint two_le_five (√(2 * ε)) (a • ↑w.1) w.2) ^ 2 = 2 * ε + 2 * (|a| * ‖↑w.1‖) ^ 2
+⊢ morseNorm 5 (radialTubeModel ε a w) < √(2 * ε + 2 * a ^ 2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:53:59: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:57:54: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+of sort `Prop` but is expected to have type
+  NormalSphereProduct 1
+of sort `Type` in the application
+  radialTubeModel_bound ε a hε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:69:33: error: Application type mismatch: The argument
+  ha
+has type
+  0 < a
+of sort `Prop` but is expected to have type
+  NormalSphereProduct 1
+of sort `Type` in the application
+  radialTubePoint U g D ε a hε ha
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:70:36: error: Application type mismatch: The argument
+  D
+has type
+  MorseChart 5 2 two_le_five c fiveModel g
+but is expected to have type
+  Opens ?m.94
+in the application
+  radialTubeModel_source D
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:70:42: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:70:45: error(lean.unknownIdentifier): Unknown identifier `ha`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:70:48: error(lean.unknownIdentifier): Unknown identifier `hsource`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:80:75: error(lean.unknownIdentifier): Unknown identifier `hsource.le`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:88:23: error: failed to prove positivity/nonnegativity/nonzeroness
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:88:73: error(lean.unknownIdentifier): Unknown identifier `hsource`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:87:52: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+D : MorseChart 5 2 two_le_five c fiveModel g
+ε a : ℝ
+z : ↑(radialTubeSet U g D ε a)
+⊢ √(2 * ε + ‖CellAttachment.negPart two_le_five (↑D.χ.symm ↑↑z)‖ ^ 2) =
+    ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑z)‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:93:38: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:92:52: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+D : MorseChart 5 2 two_le_five c fiveModel g
+ε a : ℝ
+z : ↑(radialTubeSet U g D ε a)
+⊢ 0 < ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑z)‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:101:34: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:98:87: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+c : ℝ
+D : MorseChart 5 2 two_le_five c fiveModel g
+ε a : ℝ
+z : ↑(radialTubeSet U g D ε a)
+⊢ ‖(√(√(2 * ε) ^ 2 + ‖CellAttachment.negPart two_le_five (↑D.χ.symm ↑↑z)‖ ^ 2))⁻¹ •
+        CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑z)‖ =
+    1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:110:37: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+of sort `Prop` but is expected to have type
+  ↑(radialTubeSet U g D ε a)
+of sort `Type` in the application
+  radialTube_direction U g D ε a hε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:113:32: error: Application type mismatch: The argument
+  ha
+has type
+  0 < a
+of sort `Prop` but is expected to have type
+  NormalSphereProduct 1
+of sort `Type` in the application
+  radialTubePoint U g D ε a hε ha
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:114:34: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+of sort `Prop` but is expected to have type
+  NormalSphereProduct 1
+of sort `Type` in the application
+  radialTubePoint_mem U g D ε a hε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:117:32: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+but is expected to have type
+  0 < a
+in the application
+  radialTubeInverse U g D ε a hε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:34: error(lean.unknownIdentifier): Unknown identifier `D`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:36: error(lean.unknownIdentifier): Unknown identifier `ε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:38: error(lean.unknownIdentifier): Unknown identifier `a`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:40: error(lean.unknownIdentifier): Unknown identifier `hε`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:43: error(lean.unknownIdentifier): Unknown identifier `ha`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:119:46: error(lean.unknownIdentifier): Unknown identifier `hsource`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:118:58: error: unsolved goals
+w : NormalSphereProduct 1
+⊢ sorry = w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeGeometry.lean:134:33: error: Application type mismatch: The argument
+  hε
+has type
+  0 < ε
+of sort `Prop` but is expected to have type
+  NormalSphereProduct 1
+of sort `Type` in the application
+  radialTubeMapToSet U g D ε a hε
+'Poincare4D.ActualRadialReadNormalProduct.radialTube_right_inv' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

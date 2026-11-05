@@ -1,0 +1,45 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:47:4: error: Type mismatch
+  ContMDiff.smul contMDiff_const (ContMDiff.comp (normalBall_val_smooth 1) contMDiff_fst)
+has type
+  ContMDiff (𝓘(ℝ, E2).prod ?m.273) 𝓘(ℝ, E2) ∞ ((fun x => ?m.188) • Subtype.val ∘ Prod.fst)
+but is expected to have type
+  ContMDiff NormalProductModel 𝓘(ℝ, E2) ∞ fun w => a • ↑w.1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:64:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialReadNormalProduct.radialTubePoint_smooth`:
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:83:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualRadialReadNormalProduct.radialTubeInverseChart_smooth`:
+  hε
+  ha
+  hsource
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hε ha hsource [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:103:4: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  ChartedSpace (EuclideanHalfSpace 4) ↑(radialTubeSet U g D ε a)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:113:4: error: Type mismatch
+  ContMDiff.smul contMDiff_const (ContMDiff.comp (ContinuousLinearMap.contMDiff (negPartCLM two_le_five)) hchi)
+has type
+  ContMDiff (𝓡∂ 4) (𝓡 2) ∞ ((fun x => ?m.469) • ⇑(negPartCLM two_le_five) ∘ fun z => ↑D.χ.symm ↑↑z)
+but is expected to have type
+  ContMDiff (𝓡∂ 4) 𝓘(ℝ, E2) ∞ fun z => a⁻¹ • CellAttachment.negPart two_le_five (↑D.χ.symm ↑↑z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:129:61: error: unexpected identifier; expected '}'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:125:9: error: Fields missing: `contMDiff_toFun`, `contMDiff_invFun`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialTubeSmooth.lean:141:50: error: Application type mismatch: The argument
+  hsmooth
+has type
+  √(2 * ε + 2 * a ^ 2) < D.smoothRadius
+but is expected to have type
+  ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+in the application
+  radialTubeDiffeomorph U g D ε a hε ha hsource hsmooth
+'Poincare4D.ActualRadialReadNormalProduct.radialSmoothTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
