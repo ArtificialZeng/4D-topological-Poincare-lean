@@ -1,0 +1,61 @@
+'Poincare4D.ActualSameGMixedHitContinuation.finiteMixedContinuationAssemblyTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:172:24: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:171:70: error: Application type mismatch: The argument
+  u
+has type
+  ℂ
+but is expected to have type
+  ℂ × ℂ
+in the application
+  f u
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:172:7: error: Function expected at
+  EventuallyEq.mfderiv_eq hEq
+but this term has type
+  mfderiv% (maskedParallel G χ v ∘ Prod.fst) z =
+    ↑(tangentSpaceCast ?m.428 (((fun x => G.H (x, v)) ∘ Prod.fst) z) ((maskedParallel G χ v ∘ Prod.fst) z)) ∘SL
+      mfderiv% ((fun x => G.H (x, v)) ∘ Prod.fst) z
+
+Note: Expected a function because this term is being applied to the argument
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:159:68: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+χ : ℂ → ℝ
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+p : MixedPairs cap g sourceDisk C
+L : MixedFiniteBranch G χ Q p
+v : ℂ
+hv : v ∈ ball 0 L.r
+z : ℂ × ℂ
+hz : z ∈ L.A ×ˢ L.B
+he : maskedParallel G χ v z.1 = g z.2
+hEq : maskedParallel G χ v ∘ Prod.fst =ᶠ[𝓝 z] (fun x => G.H (x, v)) ∘ Prod.fst
+hd :
+  (have this := mfderiv% (maskedParallel G χ v ∘ Prod.fst) z;
+    this) =
+    have this := mfderiv% ((fun x => G.H (x, v)) ∘ Prod.fst) z;
+    this
+⊢ Surjective
+    ⇑((have this := mfderiv% (maskedParallel G χ v ∘ Prod.fst) z;
+        this) -
+        have this := mfderiv% (g ∘ Prod.snd) z;
+        this)
+'Poincare4D.ActualSameGMixedHitContinuation.finite_mixed_positive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.exists_mixed_finite_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.MixedFiniteBranch.masked_transverse' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

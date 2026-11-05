@@ -1,0 +1,116 @@
+'Poincare4D.ActualSameGMixedHitContinuation.finiteMixedContinuationAssemblyTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.finite_mixed_positive_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.exists_mixed_finite_branch' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.MixedFiniteBranch.masked_transverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:289:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑((e ?v) ?p)
+in the target expression
+  ∀ (p_1 : MixedPairs cap g sourceDisk C), ↑((e p) p_1) = ↑p_1
+
+case refine_1
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+hlocal : sameGMixedLocalBranchTarget
+cap g : ℂ → X
+hc : ContMDiff IPlane JFour ∞ cap
+hg : ContMDiff IPlane JFour ∞ g
+C : Set ℂ
+hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+hint : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z)
+hinside : ∀ (p : MixedPairs cap g sourceDisk C), (↑p).1 ∈ interior sourceDisk ∧ (↑p).2 ∈ interior C
+K : Set ℂ
+hK : IsCompact K
+hclear : Disjoint K {z | z ∈ sourceDisk ∧ cap z ∈ g '' C}
+U : Set X
+hU : IsOpen[inst✝³] U
+hcapU : cap '' sourceDisk ⊆ U
+caller : ℝ
+hcaller : 0 < caller
+J : Type := MixedPairs cap g sourceDisk C
+this : Fintype J := ⋯.fintype
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hcompact : IsCompact (tsupport χ)
+hsupport : tsupport χ ⊆ (interior sourceDisk ∩ G.Omega) \ K
+hmask : ∀ (p : MixedPairs cap g sourceDisk C), χ =ᶠ[𝓝 (↑p).1] fun x => 1
+V : Set ℂ
+hV : IsOpen V
+hKV : K ⊆ V
+hχV : EqOn χ (fun x => 0) V
+L : (p : J) → MixedFiniteBranch G χ Q p := fun p => Classical.choice ⋯
+hΩ : tsupport χ ⊆ G.Omega
+hzero : maskedParallel G χ 0 = cap
+hjoint : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (fun p => maskedParallel G χ p.2 p.1) (univ ×ˢ ball 0 G.rho)
+hslices :
+  ∀ v ∈ ball 0 G.rho,
+    ContMDiff IPlane JFour ∞ (maskedParallel G χ v) ∧ ∀ z ∈ sourceDisk, Injective ⇑(mfderiv% (maskedParallel G χ v) z)
+hfix :
+  ∀ (V : Set ℂ),
+    IsOpen V →
+      EqOn χ (fun x => 0) V →
+        (∀ (v z : ℂ), z ∈ V → maskedParallel G χ v =ᶠ[𝓝 z] cap) ∧
+          ∀ v ∈ ball 0 G.rho,
+            ∃ H,
+              (∀ (z : ℂ), H (0, z) = cap z ∧ H (1, z) = maskedParallel G χ v z) ∧
+                (∀ (t : ↑I) (z : ℂ), H (t, z) = maskedParallel G χ (↑t • v) z) ∧ ∀ (t : ↑I), ∀ z ∈ V, H (t, z) = cap z
+hcont : Continuous[_, inst✝³] fun p => maskedParallel G χ (↑p.1) p.2
+O : Set (ℂ × ℂ) := ⋃ p, (L p).A ×ˢ (L p).B
+hO : IsOpen O
+hbase : ∀ z ∈ sourceDisk, ∀ y ∈ C, maskedParallel G χ 0 z = g y → (z, y) ∈ O
+εex : ℝ
+hεex : 0 < εex
+_hεexρ : εex < G.rho
+hex : ∀ v ∈ ball 0 εex, ∀ z ∈ sourceDisk, ∀ y ∈ C, maskedParallel G χ v z = g y → (z, y) ∈ O
+εU : ℝ
+hεU : 0 < εU
+_hεUρ : εU < G.rho
+himage : ∀ v ∈ ball 0 εU, (fun z => maskedParallel G χ v z) '' sourceDisk ⊆ U
+εloc : ℝ
+hεloc : 0 < εloc
+hεlocbound : εloc < min caller G.rho
+hlocbound : ∀ (i : J), εloc < (L i).r
+ε : ℝ := min εloc (min εex εU)
+hε : 0 < ε
+hεlocle : ε ≤ εloc
+hεexle : ε ≤ εex
+hεUle : ε ≤ εU
+hεbound : ε < min caller G.rho
+hερ : ε < G.rho
+hvlocal : ∀ v ∈ ball 0 ε, ∀ (p : J), v ∈ ball 0 (L p).r
+hvex : ∀ v ∈ ball 0 ε, v ∈ ball 0 εex
+hvU : ∀ v ∈ ball 0 ε, v ∈ ball 0 εU
+f : (v : ↑(ball 0 ε)) → J → MixedPairs (maskedParallel G χ ↑v) g sourceDisk C :=
+  fun v p => ⟨((L p).a ↑v, (L p).b ↑v), ⋯⟩
+hlabel :
+  ∀ (v w : ↑(ball 0 ε)) (p q : J), maskedParallel G χ (↑v) ((L p).a ↑v) = maskedParallel G χ (↑w) ((L q).a ↑w) → p = q
+hbij : ∀ (v : ↑(ball 0 ε)), Bijective (f v)
+e : (v : ↑(ball 0 ε)) → J ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C := fun v => Equiv.ofBijective (f v) ⋯
+heval : ∀ (v : ↑(ball 0 ε)) (p : J), ↑((e v) p) = ((L p).a ↑v, (L p).b ↑v)
+hgerm : ∀ (v z : ℂ), z ∈ V → maskedParallel G χ v =ᶠ[𝓝 z] cap
+hH :
+  ∀ v ∈ ball 0 G.rho,
+    ∃ H,
+      (∀ (z : ℂ), H (0, z) = cap z ∧ H (1, z) = maskedParallel G χ v z) ∧
+        (∀ (t : ↑I) (z : ℂ), H (t, z) = maskedParallel G χ (↑t • v) z) ∧ ∀ (t : ↑I), ∀ z ∈ V, H (t, z) = cap z
+p : ↑(ball 0 ε) := ⟨0, ⋯⟩
+⊢ ∀ (p_1 : MixedPairs cap g sourceDisk C), ↑((e p) p_1) = ↑p_1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFinite.lean:291:4: error: `simp` made no progress
+'Poincare4D.ActualSameGMixedHitContinuation.actual_finite_mixed_continuation_assembly' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
