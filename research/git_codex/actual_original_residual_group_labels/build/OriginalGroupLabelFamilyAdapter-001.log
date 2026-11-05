@@ -1,0 +1,249 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelFamilyAdapter.lean:62:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelFamilyAdapter.lean:63:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelFamilyAdapter.lean:65:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelFamilyAdapter.lean:91:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq X (S (↑u) qUnit) (g ↑y0)
+but is expected to have type
+  @Eq X ((sMap u) qUnit) (f y0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelFamilyAdapter.lean:117:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => qU i0 j = ↑(ActualCapCoordHemisphereIdentification.upperHomeomorph.symm ⟨(↑((e _a) j)).1, ⋯⟩)
+Error: Application type mismatch: The argument
+  selectedCommonUnitProperty._proof_4 cap g P G χ r etaOld e eta hLt i0 j
+has type
+  (↑((e (negParameter ⟨↑i0, ⋯⟩)) j)).1 ∈ sourceDisk
+but is expected to have type
+  (↑((e _a) j)).1 ∈ ActualCapCoordHemisphereIdentification.disk
+in the application
+  ⟨(↑((e _a) j)).1, ⋯⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+r R κ : ℝ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+χ : ℂ → ℝ
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b etaOld : ℝ
+e : (v : ↑(ball 0 etaOld)) → cutIndex cap g r ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk (closedBall 0 r)
+y0 : ↑(closedBall 0 R)
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+mu : cutIndex cap g r → ℤ
+hR : 0 < R
+hg : Continuous[_, inst✝³] g
+hZero : centralResidualLabelProperty cap c
+hκ : 0 < κ
+hκR : κ < TorusNeighborhood.collarWidth / 2
+hκ4 : κ < 1 / 4
+hδ : 0 < δ
+hδπ : δ < Real.pi / 4
+hCollar : ∀ (z : ℂ), |‖z‖ - 1| < κ → cap z = ↑c.toPartialEquiv (z, ↑β)
+hEtaOld : 0 < etaOld
+hE0 : ∀ (j : cutIndex cap g r), ↑((e ⟨0, ⋯⟩) j) = ↑j
+hECont : Continuous fun p => ↑((e p.1) p.2)
+finiteJ : Fintype (cutIndex cap g r)
+this✝¹ : SimplyConnectedSpace (CellBoundary 3) := cellBoundaryThree_simplyConnected
+this✝ : ContractibleSpace ↑(closedBall 0 R) :=
+  Convex.contractibleSpace (convex_closedBall 0 R) (Exists.intro 0 (mem_closedBall_self (LT.lt.le hR)))
+this : Fintype (cutIndex cap g r) := finiteJ
+hProf : ActualTwoCapCompressionSphere.fixedProfileFacts κ δ a b
+_hClockL : phaseClock δ b (-a) < 2 * δ
+_hClockU : 2 * Real.pi - 2 * δ < phaseClock δ b a
+hSJoint : Continuous[_, inst✝³] fun q => ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b (↑q.1) q.2
+hSZero :
+  ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b 0 =
+    twoLiftCompressionMap c cap κ β (phaseClock δ b) (radialProfile a b)
+_hSlice :
+  ∀ v ∈ ball 0 etaOld,
+    ContMDiff (𝓡 2) JFour ∞ (ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v) ∧
+      (∀ (p : CellBoundary 3),
+          Injective ⇑(mfderiv% (ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v) p)) ∧
+        (∀ (p : CellBoundary 3),
+            CompressionSphere.sh p ≤ -b →
+              ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v p =
+                ActualIncomingJointCollar.jointCap c (maskedParallel G χ v) κ β (δ, CompressionSphere.capCoord p)) ∧
+          (∀ (p : CellBoundary 3),
+              b ≤ CompressionSphere.sh p →
+                ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v p =
+                  ActualIncomingJointCollar.jointCap c (maskedParallel G χ (-v)) κ β
+                    (-δ, CompressionSphere.capCoord p)) ∧
+            (∀ (p : CellBoundary 3),
+                |CompressionSphere.sh p| ≤ a →
+                  ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v p =
+                    ↑c.toPartialEquiv
+                      (↑(CompressionSphere.cylDir p),
+                        ↑β * ActualIncomingJointCollar.phase (phaseClock δ b (CompressionSphere.sh p)))) ∧
+              ∃ H,
+                (∀ (p : CellBoundary 3),
+                    H (0, p) = twoLiftCompressionMap c cap κ β (phaseClock δ b) (radialProfile a b) p ∧
+                      H (1, p) = ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b v p) ∧
+                  (∀ (t : ↑I) (p : CellBoundary 3),
+                      H (t, p) = ActualMaskedTwoCapSphere.maskedTwoCapSphere c G χ κ β δ a b (↑t • v) p) ∧
+                    ∀ (t : ↑I) (p : CellBoundary 3),
+                      |CompressionSphere.sh p| ≤ a →
+                        H (t, p) =
+                          ↑c.toPartialEquiv
+                            (↑(CompressionSphere.cylDir p),
+                              ↑β * ActualIncomingJointCollar.phase (phaseClock δ b (CompressionSphere.sh p)))
+eta : ℝ
+heta : 0 < eta
+hLt : eta < etaOld
+qUnit : CellBoundary 3
+qL qU : ↑(ball 0 eta) → cutIndex cap g r → CellBoundary 3
+E :
+  (v : ↑(ball 0 eta)) →
+    Option (cutIndex cap g r ⊕ cutIndex cap g r) ≃
+      expandedSphereHits ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g R
+hUnit : |CompressionSphere.sh qUnit| < a
+hOut : qUnit ∉ ActualCompressionCapPairing.lowerCore κ ∪ ActualCompressionCapPairing.upperCore κ
+hNone : ∀ (v : ↑(ball 0 eta)), ↑((E v) none) = (qUnit, y0)
+hFeet :
+  ∀ (v : ↑(ball 0 eta)) (j : cutIndex cap g r),
+    qL v j = ↑(ActualCapCoordHemisphereIdentification.lowerHomeomorph.symm ⟨(↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1, ⋯⟩) ∧
+      qU v j =
+          ↑(ActualCapCoordHemisphereIdentification.upperHomeomorph.symm
+              ⟨(↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) v))) j)).1, ⋯⟩) ∧
+        (↑((E v) (some (Sum.inl j)))).1 = qL v j ∧
+          ↑(↑((E v) (some (Sum.inl j)))).2 = (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2 ∧
+            (↑((E v) (some (Sum.inr j)))).1 = qU v j ∧
+              ↑(↑((E v) (some (Sum.inr j)))).2 = (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) v))) j)).2 ∧
+                qL v j ∈ ActualCompressionCapPairing.lowerCore κ ∧
+                  qU v j ∈ ActualCompressionCapPairing.upperCore κ ∧
+                    Injective ⇑(mfderiv% CompressionSphere.capCoord (qL v j)) ∧
+                      Injective ⇑(mfderiv% CompressionSphere.capCoord (qU v j))
+hQL : Continuous fun p => qL p.1 p.2
+hQU : Continuous fun p => qU p.1 p.2
+hFinite : ∀ (v : ↑(ball 0 eta)), univ.Finite
+hInj :
+  ∀ (v : ↑(ball 0 eta)), ↑v ≠ 0 → Injective fun i => (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (↑((E v) i)).1
+etaSign : ℝ
+hEtaSign : 0 < etaSign
+hSign : etaSign < eta
+hResidual :
+  ∀ (v : ↑(ball 0 etaSign)) (j : cutIndex cap g r),
+    have vi := ⟨↑v, ⋯⟩;
+    ∃ (hL : (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (qL vi j) = g (↑((e ((fun v => ⟨↑v, ⋯⟩) vi)) j)).2) (hU :
+      (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (qU vi j) =
+        g (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) vi))) j)).2),
+      (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+          ActualCompressionCapSign.positiveFrame (qL vi j) u w →
+            ActualNativeChartGlobalSignBridge.orientedSpherePlaneCoefficient oX
+                ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g (qL vi j) (↑((e ((fun v => ⟨↑v, ⋯⟩) vi)) j)).2 hL u
+                w =
+              -mu j) ∧
+        ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+          ActualCompressionCapSign.positiveFrame (qU vi j) u w →
+            ActualNativeChartGlobalSignBridge.orientedSpherePlaneCoefficient oX
+                ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g (qU vi j)
+                (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) vi))) j)).2 hU u w =
+              mu j
+sigmaUnit : ℤ
+hSigma : sigmaUnit = 1 ∨ sigmaUnit = -1
+hCommon :
+  ∀ (v : ↑(ball 0 etaSign)),
+    ∃ (hUnitHit : (fun v => selectedSphere c G χ κ β δ a b v) (↑v) qUnit = g ↑y0),
+      ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn g ((fun v => selectedSphere c G χ κ β δ a b v) ↑v)
+          {(↑y0, qUnit)} ∧
+        ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+          ActualCompressionCapSign.positiveFrame qUnit u w →
+            ActualNativeChartGlobalSignBridge.orientedSpherePlaneCoefficient oX
+                ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g qUnit (↑y0) hUnitHit u w =
+              sigmaUnit
+S : ℂ → CellBoundary 3 → X := fun z => selectedSphere c G χ κ β δ a b z
+f : C(↑(closedBall 0 R), X) := { toFun := fun y => g ↑y, continuous_toFun := ⋯ }
+oldv : ↑(ball 0 eta) → ↑(ball 0 etaOld) := fun u => ⟨↑u, ⋯⟩
+inc : ↑(ball 0 etaSign) → ↑(ball 0 eta) := fun v => ⟨↑v, ⋯⟩
+hOldCont : Continuous oldv
+hIncCont : Continuous inc
+hNegCont : Continuous negParameter
+hSlice : ∀ (u : ↑(ball 0 eta)), Continuous[_, inst✝³] (S ↑u)
+sMap : ↑(ball 0 eta) → C(CellBoundary 3, X) := fun u => { toFun := S ↑u, continuous_toFun := ⋯ }
+hHit : ∀ (u : ↑(ball 0 eta)), (sMap u) qUnit = f y0
+W : (u : ↑(ball 0 eta)) → SheetWhiskers (sMap u) f := fun u => retainedUnitWhiskers (sMap u) f qUnit y0 ⋯
+l : cutIndex cap g r → Option (cutIndex cap g r ⊕ cutIndex cap g r) := fun j => some (Sum.inl j)
+u : cutIndex cap g r → Option (cutIndex cap g r ⊕ cutIndex cap g r) := fun j => some (Sum.inr j)
+v0 : ↑(ball 0 etaSign) := ⟨0, ⋯⟩
+i0 : ↑(ball 0 eta) := inc v0
+hOld0 : oldv i0 = ⟨0, ⋯⟩
+hNeg0 : negParameter (oldv i0) = oldv i0
+hS0 : ∀ (p : CellBoundary 3), (sMap i0) p = twoLiftCompressionMap c cap κ β (phaseClock δ b) (radialProfile a b) p
+j : cutIndex cap g r
+pL : Path qUnit (↑((E i0) (l j))).1
+pU : Path qUnit (↑((E i0) (u j))).1
+qL0 : Path y0 (↑((E i0) (l j))).2
+qU0 : Path y0 (↑((E i0) (u j))).2
+hL : qL i0 j = ↑(ActualCapCoordHemisphereIdentification.lowerHomeomorph.symm ⟨(↑((e ((fun v => ⟨↑v, ⋯⟩) i0)) j)).1, ⋯⟩)
+hU :
+  qU i0 j =
+    ↑(ActualCapCoordHemisphereIdentification.upperHomeomorph.symm
+        ⟨(↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) i0))) j)).1, ⋯⟩)
+hEL : (↑((E i0) (some (Sum.inl j)))).1 = qL i0 j
+hEL2 : ↑(↑((E i0) (some (Sum.inl j)))).2 = (↑((e ((fun v => ⟨↑v, ⋯⟩) i0)) j)).2
+hEU : (↑((E i0) (some (Sum.inr j)))).1 = qU i0 j
+hEU2 : ↑(↑((E i0) (some (Sum.inr j)))).2 = (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) i0))) j)).2
+hDeepL : qL i0 j ∈ ActualCompressionCapPairing.lowerCore κ
+_hDeepU : qU i0 j ∈ ActualCompressionCapPairing.upperCore κ
+_hRankL : Injective ⇑(mfderiv% CompressionSphere.capCoord (qL i0 j))
+_hRankU : Injective ⇑(mfderiv% CompressionSphere.capCoord (qU i0 j))
+hE0j : ↑((e (oldv i0)) j) = ↑j
+x : ↑ActualCapCoordHemisphereIdentification.disk := ⟨(↑j).1, ⋯⟩
+hxEq : ⟨(↑((e (oldv i0)) j)).1, ⋯⟩ = x
+⊢ whiskeredIntersectionLabel (W i0) ⋯ pL qL0 = whiskeredIntersectionLabel (W i0) ⋯ pU qU0
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    selectedCommonUnitProperty._proof_4 cap g P G χ r etaOld e eta hLt i0 j
+  has type
+    @Membership.mem ℂ (Set ℂ) Set.instMembership sourceDisk (↑((e (negParameter ⟨↑i0, ⋯⟩)) j)).1
+  but is expected to have type
+    @Membership.mem ℂ (Set ℂ) Set.instMembership ActualCapCoordHemisphereIdentification.disk
+      (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) i0))) j)).1
+  in the application
+    ⟨(↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) i0))) j)).1, ⋯⟩
+'Poincare4D.ActualOriginalResidualGroupLabels.protectedGroupLabelSphereFamily_of_common' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualGroupLabels.protectedGroupLabelSphereFamily_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualGroupLabels.actual_original_group_label_family_adapter' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualGroupLabels.actual_original_group_label_family_adapter_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
