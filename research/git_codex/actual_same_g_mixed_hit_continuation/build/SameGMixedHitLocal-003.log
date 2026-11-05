@@ -1,0 +1,42 @@
+'Poincare4D.ActualSameGMixedHitContinuation.sameGMixedLocalBranchTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:53:5: error: unknown namespace `ActualComplexTwoOpenInverse`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:57:65: error(lean.unknownIdentifier): Unknown identifier `Ambient`
+
+Note: It is not possible to treat `Ambient` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:68:43: error(lean.unknownIdentifier): Unknown identifier `Ambient`
+
+Note: It is not possible to treat `Ambient` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:71:26: error(lean.unknownIdentifier): Unknown identifier `Ambient`
+
+Note: It is not possible to treat `Ambient` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:78:65: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap sourceDisk
+g : ℂ → X
+hg : ContMDiff IPlane JFour ∞ g
+G : CompatiblePlumbingData cap sourceDisk P
+x y : ℂ
+hy : g y = cap x
+D : DoublePointNormalForm cap g x y (cap x)
+c : sorry
+hcs : cap x ∈ sorry
+_hcz : sorry = 0
+r : ℝ
+hr : 0 < r
+hcoord :
+  ∀ z ∈ sorry,
+    (x + sorry, sorry) ∈ G.Omega ×ˢ ball 0 G.rho ∧
+      G.H (x + sorry, sorry) ∈ sorry ∧ sorry = z ∧ z ∈ sorry ∧ sorry = G.H (x + sorry, sorry)
+⊢ ∃ V,
+    IsOpen V ∧
+      0 ∈ V ∧
+        V = (fun t => g (y + t)) ⁻¹' sorry ∧
+          ContDiffOn ℝ ∞ (sameGNormalProjection c g y) V ∧ (fderiv ℝ (sameGNormalProjection c g y) 0).IsInvertible
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:150:14: error(lean.unknownIdentifier): Unknown constant `same_g_normal_projection_data`

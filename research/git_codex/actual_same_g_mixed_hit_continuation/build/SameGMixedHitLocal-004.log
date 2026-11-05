@@ -1,0 +1,53 @@
+'Poincare4D.ActualSameGMixedHitContinuation.sameGMixedLocalBranchTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:84:4: error: Type mismatch: After simplification, term
+  D.left_inverse 0 (mem_ball_self D.radius_pos)
+ has type
+  @Eq X (↑D.chart.symm.toPartialEquiv (0, 0)) (cap x)
+but is expected to have type
+  @Eq X (↑D.chart.symm.toPartialEquiv 0) (cap x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:88:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑D.chart.symm.toPartialEquiv 0
+in the target expression
+  0 ∈ ↑D.chart.symm.toOpenPartialHomeomorph.symm.symm ⁻¹' c.toOpenPartialHomeomorph.source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap sourceDisk
+g : ℂ → X
+hg : ContMDiff IPlane JFour ∞ g
+G : CompatiblePlumbingData cap sourceDisk P
+x y : ℂ
+hy : g y = cap x
+D : DoublePointNormalForm cap g x y (cap x)
+c : PartialDiffeomorph JFour ICoord X Ambient ∞
+hcs : cap x ∈ c.source
+_hcz : ↑c.toPartialEquiv (cap x) = 0
+r : ℝ
+hr : 0 < r
+hcoord :
+  ∀ z ∈ ball 0 r,
+    (x + z.1, z.2) ∈ G.Omega ×ˢ ball 0 G.rho ∧
+      G.H (x + z.1, z.2) ∈ c.source ∧
+        ↑c.toPartialEquiv (G.H (x + z.1, z.2)) = z ∧ z ∈ c.target ∧ ↑c.symm.toPartialEquiv z = G.H (x + z.1, z.2)
+T : PartialDiffeomorph ICoord ICoord Ambient Ambient ∞ := D.chart.symm.trans c
+hD0 : ↑D.chart.symm.toPartialEquiv 0 = cap x
+hDt : 0 ∈ D.chart.target
+⊢ 0 ∈ ↑D.chart.symm.toOpenPartialHomeomorph.symm.symm ⁻¹' c.toOpenPartialHomeomorph.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocal.lean:113:15: error: Application type mismatch: The argument
+  hL
+has type
+  HasFDerivAt (fun u => (u, 0)) L 0
+but is expected to have type
+  HasFDerivAt (Prod.mk 0) ?m.1077 0
+in the application
+  HasFDerivAt.comp 0 hTd hL
+'Poincare4D.ActualSameGMixedHitContinuation.same_g_normal_projection_data' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
