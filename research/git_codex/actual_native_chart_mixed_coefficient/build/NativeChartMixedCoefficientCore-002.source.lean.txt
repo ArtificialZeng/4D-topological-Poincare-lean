@@ -1,0 +1,101 @@
+import NativeChartMixedCoefficientLiteral
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology
+open scoped Manifold ContDiff
+namespace Poincare4D.ActualNativeChartMixedCoefficient
+open DifferentialGeometry.Topology (CellBoundary)
+open ManifoldRelativeImmersion (IPlane JFour ICoord)
+open ActualFixedSheetTransverseStep (SphereModel)
+open ActualCompressionCapSign ActualCompressionHemisphereRank ActualCompressionCapPairing
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+/-- Physical equality alone identifies the true chart derivative on one fiber.
+No preferred-chart compatibility or continuity of chosen frames is assumed. -/
+omit [T2Space X] [IsManifold JFour ∞ X] in
+theorem chart_tangentTransport (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    {a b : X} (h : a=b) :
+    (mfderiv JFour ICoord c b).comp
+      (ActualImmersionSelfPairs.tangentTransport h).toContinuousLinearMap =
+      mfderiv JFour ICoord c a := by
+  subst b
+  rfl
+
+theorem nativeChartPlaneSecond_eq_first
+    (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    (f g : ℂ → X) (x y : ℂ) (h : f x=g y) :
+    nativeChartPlaneSecond c f g x y h=nativeChartPlaneFirst c g y := by
+  apply ContinuousLinearMap.ext
+  intro v
+  change mfderiv JFour ICoord c (f x)
+      (ActualImmersionSelfPairs.tangentTransport h.symm (mfderiv IPlane JFour g y v))=
+    mfderiv JFour ICoord c (g y) (mfderiv IPlane JFour g y v)
+  exact congrArg (fun L=>L (mfderiv IPlane JFour g y v))
+    (chart_tangentTransport c h.symm)
+
+/-- The actual local partial-chart chain rule yields the ordinary written
+Fréchet derivative; smoothness is needed only at the actual chart source hit. -/
+omit [T2Space X] [IsManifold JFour ∞ X] in
+theorem nativeChartPlaneFirst_eq_fderiv
+    (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    (f : ℂ → X) (hf : ContMDiff IPlane JFour ∞ f) (x : ℂ)
+    (hc : f x∈c.source) :
+    nativeChartPlaneFirst c f x=fderiv ℝ (fun z=>c (f z)) x := by
+  have hdc := (c.contMDiffOn.contMDiffAt (c.open_source.mem_nhds hc)).mdifferentiableAt
+    (by simp)
+  have hd := mfderiv_comp x hdc (hf.mdifferentiableAt (by simp))
+  rw [mfderiv_eq_fderiv] at hd
+  exact hd.symm
+
+theorem nativeChartPlaneCoefficient_eq_written
+    (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    (f g : ℂ → X) (hf : ContMDiff IPlane JFour ∞ f)
+    (hg : ContMDiff IPlane JFour ∞ g) (x y : ℂ) (h : f x=g y)
+    (hc : f x∈c.source) :
+    nativeChartPlaneCoefficient c f g x y h =
+      ActualIntersectionSign.localSign
+        (complexSheetMatrix (fderiv ℝ (fun z=>c (f z)) x))
+        (complexSheetMatrix (fderiv ℝ (fun z=>c (g z)) y)) := by
+  unfold nativeChartPlaneCoefficient
+  rw [nativeChartPlaneSecond_eq_first,nativeChartPlaneFirst_eq_fderiv c f hf x hc,
+    nativeChartPlaneFirst_eq_fderiv c g hg y (h ▸ hc)]
+
+/-- The true source germ supplies the native cap chain rule before taking
+any real columns or scalar signs. -/
+theorem nativeChartSphereFirst_cap_germ
+    (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    (f : ℂ → X) (hf : ContMDiff IPlane JFour ∞ f)
+    (S : CellBoundary 3 → X) (p : CellBoundary 3)
+    (hGerm : S =ᶠ[𝓝 p] f ∘ CompressionSphere.capCoord) :
+    nativeChartSphereFirst c S p=
+      (nativeChartPlaneFirst c f (CompressionSphere.capCoord p)).comp
+        (mfderiv SphereModel IPlane CompressionSphere.capCoord p) := by
+  have hp : S p=f (CompressionSphere.capCoord p) := hGerm.eq_of_nhds
+  apply ContinuousLinearMap.ext
+  intro v
+  change mfderiv JFour ICoord c (S p) (mfderiv SphereModel JFour S p v)=
+    mfderiv JFour ICoord c (f (CompressionSphere.capCoord p))
+      (mfderiv IPlane JFour f (CompressionSphere.capCoord p)
+        (mfderiv SphereModel IPlane CompressionSphere.capCoord p v))
+  rw [cap_germ_derivative S f hf p hGerm,hp]
+  rfl
+
+theorem nativeChartSphereSecond_eq_plane
+    (c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞)
+    (S : CellBoundary 3 → X) (f g : ℂ → X) (p : CellBoundary 3) (y : ℂ)
+    (h : f (CompressionSphere.capCoord p)=g y) (hS : S p=g y) :
+    nativeChartSphereSecond c S g p y hS=
+      nativeChartPlaneSecond c f g (CompressionSphere.capCoord p) y h := by
+  apply ContinuousLinearMap.ext
+  intro v
+  exact (congrArg (fun L=>L (mfderiv IPlane JFour g y v))
+    (chart_tangentTransport c hS.symm)).trans
+    (congrArg (fun L=>L (mfderiv IPlane JFour g y v))
+      (chart_tangentTransport c h.symm)).symm
+
+end Poincare4D.ActualNativeChartMixedCoefficient
+#print axioms Poincare4D.ActualNativeChartMixedCoefficient.nativeChartPlaneCoefficient_eq_written

@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:124:44: error: unsolved goals
+L : ℂ →L[ℝ] ℂ × ℂ
+z w : ℂ
+he : z = z.re • 1 + z.im • Complex.I
+⊢ L z = z.re • L 1 + z.im • L Complex.I
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:128:44: error: unsolved goals
+L : ℂ →L[ℝ] ℂ × ℂ
+z w : ℂ
+hz : L z = z.re • L 1 + z.im • L Complex.I
+he : w = w.re • 1 + w.im • Complex.I
+⊢ L w = w.re • L 1 + w.im • L Complex.I
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:154:4: error: Type mismatch
+  complexVectorFrame_eq_mul (nativeChartPlaneFirst c f (CompressionSphere.capCoord p))
+    ((mfderiv% CompressionSphere.capCoord p) u) ((mfderiv% CompressionSphere.capCoord p) w)
+has type
+  complexVectorFrame (nativeChartPlaneFirst c f (CompressionSphere.capCoord p))
+      ((mfderiv% CompressionSphere.capCoord p) u) ((mfderiv% CompressionSphere.capCoord p) w) =
+    complexSheetMatrix (nativeChartPlaneFirst c f (CompressionSphere.capCoord p)) *
+      !![((mfderiv% CompressionSphere.capCoord p) u).re, ((mfderiv% CompressionSphere.capCoord p) w).re;
+        ((mfderiv% CompressionSphere.capCoord p) u).im, ((mfderiv% CompressionSphere.capCoord p) w).im]
+but is expected to have type
+  (Matrix.of fun i j =>
+      complexPairCoordinates
+        ((nativeChartPlaneFirst c f (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p)
+          (if j = 0 then u else w))
+        i) =
+    complexSheetMatrix (nativeChartPlaneFirst c f (CompressionSphere.capCoord p)) *
+      complexCoordinateFrame (mfderiv% CompressionSphere.capCoord p) u w
+'Poincare4D.ActualNativeChartMixedCoefficient.nativeChartMixedCoefficientTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
