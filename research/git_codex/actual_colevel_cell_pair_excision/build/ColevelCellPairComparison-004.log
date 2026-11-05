@@ -1,0 +1,18 @@
+DifferentialGeometry.Topology.integralRelativeHomologyMap_bijective_of_absolute_and_subspace.{u} {X Y : Type u}
+  [TopologicalSpace X] [TopologicalSpace Y] (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : MapsTo (⇑f) A B)
+  (habs : ∀ (n : ℕ), Bijective ⇑(integralSingularHomologyMap n f))
+  (hsub : ∀ (n : ℕ), Bijective ⇑(integralSingularHomologyMap n (singularPairRestriction f hf))) (n : ℕ) :
+  Bijective ⇑(integralRelativeHomologyMap n f hf)
+Poincare4D.ActualColevelCellPairExcision.relativeBaseExpansion_bijective {X : Type} [TopologicalSpace X] (A B : Set X)
+  (hAB : A ⊆ B) (H : C(↑unitInterval × ↑B, ↑B)) (hzero : ∀ (q : ↑B), H (0, q) = q) (hone : ∀ (q : ↑B), ↑(H (1, q)) ∈ A)
+  (hfix : ∀ (t : ↑unitInterval) (q : ↑A), H (t, ⟨↑q, ⋯⟩) = ⟨↑q, ⋯⟩) (n : ℕ) :
+  Bijective ⇑(integralRelativeHomologyMap n (ContinuousMap.id X) ⋯)
+'Poincare4D.ActualColevelCellPairExcision.relativeBaseExpansion_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellFace_to_collar_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellInterior_excision_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
