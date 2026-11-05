@@ -1,0 +1,294 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_small_native_belt/source/OriginalSameBandSmallNativeBeltCore.lean:55:21: error(lean.unknownIdentifier): Unknown identifier `JFour`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_small_native_belt/source/OriginalSameBandSmallNativeBeltCore.lean:52:47: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+lo hi c₂ : ℝ
+Rband : RegularBand U g lo hi
+D₂ : MorseChart 5 2 two_le_five c₂ fiveModel g
+hOld : c₂ + handleRadius D₂ ^ 2 / 2 ∈ Icc lo hi
+B : SmoothTransportFamily U g hg lo hi Rband
+t : ℝ
+ht : t ∈ Icc lo hi
+ν₀ ν₁ : NormalBall (handleRadius D₂)
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c₂ + handleRadius D₂ ^ 2 / 2)) :=
+  bandLevelChartedSpace Rband hg (c₂ + handleRadius D₂ ^ 2 / 2) hOld
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+⊢ ∃ H,
+    ∀ (sz : ↑unitInterval × ↑CleanSphereArcs.SphereTwo),
+      H sz = (originalParallelBeltFamily D₂ hOld B t ht (normalInterpolate ν₀ ν₁ sz.1)) sz.2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_small_native_belt/source/OriginalSameBandSmallNativeBeltCore.lean:112:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  K.toFun (0, ?x)
+in the target expression
+  φ (K (0, z)) = φ (b₀ z)
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+S : GeneralComparisonSuspension U (normalizedFamily A) (A.b / 200)
+E : ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+hE : E = S.endpointHomeomorph
+e : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap) ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+hevalue : ∀ (x : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap)), ↑(e x) = E ↑((controlledAllStrataPastingHomeomorph A) x)
+a : A.cut.adjunction ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+ha : ∀ (z : A.cut.adjunction), ↑(a z) = ↑(e ((A.cut.unionHomeomorph ⋯) z))
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+lo hi : ℝ
+Rband : RegularBand U g lo hi
+hα : c + A.b / 4 ∈ Icc lo hi
+hOld : g ↑↑p + handleRadius (indexTwoChart (F.interior.D ↑p) h₂) ^ 2 / 2 ∈ Icc lo hi
+B : SmoothTransportFamily U g hg lo hi Rband
+t : ℝ
+ht : t ∈ Icc lo hi
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + A.b / 4)) :=
+  bandLevelChartedSpace Rband hg (c + A.b / 4) hα
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+γ : C(↑unitInterval × ↑CoreSphere, ↑(CappedCylinder ↑U))
+hcoord :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    γ (s, z) =
+      (fun w =>
+          have x :=
+            (selectedCellParameters F p h₂) (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere w.2);
+          ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√((1 - ↑w.1) * (A.qI p).r ^ 2 + 2 * ↑w.1 * (A.qI p).ε) • ↑x.2)))
+        (s, z)
+hzero : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), normalizedFamily A (γ (s, z), ↑s) = 0
+b₀ b₁ : C(↑CoreSphere, FullLevel U g (c + A.b / 4))
+hb₀ :
+  ∀ (z : ↑CoreSphere),
+    ↑(b₀ z) = ↑(upperSelectedPoint A.cut a p h₂ (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere z))
+hb₁ :
+  ∀ (z : ↑CoreSphere),
+    ↑(b₁ z) =
+      (fun z =>
+          have x :=
+            (selectedCellParameters F p h₂) (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere z);
+          ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√(2 * (A.qI p).ε) • ↑x.2)))
+        z
+K : b₀.Homotopy b₁
+hK : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), ↑(K (s, z)) = (S.dynamics.flow (γ (s, z), ↑s) (1 - ↑s)).1
+Y : C(↑unitInterval × ↑CoreSphere, ↑(CappedCylinder ↑U))
+_hr : 0 < √(2 * (A.qI p).ε) ∧ √(2 * (A.qI p).ε) < handleRadius (indexTwoChart (F.interior.D ↑p) h₂)
+_hradii :
+  ∀ (s : ↑unitInterval),
+    (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) s ∈
+      Icc (√(2 * (A.qI p).ε)) (handleRadius (indexTwoChart (F.interior.D ↑p) h₂))
+hYaxis :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    Y sz =
+      (fun sz =>
+          ↑(F.interior.D ↑p).χ
+            (recombine ⋯ 0
+              ((fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 •
+                positiveDirection F p h₂ sz.2)))
+        sz
+_hint : ∀ (sz : ↑unitInterval × ↑CoreSphere), nativeModel.IsInteriorPoint (Y sz)
+hY :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    g (Y sz) =
+      c + (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^ 2 / 2
+_hlevels :
+  ∀ (s : ↑unitInterval),
+    c + (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) s ^ 2 / 2 ∈
+      Icc lo hi
+small : C(↑CoreSphere, FullLevel U g (c + A.b / 4))
+_old : C(↑CoreSphere, FullLevel U g (g ↑↑p + handleRadius (indexTwoChart (F.interior.D ↑p) h₂) ^ 2 / 2))
+hsmall :
+  ∀ (z : ↑CoreSphere),
+    ↑(small z) = ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√(2 * (A.qI p).ε) • positiveDirection F p h₂ z))
+_hYstart : ∀ (z : ↑CoreSphere), Y (0, z) = ↑(small z)
+_hold : ∀ (z : ↑CoreSphere), _old z = beltSphereAt (indexTwoChart (F.interior.D ↑p) h₂) (cellBoundary3Sphere.symm z)
+_hYend : ∀ (z : ↑CoreSphere), Y (1, z) = ↑(_old z)
+fSmall fOld : C(↑CoreSphere, FullLevel U g t)
+hfSmall : ∀ (z : ↑CoreSphere), fSmall z = (B.maps (c + A.b / 4) hα t ht) (small z)
+hfOld :
+  ∀ (z : ↑CoreSphere),
+    fOld z = bandBeltSphere (indexTwoChart (F.interior.D ↑p) h₂) hOld B t ht (cellBoundary3Sphere.symm z)
+hfParallel :
+  ∀ (z : ↑CoreSphere), fOld z = (originalParallelBeltFamily (indexTwoChart (F.interior.D ↑p) h₂) hOld B t ht ⟨0, ⋯⟩) z
+Kshell : fSmall.Homotopy fOld
+hKshell : ∀ (sz : ↑unitInterval × ↑CoreSphere), ↑(Kshell sz) = B.dynamics.flow (Y sz) (g (Y sz) - t)
+hKvalue : ∀ (sz : ↑unitInterval × ↑CoreSphere), g ↑(Kshell sz) = t
+_hKmaps :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    have x :=
+      bandLevelChartedSpace Rband hg
+        (c +
+          (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^ 2 / 2)
+        ⋯;
+    ↑(Kshell sz) =
+      ↑((B.maps
+            (c +
+              (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^
+                  2 /
+                2)
+            ⋯ t ht)
+          ⟨Y sz, ⋯⟩)
+hKends :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    (↑(Kshell sz) ∈ range ⇑(bottom ↑U) ↔ Y sz ∈ range ⇑(bottom ↑U)) ∧
+      (↑(Kshell sz) ∈ range ⇑(top ↑U) ↔ Y sz ∈ range ⇑(top ↑U))
+φ : C(FullLevel U g (c + A.b / 4), FullLevel U g t) :=
+  { toFun := ⇑(B.maps (c + A.b / 4) hα t ht), continuous_toFun := ⋯ }
+fCurrent : C(↑CoreSphere, FullLevel U g t) := φ.comp b₀
+hbsmall : b₁ = small
+z : ↑CoreSphere
+⊢ φ (K (0, z)) = φ (b₀ z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_band_small_native_belt/source/OriginalSameBandSmallNativeBeltCore.lean:116:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  K.toFun (1, ?x)
+in the target expression
+  φ (K (1, z)) = fSmall z
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+S : GeneralComparisonSuspension U (normalizedFamily A) (A.b / 200)
+E : ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+hE : E = S.endpointHomeomorph
+e : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap) ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+hevalue : ∀ (x : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap)), ↑(e x) = E ↑((controlledAllStrataPastingHomeomorph A) x)
+a : A.cut.adjunction ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+ha : ∀ (z : A.cut.adjunction), ↑(a z) = ↑(e ((A.cut.unionHomeomorph ⋯) z))
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+lo hi : ℝ
+Rband : RegularBand U g lo hi
+hα : c + A.b / 4 ∈ Icc lo hi
+hOld : g ↑↑p + handleRadius (indexTwoChart (F.interior.D ↑p) h₂) ^ 2 / 2 ∈ Icc lo hi
+B : SmoothTransportFamily U g hg lo hi Rband
+t : ℝ
+ht : t ∈ Icc lo hi
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + A.b / 4)) :=
+  bandLevelChartedSpace Rband hg (c + A.b / 4) hα
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+γ : C(↑unitInterval × ↑CoreSphere, ↑(CappedCylinder ↑U))
+hcoord :
+  ∀ (s : ↑unitInterval) (z : ↑CoreSphere),
+    γ (s, z) =
+      (fun w =>
+          have x :=
+            (selectedCellParameters F p h₂) (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere w.2);
+          ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√((1 - ↑w.1) * (A.qI p).r ^ 2 + 2 * ↑w.1 * (A.qI p).ε) • ↑x.2)))
+        (s, z)
+hzero : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), normalizedFamily A (γ (s, z), ↑s) = 0
+b₀ b₁ : C(↑CoreSphere, FullLevel U g (c + A.b / 4))
+hb₀ :
+  ∀ (z : ↑CoreSphere),
+    ↑(b₀ z) = ↑(upperSelectedPoint A.cut a p h₂ (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere z))
+hb₁ :
+  ∀ (z : ↑CoreSphere),
+    ↑(b₁ z) =
+      (fun z =>
+          have x :=
+            (selectedCellParameters F p h₂) (⟨0, retainedSphereFinishProperty._proof_3⟩, closedPositiveSphere z);
+          ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√(2 * (A.qI p).ε) • ↑x.2)))
+        z
+K : b₀.Homotopy b₁
+hK : ∀ (s : ↑unitInterval) (z : ↑CoreSphere), ↑(K (s, z)) = (S.dynamics.flow (γ (s, z), ↑s) (1 - ↑s)).1
+Y : C(↑unitInterval × ↑CoreSphere, ↑(CappedCylinder ↑U))
+_hr : 0 < √(2 * (A.qI p).ε) ∧ √(2 * (A.qI p).ε) < handleRadius (indexTwoChart (F.interior.D ↑p) h₂)
+_hradii :
+  ∀ (s : ↑unitInterval),
+    (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) s ∈
+      Icc (√(2 * (A.qI p).ε)) (handleRadius (indexTwoChart (F.interior.D ↑p) h₂))
+hYaxis :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    Y sz =
+      (fun sz =>
+          ↑(F.interior.D ↑p).χ
+            (recombine ⋯ 0
+              ((fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 •
+                positiveDirection F p h₂ sz.2)))
+        sz
+_hint : ∀ (sz : ↑unitInterval × ↑CoreSphere), nativeModel.IsInteriorPoint (Y sz)
+hY :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    g (Y sz) =
+      c + (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^ 2 / 2
+_hlevels :
+  ∀ (s : ↑unitInterval),
+    c + (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) s ^ 2 / 2 ∈
+      Icc lo hi
+small : C(↑CoreSphere, FullLevel U g (c + A.b / 4))
+_old : C(↑CoreSphere, FullLevel U g (g ↑↑p + handleRadius (indexTwoChart (F.interior.D ↑p) h₂) ^ 2 / 2))
+hsmall :
+  ∀ (z : ↑CoreSphere),
+    ↑(small z) = ↑(F.interior.D ↑p).χ (recombine ⋯ 0 (√(2 * (A.qI p).ε) • positiveDirection F p h₂ z))
+_hYstart : ∀ (z : ↑CoreSphere), Y (0, z) = ↑(small z)
+_hold : ∀ (z : ↑CoreSphere), _old z = beltSphereAt (indexTwoChart (F.interior.D ↑p) h₂) (cellBoundary3Sphere.symm z)
+_hYend : ∀ (z : ↑CoreSphere), Y (1, z) = ↑(_old z)
+fSmall fOld : C(↑CoreSphere, FullLevel U g t)
+hfSmall : ∀ (z : ↑CoreSphere), fSmall z = (B.maps (c + A.b / 4) hα t ht) (small z)
+hfOld :
+  ∀ (z : ↑CoreSphere),
+    fOld z = bandBeltSphere (indexTwoChart (F.interior.D ↑p) h₂) hOld B t ht (cellBoundary3Sphere.symm z)
+hfParallel :
+  ∀ (z : ↑CoreSphere), fOld z = (originalParallelBeltFamily (indexTwoChart (F.interior.D ↑p) h₂) hOld B t ht ⟨0, ⋯⟩) z
+Kshell : fSmall.Homotopy fOld
+hKshell : ∀ (sz : ↑unitInterval × ↑CoreSphere), ↑(Kshell sz) = B.dynamics.flow (Y sz) (g (Y sz) - t)
+hKvalue : ∀ (sz : ↑unitInterval × ↑CoreSphere), g ↑(Kshell sz) = t
+_hKmaps :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    have x :=
+      bandLevelChartedSpace Rband hg
+        (c +
+          (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^ 2 / 2)
+        ⋯;
+    ↑(Kshell sz) =
+      ↑((B.maps
+            (c +
+              (fun s => (1 - ↑s) * √(2 * (A.qI p).ε) + ↑s * handleRadius (indexTwoChart (F.interior.D ↑p) h₂)) sz.1 ^
+                  2 /
+                2)
+            ⋯ t ht)
+          ⟨Y sz, ⋯⟩)
+hKends :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    (↑(Kshell sz) ∈ range ⇑(bottom ↑U) ↔ Y sz ∈ range ⇑(bottom ↑U)) ∧
+      (↑(Kshell sz) ∈ range ⇑(top ↑U) ↔ Y sz ∈ range ⇑(top ↑U))
+φ : C(FullLevel U g (c + A.b / 4), FullLevel U g t) :=
+  { toFun := ⇑(B.maps (c + A.b / 4) hα t ht), continuous_toFun := ⋯ }
+fCurrent : C(↑CoreSphere, FullLevel U g t) := φ.comp b₀
+hbsmall : b₁ = small
+z : ↑CoreSphere
+⊢ φ (K (1, z)) = fSmall z
+'Poincare4D.ActualOriginalSameBandSmallNativeBelt.originalParallelBeltHomotopy' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalSameBandSmallNativeBelt.sameBandSmallNativeBeltProperty_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalSameBandSmallNativeBelt.sameBandSmallNativeBeltTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
