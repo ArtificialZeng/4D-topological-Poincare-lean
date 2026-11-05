@@ -1,0 +1,37 @@
+import OriginalSignedMatrixLiteral
+
+open Lean Meta
+set_option autoImplicit false
+set_option maxRecDepth 4096
+
+/-- Administrative expression diagnosis only, not a mathematical supplier. -/
+private def compareRawExpressions (fuel : Nat) (a b : Expr) (path : String) : MetaM Bool := do
+  if a == b then return true
+  match fuel with
+  | 0 =>
+    logInfo m!"RAW_COMPARISON_FUEL {path}"
+    return false
+  | fuel+1 =>
+    let a ← whnf a
+    let b ← whnf b
+    if a == b then return true
+    if (← isProof a) && (← isProof b) then return true
+    match a, b with
+    | .forallE n t v bi, .forallE _ t' v' _ =>
+      if !(← compareRawExpressions fuel t t' (path ++ ".type:" ++ n.toString)) then return false
+      withLocalDecl n bi t fun f => compareRawExpressions fuel (v.instantiate1 f) (v'.instantiate1 f) (path ++ ".body:" ++ n.toString)
+    | .lam n t v bi, .lam _ t' v' _ =>
+      if !(← compareRawExpressions fuel t t' (path ++ ".lamtype:" ++ n.toString)) then return false
+      withLocalDecl n bi t fun f => compareRawExpressions fuel (v.instantiate1 f) (v'.instantiate1 f) (path ++ ".lambda:" ++ n.toString)
+    | .app f x, .app f' x' =>
+      if !(← compareRawExpressions fuel f f' (path ++ ".fn")) then return false
+      compareRawExpressions fuel x x' (path ++ ".arg")
+    | _, _ =>
+      logInfo m!"RAW_FIRST_DIFFERENCE {path}\nLEFT {a}\nRIGHT {b}"
+      return false
+
+run_meta do
+  let a := mkConst ("Poincare4D.ActualOriginalSignedMatrix.originalSignedMatrixTarget".toName)
+  let b := mkConst ("Poincare4D.ActualOriginalSignedMatrix.originalSignedMatrixLiteral".toName)
+  let result ← compareRawExpressions 2048 a b "original"
+  logInfo m!"RAW_COMPARISON_RESULT {result}"
