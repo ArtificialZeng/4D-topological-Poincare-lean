@@ -1,0 +1,9 @@
+# Scoped major source semantics: real smooth radial read and same-level class
+
+Read ONLY 17 mathematical sources: radial read/normal product 11 non-Audit files, suspension final regularity3 and final-level choice homology3. Last two source-integrated (final homology proof6e020ae5f5f17a64c30e9688c580c6969c1ad282/sourcef9fcfba70028aa8e83d9d9d662b28371708461d3); radial author math fixed, Main001 and Audit001 actualZERO, final binding94f3ddd pendingRootcommit. Review exact chosen-source objects/snapshots/receipts and claimed semantics, not fresh independent compile.
+
+Critical checks: real arbitrary radius tube and inverse + original source/smooth radii40delta strict bounds; original full negative vector and angular parameters preserved; actual canonical full-level smooth structure and BOTH physical ends; no offsource chart abuse; whole finite locus and all fibres vs one slice; same old T within full original rho/A/S/E/e/a/C/R packet, no successful read/smooth/class assumed in original; true inverse-choice homotopy and alln maps equalid including SAME f; regularity internally from SAME S.normalized with genuine end tangent traces. Mechanical oldtuple/raw/literal retention. Flag concrete defect immediately before report. No library rescan or full rebuild.
+
+Reviewer authored inherited choice/axis/shell and ownAudit/binder, which are explicitly excluded from independent acceptance; only OTHER new mathematical sources and uses of inherited interfaces reviewed. Root source integration != independent compile. No acceptance of later Root actual_radial_read_collapse (not finished).
+
+Own only research/git_codex/review_actual_radial_read_20261105/{REPORT.md,REVIEW.json}; no proof/source/gate/parent/cache/sharedstate/Git edits, no new models. PASS scope strictly limited; global role/Whitney/DET/Casson/cancellation/full theorem remain unproved.
