@@ -1,0 +1,18 @@
+import OriginalMixedHitApplicationTarget
+
+noncomputable section
+set_option autoImplicit false
+namespace Poincare4D.ActualOriginalMixedHitApplication
+
+/-- Exact full recursive literal identity, checked before mathematical suppliers. -/
+theorem originalMixedHitPair_contract_iff :
+    originalMixedHitPairTarget ↔ originalMixedHitPairLiteralTarget := Iff.rfl
+
+end Poincare4D.ActualOriginalMixedHitApplication
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalProtectedSourceFactsTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitFromWitnessTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitPairTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitForgetTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitPairForgetTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitPairLiteralTarget
+#print axioms Poincare4D.ActualOriginalMixedHitApplication.originalMixedHitPair_contract_iff
