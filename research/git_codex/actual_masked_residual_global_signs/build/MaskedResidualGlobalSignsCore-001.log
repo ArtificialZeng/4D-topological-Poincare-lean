@@ -1,0 +1,537 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_global_signs/source/MaskedResidualGlobalSignsCore.lean:65:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  selectedSphere cSphere G χ κ β δ a b (↑v) (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+in the target expression
+  S qL ∈ (charts j).source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+cap g : ℂ → X
+C : Set ℂ
+hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+χ : ℂ → ℝ
+eta0 : ℝ
+heta0 : 0 < eta0
+hetarho : eta0 < G.rho
+hcap : ContMDiff IPlane JFour ∞ cap
+hg : ContMDiff IPlane JFour ∞ g
+hcapInt : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z)
+hχ : ContDiff ℝ ∞ χ
+hχrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hsupport : tsupport χ ⊆ G.Omega
+hχone : ∀ (j : oldMixed cap g C), χ =ᶠ[𝓝 (↑j).1] fun x => 1
+hjoint : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (fun p => maskedParallel G χ p.2 p.1) (univ ×ˢ ball 0 eta0)
+e : (v : ↑(ball 0 eta0)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C
+he0 : ∀ (j : oldMixed cap g C), ↑((e ⟨0, ⋯⟩) j) = ↑j
+he : Continuous fun p => ↑((e p.1) p.2)
+htrans : ∀ (v : ↑(ball 0 eta0)), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g (sourceDisk ×ˢ C)
+eta : ℝ
+heta : 0 < eta
+hlt : eta < eta0
+charts : oldMixed cap g C → PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+nu : oldMixed cap g C → ℤ
+hOld :
+  (∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1) ∧
+    (∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0) ∧
+      (∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+          maskedParallel G χ (↑v) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∈ (charts j).source ∧
+            g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ∈ (charts j).source ∧
+              ((fun z =>
+                    ↑(charts j).toPartialEquiv
+                      (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1]
+                  fun z => (z - (↑j).1, ↑v)) ∧
+                fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                      (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 =
+                    ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+                  nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g
+                      (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2
+                      ⋯ =
+                    nu j) ∧
+        (∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+            nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 ⋯ =
+              nu j) ∧
+          (∀ (j : oldMixed cap g C),
+              (Continuous fun v =>
+                  Matrix.det
+                    (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+                      (complexSheetMatrix
+                        (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2)))) ∧
+                ∀ (v : ↑(ball 0 eta)),
+                  Matrix.det
+                      (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+                        (complexSheetMatrix
+                          (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2))) ≠
+                    0) ∧
+            ∀ (ao κ : ℝ),
+              0 < ao →
+                ao < 1 →
+                  0 < κ →
+                    κ < ao / 2 →
+                      tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao →
+                        (∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1) →
+                          ∀ (cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : Circle) (δ a b : ℝ),
+                            fixedProfileFacts κ δ a b →
+                              ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+                                have qL := lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                                have qU := upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                                have S := selectedSphere cSphere G χ κ β δ a b ↑v;
+                                ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao ∧
+                                  ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao ∧
+                                    CompressionSphere.capCoord qL = (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∧
+                                      CompressionSphere.capCoord qU =
+                                          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1 ∧
+                                        CompressionSphere.sh qL < -(1 / 2) ∧
+                                          1 / 2 < CompressionSphere.sh qU ∧
+                                            S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord ∧
+                                              S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord ∧
+                                                ∃ (hL : S qL = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2) (hU :
+                                                  S qU =
+                                                    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2),
+                                                  (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                                      ActualCompressionCapSign.positiveFrame qL u w →
+                                                        nativeChartSphereFrameCoefficient (charts j) S g qL
+                                                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u w =
+                                                          -nu j) ∧
+                                                    ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                                      ActualCompressionCapSign.positiveFrame qU u w →
+                                                        nativeChartSphereFrameCoefficient (charts j) S g qU
+                                                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v))
+                                                                  j)).2
+                                                            hU u w =
+                                                          nu j
+inc : ↑(ball 0 eta) → ↑(ball 0 eta0) := fun v => ⟨↑v, ⋯⟩
+es : (v : ↑(ball 0 eta)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑(inc v)) g sourceDisk C :=
+  fun v => e (inc v)
+zero : ↑(ball 0 eta) := ⟨0, ⋯⟩
+hNu : ∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1
+_hCenter : ∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0
+hControl :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    maskedParallel G χ (↑v) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∈ (charts j).source ∧
+      g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ∈ (charts j).source ∧
+        ((fun z =>
+              ↑(charts j).toPartialEquiv
+                (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1]
+            fun z => (z - (↑j).1, ↑v)) ∧
+          fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 =
+              ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+            nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ⋯ =
+              nu j
+_hNegative :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g
+        (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+        (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 ⋯ =
+      nu j
+_hDet :
+  ∀ (j : oldMixed cap g C),
+    (Continuous fun v =>
+        Matrix.det
+          (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+            (complexSheetMatrix
+              (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2)))) ∧
+      ∀ (v : ↑(ball 0 eta)),
+        Matrix.det
+            (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+              (complexSheetMatrix
+                (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2))) ≠
+          0
+hEndpoint :
+  ∀ (ao κ : ℝ),
+    0 < ao →
+      ao < 1 →
+        0 < κ →
+          κ < ao / 2 →
+            tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao →
+              (∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1) →
+                ∀ (cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : Circle) (δ a b : ℝ),
+                  fixedProfileFacts κ δ a b →
+                    ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+                      have qL := lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                      have qU := upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                      have S := selectedSphere cSphere G χ κ β δ a b ↑v;
+                      ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao ∧
+                        ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao ∧
+                          CompressionSphere.capCoord qL = (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∧
+                            CompressionSphere.capCoord qU =
+                                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1 ∧
+                              CompressionSphere.sh qL < -(1 / 2) ∧
+                                1 / 2 < CompressionSphere.sh qU ∧
+                                  S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord ∧
+                                    S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord ∧
+                                      ∃ (hL : S qL = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2) (hU :
+                                        S qU = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2),
+                                        (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                            ActualCompressionCapSign.positiveFrame qL u w →
+                                              nativeChartSphereFrameCoefficient (charts j) S g qL
+                                                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u w =
+                                                -nu j) ∧
+                                          ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                            ActualCompressionCapSign.positiveFrame qU u w →
+                                              nativeChartSphereFrameCoefficient (charts j) S g qU
+                                                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 hU u
+                                                  w =
+                                                nu j
+gamma : oldMixed cap g C → ↑(ball 0 eta) → X := fun j v => g (↑((es v) j)).2
+hGamma : ∀ (j : oldMixed cap g C), Continuous[_, inst✝³] (gamma j)
+hSource : ∀ (j : oldMixed cap g C) (v : ↑(ball 0 eta)), gamma j v ∈ (charts j).source
+delta : oldMixed cap g C → ℤ := fun j => actualChartOrientationGauge oX (charts j) (gamma j zero)
+mu : oldMixed cap g C → ℤ := fun j => delta j * nu j
+hGauge :
+  ∀ (j : oldMixed cap g C),
+    have delta := actualChartOrientationGauge oX (charts j) (gamma j ⟨0, ⋯⟩);
+    (delta = 1 ∨ delta = -1) ∧ ∀ (v : ↑(ball 0 eta)), actualChartOrientationGauge oX (charts j) (gamma j v) = delta
+ao κ : ℝ
+hao : 0 < ao
+hao1 : ao < 1
+hκ : 0 < κ
+hκao : κ < ao / 2
+hprotected : tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao
+hmask : ∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1
+cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b : ℝ
+hP : fixedProfileFacts κ δ a b
+v : ↑(ball 0 eta)
+j : oldMixed cap g C
+qL : CellBoundary 3 := lowerSource es v j
+qU : CellBoundary 3 := upperSource es v j
+S : CellBoundary 3 → X := selectedSphere cSphere G χ κ β δ a b ↑v
+_hNormL : ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao
+_hNormU : ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao
+_hcoordL :
+  CompressionSphere.capCoord (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1
+_hcoordU :
+  CompressionSphere.capCoord (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+_hHeightL : CompressionSphere.sh (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) < -(1 / 2)
+_hHeightU : 1 / 2 < CompressionSphere.sh (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+_hGermL :
+  selectedSphere cSphere G χ κ β δ a b ↑v =ᶠ[𝓝 (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)]
+    maskedParallel G χ ↑v ∘ CompressionSphere.capCoord
+_hGermU :
+  selectedSphere cSphere G χ κ β δ a b ↑v =ᶠ[𝓝 (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)]
+    maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord
+hL :
+  selectedSphere cSphere G χ κ β δ a b (↑v) (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2
+hU :
+  selectedSphere cSphere G χ κ β δ a b (↑v) (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2
+hNativeL :
+  ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+    ActualCompressionCapSign.positiveFrame (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w →
+      nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+          (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u
+          w =
+        -nu j
+hNativeU :
+  ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+    ActualCompressionCapSign.positiveFrame (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w →
+      nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+          (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 hU u w =
+        nu j
+hBridge :
+  (∀ (x : ↑(charts j).source),
+      actualChartOrientationGauge oX (charts j) ↑x = 1 ∨ actualChartOrientationGauge oX (charts j) ↑x = -1) ∧
+    (IsLocallyConstant fun x => actualChartOrientationGauge oX (charts j) ↑x) ∧
+      ∀ (S : CellBoundary 3 → X) (g : ℂ → X) (p : CellBoundary 3) (y : ℂ) (h : S p = g y),
+        S p ∈ (charts j).source →
+          ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+            orientedSpherePlaneCoefficient oX S g p y h u w =
+              actualChartOrientationGauge oX (charts j) (S p) *
+                nativeChartSphereFrameCoefficient (charts j) S g p y h u w
+u w : EuclideanSpace ℝ (Fin 2)
+hpositive : ActualCompressionCapSign.positiveFrame (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w
+hn :
+  nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+      (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u w =
+    -nu j
+⊢ S qL ∈ (charts j).source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_global_signs/source/MaskedResidualGlobalSignsCore.lean:78:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  selectedSphere cSphere G χ κ β δ a b (↑v) (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+in the target expression
+  S qU ∈ (charts j).source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+cap g : ℂ → X
+C : Set ℂ
+hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+χ : ℂ → ℝ
+eta0 : ℝ
+heta0 : 0 < eta0
+hetarho : eta0 < G.rho
+hcap : ContMDiff IPlane JFour ∞ cap
+hg : ContMDiff IPlane JFour ∞ g
+hcapInt : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z)
+hχ : ContDiff ℝ ∞ χ
+hχrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hsupport : tsupport χ ⊆ G.Omega
+hχone : ∀ (j : oldMixed cap g C), χ =ᶠ[𝓝 (↑j).1] fun x => 1
+hjoint : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (fun p => maskedParallel G χ p.2 p.1) (univ ×ˢ ball 0 eta0)
+e : (v : ↑(ball 0 eta0)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C
+he0 : ∀ (j : oldMixed cap g C), ↑((e ⟨0, ⋯⟩) j) = ↑j
+he : Continuous fun p => ↑((e p.1) p.2)
+htrans : ∀ (v : ↑(ball 0 eta0)), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g (sourceDisk ×ˢ C)
+eta : ℝ
+heta : 0 < eta
+hlt : eta < eta0
+charts : oldMixed cap g C → PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+nu : oldMixed cap g C → ℤ
+hOld :
+  (∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1) ∧
+    (∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0) ∧
+      (∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+          maskedParallel G χ (↑v) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∈ (charts j).source ∧
+            g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ∈ (charts j).source ∧
+              ((fun z =>
+                    ↑(charts j).toPartialEquiv
+                      (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1]
+                  fun z => (z - (↑j).1, ↑v)) ∧
+                fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                      (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 =
+                    ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+                  nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g
+                      (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2
+                      ⋯ =
+                    nu j) ∧
+        (∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+            nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 ⋯ =
+              nu j) ∧
+          (∀ (j : oldMixed cap g C),
+              (Continuous fun v =>
+                  Matrix.det
+                    (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+                      (complexSheetMatrix
+                        (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2)))) ∧
+                ∀ (v : ↑(ball 0 eta)),
+                  Matrix.det
+                      (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+                        (complexSheetMatrix
+                          (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2))) ≠
+                    0) ∧
+            ∀ (ao κ : ℝ),
+              0 < ao →
+                ao < 1 →
+                  0 < κ →
+                    κ < ao / 2 →
+                      tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao →
+                        (∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1) →
+                          ∀ (cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : Circle) (δ a b : ℝ),
+                            fixedProfileFacts κ δ a b →
+                              ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+                                have qL := lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                                have qU := upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                                have S := selectedSphere cSphere G χ κ β δ a b ↑v;
+                                ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao ∧
+                                  ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao ∧
+                                    CompressionSphere.capCoord qL = (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∧
+                                      CompressionSphere.capCoord qU =
+                                          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1 ∧
+                                        CompressionSphere.sh qL < -(1 / 2) ∧
+                                          1 / 2 < CompressionSphere.sh qU ∧
+                                            S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord ∧
+                                              S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord ∧
+                                                ∃ (hL : S qL = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2) (hU :
+                                                  S qU =
+                                                    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2),
+                                                  (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                                      ActualCompressionCapSign.positiveFrame qL u w →
+                                                        nativeChartSphereFrameCoefficient (charts j) S g qL
+                                                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u w =
+                                                          -nu j) ∧
+                                                    ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                                      ActualCompressionCapSign.positiveFrame qU u w →
+                                                        nativeChartSphereFrameCoefficient (charts j) S g qU
+                                                            (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v))
+                                                                  j)).2
+                                                            hU u w =
+                                                          nu j
+inc : ↑(ball 0 eta) → ↑(ball 0 eta0) := fun v => ⟨↑v, ⋯⟩
+es : (v : ↑(ball 0 eta)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑(inc v)) g sourceDisk C :=
+  fun v => e (inc v)
+zero : ↑(ball 0 eta) := ⟨0, ⋯⟩
+hNu : ∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1
+_hCenter : ∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0
+hControl :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    maskedParallel G χ (↑v) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∈ (charts j).source ∧
+      g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ∈ (charts j).source ∧
+        ((fun z =>
+              ↑(charts j).toPartialEquiv
+                (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1]
+            fun z => (z - (↑j).1, ↑v)) ∧
+          fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 =
+              ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+            nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 ⋯ =
+              nu j
+_hNegative :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g
+        (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+        (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 ⋯ =
+      nu j
+_hDet :
+  ∀ (j : oldMixed cap g C),
+    (Continuous fun v =>
+        Matrix.det
+          (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+            (complexSheetMatrix
+              (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2)))) ∧
+      ∀ (v : ↑(ball 0 eta)),
+        Matrix.det
+            (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix
+              (complexSheetMatrix
+                (fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y))
+                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2))) ≠
+          0
+hEndpoint :
+  ∀ (ao κ : ℝ),
+    0 < ao →
+      ao < 1 →
+        0 < κ →
+          κ < ao / 2 →
+            tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao →
+              (∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1) →
+                ∀ (cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞) (β : Circle) (δ a b : ℝ),
+                  fixedProfileFacts κ δ a b →
+                    ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+                      have qL := lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                      have qU := upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j;
+                      have S := selectedSphere cSphere G χ κ β δ a b ↑v;
+                      ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao ∧
+                        ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao ∧
+                          CompressionSphere.capCoord qL = (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1 ∧
+                            CompressionSphere.capCoord qU =
+                                (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1 ∧
+                              CompressionSphere.sh qL < -(1 / 2) ∧
+                                1 / 2 < CompressionSphere.sh qU ∧
+                                  S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord ∧
+                                    S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord ∧
+                                      ∃ (hL : S qL = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2) (hU :
+                                        S qU = g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2),
+                                        (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                            ActualCompressionCapSign.positiveFrame qL u w →
+                                              nativeChartSphereFrameCoefficient (charts j) S g qL
+                                                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u w =
+                                                -nu j) ∧
+                                          ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+                                            ActualCompressionCapSign.positiveFrame qU u w →
+                                              nativeChartSphereFrameCoefficient (charts j) S g qU
+                                                  (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 hU u
+                                                  w =
+                                                nu j
+gamma : oldMixed cap g C → ↑(ball 0 eta) → X := fun j v => g (↑((es v) j)).2
+hGamma : ∀ (j : oldMixed cap g C), Continuous[_, inst✝³] (gamma j)
+hSource : ∀ (j : oldMixed cap g C) (v : ↑(ball 0 eta)), gamma j v ∈ (charts j).source
+delta : oldMixed cap g C → ℤ := fun j => actualChartOrientationGauge oX (charts j) (gamma j zero)
+mu : oldMixed cap g C → ℤ := fun j => delta j * nu j
+hGauge :
+  ∀ (j : oldMixed cap g C),
+    have delta := actualChartOrientationGauge oX (charts j) (gamma j ⟨0, ⋯⟩);
+    (delta = 1 ∨ delta = -1) ∧ ∀ (v : ↑(ball 0 eta)), actualChartOrientationGauge oX (charts j) (gamma j v) = delta
+ao κ : ℝ
+hao : 0 < ao
+hao1 : ao < 1
+hκ : 0 < κ
+hκao : κ < ao / 2
+hprotected : tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao
+hmask : ∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1
+cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b : ℝ
+hP : fixedProfileFacts κ δ a b
+v : ↑(ball 0 eta)
+j : oldMixed cap g C
+qL : CellBoundary 3 := lowerSource es v j
+qU : CellBoundary 3 := upperSource es v j
+S : CellBoundary 3 → X := selectedSphere cSphere G χ κ β δ a b ↑v
+_hNormL : ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1‖ < 1 - ao
+_hNormU : ‖(↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1‖ < 1 - ao
+_hcoordL :
+  CompressionSphere.capCoord (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).1
+_hcoordU :
+  CompressionSphere.capCoord (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).1
+_hHeightL : CompressionSphere.sh (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) < -(1 / 2)
+_hHeightU : 1 / 2 < CompressionSphere.sh (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+_hGermL :
+  selectedSphere cSphere G χ κ β δ a b ↑v =ᶠ[𝓝 (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)]
+    maskedParallel G χ ↑v ∘ CompressionSphere.capCoord
+_hGermU :
+  selectedSphere cSphere G χ κ β δ a b ↑v =ᶠ[𝓝 (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)]
+    maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord
+hL :
+  selectedSphere cSphere G χ κ β δ a b (↑v) (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2
+hU :
+  selectedSphere cSphere G χ κ β δ a b (↑v) (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) =
+    g (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2
+hNativeL :
+  ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+    ActualCompressionCapSign.positiveFrame (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w →
+      nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+          (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v) j)).2 hL u
+          w =
+        -nu j
+hNativeU :
+  ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+    ActualCompressionCapSign.positiveFrame (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w →
+      nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+          (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+          (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 hU u w =
+        nu j
+hBridge :
+  (∀ (x : ↑(charts j).source),
+      actualChartOrientationGauge oX (charts j) ↑x = 1 ∨ actualChartOrientationGauge oX (charts j) ↑x = -1) ∧
+    (IsLocallyConstant fun x => actualChartOrientationGauge oX (charts j) ↑x) ∧
+      ∀ (S : CellBoundary 3 → X) (g : ℂ → X) (p : CellBoundary 3) (y : ℂ) (h : S p = g y),
+        S p ∈ (charts j).source →
+          ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+            orientedSpherePlaneCoefficient oX S g p y h u w =
+              actualChartOrientationGauge oX (charts j) (S p) *
+                nativeChartSphereFrameCoefficient (charts j) S g p y h u w
+u w : EuclideanSpace ℝ (Fin 2)
+hpositive : ActualCompressionCapSign.positiveFrame (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w
+hn :
+  nativeChartSphereFrameCoefficient (charts j) (selectedSphere cSphere G χ κ β δ a b ↑v) g
+      (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j)
+      (↑(((fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) (negParameter v)) j)).2 hU u w =
+    nu j
+⊢ S qU ∈ (charts j).source
+'Poincare4D.ActualMaskedResidualGlobalSigns.maskedResidualGlobalSignsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
