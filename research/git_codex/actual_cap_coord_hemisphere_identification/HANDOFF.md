@@ -1,0 +1,3 @@
+Import `CapCoordHemisphereMain`; namespace `Poincare4D.ActualCapCoordHemisphereIdentification`. Public `actual_cap_coord_hemisphere_identification : capCoordHemisphereTarget` and full `_literal` are actual compiled zero-warning/std3. Use `lowerHomeomorph.symm z` / `upperHomeomorph.symm z` and inverse-coordinate/strict-height/native-rank theorems for actual old spherical source IDs. SAME-z reflection only.
+
+All four final sources and objects are fixed. ALL40/private0/generated15/closure36066/15 suppliers/1 raw/1 full literal; six official calls, two retained failures, zero guards. Source binder passed; see REPORT.md, VERIFICATION.json and HANDOFF.json for exact hashes and inherited historical limits. Root alone Git; writer released. Original theorem unproved.
