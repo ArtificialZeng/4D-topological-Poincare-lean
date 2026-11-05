@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_choice_isotopy/source/SuspensionPartialSliceCore.lean:95:2: error: 'change' tactic failed, pattern
+  (S.dynamics.flow (x, 0) (1 - 0)).1 = S.endpointHomeomorph x
+is not definitionally equal to target
+  (↑((actualPartialSlice S 0) x)).1 = (↑(S.endpointHomeomorph x)).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_choice_isotopy/source/SuspensionPartialSliceCore.lean:102:2: error: 'change' tactic failed, pattern
+  (S.dynamics.flow (x, 1) (1 - 1)).1 = x
+is not definitionally equal to target
+  (↑((actualPartialSlice S 1) x)).1 = (↑((Homeomorph.refl ↑(CappedCylinder ↑U)) x)).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_suspension_choice_isotopy/source/SuspensionPartialSliceCore.lean:120:36: error: linarith failed to find a contradiction
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+H : ↑(CappedCylinder ↑U) × ℝ → ℝ
+ε : ℝ
+S : GeneralComparisonSuspension U H ε
+s : ↑unitInterval
+y : ↑(CappedCylinder ↑U)
+hz : H (y, 1) = 0
+F : GeneralSuspensionDynamics U S := S.dynamics
+hL : 0 < 2 * ε
+hd : ∀ (u : ℝ), HasDerivAt (H ∘ F.flow (y, 1)) ((mfderiv% H (F.flow (y, 1) u)) (S.Z (F.flow (y, 1) u))) u
+u : ℝ
+hu : u ∈ Icc (↑s - 1) 0
+hb : |H (F.flow (y, 1) u)| ≤ 2 * ε
+a✝ : u < -1
+⊢ False
+failed
+'Poincare4D.ActualSuspensionChoiceIsotopy.actual_partial_slice' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
