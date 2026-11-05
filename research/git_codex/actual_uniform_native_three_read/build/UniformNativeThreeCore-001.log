@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_uniform_native_three_read/source/UniformNativeThreeCore.lean:105:16: error(lean.unknownIdentifier): Unknown identifier `actual_native_three_lower_read`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_uniform_native_three_read/source/UniformNativeThreeCore.lean:65:65: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c₂ c₃ η : ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+W₂ : StageWitness F c₂ η hg
+W₃ : StageWitness F c₃ η hg
+Rband : RegularBand U g (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+B : SmoothTransportFamily U g hg (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) Rband
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+t : ℝ := (c₂ + c₃) / 2
+hα : c₂ + W₂.A.b / 4 ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+hβ : c₃ - W₃.A.cut.δ ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+hαβ : c₂ + W₂.A.b / 4 ≤ c₃ - W₃.A.cut.δ
+Sret : StrongSublevelRetraction g (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) hαβ
+hS : Sret = actualSameBandRetraction hg (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) hα hβ hαβ B
+hspec : sameBandRetractionSpecification hg (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) hα hβ hαβ B Sret
+R₂ : (p₂ : InteriorAt c₂) → F.interior.k ↑p₂ = 2 → C(↑(upperCarrier F W₂.A), OnePoint ↑OpenCore)
+readβ : (p₂ : InteriorAt c₂) → F.interior.k ↑p₂ = 2 → C(SublevelSpace g (c₃ - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hrow :
+  ∀ (p₂ : InteriorAt c₂) (hk₂ : F.interior.k ↑p₂ = 2),
+    ChosenStageRead F W₂.A W₂.a hg p₂ hk₂ (R₂ p₂ hk₂) ∧
+      readβ p₂ hk₂ = (R₂ p₂ hk₂).comp Sret.retract ∧
+        BandReadFacts hg Rband (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) hα hβ hαβ B (c₂ - W₂.A.b) (R₂ p₂ hk₂) Sret
+          (readβ p₂ hk₂)
+left✝⁵ : c₂ < c₂ + W₂.A.b / 4
+hαt : c₂ + W₂.A.b / 4 < (c₂ + c₃) / 2
+left✝⁴ : (c₂ + c₃) / 2 < c₃ - W₃.A.cut.δ
+left✝³ : c₃ - W₃.A.cut.δ < c₃
+left✝² : c₂ + W₂.A.b / 4 ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+left✝¹ : c₃ - W₃.A.cut.δ ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+ht : (c₂ + c₃) / 2 ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+htdeep : (c₂ + c₃) / 2 < c₃ - W₃.A.b
+left✝ :
+  ∀ (p₂ : InteriorAt c₂) (hk₂ : F.interior.k ↑p₂ = 2),
+    have σ₂ := g ↑↑p₂ + handleRadius (indexTwoChart (F.interior.D ↑p₂) hk₂) ^ 2 / 2;
+    c₂ + W₂.A.b / 4 < σ₂ ∧ σ₂ < (c₂ + c₃) / 2 ∧ σ₂ ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+hthree :
+  ∀ (p₃ : InteriorAt c₃) (hk₃ : F.interior.k ↑p₃ = 3),
+    have σ₃ := g ↑↑p₃ - handleHeight (indexThreeChart (F.interior.D ↑p₃) hk₃);
+    (c₂ + c₃) / 2 < σ₃ ∧ σ₃ < c₃ - W₃.A.cut.δ ∧ σ₃ ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g α) := bandLevelChartedSpace Rband hg α hα
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+hmem : ∀ (x : FullLevel U g t), g ↑x ≤ β
+inc : C(FullLevel U g t, SublevelSpace g β) := { toFun := fun x => ⟨↑x, ⋯⟩, continuous_toFun := ⋯ }
+Rt : (p₂ : InteriorAt c₂) → F.interior.k ↑p₂ = 2 → C(FullLevel U g t, OnePoint ↑OpenCore) :=
+  fun p₂ hk₂ => (readβ p₂ hk₂).comp inc
+p₂ : InteriorAt c₂
+hk₂ : F.interior.k ↑p₂ = 2
+hrestrict : ∀ (x : FullLevel U g t), (Rt p₂ hk₂) x = (readβ p₂ hk₂) ⟨↑x, ⋯⟩
+hinverse : ∀ (x : FullLevel U g t), (Rt p₂ hk₂) x = (R₂ p₂ hk₂) ⟨↑((Diffeomorph.symm (B.maps α hα t ht)) x), ⋯⟩
+hforward : ∀ (x : FullLevel U g α), (Rt p₂ hk₂) ((B.maps α hα t ht) x) = (R₂ p₂ hk₂) ⟨↑x, ⋯⟩
+p₃ : InteriorAt c₃
+hk₃ : F.interior.k ↑p₃ = 3
+hσ₃ : g ↑↑p₃ - handleHeight (indexThreeChart (F.interior.D ↑p₃) hk₃) ∈ Icc (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ)
+hpoint : ∀ (x : ↑W₃.A.cut.lowerSet) (hx : g ↑x = t), (Rt p₂ hk₂) ⟨↑x, hx⟩ = (readβ p₂ hk₂) x
+⊢ nativeThreeWorkingReadProperty F W₃.A W₃.a hg p₃ hk₃ (c₂ + W₂.A.b / 4) (c₃ - W₃.A.cut.δ) Rband hσ₃ B ((c₂ + c₃) / 2)
+    ht (readβ p₂ hk₂) (Rt p₂ hk₂)
+'Poincare4D.ActualUniformNativeThreeRead.uniformNativeThreeRowsProperty_forget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUniformNativeThreeRead.uniformNativeThreeRowsProperty_of_uniformRows' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualUniformNativeThreeRead.uniformNativeThreeReadTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
