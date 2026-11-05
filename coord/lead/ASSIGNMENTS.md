@@ -1,3 +1,8 @@
+# Current exact active scopes — 2026-11-05T04:16:07.650958+00:00
+
+Root actual_radial_read_collapse realCore002 after frozenraw; radial author math/gate complete awaiting finalhandoff, global coefficient healthy actualorientation comparison, belt_axis actual scoped independentOTHER-source review17files. Same-source C0homology integrated6e020ae5/sourcef9fcfba7. No idle oldexternal author expected, Engine disabled, legacyqueuesHELD. No overlaps; fulltheoremUNPROVED. Detailed authoritative CURRENT/RESUME.
+
+---
 # CURRENT actual read class, fixed-A radial comparison and final regularity — 2026-11-05
 
 Latest user explicitly says continue/never stop. Full original sorry-free TOP4 Poincare goal ACTIVE, original theorem UNPROVED. Old immutable checkpoints unchanged historical backups. Observation 2026-11-05T03:42:13.239350+00:00. Five-minute supported app recovery ACTIVE, dynamic prompt actually updated, not a resident daemon. Engine disabled/legacy external queuesHELD. No global pause at module/heartbeat boundary.
