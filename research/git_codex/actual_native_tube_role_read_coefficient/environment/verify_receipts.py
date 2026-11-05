@@ -160,6 +160,7 @@ v['acceptance_scope']='EXACT_GLOBAL_ROLE_FULL_INTEGRAL_READ_COEFFICIENT_IN_ACTUA
 v['proved_target_names']=cfg['accepted_targets']
 v['actual_selected_main_provider_pins']={'file':str(ppath),'sha256':sha(ppath),'pins':pins}
 v['literal_source_match']={'entire_raw_body_whitespace_only':True,'chosen_actual_canonical_compactification_equality':True,'same_unit_before_all_normals_and_targets':True,'actual_generator_defined_independently_of_degree':True,'generator_integer_multiples_bijective':True,'full_class_coefficient_retained':True}
+v['verification_config_sha256']=sha(r/'environment/verification_config.json')
 v['source_binder']={'file':str(pathlib.Path(__file__).resolve()),'sha256':sha(__file__),'operations':'No subprocess/Git/network/compiler; exact own source/object/snapshot/log/environment/driver checks, existing inherited first-provider evidence with explicit metadata limits.'}
 v['scope_boundary']='Actual full coefficient dictionary; no desired generator/basis/isomorphism/coefficient/zero input, no +1 choice, no full C2 basis/signed ledger, actual vanishing/unit incidence, Whitney/DET/Casson/cancellation/original theorem.'
 (r/'VERIFICATION.json').write_text(json.dumps(v,indent=2)+'\n')
