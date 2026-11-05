@@ -1,0 +1,35 @@
+# Original native read-zero dictionary: scoped source review PASS
+
+All four new Root mathematical sources were read in full: Target136 + Source86 + Core195 + Main105 = 522 lines. No blocking mathematical defect was found. Current selected successful receipts are Target002, Source003, Core003 and Main002. Their source/object/snapshot/log/environment bindings match; all four selected logs have zero warnings. No fresh independent compilation occurred.
+
+Disclosure: I supplied earlier readonly source/API specs and executed the seven-file import-only orientation compatibility repair. I did not author these four Root proofs. This is OTHER-source review, not clean-room route discovery. Independent acceptance of my copied orientation bodies, private preflight/binders and inherited own axis/choice/shell proofs is excluded. Their actual interface consumption is reviewed. The prior global-role33-source review is not repeated.
+
+## Exact accepted claim
+
+For SAME OriginalRealization R, original refined F and a selected adjacent index-two/index-three pair, the output retains two complete original stage witnesses, SAME band B, SAME R₂/Rt reads and the entire native3 working/LES packet. For every original old2 normal parameter ν, it adds precisely: the H₂ action of Rt composed with the original3 attaching family on the unchanged integralCanonicalSphereClass is zero iff the actual old2 parallel belt family has degree zero against the SAME transported original3 tube at α.
+
+It proves zero equivalence, not actual vanishing. Witnesses remain existential inside the selected pair/point quantifiers, so no uniform choices for all pairs or complete colevel basis are claimed. The raw contains no requested zero/unit, desired generator/frame, level-SC, complete C2 basis or uniform-witness premise. Boundary-index-two contributions, uniform witnesses and matrix normalization remain unresolved outside this review.
+
+## Mathematical stitches
+
+Core173 supplies P-SC internally from SAME R. OriginalRealization stores capped-cylinder SC, actual bottom retraction/deformation and original Morse data, without desired incidence vanishing. Core77 obtains oα from the existing orientation API, compact sublevels and the retained radial stage's actual three-stratum regularity; it does not assume level simple connectivity. Canonical/band atlases use the same constructor up to proof irrelevance.
+
+Core178–191 calls the existing original adjacent-radial producer once, then returns exactly its W₂/W₃ and old fields before appending hOld₂/new dictionary. StageWitness retains ρ/A/S/E/e/a/C and all StageFacts, including deep/end/normalization/retained-sphere/same-band facts. ChosenStageRead/BandReadFacts retain read/retraction/relative-map data. The unchanged native3 packet retains Hlower/Rtilde, K/hK/ℓ/n, physical trajectories/end laws, radial and transported Homotopies and both LES class equations. No fresh A/S/a/read/band selection replaces those fields.
+
+Source39–53 proves the fixed inverse-source identity by equality elimination of the SAME subset equality. Source59–82 uses it and the actual zero-section theorem to identify native3 zero slice with originalAttachingFamily pointwise at SAME z. Core87–104 combines SAME B's true inverse cocycle formula with this identity and evaluates the real all-working-source homology MAP equality at n=2 and the actual canonical class. Range equality never substitutes for pointwise identity, and no false equality between unconjugated original and radial reads is asserted.
+
+Core95–108 uses actual whole normal collapse and the genuine target homeomorphism normalCoreIdentity.onePointCongr. After hback its equality with radialCollapseRead composition follows from definitions. The role-zero producer's ANY-target output is genuinely consumed with internal oα, real Vr/d and SAME original3 Q₃/d₃/e₃ at true normal zeros. Its ± unit is a comparison factor, not a claim that an incidence coefficient is a unit; no +1 or favorable generator is imposed.
+
+Core109–139 instantiates the actual SAME-B shell at α with real hα/hOld₂. The full d=er∘radialProductSource formula, physical radial formula, fixed inverse identity and actual radial-zero theorem identify d zero with the literal same-angle sqrt(2ε) small sphere. B.self makes fSmall=small. Core149–157 postcomposes the true shell Homotopy by fixed Q₃/d₃/e₃ collapse and uses genuine degree homotopy invariance to reach the exact counted old2 normal-zero member. Core143–165 separately transports zero to every ν via actual native parallel invariance, keeping Q₃/d₃/e₃ fixed. It never identifies all parallel spheres pointwise with zero.
+
+Root imports the genuinely compiled new OriginalOrientationReuseOriginal entry instead of the broken cached old module. A mechanical check confirms all seven complete copied sources retain exact proof bodies/namespaces with only recorded import-line changes; Product is consumed once, cached Target/Normal retained. This is mechanical provenance checking, not independent mathematical acceptance of my copies. Exactly two unchanged Consumers section-variable warnings at lines61/71 remain and are not erased.
+
+## Retention, literal and evidence
+
+Deleting only the appended hOld₂/new-property tail restores the complete old adjacentRadialNativeReadProperty body under whitespace removal alone: 1125 normalized characters, SHA256 df7bff1061f931856fff53797011ee41a72426721a79b683010d3f36d75a4999. Attached next-declaration documentation is excluded at expression boundaries; no broad normalization hides fields.
+
+Main literal equals expansion of the current raw plus both Root-owned properties with only explicit parameter substitutions and whitespace removal: 2740 normalized characters, SHA256 c071cf2b0ce6c52063808dccb3930e709c0679750d5ebe5c3d58a20bf83da520. Inherited StageWitness/native3/radial properties remain named. This is the complete owned raw/property expansion, not recursive expansion of every inherited definition, and no additional premise or field loss appears.
+
+During this review Root completed Audit001 with actual exit0/zero warnings/std3: ALL117/private5/generated59/closure74716/19 suppliers/1 raw/1 literal, and source binding reported PASS. Its author status is AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW. REVIEW.json records the actual receipt and VERIFICATION hash; this observation is not a reviewer compiler run, independent acceptance of my own compatibility/preflight work or a fresh whole-gate rerun. Root reports 21 official calls, seven failures and zero guards, preserving historical failures and two Consumers warnings.
+
+REVIEW.json records 14 semantic checks, three mechanical checks, four exact current Root source/first-object/receipt/snapshot/log pins and directly used supplier/type pins. Historical missing object/driver/environment/live-RSS limits remain explicit; no library rebuild or repeated global geometry review occurred. Actual vanishing, complete/uniform colevel bases, matrix normalization, relative C2, stronger Thom suppliers, Whitney/DET/Casson/cancellation and the full original theorem are outside this scoped PASS.
