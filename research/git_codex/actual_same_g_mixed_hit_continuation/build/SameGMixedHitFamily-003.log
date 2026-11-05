@@ -1,0 +1,83 @@
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallelFamilyTarget' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallel_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallel_germ_of_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallel_joint_smooth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFamily.lean:147:79: error: Application type mismatch: The argument
+  hv
+has type
+  v ∈ ball 0 G.rho
+but is expected to have type
+  ?m.174.2 ∈ ball 0 G.rho
+in the application
+  ⟨mem_univ z, hv⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFamily.lean:167:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% fun x => (id x, χ x • v)) z
+in the target expression
+  Injective ⇑((mfderiv% fun y => (y, χ y • v)) z)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+v : ℂ
+hv : v ∈ ball 0 G.rho
+z : ℂ
+hz : z ∈ sourceDisk
+ψ : ℂ → ℂ × ℂ := fun y => (y, χ y • v)
+hχm : ContMDiff IPlane 𝓘(ℝ, ℝ) ∞ χ
+hχv : ContMDiff IPlane IPlane ∞ fun y => χ y • v
+hψ : ContMDiff IPlane (IPlane.prod IPlane) ∞ ψ
+hψmd : MDiffAt ψ z
+⊢ Injective ⇑((mfderiv% fun y => (y, χ y • v)) z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitFamily.lean:167:58: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+χ : ℂ → ℝ
+hχ : ContDiff ℝ ∞ χ
+hrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+v : ℂ
+hv : v ∈ ball 0 G.rho
+z : ℂ
+hz : z ∈ sourceDisk
+ψ : ℂ → ℂ × ℂ := fun y => (y, χ y • v)
+hχm : ContMDiff IPlane 𝓘(ℝ, ℝ) ∞ χ
+hχv : ContMDiff IPlane IPlane ∞ fun y => χ y • v
+hψ : ContMDiff IPlane (IPlane.prod IPlane) ∞ ψ
+hψmd : MDiffAt ψ z
+⊢ ¬?m.471 = 0
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallel_rank' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallel_homotopy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.maskedParallelFamilyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualSameGMixedHitContinuation.actual_masked_parallel_family' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
