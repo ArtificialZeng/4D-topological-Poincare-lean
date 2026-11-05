@@ -1,3 +1,8 @@
+# Actual current leases 2026-11-05T06:22:15.933436+00:00
+
+Root CX-ORIGINAL-NATIVE-READ-ZERO-20261105 / actual_original_native_read_zero: frozenfullraw, Source003ZERO, Core003 actualcompiler. Exact disjoint 7-node OriginalOrientationReuse repair complete/released (9calls/0fail,2preservedlegacywarnings). All globalrole/canonicaldegree/fullstage/readzero/sourceID writers complete/sourceintegrated/released; no externalqueued author to wait for. CURRENT/RESUME are authoritative; fulltheoremUNPROVED.
+
+---
 # Current exact active scopes — 2026-11-05T04:16:07.650958+00:00
 
 Root actual_radial_read_collapse realCore002 after frozenraw; radial author math/gate complete awaiting finalhandoff, global coefficient healthy actualorientation comparison, belt_axis actual scoped independentOTHER-source review17files. Same-source C0homology integrated6e020ae5/sourcef9fcfba7. No idle oldexternal author expected, Engine disabled, legacyqueuesHELD. No overlaps; fulltheoremUNPROVED. Detailed authoritative CURRENT/RESUME.
