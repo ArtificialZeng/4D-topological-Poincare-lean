@@ -1,0 +1,26 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_collapse/source/RadialReadCollapseCore.lean:52:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑V
+in the target expression
+  x ∈ V
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : T2Space X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+V : Opens X
+d : NormalSphereProduct 1 ≃ₘ⟮NormalProductModel, JFour⟯ ↥V
+R : C(X, OnePoint ↑OpenCore)
+hfinite : ↑V = {x | R x ≠ OnePoint.infty}
+hvalues : ∀ (w : NormalSphereProduct 1), R ↑(d w) = ↑(normalCoreIdentity w.1)
+x : X
+hx : x ∉ V
+h : ¬R x = OnePoint.infty
+⊢ x ∈ V
+'Poincare4D.ActualRadialReadCollapse.normalReadCollapseTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRadialReadCollapse.radialReadCollapseTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
