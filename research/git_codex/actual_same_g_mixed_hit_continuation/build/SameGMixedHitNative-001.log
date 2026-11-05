@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitNative.lean:64:63: error: Application type mismatch: The argument
+  hasFDerivAt_const z v
+has type
+  HasFDerivAt (fun x => z) 0 v
+but is expected to have type
+  HasFDerivAt ?m.1408 ?m.1409 z
+in the application
+  HasFDerivAt.prodMk (HasFDerivAt.sub_const x (hasFDerivAt_id z)) (hasFDerivAt_const z v)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitNative.lean:74:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.fderiv h
+ has type
+  @Eq (ℂ →L[ℝ] ℂ) (fderiv ℝ (fun x => ((↑c.toPartialEquiv ∘ g) x).2) t) (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL ↑C ∘SL R)
+but is expected to have type
+  @Eq (ℂ →L[ℝ] ℂ) (fderiv ℝ (fun u => (↑c.toPartialEquiv (g u)).2) t) (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL ↑C ∘SL R)
+'Poincare4D.ActualSameGMixedHitContinuation.plane_mixed_surjective_of_native_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
