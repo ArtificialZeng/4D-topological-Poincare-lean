@@ -1,0 +1,72 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_retained_cocore_finish_homotopy/source/RetainedCocoreFinishCore.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  normalizedFamily ?A (?x, 1)
+in the target expression
+  ↑y ∈ {y | normalizedFamily A (y, 1) = 0}
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+S : GeneralComparisonSuspension U (normalizedFamily A) (A.b / 200)
+E : ↑(CappedCylinder ↑U) ≃ₜ ↑(CappedCylinder ↑U)
+hE : E = S.endpointHomeomorph
+e : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap) ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+hevalue : ∀ (x : ↑(A.cut.lowerSet ∪ range A.cut.allCellMap)), ↑(e x) = E ↑((controlledAllStrataPastingHomeomorph A) x)
+a : A.cut.adjunction ≃ₜ ↑{x | g x ≤ c + A.b / 4}
+ha : ∀ (z : A.cut.adjunction), ↑(a z) = ↑(e ((A.cut.unionHomeomorph hg) z))
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+γ : C(↑unitInterval × ↑CoreSphere, ↑(CappedCylinder ↑U))
+_hradius :
+  ∀ (s : ↑unitInterval),
+    0 < (fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) s ∧
+      (fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) s ≤ √(2 * (A.qI p).ε) ∧
+        √(2 * (A.qI p).ε) < (A.qI p).R₀ ∧ (A.qI p).R₀ < (A.qI p).R₁
+hcoord :
+  ∀ (sz : ↑unitInterval × ↑CoreSphere),
+    γ sz =
+      ↑(F.interior.D ↑p).χ
+        (recombine ⋯ 0
+          ((fun s => √((1 - ↑s) * (A.qI p).r ^ 2 + 2 * ↑s * (A.qI p).ε)) sz.1 •
+            ↑((fun z =>
+                    (selectedCellParameters F p h₂) (⟨0, modelZeroCocoreAxisProperty._proof_1⟩, closedPositiveSphere z))
+                  sz.2).2))
+hzero : ∀ (sz : ↑unitInterval × ↑CoreSphere), normalizedFamily A (γ sz, ↑sz.1) = 0
+hstart :
+  ∀ (z : ↑CoreSphere),
+    γ (0, z) =
+      ↑((controlledAllStrataPastingHomeomorph A)
+          ((A.cut.unionHomeomorph hg)
+            (selectedPoint A.cut p h₂ (⟨0, modelZeroCocoreAxisProperty._proof_1⟩, closedPositiveSphere z))))
+hend :
+  ∀ (z : ↑CoreSphere),
+    γ (1, z) =
+      ↑(F.interior.D ↑p).χ
+        (recombine ⋯ 0
+          (√(2 * (A.qI p).ε) •
+            ↑((fun z =>
+                    (selectedCellParameters F p h₂) (⟨0, modelZeroCocoreAxisProperty._proof_1⟩, closedPositiveSphere z))
+                  z).2))
+_hvalue : ∀ (z : ↑CoreSphere), g (γ (1, z)) = c + A.b / 4
+b₀ b₁ : C(↑CoreSphere, ↑{y | normalizedFamily A (y, 1) = 0})
+hb₀ : ∀ (x : ↑CoreSphere), ↑(b₀ x) = S.endpointHomeomorph (γ (0, x))
+hb₁ : ∀ (x : ↑CoreSphere), ↑(b₁ x) = γ (1, x)
+K : b₀.Homotopy b₁
+hK : ∀ (s : ↑unitInterval) (x : ↑CoreSphere), ↑(K (s, x)) = (S.dynamics.flow (γ (s, x), ↑s) (1 - ↑s)).1
+y : ↑{y | normalizedFamily A (y, 1) = 0}
+h : ↑y ∈ {y | normalizedFamily A (y, 1) = 0}
+⊢ g ↑y = c + A.b / 4
+'Poincare4D.ActualRetainedCocoreFinishHomotopy.retainedSphereFinish_of_model' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
