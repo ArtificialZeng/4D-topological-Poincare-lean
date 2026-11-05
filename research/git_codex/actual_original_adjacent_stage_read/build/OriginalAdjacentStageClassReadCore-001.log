@@ -1,0 +1,697 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:96:40: error: don't know how to synthesize placeholder for argument `hp`
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := ⋯
+c₂ : ℝ := ⋯
+c₃ : ℝ := ⋯
+η : ℝ := ⋯
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := ⋯
+β : ℝ := ⋯
+t : ℝ := ⋯
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g α) := ⋯
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := ⋯
+⊢ ∀ (x : { w // g w = t }), ↑x ∈ sublevel g β
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:93:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+t : ℝ := (c₂ + c₃) / 2
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g α) := bandLevelChartedSpace Rband hg α hα'
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:92:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+t : ℝ := (c₂ + c₃) / 2
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g α) := bandLevelChartedSpace Rband hg α hα'
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:91:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+t : ℝ := (c₂ + c₃) / 2
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:90:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:89:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+W₂ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+W₃ :
+  StageWitness (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) j)
+    ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8) hg
+Rband :
+  RegularBand U g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+B :
+  SmoothTransportFamily U g hg (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) Rband
+hcα : value (refinedJointFamily A₀ F₀) i < value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4
+hασ₂ :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 <
+    g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2
+hσ₂t :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 <
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htσ₃ :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃)
+hσ₃β :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+hβc : value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ < value (refinedJointFamily A₀ F₀) j
+hα :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₂ :
+  g ↑↑p₂ + handleRadius (indexTwoChart ((refinedJointFamily A₀ F₀).interior.D ↑p₂) hk₂) ^ 2 / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hσ₃ :
+  g ↑↑p₃ - handleHeight (indexThreeChart ((refinedJointFamily A₀ F₀).interior.D ↑p₃) hk₃) ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+ht :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαt :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤
+    (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2
+htcut :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 ≤
+    value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+htdeep :
+  (value (refinedJointFamily A₀ F₀) i + value (refinedJointFamily A₀ F₀) j) / 2 <
+    value (refinedJointFamily A₀ F₀) j - W₃.A.b
+hα' :
+  value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hβ :
+  value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ ∈
+    Icc (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4) (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ)
+hαβ : value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4 ≤ value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ
+R₂ : C(↑(upperCarrier (refinedJointFamily A₀ F₀) W₂.A), OnePoint ↑OpenCore)
+hchoice : ChosenStageRead (refinedJointFamily A₀ F₀) W₂.A W₂.a hg p₂ hk₂ R₂
+Sret :
+  StrongSublevelRetraction g (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hαβ
+readβ : C(SublevelSpace g (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ), OnePoint ↑OpenCore)
+hfacts :
+  BandReadFacts hg Rband (value (refinedJointFamily A₀ F₀) i + W₂.A.b / 4)
+    (value (refinedJointFamily A₀ F₀) j - W₃.A.cut.δ) hα' hβ hαβ B (value (refinedJointFamily A₀ F₀) i - W₂.A.b) R₂ Sret
+    readβ
+α : ℝ := c₂ + W₂.A.b / 4
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:85:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+η : ℝ := (c₃ - c₂) / 8
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:84:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+c₃ : ℝ := value F j
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:83:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+c₂ : ℝ := value F i
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadCore.lean:82:2: error: don't know how to synthesize placeholder
+context:
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+A₀ : OriginalMorseData U g f₀ f₁
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F₀ : JointFamily U g f₀ f₁ u v N
+hends : RegularEndpoints
+i j : valueIndex (refinedJointFamily A₀ F₀)
+hadj : ↑i + 1 = ↑j
+p₂ : InteriorAt (value (refinedJointFamily A₀ F₀) i)
+hk₂ : (refinedJointFamily A₀ F₀).interior.k ↑p₂ = 2
+p₃ : InteriorAt (value (refinedJointFamily A₀ F₀) j)
+hk₃ : (refinedJointFamily A₀ F₀).interior.k ↑p₃ = 3
+F : JointFamily U g f₀ f₁ u v N := refinedJointFamily A₀ F₀
+⊢ adjacentStageClassReadProperty (refinedJointFamily A₀ F₀) (value (refinedJointFamily A₀ F₀) i)
+    (value (refinedJointFamily A₀ F₀) j) ((value (refinedJointFamily A₀ F₀) j - value (refinedJointFamily A₀ F₀) i) / 8)
+    hg p₂ hk₂ p₃ hk₃
+'Poincare4D.ActualOriginalAdjacentStageRead.nativeThreeWorkingRead_of_lowerRead' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalAdjacentStageRead.originalAdjacentStageClassReadTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
