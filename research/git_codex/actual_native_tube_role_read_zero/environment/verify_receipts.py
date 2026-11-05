@@ -141,6 +141,15 @@ assert normalize(rawbody)==normalize(literal)
 assert 'eT = normalDiskOnePointSphere r hr ∧' in rawbody
 assert rawbody.index('∃ eT')<rawbody.index('∃ u')<rawbody.index('∀ a')
 assert rawbody.index('∃ u')<rawbody.index('∀ (Y : Type)')
+inherited_path=r/'environment/INHERITED_COMPLETED_SUPPLIER_BINDINGS.json'
+inherited=json.loads(inherited_path.read_text())
+for row in inherited['bindings']:
+ assert sha(row['verification'])==row['verification_sha256']
+ old=json.loads(pathlib.Path(row['verification']).read_text())
+ assert old['status']=='AUTHOR_COMPILED_SOURCE_BOUND_STD3_NOT_INDEPENDENT_REVIEW'
+ for a in old['accepted']:
+  assert sha(a['source'])==a['source_sha256'] and sha(a['first_object'])==a['object_sha256']
+v['inherited_completed_supplier_bindings']={'file':str(inherited_path),'sha256':sha(inherited_path),'bindings':inherited}
 v['acceptance_scope']='EXACT_GLOBAL_ROLE_TO_ARBITRARY_TARGET_ORDINARY_CANONICAL_READ_CLASS_ZERO_IFF_FORWARD_NATIVE_DEGREE_ZERO'
 v['proved_target_names']=cfg['accepted_targets']
 v['actual_selected_main_provider_pins']={'file':str(ppath),'sha256':sha(ppath),'pins':pins}
