@@ -1,0 +1,45 @@
+import NativeTubeFixedNormalTarget
+import NativeTubeRoleNormalDictionary
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationCompatible
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationComparison
+import DifferentialGeometry.Topology.Manifold.SmoothOrientationOpen
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTubeRoleCoefficient
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Manifold
+open ActualSmoothMorseNormalProducts ManifoldRelativeImmersion
+open NormalTubeParallelTransversality ActualTransverseSphereCornerChart
+open ActualWhitneyMeetingEndpointSignComparison ActualIntersectionSign
+open ActualSphereHomologyOutwardComparison ActualNativeOrientationNextSpec ActualNativeEndpointOrientation
+open ActualOrientedPlumbingSigns TransverseSphereIntersections ActualMorseSphereNormalFraming
+attribute [local instance] TopologicalSpace.Opens.instChartedSpace
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
+
+/-- The already-selected real outward sphere orientation, now with its genuine
+preferred-chart smooth locality. No donor sphere orientation is imported. -/
+def actualSphereSmoothOutwardOrientation :
+    SmoothOrientation 𝓘(ℝ,NativeTwo) CleanSphereArcs.SphereTwo := by
+  unfold SmoothOrientation
+  rw [show Module.finrank ℝ NativeTwo = 2 by simp [NativeTwo]]
+  refine ⟨fun p => by simpa [NativeTwo,ActualSphereHomologyOutwardComparison.E,TangentSpace] using actualSphereOutwardOrientation p,?_⟩
+  intro p
+  have h := sphereOutwardOrientation_chart_isLocallyConstant 2
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation p
+  simpa only [NativeTwo,id_eq,actualSphereOutwardOrientation,
+    continuousLinearEquivAt_trivializationAt_eq_preferredChartTangentEquiv] using h
+
+def actualCellSphereSmoothOutwardOrientation :
+    SmoothOrientation 𝓘(ℝ,NativeTwo) (CellBoundary 3) :=
+  pullbackSmoothOrientation 𝓘(ℝ,NativeTwo) 𝓘(ℝ,NativeTwo)
+    cellSphereDiffeomorph cellSphereDiffeomorph.contMDiff
+    (fun u => (cellSphereDiffeomorph.mfderivToContinuousLinearEquiv (by simp) u).bijective)
+    actualSphereSmoothOutwardOrientation
+
+
+#print axioms actualSphereSmoothOutwardOrientation
+#print axioms actualCellSphereSmoothOutwardOrientation
+end Poincare4D.ActualNativeTubeRoleCoefficient

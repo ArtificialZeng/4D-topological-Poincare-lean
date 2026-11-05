@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductNativeValue.lean:25:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (cast ⋯ ?o).orientation ?x
+in the target expression
+  (Orientation.map (Fin (finrank ℝ (ActualSmoothMorseNormalProducts.E2 × ActualSmoothMorseNormalProducts.E2)))
+        ↑(chartTangentEquiv NormalProductModel w))
+      ((⋯.mpr (⋯.mp (actualNormalSphereProductManifoldOrientation s))).orientation w) =
+    ⋯.mpr
+      (⋯.mp
+        ((Orientation.map (Fin (finrank ℝ NativeTwo + finrank ℝ NativeTwo)) ↑(chartTangentEquiv NormalProductModel w))
+          ((actualNormalSphereProductManifoldOrientation s).orientation w)))
+
+s : ℝ
+w : NormalSphereProduct s
+hd : finrank ℝ NativeTwo + finrank ℝ NativeTwo = finrank ℝ (NativeTwo × NativeTwo)
+⊢ (Orientation.map (Fin (finrank ℝ (ActualSmoothMorseNormalProducts.E2 × ActualSmoothMorseNormalProducts.E2)))
+        ↑(chartTangentEquiv NormalProductModel w))
+      ((⋯.mpr (⋯.mp (actualNormalSphereProductManifoldOrientation s))).orientation w) =
+    ⋯.mpr
+      (⋯.mp
+        ((Orientation.map (Fin (finrank ℝ NativeTwo + finrank ℝ NativeTwo)) ↑(chartTangentEquiv NormalProductModel w))
+          ((actualNormalSphereProductManifoldOrientation s).orientation w)))
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_product_smooth_own_chart_value' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,71 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:27:22: error: Type mismatch: After simplification, term
+  actualSphereOutwardOrientation p
+ has type
+  @Orientation ℝ Real.instCommSemiring Real.partialOrder Real.instIsStrictOrderedRing (TangentSpace 𝓘(ℝ, E) p)
+    (instAddCommGroupTangentSpace 𝓘(ℝ, E) p).toAddCommMonoid (instModuleTangentSpace 𝓘(ℝ, E) p) (Fin 2)
+but is expected to have type
+  @Orientation ℝ Real.instCommSemiring Real.partialOrder Real.instIsStrictOrderedRing (EuclideanSpace ℝ (Fin 2))
+    (PiLp.normedAddCommGroup 2 fun x => ℝ).toAddCommMonoid (PiLp.normedSpace 2 ℝ fun x => ℝ).toModule (Fin 2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:44:42: error: Application type mismatch: The argument
+  (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
+has type
+  Orientation ℝ (EuclideanSpace ℝ (Fin 2)) (Fin 2)
+but is expected to have type
+  Orientation ℝ NativeTwo (Fin (Module.finrank ℝ NativeTwo))
+in the application
+  euclideanSmoothOrientation NativeTwo (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:68:49: error: Ambiguous term
+  wholeTube
+Possible interpretations:
+  ActualMorseSphereNormalFraming.wholeTube Q S : NormalSphereProduct s → X
+  
+  NormalTubeParallelTransversality.wholeTube Q S : NormalSphereProduct s → X
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:69:32: error(lean.unknownIdentifier): Unknown identifier `Q`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:69:34: error(lean.unknownIdentifier): Unknown identifier `S`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:68:70: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+s : ℝ
+w : NormalSphereProduct s
+⊢ Bijective ⇑(mfderiv% sorry w)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:74:54: error: Ambiguous term
+  wholeTube
+Possible interpretations:
+  ActualMorseSphereNormalFraming.wholeTube Q S : NormalSphereProduct s → X
+  
+  NormalTubeParallelTransversality.wholeTube Q S : NormalSphereProduct s → X
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:75:66: error: Application type mismatch: The argument
+  Q
+has type
+  Opens X
+but is expected to have type
+  NormalSphereProduct ?m.86
+in the application
+  actual_wholeTube_derivative_bijective Q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:83:7: error: Function expected at
+  actualWholeTubePullbackSmoothOrientation oX
+but this term has type
+  SmoothOrientation NormalProductModel (NormalSphereProduct ?m.61)
+
+Note: Expected a function because this term is being applied to the argument
+  Q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_role_coefficient/source/NativeTubeRoleProductOrientation.lean:86:46: error(lean.unknownIdentifier): Unknown identifier `oX`
+'Poincare4D.ActualNativeTubeRoleCoefficient.actualSphereSmoothOutwardOrientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actualNormalSphereProductSmoothOrientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actualWholeTubePullbackSmoothOrientation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeTubeRoleCoefficient.actual_product_orientation_agreement_locallyConstant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
