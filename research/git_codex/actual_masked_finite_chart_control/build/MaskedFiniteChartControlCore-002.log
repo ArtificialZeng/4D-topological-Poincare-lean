@@ -1,0 +1,19 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_finite_chart_control/source/MaskedFiniteChartControlCore.lean:60:6: error: Type mismatch: After simplification, term
+  mem_ball_self (hrad j)
+ has type
+  @Membership.mem (ℂ × ℂ) (Set (ℂ × ℂ)) Set.instMembership (ball 0 (rad j)) 0
+but is expected to have type
+  @Membership.mem (ℂ × ℂ) (Set (ℂ × ℂ)) Set.instMembership (ball 0 (rad j)) (0, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_finite_chart_control/source/MaskedFiniteChartControlCore.lean:99:64: error: Application type mismatch: The argument
+  Continuous.continuousAt hright
+has type
+  ContinuousAt (fun v => (↑((e (inc v)) j)).2) ?m.1096
+but is expected to have type
+  ContinuousAt Prod.snd ↑((e (inc v)) j)
+in the application
+  ContinuousAt.comp (ContDiffAt.continuousAt_fderiv (hall v j).right.right.right.right ?m.1081)
+    (Continuous.continuousAt hright)
+'Poincare4D.ActualMaskedFiniteChartControl.maskedFiniteChartControlTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
