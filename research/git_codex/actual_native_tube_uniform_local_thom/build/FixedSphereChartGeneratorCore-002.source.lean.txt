@@ -1,0 +1,149 @@
+import FixedSphereChartGeneratorTarget
+import SphereOutwardConventionMain
+import SphereChartRestriction
+import NativeThomInjectiveOrientationCharacter
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open CategoryTheory CategoryTheory.Limits Set Function Filter Topology TopologicalSpace Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTubeUniformLocalThom
+open DifferentialGeometry.Homology DifferentialGeometry.LocalDegree DifferentialGeometry.Topology
+open ActualSphereFiniteLocalDegree ActualSphereChartLocalIndex
+open ActualOriginalFiniteSphereChart ActualSphereHomologyOutwardComparison
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
+
+/-- The identity has one genuine fibre point; local-to-global therefore reads its
+actual local index as one. No arbitrary-map global degree is used pointwise. -/
+theorem identity_actual_local_index (p : Sphere)
+    (hf : (sphereFibre (ContinuousMap.id Sphere) p).Finite) :
+    actualSphereLocalIndex (ContinuousMap.id Sphere) p hf ⟨p,rfl⟩ = 1 := by
+  classical
+  letI : Unique (sphereFibre (ContinuousMap.id Sphere) p) :=
+    ⟨⟨⟨p,rfl⟩⟩,fun q => Subtype.ext q.property⟩
+  have h := sphere_degree_eq_finsum_actual_local (ContinuousMap.id Sphere) p hf
+  simpa only [euclideanSphereDegree_id,finsum_eq_sum_of_fintype,
+    Fintype.sum_unique] using h.symm
+
+/-- The actual coordinate transition is a continuous injection on the ENTIRE
+real chart target, without a differentiability hypothesis. -/
+theorem actual_chart_transition_injective (c d : OpenPartialHomeomorph Sphere E)
+    (hm : c.source ⊆ d.source) :
+    InjOn (sphereCoordinateMap (ContinuousMap.id Sphere) c d) c.target := by
+  intro x hx y hy h
+  have h' : c.symm x = c.symm y :=
+    d.injOn (hm (c.map_target hx)) (hm (c.map_target hy)) h
+  exact (c.right_inv hx).symm.trans ((congrArg c h').trans (c.right_inv hy))
+
+/-- Identity naturality calibrates BOTH genuine chart generator factors against
+the local degree of the actual injective transition. -/
+theorem actual_chart_generator_transition (c d : OpenPartialHomeomorph Sphere E)
+    (hm : c.source ⊆ d.source) (p : c.source) :
+    let f := sphereCoordinateMap (ContinuousMap.id Sphere) c d
+    let hf := sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm
+    let hi := actual_chart_transition_injective c d hm
+    sphereChartFactor d p.val (hm p.property) =
+      sphereChartFactor c p.val p.property *
+        euclideanLocalDegree (fun w => f w - f (c p.val)) (c p.val)
+          (isolatedZero_sub_of_injOn c.open_target hf hi (c.map_source p.property)) := by
+  let f := sphereCoordinateMap (ContinuousMap.id Sphere) c d
+  have hf := sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm
+  have hinj := actual_chart_transition_injective c d hm
+  have hpoint : f (c p.val) = d p.val := by
+    change d (c.symm (c p.val)) = d p.val
+    rw [c.left_inv p.property]
+  have hisub := isolatedZero_sub_of_injOn c.open_target hf hinj (c.map_source p.property)
+  have hicentered : isolatedZero
+      (sphereCoordinateCentered (ContinuousMap.id Sphere) c d p.val) (c p.val) := by
+    simpa only [hpoint] using hisub
+  have hfinite : (sphereFibre (ContinuousMap.id Sphere) p.val).Finite := by
+    exact (finite_singleton p.val).subset (fun _ hz => hz)
+  have heq := sphere_local_index_eq_chart_degree (ContinuousMap.id Sphere) c d hm
+    p.val p.property (fun z _ hz => hz) hfinite hicentered
+  rw [identity_actual_local_index p.val hfinite] at heq
+  have heq' : (1:ℤ) = sphereChartFactor c p.val p.property *
+      sphereChartFactor d p.val (hm p.property) *
+        euclideanLocalDegree (fun w => f w-f (c p.val)) (c p.val) hisub := by
+    simpa only [hpoint] using heq
+  have hunit : sphereChartFactor d p.val (hm p.property) *
+      sphereChartFactor d p.val (hm p.property) = 1 := by
+    rcases sphereChartFactor_unit d p.val (hm p.property) with h|h <;> rw [h] <;> norm_num
+  calc
+    _ = sphereChartFactor d p.val (hm p.property) * 1 := (mul_one _).symm
+    _ = sphereChartFactor d p.val (hm p.property) *
+        (sphereChartFactor c p.val p.property * sphereChartFactor d p.val (hm p.property) *
+          euclideanLocalDegree (fun w => f w-f (c p.val)) (c p.val) hisub) :=
+      congrArg (fun z : ℤ => sphereChartFactor d p.val (hm p.property)*z) heq'
+    _ = sphereChartFactor c p.val p.property *
+        (sphereChartFactor d p.val (hm p.property) * sphereChartFactor d p.val (hm p.property)) *
+          euclideanLocalDegree (fun w => f w-f (c p.val)) (c p.val) hisub := by ring
+    _ = _ := by rw [hunit,mul_one]
+
+/-- A FIXED actual canonical chart has locally constant outward orientation
+coordinates, supplied by the real ambient volume orientation. -/
+theorem canonical_chart_generator_locallyConstant (p : Sphere) :
+    IsLocallyConstant (fun x : (chartAt E p).source =>
+      sphereChartFactor (chartAt E p) x.val x.property) := by
+  classical
+  obtain ⟨_hout,κ,_hκ,hκall⟩ := sphereOutwardConventionTarget_holds
+  have hO := sphereOutwardOrientation_chart_isLocallyConstant 2
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation p
+  have hs := hO.comp (fun o => if o =
+      (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then (1:ℤ) else -1)
+  have hm := hs.comp (fun z : ℤ => κ*z)
+  convert hm using 1
+  funext x
+  exact hκall p x.val x.property
+
+/-- The genuine transition degree is locally constant on the full actual
+source chart, by continuity/injectivity and the real boundary-homotopy theorem. -/
+theorem chart_transition_degree_locallyConstant (c d : OpenPartialHomeomorph Sphere E)
+    (hm : c.source ⊆ d.source) :
+    let f := sphereCoordinateMap (ContinuousMap.id Sphere) c d
+    let hf := sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm
+    let hi := actual_chart_transition_injective c d hm
+    IsLocallyConstant (fun p : c.source =>
+      euclideanLocalDegree (fun w => f w - f (c p.val)) (c p.val)
+        (isolatedZero_sub_of_injOn c.open_target hf hi (c.map_source p.property))) := by
+  exact (isLocallyConstant_euclideanLocalDegree_sub_of_injOn c.open_target
+    (sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm)
+    (actual_chart_transition_injective c d hm)).comp_continuous
+      c.toHomeomorphSourceTarget.continuous
+
+/-- Fixed-chart local homology orientation coherence, proved by identity
+naturality and actual injective transition degrees. -/
+theorem fixedSphereChartGeneratorTarget_holds : fixedSphereChartGeneratorTarget := by
+  intro d
+  rw [IsLocallyConstant.iff_exists_open]
+  intro x
+  let c := chartAt E x.val
+  let U : Opens Sphere := ⟨d.source,d.open_source⟩
+  let k := c.restrOpen U U.isOpen
+  have hxk : x.val∈k.source := ⟨mem_chart_source E x.val,x.property⟩
+  have hk : k.source ⊆ d.source := fun _ hz => hz.2
+  let j : k.source → c.source := fun z => ⟨z.val,z.property.1⟩
+  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  have hck : IsLocallyConstant (fun z : k.source => sphereChartFactor k z.val z.property) := by
+    convert (canonical_chart_generator_locallyConstant x.val).comp_continuous hj using 1
+    funext z
+    exact sphere_chart_factor_restrOpen c U z.val z.property.1 z.property.2
+  have hdegree := chart_transition_degree_locallyConstant k d hk
+  have hproduct := hck.mul hdegree
+  have hd : IsLocallyConstant (fun z : k.source => sphereChartFactor d z.val (hk z.property)) := by
+    convert hproduct using 1
+    funext z
+    exact actual_chart_generator_transition k d hk z
+  obtain ⟨V,hV,hxV,hVeq⟩ := hd.exists_open ⟨x.val,hxk⟩
+  let W : Set Sphere := Subtype.val '' V
+  have hW : IsOpen W := k.open_source.isOpenEmbedding_subtypeVal.isOpenMap V hV
+  refine ⟨Subtype.val ⁻¹' W,hW.preimage continuous_subtype_val,⟨⟨x.val,hxk⟩,hxV,rfl⟩,?_⟩
+  intro y hy
+  obtain ⟨z,hz,heq⟩ := hy
+  have h := hVeq z hz
+  simpa only [heq] using h
+
+#print axioms identity_actual_local_index
+#print axioms actual_chart_generator_transition
+#print axioms fixedSphereChartGeneratorTarget_holds
+end Poincare4D.ActualNativeTubeUniformLocalThom
