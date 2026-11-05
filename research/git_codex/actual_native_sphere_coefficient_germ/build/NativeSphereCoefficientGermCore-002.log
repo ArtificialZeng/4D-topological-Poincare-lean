@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/source/NativeSphereCoefficientGermCore.lean:20:79: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+S S0 : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+p : DifferentialGeometry.Topology.CellBoundary 3
+y : ℂ
+h : S p = g y
+h0 : S0 p = g y
+hGerm : S =ᶠ[𝓝 p] S0
+u w : EuclideanSpace ℝ (Fin 2)
+⊢ (Matrix.of fun i j =>
+      euclideanCoordinates4 ((↑(tangentSpaceCast JFour (S0 p) (S p)) ∘SL mfderiv% S0 p) (if j = 0 then u else w)) i) =
+    Matrix.of fun i j => euclideanCoordinates4 ((mfderiv% S0 p) (if j = 0 then u else w)) i
+'Poincare4D.ActualNativeSphereCoefficientGerm.nativeSphereCoefficientGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
