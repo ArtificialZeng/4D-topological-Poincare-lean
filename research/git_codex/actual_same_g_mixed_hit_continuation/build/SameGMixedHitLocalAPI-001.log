@@ -1,0 +1,32 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:5:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffAt.toPartialDiffeomorph`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:6:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffAt.toOpenPartialHomeomorph`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:7:7: error(lean.unknownIdentifier): Unknown constant `HasMFDerivAt.toPartialDiffeomorph`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffAt.localInverse`
+DifferentialGeometry.VectorField.isInvertible_mfderiv_partialDiffeomorph.{u_1, u_2, u_3, u_4, u_5, u_6, u_7}
+  {𝕜 : Type u_1} [NontriviallyNormedField 𝕜] {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3}
+  [TopologicalSpace H] {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M]
+  {F : Type u_5} [NormedAddCommGroup F] [NormedSpace 𝕜 F] {G : Type u_6} [TopologicalSpace G]
+  {J : ModelWithCorners 𝕜 F G} {N : Type u_7} [TopologicalSpace N] [ChartedSpace G N] {n : ℕ∞ω}
+  (f : PartialDiffeomorph I J M N n) (hn : n ≠ 0) {x : M} (hx : x ∈ f.source) :
+  (mfderiv% ↑f.toPartialEquiv x).IsInvertible
+ContinuousLinearMap.IsInvertible.{u_1, u_2, u_3} {R : Type u_1} {M : Type u_2} {M₂ : Type u_3} [TopologicalSpace M]
+  [TopologicalSpace M₂] [Semiring R] [AddCommMonoid M] [Module R M] [AddCommMonoid M₂] [Module R M₂] (f : M →L[R] M₂) :
+  Prop
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `PartialDiffeomorph.mfderiv`
+mfderiv_comp.{u_1, u_2, u_3, u_4, u_5, u_6, u_7, u_8, u_9, u_10} {𝕜 : Type u_1} [NontriviallyNormedField 𝕜]
+  {E : Type u_2} [NormedAddCommGroup E] [NormedSpace 𝕜 E] {H : Type u_3} [TopologicalSpace H]
+  {I : ModelWithCorners 𝕜 E H} {M : Type u_4} [TopologicalSpace M] [ChartedSpace H M] {E' : Type u_5}
+  [NormedAddCommGroup E'] [NormedSpace 𝕜 E'] {H' : Type u_6} [TopologicalSpace H'] {I' : ModelWithCorners 𝕜 E' H'}
+  {M' : Type u_7} [TopologicalSpace M'] [ChartedSpace H' M'] {E'' : Type u_8} [NormedAddCommGroup E'']
+  [NormedSpace 𝕜 E''] {H'' : Type u_9} [TopologicalSpace H''] {I'' : ModelWithCorners 𝕜 E'' H''} {M'' : Type u_10}
+  [TopologicalSpace M''] [ChartedSpace H'' M''] {f : M → M'} (x : M) {g : M' → M''} (hg : MDiffAt g (f x))
+  (hf : MDiffAt f x) : mfderiv% (g ∘ f) x = mfderiv% g (f x) ∘SL mfderiv% f x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitLocalAPI.lean:13:7: error(lean.unknownIdentifier): Unknown constant `ContMDiffAt.to_local_diffeomorph`
+ContDiffAt.toOpenPartialHomeomorph.{u_1, u_2, u_3} {𝕂 : Type u_1} [RCLike 𝕂] {E : Type u_2} [NormedAddCommGroup E]
+  [NormedSpace 𝕂 E] {F : Type u_3} [NormedAddCommGroup F] [NormedSpace 𝕂 F] [CompleteSpace E] (f : E → F)
+  {f' : E ≃L[𝕂] F} {a : E} {n : ℕ∞ω} (hf : ContDiffAt 𝕂 n f a) (hf' : HasFDerivAt f (↑f') a) (hn : n ≠ 0) :
+  OpenPartialHomeomorph E F
+LinearMap.injective_iff_surjective_of_finrank_eq_finrank.{u, v, v'} {K : Type u} {V : Type v} [DivisionRing K]
+  [AddCommGroup V] [Module K V] {V₂ : Type v'} [AddCommGroup V₂] [Module K V₂] [FiniteDimensional K V]
+  [FiniteDimensional K V₂] (H : Module.finrank K V = Module.finrank K V₂) {f : V →ₗ[K] V₂} :
+  Injective ⇑f ↔ Surjective ⇑f

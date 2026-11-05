@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:44:18: error: Application type mismatch: The argument
+  ContMDiff.contMDiffOn (ContDiff.contMDiff ha)
+has type
+  ContMDiffOn 𝓘(ℝ, Ambient) 𝓘(ℝ, Ambient) ∞ a ?m.578
+but is expected to have type
+  ContMDiffOn ICoord (IPlane.prod IPlane) ∞ a D
+in the application
+  ContMDiffOn.comp G.smooth (ContMDiff.contMDiffOn (ContDiff.contMDiff ha))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:53:4: error: Type mismatch
+  ContMDiffAt.mdifferentiableAt
+    (ContMDiffOn.contMDiffAt G.smooth (IsOpen.mem_nhds (IsOpen.prod G.open_Omega isOpen_ball) hp)) ?m.905
+has type
+  MDiffAt G.H (x, 0)
+but is expected to have type
+  MDiffAt G.H (x, 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:58:4: error: Application type mismatch: The argument
+  ContMDiffAt.comp (x, 0)
+    (ContMDiffOn.contMDiffAt (PartialDiffeomorph.contMDiffOn e) (IsOpen.mem_nhds e.open_source ?m.1061))
+    (ContMDiffOn.contMDiffAt G.smooth (IsOpen.mem_nhds (IsOpen.prod G.open_Omega isOpen_ball) hp))
+has type
+  ContMDiffAt (IPlane.prod IPlane) ICoord ∞ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+but is expected to have type
+  ContMDiffAt 𝓘(?m.1152, ?m.1154) 𝓘(?m.1152, ?m.1157) ?m.1160 ?m.1161 ?m.1162
+in the application
+  ContMDiffAt.contDiffAt
+    (ContMDiffAt.comp (x, 0)
+      (ContMDiffOn.contMDiffAt (PartialDiffeomorph.contMDiffOn e) (IsOpen.mem_nhds e.open_source ?m.1061))
+      (ContMDiffOn.contMDiffAt G.smooth (IsOpen.mem_nhds (IsOpen.prod G.open_Omega isOpen_ball) hp)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitChart.lean:65:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0);
+  this
+in the target expression
+  mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0) = mfderiv% ↑e.toPartialEquiv (G.H (x, 0)) ∘SL mfderiv% G.H (x, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap : ℂ → X
+P0 : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P0
+x : ℂ
+hx : x ∈ G.Omega
+hi : JFour.IsInteriorPoint (cap x)
+e : PartialDiffeomorph JFour ICoord X Ambient ∞ := nativeInteriorChart (cap x)
+a : Ambient → Ambient := fun z => (x, 0) + z
+D : Set Ambient := a ⁻¹' G.Omega ×ˢ ball 0 G.rho
+V : Set Ambient := D ∩ G.H ∘ a ⁻¹' e.source
+F : Ambient → Ambient := ↑e.toPartialEquiv ∘ G.H ∘ a
+hp : (x, 0) ∈ G.Omega ×ˢ ball 0 G.rho
+hG0 : G.H (x, 0) = cap x
+he : cap x ∈ e.source
+ha : ContDiff ℝ ∞ a
+hD : IsOpen D
+hGs : ContMDiffOn ICoord JFour ∞ (G.H ∘ a) D
+hV : IsOpen V
+hV0 : 0 ∈ V
+hFs : ContDiffOn ℝ ∞ F V
+hGd : MDiffAt G.H (x, 0)
+hed : MDiffAt ↑e.toPartialEquiv (G.H (x, 0))
+hfg : ContDiffAt ℝ ∞ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+Ce : TangentSpace JFour (cap x) ≃L[ℝ] TangentSpace ICoord (↑e.toPartialEquiv (cap x))
+hCe : ↑Ce = mfderiv% ↑e.toPartialEquiv (cap x)
+hchain : mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0) = mfderiv% ↑e.toPartialEquiv (G.H (x, 0)) ∘SL mfderiv% G.H (x, 0)
+hn :
+  (have this := mfderiv% (↑e.toPartialEquiv ∘ G.H) (x, 0);
+    this) =
+    fderiv ℝ (↑e.toPartialEquiv ∘ G.H) (x, 0)
+⊢ ∃ c,
+    cap x ∈ c.source ∧
+      ↑c.toPartialEquiv (cap x) = 0 ∧
+        ∃ r,
+          0 < r ∧
+            r < G.rho ∧
+              ∀ z ∈ ball 0 r,
+                (x + z.1, z.2) ∈ G.Omega ×ˢ ball 0 G.rho ∧
+                  G.H (x + z.1, z.2) ∈ c.source ∧
+                    ↑c.toPartialEquiv (G.H (x + z.1, z.2)) = z ∧
+                      z ∈ c.target ∧ ↑c.symm.toPartialEquiv z = G.H (x + z.1, z.2)
+'Poincare4D.ActualSameGMixedHitContinuation.same_g_zero_inverse_chart' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

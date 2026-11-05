@@ -1,0 +1,25 @@
+IsCompact.elim_finite_subcover.{u, v} {X : Type u} [TopologicalSpace X] {s : Set X} {ι : Type v} (hs : IsCompact s)
+  (U : ι → Set X) (hUo : ∀ (i : ι), IsOpen (U i)) (hsU : s ⊆ ⋃ i, U i) : ∃ t, s ⊆ ⋃ i ∈ t, U i
+IsCompact.elim_finite_subcover_image.{u, u_1} {X : Type u} {ι : Type u_1} [TopologicalSpace X] {s : Set X} {b : Set ι}
+  {c : ι → Set X} (hs : IsCompact s) (hc₁ : ∀ i ∈ b, IsOpen (c i)) (hc₂ : s ⊆ ⋃ i ∈ b, c i) :
+  ∃ b' ⊆ b, b'.Finite ∧ s ⊆ ⋃ i ∈ b', c i
+IsCompact.nhdsSet_prod_eq.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+  {t : Set Y} (hs : IsCompact s) (ht : IsCompact t) : 𝓝ˢ (s ×ˢ t) = 𝓝ˢ s ×ˢ 𝓝ˢ t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:7:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedMap_fst`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:8:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosed_proj`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:9:7: error(lean.unknownIdentifier): Unknown identifier `isClosedMap_fst`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:10:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosed_image`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:11:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.exists_forall`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:12:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.tendsto_nhdsSet_iff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:13:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.prod_mem_nhdsSet`
+isOpen_prod_iff.{u, v} {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] {s : Set (X × Y)} :
+  IsOpen s ↔ ∀ (a : X) (b : Y), (a, b) ∈ s → ∃ u v, IsOpen u ∧ IsOpen v ∧ a ∈ u ∧ b ∈ v ∧ u ×ˢ v ⊆ s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:15:7: error(lean.unknownIdentifier): Unknown constant `Filter.Eventually.forall`
+IsCompact.elim_nhds_subcover.{u} {X : Type u} [TopologicalSpace X] {s : Set X} (hs : IsCompact s) (U : X → Set X)
+  (hU : ∀ x ∈ s, U x ∈ 𝓝 x) : ∃ t, (∀ x ∈ t, x ∈ s) ∧ s ⊆ ⋃ x ∈ t, U x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:17:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.mem_nhdsSet_iff`
+isClosed_eq.{u_1, u_2} {X : Type u_1} {Y : Type u_2} [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] {f g : Y → X}
+  (hf : Continuous f) (hg : Continuous g) : IsClosed {y | f y = g y}
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:19:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedMap_snd`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:20:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.proj_closed`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/source/SameGMixedHitCompactAPI.lean:21:7: error(lean.unknownIdentifier): Unknown constant `IsCompact.isClosedMap_restrict`
