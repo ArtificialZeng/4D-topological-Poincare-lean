@@ -1,0 +1,143 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:18:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeChartMixedCoefficient.chart_tangentTransport`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:31:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ∘SL ?g ∘SL ?f
+in the target expression
+  mfderiv% ↑c.toPartialEquiv (f x) ∘SL ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y =
+    mfderiv% ↑c.toPartialEquiv (g y) ∘SL mfderiv% g y
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+f g : ℂ → X
+x y : ℂ
+h : f x = g y
+⊢ mfderiv% ↑c.toPartialEquiv (f x) ∘SL ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y =
+    mfderiv% ↑c.toPartialEquiv (g y) ∘SL mfderiv% g y
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% g y
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace IPlane y) (instTopologicalSpaceTangentSpace IPlane y)
+      (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid (TangentSpace JFour (g y))
+      (instTopologicalSpaceTangentSpace JFour (g y)) (instAddCommGroupTangentSpace JFour (g y)).toAddCommMonoid
+      (instModuleTangentSpace IPlane y) (instModuleTangentSpace JFour (g y))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ℂ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Complex.instAddCommMonoid (TangentSpace JFour (g y))
+      (instTopologicalSpaceTangentSpace JFour (g y)) (instAddCommGroupTangentSpace JFour (g y)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (instModuleTangentSpace JFour (g y))
+  in the application
+    ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:35:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeChartMixedCoefficient.nativeChartPlaneFirst_eq_fderiv`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:71:44: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?h ∘SL ?g) ∘SL ?f
+in the target expression
+  mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL
+      mfderiv% f (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p =
+    (mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL mfderiv% f (CompressionSphere.capCoord p)) ∘SL
+      mfderiv% CompressionSphere.capCoord p
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+f : ℂ → X
+hf : ContMDiff IPlane JFour ∞ f
+S : CellBoundary 3 → X
+p : CellBoundary 3
+hGerm : S =ᶠ[𝓝 p] f ∘ CompressionSphere.capCoord
+hp : S p = f (CompressionSphere.capCoord p)
+⊢ mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL
+      mfderiv% f (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p =
+    (mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL mfderiv% f (CompressionSphere.capCoord p)) ∘SL
+      mfderiv% CompressionSphere.capCoord p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% f (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) p)
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) p)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) p).toAddCommMonoid
+      (TangentSpace JFour (f (CompressionSphere.capCoord p)))
+      (instTopologicalSpaceTangentSpace JFour (f (CompressionSphere.capCoord p)))
+      (instAddCommGroupTangentSpace JFour (f (CompressionSphere.capCoord p))).toAddCommMonoid
+      (instModuleTangentSpace 𝓘(ℝ, ActualSmoothMorseNormalProducts.E2) p)
+      (instModuleTangentSpace JFour (f (CompressionSphere.capCoord p)))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Field.toSemifield.toSemiring (RingHom.id ℝ) (EuclideanSpace ℝ (Fin 2))
+      (PiLp.topologicalSpace 2 fun x => ℝ) (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (TangentSpace JFour (f (CompressionSphere.capCoord p)))
+      (instTopologicalSpaceTangentSpace JFour (f (CompressionSphere.capCoord p)))
+      (instAddCommGroupTangentSpace JFour (f (CompressionSphere.capCoord p))).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+      (instModuleTangentSpace JFour (f (CompressionSphere.capCoord p)))
+  in the application
+    mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL
+      mfderiv% f (CompressionSphere.capCoord p) ∘SL mfderiv% CompressionSphere.capCoord p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_coefficient/source/NativeChartMixedCoefficientCore.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?h ∘SL ?g ∘SL ?f
+in the target expression
+  mfderiv% ↑c.toPartialEquiv (S p) ∘SL ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y =
+    mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL
+      ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+S : CellBoundary 3 → X
+f g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+h : f (CompressionSphere.capCoord p) = g y
+hS : S p = g y
+⊢ mfderiv% ↑c.toPartialEquiv (S p) ∘SL ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y =
+    mfderiv% ↑c.toPartialEquiv (f (CompressionSphere.capCoord p)) ∘SL
+      ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% g y
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace IPlane y) (instTopologicalSpaceTangentSpace IPlane y)
+      (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid (TangentSpace JFour (g y))
+      (instTopologicalSpaceTangentSpace JFour (g y)) (instAddCommGroupTangentSpace JFour (g y)).toAddCommMonoid
+      (instModuleTangentSpace IPlane y) (instModuleTangentSpace JFour (g y))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ℂ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Complex.instAddCommMonoid (TangentSpace JFour (g y))
+      (instTopologicalSpaceTangentSpace JFour (g y)) (instAddCommGroupTangentSpace JFour (g y)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (instModuleTangentSpace JFour (g y))
+  in the application
+    ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% g y
+'Poincare4D.ActualNativeChartMixedCoefficient.nativeChartPlaneCoefficient_eq_written' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
