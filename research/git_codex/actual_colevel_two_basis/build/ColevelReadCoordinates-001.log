@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelReadCoordinates.lean:73:18: error: unsolved goals
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c✝ ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+i : AllTwo F c
+x y : AllTwo F c →₀ ℤ
+⊢ (x i + y i) • targetGenerator = x i • targetGenerator + y i • targetGenerator
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelReadCoordinates.lean:73:27: warning: This simp argument is unused:
+  add_smul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelReadCoordinates.lean:87:4: error: 'change' tactic failed, pattern
+  (actualInteriorRelativeRead F A a C p h₂) ((colevelBasisMap F A a) (Finsupp.single j 1)) =
+    (Finsupp.single j 1) ⟨Sum.inl p, h₂⟩ • targetGenerator
+is not definitionally equal to target
+  (((actualInteriorRelativeRead F A a C p h₂).toAddMonoidHom.comp (colevelBasisMap F A a).toAddMonoidHom).comp
+        (Finsupp.singleAddHom j))
+      1 =
+    ((coordinateRead F c ⟨Sum.inl p, h₂⟩).comp (Finsupp.singleAddHom j)) 1
+'Poincare4D.ActualColevelTwoBasis.actual_read_basis_coordinates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

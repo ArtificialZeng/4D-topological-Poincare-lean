@@ -1,0 +1,31 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelAssemblyDiagram.lean:31:2: error: 'change' tactic failed, pattern
+  (if h : cellDegree F c j = 2 then (Finsupp.single i n) ⟨j, h⟩ • actualLocalCoreClass F c j h else 0) = 0
+is not definitionally equal to target
+  (actualMixedCellCoordinates F c) (Finsupp.single i n) j = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelAssemblyDiagram.lean:56:4: error: unsolved goals
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+i : AllTwo F c
+x✝ : Fintype (Index F c) := indexFintype F c
+⊢ (integralRelativeHomologyMap 2 (ActualColevelCellPairExcision.cellIntoAdjunction A.cut ↑i) ⋯)
+      (actualLocalCoreClass F c ↑i ⋯) =
+    (integralRelativeHomologyMap 2 (ActualColevelCellPairExcision.cellIntoAdjunction A.cut ↑i) ⋯)
+      (actualLocalCoreClass F c ↑i ⋯)
+'Poincare4D.ActualColevelTwoBasis.colevelAssembly_eq_basis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelTwoBasis.colevelBasisMap_bijective_of_actual_cell_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
