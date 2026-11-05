@@ -1,0 +1,1555 @@
+{
+  "task": "CX-COLEVEL-RELATIVE-TWO-BASIS-SPEC-20261105",
+  "registered_task_git": "f9ef94f2c83e5109aca921f1eab52b2047abfd7d",
+  "at": "2026-11-05T06:44:43.225330+00:00",
+  "status": "READONLY_SOURCE_SPEC_WITH_CONCRETE_INTERIOR_ONLY_COMPLETENESS_CONTRACT_DEFECT",
+  "writer_released": true,
+  "root_existing_selected_read_zero_consumers_affected": false,
+  "reason_existing_consumer_unaffected": "Existing selected-interior source/native-count zero equivalence never assumed a complete interior-only basis. Defect is confined to proposed generic full-pair completeness interface.",
+  "new_lean_files": 0,
+  "compiler_calls": 0,
+  "git_operations": 0,
+  "shared_or_parent_or_cache_edits": 0,
+  "new_models": 0,
+  "new_network_calls": 0,
+  "context": "P : Type; [TopologicalSpace P] [ChartedSpace Euclidean4 P] [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]; U : Opens P; g : CappedCylinder (U:Set P)→ℝ; f₀ : P→ℝ; f₁ : U→ℝ; u v c ε ρ : ℝ; N : Set (CappedCylinder (U:Set P)); F : JointFamily U g f₀ f₁ u v N. All definitions below use exactly these same witnesses. Draft contract only: no compiler/typecheck claim.",
+  "helper_contracts": "def cellDegree (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Index F c → ℕ\n | .inl p => F.interior.k p.val\n | .inr (.inl p) => F.bottom.k p.val\n | .inr (.inr p) => F.top.k p.val\nabbrev AllTwo (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) := {j : Index F c // cellDegree F c j=2}\nabbrev InteriorTwo (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) := {p : InteriorAt (g:=g) (u:=u) (v:=v) c // F.interior.k p.val=2}\ndef cellFace (j : Index F c) : Set (cellSpace F c j) := {q | onFace F c j q}\n-- Construct, do not take as a success input:\ncellIntoAdjunction (T : CutFamily F c ε) (j : Index F c) : C(cellSpace F c j,T.adjunction)\n-- value q = T.cellCopy ⟨j,q⟩, continuous_adjunctionCell/continuous_sigmaMk.\ncellIntoAdjunction_maps (T : CutFamily F c ε) (j : Index F c) :\n MapsTo (cellIntoAdjunction T j) (cellFace F c j) (range T.lowerCopy)\n-- For q on face, use f=⟨⟨j,q⟩,hq⟩ and actual adjunction_coherence.\ncolevelCellSum (T : CutFamily F c ε) :\n (∀j : Index F c, integralRelativeHomology 2 (cellFace F c j)) →ₗ[ℤ]\n   integralRelativeHomology 2 (range T.lowerCopy)\n-- letI := indexFintype F c; its value is exactly\n-- ∑j, integralRelativeHomologyMap 2 (cellIntoAdjunction T j) (cellIntoAdjunction_maps T j) (x j).\n-- allCellCore2 j hj : C(ClosedCell 2,cellSpace F c j) is the canonical equality-cast source:\n-- interior (q,0), bottom/top ((q,0),0); no chart/radius replacement.\n-- allCellCore2_maps proves MapsTo ... sourceBoundary (cellFace F c j).\n",
+  "raw_obligations": [
+    {
+      "id": "R1",
+      "suggested_scope": "actual_colevel_cell_pair_excision",
+      "type": "def colevelCellSumTarget : Prop :=\n ∀ (T : CutFamily F c ε) (_hg : Continuous g),\n   Function.Bijective (colevelCellSum T)\n",
+      "genuine_missing_leaf": "Explicit lower open collar and pair deformation, plus finite disjoint-open component splitting tied to the exact cell inclusion sum. Existing OpenExcision applies only after that geometry; closed lower is not already an open excision set."
+    },
+    {
+      "id": "R2",
+      "suggested_scope": "actual_all_strata_local_two_pair",
+      "type": "def colevelLocalTwoModelsTarget : Prop :=\n (∃ μ : integralRelativeHomology 2 sourceBoundary,\n    Function.Bijective (fun n : ℤ => n • μ) ∧ closedDiskRelativeRead μ=targetGenerator) ∧\n (∀j : Index F c,\n   (cellDegree F c j≠2 → Subsingleton (integralRelativeHomology 2 (cellFace F c j))) ∧\n   ∀hj : cellDegree F c j=2,\n     Function.Bijective (integralRelativeHomologyMap 2\n       (allCellCore2 F c j hj) (allCellCore2_maps F c j hj)))\n-- closedDiskRelativeRead is the genuine pair-map of continuous closedDiskRead,\n-- not a map chosen by its output. targetGenerator is fixed by the exact existing\n-- targetSphereHomeomorph and integralCanonicalSphereClass (formula in report).\n",
+      "genuine_missing_leaf": "Positive-disk and interval pair contractions, off-degree local vanishing including k=0/1, and independent normalized closedDiskRead pair-map calibration using existing source/target localizers; no reproof of original physical singlecore producer."
+    },
+    {
+      "id": "R3",
+      "suggested_scope": "actual_colevel_two_basis",
+      "type": "def colevelTwoBasisTarget : Prop :=\n ∀ (A : JointRoundings F c ρ) (a : A.cut.adjunction≃ₜupperCarrier F A)\n   (C : ReadGeometry F A a),\n ∃ μ : integralRelativeHomology 2 sourceBoundary,\n   Function.Bijective (fun n : ℤ => n • μ) ∧ closedDiskRelativeRead μ=targetGenerator ∧\n ∃ E : (AllTwo F c →₀ ℤ) ≃ₗ[ℤ]\n     integralRelativeHomology 2 (transportedLowerCut F A a),\n   (∀j : AllTwo F c,\n      E (Finsupp.single j 1)=integralRelativeHomologyMap 2\n        (allUpperCore2 F A a j) (allUpperCore2_maps F A a j) μ) ∧\n   ∀ (p : InteriorAt (g:=g) (u:=u) (v:=v) c)\n     (h₂ : F.interior.k p.val=2) (x : AllTwo F c →₀ ℤ),\n     integralRelativeHomologyMap 2\n       (actualUpperSelectedRead A.cut a p h₂ C.smooth.continuous)\n       (actualReadMapsTo F A a C p h₂) (E x)=\n         x ⟨.inl p,h₂⟩ • targetGenerator\n-- allUpperCore2 is literally a after cellCopy after allCellCore2;\n-- at an interior j it is actualMarkedSourceCore.map, preserving all parameters.\n-- E's forward map must be Finsupp.linearCombination ℤ of those exact core classes.\n",
+      "genuine_missing_leaf": "Assemble R1/R2, transport by exact a, identify each interior coordinate with the existing actual read; all-strata indexing and empty families retained. No scalar normalization may be assumed."
+    }
+  ],
+  "first_recommended_scope": "actual_colevel_cell_pair_excision",
+  "concrete_defect": {
+    "current_pair": "(upperCarrier F A,transportedLowerCut F A a)",
+    "bad_indexing": "Only interior index-two colevel points",
+    "actual_missing_summands": "Same-value bottom/top index-two cells, whose attaching subset is negative unit-sphere only",
+    "physical_half_pair": "(D2 × D2 × I,S1 × D2 × I)",
+    "pair_deformation": "((x,y),tau) ↦ ((x,(1-s)•y),(1-s)*tau); negative x retained for every s",
+    "conclusion_status": "Source-backed mathematical diagnosis and minimal formal leaf; no fresh Lean counterexample JointFamily constructed",
+    "correct_unchanged_pair_index": "AllTwo = {j : Index F c // cellDegree F c j=2}",
+    "alternative_pair": "(upperCarrier,transportedLowerCut ∪ actualPhysicalEnds), with explicit identity-ambient natural projection and end-trace/read compatibility; no silent group identification"
+  },
+  "empty_cases": [
+    "InteriorTwo empty can coexist with boundary degree-two summands.",
+    "AllTwo empty => full relative H2 trivial only after R1 and off-degree local models.",
+    "All index family empty => adjunction is lower; all constructions and sums must handle empty family without Nonempty assumption."
+  ],
+  "uniform_matrix_gap": {
+    "current_prefix": "forall p2 h2 p3 h3, exists W2 W3 Rband B R2 ...",
+    "required_prefix": "exists W2 W3 Rband B Sret, exists rowReads, forall p2 h2, ChosenStageRead rowRead ∧ forall p3 h3, actual nativeThreeWorkingReadProperty using SAME witnesses",
+    "already_source_independent_stage_supplier": "OriginalAdjacentStageReadCore.exists_stage_witness:39–55",
+    "coherent_retraction_gap": "Current per-row existential Sret must be strengthened to SAME-B retraction chosen once; exact explicit flow specification is already proved, but quantifier movement still requires an actual consumer.",
+    "orientation_gap": "One fixed ambient orientation and honest row/column/component factorization required. Pair-dependent ± units are not a full normalized matrix."
+  },
+  "actual_original_three_column": "E2.symm(absoluteToRelative2 L2 (H2(J)(connecting2 L3 (H3(K,hK)(coreFundamentalClass))))) with J = SAME-B Sret.retract after Hlower3.symm",
+  "no_new_success_inputs": [
+    "basis",
+    "coefficient value",
+    "primitive generator as caller data",
+    "all indices two",
+    "critical values distinct",
+    "boundary cells vanish",
+    "working-level simply connected",
+    "frame zero",
+    "Whitney success"
+  ],
+  "primary_and_object_evidence": [
+    {
+      "module": "CommonEndCutContract",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_hc_next_contract/CommonEndCutContract.lean",
+      "source_sha256": "09bb82fa3b1068eca8a891134fdd0eb04d187b78a9bbacd063834a61fcbf527d",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_hc_next_contract/objects/CommonEndCutContract.olean",
+      "first_object_sha256": "3cbf887e0813dc7d2c0531216245ae1af175e8b1e20f0ad212e05bdace2e5148",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "abbrev BottomAt := {p : {x | f₀ x ∈ Icc u v ∧"
+        },
+        {
+          "line": 22,
+          "text": "abbrev TopAt := {p : {x : U | f₁ x ∈ Icc u v ∧"
+        },
+        {
+          "line": 24,
+          "text": "abbrev BottomCell (p : BottomAt (f₀ := f₀) (u := u) (v := v) c) :="
+        },
+        {
+          "line": 26,
+          "text": "abbrev TopCell (p : TopAt (f₁ := f₁) (u := u) (v := v) c) :="
+        },
+        {
+          "line": 33,
+          "text": "def CommonEndCutCheckpoint : Prop := ∀ ε : ℝ, 0 < ε →"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_hc_next_contract/build/CommonEndCutContract-002.json",
+      "receipt_sha256": "12eb1453e101361373bc7412ad41dc9c46c7650d31358b028d53f88a5c9db671",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_hc_next_contract/build/CommonEndCutContract-002.log",
+      "existing_log_sha256": "b99e6ac1a20dd8463a21eb8c8bf984ae9bfed2c5c9c90818da697ff2b9fbe2f8"
+    },
+    {
+      "module": "AllStrataCutFamily",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataCutFamily.lean",
+      "source_sha256": "3330057e562d4c210f9c7b5518651362733e1d79c65ec359472c204e25df979a",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/objects/AllStrataCutFamily.olean",
+      "first_object_sha256": "27544b0dca1e5370aee17d25bd9681a2dbd0e4a08633aebd58e752a85f07e4d5",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 19,
+          "text": "abbrev InteriorAt (c : ℝ) := {p : {x | g x ∈ Icc u v ∧"
+        },
+        {
+          "line": 22,
+          "text": "abbrev Index (_F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :="
+        },
+        {
+          "line": 26,
+          "text": "@[instance_reducible] def indexFintype (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Fintype (Index F c) := by"
+        },
+        {
+          "line": 33,
+          "text": "def oldHeight (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Index F c → ℝ"
+        },
+        {
+          "line": 38,
+          "text": "def oldRadius (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Index F c → ℝ"
+        },
+        {
+          "line": 43,
+          "text": "def oldExtent (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Index F c → unitInterval"
+        },
+        {
+          "line": 48,
+          "text": "structure CutFamily (F : JointFamily U g f₀ f₁ u v N) (c ε : ℝ) where"
+        },
+        {
+          "line": 59,
+          "text": "theorem exists_cutFamily (F : JointFamily U g f₀ f₁ u v N) (c ε : ℝ) (hε : 0 < ε) :"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataCutFamily-002.json",
+      "receipt_sha256": "3cb5ab8c54566c2b9b052eba1b206bb666c7cc8aeb99f64dc4d72213025ce0af",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataCutFamily-002.log",
+      "existing_log_sha256": "50610e7ae3f9ac71d12566bb65ba225c85cde692799ef9ddaa119d986369bd54"
+    },
+    {
+      "module": "AllStrataCells",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataCells.lean",
+      "source_sha256": "cc5f581abc71c5f5bea4720657f36fe68fe5a0c69d7365f613d7076bc7fbdff4",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/objects/AllStrataCells.olean",
+      "first_object_sha256": "81f77166e5df691e1a54908080ca90d1a814a907e4e7308c4c4003ca8f3272b6",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 19,
+          "text": "abbrev cellSpace (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) : Index F c → Type"
+        },
+        {
+          "line": 42,
+          "text": "def oldMap (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :"
+        },
+        {
+          "line": 48,
+          "text": "def onFace (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :"
+        },
+        {
+          "line": 58,
+          "text": "def reparam : (i : Index F c) → cellSpace F c i → cellSpace F c i"
+        },
+        {
+          "line": 63,
+          "text": "def cellMap (i : Index F c) : cellSpace F c i → CappedCylinder (U:Set P) :="
+        },
+        {
+          "line": 66,
+          "text": "theorem reparam_embedding (i : Index F c) : IsClosedEmbedding (T.reparam i) := by"
+        },
+        {
+          "line": 72,
+          "text": "theorem cellMap_embedding (i : Index F c) : IsClosedEmbedding (T.cellMap i) := by"
+        },
+        {
+          "line": 79,
+          "text": "theorem cellMap_mem_old (i : Index F c) (q : cellSpace F c i) :"
+        },
+        {
+          "line": 82,
+          "text": "theorem cellMap_lower_iff (i : Index F c) (q : cellSpace F c i) :"
+        },
+        {
+          "line": 100,
+          "text": "theorem cellMap_band (i : Index F c) (q : cellSpace F c i) :"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataCells-004.json",
+      "receipt_sha256": "d3ae7ee334975903a3b7df5984a3d78dfe97c1d9daa00d5575e93b219c4d1ef7",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataCells-004.log",
+      "existing_log_sha256": "b5cd844c1faf714261f96f02551018ffbfb4daea2644b1b8d7c883f4328c8e63"
+    },
+    {
+      "module": "AllStrataAdjunction",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataAdjunction.lean",
+      "source_sha256": "24056530f58b27c45df8620d45565147e7d1f7570a440bb9bcf198ac0b7b89d0",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/objects/AllStrataAdjunction.olean",
+      "first_object_sha256": "c088cf4df167246928ae3fa87f78c0255058602c24efddf702fac384d1966685",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "theorem oldMaps_separated (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :"
+        },
+        {
+          "line": 41,
+          "text": "abbrev cells (_T : CutFamily F c ε) := (i : Index F c) × cellSpace F c i"
+        },
+        {
+          "line": 43,
+          "text": "def allCellMap (q : T.cells) : CappedCylinder (U:Set P) := T.cellMap q.1 q.2"
+        },
+        {
+          "line": 45,
+          "text": "theorem allCellMap_injective : Injective T.allCellMap := by"
+        },
+        {
+          "line": 54,
+          "text": "theorem continuous_allCellMap : Continuous T.allCellMap := by"
+        },
+        {
+          "line": 57,
+          "text": "abbrev lowerSet := {z : CappedCylinder (U:Set P) | g z≤c-T.δ}"
+        },
+        {
+          "line": 58,
+          "text": "abbrev face := {q : T.cells // onFace F c q.1 q.2}"
+        },
+        {
+          "line": 59,
+          "text": "abbrev inclusion : T.face → T.cells := Subtype.val"
+        },
+        {
+          "line": 61,
+          "text": "def attaching (q : T.face) : T.lowerSet :="
+        },
+        {
+          "line": 64,
+          "text": "abbrev adjunction := AdjunctionSpace T.inclusion T.attaching"
+        },
+        {
+          "line": 65,
+          "text": "abbrev lowerCopy := adjunctionLower (i:=T.inclusion) T.attaching"
+        },
+        {
+          "line": 66,
+          "text": "abbrev cellCopy := adjunctionCell T.inclusion T.attaching"
+        },
+        {
+          "line": 71,
+          "text": "def unionHomeomorph [T2Space P] (hg : Continuous g) :"
+        },
+        {
+          "line": 79,
+          "text": "theorem unionHomeomorph_lower [T2Space P] (hg : Continuous g) (x : T.lowerSet) :"
+        },
+        {
+          "line": 87,
+          "text": "theorem unionHomeomorph_cell [T2Space P] (hg : Continuous g) (q : T.cells) :"
+        },
+        {
+          "line": 92,
+          "text": "theorem unionHomeomorph_trace [T2Space P] (hg : Continuous g)"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataAdjunction-004.json",
+      "receipt_sha256": "f913b56f8f59137a0dcc55bbff0fa8513126995adf944c24b4dcaee19b523e8d",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataAdjunction-004.log",
+      "existing_log_sha256": "aa06a02f3a6e64b57d8169300ee0df10a109bc4b7189a665a8572411b0a9aed4"
+    },
+    {
+      "module": "AllStrataEndTrace",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/AllStrataEndTrace.lean",
+      "source_sha256": "8fc9f79301b096d69671378f06db8a27db0d3346444159dddfc1bd4e752e64ed",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/objects/AllStrataEndTrace.olean",
+      "first_object_sha256": "fe205f0a58ead8d42e79f8e05253824b8e1684da77eb85bea0acb44c6da7ef5e",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 19,
+          "text": "def originalCenter (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :"
+        },
+        {
+          "line": 25,
+          "text": "def cellOrigin (F : JointFamily U g f₀ f₁ u v N) (c : ℝ) :"
+        },
+        {
+          "line": 34,
+          "text": "theorem cellMap_origin (i : Index F c) :"
+        },
+        {
+          "line": 53,
+          "text": "theorem interior_cell_avoids_ends (p : InteriorAt (g:=g) (u:=u) (v:=v) c)"
+        },
+        {
+          "line": 61,
+          "text": "theorem bottom_cell_mem_bottom_iff (p : BottomAt (f₀:=f₀) (u:=u) (v:=v) c)"
+        },
+        {
+          "line": 84,
+          "text": "theorem top_cell_mem_top_iff (p : TopAt (f₁:=f₁) (u:=u) (v:=v) c)"
+        },
+        {
+          "line": 107,
+          "text": "theorem bottom_cell_not_top (p : BottomAt (f₀:=f₀) (u:=u) (v:=v) c)"
+        },
+        {
+          "line": 118,
+          "text": "theorem top_cell_not_bottom (p : TopAt (f₁:=f₁) (u:=u) (v:=v) c)"
+        },
+        {
+          "line": 131,
+          "text": "theorem unionHomeomorph_bottom_trace [T2Space P] (hg : Continuous g) (z : T.adjunction) :"
+        },
+        {
+          "line": 147,
+          "text": "theorem unionHomeomorph_top_trace [T2Space P] (hg : Continuous g) (z : T.adjunction) :"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataEndTrace-003.json",
+      "receipt_sha256": "5a3ed2864ed5e12ab8ef659746ea8f1817646b10b6c7c78e48ef35a255611840",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/all_strata_common_cut_attachment/build/AllStrataEndTrace-003.log",
+      "existing_log_sha256": "6521aec0abbb888231d64688b9ea1fa0d7bac7e507501d6f21e6075db3398e9d"
+    },
+    {
+      "module": "ActualRelativeAllCellAttachment",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/ActualRelativeAllCellAttachment.lean",
+      "source_sha256": "6bddb0c570caa1b24c167d7e20a97a2368cd66cfd978fd85c4afb07dca29f6fb",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/objects/ActualRelativeAllCellAttachment.olean",
+      "first_object_sha256": "48c20cd9a8595b8477be028f4ea6b9419d3cb1afa4192e03a7376d66cf5dba63",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 27,
+          "text": "theorem exists_actual_relative_all_cell_attachment"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/build/ActualRelativeAllCellAttachment-002.json",
+      "receipt_sha256": "f8431f7fb5458129c2402ab07b823363fda68c6420e0a0b659d3effe4b2b6953",
+      "historical_object_sha256": null,
+      "exact_current_object_receipt_match": false,
+      "historical_limits": [
+        "Old successful source receipt has no historical object digest: current first object pinned separately, no historical source-object equality asserted.",
+        "No historical driver-byte hash in old receipt.",
+        "No immutable historical environment snapshot field in old receipt."
+      ],
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/controlled_all_strata_attachment/build/ActualRelativeAllCellAttachment-002.log",
+      "existing_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "TwoCoreRelativeReadTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/TwoCoreRelativeReadTarget.lean",
+      "source_sha256": "09ea9ed90c71ee34e0172b797c1ea07790b4be8c6c0f4d5bf6504a378d2fe7d4",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/objects/TwoCoreRelativeReadTarget.olean",
+      "first_object_sha256": "382b4a10ac4818678126bfb25b590c6f273e1de5e3e4426ca9ccae22c5c6c43c",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "def sourceBoundary : Set (ClosedCell 2) := {u | ‖u.val‖=1}"
+        },
+        {
+          "line": 19,
+          "text": "def targetPoint : Set (OnePoint OpenCore) := {OnePoint.infty}"
+        },
+        {
+          "line": 26,
+          "text": "def sourceCoreIntoCarrier (D : MorseChart 5 2 (by decide) c I g) : C(ClosedCell 2,carrier D) := by"
+        },
+        {
+          "line": 34,
+          "text": "def sourceCoreRead (D : MorseChart 5 2 (by decide) c I g) (hg : Continuous g) :"
+        },
+        {
+          "line": 38,
+          "text": "theorem sourceCoreRead_boundary_maps (D : MorseChart 5 2 (by decide) c I g) (hg : Continuous g) :"
+        },
+        {
+          "line": 46,
+          "text": "def sourceCoreRelativeRead (D : MorseChart 5 2 (by decide) c I g) (hg : Continuous g) :"
+        },
+        {
+          "line": 53,
+          "text": "def sourceCoreRelativeReadIsoTarget : Prop :="
+        },
+        {
+          "line": 59,
+          "text": "def originalSourceCoreRelativeReadIsoTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadTarget-002.json",
+      "receipt_sha256": "5dbbf97309e55b4e606d908ec9c5aaa80df969ea0015f22dcff5c2fa8aac0016",
+      "historical_object_sha256": "382b4a10ac4818678126bfb25b590c6f273e1de5e3e4426ca9ccae22c5c6c43c",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadTarget-002.source.lean.txt",
+      "snapshot_sha256": "09ea9ed90c71ee34e0172b797c1ea07790b4be8c6c0f4d5bf6504a378d2fe7d4",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadTarget-002.log",
+      "existing_log_sha256": "9bd69007a7833c77f05844b0b9048e1647d549ab404b4d5369e6f84183bc45fb"
+    },
+    {
+      "module": "SourceReadLocalizer",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/SourceReadLocalizer.lean",
+      "source_sha256": "e904ee1f1b82530b9f10fa7248d9e62a3dab49125f3a2958c19cc1750119b743",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/objects/SourceReadLocalizer.olean",
+      "first_object_sha256": "92cfc3abe29316233143f68de59a43d996e3b6b50ecd48bedcaa69aa8387bab3",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "theorem sourceBoundary_subset_punctured : sourceBoundary⊆sourcePuncturedDisk := by"
+        },
+        {
+          "line": 29,
+          "text": "def sourceLocalization : integralRelativeHomology 2 sourceBoundary →ₗ[ℤ]"
+        },
+        {
+          "line": 35,
+          "text": "theorem sourceLocalization_bijective : Bijective sourceLocalization := by"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/SourceReadLocalizer-002.json",
+      "receipt_sha256": "c542447a7fc2b2930fe071aafc2ca4458621ed006ed8f99a8cb29ba044f0d02d",
+      "historical_object_sha256": "92cfc3abe29316233143f68de59a43d996e3b6b50ecd48bedcaa69aa8387bab3",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/SourceReadLocalizer-002.source.lean.txt",
+      "snapshot_sha256": "e904ee1f1b82530b9f10fa7248d9e62a3dab49125f3a2958c19cc1750119b743",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/SourceReadLocalizer-002.log",
+      "existing_log_sha256": "87d132f027afcd9b26a45b9e617908d1309a17c1c926bddf4654e8b39312c9a9"
+    },
+    {
+      "module": "TargetReadLocalizer",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/TargetReadLocalizer.lean",
+      "source_sha256": "4db1651b4ca0b39f4c757731279e84d64456a293c954f3d2ca3e741b9d9c24d4",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/objects/TargetReadLocalizer.olean",
+      "first_object_sha256": "3434676f4f41113b4517d73902fd9b832d35b6ed99fc40aefbb20def69d5484b",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 14,
+          "text": "def readOrigin : OpenCore := ⟨0,by simp [OpenCore]⟩"
+        },
+        {
+          "line": 15,
+          "text": "def targetPunctured : Set (OnePoint OpenCore) := {(readOrigin : OnePoint OpenCore)}ᶜ"
+        },
+        {
+          "line": 17,
+          "text": "def openCoreNormalHomeomorph : OpenCore ≃ₜ NormalBall 1 :="
+        },
+        {
+          "line": 23,
+          "text": "def targetSphereHomeomorph : OnePoint OpenCore ≃ₜ CleanSphereArcs.SphereTwo :="
+        },
+        {
+          "line": 26,
+          "text": "theorem targetPoint_contractible : ContractibleSpace targetPoint := by"
+        },
+        {
+          "line": 33,
+          "text": "def targetPunctureHomeomorph : targetPunctured ≃ₜ"
+        },
+        {
+          "line": 40,
+          "text": "theorem targetPunctured_contractible : ContractibleSpace targetPunctured := by"
+        },
+        {
+          "line": 44,
+          "text": "theorem targetPoint_subset_punctured : targetPoint⊆targetPunctured := by"
+        },
+        {
+          "line": 52,
+          "text": "def targetLocalization : integralRelativeHomology 2 targetPoint →ₗ[ℤ]"
+        },
+        {
+          "line": 58,
+          "text": "theorem targetLocalization_bijective : Bijective targetLocalization := by"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TargetReadLocalizer-003.json",
+      "receipt_sha256": "d1c6218252c0f25a830a7b79483c120dc25a9b0033ea62649a89f96d6ce081d7",
+      "historical_object_sha256": "3434676f4f41113b4517d73902fd9b832d35b6ed99fc40aefbb20def69d5484b",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TargetReadLocalizer-003.source.lean.txt",
+      "snapshot_sha256": "4db1651b4ca0b39f4c757731279e84d64456a293c954f3d2ca3e741b9d9c24d4",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TargetReadLocalizer-003.log",
+      "existing_log_sha256": "802780d714f2476cafea33f8e8b996dce8949be3faa2e72149e8257e7eafbd36"
+    },
+    {
+      "module": "TwoCoreRelativeReadCore",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/source/TwoCoreRelativeReadCore.lean",
+      "source_sha256": "03e44b45e8b26893cf86f34fc06ae37b1786e405c24b3d44f29ce744716cdd30",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/objects/TwoCoreRelativeReadCore.olean",
+      "first_object_sha256": "a5aaf2e3366fb317a505e2666c6f319a7f162aed11a1851fd57d116d4aa00264",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "theorem sourceRead_localization_square (D : MorseChart 5 2 (by decide) c I g)"
+        },
+        {
+          "line": 28,
+          "text": "theorem sourceCoreRelativeRead_bijective (D : MorseChart 5 2 (by decide) c I g)"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadCore-002.json",
+      "receipt_sha256": "83c47deb90f3f5bbb8ba887d3839b8a38999db3c683802d66ad03a0d5c7e8946",
+      "historical_object_sha256": "a5aaf2e3366fb317a505e2666c6f319a7f162aed11a1851fd57d116d4aa00264",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadCore-002.source.lean.txt",
+      "snapshot_sha256": "03e44b45e8b26893cf86f34fc06ae37b1786e405c24b3d44f29ce744716cdd30",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_core_relative_read/build/TwoCoreRelativeReadCore-002.log",
+      "existing_log_sha256": "07556995ea8d8ef0129ab830de24d77b91f9525f619d6657029249233a20330a"
+    },
+    {
+      "module": "SelectedCellCollapseTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/source/SelectedCellCollapseTarget.lean",
+      "source_sha256": "3e18a4381aa37e146f0765782c8bc96decca2458de744b377831b5f602d08507",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/objects/SelectedCellCollapseTarget.olean",
+      "first_object_sha256": "85edb0918c3d86ee011c72d63b00d3cbe46a97f1ece7166f36efc449410dafbb",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 16,
+          "text": "def closedDiskRead (u : ClosedCell 2) : OnePoint OpenCore :="
+        },
+        {
+          "line": 27,
+          "text": "def handleIndexHomeomorph (k : ℕ) (h : k=2) :"
+        },
+        {
+          "line": 32,
+          "text": "def selectedCellParameters (F : JointFamily U g f₀ f₁ u v N)"
+        },
+        {
+          "line": 38,
+          "text": "def selectedPoint (T : CutFamily F c ε)"
+        },
+        {
+          "line": 44,
+          "text": "def discardedStrata (T : CutFamily F c ε)"
+        },
+        {
+          "line": 49,
+          "text": "def selectedCellCollapseProperty (T : CutFamily F c ε)"
+        },
+        {
+          "line": 61,
+          "text": "def selectedCellCollapseTarget : Prop :="
+        },
+        {
+          "line": 71,
+          "text": "def originalSelectedCellCollapseTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedCellCollapseTarget-002.json",
+      "receipt_sha256": "0220a01de5fed599ec60013e679a4d9e982a6b5643fdd54603a6f68802fcf6de",
+      "historical_object_sha256": "85edb0918c3d86ee011c72d63b00d3cbe46a97f1ece7166f36efc449410dafbb",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedCellCollapseTarget-002.source.lean.txt",
+      "snapshot_sha256": "3e18a4381aa37e146f0765782c8bc96decca2458de744b377831b5f602d08507",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedCellCollapseTarget-002.log",
+      "existing_log_sha256": "6c8ed34fd2c9b727c84d0183cc3a1ece6a9360c9924bc057dbb2e839d9e538fe"
+    },
+    {
+      "module": "SelectedAdjunctionRead",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/source/SelectedAdjunctionRead.lean",
+      "source_sha256": "65be4743ce7f785f46e8d6a054e3d190a943d8cc62a060e2c36afc650a88001b",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/objects/SelectedAdjunctionRead.olean",
+      "first_object_sha256": "64ea22a522c6ad36ca0c807b24417c3fa3362c12d556557e0baed682146fab94",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "def selectedAdjunctionOpen (T : CutFamily F c ε)"
+        },
+        {
+          "line": 25,
+          "text": "def physicalAdjunctionOpenHomeomorph (T : CutFamily F c ε)"
+        },
+        {
+          "line": 33,
+          "text": "def actualSelectedAdjunctionChart (T : CutFamily F c ε)"
+        },
+        {
+          "line": 38,
+          "text": "theorem selectedAdjunctionOpen_set (T : CutFamily F c ε)"
+        },
+        {
+          "line": 45,
+          "text": "theorem actualSelectedAdjunctionChart_value (T : CutFamily F c ε)"
+        },
+        {
+          "line": 57,
+          "text": "def selectedAdjunctionRead (T : CutFamily F c ε)"
+        },
+        {
+          "line": 64,
+          "text": "theorem selectedAdjunctionRead_infty_iff (T : CutFamily F c ε)"
+        },
+        {
+          "line": 74,
+          "text": "theorem selectedAdjunctionRead_interior (T : CutFamily F c ε)"
+        },
+        {
+          "line": 81,
+          "text": "theorem selectedAdjunctionRead_closed_cell (T : CutFamily F c ε)"
+        },
+        {
+          "line": 97,
+          "text": "theorem selectedAdjunctionRead_fibre (T : CutFamily F c ε)"
+        },
+        {
+          "line": 118,
+          "text": "theorem selectedCellCollapseProperty_holds (T : CutFamily F c ε)"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedAdjunctionRead-002.json",
+      "receipt_sha256": "e9f95427075d928aeceba4cfb78335d8d84257cdab7bd44d8b8daedbfa32d836",
+      "historical_object_sha256": "64ea22a522c6ad36ca0c807b24417c3fa3362c12d556557e0baed682146fab94",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedAdjunctionRead-002.source.lean.txt",
+      "snapshot_sha256": "65be4743ce7f785f46e8d6a054e3d190a943d8cc62a060e2c36afc650a88001b",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_selected_cell_collapse/build/SelectedAdjunctionRead-002.log",
+      "existing_log_sha256": "cb0ad95ac6f0c188850383d9a6297b4a37975cfc1ac6d128a1b6daedf41ee695"
+    },
+    {
+      "module": "UpperSelectedReadTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/source/UpperSelectedReadTarget.lean",
+      "source_sha256": "49109f88d8c664a3ae40a2ae156da7bf325dfa0640fd085422e592b776adce8e",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/objects/UpperSelectedReadTarget.olean",
+      "first_object_sha256": "f42528ed2a9c2769ec7efd6a09244289b63239280be34fb51d3e549f78ff90de",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 23,
+          "text": "def upperDiscarded (T : CutFamily F c ε)"
+        },
+        {
+          "line": 29,
+          "text": "def upperSelectedPoint (T : CutFamily F c ε)"
+        },
+        {
+          "line": 37,
+          "text": "def upperSelectedReadSpecification (T : CutFamily F c ε)"
+        },
+        {
+          "line": 52,
+          "text": "def upperSelectedReadTarget : Prop :="
+        },
+        {
+          "line": 64,
+          "text": "def lowerBandRegularity (F : JointFamily U g f₀ f₁ u v N) {ρ : ℝ}"
+        },
+        {
+          "line": 72,
+          "text": "def originalUpperSelectedReadTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/build/UpperSelectedReadTarget-002.json",
+      "receipt_sha256": "3eb067b2e87925acc3261a16c3ba627b1629bbe2194e3c87245a040ac24a4c73",
+      "historical_object_sha256": "f42528ed2a9c2769ec7efd6a09244289b63239280be34fb51d3e549f78ff90de",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/build/UpperSelectedReadTarget-002.source.lean.txt",
+      "snapshot_sha256": "49109f88d8c664a3ae40a2ae156da7bf325dfa0640fd085422e592b776adce8e",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_upper_selected_read/build/UpperSelectedReadTarget-002.log",
+      "existing_log_sha256": "9d80b008111d2b30b118160fa51b3cfd8430559490e619359cf4079e7755c9ad"
+    },
+    {
+      "module": "CommonDeepPairTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/CommonDeepPairTarget.lean",
+      "source_sha256": "d829954300a37ba4b2a15653f308bad2a519b6577b17cf102a30fc842ddea762",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/objects/CommonDeepPairTarget.olean",
+      "first_object_sha256": "5e278e22eb059cb990ce4ae831fd8897e486e9731189c8d42c73df443d419bbb",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 22,
+          "text": "def upperCarrier (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ) :="
+        },
+        {
+          "line": 25,
+          "text": "def deepCut (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ) :"
+        },
+        {
+          "line": 28,
+          "text": "def literalLowerCut (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ) :"
+        },
+        {
+          "line": 31,
+          "text": "def transportedLowerCut (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)"
+        },
+        {
+          "line": 35,
+          "text": "theorem deepToLiteral (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ) :"
+        },
+        {
+          "line": 43,
+          "text": "def deepLiteralComparison (n : ℕ) (F : JointFamily U g f₀ f₁ u v N)"
+        },
+        {
+          "line": 49,
+          "text": "def deepTransportedComparison (n : ℕ) (F : JointFamily U g f₀ f₁ u v N)"
+        },
+        {
+          "line": 56,
+          "text": "def commonDeepPairProperty (F : JointFamily U g f₀ f₁ u v N)"
+        },
+        {
+          "line": 62,
+          "text": "def commonDeepPairTarget : Prop :="
+        },
+        {
+          "line": 79,
+          "text": "def originalCommonDeepPairTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/CommonDeepPairTarget-004.json",
+      "receipt_sha256": "71f3ba3954d8235763ab6ef1a38521d5ad80434ebd8d8ea8f8e5be044c6c956d",
+      "historical_object_sha256": "5e278e22eb059cb990ce4ae831fd8897e486e9731189c8d42c73df443d419bbb",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/CommonDeepPairTarget-004.source.lean.txt",
+      "snapshot_sha256": "d829954300a37ba4b2a15653f308bad2a519b6577b17cf102a30fc842ddea762",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/CommonDeepPairTarget-004.log",
+      "existing_log_sha256": "76bd1194ff487f2e04184714815a2231f7e5af5b526b2a8c4702ee162b0d249a"
+    },
+    {
+      "module": "ActualLowerTransportHomeomorph",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/source/ActualLowerTransportHomeomorph.lean",
+      "source_sha256": "d79f182c35be3f0b125ec6c7a53d3f92d2bd0a187e8c57a1a359dea6cc4d1fef",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/objects/ActualLowerTransportHomeomorph.olean",
+      "first_object_sha256": "605a4cfc69e8c4ddfe3b9044e8a263e2ff92550994a22b2e07ce22b3bf7a78d5",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 22,
+          "text": "def literalLowerToCut (F : JointFamily U g f₀ f₁ u v N)"
+        },
+        {
+          "line": 54,
+          "text": "def actualLowerTransport [T2Space P]"
+        },
+        {
+          "line": 91,
+          "text": "theorem actualLowerTransport_value [T2Space P]"
+        },
+        {
+          "line": 98,
+          "text": "theorem actualLowerTransport_fixed_deep [T2Space P]"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/ActualLowerTransportHomeomorph-001.json",
+      "receipt_sha256": "5fe4f6c16f213010987f97e211399c0685856c4d110cfbdec86a779f5f9d9614",
+      "historical_object_sha256": "605a4cfc69e8c4ddfe3b9044e8a263e2ff92550994a22b2e07ce22b3bf7a78d5",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/ActualLowerTransportHomeomorph-001.source.lean.txt",
+      "snapshot_sha256": "d79f182c35be3f0b125ec6c7a53d3f92d2bd0a187e8c57a1a359dea6cc4d1fef",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_common_deep_pair_homology/build/ActualLowerTransportHomeomorph-001.log",
+      "existing_log_sha256": "ee5448b4431a61d5cdc6ee7bf0bd65ba9b2f799447688f4e0d8e0173815b168b"
+    },
+    {
+      "module": "CellularReadNormalizationTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/CellularReadNormalizationTarget.lean",
+      "source_sha256": "e1fba571c638bcdec10178b980658a1b975c19eec9184a833b877b5e782f5db2",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/CellularReadNormalizationTarget.olean",
+      "first_object_sha256": "1ceb3d3221779f20ef3ef5044e53540c2f3d3fb43cc4f74f30f3a44012b98677",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 24,
+          "text": "structure ReadGeometry (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)"
+        },
+        {
+          "line": 35,
+          "text": "def literalTransportEquiv [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]"
+        },
+        {
+          "line": 49,
+          "text": "structure MarkedSourceCore (F : JointFamily U g f₀ f₁ u v N) (A : JointRoundings F c ρ)"
+        },
+        {
+          "line": 56,
+          "text": "def sourceCoreOnLiteral [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]"
+        },
+        {
+          "line": 66,
+          "text": "def readOnLiteral [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]"
+        },
+        {
+          "line": 78,
+          "text": "def normalizedReadFamilyProperty [IsManifold 𝓘(ℝ,Euclidean4) ∞ P] [T2Space P]"
+        },
+        {
+          "line": 92,
+          "text": "def normalizedReadFamilyTarget : Prop :="
+        },
+        {
+          "line": 103,
+          "text": "def originalNormalizedReadFamilyTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/CellularReadNormalizationTarget-001.json",
+      "receipt_sha256": "87339a050d6416b63887292eb9c74f3652b072dc44d08eb0d5cae4d19530e7e9",
+      "historical_object_sha256": "1ceb3d3221779f20ef3ef5044e53540c2f3d3fb43cc4f74f30f3a44012b98677",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/CellularReadNormalizationTarget-001.source.lean.txt",
+      "snapshot_sha256": "e1fba571c638bcdec10178b980658a1b975c19eec9184a833b877b5e782f5db2",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/CellularReadNormalizationTarget-001.log",
+      "existing_log_sha256": "181d6d5f3450a15a16d39755e8e9bc2572da587d7009ab389ecdf9f026d7d936"
+    },
+    {
+      "module": "ActualMarkedSourceCore",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualMarkedSourceCore.lean",
+      "source_sha256": "b1e387132af0fd914b87d17fc94c833fd25747db54448d70f71ff87503dd045a",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/ActualMarkedSourceCore.olean",
+      "first_object_sha256": "9a52a4e69e61b0390c8d2c538c1732bf7135e0e12480eb5159b0782c4c9b97fd",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 26,
+          "text": "def actualSourceCoreMap [T2Space P]"
+        },
+        {
+          "line": 39,
+          "text": "theorem actualSourceCoreMap_point_formula [T2Space P]"
+        },
+        {
+          "line": 50,
+          "text": "theorem actualSourceCoreMap_boundary_maps [T2Space P]"
+        },
+        {
+          "line": 68,
+          "text": "def actualMarkedSourceCore [T2Space P]"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualMarkedSourceCore-002.json",
+      "receipt_sha256": "8100996a825c8446767d1dca1315c4045f085d33a57d99ec33b52a5f677ca269",
+      "historical_object_sha256": "9a52a4e69e61b0390c8d2c538c1732bf7135e0e12480eb5159b0782c4c9b97fd",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualMarkedSourceCore-002.source.lean.txt",
+      "snapshot_sha256": "b1e387132af0fd914b87d17fc94c833fd25747db54448d70f71ff87503dd045a",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualMarkedSourceCore-002.log",
+      "existing_log_sha256": "a038222f861a998c4105e3cd5c32b99c6b079dc39de1c833cf367b0a962d21d9"
+    },
+    {
+      "module": "ActualReadMaps",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualReadMaps.lean",
+      "source_sha256": "f9aa3892f62cebfc1e6d607ea11a51af56c02993892a3d975e9f4a97fbc47b8e",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/ActualReadMaps.olean",
+      "first_object_sha256": "5bf3ccb405b73786052999d5f879724336ff8de0c0eca4d42d2a0f83a172c19a",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "theorem actualReadMapsTo [T2Space P]"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualReadMaps-001.json",
+      "receipt_sha256": "5e0264a33885f610b44463ad4e7f8935378abcc8135086b6af8fb38c64c78c5f",
+      "historical_object_sha256": "5bf3ccb405b73786052999d5f879724336ff8de0c0eca4d42d2a0f83a172c19a",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualReadMaps-001.source.lean.txt",
+      "snapshot_sha256": "f9aa3892f62cebfc1e6d607ea11a51af56c02993892a3d975e9f4a97fbc47b8e",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualReadMaps-001.log",
+      "existing_log_sha256": "608f9bed5fd97859a3d9c37650228784ebb198a806bb863f76b30d2732e91249"
+    },
+    {
+      "module": "ActualSameCoreRead",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualSameCoreRead.lean",
+      "source_sha256": "4756480d2585f998db0b66c90fd71f679b0615441ce3754e159493700b148191",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/ActualSameCoreRead.olean",
+      "first_object_sha256": "a44412fff01e215b9b0f76db5b5d39cb1301c2ec0db3d98b0ee67c9910a96cbd",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 78,
+          "text": "theorem actualSameCoreRead_bijective [T2Space P]"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualSameCoreRead-002.json",
+      "receipt_sha256": "51a87204a87789bf8c40dfe447ccace72234239d4b3c19c63b5ce822f192955e",
+      "historical_object_sha256": "a44412fff01e215b9b0f76db5b5d39cb1301c2ec0db3d98b0ee67c9910a96cbd",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualSameCoreRead-002.source.lean.txt",
+      "snapshot_sha256": "4756480d2585f998db0b66c90fd71f679b0615441ce3754e159493700b148191",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualSameCoreRead-002.log",
+      "existing_log_sha256": "5f00c08938f87859a72c970b568516566e45dc80ea1b7775833a3bad3e9bc60f"
+    },
+    {
+      "module": "ActualCrossCellRead",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/ActualCrossCellRead.lean",
+      "source_sha256": "c1c6c07c91d61e3a5e2f7861e86bd5620bfd44711fbae437c40edab160517cb8",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/ActualCrossCellRead.olean",
+      "first_object_sha256": "b0c4e0959d9ce8b6818a65ee7431f7870d22d2c9d8ad0392100abc1fa61ce27c",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "theorem differentCore_read_infty [T2Space P]"
+        },
+        {
+          "line": 35,
+          "text": "theorem differentCore_transport_pair_zero [T2Space P]"
+        },
+        {
+          "line": 53,
+          "text": "theorem literal_read_core_composition"
+        },
+        {
+          "line": 75,
+          "text": "theorem differentCore_literal_pair_zero"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualCrossCellRead-002.json",
+      "receipt_sha256": "c5eb69ec5443b2168209656f2a89bceb08ba5af0676ca14d0bc53ad6e27bb410",
+      "historical_object_sha256": "b0c4e0959d9ce8b6818a65ee7431f7870d22d2c9d8ad0392100abc1fa61ce27c",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualCrossCellRead-002.source.lean.txt",
+      "snapshot_sha256": "c1c6c07c91d61e3a5e2f7861e86bd5620bfd44711fbae437c40edab160517cb8",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/ActualCrossCellRead-002.log",
+      "existing_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "module": "OriginalCellularReadNormalizationMain",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/source/OriginalCellularReadNormalizationMain.lean",
+      "source_sha256": "7743631c0786fd496867df8adf9a76b4141aa2e640505b692cb9ee95bb0583ca",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/objects/OriginalCellularReadNormalizationMain.olean",
+      "first_object_sha256": "cd86a1a0c96118a75624bebaa76b98a2fc8f58afc6f587caa3290084697234f3",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 19,
+          "text": "theorem actual_normalized_read_family : normalizedReadFamilyTarget := by"
+        },
+        {
+          "line": 34,
+          "text": "theorem actual_original_normalized_read_family : originalNormalizedReadFamilyTarget := by"
+        },
+        {
+          "line": 44,
+          "text": "theorem actual_normalized_read_family_literal :"
+        },
+        {
+          "line": 54,
+          "text": "theorem actual_original_normalized_read_family_literal :"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/OriginalCellularReadNormalizationMain-001.json",
+      "receipt_sha256": "2017011d915c8699e71ec7a2cc2a322d5dd7f07821ebabec7e9613d7886db488",
+      "historical_object_sha256": "cd86a1a0c96118a75624bebaa76b98a2fc8f58afc6f587caa3290084697234f3",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/OriginalCellularReadNormalizationMain-001.source.lean.txt",
+      "snapshot_sha256": "7743631c0786fd496867df8adf9a76b4141aa2e640505b692cb9ee95bb0583ca",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_cellular_read_normalization/build/OriginalCellularReadNormalizationMain-001.log",
+      "existing_log_sha256": "83f86abef521277629e5a44c354e91663182c273de2a4e6565f50a41aa39a8f5"
+    },
+    {
+      "module": "AdjacentStageWitness",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/AdjacentStageWitness.lean",
+      "source_sha256": "6f8dc022996856379d6394de67ee9e2222e3e973b0d7c955cdcc3556cbf7b10b",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/objects/AdjacentStageWitness.olean",
+      "first_object_sha256": "67ddeafc04ffaf6e2377ad11ecff7151a2a4b62d82d57bfb82e82643f239431b",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 37,
+          "text": "def StageFacts (F : JointFamily U g f₀ f₁ u v N) (c η : ℝ)"
+        },
+        {
+          "line": 105,
+          "text": "structure StageWitness (F : JointFamily U g f₀ f₁ u v N) (c η : ℝ)"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/AdjacentStageWitness-003.json",
+      "receipt_sha256": "0df99ab122809f7bfb11d650131e50e0ec86f4fd489ee7b04ec8783f15430b11",
+      "historical_object_sha256": "67ddeafc04ffaf6e2377ad11ecff7151a2a4b62d82d57bfb82e82643f239431b",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/AdjacentStageWitness-003.source.lean.txt",
+      "snapshot_sha256": "6f8dc022996856379d6394de67ee9e2222e3e973b0d7c955cdcc3556cbf7b10b",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/AdjacentStageWitness-003.log",
+      "existing_log_sha256": "592461edd54cd966c32a91460c1c2693633c2c78fea7bad50a6adf768832fd57"
+    },
+    {
+      "module": "OriginalAdjacentStageReadCore",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageReadCore.lean",
+      "source_sha256": "9221d31eaf2c530dd6672fe4738dde1147995bdad1b5b0a2eb2b653f88638ab9",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/objects/OriginalAdjacentStageReadCore.olean",
+      "first_object_sha256": "2f220f9ff5622e48fd37c8f0cf79c5b5a65955f5cd1a5c9f0488817ae7fabd31",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 39,
+          "text": "theorem exists_stage_witness"
+        },
+        {
+          "line": 57,
+          "text": "theorem stage_witness_rho_le {F : JointFamily U g f₀ f₁ u v N} {c η : ℝ}"
+        },
+        {
+          "line": 62,
+          "text": "theorem stage_witness_chosen_read {F : JointFamily U g f₀ f₁ u v N} {c η : ℝ}"
+        },
+        {
+          "line": 73,
+          "text": "theorem originalAdjacentStageReadTarget_holds : originalAdjacentStageReadTarget := by"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageReadCore-004.json",
+      "receipt_sha256": "36d5468a1c730ad57780188f00a42002fa968c9b4b02c2180f42fb72c39e6989",
+      "historical_object_sha256": "2f220f9ff5622e48fd37c8f0cf79c5b5a65955f5cd1a5c9f0488817ae7fabd31",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageReadCore-004.source.lean.txt",
+      "snapshot_sha256": "9221d31eaf2c530dd6672fe4738dde1147995bdad1b5b0a2eb2b653f88638ab9",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageReadCore-004.log",
+      "existing_log_sha256": "8e65bb09268f871230d38c39de6de245c665ceb4d3144b2d088a19b35c7baf52"
+    },
+    {
+      "module": "OriginalAdjacentStageClassReadTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadTarget.lean",
+      "source_sha256": "0c5d1637a4d6bf3799da95e1ee10d8fc1834a72ef2adbfb66825ba9825374513",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/objects/OriginalAdjacentStageClassReadTarget.olean",
+      "first_object_sha256": "2d485bea31f6102312539a53671292c97584842ccff580f63422cbb36f04ad9b",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 42,
+          "text": "def nativeThreeWorkingReadProperty"
+        },
+        {
+          "line": 120,
+          "text": "def adjacentStageClassReadProperty"
+        },
+        {
+          "line": 154,
+          "text": "def originalAdjacentStageClassReadTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageClassReadTarget-002.json",
+      "receipt_sha256": "7a58a3705f85f9e0346ac28e216db355a81788f74bd7ac46822c4a0cf90bb517",
+      "historical_object_sha256": "2d485bea31f6102312539a53671292c97584842ccff580f63422cbb36f04ad9b",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageClassReadTarget-002.source.lean.txt",
+      "snapshot_sha256": "0c5d1637a4d6bf3799da95e1ee10d8fc1834a72ef2adbfb66825ba9825374513",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/build/OriginalAdjacentStageClassReadTarget-002.log",
+      "existing_log_sha256": "3a5046c65ab39f64e83b29357591b5f829f9a51701dfcfd5db8e279844594718"
+    },
+    {
+      "module": "RefinedAdjacentCountBandCore",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/source/RefinedAdjacentCountBandCore.lean",
+      "source_sha256": "135818a7a938b384b810d7f0dbd717dd3e17e324e4c736a57890578512cdc647",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/objects/RefinedAdjacentCountBandCore.olean",
+      "first_object_sha256": "88732be24a82e548b98c44290756e46f42bf55a431434998e900a3781d167366",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 25,
+          "text": "theorem refinedAdjacentCountBandTarget_holds : refinedAdjacentCountBandTarget := by"
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/build/RefinedAdjacentCountBandCore-002.json",
+      "receipt_sha256": "01d0e0666e9cb4c1b17a4ff5b3785fa2460645e91287934eb4e905482522b4da",
+      "historical_object_sha256": "88732be24a82e548b98c44290756e46f42bf55a431434998e900a3781d167366",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/build/RefinedAdjacentCountBandCore-002.source.lean.txt",
+      "snapshot_sha256": "135818a7a938b384b810d7f0dbd717dd3e17e324e4c736a57890578512cdc647",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_refined_adjacent_count_band/build/RefinedAdjacentCountBandCore-002.log",
+      "existing_log_sha256": "247275aa1fb70224ddd2fb5ef0578354b73d7aabc2d37410370eb0efd222707c"
+    },
+    {
+      "module": "ThreeCoreConnectingTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/source/ThreeCoreConnectingTarget.lean",
+      "source_sha256": "d725a8c3107258f712e08041d29dffa8dfc6975e091ab0a6ee2f7a24a768008b",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/objects/ThreeCoreConnectingTarget.olean",
+      "first_object_sha256": "40e169210f87f628e32a7f814a0cee5fe106bb8e59aa8ca684ccb38df35c18f1",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 33,
+          "text": "def transportedCutLower (F : JointFamily U g f₀ f₁ u v N) (T : CutFamily F c ε)"
+        },
+        {
+          "line": 41,
+          "text": "def threeCoreConnectingProperty [T2Space P]"
+        },
+        {
+          "line": 63,
+          "text": "def threeCoreConnectingTarget : Prop :="
+        },
+        {
+          "line": 76,
+          "text": "def originalThreeCoreConnectingTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/build/ThreeCoreConnectingTarget-002.json",
+      "receipt_sha256": "269b625ca8dce3907447a76da5b5f74060c078e748fa3a5e9a44807d1a1c381b",
+      "historical_object_sha256": "40e169210f87f628e32a7f814a0cee5fe106bb8e59aa8ca684ccb38df35c18f1",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/build/ThreeCoreConnectingTarget-002.source.lean.txt",
+      "snapshot_sha256": "d725a8c3107258f712e08041d29dffa8dfc6975e091ab0a6ee2f7a24a768008b",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_three_core_connecting/build/ThreeCoreConnectingTarget-002.log",
+      "existing_log_sha256": "910f3a993189fb7dfaf5e2d475c777c9f0c0f1f6f76bc0fbe252c0815fa29070"
+    },
+    {
+      "module": "SameBandReadExtensionTarget",
+      "primary_source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/source/SameBandReadExtensionTarget.lean",
+      "source_sha256": "59c9201012020ec95752c769240090608ec0137db3990b9d5a0f110c2c13ce8c",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/objects/SameBandReadExtensionTarget.olean",
+      "first_object_sha256": "0ba50be87c027a64560a6ab86707bcf3a99fa088036348a89102bfaf954ba5c3",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 27,
+          "text": "def bandDeepSubset (level d : ℝ) : Set (SublevelSpace g level) :="
+        },
+        {
+          "line": 33,
+          "text": "def sameBandRetractionSpecification"
+        },
+        {
+          "line": 65,
+          "text": "def sameBandSublevelRetractionTarget : Prop :="
+        },
+        {
+          "line": 79,
+          "text": "def sameBandReadExtensionProperty"
+        },
+        {
+          "line": 110,
+          "text": "def sameBandReadExtensionTarget : Prop :="
+        }
+      ],
+      "existing_receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/build/SameBandReadExtensionTarget-001.json",
+      "receipt_sha256": "26fab2cd7846b78042fa9ff1ae3e45a3d84fa672c6e57c9fda8e762f3a2a0c98",
+      "historical_object_sha256": "0ba50be87c027a64560a6ab86707bcf3a99fa088036348a89102bfaf954ba5c3",
+      "exact_current_object_receipt_match": true,
+      "historical_limits": [],
+      "snapshot": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/build/SameBandReadExtensionTarget-001.source.lean.txt",
+      "snapshot_sha256": "59c9201012020ec95752c769240090608ec0137db3990b9d5a0f110c2c13ce8c",
+      "snapshot_matches_current_primary": true,
+      "existing_log": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_band_read_extension/build/SameBandReadExtensionTarget-001.log",
+      "existing_log_sha256": "9c8a99114716ab3d4bdc3d0020f4bf8796ddab4e16ec86cf578bba7e3c9bb684"
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMaps",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMaps.lean",
+      "source_sha256": "d8b0cb7aaaa18bef19f6cd299aee048406bf2b6cdf1966c574ad25e4818c8712",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMaps.olean",
+      "first_object_sha256": "e6a631205e975e6d337895c0350349d7e2595b26bf3462afd2bb0b294de1c5d2",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "theorem integralSingularChainMap_comp (f : C(X, Y)) (g : C(Y, Z)) :"
+        },
+        {
+          "line": 24,
+          "text": "def singularPairRestriction (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : Set.MapsTo f A B) : C(A, B) :="
+        },
+        {
+          "line": 28,
+          "text": "theorem integralSingularChainMap_pair_square (f : C(X, Y))"
+        },
+        {
+          "line": 37,
+          "text": "def integralRelativeChainMap (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : Set.MapsTo f A B) :"
+        },
+        {
+          "line": 43,
+          "text": "def integralRelativeSequenceMap (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : Set.MapsTo f A B) :"
+        },
+        {
+          "line": 52,
+          "text": "def integralRelativeHomologyMap (n : ℕ) (f : C(X, Y))"
+        },
+        {
+          "line": 58,
+          "text": "theorem integralAbsoluteToRelative_natural (n : ℕ) (f : C(X, Y))"
+        },
+        {
+          "line": 69,
+          "text": "theorem integralRelativeConnecting_natural (n : ℕ) (f : C(X, Y))"
+        },
+        {
+          "line": 79,
+          "text": "theorem integralRelativeHomologyMap_eq_of_restriction_homotopic (n : ℕ)"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeFunctoriality",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeFunctoriality.lean",
+      "source_sha256": "edc35ad457dd599539cac2e32a12e47765be569f92938cee50d963c0b800c61b",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeFunctoriality.olean",
+      "first_object_sha256": "c7f5089e724b649cc26ec288f20dbfaf226eddbb44f50465ef553d00918ee222",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "theorem integralRelativeChainMap_π (f : C(X, Y)) {A : Set X} {B : Set Y} (hf : MapsTo f A B) :"
+        },
+        {
+          "line": 25,
+          "text": "theorem integralRelativeChainMap_id (A : Set X) :"
+        },
+        {
+          "line": 33,
+          "text": "theorem integralRelativeChainMap_eq_id (f : C(X, X)) (A : Set X)"
+        },
+        {
+          "line": 41,
+          "text": "theorem integralRelativeChainMap_comp (f : C(X, Y)) (g : C(Y, Z))"
+        },
+        {
+          "line": 50,
+          "text": "theorem integralRelativeHomologyMap_id (n : ℕ) (A : Set X) :"
+        },
+        {
+          "line": 57,
+          "text": "theorem integralRelativeHomologyMap_comp (n : ℕ) (f : C(X, Y)) (g : C(Y, Z))"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeHomeomorphism",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeHomeomorphism.lean",
+      "source_sha256": "81ad5c8ff703b837b0f9c6adcd2f26b7f4308c736df9ee8fc898c1c2c11b0b8c",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeHomeomorphism.olean",
+      "first_object_sha256": "b027a8349afb2452bd5f247c93c619e22cb8609cbf7bd82876ae2e18004ff83e",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "def integralRelativeChainHomeomorphIso (e : X ≃ₜ Y) (A : Set X) (B : Set Y)"
+        },
+        {
+          "line": 40,
+          "text": "def integralRelativeHomologyHomeomorphIso (n : ℕ) (e : X ≃ₜ Y) (A : Set X) (B : Set Y)"
+        },
+        {
+          "line": 46,
+          "text": "theorem integralRelativeHomologyHomeomorphIso_hom (n : ℕ) (e : X ≃ₜ Y) (A : Set X) (B : Set Y)"
+        },
+        {
+          "line": 53,
+          "text": "def integralLocalHomologyHomeomorphIso (n : ℕ) (e : X ≃ₜ Y) (x : X) :"
+        },
+        {
+          "line": 70,
+          "text": "theorem integralLocalHomologyHomeomorphIso_trans (n : ℕ) (e : X ≃ₜ Y)"
+        },
+        {
+          "line": 84,
+          "text": "theorem integralLocalHomologyNeighborhoodIso_hom [T1Space X] (n : ℕ)"
+        },
+        {
+          "line": 90,
+          "text": "theorem integralLocalHomologyNeighborhoodIso_map [T1Space X] [T1Space Y]"
+        },
+        {
+          "line": 109,
+          "text": "theorem integralLocalHomologyNeighborhoodIso_natural [T1Space X] [T1Space Y]"
+        },
+        {
+          "line": 130,
+          "text": "theorem integralLocalHomologyNeighborhoodIso_comp [T1Space X] (n : ℕ)"
+        },
+        {
+          "line": 146,
+          "text": "theorem integralRelativeHomologyMap_eq_of_eqOn_neighborhood [T1Space X]"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeComparison",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeComparison.lean",
+      "source_sha256": "8514858a2a0d2f3c4c72d7301580c34a9f6d237ef89880c44f60908f70786ed5",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeComparison.olean",
+      "first_object_sha256": "b38f683b27c92dafe29795e4590ab25b6ce7100d79f1954e8af3183f0f2e7059",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 10,
+          "text": "theorem integralRelativeHomologyMap_bijective_of_absolute_and_subspace"
+        },
+        {
+          "line": 32,
+          "text": "theorem integralRelativeCohomologyMap_bijective_of_absolute_and_subspace"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.OpenExcision",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/OpenExcision.lean",
+      "source_sha256": "a08ad20a6d33a1548edc8588f7ac8bb9d7bcbc8d2bcf657ec9c23d0b6622fb46",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/OpenExcision.olean",
+      "first_object_sha256": "b9587ff1cacbc241aa7c54b7d48ca7861d3e335df176b402e959ef48a60c1b59",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 18,
+          "text": "theorem integralRelativeChainMap_openExcision (A B : Set X)"
+        },
+        {
+          "line": 38,
+          "text": "def integralRelativeOpenExcisionIso (n : ℕ) (A B : Set X)"
+        },
+        {
+          "line": 46,
+          "text": "theorem integralRelativeOpenExcisionIso_hom (n : ℕ) (A B : Set X)"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.RelativeMayerVietoris",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMayerVietoris.lean",
+      "source_sha256": "2c81aa6aad4e86846897cebee2e6076d8bfab1880ec802901760ea2b5e548556",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/RelativeMayerVietoris.olean",
+      "first_object_sha256": "fc9ac6652107d47f9badb0a3ef1cbc957cf7521a5ff63fc6f0b6e27ca2a9e8ce",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 600,
+          "text": "theorem exists_relative_homology_inter_class (n : ℕ) (A B : Set X)"
+        },
+        {
+          "line": 701,
+          "text": "theorem relative_homology_inter_eq_of_restrictions_eq"
+        },
+        {
+          "line": 735,
+          "text": "theorem exists_unique_relative_homology_inter_class (n : ℕ) (A B : Set X)"
+        },
+        {
+          "line": 768,
+          "text": "theorem exists_relative_homology_union_class (n : ℕ) (K L : Set X)"
+        },
+        {
+          "line": 798,
+          "text": "theorem exists_relative_homology_disjoint_union_class (n : ℕ) (K L : Set X)"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalTop",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalTop.lean",
+      "source_sha256": "b6c86ec79312dd882c19bf45d2462016bcae56a89d37f34de376256115c1aeeb",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalTop.olean",
+      "first_object_sha256": "ed5c65ee227e9a49902634f05df845d1e4dbe77c83f60d78e17ea27d837356f7",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 25,
+          "text": "def integralEuclideanLocalTopZeroEquiv (n : ℕ) (hd : finrank ℝ E = n + 2) :"
+        },
+        {
+          "line": 33,
+          "text": "def integralEuclideanLocalTopEquiv (n : ℕ) (hd : finrank ℝ E = n + 2) (x : E) :"
+        },
+        {
+          "line": 44,
+          "text": "def integralManifoldLocalTopEquiv (n : ℕ) (hd : finrank ℝ E = n + 2)"
+        },
+        {
+          "line": 93,
+          "text": "theorem exists_integralLocalHomology_generator"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.EuclideanLocalVanishing",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalVanishing.lean",
+      "source_sha256": "64f4293590931199f70c17a746bc0c88ab2c5983ec461b1c8d47f5d56fccc6ad",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/EuclideanLocalVanishing.olean",
+      "first_object_sha256": "3754a29a98da151ef707e3151382eeb0d499cd1c979b06f13a7f2c4a148f704f",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 20,
+          "text": "theorem puncturedSpace_pathConnected_of_finrank (hd : 1 < finrank ℝ E) :"
+        },
+        {
+          "line": 29,
+          "text": "theorem integralEuclideanLocalZero_subsingleton (n k : ℕ)"
+        },
+        {
+          "line": 50,
+          "text": "theorem integralEuclideanLocal_subsingleton (n k : ℕ)"
+        },
+        {
+          "line": 62,
+          "text": "theorem integralManifoldLocal_subsingleton (n k : ℕ) (hd : finrank ℝ E = n + 2)"
+        },
+        {
+          "line": 117,
+          "text": "theorem integralLocalHomology_subsingleton_of_finrank_lt"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    },
+    {
+      "module": "DifferentialGeometry.External.CanonicalTopology.Topology.Homology.SimplexBasis",
+      "primary_source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/differential-geometry/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexBasis.lean",
+      "source_sha256": "f724adce8e2c9e37a7fa9e6396fc91737ef2ddd47aecfac7d7f25a3cc4da6677",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_corner_coordinates/supplier_overlay/DifferentialGeometry/External/CanonicalTopology/Topology/Homology/SimplexBasis.olean",
+      "first_object_sha256": "a7e3868c2b7a0d7655415069146e367a3c775966b58c8c68e6e2cb5905f2e61a",
+      "fresh_compilation_run": false,
+      "declaration_anchors": [
+        {
+          "line": 17,
+          "text": "abbrev integralSingularSimplex (n : ℕ) (X : Type u) [TopologicalSpace X] :="
+        },
+        {
+          "line": 21,
+          "text": "def integralSingularSimplexEquiv (n : ℕ) (X : Type u) [TopologicalSpace X] :"
+        },
+        {
+          "line": 27,
+          "text": "def integralSingularChainFinsuppIso (n : ℕ) (X : Type u) [TopologicalSpace X] :"
+        },
+        {
+          "line": 36,
+          "text": "def integralSingularChainRepr (n : ℕ) (X : Type u) [TopologicalSpace X] :"
+        },
+        {
+          "line": 43,
+          "text": "def integralSingularChainBasis (n : ℕ) (X : Type u) [TopologicalSpace X] :"
+        }
+      ],
+      "historical_limits": [
+        "Primary source and inherited first object independently pinned. No fresh compilation or reconstructed historical source-to-object binding claimed."
+      ]
+    }
+  ],
+  "parent_environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_adjacent_radial_read_class/environment/environment.json",
+  "parent_environment_sha256": "cc22df04c35d011bd459f140fd6a21a7bdf9825c56f74de667eb2240173238dd",
+  "proof_dag": {
+    "path": "/Users/zeng/Lean4D-worktrees/integration/docs/PROOF_DAG.md",
+    "sha256": "b061ece454aefcc457321ebea6e9a25329e470e349235303e7cc7461608c03ad",
+    "relevant_lines": "119–120: all-strata finite attachments, not full relative C2 basis"
+  },
+  "fresh_independent_compilation": false,
+  "original_theorem_complete": false,
+  "report_sha256": "2d927d1a73795da4f9288990db30a3974df89d6c79254544b3283581433b418b"
+}
