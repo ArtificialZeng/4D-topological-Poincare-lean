@@ -1,0 +1,82 @@
+import FixedSphereTransition
+import SphereOutwardConventionMain
+import SphereChartRestriction
+import NativeThomInjectiveOrientationCharacter
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open CategoryTheory CategoryTheory.Limits Set Function Filter Topology TopologicalSpace Bundle
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualNativeTubeUniformLocalThom
+open DifferentialGeometry.Homology DifferentialGeometry.LocalDegree DifferentialGeometry.Topology
+open ActualSphereFiniteLocalDegree ActualSphereChartLocalIndex
+open ActualOriginalFiniteSphereChart
+open ActualSphereHomologyOutwardComparison (sphereOutwardConventionTarget_holds actualSphereOutwardOrientation)
+local instance : Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2+1) := ⟨by simp⟩
+
+/-- A FIXED actual canonical chart has locally constant outward orientation
+coordinates, supplied by the real ambient volume orientation. -/
+theorem canonical_chart_generator_locallyConstant (p : Sphere) :
+    IsLocallyConstant (fun x : (chartAt E p).source =>
+      sphereChartFactor (chartAt E p) x.val x.property) := by
+  classical
+  obtain ⟨_hout,κ,_hκ,hκall⟩ := sphereOutwardConventionTarget_holds
+  have hO := sphereOutwardOrientation_chart_isLocallyConstant 2
+    (EuclideanSpace.basisFun (Fin 3) ℝ).toBasis.orientation p
+  have hs := hO.comp (fun o => if o =
+      (EuclideanSpace.basisFun (Fin 2) ℝ).toBasis.orientation then (1:ℤ) else -1)
+  have hm := hs.comp (fun z : ℤ => κ*z)
+  convert hm using 1
+  funext x
+  exact hκall p x.val x.property
+
+/-- The genuine transition degree is locally constant on the full actual
+source chart, by continuity/injectivity and the real boundary-homotopy theorem. -/
+theorem chart_transition_degree_locallyConstant (c d : OpenPartialHomeomorph Sphere E)
+    (hm : c.source ⊆ d.source) :
+    let f := sphereCoordinateMap (ContinuousMap.id Sphere) c d
+    let hf := sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm
+    let hi := actual_chart_transition_injective c d hm
+    IsLocallyConstant (fun p : c.source =>
+      euclideanLocalDegree (fun w => f w - f (c p.val)) (c p.val)
+        (isolatedZero_sub_of_injOn c.open_target hf hi (c.map_source p.property))) := by
+  exact (isLocallyConstant_euclideanLocalDegree_sub_of_injOn c.open_target
+    (sphereCoordinateMap_continuousOn (ContinuousMap.id Sphere) c d hm)
+    (actual_chart_transition_injective c d hm)).comp_continuous
+      c.toHomeomorphSourceTarget.continuous
+
+/-- Fixed-chart local homology orientation coherence, proved by identity
+naturality and actual injective transition degrees. -/
+theorem fixedSphereChartGeneratorTarget_holds : fixedSphereChartGeneratorTarget := by
+  intro d
+  rw [IsLocallyConstant.iff_exists_open]
+  intro x
+  let c := chartAt E x.val
+  let U : Opens Sphere := ⟨d.source,d.open_source⟩
+  let k := c.restrOpen U U.isOpen
+  have hxk : x.val∈k.source := ⟨mem_chart_source E x.val,x.property⟩
+  have hk : k.source ⊆ d.source := fun _ hz => hz.2
+  let j : k.source → c.source := fun z => ⟨z.val,z.property.1⟩
+  have hj : Continuous j := continuous_subtype_val.subtype_mk _
+  have hck : IsLocallyConstant (fun z : k.source => sphereChartFactor k z.val z.property) := by
+    convert (canonical_chart_generator_locallyConstant x.val).comp_continuous hj using 1
+    funext z
+    exact sphere_chart_factor_restrOpen c U z.val z.property.1 z.property.2
+  have hdegree := chart_transition_degree_locallyConstant k d hk
+  have hproduct := hck.mul hdegree
+  have hd : IsLocallyConstant (fun z : k.source => sphereChartFactor d z.val (hk z.property)) := by
+    convert hproduct using 1
+    funext z
+    exact actual_chart_generator_transition k d hk z
+  obtain ⟨V,hV,hxV,hVeq⟩ := hd.exists_open ⟨x.val,hxk⟩
+  let W : Set Sphere := Subtype.val '' V
+  have hW : IsOpen W := k.open_source.isOpenEmbedding_subtypeVal.isOpenMap V hV
+  refine ⟨Subtype.val ⁻¹' W,hW.preimage continuous_subtype_val,⟨⟨x.val,hxk⟩,hxV,rfl⟩,?_⟩
+  intro y hy
+  obtain ⟨z,hz,heq⟩ := hy
+  have h := hVeq z hz
+  simpa only [heq] using h
+
+#print axioms fixedSphereChartGeneratorTarget_holds
+end Poincare4D.ActualNativeTubeUniformLocalThom

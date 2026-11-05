@@ -1,0 +1,42 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_uniform_local_thom/source/FixedSphereTransition.lean:48:4: error: Type mismatch: After simplification, term
+  hisub
+ has type
+  isolatedZero
+    (fun y =>
+      sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d y - sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d (↑c ↑p))
+    (↑c ↑p)
+but is expected to have type
+  isolatedZero (sphereCoordinateCentered (ContinuousMap.id ↑Sphere) c d ↑p) (↑c ↑p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_tube_uniform_local_thom/source/FixedSphereTransition.lean:53:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  actualSphereLocalIndex (ContinuousMap.id ↑Sphere) (↑p) hfinite ⟨↑p, ⋯⟩
+in the target expression
+  actualSphereLocalIndex (ContinuousMap.id ↑Sphere) ((ContinuousMap.id ↑Sphere) ↑p) hfinite ⟨↑p, ⋯⟩ =
+    sphereChartFactor c ↑p ⋯ * sphereChartFactor d ((ContinuousMap.id ↑Sphere) ↑p) ⋯ *
+      euclideanLocalDegree (sphereCoordinateCentered (ContinuousMap.id ↑Sphere) c d ↑p) (↑c ↑p) hicentered
+
+c d : OpenPartialHomeomorph (↑Sphere) E
+hm : c.source ⊆ d.source
+p : ↑c.source
+f : E → E := sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d
+hf : ContinuousOn (sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d) c.target
+hinj : InjOn (sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d) c.target
+hpoint : f (↑c ↑p) = ↑d ↑p
+hisub :
+  isolatedZero
+    (fun y =>
+      sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d y - sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d (↑c ↑p))
+    (↑c ↑p)
+hicentered : isolatedZero (sphereCoordinateCentered (ContinuousMap.id ↑Sphere) c d ↑p) (↑c ↑p)
+hfinite : (sphereFibre (ContinuousMap.id ↑Sphere) ↑p).Finite
+heq :
+  actualSphereLocalIndex (ContinuousMap.id ↑Sphere) ((ContinuousMap.id ↑Sphere) ↑p) hfinite ⟨↑p, ⋯⟩ =
+    sphereChartFactor c ↑p ⋯ * sphereChartFactor d ((ContinuousMap.id ↑Sphere) ↑p) ⋯ *
+      euclideanLocalDegree (sphereCoordinateCentered (ContinuousMap.id ↑Sphere) c d ↑p) (↑c ↑p) hicentered
+⊢ let f := sphereCoordinateMap (ContinuousMap.id ↑Sphere) c d;
+  let hf := ⋯;
+  let hi := ⋯;
+  sphereChartFactor d ↑p ⋯ = sphereChartFactor c ↑p ⋯ * euclideanLocalDegree (fun w => f w - f (↑c ↑p)) (↑c ↑p) ⋯
+'Poincare4D.ActualNativeTubeUniformLocalThom.actual_chart_generator_transition' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
