@@ -1,0 +1,159 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:25:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ‖?r • ?x‖
+in the target expression
+  ‖↑√(1 - ↑h ^ 2) * ↑α‖ = √(1 - ↑h ^ 2)
+
+α : Circle
+h : ↑(Icc (-1) 1)
+hprod : 0 ≤ (1 - ↑h) * (1 + ↑h)
+hrad : 0 ≤ 1 - ↑h ^ 2
+z : ℂ := √(1 - ↑h ^ 2) • ↑α
+⊢ ‖↑√(1 - ↑h ^ 2) * ↑α‖ = √(1 - ↑h ^ 2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    α
+  has type
+    Circle
+  but is expected to have type
+    ↥(Submonoid.unitSphere ℂ)
+  in the application
+    ↑α
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:82:27: error: Application type mismatch: The argument
+  ↑h0
+has type
+  ℝ
+of sort `Type` but is expected to have type
+  Type ?u.63
+of sort `Type (?u.63 + 1)` in the application
+  @lineMap_mem_segment ↑h0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:80:33: error: unsolved goals
+h0 h1 : ↑(Icc (-1) 1)
+t : ↑unitInterval
+⊢ (1 - ↑t) * ↑h0 + ↑t * ↑h1 ∈ Icc (-1) 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:96:49: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:92:4: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:143:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  CompressionSphere.sh (residualLatitude α lo)
+in the target expression
+  CompressionSphere.capCoord (residualLatitude α lo) = ↑z
+
+α : Circle
+κ : ℝ
+hκ : 0 < κ
+hκsmall : κ < 1 / 4
+r : ℝ := ⋯
+ρ : ℝ := ⋯
+hstar : ℝ := ⋯
+hr : 0 < r
+hr1 : r < 1
+h3 : 0 < √3
+hρ : 0 < ρ
+hrSq : r ^ 2 < 1 ^ 2
+hρSq : ρ ^ 2 = 3 / 4 * r ^ 2
+hrad : 0 ≤ 1 - ρ ^ 2
+hLow : 1 / 2 < hstar
+hHigh : hstar < 1
+hstarSq : hstar ^ 2 = 1 - ρ ^ 2
+hcut : √(1 - hstar ^ 2) = ρ
+hscale : 2 / √3 * ρ = r
+z : ↑disk := ⋯
+lo : ↑(Icc (-1) 1) := ⋯
+hi : ↑(Icc (-1) 1) := ⋯
+hCoord : ∀ (h : ↑(Icc (-1) 1)), √(1 - ↑h ^ 2) = ρ → CompressionSphere.capCoord (residualLatitude α h) = ↑z
+⊢ CompressionSphere.capCoord (residualLatitude α lo) = ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:145:6: error: Tactic `apply` failed: could not unify the conclusion of `hCoord`
+  CompressionSphere.capCoord (residualLatitude α ?h) = ↑z
+with the goal
+  CompressionSphere.sh (residualLatitude α lo) ≤ -(1 / 2)
+
+Note: The full type of `hCoord` is
+  ∀ (h : ↑(Icc (-1) 1)), √(1 - ↑h ^ 2) = ρ → CompressionSphere.capCoord (residualLatitude α h) = ↑z
+
+α : Circle
+κ : ℝ
+hκ : 0 < κ
+hκsmall : κ < 1 / 4
+r : ℝ := ⋯
+ρ : ℝ := ⋯
+hstar : ℝ := ⋯
+hr : 0 < r
+hr1 : r < 1
+h3 : 0 < √3
+hρ : 0 < ρ
+hrSq : r ^ 2 < 1 ^ 2
+hρSq : ρ ^ 2 = 3 / 4 * r ^ 2
+hrad : 0 ≤ 1 - ρ ^ 2
+hLow : 1 / 2 < hstar
+hHigh : hstar < 1
+hstarSq : hstar ^ 2 = 1 - ρ ^ 2
+hcut : √(1 - hstar ^ 2) = ρ
+hscale : 2 / √3 * ρ = r
+z : ↑disk := ⋯
+lo : ↑(Icc (-1) 1) := ⋯
+hi : ↑(Icc (-1) 1) := ⋯
+hCoord : ∀ (h : ↑(Icc (-1) 1)), √(1 - ↑h ^ 2) = ρ → CompressionSphere.capCoord (residualLatitude α h) = ↑z
+⊢ CompressionSphere.sh (residualLatitude α lo) ≤ -(1 / 2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:150:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  CompressionSphere.sh (residualLatitude α hi)
+in the target expression
+  CompressionSphere.capCoord (residualLatitude α hi) = ↑z
+
+α : Circle
+κ : ℝ
+hκ : 0 < κ
+hκsmall : κ < 1 / 4
+r : ℝ := ⋯
+ρ : ℝ := ⋯
+hstar : ℝ := ⋯
+hr : 0 < r
+hr1 : r < 1
+h3 : 0 < √3
+hρ : 0 < ρ
+hrSq : r ^ 2 < 1 ^ 2
+hρSq : ρ ^ 2 = 3 / 4 * r ^ 2
+hrad : 0 ≤ 1 - ρ ^ 2
+hLow : 1 / 2 < hstar
+hHigh : hstar < 1
+hstarSq : hstar ^ 2 = 1 - ρ ^ 2
+hcut : √(1 - hstar ^ 2) = ρ
+hscale : 2 / √3 * ρ = r
+z : ↑disk := ⋯
+lo : ↑(Icc (-1) 1) := ⋯
+hi : ↑(Icc (-1) 1) := ⋯
+hCoord : ∀ (h : ↑(Icc (-1) 1)), √(1 - ↑h ^ 2) = ρ → CompressionSphere.capCoord (residualLatitude α h) = ↑z
+hL : residualLatitude α lo = ↑(lowerHomeomorph.symm z)
+⊢ CompressionSphere.capCoord (residualLatitude α hi) = ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianLatitude.lean:152:6: error: Type mismatch
+  hCoord hi hcut
+has type
+  CompressionSphere.capCoord (residualLatitude α hi) = ↑z
+but is expected to have type
+  1 / 2 ≤ CompressionSphere.sh (residualLatitude α hi)
+'Poincare4D.ActualOriginalResidualWhiskerLabels.continuous_residualLatitude' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.residualLatitude_coordinates' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.lowerHemisphere_eq_inverse_of_capCoord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.upperHemisphere_eq_inverse_of_capCoord' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.residualLatitudePath_apply' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.actual_residual_meridian_latitude' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.actual_residual_meridian_latitude_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

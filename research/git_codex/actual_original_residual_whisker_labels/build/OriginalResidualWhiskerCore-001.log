@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/OriginalResidualWhiskerCore.lean:105:4: error: 'change' tactic failed, pattern
+  S0 (V t) = Q t
+is not definitionally equal to target
+  ↑↑(B t) = ↑↑((Q.cast hBase hBase) t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/OriginalResidualWhiskerCore.lean:111:6: error: Type mismatch
+  Eq.symm hBase
+has type
+  ↑c.toPartialEquiv (R 0 • ↑α, ↑β) = d ↑z
+but is expected to have type
+  ↑↑(((Path.refl (↑c.toPartialEquiv (R 0 • ↑α, ↑β))).cast hBase hBase) t) = ↑↑((Path.refl (d ↑z)) t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/OriginalResidualWhiskerCore.lean:113:4: error: Type mismatch: After simplification, term
+  Path.Homotopic.pathCast hQnull hBase hBase
+ has type
+  (Q.cast hBase hBase).Homotopic
+    ((Path.refl (↑(ieMarkedChart T i hT k).toPartialEquiv (R 0 • ↑α, ↑β))).cast hBase hBase)
+but is expected to have type
+  (Q.cast hBase hBase).Homotopic (Path.refl (d ↑z))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/OriginalResidualWhiskerCore.lean:116:4: error: 'change' tactic failed, pattern
+  S0 (U t) = S0 (L (unitInterval.symm t))
+is not definitionally equal to target
+  ↑↑(A' t) = ↑↑(A.symm t)
+'Poincare4D.ActualOriginalResidualWhiskerLabels.originalCentralResidualPhaseNullityTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
