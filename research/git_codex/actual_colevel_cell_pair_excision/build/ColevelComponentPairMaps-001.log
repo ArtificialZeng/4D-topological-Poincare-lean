@@ -1,0 +1,112 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelComponentPairMaps.lean:22:0: warning: Definition `interiorComponent_maps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelComponentPairMaps.lean:32:0: warning: Definition `interiorComponent_symm_maps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelComponentPairMaps.lean:61:0: warning: Definition `cellCollarIntoBase_maps` is a proposition; use `theorem` instead of `def`
+
+Note: This linter can be disabled with `set_option linter.defProp false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelComponentPairMaps.lean:92:94: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    (integralRelativeHomologyMap n _a ⋯) z =
+      (integralRelativeHomologyMap n ((cellIntoAdjunction T j).comp (singularSubspaceInclusion (cellInterior F c j))) ⋯)
+        z
+Error: Application type mismatch: The argument
+  MapsTo.comp (disjointPairInclusion_maps (openCellImage T) S j) (interiorComponent_maps T hg S hpull j)
+has type
+  MapsTo (⇑(disjointPairInclusion (openCellImage T) j) ∘ ⇑e)
+    (subspaceIntersection (cellCollarSet F c j) (cellInterior F c j)) S
+but is expected to have type
+  MapsTo (⇑_a) (subspaceIntersection (cellCollarSet F c j) (cellInterior F c j)) S
+in the application
+  integralRelativeHomologyMap n _a ⋯
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+S : Set T.adjunction
+hpull : ∀ (j : Index F c) (q : cellSpace F c j), (cellIntoAdjunction T j) q ∈ S ↔ q ∈ cellCollarSet F c j
+n : ℕ
+j : Index F c
+z : ↑(integralRelativeHomology n (subspaceIntersection (cellCollarSet F c j) (cellInterior F c j)))
+e : C(↑(cellInterior F c j), ↑(openCellImage T j)) :=
+  { toFun := ⇑(cellInteriorHomeomorph T hg j), continuous_toFun := ⋯ }
+hfn :
+  (disjointPairInclusion (openCellImage T) j).comp e =
+    (cellIntoAdjunction T j).comp (singularSubspaceInclusion (cellInterior F c j))
+hl :
+  integralRelativeHomologyMap n ((disjointPairInclusion (openCellImage T) j).comp e) ⋯ =
+    integralRelativeHomologyMap n (disjointPairInclusion (openCellImage T) j) ⋯ ∘ₗ integralRelativeHomologyMap n e ⋯
+hr :
+  integralRelativeHomologyMap n ((cellIntoAdjunction T j).comp (singularSubspaceInclusion (cellInterior F c j))) ⋯ =
+    integralRelativeHomologyMap n (cellIntoAdjunction T j) ⋯ ∘ₗ
+      integralRelativeHomologyMap n (singularSubspaceInclusion (cellInterior F c j)) ⋯
+⊢ (integralRelativeHomologyMap n ((disjointPairInclusion (openCellImage T) j).comp e) ⋯) z =
+    (integralRelativeHomologyMap n ((cellIntoAdjunction T j).comp (singularSubspaceInclusion (cellInterior F c j))) ⋯) z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelComponentPairMaps.lean:134:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  e (e.symm ?c)
+in the target expression
+  (integralRelativeHomologyMap n (disjointPairInclusion (openCellImage T) j) ⋯)
+      ((interiorComponentMap T hg S hpull n j)
+        (e.symm ((integralRelativeHomologyMap n (ContinuousMap.id (cellSpace F c j)) ⋯) x))) =
+    (integralRelativeHomologyMap n (cellIntoAdjunction T j) ⋯)
+      ((integralRelativeHomologyMap n (singularSubspaceInclusion (cellInterior F c j)) ⋯)
+        (e.symm ((integralRelativeHomologyMap n (ContinuousMap.id (cellSpace F c j)) ⋯) x)))
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+S : Set T.adjunction
+hpull : ∀ (j : Index F c) (q : cellSpace F c j), (cellIntoAdjunction T j) q ∈ S ↔ q ∈ cellCollarSet F c j
+n : ℕ
+j : Index F c
+x : ↑(integralRelativeHomology n (cellFace F c j))
+e : ↑(integralRelativeHomology n (subspaceIntersection (cellCollarSet F c j) (cellInterior F c j))) ≃ₗ[ℤ]
+  ↑(integralRelativeHomology n (cellCollarSet F c j)) :=
+  LinearEquiv.ofBijective (integralRelativeHomologyMap n (singularSubspaceInclusion (cellInterior F c j)) ⋯) ⋯
+h :
+  (integralRelativeHomologyMap n (disjointPairInclusion (openCellImage T) j) ⋯)
+      ((interiorComponentMap T hg S hpull n j)
+        (e.symm ((integralRelativeHomologyMap n (ContinuousMap.id (cellSpace F c j)) ⋯) x))) =
+    (integralRelativeHomologyMap n (cellIntoAdjunction T j) ⋯)
+      ((integralRelativeHomologyMap n (singularSubspaceInclusion (cellInterior F c j)) ⋯)
+        (e.symm ((integralRelativeHomologyMap n (ContinuousMap.id (cellSpace F c j)) ⋯) x)))
+⊢ (integralRelativeHomologyMap n (disjointPairInclusion (openCellImage T) j) ⋯)
+      ((cellLocalTransfer T hg S hpull n j) x) =
+    (integralRelativeHomologyMap n (cellIntoAdjunction T j) ⋯)
+      ((integralRelativeHomologyMap n (ContinuousMap.id (cellSpace F c j)) ⋯) x)
+'Poincare4D.ActualColevelCellPairExcision.interiorComponentMap_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellLocalTransfer_bijective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellLocalTransfer_square' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

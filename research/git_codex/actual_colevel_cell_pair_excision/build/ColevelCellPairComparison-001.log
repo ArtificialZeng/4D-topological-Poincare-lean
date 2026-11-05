@@ -1,0 +1,53 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelCellPairComparison.lean:40:12: error: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented
+  ₕ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelCellPairComparison.lean:24:71: error: unsolved goals
+case e
+X : Type
+inst✝ : TopologicalSpace X
+A B : Set X
+hAB : A ⊆ B
+H : C(↑unitInterval × ↑B, ↑B)
+hzero : ∀ (q : ↑B), H (0, q) = q
+hone : ∀ (q : ↑B), ↑(H (1, q)) ∈ A
+hfix : ∀ (t : ↑unitInterval) (q : ↑A), H (t, ⟨↑q, ⋯⟩) = ⟨↑q, ⋯⟩
+n : ℕ
+i : C(↑A, ↑B) := { toFun := fun q => ⟨↑q, ⋯⟩, continuous_toFun := ⋯ }
+r : C(↑B, ↑A) := { toFun := fun q => ⟨↑(H (1, q)), ⋯⟩, continuous_toFun := ⋯ }
+hri : r.comp i = ContinuousMap.id ↑A
+HH : (ContinuousMap.id ↑B).Homotopy (i.comp r) :=
+  { toFun := ⇑H, continuous_toFun := ⋯, map_zero_left := hzero, map_one_left := ⋯ }
+⊢ sorry
+
+X : Type
+inst✝ : TopologicalSpace X
+A B : Set X
+hAB : A ⊆ B
+H : C(↑unitInterval × ↑B, ↑B)
+hzero : ∀ (q : ↑B), H (0, q) = q
+hone : ∀ (q : ↑B), ↑(H (1, q)) ∈ A
+hfix : ∀ (t : ↑unitInterval) (q : ↑A), H (t, ⟨↑q, ⋯⟩) = ⟨↑q, ⋯⟩
+n : ℕ
+i : C(↑A, ↑B) := { toFun := fun q => ⟨↑q, ⋯⟩, continuous_toFun := ⋯ }
+r : C(↑B, ↑A) := { toFun := fun q => ⟨↑(H (1, q)), ⋯⟩, continuous_toFun := ⋯ }
+hri : r.comp i = ContinuousMap.id ↑A
+HH : (ContinuousMap.id ↑B).Homotopy (i.comp r) :=
+  { toFun := ⇑H, continuous_toFun := ⋯, map_zero_left := hzero, map_one_left := ⋯ }
+e : sorry := ?e
+⊢ Bijective ⇑(integralRelativeHomologyMap n (ContinuousMap.id X) ⋯)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelCellPairComparison.lean:40:13: error: unexpected identifier; expected command
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelCellPairComparison.lean:79:2: error: failed to synthesize
+  IsClosed (cellFace F c j)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+'Poincare4D.ActualColevelCellPairExcision.relativeBaseExpansion_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellFace_to_collar_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelCellPairExcision.cellInterior_excision_bijective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

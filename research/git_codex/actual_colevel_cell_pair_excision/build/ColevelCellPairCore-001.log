@@ -1,0 +1,58 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_cell_pair_excision/source/ColevelCellPairCore.lean:75:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (finiteDisjointPairSum (openCellImage T) S 2) (tr x)
+in the target expression
+  (fun x => (finiteDisjointPairSum (openCellImage T) S 2) (tr x)) x =
+    (fun x => (finiteDisjointPairSum (openCellImage T) S 2) (tr x)) y
+
+case left
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ε : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+T : CutFamily F c ε
+hg : Continuous[instTopologicalSpaceSubtype, _] g
+this : Fintype (Index F c) := ⋯
+S : Set T.adjunction := ⋯
+left✝ : Continuous[instTopologicalSpaceQuot, _] (adjunctionRadius T)
+hOpen : IsOpen[instTopologicalSpaceQuot] (lowerNeighborhood T)
+hLS : range T.lowerCopy ⊆ lowerNeighborhood T
+hpull :
+  ∀ (j : Index F c) (q : cellSpace F c j),
+    T.cellCopy ⟨j, q⟩ ∈ lowerNeighborhood T ↔ 1 / 2 < ActualAllStrataCellFaceCollar.cellRadius F c j q
+H : C(↑unitInterval × ↑(lowerNeighborhood T), ↑(lowerNeighborhood T))
+hzero : ∀ (z : ↑(lowerNeighborhood T)), H (0, z) = z
+hfix : ∀ (t : ↑unitInterval) (x : ↑T.lowerSet), H (t, lowerNeighborhoodPoint T x) = lowerNeighborhoodPoint T x
+hone : ∀ (z : ↑(lowerNeighborhood T)), ↑(H (1, z)) ∈ range T.lowerCopy
+right✝ :
+  ∀ (t : ↑unitInterval) (j : Index F c) (q : ActualAllStrataCellFaceCollar.cellCollar F c j),
+    ↑(H (t, cellNeighborhoodPoint T j q)) =
+      T.cellCopy ⟨j, ↑((ActualAllStrataCellFaceCollar.actualCellCollarHomotopy F c j) (t, q))⟩
+hp : ∀ (j : Index F c) (q : cellSpace F c j), (cellIntoAdjunction T j) q ∈ S ↔ q ∈ cellCollarSet F c j
+hfixed : ∀ (t : ↑unitInterval) (q : ↑(range T.lowerCopy)), H (t, ⟨↑q, ⋯⟩) = ⟨↑q, ⋯⟩
+hglobal : Bijective ⇑(integralRelativeHomologyMap 2 (ContinuousMap.id (AdjunctionSpace T.inclusion T.attaching)) ⋯)
+hcover : (⋃ j, openCellImage T j) ∪ S = univ
+tr : ((j : Index F c) → ↑(integralRelativeHomology 2 (cellFace F c j))) →
+  (j : Index F c) → ↑(integralRelativeHomology 2 {y | ↑y ∈ S}) := ⋯
+htr : Bijective tr
+hsum : Bijective ⇑(finiteDisjointPairSum (openCellImage T) S 2)
+hright : Bijective fun x => (finiteDisjointPairSum (openCellImage T) S 2) (tr x)
+hsquare :
+  ∀ (x : (j : Index F c) → ↑(integralRelativeHomology 2 (cellFace F c j))),
+    (finiteDisjointPairSum (openCellImage T) S 2) (tr x) =
+      (integralRelativeHomologyMap 2 (ContinuousMap.id T.adjunction) ⋯) ((colevelCellSum T) x)
+x y : (j : Index F c) → ↑(integralRelativeHomology 2 (cellFace F c j))
+hxy : (colevelCellSum T) x = (colevelCellSum T) y
+⊢ (fun x => (finiteDisjointPairSum (openCellImage T) S 2) (tr x)) x =
+    (fun x => (finiteDisjointPairSum (openCellImage T) S 2) (tr x)) y
+'Poincare4D.ActualColevelCellPairExcision.colevelCellSumTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
