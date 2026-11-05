@@ -1,0 +1,44 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_mixed_nonsingular/source/NativeChartMixedNonsingularNative.lean:45:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ?a - ?f ?b
+in the target expression
+  ↑C (A q.1) - ↑C (B q.2) = w
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+f g : ℂ → X
+hf : ContMDiff IPlane JFour ∞ f
+hg : ContMDiff IPlane JFour ∞ g
+x y : ℂ
+h : f x = g y
+hc : f x ∈ c.source
+htrans : PlaneMixedSurjectiveOn f g {(x, y)}
+A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% f x
+B : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% g y
+hfst : mfderiv% (f ∘ Prod.fst) (x, y) = mfderiv% f (x, y).1 ∘SL mfderiv% Prod.fst (x, y)
+hsnd : mfderiv% (g ∘ Prod.snd) (x, y) = mfderiv% g (x, y).2 ∘SL mfderiv% Prod.snd (x, y)
+hs : Surjective ⇑(A ∘SL ContinuousLinearMap.fst ℝ ℂ ℂ - B ∘SL ContinuousLinearMap.snd ℝ ℂ ℂ)
+ht : ↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL B = B
+C : TangentSpace JFour (f x) ≃L[ℝ] TangentSpace ICoord (↑c.toPartialEquiv (f x))
+hC : ↑C = mfderiv% ↑c.toPartialEquiv (f x)
+w q : ℂ × ℂ
+hq : A q.1 - B q.2 = C.symm w
+⊢ ↑C (A q.1) - ↑C (B q.2) = w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    A q.1
+  has type
+    EuclideanSpace ℝ (Fin 4)
+  but is expected to have type
+    TangentSpace JFour (f x)
+  in the application
+    ↑C (A q.1)
+'Poincare4D.ActualNativeChartMixedNonsingular.native_chart_difference_surjective' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
