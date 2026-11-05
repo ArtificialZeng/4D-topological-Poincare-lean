@@ -1,0 +1,550 @@
+import OriginalUnitPlaneNativeTarget
+
+noncomputable section
+set_option autoImplicit false
+set_option synthInstance.maxSize 4096
+namespace Poincare4D.ActualOriginalUnitPlaneNative
+open ActualOriginalCanonicalBoundaryJet ActualMarkedComparisonPhysicalRoom
+open ActualOriginalBoundaryNonlinearAssembly ActualOriginalFiniteSourceFootNormalization ActualUnitCapWholeOuterMark
+open ActualOriginalMarkedBoundarySolidTorus ActualOriginalMarkedBoundaryIsolation
+open ActualOriginalBoundaryIsolationAssembly ActualOriginalMarkedBoundaryPlacement
+open ActualOriginalBoundaryPlacementAssembly ActualOriginalMarkedBoundaryNonlinearOverlap
+open ActualOriginalSameCapBoundaryFrame
+open ActualOriginalSupportedWholeImageSDR ActualSupportedTwoStageSDR
+open OriginalRawGenericWhitneyFilling ActualGlobalPlumbingCompatibility ActualRealizedPlumbingCut ActualPlumbingCutPresentation
+open ActualOriginalSupportedOverlap ActualSupportedCrossOverlapScaling ActualSupportedInnerEndpointCollars
+open ActualOriginalFiniteSupportedKIsotopy ActualSupportedEndpointMatchingWindows
+open ActualFootProductIsotopy ActualOriginalSupportedEndpointCollars
+open ActualOriginalInteriorSelfPlumbing
+open ActualOriginalClosedMixedPairs
+open ActualOriginalFiniteMixedPlumbing
+open ActualOriginalIsolatedMixedPlumbing (IsolatedMixedPlumbing)
+open Set Metric Function Filter Topology
+open scoped Manifold ContDiff
+open FiniteBranchingPlumbingTower (LevelTree Vertex)
+open ActualOriginalC3TransverseAssembly
+open ActualTruncatedThirdCoreIncidence (truncC3Map t₁)
+open ThreeStageSmoothAtlas ThreeStageSmoothAtlas.Incoming
+open ActualThirdCoreTrack ActualPhaseLiftCompression
+open ActualSmoothMorseNormalProducts DifferentialGeometry.Topology
+open ActualOriginalTorusCompactIncidence (unitTorus)
+open ManifoldRelativeImmersion (IPlane JFour ICoord)
+
+
+open ManifoldRelativeImmersion (RelativeReplacement)
+open ActualImmersionSelfPairs ActualFiniteTripleExclusion ActualIncomingImmersedCap
+open ActualTruncatedThirdCoreIncidence (betaPt)
+
+open ActualNativeCellCollapse
+open ActualNativeNormalLinearization
+open ActualCanonicalPatchRebuild
+open ActualCanonicalResidualTubes
+open ActualOriginalSourceGraph
+open ActualOriginalPatchGluing
+open ActualOriginalOpenNeighborhood
+open ActualOriginalTubeWindows
+open ActualOriginalImmersionCapPair (OriginalImmersionWitness)
+
+
+open ActualOriginalMixedTransversality (PlaneMixedSurjectiveOn)
+
+open ActualOriginalBoundarySelfCleaning
+open ActualOriginalFiniteSelfPlumbing
+open ActualOriginalOpposingCleanRadius
+open ActualOriginalCutOpposingSelfPlumbing
+open ActualOriginalCutMixedSource
+open ActualOriginalJointPlumbing
+open ActualOriginalJointWholeSource
+open ActualOriginalJointResidual
+open ActualOriginalResidualBoundary
+open ActualOriginalResidualNormalTubes
+open ActualOriginalResidualPlumbingOverlap
+open ActualOriginalAnnularNormalTransition
+open ActualOriginalPlumbingNormalLoop
+open ActualOriginalFootProduct ActualOriginalFootCell ActualOriginalAttachingCollar ActualOriginalFiniteCollars ActualOriginalOpenWindows
+
+variable {X : Type} [TopologicalSpace X] [T2Space X]
+  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+
+open ActualOriginalSameCapCanonicalRealization
+open ActualOriginalAnnularMarkedCollar ActualSameGProtectedAmbientCollar
+open ActualOriginalProtectedAmbientCollar ActualProtectedMarkedWholeCut
+open ActualOriginalProtectedMarkedWholeCut ActualProtectedRoundMarkedWholeCut ActualSameGMarkedRadialGauge
+
+open ActualSameGProtectedNormalField ActualSameGProtectedAmbientCollar
+open ActualSameGGlobalPushOff ActualRoundMarkerPullback ActualOriginalProtectedRoundMarkedWholeCut
+
+open ActualFrameFromThickening ActualGlobalSourceNormalization ActualSupportedPlumbingIsotopy
+open ActualGlobalPlumbingPasting ActualTriangularPlumbingIsotopy ActualDoublePointPlumbing
+
+open ActualOriginalProtectedFieldEuler ActualSameGMixedHitContinuation
+
+open ActualOriginalMixedHitApplication ActualMaskedTwoCapSphere ActualTwoCapCompressionSphere
+open ActualIncomingJointCollar ActualRoundedCompressionProfiles
+open ActualExpandedSphereResidualLedger ActualCompressionCapPairing
+open ActualFixedSheetTransverseStep
+
+
+def originalUnitPlaneWithLedgerLiteralTarget : Prop :=
+∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+    letI := lChartedSpace (ieFamily T (T.children 1 w).1)
+    letI := lIsManifold (ieFamily T (T.children 1 w).1)
+    ∃ F g : ℂ → ieSet T (T.children 1 w).1,
+      (letI := lChartedSpace (ieFamily T (T.children 1 w).1)
+    letI := lIsManifold (ieFamily T (T.children 1 w).1)
+    let R := (1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+    let z0 := (originalDiskGluing T w (originalHit T w) : ℂ)
+    let c := ieMarkedChart T (T.children 1 w).1 hT (T.children 1 w).2
+    let neg := T.sign 1 (T.children 1 w).1 (T.children 1 w).2
+    let E := c.toPartialEquiv '' unitTorus
+    Continuous F ∧
+    (∀ y, F (originalDiskGluing T w y) = truncC3Map T w y) ∧
+    range F = range (truncC3Map T w) ∧
+    ContMDiff IPlane JFour ∞ g ∧
+    (∀ z ∈ (OriginalExpandedDisk T w : Set ℂ), Injective (mfderiv IPlane JFour g z)) ∧
+    (∀ z, JFour.IsInteriorPoint (g z)) ∧ Continuous g ∧
+    ∃ r : ℝ, 0<r ∧ closedBall z0 r ⊆ ball 0 R ∧
+      (g =ᶠ[𝓝 z0] F) ∧
+      ∃ C : Set ℂ, IsCompact C ∧ C ⊆ ball 0 (3*R) ∧
+        (∀ z, z∉C → g =ᶠ[𝓝 z] F) ∧
+        ∃ H : ContinuousMap (unitInterval × ℂ) (ieSet T (T.children 1 w).1),
+          (∀ z, H (0,z)=F z ∧ H (1,z)=g z) ∧
+          (∀ t z, z∈closedBall z0 r → H (t,z)=F z) ∧
+          (∀ t z, z∉ball 0 (3*R) → H (t,z)=F z) ∧
+          (∀ t z, z∈(OriginalExpandedDisk T w : Set ℂ) → (H (t,z)∈E ↔ z=z0)) ∧
+          (∀ t, OriginalSingleTorusIncidence c (crossingAngles neg).1
+            (-(crossingAngles neg).2)
+            (fun y : OriginalExpandedDisk T w => H (t,(y:ℂ)))
+            (originalDiskGluing T w (originalHit T w))) ∧
+          OriginalSingleTorusIncidence c (crossingAngles neg).1
+            (-(crossingAngles neg).2)
+            (fun y : OriginalExpandedDisk T w => g (y:ℂ))
+            (originalDiskGluing T w (originalHit T w)) ∧
+          ∃ ψ : OpenPartialHomeomorph (ℝ × ℝ) (OriginalExpandedDisk T w),
+            (1/8,7/36)∈ψ.source ∧
+            ψ (1/8,7/36)=originalDiskGluing T w (originalHit T w) ∧
+            (∀ x∈ψ.source, 0<x.1 ∧ x.1<1/4 ∧ 1/8<x.2 ∧ x.2<1/4 ∧
+              (ψ x:ℂ)=originalSourceCollar (T.kinkCount 2 w) neg x) ∧
+            0 < sourcePlaneDet
+              (fderiv ℝ (fun x => (ψ x:ℂ)) (1/8,7/36) (1,0))
+              (fderiv ℝ (fun x => (ψ x:ℂ)) (1/8,7/36) (0,1)) ∧
+            (diskChartedC3 T w (fun y : OriginalExpandedDisk T w => g y) ψ
+              =ᶠ[𝓝 nativeCrossing] nativeTrack c neg) ∧
+            MDifferentiableAt 𝓘(ℝ,E2) JFour
+              (diskChartedC3 T w (fun y : OriginalExpandedDisk T w => g y) ψ) nativeCrossing ∧
+            NativeSheetTransverse 𝓘(ℝ,ℝ × ℝ) 𝓘(ℝ,E2)
+              (originalTorusPatch c (crossingAngles neg).1 (-(crossingAngles neg).2))
+              (diskChartedC3 T w (fun y : OriginalExpandedDisk T w => g y) ψ) 0 nativeCrossing) ∧
+      NativeSelfTransverse g (OriginalExpandedDisk T w : Set ℂ) ∧
+      selfTriples g (OriginalExpandedDisk T w : Set ℂ)=∅ ∧
+      (selfPairs g (OriginalExpandedDisk T w : Set ℂ)).Finite ∧
+      ActualPairInvolution g (OriginalExpandedDisk T w : Set ℂ) ∧
+      (doublePointImages g (OriginalExpandedDisk T w : Set ℂ)).Finite ∧
+      (letI := lChartedSpace (ieFamily T (T.children 1 w).1)
+  letI := lIsManifold (ieFamily T (T.children 1 w).1)
+  let v := (T.children 1 w).1
+  let j := (T.children 1 w).2
+  let β := betaPt (T.sign 1 v j)
+  ∃ (d0 cap : ℂ → ieSet T v) (a : ℝ),
+    0 < a ∧ a < TorusNeighborhood.collarWidth/2 ∧ a < 1 ∧
+    ContMDiff IPlane JFour ∞ d0 ∧
+    (∀ z∈closedBall (0:ℂ) 1, Injective (mfderiv IPlane JFour d0 z)) ∧
+    ContMDiff IPlane JFour ∞ cap ∧
+    (∀ z∈closedBall (0:ℂ) 1, Injective (mfderiv IPlane JFour cap z)) ∧
+    (∀ z:ℂ, JFour.IsInteriorPoint (cap z)) ∧
+    NativeSelfTransverse cap (closedBall (0:ℂ) 1) ∧
+    selfTriples cap (closedBall (0:ℂ) 1)=∅ ∧
+    (selfPairs cap (closedBall (0:ℂ) 1)).Finite ∧
+    ActualPairInvolution cap (closedBall (0:ℂ) 1) ∧
+    (doublePointImages cap (closedBall (0:ℂ) 1)).Finite ∧
+    RelativeReplacement d0 cap (ball (0:ℂ) (1-a/2)) ∧
+    (∀ z:ℂ, |‖z‖-1|<a/2 →
+      d0 z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ)) ∧
+      cap z=(ieMarkedChart T v hT j).toPartialEquiv (z,(β:ℂ))) ∧
+    InjOn cap (compactSourceCollar (a/4)) ∧
+    (∀ z:Circle, fVal T v (cap (z:ℂ)) =
+      TorusNeighborhood.innerTorPoint T v j (z,β)) ∧
+    (∀ z:ℂ, |‖z‖-1|<a/2 → ∀ y : OriginalExpandedDisk T w, cap z≠g (y:ℂ)) ∧
+    (∀ z:ℂ, 1-a≤‖z‖ → ‖z‖≤1 → ∀ y : OriginalExpandedDisk T w, cap z≠g (y:ℂ)) ∧
+    Disjoint (cap '' closedBall (0:ℂ) 1)
+      (g '' sphere (0:ℂ) ((1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+    {z:ℂ | z∈closedBall (0:ℂ) 1 ∧ cap z∈g '' (OriginalExpandedDisk T w : Set ℂ)}.Finite ∧
+    {p : ℂ × ℂ | p.1∈closedBall (0:ℂ) 1 ∧ p.2∈(OriginalExpandedDisk T w : Set ℂ) ∧
+      cap p.1 = g p.2}.Finite ∧
+    PlaneMixedSurjectiveOn cap g (closedBall (0:ℂ) 1 ×ˢ (OriginalExpandedDisk T w : Set ℂ)) ∧
+    (∀ x∈closedBall (0:ℂ) 1, ∀ y∈(OriginalExpandedDisk T w : Set ℂ), ∀ h : g y=cap x,
+      IsCompl (mfderiv IPlane JFour cap x).range
+        (((tangentTransport h).toContinuousLinearMap.comp (mfderiv IPlane JFour g y)).range)) ∧
+    ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn cap
+      (g ∘ (fun p : DifferentialGeometry.Topology.CellBoundary 3 =>
+        ((1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) • CompressionSphere.sxy p))
+      (closedBall (0:ℂ) 1 ×ˢ univ) ∧
+    (∀ x∈closedBall (0:ℂ) 1, ∀ x'∈closedBall (0:ℂ) 1,
+      ∀ y∈(OriginalExpandedDisk T w : Set ℂ),
+        x≠x' → cap x=cap x' → cap x=g y → False)
+ ∧
+    Disjoint (cap '' closedBall (0:ℂ) 1) (doublePointImages g (OriginalExpandedDisk T w : Set ℂ)) ∧
+    (∀ x∈closedBall (0:ℂ) 1, ∀ y∈(OriginalExpandedDisk T w : Set ℂ),
+      ∀ y'∈(OriginalExpandedDisk T w : Set ℂ), y≠y' → g y=g y' → cap x=g y → False)
+ ∧
+    (∀ x∈closedBall (0:ℂ) 1, ∀ y∈(OriginalExpandedDisk T w : Set ℂ),
+      ∀ _h : cap x=g y, Nonempty (IsolatedMixedPlumbing cap g (closedBall (0:ℂ) 1)
+        (OriginalExpandedDisk T w : Set ℂ) x y (cap x))) ∧
+    Injective (fun z : {z : ℂ × ℂ // z.1∈closedBall (0:ℂ) 1 ∧
+      z.2∈(OriginalExpandedDisk T w : Set ℂ) ∧ cap z.1=g z.2} => cap z.val.1)
+ ∧
+    ∃ Q : FiniteMixedPlumbingFamily cap g (closedBall (0:ℂ) 1)
+      (OriginalExpandedDisk T w : Set ℂ),
+      (∀ p : MixedPairs cap g (closedBall (0:ℂ) 1) (OriginalExpandedDisk T w : Set ℂ),
+        Nonempty (ClosedMixedPairRecognition (Q.localData p))) ∧
+      InteriorSelfPlumbingOn cap (closedBall (0:ℂ) 1) ∧
+      BoundarySelfClean cap ∧ FullSelfPlumbingOn cap (closedBall (0:ℂ) 1) ∧
+      Nonempty (FiniteSelfPlumbingFamily cap g (closedBall (0:ℂ) 1)
+        (OriginalExpandedDisk T w : Set ℂ) Q) ∧
+      ∃ r : ℝ, FiniteKinkPorts.outerRadius (T.kinkCount 2 w)<r ∧
+        r<(1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w) ∧
+        (∀ p : MixedPairs cap g (closedBall (0:ℂ) 1) (OriginalExpandedDisk T w : Set ℂ),
+          ‖p.val.2‖<r) ∧ CutBoundaryClean g r (OriginalExpandedDisk T w : Set ℂ) ∧
+        Nonempty (FiniteSelfAvoidingAtlas g (closedBall (0:ℂ) r)
+          ((cap '' closedBall (0:ℂ) 1)∪
+            ⋃ p : MixedPairs cap g (closedBall (0:ℂ) 1) (OriginalExpandedDisk T w : Set ℂ),
+              mixedCell (Q.localData p))) ∧
+        ∃ Qc : FiniteMixedPlumbingFamily cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r),
+          (∀ p : MixedPairs cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r),
+            Nonempty (ClosedMixedPairRecognition (Qc.localData p))) ∧
+          (∀ p : MixedPairs cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r),
+            closedBall p.val.2 (Qc.localData p).plumbing.radius⊆interior (closedBall (0:ℂ) r)) ∧
+          {p : ℂ × ℂ | p.1∈closedBall (0:ℂ) 1 ∧
+            p.2∈(OriginalExpandedDisk T w : Set ℂ) ∧ cap p.1=g p.2}=
+          {p : ℂ × ℂ | p.1∈closedBall (0:ℂ) 1 ∧
+            p.2∈closedBall (0:ℂ) r ∧ cap p.1=g p.2} ∧
+          ∃ J : JointFinitePlumbing cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r),
+            ∃ Jc : JointFinitePlumbing cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r),
+              Jc.mixed=J.mixed ∧ Jc.opposingSelf=J.opposingSelf ∧
+              (∀ q, Disjoint (Jc.capSelf.localData q).localData.neighborhood
+                (g '' closedBall (0:ℂ) r)) ∧ WholeSourceRecognition Jc ∧ ResidualEmbedded Jc ∧ ResidualSourceBoundary Jc ∧ ResidualModelBoundary Jc ∧
+              ∃ D : ResidualTubePair cap g (closedBall (0:ℂ) 1) (closedBall (0:ℂ) r) Jc, AllAnnularOverlaps D ∧ AllOriginalNormalTransitions D ∧ AllOriginalFootLoops D ∧ AllOriginalFootProducts D ∧ AllOriginalFootCells D ∧ AllOriginalAttachingCollars D ∧
+              ∃ B : ∀ i,BranchPacket D i,∃ H : SeparatedOriginalCollars D B,∃ _W : FiniteAttachingWindows D B H,∃ L : WindowLocalizedResidualTubes D B H,∃ N : PhysicalOpenNeighborhood D B H L,∃ G : MarkedPatchGluing D B H L N,∃ R : SourceImageRealization D B H L N G,∃ K : OriginalCanonicalTubePair D B H L N G R,∃ _P : CanonicalPatchRebuild D B H L N G R K,AllOriginalNativeLinearizations D B ∧ Nonempty (AllOriginalCrossCollapses D B H L) ∧ AllOriginalKFootIsotopies D B ∧
+                ∃ Qiso : ∀ i, OriginalKFootBranch (branchBundle D i (B i)),
+                  ∃ A : SupportedKTubePair D B H Qiso,
+                    AllOriginalSupportedEndpointCollars D B H Qiso
+                      A.aggregate A.capRoom A.opposingRoom ∧
+                    ∃ E : ∀ i, OriginalSupportedEndpointCollar D B H Qiso
+                        A.aggregate A.capRoom A.opposingRoom i,
+                      ∃ M : SupportedEndpointMatchingWindows D B H Qiso
+                          A.aggregate A.capRoom A.opposingRoom E (fun i => (E i).eps) (fun i => (E i).eta),
+                        Nonempty (SupportedOverlapLocalization D B H Qiso A.aggregate A.capRoom
+                          A.opposingRoom E (fun i => (E i).eps) (fun i => (E i).eta) M) ∧
+                        ∃ Cx : AllOriginalCrossCollapses D B H L,
+                          ∃ Cs : SupportedCrossOverlapScaling D B H L Cx Qiso A.aggregate
+                              A.capRoom A.opposingRoom E,
+                            Nonempty (SupportedInnerEndpointCollars D B H Qiso A.aggregate
+                              A.capRoom A.opposingRoom E (crossEpsBound D B H L Cx)
+                              (crossEtaBound D B H L Cx) Cs.matching Cs.localization) ∧
+                            Nonempty (SupportedTwoStageSDR 1 r D B H L Cx Qiso A.aggregate
+                              A.capRoom A.opposingRoom E Cs) ∧
+                            ∃ sdr : SupportedTwoStageSDR 1 r D B H L Cx Qiso A.aggregate
+                                A.capRoom A.opposingRoom E Cs,
+                              ∃ Pcap : IsolatedDoublePointPacket cap (closedBall (0:ℂ) 1),
+                                ∃ Gcap : CompatiblePlumbingData cap (closedBall (0:ℂ) 1) Pcap,
+                                  (∀ rmax : ℝ, 0 < rmax →
+                                    ∃ (aCut rCut : ℝ) (haCut : CutRadius Gcap aCut),
+                                      0 < rCut ∧ rCut < min rmax Gcap.rho ∧
+                                      ∃ Rc : RealizedCut Gcap aCut rCut haCut,
+                                        Set.range Rc.realization ⊆
+                                          ActualSupportedOpenUnionHomotopy.supportedOpenUnion D B H Qiso A.aggregate
+                                            sdr.zeroFamily.capRoom.U sdr.zeroFamily.opposingRoom.U sdr.zeroFamily.rho) ∧
+                                  (let aOriginal := a
+                                   let C : Set ℂ := closedBall (0:ℂ) r
+                                   let P := Pcap
+                                   let G := Gcap
+                                   let U : Set _ := (ActualSupportedOpenUnionHomotopy.supportedOpenUnion D B H Qiso A.aggregate
+                                    sdr.zeroFamily.capRoom.U sdr.zeroFamily.opposingRoom.U sdr.zeroFamily.rho)
+                                   let c := ieMarkedChart T v hT j
+                                   let β : ℂ := (β:ℂ)
+                                   let Qmix : FiniteMixedPlumbingFamily cap g disk C := Qc
+                                   let a := a/2
+                                   ∃ ε > 0, ∃ N : ∀ k : BranchLabel P,
+      SourceNormalization (branchChange G k) (originalRoom G) ε,
+      ∃ Z : GlobalNormalization G ε N, ∃ G' : CompatiblePlumbingData cap disk P,
+      G'.H = finalMap Z ∧ G'.jets.free.H = finalMap Z ∧
+      G'.Omega = G.Omega ∩ G.jets.free.Omega ∧
+      G'.jets.free.Omega = G.Omega ∩ G.jets.free.Omega ∧
+      G'.rho = min G.rho (ε/2) ∧ G'.jets.free.rho = min G.rho (ε/2) ∧
+      G'.delta = min G.delta (ε/2) ∧ G'.jets.rooms = G.jets.rooms ∧
+      (∀ i, (G'.jets.left i).change = canonicalChange
+        (decide (normalDet (G.jets.left i).change < 0))) ∧
+      (∀ i, (G'.jets.right i).change = canonicalChange
+        (decide (normalDet (G.jets.left i).change < 0))) ∧
+      (∀ i, plumbingTransition (G'.jets.left i).change (G'.jets.right i).change =
+        KinkyPlumbing.signedSwap (decide (normalDet (G.jets.left i).change < 0))) ∧
+      (∀ z ∈ frontier disk, ∀ w : ℂ, G'.H (z,w) = G.H (z,w)) ∧
+      (∀ rmax > 0, ∃ (a r : ℝ) (ha : CutRadius G' a),
+        0 < r ∧ r < min rmax G'.rho ∧ ∃ Rc : RealizedCut G' a r ha, Set.range Rc.realization ⊆ U) ∧
+      (∀ M : MarkedBoundaryFrame cap c β, ∃ D : NormalizedMarkedComparison cap P G' c β M,
+        ∀ (u : Circle) (w : ℂ), D.transition u w =
+          (fderiv ℝ (fun p : ℂ × ℂ => c.symm.toPartialEquiv (G.H p)) ((u:ℂ),0) (0,w)).2) ∧
+      (∀ (S : MarkedBoundarySolidTorus cap c β a)
+        (R : MarkedBoundaryRefinement cap g C c β a S),
+        ∃ Dov : SameGMarkedOverlap cap g C P G' c β a S R U,
+          Nonempty (ActualSameGAnnularJetRoom.SameGAnnularJetRoom cap g C P G' c β a S R U Dov) ∧
+          (∃ B : ProtectedAmbientCollar Dov,
+            letI : Fintype P.representatives := P.representatives_finite.fintype
+            let n := Fintype.card P.representatives
+            let κ : P.representatives ≃ Fin n := Fintype.equivFin P.representatives
+            let sign : Fin n → Bool := fun k =>
+              decide (normalDet (G.jets.left (κ.symm k)).change < 0)
+            (∀ rmax : ℝ, 0 < rmax →
+              ∃ (aCut rCut : ℝ) (haCut : CutRadius G' aCut),
+                0 < rCut ∧ rCut < min rmax G'.rho ∧ rCut/2 < aCut ∧
+                ∃ Rc : RealizedCut G' aCut rCut haCut,
+                  Nonempty (ProtectedMarkedWholeCutData Dov B n κ sign aCut rCut haCut Rc)) ∧
+            ∃ W : SameGMarkedRadialGauge Dov,(∀ rmax : ℝ, 0 < rmax →
+              ∃ (aCut rCut : ℝ) (haCut : CutRadius G' aCut),
+                0 < rCut ∧ rCut < min rmax G'.rho ∧ rCut/2 < aCut ∧
+                ∃ Rc : RealizedCut G' aCut rCut haCut,
+                  Nonempty (ProtectedRoundMarkedWholeCutData Dov B W n κ sign aCut rCut haCut Rc)) ∧
+            (∀ rmax : ℝ, 0 < rmax →
+              ∃ (aCut rCut : ℝ) (haCut : CutRadius G' aCut) (hrCut : 0 < rCut),
+                rCut < min rmax G'.rho ∧ rCut/2 < aCut ∧
+                ∃ Rc : RealizedCut G' aCut rCut haCut,
+                  ∃ Q : ProtectedRoundMarkedWholeCutData Dov B W n κ sign aCut rCut haCut Rc,
+                    ∀ (M : MarkedBoundaryFrame cap c β)
+                      (D : NormalizedMarkedComparison cap P G' c β M),
+                      Nonempty (RoundMarkerPullbackData Q hrCut D)))) ∧
+      (letI : Fintype P.representatives := P.representatives_finite.fintype
+       let n := Fintype.card P.representatives
+       let κ : P.representatives ≃ Fin n := Fintype.equivFin P.representatives
+       let sign : Fin n → Bool := fun k =>
+         decide (normalDet (G.jets.left (κ.symm k)).change < 0)
+       ∀ rmax : ℝ, 0 < rmax →
+         ∃ (aCut rCut : ℝ) (haCut : CutRadius G' aCut),
+           0 < rCut ∧ rCut < min rmax G'.rho ∧ rCut/2 < aCut ∧
+           ∃ Rc : RealizedCut G' aCut rCut haCut,
+             Set.range Rc.realization ⊆ U ∧
+             Nonempty (UnitWholeOuterMarkData cap P G' aCut rCut haCut n κ sign Rc)) ∧
+      (∃ E : SameGGlobalPushOffData G',
+        (∀ delta ∈ ball (0 : ℂ) E.epsilon, ∀ u ∈ disk, G'.H (u,delta) ∈ U) ∧
+        ∀ (S : MarkedBoundarySolidTorus cap c β a)
+          (R : MarkedBoundaryRefinement cap g C c β a S)
+          (Dov : SameGMarkedOverlap cap g C P G' c β a S R U)
+          (B : ProtectedAmbientCollar Dov) (M : MarkedBoundaryFrame cap c β)
+          (D : NormalizedMarkedComparison cap P G' c β M),
+          ∃ L : SameGProtectedNormalFieldData Dov B M D E,
+            ∀ u ∈ disk, G'.H (u,L.h u) ∈ U) ∧
+      (∀ caller : ℝ, 0<caller →
+    ∃ χ : ℂ → ℝ, ContDiff ℝ ∞ χ ∧
+      (∀ z, χ z ∈ Icc (0 : ℝ) 1) ∧
+      IsCompact (tsupport χ) ∧ tsupport χ ⊆ (interior sourceDisk ∩ G'.Omega) \ (protectedSource aOriginal) ∧
+      (∀ p : MixedPairs cap g sourceDisk (closedBall (0:ℂ) r), χ =ᶠ[𝓝 p.val.1] fun _ => 1) ∧
+      ∃ V : Set ℂ, IsOpen V ∧ (protectedSource aOriginal) ⊆ V ∧ EqOn χ (fun _ => 0) V ∧
+      ∃ ε : ℝ, ∃ hε : 0 < ε, ε < min caller G'.rho ∧
+      ContMDiffOn (IPlane.prod IPlane) JFour ∞
+        (fun p : ℂ × ℂ => maskedParallel G' χ p.2 p.1)
+        (univ ×ˢ ball (0 : ℂ) ε) ∧
+      ∃ e : ∀ v : ball (0 : ℂ) ε,
+        MixedPairs cap g sourceDisk (closedBall (0:ℂ) r) ≃
+          MixedPairs (maskedParallel G' χ v.val) g sourceDisk (closedBall (0:ℂ) r),
+        ((let v0 : ball (0 : ℂ) ε := ⟨0, mem_ball_self hε⟩
+         ∀ p, (e v0 p).val = p.val) ∧
+        Continuous (fun p : ball (0 : ℂ) ε × MixedPairs cap g sourceDisk (closedBall (0:ℂ) r) =>
+          (e p.1 p.2).val) ∧
+        (∀ (v : ball (0 : ℂ) ε) (p : MixedPairs cap g sourceDisk (closedBall (0:ℂ) r)),
+          χ (e v p).val.1 = 1 ∧
+          (e v p).val.1 ∈ interior sourceDisk ∧
+          (e v p).val.2 ∈ interior (closedBall (0:ℂ) r) ∧
+          dist (e v p).val.1 p.val.1 < (Qmix.localData p).plumbing.radius / 2 ∧
+          dist (e v p).val.2 p.val.2 < (Qmix.localData p).plumbing.radius / 2 ∧
+          maskedParallel G' χ v.val (e v p).val.1 ∈ (Qmix.localData p).neighborhood) ∧
+        (∀ (v w : ball (0 : ℂ) ε) (p q : MixedPairs cap g sourceDisk (closedBall (0:ℂ) r)),
+          maskedParallel G' χ v.val (e v p).val.1 =
+            maskedParallel G' χ w.val (e w q).val.1 → p = q ∧ v = w) ∧
+        (∀ v : ball (0 : ℂ) ε,
+          ContMDiff IPlane JFour ∞ (maskedParallel G' χ v.val) ∧
+          (∀ z ∈ sourceDisk, Injective
+            (mfderiv IPlane JFour (maskedParallel G' χ v.val) z)) ∧
+          PlaneMixedSurjectiveOn (maskedParallel G' χ v.val) g (sourceDisk ×ˢ (closedBall (0:ℂ) r)) ∧
+          maskedParallel G' χ v.val '' sourceDisk ⊆ U ∧
+          (∀ z ∈ V, maskedParallel G' χ v.val =ᶠ[𝓝 z] cap) ∧
+          ∃ H : C(unitInterval × ℂ, (ieSet T (T.children 1 w).1)),
+            (∀ z, H (0,z) = cap z ∧ H (1,z) = maskedParallel G' χ v.val z) ∧
+            (∀ t z, H (t,z) = maskedParallel G' χ ((t : ℝ) • v.val) z) ∧
+            ∀ t z, z ∈ V → H (t,z) = cap z)) ∧
+        (∀ (βCircle : Circle), (βCircle:ℂ)=β →
+          ∀ (κ : ℝ), 0<κ → κ<min (aOriginal/2) (TorusNeighborhood.collarWidth/2) →
+            κ<1/4 → ∀ (δ : ℝ), 0<δ → δ<Real.pi →
+              (∃ a b : ℝ, fixedProfileFacts κ δ a b ∧
+      phaseClock δ b (-a)<2*δ ∧ 2*Real.pi-2*δ<phaseClock δ b a ∧
+      Continuous (fun q : ball (0:ℂ) ε × CellBoundary 3=>
+        maskedTwoCapSphere c G' χ κ βCircle δ a b q.1.val q.2) ∧
+      maskedTwoCapSphere c G' χ κ βCircle δ a b 0=
+        twoLiftCompressionMap c cap κ βCircle (phaseClock δ b) (radialProfile a b) ∧
+      ∀ (v : ℂ),v∈ball (0:ℂ) ε →
+        ContMDiff 𝓘(ℝ,EuclideanSpace ℝ (Fin 2)) JFour ∞
+          (maskedTwoCapSphere c G' χ κ βCircle δ a b v) ∧
+        (∀ p : CellBoundary 3,Injective (mfderiv 𝓘(ℝ,EuclideanSpace ℝ (Fin 2)) JFour
+          (maskedTwoCapSphere c G' χ κ βCircle δ a b v) p)) ∧
+        (∀ p : CellBoundary 3,CompressionSphere.sh p≤-b →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            jointCap c (maskedParallel G' χ v) κ βCircle (δ,CompressionSphere.capCoord p)) ∧
+        (∀ p : CellBoundary 3,b≤CompressionSphere.sh p →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            jointCap c (maskedParallel G' χ (-v)) κ βCircle (-δ,CompressionSphere.capCoord p)) ∧
+        (∀ p : CellBoundary 3,|CompressionSphere.sh p|≤a →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            c ((CompressionSphere.cylDir p:ℂ),(βCircle:ℂ)*phase (phaseClock δ b (CompressionSphere.sh p)))) ∧
+        ∃ H : C(unitInterval × CellBoundary 3,(ieSet T (T.children 1 w).1)),
+          (∀ p : CellBoundary 3,
+            H (0,p)=twoLiftCompressionMap c cap κ βCircle (phaseClock δ b) (radialProfile a b) p ∧
+            H (1,p)=maskedTwoCapSphere c G' χ κ βCircle δ a b v p) ∧
+          (∀ (t : unitInterval) (p : CellBoundary 3),
+            H (t,p)=maskedTwoCapSphere c G' χ κ βCircle δ a b ((t:ℝ) • v) p) ∧
+          ∀ (t : unitInterval) (p : CellBoundary 3),|CompressionSphere.sh p|≤a →
+            H (t,p)=c ((CompressionSphere.cylDir p:ℂ),
+              (βCircle:ℂ)*phase (phaseClock δ b (CompressionSphere.sh p))))) ∧
+        ∀ (βCircle : Circle), (βCircle:ℂ)=β →
+          ∃ sigma : ℝ, 0<sigma ∧
+            ∀ (κ : ℝ), 0<κ → κ<sigma →
+              κ<min (aOriginal/2) (TorusNeighborhood.collarWidth/2) → κ<1/4 →
+              ∀ (δ : ℝ), 0<δ → δ<Real.pi/4 →
+                ∃ a b : ℝ,
+                  (fixedProfileFacts κ δ a b ∧
+      phaseClock δ b (-a)<2*δ ∧ 2*Real.pi-2*δ<phaseClock δ b a ∧
+      Continuous (fun q : ball (0:ℂ) ε × CellBoundary 3=>
+        maskedTwoCapSphere c G' χ κ βCircle δ a b q.1.val q.2) ∧
+      maskedTwoCapSphere c G' χ κ βCircle δ a b 0=
+        twoLiftCompressionMap c cap κ βCircle (phaseClock δ b) (radialProfile a b) ∧
+      ∀ (v : ℂ),v∈ball (0:ℂ) ε →
+        ContMDiff 𝓘(ℝ,EuclideanSpace ℝ (Fin 2)) JFour ∞
+          (maskedTwoCapSphere c G' χ κ βCircle δ a b v) ∧
+        (∀ p : CellBoundary 3,Injective (mfderiv 𝓘(ℝ,EuclideanSpace ℝ (Fin 2)) JFour
+          (maskedTwoCapSphere c G' χ κ βCircle δ a b v) p)) ∧
+        (∀ p : CellBoundary 3,CompressionSphere.sh p≤-b →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            jointCap c (maskedParallel G' χ v) κ βCircle (δ,CompressionSphere.capCoord p)) ∧
+        (∀ p : CellBoundary 3,b≤CompressionSphere.sh p →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            jointCap c (maskedParallel G' χ (-v)) κ βCircle (-δ,CompressionSphere.capCoord p)) ∧
+        (∀ p : CellBoundary 3,|CompressionSphere.sh p|≤a →
+          maskedTwoCapSphere c G' χ κ βCircle δ a b v p=
+            c ((CompressionSphere.cylDir p:ℂ),(βCircle:ℂ)*phase (phaseClock δ b (CompressionSphere.sh p)))) ∧
+        ∃ H : C(unitInterval × CellBoundary 3,(ieSet T (T.children 1 w).1)),
+          (∀ p : CellBoundary 3,
+            H (0,p)=twoLiftCompressionMap c cap κ βCircle (phaseClock δ b) (radialProfile a b) p ∧
+            H (1,p)=maskedTwoCapSphere c G' χ κ βCircle δ a b v p) ∧
+          (∀ (t : unitInterval) (p : CellBoundary 3),
+            H (t,p)=maskedTwoCapSphere c G' χ κ βCircle δ a b ((t:ℝ) • v) p) ∧
+          ∀ (t : unitInterval) (p : CellBoundary 3),|CompressionSphere.sh p|≤a →
+            H (t,p)=c ((CompressionSphere.cylDir p:ℂ),
+              (βCircle:ℂ)*phase (phaseClock δ b (CompressionSphere.sh p)))) ∧
+                  (let S := fun v : ℂ => ActualMaskedCapSphereFeet.selectedSphere c G' χ κ βCircle δ a b v
+        ∃ (eta : ℝ) (_heta : 0<eta) (hε : eta<ε),
+          let oldv : ball (0:ℂ) eta → ball (0:ℂ) ε :=
+            fun v=>⟨v.val,ball_subset_ball hε.le v.property⟩
+          ∃ (qUnit : CellBoundary 3)
+            (qLower qUpper : ball (0:ℂ) eta → cutIndex cap g r → CellBoundary 3)
+            (E : ∀ v : ball (0:ℂ) eta,
+              Option (Sum (cutIndex cap g r) (cutIndex cap g r)) ≃ expandedSphereHits (S v.val) g ((1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w))),
+            |CompressionSphere.sh qUnit|<a ∧ qUnit∉lowerCore κ∪upperCore κ ∧
+            (∀ v : ball (0:ℂ) eta,(E v none).val=(qUnit,(originalDiskGluing T w (originalHit T w)))) ∧
+            (∀ (v : ball (0:ℂ) eta) (j : cutIndex cap g r),
+              qLower v j=(ActualCapCoordHemisphereIdentification.lowerHomeomorph.symm
+                ⟨(e (oldv v) j).val.1,(e (oldv v) j).property.1⟩).val ∧
+              qUpper v j=(ActualCapCoordHemisphereIdentification.upperHomeomorph.symm
+                ⟨(e (ActualMaskedCapSphereFeet.negParameter (oldv v)) j).val.1,
+                  (e (ActualMaskedCapSphereFeet.negParameter (oldv v)) j).property.1⟩).val ∧
+              (E v (some (Sum.inl j))).val.1=qLower v j ∧
+              ((E v (some (Sum.inl j))).val.2:ℂ)=(e (oldv v) j).val.2 ∧
+              (E v (some (Sum.inr j))).val.1=qUpper v j ∧
+              ((E v (some (Sum.inr j))).val.2:ℂ)=
+                (e (ActualMaskedCapSphereFeet.negParameter (oldv v)) j).val.2 ∧
+              qLower v j∈lowerCore κ ∧ qUpper v j∈upperCore κ ∧
+              Injective (mfderiv SphereModel IPlane CompressionSphere.capCoord (qLower v j)) ∧
+              Injective (mfderiv SphereModel IPlane CompressionSphere.capCoord (qUpper v j))) ∧
+            Continuous (fun p : ball (0:ℂ) eta × cutIndex cap g r=>qLower p.1 p.2) ∧
+            Continuous (fun p : ball (0:ℂ) eta × cutIndex cap g r=>qUpper p.1 p.2) ∧
+            (∀ v : ball (0:ℂ) eta,(univ : Set (expandedSphereHits (S v.val) g ((1+t₁)*FiniteKinkPorts.outerRadius (T.kinkCount 2 w)))).Finite) ∧
+            ∀ v : ball (0:ℂ) eta,v.val≠0 →
+              Injective (fun i : Option (Sum (cutIndex cap g r) (cutIndex cap g r))=>
+                S v.val (E v i).val.1)))) ∧
+                                  Nonempty (MarkedBoundaryFrame cap (ieMarkedChart T v hT j) (β:ℂ)) ∧
+                                  Nonempty (MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2)) ∧
+                                  (∀ S : MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2),
+                                    Nonempty (MarkedBoundaryRefinement cap g (closedBall (0:ℂ) r)
+                                      (ieMarkedChart T v hT j) (β:ℂ) (a/2) S)) ∧
+                                  ∀ (S : MarkedBoundarySolidTorus cap (ieMarkedChart T v hT j) (β:ℂ) (a/2))
+                                    (R : MarkedBoundaryRefinement cap g (closedBall (0:ℂ) r)
+                                      (ieMarkedChart T v hT j) (β:ℂ) (a/2) S),
+                                    Nonempty (PlacedMarkedBoundary cap g (closedBall (0:ℂ) r)
+                                      (ieMarkedChart T v hT j) (β:ℂ) (a/2) S R
+                                      (ActualSupportedOpenUnionHomotopy.supportedOpenUnion D B H Qiso A.aggregate
+                                        sdr.zeroFamily.capRoom.U sdr.zeroFamily.opposingRoom.U sdr.zeroFamily.rho))) ∧
+      (
+        letI := lChartedSpace (ieFamily T (T.children 1 w).1);
+          letI := lIsManifold (ieFamily T (T.children 1 w).1);
+              let v := (T.children 1 w).1;
+              let j := (T.children 1 w).2;
+              let c := ieMarkedChart T v hT j;
+              let neg := T.sign 1 v j;
+              let β := betaPt neg;
+              ∃ ψ : OpenPartialHomeomorph (ℝ × ℝ) (OriginalExpandedDisk T w),
+                (1/8,7/36)∈ψ.source ∧
+                ψ (1/8,7/36)=originalDiskGluing T w (originalHit T w) ∧
+                (∀ x∈ψ.source,0<x.1 ∧ x.1<1/4 ∧ 1/8<x.2 ∧ x.2<1/4 ∧
+                  (ψ x:ℂ)=originalSourceCollar (T.kinkCount 2 w) neg x) ∧
+                0<sourcePlaneDet
+                  (fderiv ℝ (fun x=>(ψ x:ℂ)) (1/8,7/36) (1,0))
+                  (fderiv ℝ (fun x=>(ψ x:ℂ)) (1/8,7/36) (0,1)) ∧
+                (diskChartedC3 T w (fun y : OriginalExpandedDisk T w=>g (y:ℂ)) ψ
+                  =ᶠ[𝓝 nativeCrossing] nativeTrack c neg) ∧
+                MDifferentiableAt 𝓘(ℝ,E2) JFour
+                  (diskChartedC3 T w (fun y : OriginalExpandedDisk T w=>g (y:ℂ)) ψ) nativeCrossing ∧
+                NativeSheetTransverse 𝓘(ℝ,ℝ × ℝ) 𝓘(ℝ,E2)
+                  (originalTorusPatch c (crossingAngles neg).1 β)
+                  (diskChartedC3 T w (fun y : OriginalExpandedDisk T w=>g (y:ℂ)) ψ)
+                  0 nativeCrossing ∧
+                OriginalSingleTorusIncidence c (crossingAngles neg).1 β
+                  (fun y : OriginalExpandedDisk T w=>g (y:ℂ))
+                  (originalDiskGluing T w (originalHit T w)) ∧
+                (
+                  letI := lChartedSpace (ieFamily T (T.children 1 w).1);
+                    letI := lIsManifold (ieFamily T (T.children 1 w).1);
+                    let v := (T.children 1 w).1;
+                    let j := (T.children 1 w).2;
+                    let c := ieMarkedChart T v hT j;
+                    let β := betaPt (T.sign 1 v j);
+                    let y0 : OriginalExpandedDisk T w := originalDiskGluing T w (originalHit T w);
+                    ∃ σ : ℝ,0<σ ∧
+                      ∀ (ε δ a b : ℝ) (_hε : 0<ε)
+                        (_hεR : ε<TorusNeighborhood.collarWidth/2) (_hεσ : ε<σ) (_hsmall : ε<1/4)
+                        (_hδ : 0<δ) (_hδπ : δ<Real.pi/4)
+                        (_hP : fixedProfileFacts ε δ a b)
+                        (_hleft : phaseClock δ b (-a)<2*δ)
+                        (_hright : 2*Real.pi-2*δ<phaseClock δ b a)
+                        (dl du : ℂ → ieSet T v)
+                        (_hdl : ContMDiff IPlane JFour ∞ dl) (_hdu : ContMDiff IPlane JFour ∞ du)
+                        (_hrl : ∀ z∈closedBall (0:ℂ) 1,Injective (mfderiv IPlane JFour dl z))
+                        (_hru : ∀ z∈closedBall (0:ℂ) 1,Injective (mfderiv IPlane JFour du z))
+                        (_hcl : ∀ z : ℂ,|‖z‖-1|<ε → dl z=c (z,(β:ℂ)))
+                        (_hcu : ∀ z : ℂ,|‖z‖-1|<ε → du z=c (z,(β:ℂ))),
+                        let S := twoCapCompressionMap c dl du ε β (phaseClock δ b) (radialProfile a b);
+                        ContMDiff SphereModel JFour ∞ S ∧
+                        (∀ p : CellBoundary 3,Injective (mfderiv SphereModel JFour S p)) ∧
+                        (∀ q : CellBoundary 3,|CompressionSphere.sh q|≤a →
+                          S q=c ((CompressionSphere.cylDir q:ℂ),(β:ℂ)*phase (phaseClock δ b (CompressionSphere.sh q)))) ∧
+                        ∃ p : CellBoundary 3,|CompressionSphere.sh p|<a ∧
+                          p∉lowerCore ε∪upperCore ε ∧ S p=g (y0:ℂ) ∧
+                          (∀ (q : CellBoundary 3) (y : OriginalExpandedDisk T w),
+                            (S q=g (y:ℂ) ∧ q∉lowerCore ε∪upperCore ε ↔ q=p ∧ y=y0)) ∧
+                          NativeSheetTransverse SphereModel 𝓘(ℝ,E2) S
+                            (diskChartedC3 T w (fun y : OriginalExpandedDisk T w=>g (y:ℂ)) ψ)
+                            p nativeCrossing ∧
+                          NativeMixedSurjectiveOn g S {((y0:ℂ),p)}
+                )
+      )
+
+theorem originalUnitPlaneWithLedger_contract_iff :
+    originalUnitPlaneWithLedgerTarget ↔ originalUnitPlaneWithLedgerLiteralTarget := Iff.rfl
+
+end Poincare4D.ActualOriginalUnitPlaneNative
+#print axioms Poincare4D.ActualOriginalUnitPlaneNative.originalUnitPlaneWithLedger_contract_iff
