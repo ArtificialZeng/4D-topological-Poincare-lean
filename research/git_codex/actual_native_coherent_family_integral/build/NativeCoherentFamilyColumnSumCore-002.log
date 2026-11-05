@@ -1,0 +1,17 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_coherent_family_integral/source/NativeCoherentFamilyColumnSumCore.lean:51:6: error: Type mismatch: After simplification, term
+  Eq.symm Finset.sum_smul
+ has type
+  ∑ i_1 ∈ x.support,
+      @HSMul.hSMul ℤ (↑(integralSingularHomology 2 Y)) (↑(integralSingularHomology 2 Y))
+        (@instHSMul ℤ (↑(integralSingularHomology 2 Y)) DistribMulAction.toDistribSMul.toSMul)
+        (x i_1 * (rowUnit i * columnUnit i_1 * D i_1)) G =
+    (∑ i_1 ∈ x.support, x i_1 * (rowUnit i * columnUnit i_1 * D i_1)) • G
+but is expected to have type
+  ∑ j ∈ x.support,
+      @HSMul.hSMul ℤ (↑(integralSingularHomology 2 Y)) (↑(integralSingularHomology 2 Y))
+        (@instHSMul ℤ (↑(integralSingularHomology 2 Y)) ZSMul.toSMul) (x j * (rowUnit i * columnUnit j * D j)) G =
+    (∑ j ∈ x.support, x j * (rowUnit i * columnUnit j * D j)) • G
+'Poincare4D.ActualNativeCoherentFamilyIntegral.nativeCoherentFamilyColumnSumTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_coherent_family_integral/source/NativeCoherentFamilyColumnSumCore.lean:51:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (∑ i ∈ ?m.392, ?m.391 i) • ?m.393
+in the target expression
+  ∑ j ∈ x.support, (x j * (rowUnit i * columnUnit j * D j)) • G =
+    (∑ j ∈ x.support, x j * (rowUnit i * columnUnit j * D j)) • G
+
+X : Type
+inst✝⁴ : TopologicalSpace X
+inst✝³ : T2Space X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+I J : Type
+r : I → ℝ
+s : J → ℝ
+hr : ∀ (i : I), 0 < r i
+hs : ∀ (j : J), 0 < s j
+O : I → Opens X
+Q : J → Opens X
+T : (i : I) → NormalSphereProduct (r i) ≃ₘ⟮NormalProductModel, JFour⟯ ↥(O i)
+S : (j : J) → NormalSphereProduct (s j) ≃ₘ⟮NormalProductModel, JFour⟯ ↥(Q j)
+eT : (i : I) → OnePoint (NormalBall (r i)) ≃ₜ ↑CleanSphereArcs.SphereTwo
+eS : (j : J) → OnePoint (NormalBall (s j)) ≃ₜ ↑CleanSphereArcs.SphereTwo
+rowUnit : I → ℤ
+columnUnit : J → ℤ
+hrow : ∀ (i : I), rowUnit i = 1 ∨ rowUnit i = -1
+hcolumn : ∀ (j : J), columnUnit j = 1 ∨ columnUnit j = -1
+hlocal :
+  ∀ (i : I) (j : J) (a : NormalBall (r i)) (b : NormalBall (s j)) (hf : (nativeHits (O i) (T i) (Q j) (S j) a b).Finite)
+    (hg : (nativeHits (Q j) (S j) (O i) (T i) b a).Finite),
+    (∀ (z w : CellBoundary 3) (h : normalSlice (O i) (T i) a z = normalSlice (Q j) (S j) b w),
+        MeetTransverseAt (normalSlice (O i) (T i) a) (normalSlice (Q j) (S j) b) z w h) →
+      ∀ (p : ↑(nativeHits (O i) (T i) (Q j) (S j) a b)) (q : ↑(nativeHits (Q j) (S j) (O i) (T i) b a)),
+        (sliceMap (O i) (T i) a) ↑p = (sliceMap (Q j) (S j) b) ↑q →
+          actualTubeSourceIndex (Q j) (S j) (eS j) (sliceMap (O i) (T i) a) b hf p =
+            rowUnit i * columnUnit j * actualTubeSourceIndex (O i) (T i) (eT i) (sliceMap (Q j) (S j) b) a hg q
+hdegree :
+  ∀ (i : I) (j : J) (a : NormalBall (r i)) (b : NormalBall (s j)),
+    tubeIncidenceDegree (Q j) (S j) (eS j) (sliceMap (O i) (T i) a) =
+      rowUnit i * columnUnit j * tubeIncidenceDegree (O i) (T i) (eT i) (sliceMap (Q j) (S j) b)
+hread :
+  ∀ (Y : Type) [inst : TopologicalSpace Y] (eY : (i : I) → OnePoint (NormalBall (r i)) ≃ₜ Y),
+    (∀ (i : I), Bijective fun k => k • targetCanonicalSphereClass (eT i) (eY i)) ∧
+      ∀ (i : I) (j : J) (a : NormalBall (r i)) (b : NormalBall (s j)),
+        (integralSingularHomologyMap 2 (tubeReadToTarget (O i) (T i) (eY i) (sliceMap (Q j) (S j) b)))
+            integralCanonicalSphereClass =
+          (rowUnit i * columnUnit j * tubeIncidenceDegree (Q j) (S j) (eS j) (sliceMap (O i) (T i) a)) •
+            targetCanonicalSphereClass (eT i) (eY i)
+Y : Type
+inst✝ : TopologicalSpace Y
+eY : (i : I) → OnePoint (NormalBall (r i)) ≃ₜ Y
+i : I
+x : J →₀ ℤ
+a : NormalBall (r i)
+b : (j : J) → NormalBall (s j)
+G : ↑(integralSingularHomology 2 Y) := targetCanonicalSphereClass (eT i) (eY i)
+D : J → ℤ := fun j => tubeIncidenceDegree (Q j) (S j) (eS j) (sliceMap (O i) (T i) a)
+A : J → ↑(integralSingularHomology 2 Y) :=
+  fun j =>
+    (integralSingularHomologyMap 2 (tubeReadToTarget (O i) (T i) (eY i) (sliceMap (Q j) (S j) (b j))))
+      integralCanonicalSphereClass
+hpoint : ∀ (j : J), A j = (rowUnit i * columnUnit j * D j) • G
+hcoeff : ∑ j ∈ x.support, x j * (rowUnit i * columnUnit j * D j) = rowUnit i * ∑ j ∈ x.support, x j * columnUnit j * D j
+⊢ ∑ j ∈ x.support, (x j * (rowUnit i * columnUnit j * D j)) • G =
+    (∑ j ∈ x.support, x j * (rowUnit i * columnUnit j * D j)) • G
+'Poincare4D.ActualNativeCoherentFamilyIntegral.nativeCoherentFamilyColumnSumTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
