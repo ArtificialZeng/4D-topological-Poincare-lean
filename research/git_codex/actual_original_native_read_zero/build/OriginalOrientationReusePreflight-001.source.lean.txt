@@ -1,0 +1,95 @@
+import OriginalNativeReadZeroTarget
+import Lean
+set_option autoImplicit false
+
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let publicNames : Array Name := #[`DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc,
+    `DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_apply,
+    `DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_one,
+    `DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_apply,
+    `DifferentialGeometry.Manifold.Interval.contMDiff_tangentCoordinateIcc,
+    `DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_apply_of_lt,
+    `DifferentialGeometry.Manifold.Interval.mfderiv_subtypeVal_Icc_single_of_lt,
+    `DifferentialGeometry.Topology.Manifold.splitFrameBasis,
+    `DifferentialGeometry.Topology.Manifold.splitFrameBasis_apply_inl,
+    `DifferentialGeometry.Topology.Manifold.splitFrameBasis_apply_inr,
+    `DifferentialGeometry.Topology.Manifold.splitFrameBasis_det,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_basis_independent,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_eq_iff,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_neg,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_map,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_change,
+    `DifferentialGeometry.Topology.Manifold.splitInducedOrientation_eventually_eq,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrame,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrame_apply,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrame_inl,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrame_inr,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrameEquiv_apply,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitOrientationField,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain_mem_left,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitChartDomain_mem_right,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrameInCharts,
+    `DifferentialGeometry.Topology.Manifold.ambientSplit_chart_representation,
+    `DifferentialGeometry.Topology.Manifold.preferredChartTangentEquiv_apply_eq_trivialization_snd,
+    `DifferentialGeometry.Topology.Manifold.ambientSplit_derivative_in_chart_apply,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitFrameInCharts_continuousAt,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation_apply,
+    `DifferentialGeometry.Topology.Manifold.ambientSplitSmoothOrientation_eq_iff,
+    `Poincare4D.ActualRegularLevelOrientation.intervalSmoothOrientation,
+    `Poincare4D.ActualRegularLevelOrientation.actualCappedOrientationTarget_holds,
+    `Poincare4D.ActualRegularLevelOrientation.actualRegularLevelOrientationTarget_holds,
+    `Poincare4D.ActualRegularLevelOrientation.expanded_raw_orientation_consumer,
+    `Poincare4D.ActualRegularLevelOrientation.exists_actual_full_level_orientation_of_simply_connected,
+    `Poincare4D.ActualRegularLevelOrientation.original_bottom_regular,
+    `Poincare4D.ActualRegularLevelOrientation.original_top_regular,
+    `Poincare4D.ActualRegularLevelOrientation.original_morse_orientation_consumer,
+    `Poincare4D.ActualRegularLevelOrientation.actual_original_realization_orientation_consumer,
+    `Poincare4D.ActualRegularLevelOrientation.originalBottomHomotopyEquiv,
+    `Poincare4D.ActualRegularLevelOrientation.original_puncture_simply_connected,
+    `Poincare4D.ActualRegularLevelOrientation.actual_original_orientation_from_realization]
+  let privateUsers : Array String := #["DifferentialGeometry.Manifold.Interval.tangentCoordinateIcc_symm_one_of_lt",
+    "DifferentialGeometry.Topology.Manifold.prod_toMatrix_eq_fromBlocks",
+    "DifferentialGeometry.Topology.Manifold.orientation_cases_of_neg"]
+  let privateModulePrefixes : Array String := #["_private.DifferentialGeometry.Topology.Manifold.Interval.Tangent.",
+    "_private.OriginalOrientationReuseIntervalTangent.",
+    "_private.DifferentialGeometry.Topology.Manifold.SplitInducedOrientation.",
+    "_private.OriginalOrientationReuseSplitInduced.",
+    "_private.DifferentialGeometry.Topology.Manifold.AmbientSplitOrientation.",
+    "_private.OriginalOrientationReuseAmbientSplit.",
+    "_private.RegularLevelOrientationCapped.",
+    "_private.OriginalOrientationReuseCapped.",
+    "_private.RegularLevelOrientationMain.",
+    "_private.OriginalOrientationReuseMain.",
+    "_private.RegularLevelOrientationConsumers.",
+    "_private.OriginalOrientationReuseConsumers.",
+    "_private.RegularLevelOrientationOriginal.",
+    "_private.OriginalOrientationReuseOriginal."]
+  let newModules : Array Name := #[`OriginalOrientationReuseIntervalTangent, `OriginalOrientationReuseSplitInduced, `OriginalOrientationReuseAmbientSplit, `OriginalOrientationReuseCapped, `OriginalOrientationReuseMain, `OriginalOrientationReuseConsumers, `OriginalOrientationReuseOriginal]
+  for m in newModules do
+    if env.header.moduleNames.contains m then
+      throwError "New reuse module already imported: {m}"
+  for n in publicNames do
+    if env.contains n then throwError "Reused public family already loaded: {n}"
+  for (n,_) in env.constants.toList do
+    let s := n.toString
+    for k in publicNames do
+      if s.startsWith (k.toString ++ ".") then
+        throwError "Reused generated public family already loaded: {n}"
+    for p in privateModulePrefixes do
+      if s.startsWith p then
+        throwError "Reused private/generated module family already loaded: {n}"
+    if isPrivateName n then
+      for u in privateUsers do
+        if s.endsWith ("." ++ u) || (s.splitOn ("." ++ u ++ ".")).length > 1 then
+          throwError "Mapped private user-name family already loaded: {n}"
+  let some i := env.getModuleIdxFor? `DifferentialGeometry.productOrientation |
+    throwError "Missing existing productOrientation reuse provider"
+  unless env.header.moduleNames[i.toNat]! == `NativeProductOrientationReuse do
+    throwError "Unexpected productOrientation provider"
+  liftIO <| IO.println "ORIGINAL_ORIENTATION_PREFLIGHT_ABSENCE_PASS: 48 public + 3 private explicit families; generated descendants; 7 nonshadowing modules; existing Product reuse retained"
