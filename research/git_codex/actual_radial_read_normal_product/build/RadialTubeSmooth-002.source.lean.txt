@@ -1,0 +1,173 @@
+import RadialTubeGeometry
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+open Set Metric Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualRadialReadNormalProduct
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts ProperMorseHandleAttachment
+open ActualMorseLevelSpheres ActualSmoothMorseNormalProducts
+open ActualRegularMiddleLevelSmooth ActualRegularMiddleLevelBoundary
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+variable (U : Opens P) (g : CappedCylinder (U:Set P)→ℝ)
+  {c : ℝ} (D : MorseChart 5 2 two_le_five c fiveModel g) (ε a : ℝ)
+
+theorem isOpen_radialTubeSet : IsOpen (radialTubeSet U g D ε a) := by
+  have hO : IsOpen {z : FullLevel U g (c+ε) | z.val∈D.χ.target} :=
+    D.χ.open_target.preimage continuous_subtype_val
+  have hchi : ContinuousOn (fun z : FullLevel U g (c+ε)=>D.χ.symm z.val)
+      {z | z.val∈D.χ.target} :=
+    D.χ.symm.continuousOn_toFun.comp continuous_subtype_val.continuousOn (fun _ hz=>hz)
+  have hnorm : Continuous (morseNorm 5) := continuous_norm.comp (PiLp.continuous_toLp 2 _)
+  have hmodel : IsOpen {y : MorseModel 5 | morseNorm 5 y<Real.sqrt (2*ε+2*a^2) ∧
+      ‖negPart two_le_five y‖<a} :=
+    (isOpen_lt hnorm continuous_const).inter
+      (isOpen_lt (continuous_negPart two_le_five).norm continuous_const)
+  exact hchi.isOpen_inter_preimage hO hmodel
+
+def radialTubeOpen : Opens (FullLevel U g (c+ε)) :=
+  ⟨radialTubeSet U g D ε a,isOpen_radialTubeSet U g D ε a⟩
+
+variable (hε : 0<ε) (ha : 0<a)
+  (hsource : Real.sqrt (2*ε+2*a^2)<D.R)
+  (hsmooth : Real.sqrt (2*ε+2*a^2)<D.smoothRadius)
+
+include hε ha in
+theorem radialTubeModel_smooth :
+    ContMDiff NormalProductModel 𝓘(ℝ,MorseModel 5) ∞ (radialTubeModel ε a) := by
+  have hfirst : ContMDiff NormalProductModel 𝓘(ℝ,E2) ∞
+      (fun w : NormalSphereProduct 1=>a • w.1.val) :=
+    by
+      have hc : ContMDiff NormalProductModel 𝓘(ℝ,ℝ) ∞ (fun _ : NormalSphereProduct 1=>a) := contMDiff_const
+      have hv : ContMDiff NormalProductModel 𝓘(ℝ,E2) ∞ (fun w : NormalSphereProduct 1=>w.1.val) :=
+        (normalBall_val_smooth 1).comp contMDiff_fst
+      exact hc.smul hv
+  have hsecond := cellBoundary3_val_smooth.comp
+    (contMDiff_snd : ContMDiff NormalProductModel 𝓘(ℝ,E2) ∞
+      (Prod.snd : NormalSphereProduct 1→CellBoundary 3))
+  exact (contDiff_beltAmbientModel two_le_five
+    (Real.sqrt_pos.mpr (by positivity : 0<2*ε))).contMDiff.comp (hfirst.prodMk_space hsecond)
+
+variable [IsManifold 𝓘(ℝ,Euclidean4) ∞ P]
+  (hg : ContMDiff nativeModel 𝓘(ℝ,ℝ) ∞ g)
+  (hrI : ∀w : FullLevel U g (c+ε),nativeModel.IsInteriorPoint w.val →
+    ¬IsCriticalPointAt nativeModel g w.val)
+  (hrB : ∀p : P,g (bottom (U:Set P) p)=c+ε →
+    ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) (fun x : P=>g (bottom (U:Set P) x)) p)
+  (hrT : ∀p : U,g (top (U:Set P) p)=c+ε →
+    ¬IsCriticalPointAt 𝓘(ℝ,Euclidean4) (fun x : U=>g (top (U:Set P) x)) p)
+include hε ha hsource hsmooth
+
+theorem radialTubePoint_smooth :
+    let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+    ContMDiff NormalProductModel (𝓡∂ 4) ∞
+      (radialTubePoint U g D ε a hε ha hsource) := by
+  let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+  have hmodel:=radialTubeModel_smooth ε a hε ha
+  have hamb : ContMDiff NormalProductModel fiveModel ∞
+      (fun w : NormalSphereProduct 1=>D.χ (radialTubeModel ε a w)) := by
+    intro w
+    have hb : radialTubeModel ε a w∈ball (0:MorseModel 5) D.smoothRadius := by
+      rw [mem_ball,dist_zero_right]
+      exact (supNorm_le_morseNorm _).trans_lt
+        ((radialTubeModel_bound ε a hε ha w).trans hsmooth)
+    exact (D.contMDiffOn.contMDiffAt (isOpen_ball.mem_nhds hb)).comp w (hmodel w)
+  have hnative : ContMDiff NormalProductModel nativeModel ∞
+      (fun w : NormalSphereProduct 1=>(radialTubePoint U g D ε a hε ha hsource w).val) :=
+    (fiveCoordinates.contMDiff_transContinuousLinearEquiv_right (I:=nativeModel)).mp hamb
+  exact (actualFullLevel_contMDiff_iff U g hg (c+ε) hrI hrB hrT le_rfl).mpr hnative
+
+omit hε ha hsource in
+theorem radialTubeInverseChart_smooth :
+    let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+    ContMDiff (𝓡∂ 4) 𝓘(ℝ,MorseModel 5) ∞
+      (fun z : radialTubeOpen U g D ε a=>D.χ.symm z.val.val) := by
+  let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+  have hincl:=actualFullLevel_native_inclusion_smooth U g hg (c+ε) hrI hrB hrT
+  have hval : ContMDiff (𝓡∂ 4) nativeModel ∞
+      (fun z : radialTubeOpen U g D ε a=>z.val.val) :=
+    hincl.comp (contMDiff_subtype_val (I:=𝓡∂ 4) (U:=radialTubeOpen U g D ε a))
+  have hsymm : ContMDiffOn nativeModel 𝓘(ℝ,MorseModel 5) ∞ D.χ.symm
+      (D.χ '' ball (0:MorseModel 5) D.smoothRadius) :=
+    (fiveCoordinates.contMDiffOn_transContinuousLinearEquiv_left (I:=nativeModel)).mp D.symm_contMDiffOn
+  have hmaps (z : radialTubeOpen U g D ε a) : z.val.val∈D.χ '' ball (0:MorseModel 5) D.smoothRadius := by
+    refine ⟨D.χ.symm z.val.val,?_,D.χ.right_inv z.property.1⟩
+    rw [mem_ball,dist_zero_right]
+    exact (supNorm_le_morseNorm _).trans_lt (z.property.2.1.trans hsmooth)
+  exact contMDiffOn_univ.mp (hsymm.comp hval.contMDiffOn (fun z _=>hmaps z))
+
+def radialTubeInverseOnOpen (z : radialTubeOpen U g D ε a) : NormalSphereProduct 1 :=
+  radialTubeInverse U g D ε a hε ha hsource z
+
+theorem radialTubeInverse_smooth :
+    let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+    ContMDiff (𝓡∂ 4) NormalProductModel ∞
+      (radialTubeInverseOnOpen U g D ε a hε ha hsource) := by
+  let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+  let _ : IsManifold (𝓡∂ 4) ∞ (FullLevel U g (c+ε)) :=
+    actualFullLevel_isManifold U g hg (c+ε) hrI hrB hrT
+  have hchi:=radialTubeInverseChart_smooth U g D ε a hsmooth hg hrI hrB hrT
+  have hc := (contDiff_beltModelCoordinates
+    (Real.sqrt_pos.mpr (by positivity : 0<2*ε))).contMDiff.comp hchi
+  have hf : ContMDiff (𝓡∂ 4) 𝓘(ℝ,E2) ∞
+      (fun z : radialTubeOpen U g D ε a=>a⁻¹ • negPart two_le_five (D.χ.symm z.val.val)) :=
+    by
+      have hc0 : ContMDiff (𝓡∂ 4) 𝓘(ℝ,ℝ) ∞ (fun _ : radialTubeOpen U g D ε a=>a⁻¹) := contMDiff_const
+      have hn : ContMDiff (𝓡∂ 4) 𝓘(ℝ,E2) ∞
+          (fun z : radialTubeOpen U g D ε a=>negPart two_le_five (D.χ.symm z.val.val)) :=
+        (negPartCLM two_le_five).contMDiff.comp hchi
+      exact hc0.smul hn
+  have hs : ContMDiff (𝓡∂ 4) 𝓘(ℝ,E3) ∞
+      (fun z : radialTubeOpen U g D ε a=>
+        (beltModelCoordinates two_le_five (Real.sqrt (2*ε)) (D.χ.symm z.val.val)).2) :=
+    (ContinuousLinearMap.snd ℝ E2 E3).contMDiff.comp hc
+  exact (normalBall_factor_smooth 1 _ hf (fun z=>(radialTubeInverse U g D ε a hε ha hsource z).1.property)).prodMk
+    (cellBoundary3_factor_smooth _ hs (radialTube_direction U g D ε a hε hsource))
+
+def radialTubeDiffeomorph :
+    let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+    NormalSphereProduct 1 ≃ₘ⟮NormalProductModel,𝓡∂ 4⟯ radialTubeOpen U g D ε a := by
+  let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+  let E : NormalSphereProduct 1 ≃ radialTubeOpen U g D ε a :=
+    { toFun := radialTubeMapToSet U g D ε a hε ha hsource,
+      invFun := radialTubeInverseOnOpen U g D ε a hε ha hsource,
+      left_inv := radialTube_left_inv U g D ε a hε ha hsource,
+      right_inv := radialTube_right_inv U g D ε a hε ha hsource }
+  refine { toEquiv := E
+    contMDiff_toFun:=?_
+    contMDiff_invFun:=radialTubeInverse_smooth U g D ε a hε ha hsource hsmooth hg hrI hrB hrT}
+  exact (ContMDiff.subtypeVal_comp_iff (radialTubeOpen U g D ε a)
+    (radialTubeMapToSet U g D ε a hε ha hsource)).mp
+      (radialTubePoint_smooth U g D ε a hε ha hsource hsmooth hg hrI hrB hrT)
+
+/-- Supplier for the frozen genuine arbitrary-energy smooth tube. -/
+theorem radialSmoothTubeTarget_holds : radialSmoothTubeTarget := by
+  intro P _ _ _ _ U g hg c D ε a hε ha hsource hsmooth hrI hrB hrT
+  let _:=actualFullLevelSmoothChartedSpace U g hg (c+ε) hrI hrB hrT
+  refine ⟨radialTubeOpen U g D ε a,
+    radialTubeDiffeomorph U g D ε a hε ha hsource hsmooth hg hrI hrB hrT,rfl,?_,?_,?_,?_,?_,?_⟩
+  · intro w
+    exact congrArg D.χ (radialTubeModel_formula ε a hε ha w)
+  · intro w
+    rw [←radialTubeModel_formula ε a hε ha w]
+    exact radialTubeModel_source U g D ε a hε ha hsource w
+  · exact radialTube_positive U g D ε a hε hsource
+  · intro y
+    rfl
+  · intro y
+    change (beltModelCoordinates two_le_five (Real.sqrt (2*ε)) (D.χ.symm y.val.val)).2=_
+    dsimp only [beltModelCoordinates]
+    rw [radialTube_radius U g D ε a hε hsource y]
+  · intro w
+    change D.χ.symm (D.χ (radialTubeModel ε a w))=_
+    rw [D.χ.left_inv (radialTubeModel_source U g D ε a hε ha hsource w)]
+    exact radialTubeModel_formula ε a hε ha w
+
+#print axioms radialSmoothTubeTarget_holds
+end Poincare4D.ActualRadialReadNormalProduct

@@ -1,0 +1,14 @@
+import RadialTubeOpen
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 200000
+set_option diagnostics true
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open Poincare4D.ActualSmoothMorseNormalProducts Poincare4D.ActualRadialReadNormalProduct
+#check @radialTubeModel
+#check @normalSphereProduct_val_smooth
+#check NormalProductModel
+#synth ChartedSpace (E2×E2) (NormalSphereProduct 1)
+#synth ChartedSpace (MorseModel 5) (MorseModel 5)
+#check @ContMDiff

@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:43:34: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualOriginalParallelCollapseHomotopy.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:43:61: error: Ambiguous term
+  E2
+Possible interpretations:
+  ActualOriginalParallelCollapseHomotopy.E2 : Type
+  
+  ActualSmoothMorseNormalProducts.E2 : Type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:47:0: error: Not a definitional equality: the left-hand side
+  radialSourceHomeomorph w
+is not definitionally equal to the right-hand side
+  radialProductSource w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:48:54: error: Type mismatch
+  rfl
+has type
+  ?m.28 = ?m.28
+but is expected to have type
+  radialSourceHomeomorph w = radialProductSource w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:50:8: warning: automatically included section variable(s) unused in theorem `_private.RadialReadGeometry.0.Poincare4D.ActualRadialReadNormalProduct.toIndexTwo_fields`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:92:8: warning: automatically included section variable(s) unused in theorem `_private.RadialReadGeometry.0.Poincare4D.ActualRadialReadNormalProduct.cast_radial_point`:
+  [IsManifold 𝓘(ℝ, Euclidean4) ∞ P]
+  [T2Space P]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsManifold 𝓘(ℝ, Euclidean4) ∞ P] [T2Space P] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadGeometry.lean:116:62: error: unsolved goals
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+w : NormalSphereProduct 1
+scale : ℝ := √(2 * (A.qI p).ε + (A.qI p).r ^ 2)
+hs : scale ^ 2 = 2 * (A.qI p).ε + (A.qI p).r ^ 2
+hcast :
+  ↑(toIndexTwo (A.DI p) h₂ ⋯).χ
+      (recombine two_le_five (scale • ↑(closedCore (radialProductSource w).1))
+        (√(scale ^ 2 * ‖↑(closedCore (radialProductSource w).1)‖ ^ 2 + 2 * (A.b / 4)) •
+          ↑(closedPositiveSphere (radialProductSource w).2))) =
+    ↑(A.DI p).χ
+      (recombine ⋯
+        (scale •
+          ↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1)
+        (√(scale ^ 2 *
+                ‖↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                          (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1‖ ^
+                  2 +
+              2 * (A.b / 4)) •
+          ↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).2))
+⊢ ↑(A.DI p).χ
+      (recombine ⋯
+        (scale •
+          ↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1)
+        (√((2 * (A.qI p).ε + (A.qI p).r ^ 2) *
+                ‖↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                          (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1‖ ^
+                  2 +
+              2 * (A.qI p).ε) •
+          ↑((handleIndexHomeomorph (F.interior.k ↑p) h₂)
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).2)) =
+    ↑(A.DI p).χ
+      (recombine ⋯
+        (√(2 * (A.qI p).ε + (A.qI p).r ^ 2) •
+          ↑((id (handleIndexHomeomorph (F.interior.k ↑p) h₂))
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1)
+        (√((2 * (A.qI p).ε + (A.qI p).r ^ 2) *
+                ‖↑((id (handleIndexHomeomorph (F.interior.k ↑p) h₂))
+                          (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).1‖ ^
+                  2 +
+              2 * (A.qI p).ε) •
+          ↑((id (handleIndexHomeomorph (F.interior.k ↑p) h₂))
+                (closedCore (radialProductSource w).1, closedPositiveSphere (radialProductSource w).2)).2))
+'Poincare4D.ActualRadialReadNormalProduct.actual_radial_tube_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualRadialReadNormalProduct.actual_radial_model_point' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

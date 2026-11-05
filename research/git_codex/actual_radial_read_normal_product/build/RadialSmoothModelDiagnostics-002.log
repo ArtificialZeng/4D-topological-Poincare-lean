@@ -1,0 +1,39 @@
+radialTubeModel : ℝ → ℝ → NormalSphereProduct 1 → MorseModel 5
+normalSphereProduct_val_smooth : ∀ (r : ℝ), ContMDiff NormalProductModel 𝓘(ℝ, E2 × E3) ∞ fun w => (↑w.1, ↑w.2)
+Poincare4D.ActualSmoothMorseNormalProducts.NormalProductModel : ModelWithCorners ℝ (E2 × E2) (ModelProd E2 E2)
+prodChartedSpace E2 (NormalBall 1) E2 (CellBoundary 3)
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 31, num: 2):
+    [reduction] PiLp ↦ 31
+    [reduction] EuclideanSpace ↦ 27
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters
+chartedSpaceSelf (MorseModel 5)
+@ContMDiff : {𝕜 : Type u_1} →
+  [inst : NontriviallyNormedField 𝕜] →
+    {E : Type u_2} →
+      [inst_1 : NormedAddCommGroup E] →
+        [inst_2 : NormedSpace 𝕜 E] →
+          {H : Type u_3} →
+            [inst_3 : TopologicalSpace H] →
+              ModelWithCorners 𝕜 E H →
+                {M : Type u_4} →
+                  [inst_4 : TopologicalSpace M] →
+                    [ChartedSpace H M] →
+                      {E' : Type u_5} →
+                        [inst_6 : NormedAddCommGroup E'] →
+                          [inst_7 : NormedSpace 𝕜 E'] →
+                            {H' : Type u_6} →
+                              [inst_8 : TopologicalSpace H'] →
+                                ModelWithCorners 𝕜 E' H' →
+                                  {M' : Type u_7} →
+                                    [inst : TopologicalSpace M'] → [ChartedSpace H' M'] → ℕ∞ω → (M → M') → Prop
+ContMDiff NormalProductModel 𝓘(ℝ, MorseModel 5) ∞ fun w => radialTubeModel 1 1 w : Prop
+[diag] Diagnostics
+  [reduction] unfolded reducible declarations (max: 59, num: 6):
+    [reduction] PiLp ↦ 59
+    [reduction] EuclideanSpace ↦ 42
+    [reduction] MorseModel ↦ 40
+    [reduction] E2 ↦ 34
+    [reduction] inferInstance ↦ 27
+    [reduction] NormalSphereProduct ↦ 23
+  use `set_option diagnostics.threshold <num>` to control threshold for reporting counters

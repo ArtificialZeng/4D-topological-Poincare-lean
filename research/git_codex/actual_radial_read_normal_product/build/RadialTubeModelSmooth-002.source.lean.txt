@@ -1,0 +1,43 @@
+import RadialTubeOpen
+
+noncomputable section
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency true
+open Set Metric Function Filter Topology TopologicalSpace
+open scoped Manifold ContDiff Classical
+namespace Poincare4D.ActualRadialReadNormalProduct
+open DifferentialGeometry.Topology DifferentialGeometry.Topology.Morse
+open DifferentialGeometry.Topology.Morse.CellAttachment
+open DifferentialGeometry.Topology.Morse.ManifoldCellAttachment
+open ProperCobordism NativeComparisonTransport ProperMorseHandleCharts ProperMorseHandleAttachment
+open ActualMorseLevelSpheres ActualSmoothMorseNormalProducts
+open ActualRegularMiddleLevelSmooth ActualRegularMiddleLevelBoundary
+attribute [local instance] CappedBoundary.cappedChartedSpace CappedBoundary.isManifold_capped
+  TopologicalSpace.Opens.instChartedSpace
+variable {P : Type} [TopologicalSpace P] [ChartedSpace Euclidean4 P]
+variable (U : Opens P) (g : CappedCylinder (U:Set P)→ℝ)
+  {c : ℝ} (D : MorseChart 5 2 two_le_five c fiveModel g) (ε a : ℝ)
+
+variable (hε : 0<ε) (ha : 0<a)
+  (hsource : Real.sqrt (2*ε+2*a^2)<D.R)
+  (hsmooth : Real.sqrt (2*ε+2*a^2)<D.smoothRadius)
+
+include hε in
+theorem radialTubeModel_smooth :
+    ContMDiff NormalProductModel 𝓘(ℝ,MorseModel 5) ∞ (radialTubeModel ε a) := by
+  let L : E2×E3→L[ℝ] E2×E3 :=
+    ((a • ContinuousLinearMap.id ℝ E2).prodMap (ContinuousLinearMap.id ℝ E3))
+  have hin : ContMDiff NormalProductModel 𝓘(ℝ,E2×E3) ∞
+      (fun w : NormalSphereProduct 1=>(a • w.1.val,w.2.val)) :=
+    L.contMDiff.comp (normalSphereProduct_val_smooth 1)
+  have hb : ContMDiff 𝓘(ℝ,E2×E3) 𝓘(ℝ,MorseModel 5) ∞
+      (fun v : E2×E3=>recombine two_le_five v.1
+        (Real.sqrt ((Real.sqrt (2*ε))^2+‖v.1‖^2) • v.2)) :=
+    (contDiff_beltAmbientModel two_le_five
+      (Real.sqrt_pos.mpr (by positivity : 0<2*ε))).contMDiff
+  exact hb.comp hin
+
+#print axioms radialTubeModel_smooth
+
+
+end Poincare4D.ActualRadialReadNormalProduct

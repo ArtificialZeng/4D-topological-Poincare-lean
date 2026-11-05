@@ -1,0 +1,129 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadNormalProductCore.lean:113:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(er ?w)
+in the target expression
+  (fun z => ↑(er (x, z))) z = y
+
+case mp
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+S T : GeneralComparisonSuspension U (normalizedFamily A) (A.b / 200)
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+htrace : constructedCellLevelTraceProperty F A a
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+hdata : fixedRoundingRadialData F A S p T
+hsource :
+  ∀ (z : A.cut.adjunction),
+    (actualChoice S T 0) ↑(a z) =
+      T.endpointHomeomorph ↑((controlledAllStrataPastingHomeomorph A) ((A.cut.unionHomeomorph ⋯) z))
+R : C(↑(upperCarrier F A), OnePoint ↑OpenCore)
+hR : upperSelectedReadSpecification A.cut a p h₂ R
+hrI : ∀ (y : FullLevel U g (c + A.b / 4)), nativeModel.IsInteriorPoint ↑y → ¬IsCriticalPointAt nativeModel g ↑y
+hrB : ∀ (x : P), g ((bottom ↑U) x) = c + A.b / 4 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun x => g ((bottom ↑U) x)) x
+hrT : ∀ (x : ↥U), g ((top ↑U) x) = c + A.b / 4 → ¬IsCriticalPointAt 𝓘(ℝ, Euclidean4) (fun x => g ((top ↑U) x)) x
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g (c + A.b / 4)) :=
+  actualFullLevelSmoothChartedSpace U g hg (c + A.b / 4) hrI hrB hrT
+x✝ : IsManifold (𝓡∂ 4) ∞ (FullLevel U g (c + A.b / 4)) := actualFullLevel_isManifold U g hg (c + A.b / 4) hrI hrB hrT
+D : MorseChart 5 2 two_le_five c fiveModel g := toIndexTwo (A.DI p) h₂ ⋯
+scale : ℝ := √(2 * (A.qI p).ε + (A.qI p).r ^ 2)
+hscale : 0 < √(2 * (A.qI p).ε + (A.qI p).r ^ 2)
+hsourceR : √(2 * (A.b / 4) + 2 * √(2 * (A.qI p).ε + (A.qI p).r ^ 2) ^ 2) < (toIndexTwo (A.DI p) h₂ ⋯).R
+hsmoothR : √(2 * (A.b / 4) + 2 * √(2 * (A.qI p).ε + (A.qI p).r ^ 2) ^ 2) < (toIndexTwo (A.DI p) h₂ ⋯).smoothRadius
+Vr : Opens (FullLevel U g (c + A.b / 4))
+d0 : NormalSphereProduct 1 ≃ₘ⟮NormalProductModel, 𝓡∂ 4⟯ ↥Vr
+left✝¹ :
+  ↑Vr =
+    {y |
+      ↑y ∈ D.χ.target ∧
+        morseNorm 5 (↑D.χ.symm ↑y) < √(2 * (A.b / 4) + 2 * scale ^ 2) ∧
+          ‖CellAttachment.negPart two_le_five (↑D.χ.symm ↑y)‖ < scale}
+hd0 :
+  ∀ (w : NormalSphereProduct 1),
+    ↑↑(d0 w) = ↑D.χ (recombine two_le_five (scale • ↑w.1) (√(scale ^ 2 * ‖↑w.1‖ ^ 2 + 2 * (A.b / 4)) • ↑w.2))
+left✝ :
+  ∀ (w : NormalSphereProduct 1),
+    recombine two_le_five (scale • ↑w.1) (√(scale ^ 2 * ‖↑w.1‖ ^ 2 + 2 * (A.b / 4)) • ↑w.2) ∈ D.χ.source
+hpos : ∀ (y : ↥Vr), 0 < ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)‖
+hinv1 : ∀ (y : ↥Vr), ↑(d0.symm y).1 = scale⁻¹ • CellAttachment.negPart two_le_five (↑D.χ.symm ↑↑y)
+hinv2 :
+  ∀ (y : ↥Vr),
+    ↑(d0.symm y).2 =
+      ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)‖⁻¹ • CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)
+right✝ :
+  ∀ (w : NormalSphereProduct 1),
+    ↑D.χ.symm ↑↑(d0 w) = recombine two_le_five (scale • ↑w.1) (√(scale ^ 2 * ‖↑w.1‖ ^ 2 + 2 * (A.b / 4)) • ↑w.2)
+hlevel :
+  ∀ (s : ↑unitInterval) (x : ↑(CappedCylinder ↑U)),
+    (g ((actualChoice S T s) x) = c + A.b / 4 ↔ g x = c + A.b / 4) ∧
+      (g ((actualChoice S T s) x) ≤ c + A.b / 4 ↔ g x ≤ c + A.b / 4)
+L : FullLevel U g (c + A.b / 4) ≃ₜ FullLevel U g (c + A.b / 4) := (actualChoice S T 0).subtype ⋯
+hL : ∀ (y : FullLevel U g (c + A.b / 4)), ↑(L y) = (actualChoice S T 0) ↑y
+hLi : ∀ (y : FullLevel U g (c + A.b / 4)), ↑(L.symm y) = (actualChoice S T 0).symm ↑y
+Rrad : C(FullLevel U g (c + A.b / 4), OnePoint ↑OpenCore) :=
+  R.comp ((upperLevelInclusion F A).comp { toFun := ⇑L.symm, continuous_toFun := ⋯ })
+hRrad : ∀ (y : FullLevel U g (c + A.b / 4)), Rrad y = R ((upperLevelInclusion F A) (L.symm y))
+V : Opens (FullLevel U g (c + A.b / 4))
+e : ↑OpenCore × ↑CoreSphere ≃ₜ ↥V
+hV : ↑V = {y | R ((upperLevelInclusion F A) y) ≠ OnePoint.infty}
+hepoint :
+  ∀ (w : ↑OpenCore × ↑CoreSphere),
+    ↑↑(e w) = ↑(upperSelectedPoint A.cut a p h₂ (closedCore w.1, closedPositiveSphere w.2))
+heread : ∀ (w : ↑OpenCore × ↑CoreSphere), R ((upperLevelInclusion F A) ↑(e w)) = ↑w.1
+hfibre : ∀ (x : ↑OpenCore), {y | R ((upperLevelInclusion F A) y) = ↑x} = range fun z => ↑(e (x, z))
+hclosed : ∀ (x : ↑OpenCore), IsClosedEmbedding fun z => ↑(e (x, z))
+er : ↑OpenCore × ↑CoreSphere ≃ₜ ↥Vr := radialSourceHomeomorph.symm.trans d0.toHomeomorph
+her_radial : ∀ (w : ↑OpenCore × ↑CoreSphere), ↑↑(er w) = radialOutgoingPoint F A p h₂ w
+her_choice :
+  ∀ (w : ↑OpenCore × ↑CoreSphere),
+    ↑↑(er w) = (actualChoice S T 0) ↑(upperSelectedPoint A.cut a p h₂ (closedCore w.1, closedPositiveSphere w.2))
+hmap : ∀ (w : ↑OpenCore × ↑CoreSphere), ↑(er w) = L ↑(e w)
+hread : ∀ (w : ↑OpenCore × ↑CoreSphere), Rrad ↑(er w) = ↑w.1
+hVimage : ↑Vr = ⇑L '' ↑V
+hVr : ↑Vr = {y | Rrad y ≠ OnePoint.infty}
+x : ↑OpenCore
+y : FullLevel U g (c + A.b / 4)
+hy : y ∈ {y | Rrad y = ↑x}
+ho : R ((upperLevelInclusion F A) (L.symm y)) = ↑x
+z : ↑CoreSphere
+hz : (fun z => ↑(e (x, z))) z = L.symm y
+⊢ (fun z => ↑(er (x, z))) z = y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadNormalProductCore.lean:129:4: error: Type mismatch: After simplification, term
+  hpos
+ has type
+  ∀ (y : ↥Vr), 0 < ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)‖
+but is expected to have type
+  ∀ (y : ↥Vr), 0 < ‖CellAttachment.posPart two_le_five (↑(A.DI p).χ.symm ↑↑y)‖
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadNormalProductCore.lean:131:4: error: Type mismatch: After simplification, term
+  hinv1
+ has type
+  ∀ (y : ↥Vr), ↑(d0.symm y).1 = scale⁻¹ • CellAttachment.negPart two_le_five (↑D.χ.symm ↑↑y)
+but is expected to have type
+  ∀ (y : ↥Vr),
+    ↑(d0.symm y).1 = (√(2 * (A.qI p).ε + (A.qI p).r ^ 2))⁻¹ • CellAttachment.negPart two_le_five (↑(A.DI p).χ.symm ↑↑y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_radial_read_normal_product/source/RadialReadNormalProductCore.lean:133:4: error: Type mismatch: After simplification, term
+  hinv2
+ has type
+  ∀ (y : ↥Vr),
+    ↑(d0.symm y).2 =
+      ‖CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)‖⁻¹ • CellAttachment.posPart two_le_five (↑D.χ.symm ↑↑y)
+but is expected to have type
+  ∀ (y : ↥Vr),
+    ↑(d0.symm y).2 =
+      ‖CellAttachment.posPart two_le_five (↑(A.DI p).χ.symm ↑↑y)‖⁻¹ •
+        CellAttachment.posPart two_le_five (↑(A.DI p).χ.symm ↑↑y)
+'Poincare4D.ActualRadialReadNormalProduct.radialReadNormalProductTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
