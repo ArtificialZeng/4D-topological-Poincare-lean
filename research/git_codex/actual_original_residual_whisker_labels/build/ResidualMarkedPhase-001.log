@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMarkedPhase.lean:23:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMarkedPhase.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMarkedPhase.lean:70:32: error: Tactic `assumption` failed
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+i : Vertex T 1
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T i) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T i) := lIsManifold (ieFamily T i)
+k : Fin (T.kinkCount 1 i)
+α β : Circle
+ρ φ : C(↑I, ℝ)
+hρ : ∀ (t : ↑I), |ρ t - 1| < TorusNeighborhood.collarWidth / 2
+hρend : ρ 0 = ρ 1
+hφ0 : φ 0 = 0
+hφ1 : φ 1 = 2 * Real.pi
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T i) ∞ :=
+  ieMarkedChart T i hT k
+x : ↑(ieSet T i) := ↑c.toPartialEquiv (ρ 0 • ↑α, ↑β)
+x1 : ↑(ieSet T i) := ↑c.toPartialEquiv (↑α, ↑β)
+ε : ℝ := TorusNeighborhood.collarWidth / 2
+hε : 0 < ε
+hε1 : ε < 1
+hphase2π : phase (2 * Real.pi) = 1
+rad : ↑I × ↑I → ℝ := fun z => (1 - ↑z.1) * ρ z.2 + ↑z.1
+ang : ↑I × ↑I → ℝ := fun z => (1 - ↑z.1) * φ z.2 + ↑z.1 * (2 * Real.pi * ↑z.2)
+arg : ↑I × ↑I → ℂ × ℂ := fun z => (rad z • ↑α, ↑β * phase (ang z))
+hArg : Continuous arg
+hArgSrc : ∀ (z : ↑I × ↑I), arg z ∈ c.source
+H : C(↑I × ↑I, ↑(ieSet T i)) := { toFun := fun z => ↑c.toPartialEquiv (arg z), continuous_toFun := ⋯ }
+hH0 : ∀ (t : ↑I), H (0, t) = ↑c.toPartialEquiv (ρ t • ↑α, ↑β * phase (φ t))
+hH1 : ∀ (t : ↑I), H (1, t) = ↑c.toPartialEquiv (↑α, ↑β * phase (2 * Real.pi * ↑t))
+hEnds : ∀ (s : ↑I), H (s, 0) = H (s, 1)
+hx : H (0, 0) = x
+⊢ ↑c.toPartialEquiv (↑α, ↑β) = x1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMarkedPhase.lean:91:6: error: 'change' tactic failed, pattern
+  (pathToCircle Q) ↑↑t = (lineLoop (ieTor T i k) α β 0 1) ↑↑t
+is not definitionally equal to target
+  ↑↑((pathToCircle Q) ((fun t => ↑↑t) t)) = ↑↑((lineLoop (ieTor T i k) α β 0 1) ((fun t => ↑↑t) t))
+'Poincare4D.ActualOriginalResidualWhiskerLabels.actual_residual_marked_phase' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalResidualWhiskerLabels.actual_residual_marked_phase_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

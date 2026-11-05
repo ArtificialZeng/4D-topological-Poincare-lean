@@ -1,0 +1,178 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:43:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  B 0
+in the target expression
+  (phaseClock δ b * B) 0 = ((phaseClock δ b - fun x => 2 * Real.pi) * B + fun x => 2 * Real.pi) 0
+
+hRadius : residualMeridianRadiusTarget
+κ δ a b : ℝ
+hκ : 0 < κ
+hκ4 : κ < 1 / 4
+hP : fixedProfileFacts κ δ a b
+α : Circle
+ρ : ℝ → ℝ := fun h => radialProfile a b h * √(1 - h ^ 2)
+B : ℝ → ℝ := fun h => phaseBump κ (ρ h • ↑α)
+H : ℝ := √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHlo : 1 / 2 < √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHhi : √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) < 1
+hρcont : Continuous fun h => radialProfile a b h * √(1 - h ^ 2)
+hρband :
+  ∀ (h : ℝ),
+    |h| ≤ √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) →
+      0 < (fun h => radialProfile a b h * √(1 - h ^ 2)) h ∧ |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ
+hρneg : (fun h => radialProfile a b h * √(1 - h ^ 2)) (-√(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)) = 1 - κ / 2
+hρpos : (fun h => radialProfile a b h * √(1 - h ^ 2)) √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) = 1 - κ / 2
+_hρmid : ∀ (h : ℝ), |h| ≤ b → |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ / 4
+hρinner : ∀ (h : ℝ), |h| ≤ a → (fun h => radialProfile a b h * √(1 - h ^ 2)) h = 1
+hBcont : Continuous B
+hB0 : B 0 = 1
+hθ : Continuous (phaseClock δ b)
+f : ℝ → ℝ := fun h => if h ≤ 0 then phaseClock δ b h * B h else (phaseClock δ b h - 2 * Real.pi) * B h + 2 * Real.pi
+⊢ (phaseClock δ b * B) 0 = ((phaseClock δ b - fun x => 2 * Real.pi) * B + fun x => 2 * Real.pi) 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:57:8: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:60:8: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:62:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:63:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:75:32: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:76:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:80:6: error: Tactic `rfl` failed: The left-hand side
+  ↑c.toPartialEquiv
+    (ρ (CompressionSphere.sh p) • ↑α, ↑β * phase (phaseClock δ b (CompressionSphere.sh p) * B (CompressionSphere.sh p)))
+is not definitionally equal to the right-hand side
+  ↑c.toPartialEquiv (ρ (CompressionSphere.sh p) • ↑α, ↑β * phase (Φ (CompressionSphere.sh p)))
+
+case pos
+hRadius : residualMeridianRadiusTarget
+κ δ a b : ℝ
+hκ : 0 < κ
+hκ4 : κ < 1 / 4
+hP : fixedProfileFacts κ δ a b
+α : Circle
+ρ : ℝ → ℝ := fun h => radialProfile a b h * √(1 - h ^ 2)
+B : ℝ → ℝ := fun h => phaseBump κ (ρ h • ↑α)
+H : ℝ := √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHlo : 1 / 2 < √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHhi : √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) < 1
+hρcont : Continuous fun h => radialProfile a b h * √(1 - h ^ 2)
+hρband :
+  ∀ (h : ℝ),
+    |h| ≤ √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) →
+      0 < (fun h => radialProfile a b h * √(1 - h ^ 2)) h ∧ |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ
+hρneg : (fun h => radialProfile a b h * √(1 - h ^ 2)) (-√(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)) = 1 - κ / 2
+hρpos : (fun h => radialProfile a b h * √(1 - h ^ 2)) √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) = 1 - κ / 2
+_hρmid : ∀ (h : ℝ), |h| ≤ b → |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ / 4
+hρinner : ∀ (h : ℝ), |h| ≤ a → (fun h => radialProfile a b h * √(1 - h ^ 2)) h = 1
+hBcont : Continuous B
+hB0 : B 0 = 1
+hθ : Continuous (phaseClock δ b)
+f : ℝ → ℝ := fun h => if h ≤ 0 then phaseClock δ b h * B h else (phaseClock δ b h - 2 * Real.pi) * B h + 2 * Real.pi
+hf : Continuous f
+Φ : C(ℝ, ℝ) := { toFun := f, continuous_toFun := hf }
+hr : 0 < 1 - κ / 2
+hcutB : ∀ (h : ℝ), ρ h = 1 - κ / 2 → B h = 0
+hBn : B (-H) = 0
+hBp : B H = 0
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+i : Vertex T 1
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T i) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T i) := lIsManifold (ieFamily T i)
+k : Fin (T.kinkCount 1 i)
+β : Circle
+d : ℂ → ↑(ieSet T i)
+p : CellBoundary 3
+hp : |CompressionSphere.sh p| ≤ √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hcoord : CompressionSphere.sxy p = √(1 - CompressionSphere.sh p ^ 2) • ↑α
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T i) ∞ :=
+  ieMarkedChart T i hT k
+hz : radialProfile a b (CompressionSphere.sh p) • CompressionSphere.sxy p = ρ (CompressionSphere.sh p) • ↑α
+hn : ‖ρ (CompressionSphere.sh p) • ↑α‖ = ρ (CompressionSphere.sh p)
+hm : |‖ρ (CompressionSphere.sh p) • ↑α‖ - 1| < κ
+h0 : CompressionSphere.sh p ≤ 0
+⊢ ↑c.toPartialEquiv
+      (ρ (CompressionSphere.sh p) • ↑α,
+        ↑β * phase (phaseClock δ b (CompressionSphere.sh p) * B (CompressionSphere.sh p))) =
+    ↑c.toPartialEquiv (ρ (CompressionSphere.sh p) • ↑α, ↑β * phase (Φ (CompressionSphere.sh p)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:61:2: error: unsolved goals
+case neg
+hRadius : residualMeridianRadiusTarget
+κ δ a b : ℝ
+hκ : 0 < κ
+hκ4 : κ < 1 / 4
+hP : fixedProfileFacts κ δ a b
+α : Circle
+ρ : ℝ → ℝ := fun h => radialProfile a b h * √(1 - h ^ 2)
+B : ℝ → ℝ := fun h => phaseBump κ (ρ h • ↑α)
+H : ℝ := √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHlo : 1 / 2 < √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hHhi : √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) < 1
+hρcont : Continuous fun h => radialProfile a b h * √(1 - h ^ 2)
+hρband :
+  ∀ (h : ℝ),
+    |h| ≤ √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) →
+      0 < (fun h => radialProfile a b h * √(1 - h ^ 2)) h ∧ |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ
+hρneg : (fun h => radialProfile a b h * √(1 - h ^ 2)) (-√(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)) = 1 - κ / 2
+hρpos : (fun h => radialProfile a b h * √(1 - h ^ 2)) √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2) = 1 - κ / 2
+_hρmid : ∀ (h : ℝ), |h| ≤ b → |(fun h => radialProfile a b h * √(1 - h ^ 2)) h - 1| < κ / 4
+hρinner : ∀ (h : ℝ), |h| ≤ a → (fun h => radialProfile a b h * √(1 - h ^ 2)) h = 1
+hBcont : Continuous B
+hB0 : B 0 = 1
+hθ : Continuous (phaseClock δ b)
+f : ℝ → ℝ := fun h => if h ≤ 0 then phaseClock δ b h * B h else (phaseClock δ b h - 2 * Real.pi) * B h + 2 * Real.pi
+hf : Continuous f
+Φ : C(ℝ, ℝ) := { toFun := f, continuous_toFun := hf }
+hr : 0 < 1 - κ / 2
+hcutB : ∀ (h : ℝ), ρ h = 1 - κ / 2 → B h = 0
+hBn : B (-H) = 0
+hBp : B H = 0
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+i : Vertex T 1
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T i) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T i) := lIsManifold (ieFamily T i)
+k : Fin (T.kinkCount 1 i)
+β : Circle
+d : ℂ → ↑(ieSet T i)
+p : CellBoundary 3
+hp : |CompressionSphere.sh p| ≤ √(1 - (√3 / 2 * (1 - κ / 2)) ^ 2)
+hcoord : CompressionSphere.sxy p = √(1 - CompressionSphere.sh p ^ 2) • ↑α
+c : PartialDiffeomorph 𝓘(ℝ, GlobalSelfPlumbing.Ambient) (𝓡∂ 4) GlobalSelfPlumbing.Ambient ↑(ieSet T i) ∞ :=
+  ieMarkedChart T i hT k
+hz : radialProfile a b (CompressionSphere.sh p) • CompressionSphere.sxy p = ρ (CompressionSphere.sh p) • ↑α
+hn : ‖ρ (CompressionSphere.sh p) • ↑α‖ = ρ (CompressionSphere.sh p)
+hm : |‖ρ (CompressionSphere.sh p) • ↑α‖ - 1| < κ
+h0 : ¬CompressionSphere.sh p ≤ 0
+⊢ twoLiftCompressionMap (ieMarkedChart T i hT k) d κ β (phaseClock δ b) (radialProfile a b) p =
+    ↑(ieMarkedChart T i hT k).toPartialEquiv
+      ((fun h => radialProfile a b h * √(1 - h ^ 2)) (CompressionSphere.sh p) • ↑α,
+        ↑β * phase (Φ (CompressionSphere.sh p)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_whisker_labels/source/ResidualMeridianPhase.lean:80:10: error: unexpected token '<|>'; expected command
+'Poincare4D.ActualOriginalResidualWhiskerLabels.residualMeridianPhase_of_radius' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
