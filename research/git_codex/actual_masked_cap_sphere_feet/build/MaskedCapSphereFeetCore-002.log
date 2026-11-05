@@ -1,0 +1,76 @@
+@maskedCapSphereFeetTarget : {X : Type} →
+  [inst : TopologicalSpace X] →
+    [T2Space X] → [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X] → [IsManifold JFour ∞ X] → Prop
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_cap_sphere_feet/source/MaskedCapSphereFeetCore.lean:26:4: warning: Unused tactic linter: `change -v.val ∈ ball (0 : ℂ) η` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_cap_sphere_feet/source/MaskedCapSphereFeetCore.lean:66:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualMaskedCapSphereFeet.jointCap_deep_value`:
+  [T2Space X]
+  [IsManifold JFour ∞ X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [IsManifold JFour ∞ X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_cap_sphere_feet/source/MaskedCapSphereFeetCore.lean:160:80: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+_hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+_Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+χ : ℂ → ℝ
+ao ε η : ℝ
+hao : 0 < ao
+_hao1 : ao < 1
+hε : 0 < ε
+hεao : ε < ao / 2
+_hη : 0 < η
+hsupp : tsupport χ ⊆ G.Omega \ protectedSource ao
+e : (v : ↑(ball 0 η)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C
+hmask : ∀ (v : ↑(ball 0 η)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1
+he : Continuous fun p => ↑((e p.1) p.2)
+hphysical :
+  ∀ (v w : ↑(ball 0 η)) (j k : oldMixed cap g C),
+    maskedParallel G χ (↑v) (↑((e v) j)).1 = maskedParallel G χ (↑w) (↑((e w) k)).1 → j = k ∧ v = w
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b : ℝ
+hP : fixedProfileFacts ε δ a b
+J : Type := oldMixed cap g C
+foot : ↑(ball 0 η) × J → ↑disk := fun p => ⟨(↑((e p.1) p.2)).1, ⋯⟩
+hfoot : Continuous foot
+ν : ↑(ball 0 η) × J → ↑(ball 0 η) × J := fun p => (negParameter p.1, p.2)
+hν : Continuous ν
+qL : ↑(ball 0 η) → J → CellBoundary 3 := fun v j => ↑(lowerHomeomorph.symm (foot (v, j)))
+qU : ↑(ball 0 η) → J → CellBoundary 3 := fun v j => ↑(upperHomeomorph.symm (foot (negParameter v, j)))
+hqL : Continuous fun p => qL p.1 p.2
+hqU : Continuous fun p => qU p.1 p.2
+hdeep : ∀ (v : ↑(ball 0 η)) (j : J), ‖(↑((e v) j)).1‖ < 1 - ao
+hinside : ∀ (v : ↑(ball 0 η)) (j : J), ↑(foot (v, j)) ∈ interior disk
+hcoordL : ∀ (v : ↑(ball 0 η)) (j : J), CompressionSphere.capCoord (qL v j) = (↑((e v) j)).1
+hcoordU : ∀ (v : ↑(ball 0 η)) (j : J), CompressionSphere.capCoord (qU v j) = (↑((e (negParameter v)) j)).1
+hheightL : ∀ (v : ↑(ball 0 η)) (j : J), CompressionSphere.sh (qL v j) < -(1 / 2)
+hheightU : ∀ (v : ↑(ball 0 η)) (j : J), 1 / 2 < CompressionSphere.sh (qU v j)
+hvalueL :
+  ∀ (v : ↑(ball 0 η)) (j : J), selectedSphere c G χ ε β δ a b (↑v) (qL v j) = maskedParallel G χ (↑v) (↑((e v) j)).1
+v : ↑(ball 0 η)
+j : J
+⊢ maskedParallel G χ (-↑v) (↑((e (negParameter v)) j)).1 =
+    maskedParallel G χ (↑(negParameter v)) (↑((e (negParameter v)) j)).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_cap_sphere_feet/source/MaskedCapSphereFeetCore.lean:174:14: error: Application type mismatch: The argument
+  LT.lt.le (hheightL v j)
+has type
+  CompressionSphere.sh (qL v j) ≤ -(1 / 2)
+but is expected to have type
+  CompressionSphere.sh (qL v j) ≤ -1 / 2
+in the application
+  And.intro (LT.lt.le (hheightL v j))
+'Poincare4D.ActualMaskedCapSphereFeet.maskedCapSphereFeetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
