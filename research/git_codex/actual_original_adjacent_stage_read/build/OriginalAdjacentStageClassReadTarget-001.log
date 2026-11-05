@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_adjacent_stage_read/source/OriginalAdjacentStageClassReadTarget.lean:148:39: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g ↑x
+in the target expression
+  ↑x ∈ sublevel g β
+
+P : Type
+inst✝³ : TopologicalSpace P
+inst✝² : ChartedSpace Euclidean4 P
+inst✝¹ : IsManifold 𝓘(ℝ, Euclidean4) ∞ P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+c ρ : ℝ
+F : JointFamily U g f₀ f₁ u v N
+c₂ c₃ η : ℝ
+hg : ContMDiff nativeModel 𝓘(ℝ, ℝ) ∞ g
+p₂ : InteriorAt c₂
+hk₂ : F.interior.k ↑p₂ = 2
+p₃ : InteriorAt c₃
+hk₃ : F.interior.k ↑p₃ = 3
+W₂ : StageWitness F c₂ η hg
+W₃ : StageWitness F c₃ η hg
+D₂ : MorseChart 5 2 two_le_five (g ↑↑p₂) fiveModel g := indexTwoChart (F.interior.D ↑p₂) hk₂
+D₃ : MorseChart 5 3 three_le_five (g ↑↑p₃) fiveModel g := indexThreeChart (F.interior.D ↑p₃) hk₃
+α : ℝ := c₂ + W₂.A.b / 4
+β : ℝ := c₃ - W₃.A.cut.δ
+σ₂ : ℝ := g ↑↑p₂ + handleRadius D₂ ^ 2 / 2
+σ₃ : ℝ := g ↑↑p₃ - handleHeight D₃
+t : ℝ := (c₂ + c₃) / 2
+Rband : RegularBand U g α β
+B : SmoothTransportFamily U g hg α β Rband
+hα : α ∈ Icc α β
+hβ : β ∈ Icc α β
+hαβ : α ≤ β
+R₂ : C(↑(upperCarrier F W₂.A), OnePoint ↑OpenCore)
+Sret : StrongSublevelRetraction g α β hαβ
+readβ : C(SublevelSpace g β, OnePoint ↑OpenCore)
+hOld₃ : σ₃ ∈ Icc α β
+ht : t ∈ Icc α β
+x✝¹ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g α) := bandLevelChartedSpace Rband hg α hα
+x✝ : ChartedSpace (EuclideanHalfSpace 4) (FullLevel U g t) := bandLevelChartedSpace Rband hg t ht
+Rt : C(FullLevel U g t, OnePoint ↑OpenCore)
+x : FullLevel U g t
+⊢ ↑x ∈ sublevel g β
+'Poincare4D.ActualOriginalAdjacentStageRead.nativeThreeWorkingReadProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalAdjacentStageRead.adjacentStageClassReadProperty' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalAdjacentStageRead.originalAdjacentStageClassReadTarget' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
