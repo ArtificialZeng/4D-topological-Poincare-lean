@@ -1,3 +1,12 @@
+# CURRENT original full ledger and global sign dictionary COMPLETE; source transport and same-family signs ACTIVE
+
+Observation 2026-11-05T19:38:26.377775+00:00. Latest human requests progress/confidence. Full sorry-free TOP4 goalACTIVE and UNPROVED; no pause. Estimate58.56% (about59%), Nov4 baseline57.66 (+0.90pp), immediate previous report unchanged. Seven-day full completion subjective confidence5% (2-10), not calibrated. See PROGRESS_20261106_CURRENT.md/.json. Old reports/checkpoints unchanged.
+
+Original full SAME-witness/tuple expanded sphere ledger COMPLETE C e69a91674 / I4c19ad87a / V6206a6d5:9finalZERO, four raw targets/one full literal, owned61/closure103754; scoped eight-new-source independent SOURCE PASS, no independent fresh compiler or ancestor-chain acceptance. Generic actual global oriented coefficient dictionary/computed unit locally constant chart gauge COMPLETE C1b0c9156c / I9d5728b35 / V79f3d66b:9finalZERO, owned62/closure38556; new bridge independent review not claimed. All18 current source/object/receipt/snapshot/log bindings rechecked. Native signs six-new-source review PASS. Historical statements below that these packets lack Core/Main are superseded.
+
+Root CX-ORIGINAL-UNIT-PLANE-NATIVE-20261106 exclusive actual_original_unit_plane_native: Target002 actual0; Literal001 concrete syntax/expansion failure retained; repair then raw freeze before same original complex-source derivative proof. Parallel CX-MASKED-RESIDUAL-GLOBAL-SIGNS-20261106 actual ACK/source/Target001 exit0; full literal and freeze before suppliers. No duplicate author. Engine disabled/externalqueuesHELD; finite guards/counters/aliases/WIP/history retained. Prescribed Whitney-zero applicability, group-ring labels/clean arcs, embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product/full original theorem remain unsupplied. Observation coord/resumptions/20261105-return2/observations/20261106-current-user-report.json.
+
+---
 # CURRENT native local signs COMPLETE; original full ledger and global sign bridge ACTIVE
 
 Observation 2026-11-05T18:59:54.827064+00:00. Latest user requests progress; full sorry-free original TOP4 remains ACTIVE and UNPROVED. Verified fixed-weight index remains58.56%, compared with Nov4 baseline57.66%; seven-day full completion subjective confidence5%, not a Kernel or calibrated probability. Full report PROGRESS_20261106.md/.json. No pause/freeze triggered.
