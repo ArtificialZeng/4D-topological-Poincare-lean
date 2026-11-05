@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:82:77: error: Application type mismatch: The argument
+  p.property
+has type
+  ↑p ∈ lowerCap
+but is expected to have type
+  CompressionSphere.sh ↑p ≤ -1 / 2
+in the application
+  CompressionSphere.capCoord_mem_low (↑p) p.property
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:84:8: warning: declaration uses `sorry`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:101:33: error: Invalid field notation: Function `compactSpace` does not have a usable parameter of type `Function` for which to substitute
+  IsClosed.isCompact isClosed_lowerCap
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:122:81: error: don't know how to synthesize placeholder for argument `hp`
+context:
+⊢ ∀ (x : { x // x ∈ upperCap }), (capReflect ∘ Subtype.val) x ∈ lowerCap
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:121:80: error: don't know how to synthesize placeholder for argument `hp`
+context:
+⊢ ∀ (x : { x // x ∈ lowerCap }), (capReflect ∘ Subtype.val) x ∈ upperCap
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:132:2: error: 'change' tactic failed, pattern
+  CompressionSphere.capCoord (capReflect ↑p) = CompressionSphere.capCoord ↑p
+is not definitionally equal to target
+  ↑(upperHomeomorph p) = CompressionSphere.capCoord ↑p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:143:0: error: Not a definitional equality: the left-hand side
+  capReflect ↑(lowerHomeomorph.symm z)
+is not definitionally equal to the right-hand side
+  ↑(upperHomeomorph.symm z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:144:76: error: Type mismatch
+  rfl
+has type
+  ?m.18 = ?m.18
+but is expected to have type
+  capReflect ↑(lowerHomeomorph.symm z) = ↑(upperHomeomorph.symm z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:147:53: error: unexpected token '<-'; expected ':=', 'where' or '|'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_cap_coord_hemisphere_identification/source/CapCoordHemisphereCore.lean:175:34: error(lean.unknownIdentifier): Unknown identifier `hemisphere_inverse_strict`
+'Poincare4D.ActualCapCoordHemisphereIdentification.capCoordHemisphereTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
