@@ -1,0 +1,279 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_native_signs/source/MaskedResidualNativeSignsCore.lean:125:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g _a (↑((es v) j)).2 hcap = nu j
+Error: Application type mismatch: The argument
+  hcap
+has type
+  maskedParallel G χ (↑v) (CompressionSphere.capCoord qL) = g (↑((es v) j)).2
+but is expected to have type
+  maskedParallel G χ (↑v) _a = g (↑((es v) j)).2
+in the application
+  nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g _a (↑((es v) j)).2 hcap
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+χ : ℂ → ℝ
+eta0 : ℝ
+heta0 : 0 < eta0
+hetarho : eta0 < G.rho
+hcap✝ : ContMDiff IPlane JFour ∞ cap
+hg : ContMDiff IPlane JFour ∞ g
+hcapInt : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z)
+hχ : ContDiff ℝ ∞ χ
+hχrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hsupport : tsupport χ ⊆ G.Omega
+hχone : ∀ (j : oldMixed cap g C), χ =ᶠ[𝓝 (↑j).1] fun x => 1
+hjoint : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (fun p => maskedParallel G χ p.2 p.1) (univ ×ˢ ball 0 eta0)
+e : (v : ↑(ball 0 eta0)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C
+he0 : ∀ (j : oldMixed cap g C), ↑((e ⟨0, ⋯⟩) j) = ↑j
+he : Continuous fun p => ↑((e p.1) p.2)
+htrans : ∀ (v : ↑(ball 0 eta0)), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g (sourceDisk ×ˢ C)
+eta : ℝ
+heta : 0 < eta
+hlt : eta < eta0
+charts : oldMixed cap g C → PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+hold : ∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0
+hcontrol :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    maskedParallel G χ (↑v) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1 ∈ (charts j).source ∧
+      g (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2 ∈ (charts j).source ∧
+        ((fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1]
+            fun z => (z - (↑j).1, ↑v)) ∧
+          fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1 =
+              ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+            ContDiffAt ℝ ∞ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2
+hDg :
+  ∀ (j : oldMixed cap g C),
+    Continuous fun v => fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2
+inc : ↑(ball 0 eta) → ↑(ball 0 eta0) := fun v => ⟨↑v, ⋯⟩
+es : (v : ↑(ball 0 eta)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑(inc v)) g sourceDisk C :=
+  fun v => e (inc v)
+zero : ↑(ball 0 eta) := ⟨0, ⋯⟩
+hfs : ∀ (v : ↑(ball 0 eta)), ContMDiff IPlane JFour ∞ (maskedParallel G χ ↑v)
+hpoint : ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g {↑((es v) j)}
+hrank :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    Matrix.det
+          (ActualIntersectionSign.jointMatrix
+            (complexSheetMatrix (nativeChartPlaneFirst (charts j) (maskedParallel G χ ↑v) (↑((es v) j)).1))
+            (complexSheetMatrix
+              (nativeChartPlaneSecond (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯))) ≠
+        0 ∧
+      (nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = 1 ∨
+          nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = -1) ∧
+        Matrix.det
+            (ActualIntersectionSign.jointMatrix
+              (complexSheetMatrix
+                (fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z)) (↑((es v) j)).1))
+              (complexSheetMatrix (fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (g z)) (↑((es v) j)).2))) ≠
+          0
+B : oldMixed cap g C → ↑(ball 0 eta) → ℂ →L[ℝ] ℂ × ℂ :=
+  fun j v => fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((es v) j)).2
+D : oldMixed cap g C → ↑(ball 0 eta) → ℝ :=
+  fun j v => Matrix.det (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix (complexSheetMatrix (B j v)))
+hDc : ∀ (j : oldMixed cap g C), Continuous (D j)
+hDn : ∀ (j : oldMixed cap g C) (v : ↑(ball 0 eta)), D j v ≠ 0
+hcoeff :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ =
+      ↑(SignType.sign (D j v))
+nu : oldMixed cap g C → ℤ := fun j => ↑(SignType.sign (D j zero))
+hnu : ∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1
+hconstant :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = nu j
+ao κ : ℝ
+hao : 0 < ao
+_hao1 : ao < 1
+hκ : 0 < κ
+hκao : κ < ao / 2
+hprotected : tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao
+hmask : ∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1
+cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b : ℝ
+hP : fixedProfileFacts κ δ a b
+v : ↑(ball 0 eta)
+j : oldMixed cap g C
+qL : CellBoundary 3 := lowerSource es v j
+qU : CellBoundary 3 := upperSource es v j
+S : CellBoundary 3 → X := selectedSphere cSphere G χ κ β δ a b ↑v
+hdeepL : ‖(↑((es v) j)).1‖ < 1 - ao
+hdeepU : ‖(↑((es (negParameter v)) j)).1‖ < 1 - ao
+hcoordL : CompressionSphere.capCoord (lowerSource es v j) = (↑((es v) j)).1
+hcoordU : CompressionSphere.capCoord (upperSource es v j) = (↑((es (negParameter v)) j)).1
+hheightL : CompressionSphere.sh (lowerSource es v j) < -(1 / 2)
+hheightU : 1 / 2 < CompressionSphere.sh (upperSource es v j)
+hnormL : ‖CompressionSphere.capCoord qL‖ < 1 - ao
+hnormU : ‖CompressionSphere.capCoord qU‖ < 1 - ao
+hGermL : S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord
+hGermU : S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord
+hL : S qL = g (↑((es v) j)).2
+hU : S qU = g (↑((es (negParameter v)) j)).2
+u w : EuclideanSpace ℝ (Fin 2)
+hpos : ActualCompressionCapSign.positiveFrame (lowerSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w
+hcap : maskedParallel G χ (↑v) (CompressionSphere.capCoord qL) = g (↑((es v) j)).2
+hsource : S qL ∈ (charts j).source
+hd :
+  nativeChartSphereFrameCoefficient (charts j) S g qL (↑((es v) j)).2 hL u w =
+    -nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (CompressionSphere.capCoord qL) (↑((es v) j)).2
+        hcap
+hn : CompressionSphere.sh qL < 0
+⊢ nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (CompressionSphere.capCoord qL) (↑((es v) j)).2
+      hcap =
+    nu j
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_native_signs/source/MaskedResidualNativeSignsCore.lean:143:12: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a =>
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g _a (↑((es (negParameter v)) j)).2 hcap = nu j
+Error: Application type mismatch: The argument
+  hcap
+has type
+  maskedParallel G χ (-↑v) (CompressionSphere.capCoord qU) = g (↑((es (negParameter v)) j)).2
+but is expected to have type
+  maskedParallel G χ (-↑v) _a = g (↑((es (negParameter v)) j)).2
+in the application
+  nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g _a (↑((es (negParameter v)) j)).2 hcap
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+C : Set ℂ
+hC : IsCompact C
+P : IsolatedDoublePointPacket cap sourceDisk
+G : CompatiblePlumbingData cap sourceDisk P
+Q : FiniteMixedPlumbingFamily cap g sourceDisk C
+χ : ℂ → ℝ
+eta0 : ℝ
+heta0 : 0 < eta0
+hetarho : eta0 < G.rho
+hcap✝ : ContMDiff IPlane JFour ∞ cap
+hg : ContMDiff IPlane JFour ∞ g
+hcapInt : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z)
+hχ : ContDiff ℝ ∞ χ
+hχrange : ∀ (z : ℂ), χ z ∈ Icc 0 1
+hsupport : tsupport χ ⊆ G.Omega
+hχone : ∀ (j : oldMixed cap g C), χ =ᶠ[𝓝 (↑j).1] fun x => 1
+hjoint : ContMDiffOn (IPlane.prod IPlane) JFour ∞ (fun p => maskedParallel G χ p.2 p.1) (univ ×ˢ ball 0 eta0)
+e : (v : ↑(ball 0 eta0)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk C
+he0 : ∀ (j : oldMixed cap g C), ↑((e ⟨0, ⋯⟩) j) = ↑j
+he : Continuous fun p => ↑((e p.1) p.2)
+htrans : ∀ (v : ↑(ball 0 eta0)), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g (sourceDisk ×ˢ C)
+eta : ℝ
+heta : 0 < eta
+hlt : eta < eta0
+charts : oldMixed cap g C → PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+hold : ∀ (j : oldMixed cap g C), cap (↑j).1 ∈ (charts j).source ∧ ↑(charts j).toPartialEquiv (cap (↑j).1) = 0
+hcontrol :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    maskedParallel G χ (↑v) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1 ∈ (charts j).source ∧
+      g (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2 ∈ (charts j).source ∧
+        ((fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z)) =ᶠ[𝓝 (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1]
+            fun z => (z - (↑j).1, ↑v)) ∧
+          fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z))
+                (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1 =
+              ContinuousLinearMap.inl ℝ ℂ ℂ ∧
+            ContDiffAt ℝ ∞ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2
+hDg :
+  ∀ (j : oldMixed cap g C),
+    Continuous fun v => fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2
+inc : ↑(ball 0 eta) → ↑(ball 0 eta0) := fun v => ⟨↑v, ⋯⟩
+es : (v : ↑(ball 0 eta)) → oldMixed cap g C ≃ MixedPairs (maskedParallel G χ ↑(inc v)) g sourceDisk C :=
+  fun v => e (inc v)
+zero : ↑(ball 0 eta) := ⟨0, ⋯⟩
+hfs : ∀ (v : ↑(ball 0 eta)), ContMDiff IPlane JFour ∞ (maskedParallel G χ ↑v)
+hpoint : ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C), PlaneMixedSurjectiveOn (maskedParallel G χ ↑v) g {↑((es v) j)}
+hrank :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    Matrix.det
+          (ActualIntersectionSign.jointMatrix
+            (complexSheetMatrix (nativeChartPlaneFirst (charts j) (maskedParallel G χ ↑v) (↑((es v) j)).1))
+            (complexSheetMatrix
+              (nativeChartPlaneSecond (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯))) ≠
+        0 ∧
+      (nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = 1 ∨
+          nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = -1) ∧
+        Matrix.det
+            (ActualIntersectionSign.jointMatrix
+              (complexSheetMatrix
+                (fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (maskedParallel G χ (↑v) z)) (↑((es v) j)).1))
+              (complexSheetMatrix (fderiv ℝ (fun z => ↑(charts j).toPartialEquiv (g z)) (↑((es v) j)).2))) ≠
+          0
+B : oldMixed cap g C → ↑(ball 0 eta) → ℂ →L[ℝ] ℂ × ℂ :=
+  fun j v => fderiv ℝ (fun y => ↑(charts j).toPartialEquiv (g y)) (↑((es v) j)).2
+D : oldMixed cap g C → ↑(ball 0 eta) → ℝ :=
+  fun j v => Matrix.det (ActualIntersectionSign.jointMatrix stdFirstSheetMatrix (complexSheetMatrix (B j v)))
+hDc : ∀ (j : oldMixed cap g C), Continuous (D j)
+hDn : ∀ (j : oldMixed cap g C) (v : ↑(ball 0 eta)), D j v ≠ 0
+hcoeff :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ =
+      ↑(SignType.sign (D j v))
+nu : oldMixed cap g C → ℤ := fun j => ↑(SignType.sign (D j zero))
+hnu : ∀ (j : oldMixed cap g C), nu j = 1 ∨ nu j = -1
+hconstant :
+  ∀ (v : ↑(ball 0 eta)) (j : oldMixed cap g C),
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ ↑v) g (↑((es v) j)).1 (↑((es v) j)).2 ⋯ = nu j
+ao κ : ℝ
+hao : 0 < ao
+_hao1 : ao < 1
+hκ : 0 < κ
+hκao : κ < ao / 2
+hprotected : tsupport χ ⊆ G.Omega \ ActualOriginalMixedHitApplication.protectedSource ao
+hmask : ∀ (v : ↑(ball 0 eta0)) (j : oldMixed cap g C), χ (↑((e v) j)).1 = 1
+cSphere : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b : ℝ
+hP : fixedProfileFacts κ δ a b
+v : ↑(ball 0 eta)
+j : oldMixed cap g C
+qL : CellBoundary 3 := lowerSource es v j
+qU : CellBoundary 3 := upperSource es v j
+S : CellBoundary 3 → X := selectedSphere cSphere G χ κ β δ a b ↑v
+hdeepL : ‖(↑((es v) j)).1‖ < 1 - ao
+hdeepU : ‖(↑((es (negParameter v)) j)).1‖ < 1 - ao
+hcoordL : CompressionSphere.capCoord (lowerSource es v j) = (↑((es v) j)).1
+hcoordU : CompressionSphere.capCoord (upperSource es v j) = (↑((es (negParameter v)) j)).1
+hheightL : CompressionSphere.sh (lowerSource es v j) < -(1 / 2)
+hheightU : 1 / 2 < CompressionSphere.sh (upperSource es v j)
+hnormL : ‖CompressionSphere.capCoord qL‖ < 1 - ao
+hnormU : ‖CompressionSphere.capCoord qU‖ < 1 - ao
+hGermL : S =ᶠ[𝓝 qL] maskedParallel G χ ↑v ∘ CompressionSphere.capCoord
+hGermU : S =ᶠ[𝓝 qU] maskedParallel G χ (-↑v) ∘ CompressionSphere.capCoord
+hL : S qL = g (↑((es v) j)).2
+hU : S qU = g (↑((es (negParameter v)) j)).2
+u w : EuclideanSpace ℝ (Fin 2)
+hpos : ActualCompressionCapSign.positiveFrame (upperSource (fun v => e ((fun v => ⟨↑v, ⋯⟩) v)) v j) u w
+hcap : maskedParallel G χ (-↑v) (CompressionSphere.capCoord qU) = g (↑((es (negParameter v)) j)).2
+hsource : S qU ∈ (charts j).source
+hd :
+  nativeChartSphereFrameCoefficient (charts j) S g qU (↑((es (negParameter v)) j)).2 hU u w =
+    nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g (CompressionSphere.capCoord qU)
+      (↑((es (negParameter v)) j)).2 hcap
+hn : ¬CompressionSphere.sh qU < 0
+⊢ nativeChartPlaneCoefficient (charts j) (maskedParallel G χ (-↑v)) g (CompressionSphere.capCoord qU)
+      (↑((es (negParameter v)) j)).2 hcap =
+    nu j
+'Poincare4D.ActualMaskedResidualNativeSigns.maskedResidualNativeSignsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
