@@ -1,0 +1,545 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/source/OriginalGroupLabelLiteral.lean:601:2: error: Tactic `rfl` failed: The left-hand side
+  ∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+    ∃ F g,
+      OriginalImmersionWitness T hT w F g ∧
+        NativeSelfTransverse g (OriginalExpandedDisk T w) ∧
+          selfTriples g (OriginalExpandedDisk T w) = ∅ ∧
+            (selfPairs g (OriginalExpandedDisk T w)).Finite ∧
+              ActualPairInvolution g (OriginalExpandedDisk T w) ∧
+                (doublePointImages g (OriginalExpandedDisk T w)).Finite ∧
+                  ∃ oX,
+                    (let v := ((T.children 1) w).fst;
+                      have j := ((T.children 1) w).snd;
+                      have β := betaPt (T.sign 1 v j);
+                      ∃ d0 cap a,
+                        0 < a ∧
+                          a < TorusNeighborhood.collarWidth / 2 ∧
+                            a < 1 ∧
+                              ContMDiff IPlane JFour ∞ d0 ∧
+                                (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                                  ContMDiff IPlane JFour ∞ cap ∧
+                                    (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                                      (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                                        NativeSelfTransverse cap (closedBall 0 1) ∧
+                                          selfTriples cap (closedBall 0 1) = ∅ ∧
+                                            (selfPairs cap (closedBall 0 1)).Finite ∧
+                                              ActualPairInvolution cap (closedBall 0 1) ∧
+                                                (doublePointImages cap (closedBall 0 1)).Finite ∧
+                                                  RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                                    (∀ (z : ℂ),
+                                                        |‖z‖ - 1| < a / 2 →
+                                                          d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                                            cap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                                      InjOn cap (compactSourceCollar (a / 4)) ∧
+                                                        (∀ (z : Circle),
+                                                            fVal T v (cap ↑z) =
+                                                              TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                                          (∀ (z : ℂ),
+                                                              |‖z‖ - 1| < a / 2 →
+                                                                ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                            (∀ (z : ℂ),
+                                                                1 - a ≤ ‖z‖ →
+                                                                  ‖z‖ ≤ 1 →
+                                                                    ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                              Disjoint (cap '' closedBall 0 1)
+                                                                  (g ''
+                                                                    sphere 0
+                                                                      ((1 + t₁) *
+                                                                        FiniteKinkPorts.outerRadius
+                                                                          (T.kinkCount 2 w))) ∧
+                                                                {z |
+                                                                      z ∈ closedBall 0 1 ∧
+                                                                        cap z ∈ g '' OriginalExpandedDisk T w}.Finite ∧
+                                                                  {p |
+                                                                        p.1 ∈ closedBall 0 1 ∧
+                                                                          p.2 ∈ OriginalExpandedDisk T w ∧
+                                                                            cap p.1 = g p.2}.Finite ∧
+                                                                    PlaneMixedSurjectiveOn cap g
+                                                                        (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                                      (∀ x ∈ closedBall 0 1,
+                                                                          ∀ y ∈ OriginalExpandedDisk T w,
+                                                                            ∀ (h : g y = cap x),
+                                                                              IsCompl (↑⋯).range (↑⋯).range) ∧
+                                                                        NativeMixedSurjectiveOn cap
+                                                                            (g ∘ fun p =>
+                                                                              ((1 + t₁) *
+                                                                                  FiniteKinkPorts.outerRadius
+                                                                                    (T.kinkCount 2 w)) •
+                                                                                CompressionSphere.sxy p)
+                                                                            (closedBall 0 1 ×ˢ univ) ∧
+                                                                          (∀ x ∈ closedBall 0 1,
+                                                                              ∀ x' ∈ closedBall 0 1,
+                                                                                ∀ y ∈ OriginalExpandedDisk T w,
+                                                                                  x ≠ x' →
+                                                                                    cap x = cap x' →
+                                                                                      cap x = g y → False) ∧
+                                                                            Disjoint (cap '' closedBall 0 1)
+                                                                                (doublePointImages g
+                                                                                  (OriginalExpandedDisk T w)) ∧
+                                                                              (∀ x ∈ closedBall 0 1,
+                                                                                  ∀ y ∈ OriginalExpandedDisk T w, ⋯) ∧
+                                                                                (∀ x ∈ closedBall 0 1, ∀ (y : ℂ), ⋯) ∧
+                                                                                  (Injective fun z => ⋯) ∧ ∃ Q, ⋯ ∧ ⋯) ∧
+                      ActualOriginalUnitPlaneNative.OriginalUnitPlaneData T hT w g
+is not definitionally equal to the right-hand side
+  ∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+    ∃ F g,
+      (have R := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w);
+        have z0 := ↑(originalDiskGluing T w (originalHit T w));
+        have c := ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd;
+        have neg := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+        have E := ↑c.toPartialEquiv '' unitTorus;
+        Continuous F ∧
+          (∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w t₁),
+              F ↑(originalDiskGluing T w y) = truncC3Map T w y) ∧
+            range F = range (truncC3Map T w) ∧
+              ContMDiff IPlane JFour ∞ g ∧
+                (∀ z ∈ OriginalExpandedDisk T w, Injective ⇑(mfderiv% g z)) ∧
+                  (∀ (z : ℂ), JFour.IsInteriorPoint (g z)) ∧
+                    Continuous g ∧
+                      ∃ r,
+                        0 < r ∧
+                          closedBall z0 r ⊆ ball 0 R ∧
+                            g =ᶠ[𝓝 z0] F ∧
+                              ∃ C,
+                                IsCompact C ∧
+                                  C ⊆ ball 0 (3 * R) ∧
+                                    (∀ z ∉ C, g =ᶠ[𝓝 z] F) ∧
+                                      ∃ H,
+                                        (∀ (z : ℂ), H (0, z) = F z ∧ H (1, z) = g z) ∧
+                                          (∀ (t : ↑unitInterval), ∀ z ∈ closedBall z0 r, H (t, z) = F z) ∧
+                                            (∀ (t : ↑unitInterval), ∀ z ∉ ball 0 (3 * R), H (t, z) = F z) ∧
+                                              (∀ (t : ↑unitInterval),
+                                                  ∀ z ∈ OriginalExpandedDisk T w, H (t, z) ∈ E ↔ z = z0) ∧
+                                                (∀ (t : ↑unitInterval),
+                                                    OriginalSingleTorusIncidence c (crossingAngles neg).1
+                                                      (-(crossingAngles neg).2) (fun y => H (t, ↑y))
+                                                      (originalDiskGluing T w (originalHit T w))) ∧
+                                                  OriginalSingleTorusIncidence c (crossingAngles neg).1
+                                                      (-(crossingAngles neg).2) (fun y => g ↑y)
+                                                      (originalDiskGluing T w (originalHit T w)) ∧
+                                                    ∃ ψ,
+                                                      (1 / 8, 7 / 36) ∈ ψ.source ∧
+                                                        ↑ψ (1 / 8, 7 / 36) = originalDiskGluing T w (originalHit T w) ∧
+                                                          (∀ x ∈ ψ.source,
+                                                              0 < x.1 ∧
+                                                                x.1 < 1 / 4 ∧
+                                                                  1 / 8 < x.2 ∧
+                                                                    x.2 < 1 / 4 ∧
+                                                                      ↑(↑ψ x) =
+                                                                        originalSourceCollar (T.kinkCount 2 w) neg x) ∧
+                                                            0 <
+                                                                sourcePlaneDet
+                                                                  ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                                                                  ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36))
+                                                                    (0, 1)) ∧
+                                                              diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 nativeCrossing]
+                                                                  nativeTrack c neg ∧
+                                                                MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ)
+                                                                    nativeCrossing ∧
+                                                                  NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2)
+                                                                    (originalTorusPatch c (crossingAngles neg).1
+                                                                      (-(crossingAngles neg).2))
+                                                                    (diskChartedC3 T w (fun y => g ↑y) ψ) 0
+                                                                    nativeCrossing) ∧
+        NativeSelfTransverse g (OriginalExpandedDisk T w) ∧
+          selfTriples g (OriginalExpandedDisk T w) = ∅ ∧
+            (selfPairs g (OriginalExpandedDisk T w)).Finite ∧
+              ActualPairInvolution g (OriginalExpandedDisk T w) ∧
+                (doublePointImages g (OriginalExpandedDisk T w)).Finite ∧
+                  ∃ oX,
+                    (let v := ((T.children 1) w).fst;
+                      let j := ((T.children 1) w).snd;
+                      have β := betaPt (T.sign 1 v j);
+                      ∃ d0 cap a,
+                        0 < a ∧
+                          a < TorusNeighborhood.collarWidth / 2 ∧
+                            a < 1 ∧
+                              ContMDiff IPlane JFour ∞ d0 ∧
+                                (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                                  ContMDiff IPlane JFour ∞ cap ∧
+                                    (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                                      (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                                        NativeSelfTransverse cap (closedBall 0 1) ∧
+                                          selfTriples cap (closedBall 0 1) = ∅ ∧
+                                            (selfPairs cap (closedBall 0 1)).Finite ∧
+                                              ActualPairInvolution cap (closedBall 0 1) ∧
+                                                (doublePointImages cap (closedBall 0 1)).Finite ∧
+                                                  RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                                    (∀ (z : ℂ),
+                                                        |‖z‖ - 1| < a / 2 →
+                                                          d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                                            cap z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                                      InjOn cap (compactSourceCollar (a / 4)) ∧
+                                                        (∀ (z : Circle),
+                                                            fVal T v (cap ↑z) =
+                                                              TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                                          (∀ (z : ℂ),
+                                                              |‖z‖ - 1| < a / 2 →
+                                                                ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                            (∀ (z : ℂ),
+                                                                1 - a ≤ ‖z‖ →
+                                                                  ‖z‖ ≤ 1 →
+                                                                    ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                              Disjoint (cap '' closedBall 0 1)
+                                                                  (g ''
+                                                                    sphere 0
+                                                                      ((1 + t₁) *
+                                                                        FiniteKinkPorts.outerRadius
+                                                                          (T.kinkCount 2 w))) ∧
+                                                                {z |
+                                                                      z ∈ closedBall 0 1 ∧
+                                                                        cap z ∈ g '' OriginalExpandedDisk T w}.Finite ∧
+                                                                  {p |
+                                                                        p.1 ∈ closedBall 0 1 ∧
+                                                                          p.2 ∈ OriginalExpandedDisk T w ∧
+                                                                            cap p.1 = g p.2}.Finite ∧
+                                                                    PlaneMixedSurjectiveOn cap g
+                                                                        (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                                      (∀ x ∈ closedBall 0 1,
+                                                                          ∀ y ∈ OriginalExpandedDisk T w,
+                                                                            ∀ (h : g y = cap x),
+                                                                              IsCompl (↑⋯).range (↑⋯).range) ∧
+                                                                        NativeMixedSurjectiveOn cap
+                                                                            (g ∘ fun p =>
+                                                                              ((1 + t₁) *
+                                                                                  FiniteKinkPorts.outerRadius
+                                                                                    (T.kinkCount 2 w)) •
+                                                                                CompressionSphere.sxy p)
+                                                                            (closedBall 0 1 ×ˢ univ) ∧
+                                                                          (∀ x ∈ closedBall 0 1,
+                                                                              ∀ x' ∈ closedBall 0 1,
+                                                                                ∀ y ∈ OriginalExpandedDisk T w,
+                                                                                  x ≠ x' →
+                                                                                    cap x = cap x' →
+                                                                                      cap x = g y → False) ∧
+                                                                            Disjoint (cap '' closedBall 0 1)
+                                                                                (doublePointImages g
+                                                                                  (OriginalExpandedDisk T w)) ∧
+                                                                              (∀ x ∈ closedBall 0 1,
+                                                                                  ∀ y ∈ OriginalExpandedDisk T w, ⋯) ∧
+                                                                                (∀ x ∈ closedBall 0 1, ∀ (y : ℂ), ⋯) ∧
+                                                                                  (Injective fun z => ⋯) ∧ ∃ Q, ⋯ ∧ ⋯) ∧
+                      let v := ((T.children 1) w).fst;
+                      have j := ((T.children 1) w).snd;
+                      have c := ieMarkedChart T v hT j;
+                      have neg := T.sign 1 v j;
+                      have β := betaPt neg;
+                      ∃ ψ,
+                        (1 / 8, 7 / 36) ∈ ψ.source ∧
+                          ↑ψ (1 / 8, 7 / 36) = originalDiskGluing T w (originalHit T w) ∧
+                            (∀ x ∈ ψ.source,
+                                0 < x.1 ∧
+                                  x.1 < 1 / 4 ∧
+                                    1 / 8 < x.2 ∧
+                                      x.2 < 1 / 4 ∧ ↑(↑ψ x) = originalSourceCollar (T.kinkCount 2 w) neg x) ∧
+                              0 <
+                                  sourcePlaneDet ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                                    ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (0, 1)) ∧
+                                diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 nativeCrossing] nativeTrack c neg ∧
+                                  MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ) nativeCrossing ∧
+                                    NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2)
+                                        (originalTorusPatch c (crossingAngles neg).1 β)
+                                        (diskChartedC3 T w (fun y => g ↑y) ψ) 0 nativeCrossing ∧
+                                      OriginalSingleTorusIncidence c (crossingAngles neg).1 β (fun y => g ↑y)
+                                          (originalDiskGluing T w (originalHit T w)) ∧
+                                        let v := ((T.children 1) w).fst;
+                                        have j := ((T.children 1) w).snd;
+                                        have c := ieMarkedChart T v hT j;
+                                        have β := betaPt (T.sign 1 v j);
+                                        have y0 := originalDiskGluing T w (originalHit T w);
+                                        ∃ σ,
+                                          0 < σ ∧
+                                            ∀ (ε δ a b : ℝ),
+                                              0 < ε →
+                                                ε < TorusNeighborhood.collarWidth / 2 →
+                                                  ε < σ →
+                                                    ε < 1 / 4 →
+                                                      0 < δ →
+                                                        δ < Real.pi / 4 →
+                                                          fixedProfileFacts ε δ a b →
+                                                            phaseClock δ b (-a) < 2 * δ →
+                                                              2 * Real.pi - 2 * δ < phaseClock δ b a →
+                                                                ∀ (dl du : ℂ → ↑(ieSet T v)),
+                                                                  ContMDiff IPlane JFour ∞ dl →
+                                                                    ContMDiff IPlane JFour ∞ du →
+                                                                      (∀ z ∈ closedBall 0 1, Injective ⋯) →
+                                                                        (∀ z ∈ closedBall 0 1, ⋯) →
+                                                                          (∀ (z : ℂ), ⋯) → ⋯ → ⋯
+
+⊢ (∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+      ∃ F g,
+        OriginalImmersionWitness T hT w F g ∧
+          NativeSelfTransverse g (OriginalExpandedDisk T w) ∧
+            selfTriples g (OriginalExpandedDisk T w) = ∅ ∧
+              (selfPairs g (OriginalExpandedDisk T w)).Finite ∧
+                ActualPairInvolution g (OriginalExpandedDisk T w) ∧
+                  (doublePointImages g (OriginalExpandedDisk T w)).Finite ∧
+                    ∃ oX,
+                      (let v := ((T.children 1) w).fst;
+                        have j := ((T.children 1) w).snd;
+                        have β := betaPt (T.sign 1 v j);
+                        ∃ d0 cap a,
+                          0 < a ∧
+                            a < TorusNeighborhood.collarWidth / 2 ∧
+                              a < 1 ∧
+                                ContMDiff IPlane JFour ∞ d0 ∧
+                                  (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                                    ContMDiff IPlane JFour ∞ cap ∧
+                                      (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                                        (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                                          NativeSelfTransverse cap (closedBall 0 1) ∧
+                                            selfTriples cap (closedBall 0 1) = ∅ ∧
+                                              (selfPairs cap (closedBall 0 1)).Finite ∧
+                                                ActualPairInvolution cap (closedBall 0 1) ∧
+                                                  (doublePointImages cap (closedBall 0 1)).Finite ∧
+                                                    RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                                      (∀ (z : ℂ),
+                                                          |‖z‖ - 1| < a / 2 →
+                                                            d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                                              cap z =
+                                                                ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                                        InjOn cap (compactSourceCollar (a / 4)) ∧
+                                                          (∀ (z : Circle),
+                                                              fVal T v (cap ↑z) =
+                                                                TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                                            (∀ (z : ℂ),
+                                                                |‖z‖ - 1| < a / 2 →
+                                                                  ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                              (∀ (z : ℂ),
+                                                                  1 - a ≤ ‖z‖ →
+                                                                    ‖z‖ ≤ 1 →
+                                                                      ∀ (y : ↑(OriginalExpandedDisk T w)),
+                                                                        cap z ≠ g ↑y) ∧
+                                                                Disjoint (cap '' closedBall 0 1)
+                                                                    (g ''
+                                                                      sphere 0
+                                                                        ((1 + t₁) *
+                                                                          FiniteKinkPorts.outerRadius
+                                                                            (T.kinkCount 2 w))) ∧
+                                                                  {z |
+                                                                        z ∈ closedBall 0 1 ∧
+                                                                          cap z ∈
+                                                                            g '' OriginalExpandedDisk T w}.Finite ∧
+                                                                    {p |
+                                                                          p.1 ∈ closedBall 0 1 ∧
+                                                                            p.2 ∈ OriginalExpandedDisk T w ∧
+                                                                              cap p.1 = g p.2}.Finite ∧
+                                                                      PlaneMixedSurjectiveOn cap g
+                                                                          (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                                        (∀ x ∈ closedBall 0 1,
+                                                                            ∀ y ∈ OriginalExpandedDisk T w,
+                                                                              ∀ (h : g y = cap x),
+                                                                                IsCompl ⋯.range ⋯.range) ∧
+                                                                          NativeMixedSurjectiveOn cap
+                                                                              (g ∘ fun p =>
+                                                                                ((1 + t₁) *
+                                                                                    FiniteKinkPorts.outerRadius
+                                                                                      (T.kinkCount 2 w)) •
+                                                                                  CompressionSphere.sxy p)
+                                                                              (closedBall 0 1 ×ˢ univ) ∧
+                                                                            (∀ x ∈ closedBall 0 1,
+                                                                                ∀ x' ∈ closedBall 0 1,
+                                                                                  ∀ y ∈ OriginalExpandedDisk T w,
+                                                                                    x ≠ x' →
+                                                                                      cap x = cap x' →
+                                                                                        cap x = g y → False) ∧
+                                                                              Disjoint (cap '' closedBall 0 1)
+                                                                                  (doublePointImages g
+                                                                                    (OriginalExpandedDisk T w)) ∧
+                                                                                (∀ x ∈ closedBall 0 1, ∀ (y : ℂ), ⋯) ∧
+                                                                                  (∀ x ∈ closedBall 0 1, ⋯) ∧
+                                                                                    Injective ⋯ ∧ ∃ Q, ⋯) ∧
+                        ActualOriginalUnitPlaneNative.OriginalUnitPlaneData T hT w g) ↔
+    ∀ (T : LevelTree) (hT : CoreCassonTarget.NoTerminalVertices T) (w : Vertex T 2),
+      ∃ F g,
+        (have R := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w);
+          have z0 := ↑(originalDiskGluing T w (originalHit T w));
+          have c := ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd;
+          have neg := T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd;
+          have E := ↑c.toPartialEquiv '' unitTorus;
+          Continuous F ∧
+            (∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w t₁),
+                F ↑(originalDiskGluing T w y) = truncC3Map T w y) ∧
+              range F = range (truncC3Map T w) ∧
+                ContMDiff IPlane JFour ∞ g ∧
+                  (∀ z ∈ OriginalExpandedDisk T w, Injective ⇑(mfderiv% g z)) ∧
+                    (∀ (z : ℂ), JFour.IsInteriorPoint (g z)) ∧
+                      Continuous g ∧
+                        ∃ r,
+                          0 < r ∧
+                            closedBall z0 r ⊆ ball 0 R ∧
+                              g =ᶠ[𝓝 z0] F ∧
+                                ∃ C,
+                                  IsCompact C ∧
+                                    C ⊆ ball 0 (3 * R) ∧
+                                      (∀ z ∉ C, g =ᶠ[𝓝 z] F) ∧
+                                        ∃ H,
+                                          (∀ (z : ℂ), H (0, z) = F z ∧ H (1, z) = g z) ∧
+                                            (∀ (t : ↑unitInterval), ∀ z ∈ closedBall z0 r, H (t, z) = F z) ∧
+                                              (∀ (t : ↑unitInterval), ∀ z ∉ ball 0 (3 * R), H (t, z) = F z) ∧
+                                                (∀ (t : ↑unitInterval),
+                                                    ∀ z ∈ OriginalExpandedDisk T w, H (t, z) ∈ E ↔ z = z0) ∧
+                                                  (∀ (t : ↑unitInterval),
+                                                      OriginalSingleTorusIncidence c (crossingAngles neg).1
+                                                        (-(crossingAngles neg).2) (fun y => H (t, ↑y))
+                                                        (originalDiskGluing T w (originalHit T w))) ∧
+                                                    OriginalSingleTorusIncidence c (crossingAngles neg).1
+                                                        (-(crossingAngles neg).2) (fun y => g ↑y)
+                                                        (originalDiskGluing T w (originalHit T w)) ∧
+                                                      ∃ ψ,
+                                                        (1 / 8, 7 / 36) ∈ ψ.source ∧
+                                                          ↑ψ (1 / 8, 7 / 36) =
+                                                              originalDiskGluing T w (originalHit T w) ∧
+                                                            (∀ x ∈ ψ.source,
+                                                                0 < x.1 ∧
+                                                                  x.1 < 1 / 4 ∧
+                                                                    1 / 8 < x.2 ∧
+                                                                      x.2 < 1 / 4 ∧
+                                                                        ↑(↑ψ x) =
+                                                                          originalSourceCollar (T.kinkCount 2 w) neg
+                                                                            x) ∧
+                                                              0 <
+                                                                  sourcePlaneDet
+                                                                    ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36))
+                                                                      (1, 0))
+                                                                    ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36))
+                                                                      (0, 1)) ∧
+                                                                diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 nativeCrossing]
+                                                                    nativeTrack c neg ∧
+                                                                  MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ)
+                                                                      nativeCrossing ∧
+                                                                    NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2)
+                                                                      (originalTorusPatch c (crossingAngles neg).1
+                                                                        (-(crossingAngles neg).2))
+                                                                      (diskChartedC3 T w (fun y => g ↑y) ψ) 0
+                                                                      nativeCrossing) ∧
+          NativeSelfTransverse g (OriginalExpandedDisk T w) ∧
+            selfTriples g (OriginalExpandedDisk T w) = ∅ ∧
+              (selfPairs g (OriginalExpandedDisk T w)).Finite ∧
+                ActualPairInvolution g (OriginalExpandedDisk T w) ∧
+                  (doublePointImages g (OriginalExpandedDisk T w)).Finite ∧
+                    ∃ oX,
+                      (let v := ((T.children 1) w).fst;
+                        let j := ((T.children 1) w).snd;
+                        have β := betaPt (T.sign 1 v j);
+                        ∃ d0 cap a,
+                          0 < a ∧
+                            a < TorusNeighborhood.collarWidth / 2 ∧
+                              a < 1 ∧
+                                ContMDiff IPlane JFour ∞ d0 ∧
+                                  (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% d0 z)) ∧
+                                    ContMDiff IPlane JFour ∞ cap ∧
+                                      (∀ z ∈ closedBall 0 1, Injective ⇑(mfderiv% cap z)) ∧
+                                        (∀ (z : ℂ), JFour.IsInteriorPoint (cap z)) ∧
+                                          NativeSelfTransverse cap (closedBall 0 1) ∧
+                                            selfTriples cap (closedBall 0 1) = ∅ ∧
+                                              (selfPairs cap (closedBall 0 1)).Finite ∧
+                                                ActualPairInvolution cap (closedBall 0 1) ∧
+                                                  (doublePointImages cap (closedBall 0 1)).Finite ∧
+                                                    RelativeReplacement d0 cap (ball 0 (1 - a / 2)) ∧
+                                                      (∀ (z : ℂ),
+                                                          |‖z‖ - 1| < a / 2 →
+                                                            d0 z = ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β) ∧
+                                                              cap z =
+                                                                ↑(ieMarkedChart T v hT j).toPartialEquiv (z, ↑β)) ∧
+                                                        InjOn cap (compactSourceCollar (a / 4)) ∧
+                                                          (∀ (z : Circle),
+                                                              fVal T v (cap ↑z) =
+                                                                TorusNeighborhood.innerTorPoint T v j (z, β)) ∧
+                                                            (∀ (z : ℂ),
+                                                                |‖z‖ - 1| < a / 2 →
+                                                                  ∀ (y : ↑(OriginalExpandedDisk T w)), cap z ≠ g ↑y) ∧
+                                                              (∀ (z : ℂ),
+                                                                  1 - a ≤ ‖z‖ →
+                                                                    ‖z‖ ≤ 1 →
+                                                                      ∀ (y : ↑(OriginalExpandedDisk T w)),
+                                                                        cap z ≠ g ↑y) ∧
+                                                                Disjoint (cap '' closedBall 0 1)
+                                                                    (g ''
+                                                                      sphere 0
+                                                                        ((1 + t₁) *
+                                                                          FiniteKinkPorts.outerRadius
+                                                                            (T.kinkCount 2 w))) ∧
+                                                                  {z |
+                                                                        z ∈ closedBall 0 1 ∧
+                                                                          cap z ∈
+                                                                            g '' OriginalExpandedDisk T w}.Finite ∧
+                                                                    {p |
+                                                                          p.1 ∈ closedBall 0 1 ∧
+                                                                            p.2 ∈ OriginalExpandedDisk T w ∧
+                                                                              cap p.1 = g p.2}.Finite ∧
+                                                                      PlaneMixedSurjectiveOn cap g
+                                                                          (closedBall 0 1 ×ˢ OriginalExpandedDisk T w) ∧
+                                                                        (∀ x ∈ closedBall 0 1,
+                                                                            ∀ y ∈ OriginalExpandedDisk T w,
+                                                                              ∀ (h : g y = cap x),
+                                                                                IsCompl ⋯.range ⋯.range) ∧
+                                                                          NativeMixedSurjectiveOn cap
+                                                                              (g ∘ fun p =>
+                                                                                ((1 + t₁) *
+                                                                                    FiniteKinkPorts.outerRadius
+                                                                                      (T.kinkCount 2 w)) •
+                                                                                  CompressionSphere.sxy p)
+                                                                              (closedBall 0 1 ×ˢ univ) ∧
+                                                                            (∀ x ∈ closedBall 0 1,
+                                                                                ∀ x' ∈ closedBall 0 1,
+                                                                                  ∀ y ∈ OriginalExpandedDisk T w,
+                                                                                    x ≠ x' →
+                                                                                      cap x = cap x' →
+                                                                                        cap x = g y → False) ∧
+                                                                              Disjoint (cap '' closedBall 0 1)
+                                                                                  (doublePointImages g
+                                                                                    (OriginalExpandedDisk T w)) ∧
+                                                                                (∀ x ∈ closedBall 0 1, ∀ (y : ℂ), ⋯) ∧
+                                                                                  (∀ x ∈ closedBall 0 1, ⋯) ∧
+                                                                                    Injective ⋯ ∧ ∃ Q, ⋯) ∧
+                        let v := ((T.children 1) w).fst;
+                        have j := ((T.children 1) w).snd;
+                        have c := ieMarkedChart T v hT j;
+                        have neg := T.sign 1 v j;
+                        have β := betaPt neg;
+                        ∃ ψ,
+                          (1 / 8, 7 / 36) ∈ ψ.source ∧
+                            ↑ψ (1 / 8, 7 / 36) = originalDiskGluing T w (originalHit T w) ∧
+                              (∀ x ∈ ψ.source,
+                                  0 < x.1 ∧
+                                    x.1 < 1 / 4 ∧
+                                      1 / 8 < x.2 ∧
+                                        x.2 < 1 / 4 ∧ ↑(↑ψ x) = originalSourceCollar (T.kinkCount 2 w) neg x) ∧
+                                0 <
+                                    sourcePlaneDet ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                                      ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (0, 1)) ∧
+                                  diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 nativeCrossing] nativeTrack c neg ∧
+                                    MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ) nativeCrossing ∧
+                                      NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, E2)
+                                          (originalTorusPatch c (crossingAngles neg).1 β)
+                                          (diskChartedC3 T w (fun y => g ↑y) ψ) 0 nativeCrossing ∧
+                                        OriginalSingleTorusIncidence c (crossingAngles neg).1 β (fun y => g ↑y)
+                                            (originalDiskGluing T w (originalHit T w)) ∧
+                                          let v := ((T.children 1) w).fst;
+                                          have j := ((T.children 1) w).snd;
+                                          have c := ieMarkedChart T v hT j;
+                                          have β := betaPt (T.sign 1 v j);
+                                          have y0 := originalDiskGluing T w (originalHit T w);
+                                          ∃ σ,
+                                            0 < σ ∧
+                                              ∀ (ε δ a b : ℝ),
+                                                0 < ε →
+                                                  ε < TorusNeighborhood.collarWidth / 2 →
+                                                    ε < σ →
+                                                      ε < 1 / 4 →
+                                                        0 < δ →
+                                                          δ < Real.pi / 4 →
+                                                            fixedProfileFacts ε δ a b →
+                                                              phaseClock δ b (-a) < 2 * δ →
+                                                                2 * Real.pi - 2 * δ < phaseClock δ b a →
+                                                                  ∀ (dl du : ℂ → ↑(ieSet T v)),
+                                                                    ContMDiff IPlane JFour ∞ dl →
+                                                                      ContMDiff IPlane JFour ∞ du →
+                                                                        (∀ z ∈ closedBall 0 1, ⋯) →
+                                                                          (∀ (z : ℂ), ⋯) → ⋯ → ⋯
+'Poincare4D.ActualOriginalResidualGroupLabels.originalGroupLabelPair_contract_iff' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
