@@ -1,0 +1,357 @@
+{
+  "task": "CX-ACTUAL-VANISHING-FRAMING-NEXT-SPEC-20261105",
+  "status": "SOURCE_BACKED_DEEP_CONSUMER_SPEC_ONLY_NO_PROOF",
+  "at": "2026-11-05T13:04:50.125772+00:00",
+  "writer_released": true,
+  "writes_only": [
+    "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_vanishing_framing_next_spec_20261105/SPEC.md",
+    "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_vanishing_framing_next_spec_20261105/SPEC.json"
+  ],
+  "proof_compiler_Git_models_network_operations": false,
+  "original_theorem_complete": false,
+  "root_reported_current_forward_zeroiff_complete_not_reaudited": true,
+  "healthy_signed_matrix_author_untouched": true,
+  "first_missing_algebraic_feed": {
+    "consumer": "Poincare4D.SignedWhitneyFillings.native_signed_whitney_core",
+    "path": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/signed_whitney_fillings/source/NativeSignedWhitneyConsumer.lean",
+    "line": 17,
+    "missing_from_original_geometry": "actual finite working-level group-ring hzero / or correctly reserved-unit residual zero, with physical endpoints and true coefficient signs",
+    "consumer_itself_proved": true,
+    "unconditional_original_zero_raw_located": false,
+    "no_old_pending_raw_revived": true
+  },
+  "first_missing_prescribed_feed": {
+    "consumer": "Poincare4D.ActualOriginalSignedNormalizationAssembly.originalLevelNativeSignedNormalizationTarget",
+    "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_normalization_assembly/source/OriginalLevelSignedTarget.lean",
+    "line": 136,
+    "missing_inputs_lines": [
+      163,
+      174,
+      175
+    ],
+    "missing_from_original_geometry": [
+      "actual SignedFamilyGeometry on the same physical endpoints/arcs",
+      "actual native cooriented endpoint cancellation or equivalent EndpointCompatibility for SAME E"
+    ],
+    "consumer_itself_proved": true,
+    "given_literal_prescription_integer_zero_already_supplied": true,
+    "marked_cap_angular_zero_not_independent_Whitney_identification": true
+  },
+  "selected_new_task": {
+    "task": "CX-SAME-G-MIXED-HIT-CONTINUATION-20261105",
+    "exclusive_scope": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation",
+    "scope_existed_at_inspection": false,
+    "raw_name": "Poincare4D.ActualSameGMixedHitContinuation.sameGMixedHitContinuationTarget",
+    "raw_Lean_design": "import OriginalProtectedFieldConsumer\nimport FiniteMixedPlumbingTarget\nimport OriginalMixedTransportTarget\n\nnoncomputable section\nset_option autoImplicit false\nopen Set Function Filter Metric Topology\nopen scoped Manifold ContDiff Classical unitInterval\nnamespace Poincare4D.ActualSameGMixedHitContinuation\nopen ManifoldRelativeImmersion OriginalRawGenericWhitneyFilling\nopen ActualGlobalPlumbingCompatibility ActualOriginalFiniteMixedPlumbing\nopen ActualOriginalMixedTransversality\n\nabbrev sourceDisk : Set ℂ := closedBall (0 : ℂ) 1\n\nvariable {X : Type} [TopologicalSpace X] [T2Space X]\n  [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]\n\ndef maskedParallel {cap : ℂ → X}\n    {P : IsolatedDoublePointPacket cap sourceDisk}\n    (G : CompatiblePlumbingData cap sourceDisk P) (χ : ℂ → ℝ) (v : ℂ) : ℂ → X := by\n  classical\n  exact fun z => if χ z = 0 then cap z else G.H (z, χ z • v)\n\n/-- Genuine new parameter-family geometry. Only old zero-parameter geometry\nis supplied. No perturbed hit family, successful separation, desired integer,\npairing, compatible Whitney frame or zero obstruction is a premise. -/\ndef sameGMixedHitContinuationTarget : Prop :=\n  ∀ (cap g : ℂ → X)\n    (hc : ContMDiff IPlane JFour ∞ cap) (hg : ContMDiff IPlane JFour ∞ g)\n    (C : Set ℂ) (hC : IsCompact C)\n    (P : IsolatedDoublePointPacket cap sourceDisk)\n    (G : CompatiblePlumbingData cap sourceDisk P)\n    (Q : FiniteMixedPlumbingFamily cap g sourceDisk C)\n    (hint : ∀ z ∈ sourceDisk, JFour.IsInteriorPoint (cap z))\n    (hinside : ∀ p : MixedPairs cap g sourceDisk C,\n      p.val.1 ∈ interior sourceDisk ∧ p.val.2 ∈ interior C)\n    (K : Set ℂ) (hK : IsCompact K)\n    (hclear : Disjoint K {z | z ∈ sourceDisk ∧ cap z ∈ g '' C})\n    (U : Set X) (hU : IsOpen U) (hcapU : cap '' sourceDisk ⊆ U)\n    (caller : ℝ) (hcaller : 0 < caller),\n    ∃ χ : ℂ → ℝ, ContDiff ℝ ∞ χ ∧\n      (∀ z, χ z ∈ Icc (0 : ℝ) 1) ∧\n      IsCompact (tsupport χ) ∧ tsupport χ ⊆ (interior sourceDisk ∩ G.Omega) \\ K ∧\n      (∀ p : MixedPairs cap g sourceDisk C, χ =ᶠ[𝓝 p.val.1] fun _ => 1) ∧\n      ∃ V : Set ℂ, IsOpen V ∧ K ⊆ V ∧ EqOn χ (fun _ => 0) V ∧\n      ∃ ε : ℝ, ∃ hε : 0 < ε, ε < min caller G.rho ∧\n      ContMDiffOn (IPlane.prod IPlane) JFour ∞\n        (fun p : ℂ × ℂ => maskedParallel G χ p.2 p.1)\n        (univ ×ˢ ball (0 : ℂ) ε) ∧\n      ∃ e : ∀ v : ball (0 : ℂ) ε,\n        MixedPairs cap g sourceDisk C ≃\n          MixedPairs (maskedParallel G χ v.val) g sourceDisk C,\n        (let v0 : ball (0 : ℂ) ε := ⟨0, mem_ball_self hε⟩\n         ∀ p, (e v0 p).val = p.val) ∧\n        Continuous (fun p : ball (0 : ℂ) ε × MixedPairs cap g sourceDisk C =>\n          (e p.1 p.2).val) ∧\n        (∀ (v : ball (0 : ℂ) ε) (p : MixedPairs cap g sourceDisk C),\n          χ (e v p).val.1 = 1 ∧\n          (e v p).val.1 ∈ interior sourceDisk ∧\n          (e v p).val.2 ∈ interior C ∧\n          dist (e v p).val.1 p.val.1 < (Q.localData p).plumbing.radius / 2 ∧\n          dist (e v p).val.2 p.val.2 < (Q.localData p).plumbing.radius / 2 ∧\n          maskedParallel G χ v.val (e v p).val.1 ∈ (Q.localData p).neighborhood) ∧\n        (∀ (v w : ball (0 : ℂ) ε) (p q : MixedPairs cap g sourceDisk C),\n          maskedParallel G χ v.val (e v p).val.1 =\n            maskedParallel G χ w.val (e w q).val.1 → p = q ∧ v = w) ∧\n        (∀ v : ball (0 : ℂ) ε,\n          ContMDiff IPlane JFour ∞ (maskedParallel G χ v.val) ∧\n          (∀ z ∈ sourceDisk, Injective\n            (mfderiv IPlane JFour (maskedParallel G χ v.val) z)) ∧\n          PlaneMixedSurjectiveOn (maskedParallel G χ v.val) g (sourceDisk ×ˢ C) ∧\n          maskedParallel G χ v.val '' sourceDisk ⊆ U ∧\n          (∀ z ∈ V, maskedParallel G χ v.val =ᶠ[𝓝 z] cap) ∧\n          ∃ H : C(unitInterval × ℂ, X),\n            (∀ z, H (0,z) = cap z ∧ H (1,z) = maskedParallel G χ v.val z) ∧\n            (∀ t z, H (t,z) = maskedParallel G χ ((t : ℝ) • v.val) z) ∧\n            ∀ t z, z ∈ V → H (t,z) = cap z)\nend Poincare4D.ActualSameGMixedHitContinuation\n",
+    "raw_design_sha256": "bf96165312c88c1371d331c8a08e810e28345dabe313615c4fb1a0dfa03ac90d",
+    "raw_typechecked_or_frozen": false,
+    "genuine_new_outputs": [
+      "one protected mask and one small normal ball before all parameters",
+      "exact source-pair bijections on entire source disks including empty case",
+      "same zero parameter source labels",
+      "actual all-parameter physical separation and ±v split",
+      "transverse continuation/immersion",
+      "whole-source compact exhaustion and SAME ambient U",
+      "literal protected t*v homotopy"
+    ],
+    "not_outputs": [
+      "global Injective compressed sphere or opposing map",
+      "automatic SignedFamilyGeometry",
+      "actual scalar/group-ring zero or unit",
+      "prescribed winding zero without the original applicable field",
+      "DET/Casson/full theorem"
+    ],
+    "parent_environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_field_euler/environment/environment.json",
+    "parent_environment_sha256": "ced72375aa2e783982ebf91b82715ec4e61829ec7aa5d01e46f47e3915ee42c1",
+    "official_builder_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557",
+    "guards": {
+      "seconds": 240,
+      "rss_bytes": 8589934592,
+      "maxHeartbeats": 8000000
+    },
+    "future_first_build_command": "/opt/anaconda3/bin/python3 /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_mixed_hit_continuation/environment/build.py SameGMixedHitTarget",
+    "checkpoints": [
+      "Target actual compile and Root freeze, actual local parameter inverse/mask",
+      "global exhaustion/separation/retention/homotopy plus full raw/literal/gate/binder and exact original callback"
+    ],
+    "max_parent_edges_per_selected_consumer": 5
+  },
+  "critical_spec_errors_to_avoid": [
+    "source-pair reflection at equal physical image is not a physical free involution",
+    "±normal-parameter separation is not whole-map injectivity",
+    "SignedFamilyGeometry does not identify arbitrary labels with real cooriented endpoint indices",
+    "acyclic does not imply all integer entries vanish; [1] is an acyclic two-term example",
+    "primitive (2,3) does not supply a unit matrix entry",
+    "coherent determinant ± signs do not determine SO(2) integer winding",
+    "unit surgery cap boundary avoiding g is not a cap/g Whitney circle",
+    "old Ready callbacks cannot be copied to an altered cap without proof"
+  ],
+  "later_immersed_consumer_boundary": {
+    "global_injective_consumer_must_not_be_weakened_silently": true,
+    "SignedFamilyGeometry_follows_from_first_task": false,
+    "already_available_generic_no_injectivity_supplier": "Poincare4D.WhiskeredWhitney.genericWhiskeredSourceTarget_holds",
+    "required_new_actual_inputs": [
+      "embedded clean physical arcs and entire-other-sheet avoidance",
+      "full actual source path lifts of BOTH physical arcs",
+      "actual source-pair label equality in same 4D target",
+      "reserved point protection / simultaneous boundary disjointness"
+    ],
+    "finite_self_image_genericity_not_supplied_by_first_task": true,
+    "ambient_W_simple_connectivity_not_used_for_level": true
+  },
+  "current_first_provider_pins": [
+    {
+      "module": "OriginalProtectedFieldConsumer",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_field_euler/objects/OriginalProtectedFieldConsumer.olean",
+      "current_first_object_sha256": "2af62eb50bc8853b65dae1ff9c04f534a3b71a9844c4c202c1554df72cf935ae",
+      "not_rebuilt": true
+    },
+    {
+      "module": "FiniteMixedPlumbingTarget",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_mixed_plumbing/objects/FiniteMixedPlumbingTarget.olean",
+      "current_first_object_sha256": "15155ca878063a6e8477965948ef9f7229a81b7eb9c0fa093a031b0b88cda203",
+      "not_rebuilt": true
+    },
+    {
+      "module": "MixedBranchIsolation",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/objects/MixedBranchIsolation.olean",
+      "current_first_object_sha256": "f6d3248531cd63fd77426f6bc9edfb58f20423e8571ac98b0cbb39d0b9ed8984",
+      "not_rebuilt": true
+    },
+    {
+      "module": "NativeComplementaryDifferenceCore",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/objects/NativeComplementaryDifferenceCore.olean",
+      "current_first_object_sha256": "5775edcf595da9717a995b7626927c0c240adad7b9e170623068398f7ba7d383",
+      "not_rebuilt": true
+    },
+    {
+      "module": "DoublePointNormalForm",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/objects/DoublePointNormalForm.olean",
+      "current_first_object_sha256": "a08f518a6eb61d3527a12424619045b92304a16d04b35025af3c29cc69df0ef0",
+      "not_rebuilt": true
+    },
+    {
+      "module": "SmoothInverse",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/objects/SmoothInverse.olean",
+      "current_first_object_sha256": "4507956da7a578eee10d4c9401797f5202773423fe1af1429647ff72fffc6edc",
+      "not_rebuilt": true
+    },
+    {
+      "module": "GlobalPlumbingTarget",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/objects/GlobalPlumbingTarget.olean",
+      "current_first_object_sha256": "6fb9173d3d77fb15773e86db46da28d4e23ab065a460a6ee02ab09d31b38ded8",
+      "not_rebuilt": true
+    },
+    {
+      "module": "OriginalMixedTransportTarget",
+      "current_first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_transversality/objects/OriginalMixedTransportTarget.olean",
+      "current_first_object_sha256": "d2eb3601c018ee2e1491e3f7e37f3e072ed5ed3e22d7a5d05e7af3c819adab07",
+      "not_rebuilt": true
+    }
+  ],
+  "source_provenance": [
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_field_euler/source/OriginalProtectedFieldTarget.lean",
+      "sha256": "cb3c991daf493e6bad81e2e584e4470056dbfec03da31d43ff4c3b6de5617e9a",
+      "bytes": 22144,
+      "already_recorded_revision_containing_same_bytes": "213bafc1116d1ef93fbeb084e60ea7993ddd4406",
+      "recorded_packet_proof_anchor": "2169d07f2d31f47cb01dd682e5750843f29eba2a",
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_protected_field_euler/source/OriginalProtectedFieldConsumer.lean",
+      "sha256": "daa16aaab72075115ba20505233d86d858eb092761a11db7a373d2de30c6ee21",
+      "bytes": 6699,
+      "already_recorded_revision_containing_same_bytes": "2169d07f2d31f47cb01dd682e5750843f29eba2a",
+      "recorded_packet_proof_anchor": "2169d07f2d31f47cb01dd682e5750843f29eba2a",
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_same_g_protected_normal_field/source/SameGProtectedFieldTarget.lean",
+      "sha256": "9a37fcda076af4799ea6a635c00ef699b1bbb5322163923ed9f5047b24613349",
+      "bytes": 4731,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_same_cap_boundary_frame/source/NormalizedMarkedComparisonTarget.lean",
+      "sha256": "2c547882601663eaa511b65d4921ccb6fefef4bb718316098af166d82e7d41e1",
+      "bytes": 4387,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_cap_application/source/OriginalRepairedWitnessTarget.lean",
+      "sha256": "1a5dab1d72a3ef45e9cb6fd1f370ce0261e2785fb81bee88002c0688581cf8ed",
+      "bytes": 17089,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_unit_cap_relative_integer_change/source/UnitRelativeIntegerTarget.lean",
+      "sha256": "48c61afdb04c85dbf2b425a880bcec010d1ba8ace8b783f40f7881aada555daa",
+      "bytes": 4158,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_prescribed_seed_compatibility/source/PrescribedSeedTarget.lean",
+      "sha256": "1cfbb1374a01192113a667f4e3eeb2c135163f8aa432df62ceec456f631709bd",
+      "bytes": 3732,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_cap_prescribed_seed_compatibility/source/PrescribedSeedCore.lean",
+      "sha256": "09a8644bce679d4a19720f2f570726d0341179f5ccbdebdf957c18e90ae78abc",
+      "bytes": 2967,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/source/ZeroPrescribedTarget.lean",
+      "sha256": "b78536a44f4cf71edea543bd729b63aaf51fe175b5a0c2ff4df46e09e693ef0f",
+      "bytes": 6802,
+      "already_recorded_revision_containing_same_bytes": "8aceb56e2809c4c6c1b0de46872d8dac8b821d99",
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_zero_prescribed_framing/source/ZeroPrescribedMain.lean",
+      "sha256": "3699decab03b8c17d91c40a5694645c6c23c32805f4e23b65398cbf478ad6c98",
+      "bytes": 3920,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_normalization_assembly/source/OriginalLevelSignedTarget.lean",
+      "sha256": "9877fc6c8e363daa705e2e628c464f06b1a5551834b1d1ea78841c95f151b01f",
+      "bytes": 14027,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_normalization_assembly/source/OriginalSignedGlobalTarget.lean",
+      "sha256": "c55cc5e7facd9da764b23558a39acd3a0cc1499ccb435598a09856565d3e375d",
+      "bytes": 17394,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_phase_lift_compression_repair/source/TwoLiftResidualIncidence.lean",
+      "sha256": "e6f88fe499fe57691bd105c67bc32add3ba77fc56970b2d646a3e798fb3b2425",
+      "bytes": 6542,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_phase_lift_compression_repair/source/TwoLiftCapSigns.lean",
+      "sha256": "db38540374fa82f9b71858b07b31a380e94dade5dbdd6f229ee642f71cd87f3d",
+      "bytes": 6023,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_finite_mixed_plumbing/source/FiniteMixedPlumbingTarget.lean",
+      "sha256": "12a3842659ec8989502e750a6ac27ae3e93a0615cd8d4df762678ba86eaa8135",
+      "bytes": 3905,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/MixedBranchIsolation.lean",
+      "sha256": "b39dbfdcc782e42b8662d0f5d32010dec6f1883411592be0fa7a3589c8843bc7",
+      "bytes": 2078,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_isolated_mixed_plumbing/source/NativeComplementaryDifferenceCore.lean",
+      "sha256": "6e8d3d8f2c5a2cebf1a526dfd6782634e2acf54f14ae06187c3896c64083951b",
+      "bytes": 1389,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_transversality/source/OriginalMixedTransportTarget.lean",
+      "sha256": "390f7f100248a3f443c42970444e2b1067c5a8bba6b35e206d94bc4feda5de7b",
+      "bytes": 2010,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/actual_global_plumbing_compatibility/source/GlobalPlumbingTarget.lean",
+      "sha256": "b3771ab911617a79637a14a96d304b395bb89fc68f8dd938538b13d5d7c7521a",
+      "bytes": 7335,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/actual_double_point_normal_form/source/SmoothInverse.lean",
+      "sha256": "82727da3be9c4ac3479b3ab50740e35078ad8e12ea8a6432eac9dd29fb6143af",
+      "bytes": 2610,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/signed_whitney_fillings/source/NativeSignedWhitneyConsumer.lean",
+      "sha256": "961ba7cc96b6d49f250128c1d42911332dd43dc935e3c4c737e073f69ae12155",
+      "bytes": 1974,
+      "already_recorded_revision_containing_same_bytes": "a3d709a5fe7d7857a8f47971e08af7a54f213eed",
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/signed_whitney_fillings/source/SignedWhitneyFillingsTarget.lean",
+      "sha256": "d8b6e7d4a97e4dfb1a4afe076ae9dcb9372cdd64ed10af5f06ec609164cff302",
+      "bytes": 3650,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/signed_whitney_fillings/source/SignedWhitneyFillings.lean",
+      "sha256": "a8413c04f2784a33ebb4a680f7c3224323bde5b2273b6546508ef9c638e26640",
+      "bytes": 4919,
+      "already_recorded_revision_containing_same_bytes": "a3d709a5fe7d7857a8f47971e08af7a54f213eed",
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whiskered_whitney_nullhomotopy/source/WhiskeredLabelTarget.lean",
+      "sha256": "fbc7b1da03d4219913d54107ff359b2ce94e755c56552832bd965bfb1710e565",
+      "bytes": 3083,
+      "already_recorded_revision_containing_same_bytes": "2b387eaf0d05afcb57be49b1f2ef50f99aef6a6d",
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Reused existing source-pin record only when its SHA equals current bytes; no Git call in this task."
+    },
+    {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-3/research/git_codex/whiskered_whitney_nullhomotopy/source/SimplyConnectedSourceComparison.lean",
+      "sha256": "5d732faed21072112918e4bad83a347421ff29d1824dcd4fc2cfdb06e6320e14",
+      "bytes": 4082,
+      "already_recorded_revision_containing_same_bytes": null,
+      "recorded_packet_proof_anchor": null,
+      "revision_provenance": "Current source bytes pinned; no exact Git revision independently obtained under this no-Git task."
+    }
+  ],
+  "recorded_provenance_limits": "Only prior exact matching-byte revision cues reused; no fresh Git, source-object rebuild, compiler or full-library audit. Installed first objects independently pinned where needed.",
+  "spec_markdown": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_vanishing_framing_next_spec_20261105/SPEC.md",
+  "spec_markdown_sha256": "d232a6349b76ad58ae2e672206f354024c03911a1ecfd9f40cdcce4245da21a9"
+}
