@@ -1,0 +1,28 @@
+# Actual ALL-strata full colevel relative H2 basis and exact read coordinates
+
+The exact frozen colevelTwoBasisTarget is supplied, author-compiled and source-bound. The original full sorry-free 4D TOPOLOGICAL Poincare theorem remains **UNPROVED**.
+
+For arbitrary SAME JointFamily F, JointRoundings A, actual homeomorphism a and existing geometric ReadGeometry C, the original upper pair is (upperCarrier F A, a '' range A.cut.lowerCopy). Its integral relative H2 has the actual basis indexed by ALL j:Index F c with actual Morse degree2: interior, bottom AND top. Boundary index2 cells are retained; empty index and all mixed degrees are included. The map is literally Finsupp.linearCombination of actual induced core pair maps applied to ONE fixed independently normalized closed-disk class. No successful basis, excision, generator or normalization is an original input.
+
+Each upper core is SAME a after original cellCopy after canonical allCellCore2, preserving original parameters. The negative-index equality cast is proved equal to the original whole-handle cast by equality elimination. The fixed source class is R2 normalizedSourceClass, genuinely primitive and calibrated by the true closedDiskRelativeRead to the fixed targetGenerator, independently constructed by source/target localizers. The actual original selected interior read applied to the FULL basis map of ANY coefficient vector equals that selected coefficient times the fixed targetGenerator. The entire OTHER cells, including BOTH physical-boundary strata, map literally to infinity under that interior read.
+
+## Genuine proof chain
+
+1. True R2 gives each degree2 local core pair map bijective, offdegree local H2 subsingleton, and the fixed primitive source class; no all-index2 or Nonempty assumption.
+2. The explicit finite mixed-family coordinate map is bijective, including empty families, with offdegree components zero.
+3. SAME a induces the actual inverse pair-homeomorphism maps on the SAME lower pair.
+4. The actual geometric assembly a_pair after the genuine ALL-cell colevelCellSum after those local coordinates is proved EXACTLY the frozen Finsupp map, on single generators using actual pair-map composition and finite sums.
+5. TRUE R1 colevelCellSum bijectivity (no assumed collar/iso) is supplied by actual_colevel_cell_pair_excision, internally constructing genuine open lower+collars, fixed-lower quotient homotopy, open/disjoint cell-interior images, real relative excision and the literal inclusion-sum diagram. Full final Root caller supplies C.smooth.continuous and discharges the final assembly input internally.
+6. Actual selected read composed with SAME selected core is the fixed closedDiskRead; other entire cells lie in the actual infinity fibre, so their genuine relative maps vanish. Actual normalized source read gives the fixed target generator; Finsupp homomorphism extensionality gives EVERY coefficient coordinate, without a desired read input.
+
+## Official evidence and boundary
+
+Ten final modules ZERO warnings: Target002, Algebra003, LocalCoordinates002, PairTransport001, AssemblyDiagram003, CoreReadFunctions002, ReadCoordinates003, Core001, Main001, Audit001. Gate ALL54/private1/generated15/actualclosure49628/22 suppliers/1 exact raw and1 entire literal/std3. All owned and actual transitive dependency unsafe/partial/nonstandard axioms/replaced mathematical implementations rejected, with only five explicitly permitted inherited core-runtime names (actual mappings printed). Source/object/snapshots/logs/current exact env/unchanged driver and selected first providers bound. Nineteen official calls, six failed ordinary elaboration attempts, zero watchdog guards; all receipts/history retained, no hidden reset. The first administrative binder attempt correctly rejected the not-yet-Git-published actual R1 Main; its diagnostic is preserved separately from compiler counts. R1 was then published proof5f10f840/source32233852 and the same verifier passed.
+
+Raw source45d9e58b4eb0bcb79107a5c70008ba388f14981cd40bf10552924b1dfc9d7186 frozen at fafdf80d7e5b864805b2b5131691138f3f5ea036 BEFORE suppliers. Parent full R2 environment preserved, plus only exact absent R1/localcollar/globalcollar pairs. Lean4.35, finite240s/8GiB/8M and explicit old aliases unchanged; no parent/cache changes. Selected legacy provider metadata limitations and independently pinned library source/object boundaries remain explicit; no fresh whole-library or independent compiler claim.
+
+A major scoped OTHER-source semantics review of the NEW Root modules is active; reviewer own R2/local-class/global-collar/inherited proof contributions are explicitly excluded from independent acceptance. Scope compiled/source integration/source review/fresh independent compiler are distinct.
+
+This pair is the genuine transported original lower pair; no unproved identification with an entire literal g-sublevel is made. This is a generic actual colevel producer, immediately applicable with the real original StageWitness geometry; it does not yet assemble the complete original integer boundary matrix or signed ledger. It is not actual incidence vanishing/unit incidence, prescribed Whitney framing zero, embedded Whitney/DET, infinite Casson standardness/controlled shrinking, actual marked cancellation/SAME-W product/smoothing or original theorem completion. No sorry/admit/sorryAx/new unproved axiom/unsafe substitute/hidden success premise. All old checkpoints/WIP/history/credits/counters retained.
+
+Public import ColevelTwoBasisMain; Poincare4D.ActualColevelTwoBasis.actual_colevel_two_basis. Official gate: /opt/anaconda3/bin/python3 environment/build.py AuditColevelTwoBasis. Binder: /opt/anaconda3/bin/python3 environment/verify_source_bindings.py.

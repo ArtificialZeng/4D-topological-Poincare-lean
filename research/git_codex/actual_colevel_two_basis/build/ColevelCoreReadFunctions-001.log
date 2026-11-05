@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelCoreReadFunctions.lean:39:2: error: Tactic `apply` failed: could not unify the conclusion of `congrArg (Sigma.mk ?m.277)`
+  ⟨?m.277, ?m.273⟩ = ⟨?m.277, ?m.274⟩
+with the goal
+  ⟨Sum.inl p, (allCellCore2 F c (Sum.inl p) h₂) q⟩ =
+    ⟨Sum.inl p, (selectedCellParameters F p h₂) (q, closedCellCenter 3)⟩
+
+Note: The full type of `congrArg (Sigma.mk ?m.277)` is
+  ?m.273 = ?m.274 → ⟨?m.277, ?m.273⟩ = ⟨?m.277, ?m.274⟩
+
+P : Type
+inst✝² : TopologicalSpace P
+inst✝¹ : ChartedSpace Euclidean4 P
+inst✝ : T2Space P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v c ρ : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+A : JointRoundings F c ρ
+a : A.cut.adjunction ≃ₜ ↑(upperCarrier F A)
+p : InteriorAt c
+h₂ : F.interior.k ↑p = 2
+q : ClosedCell 2
+⊢ ⟨Sum.inl p, (allCellCore2 F c (Sum.inl p) h₂) q⟩ =
+    ⟨Sum.inl p, (selectedCellParameters F p h₂) (q, closedCellCenter 3)⟩
+'Poincare4D.ActualColevelTwoBasis.allUpperCore2_same_read_function' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelTwoBasis.allUpperCore2_other_read_infty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

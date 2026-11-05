@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelAssemblyDiagram.lean:33:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (cellDegree F c j = 2) ?m.91 ?m.92
+in the target expression
+  { toFun := fun x j => if h : cellDegree F c j = 2 then x ⟨j, h⟩ • actualLocalCoreClass F c j h else 0, map_zero' := ⋯,
+        map_add' := ⋯ }
+      (Finsupp.single i n) j =
+    0
+
+case pos
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+i : AllTwo F c
+n : ℤ
+j : Index F c
+hj : j ≠ ↑i
+x✝ : Fintype (Index F c) := indexFintype F c
+h : cellDegree F c j = 2
+⊢ { toFun := fun x j => if h : cellDegree F c j = 2 then x ⟨j, h⟩ • actualLocalCoreClass F c j h else 0, map_zero' := ⋯,
+        map_add' := ⋯ }
+      (Finsupp.single i n) j =
+    0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_colevel_two_basis/source/ColevelAssemblyDiagram.lean:36:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  dite (cellDegree F c j = 2) ?m.96 ?m.97
+in the target expression
+  { toFun := fun x j => if h : cellDegree F c j = 2 then x ⟨j, h⟩ • actualLocalCoreClass F c j h else 0, map_zero' := ⋯,
+        map_add' := ⋯ }
+      (Finsupp.single i n) j =
+    0
+
+case neg
+P : Type
+inst✝¹ : TopologicalSpace P
+inst✝ : ChartedSpace Euclidean4 P
+U : Opens P
+g : ↑(CappedCylinder ↑U) → ℝ
+f₀ : P → ℝ
+f₁ : ↥U → ℝ
+u v : ℝ
+N : Set ↑(CappedCylinder ↑U)
+F : JointFamily U g f₀ f₁ u v N
+c : ℝ
+i : AllTwo F c
+n : ℤ
+j : Index F c
+hj : j ≠ ↑i
+x✝ : Fintype (Index F c) := indexFintype F c
+h : ¬cellDegree F c j = 2
+⊢ { toFun := fun x j => if h : cellDegree F c j = 2 then x ⟨j, h⟩ • actualLocalCoreClass F c j h else 0, map_zero' := ⋯,
+        map_add' := ⋯ }
+      (Finsupp.single i n) j =
+    0
+'Poincare4D.ActualColevelTwoBasis.colevelAssembly_eq_basis' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualColevelTwoBasis.colevelBasisMap_bijective_of_actual_cell_sum' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
