@@ -1,3 +1,13 @@
+# CURRENT actual finite mixed-source protection proof ACTIVE
+
+Observation 2026-11-05T23:25:05.012421+00:00. Root CX-SPHERE-MIXED-PROTECTED-NEIGHBORHOODS-20261106, exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_sphere_mixed_protected_neighborhoods. Four exact raw/full literal pairs actually compiled and frozen (latest Cf722924a4/Ifd7f50885). Genuine CompactFiniteProtectedCore001 supplies full compact preimage injectivity by actual finite rooms/remainder-image separation; SphereLocalInjectionCore001 supplies actual native sphere immersion→local source injection via existing IFT, both ZERO/std3 and author released. Root unique-fibre Core003 actual compile after two ordinary tactic failures preserved; both-sheet actual S/g/E Main source written, still awaiting compiler/gate. No global sphere embedding/self-transversality or successful protection premise added to final selected-incidence target.
+
+Existing author gate/binder preparing in exact disjoint scopes; no duplicate writer. Next-source diagnosis complete Ce3 source in integration e3b1d6e17, same sphere annular overlap is a SOURCE diagnosis, not a new Lean theorem; precise real S′/fixed-label then clean-arc contracts saved. Original group labels fully complete C4e18e8e0c/If089943cc/V4195908d. New protection packet is actual selected S/g/E consumer; entire original T/hT/w reassembly and sphere relative general position remain downstream. Root must continue these consumers, not stop at raw/helper. Current process/receipts in coord/resumptions/20261105-return2/observations/20261106-protected-mixed-actual-proof.json.
+
+Original theorem UNPROVED/goalACTIVE. All checkpoints/WIP/failures/counts/guards/aliases retained; Engine disabled/externalqueuesHELD. Progress estimate58.84 and seven-day subjective5 unchanged from last report, no runtime claim beyond observation.
+
+---
+
 # CURRENT original group-label ledger COMPLETE; clean physical arc geometry next
 
 Observation 2026-11-05T23:10:32.205906+00:00. User progress report: fixed-weight subjective workload58.84% (about59), previous58.56 (+0.28pp), Nov4 baseline57.66 (+1.18pp). Only controlled reembedding module66→68; prescribed Whitney zero/DET/infiniteCasson/actualcancellation/SAME-W not raised. Seven-day full completion subjective5% (2-10; not calibrated). Original theorem UNPROVED/goalACTIVE; no freeze or pause. Report coord/resumptions/20261105-return2/PROGRESS_20261106_071032.md and PROGRESS_20261106_071032.json.
