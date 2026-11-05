@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:31:6: error(lean.unknownIdentifier): Unknown identifier `complexPairCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:34:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑↑euclideanCoordinates4 ∘ₗ ↑↑(chartForwardFrame c x) ∘ₗ ↑↑euclideanCoordinates4.symm
+in the target expression
+  LinearMap.det (↑↑euclideanCoordinates4 ∘ₗ ↑↑(chartForwardFrame c x) ∘ₗ ↑(↑euclideanCoordinates4).symm) =
+    LinearMap.det ↑↑(chartForwardFrame c x)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+c : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞
+x : ↥(chartSourceOpen c)
+hc :
+  LinearMap.det (↑↑euclideanCoordinates4 ∘ₗ ↑↑(chartForwardFrame c x) ∘ₗ ↑(↑euclideanCoordinates4).symm) =
+    LinearMap.det ↑↑(chartForwardFrame c x)
+he : ↑↑euclideanCoordinates4 ∘ₗ ↑↑(chartForwardFrame c x) ∘ₗ ↑↑euclideanCoordinates4.symm = ↑(chartCoordinates c ↑x)
+⊢ LinearMap.det ↑↑(chartForwardFrame c x) = Matrix.det (actualChartMatrix c ↑x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:51:2: error: unsolved goals
+case inl.inl
+F : NativeFour ≃L[ℝ] NativeFour
+hp : LinearMap.det ↑↑F.symm * LinearMap.det ↑↑F = 1
+hf : LinearMap.det ↑↑F ≠ 0
+hi : LinearMap.det ↑↑F.symm ≠ 0
+hn : LinearMap.det ↑↑F < 0
+hin : LinearMap.det ↑↑F.symm < 0
+⊢ ↑(SignType.sign (LinearMap.det ↑(↑F).symm)) = -1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:56:2: error: unsolved goals
+case inr.inr
+F : NativeFour ≃L[ℝ] NativeFour
+hp : LinearMap.det ↑↑F.symm * LinearMap.det ↑↑F = 1
+hf : LinearMap.det ↑↑F ≠ 0
+hi : LinearMap.det ↑↑F.symm ≠ 0
+hpos : 0 < LinearMap.det ↑↑F
+hip : 0 < LinearMap.det ↑↑F.symm
+⊢ ↑(SignType.sign (LinearMap.det ↑(↑F).symm)) = 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:51:22: warning: This simp argument is unused:
+  sign_neg hin
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign_neg hn]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_chart_global_sign_bridge/source/NativeChartGlobalSignBridgeGauge.lean:56:24: warning: This simp argument is unused:
+  sign_pos hip
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [sign_pos hpos]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeChartGlobalSignBridge.actual_gauge_locallyConstant' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
