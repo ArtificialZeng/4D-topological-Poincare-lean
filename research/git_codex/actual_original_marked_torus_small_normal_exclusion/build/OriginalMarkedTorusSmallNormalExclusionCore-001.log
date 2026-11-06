@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_small_normal_exclusion/source/OriginalMarkedTorusSmallNormalExclusionCore.lean:58:28: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+Qt✝ : Set ↑(ieSet T v) := ↑(ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+A✝ : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T v) ∞
+Qt : ℝ
+A : 0 < Qt
+⊢ ∃ n, ‖arcSplitLinear.symm (0, n)‖ < Qt ∧ ∀ x ∈ A✝.source, ↑A✝.toPartialEquiv x ∈ Qt✝ → (arcSplitLinear x).2 ≠ n
+'Poincare4D.ActualOriginalMarkedTorusSmallNormalExclusion.originalMarkedTorusSmallNormalExclusionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
