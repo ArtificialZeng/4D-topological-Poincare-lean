@@ -1,0 +1,492 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:34:45: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.basisFun_apply, d]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:35:45: warning: This simp argument is unused:
+  Pi.single_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.basisFun_apply, d, h, Ne.symm h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:35:65: warning: This simp argument is unused:
+  Ne.symm h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Pi.basisFun_apply, Pi.single_apply, d, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:41:65: error: unsolved goals
+A B : PipingNormal →L[ℝ] PipingNormal
+⊢ ((LinearMap.toMatrix (Pi.basisFun ℝ (Fin 3)) (Pi.basisFun ℝ (Fin 3))) (↑A ∘ₗ ↑B)).det =
+    ((LinearMap.toMatrix (Pi.basisFun ℝ (Fin 3)) (Pi.basisFun ℝ (Fin 3))) ↑A).det *
+      ((LinearMap.toMatrix (Pi.basisFun ℝ (Fin 3)) (Pi.basisFun ℝ (Fin 3))) ↑B).det
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:42:69: warning: This simp argument is unused:
+  LinearMap.toMatrix_comp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pipingNormalMatrix, ContinuousLinearMap.toLinearMap_comp, Matrix.det_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:43:4: warning: This simp argument is unused:
+  Matrix.det_mul
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [pipingNormalMatrix, ContinuousLinearMap.toLinearMap_comp, LinearMap.toMatrix_comp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:72:4: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.321 = ?m.321
+with the goal
+  pipingToArcCoordinates
+      ((arcToPipingCoordinates z).1, (arcToPipingCoordinates z).2.1,
+        if flip = true then -(arcToPipingCoordinates z).2.2 else (arcToPipingCoordinates z).2.2) =
+    (z.1, (pipingNormalSignChange flip) z.2)
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.321.2 = ?m.321.2 → ?m.321 = ?m.321
+
+case refine_6
+flip : Bool
+D : PipingParameters ≃ₘ⟮PipingModel, PipingModel⟯ PipingParameters := (pipingExtraSignChange flip).toDiffeomorph
+J : PartialDiffeomorph PipingModel PipingModel PipingParameters PipingParameters ∞ := D.toPartialDiffeomorph
+hMap : ∀ (q : PipingParameters), ↑J.toPartialEquiv q = (q.1, q.2.1, if flip = true then -q.2.2 else q.2.2)
+z : ArcParameters
+⊢ pipingToArcCoordinates
+      ((arcToPipingCoordinates z).1, (arcToPipingCoordinates z).2.1,
+        if flip = true then -(arcToPipingCoordinates z).2.2 else (arcToPipingCoordinates z).2.2) =
+    (z.1, (pipingNormalSignChange flip) z.2)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:121:22: error: unsolved goals
+case false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+γ : ℝ → ℂ
+R : ℝ
+Q : Set X
+T : PartialDiffeomorph ArcModel JFour ArcParameters X ∞
+r : ℝ
+hT : ActualNativeWhitneyPipingWholeArcTube.nativeWholeArcTubeRead (β ∘ γ) Q T r
+ε₀ ε₁ : ℝ
+E₀ E₁ : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+hε₀ : 0 < ε₀
+hε₁ : 0 < ε₁
+hE₀ : E₀.source = pipingEndpointBox 0 ε₀
+hE₁ : E₁.source = pipingEndpointBox 1 ε₁
+hAxis₀ : ∀ t ∈ ball 0 ε₀, ↑E₀.toPartialEquiv (0, t, 0) = β (γ t)
+hAxis₁ : ∀ t ∈ ball 1 ε₁, ↑E₁.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₀ : Set X := g '' closedBall 0 R
+hCap₁ : Set X := β '' ActualWholeWhitneyBoundarySection.complexLens
+hDisk₀ : pipingEndpointCapRead E₀ 0 hCap₀
+hc₀ : 0 ∈ Icc 0 1
+hc₁ : 1 ∈ Icc 0 1
+w✝ : PipingParameters ≃L[ℝ] ArcParameters
+U₀ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₀ : ℝ
+left✝² : ∀ (q : PipingParameters), w✝ q = pipingToArcCoordinates q
+left✝¹ : ∀ (z : ArcParameters), w✝.symm z = arcToPipingCoordinates z
+hU₀ :
+  ∀ (z : ArcParameters), ↑U₀.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₀.toPartialEquiv (arcToPipingCoordinates z))
+hU₀sym :
+  ∀ (z : ArcParameters),
+    ↑U₀.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₀.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₀ :
+  U₀.source = {z | arcToPipingCoordinates z ∈ E₀.source ∧ ↑E₀.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₀ : 0 < δ₀
+hδ₀lt : δ₀ < ε₀
+hRoom₀ : ball 0 δ₀ ×ˢ ball 0 δ₀ ⊆ U₀.source
+hUAxis₀ : ∀ t ∈ ball 0 δ₀, ↑U₀.toPartialEquiv (t, 0) = (t, 0)
+L₁ : PipingParameters ≃L[ℝ] ArcParameters
+U₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₁ : ℝ
+hL₁ : ∀ (q : PipingParameters), L₁ q = pipingToArcCoordinates q
+hL₁sym : ∀ (z : ArcParameters), L₁.symm z = arcToPipingCoordinates z
+hU₁ :
+  ∀ (z : ArcParameters), ↑U₁.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₁.toPartialEquiv (arcToPipingCoordinates z))
+hU₁sym :
+  ∀ (z : ArcParameters),
+    ↑U₁.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₁.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₁ :
+  U₁.source = {z | arcToPipingCoordinates z ∈ E₁.source ∧ ↑E₁.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₁ : 0 < δ₁
+hδ₁lt : δ₁ < ε₁
+hRoom₁ : ball 1 δ₁ ×ˢ ball 0 δ₁ ⊆ U₁.source
+hUAxis₁ : ∀ t ∈ ball 1 δ₁, ↑U₁.toPartialEquiv (t, 0) = (t, 0)
+a₀ : ℝ → PipingNormal →L[ℝ] ℝ
+B₀ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₀ : ContDiffOn ℝ ∞ (fun t => (a₀ t, B₀ t)) (ball 0 δ₀)
+hJoint₀ : ContDiffOn ℝ ∞ (fun z => ((a₀ z.1) z.2, (B₀ z.1) z.2)) (ball 0 δ₀ ×ˢ univ)
+hBlock₀ :
+  ∀ t ∈ ball 0 δ₀,
+    (∃ L, ↑L = B₀ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₀.toPartialEquiv (t, 0)) (s, w) = (s + (a₀ t) w, (B₀ t) w)
+a₁ : ℝ → PipingNormal →L[ℝ] ℝ
+B₁ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₁ : ContDiffOn ℝ ∞ (fun t => (a₁ t, B₁ t)) (ball 1 δ₁)
+hJoint₁ : ContDiffOn ℝ ∞ (fun z => ((a₁ z.1) z.2, (B₁ z.1) z.2)) (ball 1 δ₁ ×ˢ univ)
+hBlock₁ :
+  ∀ t ∈ ball 1 δ₁,
+    (∃ L, ↑L = B₁ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁.toPartialEquiv (t, 0)) (s, w) = (s + (a₁ t) w, (B₁ t) w)
+m₀ : ℝ := (pipingNormalMatrix (B₀ 0)).det
+m₁ : ℝ := (pipingNormalMatrix (B₁ 1)).det
+N₀ : PipingNormal ≃L[ℝ] PipingNormal
+hN₀ : ↑N₀ = B₀ 0
+N₁ : PipingNormal ≃L[ℝ] PipingNormal
+hN₁ : ↑N₁ = B₁ 1
+hm₀ : m₀ ≠ 0
+hm₁ : m₁ ≠ 0
+flip : Bool := decide (m₀ * m₁ < 0)
+hFlip : flip = true ↔ m₀ * m₁ < 0
+J : PartialDiffeomorph PipingModel PipingModel PipingParameters PipingParameters ∞
+hJSource : J.source = univ
+hJTarget : J.target = univ
+hJ :
+  ∀ (q : PipingParameters),
+    ↑J.toPartialEquiv q = (pipingExtraSignChange flip) q ∧ ↑J.symm.toPartialEquiv q = ↑J.toPartialEquiv q
+hJFormula : ∀ (q : PipingParameters), ↑J.toPartialEquiv q = (q.1, q.2.1, if flip = true then -q.2.2 else q.2.2)
+hJBox : ∀ (c r : ℝ) (q : PipingParameters), ↑J.toPartialEquiv q ∈ pipingEndpointBox c r ↔ q ∈ pipingEndpointBox c r
+hJAxis : ∀ (t : ℝ), ↑J.toPartialEquiv (0, t, 0) = (0, t, 0)
+hJCap :
+  ∀ (c : ℝ) (q : PipingParameters),
+    (↑J.toPartialEquiv q).2.1 = c ∧ (↑J.toPartialEquiv q).2.2 = 0 ↔ q.2.1 = c ∧ q.2.2 = 0
+left✝ : ∀ (q : PipingParameters), (↑J.toPartialEquiv q).1 = 0 ↔ q.1 = 0
+hJOrder :
+  ∀ (z : ArcParameters),
+    pipingToArcCoordinates (↑J.toPartialEquiv (arcToPipingCoordinates z)) = (z.1, (pipingNormalSignChange flip) z.2)
+hJDet : (pipingNormalMatrix ↑(pipingNormalSignChange flip)).det = if flip = true then -1 else 1
+E₁' : PartialDiffeomorph PipingModel JFour PipingParameters X ∞ := J.trans E₁
+hE₁'Source : E₁'.source = E₁.source
+hE₁'Target : E₁'.target = E₁.target
+hE₁' : ∀ (q : PipingParameters), ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv ((pipingExtraSignChange flip) q)
+hE₁'Inv : ∀ (x : X), ↑E₁'.symm.toPartialEquiv x = (pipingExtraSignChange flip) (↑E₁.symm.toPartialEquiv x)
+q : PipingParameters
+hTime : q.2.1 = 1
+hv : q.2.2 = 0
+⊢ (q.1, q.2.1, 0) = q
+
+case true
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+γ : ℝ → ℂ
+R : ℝ
+Q : Set X
+T : PartialDiffeomorph ArcModel JFour ArcParameters X ∞
+r : ℝ
+hT : ActualNativeWhitneyPipingWholeArcTube.nativeWholeArcTubeRead (β ∘ γ) Q T r
+ε₀ ε₁ : ℝ
+E₀ E₁ : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+hε₀ : 0 < ε₀
+hε₁ : 0 < ε₁
+hE₀ : E₀.source = pipingEndpointBox 0 ε₀
+hE₁ : E₁.source = pipingEndpointBox 1 ε₁
+hAxis₀ : ∀ t ∈ ball 0 ε₀, ↑E₀.toPartialEquiv (0, t, 0) = β (γ t)
+hAxis₁ : ∀ t ∈ ball 1 ε₁, ↑E₁.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₀ : Set X := g '' closedBall 0 R
+hCap₁ : Set X := β '' ActualWholeWhitneyBoundarySection.complexLens
+hDisk₀ : pipingEndpointCapRead E₀ 0 hCap₀
+hc₀ : 0 ∈ Icc 0 1
+hc₁ : 1 ∈ Icc 0 1
+w✝ : PipingParameters ≃L[ℝ] ArcParameters
+U₀ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₀ : ℝ
+left✝² : ∀ (q : PipingParameters), w✝ q = pipingToArcCoordinates q
+left✝¹ : ∀ (z : ArcParameters), w✝.symm z = arcToPipingCoordinates z
+hU₀ :
+  ∀ (z : ArcParameters), ↑U₀.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₀.toPartialEquiv (arcToPipingCoordinates z))
+hU₀sym :
+  ∀ (z : ArcParameters),
+    ↑U₀.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₀.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₀ :
+  U₀.source = {z | arcToPipingCoordinates z ∈ E₀.source ∧ ↑E₀.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₀ : 0 < δ₀
+hδ₀lt : δ₀ < ε₀
+hRoom₀ : ball 0 δ₀ ×ˢ ball 0 δ₀ ⊆ U₀.source
+hUAxis₀ : ∀ t ∈ ball 0 δ₀, ↑U₀.toPartialEquiv (t, 0) = (t, 0)
+L₁ : PipingParameters ≃L[ℝ] ArcParameters
+U₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₁ : ℝ
+hL₁ : ∀ (q : PipingParameters), L₁ q = pipingToArcCoordinates q
+hL₁sym : ∀ (z : ArcParameters), L₁.symm z = arcToPipingCoordinates z
+hU₁ :
+  ∀ (z : ArcParameters), ↑U₁.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₁.toPartialEquiv (arcToPipingCoordinates z))
+hU₁sym :
+  ∀ (z : ArcParameters),
+    ↑U₁.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₁.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₁ :
+  U₁.source = {z | arcToPipingCoordinates z ∈ E₁.source ∧ ↑E₁.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₁ : 0 < δ₁
+hδ₁lt : δ₁ < ε₁
+hRoom₁ : ball 1 δ₁ ×ˢ ball 0 δ₁ ⊆ U₁.source
+hUAxis₁ : ∀ t ∈ ball 1 δ₁, ↑U₁.toPartialEquiv (t, 0) = (t, 0)
+a₀ : ℝ → PipingNormal →L[ℝ] ℝ
+B₀ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₀ : ContDiffOn ℝ ∞ (fun t => (a₀ t, B₀ t)) (ball 0 δ₀)
+hJoint₀ : ContDiffOn ℝ ∞ (fun z => ((a₀ z.1) z.2, (B₀ z.1) z.2)) (ball 0 δ₀ ×ˢ univ)
+hBlock₀ :
+  ∀ t ∈ ball 0 δ₀,
+    (∃ L, ↑L = B₀ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₀.toPartialEquiv (t, 0)) (s, w) = (s + (a₀ t) w, (B₀ t) w)
+a₁ : ℝ → PipingNormal →L[ℝ] ℝ
+B₁ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₁ : ContDiffOn ℝ ∞ (fun t => (a₁ t, B₁ t)) (ball 1 δ₁)
+hJoint₁ : ContDiffOn ℝ ∞ (fun z => ((a₁ z.1) z.2, (B₁ z.1) z.2)) (ball 1 δ₁ ×ˢ univ)
+hBlock₁ :
+  ∀ t ∈ ball 1 δ₁,
+    (∃ L, ↑L = B₁ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁.toPartialEquiv (t, 0)) (s, w) = (s + (a₁ t) w, (B₁ t) w)
+m₀ : ℝ := (pipingNormalMatrix (B₀ 0)).det
+m₁ : ℝ := (pipingNormalMatrix (B₁ 1)).det
+N₀ : PipingNormal ≃L[ℝ] PipingNormal
+hN₀ : ↑N₀ = B₀ 0
+N₁ : PipingNormal ≃L[ℝ] PipingNormal
+hN₁ : ↑N₁ = B₁ 1
+hm₀ : m₀ ≠ 0
+hm₁ : m₁ ≠ 0
+flip : Bool := decide (m₀ * m₁ < 0)
+hFlip : flip = true ↔ m₀ * m₁ < 0
+J : PartialDiffeomorph PipingModel PipingModel PipingParameters PipingParameters ∞
+hJSource : J.source = univ
+hJTarget : J.target = univ
+hJ :
+  ∀ (q : PipingParameters),
+    ↑J.toPartialEquiv q = (pipingExtraSignChange flip) q ∧ ↑J.symm.toPartialEquiv q = ↑J.toPartialEquiv q
+hJFormula : ∀ (q : PipingParameters), ↑J.toPartialEquiv q = (q.1, q.2.1, if flip = true then -q.2.2 else q.2.2)
+hJBox : ∀ (c r : ℝ) (q : PipingParameters), ↑J.toPartialEquiv q ∈ pipingEndpointBox c r ↔ q ∈ pipingEndpointBox c r
+hJAxis : ∀ (t : ℝ), ↑J.toPartialEquiv (0, t, 0) = (0, t, 0)
+hJCap :
+  ∀ (c : ℝ) (q : PipingParameters),
+    (↑J.toPartialEquiv q).2.1 = c ∧ (↑J.toPartialEquiv q).2.2 = 0 ↔ q.2.1 = c ∧ q.2.2 = 0
+left✝ : ∀ (q : PipingParameters), (↑J.toPartialEquiv q).1 = 0 ↔ q.1 = 0
+hJOrder :
+  ∀ (z : ArcParameters),
+    pipingToArcCoordinates (↑J.toPartialEquiv (arcToPipingCoordinates z)) = (z.1, (pipingNormalSignChange flip) z.2)
+hJDet : (pipingNormalMatrix ↑(pipingNormalSignChange flip)).det = if flip = true then -1 else 1
+E₁' : PartialDiffeomorph PipingModel JFour PipingParameters X ∞ := J.trans E₁
+hE₁'Source : E₁'.source = E₁.source
+hE₁'Target : E₁'.target = E₁.target
+hE₁' : ∀ (q : PipingParameters), ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv ((pipingExtraSignChange flip) q)
+hE₁'Inv : ∀ (x : X), ↑E₁'.symm.toPartialEquiv x = (pipingExtraSignChange flip) (↑E₁.symm.toPartialEquiv x)
+q : PipingParameters
+hTime : q.2.1 = 1
+hv : q.2.2 = 0
+⊢ (q.1, q.2.1, 0) = q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:137:13: error: Invalid projection: Projections cannot be used on functions, and
+  hCap₁
+has function type `X → Prop`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:143:13: error: Invalid projection: Projections cannot be used on functions, and
+  hCap₁
+has function type `X → Prop`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:167:8: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ContMDiffOn _a _a ∞ (↑U₁.toPartialEquiv) U₁.source
+Error: Application type mismatch: The argument
+  U₁
+has type
+  PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+but is expected to have type
+  PartialDiffeomorph _a _a ArcParameters ArcParameters ∞
+in the application
+  U₁.toPartialEquiv
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+γ : ℝ → ℂ
+R : ℝ
+Q : Set X
+T : PartialDiffeomorph ArcModel JFour ArcParameters X ∞
+r : ℝ
+hT : ActualNativeWhitneyPipingWholeArcTube.nativeWholeArcTubeRead (β ∘ γ) Q T r
+ε₀ ε₁ : ℝ
+E₀ E₁ : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+hε₀ : 0 < ε₀
+hε₁ : 0 < ε₁
+hE₀ : E₀.source = pipingEndpointBox 0 ε₀
+hE₁ : E₁.source = pipingEndpointBox 1 ε₁
+hAxis₀ : ∀ t ∈ ball 0 ε₀, ↑E₀.toPartialEquiv (0, t, 0) = β (γ t)
+hAxis₁ : ∀ t ∈ ball 1 ε₁, ↑E₁.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₀ : Set X := g '' closedBall 0 R
+hCap₁ : Set X := β '' ActualWholeWhitneyBoundarySection.complexLens
+hDisk₀ : pipingEndpointCapRead E₀ 0 hCap₀
+hc₀ : 0 ∈ Icc 0 1
+hc₁ : 1 ∈ Icc 0 1
+w✝¹ : PipingParameters ≃L[ℝ] ArcParameters
+U₀ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₀ : ℝ
+left✝⁴ : ∀ (q : PipingParameters), w✝¹ q = pipingToArcCoordinates q
+left✝³ : ∀ (z : ArcParameters), w✝¹.symm z = arcToPipingCoordinates z
+hU₀ :
+  ∀ (z : ArcParameters), ↑U₀.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₀.toPartialEquiv (arcToPipingCoordinates z))
+hU₀sym :
+  ∀ (z : ArcParameters),
+    ↑U₀.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₀.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₀ :
+  U₀.source = {z | arcToPipingCoordinates z ∈ E₀.source ∧ ↑E₀.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₀ : 0 < δ₀
+hδ₀lt : δ₀ < ε₀
+hRoom₀ : ball 0 δ₀ ×ˢ ball 0 δ₀ ⊆ U₀.source
+hUAxis₀ : ∀ t ∈ ball 0 δ₀, ↑U₀.toPartialEquiv (t, 0) = (t, 0)
+L₁ : PipingParameters ≃L[ℝ] ArcParameters
+U₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₁ : ℝ
+hL₁ : ∀ (q : PipingParameters), L₁ q = pipingToArcCoordinates q
+hL₁sym : ∀ (z : ArcParameters), L₁.symm z = arcToPipingCoordinates z
+hU₁ :
+  ∀ (z : ArcParameters), ↑U₁.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₁.toPartialEquiv (arcToPipingCoordinates z))
+hU₁sym :
+  ∀ (z : ArcParameters),
+    ↑U₁.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₁.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₁ :
+  U₁.source = {z | arcToPipingCoordinates z ∈ E₁.source ∧ ↑E₁.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₁ : 0 < δ₁
+hδ₁lt : δ₁ < ε₁
+hRoom₁ : ball 1 δ₁ ×ˢ ball 0 δ₁ ⊆ U₁.source
+hUAxis₁ : ∀ t ∈ ball 1 δ₁, ↑U₁.toPartialEquiv (t, 0) = (t, 0)
+a₀ : ℝ → PipingNormal →L[ℝ] ℝ
+B₀ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₀ : ContDiffOn ℝ ∞ (fun t => (a₀ t, B₀ t)) (ball 0 δ₀)
+hJoint₀ : ContDiffOn ℝ ∞ (fun z => ((a₀ z.1) z.2, (B₀ z.1) z.2)) (ball 0 δ₀ ×ˢ univ)
+hBlock₀ :
+  ∀ t ∈ ball 0 δ₀,
+    (∃ L, ↑L = B₀ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₀.toPartialEquiv (t, 0)) (s, w) = (s + (a₀ t) w, (B₀ t) w)
+a₁ : ℝ → PipingNormal →L[ℝ] ℝ
+B₁ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₁ : ContDiffOn ℝ ∞ (fun t => (a₁ t, B₁ t)) (ball 1 δ₁)
+hJoint₁ : ContDiffOn ℝ ∞ (fun z => ((a₁ z.1) z.2, (B₁ z.1) z.2)) (ball 1 δ₁ ×ˢ univ)
+hBlock₁ :
+  ∀ t ∈ ball 1 δ₁,
+    (∃ L, ↑L = B₁ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁.toPartialEquiv (t, 0)) (s, w) = (s + (a₁ t) w, (B₁ t) w)
+m₀ : ℝ := (pipingNormalMatrix (B₀ 0)).det
+m₁ : ℝ := (pipingNormalMatrix (B₁ 1)).det
+N₀ : PipingNormal ≃L[ℝ] PipingNormal
+hN₀ : ↑N₀ = B₀ 0
+N₁ : PipingNormal ≃L[ℝ] PipingNormal
+hN₁ : ↑N₁ = B₁ 1
+hm₀ : m₀ ≠ 0
+hm₁ : m₁ ≠ 0
+flip : Bool := decide (m₀ * m₁ < 0)
+hFlip : flip = true ↔ m₀ * m₁ < 0
+J : PartialDiffeomorph PipingModel PipingModel PipingParameters PipingParameters ∞
+hJSource : J.source = univ
+hJTarget : J.target = univ
+hJ :
+  ∀ (q : PipingParameters),
+    ↑J.toPartialEquiv q = (pipingExtraSignChange flip) q ∧ ↑J.symm.toPartialEquiv q = ↑J.toPartialEquiv q
+hJFormula : ∀ (q : PipingParameters), ↑J.toPartialEquiv q = (q.1, q.2.1, if flip = true then -q.2.2 else q.2.2)
+hJBox : ∀ (c r : ℝ) (q : PipingParameters), ↑J.toPartialEquiv q ∈ pipingEndpointBox c r ↔ q ∈ pipingEndpointBox c r
+hJAxis : ∀ (t : ℝ), ↑J.toPartialEquiv (0, t, 0) = (0, t, 0)
+hJCap :
+  ∀ (c : ℝ) (q : PipingParameters),
+    (↑J.toPartialEquiv q).2.1 = c ∧ (↑J.toPartialEquiv q).2.2 = 0 ↔ q.2.1 = c ∧ q.2.2 = 0
+left✝² : ∀ (q : PipingParameters), (↑J.toPartialEquiv q).1 = 0 ↔ q.1 = 0
+hJOrder :
+  ∀ (z : ArcParameters),
+    pipingToArcCoordinates (↑J.toPartialEquiv (arcToPipingCoordinates z)) = (z.1, (pipingNormalSignChange flip) z.2)
+hJDet : (pipingNormalMatrix ↑(pipingNormalSignChange flip)).det = if flip = true then -1 else 1
+E₁' : PartialDiffeomorph PipingModel JFour PipingParameters X ∞ := J.trans E₁
+hE₁'Source : E₁'.source = E₁.source
+hE₁'Target : E₁'.target = E₁.target
+hE₁' : ∀ (q : PipingParameters), ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv ((pipingExtraSignChange flip) q)
+hE₁'Inv : ∀ (x : X), ↑E₁'.symm.toPartialEquiv x = (pipingExtraSignChange flip) (↑E₁.symm.toPartialEquiv x)
+hE₁'Point : ∀ (q : PipingParameters), q.2.1 = 1 → q.2.2 = 0 → ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv q
+hE₁'Axis : ∀ t ∈ ball 1 ε₁, ↑E₁'.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₁' : pipingEndpointCapRead E₁' 1 (g '' closedBall 0 R)
+w✝ : PipingParameters ≃L[ℝ] ArcParameters
+U₁' : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₁' : ℝ
+left✝¹ : ∀ (q : PipingParameters), w✝ q = pipingToArcCoordinates q
+left✝ : ∀ (z : ArcParameters), w✝.symm z = arcToPipingCoordinates z
+hU₁' :
+  ∀ (z : ArcParameters), ↑U₁'.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₁'.toPartialEquiv (arcToPipingCoordinates z))
+hU₁'sym :
+  ∀ (z : ArcParameters),
+    ↑U₁'.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₁'.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUSrc₁' :
+  U₁'.source = {z | arcToPipingCoordinates z ∈ E₁'.source ∧ ↑E₁'.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₁' : 0 < δ₁'
+hδ₁'lt : δ₁' < ε₁
+hRoom₁' : ball 1 δ₁' ×ˢ ball 0 δ₁' ⊆ U₁'.source
+hUAxis₁' : ∀ t ∈ ball 1 δ₁', ↑U₁'.toPartialEquiv (t, 0) = (t, 0)
+a₁' : ℝ → PipingNormal →L[ℝ] ℝ
+B₁' : ℝ → PipingNormal →L[ℝ] PipingNormal
+hSmooth₁' : ContDiffOn ℝ ∞ (fun t => (a₁' t, B₁' t)) (ball 1 δ₁')
+hJoint₁' : ContDiffOn ℝ ∞ (fun z => ((a₁' z.1) z.2, (B₁' z.1) z.2)) (ball 1 δ₁' ×ˢ univ)
+hBlock₁' :
+  ∀ t ∈ ball 1 δ₁',
+    (∃ L, ↑L = B₁' t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁'.toPartialEquiv (t, 0)) (s, w) = (s + (a₁' t) w, (B₁' t) w)
+Jₐ : (ℝ × PipingNormal) ≃L[ℝ] ℝ × PipingNormal :=
+  (ContinuousLinearEquiv.refl ℝ ℝ).prodCongr (pipingNormalSignChange flip)
+hJₐAxis : ∀ (t : ℝ), Jₐ (t, 0) = (t, 0)
+hCoord : ∀ (z : ArcParameters), arcToPipingCoordinates (Jₐ z) = ↑J.toPartialEquiv (arcToPipingCoordinates z)
+hComp : ↑U₁'.toPartialEquiv = ↑U₁.toPartialEquiv ∘ ⇑Jₐ
+h : ContMDiffOn (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Fin 3 → ℝ)) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, Fin 3 → ℝ)) ∞ (↑U₁.toPartialEquiv) U₁.source
+⊢ ContDiffOn ℝ ∞ (↑U₁.toPartialEquiv) U₁.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:192:49: error: Type mismatch
+  congrArg Prod.fst (hPair v)
+has type
+  ((a₁' t) v, (B₁' t) v).1 = ((a₁ t) ((pipingNormalSignChange flip) v), (B₁ t) ((pipingNormalSignChange flip) v)).1
+but is expected to have type
+  ?m.1924 v = ?m.1925 v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:201:13: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:204:13: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:206:8: error: Invalid `⟨...⟩` notation: The expected type
+  pipingEndpointCapRead E₁ 1 hCap₀ →
+    pipingEndpointDiskRead E₀ hCap₁ →
+      ∃ flip E₁' U₀ U₁ U₁' δ₀ δ₁ δ₁' a₀ a₁ a₁' B₀ B₁ B₁',
+        E₁'.source = E₁.source ∧
+          E₁'.target = E₁.target ∧
+            (∀ (q : PipingParameters), ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv ((pipingExtraSignChange flip) q)) ∧
+              (∀ (x : X), ↑E₁'.symm.toPartialEquiv x = (pipingExtraSignChange flip) (↑E₁.symm.toPartialEquiv x)) ∧
+                (∀ (q : PipingParameters), q.2.1 = 1 → q.2.2 = 0 → ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv q) ∧
+                  (∀ t ∈ ball 1 ε₁, ↑E₁'.toPartialEquiv (0, t, 0) = β (γ t)) ∧
+                    pipingEndpointCapRead E₁' 1 hCap₀ ∧
+                      pipingEndpointDiskRead E₀ hCap₁ ∧
+                        pipingEndpointConcreteTransition T E₀ 0 ε₀ δ₀ U₀ a₀ B₀ ∧
+                          pipingEndpointConcreteTransition T E₁ 1 ε₁ δ₁ U₁ a₁ B₁ ∧
+                            pipingEndpointConcreteTransition T E₁' 1 ε₁ δ₁' U₁' a₁' B₁' ∧
+                              (flip = true ↔ (pipingNormalMatrix (B₀ 0)).det * (pipingNormalMatrix (B₁ 1)).det < 0) ∧
+                                (∀ t ∈ ball 1 δ₁ ∩ ball 1 δ₁',
+                                    have Jₙ := ↑(pipingNormalSignChange flip);
+                                    a₁' t = a₁ t ∘SL Jₙ ∧
+                                      B₁' t = B₁ t ∘SL Jₙ ∧
+                                        (pipingNormalMatrix (B₁' t)).det =
+                                          if flip = true then -(pipingNormalMatrix (B₁ t)).det
+                                          else (pipingNormalMatrix (B₁ t)).det) ∧
+                                  0 < (pipingNormalMatrix (B₀ 0)).det * (pipingNormalMatrix (B₁' 1)).det
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+'Poincare4D.ActualPipingEndpointSignNormalization.pipingExtraReflectionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPipingEndpointSignNormalization.nativePipingEndpointSignNormalizationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
