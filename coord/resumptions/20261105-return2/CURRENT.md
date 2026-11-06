@@ -1,3 +1,13 @@
+# CURRENT same retained Whitney circle with native transverse corners COMPLETE; full original sign assembly ACTIVE
+
+Observation 2026-11-06T02:58:17.220630+00:00. Signed same-arc native corner producer C8f9c08e22/I2ae88fafc/Vffc9ea05. Nonzero actual coefficient recovers native mixed surjectivity at the same repaired hits. Both actual transported physical endpoint velocity pairs are linearly independent. The original physical arcs, parameters, clean traces, same circle and nullity are retained. The local supplier takes retained original sign laws and exact coefficient transport. Owner compiler/source binding/source integration: 12 math + 1 audit zero final warnings, ALL24/std3/closure38458, 9 actual providers, 5 frozen raw and 5 literal contracts. The prior full original matched-circle proof C578b738f6/If1876b43c has scoped independent source review PASS.
+
+Root CX-ORIGINAL-SIGNED-WHITNEY-CORNERS-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_whitney_corners. Raw/literal sources written, actual bounded compiler started. Runtime LIVE_BOUNDED_LEAN, PID/log evidence coord/resumptions/20261105-return2/observations/retained-corners-complete-20261106T025817Z.json. Freeze OriginalSignedCornerAtTarget and Literal, then prove the same original-L extension. Supply both exact ±mu laws using hFeet and hSign in the selected original family, and integrate into the existing T/hT/w result. Follow with actual local corner charts on the same physical arcs.
+
+Original theorem UNPROVED/ACTIVE. No prescribed framing zero, Whitney disk, DET, infinite Casson, actual cancellation, or SAME-W completion. Engine disabled and legacy external queues HELD. Old checkpoints and all failed attempts preserved.
+
+---
+
 # CURRENT full original Whitney boundary and matching-label nullity COMPLETE; actual retained corner geometry ACTIVE
 
 Observation 2026-11-06T02:51:47.242343+00:00. Full original T/hT/w retained Whitney boundary C578b738f6/If1876b43c/V41363d67. Same F/g/cap/d0/a, same repaired S-prime/H/V/E-prime, exact old signs and original L. Actual clean matched arcs produce the same native closed embedded boundary circle, with matching-label nullity and no ambient simple connectivity input. Author compile/source binding/source integration: 11 math + 1 audit, zero final warnings, ALL88/std3/closure105558, 20 real suppliers, 6 exact targets, 3 literal contracts. Independent scoped SOURCE review PASS, separate from fresh independent compilation.
