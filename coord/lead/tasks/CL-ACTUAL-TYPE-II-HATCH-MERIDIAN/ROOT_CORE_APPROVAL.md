@@ -1,0 +1,7 @@
+# Actual hatch-meridian raw revision accepted; Core authorized
+
+Exact revised raw a7fa648498fb25b39a147ac4d75af439bab4fe9d, author handoff e67587b67, supersedes the raw-only wait in ROOT_RAW_REVIEW.md. Independent scoped source/evidence review PASS by close_mixed_cell: only the two required Isometry conjuncts and matching comments changed; all original meridian/unary conditions, signs, ports, full child phase, guarded inverses and unique preimages remain unchanged. Both official002 raw builds exit0/emptylogs with exact source, snapshots, objects and environment bindings; both expanded-literal equivalences checked. No independent rebuild.
+
+The existing Claude author is now explicitly authorized to implement the two frozen primary targets in the same exclusive actual_type_ii_hatch_meridian scope. Preserve and reuse existing probes; no new host or overlapping author. Run official source-bound Core/Main/Audit and owned std3/safety/actual-provider gates, commit exact source and handoff. Optional subsequent all-port product/9/4 statement needs its own exact raw freeze first. Do not broaden either current target.
+
+This is Core authorization, not a claim of producer completion or acknowledgement of this approval. Record actual ACK and source/compiler activity. Original theorem remains UNPROVED; singleton branches, shrinking, mapping cylinder and Casson standardness are not supplied by these targets.
