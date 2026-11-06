@@ -1,0 +1,14 @@
+import NativeProtectedNormalAxisDetourCore
+import NativeProtectedNormalAxisDetourLiteral
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualNativeProtectedNormalAxisDetour
+
+theorem nativeProtectedNormalAxisDetour_literal :
+    nativeProtectedNormalAxisDetourLiteral :=
+  nativeProtectedNormalAxisDetourTarget_eq_literal ▸ nativeProtectedNormalAxisDetourTarget_holds
+
+end Poincare4D.ActualNativeProtectedNormalAxisDetour
+
+#print axioms Poincare4D.ActualNativeProtectedNormalAxisDetour.nativeProtectedNormalAxisDetour_literal
