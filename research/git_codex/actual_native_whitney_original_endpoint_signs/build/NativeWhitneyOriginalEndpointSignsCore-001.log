@@ -1,0 +1,377 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_endpoint_signs/source/NativeWhitneyOriginalEndpointSignsCore.lean:157:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t
+in the target expression
+  intSign (nativeLowerEndpointCoefficient G₀ e ΦS t) = SS t * SE t * K₀
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+μ : ℤ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+G₀ : OriginalPairCornerData S g R Γ Δ false
+G₁ : OriginalPairCornerData S g R Γ Δ true
+β : ℂ → X
+P : WholeWhitneyCollar.Plane → X
+η δ : ℝ
+e : PartialDiffeomorph SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ ∞
+ΦS ΦD : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+WS WD : Set ℂ
+US UD : Set X
+ρS ρD l u : ℝ
+ν : ℝ → ℂ
+hμ : μ = 1 ∨ μ = -1
+hI :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E i)).1 v w →
+      orientedSpherePlaneCoefficient oX S g (↑(E i)).1 ↑(↑(E i)).2 ⋯ v w = -μ
+hJ :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E j)).1 v w →
+      orientedSpherePlaneCoefficient oX S g (↑(E j)).1 ↑(↑(E j)).2 ⋯ v w = μ
+hΓ0 : Γ 0 = (↑(E i)).1
+hΓ1 : Γ 1 = (↑(E j)).1
+hΓ : Injective Γ
+hΔ : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+hRankS : ∀ (q : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S q)
+hRankD : ∀ z ∈ closedBall 0 R, Injective ⇑(mfderiv% g z)
+hη : 0 < η
+hBand : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u
+hDom : Ioo l u ⊆ Ioo 0 1
+heS : e.source = {Γ 0}ᶜ
+heT : e.target = univ
+hA0 : OriginalCornerAxisAnchor S g R E i G₀.chart
+hA1 : OriginalCornerAxisAnchor S g R E j G₁.chart
+hAxes0 : AnchoredOriginalArcAxes S g R E i G₀
+hAxes1 : AnchoredOriginalArcAxes S g R E j G₁
+hPure0 : PureCornerDiskGerm G₀ β P true η
+hPure1 : PureCornerDiskGerm G₁ β P true η
+hChartS :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty ΦS WS US (range S) ρS l u (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv ∘ Γ) (S ∘ Γ)
+hChartD :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty ΦD WD UD (g '' closedBall 0 R) ρD l u g Δ (g ∘ Δ)
+hJet :
+  ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead ΦD (g '' closedBall 0 R) true
+    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ false G₀.chart)
+    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ true G₁.chart) P Δ ν η δ
+SD : ℝ → ℤ := fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))
+SS : ℝ → ℤ :=
+  fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))
+SE : ℝ → ℤ := fun t => sphereChartOutwardSign e (Γ t)
+C₀ : ℤ := actualChartOrientationGauge oX (anchoredCornerComplexChart G₀.chart) (S (↑(E i)).1)
+C₁ : ℤ := actualChartOrientationGauge oX (anchoredCornerComplexChart G₁.chart) (S (↑(E j)).1)
+K₀ : ℤ := sphereChartOutwardSign (markedSphereComplexChart (↑(E i)).1) (↑(E i)).1
+K₁ : ℤ := sphereChartOutwardSign (markedSphereComplexChart (↑(E j)).1) (↑(E j)).1
+hMarked :
+  ∀ {k : ι} {rev : Bool} (G : OriginalPairCornerData S g R Γ Δ rev),
+    OriginalCornerAxisAnchor S g R E k G.chart →
+      ∃ v w,
+        ActualCompressionCapSign.positiveFrame (↑(E k)).1 v w ∧
+          orientedSpherePlaneCoefficient oX S g (↑(E k)).1 ↑(↑(E k)).2 ⋯ v w =
+            actualChartOrientationGauge oX (anchoredCornerComplexChart G.chart) (S (↑(E k)).1) *
+              sphereChartOutwardSign (markedSphereComplexChart (↑(E k)).1) (↑(E k)).1
+v₀ w₀ : ActualSmoothMorseNormalProducts.E2
+hvw₀ : ActualCompressionCapSign.positiveFrame (↑(E i)).1 v₀ w₀
+hMark₀ :
+  orientedSpherePlaneCoefficient oX S g (↑(E i)).1 ↑(↑(E i)).2 ⋯ v₀ w₀ =
+    actualChartOrientationGauge oX (anchoredCornerComplexChart G₀.chart) (S (↑(E i)).1) *
+      sphereChartOutwardSign (markedSphereComplexChart (↑(E i)).1) (↑(E i)).1
+v₁ w₁ : ActualSmoothMorseNormalProducts.E2
+hvw₁ : ActualCompressionCapSign.positiveFrame (↑(E j)).1 v₁ w₁
+hMark₁ :
+  orientedSpherePlaneCoefficient oX S g (↑(E j)).1 ↑(↑(E j)).2 ⋯ v₁ w₁ =
+    actualChartOrientationGauge oX (anchoredCornerComplexChart G₁.chart) (S (↑(E j)).1) *
+      sphereChartOutwardSign (markedSphereComplexChart (↑(E j)).1) (↑(E j)).1
+hCK₀ : C₀ * K₀ = -μ
+hCK₁ : C₁ * K₁ = μ
+hμ0 : μ ≠ 0
+hC₀ : C₀ ≠ 0
+hC₁ : C₁ ≠ 0
+hCommon :
+  have σS := fun t =>
+    realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)));
+  have σD := fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t));
+  have σE := fun t => sphereChartOutwardSign e (Γ t);
+  (∀ t ∈ Ioo l u, σS t ≠ 0 ∧ σD t ≠ 0 ∧ σE t ≠ 0) ∧
+    ∀ s ∈ Ioo l u, ∀ t ∈ Ioo l u, σS s = σS t ∧ σD s = σD t ∧ σE s = σE t
+b : (ℂ × ℂ) ≃ₘ⟮TubeModel, ManifoldRelativeImmersion.ICoord⟯ ℂ × ℂ
+left✝² : ∀ (z : ℂ × ℂ), b z = z ∧ mfderiv% ⇑b z = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hUpper :
+  ∀ (X ι : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+    [inst_3 : IsManifold JFour ∞ X] (oX : DifferentialGeometry.ManifoldOrientation JFour X 4)
+    (S : DifferentialGeometry.Topology.CellBoundary 3 → X) (g : ℂ → X) (R : ℝ)
+    (E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R) (i j : ι)
+    (Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3) (Δ : ℝ → ℂ) (G₀ : OriginalPairCornerData S g R Γ Δ false)
+    (G₁ : OriginalPairCornerData S g R Γ Δ true) (β : ℂ → X) (P : WholeWhitneyCollar.Plane → X) (η δ : ℝ)
+    (Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞) (W : Set ℂ) (U : Set X) (ρ l u : ℝ) (ν : ℝ → ℂ),
+    0 < η →
+      (∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R) →
+        (∀ y ∈ closedBall 0 R, Injective ⇑(mfderiv% g y)) →
+          OriginalCornerAxisAnchor S g R E i G₀.chart →
+            OriginalCornerAxisAnchor S g R E j G₁.chart →
+              AnchoredOriginalArcAxes S g R E i G₀ →
+                AnchoredOriginalArcAxes S g R E j G₁ →
+                  PureCornerDiskGerm G₀ β P true η →
+                    PureCornerDiskGerm G₁ β P true η →
+                      Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u →
+                        Ioo l u ⊆ Ioo 0 1 →
+                          ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (g '' closedBall 0 R) ρ l
+                              u g Δ (g ∘ Δ) →
+                            ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ (g '' closedBall 0 R)
+                                true
+                                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ false G₀.chart)
+                                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ true G₁.chart) P Δ
+                                ν η δ →
+                              ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E i G₀ Φ b ν
+                                  η ∧
+                                ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E j G₁ Φ b
+                                  ν η
+hU₀ : ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E i G₀ ΦD b ν η
+hU₁ : ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E j G₁ ΦD b ν η
+d : PartialDiffeomorph JFour ManifoldRelativeImmersion.ICoord X (ℂ × ℂ) ∞ := ΦD.symm.trans b.toPartialDiffeomorph
+uD : ℝ → ℤ := fun t => actualChartOrientationGauge oX d (g (Δ t))
+left✝¹ : (ΦD.symm.trans b.toPartialDiffeomorph).source = ΦD.target
+hGaugeSource : ∀ t ∈ Ioo l u, g (Δ t) ∈ (ΦD.symm.trans b.toPartialDiffeomorph).source
+hGaugeEq :
+  ∀ s ∈ Ioo l u,
+    ∀ t ∈ Ioo l u,
+      actualChartOrientationGauge oX (ΦD.symm.trans b.toPartialDiffeomorph) (g (Δ s)) =
+        actualChartOrientationGauge oX (ΦD.symm.trans b.toPartialDiffeomorph) (g (Δ t))
+hRawLower :
+  ∀ {k : ι} {rev : Bool} (G : OriginalPairCornerData S g R Γ Δ rev),
+    AnchoredOriginalArcAxes S g R E k G →
+      Γ (seamTime rev 0) = (↑(E k)).1 →
+        PureCornerDiskGerm G β P true η →
+          ∀ t ∈ originalPureCornerOverlap rev η,
+            t ∈ Ioo l u ∧
+              nativeLowerEndpointCoefficient G e ΦS t ≠ 0 ∧
+                intSign (nativeLowerEndpointCoefficient G e ΦS t) =
+                  (if rev = true then -1 else 1) * SS t * SE t *
+                    sphereChartOutwardSign (markedSphereComplexChart (↑(E k)).1) (↑(E k)).1
+hEnd0 : Γ (seamTime false 0) = (↑(E i)).1
+hEnd1 : Γ (seamTime true 0) = (↑(E j)).1
+t₀ : ℝ
+ht₀ : t₀ ∈ originalPureCornerOverlap false η
+t₁ : ℝ
+ht₁ : t₁ ∈ originalPureCornerOverlap true η
+ht₀M : t₀ ∈ Ioo l u
+A₀ : ℤ := SS t₀ * SE t₀ * K₀
+A₁ : ℤ := -1 * SS t₀ * SE t₀ * K₁
+B₀ : ℤ := C₀ * uD t₀ * SD t₀
+B₁ : ℤ := C₁ * uD t₀ * SD t₀
+t : ℝ
+ht : t ∈ originalPureCornerOverlap false η
+htM : t ∈ Ioo l u
+hn : nativeLowerEndpointCoefficient G₀ e ΦS t ≠ 0
+hSS :
+  (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t =
+    (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t₀
+left✝ :
+  (fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))) t =
+    (fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))) t₀
+hSE : (fun t => sphereChartOutwardSign e (Γ t)) t = (fun t => sphereChartOutwardSign e (Γ t)) t₀
+hSg : intSign (nativeLowerEndpointCoefficient G₀ e ΦS t) = SS t * SE t * K₀
+⊢ intSign (nativeLowerEndpointCoefficient G₀ e ΦS t) = A₀
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_endpoint_signs/source/NativeWhitneyOriginalEndpointSignsCore.lean:166:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t
+in the target expression
+  intSign (nativeLowerEndpointCoefficient G₁ e ΦS t) = -1 * SS t * SE t * K₁
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+μ : ℤ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+G₀ : OriginalPairCornerData S g R Γ Δ false
+G₁ : OriginalPairCornerData S g R Γ Δ true
+β : ℂ → X
+P : WholeWhitneyCollar.Plane → X
+η δ : ℝ
+e : PartialDiffeomorph SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ ∞
+ΦS ΦD : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+WS WD : Set ℂ
+US UD : Set X
+ρS ρD l u : ℝ
+ν : ℝ → ℂ
+hμ : μ = 1 ∨ μ = -1
+hI :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E i)).1 v w →
+      orientedSpherePlaneCoefficient oX S g (↑(E i)).1 ↑(↑(E i)).2 ⋯ v w = -μ
+hJ :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E j)).1 v w →
+      orientedSpherePlaneCoefficient oX S g (↑(E j)).1 ↑(↑(E j)).2 ⋯ v w = μ
+hΓ0 : Γ 0 = (↑(E i)).1
+hΓ1 : Γ 1 = (↑(E j)).1
+hΓ : Injective Γ
+hΔ : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+hRankS : ∀ (q : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S q)
+hRankD : ∀ z ∈ closedBall 0 R, Injective ⇑(mfderiv% g z)
+hη : 0 < η
+hBand : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u
+hDom : Ioo l u ⊆ Ioo 0 1
+heS : e.source = {Γ 0}ᶜ
+heT : e.target = univ
+hA0 : OriginalCornerAxisAnchor S g R E i G₀.chart
+hA1 : OriginalCornerAxisAnchor S g R E j G₁.chart
+hAxes0 : AnchoredOriginalArcAxes S g R E i G₀
+hAxes1 : AnchoredOriginalArcAxes S g R E j G₁
+hPure0 : PureCornerDiskGerm G₀ β P true η
+hPure1 : PureCornerDiskGerm G₁ β P true η
+hChartS :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty ΦS WS US (range S) ρS l u (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv ∘ Γ) (S ∘ Γ)
+hChartD :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty ΦD WD UD (g '' closedBall 0 R) ρD l u g Δ (g ∘ Δ)
+hJet :
+  ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead ΦD (g '' closedBall 0 R) true
+    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ false G₀.chart)
+    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ true G₁.chart) P Δ ν η δ
+SD : ℝ → ℤ := fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))
+SS : ℝ → ℤ :=
+  fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))
+SE : ℝ → ℤ := fun t => sphereChartOutwardSign e (Γ t)
+C₀ : ℤ := actualChartOrientationGauge oX (anchoredCornerComplexChart G₀.chart) (S (↑(E i)).1)
+C₁ : ℤ := actualChartOrientationGauge oX (anchoredCornerComplexChart G₁.chart) (S (↑(E j)).1)
+K₀ : ℤ := sphereChartOutwardSign (markedSphereComplexChart (↑(E i)).1) (↑(E i)).1
+K₁ : ℤ := sphereChartOutwardSign (markedSphereComplexChart (↑(E j)).1) (↑(E j)).1
+hMarked :
+  ∀ {k : ι} {rev : Bool} (G : OriginalPairCornerData S g R Γ Δ rev),
+    OriginalCornerAxisAnchor S g R E k G.chart →
+      ∃ v w,
+        ActualCompressionCapSign.positiveFrame (↑(E k)).1 v w ∧
+          orientedSpherePlaneCoefficient oX S g (↑(E k)).1 ↑(↑(E k)).2 ⋯ v w =
+            actualChartOrientationGauge oX (anchoredCornerComplexChart G.chart) (S (↑(E k)).1) *
+              sphereChartOutwardSign (markedSphereComplexChart (↑(E k)).1) (↑(E k)).1
+v₀ w₀ : ActualSmoothMorseNormalProducts.E2
+hvw₀ : ActualCompressionCapSign.positiveFrame (↑(E i)).1 v₀ w₀
+hMark₀ :
+  orientedSpherePlaneCoefficient oX S g (↑(E i)).1 ↑(↑(E i)).2 ⋯ v₀ w₀ =
+    actualChartOrientationGauge oX (anchoredCornerComplexChart G₀.chart) (S (↑(E i)).1) *
+      sphereChartOutwardSign (markedSphereComplexChart (↑(E i)).1) (↑(E i)).1
+v₁ w₁ : ActualSmoothMorseNormalProducts.E2
+hvw₁ : ActualCompressionCapSign.positiveFrame (↑(E j)).1 v₁ w₁
+hMark₁ :
+  orientedSpherePlaneCoefficient oX S g (↑(E j)).1 ↑(↑(E j)).2 ⋯ v₁ w₁ =
+    actualChartOrientationGauge oX (anchoredCornerComplexChart G₁.chart) (S (↑(E j)).1) *
+      sphereChartOutwardSign (markedSphereComplexChart (↑(E j)).1) (↑(E j)).1
+hCK₀ : C₀ * K₀ = -μ
+hCK₁ : C₁ * K₁ = μ
+hμ0 : μ ≠ 0
+hC₀ : C₀ ≠ 0
+hC₁ : C₁ ≠ 0
+hCommon :
+  have σS := fun t =>
+    realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)));
+  have σD := fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t));
+  have σE := fun t => sphereChartOutwardSign e (Γ t);
+  (∀ t ∈ Ioo l u, σS t ≠ 0 ∧ σD t ≠ 0 ∧ σE t ≠ 0) ∧
+    ∀ s ∈ Ioo l u, ∀ t ∈ Ioo l u, σS s = σS t ∧ σD s = σD t ∧ σE s = σE t
+b : (ℂ × ℂ) ≃ₘ⟮TubeModel, ManifoldRelativeImmersion.ICoord⟯ ℂ × ℂ
+left✝² : ∀ (z : ℂ × ℂ), b z = z ∧ mfderiv% ⇑b z = ContinuousLinearMap.id ℝ (ℂ × ℂ)
+hUpper :
+  ∀ (X ι : Type) [inst : TopologicalSpace X] [T2Space X] [inst_2 : ChartedSpace (EuclideanHalfSpace 4) X]
+    [inst_3 : IsManifold JFour ∞ X] (oX : DifferentialGeometry.ManifoldOrientation JFour X 4)
+    (S : DifferentialGeometry.Topology.CellBoundary 3 → X) (g : ℂ → X) (R : ℝ)
+    (E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R) (i j : ι)
+    (Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3) (Δ : ℝ → ℂ) (G₀ : OriginalPairCornerData S g R Γ Δ false)
+    (G₁ : OriginalPairCornerData S g R Γ Δ true) (β : ℂ → X) (P : WholeWhitneyCollar.Plane → X) (η δ : ℝ)
+    (Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞) (W : Set ℂ) (U : Set X) (ρ l u : ℝ) (ν : ℝ → ℂ),
+    0 < η →
+      (∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R) →
+        (∀ y ∈ closedBall 0 R, Injective ⇑(mfderiv% g y)) →
+          OriginalCornerAxisAnchor S g R E i G₀.chart →
+            OriginalCornerAxisAnchor S g R E j G₁.chart →
+              AnchoredOriginalArcAxes S g R E i G₀ →
+                AnchoredOriginalArcAxes S g R E j G₁ →
+                  PureCornerDiskGerm G₀ β P true η →
+                    PureCornerDiskGerm G₁ β P true η →
+                      Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u →
+                        Ioo l u ⊆ Ioo 0 1 →
+                          ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (g '' closedBall 0 R) ρ l
+                              u g Δ (g ∘ Δ) →
+                            ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ (g '' closedBall 0 R)
+                                true
+                                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ false G₀.chart)
+                                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ true G₁.chart) P Δ
+                                ν η δ →
+                              ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E i G₀ Φ b ν
+                                  η ∧
+                                ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E j G₁ Φ b
+                                  ν η
+hU₀ : ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E i G₀ ΦD b ν η
+hU₁ : ActualNativeWhitneyUpperOverlapCoefficient.OriginalUpperOverlapCoefficient oX E j G₁ ΦD b ν η
+d : PartialDiffeomorph JFour ManifoldRelativeImmersion.ICoord X (ℂ × ℂ) ∞ := ΦD.symm.trans b.toPartialDiffeomorph
+uD : ℝ → ℤ := fun t => actualChartOrientationGauge oX d (g (Δ t))
+left✝¹ : (ΦD.symm.trans b.toPartialDiffeomorph).source = ΦD.target
+hGaugeSource : ∀ t ∈ Ioo l u, g (Δ t) ∈ (ΦD.symm.trans b.toPartialDiffeomorph).source
+hGaugeEq :
+  ∀ s ∈ Ioo l u,
+    ∀ t ∈ Ioo l u,
+      actualChartOrientationGauge oX (ΦD.symm.trans b.toPartialDiffeomorph) (g (Δ s)) =
+        actualChartOrientationGauge oX (ΦD.symm.trans b.toPartialDiffeomorph) (g (Δ t))
+hRawLower :
+  ∀ {k : ι} {rev : Bool} (G : OriginalPairCornerData S g R Γ Δ rev),
+    AnchoredOriginalArcAxes S g R E k G →
+      Γ (seamTime rev 0) = (↑(E k)).1 →
+        PureCornerDiskGerm G β P true η →
+          ∀ t ∈ originalPureCornerOverlap rev η,
+            t ∈ Ioo l u ∧
+              nativeLowerEndpointCoefficient G e ΦS t ≠ 0 ∧
+                intSign (nativeLowerEndpointCoefficient G e ΦS t) =
+                  (if rev = true then -1 else 1) * SS t * SE t *
+                    sphereChartOutwardSign (markedSphereComplexChart (↑(E k)).1) (↑(E k)).1
+hEnd0 : Γ (seamTime false 0) = (↑(E i)).1
+hEnd1 : Γ (seamTime true 0) = (↑(E j)).1
+t₀ : ℝ
+ht₀ : t₀ ∈ originalPureCornerOverlap false η
+t₁ : ℝ
+ht₁ : t₁ ∈ originalPureCornerOverlap true η
+ht₀M : t₀ ∈ Ioo l u
+A₀ : ℤ := SS t₀ * SE t₀ * K₀
+A₁ : ℤ := -1 * SS t₀ * SE t₀ * K₁
+B₀ : ℤ := C₀ * uD t₀ * SD t₀
+B₁ : ℤ := C₁ * uD t₀ * SD t₀
+hL₀ :
+  ∀ t ∈ originalPureCornerOverlap false η,
+    nativeLowerEndpointCoefficient G₀ e ΦS t ≠ 0 ∧ intSign (nativeLowerEndpointCoefficient G₀ e ΦS t) = A₀
+t : ℝ
+ht : t ∈ originalPureCornerOverlap true η
+htM : t ∈ Ioo l u
+hn : nativeLowerEndpointCoefficient G₁ e ΦS t ≠ 0
+hSS :
+  (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t =
+    (fun t => realDetSign (middleHorizontalDerivative ΦS (S ∘ ↑e.symm.toPartialEquiv) (↑e.toPartialEquiv (Γ t)))) t₀
+left✝ :
+  (fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))) t =
+    (fun t => realDetSign (middleHorizontalDerivative ΦD g (Δ t))) t₀
+hSE : (fun t => sphereChartOutwardSign e (Γ t)) t = (fun t => sphereChartOutwardSign e (Γ t)) t₀
+hSg : intSign (nativeLowerEndpointCoefficient G₁ e ΦS t) = -1 * SS t * SE t * K₁
+⊢ intSign (nativeLowerEndpointCoefficient G₁ e ΦS t) = A₁
+'Poincare4D.ActualNativeWhitneyOriginalEndpointSigns.nativeWhitneyOriginalEndpointSignsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
