@@ -1,0 +1,9 @@
+# Actual regular source arc for Casson piping
+
+`Poincare4D.ActualNativeWhitneyPipingSourceArc.nativeWhitneyPipingSourceArcTarget_holds` constructs a globally smooth injective regular arc from the literal interior point `p` to the literal upper boundary point at any `t₀ ∈ Ioo 0 1`. The same arc stays in the actual lens interior on `Ico 0 1`, avoids the full finite forbidden source set on `Icc 0 1`, and has strictly positive upper signed-height derivative at time one. The signed height and velocity are both in the original plane coordinates.
+
+The literal lens is convex by the concavity correction for its upper parabola. A compact tube argument chooses a single bending range in which the shifted interior endpoint remains inside the open lens for the full time interval. The actual polynomial arc then lies in the open segment from that shifted point to the original boundary endpoint. The derivative at zero bend is the positive upper-height margin at `p` plus the square of the horizontal endpoint displacement. An open bending range therefore preserves the positive derivative, and finite bad-parameter exclusion selects a common bend.
+
+Official Lean 4.35 accepted Target001, Literal001, Core003 and Audit002 with zero warnings. The gate checked 12 owned declarations, including 1 private and 5 generated declarations, plus a 27,659-declaration closure, 9 actual suppliers and the exact raw/literal. Source binding includes the actual selected historical lens and arc providers at their Git bytes. The inherited `ComplexFiniteArc` build has one historical style warning in the separate sphere-infinitude theorem. The final owned modules have zero warnings. Earlier elaboration and style attempts are preserved.
+
+The consumer is the source arc of a Casson piping move. An ambient lift with actual cap-transverse endpoint data, a simultaneous disjoint arc family, and the ambient modification are further obligations.

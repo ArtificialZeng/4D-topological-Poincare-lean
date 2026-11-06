@@ -1,0 +1,68 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_source_arc/source/NativeWhitneyPipingSourceArcCore.lean:74:57: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  ht0
+of type `t = 0 → False`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_source_arc/source/NativeWhitneyPipingSourceArcCore.lean:84:70: error: unsolved goals
+case e'_8
+γ : ℝ → ℂ
+w : ℂ
+t₀ : ℝ
+hγ : HasDerivAt γ w 1
+hEnd : γ 1 = planeCoordinates.symm (upper t₀)
+π₁ : ℂ →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑planeCoordinates
+π₂ : ℂ →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑planeCoordinates
+h₁ : HasDerivAt (fun t => (planeCoordinates (γ t)).1) (planeCoordinates w).1 1
+h₂ : HasDerivAt (fun t => (planeCoordinates (γ t)).2) (planeCoordinates w).2 1
+h :
+  HasDerivAt
+    ((fun t => (planeCoordinates (γ t)).2) -
+      (fun t => (planeCoordinates (γ t)).1) * ((fun x => 1) - fun t => (planeCoordinates (γ t)).1))
+    ((planeCoordinates w).2 -
+      ((planeCoordinates w).1 * ((fun x => 1) - fun t => (planeCoordinates (γ t)).1) 1 +
+        t₀ * (0 - (planeCoordinates w).1)))
+    1
+hX : (planeCoordinates (γ 1)).1 = t₀
+⊢ pipingUpperHeight ∘ γ =
+    ((fun t => (planeCoordinates (γ t)).2) - (fun t => (planeCoordinates (γ t)).1) * fun x => 1) +
+      (fun t => (planeCoordinates (γ t)).1) ^ 2
+
+case e'_9
+γ : ℝ → ℂ
+w : ℂ
+t₀ : ℝ
+hγ : HasDerivAt γ w 1
+hEnd : γ 1 = planeCoordinates.symm (upper t₀)
+π₁ : ℂ →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ ∘SL ↑planeCoordinates
+π₂ : ℂ →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ ∘SL ↑planeCoordinates
+h₁ : HasDerivAt (fun t => (planeCoordinates (γ t)).1) (planeCoordinates w).1 1
+h₂ : HasDerivAt (fun t => (planeCoordinates (γ t)).2) (planeCoordinates w).2 1
+h :
+  HasDerivAt
+    ((fun t => (planeCoordinates (γ t)).2) -
+      (fun t => (planeCoordinates (γ t)).1) * ((fun x => 1) - fun t => (planeCoordinates (γ t)).1))
+    ((planeCoordinates w).2 -
+      ((planeCoordinates w).1 * ((fun x => 1) - fun t => (planeCoordinates (γ t)).1) 1 +
+        t₀ * (0 - (planeCoordinates w).1)))
+    1
+hX : (planeCoordinates (γ 1)).1 = t₀
+⊢ (planeCoordinates w).2 + t₀ * (planeCoordinates w).1 * 2 - (planeCoordinates w).1 =
+    (planeCoordinates w).2 + t₀ * (planeCoordinates w).1 -
+      (planeCoordinates w).1 * ((fun x => 1) - fun t => (planeCoordinates (γ t)).1) 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_source_arc/source/NativeWhitneyPipingSourceArcCore.lean:164:31: error(lean.invalidField): Invalid field `symm`: The environment does not contain `Function.symm`, so it is not possible to project the field `symm` from an expression
+  ht0
+of type `t = 0 → False`
+'Poincare4D.ActualNativeWhitneyPipingSourceArc.nativeWhitneyPipingSourceArcTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
