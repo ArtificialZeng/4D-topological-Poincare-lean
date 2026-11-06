@@ -1,3 +1,21 @@
+# CURRENT survivor room and current-cap exit complete; whole original punctured lens producer actually active
+
+Observed 2026-11-06T23:48:29.284253+00:00. Full goal ACTIVE and original theorem UNPROVED. Latest publication already fulfilled/remote main2707bd74843d82bdcbf3cfa8119ba31203ee1314; the later local packets below are not claimed in that public cutoff. Do not republish/report per leaf.
+
+Actual native survivor room COMPLETE C548e0051c3190e9944de2558bfe611d91853b84f/sourceI2c2fe008b3e4c2b9716441c9bd52e72ecda05d90.5finalZERO/5calls/0fail/0guard;ALL11/private0/generated3/closure29531/suppliers3/exact2/literals2/std3. Same canonical W contains entire frontier, allsource final fibres coincide there, genuine surviving original singleton and native right tangent transfer. Independent scoped source PASS, no rebuild. Author released old scope and actually continues the original application below.
+
+Root current-cap exit COMPLETE C43ebe0950f6394d01611174f9db42b40f9c29faa/sourceIe80cc44888f02fb22194a6531bda0af23df40b4b.5finalZERO/8calls/2ordinaryfail+1warning attempt preserved/0guards;ALL11/private0/generated6/closure36291/suppliers9/direct2/exact2/literal1/std3. Same historical D/C and SAME c/sigma/psi retained; actual upper exit outside compact moving support supplies current inverse/chart/whole germ/native derivative and nonmembership. Independent scoped source PASS, no rebuild. Root/gate author released this completed scope; do not repeat it.
+
+ACTIVE exact CX-ORIGINAL-QT-CAP-FINGER-PUNCTURED-ROOM-20261107 (native_pairs_gate sole C actual_original_qt_cap_finger_punctured_room): both official raw001 zero/std3, full15,614byte parent tuple verbatim retained with exact appended W; independent raw semantics+bindings PASS. FreezeCaad7442d55e528d9aa915cb98a460fefd280eb5a/sourceIdb2502e320aae4ecd75c9129a85a48c0578ee654/coord8b8f34e29. Author actually ACKed and begins Aux/Core, not only READY. Prove entire lens preimage of W equals lens minus the selected removed p, physical image minus singleton, whole source/K final fibres and full-time germs. No extra old uniqueness or successful-room premise, no all-time moving-image equality. Do not overlap.
+
+Exact next ROOT task CX-ORIGINAL-QT-CAP-FINGER-FRESH-ARC-20261107 in own actual_original_qt_cap_finger_fresh_arc: TASK now records full source-derived contract/DAG. Raw is NOT yet written/compiled. Write raw and full literal, then actual supplier only after live punctured-room parent completes. Preserve all SAME original family inputs and current selected outputs; fresh arc inside W transports whole-cap intersection/complete endpoint fibres and native tangent, without replacing historical D/C by current f. Whole new ambient tube/matched strip and arbitrary Q/Qt avoidance remain later actual proofs, not assumed success.
+
+Existing Claude CL-ACTUAL-TYPE-II-RAMIFIED-HATCH-COMPONENTS: raw6a4aa5180/handoffc155f1d11, approval262a7cb02 actually read via bvkl3cinr.output. Same host has actual23:41Z source edit/compiler activity TypeIIRamifiedComponents.lean in scratchpad/probe30; final proof not yet received. Preserve author; no duplicate host. Prior unary primary already integratedb1c6638ee. Full original complete cap witness is already integratedf4d6983d; do not call it pending.
+
+All old checkpoints/WIP/attribution/aliases/failure accounting/finite240s8GiB8M preserved; Engine disabled, legacy queues held. Casson/DET/actual cancellation/SAME-W remain open. Existing engineering estimate62.16 is not a fixed-scope whole-proof percentage;7day subjective5%(2-10), no reliable ETA. Observation coord/resumptions/20261105-return2/observations/survivor-exit-complete-20261106T234829Z.json.
+
+---
+
 # CURRENT full original terminal witness and actual unary hatch components complete; true survivors and current-cap exit active
 
 Observed 2026-11-06T23:36:57.931079+00:00. Full original theorem UNPROVED, goal ACTIVE. Publication/report request already fulfilled; actual remote main readback2707bd74843d82bdcbf3cfa8119ba31203ee1314. No repeat publication on each leaf; post-cutoff local packets below are not claimed as uploaded.
