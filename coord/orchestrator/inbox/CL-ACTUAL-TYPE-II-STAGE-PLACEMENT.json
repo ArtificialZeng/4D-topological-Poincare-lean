@@ -1,0 +1,35 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-STAGE-PLACEMENT",
+  "owner": "claude",
+  "candidate_sha": "7912c1fed",
+  "base_sha": "2ec03f29a",
+  "contract": {
+    "theorem_statement": "/-- The S4c mirror when the flag is set. -/\ndef mirrorIf (m : Bool) (b : Parameters) : Parameters :=\n  if m then Poincare4D.ActualDesignLevelTube.mirrorP b else b\n\n/-- **The SAME original parent/child/mirror placement, crossed with the identity on height.** -/\ndef stagePlacement (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (x : Ambient) : Ambient :=\n  if h : ‖x.2.2‖ ≤ 2 then\n    let p := stdPath T D (T.children D w).1\n      (Poincare4D.ActualDesignDatum.childChart (T.sign D (T.children D w).1) (T.children D w).2\n        (mirrorIf (T.sign D (T.children D w).1 (T.children D w).2 ^^ true)\n          (x.1, ⟨x.2.2, mem_closedBall_zero_iff.2 h⟩)))\n    (p.1, x.2.1, (p.2 : ℂ))\n  else x\n\n/-- **The ORIGINAL stage box** (root review `dda0fe009`, verbatim). -/\ndef stageBox (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L w₀ : ℝ) : Set Ambient :=\n  {x : Ambient | (x.1, x.2.2) ∈ toPair '' Set.range (stdPath T (D + 1) w) ∧ x.2.1 ∈ Icc (L - w₀) (L + w₀)}\n\n/-- The full-stage radius as a point of the coface disk. -/\ndef two : closedBall (0 : ℂ) 2 := ⟨2, by simp⟩\n\n/-- **Items 1–3 of root review `dda0fe009` on the SAME original child.** -/\ndef stagePlacementTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) {W w₀ : ℝ}, 0 < w₀ → w₀ < W → ∀ L : ℝ,\n    ∃ (J : Parameters ≃ₜ Parameters) (Fdisk : Parameters → Parameters),\n      (∀ b, J b = parameterGauge true (T.sign D (T.children D w).1 (T.children D w).2) (diskTwist b)) ∧\n      (∀ b, Fdisk b = stdPath T (D + 1) w (J b)) ∧\n      InjOn (stagePlacement T D w) {x : Ambient | ‖x.2.2‖ ≤ 2} ∧\n      stagePlacement T D w '' spanBox 2 L w₀ = stageBox T D w L w₀ ∧\n      (∀ (b : Parameters) (y : ℝ), y ∈ Icc (-1 : ℝ) 1 →\n        stagePlacement T D w (diskFramedBox L w₀ (b.1, (b.2 : ℂ), y)) =\n          ((Fdisk b).1, L + w₀ * y, ((Fdisk b).2 : ℂ))) ∧\n      (∀ u : Real.Angle, stagePlacement T D w (boxLift W L (innerCircleMap 2 u)) =\n        ((Fdisk (u, two)).1, L, ((Fdisk (u, two)).2 : ℂ))) ∧\n      stagePlacement T D w '' (boxLift W L '' truncDisk 2) ∩ stageBox T D w L w₀ =\n        range (fun u : Real.Angle => (((Fdisk (u, two)).1, L, ((Fdisk (u, two)).2 : ℂ)) : Ambient))\n\n-- namespace Poincare4D.ActualTypeIIStagePlacement\ntheorem stagePlacement_holds : stagePlacementTarget\n",
+    "mathematical_source": "Root review dda0fe009 'Actual 4D box application' items 1-3 on the SAME original child (S10 chain, root 083baf6cb): the SAME parent/child/mirror placement stdPath T D v o childChart (T.sign D v) k o mirrorIf (s xor true) x identity on height is injective on the prototype region {|x.2.2| <= 2}, carries spanBox 2 L w0 onto the ORIGINAL stage box {x | (x.1, x.2.2) in toPair '' range (stdPath T (D+1) w) and x.2.1 in [L-w0, L+w0]}, reads diskFramedBox as (Fdisk, L + w0 y), carries the ORIGINAL attaching circle boxLift W L (innerCircleMap 2 u) to (Fdisk (u,2), L), and the placed ORIGINAL box-avoiding disk meets the stage box exactly along it. Freedman 1982 p. 425 (d meets B along S^1 x pt x 1/2), p. 407. Not claimed: continuity/flatness of P, item 4 (signed/ramified Cantor gap and heights, actual theta (1)-(4), hairs), Lemma 8.1, Step 3, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-ORIGINAL-CHILD",
+      "CL-ACTUAL-TYPE-II-DISK-FRAMED",
+      "CL-ACTUAL-DESIGN-LEVEL-TUBE",
+      "CL-ACTUAL-DESIGN-OPEN-CHARTS"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_stage_placement/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_stage_placement/source/TypeIIStagePlacementTarget.lean",
+        "sha256": "965852aff1700d2a87014356e21b0270f625674ca75e0bcfdfd1964d0cb7f24d"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_stage_placement/source/TypeIIStagePlacement.lean",
+        "sha256": "d292f813a743f41e3e79294a92e802a5584d97c13a449167976ad467f75666be"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_stage_placement/source/AuditTypeIIStagePlacement.lean",
+        "sha256": "e8e8f757a897be2502f878359eb0b986ff3badbc2c1030b4773455748c5e5149"
+      }
+    ]
+  }
+}
