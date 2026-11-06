@@ -1,0 +1,109 @@
+import TypeIIFirstHeightTarget
+import TypeIIOpenRoom
+import WhiteheadRotatedRelevel
+
+/-!
+# CL-ACTUAL-TYPE-II-FIRST-HEIGHT: proof
+
+* **Source read** (`sourceRead_tube`). If `spanMap p = tubeChart (u, ζ)` with `‖ζ‖ ≤ 2`, then the SAME placement
+  reads `toPair (stdPath T (D + 1) w c)`. Here `c = G (diskTwist (u, conj (collarNormal u) · ζ))` and `‖c.2‖ = ‖ζ‖`.
+  The proof writes the point in the disk-framed box chart and uses `stagePlacement_diskFramedBox`.
+* **Successors are strictly inside** (`succ_strict`). A successor point is `stdPath T (D + 1) w c` with `‖c.2‖ < 2`,
+  by `stdPath_succ`, `stdPattern_eq_chart` and `childChart_interior`.
+* **The trace.** A source point hitting a successor tube lies in the original tube, by injectivity of the placement
+  on the prototype region and the box image of the stage placement. So it lies on the edge or a hatch
+  (`truncDisk_inter_preimage`). The edge reads normal norm `2`, which is excluded. On a hatch, the affine source
+  coordinate has norm `< 2`, so the point is in the open hatch.
+* **The height.** `exists_symmetric_cantor_exits` gives the exits `L ∓ W`. `exists_exitLevels_near` gives injective
+  Cantor values near each. `exists_relevel_finset` produces `θ₁` on the nonempty pieces inside the open hatches.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualTypeIIFirstHeight
+
+open Set Metric
+open Poincare4D.ActualSignedRamifiedDesignBridge (Parameters parameterGauge)
+open Poincare4D.ActualDepthDesign (stdPath stdPath_succ injective_stdPath continuous_stdPath)
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+open Poincare4D.BingShrinking.Whitehead
+open Poincare4D.ActualDesignOpenCharts (toPair)
+open Poincare4D.ActualTypeIIOriginalChild (diskTwist)
+open Poincare4D.ActualTypeIIStagePlacement (stagePlacement stageBox two)
+open Poincare4D.ActualTypeIIDiskFramed (diskFramedBox)
+open DS045CantorGapIntervals (closedGap)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (cantorExitLevels gapCentre gapHalfWidth)
+
+/-! ### Small facts -/
+
+theorem toPair_injective : Function.Injective toPair := fun a b h => by
+  have h1 : (toPair a).1 = (toPair b).1 := congrArg Prod.fst h
+  have h2 : (toPair a).2 = (toPair b).2 := congrArg Prod.snd h
+  exact Prod.ext h1 (Subtype.ext h2)
+
+theorem heightLift_proj (H : ℝ × ℝ → ℝ) (p : ℝ × ℝ) :
+    ((heightLift H p).1, (heightLift H p).2.2) = spanMap p := rfl
+
+theorem norm_heightLift_le {H : ℝ × ℝ → ℝ} {p : ℝ × ℝ} (hp : p ∈ spanDomain) :
+    ‖(heightLift H p).2.2‖ ≤ 2 := by
+  have h2 : (heightLift H p).2.2 = (spanMap p).2 := congrArg Prod.snd (heightLift_proj H p)
+  rw [h2]
+  linarith [norm_spanMap_snd_le hp.1]
+
+/-! ### The source read -/
+
+theorem sourceRead_tube (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) {p : ℝ × ℝ} {u : Real.Angle}
+    {ζ : ℂ} (hζ : ‖ζ‖ ≤ 2) (hp : spanMap p = tubeChart (u, ζ)) :
+    ∃ c : Parameters, sourceRead T D w L p = toPair (stdPath T (D + 1) w c) ∧ ‖(c.2 : ℂ)‖ = ‖ζ‖ := by
+  let b : Parameters := (u, ⟨(starRingEnd ℂ) (collarNormal u) * ζ, by
+    rw [mem_closedBall_zero_iff, norm_mul, Complex.norm_conj, norm_collarNormal, one_mul]; exact hζ⟩)
+  have hn : collarNormal u * ((starRingEnd ℂ) (collarNormal u) * ζ) = ζ := by
+    rw [← mul_assoc, Poincare4D.ActualTypeIIDiskFramed.collarNormal_mul_conj, one_mul]
+  have hx : heightLift (fun _ => L) p = diskFramedBox L 1 (b.1, (b.2 : ℂ), 0) := by
+    have h1 := heightLift_proj (fun _ => L) p
+    rw [hp] at h1
+    have e1 : (heightLift (fun _ => L) p).1 = (tubeChart (u, ζ)).1 := congrArg Prod.fst h1
+    have e2 : (heightLift (fun _ => L) p).2.2 = (tubeChart (u, ζ)).2 := congrArg Prod.snd h1
+    refine Prod.ext ?_ (Prod.ext ?_ ?_)
+    · rw [e1]; show _ = (tubeChart (u, collarNormal u * ((starRingEnd ℂ) (collarNormal u) * ζ))).1; rw [hn]
+    · show L = L + 1 * 0; ring
+    · rw [e2]; show _ = (tubeChart (u, collarNormal u * ((starRingEnd ℂ) (collarNormal u) * ζ))).2; rw [hn]
+  refine ⟨parameterGauge true (T.sign D (T.children D w).1 (T.children D w).2) (diskTwist b), ?_, ?_⟩
+  · show ((stagePlacement T D w (heightLift (fun _ => L) p)).1,
+      (stagePlacement T D w (heightLift (fun _ => L) p)).2.2) = _
+    rw [hx, Poincare4D.ActualTypeIIStagePlacement.stagePlacement_diskFramedBox]
+    rfl
+  · rw [Poincare4D.ActualTypeIIOriginalChild.norm_gauge_diskTwist]
+    show ‖(starRingEnd ℂ) (collarNormal u) * ζ‖ = ‖ζ‖
+    rw [norm_mul, Complex.norm_conj, norm_collarNormal, one_mul]
+
+/-! ### Successor tubes are strictly inside the child -/
+
+theorem succ_strict (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (v : Succ T D w) (a : Parameters) :
+    ∃ c : Parameters, stdPath T (D + 1 + 1) v.val a = stdPath T (D + 1) w c ∧ ‖(c.2 : ℂ)‖ < 2 := by
+  refine ⟨Poincare4D.ActualDepthDesign.stdPattern (T.sign (D + 1) (T.children (D + 1) v.val).1)
+    (T.children (D + 1) v.val).2 a, ?_, ?_⟩
+  · rw [stdPath_succ, Function.comp_apply]
+    exact congrArg (fun w' => stdPath T (D + 1) w' (Poincare4D.ActualDepthDesign.stdPattern
+      (T.sign (D + 1) (T.children (D + 1) v.val).1) (T.children (D + 1) v.val).2 a)) v.property
+  · rw [Poincare4D.ActualDesignDatum.stdPattern_eq_chart]
+    exact Poincare4D.ActualDesignDatum.childChart_interior _ _ _
+
+theorem succ_read_strict (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (v : Succ T D w) {c : Parameters}
+    (h : toPair (stdPath T (D + 1) w c) ∈ tubeOf T (D + 1 + 1) v.val) : ‖(c.2 : ℂ)‖ < 2 := by
+  obtain ⟨_, ⟨a, rfl⟩, ha⟩ := h
+  obtain ⟨c', hc', hlt⟩ := succ_strict T D w v a
+  rw [hc'] at ha
+  have := injective_stdPath T (D + 1) w (toPair_injective ha)
+  rw [← this]
+  exact hlt
+
+theorem succ_sub_child (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (v : Succ T D w) :
+    tubeOf T (D + 1 + 1) v.val ⊆ tubeOf T (D + 1) w := by
+  rintro _ ⟨_, ⟨a, rfl⟩, rfl⟩
+  obtain ⟨c, hc, -⟩ := succ_strict T D w v a
+  exact ⟨_, ⟨c, hc.symm⟩, rfl⟩
+
+end Poincare4D.ActualTypeIIFirstHeight
