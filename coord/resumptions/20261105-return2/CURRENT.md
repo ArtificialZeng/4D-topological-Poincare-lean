@@ -1,3 +1,22 @@
+# CURRENT actual physical Whitney seams and collar assembly suppliers verified; original four-seam instantiation next
+
+Observation 2026-11-06T06:11:49.667279+00:00. Verified GitHub main 6330160105cf81a9a7d561c6d7204689038d33ed for user-authorized curated proof and progress snapshot.
+
+- C5c1df6445 / Id45832ff7 / V353b0811, ALL14/std3/closure29984, 4 accepted zero-warning modules. True open seam overlap and joint smoothness of the nonzero inward normal derivative, preserving the same corner and tube.
+- C1d6a413d0 / Ifa3af0178 / Ve7c40b09, ALL3/std3/closure33100, 4 accepted zero-warning modules. Uniform open strip of regular embedding from genuine compact injective axis and full rank.
+- C6b7dd9db2 / I8bb442b7c / V238a3da8, ALL12/std3/closure27934, 4 accepted zero-warning modules. Literal cutoff blend of the same corner and middle tube reads, exact axis and inward jet, and uniform off-axis exclusion.
+- Cd0dd86132 / Ie7928d477 / V9b2798c9, ALL40/std3/closure27733, 4 accepted zero-warning modules. Exact original lens source changes at both ends and both edges, with positive inward scaling.
+- C015c31023 / I8792625e6 / V1c604fdb, ALL4/std3/closure35465, 4 accepted zero-warning modules. Genuine compact-overlap local seam in the same physical tube, smooth regular embedded and meeting the full sheet exactly along the original axis.
+- Cdb42a3aec / I62375e4df / V1e64c115, ALL8/std3/closure51455, 4 accepted zero-warning modules. Actual sphere and disk middle arc data on one common open interval, with exact reads, pointwise tangent kernels, and disjoint true tube rooms.
+- C8a374e484 / Ibec1f6ebe / V3e57c7ac, ALL10/std3/closure34510, 4 accepted zero-warning modules. Given a compatible whole collar, insert it into the same continuous native interior filling, by an interior homotopy fixing the whole frontier.
+- Cbb0e99cbb / I6a2873c2a / V3245efdf, ALL16/std3/closure36057, 4 accepted zero-warning modules. Given the two corner maps and two actual completed edge maps agreeing on the four open overlaps, obtain one smooth regular whole-frontier embedded collar.
+
+In the original lens coordinates instantiate four physical seams and supply the two completed edge maps. Use η bounded by both original corner radii and the common middle interval containing all trimmed transition intervals. Choose left and right compact transition intervals after the small corner patch overlap and before the actual thickened corner chart ends, buffer them in the real same-sheet tubes, and transport the varying endpoint normal germs by the positive inverse scales 1/(1−t) and 1/t. Use the nonzero smooth normal germ connector, middle ribbon and actual physical seam supplier with cutoffs constant near both open overlap ends. Choose a common positive width from all actual providers. Prove the four literal open EqOn equalities on the unchanged source. Feed the edge maps to the collar paste theorem and then insert the assembled collar into the SAME original interior filling. After that, reuse relative smooth/immersed filling with full native interior, and address the prescribed framing obstruction.
+
+The original theorem remains UNPROVED and ACTIVE. Prescribed framing zero, embedded disjoint Whitney/DET, infinite Casson control, actual cancellation and the same-W proper product remain. Engine disabled and legacy external queues held. Evidence coord/resumptions/20261105-return2/observations/whitney-seams-and-collar-suppliers-20261106T061149Z.json.
+
+---
+
 # CURRENT actual inward jets, uniform middle ribbons and normal germ connector complete; same-corner joins active
 
 Observation 2026-11-06T05:26:33.634147+00:00.
