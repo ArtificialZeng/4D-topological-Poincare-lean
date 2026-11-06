@@ -1,0 +1,76 @@
+{
+ "task": "CL-ACTUAL-TYPE-II-OPEN-ROOM",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commit": "d477e36bb",
+ "authority": [
+  "integration 97683da35"
+ ],
+ "targets": {
+  "stageOpenRoomTarget": "stageOpenRoom_holds",
+  "placedDiskFlatTarget": "placedDiskFlat_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "raw_consumers": [
+  "exact_raw_open_room_flat"
+ ],
+ "official_proof_receipt": "TypeIIOpenRoom-002 (TypeIIOpenRoom-001 kept: built under a transient appended LEAN_PATH entry, environment since restored)",
+ "attributed_copy": {
+  "from": "research/git_claude/shrinking/WhiteheadPlacedFlat.lean @ 0a82af9f6, lines 34 .. end of IsFlatTwoCell.image_of_openOn",
+  "rename": "IsFlatTwoCell.image_of_openOn -> FlatCopy.flat_image_of_openOn",
+  "original_section_sha256": "303c41aa66933eba53d590072c4d2c0bd3a138ba74b7506077e8ff0230f8cc9e"
+ },
+ "open_inputs": [
+  "Lemma 8.1 for the placed disk",
+  "root review item 4 (signed/ramified Cantor gap and heights, actual theta (1)-(4), hairs)",
+  "Step 3 / hstar3",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_type_ii_open_room/ACK.md": "8e687a02fa3b462b28642f229d5ca2f9dc58b831ef20fdad67908c7d877a1b27",
+  "research/git_claude/actual_type_ii_open_room/REPORT.md": "717d13035fdd690b552fbe5dbed64f6f07c1b3109ae595e4249844427e7b27d2",
+  "research/git_claude/actual_type_ii_open_room/TARGET_FREEZE.sha256": "737460c287ab8053a21353b12f64375837b291f4e5d32049d6b289823bd19d14",
+  "research/git_claude/actual_type_ii_open_room/build/AuditTypeIIOpenRoom-001.json": "1b16042c35c64d073b0b30f8f90a61cadfc467ee70d9ce4c539f47ff5cbd209e",
+  "research/git_claude/actual_type_ii_open_room/build/AuditTypeIIOpenRoom-001.log": "780305049c00f7e5118730fd0d19c1a3030b512598a67faee9dc1ac49a55809d",
+  "research/git_claude/actual_type_ii_open_room/build/AuditTypeIIOpenRoom-001.source.lean.txt": "2268c648d78d316d6a6e50acc1c4d92017635c1ee21ca2618c65500d01e8e677",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-001.json": "fa65c387d68bfd6966c6d1814097aa87f093bea3e387cd33ef2e1dddb71ed9da",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-001.source.lean.txt": "ba31803e3b29245904a82a0e574c18f399ea7d267439610dbc86c2a37f156982",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-002.json": "02082a4fb37f4dda15e2d00bc9864141ae48a8eb1d43c77e1fdebae3461a92da",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-002.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoom-002.source.lean.txt": "ba31803e3b29245904a82a0e574c18f399ea7d267439610dbc86c2a37f156982",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoomTarget-001.json": "f30eec30b981682a8db589d54f95eeba9998f6ad6c630e8adb6e86f590729b00",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoomTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_open_room/build/TypeIIOpenRoomTarget-001.source.lean.txt": "3c048dfd592616f7132e35532837f5a6a42514219c821dfc87e038087770c2f3",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/001-TypeIIOpenRoomTarget/TypeIIOpenRoomTarget.lean.txt": "3c048dfd592616f7132e35532837f5a6a42514219c821dfc87e038087770c2f3",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/001-TypeIIOpenRoomTarget/log.txt": "813eaf350a52dac9d1446e6ccd8a57f95fcec140fe39a0a6e4b519aafc3c3128",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/002-TypeIIOpenRoom/TypeIIOpenRoom.lean.txt": "74789a9ce17516d85b8781efd4513da7d1dbb0588a0cec4d70203bfcf4d303dd",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/002-TypeIIOpenRoom/log.txt": "d2da86c55a755905cad05cf3f0f9d9d7bd762953d567292d969316960a815913",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/003-TypeIIOpenRoom/TypeIIOpenRoom.lean.txt": "74789a9ce17516d85b8781efd4513da7d1dbb0588a0cec4d70203bfcf4d303dd",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/003-TypeIIOpenRoom/log.txt": "bb850733fc61d328f7e232ce0bbfa133d8e7b4835bd9e381972f0fad74bf0539",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/004-Imp/Imp.lean.txt": "2e222a975167cf65fe7e287a753012d8fb1ac77ce27fbe180aa5ecc60f7f7375",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/004-Imp/log.txt": "19c3bb2a83385eb878488212a2c98eb12e4bbd5d81441cb46159efeabd587eaf",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/005-TypeIIOpenRoom/TypeIIOpenRoom.lean.txt": "12fcd84595f9cc6e275f1fa22df265d5da7e7c3a04522708f138e492cee70a62",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/005-TypeIIOpenRoom/log.txt": "e632e033b035098ab3d70dda330dcff57f75fb13c1e02830a8a0423f0a0136ab",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/006-TypeIIOpenRoom/TypeIIOpenRoom.lean.txt": "ba31803e3b29245904a82a0e574c18f399ea7d267439610dbc86c2a37f156982",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/006-TypeIIOpenRoom/log.txt": "1cf57c7945e6e49e0495b5fa98797a23af4f3f7db3e0f41e245ae86c086d570f",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/007-AuditTypeIIOpenRoom/AuditTypeIIOpenRoom.lean.txt": "2268c648d78d316d6a6e50acc1c4d92017635c1ee21ca2618c65500d01e8e677",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/007-AuditTypeIIOpenRoom/log.txt": "4c02157ca0c55c05cbf3c8a3685092ffa3929dd8cac4296eea51c3f6fddd2c3e",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/run.py.txt": "a58d33d69856fa06e9ce04b8b4671fa8f7f73bfa8641e42755cc688df890101a",
+  "research/git_claude/actual_type_ii_open_room/dev/probe-runs/thin_section_from_WhiteheadPlacedFlat_0a82af9f6.txt": "972fc74d07bd77b76cfd469d6bc09e1eb8073e6e5727fcf9af4ca7f268200b4f",
+  "research/git_claude/actual_type_ii_open_room/environment/build.py": "4567855be04bd0e1ed5cd9efe428040fc425e29c9abb593d390d9437bef1cf1b",
+  "research/git_claude/actual_type_ii_open_room/environment/environment.json": "cce05dca60501f045553188a3891177ff09b257113a8623aabb8d07e3acccc06",
+  "research/git_claude/actual_type_ii_open_room/source/AuditTypeIIOpenRoom.lean": "2268c648d78d316d6a6e50acc1c4d92017635c1ee21ca2618c65500d01e8e677",
+  "research/git_claude/actual_type_ii_open_room/source/TypeIIOpenRoom.lean": "ba31803e3b29245904a82a0e574c18f399ea7d267439610dbc86c2a37f156982",
+  "research/git_claude/actual_type_ii_open_room/source/TypeIIOpenRoomTarget.lean": "3c048dfd592616f7132e35532837f5a6a42514219c821dfc87e038087770c2f3",
+  "research/git_claude/actual_type_ii_open_room/objects/AuditTypeIIOpenRoom.olean (not committed)": "2812fe8bc9354c5565eb72b3b979842181290411198f53474d671ba6eab83c57",
+  "research/git_claude/actual_type_ii_open_room/objects/TypeIIOpenRoom.olean (not committed)": "3beff099d816b5757de45a6acc3d605edb4e99dbb4fdd9a78dd025a788710b87",
+  "research/git_claude/actual_type_ii_open_room/objects/TypeIIOpenRoomTarget.olean (not committed)": "d79833ad22effeea5f7257ca2c6102b7808ad2dc6ff13d3a8d04be195ff52555"
+ }
+}
