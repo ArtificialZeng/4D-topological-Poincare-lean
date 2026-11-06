@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-DESCENDANT-TRACE",
+  "owner": "claude",
+  "candidate_sha": "28d66151e",
+  "base_sha": "7a627203c",
+  "contract": {
+    "theorem_statement": "/-- The depth-`(j + 1)` descendants of the selected child `w`, through the ORIGINAL `ancestor`. -/\ndef Desc (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (j : ℕ) : Type :=\n  {v : Vertex T (D + 1 + (j + 1)) // Poincare4D.ActualDepthDesign.ancestor T (D + 1) (j + 1) v = w}\n\n/-- The literal original parent projection `T.children`, with the ancestor recursion as its proof. -/\ndef par (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (j : ℕ) (v : Desc T D w (j + 1)) : Desc T D w j :=\n  ⟨(T.children (D + 1 + (j + 1)) v.val).1, v.property⟩\n\n/-- The source piece of a depth-`(j + 1)` descendant tube in an ORIGINAL hatch. -/\ndef descPiece (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) (j : ℕ) (i : Bool × Desc T D w j) :\n    Set (ℝ × ℝ) :=\n  hatch i.1 ∩ sourceRead T D w L ⁻¹' tubeOf T (D + 1 + (j + 1)) i.2.val\n\n/-- **The exact original descendant trace at every finite depth.** -/\ndef descendantTraceTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ),\n    (∀ (j : ℕ) (i : Bool × Desc T D w j),\n      IsCompact (descPiece T D w L j i) ∧ descPiece T D w L j i ⊆ interior (hatch i.1)) ∧\n    (∀ (j : ℕ) (i i' : Bool × Desc T D w j), i ≠ i' →\n      Disjoint (descPiece T D w L j i) (descPiece T D w L j i')) ∧\n    (∀ (j : ℕ) (v : Desc T D w j) (p : ℝ × ℝ), p ∈ truncDisk 2 →\n      (sourceRead T D w L p ∈ tubeOf T (D + 1 + (j + 1)) v.val ↔ ∃ h : Bool, p ∈ descPiece T D w L j (h, v))) ∧\n    (∀ (j : ℕ) (h : Bool) (v : Desc T D w (j + 1)),\n      descPiece T D w L (j + 1) (h, v) ⊆ interior (descPiece T D w L j (h, par T D w j v))) ∧\n    ∃ eq0 : Desc T D w 0 ≃ Succ T D w,\n      (∀ v : Desc T D w 0, ((eq0 v).val : Vertex T (D + 1 + 1)) = v.val) ∧\n      ∀ (h : Bool) (v : Desc T D w 0), descPiece T D w L 0 (h, v) = successorPiece T D w L (h, eq0 v)\n\n-- namespace Poincare4D.ActualTypeIIDescendantTrace\ntheorem descendantTrace_holds : descendantTraceTarget\n",
+    "mathematical_source": "Root 28088cb39: one original descendant-trace theorem at every finite depth for the SAME placed type II disk (Freedman 1982 pp. 407-408, the sub-induction pieces): over Desc j = {v // ancestor T (D+1) (j+1) v = w} the pieces hatch h ∩ sourceRead⁻¹(tubeOf (D+1+(j+1)) v) in the two ORIGINAL hatches are compact, strictly interior, pairwise disjoint, exactly traced on truncDisk 2, nested in the source interior of the literal T.children parent piece, and equal to successorPiece at depth 0. Not claimed: summable all-depth height limit, diameter decay, shared-prefix coding, hairs, relative Lemma 8.1, Step 3, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-FIRST-HEIGHT",
+      "CL-ACTUAL-TYPE-II-STAGE-PLACEMENT",
+      "CL-ACTUAL-DEPTH-DESIGN (DepthTubes b9963a9c6)"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_descendant_trace/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_trace/source/TypeIIDescendantTraceTarget.lean",
+        "sha256": "12b8a425915cf192cc2182b9c853532465926f2728366b207da2422c09fa4855"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_trace/source/TypeIIDescendantTrace.lean",
+        "sha256": "422cfa255c1a08abd03b74f67fcfc3f6471644facffe830b761cb7b61e79755b"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_trace/source/AuditTypeIIDescendantTrace.lean",
+        "sha256": "26046f30df437cab917443c61c95a34049b5868891f855fdc08813b1a9df5674"
+      }
+    ]
+  }
+}
