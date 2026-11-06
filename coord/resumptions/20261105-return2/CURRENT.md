@@ -1,6 +1,6 @@
 # CURRENT actual cap piping geometry and terminal marked tube
 
-Observation 2026-11-06T15:48:23.213651+00:00.
+Observation 2026-11-06T16:01:42.839444+00:00.
 
 Same original signed pair, same retained corrected disk and actual relative Whitney replacement. The original theorem remains UNPROVED/ACTIVE.
 
@@ -10,15 +10,16 @@ Same original signed pair, same retained corrected disk and actual relative Whit
 - Cefff22c61 / I729dd8325 / Vc954be86, ALL8/std3/closure62064, 4 final zero-warning modules. Direct original signed pair supplies same D/C, endpoints, finite selected cells and final relative immersion with both unique cap sources, finite actual self pairs/double images and both source feet inside the lens interior.
 - C48e340bd8 / I7431f1067 / Vd944028d, ALL33/std3/closure37621, 4 final zero-warning modules. Actual finite interior crossing labels supply simultaneously disjoint physical closed plumbing cells and both source feet, full-lens/full-cap recognition, compact union avoiding original frontier, cap rim and given compact Q.
 - C720dab2d9 / I1e723f99a / V1a05b8b3, ALL11/std3/closure39983, 4 final zero-warning modules. Restrict the very same terminal tube T/H/w/F to a strictly smaller base and radius, keeping every terminal read and avoiding the entire actual finite added-cell union.
+- Cdd4e27b19 / I13763358b / V2ab6c863, ALL13/std3/closure62095, 4 final zero-warning modules. Supply actual closed cap cells and the compact cap-free punctured source directly from the same original signed pair, keeping literal original frontier and exact circular cell rims.
+- C7aae17543 / Ia0c8080c6 / V664c3bbd, ALL10/std3/closure36820, 5 final zero-warning modules. Choose a physical arc avoiding finite actual centers, then shrink the SAME added cells into its complement with same normal charts, actual subcell laws and full original/relative source reads.
+- C73a4c6312 / Ia9962ca7d / V82e46072, ALL6/std3/closure30510, 4 final zero-warning modules. Prove the literal upper normal component and both endpoint native cap tangent-range exclusions on the same physical arc using actual signed boundary germs.
+- C9ccb797e2 / If8f85ba60 / V56c800e5, ALL12/std3/closure30726, 4 final zero-warning modules. Transfer the same terminal tube to actual final β through unchanged base germs, avoiding both old and new support images and transporting the full local quotient read honestly.
 
-- CX-ACTUAL-NATIVE-WHITNEY-CAP-PUNCTURED-SOURCE-20261106 (/root), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Supply actual closed cap cells and the compact cap-free punctured source directly from the same original signed pair, keeping literal original frontier and exact circular cell rims.
-- CX-ACTUAL-NATIVE-WHITNEY-PIPING-CELL-AVOIDANCE-20261106 (/root/close_mixed_cell), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Choose a physical arc avoiding finite actual centers, then shrink the SAME added cells into its complement with same normal charts, actual subcell laws and full original/relative source reads.
-- CX-ACTUAL-NATIVE-WHITNEY-PIPING-ENDPOINT-NORMAL-20261106 (/root/native_pairs_gate), LIVE_BOUNDED_LEAN. Prove the literal upper normal component and both endpoint native cap tangent-range exclusions on the same physical arc using actual signed boundary germs.
-- CX-ACTUAL-NATIVE-WHITNEY-TERMINAL-TUBE-AFTER-REPLACEMENT-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN. Transfer the same terminal tube to actual final β through unchanged base germs, avoiding both old and new support images and transporting the full local quotient read honestly.
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-UPPER-ADAPTED-CHART-20261106 (/root/native_pairs_gate), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Construct a local physical chart adapted to the same upper endpoint arc and whole cap sheet, from the actual nonzero native normal derivative; raw targets frozen, producer in progress.
 
-Complete actual cap-free punctured-source and direct original-pair application. Finish physical endpoint normal velocity, actual cell-avoiding arc/subcell construction, and unchanged-base transfer of the same terminal tube to the final relative immersion β. Then construct an actual whole-arc tube in a native finite working region, and the ambient piping modification with both endpoint sheets and prescribed marking retained. Free holes/normal tubes or finite ledgers do not prove the full embedded Whitney disk, DET, infinite Casson standardness/controlled shrinking, actual handle cancellation or same-W product.
+Continue the upper endpoint adapted chart, then the full physical arc tube and actual piping construction retaining both sheets and prescribed marking. The actual cap-free punctured source, endpoint normal velocities, cell-avoiding arc and transfer of the same terminal tube to final β are now supplied. Root is publishing a verified completed-source snapshot and historical progress comparison. New independently authorized Claude standardness work uses its own Git lane; legacy external queues remain held. Neither punctured sources nor quotient boundary comparisons prove embedded Whitney disks, DET, infinite Casson standardness, handle cancellation, same-W product or the original theorem.
 
-Author compile and source integration are recorded; independent semantic acceptance and independent recompilation are separate. Engine disabled, old external queues held, immutable checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-cap-piping-20261106T154823Z.json.
+Author compile and source integration are recorded; independent semantic acceptance and independent recompilation are separate. Engine disabled, old external queues held, immutable checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-cap-piping-20261106T160143Z.json.
 
 ---
 
