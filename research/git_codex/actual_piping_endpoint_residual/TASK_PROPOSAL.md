@@ -1,0 +1,9 @@
+# Actual supported endpoint correction with exact time shear
+
+Task CX-ACTUAL-PIPING-ENDPOINT-RESIDUAL-20261107. Owner `/root/native_pairs_gate`. Exclusive `research/git_codex/actual_piping_endpoint_residual/` in codex-desk. The actual same-axis transition blocks have verification `92d68e9662f40c6271cd074e0042534cb46112375151309bed222fc499b07ecb` and frozen raw C f10d72865e4fe8b5b6522b03ad96e3b0ab71e392 / I 90b9dc9e82299f7cbc3d2680412ffbd3c362fbd2. The exact consumer keeps the original U, actual rectangle about c, and literal a(t), B(t) supplied by that theorem.
+
+Construct one real smooth bump χ with topological support strictly within the actual rectangle and equal to one on a smaller open endpoint box. Define `R(t,w)=χ(t,w) • (U(t,w)−(t,B(t)w))` and `σ(t)=χ(t,0) • a(t)`. The derivative of the normal baseline on the axis is exactly `(s,w)↦(s,B(t)w)`. On the original overlap, the actual native block law thus gives the residual derivative `(s,w)↦(σ(t)w,0)`. Away from the support, use the genuine zero germ of the bump. Prove R and σ are globally smooth, R's support lies within the actual rectangle, R is zero on the entire axis, and the exact derivative holds at every time, including outside the original interval. On the smaller actual box the normal baseline plus R equals U pointwise.
+
+Consumer is the whole compatible piping chart `G(t,w)=(t,Bglobal(t)w)+R₀(t,w)+R₁(t,w)` after actual normal-frame gluing. This packet supplies the actual local time shear without introducing a separate time-shear extension hypothesis. It leaves the path through normal equivalences and actual global piping chart to their own consumers.
+
+Official compiler `/opt/anaconda3/bin/python3 environment/build.py`. Freeze the exact raw and full inline literal before Core. Source-bound std3 and actual closure gate at 240s, 8 GiB and 8M. Root owns Git.
