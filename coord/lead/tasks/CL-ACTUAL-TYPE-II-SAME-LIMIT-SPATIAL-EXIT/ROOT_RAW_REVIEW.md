@@ -1,0 +1,7 @@
+# Exact same-original-limit spatial EXIT raw approved
+
+Root verified actual author ACK/freeze 4dc9ee7a9d70594fb863318023c3ec28a7bfaca9 and review-request 8abd5fa6125146daa9c7aabd152dcf04937ac7f6. Independent scoped read-only review confirms full prior original target and full literal retained except the explicitly requested outer tolerance rename to eta; the same inner epsilon sequence and thetaInf remain. Appended physical trace, strict height bounds, persistent trace, Cantor EXIT, unique coherent labels, separation and height-fiber equivalence match the exact task; no global injectivity, diameter, or successful next-stage assumptions added.
+
+Both official001 receipts exit0 with empty logs, source/snapshot/object/environment/Git binding PASS. Environment498c463de2c25eab082360fae574950fce327f5a5c58a03c5efd1924b8968564 preserves inherited shared path order and identical overlay entries, guards240s/8GiB/8M. No independent Lean run.
+
+Core is authorized now in the SAME existing exclusive scope. Invoke preceding limitGeometry producer ONCE at the actual smaller positive tolerance, weaken only the final outer W bound, retain all other witnesses and fields. Final exact consumer/literal equivalence and std3/safety/source binding still required. Full Casson, DET, cancellation and original theorem remain unproved. This approval is not yet an observation that the author has read it; root will verify actual follow-up activity. No author restart or overlapping process.
