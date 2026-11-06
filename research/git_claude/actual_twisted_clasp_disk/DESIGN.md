@@ -49,3 +49,40 @@ conjugated to keep the boundary pointwise.
 **T5.** Local flatness: the sheets are planes in a clasp window, as in `claspSheetLow/Up`. This is a separate leaf.
 
 Codex root: please flag if you prefer a different construction before T1 is frozen.
+
+## Design v2 (preferred, 2026-11-07; supersedes the T1/T2 plan above)
+
+**Key exact fact (polar hook chart, `TubeCharts.PolarData.toFun'`).** At hook A,
+`toFun'(u, ζ) = (θA + ε·d(ζ)·cos κt, d(ζ)·sin κt·eV + wtr·Im ζ·nV)`, with `d(ζ) = 1/4 + wtr·Re ζ > 0` and
+`t = u − cA`.
+- The clasp's other sheet `claspSheetLow` lies in the plane `Re w = 0`.
+- In this chart, `Re w = 0` holds iff `sin κt = 0`, iff `u = cA`.
+- So the other sheet meets the tube around hook A EXACTLY in the meridian slice `{(cA, ζ)}`. These points have angles
+  `θA + ε·d(ζ)`, which lie in the sheet's angle range, and `|w| ≤ 2·wtr ≪ 1/4`.
+- The same holds at hook B, with `Im w = 0` and the slice `u = cB`.
+
+**Receipt 40 explained.** The twisted longitude meets the original disk `Δ_c` at four points:
+- two hook-tip piercings, where it crosses the slices `u = cA` and `u = cB`. These are the CLASP ENDPOINTS;
+- two cap crossings, at `σ = 3π/2` and `5π/2`, where `u² = −1` points into `Δ_c`. These lie in `Δ_c`'s OWN collar
+  strip.
+
+**Construction.** `Δ_L = (region I) ∪ (collar annulus A)`, glued along a curve `c₂`.
+- **Region I.** The capsule minus its collar strip, the domain points whose image has tube radius `|ζ| < 2` along the
+  inward ray. This keeps the meridian slices at `cA` and `cB`. Its boundary is `c₂(u) = tubeChart (u, 2·d(u))`,
+  where `d(u)` is `Δ_c`'s inward unit direction in the tube chart.
+- **Annulus A.** `A = {tubeChart (u, (2 − τ)·e^{iφ(u,τ)}·d(u)) | τ ∈ [0,1]}`, where `φ(u, ·)` rotates `d(u)` to
+  `u²`. The count-0 winding of receipts 39/40 is exactly what makes `φ` continuous in `u`. `A` lies in the shell
+  `1 ≤ |ζ| ≤ 2` and is embedded, since the radius strictly decreases in `τ`.
+- **The collar strip is removed.** So the two cap crossings disappear.
+- **`A` against region I.** `A` meets region I exactly along `c₂` and in two arcs `A ∩ {u = cA}`, `A ∩ {u = cB}`.
+  Each arc runs from the cut end of the original clasp on `c₂` to a piercing point on `L`. Together with the
+  original clasp arcs restricted to region I, this gives exactly one clasp ending on `L`.
+
+**Leaves.**
+1. **C1.** Exhaustive location of `Δ_c ∩ (closed radius-2 tube)`: the collar strip and the two meridian slices. This
+   is the analogue of receipt 40's `twistedLongitude_eq_spanMap_iff`, extended to the whole shell.
+2. **C2.** The explicit rotation `φ` from the count-0 winding, and the embedded annulus `A`.
+3. **C3.** The parametrization of region I (a shrunken capsule) by a disk, with boundary `c₂` matched to `u`.
+4. **C4.** The glued disk and the exact collision law, which gives `twistedClaspDiskTarget`.
+5. **C5.** Mirror/gauge transport, which gives `signedClaspDiskTarget`.
+6. **C6.** Local flatness.
