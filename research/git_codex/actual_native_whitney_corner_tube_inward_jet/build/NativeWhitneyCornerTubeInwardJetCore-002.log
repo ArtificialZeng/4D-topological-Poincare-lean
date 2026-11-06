@@ -1,0 +1,118 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_tube_inward_jet/source/NativeWhitneyCornerTubeInwardJetCore.lean:43:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) ?v
+in the target expression
+  ((mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1).2 = 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+sheet : Set X
+d : ℂ → X
+W : Set ℂ
+z : ℂ
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+π : E2 × E2 →L[ℝ] E2
+hc : d z ∈ c.source
+hAxis : ∀ x ∈ c.source, x ∈ sheet → π (↑c.toPartialEquiv x) = 0
+A : ℝ → X
+hA : ContMDiffAt RealLineModel JFour ∞ A 0
+hA0 : A 0 = d z
+hNonzero : (fderiv ℝ (fun t => π (↑c.toPartialEquiv (A t))) 0) 1 ≠ 0
+hW : IsOpen W
+hd : ContMDiff IPlane JFour ∞ d
+hSheet : MapsTo d W sheet
+hz : z ∈ W
+hΦ : d z ∈ Φ.target
+hKernel :
+  ∀ (v : TangentSpace JFour (d z)), ((mfderiv% ↑Φ.symm.toPartialEquiv (d z)) v).2 = 0 ↔ v ∈ (↑(mfderiv% d z)).range
+read : X → E2 := fun x => π (↑c.toPartialEquiv x)
+hπ : ContMDiff CornerModel 𝓘(ℝ, E2) ∞ ⇑π
+hRead : ContMDiffAt JFour 𝓘(ℝ, E2) ∞ read (d z)
+hGerm : read ∘ d =ᶠ[𝓝 z] fun x => 0
+hDZero : mfderiv% (read ∘ d) z = 0
+hReadDiff : MDiffAt read (d z)
+hdDiff : MDiffAt d z
+hKill : ∀ (w : ℂ), (mfderiv% read (d z)) ((mfderiv% d z) w) = 0
+hReadNe : (mfderiv% (read ∘ A) 0) 1 ≠ 0
+hTubeInv : ContMDiffAt JFour TubeModel ∞ (↑Φ.symm.toPartialEquiv) (d z)
+hTube : ContMDiffAt RealLineModel TubeModel ∞ (↑Φ.symm.toPartialEquiv ∘ A) 0
+hADiff : MDiffAt A 0
+hZero : ((mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1).2 = 0
+⊢ False
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    ℝ
+  but is expected to have type
+    TangentSpace RealLineModel 0
+  in the application
+    (mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_tube_inward_jet/source/NativeWhitneyCornerTubeInwardJetCore.lean:53:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% (Prod.snd ∘ ↑Φ.symm.toPartialEquiv ∘ A) 0) ?v
+in the target expression
+  (mfderiv% (Prod.snd ∘ ↑Φ.symm.toPartialEquiv ∘ A) 0) 1 = ((mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1).2
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+sheet : Set X
+d : ℂ → X
+W : Set ℂ
+z : ℂ
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+π : E2 × E2 →L[ℝ] E2
+hc : d z ∈ c.source
+hAxis : ∀ x ∈ c.source, x ∈ sheet → π (↑c.toPartialEquiv x) = 0
+A : ℝ → X
+hA : ContMDiffAt RealLineModel JFour ∞ A 0
+hA0 : A 0 = d z
+hNonzero : (fderiv ℝ (fun t => π (↑c.toPartialEquiv (A t))) 0) 1 ≠ 0
+hW : IsOpen W
+hd : ContMDiff IPlane JFour ∞ d
+hSheet : MapsTo d W sheet
+hz : z ∈ W
+hΦ : d z ∈ Φ.target
+hKernel :
+  ∀ (v : TangentSpace JFour (d z)), ((mfderiv% ↑Φ.symm.toPartialEquiv (d z)) v).2 = 0 ↔ v ∈ (↑(mfderiv% d z)).range
+read : X → E2 := fun x => π (↑c.toPartialEquiv x)
+hπ : ContMDiff CornerModel 𝓘(ℝ, E2) ∞ ⇑π
+hRead : ContMDiffAt JFour 𝓘(ℝ, E2) ∞ read (d z)
+hGerm : read ∘ d =ᶠ[𝓝 z] fun x => 0
+hDZero : mfderiv% (read ∘ d) z = 0
+hReadDiff : MDiffAt read (d z)
+hdDiff : MDiffAt d z
+hKill : ∀ (w : ℂ), (mfderiv% read (d z)) ((mfderiv% d z) w) = 0
+hReadNe : (mfderiv% (read ∘ A) 0) 1 ≠ 0
+hTubeInv : ContMDiffAt JFour TubeModel ∞ (↑Φ.symm.toPartialEquiv) (d z)
+hTube : ContMDiffAt RealLineModel TubeModel ∞ (↑Φ.symm.toPartialEquiv ∘ A) 0
+hADiff : MDiffAt A 0
+hTubeJet : ((mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1).2 ≠ 0
+⊢ (mfderiv% (Prod.snd ∘ ↑Φ.symm.toPartialEquiv ∘ A) 0) 1 = ((mfderiv% (↑Φ.symm.toPartialEquiv ∘ A) 0) 1).2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    1
+  has type
+    ℝ
+  but is expected to have type
+    TangentSpace RealLineModel 0
+  in the application
+    (mfderiv% (Prod.snd ∘ ↑Φ.symm.toPartialEquiv ∘ A) 0) 1
+'Poincare4D.ActualNativeWhitneyCornerTubeInwardJet.nativeWhitneyProjectedInwardJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyCornerTubeInwardJet.nativeWhitneyCornerTubeInwardJetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
