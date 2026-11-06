@@ -1,0 +1,73 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeAuxiliaryDiskCore.lean:58:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tangentSpaceCast JFour (δ z) ((Subtype.val ∘ ⇑δI) z)) ∘SL mfderiv% δ z
+in the target expression
+  Injective ⇑(mfderiv% ⇑δI z) ↔ Injective ⇑(mfderiv% δ z)
+
+case refine_1
+hSat : sourceSaturationTarget
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+δ : ℂ → X
+hδ : Continuous[_, inst✝²] δ
+E : Set ℂ
+hE : E.Finite
+hEsub : E ⊆ closedBall 0 1
+hs : ContMDiffOn IPlane JFour ∞ δ Eᶜ
+hint : ∀ z ∈ closedBall 0 1, JFour.IsInteriorPoint (δ z)
+R : ℝ
+hR : 1 < R
+hRI : ∀ z ∈ ball 0 R, JFour.IsInteriorPoint (δ z)
+σ : ℂ → ℂ
+hσ : ContDiff ℝ ∞ σ
+hcσ : Continuous σ
+hrσ : ∀ (z : ℂ), ‖σ z‖ < R
+ε : ℝ
+hε : 0 < ε
+hid : EqOn σ id (ball 0 (1 + ε))
+hout : ∀ (z : ℂ), 1 < ‖z‖ → 1 < ‖σ z‖
+hpre : σ ⁻¹' E = E
+f : ℂ → X := δ ∘ σ
+hfi : ∀ (z : ℂ), JFour.IsInteriorPoint (f z)
+δI : C(ℂ, ↥(nativeInteriorOpen X)) := { toFun := nativeInteriorLift f hfi, continuous_toFun := ⋯ }
+hm : MapsTo σ Eᶜ Eᶜ
+hfOld : ContMDiffOn IPlane JFour ∞ f Eᶜ
+D : have x := DifferentialGeometry.Manifold.interiorChartedSpace JFour ∞;
+↥(nativeInteriorOpen X) ≃ₘ⟮JFour, 𝓡 4⟯ ↥(nativeInteriorOpen X) :=
+  DifferentialGeometry.Manifold.interiorAtlasDiffeomorph JFour ∞
+hrestrict : ContMDiffOn IPlane JFour ∞ (⇑δI) Eᶜ
+this : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+hsI : ContMDiffOn IPlane IFour ∞ (⇑δI) Eᶜ
+hgerm : ∀ z ∈ closedBall 0 1, Subtype.val ∘ ⇑δI =ᶠ[𝓝 z] δ
+heq : EqOn (Subtype.val ∘ ⇑δI) δ (closedBall 0 1)
+z : ℂ
+hz : z ∈ closedBall 0 1
+hzE : z ∉ E
+hi : IsLocalDiffeomorphAt IFour JFour ∞ Subtype.val (δI z)
+hsat : ContMDiffAt IPlane IFour ∞ (⇑δI) z
+hchain :
+  ↑(tangentSpaceCast JFour (δ z) ((Subtype.val ∘ ⇑δI) z)) ∘SL mfderiv% δ z =
+    mfderiv% Subtype.val (δI z) ∘SL mfderiv% ⇑δI z
+hinj : Injective ⇑(mfderiv% Subtype.val (δI z))
+⊢ Injective ⇑(mfderiv% ⇑δI z) ↔ Injective ⇑(mfderiv% δ z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeAuxiliaryDiskCore.lean:67:17: error: Application type mismatch: The argument
+  w
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  ?m.828 ∈ closedBall 0 1
+of sort `Prop` in the application
+  heq w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_interior_working_region_next_spec/source/NativeAuxiliaryDiskCore.lean:69:30: error: Application type mismatch: The argument
+  w
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  ?m.838 ∈ closedBall 0 1
+of sort `Prop` in the application
+  heq w
+'Poincare4D.NativeInteriorWorkingRegion.nativeAuxiliaryDiskLift_of_sourceSaturation' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
