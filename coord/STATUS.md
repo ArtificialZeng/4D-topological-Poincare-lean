@@ -1,3 +1,17 @@
+# CURRENT lens geometry and whole-arc transport completed/published; original protected cap finger raw frozen
+
+Observed 2026-11-06T22:44:38.030051+00:00. Latest human direct push/progress request fulfilled by normal non-force GitHub main push/readback **10eb7b99761c7edfcc9e1ee80a5a44182cdcb89d**, parent662b3a6a. Two accepted Codex packets/10 Lean sources,14 paths; independent scoped source/export review PASS, no independent rebuild and fresh-checkout full build UNVERIFIED. Public current report has full14-module comparison and honest boundaries. This publication request is COMPLETE; do not repeat reporting/publishing each new leaf. Full original theorem and goal ACTIVE/UNPROVED.
+
+Completed/released: original relative lens geometry Cec418d4f37db7631e00a0e1d2c8187d58a3d5618/sourceIb8f5b2eb957de892b02a3e1b2c9b5a2fc1df09c0; ALL5/closure87392/suppliers18,5finalZERO/std3. Same original terminal smoothness/rank, enlarged compact interior room, exact source self/mixed ledgers and protected germs are proved. Root full SAME physical piping arc transport C3691968b8b1f78ad474ecb5b25ca48f132259d25/sourceI5796c1679027863eb0d2c0509ef667dde8805de7; ALL8/closure29589/suppliers6,5finalZERO/std3, includes actual unrestricted endpoint derivative.12calls total,2ordinary failures retained,0guards. Do not redo or report these suppliers unproved.
+
+Root CX-ORIGINAL-QT-PROTECTED-CAP-FINGER-20261107, exclusive codex-desk/actual_original_qt_protected_cap_finger: actual Target001 and independent full Literal001 exit0/std3, exact raws frozen Cc82688e1373e788802995c308e42ab3602616f98/I18e57049484ee704e870ee209afed3347ee4c25c; coordinationc5dd72931f331671c4f4e63108cd45361e18dde5. Independent scoped raw/source review PASS by close_mixed_cell. Complete original parent tuple and entire signed cap-finger output with capture-safe names retained, plus original pre-detour ledger deletion and Qt protection. Core has NOT yet been written/proved; directly implement current TASK using completed geometry/arc suppliers. A target compile is not the producer proof. Full updated original witness and finite repetition remain separate.
+
+Claude existing author has ACTUAL raw ACK a5540664c and handoff92fed28a36fd34e5edb448aa388163e9ea04a39f for CL-ACTUAL-TYPE-II-HATCH-MERIDIAN, two primary targets/full literals. Actual source and official raw compiler activity now observed; independent raw intake review underway with native_pairs_gate. No Core approval yet; preserve existing host56514 and its exclusive scope, no duplicate author/restart. Read actual review result before Git approval.
+
+Subjective engineering ledger unchanged62.16 versus47.70 on20261025;12.60of14.46pp stem from changed-scope rows, so no fixed-scope whole-proof net increase known. Seven-day subjective5%(2-10), no reliable ETA. Infinite Casson/DET/actual cancellation/SAME-W proper product remain unclosed. Engine disabled, legacy queues held; preserve all WIP/history/checkpoints/aliases/counters/finiteguards. Evidence coord/resumptions/20261105-return2/observations/published-lens-arc-20261106T224438Z.json.
+
+---
+
 # CURRENT actual lens geometry and whole-arc transfer active; Claude exact meridian successor dispatched
 
 Observed 2026-11-06T22:30:38.237877+00:00. Full original theorem/goal ACTIVE UNPROVED. Previous goal turn PROGRESS: two accepted proof packets were archived/integrated/published662b3a6a; do not republish every new leaf. Current precise tasks:
