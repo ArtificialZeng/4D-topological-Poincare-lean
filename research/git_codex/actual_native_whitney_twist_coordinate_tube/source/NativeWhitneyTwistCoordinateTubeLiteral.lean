@@ -1,0 +1,28 @@
+import NativeWhitneyTwistCoordinateTubeTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Metric Topology
+open scoped Manifold ContDiff
+open DifferentialGeometry.Topology (CellBoundary)
+
+namespace Poincare4D.ActualNativeWhitneyTwistCoordinateTube
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualExpandedSphereResidualLedger (expandedSphereHits)
+open ActualNativeWhitneySignedBoundaryProtectedRoom (ProtectedOriginalSignedBoundaryData)
+open ActualNativeWhitneyTwistCorrectPrescribed (CorrectedOriginalWhitneyData)
+open ActualNativeWhitneyGlobalIntegerTwist (lowerTwistActualDisk)
+open ActualWholeWhitneyBoundarySection (complexLens)
+open ActualImmersionNormalFrame (DiskNormalQuotient)
+open ActualIntegerFramingObstruction (diskTrivialization)
+
+theorem nativeWhitneyTwistCoordinateTube_literal : nativeWhitneyTwistCoordinateTubeTarget ↔ (
+  ∀ (X ι : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (S : CellBoundary 3 → X) (g : ℂ → X) (R : ℝ)
+    (E : ι ≃ expandedSphereHits S g R) (i j : ι)
+    (D : ProtectedOriginalSignedBoundaryData S g R E i j)
+    (C : CorrectedOriginalWhitneyData D),
+    Nonempty (CorrectedWhitneyCoordinateTube C)) := Iff.rfl
+
+end Poincare4D.ActualNativeWhitneyTwistCoordinateTube
