@@ -1,0 +1,9 @@
+# Exact fixed-axis transition blocks of the actual piping tube and endpoints
+
+Task CX-ACTUAL-NATIVE-WHITNEY-PIPING-TRANSITION-BLOCKS-20261107. Owner `/root/native_pairs_gate`. Exclusive `research/git_codex/actual_native_whitney_piping_transition_blocks/` in codex-desk. Lower adapted original chart V f69bb25b (author and integration pins recorded at release). Upper adapted original chart C67a0c453b / I1a8c3ea06 / Vf2303ff9. Actual whole arc tube frozen Cbcab867bf / I9fcb3100a; this packet consumes its exact `nativeWholeArcTubeRead` on the same β and γ.
+
+The single literal real-linear order is `(u,(t,v)) ↦ (t,[u.re,u.im,v])` with exact inverse. For either actual endpoint chart E, form the actual native partial diffeomorphism `U = T⁻¹ ∘ E ∘ order⁻¹`, with literal forward and inverse read. Its source is the full original composition source. The same physical forward axis of E and the actual T axis germ imply that U fixes the axis on a true open rectangle about the selected endpoint time. No fixed derivative block is an input.
+
+Use the fixed open axis to differentiate the actual first column. Derive the block `(s,w) ↦ (s+a(t)w,B(t)w)` in native coordinates. Extract a and B by genuine projections of the derivative and prove jointly smooth dependence, including joint evaluation. Since the transition's whole derivative is invertible, the lower normal block B is a real linear isomorphism. The generic axis result is consumed by the actual whole-tube/endpoint overlap theorem and works at literal times zero and one. Compatibility and gluing of the two endpoints require separate results.
+
+Official compiler `/opt/anaconda3/bin/python3 environment/build.py`. Freeze both raw and fully inline literals before Core. Source-bound std3 and actual closure gate at 240s, 8 GiB, 8M. Root owns Git.
