@@ -1,0 +1,137 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_added_native_pairs/source/NativeWhitneyTwistAddedNativePairsTransport.lean:47:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?g ∘ₛₗ ?f).range
+in the target expression
+  (↑↑C ∘ₗ ↑A).range = Submodule.map (↑↑C) (↑A).range
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+d : ℂ → X
+S : CellBoundary 3 → X
+x : ℂ
+s : CellBoundary 3
+hd : ContMDiff IPlane JFour ∞ d
+hS : ContMDiff SphereModel JFour ∞ S
+h : S s = d x
+hxT : d x ∈ Ψ.target
+hChart : IsCompl (↑(mfderiv% (↑Ψ.symm.toPartialEquiv ∘ d) x)).range (↑(mfderiv% (↑Ψ.symm.toPartialEquiv ∘ S) s)).range
+A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% d x
+B : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% S s
+C : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace LowerTwistModel (↑Ψ.symm.toPartialEquiv (d x))
+hC : ↑C = mfderiv% ↑Ψ.symm.toPartialEquiv (d x)
+hA : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ d) x = ↑C ∘SL A
+hsT : S s ∈ Ψ.target
+hB : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ S) s = ↑C ∘SL B
+⊢ (↑↑C ∘ₗ ↑A).range = Submodule.map (↑↑C) (↑A).range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑A
+  has type
+    @LinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ℂ (EuclideanSpace ℝ (Fin 4)) Complex.instAddCommMonoid
+      (WithLp.instAddCommGroup 2 ((i : Fin 4) → (fun x => ℝ) i)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (WithLp.instModule 2 ℝ ((i : Fin 4) → (fun x => ℝ) i))
+  but is expected to have type
+    @LinearMap ℝ ℝ Real.semiring Field.toSemifield.toSemiring (RingHom.id ℝ) ℂ (TangentSpace JFour (d x))
+      Complex.instAddCommMonoid (instAddCommGroupTangentSpace JFour (d x)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (instModuleTangentSpace JFour (d x))
+  in the application
+    ↑↑C ∘ₗ ↑A
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_added_native_pairs/source/NativeWhitneyTwistAddedNativePairsTransport.lean:50:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?g ∘ₛₗ ?f).range
+in the target expression
+  (↑↑C ∘ₗ ↑B).range = Submodule.map (↑↑C) (↑B).range
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+d : ℂ → X
+S : CellBoundary 3 → X
+x : ℂ
+s : CellBoundary 3
+hd : ContMDiff IPlane JFour ∞ d
+hS : ContMDiff SphereModel JFour ∞ S
+h : S s = d x
+hxT : d x ∈ Ψ.target
+hChart : IsCompl (↑(mfderiv% (↑Ψ.symm.toPartialEquiv ∘ d) x)).range (↑(mfderiv% (↑Ψ.symm.toPartialEquiv ∘ S) s)).range
+A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% d x
+B : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% S s
+C : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace LowerTwistModel (↑Ψ.symm.toPartialEquiv (d x))
+hC : ↑C = mfderiv% ↑Ψ.symm.toPartialEquiv (d x)
+hA : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ d) x = ↑C ∘SL A
+hsT : S s ∈ Ψ.target
+hB : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ S) s = ↑C ∘SL B
+hRA : (↑(↑C ∘SL A)).range = Submodule.map (↑↑C) (↑A).range
+⊢ (↑↑C ∘ₗ ↑B).range = Submodule.map (↑↑C) (↑B).range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑B
+  has type
+    @LinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 4))
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instAddCommGroup 2 ((i : Fin 4) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 4) → (fun x => ℝ) i))
+  but is expected to have type
+    @LinearMap ℝ ℝ Real.semiring Field.toSemifield.toSemiring (RingHom.id ℝ) (EuclideanSpace ℝ (Fin 2))
+      (TangentSpace JFour (d x)) (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (instAddCommGroupTangentSpace JFour (d x)).toAddCommMonoid (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+      (instModuleTangentSpace JFour (d x))
+  in the application
+    ↑↑C ∘ₗ ↑B
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_added_native_pairs/source/NativeWhitneyTwistAddedNativePairsTransport.lean:51:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(↑C ∘SL A)).range
+in the target expression
+  IsCompl (↑(↑C ∘SL A)).range (↑(↑C ∘SL B)).range
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+d : ℂ → X
+S : CellBoundary 3 → X
+x : ℂ
+s : CellBoundary 3
+hd : ContMDiff IPlane JFour ∞ d
+hS : ContMDiff SphereModel JFour ∞ S
+h : S s = d x
+hxT : d x ∈ Ψ.target
+A : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% d x
+B : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 4) := mfderiv% S s
+C : TangentSpace JFour (d x) ≃L[ℝ] TangentSpace LowerTwistModel (↑Ψ.symm.toPartialEquiv (d x))
+hChart : IsCompl (↑(↑C ∘SL A)).range (↑(↑C ∘SL B)).range
+hC : ↑C = mfderiv% ↑Ψ.symm.toPartialEquiv (d x)
+hA : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ d) x = ↑C ∘SL A
+hsT : S s ∈ Ψ.target
+hB : mfderiv% (↑Ψ.symm.toPartialEquiv ∘ S) s = ↑C ∘SL B
+hRA : (↑(↑C ∘SL A)).range = Submodule.map (↑↑C) (↑A).range
+hRB : (↑(↑C ∘SL B)).range = Submodule.map (↑↑C) (↑B).range
+⊢ IsCompl (↑(mfderiv% d x)).range (↑(↑(tangentTransport h) ∘SL mfderiv% S s)).range
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    A
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) ℂ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Complex.instAddCommMonoid (EuclideanSpace ℝ (Fin 4))
+      (PiLp.topologicalSpace 2 fun x => ℝ) (WithLp.instAddCommGroup 2 ((i : Fin 4) → (fun x => ℝ) i)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (WithLp.instModule 2 ℝ ((i : Fin 4) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Field.toSemifield.toSemiring (RingHom.id ℝ) ℂ
+      PseudoMetricSpace.toUniformSpace.toTopologicalSpace Complex.instAddCommMonoid (TangentSpace JFour (d x))
+      (instTopologicalSpaceTangentSpace JFour (d x)) (instAddCommGroupTangentSpace JFour (d x)).toAddCommMonoid
+      instInnerProductSpaceRealComplex.toModule (instModuleTangentSpace JFour (d x))
+  in the application
+    ↑C ∘SL A
+'Poincare4D.ActualNativeWhitneyTwistAddedNativePairs.native_ranges_of_added_chart_ranges' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
