@@ -1,16 +1,16 @@
 # CURRENT exact middle-tube inverse and native tangent kernel complete; original Whitney ribbon joins active
 
-Observation 2026-11-06T05:20:28.532111+00:00.
+Observation 2026-11-06T05:21:54.192033+00:00.
 
 - C354420228 / I094ce45d4 / Vc4e636b0, ALL5/std3/closure29771, 4 accepted zero-warning modules. Actual smooth chart and inverse on the SAME restricted open tube; normal projection of inverse differential has kernel exactly range of the original sheet differential. Core004 verified after elaboration repairs.
 
-- CX-ACTUAL-NATIVE-WHITNEY-NORMAL-GERM-BRIDGE-20261106 (/root), RECEIPTS_PRESENT_NO_LIVE_LEAN_AT_OBSERVATION. Use smooth clamp and the genuine planar nonzero bridge to preserve both varying end germs in the same complex normal coordinates.
-- CX-ACTUAL-NATIVE-WHITNEY-CORNER-TUBE-INWARD-JET-20261106 (/root/actual_whitney_collar_route), RECEIPTS_PRESENT_NO_LIVE_LEAN_AT_OBSERVATION. Check actual native and real inward derivatives for both original corner edges and same reversed corner. Core004 compiled with lint warnings; exact cleanup/gate next.
-- CX-ACTUAL-NATIVE-WHITNEY-MIDDLE-RIBBON-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 8443). Build a true uniform smooth embedded regular strip in the same tube along the original middle edge, consuming actual nonzero smooth N.
+- CX-ACTUAL-NATIVE-WHITNEY-NORMAL-GERM-BRIDGE-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 8840). Use smooth clamp and the genuine planar nonzero bridge to preserve both varying end germs in the same complex normal coordinates.
+- CX-ACTUAL-NATIVE-WHITNEY-CORNER-TUBE-INWARD-JET-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 8776). Check actual native and real inward derivatives for both original corner edges and same reversed corner. Core004 compiled with lint warnings; exact cleanup/gate next.
+- CX-ACTUAL-NATIVE-WHITNEY-MIDDLE-RIBBON-20261106 (/root/retained_whitney_lens_filling), RECEIPTS_PRESENT_NO_LIVE_LEAN_AT_OBSERVATION. Build a true uniform smooth embedded regular strip in the same tube along the original middle edge, consuming actual nonzero smooth N.
 
 Continue actual inward-jet and middle-ribbon builds and prove the nonvanishing varying-germ bridge. Then derive joint smoothness of the actual projected corner inward jet on the open edge overlap, build same-sheet ribbons with those exact germs, and blend in the true tube coordinates with uniform support/immersion/injection and original sheet incidence. Apply the compatible collar to the same verified interior lens filling.
 
-Original theorem UNPROVED/ACTIVE. Prescribed framing and global Whitney collar, embedded disk/DET, infinite Casson/controlled shrinking, actual cancellation and SAME-W remain. Engine disabled, external queues held, old checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/whitney-join-suppliers-live-20261106T052028Z.json.
+Original theorem UNPROVED/ACTIVE. Prescribed framing and global Whitney collar, embedded disk/DET, infinite Casson/controlled shrinking, actual cancellation and SAME-W remain. Engine disabled, external queues held, old checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/whitney-live-final-check-20261106T052154Z.json.
 
 ---
 
