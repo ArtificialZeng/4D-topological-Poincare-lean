@@ -1,0 +1,7 @@
+# Entire fitted Whitney rectangle bottom in the same selected room
+
+Owner `/root/review_full_whitney_thickenings`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_whole_bottom`.
+
+Use the selected chart `Ψ` and open room `V` over the same `ProtectedOriginalSignedBoundaryData D`. Shrink its closed box radius to `min r₀ (1/16)` by monotonicity. Retain the chart source inclusion, compact image, image inclusion, old baseline reads, and exact old-disk read on the smaller box. Call the actual `nativeWhitneyGlobalIntegerTwistAtRoom` there. The baseline fitted at `(1/2,3)` gives `3δ≤r`, hence the whole fitted rectangle bottom `[0,1]` is in the actual original pure-middle paste window, including the equality endpoint. Use the exact old signed edge formula and selected original Ψ sphere-derivative read to prove the literal old and new transported lift reads at every bottom point. Supply the same canonical transported continuous nonzero quotient on the whole frontier.
+
+The inputs are the prior original isolation facts for the same selected room. The conclusion constructs the global twist and exact bottom reads, with the unchanged comparison and original disk as fields of `D`. Winding change is a downstream task. Compile bounded official Target and fully literal contract before host freeze, then exact Core and source-binding and actual closure audit. Host owns Git writes.
