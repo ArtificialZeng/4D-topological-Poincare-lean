@@ -1,3 +1,15 @@
+# CURRENT full original signed Whitney boundary and actual local square COMPLETE; two-endpoint original assembly ACTIVE
+
+Observation 2026-11-06T04:02:51.233890+00:00. Full original signed corner family C3dfd60878/I6992a934e/Vb3308a61 retains original F/g/cap/d0/a, same repaired S-prime/H/V/E-prime and original L, original ±mu, same two arcs and null circle, with actual endpoint velocities. 11 math + 1 audit zero final warnings, ALL78/std3/closure105604,16 suppliers,5 exact targets,2 literals. An inherited module name collision was corrected by disambiguating byte-identical raw and rechecking dependent modules. Scoped independent source review passed.
+
+Native mixed chart C471fa2fff/I2bc463854, whole-sheet restriction C9e53b4031/Ic0c555520, actual smooth injective local square C826a48eed/Ic2ca363b4. Each has 3 math + 1 audit zero final warnings and standard three; fixed native axes, exact whole-original-sheet iff, and literal local arc square with exact same-sheet intersections. Chart and isolation independent scoped source review passed. Square source binding and source integration passed.
+
+Root CX-ORIGINAL-SIGNED-PAIR-SQUARES-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_pair_squares. Actual raw/literal compiler started, LIVE_BOUNDED_LEAN. Finish/freeze both exact actual endpoint square raw/literal. Supply singleton native transversality from original signed coefficients, same original E-prime unique fibers and strict actual disk interior. Assemble both original arcs with literal reversed second germs, then actual corner thickening. Evidence coord/resumptions/20261105-return2/observations/original-signed-both-squares-start-20261106T040251Z.json.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing zero, embedded Whitney disk, DET, infinite Casson, actual cancellation and SAME-W remain. Engine disabled, legacy external queues held, old checkpoints unchanged.
+
+---
+
 # CURRENT whole-sheet Whitney chart isolation COMPLETE; original signed proof rebinding and actual square ACTIVE
 
 Observation 2026-11-06T03:50:42.127950+00:00. Same native chart isolates both entire actual source images C9e53b4031/Ic0c555520/Vb7ed1d51 by /root/native_chart_math_plan. Exact equal-radius open polydisk, identical chart maps, original closed disk and full sphere axis iff. 3 math + 1 audit zero warnings, ALL9/std3/closure38221, 6 actual suppliers, exact raw/literal. Compact original source remainders are excluded via actual E and physical hit injectivity.
