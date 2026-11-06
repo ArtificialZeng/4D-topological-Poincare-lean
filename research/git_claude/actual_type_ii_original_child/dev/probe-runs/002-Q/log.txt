@@ -1,0 +1,19 @@
+Real.Angle.continuous_cos : Continuous Real.Angle.cos
+Real.Angle.coe_toCircle : ∀ (θ : Real.Angle), ↑θ.toCircle = ↑θ.cos + ↑θ.sin * Complex.I
+Poincare4D.ActualBoundaryPsi.continuous_parameterGauge : ∀ (rL rN : Bool), Continuous (parameterGauge rL rN)
+Poincare4D.ActualDesignDatum.parameterGauge_involutive : ∀ (rL rN : Bool) (a : Parameters),
+  parameterGauge rL rN (parameterGauge rL rN a) = a
+@Poincare4D.ActualDesignDatum.stdPattern_eq_chart : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n) (a : Parameters),
+  Poincare4D.ActualDepthDesign.stdPattern sign k a =
+    Poincare4D.ActualDesignDatum.childChart sign k
+      (Poincare4D.ActualSignedRamifiedDesignBridge.signedTubeParam₀ (sign k ^^ true) (parameterGauge true (sign k) a))
+Poincare4D.ActualDepthDesign.stdPath_succ : ∀ (T : Poincare4D.FiniteBranchingPlumbingTower.LevelTree) (d : ℕ)
+  (w : Poincare4D.FiniteBranchingPlumbingTower.Vertex T (d + 1)),
+  Poincare4D.ActualDepthDesign.stdPath T (d + 1) w =
+    Poincare4D.ActualDepthDesign.stdPath T d ((T.children d) w).fst ∘
+      Poincare4D.ActualDepthDesign.stdPattern (T.sign d ((T.children d) w).fst) ((T.children d) w).snd
+Poincare4D.ActualTypeIIDiskFramed.twisted_fiber : ∀ (u : Real.Angle) (z : ℂ),
+  ↑u.toCircle ^ 2 * ((starRingEnd ℂ) (Poincare4D.ActualTwistedLongitudeFraming.relativeFrame u) * z) =
+    Poincare4D.BingShrinking.Whitehead.collarNormal u * z
+
+exit=0 killed=None peak_rss_kb=3757040 secs=8 run=002-Q
