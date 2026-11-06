@@ -1,0 +1,16 @@
+import PipingCompatibleAxisChartGeometry
+import PipingSmoothFrameGermsCore
+import ActualPipingEndpointResidualCore
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualPipingCompatibleAxisChart
+
+theorem pipingCompatibleAxisChartTarget_holds : pipingCompatibleAxisChartTarget :=
+  pipingCompatibleAxisChart_of_suppliers
+    ActualPipingSmoothFrameGerms.pipingSmoothFrameGermsTarget_holds
+    ActualPipingEndpointResidual.actualPipingEndpointResidualTarget_holds
+
+end Poincare4D.ActualPipingCompatibleAxisChart
+
+#print axioms Poincare4D.ActualPipingCompatibleAxisChart.pipingCompatibleAxisChartTarget_holds
