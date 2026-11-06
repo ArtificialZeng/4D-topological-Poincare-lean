@@ -1,0 +1,97 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_branch_smooth_germs/source/NativeWhitneyCornerBranchSmoothGermsCore.lean:57:4: error: Type mismatch
+  ContDiffAt.prodMk (ContDiffAt.comp t ?m.647 hSecond) (ContDiffAt.comp t ?m.708 hFirst)
+has type
+  ContDiffAt ℝ ∞ (fun x => ((?m.645 ∘ Prod.snd ∘ q) x, (?m.706 ∘ Prod.fst ∘ q) x)) t
+but is expected to have type
+  ContDiffAt ℝ ∞ coord t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_branch_smooth_germs/source/NativeWhitneyCornerBranchSmoothGermsCore.lean:84:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (?c • ?x)
+in the target expression
+  L (σ • (0, quarterTurn ((fderiv ℝ α (q s).1) 1))) = σ • signedEdgeCorner G side s
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+rev side : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+β : ℂ → X
+η σ : ℝ
+hCorner : EndpointCornerDiskGerm G β side η
+q : ℝ → Plane := fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+H : Plane → X := originalPairCornerMap S g Γ Δ rev G.chart
+t : ℝ
+ht : t ∈ originalPureEndpointBranch rev η
+hPoint :
+  have z := (t, 0);
+  have p := (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t;
+  have B := (↑(mfderiv% β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z))).range;
+  have v := originalNativeCornerColumn G p;
+  seamTime rev t ∈ Ico 0 (8 * η) ∧
+    0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t ∧
+      p ∈ ball 0 G.radius ×ˢ ball 0 G.radius ∧
+        (nativeStripCoords side ∘ seamToStrip rev) z = p ∧
+          (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side z) = p ∧
+            β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 z]
+                originalPairCornerMap S g Γ Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev ∧
+              β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z) = originalPairCornerMap S g Γ Δ rev G.chart p ∧
+                (originalPairCornerMap S g Γ Δ rev G.chart p = if side = true then g (Δ t) else S (Γ t)) ∧
+                  Bijective ⇑(mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z) ∧
+                    Surjective ⇑(mfderiv% (⇑planeCoordinates.symm ∘ seamEdgeChart side) z) ∧
+                      mfderiv% (β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) z =
+                          mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p ∘SL
+                            mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z ∧
+                        B = (↑(mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p)).range ∧ B.mkQ v ≠ 0
+hRoom : q t ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+hPlaneGerm : β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] H ∘ nativeStripCoords side ∘ seamToStrip rev
+hAxis : Continuous fun s => (s, 0)
+hBaseGerm : (fun s => β (signedSpliceSource side s)) =ᶠ[𝓝 t] fun s => H (q s)
+α : ℝ → E2 := originalPairCornerAlpha S Γ rev G.chart
+γ : ℝ → E2 := originalPairCornerBeta g Δ rev G.chart
+coord : ℝ → E2 × E2 := fun s => (γ (q s).2, α (q s).1)
+velocity : ℝ → E2 × E2 := fun s => (0, σ • quarterTurn ((fderiv ℝ α (q s).1) 1))
+hTime : ContDiff ℝ ∞ (seamTime rev)
+hQ : ContDiff ℝ ∞ q
+hFirst : ContDiffAt ℝ ∞ (Prod.fst ∘ q) t
+hSecond : ContDiffAt ℝ ∞ (Prod.snd ∘ q) t
+hCoord : ContDiffAt ℝ ∞ coord t
+hDerivative : ContDiffOn ℝ ∞ (fun s => (fderiv ℝ α s) 1) (ball 0 G.radius)
+hQuarter : ContDiffAt ℝ ∞ (⇑quarterTurn ∘ (fun s => (fderiv ℝ α s) 1) ∘ Prod.fst ∘ q) t
+hSigned : ContDiffAt ℝ ∞ (fun s => σ • quarterTurn ((fderiv ℝ α (q s).1) 1)) t
+hVelocity : ContDiffAt ℝ ∞ velocity t
+inp : ℝ → TangentBundle CornerModel (E2 × E2) := fun s => ⟨coord s, velocity s⟩
+hInput : ContMDiffAt 𝓘(ℝ, ℝ) CornerModel.tangent ∞ inp t
+hMem : (inp t).proj ∈ G.chart.target
+hInv : ContMDiffAt CornerModel JFour ∞ (↑G.chart.symm.toPartialEquiv) (inp t).proj
+hTangent : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (tangentMap CornerModel JFour ↑G.chart.symm.toPartialEquiv ∘ inp) t
+s : ℝ
+hs : β (signedSpliceSource side s) = H (q s)
+hVelocityEq : velocity s = σ • (0, quarterTurn ((fderiv ℝ α (q s).1) 1))
+L : TangentSpace CornerModel (coord s) →L[ℝ] TangentSpace JFour (↑G.chart.symm.toPartialEquiv (coord s)) :=
+  mfderiv% ↑G.chart.symm.toPartialEquiv (coord s)
+⊢ L (σ • (0, quarterTurn ((fderiv ℝ α (q s).1) 1))) = σ • signedEdgeCorner G side s
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    σ • (0, quarterTurn ((fderiv ℝ α (q s).1) 1))
+  has type
+    E2 × E2
+  but is expected to have type
+    TangentSpace CornerModel (coord s)
+  in the application
+    L (σ • (0, quarterTurn ((fderiv ℝ α (q s).1) 1)))
+'Poincare4D.ActualNativeWhitneyCornerBranchSmoothGerms.nativeWhitneyCornerBranchSmoothGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyCornerBranchSmoothGerms.nativeWhitneyProtectedCornerBranchSmoothGermsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
