@@ -1,3 +1,13 @@
+# CURRENT original joint framed family: raw frozen, At compiled, original adapter active
+
+Observed 2026-11-06T19:32:26.998344+00:00. Root CX-ORIGINAL-WHITNEY-JOINT-FRAMED-FAMILY-20261107 in actual_original_whitney_joint_framed_family. Exact raw/full literal officially compiled and frozen C8657403c2/I188a44b130d before Core; AtCore002 officially exit0/std3/zero warnings, subauthor released. Root actual Adapter compiler active; Normalization/Core/Main/Audit source written, not yet accepted. Full original consumer not yet proved. Preserve all same witnesses and immutable raw.
+
+Claude first-height base f7728702e/handoff4ec8bda20 is a new candidate under scoped source/receipt review; aa23241f7 is the same-output-a finite-gap-margin raw ACK, not its proof. Existing author preserved. Completed generic joint framed packet already published as main694865540a62cdf52fdb7b8115d0e19937a06c79. No repush of successor WIP.
+
+Next: Finish Adapter→Normalization→Core→Main→Audit official compilation and source binder; preserve exact original raw; no duplicate Claude writer. Full theorem ACTIVE/UNPROVED; estimate unchanged62.16, subjective seven-day confidence5%(2–10); no reliable ETA. No independent recompile claimed. Evidence coord/resumptions/20261105-return2/observations/original-joint-family-active-20261106T193227Z.json.
+
+---
+
 # Latest publication and actual scope — 2026-11-06T19:16:04.275651+00:00
 
 GitHub main readback694865540a: four new joint-framed-replacement Lean modules and two revised Claude open-room modules, completed frozen source only. Codex generic packet05f72041c/source80fbe74e7 gate complete/lease released; original T/hT/w application not yet proved. Claude revision2e420ad83 accepted/source-integrated/published; successor first-height raw ACK74c2cf50b observed, producer not verified. Full theorem ACTIVE/UNPROVED. Current routing and exact evidence in coord/resumptions/20261105-return2/CURRENT.md; progress/confidence in docs/PROGRESS-20261107-CURRENT.md. No numerical up-rating for these local steps, no fresh full build claim.

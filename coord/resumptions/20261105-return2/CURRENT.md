@@ -1,3 +1,13 @@
+# CURRENT original joint framed family: raw frozen, At compiled, original adapter active
+
+Observed 2026-11-06T19:32:26.998344+00:00. Root CX-ORIGINAL-WHITNEY-JOINT-FRAMED-FAMILY-20261107 in actual_original_whitney_joint_framed_family. Exact raw/full literal officially compiled and frozen C8657403c2/I188a44b130d before Core; AtCore002 officially exit0/std3/zero warnings, subauthor released. Root actual Adapter compiler active; Normalization/Core/Main/Audit source written, not yet accepted. Full original consumer not yet proved. Preserve all same witnesses and immutable raw.
+
+Claude first-height base f7728702e/handoff4ec8bda20 is a new candidate under scoped source/receipt review; aa23241f7 is the same-output-a finite-gap-margin raw ACK, not its proof. Existing author preserved. Completed generic joint framed packet already published as main694865540a62cdf52fdb7b8115d0e19937a06c79. No repush of successor WIP.
+
+Next: Finish Adapter→Normalization→Core→Main→Audit official compilation and source binder; preserve exact original raw; no duplicate Claude writer. Full theorem ACTIVE/UNPROVED; estimate unchanged62.16, subjective seven-day confidence5%(2–10); no reliable ETA. No independent recompile claimed. Evidence coord/resumptions/20261105-return2/observations/original-joint-family-active-20261106T193227Z.json.
+
+---
+
 # CURRENT latest completed joint framed proof published; original family application next
 
 Observed 2026-11-06T19:16:04.275651+00:00. Latest explicit human direct-push/progress request fulfilled: normal non-force GitHub main push and actual readback **694865540a62cdf52fdb7b8115d0e19937a06c79**. Published incremental research sources: four new Codex Lean modules and two updated Claude modules, plus unchanged frozen Claude target verified in manifest. Original theorem ACTIVE/UNPROVED; fresh-checkout whole build UNVERIFIED. No active successor WIP published. Independent export/source consistency review PASS; not an independent Lean rebuild.
