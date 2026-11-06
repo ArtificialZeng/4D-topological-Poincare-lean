@@ -1,3 +1,9 @@
+# PAUSED by latest explicit human goal state — 2026-11-07
+
+The human changed the objective to “在到下一个节点进步就停止” and then explicitly set the goal PAUSED; get_goal confirmed it. This supersedes every historical ACTIVE/continue/heartbeat instruction below. No new proofs, compiler launches, task claims, dispatch/model calls or automatic queues. Preserve all WIP and receipts; new work requires a NEW explicit human resume. Checkpoint: /Users/zeng/Lean4D-worktrees/integration/coord/checkpoints/20261107-user-paused/README.md. Full original theorem UNPROVED. Stale deepseek heartbeat DELETED through supported tool, Engine disabled, legacy queues held. No old task revival, public push or cleanup.
+
+---
+
 # ACTIVE explicit human goal reactivation — 2026-11-05
 
 Latest human reactivates full original sorry-free theorem goal and asks continuous proof. Read /Users/zeng/Lean4D-worktrees/integration/coord/resumptions/20261105-return2/CURRENT.md. This supersedes old operational stop headers prospectively; ALL checkpoints remain immutable. Root actual_suspension_zero_finish and separate exact internal actual_initial_cocore_axis leases only; raw first, actual compiler/ACK evidence. No old external queue revival or overlapping authors. Preserve allWIP/history/attribution/locks/counters/aliases/finiteguards. GoalACTIVE, full original theoremUNPROVED; scoped compile is not global completion. Five-minute heartbeat recovery explicitly resumed, Engine remainsdisabled. No account/payment/security/paidAPI/destructiveGit/publicpush changes.

@@ -1,3 +1,9 @@
+# USER PAUSED — latest human authority, 2026-11-07
+
+User changed goal to stop at next progress node, then explicitly set PAUSED. get_goal actually confirms paused. No new proof, compiler, dispatch, model or automatic continuation. Full original theorem UNPROVED. Checkpoint coord/checkpoints/20261107-user-paused/README.md; exact evidence STATE.json. deepseek heartbeat DELETED through supported app tool; Engine disabled, legacy queues HELD. Native writer interrupted; pending candidate snapshotted, not accepted. Claude author submitted91cf11647/handoffa88d76dcf; pause notice9a324b9e2 sent through shared Git, actual pause ACK initially unconfirmed. Preserve all WIP/history/locks/attribution/counters/old immutable checkpoints. New explicit human resume required. Historical ACTIVE/READY below cannot authorize work.
+
+---
+
 # CURRENT survivor room and current-cap exit complete; whole original punctured lens producer actually active
 
 Observed 2026-11-06T23:48:29.284253+00:00. Full goal ACTIVE and original theorem UNPROVED. Latest publication already fulfilled/remote main2707bd74843d82bdcbf3cfa8119ba31203ee1314; the later local packets below are not claimed in that public cutoff. Do not republish/report per leaf.
