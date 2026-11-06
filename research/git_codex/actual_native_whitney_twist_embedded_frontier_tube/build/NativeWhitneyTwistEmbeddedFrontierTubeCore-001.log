@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:46:57: error(lean.invalidField): Invalid field `injective`: The environment does not contain `Function.injective`, so it is not possible to project the field `injective` from an expression
+  hEmb
+of type
+  ∀ a ∈ U,
+    U ∈
+      (fun x =>
+          comap (Prod.mk x)
+            {
+                uniformity :=
+                  ⨅ r,
+                    ⨅ (_ : r > 0),
+                      𝓟
+                        {x |
+                          (fun x y =>
+                                { toFun := norm, map_zero' := Complex.norm_map_zero', add_le' := Complex.norm_add_le',
+                                      neg' := Complex.norm_neg',
+                                      eq_zero_of_map_eq_zero' :=
+                                        Complex.instNormedAddCommGroup._proof_1 }.toAddGroupSeminorm
+                                  (-x + y))
+                              x.1 x.2 <
+                            r},
+                refl := ⋯, symm := ⋯, comp := ⋯ }.uniformity)
+        a
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:54:31: error: Application type mismatch: The argument
+  hp.left
+has type
+  (z, 0).1 ∈ F
+of sort `Prop` but is expected to have type
+  ℂ
+of sort `Type` in the application
+  hFU ⋯
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:54:42: error: Application type mismatch: The argument
+  hq.left
+has type
+  (a, 0).1 ∈ F
+of sort `Prop` but is expected to have type
+  ℂ
+of sort `Type` in the application
+  hFU ⋯
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:60:34: error: Application type mismatch: The argument
+  Function.prod ?m.808
+has type
+  ((i : ?m.801) → ?m.804 i) → (i : ?m.801) → ?m.803 i × ?m.804 i
+of sort
+  Sort (max (max ?u.158 (?u.159 + 1)) (?u.160 + 1))
+but is expected to have type
+  IsOpen ?m.800
+of sort `Prop` in the application
+  IsOpen.inter hA (Function.prod ?m.808)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:61:52: error: Application type mismatch: The argument
+  hV
+has type
+  hFU ⊆ U
+but is expected to have type
+  IsOpen[inst✝³] V
+in the application
+  ContinuousOn.isOpen_inter_preimage (ContMDiffOn.continuousOn T.smooth) hP hV
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_embedded_frontier_tube/source/NativeWhitneyTwistEmbeddedFrontierTubeCore.lean:60:43: error: Application type mismatch: The argument
+  isOpen_univ
+has type
+  IsOpen[?m.806] univ
+of sort `Prop` but is expected to have type
+  (i : ?m.801) → ?m.803 i
+of sort `Sort (max ?u.158 (?u.160 + 1))` in the application
+  Function.prod ⋯
