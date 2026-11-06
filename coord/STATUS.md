@@ -1,3 +1,15 @@
+# CURRENT original joint framed family and first original Cantor height published
+
+Observed 2026-11-06T19:43:56.612700+00:00. Normal non-force main push and readback **27f0402f9930e7a40fca98624d1a9467e3fc4ec6**. Latest human publication/report request fulfilled. Two newly source-integrated completed packets/11 Lean files: Codex original T/hT/w joint framed family C815df766b/I9a841a99d; Claude first original Cantor height f7728702e/Id2f330720. Independent scoped source/export consistency PASS; not independent Lean recompilation. Fresh-checkout full build UNVERIFIED; original theorem ACTIVE/UNPROVED. Scores unchanged subjective62.16 versus47.70 with changed-scope warning; seven-day subjective confidence5%(2–10), no reliable ETA.
+
+Root original full family now genuinely supplies repaired sphere finite ledger and signs with SAME F/g/cap/d0/a/all fields. Eight final zero-warning modules, ALL62/private2/generated45/closure108511, actualsuppliers6/targets2/literal1/std3/source binding. Do not redo. Frame remains on corrected disk with terminal transfer to beta; no complete Whitney/DET.
+
+Current root CX-NATIVE-WHITNEY-PIPING-SPHERE-SAFE-WINDOW-20261107, exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_sphere_safe_window. Target001 namespace errors preserved; corrected exact names; Target002 official compiler session81312 active; complete Literal source written; no Core before raw freeze. Exact next actual producer is compact sphere-safe union, closed tube and ENTIRE open ambient chart avoidance, SAME axis/inverse/germ and cells; then original protected finger assembly. Claude same-a margin actual official Core/Audit001 exit0 observed, final author handoff still pending; no duplicate/restart. Exact all-depth trace successor Git28088cb39 is scheduled, not claimed ACK.
+
+Complete safe-window raw/literal freeze then actual proof: compact Qsafe and full ambient target avoidance while preserving original arc and shrunken cells. Existing Claude finishes margin and follows exact all-depth descendant-trace successor. Preserve all WIP/checkpoints/history/aliases/finite guards/counters, Engine disabled, old external queues held. Evidence coord/resumptions/20261105-return2/observations/published-original-family-first-height-20261106T194356Z.json.
+
+---
+
 # CURRENT original joint framed family: raw frozen, At compiled, original adapter active
 
 Observed 2026-11-06T19:32:26.998344+00:00. Root CX-ORIGINAL-WHITNEY-JOINT-FRAMED-FAMILY-20261107 in actual_original_whitney_joint_framed_family. Exact raw/full literal officially compiled and frozen C8657403c2/I188a44b130d before Core; AtCore002 officially exit0/std3/zero warnings, subauthor released. Root actual Adapter compiler active; Normalization/Core/Main/Audit source written, not yet accepted. Full original consumer not yet proved. Preserve all same witnesses and immutable raw.
