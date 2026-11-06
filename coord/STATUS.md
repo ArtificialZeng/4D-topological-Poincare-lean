@@ -1,3 +1,17 @@
+# CURRENT original clean Whitney immersion integrated and verified snapshot pushed
+
+Observation 2026-11-06T07:37:24.331738+00:00.
+
+- Cf2b3b4b5d / Ida7aa11c8 / V2f1e8367, ALL6/std3/closure56395, four final zero-warning modules. Same original Whitney pair supplies a relative self-transverse clean immersion with finite isolated double points, the same embedded collar, and all-time interior homotopy fixing the whole frontier. The author gate and source integration are verified.
+- The user's direct GitHub push succeeded. The named repository's main was read back at 62ca40ec0547e3b9368049c343594bc997138e44. The curated increment contains 13 locally verified proof packets and 55 Lean source files. See checkpoint/20261106-verified-original-whitney-disk/README.md and MANIFEST.json in that commit. Fresh standalone reconstruction remains unverified.
+- The same 14-module engineering estimate is 60.32%, up 12.62 percentage points versus the October 25 fixed-weight baseline. The original theorem remains incomplete. Seven-day completion confidence about 5%.
+
+Current root task: `coord/lead/tasks/CX-ACTUAL-NATIVE-WHITNEY-ORIGINAL-PAIR-COLLAR-JETS-20261106/task.json`. Both exact raw Target001 and Literal001 passed. The stronger original collar producer is pending. Retain the exact normal jets on both original edges and both open edge-overlap equalities in one collar before transporting the prescribed Whitney boundary section to the same immersed disk and evaluating its relative obstruction. Embedded Whitney/DET, infinite Casson, actual handle cancellation and SAME-W proper product remain unfinished.
+
+Goal ACTIVE. Engine disabled, legacy external queues held. Evidence `coord/resumptions/20261105-return2/observations/verified-original-whitney-disk-published-20261106T073724Z.json`.
+
+---
+
 # CURRENT actual original Whitney collar and immersed lens verified; relative cleanup and framing geometry
 
 Observation 2026-11-06T07:25:35.976949+00:00.
