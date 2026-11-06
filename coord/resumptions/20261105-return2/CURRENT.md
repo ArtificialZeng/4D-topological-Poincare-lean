@@ -1,3 +1,13 @@
+# CURRENT actual mixed Whitney chart COMPLETE; original signed family and whole-sheet isolation ACTIVE
+
+Observation 2026-11-06T03:39:57.755692+00:00. Native mixed chart C471fa2fff/I2bc463854/Vdcf96370 by /root/native_chart_math_plan. Actual original sphere chart and fixed disk coordinate identification give exact forward and inverse disk-first axes at the same hit. Genuine interior chart provider; retained two prior compiler diagnostics. Final 3 math + 1 audit zero warnings, ALL9/std3/closure38122, 6 actual suppliers, exact target and full literal. No whole-sheet isolation in this chart packet.
+
+Root CX-ORIGINAL-SIGNED-WHITNEY-CORNERS-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_whitney_corners. Original signed family supplier compiled using the actual hFeet and original signed formulas on the same v and vi. Full original raw/literal frozen; full original-only assembly in progress. Compile the full original-only signed Whitney corner assembly and exact forget using the successful original sign family. Then run the scope gate and integrate. Internal CX-ACTUAL-ISOLATED-NATIVE-WHITNEY-CHART-20261106, sole writer /root/native_chart_math_plan, actual ACK, PID and source/receipts observed. It consumes the same chart and actual compact source complements for whole-sheet axis iff; that result enables the actual arc square. Evidence coord/resumptions/20261105-return2/observations/signed-corner-family-native-chart-20261106T033957Z.json.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing zero, Whitney disk, DET, infinite Casson, actual cancellation and SAME-W remain. Engine disabled, legacy external queues HELD, old checkpoints unchanged.
+
+---
+
 # CURRENT same retained Whitney circle with native transverse corners COMPLETE; full original sign assembly ACTIVE
 
 Observation 2026-11-06T02:58:17.220630+00:00. Signed same-arc native corner producer C8f9c08e22/I2ae88fafc/Vffc9ea05. Nonzero actual coefficient recovers native mixed surjectivity at the same repaired hits. Both actual transported physical endpoint velocity pairs are linearly independent. The original physical arcs, parameters, clean traces, same circle and nullity are retained. The local supplier takes retained original sign laws and exact coefficient transport. Owner compiler/source binding/source integration: 12 math + 1 audit zero final warnings, ALL24/std3/closure38458, 9 actual providers, 5 frozen raw and 5 literal contracts. The prior full original matched-circle proof C578b738f6/If1876b43c has scoped independent source review PASS.
