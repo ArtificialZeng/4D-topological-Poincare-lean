@@ -1,6 +1,6 @@
 # CURRENT actual prescribed Whitney frontier and isolated added-hit cells
 
-Observation 2026-11-06T14:40:04.680243+00:00.
+Observation 2026-11-06T14:48:39.870448+00:00.
 
 The literal old boundary lift on the fixed frontier has continuous nonzero quotient on the actual inserted disk. See the immediately preceding observation for the eight earlier source-integrated results in this cycle.
 
@@ -9,16 +9,17 @@ The literal old boundary lift on the fixed frontier has continuous nonzero quoti
 - Ceee7cc090 / I820db896b / V1d606b41, ALL6/std3/closure50703, 4 final zero-warning modules. The actual reparametrized tube of the same corrected disk embeds over the entire frontier, with closed-product exclusion of the disk exterior and literal prescribed first quotient derivative.
 - C9f5eca927 / Ie2a142447 / V707bcdb5, ALL7/std3/closure36926, 5 final zero-warning modules. The fitted finite added labels have injective physical centers, two unique original whole-source preimages, and complementary physical native tangent planes.
 - Cd001448c8 / I94f68f095 / V5e375db0, ALL33/std3/closure38607, 4 final zero-warning modules. One genuine closed mixed cell per actual fitted hit in a caller room. Both entire original source preimages, their model axes, and the physical common singleton are exact.
+- Cc3847b0ee / I825be2d46 / V2bbf6fb9, ALL4/std3/closure39654, 4 final zero-warning modules. Simultaneously disjoint physical cells with one compact union disjoint from the original frontier, cap and sphere double images.
+- C098f7c625 / Ief77fca0c / V8a7e968d, ALL8/std3/closure35660, 4 final zero-warning modules. Prove the actual smooth original signed corner tangent branches from the original endpoint certificates, including the literal vertices.
+- Cef96bcd0c / I28beffb10 / Vd2b152ee, ALL4/std3/closure35662, 4 final zero-warning modules. Restrict the same physical closed cell chart to the complement of the whole original sphere and retain the exact pointwise original meridian parameter.
+- Cfe738c0e4 / Iabf8902cf / Vd647113c, ALL6/std3/closure51170, 4 final zero-warning modules. Shrink the same prescribed frontier tube and its entire closed image away from the actual compact union, keeping its map and all exact original frontier derivatives.
+- C161ede7d3 / Iab8592664 / V1d19871f, ALL4/std3/closure39659, 4 final zero-warning modules. Delete the actual open source feet from the same corrected lens. Retain the original frontier and exact preimage of each cell on its original source rim, with pointwise attachment parameters.
 
-- CX-ACTUAL-NATIVE-WHITNEY-ADDED-MIXED-CELL-FAMILY-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 46389). Simultaneously disjoint physical cells with one compact union disjoint from the original frontier, cap and sphere double images.
-- CX-ACTUAL-NATIVE-WHITNEY-CORNER-BRANCH-SMOOTH-GERMS-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN (Lean PID 46066). Prove the actual smooth original signed corner tangent branches from the original endpoint certificates, including the literal vertices.
-- CX-ACTUAL-NATIVE-WHITNEY-ADDED-CELL-MERIDIAN-20261106 (/root/native_pairs_gate), LIVE_BOUNDED_LEAN (Lean PID 46643). Restrict the same physical closed cell chart to the complement of the whole original sphere and retain the exact pointwise original meridian parameter.
-- CX-ACTUAL-NATIVE-WHITNEY-FRONTIER-AWAY-ADDED-CELLS-20261106 (/root/close_mixed_cell), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Shrink the same prescribed frontier tube and its entire closed image away from the actual compact union, keeping its map and all exact original frontier derivatives.
-- CX-ACTUAL-NATIVE-WHITNEY-PUNCTURED-CORRECTED-LENS-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 46714). Delete the actual open source feet from the same corrected lens. Retain the original frontier and exact preimage of each cell on its original source rim, with pointwise attachment parameters.
+- CX-ACTUAL-NATIVE-WHITNEY-SIGNED-SMOOTH-SPLICE-FROM-PAIR-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN (Lean PID 49212). Retain all four original endpoint certificates through the existing original matched-pair construction and combine with the actual middle germs and relative smooth splice.
 
-Complete the actual finite family audit and source integration, then consume the original C family. Puncture the corrected lens at the exact open feet. Use the physical complements and pointwise source meridians to formulate the actual Norman-tubing or Casson stage attachment, including the needed ambient dual and framing hypotheses. The existing compact-frontier tube can shrink away from the entire actual closed-cell union without reselecting its frame or coordinates. For the separate smooth boundary branch, retain the original selected endpoint certificates along with the already proved middle germs and four same-choice blends. The mixed intersection removal, globally embedded separated Whitney disk and DET, infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem are unproved in Lean.
+The physical added-cell family is now available from the original C. The actual punctured source now retains the entire frontier and exact pointwise meridian rims. For actual Casson piping, supply the missing whole-cap interior frontier germ and the finite corrected-disk versus cap mixed ledger with the original parameters retained. Fixed-S Norman tubing requires a geometrically dual sphere to the whole original S; the current local meridians do not supply it. The actual compact-frontier tube avoids the entire actual closed-cell union using the same frame and coordinates. For the separate smooth boundary branch, retain the original selected endpoint certificates along with the already proved middle germs and four same-choice blends. The mixed intersection removal, globally embedded separated Whitney disk and DET, infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem are unproved in Lean.
 
-Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-added-hit-cells-20261106T144004Z.json.
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-added-hit-cells-20261106T144839Z.json.
 
 ---
 
