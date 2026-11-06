@@ -1,6 +1,6 @@
 2026-11-07 最新成果及两周比较见[当前报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-新增两组、10份正式编译Lean源码：同一原始透镜盘的几何保持，以及同一物理连接弧的完整传送。旧成果和检查点全部保留。完整原定理未证明，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-lens-arc-transport/MANIFEST.json)。
+新增一组、6份正式编译的 Lean 源码：受原标记环面保护的一次帽盘指移，精确删除一个混合交对并记录新双点。旧成果和检查点全部保留。完整原定理未证明，全新检出的完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-protected-cap-finger/MANIFEST.json)。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
