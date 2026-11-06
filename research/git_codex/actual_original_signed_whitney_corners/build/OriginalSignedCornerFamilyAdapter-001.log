@@ -1,0 +1,132 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_whitney_corners/source/OriginalSignedCornerFamilyAdapter.lean:51:38: error: Type mismatch
+  finiteJ
+has type
+  hSigma = 1 ∨ hSigma = -1
+of sort `Prop` but is expected to have type
+  Fintype (cutIndex cap g r)
+of sort `Type`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_whitney_corners/source/OriginalSignedCornerFamilyAdapter.lean:54:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+cap g : ℂ → X
+r R κ : ℝ
+P : IsolatedDoublePointPacket cap disk
+G : CompatiblePlumbingData cap disk P
+χ : ℂ → ℝ
+c : PartialDiffeomorph ICoord JFour (ℂ × ℂ) X ∞
+β : Circle
+δ a b etaOld : ℝ
+e : (v : ↑(ball 0 etaOld)) → cutIndex cap g r ≃ MixedPairs (maskedParallel G χ ↑v) g sourceDisk (closedBall 0 r)
+y0 : ↑(closedBall 0 R)
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+mu : cutIndex cap g r → ℤ
+hSmoothG : ContMDiff IPlane JFour ∞ g
+hMu : ∀ (k : cutIndex cap g r), mu k = 1 ∨ mu k = -1
+eta : ℝ
+heta : 0 < eta
+hLt : eta < etaOld
+qUnit : CellBoundary 3
+qL qU : ↑(ball 0 eta) → cutIndex cap g r → CellBoundary 3
+E :
+  (v : ↑(ball 0 eta)) →
+    Option (cutIndex cap g r ⊕ cutIndex cap g r) ≃
+      expandedSphereHits ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g R
+hUnit : |CompressionSphere.sh qUnit| < a
+hOut : qUnit ∉ ActualCompressionCapPairing.lowerCore κ ∪ ActualCompressionCapPairing.upperCore κ
+hNone : ∀ (v : ↑(ball 0 eta)), ↑((E v) none) = (qUnit, y0)
+hFeet :
+  ∀ (v : ↑(ball 0 eta)) (j : cutIndex cap g r),
+    qL v j = ↑(ActualCapCoordHemisphereIdentification.lowerHomeomorph.symm ⟨(↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).1, ⋯⟩) ∧
+      qU v j =
+          ↑(ActualCapCoordHemisphereIdentification.upperHomeomorph.symm
+              ⟨(↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) v))) j)).1, ⋯⟩) ∧
+        (↑((E v) (some (Sum.inl j)))).1 = qL v j ∧
+          ↑(↑((E v) (some (Sum.inl j)))).2 = (↑((e ((fun v => ⟨↑v, ⋯⟩) v)) j)).2 ∧
+            (↑((E v) (some (Sum.inr j)))).1 = qU v j ∧
+              ↑(↑((E v) (some (Sum.inr j)))).2 = (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) v))) j)).2 ∧
+                qL v j ∈ ActualCompressionCapPairing.lowerCore κ ∧
+                  qU v j ∈ ActualCompressionCapPairing.upperCore κ ∧
+                    Injective ⇑(mfderiv% CompressionSphere.capCoord (qL v j)) ∧
+                      Injective ⇑(mfderiv% CompressionSphere.capCoord (qU v j))
+hQL : Continuous fun p => qL p.1 p.2
+hQU : Continuous fun p => qU p.1 p.2
+hFinite : ∀ (v : ↑(ball 0 eta)), univ.Finite
+hInj :
+  ∀ (v : ↑(ball 0 eta)), ↑v ≠ 0 → Injective fun i => (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (↑((E v) i)).1
+etaSign : ℝ
+hEtaSign : 0 < etaSign
+hSign : etaSign < eta
+sigmaUnit :
+  ∀ (v : ↑(ball 0 etaSign)) (j : cutIndex cap g r),
+    have vi := ⟨↑v, ⋯⟩;
+    ∃ (hL : (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (qL vi j) = g (↑((e ((fun v => ⟨↑v, ⋯⟩) vi)) j)).2) (hU :
+      (fun v => selectedSphere c G χ κ β δ a b v) (↑v) (qU vi j) =
+        g (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) vi))) j)).2),
+      (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+          ActualCompressionCapSign.positiveFrame (qL vi j) u w →
+            orientedSpherePlaneCoefficient oX ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g (qL vi j)
+                (↑((e ((fun v => ⟨↑v, ⋯⟩) vi)) j)).2 hL u w =
+              -mu j) ∧
+        ∀ (u w : EuclideanSpace ℝ (Fin 2)),
+          ActualCompressionCapSign.positiveFrame (qU vi j) u w →
+            orientedSpherePlaneCoefficient oX ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g (qU vi j)
+                (↑((e (negParameter ((fun v => ⟨↑v, ⋯⟩) vi))) j)).2 hU u w =
+              mu j
+hSigma : ℤ
+finiteJ : hSigma = 1 ∨ hSigma = -1
+nu : Fintype (cutIndex cap g r)
+hNu : ℝ
+hNuSign : 0 < hNu
+hInterior : hNu < etaSign
+hCommon :
+  (∀ v ∈ ball 0 hNu, ∀ (p : CellBoundary 3), JFour.IsInteriorPoint ((fun v => selectedSphere c G χ κ β δ a b v) v p)) ∧
+    ∀ (v : ↑(ball 0 etaSign)),
+      ∃ (hUnitHit : (fun v => selectedSphere c G χ κ β δ a b v) (↑v) qUnit = g ↑y0),
+        ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn g ((fun v => selectedSphere c G χ κ β δ a b v) ↑v)
+            {(↑y0, qUnit)} ∧
+          (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+              ActualCompressionCapSign.positiveFrame qUnit u w →
+                orientedSpherePlaneCoefficient oX ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g qUnit (↑y0)
+                    hUnitHit u w =
+                  hSigma) ∧
+            ∃ (hS : Continuous[_, inst✝³] ((fun v => selectedSphere c G χ κ β δ a b v) ↑v)) (hG :
+              Continuous[_, inst✝³] fun y => g ↑y),
+              let vi := ⟨↑v, ⋯⟩;
+              ActualOriginalResidualGroupLabels.selectedResidualWhiskerClause
+                  { toFun := (fun v => selectedSphere c G χ κ β δ a b v) ↑v, continuous_toFun := hS }
+                  { toFun := fun y => g ↑y, continuous_toFun := hG } (E vi) qUnit y0 hUnitHit mu hSigma ∧
+                (↑v ∈ ball 0 hNu →
+                  ↑v ≠ 0 →
+                    repairedSphereAtWithMatchedCirclesProperty
+                      { toFun := (fun v => selectedSphere c G χ κ β δ a b v) ↑v, continuous_toFun := hS } g R hG (E vi)
+                      qUnit y0 hUnitHit oX mu hSigma)
+this : Fintype (cutIndex cap g r) := sorry
+⊢ (∀ v ∈ ball 0 hNu, ∀ (p : CellBoundary 3), JFour.IsInteriorPoint ((fun v => selectedSphere c G χ κ β δ a b v) v p)) ∧
+    ∀ (v : ↑(ball 0 etaSign)),
+      ∃ (hUnitHit : (fun v => selectedSphere c G χ κ β δ a b v) (↑v) qUnit = g ↑y0),
+        ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn g ((fun v => selectedSphere c G χ κ β δ a b v) ↑v)
+            {(↑y0, qUnit)} ∧
+          (∀ (u w : EuclideanSpace ℝ (Fin 2)),
+              ActualCompressionCapSign.positiveFrame qUnit u w →
+                orientedSpherePlaneCoefficient oX ((fun v => selectedSphere c G χ κ β δ a b v) ↑v) g qUnit (↑y0)
+                    hUnitHit u w =
+                  hSigma) ∧
+            ∃ (hS : Continuous[_, inst✝³] ((fun v => selectedSphere c G χ κ β δ a b v) ↑v)) (hG :
+              Continuous[_, inst✝³] fun y => g ↑y),
+              let vi := ⟨↑v, ⋯⟩;
+              ActualOriginalResidualGroupLabels.selectedResidualWhiskerClause
+                  { toFun := (fun v => selectedSphere c G χ κ β δ a b v) ↑v, continuous_toFun := hS }
+                  { toFun := fun y => g ↑y, continuous_toFun := hG } (E vi) qUnit y0 hUnitHit mu hSigma ∧
+                (↑v ∈ ball 0 hNu →
+                  ↑v ≠ 0 →
+                    repairedSphereAtWithSignedCornersProperty
+                      { toFun := (fun v => selectedSphere c G χ κ β δ a b v) ↑v, continuous_toFun := hS } g R hG (E vi)
+                      qUnit y0 hUnitHit oX mu hSigma)
+'Poincare4D.ActualOriginalSignedWhitneyCorners.protectedSignedCornerSphereFamily_of_matched' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
