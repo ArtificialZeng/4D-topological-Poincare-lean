@@ -1,0 +1,5 @@
+# Actual native whole piping arc tube
+
+Owner /root; exclusive actual_native_whitney_piping_whole_arc_tube in codex-desk. Keep the same original physical arc β∘γ, its complete closed interval and endpoint germs. No global boundaryless or sigma-compact assumption on original X is allowed. Use the existing native finite working region (historical author proof6e0b9a397, now source integrated), actual compact trace and internal smooth source saturation; regular-arc tube provides the genuine ambient chart. Compose the actual interior inclusion back into X. Produce positive uniform radius, full closed tube embedding in X disjoint from the given actual compact added-cell union, and exact axis/germs. Selected consumer consumes the actual pipingArcAvoidanceRead and β interior point property already supplied by capUniqueFromPair. Endpoint-sheet-adapted compatibility is a subsequent real task and is not claimed by an arbitrary tube.
+
+First compile/freeze raw and fully expanded literal; then Core and exact target/supplier/std3/safety/actual closure gate. 240s/8GiB/8M. All historical counters and failed attempts preserved. Root owns Git.
