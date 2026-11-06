@@ -1,0 +1,9 @@
+# Actual fitted lower twist bottom derivative and sheet class
+
+`nativeWhitneyTwistBottomQuotientTarget_holds` uses the actual global integer twist and the isolated closed-box inclusion in the same partial chart. At every fitted bottom point, it keeps the literal old boundary point and the original sphere direction. The actual new disk derivative after the fitted source differential is the chart derivative applied to the positive scale times the exact longitudinal and inward columns. Since the actual fitted source derivative is surjective, this supplies the full new tangent range as the chart pushforward of their span.
+
+The original sheet direction has zero fourth coordinate and second coordinate one. On the model tangent span, the fourth coordinate is minus half the second. Injectivity of the actual chart derivative on its source therefore gives a nonzero sphere-direction class in the same new disk quotient. The proof uses an open germ of the actual global model equality and the actual integer-frequency patch derivative. It adds no rank, successful section, quotient coordinate atlas or winding hypothesis.
+
+The isolated box inclusion is a separate prior geometric fact about the same chosen room. Its absence from `GlobalIntegerTwistData` alone is why it is explicit in the raw contract. Frozen Target and Literal pins are `a0166177b` in the writer tree and `9006fa70f` in integration.
+
+Official final receipts are Target001, Literal001, Core001 and Audit001. All four compiled without warnings. The gate reports 19 owned declarations, 3 private names, 14 generated names, 31935 actual closure declarations, 9 actual suppliers, one exact target and one full literal. It permits only `propext`, `Classical.choice` and `Quot.sound`. Source binding `VERIFICATION.json` SHA-256 is `de63b0339b1f90d759ed93d066b4a7ba2d80512a0e2562dde78532557f813c93`. No failure or watchdog fired.
