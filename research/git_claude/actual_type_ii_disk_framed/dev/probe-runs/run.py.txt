@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# Scratch probe (no receipt, not evidence). Every run archived with source and log. Watchdog 240 s / 8 GiB.
+import json,os,subprocess,sys,time,shutil,pathlib
+ROOT='/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_type_ii_disk_framed'
+P=pathlib.Path(__file__).resolve().parent
+e=json.load(open(ROOT+'/environment/environment.json'))
+src=pathlib.Path(sys.argv[1]); out=sys.argv[2] if len(sys.argv)>2 else None
+n=len(list((P/'runs').iterdir())); tag='%03d-%s'%(n+1,src.stem)
+d=P/'runs'/tag; d.mkdir(); shutil.copy(src,d/(src.name+'.txt'))
+cmd=[e['lean'],'-DautoImplicit=false','-DmaxHeartbeats=8000000',str(src)]
+if out: cmd+=['-o',str(P/'objs'/out)]
+env=dict(os.environ); env['LEAN_PATH']=str(P/'objs')+':'+e['LEAN_PATH']
+for k in ['LEAN_SYSROOT','LEAN_SRC_PATH']: env.pop(k,None)
+t=time.time(); peak=0; killed=None
+with open(d/'log.txt','w') as f:
+    p=subprocess.Popen(cmd,cwd=str(P),env=env,stdout=f,stderr=subprocess.STDOUT)
+    while p.poll() is None:
+        try: rss=int(subprocess.run(['ps','-o','rss=','-p',str(p.pid)],capture_output=True,text=True).stdout.strip() or 0)
+        except Exception: rss=0
+        peak=max(peak,rss)
+        if rss>8*1048576: killed='RSS'; p.terminate(); break
+        if time.time()-t>240: killed='TIME'; p.terminate(); break
+        time.sleep(0.5)
+    code=p.wait()
+with open(d/'log.txt','a') as f: f.write('\nexit=%s killed=%s peak_rss_kb=%d secs=%.0f run=%s\n'%(code,killed,peak,time.time()-t,tag))
+print(open(d/'log.txt').read()[-6000:])
