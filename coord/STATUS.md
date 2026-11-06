@@ -1,3 +1,27 @@
+# CURRENT actual arc tube, endpoint blocks and exact smooth frame germs
+
+Observation 2026-11-06T16:55:44.412118+00:00. Full original theorem ACTIVE/UNPROVED.
+
+Latest user-authorized direct normal push to GitHub main verified at 9cac7468bca9de1b489457e43e90c47c2d6563cc; 6 newly completed packets / 23 Lean sources (4 Codex / 17 sources, 2 Claude / 6 sources), cutoff excludes ongoing successors. Fixed-weight estimate47.70% (2026-10-25) to62.16% now, +14.46pp; seven-day subjective completion confidence5%. New fresh-checkout full build not verified. Report docs/PROGRESS-20261107-ARC-TRANSITION.md. Publication is not a completion or stop of the original goal.
+
+Completed exact original suppliers; do not redo:
+- Whole physical arc tube Ceb3c00f65 / I2126def01, Vdfccf0ff: ALL14/std3/closure57366, 4 final zero modules; SAME original full arc, endpoint germs, closed embedded tube and actual interior/Q-avoidance.
+- Actual transition blocks C5b66d7018 / If5210ffa2, V92d68e96: ALL30/std3/closure34572, 4 final zero modules; actual overlaps yield normal invertible blocks and time shear.
+- Positive frame path C633f7ae63 / I2a85d6411, V2e2544db: ALL27/std3/closure30303, 4 final zero modules; genuine path with positive determinant and fixed exterior plateaus.
+- SAME endpoint normal frame germs C776d1f88e / I73e5011f6, V2ff46c71: ALL8/std3/closure46994, 5 final zero modules; global smooth nonsingular matrix curve agrees exactly with both original local blocks. Root writer released, actual consumer active.
+- Claude S4b source Ie64e7886a and S4c I37d897af7 are author-compiled/source-bound and scoped-source checked, 3 final zero modules each; no independent recompilation. Signed original child charts and original tree levelTube containment only. S4d aaca52ddf / handoff53bd81cd2 is newer author candidate pending root check, outside publication. Root S10 route is ACTUALLY author-ACKed a0a48adcc, not merely a message in Git.
+
+Current exact active writers (all raw Target/Literal officially compiled and Git-frozen):
+- /root/close_mixed_cell: CX-ACTUAL-PIPING-COMPATIBLE-AXIS-CHART-20261107, actual_piping_compatible_axis_chart, C347792d39 / I312033d8c. Actual Geometry compiler/source; final nonlinear same-endpoint chart not yet accepted.
+- /root/native_pairs_gate: CX-ACTUAL-PIPING-ENDPOINT-RESIDUAL-20261107, actual_piping_endpoint_residual, C42b2f27f9 / Ifef50c61d. Actual supported R and global time-shear producer compiler; exact all-axis derivative and original endpoints.
+- /root/corner_germs: CX-ACTUAL-PIPING-ENDPOINT-SIGN-NORMALIZATION-20261107, actual_piping_endpoint_sign_normalization, C7b52c2738 / Iac071ed4e. Core003 author-compiled; gate underway. Same actual upper chart extra-axis reflection, original source/target/cap/axis retained, positive endpoint determinant product; terminal two-column Whitney marking is separate.
+
+Use the completed root matrix-germ producer in the active exact compatible-axis chart. Actual endpoint residual and determinant normalization authors continue without duplicate processes. Then compose with the SAME physical tube and retain original whole-sheet reads before the actual piping move. Claude S4d is a newer author candidate; S10 corrected twisted-longitude clasp route is actually ACKed. No claim of DET, Casson standardness, handle cancellation or the original theorem.
+
+Original frame/parameter/witness fields remain fixed. All old checkpoints unchanged, Engine disabled, legacy queues held, no provider/account/payment/security changes. Author compile, source integration, independent source semantics and independent recompilation are separate. Live source/receipt/PID evidence: coord/resumptions/20261105-return2/observations/published-arc-transition-20261106T165544Z.json.
+
+---
+
 # CURRENT same-arc endpoint charts, whole arc tube and transition blocks
 
 Observation 2026-11-06T16:32:38.697150+00:00. Full original theorem ACTIVE/UNPROVED.
