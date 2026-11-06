@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_same_free_coordinates/source/NativeWhitneySameFreeCoordinatesCore.lean:36:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fun y => ⟨y, (b y) i⟩
+in the target expression
+  ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+Ω : Opens ℂ
+v : Fin 2 → (z : ℂ) → TangentSpace JFour (d z)
+H : ℂ × ℂ → X
+hS : ⇑planeCoordinates ⁻¹' lens ⊆ ↑Ω
+hrank : ∀ z ∈ Ω, Injective ⇑(mfderiv% d z)
+hint : ∀ z ∈ Ω, JFour.IsInteriorPoint (d z)
+hv : ∀ (i : Fin 2), ContMDiffOn IPlane JFour.tangent ∞ (fun z => ⟨d z, v i z⟩) ↑Ω
+hZero : ∀ z ∈ Ω, H (z, 0) = d z
+hJet :
+  ∀ z ∈ Ω,
+    ∃ b,
+      (∀ (i : Fin 2), b i = Submodule.Quotient.mk (v i z)) ∧
+        ∃ L, mfderiv% H (z, 0) = ↑L ∧ ∀ (w : ℂ), L (0, w) = (frameColumn fun i => v i z) w
+S : Set ℂ := ⇑planeCoordinates ⁻¹' lens
+R : RegularRoom d S := { omega := Ω, contains := hS, injective_derivative := hrank, native_interior := hint }
+C : (z : ↥R.omega) → ImmersionChart d ↑z := roomCharts hd R
+b : (z : ↥Ω) → Module.Basis (Fin 2) ℝ (DiskNormalQuotient d ↑z) := fun z => Classical.choose ⋯
+hb : ∀ (z : ↥Ω) (i : Fin 2), (b z) i = Submodule.Quotient.mk (v i ↑z)
+this✝¹ : FiberBundle ℂ (NormalFiber d ↑Ω) := normalFiberBundle hd (↑Ω) C
+this✝ : VectorBundle ℝ ℂ (NormalFiber d ↑Ω) := normalVectorBundle hd (↑Ω) C
+this : ContMDiffVectorBundle ∞ ℂ (NormalFiber d ↑Ω) IPlane := quotient_contMDiffVectorBundle hd Ω C
+i : Fin 2
+z : ↑↑Ω
+he : (fun y => ⟨y, (b y) i⟩) = fun y => ⟨y, Submodule.Quotient.mk (v i ↑y)⟩
+⊢ ContMDiffAt IPlane (IPlane.prod IPlane) ∞ (fun z => ⟨z, (b z) i⟩) z
+'Poincare4D.ActualNativeWhitneySameFreeCoordinates.nativeWhitneySameFreeCoordinatesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
