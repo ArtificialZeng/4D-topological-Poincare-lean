@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:14:33: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ManifoldRelativeCompletion.nativeInteriorChart`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:17:41: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualSmoothMorseNormalProducts.E4`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:21:20: error(lean.unknownIdentifier): Unknown identifier `E2`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:21:25: error(lean.unknownIdentifier): Unknown identifier `E2`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:22:21: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NormedAddCommGroup W
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:30:11: error(lean.unknownIdentifier): Unknown identifier `nativeInteriorChart`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:26:79: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+h : S p = g y
+hint : JFour.IsInteriorPoint (S p)
+hMixed : NativeMixedSurjectiveOn g S {(y, p)}
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+q : X := S p
+⊢ have κ := DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p;
+  ∃ c,
+    S p ∈ c.source ∧
+      ↑c.toPartialEquiv (S p) = 0 ∧
+        ∃ r,
+          0 < r ∧
+            (∀ u ∈ ball 0 r,
+                g (y + sphereComplexCoordinates u) ∈ c.source ∧
+                  ↑c.toPartialEquiv (g (y + sphereComplexCoordinates u)) = (u, 0) ∧
+                    (u, 0) ∈ c.target ∧ ↑c.symm.toPartialEquiv (u, 0) = g (y + sphereComplexCoordinates u)) ∧
+              ∀ v ∈ ball 0 r,
+                ↑κ.toPartialEquiv p + v ∈ κ.target ∧
+                  S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)) ∈ c.source ∧
+                    ↑c.toPartialEquiv (S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v))) = (0, v) ∧
+                      (0, v) ∈ c.target ∧
+                        ↑c.symm.toPartialEquiv (0, v) = S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v))
+'Poincare4D.ActualNativeWhitneyMixedChart.nativeWhitneyMixedChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
