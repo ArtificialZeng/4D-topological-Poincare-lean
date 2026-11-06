@@ -1,3 +1,24 @@
+# CURRENT same-arc endpoint charts, whole arc tube and transition blocks
+
+Observation 2026-11-06T16:32:38.697150+00:00. Full original theorem ACTIVE/UNPROVED.
+
+User-authorized normal push to GitHub main verified at 52bad92be45eebc12dc16a1fe46f36366e3e3437. This supplement publishes 4 completed packets / 15 Lean sources on previous cdb601d32: upper/lower endpoint charts, same-choice original framed relative replacement, and Claude S4. Fixed-weight estimate remains 62.16% versus 47.70% on 2026-10-25 (+14.46 percentage points). Seven-day completion confidence is subjective 5%. Fresh-checkout whole-project build remains unverified. Report docs/PROGRESS-20261107-ENDPOINT-SUPPLEMENT.md.
+
+- Upper adapted chart C67a0c453b / I1a8c3ea06: actual same arc and whole original cap sheet; ALL15/std3/closure36588, 4 final zero-warning modules.
+- Lower adapted chart C5f2dab3c6 / Id1e8fe4f5: both complete original sheets and same arc; ALL7/std3/closure37486, 4 final zero-warning modules.
+- Original framed replacement C5dcbc7a88 / Ic9161a6cd: same original pair, single D/v/C choice, actual finite cap/self ledgers, punctured source and terminal marked tube; ALL10/std3/closure62493, 4 final zero-warning modules.
+- Claude S3/S4 has scoped independent SOURCE semantic PASS (931853d20), not independent recompilation. S4 source integrated78c119633. No Whitehead knot-type or 4D K_Q or Casson standardness claim. Claude actually ACKed root receipt at6a54e464b; S4b78b77acf2 is a newer submitted candidate beyond the publication cutoff, under root check. S4c f24a42029 is the actual current author ACK/frozen target; preserve its active writer.
+
+Current exact tasks:
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-WHOLE-ARC-TUBE-20261107, codex-desk/research/git_codex/actual_native_whitney_piping_whole_arc_tube, exclusive writer transferred from root to /root/corner_germs with actual ACK. Raw Cbcab867bf / I9fcb3100a frozen. Core001 failed on concrete type/germ issues; source and failure preserved, repair underway. Do not count the producer proved.
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-TRANSITION-BLOCKS-20261107, codex-desk/research/git_codex/actual_native_whitney_piping_transition_blocks, /root/native_pairs_gate. Actual ACK, Target002/Literal001 zero-warning, raw frozen Cf10d72865 / I90b9dc9e8; Core authorized and actual writer active. Original overlap fixes the axis; its derivative block must be derived, not assumed.
+
+Continue actual whole-arc tube supplier after concrete Core001 diagnostics and genuine same-axis transition blocks. Preserve both actual endpoint charts, original data, marked frame and selected arc. Claude independently continues actual S4c consumer; inspect S4b candidate without duplicate author. No claim of DET, Casson standardness, actual cancellation or full original theorem.
+
+Old checkpoints unchanged, old external queues held, Engine disabled. Author compilation, source integration, independent semantic review and independent compilation are separate. Observation and actual source/receipt/PID data: coord/resumptions/20261105-return2/observations/published-endpoint-charts-20261106T163238Z.json.
+
+---
+
 # CURRENT actual cap piping geometry and terminal marked tube
 
 Publication 2026-11-06T16:06:55.715369+00:00: user-authorized normal push to GitHub main verified at cdb601d327e4f6367a7a46816c2aa1a50141967f. Completed-source snapshot includes 40 Codex packages/168 Lean files and 1 separately labelled Claude S3 candidate/4 Lean files. Same-weight estimate 47.70% (2026-10-25) → 62.16% now, +14.46 pp; previous published61.60%, +0.56 pp. Seven-day subjective completion confidence5%. Original theorem UNPROVED; fresh-checkout complete build unverified. Detailed report docs/PROGRESS-20261107-PUBLISHED.md. Current ongoing author task is not included or counted as complete.
