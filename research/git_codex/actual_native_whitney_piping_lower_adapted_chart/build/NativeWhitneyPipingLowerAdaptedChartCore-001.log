@@ -1,0 +1,89 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_lower_adapted_chart/source/NativeWhitneyPipingLowerAdaptedChartCore.lean:78:12: error: invalid `▸` notation, expected result type of cast is 
+  0 ∈ γ ⁻¹' interior complexLens
+however, the equality 
+  Eq.symm hγ₀
+of type 
+  p = γ 0
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_lower_adapted_chart/source/NativeWhitneyPipingLowerAdaptedChartCore.lean:101:36: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => ContMDiffOn PipingModel (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ (↑e.toPartialEquiv) e.source
+Error: Application type mismatch: The argument
+  e
+has type
+  @PartialDiffeomorph ℝ DenselyNormedField.toNontriviallyNormedField PipingParameters Prod.normedAddCommGroup
+    Prod.normedSpace (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace PipingParameters
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) PipingModel
+    TubeModel PipingParameters instTopologicalSpaceProd (chartedSpaceSelf PipingParameters) (ℂ × ℂ)
+    instTopologicalSpaceProd (prodChartedSpace ℂ ℂ ℂ ℂ) ∞
+but is expected to have type
+  @PartialDiffeomorph ℝ DenselyNormedField.toNontriviallyNormedField PipingParameters Prod.normedAddCommGroup
+    Prod.normedSpace (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace PipingParameters
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) PipingModel
+    TubeModel PipingParameters instTopologicalSpaceProd _a (ℂ × ℂ) instTopologicalSpaceProd (prodChartedSpace ℂ ℂ ℂ ℂ) ∞
+in the application
+  e.toPartialEquiv
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+R : ℝ
+γ : ℝ → ℂ
+p y : ℂ
+h : g y = β p
+hβ : ContMDiff IPlane JFour ∞ β
+hg : ContMDiff IPlane JFour ∞ g
+hγ₀ : γ 0 = p
+hγ : ContDiff ℝ ∞ γ
+hReg : deriv γ 0 ≠ 0
+hp : p ∈ interior complexLens
+hy : y ∈ ball 0 R
+hInterior : JFour.IsInteriorPoint (β p)
+hCompl : IsCompl (↑(mfderiv% β p)).range (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL mfderiv% g y)).range
+hP : ∀ x ∈ complexLens, β x = β p → x = p
+hY : ∀ z ∈ closedBall 0 R, g z = g y → z = y
+cap : Set X := g '' closedBall 0 R
+disk : Set X := β '' complexLens
+hComp : Surjective ⇑(ActualDoublePointNormalForm.nativeDifference β g p y (β p) ⋯ h)
+P : ActualOriginalIsolatedMixedPlumbing.IsolatedMixedPlumbing β g complexLens (closedBall 0 R) p y (β p)
+Rec : ActualOriginalClosedMixedPairs.ClosedMixedPairRecognition P
+c : PartialDiffeomorph JFour ICoord X CoreReembedding.WhitneyGeneralPosition.Ambient ∞ := P.plumbing.normalForm.chart
+ρ : ℝ := P.plumbing.radius
+V : Set CoreReembedding.WhitneyGeneralPosition.Ambient := openPolydisk ρ
+hV : IsOpen V
+hVc : V ⊆ c.target
+hInCell : ∀ z ∈ V, ↑c.symm.toPartialEquiv z ∈ mixedCell P
+hSheet :
+  ∀ (sheet : Set X) (model : Set (ℂ × ℂ)),
+    ↑c.toPartialEquiv '' (sheet ∩ mixedCell P) = model → ∀ z ∈ V, ↑c.symm.toPartialEquiv z ∈ sheet ↔ z ∈ model
+hCap : ∀ z ∈ V, ↑c.symm.toPartialEquiv z ∈ cap ↔ z.1 = 0
+hDisk : ∀ z ∈ V, ↑c.symm.toPartialEquiv z ∈ disk ↔ z.2 = 0
+A : ℝ → ℂ := fun x => 0
+N : ℝ → ℂ := fun s => γ s - p
+W : Set ℝ := γ ⁻¹' interior complexLens ∩ (N ⁻¹' ball 0 ρ ∩ β ∘ γ ⁻¹' P.neighborhood)
+hN : ContDiff ℝ ∞ N
+hW : IsOpen W
+hN0 : N 0 = 0
+hD : deriv N 0 = deriv γ 0
+hW0 : 0 ∈ W
+hV0 : (A 0, 0) ∈ V
+r : ℝ
+hr : 0 < r
+hTime : ball 0 r ⊆ W
+e : PartialDiffeomorph PipingModel TubeModel PipingParameters (ℂ × ℂ) ∞
+hES : e.source = pipingEndpointBox 0 r
+hET : e.target ⊆ V
+hERead : ∀ (q : PipingParameters), ↑e.toPartialEquiv q = pipingAdaptedRead A N 0 q
+hZero : ∀ q ∈ e.source, (↑e.toPartialEquiv q).2 = 0 ↔ q.2.1 = 0 ∧ q.2.2 = 0
+hEPoint : ∀ (q : PipingParameters), ↑e.toPartialEquiv q = (q.1, γ q.2.1 - p + q.2.2 • (Complex.I * deriv γ 0))
+⊢ ContMDiffOn PipingModel (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ℂ)) ∞ (↑e.toPartialEquiv) e.source
+'Poincare4D.ActualNativeWhitneyPipingLowerAdaptedChart.nativeWhitneyPipingLowerAdaptedChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
