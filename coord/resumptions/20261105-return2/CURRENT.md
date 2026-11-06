@@ -1,3 +1,14 @@
+# CURRENT exact sphere-safe window and all-depth original descendant-trace authors active
+
+Observed 2026-11-06T19:48:07.095424+00:00. Latest publication main27f0402f9930e7a40fca98624d1a9467e3fc4ec6 verified. Original full theorem ACTIVE/UNPROVED; score unchanged62.16 with scope-change warning; seven-day subjective5%(2–10), no reliable ETA. Current exact live tasks:
+
+- CX-NATIVE-WHITNEY-PIPING-SPHERE-SAFE-WINDOW-20261107: raw and full literal officially compiled/frozen C003250f748/I28fb654f71. Exclusive supplier lease transferred in Ia7b43a9a7 to existing /root/corner_germs, actual ACK and source/provenance reading confirmed. No overlapping root Core writer. Exact SAME arc/cells/whole Qsafe-open-chart producer still unproved; old Target001 namespace failure preserved; final rawTarget002/Literal001 zero-warning/std3.
+- Claude CL-ACTUAL-TYPE-II-DESCENDANT-TRACE: actual ACK/frozenTarget7a627203c and official Target001 source/object/receipt verified; scoped root source review PASS, existing author approved to continue. Original first-height SAME-a margin d064b0a52/handoffd116f0059 now author compiled and source-bound integratedbd94b788d, old task released. Margin arrived after current publication cutoff and is not in that public snapshot. All-depth nesting producer not yet proved.
+
+Existing internal author proves actual whole sphere-safe ambient window; existing Claude proves actual all-depth original descendant traces. No model duplication or legacy queue revival. Preserve all old checkpoints/WIP/counters/aliases/finiteguards. Engine disabled. Source review is not independent recompilation. Evidence coord/resumptions/20261105-return2/observations/active-safe-window-descendant-20261106T194807Z.json.
+
+---
+
 # CURRENT original joint framed family and first original Cantor height published
 
 Observed 2026-11-06T19:43:56.612700+00:00. Normal non-force main push and readback **27f0402f9930e7a40fca98624d1a9467e3fc4ec6**. Latest human publication/report request fulfilled. Two newly source-integrated completed packets/11 Lean files: Codex original T/hT/w joint framed family C815df766b/I9a841a99d; Claude first original Cantor height f7728702e/Id2f330720. Independent scoped source/export consistency PASS; not independent Lean recompilation. Fresh-checkout full build UNVERIFIED; original theorem ACTIVE/UNPROVED. Scores unchanged subjective62.16 versus47.70 with changed-scope warning; seven-day subjective confidence5%(2–10), no reliable ETA.
