@@ -1,3 +1,15 @@
+# CURRENT actual lens geometry and whole-arc transfer active; Claude exact meridian successor dispatched
+
+Observed 2026-11-06T22:30:38.237877+00:00. Full original theorem/goal ACTIVE UNPROVED. Previous goal turn PROGRESS: two accepted proof packets were archived/integrated/published662b3a6a; do not republish every new leaf. Current precise tasks:
+
+- Internal /root/native_pairs_gate: CX-ORIGINAL-RELATIVE-LENS-GEOMETRY-20261107, exclusive codex-desk/actual_original_relative_lens_geometry. Actual ACK, Target001/Literal001 exit0 and frozen C654cb6750/Ic5aa7f541; Core authorized in9cd55849f. Real same original terminal rank, enlarged compact interior room, identical source self/mixed ledgers and protected germs. Root must not overlap.
+- Root direct: CX-NATIVE-PIPING-RELATIVE-ARC-TRANSPORT-20261107, exclusive codex-desk/actual_native_piping_relative_arc_transport. RawTarget001/fullLiteral002 exit0 frozen C11edcd4de/Ife9453635; Core001 actual compiler session61850 live at last observation. Old Literal001 early missing-target failure preserved. Exact SAME gamma/D/p/y/t0/cap physical read transport, actual full-time derivative at endpoint1 via protected germ. /root/corner_germs exclusively owns Main/Audit/binder/report, waits for Core success before dependent builds.
+- Existing Claude author: CL-ACTUAL-TYPE-II-HATCH-MERIDIAN, exact TASK.md/task.json dispatched in9ec36e9ef, exclusive claude/actual_type_ii_hatch_meridian. Actual original meridian/source trace, full signed ramified phase/inverse with guards, plus direct actual unary two-component source result. Prior spatial EXIT candidate0676efc7/handoffd3360db09 complete/released. New ACK/source NOT YET OBSERVED, no execution claimed. Existing author should read and execute this precise task; no new host/overlap. Raw/full literals for both targets before Core, Git review then explicit root approval.
+
+Same original witnesses/marks/framing and finite guards preserved; Engine disabled and old queues held. Actual Qt-safe window and fixed-tree spatial EXIT are COMPLETE, not pending. Upcoming lens and arc packets supply real protected cap-finger consumer; full original updated witness/finite repetition/Whitney/DET/Casson/actual cancellation still open. Public progress report stays unchanged; no new whole-theorem claim.
+
+---
+
 # CURRENT Qt-safe original window and same-limit spatial EXIT published
 
 Observed 2026-11-06T22:21:37.139212+00:00. Latest human direct push/progress request fulfilled by normal non-force main push/readback **662b3a6a24fbbd092771de6ac8fa68bb87a54ab4**, parent8fc1d6de. Two completed packets/10 Lean sources (Codex5,Claude5),14 paths. Exact official source/receipt/object/environment/log bindings and independent scoped source/export review PASS. No independent Lean recompile; fresh-checkout complete build UNVERIFIED. Original full theorem and goal ACTIVE/UNPROVED. Publication/report completion is not a pause or theorem completion.
