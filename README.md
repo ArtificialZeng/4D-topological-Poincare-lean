@@ -1,6 +1,6 @@
 2026-11-07 最新成果及两周比较见[当前报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-新增两组、10份正式编译Lean源码：同一原始Qt安全匹配图卡，以及同一极限盘全深度空间对应与Cantor退出。旧成果和检查点全部保留。完整原定理未证明，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-qt-window-spatial-exit/MANIFEST.json)。
+新增两组、10份正式编译Lean源码：同一原始透镜盘的几何保持，以及同一物理连接弧的完整传送。旧成果和检查点全部保留。完整原定理未证明，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-lens-arc-transport/MANIFEST.json)。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
