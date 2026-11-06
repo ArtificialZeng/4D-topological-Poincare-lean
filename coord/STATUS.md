@@ -1,3 +1,25 @@
+# CURRENT verified original Whitney signed boundary and exact winding criterion
+
+Observation 2026-11-06T11:10:34.605089+00:00.
+
+GitHub main read back at 609ec2bd0ae81b329363c376944adee119a7e572. Curated 21 verified proof packets and 87 Lean sources. Fixed-weight engineering estimate 47.70% to 61.36%; seven-day subjective confidence about 5%. Standalone fresh build remains unverified.
+
+- C1bde841ab / If940d4abe / V5dd7a18c, ALL28/std3/closure34738, 4 final zero-warning modules. The same actual Whitney edge has a continuous nonzero lift and retains the two literal original endpoints and the middle representatives.
+- C32f6f55a2 / I7903d52ae / V379d33aa, ALL10/std3/closure37873, 4 final zero-warning modules. The actual lower middle tangent lift and its nonzero quotient are continuous on the same beta.
+- Ce5bf1c51e / Ie162233a9 / Va22519a2, ALL5/std3/closure31539, 4 final zero-warning modules. The two literal same-disk edges glue to a continuous nonzero quotient section and its normalized coordinate loop.
+- C6eca1aee6 / Ibe771e56f / V9532b5c5, ALL4/std3/closure34566, 4 final zero-warning modules. For the actual coordinate loop, the fixed-boundary nonzero extension on the same disk is equivalent to vanishing of its integer winding.
+- Cc34e2dd97 / I83aa26517 / V19b3a6a4, ALL12/std3/closure41880, 4 final zero-warning modules. The selected original same-disk geometry and free coordinates supply the whole signed frontier without an assumed successful section.
+- Cb1e5fd13f / I9f14ea527 / Vbc9217f6, ALL36/std3/closure37702, 5 final zero-warning modules. Construct the same original sphere-side local twist chart with both inverse-function arguments and exact sphere and disk coordinates.
+- Cf5384bf4a / Ic9abb7293 / Vddfdc104, ALL17/std3/closure35322, 4 final zero-warning modules. Construct a smaller closed box in that chart, retaining the original full disk intersection and the protected closed set.
+
+- CX-ACTUAL-NATIVE-WHITNEY-ORIGINAL-SIGNED-BOUNDARY-FROM-PAIR-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Consume the now verified selected producer to supply the original matched-pair target with its actual disk, normal coordinates, and signed frontier.
+
+Use the actual signed boundary and exact winding criterion on the same original Whitney disk. Finish and consume the original matched-pair producer, actual sphere-side twist chart and compact isolation. Fit the explicit signed patch in the literal new source chart with its affine inverse, retain the original middle-arc whole-sheet protection instead of only pairwise chart separation, and prove the change of the prescribed integer in the same boundary data before attempting zero. Framing zero, embedded Whitney and DET, infinite Casson, actual cancellation, proper same-W product and the original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-boundary-winding-published-20261106T111034Z.json.
+
+---
+
 # CURRENT signed original Whitney overlaps and same-quotient representatives
 
 Observation 2026-11-06T10:44:08.008904+00:00.
