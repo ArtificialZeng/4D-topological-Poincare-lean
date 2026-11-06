@@ -1,0 +1,326 @@
+{
+  "task": "CX-REPAIRED-SPHERE-CLEAN-ARCS-20261106",
+  "environment_sha256": "518710fd0b766a9220f9d90d99564172cbfdef6c09033cb522454659ea119c68",
+  "parent_environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/environment/environment.json",
+  "parent_environment_sha256": "1d7bbc800f70ccd81f015fd6704c67e14901a6958653c7cdca3d17280ce5dea2",
+  "parent_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/VERIFICATION.json",
+    "sha256": "d9965dee68bc2bbd376d6737b75ca6474fc53d819b97f336be176381a2ed1228",
+    "proof": "7e250f06e2dc94fcd31eb37ae9421e3783a0de71",
+    "source": "6794760a1b0412b14e054f09d97193261822aa8b"
+  },
+  "lean_binary_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "driver_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557",
+  "preflight_sha256": "a00b055e7aaab6f404a17180912e059f156099a0713f2a55530ea4ec8abb8388",
+  "original_inputs_preflight_sha256": "f6968e2128112d2513149ded6affaa3b15cda6f7b58fe487cd7cc89ee7fcb21a",
+  "gate": "AuditCleanPhysicalArcs",
+  "contracts": {
+    "boundedPlanarArcTarget": {
+      "module_stem": "BoundedPlanarArc",
+      "target": "boundedPlanarArcTarget",
+      "iff": "boundedPlanarArc_exact",
+      "supplier": "boundedPlanarArcTarget_holds",
+      "literal_supplier": "checked_bounded_planar_arc_literal",
+      "literal": null
+    },
+    "finiteSheetFootTarget": {
+      "module_stem": "FiniteSheetFoot",
+      "target": "finiteSheetFootTarget",
+      "iff": "finiteSheetFoot_exact",
+      "supplier": "actual_finite_sheet_foot",
+      "literal_supplier": "actual_finite_sheet_foot_literal",
+      "literal": "finiteSheetFootLiteralTarget"
+    },
+    "cleanPhysicalArcsTarget": {
+      "module_stem": "CleanPhysicalArcs",
+      "target": "cleanPhysicalArcsTarget",
+      "iff": "cleanPhysicalArcs_exact",
+      "supplier": "actual_clean_physical_arcs",
+      "literal_supplier": "actual_clean_physical_arcs_literal",
+      "literal": "cleanPhysicalArcsLiteralTarget"
+    },
+    "originalUnitFootInteriorTarget": {
+      "module_stem": "OriginalArcInputs",
+      "target": "originalUnitFootInteriorTarget",
+      "iff": "originalUnitFootInterior_exact",
+      "supplier": "originalUnitFootInteriorTarget_holds",
+      "literal_supplier": "checked_original_unit_foot_literal",
+      "literal": null
+    },
+    "diskSelfPairsSubtypeTarget": {
+      "module_stem": "OriginalArcInputs",
+      "target": "diskSelfPairsSubtypeTarget",
+      "iff": "diskSelfPairsSubtype_exact",
+      "supplier": "diskSelfPairsSubtypeTarget_holds",
+      "literal_supplier": "checked_disk_self_pairs_literal",
+      "literal": null
+    }
+  },
+  "owned_final_attempts": {
+    "BoundedPlanarArcTarget": "001",
+    "BoundedPlanarArcLiteral": "001",
+    "BoundedPlanarArcCore": "002",
+    "FiniteSheetFootTarget": "001",
+    "FiniteSheetFootLiteral": "001",
+    "FiniteSheetFootCore": "002",
+    "CleanPhysicalArcsTarget": "001",
+    "CleanPhysicalArcsLiteral": "001",
+    "CleanPhysicalArcsCore": "001",
+    "OriginalArcInputsTarget": "001",
+    "OriginalArcInputsLiteral": "001",
+    "OriginalArcInputsCore": "002",
+    "AuditCleanPhysicalArcs": "002"
+  },
+  "raw_freezes": {
+    "BoundedPlanarArcTarget": {
+      "group": "BoundedPlanarArc",
+      "proof_commit": "e4034e8d977ae03fd5ce11491aee315bfcc670bc",
+      "source_commit": "bdac6911bfdfa462b2bc5727bbd3274ca365a48f",
+      "source_sha256": "680e5847e943b91f50b2d9a013bc8d6c26ed816753a5534916e5bb25779bde10",
+      "object_sha256": "14a6292a00e0c7c1d8b087fb605008ae0ce479a23a202ba8ac9b21d526d077bd",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/BoundedPlanarArcTarget-001.json",
+      "receipt_sha256": "c60036d494e65f50019b125ffb29c6769693077cbe236d6ee7686290ac216fb4"
+    },
+    "BoundedPlanarArcLiteral": {
+      "group": "BoundedPlanarArc",
+      "proof_commit": "e4034e8d977ae03fd5ce11491aee315bfcc670bc",
+      "source_commit": "bdac6911bfdfa462b2bc5727bbd3274ca365a48f",
+      "source_sha256": "e3fef9626e6d64c04d8ba7ed33cbf9b540c09f8b21bc46dcffe3281ecec87992",
+      "object_sha256": "1155ea209994f5185f623ce6faa29686cc5bfc0e0190239ff8f19115b6035c82",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/BoundedPlanarArcLiteral-001.json",
+      "receipt_sha256": "1841e8889d0b9043fd8e09219947c3c670683058da2d19ec54da9f0dda25a697"
+    },
+    "FiniteSheetFootTarget": {
+      "group": "FiniteSheetFoot",
+      "proof_commit": "64c97d85a2fa5c1a2703b8e6b9281710552a19ea",
+      "source_commit": "60ba5e5e5f6e9382282905560c3c3737ae6188ec",
+      "source_sha256": "b600a40597d007ba5aa36a8b89d544b71357cf7043e794ade23fbe5615cc9faa",
+      "object_sha256": "e32ff9d3715c0da73b8ddd9c5d60a3e100a1ca19cdf223096b7ec025f7901ca3",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/FiniteSheetFootTarget-001.json",
+      "receipt_sha256": "f17fd67ec8c4ee17f671f3036be57e5102fcaecc6fdb93f1c2bfae118b7280fa"
+    },
+    "FiniteSheetFootLiteral": {
+      "group": "FiniteSheetFoot",
+      "proof_commit": "64c97d85a2fa5c1a2703b8e6b9281710552a19ea",
+      "source_commit": "60ba5e5e5f6e9382282905560c3c3737ae6188ec",
+      "source_sha256": "bc1fef5a34a2c00952fcc7321364aa46ce3ce8440918ddbf8caf4283252cc60d",
+      "object_sha256": "917b1eb717bf3fe90613ffbd343c9cf6fdf94cd985daa0c9533cf5b796d771b9",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/FiniteSheetFootLiteral-001.json",
+      "receipt_sha256": "bf4feea8f95e3acd5cec4f9725962d03d057b0c28c54939062c387f0a574dacd"
+    },
+    "CleanPhysicalArcsTarget": {
+      "group": "CleanPhysicalArcs",
+      "proof_commit": "9617f3d114725230b8fc2570bdff69268212beed",
+      "source_commit": "bd7c9c9efaa82371a62776dd74a9adc24009250b",
+      "source_sha256": "d62d98138ef78b767b37e3ec2674387d2e5d5ccb3ad5015d09f1463cdffbbfee",
+      "object_sha256": "b0a7c353d0464b1e014c1a2f7a6f17cb45257ab2c710f065b0f40c0e813e288d",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/CleanPhysicalArcsTarget-001.json",
+      "receipt_sha256": "a9f5421570e5dc3c1f8cd68fdae19c9a32e3f83912b980812f7c9ec149b05688"
+    },
+    "CleanPhysicalArcsLiteral": {
+      "group": "CleanPhysicalArcs",
+      "proof_commit": "9617f3d114725230b8fc2570bdff69268212beed",
+      "source_commit": "bd7c9c9efaa82371a62776dd74a9adc24009250b",
+      "source_sha256": "5c148629cbba6af854305f86abe6057695a1be2bae45726736391e828e1cea21",
+      "object_sha256": "6ac02d011dfcfdbd5069543fef1cd801055dacf4aabffad3b7912e8b169f94d5",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/CleanPhysicalArcsLiteral-001.json",
+      "receipt_sha256": "00342d6cb4dc499cbe58c379278ffa2f839ef187e45a75b743e79e068b45ad4e"
+    },
+    "OriginalArcInputsTarget": {
+      "group": "OriginalArcInputs",
+      "proof_commit": "0a3212ceb665c270eadd0988d3338c1042dab852",
+      "source_commit": "03d8270d4ad3796a21648f6d0107abd2a84d8be3",
+      "source_sha256": "def1f599372f6812007d8197b55b7178e072755574fe523c958d7c4fbfeb1a93",
+      "object_sha256": "ffadcb38f20177adf2de8370e8b543974a47d25ea9408cad3b683de8f065fc79",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/OriginalArcInputsTarget-001.json",
+      "receipt_sha256": "bbf68bccffdc1288baeb3b395983897e8f40068939759c53ba7d8c3ab3bdf1cf"
+    },
+    "OriginalArcInputsLiteral": {
+      "group": "OriginalArcInputs",
+      "proof_commit": "0a3212ceb665c270eadd0988d3338c1042dab852",
+      "source_commit": "03d8270d4ad3796a21648f6d0107abd2a84d8be3",
+      "source_sha256": "5d08982cb023d40924dca990249b126287c92903de246dc1e9058bba30ec8b51",
+      "object_sha256": "f4829fc75da1531ea96a74e102f1e897e804b4dc373317c9cf8f18a3d3c11388",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs/build/OriginalArcInputsLiteral-001.json",
+      "receipt_sha256": "cf437632457e8e49e97aaa5e89e485ac360b9f5e43445a0d373f34aeda9ae7a2"
+    }
+  },
+  "selected_inherited_receipts": {
+    "OriginalSourceCollarCore": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_c3_transverse_assembly/source/OriginalSourceCollarCore.lean",
+      "source_sha256": "b863ce019b661cad80d56dd9efcc69b2df45fb36c5a7e15149a361d6c2dd9b90",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_c3_transverse_assembly/objects/OriginalSourceCollarCore.olean",
+      "object_sha256": "df84978fa80346a70bb6713f968e9d2428a1d000d47a03dc12f275e01cfb8149",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_c3_transverse_assembly/build/OriginalSourceCollarCore-002.json",
+      "receipt_sha256": "a85e539bca7b408d8f0ebe10bd9b569e95deb4cfc09c8f4957f86d8449363889"
+    },
+    "ActualSelfPairsTarget": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/source/ActualSelfPairsTarget.lean",
+      "source_sha256": "163399229ee659b836b12e521bcd2d53efc2ad75dcba9b0b3992df1abec00d7f",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/objects/ActualSelfPairsTarget.olean",
+      "object_sha256": "ccf2ab3aac9c22bc18590d0df64ecb9d6d35843bb57c080f99467b98c55e87b1",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_immersion_self_pairs/build/ActualSelfPairsTarget-002.json",
+      "receipt_sha256": "3fddd7730789ef36fef53bc06c4d7d0cfb9556aeb720ea4a386347456bc23d9c"
+    }
+  },
+  "legacy_arc_pins": [
+    {
+      "module": "RegularPlanarArcs",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/objects/RegularPlanarArcs.olean",
+      "current_object_sha256": "b6efca7c2ecffd8fcab02e16250be4b6e0268aed216a31541d81b65ddc9dda70",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/RegularPlanarArcs.lean",
+      "source_sha256": "834191303e8dc4cd5dd91ac38b169c0379d1346ea2e4a6acd5ace69927cb5e25",
+      "historical_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/build/RegularPlanarArcs-003.json",
+      "historical_receipt_sha256": "8787719f1b74ec39879f8e01cf41d6539410dcde1dde9112045db769511296d0",
+      "historical_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/build/RegularPlanarArcs-003.log",
+      "historical_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_exit_code": 0,
+      "legacy_limit": "Historical source and successful log match; receipt has no object hash/source snapshot. Current inherited object pinned separately; no retroactive object-binding or independent compiler claim."
+    },
+    {
+      "module": "RegularSphereArcs",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/objects/RegularSphereArcs.olean",
+      "current_object_sha256": "21523424e07ec9bb501f27fc0133cf634efc0d157514787c1b7cbc52c205d4d5",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/RegularSphereArcs.lean",
+      "source_sha256": "bbad527336f7870848f20c9ca9c6494e7f30e725f8909fdadda28530bf7a7107",
+      "historical_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/build/RegularSphereArcs-004.json",
+      "historical_receipt_sha256": "1598a8e24f38293054f1c1eee64c35f545ec94372b164eb677046caf9c94a505",
+      "historical_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/regular_sphere_arcs_takeover/build/RegularSphereArcs-004.log",
+      "historical_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "historical_exit_code": 0,
+      "legacy_limit": "Historical source and successful log match; receipt has no object hash/source snapshot. Current inherited object pinned separately; no retroactive object-binding or independent compiler claim."
+    },
+    {
+      "module": "ComplexFiniteArc",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/objects/ComplexFiniteArc.olean",
+      "current_object_sha256": "f6dc629e230b63d299b960a2defcbaf5592cfc14f85550835d1eca3e7daf2149",
+      "source": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/ComplexFiniteArc.lean",
+      "source_sha256": "499989a11c46fcd9470ef2333e941775e6650c832caa310f6f81c0f0442c7f32",
+      "historical_receipt": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/verification.json",
+      "historical_receipt_sha256": "bb5e900b63fb2d37f29595a03ac85821272a5ac73c618aa4c151ce89a63205b2",
+      "historical_log": "/Users/zeng/Lean4D-worktrees/codex/research/git_codex/whitney_arc_api_hints/ComplexFiniteArc.compile.log",
+      "historical_log_sha256": "cb1bd0a33391d1868b7eafeb51dad256571770db5251f5257727890458c3e433",
+      "historical_exit_code": 0,
+      "legacy_limit": "Historical source and successful log match; receipt has no object hash/source snapshot. Current inherited object pinned separately; no retroactive object-binding or independent compiler claim."
+    }
+  ],
+  "selected_library_pins": {
+    "Lean": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/src/lean/Lean.lean",
+      "source_sha256": "b5c1c5190efdd590cc2e7464acd39b2e926a8ebd816377bf7c5b48dc85e73b28",
+      "first_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean/Lean.olean",
+      "object_sha256": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1",
+      "limit": "Current library source and first object separately pinned. No historical source-to-object receipt or rebuild claimed."
+    },
+    "Mathlib.Analysis.Normed.Module.Convex": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Analysis/Normed/Module/Convex.lean",
+      "source_sha256": "7bd45c305598f241e4983e0627957bfab5767d3d54a13364f880aeefb38998e0",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/dependency_objects/Mathlib/Analysis/Normed/Module/Convex.olean",
+      "object_sha256": "e97a5cabc8abb04104a97710b4b8527cedfe726d6e1ffd6561739719852b5553",
+      "limit": "Current library source and first object separately pinned. No historical source-to-object receipt or rebuild claimed."
+    },
+    "Mathlib.Data.Set.Finite.Basic": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Data/Set/Finite/Basic.lean",
+      "source_sha256": "c0a490fc9e5e764f91b4698fd9a35c96a09308302bc935b9feaaa4a11b1976af",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/dependency_objects/Mathlib/Data/Set/Finite/Basic.olean",
+      "object_sha256": "5c9787f7dbf5e9e9649fbced7804310c5b398d97b4be8b3ff5ed76112a04201e",
+      "limit": "Current library source and first object separately pinned. No historical source-to-object receipt or rebuild claimed."
+    },
+    "Mathlib.Order.Interval.Set.Infinite": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Order/Interval/Set/Infinite.lean",
+      "source_sha256": "bfe2eb0a609bd83712b8712b2ce4fe5f9b6cf925d8ce782e894ad900554a31c4",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/dependency_objects/Mathlib/Order/Interval/Set/Infinite.olean",
+      "object_sha256": "851f790392b5dcc4b03e221f71435ede1c77104d7d5c5059feb583589fae97fc",
+      "limit": "Current library source and first object separately pinned. No historical source-to-object receipt or rebuild claimed."
+    },
+    "Mathlib.Topology.Compactness.Compact": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/stable435/formal/.lake/packages/mathlib/Mathlib/Topology/Compactness/Compact.lean",
+      "source_sha256": "7ef84d960ea9d82555538957ff85cdfefd5e1814f626e95d5477810450c2cfd6",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-2/research/git_codex/actual_native_twist_room/dependency_objects/Mathlib/Topology/Compactness/Compact.olean",
+      "object_sha256": "555846a8feacdf456bd301cf3fa844a3f37bebf9443c2da1d3f99e5e4c9e3f44",
+      "limit": "Current library source and first object separately pinned. No historical source-to-object receipt or rebuild claimed."
+    }
+  },
+  "expected_suppliers_by_stage": {
+    "selected": [
+      [
+        "CleanPhysicalArcsCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.actual_clean_physical_arcs"
+      ],
+      [
+        "BoundedPlanarArcCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.boundedPlanarArcTarget_holds"
+      ],
+      [
+        "BoundedPlanarArcCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.original_ball_bending_window"
+      ],
+      [
+        "FiniteSheetFootCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.actual_finite_sheet_foot"
+      ],
+      [
+        "RegularSphereArcs",
+        "Poincare4D.RegularSphereArcsTakeover.exists_regular_smooth_sphere_arc_avoiding_finset"
+      ],
+      [
+        "RegularPlanarArcs",
+        "Poincare4D.RegularSphereArcsTakeover.contDiff_arc"
+      ],
+      [
+        "RegularPlanarArcs",
+        "Poincare4D.RegularSphereArcsTakeover.deriv_arc_ne_zero"
+      ],
+      [
+        "ComplexFiniteArc",
+        "WhitneyArcHints.arc"
+      ],
+      [
+        "ComplexFiniteArc",
+        "WhitneyArcHints.badParameter"
+      ],
+      [
+        "ComplexFiniteArc",
+        "WhitneyArcHints.bend_eq_bad_of_hit"
+      ],
+      [
+        "Mathlib.Topology.Compactness.Compact",
+        "generalized_tube_lemma"
+      ]
+    ],
+    "original_inputs": [
+      [
+        "OriginalArcInputsCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.originalUnitFootInteriorTarget_holds"
+      ],
+      [
+        "OriginalArcInputsCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.diskSelfPairsSubtypeTarget_holds"
+      ],
+      [
+        "OriginalSourceCollarCore",
+        "Poincare4D.ActualOriginalC3TransverseAssembly.originalSourceCollar_norm"
+      ],
+      [
+        "ActualSelfPairsTarget",
+        "Poincare4D.ActualImmersionSelfPairs.selfPairs"
+      ]
+    ],
+    "literal_only": [
+      [
+        "FiniteSheetFootCore",
+        "Poincare4D.ActualRepairedSphereCleanArcs.actual_finite_sheet_foot_literal"
+      ]
+    ]
+  },
+  "expected_gate_scope_markers": [
+    "ACTUAL_SELECTED_SHEET_CLEAN_ARCS_AND_TWO_ORIGINAL_INPUT_LEAVES",
+    "FULL_ORIGINAL_ARC_FAMILY_WHITNEY_DISKS_FRAMING_DET_AND_FULL_THEOREM_UNPROVED"
+  ],
+  "actual_official_attempt_counts": {
+    "calls": 17,
+    "failed": 4,
+    "guards": 0,
+    "warnings": 3
+  }
+}
