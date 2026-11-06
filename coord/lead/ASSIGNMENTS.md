@@ -1,3 +1,17 @@
+# CURRENT relative original lens detour verified, integrated and pushed
+
+Observed 2026-11-06T22:00:38.390553+00:00. Human direct publication/progress request completed: GitHub main normal non-force push/readback **8fc1d6de486b9a2ee42dcd806bbbfd474a0bfc26**, parentec06022c. Five newly accepted Lean sources plus sanitized report/manifest; earlier checkpoints unchanged. Exact official source/receipt/object/environment/log binding and independent scoped source/export review PASS. No independent Lean recompile, fresh-checkout full build UNVERIFIED. Original full theorem and goal ACTIVE/UNPROVED.
+
+Root relative lens packet COMPLETE/released: C89ba446c218c57a5d572fb4be8b810d28359e952/sourceIeeeef18e62dcb747f866e9ddfd035fb5a778f254. ALL9/private0/generated3/closure87250,10actual suppliers,exact raw1/full literal1;5final zero-warning modules;6actual calls/1retained ordinary failure/0guards. SAME original F/g and H tuple yields actual compact interior source support, joint continuity and beta-smoothness implication, pointwise protected fibres/germs and terminal whole original arc Qt avoidance. Do not redo or call relative lens pasting pending. Full Qt-safe cap finger/new full original witness and finite repetition still open.
+
+Root next exact task CX-ORIGINAL-QT-SAFE-MATCHED-WINDOW-20261107: coord/lead/tasks/CX-ORIGINAL-QT-SAFE-MATCHED-WINDOW-20261107/TASK.md, statusEXACT_REGISTERED_NEXT_RAW_PENDING. Exclusive codex-desk/actual_original_qt_safe_matched_window; actual same-A postcomposition/restriction chart, with explicit compact Q supplied by original consumer. No successful new chart assumption. Next raw is not yet compiled or claimed proved. Separate assembly diagnosis keeps Csrc-versus-oldO and Qt-not-fixed distinctions explicit.
+
+Claude existing author actually ACKed/froze new same-limit spatial EXIT in4dc9ee7a9, review request8abd5fa61. Both raw001s officialexit0, independent source/receipt reviewPASS. Root Core authorization committeda2b9b688c; receipt of this approval still to be observed, not inferred from Git dispatch. Existing host56514 is not alone evidence of Core proof. No restart/duplicate model.
+
+The current engineering estimate remains62.16 versus47.70 on20261025;12.60of14.46pp involve changed-scope rows, so this is not a fixed-scope proof gain. Seven-day subjective completion confidence5%(2-10), no reliable ETA. Full Casson/DET/actual cancellation/SAME-Wproduct remain unclosed. Preserve all historical checkpoints/WIP/counters/aliases/guards; Engine disabled, old queues held. Evidence coord/resumptions/20261105-return2/observations/published-relative-lens-20261106T220038Z.json.
+
+---
+
 # CURRENT signed cap doubles, original protected ambient detour and marked limit disk published
 
 Observed 2026-11-06T21:40:59.279029+00:00. Latest direct-push/progress request fulfilled: normal non-force GitHub main push and readback **ec06022ceeb16110bf8b829e11a507897b193d95**, parent63448fcf. Four completed packets/24 Lean sources (Codex19/Claude5),28 paths. Exact official compiled source/receipt/object/environment/log bindings and independent scoped source/export review PASS. No independent Lean recompile; fresh-checkout whole build UNVERIFIED. Original theorem and goal ACTIVE/UNPROVED. Historical47.70 ->62.16 includes changed scopes contributing12.60/14.46pp; not an invariant14.46pp proof gain. Seven-day subjective5%(2-10), no reliable ETA.
