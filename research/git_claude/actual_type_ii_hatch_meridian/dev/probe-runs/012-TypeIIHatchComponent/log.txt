@@ -1,0 +1,265 @@
+TypeIIHatchComponent.lean:59:40: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIHatchComponent.lean:89:13: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_d2`
+TypeIIHatchComponent.lean:88:90: error: unsolved goals
+h : Bool
+⊢ (15 / 128 + 33 / 4096 < if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) ∧
+    (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 2 * Real.pi - 15 / 128 - 33 / 4096 ∧
+      (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 3 * Real.pi
+TypeIIHatchComponent.lean:97:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+TypeIIHatchComponent.lean:98:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+TypeIIHatchComponent.lean:99:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+TypeIIHatchComponent.lean:106:48: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 1
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+where
+ b := ↑↑w
+ c := ↑(T.width (D + 1))
+ d := ↑(T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+ e := ↑↑((T.children (D + 1)) ↑v₀).snd
+TypeIIHatchComponent.lean:109:27: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 1
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  b ≥ 0
+  b - c ≤ -1
+where
+ b := ↑↑w
+ c := ↑(T.width (D + 1))
+ d := ↑(T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst)
+ e := ↑↑((T.children (D + 1)) ↑v₀).snd
+TypeIIHatchComponent.lean:138:70: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+hk1 : T.kinkCount (D + 1) w = 1
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k ^^ true
+θ₀ : ℝ := if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+σI : ℝ := (θ₀ + 3 * Real.pi - 3 / 4) / 4
+σIII : ℝ := (9 * Real.pi - 3 / 4 - θ₀) / 4
+G : ℝ → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun σ z => hatchMap h (diskUinv (parentSign T D w) (hatchAngle h) ((7 / 32) • conjIf m (↑tubeChart (↑σ, ↑z)).2))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : Real.Angle := hatchAngle h
+hu : u = hatchAngle h
+ha : a = w
+hn : T.kinkCount (D + 1) a = 1
+hkall : ∀ (j : Fin (T.kinkCount (D + 1) a)), j = k
+hk0 : ↑↑k = 0
+hA : childA k = 0
+hC : childC = 7 / 32
+hθlo : 15 / 128 + 33 / 4096 < if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+hθhi : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 2 * Real.pi - 15 / 128 - 33 / 4096
+hθ3 : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 3 * Real.pi
+hθ : -u = ↑θ₀
+hslice :
+  ↑tubeChart '' stageT ∩ {x | x.1 = ↑(if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16)} =
+    ↑tubeChart ''
+        {↑(((if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) + 3 * Real.pi - 3 / 4) / 4)} ×ˢ
+          closedBall 0 2 ∪
+      ↑tubeChart ''
+        {↑((9 * Real.pi - 3 / 4 - if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) / 4)} ×ˢ
+          closedBall 0 2
+hfst :
+  ∀ (σ : ℝ),
+    σ = σI ∨ σ = σIII →
+      ∀ (z : ↑(closedBall 0 2)), ↑tubeChart (↑σ, ↑z) ∈ ↑tubeChart '' stageT ∧ (↑tubeChart (↑σ, ↑z)).1 = ↑θ₀
+z : ↑(closedBall 0 2)
+⊢ conjIf (!T.sign (D + 1) a k) (32 / 7 * diskU s u ↑z) = conjIf m (32 / 7 * diskU s u ↑z)
+TypeIIHatchComponent.lean:173:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (σ', z').1
+in the target expression
+  ↑tubeChart (σ', z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀))
+
+case mp.inl
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+hk1 : T.kinkCount (D + 1) w = 1
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k ^^ true
+θ₀ : ℝ := if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+σI : ℝ := (θ₀ + 3 * Real.pi - 3 / 4) / 4
+σIII : ℝ := (9 * Real.pi - 3 / 4 - θ₀) / 4
+G : ℝ → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun σ z => hatchMap h (diskUinv (parentSign T D w) (hatchAngle h) ((7 / 32) • conjIf m (↑tubeChart (↑σ, ↑z)).2))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : Real.Angle := hatchAngle h
+hu : u = hatchAngle h
+ha : a = w
+hn : T.kinkCount (D + 1) a = 1
+hkall : ∀ (j : Fin (T.kinkCount (D + 1) a)), j = k
+hk0 : ↑↑k = 0
+hA : childA k = 0
+hC : childC = 7 / 32
+hθlo : 15 / 128 + 33 / 4096 < if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+hθhi : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 2 * Real.pi - 15 / 128 - 33 / 4096
+hθ3 : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 3 * Real.pi
+hθ : -u = ↑θ₀
+hslice :
+  ↑tubeChart '' stageT ∩ {x | x.1 = ↑(if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16)} =
+    ↑tubeChart ''
+        {↑(((if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) + 3 * Real.pi - 3 / 4) / 4)} ×ˢ
+          closedBall 0 2 ∪
+      ↑tubeChart ''
+        {↑((9 * Real.pi - 3 / 4 - if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) / 4)} ×ˢ
+          closedBall 0 2
+hfst :
+  ∀ (σ : ℝ),
+    σ = σI ∨ σ = σIII →
+      ∀ (z : ↑(closedBall 0 2)), ↑tubeChart (↑σ, ↑z) ∈ ↑tubeChart '' stageT ∧ (↑tubeChart (↑σ, ↑z)).1 = ↑θ₀
+hiff : ∀ (z : ↑(closedBall 0 2)), hatchMap h ↑z ∈ K ↔ (↑θ₀, conjIf m ((32 / 7) • diskU s u ↑z)) ∈ ↑tubeChart '' stageT
+hsmul : ∀ (X : ℂ), (7 / 32) • (32 / 7) • X = X
+hsmul' : ∀ (X : ℂ), (32 / 7) • (7 / 32) • X = X
+hG :
+  ∀ (σ : ℝ),
+    σ = σI ∨ σ = σIII → ∀ (z : ↑(closedBall 0 2)), ‖diskUinv s u ((7 / 32) • conjIf m (↑tubeChart (↑σ, ↑z)).2)‖ ≤ 2
+z₀ : ℂ
+hz₀ : z₀ ∈ closedBall 0 2
+hp : hatchMap h z₀ ∈ K
+hin : (↑θ₀, conjIf m ((32 / 7) • diskU s u ↑⟨z₀, hz₀⟩)) ∈ ↑tubeChart '' stageT
+hsolve :
+  ∀ (σ : ℝ) (z' : ℂ) (hz' : z' ∈ closedBall 0 2),
+    ↑tubeChart (↑σ, z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀)) → hatchMap h z₀ = G σ ⟨z', hz'⟩
+σ' : Real.Angle
+z' : ℂ
+he : ↑tubeChart (σ', z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀))
+hσ' :
+  (σ', z').1 ∈ {↑(((if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) + 3 * Real.pi - 3 / 4) / 4)}
+hz' : (σ', z').2 ∈ closedBall 0 2
+⊢ hatchMap h z₀ ∈ range (G σI) ∪ range (G σIII)
+TypeIIHatchComponent.lean:175:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (σ', z').1
+in the target expression
+  ↑tubeChart (σ', z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀))
+
+case mp.inr
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+h : Bool
+v₀ : Desc T D w 0
+hk1 : T.kinkCount (D + 1) w = 1
+a : Fin (T.width (D + 1)) := ((T.children (D + 1)) ↑v₀).fst
+k : Fin (T.kinkCount (D + 1) ((T.children (D + 1)) ↑v₀).fst) := ((T.children (D + 1)) ↑v₀).snd
+m : Bool := T.sign (D + 1) a k ^^ true
+θ₀ : ℝ := if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+σI : ℝ := (θ₀ + 3 * Real.pi - 3 / 4) / 4
+σIII : ℝ := (9 * Real.pi - 3 / 4 - θ₀) / 4
+G : ℝ → ↑(closedBall 0 2) → ℝ × ℝ :=
+  fun σ z => hatchMap h (diskUinv (parentSign T D w) (hatchAngle h) ((7 / 32) • conjIf m (↑tubeChart (↑σ, ↑z)).2))
+K : Set (ℝ × ℝ) := descPiece T D w L 0 (h, v₀)
+this✝¹ : CompactSpace ↑(closedBall 0 2)
+this✝ : Nonempty ↑(closedBall 0 2)
+this : ConnectedSpace ↑(closedBall 0 2)
+s : Bool := parentSign T D w
+hs : s = parentSign T D w
+u : Real.Angle := hatchAngle h
+hu : u = hatchAngle h
+ha : a = w
+hn : T.kinkCount (D + 1) a = 1
+hkall : ∀ (j : Fin (T.kinkCount (D + 1) a)), j = k
+hk0 : ↑↑k = 0
+hA : childA k = 0
+hC : childC = 7 / 32
+hθlo : 15 / 128 + 33 / 4096 < if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16
+hθhi : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 2 * Real.pi - 15 / 128 - 33 / 4096
+hθ3 : (if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) < 3 * Real.pi
+hθ : -u = ↑θ₀
+hslice :
+  ↑tubeChart '' stageT ∩ {x | x.1 = ↑(if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16)} =
+    ↑tubeChart ''
+        {↑(((if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) + 3 * Real.pi - 3 / 4) / 4)} ×ˢ
+          closedBall 0 2 ∪
+      ↑tubeChart ''
+        {↑((9 * Real.pi - 3 / 4 - if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) / 4)} ×ˢ
+          closedBall 0 2
+hfst :
+  ∀ (σ : ℝ),
+    σ = σI ∨ σ = σIII →
+      ∀ (z : ↑(closedBall 0 2)), ↑tubeChart (↑σ, ↑z) ∈ ↑tubeChart '' stageT ∧ (↑tubeChart (↑σ, ↑z)).1 = ↑θ₀
+hiff : ∀ (z : ↑(closedBall 0 2)), hatchMap h ↑z ∈ K ↔ (↑θ₀, conjIf m ((32 / 7) • diskU s u ↑z)) ∈ ↑tubeChart '' stageT
+hsmul : ∀ (X : ℂ), (7 / 32) • (32 / 7) • X = X
+hsmul' : ∀ (X : ℂ), (32 / 7) • (7 / 32) • X = X
+hG :
+  ∀ (σ : ℝ),
+    σ = σI ∨ σ = σIII → ∀ (z : ↑(closedBall 0 2)), ‖diskUinv s u ((7 / 32) • conjIf m (↑tubeChart (↑σ, ↑z)).2)‖ ≤ 2
+z₀ : ℂ
+hz₀ : z₀ ∈ closedBall 0 2
+hp : hatchMap h z₀ ∈ K
+hin : (↑θ₀, conjIf m ((32 / 7) • diskU s u ↑⟨z₀, hz₀⟩)) ∈ ↑tubeChart '' stageT
+hsolve :
+  ∀ (σ : ℝ) (z' : ℂ) (hz' : z' ∈ closedBall 0 2),
+    ↑tubeChart (↑σ, z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀)) → hatchMap h z₀ = G σ ⟨z', hz'⟩
+σ' : Real.Angle
+z' : ℂ
+he : ↑tubeChart (σ', z') = (↑θ₀, conjIf m ((32 / 7) • diskU s u z₀))
+hσ' : (σ', z').1 ∈ {↑((9 * Real.pi - 3 / 4 - if h = true then 3 * Real.pi / 2 + 3 / 16 else Real.pi / 2 + 3 / 16) / 4)}
+hz' : (σ', z').2 ∈ closedBall 0 2
+⊢ hatchMap h z₀ ∈ range (G σI) ∪ range (G σIII)
+TypeIIHatchComponent.lean:238:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+TypeIIHatchComponent.lean:242:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+
+exit=1 killed=None peak_rss_kb=3886240 secs=7 run=012-TypeIIHatchComponent

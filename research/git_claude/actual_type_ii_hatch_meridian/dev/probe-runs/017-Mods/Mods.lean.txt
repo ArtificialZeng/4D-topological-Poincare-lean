@@ -1,0 +1,17 @@
+import TypeIIHatchMeridianLiteral
+open Lean Elab Command in
+run_cmd do
+  let env ← getEnv
+  for n in [`Poincare4D.CassonDesignRealization.ArbitraryFinite.innerPhaseExtension,
+      `Poincare4D.ActualTwistedLongitudeFraming.relativeFrame, `Poincare4D.ActualTypeIIOriginalChild.kappa,
+      `Poincare4D.BingShrinking.Whitehead.slice_generic, `Poincare4D.BingShrinking.Whitehead.norm_tubeChart_le,
+      `Poincare4D.BingShrinking.Whitehead.mem_tubeChart_source, `Poincare4D.BingShrinking.Whitehead.cA_eq,
+      `Poincare4D.BingShrinking.Whitehead.spanMap_hatchLow_apply, `Poincare4D.ActualDepthDesign.stdPath_ancestor,
+      `Poincare4D.ActualDepthDesign.injective_stdPath, `Poincare4D.ActualTypeIIStagePlacement.stagePlacement_diskFramedBox,
+      `Poincare4D.ActualTypeIIFirstHeight.heightLift_proj, `Poincare4D.ActualTypeIIFirstHeight.toPair_injective,
+      `Poincare4D.ActualTypeIIDiskFramed.collarNormal_mul_conj, `Poincare4D.ActualDesignOpenCharts.stepChart_toPair,
+      `Poincare4D.ActualDesignOpenCharts.toPair_parameterGauge, `Poincare4D.ActualDesignOpenCharts.clampB_of_le,
+      `Poincare4D.ActualDesignOpenCharts.angleH_apply, `Poincare4D.ActualTypeIIDescendantTrace.descPiece] do
+    match env.getModuleIdxFor? n with
+    | some i => IO.println s!"{n}\t{env.header.moduleNames[i.toNat]!}"
+    | none => IO.println s!"{n}\tMISSING"
