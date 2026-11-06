@@ -1,0 +1,9 @@
+# Actual sphere-safe whole ambient window
+
+Root /root exclusive codex-desk/research/git_codex/actual_native_whitney_piping_sphere_safe_window. Real raw source written now; official Target must compile and freeze with full literal before Core. All old producers immutable. No additional writer.
+
+Exact target nativeWhitneyPipingSphereSafeAmbientWindowTarget retains every existing original sphere-arc input/output and SAME gamma/P-prime/s/h/V/radii/normal-form fields. Original joint-framed family source9a841a99d supplies smooth S/g, finite double images, full original Delta interior/fibre fields, final beta interiority, full cap uniqueness, finite beta-sphere sources and actual no triple. Derive beta(p) outside range S; do not assume the desired sphere-safe result.
+
+Supply SAME selected y/Delta(t0) interiority/whole-original-cap unique fibres and distinctness. Qsafe is SAME shrunken cells union original cap-boundary image union original double images union range S. Prove compactness and actual full trace disjointness, then actual whole arc tube and restricted original chart A=manifoldAmbientWindow A0 Qsafe-complement. Preserve literal A0 forward/inverse maps, exact source/target intersection, full target avoidance, entire original axis and pointwise local germ. t0 is caller-selected within existing exact jet interval; no new successful geometric premise. Consumers are same original matched physical strip, simultaneous source windows and actual compact cap finger clearance.
+
+Existing dependencies sphere arc source6c7a1a65d, whole arc tube2126def01, matched strip92d2bd3d1, simultaneous windowscee1191b1, clearance52ed53310. No redo support/finite ledger or endpoint charts. Official bounded build.py MODULE; final exact raw/literal, owned std3/safety/actual closure and source-binding gate. Original theorem UNPROVED. Entire global beta frame, embedded Whitney/DET/Casson are not asserted.
