@@ -1,0 +1,170 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:21:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:24:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:46:18: error: unsolved goals
+case mk
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd complexLens
+w : (z : ↑complexLens) → DiskNormalQuotient d ↑z
+hw : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology d complexLens] fun z => ⟨z, w z⟩
+hne : ∀ (z : ↑complexLens), w z ≠ 0
+this✝ : FiberBundle ℂ (NormalFiber d complexLens) := normalFiberBundle hd complexLens (diskCharts B)
+τ₀ : Trivialization ℂ TotalSpace.proj := diskTrivialization B
+hτ₀ : τ₀.baseSet = univ
+this : Trivialization.IsLinear ℝ τ₀ := diskTrivialization_linear B
+hBase : ∀ (z : ↑complexLens), z ∈ τ₀.baseSet
+C : (z : ↑complexLens) → DiskNormalQuotient d ↑z ≃L[ℝ] ℂ := fun z => Trivialization.continuousLinearEquivAt ℝ τ₀ z ⋯
+c : ↑complexLens → ℂ := prescribedDiskCoordinate B w
+hc : Continuous c
+hcRead : ∀ (z : ↑complexLens), c z = (C z) (w z)
+hNZ : ∀ (z : ↑complexLens), c z ≠ 0
+M : ↑complexLens → ℂ ≃L[ℝ] ℂ := fun z => ((Units.mulLeftLinearEquiv ℝ ℂ) (Units.mk0 (c z) ⋯)).toContinuousLinearEquiv
+hMul : ∀ (z : ↑complexLens) (u : ℂ), (M z) u = c z * u
+hDiv : ∀ (z : ↑complexLens) (u : ℂ), (M z).symm u = u / c z
+F : (z : ↑complexLens) → ℂ ≃L[ℝ] DiskNormalQuotient d ↑z := fun z => (M z).trans (C z).symm
+proj✝ : ↑complexLens
+snd✝ : NormalFiber d complexLens proj✝
+⊢ ⟨proj✝,
+      (ActualSmoothNormalTrivialization.basisCoordinate
+            (B.basis ((ActualIntegerFramingObstruction.diskInclusion B) proj✝))).symm
+        ((ActualSmoothNormalTrivialization.basisCoordinate
+            (B.basis ((ActualIntegerFramingObstruction.diskInclusion B) proj✝)))
+          snd✝)⟩ =
+    ⟨proj✝, snd✝⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:47:19: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd complexLens
+w : (z : ↑complexLens) → DiskNormalQuotient d ↑z
+hw : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology d complexLens] fun z => ⟨z, w z⟩
+hne : ∀ (z : ↑complexLens), w z ≠ 0
+this✝ : FiberBundle ℂ (NormalFiber d complexLens) := normalFiberBundle hd complexLens (diskCharts B)
+τ₀ : Trivialization ℂ TotalSpace.proj := diskTrivialization B
+hτ₀ : τ₀.baseSet = univ
+this : Trivialization.IsLinear ℝ τ₀ := diskTrivialization_linear B
+hBase : ∀ (z : ↑complexLens), z ∈ τ₀.baseSet
+C : (z : ↑complexLens) → DiskNormalQuotient d ↑z ≃L[ℝ] ℂ := fun z => Trivialization.continuousLinearEquivAt ℝ τ₀ z ⋯
+c : ↑complexLens → ℂ := prescribedDiskCoordinate B w
+hc : Continuous c
+hcRead : ∀ (z : ↑complexLens), c z = (C z) (w z)
+hNZ : ∀ (z : ↑complexLens), c z ≠ 0
+M : ↑complexLens → ℂ ≃L[ℝ] ℂ := fun z => ((Units.mulLeftLinearEquiv ℝ ℂ) (Units.mk0 (c z) ⋯)).toContinuousLinearEquiv
+hMul : ∀ (z : ↑complexLens) (u : ℂ), (M z) u = c z * u
+hDiv : ∀ (z : ↑complexLens) (u : ℂ), (M z).symm u = u / c z
+F : (z : ↑complexLens) → ℂ ≃L[ℝ] DiskNormalQuotient d ↑z := fun z => (M z).trans (C z).symm
+p : ↑complexLens × ℂ
+⊢ (p.1,
+      (ActualSmoothNormalTrivialization.basisCoordinate
+          (B.basis ((ActualIntegerFramingObstruction.diskInclusion B) p.1)))
+        ((ActualSmoothNormalTrivialization.basisCoordinate
+              (B.basis ((ActualIntegerFramingObstruction.diskInclusion B) p.1))).symm
+          p.2)) =
+    p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:55:8: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.596 = ?m.596
+with the goal
+  (fun p => (p.1, p.2 / c p.1)) ((fun p => (p.1, c p.1 * p.2)) p) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.596.2 = ?m.596.2 → ?m.596 = ?m.596
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd complexLens
+w : (z : ↑complexLens) → DiskNormalQuotient d ↑z
+hw : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology d complexLens] fun z => ⟨z, w z⟩
+hne : ∀ (z : ↑complexLens), w z ≠ 0
+this✝ : FiberBundle ℂ (NormalFiber d complexLens) := normalFiberBundle hd complexLens (diskCharts B)
+τ₀ : Trivialization ℂ TotalSpace.proj := diskTrivialization B
+hτ₀ : τ₀.baseSet = univ
+this : Trivialization.IsLinear ℝ τ₀ := diskTrivialization_linear B
+hBase : ∀ (z : ↑complexLens), z ∈ τ₀.baseSet
+C : (z : ↑complexLens) → DiskNormalQuotient d ↑z ≃L[ℝ] ℂ := fun z => Trivialization.continuousLinearEquivAt ℝ τ₀ z ⋯
+c : ↑complexLens → ℂ := prescribedDiskCoordinate B w
+hc : Continuous c
+hcRead : ∀ (z : ↑complexLens), c z = (C z) (w z)
+hNZ : ∀ (z : ↑complexLens), c z ≠ 0
+M : ↑complexLens → ℂ ≃L[ℝ] ℂ := fun z => ((Units.mulLeftLinearEquiv ℝ ℂ) (Units.mk0 (c z) ⋯)).toContinuousLinearEquiv
+hMul : ∀ (z : ↑complexLens) (u : ℂ), (M z) u = c z * u
+hDiv : ∀ (z : ↑complexLens) (u : ℂ), (M z).symm u = u / c z
+F : (z : ↑complexLens) → ℂ ≃L[ℝ] DiskNormalQuotient d ↑z := fun z => (M z).trans (C z).symm
+H₀ : NormalTotal d complexLens ≃ₜ ↑complexLens × ℂ :=
+  { toFun := diskForward B, invFun := diskInverse B, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+p : ↑complexLens × ℂ
+⊢ (fun p => (p.1, p.2 / c p.1)) ((fun p => (p.1, c p.1 * p.2)) p) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_normal_frame/source/NativeWhitneyTwistNormalFrameCore.lean:60:8: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.605 = ?m.605
+with the goal
+  (fun p => (p.1, c p.1 * p.2)) ((fun p => (p.1, p.2 / c p.1)) p) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.605.2 = ?m.605.2 → ?m.605 = ?m.605
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+hd : ContMDiff IPlane JFour ∞ d
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData d hd complexLens
+w : (z : ↑complexLens) → DiskNormalQuotient d ↑z
+hw : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology d complexLens] fun z => ⟨z, w z⟩
+hne : ∀ (z : ↑complexLens), w z ≠ 0
+this✝ : FiberBundle ℂ (NormalFiber d complexLens) := normalFiberBundle hd complexLens (diskCharts B)
+τ₀ : Trivialization ℂ TotalSpace.proj := diskTrivialization B
+hτ₀ : τ₀.baseSet = univ
+this : Trivialization.IsLinear ℝ τ₀ := diskTrivialization_linear B
+hBase : ∀ (z : ↑complexLens), z ∈ τ₀.baseSet
+C : (z : ↑complexLens) → DiskNormalQuotient d ↑z ≃L[ℝ] ℂ := fun z => Trivialization.continuousLinearEquivAt ℝ τ₀ z ⋯
+c : ↑complexLens → ℂ := prescribedDiskCoordinate B w
+hc : Continuous c
+hcRead : ∀ (z : ↑complexLens), c z = (C z) (w z)
+hNZ : ∀ (z : ↑complexLens), c z ≠ 0
+M : ↑complexLens → ℂ ≃L[ℝ] ℂ := fun z => ((Units.mulLeftLinearEquiv ℝ ℂ) (Units.mk0 (c z) ⋯)).toContinuousLinearEquiv
+hMul : ∀ (z : ↑complexLens) (u : ℂ), (M z) u = c z * u
+hDiv : ∀ (z : ↑complexLens) (u : ℂ), (M z).symm u = u / c z
+F : (z : ↑complexLens) → ℂ ≃L[ℝ] DiskNormalQuotient d ↑z := fun z => (M z).trans (C z).symm
+H₀ : NormalTotal d complexLens ≃ₜ ↑complexLens × ℂ :=
+  { toFun := diskForward B, invFun := diskInverse B, left_inv := ⋯, right_inv := ⋯, continuous_toFun := ⋯,
+    continuous_invFun := ⋯ }
+p : ↑complexLens × ℂ
+⊢ (fun p => (p.1, c p.1 * p.2)) ((fun p => (p.1, p.2 / c p.1)) p) = p
+'Poincare4D.ActualNativeWhitneyTwistNormalFrame.continuousWhitneyNormalFrameTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyTwistNormalFrame.nativeWhitneyTwistNormalFrameTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
