@@ -1,0 +1,13 @@
+ActualDepthDesign.actPath : (T : LevelTree) →
+  (d : ℕ) → Vertex T d → ActualSignedRamifiedDesignBridge.Parameters → ActualSignedRamifiedDesignBridge.Parameters
+ActualSignedRamifiedDesignBridge.BoundarySphere : (q : ℕ) →
+  Set (CassonDesignRealization.ArbitraryFinite.CompactHandle q)
+@[reducible] def Poincare4D.ActualSignedRamifiedDesignBridge.BoundarySphere : (q : ℕ) →
+  Set (CassonDesignRealization.ArbitraryFinite.CompactHandle q) :=
+fun q => ActualSignedRamifiedDesignBridge.boundarySet q
+ActualDesignComplement.designFamily : LevelTree →
+  ActualDesignComplement.SupportedFamily ActualSignedRamifiedDesignBridge.Parameters
+    ActualSignedRamifiedDesignBridge.Parameters
+LevelTree.children : (self : LevelTree) →
+  (d : ℕ) → Fin (self.width (d + 1)) ≃ (v : Fin (self.width d)) × Fin (self.kinkCount d v)
+exit=0 run=002-Chk

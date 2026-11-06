@@ -1,0 +1,104 @@
+DesignDecomposition.lean:43:4: warning: Unused tactic linter: `change (F.G D).symm '' F.S D = F.A D` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DesignDecomposition.lean:130:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.path_iff_of_mem`:
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:136:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.mem_endsS_of_path`:
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:153:8: warning: `dite_cond_eq_true` has been deprecated: Use `dite_eq_left_of_eq_true` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲_̲o̲f̲_̲e̲q̲_̲t̲r̲u̲e̲
+DesignDecomposition.lean:157:8: warning: `dite_cond_eq_false` has been deprecated: Use `dite_eq_right_of_eq_false` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵f̵a̵l̵s̵e̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲_̲o̲f̲_̲e̲q̲_̲f̲a̲l̲s̲e̲
+DesignDecomposition.lean:176:53: error: Application type mismatch: The argument
+  hτ
+has type
+  IsTubeData F par tA tS
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  endsA_sub hτ
+DesignDecomposition.lean:220:38: error: Application type mismatch: The argument
+  hτ
+has type
+  IsTubeData F par tA tS
+of sort `Prop` but is expected to have type
+  ℕ
+of sort `Type` in the application
+  endsA_sub hτ
+DesignDecomposition.lean:290:10: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (F.G D) ↑⟨_a, hx⟩ = y
+Error: Application type mismatch: The argument
+  hx
+has type
+  (invFamily F).fwd ⟨y, hy⟩ ∉ F.endsA
+but is expected to have type
+  _a ∈ F.extA
+in the application
+  ⟨_a, hx⟩
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+case neg
+X Y : Type
+inst✝³ : TopologicalSpace X
+inst✝² : TopologicalSpace Y
+F : SupportedFamily X Y
+V : ℕ → Type
+par : (D : ℕ) → V (D + 1) → V D
+tA : (D : ℕ) → V D → Set X
+tS : (D : ℕ) → V D → Set Y
+hτ : IsTubeData F par tA tS
+inst✝¹ : T2Space Y
+inst✝ : T2Space X
+y : Y
+hy : y ∉ F.endsS
+hx : (invFamily F).fwd ⟨y, hy⟩ ∉ F.endsA
+D : ℕ
+hD : ↑⟨y, hy⟩ ∉ F.S D
+hxD : (invFamily F).fwd ⟨y, hy⟩ ∉ F.A D
+h1 : (invFamily F).fwd ⟨y, hy⟩ = ((invFamily F).G D) ↑⟨y, hy⟩
+⊢ (F.G D) ↑⟨(invFamily F).fwd ⟨y, hy⟩, hx⟩ = y
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hy
+  has type
+    y ∉ F.endsS
+  but is expected to have type
+    y ∈ (invFamily F).extA
+  in the application
+    ⟨y, hy⟩
+        8.61 real         2.83 user         4.47 sys
+          3914416128  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              297825  page reclaims
+                3878  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               12043  voluntary context switches
+               56366  involuntary context switches
+         39178252931  instructions retired
+         19263668019  cycles elapsed
+           612534008  peak memory footprint
+exit=1 run=007-DesignDecomposition

@@ -1,0 +1,151 @@
+DesignDecomposition.lean:43:4: warning: Unused tactic linter: `change (F.G D).symm '' F.S D = F.A D` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+DesignDecomposition.lean:119:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.stdTubes_inter_nonempty`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:130:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.path_iff_of_mem`:
+  [T2Space X]
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [T2Space Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:136:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.mem_endsS_of_path`:
+  [T2Space X]
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] [T2Space Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:152:12: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+DesignDecomposition.lean:155:12: warning: `dif_neg` has been deprecated: Use `dite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵n̵e̵g̵d̲i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+DesignDecomposition.lean:166:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignDecomposition.endsA_sub`:
+  hτ
+  [T2Space X]
+  [T2Space Y]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit hτ [T2Space X] [T2Space Y] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignDecomposition.lean:193:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+DesignDecomposition.lean:197:2: warning: Try this: 
+  haveI̵
+
+The goal is a proposition, so `have` is preferred over `haveI`.
+The difference between `have` and `haveI` is that `haveI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+DesignDecomposition.lean:212:25: error: Application type mismatch: The argument
+  hN
+has type
+  ⇑(F.G D) ⁻¹' Ũ ∩ Otherᶜ ∈ 𝓝 x
+but is expected to have type
+  ?m.645 ∈ map (fwdQ hτ) (𝓝 x)
+in the application
+  mem_of_superset hN
+DesignDecomposition.lean:263:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (invFamily F).fwd ⟨F.fwd ⟨x, hx⟩, hy⟩
+in the target expression
+  (invFamily F).fwd ⟨F.fwd ⟨x, hx⟩, hy⟩ = x
+
+case neg
+X Y : Type
+inst✝³ : TopologicalSpace X
+inst✝² : TopologicalSpace Y
+F : SupportedFamily X Y
+V : ℕ → Type
+par : (D : ℕ) → V (D + 1) → V D
+tA : (D : ℕ) → V D → Set X
+tS : (D : ℕ) → V D → Set Y
+hτ : IsTubeData F par tA tS
+inst✝¹ : T2Space X
+inst✝ : T2Space Y
+x : X
+hx : x ∉ F.endsA
+hy : F.fwd ⟨x, hx⟩ ∈ F.extS
+D : ℕ
+hD : ↑⟨x, hx⟩ ∉ F.A D
+⊢ (invFamily F).fwd ⟨F.fwd ⟨x, hx⟩, hy⟩ = x
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hx
+  has type
+    x ∉ F.endsA
+  but is expected to have type
+    x ∈ F.extA
+  in the application
+    ⟨x, hx⟩
+DesignDecomposition.lean:285:34: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (invFamily F).fwd ⟨y, hy⟩
+in the target expression
+  (F.G D) ↑⟨(invFamily F).fwd ⟨y, hy⟩, hx⟩ = y
+
+case neg
+X Y : Type
+inst✝³ : TopologicalSpace X
+inst✝² : TopologicalSpace Y
+F : SupportedFamily X Y
+V : ℕ → Type
+par : (D : ℕ) → V (D + 1) → V D
+tA : (D : ℕ) → V D → Set X
+tS : (D : ℕ) → V D → Set Y
+hτ : IsTubeData F par tA tS
+inst✝¹ : T2Space X
+inst✝ : T2Space Y
+y : Y
+hy : y ∉ F.endsS
+hx : (invFamily F).fwd ⟨y, hy⟩ ∉ F.endsA
+D : ℕ
+hD : ↑⟨y, hy⟩ ∉ F.S D
+hxD : (invFamily F).fwd ⟨y, hy⟩ ∉ F.A D
+⊢ (F.G D) ↑⟨(invFamily F).fwd ⟨y, hy⟩, hx⟩ = y
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    hy
+  has type
+    y ∉ F.endsS
+  but is expected to have type
+    y ∈ (invFamily F).extA
+  in the application
+    ⟨y, hy⟩
+        5.53 real         2.82 user         3.09 sys
+          3910598656  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              301511  page reclaims
+                  36  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                   2  voluntary context switches
+               31270  involuntary context switches
+         36778851768  instructions retired
+         15257919365  cycles elapsed
+           606766816  peak memory footprint
+exit=1 run=006-DesignDecomposition
