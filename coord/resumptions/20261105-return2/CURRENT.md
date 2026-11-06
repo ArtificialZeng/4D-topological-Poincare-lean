@@ -1,3 +1,19 @@
+# CURRENT actual inward jets, uniform middle ribbons and normal germ connector complete; same-corner joins active
+
+Observation 2026-11-06T05:26:33.634147+00:00.
+
+- Ca7c6e9bc2 / I1d58b2671 / V8bd190c2, ALL6/std3/closure30050, 4 accepted zero-warning modules. Uniform positive-width smooth regular embedded middle ribbon on literal original gamma in true tube, exact whole-sheet iff and inward normal read for supplied N.
+- C868bb8b3d / I46218b4f7 / V0fdfebfd, ALL13/std3/closure29632, 4 accepted zero-warning modules. Actual inward nonzero derivatives H(t-s,s) and H(s,t-s) in same native tube for both choices of original corner, exact native and real normal read.
+- C416adb791 / I3a6289184 / V771a1e55, ALL15/std3/closure34249, 4 accepted zero-warning modules. Actual smooth nonzero connecting profile preserving both given varying normal germs on smaller end intervals, not just their center values.
+
+- CX-ACTUAL-NATIVE-WHITNEY-SMOOTH-INWARD-GERM-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 9860). Derive joint smoothness of the true inward normal derivatives from the original corner map and actual middle tube inverse on the actual open overlap; then use connector and ribbon for original collar seams.
+
+Derive smoothness on the true corner-tube overlap; preserve exact endpoint normal germs in the same tubes and glue the original corner maps to the middle ribbons with uniform rank, injectivity, and whole-sheet incidence. Feed the resulting compatible collar into the SAME interior lens filling. Prescribed framing still needs its actual same-witness obstruction argument.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing and global Whitney collar, embedded disk/DET, infinite Casson/controlled shrinking, actual cancellation and SAME-W remain. Engine disabled, external queues held, old checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/whitney-ribbon-jet-connector-complete-20261106T052633Z.json.
+
+---
+
 # CURRENT exact middle-tube inverse and native tangent kernel complete; original Whitney ribbon joins active
 
 Observation 2026-11-06T05:21:54.192033+00:00.
