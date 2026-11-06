@@ -1,0 +1,77 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_upper_middle_smooth_germ/source/NativeWhitneyUpperMiddleSmoothGermCore.lean:57:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  ⟨↑Φ.toPartialEquiv (Δ s, 0), v s⟩ =
+    ⟨↑Φ.toPartialEquiv (Δ s, 0), (mfderiv% ↑Φ.toPartialEquiv (Δ s, 0)) (σ • (0, Complex.I * ν s))⟩
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+R : ℝ
+Δ ν : ℝ → ℂ
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u σ : ℝ
+hν : ContDiff ℝ ∞ ν
+hβRead : ∀ t ∈ Ioo l u, β (signedSpliceSource true t) = g (Δ t)
+v : ℝ → VFour := fun t => σ • (mfderiv% ↑Φ.toPartialEquiv (Δ t, 0)) (0, Complex.I * ν t)
+t : ℝ
+ht : t ∈ Ioo l u
+hρ : 0 < ρ
+left✝⁴ : IsOpen W
+hSource : Φ.source = W ×ˢ ball 0 ρ
+left✝³ : Φ.target ⊆ U
+left✝² : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ g '' closedBall 0 R ↔ z.2 = 0
+hΔSmooth : ContDiffOn ℝ ∞ Δ (Ioo l u)
+left✝¹ : InjOn Δ (Ioo l u)
+left✝ : ∀ t ∈ Ioo l u, (fderiv ℝ Δ t) 1 ≠ 0
+hAxis :
+  ∀ t ∈ Ioo l u,
+    Δ t ∈ W ∧
+      ↑Φ.toPartialEquiv (Δ t, 0) = (g ∘ Δ) t ∧
+        ↑Φ.symm.toPartialEquiv ((g ∘ Δ) t) = (Δ t, 0) ∧
+          g (Δ t) = (g ∘ Δ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (g '' closedBall 0 R) g W (Δ t) Φ
+hBaseGerm : (fun s => β (signedSpliceSource true s)) =ᶠ[𝓝 t] fun s => ↑Φ.toPartialEquiv (Δ s, 0)
+velocity : ℝ → ℂ := fun s => σ • (Complex.I * ν s)
+hVel₀ : ContDiffAt ℝ ∞ (fun s => Complex.I * ν s) t
+hVel : ContDiffAt ℝ ∞ velocity t
+hΔ : ContDiffAt ℝ ∞ Δ t
+hZero : ContDiffAt ℝ ∞ (fun x => 0) t
+first : ℝ → TangentBundle IPlane ℂ := fun s => ⟨Δ s, 0⟩
+second : ℝ → TangentBundle IPlane ℂ := fun s => ⟨0, velocity s⟩
+hFirst : ContMDiffAt 𝓘(ℝ, ℝ) IPlane.tangent ∞ first t
+hSecond : ContMDiffAt 𝓘(ℝ, ℝ) IPlane.tangent ∞ second t
+inp : ℝ → TangentBundle TubeModel (ℂ × ℂ) := fun s => ⟨(Δ s, 0), (0, velocity s)⟩
+hInput : ContMDiffAt 𝓘(ℝ, ℝ) TubeModel.tangent ∞ inp t
+hMem : (inp t).proj ∈ Φ.source
+hΦ : ContMDiffAt TubeModel JFour ∞ (↑Φ.toPartialEquiv) (inp t).proj
+hTangent : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (tangentMap TubeModel JFour ↑Φ.toPartialEquiv ∘ inp) t
+s : ℝ
+hs : β (signedSpliceSource true s) = ↑Φ.toPartialEquiv (Δ s, 0)
+hDirection : (0, velocity s) = σ • (0, Complex.I * ν s)
+⊢ ⟨↑Φ.toPartialEquiv (Δ s, 0), v s⟩ =
+    ⟨↑Φ.toPartialEquiv (Δ s, 0), (mfderiv% ↑Φ.toPartialEquiv (Δ s, 0)) (σ • (0, Complex.I * ν s))⟩
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v s
+  has type
+    VFour
+  but is expected to have type
+    TangentSpace JFour (↑Φ.toPartialEquiv (Δ s, 0))
+  in the application
+    ⟨↑Φ.toPartialEquiv (Δ s, 0), v s⟩
+'Poincare4D.ActualNativeWhitneyUpperMiddleSmoothGerm.nativeWhitneyUpperMiddleSmoothGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyUpperMiddleSmoothGerm.nativeWhitneyProtectedUpperMiddleSmoothGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
