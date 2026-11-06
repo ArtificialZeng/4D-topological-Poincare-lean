@@ -1,0 +1,233 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:43:46: error: Application type mismatch: The argument
+  hMul
+has type
+  p.2 * (1 - (p.1 + p.2)) < (p.1 + p.2) * (1 - (p.1 + p.2))
+but is expected to have type
+  (1 - (p.1 + p.2)) * ?m.358 < (1 - (p.1 + p.2)) * ?m.359
+in the application
+  (mul_lt_mul_iff_right₀ hScale).mp hMul
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:64:40: error: linarith failed to find a contradiction
+case false
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+a : ℝ
+haPos : 0 < a
+G : OriginalPairCornerData S g R D.Γ D.Δ false
+ha : a ∈ ball 0 G.radius
+H : Plane → X := originalPairCornerMap S g D.Γ D.Δ false G.chart
+t : ℝ := seamTime false a
+t₀ : ℝ := seamTime false 0
+ha' : -G.radius < a ∧ a < G.radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:64:40: error: linarith failed to find a contradiction
+case true
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+a : ℝ
+haPos : 0 < a
+G : OriginalPairCornerData S g R D.Γ D.Δ true
+ha : a ∈ ball 0 G.radius
+H : Plane → X := originalPairCornerMap S g D.Γ D.Δ true G.chart
+t : ℝ := seamTime true a
+t₀ : ℝ := seamTime true 0
+ha' : -G.radius < a ∧ a < G.radius
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:68:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [t₀, seamTime, D.capZero]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:69:6: warning: `simp` already closes the goal
+
+Hint: Use `simp` instead of `simpa`:
+  [apply] simp [t₀, seamTime, D.capOne]
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:117:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (nativeStripCoords side ∘ seamToStrip rev) (t, 0)
+in the target expression
+  M (t, 0) ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+rev side : Bool
+G : OriginalPairCornerData S g R D.Γ D.Δ rev
+hG : EndpointCornerDiskGerm G D.β side D.η
+t : ℝ
+ht : t ∈ originalPureEndpointBranch rev D.η
+M : Plane → ℝ × ℝ := nativeStripCoords side ∘ seamToStrip rev
+H : Plane → X := originalPairCornerMap S g D.Γ D.Δ rev G.chart
+_hTime : seamTime rev t ∈ Ico 0 (8 * D.η)
+hScale : 0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t
+hSquare :
+  (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+hM :
+  (nativeStripCoords side ∘ seamToStrip rev) (t, 0) =
+    (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t
+_hCorner :
+  (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side (t, 0)) =
+    (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t
+hEq :
+  D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)]
+    originalPairCornerMap S g D.Γ D.Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev
+right✝ :
+  D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) =
+      originalPairCornerMap S g D.Γ D.Δ rev G.chart
+        ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) ∧
+    (originalPairCornerMap S g D.Γ D.Δ rev G.chart
+          ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) =
+        if side = true then g (D.Δ t) else S (D.Γ t)) ∧
+      Bijective ⇑(mfderiv% (nativeStripCoords side ∘ seamToStrip rev) (t, 0)) ∧
+        Surjective ⇑(mfderiv% (⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∧
+          mfderiv% (D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0) =
+              mfderiv% (originalPairCornerMap S g D.Γ D.Δ rev G.chart)
+                  ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) ∘SL
+                mfderiv% (nativeStripCoords side ∘ seamToStrip rev) (t, 0) ∧
+            (↑(mfderiv% D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+                (↑(mfderiv% (originalPairCornerMap S g D.Γ D.Δ rev G.chart)
+                      ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t))).range ∧
+              (↑(mfderiv% D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range.mkQ
+                  (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G
+                    ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t)) ≠
+                0
+hRoom :
+  have W := ball 0 G.radius ×ˢ ball 0 G.radius;
+  have U := seamRoom rev side G.radius;
+  IsOpen U ∧
+    (∀ (p : Plane),
+        p ∈ U ↔
+          0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev p.1 ∧
+            seamEdgeChart side p ∈ seamCornerSource rev '' W) ∧
+      (∀ p ∈ U, seamCornerSource rev (nativeStripCoords side (seamToStrip rev p)) = seamEdgeChart side p) ∧
+        (∀ p ∈ U,
+            (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side p) =
+              nativeStripCoords side (seamToStrip rev p)) ∧
+          ∀ (t : ℝ),
+            (t, 0) ∈ U →
+              (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side (t, 0)) =
+                if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+⊢ M (t, 0) ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:123:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  seamCornerSource rev (nativeStripCoords side (seamToStrip rev q))
+in the target expression
+  seamCornerSource rev (M q) ∈ interior lens
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+rev side : Bool
+G : OriginalPairCornerData S g R D.Γ D.Δ rev
+hG : EndpointCornerDiskGerm G D.β side D.η
+t : ℝ
+ht : t ∈ originalPureEndpointBranch rev D.η
+M : Plane → ℝ × ℝ := nativeStripCoords side ∘ seamToStrip rev
+H : Plane → X := originalPairCornerMap S g D.Γ D.Δ rev G.chart
+_hTime : seamTime rev t ∈ Ico 0 (8 * D.η)
+hScale : 0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t
+hSquare :
+  (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+hM :
+  (nativeStripCoords side ∘ seamToStrip rev) (t, 0) =
+    (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t
+_hCorner :
+  (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side (t, 0)) =
+    (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t
+hEq :
+  D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)]
+    originalPairCornerMap S g D.Γ D.Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev
+right✝ :
+  D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) =
+      originalPairCornerMap S g D.Γ D.Δ rev G.chart
+        ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) ∧
+    (originalPairCornerMap S g D.Γ D.Δ rev G.chart
+          ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) =
+        if side = true then g (D.Δ t) else S (D.Γ t)) ∧
+      Bijective ⇑(mfderiv% (nativeStripCoords side ∘ seamToStrip rev) (t, 0)) ∧
+        Surjective ⇑(mfderiv% (⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∧
+          mfderiv% (D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0) =
+              mfderiv% (originalPairCornerMap S g D.Γ D.Δ rev G.chart)
+                  ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t) ∘SL
+                mfderiv% (nativeStripCoords side ∘ seamToStrip rev) (t, 0) ∧
+            (↑(mfderiv% D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+                (↑(mfderiv% (originalPairCornerMap S g D.Γ D.Δ rev G.chart)
+                      ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t))).range ∧
+              (↑(mfderiv% D.β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range.mkQ
+                  (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G
+                    ((fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t)) ≠
+                0
+hRoom :
+  have W := ball 0 G.radius ×ˢ ball 0 G.radius;
+  have U := seamRoom rev side G.radius;
+  IsOpen U ∧
+    (∀ (p : Plane),
+        p ∈ U ↔
+          0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev p.1 ∧
+            seamEdgeChart side p ∈ seamCornerSource rev '' W) ∧
+      (∀ p ∈ U, seamCornerSource rev (nativeStripCoords side (seamToStrip rev p)) = seamEdgeChart side p) ∧
+        (∀ p ∈ U,
+            (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side p) =
+              nativeStripCoords side (seamToStrip rev p)) ∧
+          ∀ (t : ℝ),
+            (t, 0) ∈ U →
+              (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side (t, 0)) =
+                if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+hCenter : (t, 0) ∈ seamRoom rev side G.radius
+q : Plane
+hq : q ∈ seamRoom rev side G.radius
+heq :
+  (D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) q =
+    (originalPairCornerMap S g D.Γ D.Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev) q
+hInterior : seamEdgeChart side q ∈ interior lens
+hCap : D.β (planeCoordinates.symm (seamEdgeChart side q)) ∈ g '' closedBall 0 R
+hp : M q ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+⊢ seamCornerSource rev (M q) ∈ interior lens
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCorner.lean:127:54: error: invalid `▸` notation, expected result type of cast is 
+  H (M q) ∈ g '' closedBall 0 R
+however, the equality 
+  heq
+of type 
+  (D.β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) q =
+    (originalPairCornerMap S g D.Γ D.Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev) q
+does not contain the expected result type on either the left or the right hand side
+'Poincare4D.ActualNativeWhitneyCapRelativeSupport.original_corner_cap_avoidance' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

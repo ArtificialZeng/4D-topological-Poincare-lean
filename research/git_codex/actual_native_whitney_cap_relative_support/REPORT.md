@@ -1,0 +1,13 @@
+# Actual compact support of corrected Whitney disk intersections with the original cap
+
+`Poincare4D.ActualNativeWhitneyCapRelativeSupport.nativeWhitneyCapRelativeSupportTarget_holds` gives one open neighborhood `U` of the entire original frontier. At every interior lens point in `U`, the original disk and its literal corrected disk both avoid `g '' closedBall 0 R`. The residual `complexLens \ U` is compact, is contained in the lens interior, and contains every corrected interior cap incidence.
+
+The original corner axes and coordinate formulas give avoidance near each corner branch. A vanishing first-branch normal coordinate would equate the sphere-edge image with the vertex in the original chart, contradicting the retained disk's full frontier fiber law. The lower middle tube excludes the whole cap. The upper middle strip meets the cap only at its zero inward coordinate. The actual twist avoids the cap on its own domain and equals the original disk off its support.
+
+The four explicit `EndpointCornerDiskGerm` premises are available on the same selected `D` from `nativeWhitneySignedSmoothSpliceFromPairTarget_holds` at integration `a8d3b5f05a6f4064d3c40630078ba9ed97b9823f`. This corrects the supplier name in the historical proposal. The blends-only result supplies the original blend certificates. With the four endpoint germs retained, `nativeWhitneyTwistSphereReadRetainedTarget_holds` chooses the corrected disk once for both this cap support and the added-hit geometry. The bare `D` result forgets the four corner certificates.
+
+This compact support is the input for relative mixed general position. The actual mixed transverse perturbation, finite mixed ledger and the Casson piping move remain separate proof obligations.
+
+Official Lean 4.35 accepted Target001, Literal001, Corner002, Core003 and Audit003 with zero warnings. The final audit checked 10 owned declarations, including 3 private and 5 generated declarations, plus a 36,292-declaration dependency closure and 9 exact supplier declarations. It checked the literal raw target and permitted only propext, Classical.choice and Quot.sound. The source binder matched the accepted source, object and log bytes and the original raw Git pins.
+
+Audit001 reached the unchanged 240-second bound. Audit002 exposed an inherited Lean runtime constructor override in an experimental broader implementation walk. Audit003 uses the repository's ordinary syntactic dependency closure and standard runtime allowlist, plus exact per-owned axiom checks, with direct enumeration of the imported kernel module declaration arrays. All attempts remain preserved. The mathematical proof bytes were unchanged after Core003.
