@@ -1,0 +1,158 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_exit_source_germ/source/NativePipingExitSourceGermCore.lean:190:46: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_exit_source_germ/source/NativePipingExitSourceGermCore.lean:181:4: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (TangentSpace JFour (g y)) ((mfderiv% (f₁ ∘ Rℂ) 0) 1) (B (↑c * w))
+but is expected to have type
+  @Eq (TangentSpace JFour (f₁ (Rℂ 0))) ((mfderiv% (f₁ ∘ Rℂ) 0) 1) (B (↑c * w))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_exit_source_germ/source/NativePipingExitSourceGermCore.lean:190:24: error: Function expected at
+  EventuallyEq.mfderiv_eq hSharedQ
+but this term has type
+  mfderiv% (f₁ ∘ Rℂ) 0 = ↑(tangentSpaceCast ?m.3465 ((βs ∘ Q) 0) ((f₁ ∘ Rℂ) 0)) ∘SL mfderiv% (βs ∘ Q) 0
+
+Note: Expected a function because this term is being applied to the argument
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_exit_source_germ/source/NativePipingExitSourceGermCore.lean:29:85: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+β : ℂ → X
+O : Set ℂ
+hSupport : closure O ⊆ interior complexLens
+hOff : EqOn β (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure O)ᶜ
+hβ : ContMDiff IPlane JFour ∞ β
+γ : ℝ → ℂ
+t₀ c : ℝ
+σMap : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+_hγ₁ : γ 1 = planeCoordinates.symm (upper t₀)
+hc : c ≠ 0
+hσ : ContDiff ℝ ∞ ↑σMap.toPartialEquiv
+hAxis : ∀ (t : ℝ), ↑σMap.toPartialEquiv ↑t = γ t
+hVertical :
+  (fun u => ↑σMap.toPartialEquiv (1 + ↑u * Complex.I)) =ᶠ[𝓝 0] fun u => planeCoordinates.symm (upper (t₀ + c * u))
+hNormal : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) ((mfderiv% (β ∘ γ) 1) 1)).2 ≠ 0
+U : Set ℂ
+hU : IsOpen U
+hyU : D.Δ t₀ ∈ U
+y : ℂ := D.Δ t₀
+n : ℂ := Complex.I * deriv D.Δ t₀
+ψ : ℂ → ℂ := fun z => D.Δ (t₀ + c * z.re) + z.im • n
+f₁ : ℂ → X := g ∘ ψ
+βs : ℂ → X := β ∘ ↑σMap.toPartialEquiv
+hTimeStrip : t₀ ∈ Ioo (D.η / 2) (1 - D.η / 2)
+hTime : t₀ ∈ Ioo 0 1
+hMiddle : t₀ ∈ Ioo D.l D.u
+left✝¹⁰ : 0 < D.ρD
+left✝⁹ : IsOpen D.WD
+left✝⁸ : D.ΦD.source = D.WD ×ˢ Metric.ball 0 D.ρD
+left✝⁷ : D.ΦD.target ⊆ D.UD
+left✝⁶ : ∀ z ∈ D.ΦD.source, ↑D.ΦD.toPartialEquiv z ∈ g '' Metric.closedBall 0 R ↔ z.2 = 0
+hDelta : ContDiffOn ℝ ∞ D.Δ (Ioo D.l D.u)
+left✝⁵ : InjOn D.Δ (Ioo D.l D.u)
+hDeltaRegular : ∀ t ∈ Ioo D.l D.u, (fderiv ℝ D.Δ t) 1 ≠ 0
+hChart :
+  ∀ t ∈ Ioo D.l D.u,
+    D.Δ t ∈ D.WD ∧
+      ↑D.ΦD.toPartialEquiv (D.Δ t, 0) = (g ∘ D.Δ) t ∧
+        ↑D.ΦD.symm.toPartialEquiv ((g ∘ D.Δ) t) = (D.Δ t, 0) ∧
+          g (D.Δ t) = (g ∘ D.Δ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (g '' Metric.closedBall 0 R) g D.WD (D.Δ t) D.ΦD
+left✝⁴ : D.Δ t₀ ∈ D.WD
+left✝³ : ↑D.ΦD.toPartialEquiv (D.Δ t₀, 0) = (g ∘ D.Δ) t₀
+left✝² : ↑D.ΦD.symm.toPartialEquiv ((g ∘ D.Δ) t₀) = (D.Δ t₀, 0)
+left✝¹ : g (D.Δ t₀) = (g ∘ D.Δ) t₀
+hWD : IsOpen D.WD
+hg : ContMDiff IPlane JFour ∞ g
+left✝ : MapsTo g D.WD (g '' Metric.closedBall 0 R)
+hyWD : D.Δ t₀ ∈ D.WD
+hgy : g (D.Δ t₀) ∈ D.ΦD.target
+hKernel :
+  ∀ (v : TangentSpace JFour (g (D.Δ t₀))),
+    ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (g (D.Δ t₀))) v).2 = 0 ↔ v ∈ (↑(mfderiv% g (D.Δ t₀))).range
+w : ℂ := deriv D.Δ t₀
+hw : w ≠ 0
+l : ℂ →L[ℝ] ℝ := c • Complex.reCLM
+s : ℂ → ℝ := fun z => t₀ + l z
+U₀ : Set ℂ := s ⁻¹' Ioo D.l D.u
+hs : ContDiff ℝ ∞ s
+hU₀ : IsOpen U₀
+hs₀ : s 0 = t₀
+hU₀₀ : 0 ∈ U₀
+hψ₀ : ψ 0 = y
+V : Set ℂ := U₀ ∩ ψ ⁻¹' (D.WD ∩ U)
+N : ℂ →L[ℝ] ℂ := Complex.imCLM.smulRight n
+hψU : ContDiffOn ℝ ∞ ψ U₀
+hV : IsOpen V
+hV₀ : 0 ∈ V
+hsDer : HasFDerivAt s l 0
+hDeltaAt : ContDiffAt ℝ ∞ D.Δ t₀
+hDeltaDer : HasDerivAt D.Δ w (s 0)
+J : ℂ →L[ℝ] ℂ := (ContinuousLinearMap.id ℝ ℝ).smulRight w ∘SL l + N
+hψDer : HasFDerivAt ψ J 0
+hJApply : ∀ (z : ℂ), J z = (c * z.re) • w + z.im • (Complex.I * w)
+hJInj : Injective ⇑J
+Jₑ : ℂ ≃L[ℝ] ℂ := ((↑J).linearEquivOfInjective hJInj ⋯).toContinuousLinearEquiv
+P : OpenPartialHomeomorph ℂ ℂ
+hP₀ : 0 ∈ P.source
+hPSub : P.source ⊆ U₀ ∩ ψ ⁻¹' (D.WD ∩ U)
+hPSmooth : ContDiffOn ℝ ∞ (↑P) P.source
+hPInvSmooth : ContDiffOn ℝ ∞ (↑P.symm) P.target
+hPRead : ∀ (x : ℂ), ↑P x = ψ x
+Ψ : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞ :=
+  let __PartialEquiv := P.toPartialEquiv;
+  { toPartialEquiv := __PartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+hΨ₀ : ↑Ψ.toPartialEquiv 0 = y
+hTarget : Ψ.target ⊆ D.WD ∩ U
+hfOn : ContMDiffOn IPlane JFour ∞ f₁ Ψ.source
+hShared : (fun u => f₁ ↑u) =ᶠ[𝓝 0] fun u => βs (1 + ↑u * Complex.I)
+hSame : f₁ 0 = βs 1
+hAxis₁ : ↑σMap.toPartialEquiv 1 = γ 1
+hCenter : g y = β (γ 1)
+hβs : ContMDiff IPlane JFour ∞ βs
+A : TangentSpace IPlane 1 →L[ℝ] TangentSpace JFour (βs 1) := mfderiv% βs 1
+B : TangentSpace IPlane y →L[ℝ] TangentSpace JFour (g y) := mfderiv% g y
+hψMF : mfderiv% ψ 0 = J
+hfMF : mfderiv% f₁ 0 = B ∘SL J
+Rℂ : ℝ → ℂ := fun u => ↑u
+hRDer : ∀ (u : ℝ), HasFDerivAt Rℂ Complex.ofRealCLM u
+hRJet : ∀ (u : ℝ), (mfderiv% Rℂ u) 1 = 1
+hAxisMap : βs ∘ Rℂ = β ∘ γ
+hAReal : (mfderiv% (β ∘ γ) 1) 1 = A 1
+V₁ : ℝ →L[ℝ] ℂ := (ContinuousLinearMap.id ℝ ℝ).smulRight Complex.I
+Q : ℝ → ℂ := fun u => 1 + V₁ u
+hQEq : ∀ (u : ℝ), Q u = 1 + ↑u * Complex.I
+hQ₀ : Q 0 = 1
+hQDer : HasFDerivAt Q V₁ 0
+hQJet : (mfderiv% Q 0) 1 = Complex.I
+hSharedQ : f₁ ∘ Rℂ =ᶠ[𝓝 0] βs ∘ Q
+hFAt : MDiffAt f₁ 0
+hRZero : Rℂ 0 = 0
+hFReal : (mfderiv% (f₁ ∘ Rℂ) 0) 1 = B (c • w)
+hBImag : (mfderiv% (βs ∘ Q) 0) 1 = A Complex.I
+hSharedJet : (mfderiv% (f₁ ∘ Rℂ) 0) 1 = (mfderiv% (βs ∘ Q) 0) 1
+⊢ ∃ Ψ,
+    0 ∈ Ψ.source ∧
+      ↑Ψ.toPartialEquiv 0 = y ∧
+        ↑Ψ.symm.toPartialEquiv y = 0 ∧
+          Ψ.target ⊆ D.WD ∩ U ∧
+            EqOn (↑Ψ.toPartialEquiv) ψ Ψ.source ∧
+              ContMDiffOn IPlane JFour ∞ f₁ Ψ.source ∧
+                (∀ x ∈ Ψ.target, f₁ (↑Ψ.symm.toPartialEquiv x) = g x) ∧
+                  f₁ 0 = βs 1 ∧
+                    (∀ᶠ (u : ℝ) in 𝓝 0, f₁ ↑u = βs (1 + ↑u * Complex.I)) ∧
+                      (mfderiv% f₁ 0) Complex.I ∉ (↑(mfderiv% βs 1)).range
+'Poincare4D.ActualNativePipingExitSourceGerm.nativePipingExitSourceGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
