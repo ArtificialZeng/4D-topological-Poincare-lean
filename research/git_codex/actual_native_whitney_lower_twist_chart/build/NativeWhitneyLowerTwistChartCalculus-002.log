@@ -1,0 +1,27 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:79:4: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑lowerTwistSide • (fun x => Complex.I * (fderiv ℝ γ x) 1) ∘ ⇑lowerTwistTime)
+    (lowerTwistSide.smulRight (Complex.I * (fderiv ℝ γ t) 1)) z
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => lowerTwistSide q • V (lowerTwistTime q))
+    (lowerTwistSide.smulRight (V t)) z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:83:4: error: Type mismatch: After simplification, term
+  hw
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑lowerTwistExtra • (fun x => Complex.I * ν x) ∘ ⇑lowerTwistTime) (lowerTwistExtra.smulRight (Complex.I * ν t)) z
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => lowerTwistExtra q • W (lowerTwistTime q))
+    (lowerTwistExtra.smulRight (W t)) z

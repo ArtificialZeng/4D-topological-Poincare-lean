@@ -1,0 +1,55 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:54:63: error: Application type mismatch: The argument
+  h
+has type
+  x✝ ∈ ⇑lowerTwistTS ⁻¹' D
+but is expected to have type
+  ↑(ContinuousLinearMap.fst ℝ Plane Plane) x✝ ∈ D
+in the application
+  hDJ h
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:79:4: error: Type mismatch: After simplification, term
+  hv
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑lowerTwistSide • (fun x => Complex.I * (fderiv ℝ γ x) 1) ∘ ⇑lowerTwistTime)
+    (lowerTwistSide.smulRight (((fun x => Complex.I * (fderiv ℝ γ x) 1) ∘ ⇑lowerTwistTime) z)) z
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => lowerTwistSide q • V (lowerTwistTime q))
+    (lowerTwistSide.smulRight (V t)) z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:82:4: error: Type mismatch: After simplification, term
+  hw
+ has type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup.toAddCommGroup
+    Prod.normedSpace.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ℂ
+    Complex.instNormedAddCommGroup.toAddCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (⇑lowerTwistExtra • (fun x => Complex.I * ν x) ∘ ⇑lowerTwistTime)
+    (lowerTwistExtra.smulRight (((fun x => Complex.I * ν x) ∘ ⇑lowerTwistTime) z)) z
+but is expected to have type
+  @HasFDerivAt ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.instAddCommGroup Prod.instModule
+    instTopologicalSpaceProd ℂ Complex.addCommGroup instInnerProductSpaceRealComplex.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (fun q => lowerTwistExtra q • W (lowerTwistTime q))
+    (lowerTwistExtra.smulRight (W t)) z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:168:25: error: Application type mismatch: The argument
+  HasFDerivAt.comp z (ContinuousLinearMap.hasFDerivAt B)
+    (HasFDerivAt.comp z ?m.371 (ContinuousLinearMap.hasFDerivAt lowerTwistInsertSide))
+has type
+  HasFDerivAt (⇑B ∘ ?m.369 ∘ ⇑lowerTwistInsertSide) (B ∘SL ?m.370 ∘SL lowerTwistInsertSide) z
+but is expected to have type
+  HasFDerivAt (fun x => (G (lowerTwistInsertSide x)).2)
+    (B ∘SL fderiv ℝ G (lowerTwistBaseline t 0) ∘SL lowerTwistInsertSide) z
+in the application
+  HasFDerivAt.prodMk (ContinuousLinearMap.hasFDerivAt A)
+    (HasFDerivAt.comp z (ContinuousLinearMap.hasFDerivAt B)
+      (HasFDerivAt.comp z ?m.371 (ContinuousLinearMap.hasFDerivAt lowerTwistInsertSide)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCalculus.lean:188:14: warning: This simp argument is unused:
+  LowerTwistNormalSource
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Module.finrank_prod, Complex.finrank_real_complex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
