@@ -1,0 +1,3 @@
+# Actual Whitney middle quotient line and explicit nonzero normal lift
+
+Use the same actual tube and existing exact sheet kernel at a physical axis point. The rank-two Whitney edge and its actual inward/longitudinal derivative columns identify the geometric boundary tangent intersection and prove rank one of the actual sheet image in the disk quotient. Compute the actual tube derivative's quarter-turn lift, and prove its normal read and nonzero class by the real inverse derivative and Complex.I times the nonzero normal jet. No global tube, prescribed boundary extension or framing zero. Exclusive /root/retained_whitney_lens_filling.
