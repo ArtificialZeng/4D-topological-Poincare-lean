@@ -1,0 +1,25 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:79:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (↑(diskTrivialization B')
+        ⟨zOld t,
+          Submodule.Quotient.mk
+            ({ toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯, right_inv := ⋯,
+                continuous_toFun := ⋯, continuous_invFun := ⋯ }
+              ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistFitLinear w)))⟩).2 =
+    (L lowerTwistSignAnchor) ((multiReading 0 (0, 0)) w)
+but is expected to have type
+  (↑(diskTrivialization B')
+        ⟨zOld t,
+          Submodule.Quotient.mk
+            (δ •
+              { toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯, right_inv := ⋯,
+                  continuous_toFun := ⋯, continuous_invFun := ⋯ }
+                ({ toFun := fun v => v, map_add' := ⋯, map_smul' := ⋯, invFun := fun v => v, left_inv := ⋯,
+                    right_inv := ⋯, continuous_toFun := ⋯, continuous_invFun := ⋯ }
+                  ((mfderiv% ↑Ψ.toPartialEquiv x) (lowerTwistFitLinear w))))⟩).2 =
+    (L lowerTwistSignAnchor) ((multiReading 0 (0, 0)) w)
+'Poincare4D.ActualNativeWhitneyTwistCommonSign.nativeWhitneyTwistCommonSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

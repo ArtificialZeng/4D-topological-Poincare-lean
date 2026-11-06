@@ -1,0 +1,84 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistOldAxisSignCore.lean:53:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (if _a then 1 else -1) = if 0 < d s then 1 else -1
+Error: Application type mismatch: The argument
+  Real.decidableLT 0 (d t)
+has type
+  Decidable (0 < d t)
+but is expected to have type
+  Decidable _a
+in the application
+  @ite ℤ _a (Real.decidableLT 0 (d t))
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+r : ℝ
+A : ↑(ball (1 / 2) r) → ℂ ≃L[ℝ] ℂ
+hA : Continuous fun p => (A p.1) p.2
+d : ↑(ball (1 / 2) r) → ℝ := fun t => LinearMap.det ↑↑(A t)
+h1 : Continuous fun t => (A t) 1
+hI : Continuous fun t => (A t) Complex.I
+hd : Continuous d
+hNZ : ∀ (t : ↑(ball (1 / 2) r)), d t ≠ 0
+x✝ : PreconnectedSpace ↑(ball (1 / 2) r) := Subtype.preconnectedSpace (Convex.isPreconnected (convex_ball (1 / 2) r))
+hPos : ∀ (t s : ↑(ball (1 / 2) r)), 0 < d t → 0 < d s
+t s : ↑(ball (1 / 2) r)
+⊢ (if 0 < d t then 1 else -1) = if 0 < d s then 1 else -1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistOldAxisSignCore.lean:66:9: error(lean.unknownIdentifier): Unknown identifier `SmoothNormalCoordinateData`
+
+Note: It is not possible to treat `SmoothNormalCoordinateData` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistOldAxisSignCore.lean:84:70: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+B : sorry
+r : ℝ
+hr : 0 < r
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ complexLens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s))
+F : WholeWhitneyCollar.Plane → ℂ := lowerTwistOriginalSource
+z : ↑(oldTwistBaselineDomain r) → ↑complexLens := fun t => ⟨F ↑t, ⋯⟩
+x : ↑(oldTwistBaselineDomain r) → LowerTwistSource := fun t => lowerTwistBaseline (↑t).1 (↑t).2
+hx : ∀ (t : ↑(oldTwistBaselineDomain r)), x t ∈ Ψ.source
+hBase : ∀ (t : ↑(oldTwistBaselineDomain r)), ↑Ψ.toPartialEquiv (x t) = β ↑(z t)
+P : (t : ↑(oldTwistBaselineDomain r)) → Four →L[ℝ] TangentSpace JFour (β ↑(z t)) :=
+  fun t =>
+    ↑(tangentSpaceCast JFour (↑Ψ.toPartialEquiv (x t)) (β ↑(z t))) ∘SL
+      mfderiv% ↑Ψ.toPartialEquiv (x t) ∘SL lowerTwistFitLinear
+hΨ : OpenPartialHomeomorph.MDifferentiable LowerTwistModel JFour Ψ.toOpenPartialHomeomorph
+hLin : Bijective ⇑lowerTwistFitLinear
+hP : ∀ (t : ↑(oldTwistBaselineDomain r)), Bijective ⇑(P t)
+J : Plane →L[ℝ] LowerTwistSource := lowerTwistFitLinear ∘SL baselineLinear
+hJ : ∀ (q : Plane), J q = lowerTwistBaseline q.1 q.2
+hRange : ∀ (t : ↑(oldTwistBaselineDomain r)), (↑(mfderiv% β ↑(z t))).range = (↑(P t ∘SL baselineLinear)).range
+⊢ ∃ z A,
+    (∀ (q : ↑(oldTwistBaselineDomain r)), ↑(z q) = lowerTwistOriginalSource ↑q) ∧
+      (Continuous fun p => (A p.1) p.2) ∧
+        (∀ (q : ↑(oldTwistBaselineDomain r)) (w : Four),
+            let x := lowerTwistBaseline (↑q).1 (↑q).2;
+            let v :=
+              (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (β ↑(z q)))
+                ((mfderiv% ↑Ψ.toPartialEquiv x) (lowerTwistFitLinear w));
+            (↑(diskTrivialization sorry) ⟨z q, Submodule.Quotient.mk v⟩).2 = (A q) ((multiReading 0 (0, 0)) w)) ∧
+          ∀ (q : ↑(oldTwistBaselineDomain r)),
+            let x := lowerTwistBaseline (↑q).1 (↑q).2;
+            let v :=
+              (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (β ↑(z q)))
+                ((mfderiv% ↑Ψ.toPartialEquiv x) lowerTwistSheetVector);
+            (↑(diskTrivialization sorry) ⟨z q, Submodule.Quotient.mk v⟩).2 ≠ 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistOldAxisSignCore.lean:240:32: error(lean.unknownIdentifier): Unknown identifier `nativeWhitneyOldBaselineNormalRead`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistOldAxisSignCore.lean:240:9: error: Tactic `rcases` failed: `x✝ : ?m.28` is not an inductive datatype
+'Poincare4D.ActualNativeWhitneyTwistCommonSign.nativeWhitneyTwistOldAxisSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
