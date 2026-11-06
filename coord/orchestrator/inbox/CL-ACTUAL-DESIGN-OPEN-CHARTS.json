@@ -1,0 +1,33 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-DESIGN-OPEN-CHARTS",
+  "owner": "claude",
+  "candidate_sha": "aaca52ddfd2f5d58861d5ac092e1cba53cd6f9df",
+  "base_sha": "49ecf91d6e26c757d9e93e69223032e7b2435885",
+  "contract": {
+    "theorem_statement": "/-- A coface parameter, read as a point of `S¹ × ℂ`. -/\ndef toPair (a : Parameters) : Real.Angle × ℂ := (a.1, (a.2 : ℂ))\n\n/-- A coface parameter, read as a point of `S¹ × ℂ`. -/\ndef toPair (a : Parameters) : Real.Angle × ℂ := (a.1, (a.2 : ℂ))\n\n/-- **Every child chart is the restriction of a global homeomorphism of `S¹ × ℂ`.** -/\ndef childOpenChartTarget : Prop :=\n  ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),\n    ∃ Ψ : (Real.Angle × ℂ) ≃ₜ (Real.Angle × ℂ), ∀ b : Parameters, Ψ (toPair b) = toPair (childChart sign k b)\n\n/-- A coface parameter, read as a point of `S¹ × ℂ`. -/\ndef toPair (a : Parameters) : Real.Angle × ℂ := (a.1, (a.2 : ℂ))\n\n/-- **Every child chart is the restriction of a global homeomorphism of `S¹ × ℂ`.** -/\ndef childOpenChartTarget : Prop :=\n  ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n),\n    ∃ Ψ : (Real.Angle × ℂ) ≃ₜ (Real.Angle × ℂ), ∀ b : Parameters, Ψ (toPair b) = toPair (childChart sign k b)\n\n/-- **Every standard stage parametrization is the restriction of an open partial homeomorphism of `S¹ × ℂ`.** -/\ndef openStageChartTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T D),\n    ∃ e : OpenPartialHomeomorph (Real.Angle × ℂ) (Real.Angle × ℂ),\n      {x : Real.Angle × ℂ | ‖x.2‖ ≤ 2} ⊆ e.source ∧\n      (∀ a : Parameters, e (toPair a) = toPair (stdPath T D w a)) ∧\n      e '' {x : Real.Angle × ℂ | ‖x.2‖ ≤ 2} = toPair '' range (stdPath T D w)\n\n-- namespace Poincare4D.ActualDesignOpenCharts\ntheorem childOpenChart_holds : childOpenChartTarget\ntheorem openStageChart_holds : openStageChartTarget\n",
+    "mathematical_source": "Freedman 1982 Theorem 7.4 chart form (p. 423) / Step 1 of section 8 (p. 426): the 3D-chart input of Whitehead.levelProd consumed by nearHomeomorphism_of_standardLevelStages (consumer spec 3ca06d928). Leaf S4d: every S4b child chart is the restriction of an explicit global homeomorphism of S^1 x C, and every standard stage parametrization stdPath T D w is the restriction of an OpenPartialHomeomorph of S^1 x C whose source contains the closed model torus, with image the stage tube. No 4D Cantor-level charts, decomposition map, hvert/hslab, Theorem 7.4 for the design, Casson standardness, DET or Poincare claimed. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-DESIGN-DATUM",
+      "CL-ACTUAL-DESIGN-LEVEL-TUBE"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_design_open_charts/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_design_open_charts/source/DesignOpenChartsTarget.lean",
+        "sha256": "3618c0bfd52b6d83ca6eb517f7616f82b46c184df1406dc03027494812f2d2bd"
+      },
+      {
+        "path": "research/git_claude/actual_design_open_charts/source/DesignOpenCharts.lean",
+        "sha256": "3a7954852dd97b2aa16cd2b4c3d5a4333faae4e61810588459c8e3a6e45c5acc"
+      },
+      {
+        "path": "research/git_claude/actual_design_open_charts/source/AuditDesignOpenCharts.lean",
+        "sha256": "2034b0c94f977fb0628eb5a6c812ecb4b90928809179187181a59b3f44e599bc"
+      }
+    ]
+  }
+}
