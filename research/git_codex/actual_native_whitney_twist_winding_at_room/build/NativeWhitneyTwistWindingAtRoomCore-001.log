@@ -1,0 +1,400 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_at_room/source/NativeWhitneyTwistWindingAtRoomCore.lean:60:6: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_at_room/source/NativeWhitneyTwistWindingAtRoomCore.lean:109:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (D.β ↑(frontierBase p)))
+      ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)) =
+    δ • D.lift p
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+Ψ : PartialDiffeomorph LowerTwistModel JFour ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+r δ : ℝ
+V : Set X
+m sign : ℤ
+G :
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β Ψ r V (range S)
+    (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) δ m
+hr : r ≤ 1 / 8
+B' : SmoothNormalCoordinateData (lowerTwistActualDisk D.β Ψ δ m) ⋯ complexLens
+hMatch :
+  ∀ (z : ↑complexLens),
+    ↑z ∉ ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativePatchInterior δ →
+      ∀ (w : TangentSpace JFour (D.β ↑z)),
+        (↑(diskTrivialization D.B) ⟨z, Submodule.Quotient.mk w⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z, Submodule.Quotient.mk ((tangentSpaceCast JFour (D.β ↑z) (lowerTwistActualDisk D.β Ψ δ m ↑z)) w)⟩).2
+hQ :
+  Continuous[_, ActualNormalQuotientBundle.normalTotalTopology (lowerTwistActualDisk D.β Ψ δ m) complexLens] fun p =>
+    ⟨frontierBase p,
+      Submodule.Quotient.mk
+        ((tangentSpaceCast JFour (D.β ↑(frontierBase p)) (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+          (D.lift p))⟩
+hNonzero :
+  ∀ (p : Frontier),
+    Submodule.Quotient.mk
+        ((tangentSpaceCast JFour (D.β ↑(frontierBase p)) (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+          (D.lift p)) ≠
+      0
+hWhole :
+  ∀ u ∈ Icc 0 1,
+    ∃ a,
+      ↑a = 1 / 2 + δ * (u - 1 / 2) ∧
+        ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (u, 0) ∧
+          D.lift (lowerFrontier a) =
+              (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (u - 1 / 2)) 0)) lowerTwistSheetVector ∧
+            (tangentSpaceCast JFour (D.β ↑(frontierBase (lowerFrontier a)))
+                  (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase (lowerFrontier a))))
+                (D.lift (lowerFrontier a)) =
+              (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (u - 1 / 2)) 0)) lowerTwistSheetVector
+b : Circle ≃ₜ ↑(frontier rectangle)
+hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint (1 / 2) z
+oldRead : C(↑rectangle, ActualIntegerFramingObstruction.Punctured)
+newRead : C(↑(frontier rectangle), ActualIntegerFramingObstruction.Punctured)
+zOld : ↑rectangle → ↑complexLens
+zNew : ↑(frontier rectangle) → ↑complexLens
+hOldSrc : ∀ (p : ↑rectangle), ↑(zOld p) = lowerTwistFitSource δ (planeOf ↑p)
+hNewSrc : ∀ (p : ↑(frontier rectangle)), ↑(zNew p) = lowerTwistFitSource δ (planeOf ↑p)
+hOldRead :
+  ∀ (p : ↑rectangle),
+    ↑(oldRead p) =
+      (↑(diskTrivialization D.B)
+          ⟨zOld p,
+            Submodule.Quotient.mk
+              ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (planeOf ↑p))))
+                  (D.β ↑(zOld p)))
+                ((mfderiv% ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (planeOf ↑p))))
+                  ((δ • lowerTwistFitLinear) e1)))⟩).2
+hNewRead :
+  ∀ (p : ↑(frontier rectangle)),
+    ↑(newRead p) =
+      (↑(diskTrivialization B')
+          ⟨zNew p,
+            Submodule.Quotient.mk
+              ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m (planeOf ↑p))))
+                  (lowerTwistActualDisk D.β Ψ δ m ↑(zNew p)))
+                ((mfderiv% ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m (planeOf ↑p))))
+                  ((δ • lowerTwistFitLinear) e1)))⟩).2
+hSides :
+  ∀ (p : ↑(frontier rectangle)),
+    (↑p).re = 0 ∨ (↑p).re = 1 ∨ (↑p).im = 2 → newRead p = oldRead (fittedRectangleInclusion p)
+hIndex :
+  ActualIntegerFramingObstruction.integerWinding (newRead.comp { toFun := ⇑b, continuous_toFun := ⋯ }) = -sign * m
+newLoop : C(Circle, ActualIntegerFramingObstruction.Punctured)
+ell : C(↑unitInterval, ActualIntegerFramingObstruction.Punctured)
+hLoop :
+  ∀ (z : Circle),
+    ↑(newLoop z) =
+      (↑(diskTrivialization B')
+          ((fun p =>
+              ⟨frontierBase p,
+                Submodule.Quotient.mk
+                  ((fun p =>
+                      (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                          (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                        (D.lift p))
+                    p)⟩)
+            (ActualWholeWhitneyBoundarySection.circleFrontier D.χ ⋯ z))).2
+hEll :
+  ∀ (u : ↑unitInterval),
+    ∃ t,
+      ↑t = lowerTwistCircleFitTime δ ↑u ∧
+        ↑(frontierBase (lowerFrontier t)) = lowerTwistFitSource δ (↑u, 0) ∧
+          ↑(ell u) =
+            (↑(diskTrivialization B')
+                  ((fun p =>
+                      ⟨frontierBase p,
+                        Submodule.Quotient.mk
+                          ((fun p =>
+                              (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                                  (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                                (D.lift p))
+                            p)⟩)
+                    (lowerFrontier t))).2 /
+              (↑(diskTrivialization D.B)
+                  ⟨frontierBase (lowerFrontier t), Submodule.Quotient.mk (D.lift (lowerFrontier t))⟩).2
+hEll0 : ell 0 = ActualOriginalBoundaryRatioExcision.oneP
+hEll1 : ell 1 = ActualOriginalBoundaryRatioExcision.oneP
+hUpper :
+  ∀ (z : Circle),
+    0 ≤ (↑z).im →
+      (ActualLoopRatioWinding.loopQuotient newLoop D.loop) z =
+        ell
+          (projIcc 0 1 ActualNativeWhitneyTwistCircleRatio.nativeWhitneyTwistCircleRatioTarget._proof_7
+            ((↑(ActualWhitneyCircle.circleTime z) - 1 / 2) / δ + 1 / 2))
+hLower :
+  ∀ (z : Circle),
+    (↑z).im ≤ 0 → (ActualLoopRatioWinding.loopQuotient newLoop D.loop) z = ActualOriginalBoundaryRatioExcision.oneP
+q : ↑(frontier rectangle)
+hq : (↑q).re ∈ Icc 0 1
+hBottom : (↑q).im = 0
+u : ↑unitInterval := ⟨(↑q).re, hq⟩
+a : ↑unitInterval
+ha : ↑a = 1 / 2 + δ * (↑u - 1 / 2)
+hBase : ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (↑u, 0)
+hOldLift :
+  D.lift (lowerFrontier a) =
+    (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (↑u - 1 / 2)) 0)) lowerTwistSheetVector
+hNewLift :
+  (tangentSpaceCast JFour (D.β ↑(frontierBase (lowerFrontier a)))
+        (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase (lowerFrontier a))))
+      (D.lift (lowerFrontier a)) =
+    (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (↑u - 1 / 2)) 0)) lowerTwistSheetVector
+ha' : ↑a = lowerTwistCircleFitTime δ ↑u
+_hBase' : ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (↑u, 0)
+hEllVal :
+  ↑(ell u) =
+    (↑(diskTrivialization B')
+          ((fun p =>
+              ⟨frontierBase p,
+                Submodule.Quotient.mk
+                  ((fun p =>
+                      (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                          (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                        (D.lift p))
+                    p)⟩)
+            (lowerFrontier a))).2 /
+      (↑(diskTrivialization D.B) ⟨frontierBase (lowerFrontier a), Submodule.Quotient.mk (D.lift (lowerFrontier a))⟩).2
+p : Frontier := lowerFrontier a
+t : ℝ := 1 / 2 + δ * (↑u - 1 / 2)
+x : ActualNativeWhitneyLowerTwistChart.LowerTwistSource := lowerTwistBaseline t 0
+d : ℂ → X := lowerTwistActualDisk D.β Ψ δ m
+v : (p : Frontier) → TangentSpace JFour (d ↑(frontierBase p)) :=
+  fun p => (tangentSpaceCast JFour (D.β ↑(frontierBase p)) (d ↑(frontierBase p))) (D.lift p)
+hModel : planeOf ↑q = (↑u, 0)
+hOldModel : planeOf ↑(fittedRectangleInclusion q) = (↑u, 0)
+hOldBase : zOld (fittedRectangleInclusion q) = frontierBase p
+hNewBase : zNew q = frontierBase p
+hPatch : multiPatch m (↑u, 0) = straightBaseline (↑u, 0)
+hxOld : lowerTwistFitAffine δ (straightBaseline (planeOf ↑(fittedRectangleInclusion q))) = x
+hxNew : lowerTwistFitAffine δ (multiPatch m (planeOf ↑q)) = x
+⊢ (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (D.β ↑(frontierBase p)))
+      ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)) =
+    δ • D.lift p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    δ • lowerTwistSheetVector
+  has type
+    ActualNativeWhitneyLowerTwistChart.LowerTwistSource
+  but is expected to have type
+    TangentSpace LowerTwistModel x
+  in the application
+    (mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_at_room/source/NativeWhitneyTwistWindingAtRoomCore.lean:116:28: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f (?c • ?x)
+in the target expression
+  (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (d ↑(frontierBase p)))
+      ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)) =
+    δ • v p
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+Ψ : PartialDiffeomorph LowerTwistModel JFour ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+r δ : ℝ
+V : Set X
+m sign : ℤ
+G :
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β Ψ r V (range S)
+    (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) δ m
+hr : r ≤ 1 / 8
+B' : SmoothNormalCoordinateData (lowerTwistActualDisk D.β Ψ δ m) ⋯ complexLens
+hMatch :
+  ∀ (z : ↑complexLens),
+    ↑z ∉ ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativePatchInterior δ →
+      ∀ (w : TangentSpace JFour (D.β ↑z)),
+        (↑(diskTrivialization D.B) ⟨z, Submodule.Quotient.mk w⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z, Submodule.Quotient.mk ((tangentSpaceCast JFour (D.β ↑z) (lowerTwistActualDisk D.β Ψ δ m ↑z)) w)⟩).2
+hQ :
+  Continuous[_, ActualNormalQuotientBundle.normalTotalTopology (lowerTwistActualDisk D.β Ψ δ m) complexLens] fun p =>
+    ⟨frontierBase p,
+      Submodule.Quotient.mk
+        ((tangentSpaceCast JFour (D.β ↑(frontierBase p)) (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+          (D.lift p))⟩
+hNonzero :
+  ∀ (p : Frontier),
+    Submodule.Quotient.mk
+        ((tangentSpaceCast JFour (D.β ↑(frontierBase p)) (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+          (D.lift p)) ≠
+      0
+hWhole :
+  ∀ u ∈ Icc 0 1,
+    ∃ a,
+      ↑a = 1 / 2 + δ * (u - 1 / 2) ∧
+        ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (u, 0) ∧
+          D.lift (lowerFrontier a) =
+              (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (u - 1 / 2)) 0)) lowerTwistSheetVector ∧
+            (tangentSpaceCast JFour (D.β ↑(frontierBase (lowerFrontier a)))
+                  (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase (lowerFrontier a))))
+                (D.lift (lowerFrontier a)) =
+              (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (u - 1 / 2)) 0)) lowerTwistSheetVector
+b : Circle ≃ₜ ↑(frontier rectangle)
+hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint (1 / 2) z
+oldRead : C(↑rectangle, ActualIntegerFramingObstruction.Punctured)
+newRead : C(↑(frontier rectangle), ActualIntegerFramingObstruction.Punctured)
+zOld : ↑rectangle → ↑complexLens
+zNew : ↑(frontier rectangle) → ↑complexLens
+hOldSrc : ∀ (p : ↑rectangle), ↑(zOld p) = lowerTwistFitSource δ (planeOf ↑p)
+hNewSrc : ∀ (p : ↑(frontier rectangle)), ↑(zNew p) = lowerTwistFitSource δ (planeOf ↑p)
+hOldRead :
+  ∀ (p : ↑rectangle),
+    ↑(oldRead p) =
+      (↑(diskTrivialization D.B)
+          ⟨zOld p,
+            Submodule.Quotient.mk
+              ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (planeOf ↑p))))
+                  (D.β ↑(zOld p)))
+                ((mfderiv% ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (planeOf ↑p))))
+                  ((δ • lowerTwistFitLinear) e1)))⟩).2
+hNewRead :
+  ∀ (p : ↑(frontier rectangle)),
+    ↑(newRead p) =
+      (↑(diskTrivialization B')
+          ⟨zNew p,
+            Submodule.Quotient.mk
+              ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m (planeOf ↑p))))
+                  (lowerTwistActualDisk D.β Ψ δ m ↑(zNew p)))
+                ((mfderiv% ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m (planeOf ↑p))))
+                  ((δ • lowerTwistFitLinear) e1)))⟩).2
+hSides :
+  ∀ (p : ↑(frontier rectangle)),
+    (↑p).re = 0 ∨ (↑p).re = 1 ∨ (↑p).im = 2 → newRead p = oldRead (fittedRectangleInclusion p)
+hIndex :
+  ActualIntegerFramingObstruction.integerWinding (newRead.comp { toFun := ⇑b, continuous_toFun := ⋯ }) = -sign * m
+newLoop : C(Circle, ActualIntegerFramingObstruction.Punctured)
+ell : C(↑unitInterval, ActualIntegerFramingObstruction.Punctured)
+hLoop :
+  ∀ (z : Circle),
+    ↑(newLoop z) =
+      (↑(diskTrivialization B')
+          ((fun p =>
+              ⟨frontierBase p,
+                Submodule.Quotient.mk
+                  ((fun p =>
+                      (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                          (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                        (D.lift p))
+                    p)⟩)
+            (ActualWholeWhitneyBoundarySection.circleFrontier D.χ ⋯ z))).2
+hEll :
+  ∀ (u : ↑unitInterval),
+    ∃ t,
+      ↑t = lowerTwistCircleFitTime δ ↑u ∧
+        ↑(frontierBase (lowerFrontier t)) = lowerTwistFitSource δ (↑u, 0) ∧
+          ↑(ell u) =
+            (↑(diskTrivialization B')
+                  ((fun p =>
+                      ⟨frontierBase p,
+                        Submodule.Quotient.mk
+                          ((fun p =>
+                              (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                                  (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                                (D.lift p))
+                            p)⟩)
+                    (lowerFrontier t))).2 /
+              (↑(diskTrivialization D.B)
+                  ⟨frontierBase (lowerFrontier t), Submodule.Quotient.mk (D.lift (lowerFrontier t))⟩).2
+hEll0 : ell 0 = ActualOriginalBoundaryRatioExcision.oneP
+hEll1 : ell 1 = ActualOriginalBoundaryRatioExcision.oneP
+hUpper :
+  ∀ (z : Circle),
+    0 ≤ (↑z).im →
+      (ActualLoopRatioWinding.loopQuotient newLoop D.loop) z =
+        ell
+          (projIcc 0 1 ActualNativeWhitneyTwistCircleRatio.nativeWhitneyTwistCircleRatioTarget._proof_7
+            ((↑(ActualWhitneyCircle.circleTime z) - 1 / 2) / δ + 1 / 2))
+hLower :
+  ∀ (z : Circle),
+    (↑z).im ≤ 0 → (ActualLoopRatioWinding.loopQuotient newLoop D.loop) z = ActualOriginalBoundaryRatioExcision.oneP
+q : ↑(frontier rectangle)
+hq : (↑q).re ∈ Icc 0 1
+hBottom : (↑q).im = 0
+u : ↑unitInterval := ⟨(↑q).re, hq⟩
+a : ↑unitInterval
+ha : ↑a = 1 / 2 + δ * (↑u - 1 / 2)
+hBase : ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (↑u, 0)
+hOldLift :
+  D.lift (lowerFrontier a) =
+    (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (↑u - 1 / 2)) 0)) lowerTwistSheetVector
+hNewLift :
+  (tangentSpaceCast JFour (D.β ↑(frontierBase (lowerFrontier a)))
+        (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase (lowerFrontier a))))
+      (D.lift (lowerFrontier a)) =
+    (mfderiv% ↑Ψ.toPartialEquiv (lowerTwistBaseline (1 / 2 + δ * (↑u - 1 / 2)) 0)) lowerTwistSheetVector
+ha' : ↑a = lowerTwistCircleFitTime δ ↑u
+_hBase' : ↑(frontierBase (lowerFrontier a)) = lowerTwistFitSource δ (↑u, 0)
+hEllVal :
+  ↑(ell u) =
+    (↑(diskTrivialization B')
+          ((fun p =>
+              ⟨frontierBase p,
+                Submodule.Quotient.mk
+                  ((fun p =>
+                      (tangentSpaceCast JFour (D.β ↑(frontierBase p))
+                          (lowerTwistActualDisk D.β Ψ δ m ↑(frontierBase p)))
+                        (D.lift p))
+                    p)⟩)
+            (lowerFrontier a))).2 /
+      (↑(diskTrivialization D.B) ⟨frontierBase (lowerFrontier a), Submodule.Quotient.mk (D.lift (lowerFrontier a))⟩).2
+p : Frontier := lowerFrontier a
+t : ℝ := 1 / 2 + δ * (↑u - 1 / 2)
+x : ActualNativeWhitneyLowerTwistChart.LowerTwistSource := lowerTwistBaseline t 0
+d : ℂ → X := lowerTwistActualDisk D.β Ψ δ m
+v : (p : Frontier) → TangentSpace JFour (d ↑(frontierBase p)) :=
+  fun p => (tangentSpaceCast JFour (D.β ↑(frontierBase p)) (d ↑(frontierBase p))) (D.lift p)
+hModel : planeOf ↑q = (↑u, 0)
+hOldModel : planeOf ↑(fittedRectangleInclusion q) = (↑u, 0)
+hOldBase : zOld (fittedRectangleInclusion q) = frontierBase p
+hNewBase : zNew q = frontierBase p
+hPatch : multiPatch m (↑u, 0) = straightBaseline (↑u, 0)
+hxOld : lowerTwistFitAffine δ (straightBaseline (planeOf ↑(fittedRectangleInclusion q))) = x
+hxNew : lowerTwistFitAffine δ (multiPatch m (planeOf ↑q)) = x
+hOldVector :
+  (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (D.β ↑(frontierBase p)))
+      ((mfderiv% ↑Ψ.toPartialEquiv x) ((δ • lowerTwistFitLinear) e1)) =
+    δ • D.lift p
+⊢ (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (d ↑(frontierBase p)))
+      ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)) =
+    δ • v p
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    δ • lowerTwistSheetVector
+  has type
+    ActualNativeWhitneyLowerTwistChart.LowerTwistSource
+  but is expected to have type
+    TangentSpace LowerTwistModel x
+  in the application
+    (mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistSheetVector)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_at_room/source/NativeWhitneyTwistWindingAtRoomCore.lean:122:4: error: `dsimp` made no progress
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_at_room/source/NativeWhitneyTwistWindingAtRoomCore.lean:128:4: error: `dsimp` made no progress
+'Poincare4D.ActualNativeWhitneyTwistWindingAtRoom.nativeWhitneyTwistWindingAtRoomTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
