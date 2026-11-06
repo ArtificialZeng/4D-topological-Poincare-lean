@@ -1,0 +1,5 @@
+# Actual lower middle native smooth germ
+
+Use the genuine selected sphere chart eS, lower tube ΦS, original parameter Γ and same β. Show the literal normal vector obtained by the actual derivative of ΦS on the quarter-turned derivative of eS∘Γ gives a smooth native tangent-bundle curve. The first target takes the actual already proved middle chart property and the exact β=sphere read on the open time interval and derives its genuine base germ and smoothness. The second target derives those inputs from ProtectedOriginalSignedBoundaryData with no new premise, using the literal diam seam and retained old boundaryRead. The whole closed splice middle interval, including both endpoints, lies strictly inside the selected open interval.
+
+This proves the lower middle branch only. Existing LowerLiftContinuity remains unchanged. No corner smoothness, upper branch smoothness, global prescribed smooth germ or DET claim. Standard three axioms, source-bound official 240s / 8 GiB / 8M heartbeats. Root only writes Git. Freeze Target and expanded Literal before Core.
