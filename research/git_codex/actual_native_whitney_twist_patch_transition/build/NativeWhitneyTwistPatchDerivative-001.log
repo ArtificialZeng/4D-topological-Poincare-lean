@@ -1,0 +1,90 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:75:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeWhitneyTwistPatchTransition.fittedPatch_lens_mem`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:80:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeWhitneyTwistPatchTransition.fittedPatch_chart_mem`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:90:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualNativeWhitneyTwistPatchTransition.fittedPatch_point_eq`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:105:8: warning: automatically included section variable(s) unused in theorem `_private.NativeWhitneyTwistPatchDerivative.0.Poincare4D.ActualNativeWhitneyTwistPatchTransition.fittedSource_derivative_surjective`:
+  [T2Space X]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space X] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:137:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerTwistActualDisk β Ψ δ m (lowerTwistFitSource δ w)
+in the target expression
+  d (F w) = ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m w))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet forbidden : Set X
+δ : ℝ
+m : ℤ
+G : GlobalIntegerTwistData β Ψ r V sphereSheet forbidden δ m
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+q : ↑rectangle
+d : ℂ → X := lowerTwistActualDisk β Ψ δ m
+F : Plane → ℂ := lowerTwistFitSource δ
+A : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ multiPatch m
+hs : IsOpen (Prod.snd ⁻¹' Ioi (-1 / 4))
+hv : ↑q ∈ Prod.snd ⁻¹' Ioi (-1 / 4)
+w : Plane
+hw : w ∈ lowerTwistFitDomain
+hvw : w ∈ Prod.snd ⁻¹' Ioi (-1 / 4)
+hvc : -1 / 4 ≤ w.2
+⊢ d (F w) = ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (multiPatch m w))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchDerivative.lean:155:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% A ↑q
+in the target expression
+  mfderiv% (lowerTwistActualDisk β Ψ δ m) (F ↑q) ∘SL mfderiv% F ↑q =
+    mfderiv% ↑Ψ.toPartialEquiv (fittedPatchPosition δ m ↑q) ∘SL mfderiv% (fittedPatchPosition δ m) ↑q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet forbidden : Set X
+δ : ℝ
+m : ℤ
+G : GlobalIntegerTwistData β Ψ r V sphereSheet forbidden δ m
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+q : ↑rectangle
+d : ℂ → X := lowerTwistActualDisk β Ψ δ m
+F : Plane → ℂ := lowerTwistFitSource δ
+A : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ multiPatch m
+hGerm : d ∘ F =ᶠ[𝓝 ↑q] ↑Ψ.toPartialEquiv ∘ A
+hAd : ContDiff ℝ ∞ A
+hFAt : MDiffAt F ↑q
+hAAt : MDiffAt A ↑q
+h1 : mfderiv% (lowerTwistActualDisk β Ψ δ m ∘ F) ↑q = mfderiv% (lowerTwistActualDisk β Ψ δ m) (F ↑q) ∘SL mfderiv% F ↑q
+h2 :
+  mfderiv% (↑Ψ.toPartialEquiv ∘ fittedPatchPosition δ m) ↑q =
+    mfderiv% ↑Ψ.toPartialEquiv (fittedPatchPosition δ m ↑q) ∘SL mfderiv% (fittedPatchPosition δ m) ↑q
+h3 : mfderiv% A ↑q = (δ • lowerTwistFitLinear) ∘SL fderiv ℝ (multiPatch m) ↑q
+h4 :
+  mfderiv% (lowerTwistActualDisk β Ψ δ m) (F ↑q) ∘SL mfderiv% F ↑q =
+    mfderiv% ↑Ψ.toPartialEquiv (fittedPatchPosition δ m ↑q) ∘SL mfderiv% (fittedPatchPosition δ m) ↑q
+⊢ (↑(mfderiv% (lowerTwistActualDisk β Ψ δ m) (lowerTwistFitSource δ ↑q))).range =
+    (↑(fittedPatchPush β Ψ δ m ↑q ∘SL fderiv ℝ (multiPatch m) ↑q)).range

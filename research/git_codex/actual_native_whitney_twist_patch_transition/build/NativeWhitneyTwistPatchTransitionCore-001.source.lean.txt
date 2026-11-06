@@ -1,0 +1,137 @@
+import NativeWhitneyTwistPatchDerivative
+import IntegerFrequencyBoundaryMain
+import InverseContinuity
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Filter Metric Topology Bundle
+open scoped Manifold ContDiff
+
+namespace Poincare4D.ActualNativeWhitneyTwistPatchTransition
+open ActualBoundaryTwistStrip (Four)
+open WholeWhitneyCollar (lens)
+open ActualCollarImmersionBridge (planeCoordinates)
+open ManifoldRelativeImmersion (IPlane JFour)
+open ActualNativeWhitneyLowerTwistChart (LowerTwistModel LowerTwistSource)
+open ActualNativeWhitneyLowerTwistFit
+  (lowerTwistFitSource lowerTwistFitAffine lowerTwistFitLinear)
+open ActualNativeWhitneyGlobalIntegerTwist (lowerTwistActualDisk)
+open ActualIntegerFrequencyTwistPatch (multiPatch)
+open ActualIntegerFrequencyQuotient
+  (multiReading multiRightInverse integerFrequencyFullQuotientTarget_holds)
+open ActualIntegerFramingObstruction
+  (diskTrivialization diskTrivialization_baseSet diskTrivialization_linear)
+open ActualNormalQuotientBundle (NativePullback NormalTotal nativeQuotient_continuous)
+open ClosedBoundaryTwistPatch (rectangle)
+
+theorem nativeWhitneyTwistPatchTransitionTarget_holds : nativeWhitneyTwistPatchTransitionTarget := by
+  intro X _ _ _ _ β Ψ r V sphereSheet forbidden δ m hBox G B
+  let d := lowerTwistActualDisk β Ψ δ m
+  let F := lowerTwistFitSource δ
+  let P (q : rectangle) := fittedPatchPush β Ψ δ m q.val
+  let z (q : rectangle) : (planeCoordinates ⁻¹' lens : Set ℂ) :=
+    ⟨F q.val,fittedPatch_lens_mem G q⟩
+  let τ := diskTrivialization B
+  have hτ : τ.baseSet = univ := diskTrivialization_baseSet B
+  letI : τ.IsLinear ℝ := diskTrivialization_linear B
+  let C (q : rectangle) := τ.linearEquivAt ℝ (z q) (by rw [hτ]; trivial)
+  let n (q : rectangle) : Four →L[ℝ] ℂ :=
+    ((C q).toLinearMap.comp
+      (((mfderiv IPlane JFour d (F q.val)).range.mkQ).comp (P q).toLinearMap)).toContinuousLinearMap
+  have hn (q : rectangle) (w : Four) :
+      n q w = (τ (⟨z q,Submodule.Quotient.mk (P q w)⟩ :
+        NormalTotal d (planeCoordinates ⁻¹' lens))).2 :=
+    Trivialization.linearEquivAt_apply (R:=ℝ) τ (z q) (by rw [hτ]; trivial) _
+  have hnSurj (q : rectangle) : Surjective (n q) :=
+    (C q).surjective.comp ((Submodule.mkQ_surjective _).comp (fittedPatchPush_bijective G hBox q).2)
+  have hModel := integerFrequencyFullQuotientTarget_holds.1 m
+  have hnKer (q : rectangle) : (n q).ker = (multiReading m q.val).ker := by
+    rw [(hModel.1 q.val q.property).2.2.1]
+    ext w
+    change C q (Submodule.Quotient.mk (P q w)) = 0 ↔
+      w ∈ (fderiv ℝ (multiPatch m) q.val).range
+    rw [← map_zero (C q), (C q).injective.eq_iff,Submodule.Quotient.mk_eq_zero]
+    change P q w ∈ (mfderiv IPlane JFour d (F q.val)).range ↔ _
+    rw [fittedPatch_derivative_range G hBox q]
+    constructor
+    · rintro ⟨a,ha⟩
+      exact ⟨a,(fittedPatchPush_bijective G hBox q).1 ha⟩
+    · rintro ⟨a,rfl⟩
+      exact ⟨a,rfl⟩
+  have hRight (q : rectangle) (w : ℂ) :
+      multiReading m q.val (multiRightInverse m q.val w) = w := by
+    have h := (hModel.1 q.val q.property).2.2.2.1
+    exact congrArg (fun f : ℂ →L[ℝ] ℂ => f w) h
+  let A (q : rectangle) : ℂ →L[ℝ] ℂ := (n q).comp (multiRightInverse m q.val)
+  have hFactor (q : rectangle) (w : Four) : n q w = A q (multiReading m q.val w) := by
+    have hk : w - multiRightInverse m q.val (multiReading m q.val w) ∈ (multiReading m q.val).ker := by
+      change multiReading m q.val (w - multiRightInverse m q.val (multiReading m q.val w)) = 0
+      rw [map_sub,hRight]
+      simp
+    rw [← hnKer] at hk
+    change n q (w - multiRightInverse m q.val (multiReading m q.val w)) = 0 at hk
+    rw [map_sub] at hk
+    exact sub_eq_zero.mp hk
+  have hABij (q : rectangle) : Bijective (A q) := by
+    constructor
+    · apply (A q).toLinearMap.ker_eq_bot.mp
+      ext w
+      change A q w = 0 ↔ w = 0
+      constructor
+      · intro h
+        have hk : multiRightInverse m q.val w ∈ (n q).ker := h
+        rw [hnKer] at hk
+        change multiReading m q.val (multiRightInverse m q.val w) = 0 at hk
+        rwa [hRight] at hk
+      · intro h
+        simp [h]
+    · intro w
+      obtain ⟨v,hv⟩ := hnSurj q w
+      exact ⟨multiReading m q.val v,(hFactor q v).symm.trans hv⟩
+  let L (q : rectangle) : ℂ ≃L[ℝ] ℂ :=
+    (LinearEquiv.ofBijective (A q).toLinearMap (hABij q)).toContinuousLinearEquiv
+  have hBase : Continuous z :=
+    (G.fit.source_smooth.continuous.comp continuous_subtype_val).subtype_mk _
+  let inp : rectangle × Four → TangentBundle LowerTwistModel LowerTwistSource :=
+    fun p => ⟨fittedPatchPosition δ m p.1.val,(δ • lowerTwistFitLinear) p.2⟩
+  have hInp : Continuous inp := by
+    have hPair : Continuous (fun p : rectangle × Four =>
+        (fittedPatchPosition δ m p.1.val,(δ • lowerTwistFitLinear) p.2)) :=
+      (((G.fit.affine_smooth.continuous.comp (nativeTwistModel_smooth m).continuous).comp
+        (continuous_subtype_val.comp continuous_fst))).prodMk
+          ((δ • lowerTwistFitLinear).continuous.comp continuous_snd)
+    convert! (tangentBundleModelSpaceHomeomorph LowerTwistModel).symm.continuous.comp hPair using 1
+  have hTan : Continuous (fun p => tangentMap LowerTwistModel JFour Ψ (inp p)) := by
+    apply continuous_iff_continuousAt.mpr
+    intro p
+    have hx := fittedPatch_chart_mem G hBox p.1
+    have hs := Ψ.contMDiffOn.contMDiffAt (Ψ.open_source.mem_nhds hx)
+    exact (hs.continuousAt_tangentMap (by simp)).comp hInp.continuousAt
+  have hNative : Continuous (fun p : rectangle × Four =>
+      (⟨z p.1,P p.1 p.2⟩ : NativePullback d (planeCoordinates ⁻¹' lens))) := by
+    apply (inducing_pullbackTotalSpaceEmbedding (EuclideanSpace ℝ (Fin 4))
+      (TangentSpace JFour) (fun w : (planeCoordinates ⁻¹' lens : Set ℂ) => d w)).continuous_iff.mpr
+    refine (hBase.comp continuous_fst).prodMk ?_
+    apply hTan.congr
+    intro p
+    change (⟨Ψ (fittedPatchPosition δ m p.1.val),
+        mfderiv LowerTwistModel JFour Ψ (fittedPatchPosition δ m p.1.val)
+          ((δ • lowerTwistFitLinear) p.2)⟩ : TangentBundle JFour X) =
+      ⟨d (F p.1.val),P p.1 p.2⟩
+    rw [fittedPatch_point_eq G p.1]
+    rfl
+  have hQuot := (nativeQuotient_continuous d (planeCoordinates ⁻¹' lens)).comp hNative
+  have hValue : Continuous (fun p : rectangle × Four => n p.1 p.2) := by
+    have h := (τ.continuousOn.comp_continuous hQuot
+      (fun p => τ.mem_source.mpr (by rw [hτ]; trivial))).snd
+    exact h.congr (fun p => (hn p.1 p.2).symm)
+  have hModelLift : Continuous (fun q : rectangle => multiRightInverse m q.val) :=
+    hModel.2.2.comp_continuous continuous_subtype_val Subtype.property
+  have hL : Continuous (fun p : rectangle × ℂ => L p.1 p.2) :=
+    hValue.comp (continuous_fst.prodMk ((hModelLift.comp continuous_fst).clm_apply continuous_snd))
+  refine ⟨z,L,fun _ => rfl,hL,ActualNativeQuotientTransition.inverse_family_continuous _ hL,?_⟩
+  intro q w
+  exact (hn q w).symm.trans (hFactor q w)
+
+end Poincare4D.ActualNativeWhitneyTwistPatchTransition
+#print axioms Poincare4D.ActualNativeWhitneyTwistPatchTransition.nativeWhitneyTwistPatchTransitionTarget_holds
