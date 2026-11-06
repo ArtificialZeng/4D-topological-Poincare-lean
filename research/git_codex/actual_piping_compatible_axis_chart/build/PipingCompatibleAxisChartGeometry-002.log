@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_compatible_axis_chart/source/PipingCompatibleAxisChartGeometry.lean:190:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (pipingEndpointNormalBase C + pipingEndpointResidual U₀ B₀ χ₀ + pipingEndpointResidual U₁ B₁ χ₁) (axis t)
+in the target expression
+  (fderiv ℝ (fun z => pipingEndpointNormalBase C z + R₀ z + R₁ z) (axis t)) (s, w) =
+    (s + χ₀ (t, 0) • (a₀ t) w + χ₁ (t, 0) • (a₁ t) w, (C t) w)
+
+hFrames : pipingSmoothFrameGermsTarget
+hResidual : actualPipingEndpointResidualTarget
+U₀ U₁ : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₀ δ₁ : ℝ
+a₀ a₁ : ℝ → PipingNormal →L[ℝ] ℝ
+B₀ B₁ : ℝ → PipingNormal →L[ℝ] PipingNormal
+hδ₀ : 0 < δ₀
+hδ₁ : 0 < δ₁
+hBox₀ : ball 0 δ₀ ×ˢ ball 0 δ₀ ⊆ U₀.source
+hBox₁ : ball 1 δ₁ ×ˢ ball 0 δ₁ ⊆ U₁.source
+hAxis₀ : ∀ t ∈ ball 0 δ₀, ↑U₀.toPartialEquiv (t, 0) = (t, 0)
+hAxis₁ : ∀ t ∈ ball 1 δ₁, ↑U₁.toPartialEquiv (t, 0) = (t, 0)
+hS₀ : ContDiffOn ℝ ∞ (fun t => (a₀ t, B₀ t)) (ball 0 δ₀)
+hS₁ : ContDiffOn ℝ ∞ (fun t => (a₁ t, B₁ t)) (ball 1 δ₁)
+hRead₀ :
+  ∀ t ∈ ball 0 δ₀,
+    (∃ L, ↑L = B₀ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₀.toPartialEquiv (t, 0)) (s, w) = (s + (a₀ t) w, (B₀ t) w)
+hRead₁ :
+  ∀ t ∈ ball 1 δ₁,
+    (∃ L, ↑L = B₁ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁.toPartialEquiv (t, 0)) (s, w) = (s + (a₁ t) w, (B₁ t) w)
+hSign : 0 < (pipingNormalMatrix (B₀ 0)).det * (pipingNormalMatrix (B₁ 1)).det
+W : Set ArcParameters
+hW : IsOpen W
+hWA : ∀ t ∈ Icc 0 1, (t, 0) ∈ W
+B : ℝ → NormalMatrix
+δ : ℝ
+hδ : 0 < δ
+hδlt₀ : δ < δ₀
+hδlt₁ : δ < δ₁
+hδsmall : δ < 1 / 8
+hBs : ContDiff ℝ ∞ B
+hBn : ∀ (t : ℝ), Matrix.det (B t) ≠ 0
+hB₀ : EqOn B (pipingNormalMatrix ∘ B₀) (ball 0 δ)
+hB₁ : EqOn B (pipingNormalMatrix ∘ B₁) (ball 1 δ)
+C : ℝ → PipingNormal →L[ℝ] PipingNormal := fun t => normalMatrixEquiv (B t)
+hCs : ContDiff ℝ ∞ C
+hCne : ∀ (t : ℝ), (C t).det ≠ 0
+hC₀ : ∀ t ∈ ball 0 δ, C t = B₀ t
+hC₁ : ∀ t ∈ ball 1 δ, C t = B₁ t
+hSub₀ : ball 0 δ ⊆ ball 0 δ₀
+hSub₁ : ball 1 δ ⊆ ball 1 δ₁
+χ₀ : ArcParameters → ℝ
+ε₀ : ℝ
+hε₀ : 0 < ε₀
+hε₀δ : ε₀ < δ
+left✝⁵ : ContDiff ℝ ∞ χ₀
+left✝⁴ : tsupport χ₀ ⊆ ball 0 δ ×ˢ ball 0 δ
+hR₀s : ContDiff ℝ ∞ (pipingEndpointResidual U₀ B₀ χ₀)
+hR₀supp : tsupport (pipingEndpointResidual U₀ B₀ χ₀) ⊆ ball 0 δ ×ˢ ball 0 δ
+left✝³ : ContDiff ℝ ∞ fun t => χ₀ (t, 0) • a₀ t
+hR₀axis : ∀ (t : ℝ), pipingEndpointResidual U₀ B₀ χ₀ (t, 0) = 0
+hR₀der :
+  ∀ (t s : ℝ) (w : PipingNormal),
+    (fderiv ℝ (pipingEndpointResidual U₀ B₀ χ₀) (t, 0)) (s, w) = (((fun t => χ₀ (t, 0) • a₀ t) t) w, 0)
+hR₀eq :
+  ∀ z ∈ ball 0 ε₀ ×ˢ ball 0 ε₀,
+    z ∈ U₀.source ∧ χ₀ z = 1 ∧ pipingEndpointNormalBase B₀ z + pipingEndpointResidual U₀ B₀ χ₀ z = ↑U₀.toPartialEquiv z
+χ₁ : ArcParameters → ℝ
+ε₁ : ℝ
+hε₁ : 0 < ε₁
+hε₁δ : ε₁ < δ
+left✝² : ContDiff ℝ ∞ χ₁
+left✝¹ : tsupport χ₁ ⊆ ball 1 δ ×ˢ ball 0 δ
+hR₁s : ContDiff ℝ ∞ (pipingEndpointResidual U₁ B₁ χ₁)
+hR₁supp : tsupport (pipingEndpointResidual U₁ B₁ χ₁) ⊆ ball 1 δ ×ˢ ball 0 δ
+left✝ : ContDiff ℝ ∞ fun t => χ₁ (t, 0) • a₁ t
+hR₁axis : ∀ (t : ℝ), pipingEndpointResidual U₁ B₁ χ₁ (t, 0) = 0
+hR₁der :
+  ∀ (t s : ℝ) (w : PipingNormal),
+    (fderiv ℝ (pipingEndpointResidual U₁ B₁ χ₁) (t, 0)) (s, w) = (((fun t => χ₁ (t, 0) • a₁ t) t) w, 0)
+hR₁eq :
+  ∀ z ∈ ball 1 ε₁ ×ˢ ball 0 ε₁,
+    z ∈ U₁.source ∧ χ₁ z = 1 ∧ pipingEndpointNormalBase B₁ z + pipingEndpointResidual U₁ B₁ χ₁ z = ↑U₁.toPartialEquiv z
+R₀ : ArcParameters → ArcParameters := pipingEndpointResidual U₀ B₀ χ₀
+R₁ : ArcParameters → ArcParameters := pipingEndpointResidual U₁ B₁ χ₁
+F : ArcParameters → ArcParameters := fun z => pipingEndpointNormalBase C z + R₀ z + R₁ z
+hBase : ContDiff ℝ ∞ (pipingEndpointNormalBase C)
+hF : ContDiff ℝ ∞ F
+hFaxis : ∀ (t : ℝ), F (axis t) = axis t
+t s : ℝ
+w : PipingNormal
+hb : DifferentiableAt ℝ (pipingEndpointNormalBase C) (axis t)
+hr₀ : DifferentiableAt ℝ (pipingEndpointResidual U₀ B₀ χ₀) (axis t)
+hr₁ : DifferentiableAt ℝ (pipingEndpointResidual U₁ B₁ χ₁) (axis t)
+⊢ (fderiv ℝ (fun z => pipingEndpointNormalBase C z + R₀ z + R₁ z) (axis t)) (s, w) =
+    (s + χ₀ (t, 0) • (a₀ t) w + χ₁ (t, 0) • (a₁ t) w, (C t) w)
+'Poincare4D.ActualPipingCompatibleAxisChart.pipingCompatibleAxisChart_of_suppliers' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
