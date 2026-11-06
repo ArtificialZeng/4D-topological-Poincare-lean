@@ -1,0 +1,194 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_upper_adapted_chart/source/NativeWhitneyPipingUpperAdaptedChartCore.lean:135:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑e.toPartialEquiv (↑e.symm z)
+in the target expression
+  ↑e.toPartialEquiv (↑e.symm.toPartialEquiv z) ∈ U
+
+A N : ℝ → ℂ
+a : ℝ
+W : Set ℝ
+U : Set (ℂ × ℂ)
+hW : IsOpen W
+ha : a ∈ W
+hA : ContDiffOn ℝ ∞ A W
+hN : ContDiffOn ℝ ∞ N W
+hNZero : N a = 0
+hNNe : deriv N a ≠ 0
+hU : IsOpen U
+hUCenter : (A a, 0) ∈ U
+x : PipingParameters := (0, a, 0)
+n : ℂ := deriv N a
+j : ℂ := Complex.I * n
+t : ℝ × ℝ →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ
+v : ℝ × ℝ →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
+u : ℂ × ℝ × ℝ →L[ℝ] ℂ := ContinuousLinearMap.fst ℝ ℂ (ℝ × ℝ)
+b : ℂ × ℝ × ℝ →L[ℝ] ℝ × ℝ := ContinuousLinearMap.snd ℝ ℂ (ℝ × ℝ)
+time : ℂ × ℝ × ℝ →L[ℝ] ℝ := t ∘SL b
+Q : ℝ × ℝ → ℂ := fun p => N (t p) + v p • j
+G : PipingParameters → ℂ × ℂ := pipingAdaptedRead A N a
+Wn : Set (ℝ × ℝ) := ⇑t ⁻¹' W
+Wg : Set (ℂ × ℝ × ℝ) := ⇑time ⁻¹' W
+hWn : IsOpen Wn
+hWg : IsOpen Wg
+hAn : DifferentiableAt ℝ A a
+hNn : DifferentiableAt ℝ N a
+hQ : ContDiffOn ℝ ∞ Q Wn
+hG : ContDiffOn ℝ ∞ G Wg
+dn : ℝ × ℝ →L[ℝ] ℂ := t.smulRight n + v.smulRight j
+dg : ℂ × ℝ × ℝ →L[ℝ] ℂ × ℂ := (time.smulRight (deriv A a) + u).prod (dn ∘SL b)
+hDN : HasFDerivAt Q dn (a, 0)
+hDG : HasFDerivAt G dg x
+hZeroN : ∀ (q : ℝ × ℝ), dn q = 0 → q = 0
+hZeroG : ∀ (q : PipingParameters), dg q = 0 → q = 0
+hInjN : Injective ⇑dn
+hInjG : Injective ⇑dg
+En : (ℝ × ℝ) ≃L[ℝ] ℂ := ((↑dn).linearEquivOfInjective hInjN ⋯).toContinuousLinearEquiv
+Eg : PipingParameters ≃L[ℝ] ℂ × ℂ := ((↑dg).linearEquivOfInjective hInjG ⋯).toContinuousLinearEquiv
+Cn : OpenPartialHomeomorph (ℝ × ℝ) ℂ
+hCn : (a, 0) ∈ Cn.source
+left✝³ : Cn.source ⊆ Wn
+left✝² : ContDiffOn ℝ ∞ (↑Cn) Cn.source
+left✝¹ : ContDiffOn ℝ ∞ (↑Cn.symm) Cn.target
+hCnRead : ∀ (x : ℝ × ℝ), ↑Cn x = Q x
+Cg : OpenPartialHomeomorph PipingParameters (ℂ × ℂ)
+hCg : x ∈ Cg.source
+left✝ : Cg.source ⊆ Wg
+hCgSmooth : ContDiffOn ℝ ∞ (↑Cg) Cg.source
+hCgInvSmooth : ContDiffOn ℝ ∞ (↑Cg.symm) Cg.target
+hCgRead : ∀ (x : PipingParameters), ↑Cg x = G x
+hGCenter : G x = (A a, 0)
+Good : Set PipingParameters := Cg.source ∩ (G ⁻¹' U ∩ (⇑b ⁻¹' Cn.source ∩ Wg))
+hGood : Good ∈ 𝓝 x
+r : ℝ
+hr : r > 0
+hrGood : ball x r ⊆ Good
+hBoxBall : pipingEndpointBox a r = ball x r
+hAll : pipingEndpointBox a r ⊆ Good
+hBoxOpen : IsOpen (pipingEndpointBox a r)
+C : OpenPartialHomeomorph PipingParameters (ℂ × ℂ) := Cg.restrOpen (pipingEndpointBox a r) hBoxOpen
+hCS : C.source = pipingEndpointBox a r
+hCF : ContDiffOn ℝ ∞ (↑C) C.source
+hCI : ContDiffOn ℝ ∞ (↑C.symm) C.target
+e : PartialDiffeomorph PipingModel TubeModel PipingParameters (ℂ × ℂ) ∞ :=
+  let __PartialEquiv := C.toPartialEquiv;
+  { toPartialEquiv := __PartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+hRead : ∀ (q : PipingParameters), ↑e.toPartialEquiv q = G q
+z : ℂ × ℂ
+hz : z ∈ e.target
+hq : ↑e.symm.toPartialEquiv z ∈ pipingEndpointBox a r
+h : ↑e.toPartialEquiv (↑e.symm.toPartialEquiv z) ∈ U
+⊢ z ∈ U
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_upper_adapted_chart/source/NativeWhitneyPipingUpperAdaptedChartCore.lean:90:14: warning: This simp argument is unused:
+  PipingParameters
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Module.finrank_prod, Complex.finrank_real_complex]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_upper_adapted_chart/source/NativeWhitneyPipingUpperAdaptedChartCore.lean:243:7: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Ψ.toPartialEquiv (↑Ψ.symm z)
+in the target expression
+  ↑Ψ.toPartialEquiv (↑Ψ.symm.toPartialEquiv z) ∈ cap ↔
+    (↑Ψ.symm.toPartialEquiv z).2.1 = 1 ∧ (↑Ψ.symm.toPartialEquiv z).2.2 = 0
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+β : ℂ → X
+O : Set ℂ
+d : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m
+hSupport : closure O ⊆ interior ActualWholeWhitneyBoundarySection.complexLens
+hOff : EqOn β d (closure O)ᶜ
+hβ : ContMDiff IPlane JFour ∞ β
+γ : ℝ → ℂ
+y : ℂ
+t₀ : ℝ
+h₀ : g y = β (γ 0)
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hγ₁ : γ 1 = ActualCollarImmersionBridge.planeCoordinates.symm (WholeWhitneyCollar.upper t₀)
+hγ : ContDiff ℝ ∞ γ
+hReg : deriv γ 0 ≠ 0
+hOut : 0 < deriv (ActualNativeWhitneyPipingSourceArc.pipingUpperHeight ∘ γ) 1
+hRank : Injective ⇑(mfderiv% β (γ 0))
+hCompl : IsCompl (↑(mfderiv% β (γ 0))).range (↑(↑(ActualImmersionSelfPairs.tangentTransport h₀) ∘SL mfderiv% g y)).range
+cap : Set X := g '' closedBall 0 R
+A : ℝ → ℂ := fun s => (↑D.ΦD.symm.toPartialEquiv (β (γ s))).1
+N : ℝ → ℂ := fun s => (↑D.ΦD.symm.toPartialEquiv (β (γ s))).2
+h₁ : g (D.Δ t₀) = β (γ 1)
+left✝⁸ :
+  ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) ((mfderiv% (β ∘ γ) 1) 1)).2 =
+    -deriv (ActualNativeWhitneyPipingSourceArc.pipingUpperHeight ∘ γ) 1 • D.νD t₀
+hNonzero : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) ((mfderiv% (β ∘ γ) 1) 1)).2 ≠ 0
+left✝⁷ : (mfderiv% (β ∘ γ) 1) 1 ∉ (↑(↑(ActualImmersionSelfPairs.tangentTransport h₁) ∘SL mfderiv% g (D.Δ t₀))).range
+right✝¹ : (mfderiv% (β ∘ γ) 0) 1 ∉ (↑(↑(ActualImmersionSelfPairs.tangentTransport h₀) ∘SL mfderiv% g y)).range
+hTimeStrip : t₀ ∈ Ioo (D.η / 2) (1 - D.η / 2)
+hBand : (t₀, 0) ∈ edgeBand (originalJetLower D.η) (originalJetUpper D.η) D.δ
+hUpperAxis : D.Q (t₀, 0) = g (D.Δ t₀)
+hEnd : β (γ 1) = D.Q (t₀, 0)
+hEndChart : β (γ 1) ∈ D.ΦD.target
+hNZero : N 1 = 0
+arc : ℝ → X := β ∘ γ
+hArc : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ arc
+W : Set ℝ := arc ⁻¹' D.ΦD.target
+hW : IsOpen W
+hOne : 1 ∈ W
+c : ℝ → ℂ × ℂ := ↑D.ΦD.symm.toPartialEquiv ∘ arc
+hΦAt : ∀ s ∈ W, ContMDiffAt JFour TubeModel ∞ (↑D.ΦD.symm.toPartialEquiv) (arc s)
+hc : ∀ s ∈ W, ContMDiffAt 𝓘(ℝ, ℝ) TubeModel ∞ c s
+hA : ContDiffOn ℝ ∞ A W
+hN : ContDiffOn ℝ ∞ N W
+hNDeriv : deriv N 1 = ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (arc 1)) ((mfderiv% arc 1) 1)).2
+hNNe : deriv N 1 ≠ 0
+hIn : (A 1, 0) ∈ D.ΦD.source
+r : ℝ
+hr : 0 < r
+hTime : ball 1 r ⊆ W
+e : PartialDiffeomorph PipingModel TubeModel PipingParameters (ℂ × ℂ) ∞
+hES : e.source = pipingEndpointBox 1 r
+hET : e.target ⊆ D.ΦD.source
+hRead : ∀ (q : PipingParameters), ↑e.toPartialEquiv q = pipingAdaptedRead A N 1 q
+hZero : ∀ q ∈ e.source, (↑e.toPartialEquiv q).2 = 0 ↔ q.2.1 = 1 ∧ q.2.2 = 0
+Ψ : PartialDiffeomorph PipingModel JFour PipingParameters X ∞ := e.trans D.ΦD
+hΨS : Ψ.source = pipingEndpointBox 1 r
+hΨT : Ψ.target ⊆ D.ΦD.target
+hΨRead : ∀ (q : PipingParameters), ↑Ψ.toPartialEquiv q = ↑D.ΦD.toPartialEquiv (pipingAdaptedRead A N 1 q)
+hAxis : ∀ s ∈ ball 1 r, ↑Ψ.toPartialEquiv (0, s, 0) = β (γ s) ∧ ↑Ψ.symm.toPartialEquiv (β (γ s)) = (0, s, 0)
+left✝⁶ : 0 < D.ρD
+left✝⁵ : IsOpen D.WD
+left✝⁴ : D.ΦD.source = D.WD ×ˢ ball 0 D.ρD
+left✝³ : D.ΦD.target ⊆ D.UD
+hSheet : ∀ z ∈ D.ΦD.source, ↑D.ΦD.toPartialEquiv z ∈ g '' closedBall 0 R ↔ z.2 = 0
+left✝² : ContDiffOn ℝ ∞ D.Δ (Ioo D.l D.u)
+left✝¹ : InjOn D.Δ (Ioo D.l D.u)
+left✝ : ∀ t ∈ Ioo D.l D.u, (fderiv ℝ D.Δ t) 1 ≠ 0
+right✝ :
+  ∀ t ∈ Ioo D.l D.u,
+    D.Δ t ∈ D.WD ∧
+      ↑D.ΦD.toPartialEquiv (D.Δ t, 0) = (g ∘ D.Δ) t ∧
+        ↑D.ΦD.symm.toPartialEquiv ((g ∘ D.Δ) t) = (D.Δ t, 0) ∧
+          g (D.Δ t) = (g ∘ D.Δ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (g '' closedBall 0 R) g D.WD (D.Δ t) D.ΦD
+hPhysical : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ cap ↔ q.2.1 = 1 ∧ q.2.2 = 0
+z : X
+hz : z ∈ Ψ.target
+h :
+  ↑Ψ.toPartialEquiv (↑Ψ.symm.toPartialEquiv z) ∈ cap ↔
+    (↑Ψ.symm.toPartialEquiv z).2.1 = 1 ∧ (↑Ψ.symm.toPartialEquiv z).2.2 = 0
+⊢ z ∈ cap ↔ (↑Ψ.symm.toPartialEquiv z).2.1 = 1 ∧ (↑Ψ.symm.toPartialEquiv z).2.2 = 0
+'Poincare4D.ActualNativeWhitneyPipingUpperAdaptedChart.nativePipingAdaptedReadTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyPipingUpperAdaptedChart.nativeWhitneyPipingUpperAdaptedChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
