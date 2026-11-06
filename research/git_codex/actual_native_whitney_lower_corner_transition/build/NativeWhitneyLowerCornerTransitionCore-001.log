@@ -1,0 +1,168 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_corner_transition/source/NativeWhitneyLowerCornerTransitionCore.lean:141:38: error: Type mismatch: After simplification, term
+  Eq.symm (hCQ (0, a))
+ has type
+  @Eq (TangentSpace CornerModel (↑G.chart.toPartialEquiv p)) (0, a) (C (Q (0, a)))
+but is expected to have type
+  @Eq
+    (TangentSpace CornerModel
+      (↑G.chart.toPartialEquiv
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0))))
+    (0, deriv (ActualNativeWhitneyOriginalPairCollar.originalPairCornerAlpha S Γ rev G.chart) s) (C (Q (0, a)))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_corner_transition/source/NativeWhitneyLowerCornerTransitionCore.lean:170:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (x, 0)
+in the target expression
+  ↑Φ.symm.toPartialEquiv (H (x, 0)) = (γ (seamTime rev x), 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u t : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hSR : ∀ (x : CellBoundary 3), Injective ⇑(mfderiv% S x)
+heSrc : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hUnit : Ioo l u ⊆ Ioo 0 1
+ht : t ∈ Ioo l u
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+s : ℝ := seamTime rev t
+hs : s ∈ ball 0 G.radius
+H : Plane → X := ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+p : X := H (s, 0)
+L : Submodule ℝ (TangentSpace JFour (S (Γ t))) := (↑(mfderiv% S (Γ t))).range
+C : TangentSpace JFour p →L[ℝ] TangentSpace CornerModel (↑G.chart.toPartialEquiv p) :=
+  mfderiv% ↑G.chart.toPartialEquiv p
+Q : TangentSpace CornerModel (↑G.chart.toPartialEquiv p) →L[ℝ]
+  TangentSpace JFour (↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)) :=
+  mfderiv% ↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)
+B : TangentSpace JFour p →L[ℝ] TangentSpace TubeModel (↑Φ.symm.toPartialEquiv p) := mfderiv% ↑Φ.symm.toPartialEquiv p
+N : TangentSpace JFour p →L[ℝ] ℂ := ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL B
+j : E2 →L[ℝ] E2 × E2 := ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)
+T : E2 →L[ℝ] ℂ := N ∘SL Q ∘SL j
+a : E2 := (fderiv ℝ (ActualNativeWhitneyOriginalPairCollar.originalPairCornerAlpha S Γ rev G.chart) s) 1
+V : ℂ := (fderiv ℝ γ t) 1
+ε : ℝ := if rev = true then -1 else 1
+v : TangentSpace JFour (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0)) :=
+  ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (s, 0)
+m : TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0)) := (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (Complex.I * V, 0)
+hρ : 0 < ρ
+left✝³ : IsOpen W
+hSource : Φ.source = W ×ˢ ball 0 ρ
+left✝² : Φ.target ⊆ U
+left✝¹ : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγSmooth : ContDiffOn ℝ ∞ γ (Ioo l u)
+left✝ : InjOn γ (Ioo l u)
+hγReg : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hData :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = (S ∘ Γ) t ∧
+        ↑Φ.symm.toPartialEquiv ((S ∘ Γ) t) = (γ t, 0) ∧
+          (S ∘ ↑e.symm.toPartialEquiv) (γ t) = (S ∘ Γ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) (S ∘ ↑e.symm.toPartialEquiv) W (γ t) Φ
+hγW : γ t ∈ W
+hΦS : ↑Φ.toPartialEquiv (γ t, 0) = (S ∘ Γ) t
+hRead : ↑Φ.symm.toPartialEquiv ((S ∘ Γ) t) = (γ t, 0)
+hdS : (S ∘ ↑e.symm.toPartialEquiv) (γ t) = (S ∘ Γ) t
+hOverlap : ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) (S ∘ ↑e.symm.toPartialEquiv) W (γ t) Φ
+hTime : seamTime rev s = t
+hpS : p = S (Γ t)
+hpΦ : p = ↑Φ.toPartialEquiv (γ t, 0)
+U₀ : Set (ℝ × ℝ) := ball 0 G.radius ×ˢ ball 0 G.radius
+h0 : 0 ∈ ball 0 G.radius
+hU₀ : (s, 0) ∈ U₀
+hpC : p ∈ G.chart.source
+hΦSrc : (γ t, 0) ∈ Φ.source
+hpT : p ∈ Φ.target
+hCInj : Injective ⇑C
+hBInj : Injective ⇑B
+hCQ : ∀ (w : E2 × E2), C (Q w) = w
+DS : TangentSpace SphereModel (Γ t) →L[ℝ] TangentSpace JFour (S (Γ t)) := mfderiv% S (Γ t)
+hCS : S (Γ t) ∈ G.chart.source
+hCGerm : (fun x => (↑G.chart.toPartialEquiv (S x)).1) =ᶠ[𝓝 (Γ t)] fun x => 0
+hFirst : ∀ (w : E2), (C (DS w)).1 = 0
+F : E2 →L[ℝ] E2 := ContinuousLinearMap.snd ℝ E2 E2 ∘SL C ∘SL DS
+hFInj : Injective ⇑F
+hFSurj : Surjective ⇑F
+hCorner : ∀ (w : TangentSpace JFour p), (C w).1 = 0 ↔ w ∈ L
+heΓ : Γ t ∈ e.source
+heT : γ t ∈ e.target
+heIso : (mfderiv% ↑e.symm.toPartialEquiv (γ t)).IsInvertible
+hD : mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (γ t) = DS ∘SL mfderiv% ↑e.symm.toPartialEquiv (γ t)
+hRange : (↑(mfderiv% (S ∘ ↑e.symm.toPartialEquiv) (γ t))).range = L
+hTube : ∀ (w : TangentSpace JFour p), (B w).2 = 0 ↔ w ∈ L
+hVert : ∀ (w : E2), Q (0, w) ∈ L
+hTInj : Injective ⇑T
+hDim : Module.finrank ℝ E2 = Module.finrank ℝ ℂ
+hTSurj : Surjective ⇑T
+hCols :
+  have D := mfderiv% (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart) (s, 0);
+  have A :=
+    mfderiv% ↑G.chart.toPartialEquiv
+      (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0));
+  A (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (s, 0)) =
+      (0,
+        quarterTurn
+          ((fderiv ℝ (ActualNativeWhitneyOriginalPairCollar.originalPairCornerAlpha S Γ rev G.chart) (s, 0).1) 1)) ∧
+    (∀ (w : Plane),
+        A (D w) =
+          (w.2 • (fderiv ℝ (ActualNativeWhitneyOriginalPairCollar.originalPairCornerBeta g Δ rev G.chart) (s, 0).2) 1,
+            w.1 •
+              (fderiv ℝ (ActualNativeWhitneyOriginalPairCollar.originalPairCornerAlpha S Γ rev G.chart) (s, 0).1) 1)) ∧
+      Submodule.Quotient.mk (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (s, 0)) ≠ 0
+hV : v = Q (0, quarterTurn a)
+hCornerRead : N v = T (quarterTurn a)
+D : TangentSpace planeModel (s, 0) →L[ℝ] TangentSpace JFour (H (s, 0)) := mfderiv% H (s, 0)
+hDLong : D (1, 0) = Q (0, a)
+xAxis : ℝ → Plane := fun x => (x, 0)
+read : ℝ → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ H ∘ xAxis
+hHAt : ContMDiffAt planeModel JFour ∞ H (s, 0)
+hxD : HasDerivAt xAxis (1, 0) s
+hxM✝ : MDiffAt xAxis s
+hxJet : (mfderiv% xAxis s) 1 = (1, 0)
+hHAxisM : MDiffAt (H ∘ xAxis) s
+hHAxisJet : (mfderiv% (H ∘ xAxis) s) 1 = D (1, 0)
+hΦInvD : MDiffAt ↑Φ.symm.toPartialEquiv p
+hReadM : MDiffAt read s
+hReadJet : (mfderiv% read s) 1 = B (Q (0, a))
+hTimeC : Continuous (seamTime rev)
+hTimeIn : seamTime rev s ∈ Ioo l u
+hTimeNear : seamTime rev ⁻¹' Ioo l u ∈ 𝓝 s
+x : ℝ
+hx : x ∈ ball 0 G.radius
+hxM : x ∈ seamTime rev ⁻¹' Ioo l u
+⊢ ↑Φ.symm.toPartialEquiv (H (x, 0)) = (γ (seamTime rev x), 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_corner_transition/source/NativeWhitneyLowerCornerTransitionCore.lean:175:6: error: Type mismatch: After simplification, term
+  hasDerivAt_id s
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ
+    DenselyNormedField.toNontriviallyNormedField.toDivisionRing.toAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ id 1 s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (seamTime false) 1 s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_corner_transition/source/NativeWhitneyLowerCornerTransitionCore.lean:176:6: error: Type mismatch: After simplification, term
+  HasDerivAt.sub (hasDerivAt_const s 1) (hasDerivAt_id s)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup.toAddCommGroup
+    RCLike.toInnerProductSpaceReal.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ ((fun x => 1) - id)
+    (-1) s
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.instAddCommGroup Semiring.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (seamTime true) (-1) s
+'Poincare4D.ActualNativeWhitneyLowerCornerTransition.nativeWhitneyLowerCornerTransitionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
