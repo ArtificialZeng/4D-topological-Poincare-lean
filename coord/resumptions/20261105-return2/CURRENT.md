@@ -1,5 +1,7 @@
 # CURRENT actual cap piping geometry and terminal marked tube
 
+Publication 2026-11-06T16:06:55.715369+00:00: user-authorized normal push to GitHub main verified at cdb601d327e4f6367a7a46816c2aa1a50141967f. Completed-source snapshot includes 40 Codex packages/168 Lean files and 1 separately labelled Claude S3 candidate/4 Lean files. Same-weight estimate 47.70% (2026-10-25) → 62.16% now, +14.46 pp; previous published61.60%, +0.56 pp. Seven-day subjective completion confidence5%. Original theorem UNPROVED; fresh-checkout complete build unverified. Detailed report docs/PROGRESS-20261107-PUBLISHED.md. Current ongoing author task is not included or counted as complete.
+
 Observation 2026-11-06T16:01:42.839444+00:00.
 
 Same original signed pair, same retained corrected disk and actual relative Whitney replacement. The original theorem remains UNPROVED/ACTIVE.
