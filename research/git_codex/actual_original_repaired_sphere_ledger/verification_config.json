@@ -1,0 +1,459 @@
+{
+  "task": "CX-ORIGINAL-REPAIRED-SPHERE-LEDGER-20261106",
+  "environment_sha256": "1d7bbc800f70ccd81f015fd6704c67e14901a6958653c7cdca3d17280ce5dea2",
+  "parent_environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/environment/environment.json",
+  "parent_environment_sha256": "3d33e327e378874bb89b40f0c275fcc8c3bdaa30d2bd26176fc8afff8d93a202",
+  "parent_verification": {
+    "path": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/VERIFICATION.json",
+    "sha256": "a61107feaa10035274d49ea686e098d87eee03d5aa1de7ef8d26785af9eb53a4",
+    "proof": "cf3d3588bec50a9b0a26da2accd0557218a8bcef",
+    "source": "c7cb6ab7add5f4a71c3b5612683055952bc6dff9"
+  },
+  "lean_binary_sha256": "d1d9c26a539f54fe839d2aa7760bf1ac1dd76a30b26e2c9684bebf2900038fcf",
+  "driver_sha256": "cc8227c4866850cc34fb638246c831ed4f67434ffff170114c96ed60c1aca557",
+  "preflight_sha256": "017803342ee17ba9d7b8683431f8fd8100555f9f99e22e56ee6d90bc4a878062",
+  "root_preflight_sha256": "ca50a39307fef2938c4b86bae0caf9b2fc524dd5321a672f04ad34ce95d5c6fc",
+  "gate": "AuditOriginalRepairedSphere",
+  "contracts": {
+    "RepairedSphereIncidence": {
+      "target": "repairedSphereIncidenceTarget",
+      "literal": "repairedSphereIncidenceLiteralTarget",
+      "iff": "repairedSphereIncidence_exact",
+      "supplier": "actual_repaired_sphere_incidence",
+      "literal_supplier": "checked_repaired_sphere_incidence_literal"
+    },
+    "RepairedWhisker": {
+      "target": "repairedWhiskerTarget",
+      "literal": "repairedWhiskerLiteralTarget",
+      "iff": "repairedWhisker_exact",
+      "supplier": "actual_repaired_whisker",
+      "literal_supplier": "actual_repaired_whisker_literal"
+    },
+    "RepairedNativeUnit": {
+      "target": "repairedNativeUnitTarget",
+      "literal": "repairedNativeUnitLiteralTarget",
+      "iff": "repairedNativeUnit_exact",
+      "supplier": "actual_repaired_native_unit",
+      "literal_supplier": "actual_repaired_native_unit_literal"
+    },
+    "RepairedSphereSupplier": {
+      "target": "repairedSphereSupplierTarget",
+      "literal": "repairedSphereSupplierLiteralTarget",
+      "iff": "repairedSphereSupplier_exact",
+      "supplier": "actual_repaired_sphere_supplier",
+      "literal_supplier": "actual_repaired_sphere_supplier_literal"
+    },
+    "OriginalRepairedSphere": {
+      "target": "originalRepairedSpherePairTarget",
+      "literal": "originalRepairedSpherePairLiteralTarget",
+      "iff": "originalRepairedSpherePair_contract_iff",
+      "supplier": "actual_original_repaired_sphere_ledger",
+      "literal_supplier": "actual_original_repaired_sphere_ledger_literal"
+    }
+  },
+  "raw_declarations": [
+    [
+      "actual_original_repaired_sphere_ledger_from_witness",
+      "originalRepairedSphereFromWitnessTarget"
+    ],
+    [
+      "actual_original_repaired_sphere_ledger",
+      "originalRepairedSpherePairTarget"
+    ],
+    [
+      "actual_original_repaired_sphere_ledger_forget",
+      "originalRepairedSphereForgetTarget"
+    ],
+    [
+      "actual_original_repaired_sphere_ledger_pair_forget",
+      "originalRepairedSpherePairForgetTarget"
+    ],
+    [
+      "actual_repaired_sphere_incidence",
+      "repairedSphereIncidenceTarget"
+    ],
+    [
+      "actual_repaired_whisker",
+      "repairedWhiskerTarget"
+    ],
+    [
+      "actual_repaired_native_unit",
+      "repairedNativeUnitTarget"
+    ],
+    [
+      "actual_repaired_sphere_supplier",
+      "repairedSphereSupplierTarget"
+    ]
+  ],
+  "owned_final_attempts": {
+    "OriginalRepairedSphereTarget": "001",
+    "OriginalRepairedSphereLiteral": "001",
+    "RepairedSphereAtTarget": "001",
+    "OriginalRepairedSphereFamilyTarget": "001",
+    "RepairedSphereIncidenceTarget": "001",
+    "RepairedSphereIncidenceLiteral": "001",
+    "RepairedWhiskerTarget": "001",
+    "RepairedWhiskerLiteral": "001",
+    "RepairedNativeUnitTarget": "001",
+    "RepairedNativeUnitLiteral": "001",
+    "RepairedSphereSupplierTarget": "001",
+    "RepairedSphereSupplierLiteral": "001",
+    "RepairedSphereIncidenceCore": "001",
+    "RepairedWhiskerCore": "001",
+    "RepairedNativeUnitCore": "002",
+    "RepairedSphereSupplierCore": "001",
+    "OriginalRepairedSphereFamilyAdapter": "002",
+    "OriginalRepairedSphereNormalization": "002",
+    "OriginalRepairedSphereCore": "001",
+    "OriginalRepairedSphereMain": "001",
+    "AuditOriginalRepairedSphere": "002"
+  },
+  "raw_freezes": {
+    "OriginalRepairedSphereTarget": {
+      "group": "original",
+      "proof_commit": "ab79b5f376a83d3c5d1ff3b5abf2d4b84b8a19e5",
+      "source_commit": "69cd34d79bb3d27559d15cfd48e8574980b31561",
+      "source_sha256": "2ceef3ce5707fb20626043c0142e72b47f9c680f9a05236ad1271e79b050dce2",
+      "object_sha256": "5b08ece42d09dbd9a1f266865a7335a77742a789c0fbac72a17e13b3ec47ee19",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/OriginalRepairedSphereTarget-001.json",
+      "receipt_sha256": "055582631d441565c103eebaf278069996c0b82497368b0d83990171a849c226"
+    },
+    "OriginalRepairedSphereLiteral": {
+      "group": "original",
+      "proof_commit": "ab79b5f376a83d3c5d1ff3b5abf2d4b84b8a19e5",
+      "source_commit": "69cd34d79bb3d27559d15cfd48e8574980b31561",
+      "source_sha256": "5c1938ccf79cf7b4e8d06d42d1b3b32ef25451b06e5f4c295e1a9e7886253fce",
+      "object_sha256": "5b5be27d07cfe5a87c19fbc2fcc522b5f8ff8067dc51c8c3ca3439d8875d3788",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/OriginalRepairedSphereLiteral-001.json",
+      "receipt_sha256": "b5daf868278c1f9613ee5629d714904f37a5b7298db0c8276377fe393e88b16c"
+    },
+    "RepairedSphereAtTarget": {
+      "group": "family",
+      "proof_commit": "0433670c82147d507e39793c2949193eae1bd023",
+      "source_commit": "77b8137cefc79a05c612064847195ae5844ace9a",
+      "source_sha256": "0416341ba05e41938664e73efd7852e501e1b355034b41acf151ae18de1ee869",
+      "object_sha256": "36fefbca3c2c48f8a13b2417175514e6dfdd9b7a7ef79e0f721361496d61a50a",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedSphereAtTarget-001.json",
+      "receipt_sha256": "f85092306ee69c335f766746d5dfbb784e2b92f149491844c348fdf488af396c"
+    },
+    "OriginalRepairedSphereFamilyTarget": {
+      "group": "family",
+      "proof_commit": "0433670c82147d507e39793c2949193eae1bd023",
+      "source_commit": "77b8137cefc79a05c612064847195ae5844ace9a",
+      "source_sha256": "eb9119b06a6a5ceb7f0e4927239bcd21309f08bbef46a4284994aff19e9751ed",
+      "object_sha256": "7300224cedfd62214e76e1f441298f227bd81d0ee831c1f24b15ce1bac8bef04",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/OriginalRepairedSphereFamilyTarget-001.json",
+      "receipt_sha256": "fb643f8f68854a8759e9011d4f813753330f643cbee6d49e3567f68a5b0fc38c"
+    },
+    "RepairedSphereIncidenceTarget": {
+      "group": "incidence",
+      "proof_commit": "815b4ad49757dfb66b73d87b3e58c909d3ac019d",
+      "source_commit": "438a151750cae1c11b1b760c4b95c2ad13b8dae6",
+      "source_sha256": "a3a06d9bf4c41068447fc915925c77b05093417df3d8c0f74211b438f3556df4",
+      "object_sha256": "9bf3078a62fe8dea14422dc96d380dbbe4aea5c4069c852360aece6728a00d0f",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedSphereIncidenceTarget-001.json",
+      "receipt_sha256": "b2a5e5021c620a64ff963312ebcd83b69bc2174fd55a92403de85e702fe040e5"
+    },
+    "RepairedSphereIncidenceLiteral": {
+      "group": "incidence",
+      "proof_commit": "815b4ad49757dfb66b73d87b3e58c909d3ac019d",
+      "source_commit": "438a151750cae1c11b1b760c4b95c2ad13b8dae6",
+      "source_sha256": "f2be340e09493ba8b8ded06aee4c64d8647210b67913c74aea5187d02a5a447f",
+      "object_sha256": "c15aff2a0e55aec52bf09a124e5fa701e0c59f8359ae25d415da09221f0fb975",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedSphereIncidenceLiteral-001.json",
+      "receipt_sha256": "7576695171129b932d39419104524312fd087a3c5da177f443f50e04cf19f54e"
+    },
+    "RepairedWhiskerTarget": {
+      "group": "whisker",
+      "proof_commit": "698711dcd3fc82a1ace92926af827a4a69ecd8d2",
+      "source_commit": "f651d92535874003e05a5df08e8c3f55bc664648",
+      "source_sha256": "39717a1a48b7b6e4b8fc126f752f9cde6ec2453c762061e7997c0efbe8d340eb",
+      "object_sha256": "7ae72cc965d5400aaf79160359deb4bcde86d3a6615253d230fbd0beaaaac29f",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedWhiskerTarget-001.json",
+      "receipt_sha256": "fa7798c14297889546cea7075106e597dbc74eea49a66ffecb93a98de48583f8"
+    },
+    "RepairedWhiskerLiteral": {
+      "group": "whisker",
+      "proof_commit": "698711dcd3fc82a1ace92926af827a4a69ecd8d2",
+      "source_commit": "f651d92535874003e05a5df08e8c3f55bc664648",
+      "source_sha256": "73e0b9b505985e434d1544975bdea15eea16f11ba68d1016a961790060f88be1",
+      "object_sha256": "14148b91b4f76deb45b5dda5ce9bd181bdf17b9fb33c0d77aa08b980b204fb6e",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedWhiskerLiteral-001.json",
+      "receipt_sha256": "7488864cfe746e4b5a6e4ac64f729feaaecf84a7dabb6449dfe68aebfce9df0b"
+    },
+    "RepairedNativeUnitTarget": {
+      "group": "native_unit",
+      "proof_commit": "4e2b75f889c650ccab6a3c525ce03c628dff55a3",
+      "source_commit": "a089e3a83b01548aee819338873876734e07f7bc",
+      "source_sha256": "f1ad1684fbc71035a77d5193bbf9a0f008e80de0f905639f4de1d24b90651aa7",
+      "object_sha256": "dbc089ec5fa535b0ae995def5aa789e0cb377af3e5eb30deb0bd30126da511ca",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedNativeUnitTarget-001.json",
+      "receipt_sha256": "104caab6983406e9ed1d5ae9bde43b4106f0b0a1fffda77208031c7f6a3557e1"
+    },
+    "RepairedNativeUnitLiteral": {
+      "group": "native_unit",
+      "proof_commit": "4e2b75f889c650ccab6a3c525ce03c628dff55a3",
+      "source_commit": "a089e3a83b01548aee819338873876734e07f7bc",
+      "source_sha256": "55328a320b93f8fe5f1c31ec029676b450c9ab2a86e46cd021a010f993dd0b7d",
+      "object_sha256": "c9d37118c813b2ca4283db40b8e1a5b3cbd43eaf10da0f4bb1934e6fc1a9d67c",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedNativeUnitLiteral-001.json",
+      "receipt_sha256": "9fac1db35e97108f2ab41aa4d3860f5a9d84ac547e42717f8a29127192ef4d17"
+    },
+    "RepairedSphereSupplierTarget": {
+      "group": "supplier",
+      "proof_commit": "42ebe56697d093a9c8aeb75afb75502d091fe0fc",
+      "source_commit": "a74c7bead6ac68915c1b12363fb3d35354a6cc58",
+      "source_sha256": "7060b9d78c79243446d04d48414ba1d440b5dd1ff149bbae354e6ee22205dec8",
+      "object_sha256": "d48d3cdcac73281d541bf7d024517a654abbce27862bd52c832d85a33b4dc9ac",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedSphereSupplierTarget-001.json",
+      "receipt_sha256": "f96061df63cdc7688970cb79eba768b080f7052c82b01fe38eda812ca8528ccd"
+    },
+    "RepairedSphereSupplierLiteral": {
+      "group": "supplier",
+      "proof_commit": "42ebe56697d093a9c8aeb75afb75502d091fe0fc",
+      "source_commit": "a74c7bead6ac68915c1b12363fb3d35354a6cc58",
+      "source_sha256": "137b47cffa627e5bb661624367daeada7969faece99897fcb2c11357f716c885",
+      "object_sha256": "ab95a203a0d3acce21439479c1ba44c2bbabf8b00a85277fd770befc28ada1aa",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_repaired_sphere_ledger/build/RepairedSphereSupplierLiteral-001.json",
+      "receipt_sha256": "58a3f3e368ac5a5afb46b491d4f15e1ecf13975a574f0029dd551f463e24b43f"
+    }
+  },
+  "selected_inherited_receipts": {
+    "ExpandedSphereResidualMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_expanded_sphere_residual_ledger/source/ExpandedSphereResidualMain.lean",
+      "source_sha256": "98467a82c06919d9e83282dc40019e60a9e6fe5115a9c54c619da1042f9f477c",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_expanded_sphere_residual_ledger/objects/ExpandedSphereResidualMain.olean",
+      "object_sha256": "6985f4fc3e49650e9f1dbe368c2e7fac65957d5253009d3b224893ed45210bc9",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_expanded_sphere_residual_ledger/build/ExpandedSphereResidualMain-001.json",
+      "receipt_sha256": "8dc6394436c43c341c9157e59ad1b6ea59f9dd253c6dbafd12279b01d2f9f8d0"
+    },
+    "FixedSheetTarget": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_fixed_sheet_transverse_step/source/FixedSheetTarget.lean",
+      "source_sha256": "2ca4de508e9b4c639590bf9f6c6b6a3960ae4ffaf1c2bfc660a052d1135ee762",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_fixed_sheet_transverse_step/objects/FixedSheetTarget.olean",
+      "object_sha256": "0645b363c846f77f0c5fee6eb0ee3431280a8163eef7508333ba251f703ad494",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_fixed_sheet_transverse_step/build/FixedSheetTarget-001.json",
+      "receipt_sha256": "947934bf327f1adbc96cf1e265e7e2fac83d98414be6ea2f3e84982032d66c32"
+    },
+    "MaskedResidualGlobalSignsMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_global_signs/source/MaskedResidualGlobalSignsMain.lean",
+      "source_sha256": "6d40ddcccab846fab7a42616233b5b622ff510906b825b60c39c492a51bbd37f",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_global_signs/objects/MaskedResidualGlobalSignsMain.olean",
+      "object_sha256": "87cb74c8872e654979da3e9d6788bc565fbb796e40f903c03ac11b71f2ad8173",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_residual_global_signs/build/MaskedResidualGlobalSignsMain-001.json",
+      "receipt_sha256": "4598f04801f1824a9b0be0ef3762e6edaff069f06c7d074003c8f862a3be596c"
+    },
+    "MaskedTwoCapSphereMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_two_cap_sphere/source/MaskedTwoCapSphereMain.lean",
+      "source_sha256": "fbb5f64bbbf63b904e04a92229118ac6288f77029fa5ba46324878c12994b647",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_two_cap_sphere/objects/MaskedTwoCapSphereMain.olean",
+      "object_sha256": "7678f5d8f14ffaa86bff35b40995c17fad9afa6c20b8009137a08321222c68f8",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_masked_two_cap_sphere/build/MaskedTwoCapSphereMain-001.json",
+      "receipt_sha256": "18df20cb89bd00089a2faf2bb31d55ac964a15f7eb086419adc75dd246928baa"
+    },
+    "NativeSphereCoefficientGermCore": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/source/NativeSphereCoefficientGermCore.lean",
+      "source_sha256": "89e06d9520b28a2221b6e0270b52cb83e376e87468642b7cbe7a8fbdcad68be4",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/objects/NativeSphereCoefficientGermCore.olean",
+      "object_sha256": "c10bf13a310f67665c47bbb741f27a9af2cb3ae111197d0a302bea264b6d9c53",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/build/NativeSphereCoefficientGermCore-003.json",
+      "receipt_sha256": "9903fec5a9fe064a4227795db24748188f6244a1e9a74a317361602b4b9706b7"
+    },
+    "NativeSphereCoefficientGermMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/source/NativeSphereCoefficientGermMain.lean",
+      "source_sha256": "1dbc392b48297c9a0e36b5e2a8ce850e02c8529b9caf401bb5d907b6abb66619",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/objects/NativeSphereCoefficientGermMain.olean",
+      "object_sha256": "a8207d31c874d7c94e43d66e864d658896ad4fa292b8f5c863d337128a27a35b",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_coefficient_germ/build/NativeSphereCoefficientGermMain-002.json",
+      "receipt_sha256": "0319f8af95e23993d17bf56827e81fb8d8048b62ee49d5b35f455549aa0be87f"
+    },
+    "NativeSpherePositiveFrameMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_positive_frame/source/NativeSpherePositiveFrameMain.lean",
+      "source_sha256": "5bb8dc595524d73e12bc69561e450e1a0d1ceb9b9629d53919c0dc90131afb23",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_positive_frame/objects/NativeSpherePositiveFrameMain.olean",
+      "object_sha256": "3bd910d6f95f9a48c5c07de0b1de6ec6059c45ffe581ca4773ae2e45ae3c033c",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_sphere_positive_frame/build/NativeSpherePositiveFrameMain-001.json",
+      "receipt_sha256": "e0d35c70bd2c91ca835db56e06030277d4834b9245cae4b65d0657381c218dda"
+    },
+    "OriginalIncomingOrientationMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation_assembly/source/OriginalIncomingOrientationMain.lean",
+      "source_sha256": "56d362abb1d5b868585b815a39c3b0068c3ee77545d80d74d45fd60c32a43f58",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation_assembly/objects/OriginalIncomingOrientationMain.olean",
+      "object_sha256": "2932c1e8387c7af658e407eac6001cf06ba8f56f3b5dc4ba1819533cb625a50a",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_incoming_orientation_assembly/build/OriginalIncomingOrientationMain-002.json",
+      "receipt_sha256": "f2b4c8d823999d82709eb8e2370ea83abb4d150d948bae51f78a5c1c61bc2926"
+    },
+    "OriginalMaskedSphereMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_masked_sphere_application/source/OriginalMaskedSphereMain.lean",
+      "source_sha256": "df034163174a406679d18c8e99fc6d2301973740f0694ac1fba351e3aa879590",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_masked_sphere_application/objects/OriginalMaskedSphereMain.olean",
+      "object_sha256": "c93e88cc74227156c49d3ac8229d29f00a55bb8c080c544a6b7714a222792f3f",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_masked_sphere_application/build/OriginalMaskedSphereMain-001.json",
+      "receipt_sha256": "b20242e19a13304bcba860b8a1dff697771c61edf79693ac4335e4dbe97362fc"
+    },
+    "OriginalMixedHitApplicationMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/source/OriginalMixedHitApplicationMain.lean",
+      "source_sha256": "a60c1aaaa2ce1cb3733e6b1d1d6825dd50187eb2fabc528c4747354dafd97df6",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/objects/OriginalMixedHitApplicationMain.olean",
+      "object_sha256": "4573fa668f845c056e75571d9911c6b69f2099d3f54c3631bc2917a03ab2971d",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_mixed_hit_application/build/OriginalMixedHitApplicationMain-001.json",
+      "receipt_sha256": "4cc7b30802e78ec1bce3e976c5051ccc1f61eaf120ff3d6784eebf14f5a57e21"
+    },
+    "OriginalRetainedUnitMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_retained_unit_coefficient/source/OriginalRetainedUnitMain.lean",
+      "source_sha256": "1329bd1f3b513170618380950fb7d3cef1be62223d8d356d2f1476349fb86c79",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_retained_unit_coefficient/objects/OriginalRetainedUnitMain.olean",
+      "object_sha256": "d8576788d52df48f388bd186c3b5471d869446b3dd7fedd567d66d56f1a473ca",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_retained_unit_coefficient/build/OriginalRetainedUnitMain-001.json",
+      "receipt_sha256": "0d620c6e590ac9b14b501939c4124ea51a7be2e2e3c6f33f05a0084992f7fa57"
+    },
+    "OriginalTwoCapUnitNativeMain": {
+      "source": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_cap_unit_native/source/OriginalTwoCapUnitNativeMain.lean",
+      "source_sha256": "fec9d69276c45f7bda385ceab8b77702456f34722ff9e4e71aeb151fc5576a7a",
+      "first_object": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_cap_unit_native/objects/OriginalTwoCapUnitNativeMain.olean",
+      "object_sha256": "6bcc1f1a2d11f3be54dd132e0dc927afcffb6d380ebf81819cea2c80c6e5094c",
+      "receipt": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_two_cap_unit_native/build/OriginalTwoCapUnitNativeMain-001.json",
+      "receipt_sha256": "392666f13115c72903c45262ab37ecadfd607bac6f7359bde41ad05b7f209be7"
+    }
+  },
+  "selected_legacy_receipts": {
+    "IncomingMarkedChartConsumer": {
+      "source": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_incoming_native_cut_nullity/source/IncomingMarkedChartConsumer.lean",
+      "source_sha256": "559b6c780f43238d10a25067a2c80076e33f809d0b4a5ce345026bf7aaff0bf3",
+      "first_object": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_incoming_native_cut_nullity/objects/IncomingMarkedChartConsumer.olean",
+      "object_sha256": "7946f151bcd4db8e68f41414dcdfcd50c3ca151436a4b38a9fd3d2f88907a456",
+      "receipt": "/Users/zeng/Lean4D-worktrees/claude/research/git_claude/actual_incoming_native_cut_nullity/build/IncomingMarkedChartConsumer-001.json",
+      "receipt_sha256": "9f03217b517d5423d402979b6773aa8607e962a011f96c4086724ee9d6629f90"
+    }
+  },
+  "selected_library_pins": {
+    "Lean": {
+      "source": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/src/lean/Lean.lean",
+      "source_sha256": "b5c1c5190efdd590cc2e7464acd39b2e926a8ebd816377bf7c5b48dc85e73b28",
+      "first_object": "/Users/zeng/.codex/.chatgpt-projects/g-p-6ad1415d97d4819196422fe58fd19182/toolchains/lean-4.35.0-darwin_aarch64/lib/lean/Lean.olean",
+      "object_sha256": "33890de9576dd549fbf7156dc134fbb2f5f95aada57eabfc95bb4415cad254a1",
+      "limit": "Current Lean source and first object are pinned separately without a historical library build receipt."
+    }
+  },
+  "inherited_packets": {
+    "selected_sphere": {
+      "verification": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/VERIFICATION.json",
+      "sha256": "a61107feaa10035274d49ea686e098d87eee03d5aa1de7ef8d26785af9eb53a4",
+      "environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_relative_self_cleaning/environment/environment.json",
+      "environment_sha256": "3d33e327e378874bb89b40f0c275fcc8c3bdaa30d2bd26176fc8afff8d93a202",
+      "accepted_modules": 20,
+      "milestone_flag": "selected_native_sphere_relative_self_transverse_replacement_proved"
+    },
+    "group_labels": {
+      "verification": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/VERIFICATION.json",
+      "sha256": "4195908d8c272f0c5402959ec733404ab7ab15eca96733f16d8e244360b3501f",
+      "environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_residual_group_labels/environment/environment.json",
+      "environment_sha256": "6a8ad0716185a7ed4dac1e1ea927669f0e8f3ff08f05dbef942834fbf8cc3756",
+      "accepted_modules": 24,
+      "milestone_flag": "original_full_whiskered_labels_or_group_ring_sum_proved"
+    },
+    "selected_interior": {
+      "verification": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_interior/VERIFICATION.json",
+      "sha256": "d14999c6197c56ddabd4ba99a1d6d5312216db8f982af95496815aa820f12517",
+      "environment": "/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_selected_sphere_interior/environment/environment.json",
+      "environment_sha256": "d580d2ced2eff398a5aa25a42adb43231c9e36006f92998538bf7c9f32a18e71",
+      "accepted_modules": 5,
+      "milestone_flag": "same_selected_family_full_source_interior_for_strictly_smaller_radius_proved"
+    }
+  },
+  "expected_main_suppliers": [
+    [
+      "OriginalRepairedSphereCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.originalRepairedSpherePairTarget_holds"
+    ],
+    [
+      "OriginalRepairedSphereCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.originalRepairedSphereFromWitnessTarget_holds"
+    ],
+    [
+      "OriginalRepairedSphereNormalization",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.normalizedRealizedWithRepairedSphereLedger_of_group"
+    ],
+    [
+      "OriginalRepairedSphereFamilyAdapter",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.protectedRepairedSphereFamily_of_group"
+    ],
+    [
+      "OriginalGroupLabelMain",
+      "Poincare4D.ActualOriginalResidualGroupLabels.actual_original_group_label_ledger"
+    ],
+    [
+      "IncomingMarkedChartConsumer",
+      "Poincare4D.ActualIncomingNativeCutNextSpec.incoming_marked_chart_annulus"
+    ],
+    [
+      "SelectedSphereInteriorMain",
+      "Poincare4D.ActualSelectedSphereInterior.actual_selected_sphere_interior"
+    ],
+    [
+      "RepairedSphereSupplierCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.actual_repaired_sphere_supplier"
+    ],
+    [
+      "SelectedSphereSelfMain",
+      "Poincare4D.ActualSelectedSphereRelativeSelfCleaning.selectedSphereRelativeSelfCleaning_full_target"
+    ],
+    [
+      "RepairedSphereIncidenceCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.actual_repaired_sphere_incidence"
+    ],
+    [
+      "NativeSphereCoefficientGermMain",
+      "Poincare4D.ActualNativeSphereCoefficientGerm.actual_native_sphere_coefficient_germ"
+    ],
+    [
+      "RepairedNativeUnitCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.actual_repaired_native_unit"
+    ],
+    [
+      "RepairedWhiskerCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.actual_repaired_whisker"
+    ],
+    [
+      "TrackedWhisker",
+      "Poincare4D.ActualOriginalResidualGroupLabels.actual_tracked_whisker"
+    ],
+    [
+      "OriginalZeroWhiskerCore",
+      "Poincare4D.ActualOriginalResidualGroupLabels.cellBoundaryThree_simplyConnected"
+    ]
+  ],
+  "expected_gate_scope_markers": [
+    "ACTUAL_ORIGINAL_REPAIRED_SPHERE_SAME_WITNESS_MIXED_FEET_COEFFICIENTS_AND_LABELS",
+    "ORIGINAL_REPAIR_ONLY_CLEAN_ARCS_FRAMING_DET_CASSON_AND_FULL_THEOREM_UNPROVED"
+  ],
+  "upstream_scope_limit": "Existing project provider receipts and library pins are rechecked under their original evidence limits. No inherited object is rebuilt here.",
+  "expected_additional_original_suppliers": [
+    [
+      "OriginalRepairedSphereCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.originalRepairedSphereForgetTarget_holds"
+    ],
+    [
+      "OriginalRepairedSphereCore",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.originalRepairedSpherePairForgetTarget_holds"
+    ],
+    [
+      "OriginalRepairedSphereNormalization",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.normalizedRealizedWithRepairedSphereLedger_forget"
+    ],
+    [
+      "OriginalRepairedSphereFamilyAdapter",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.protectedRepairedSphereFamily_forget"
+    ],
+    [
+      "OriginalRepairedSphereLiteral",
+      "Poincare4D.ActualOriginalRepairedSphereLedger.originalRepairedSpherePair_contract_iff"
+    ]
+  ],
+  "actual_official_attempt_counts": {
+    "calls": 25,
+    "failed": 3,
+    "guards": 0,
+    "warnings": 1
+  }
+}
