@@ -1,0 +1,102 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_simultaneous_windows/source/NativePipingSimultaneousWindowsCore.lean:53:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑E.symm.toPartialEquiv (β z)
+in the target expression
+  ↑E.symm (β z) ∈ E.source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+hβ : ContMDiff 𝓘(ℝ, ℂ) JFour ∞ β
+γ : ℝ → ℂ
+σ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+V : Set ℂ
+d : OpenPartialHomeomorph ↑complexLens { z // z.re ≤ 1 }
+hV : IsOpen V
+hVσ : V ⊆ σ.source
+hTV : Complex.ofReal '' Icc 0 1 ⊆ V
+hσγ : ∀ (t : ℝ), ↑σ.toPartialEquiv ↑t = γ t
+hdS : d.source = Subtype.val ⁻¹' ↑σ.toPartialEquiv '' V
+hdT : d.target = Subtype.val ⁻¹' V
+hdRead : ∀ x ∈ d.source, ↑(↑d x) = ↑σ.symm.toPartialEquiv ↑x ∧ ↑σ.toPartialEquiv ↑(↑d x) = ↑x
+hFiber : ∀ z ∈ complexLens, ∀ t ∈ Icc 0 1, β z = β (γ t) → z = γ t
+D : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+hAxis : ∀ t ∈ Icc 0 1, axis t ∈ D.source
+hPlane : (fun z => ↑D.toPartialEquiv (z, 0)) =ᶠ[𝓝ˢ (Complex.ofReal '' Icc 0 1)] β ∘ ↑σ.toPartialEquiv
+R : ℝ
+g : ℂ → X
+hg : ContMDiff 𝓘(ℝ, ℂ) JFour ∞ g
+a₀ b₀ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+ha₀ : 0 ∈ a₀.target
+hb₀ : 0 ∈ b₀.target
+haBall : a₀.source ⊆ ball 0 R
+hbBall : b₀.source ⊆ ball 0 R
+hab : Disjoint a₀.source b₀.source
+g₀ g₁ : ℂ → X
+hga : ∀ x ∈ a₀.source, g x = g₀ (↑a₀.toPartialEquiv x)
+hgb : ∀ x ∈ b₀.source, g x = g₁ (↑b₀.toPartialEquiv x)
+hstart : (fun w => ↑D.toPartialEquiv (startAxis w)) =ᶠ[𝓝 0] g₀
+hexit : (fun z => ↑D.toPartialEquiv (exitAxis z)) =ᶠ[𝓝 0] g₁
+hcenter₀ : ∀ x ∈ closedBall 0 R, g x = ↑D.toPartialEquiv (axis 0) → x = ↑a₀.symm.toPartialEquiv 0
+hcenter₁ : ∀ x ∈ closedBall 0 R, g x = ↑D.toPartialEquiv (axis 1) → x = ↑b₀.symm.toPartialEquiv 0
+hcap : ∀ t ∈ Ioo 0 1, ↑D.toPartialEquiv (axis t) ∉ g '' closedBall 0 R
+W : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+hWS : W.source ⊆ D.source
+hWT : W.target ⊆ D.target
+hWF : ↑W.toPartialEquiv = ↑D.toPartialEquiv
+hWI : ↑W.symm.toPartialEquiv = ↑D.symm.toPartialEquiv
+hWPlane : (fun z => ↑W.toPartialEquiv (z, 0)) =ᶠ[𝓝ˢ (Complex.ofReal '' Icc 0 1)] β ∘ ↑σ.toPartialEquiv
+hWAxis :
+  ∀ t ∈ Icc 0 1, axis t ∈ W.source ∧ ↑W.toPartialEquiv (axis t) = β (γ t) ∧ ↑W.symm.toPartialEquiv (β (γ t)) = axis t
+hLens :
+  ∀ z ∈ complexLens,
+    β z ∈ W.target →
+      z ∈ ↑σ.toPartialEquiv '' V ∧
+        ∃ v ∈ V, v.re ≤ 1 ∧ ↑σ.toPartialEquiv v = z ∧ (v, 0) ∈ W.source ∧ β z = ↑W.toPartialEquiv (v, 0)
+hstartW : (fun w => ↑W.toPartialEquiv (startAxis w)) =ᶠ[𝓝 0] g₀
+hexitW : (fun z => ↑W.toPartialEquiv (exitAxis z)) =ᶠ[𝓝 0] g₁
+hcenterW₀ : ∀ x ∈ closedBall 0 R, g x = ↑W.toPartialEquiv (axis 0) → x = ↑a₀.symm.toPartialEquiv 0
+hcenterW₁ : ∀ x ∈ closedBall 0 R, g x = ↑W.toPartialEquiv (axis 1) → x = ↑b₀.symm.toPartialEquiv 0
+hcapW : ∀ t ∈ Ioo 0 1, ↑W.toPartialEquiv (axis t) ∉ g '' closedBall 0 R
+a b : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+E : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+hES : E.source ⊆ W.source
+hET : E.target ⊆ W.target
+haF : ↑a.toPartialEquiv = ↑a₀.toPartialEquiv
+hbF : ↑b.toPartialEquiv = ↑b₀.toPartialEquiv
+haI : ↑a.symm.toPartialEquiv = ↑a₀.symm.toPartialEquiv
+hbI : ↑b.symm.toPartialEquiv = ↑b₀.symm.toPartialEquiv
+hEF : ↑E.toPartialEquiv = ↑W.toPartialEquiv
+hEI : ↑E.symm.toPartialEquiv = ↑W.symm.toPartialEquiv
+ha0 : 0 ∈ a.target
+hb0 : 0 ∈ b.target
+haS : a.source ⊆ a₀.source
+hbS : b.source ⊆ b₀.source
+haR : a.source ⊆ ball 0 R
+hbR : b.source ⊆ ball 0 R
+habE : Disjoint a.source b.source
+hEAxis : ∀ t ∈ Icc 0 1, axis t ∈ E.source
+hCap : closedBall 0 R ∩ g ⁻¹' E.target ⊆ a.source ∪ b.source
+hA :
+  ∀ x ∈ a.source, startAxis (↑a.toPartialEquiv x) ∈ E.source ∧ g x = ↑E.toPartialEquiv (startAxis (↑a.toPartialEquiv x))
+hB :
+  ∀ x ∈ b.source, exitAxis (↑b.toPartialEquiv x) ∈ E.source ∧ g x = ↑E.toPartialEquiv (exitAxis (↑b.toPartialEquiv x))
+z : ℂ
+hz : z ∈ complexLens
+hzE : β z ∈ E.target
+hzV : z ∈ ↑σ.toPartialEquiv '' V
+v : ℂ
+hvV : v ∈ V
+hvre : v.re ≤ 1
+hσv : ↑σ.toPartialEquiv v = z
+hvW : (v, 0) ∈ W.source
+hβv : β z = ↑W.toPartialEquiv (v, 0)
+hInv : ↑E.symm.toPartialEquiv (β z) = (v, 0)
+h : ↑E.symm (β z) ∈ E.source
+⊢ (v, 0) ∈ E.source
+'Poincare4D.ActualNativePipingSimultaneousWindows.nativePipingSimultaneousWindowsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
