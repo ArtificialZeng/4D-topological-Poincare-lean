@@ -1,0 +1,121 @@
+import TypeIIRelevelStepTarget
+import TypeIIFirstHeightMargin
+import WhiteheadRotatedRelevel
+
+/-!
+# CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP: proofs
+
+* `exists_sep`: a positive finite separation for an injective real family on a finite type.
+* **The step** (`relevelStep_holds`).
+  - **Child values.** For each parent, `exists_exitLevels_near` gives an injective Cantor-exit sequence within `ε`
+    of its value. The children take it at their natural codes. Same parent: distinct by code. Different parents:
+    distinct by the old `8 ε` separation.
+  - **The relevel.** `exists_relevel_finset` runs on the nonempty child pieces, with open rooms the parent interiors
+    (`descendantTrace_holds` nesting) and the parent values as the constants.
+  - **The new scale.** `ε' = min (ε / 2) (min (σ / 8) (ρ / 4))`, with `σ` the finite separation and `ρ` the common
+    finite-gap margin (`common_margin`).
+* **The base** (`relevelBase_holds`). It invokes `firstHeightMargin_holds` ONCE, keeps the whole tuple, and takes
+  `ε₀ = min (σ₀ / 8) (min (δ / 4) ((W − w₀ − κ) / 4))`.
+* **The literal consumer.** It is the base composed with one step at depth `0`.
+-/
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualTypeIIRelevelStep
+
+open Set Metric
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+open Poincare4D.BingShrinking.Whitehead
+open Poincare4D.ActualTypeIIFirstHeight (Succ hatch successorPiece common_margin)
+open Poincare4D.ActualTypeIIDescendantTrace (Desc par descPiece eqDesc0 descendantTrace_holds)
+open DS045CantorGapIntervals (closedGap)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (cantorExitLevels gapCentre gapHalfWidth)
+
+noncomputable instance (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (j : ℕ) : Fintype (Desc T D w j) := by
+  classical
+  unfold Desc
+  exact Subtype.fintype _
+
+/-- **A positive finite separation** for an injective real family on a finite type. -/
+theorem exists_sep {ι : Type*} [Fintype ι] {f : ι → ℝ} (hf : Function.Injective f) :
+    ∃ σ : ℝ, 0 < σ ∧ ∀ i i', i ≠ i' → σ ≤ |f i - f i'| := by
+  classical
+  let S : Finset (ι × ι) := (Finset.univ ×ˢ Finset.univ).filter (fun q => q.1 ≠ q.2)
+  by_cases hS : S.Nonempty
+  · refine ⟨(S.image (fun q => |f q.1 - f q.2|)).min' (hS.image _), ?_, fun i i' hii => ?_⟩
+    · rw [Finset.lt_min'_iff]
+      intro x hx
+      obtain ⟨q, hq, rfl⟩ := Finset.mem_image.1 hx
+      exact abs_pos.2 (sub_ne_zero.2 (hf.ne (Finset.mem_filter.1 hq).2))
+    · exact Finset.min'_le _ _ (Finset.mem_image_of_mem _ (Finset.mem_filter.2 ⟨by simp, hii⟩))
+  · refine ⟨1, one_pos, fun i i' hii => absurd ⟨(i, i'), Finset.mem_filter.2 ⟨by simp, hii⟩⟩ hS⟩
+
+/-- **The exact arbitrary-finite-depth relevel step** (frozen `relevelStepTarget`). -/
+theorem relevelStep_holds : relevelStepTarget := by
+  classical
+  intro T D w e j θ b ε hinv
+  obtain ⟨hθc, hθb, hbex, hε, hsep, hgap⟩ := hinv
+  obtain ⟨-, hdisj, -, hnest, -⟩ := descendantTrace_holds T D w (gapCentre e)
+  have hcomp : ∀ i, IsCompact (descPiece T D w (gapCentre e) (j + 1) i) := fun i =>
+    ((descendantTrace_holds T D w (gapCentre e)).1 (j + 1) i).1
+  -- new values
+  choose y hyinj hy using fun p : Bool × Desc T D w j =>
+    CantorExit.exists_exitLevels_near (hbex p).1.1 hε (∅ : Finset ℝ)
+  let parent : Bool × Desc T D w (j + 1) → Bool × Desc T D w j := fun i => (i.1, par T D w j i.2)
+  let code : Desc T D w (j + 1) → ℕ := fun v => ((v.val : Fin _) : ℕ)
+  let b' : Bool × Desc T D w (j + 1) → ℝ := fun i => y (parent i) (code i.2)
+  have hb'near : ∀ i, |b' i - b (parent i)| < ε := fun i => (hy _ _).2.1
+  have hb'ex : ∀ i, b' i ∈ cantorExitLevels := fun i => (hy _ _).1
+  have hb'inj : Function.Injective b' := by
+    intro i i' heq
+    by_cases hp : parent i = parent i'
+    · have h1 : y (parent i) (code i.2) = y (parent i) (code i'.2) := by
+        have : b' i' = y (parent i) (code i'.2) := by simp only [b', hp]
+        rw [← this]; exact heq
+      have hc := hyinj (parent i) h1
+      have h2 : i.2 = i'.2 := Subtype.ext (Fin.ext hc)
+      exact Prod.ext (congrArg Prod.fst hp) h2
+    · exfalso
+      have s := hsep _ _ hp
+      have n1 := abs_lt.1 (hb'near i)
+      have n2 := abs_lt.1 (hb'near i')
+      have : b' i = b' i' := heq
+      rcases abs_cases (b (parent i) - b (parent i')) with ⟨hab, -⟩ | ⟨hab, -⟩ <;> rw [hab] at s <;> linarith
+  -- the relevel
+  let K := descPiece T D w (gapCentre e) (j + 1)
+  let s : Finset (Bool × Desc T D w (j + 1)) := Finset.univ.filter (fun i => (K i).Nonempty)
+  have hc : ∀ i ∈ s, ∀ x ∈ interior (descPiece T D w (gapCentre e) j (parent i)), θ x = b (parent i) :=
+    fun i _ x hx => hθb _ x (interior_subset hx)
+  obtain ⟨r, hr, hrU, θ', hθ'c, hθ'K, hθ'out, hθ'M⟩ :=
+    exists_relevel_finset (θ := θ) hθc s (K := K)
+      (U := fun i => interior (descPiece T D w (gapCentre e) j (parent i))) (c := fun i => b (parent i)) (v := b')
+      (fun i _ => hcomp i) (fun i hi => (Finset.mem_filter.1 hi).2) (fun _ _ => isOpen_interior)
+      (fun i _ => hnest j i.1 i.2) hc
+      (fun i _ i' _ hii => hdisj (j + 1) i i' hii) hε.le (fun i _ => (hb'near i).le)
+  -- new scale
+  obtain ⟨σ, hσ, hσsep⟩ := exists_sep hb'inj
+  obtain ⟨ρ, hρ, hρgap⟩ := common_margin hb'ex (e.length + (j + 1) + 3)
+  let ε' := min (ε / 2) (min (σ / 8) (ρ / 4))
+  have hε'pos : 0 < ε' := lt_min (by linarith) (lt_min (by linarith) (by linarith))
+  have hε'1 : ε' ≤ ε / 2 := min_le_left _ _
+  have hε'2 : ε' ≤ σ / 8 := (min_le_right _ _).trans (min_le_left _ _)
+  have hε'3 : ε' ≤ ρ / 4 := (min_le_right _ _).trans (min_le_right _ _)
+  refine ⟨θ', b', ε', r, ⟨hθ'c, ?_, hb'ex, hε'pos, ?_, ?_⟩, hr, hε'1, hb'near, ?_, ?_, ?_, hθ'M⟩
+  · intro i p hp
+    exact hθ'K i (Finset.mem_filter.2 ⟨Finset.mem_univ _, ⟨p, hp⟩⟩) p hp
+  · intro i i' hii
+    have := hσsep i i' hii
+    linarith
+  · intro i y' hy' v hv
+    exact hρgap i y' (by linarith) v hv
+  · intro i hi
+    exact hrU i (Finset.mem_filter.2 ⟨Finset.mem_univ _, hi⟩)
+  · intro p hp
+    refine hθ'out p fun i hi hpi => ?_
+    exact hp (parent i) (hrU i hi hpi)
+  · intro p hp
+    exact hθ'out p fun i hi => hp i (Finset.mem_filter.1 hi).2
+
+end Poincare4D.ActualTypeIIRelevelStep
