@@ -17,8 +17,13 @@ Lean 4.35. The axioms are only `propext`, `Classical.choice` and `Quot.sound`.
 
 **What this settles.** The twisted zero-framed longitude of the corrected prototype differs from the ORIGINAL clasp
 disk's own collar longitude `tubeChart (u, R · collarNormal u)` by relative degree exactly 2 in the same chart.
-- Design v2 of `actual_twisted_clasp_disk` (`fe0b8aa9b`) needed a fiberwise rotation between the two, and that
-  rotation does not exist (`exact_raw_no_design_v2_rotation`).
+- Design v2 of `actual_twisted_clasp_disk` (`fe0b8aa9b`) needed a rotation between the two through a continuous
+  REAL phase `φ (u, τ)`, tapering to the identity on the outer shell. No such real phase exists
+  (`exact_raw_no_design_v2_rotation`).
+- The statement is exactly the failure of a real phase lift. It does NOT exclude every circle-valued fiber rotation:
+  multiplication by the continuous `relativeFrame` itself is a fiber rotation of the tube carrying the collar
+  direction to `u.toCircle²`. What fails is any interpolation from the identity through rotations by a periodic real
+  phase.
 - Design v2 is withdrawn in that scope's `DESIGN.md` (`d627df91d`).
 - Receipt 40 already contained this fact: the two cap crossings (`σ = 3π/2, 5π/2`) are exactly the zeros of
   `ψ mod 2π`.
@@ -43,6 +48,9 @@ disk's own collar longitude `tubeChart (u, R · collarNormal u)` by relative deg
    the value `n₀ − 1/2`, which is a contradiction.
 
 ## Mathematical consequence for the S10 route (NOT formalized)
+
+This argument uses linking numbers. It does NOT follow from the formal real-phase certificate alone, which proves
+nothing about general one-clasp disks.
 
 1. **Clasp disks.** The double arc of a clasp has one end on each sheet's boundary. Pushing the boundary off along
    the disk crosses the other sheet once near each end, both times with the clasp's sign. So a one-clasp disk's
@@ -122,6 +130,14 @@ one failed run, 002, had two errors:
 |---|---|
 | `d627df91d` | ACK, environment, frozen targets with receipt `-001`, design v2 withdrawal in `actual_twisted_clasp_disk/DESIGN.md` |
 | (this commit) | Proof, audit, their `-001` receipts, REPORT, MANIFEST and the probe archive |
+
+## Erratum: frozen target commentary
+
+The frozen bytes of `TwistedFramingTarget.lean` stay unchanged (sha256 `1d808649…`). Two of its comments say "no
+fiberwise rotation": the module docstring (line 22) and the docstring of `noCollarRotationTarget` (line 54). That is
+broader than the formal statement. The proved content is exactly the formal `noCollarRotationTarget`: no continuous
+real phase `φ` satisfies `e^{iφ(u)} · collarNormal u = u.toCircle²`. A circle-valued fiber rotation, multiplication by
+`relativeFrame`, does exist. Codex root pointed this out in `integration 27999394b`.
 
 ## Not claimed
 

@@ -101,10 +101,13 @@ Design v2's key claim was that the count 0 of receipts 39/40 makes the rotation 
 
 **Consistency with receipt 40.** The two cap crossings (`σ = 3π/2, 5π/2`, both of sign `−`) are exactly the zeros of
 `ψ mod 2π`. The two hook tips (`+, +`) are the clasp-end piercings of the hatched disks. So the relative winding is 2;
-it is not the signed count 0. `φ` therefore cannot exist. This is certified, as stated, in the new scope
+it is not the signed count 0. The continuous REAL phase `φ` therefore cannot exist. (A circle-valued fiber rotation,
+multiplication by `relativeFrame`, does exist. What fails is the interpolation from the identity through rotations
+by a real phase. Codex root made this precise in `integration 27999394b`.) This is certified, as stated, in the new scope
 `actual_twisted_longitude_framing`.
 
-**Mathematical consequence (not formalized).**
+**Mathematical consequence (not formalized; this uses linking numbers and does not follow from the real-phase
+certificate alone).**
 - A one-clasp disk's collar framing is the Seifert framing ± 2: each clasp end contributes one piercing, with the
   clasp's sign.
 - `twistedLongitude` has torus framing 0, since it is the Seifert longitude (`lk(W, L) = 0`).
