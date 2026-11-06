@@ -1,3 +1,26 @@
+# CURRENT actual original Whitney corner and overlap signs
+
+Observation 2026-11-06T09:13:12.571784+00:00.
+
+- C3ed2661f2 / I194bfec2e / Vba472de5, ALL13/std3/closure36864, 5 final zero-warning modules. Same original Whitney corner prescribed first column is continuous and nonzero in the native disk normal quotient; sphere side lies in the actual sphere tangent and disk side is transverse.
+- C82723e0a3 / Ic33db0b62 / Vad01f300, ALL16/std3/closure56694, 4 final zero-warning modules. Actual original pair supplies the original Γ/Δ, both G with radii, same collar and clean disk, actual native line of each sheet in the same disk normal quotient, and quarter turn outside that line.
+- C0acb3cb4f / I3d63a83aa / Vbd568e38, ALL6/std3/closure35984, 4 final zero-warning modules. Retain literal normalized original sheet charts of this same corner and compute both native inverse derivative columns at the original marked intersection.
+- Caa1fd980a / Ie8c295804 / V1d517c05, ALL9/std3/closure37698, 4 final zero-warning modules. Continuous actual lower central sphere-tangent class, native exact chart read and nonzero quotient on the same edge.
+- C31b0bfe0c / Ifc754aef4 / Vc45f78f5, ALL19/std3/closure56734, 4 final zero-warning modules. At all four literal pure overlaps, actual source derivative is invertible and transports the nonzero original corner class to exactly the same clean disk tangent quotient.
+- Cdb8d30378 / Ib1ab8f93f / V5e251421, ALL17/std3/closure37567, 4 final zero-warning modules. Actual upper corner normal transition is an equivalence. Literal inward and prescribed column reads give signed imaginary determinant after positive seam scaling.
+- Cd2413ce89 / Id0d8dd9b0 / V46c6b598, ALL10/std3/closure38966, 4 final zero-warning modules. Recover the original oriented sphere/disk intersection coefficient as the local ambient orientation gauge times the determinant sign of the literal native sphere source frame in the same anchored chart.
+- C5a2efbba9 / Iedeed0740 / Vb24d34e2, ALL13/std3/closure56736, 5 final zero-warning modules. Use the two actual canonical anchors during one original collar and clean-disk construction, with unique original sphere and disk fibers, two middle quotient lines and four pure corner germs.
+
+- CX-ACTUAL-NATIVE-WHITNEY-LOWER-CORNER-TRANSITION-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Actual lower corner sphere tangent transition gives the exact longitudinal derivative and signed determinant with the correct endpoint time reversal.
+- CX-ACTUAL-NATIVE-WHITNEY-UPPER-GAUGE-BLOCK-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 63949). Relate the actual upper normal transition determinant to the two native ambient chart orientation gauges and the actual horizontal disk block.
+- CX-ACTUAL-NATIVE-WHITNEY-ANCHORED-ARC-AXES-20261106 (/root/actual_whitney_collar_route), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Extend both canonical inverse chart derivative axes to the actual noncentral overlap points using the true whole original Γ/Δ fibers.
+
+Use the actual anchored pair on one clean disk. At each true overlap, the literal whole fibers from the original avoidance packet identify the canonical chart-axis source with the very same original Γ/Δ. Differentiate the literal inverse chart-axis identity on the actual open coordinate ball, also away from the endpoint. Compare both chart orientation gauges and the horizontal disk/source-sphere blocks of the actual chart transitions. Use the independently computed prescribed local determinant signs, the original opposite global endpoint signs and the exact reversal of only the longitudinal lower read. Prove both endpoint signs compatible after consistently normalizing the lower sheet tangent direction; do not identify transverse upper classes modulo the whole disk alone without treating the actual sheet-line residual. Glue the actual prescribed continuous section and evaluate its relative winding in the same free quotient coordinates. Prescribed framing obstruction zero, embedded Whitney/DET, infinite Casson standardness and control, actual handle cancellation, same-W proper product and the original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/original-whitney-signed-corner-geometry-20261106T091312Z.json.
+
+---
+
 # CURRENT same actual original Whitney collar and clean disk retain the full middle edge jets
 
 Observation 2026-11-06T08:15:05.488050+00:00.
