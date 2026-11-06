@@ -1,0 +1,36 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-DISK-FRAMED",
+  "owner": "claude",
+  "candidate_sha": "68492bb87",
+  "base_sha": "4af8d2c6a",
+  "contract": {
+    "theorem_statement": "/-- The disk-framed product chart of the closed box: the fiber coordinate is measured against the ORIGINAL clasp\ndisk's inward collar normal, and `y ∈ [-1, 1]` is the normalized level. -/\ndef diskFramedBox (L w : ℝ) (p : Real.Angle × ℂ × ℝ) : Ambient :=\n  ((tubeChart (p.1, collarNormal p.1 * p.2.1)).1, L + w * p.2.2, (tubeChart (p.1, collarNormal p.1 * p.2.1)).2)\n\n/-- The same box in the design's twisted zero-framed fiber coordinate `tubeChart (u, u.toCircle² · z)`. -/\ndef twistedBox (L w : ℝ) (p : Real.Angle × ℂ × ℝ) : Ambient :=\n  ((tubeChart (p.1, ((p.1.toCircle : ℂ) ^ 2) * p.2.1)).1, L + w * p.2.2,\n    (tubeChart (p.1, ((p.1.toCircle : ℂ) ^ 2) * p.2.1)).2)\n\n/-- The model `S¹ × D²(R) × [-1, 1]`. -/\ndef boxModel (R : ℝ) : Set (Real.Angle × ℂ × ℝ) := univ ×ˢ closedBall (0 : ℂ) R ×ˢ Icc (-1 : ℝ) 1\n\n/-- **The corrected type II consumer on the ORIGINAL objects.** -/\ndef typeIIDiskFramedTarget : Prop :=\n  ∀ {R W w : ℝ}, 0 < R → R ≤ 2 → 0 < w → w < W → ∀ L : ℝ,\n    (∃ e : boxModel R ≃ₜ spanBox R L w, ∀ p : boxModel R, (e p : Ambient) = diskFramedBox L w p) ∧\n    boxLift W L '' truncDisk R ∩ spanBox R L w =\n      diskFramedBox L w '' (univ ×ˢ {((R : ℝ) : ℂ)} ×ˢ {(0 : ℝ)}) ∧\n    ∀ p : Real.Angle × ℂ × ℝ,\n      diskFramedBox L w p = twistedBox L w (p.1, (starRingEnd ℂ) (relativeFrame p.1) * p.2.1, p.2.2)\n\n/-- **The original boundary, pointwise, in both product charts.** -/\ndef typeIIBoundaryPointwiseTarget : Prop :=\n  ∀ {R : ℝ}, 0 < R → R ≤ 2 → ∀ (W L w : ℝ) (u : Real.Angle),\n    boxLift W L (innerCircleMap R u) = diskFramedBox L w (u, ((R : ℝ) : ℂ), 0) ∧\n    boxLift W L (innerCircleMap R u) =\n      twistedBox L w (u, (starRingEnd ℂ) (relativeFrame u) * ((R : ℝ) : ℂ), 0)\n\n-- namespace Poincare4D.ActualTypeIIDiskFramed\ntheorem typeIIDiskFramed_holds : typeIIDiskFramedTarget\ntheorem typeIIBoundaryPointwise_holds : typeIIBoundaryPointwiseTarget\n",
+    "mathematical_source": "Freedman 1982 p. 425 (type II: d meets B along S^1 x pt x 1/2) and p. 407 (d = delta + theta(delta), delta = clasp disk minus its OWN collar), on the ORIGINAL model objects (root approval 083baf6cb): the disk-framed chart (u,z,y) -> tubeChart (u, collarNormal u * z) at level L + w y is a homeomorphism S^1 x D^2(R) x [-1,1] onto the ORIGINAL spanBox R L w; the ORIGINAL box-avoiding disk boxLift W L '' truncDisk R meets it exactly along S^1 x {R} x {0}; pointwise boxLift W L (innerCircleMap R u) = diskFramedBox L w (u, R, 0); literal identification with the design's twisted zero-framed chart through conj (relativeFrame u) (fiber degree -2). Full-stage applications use R = 2 (exact_raw_full_stage). Not claimed: actual signed/ramified child transport, 4D level/box identification, theta properties (1)-(4) beyond box-avoiding, Cantor hairs, Step 3 mapping cylinder/star-likeness, Lemma 8.1, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TWISTED-LONGITUDE-FRAMING"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_disk_framed/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_disk_framed/source/TypeIIDiskFramedTarget.lean",
+        "sha256": "2837e01edddb22f741e01991c3da914b23b2807250d708ec19894bbb31f96e23"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_disk_framed/source/TypeIIBoundaryPointwiseTarget.lean",
+        "sha256": "df9fdc9bd15c81fab171b71582a2623a4dd43b036fd931b3b7a3c8f2460265dd"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_disk_framed/source/TypeIIDiskFramed.lean",
+        "sha256": "8a61a203a3e9419efed39775c1aa7601c2678a9e6874345b6950f0c3e9d664cb"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_disk_framed/source/AuditTypeIIDiskFramed.lean",
+        "sha256": "b6d6ae4db94b4337a5996126a27fcdc42a2fff2d65d82093ce8a1c5e7e223128"
+      }
+    ]
+  }
+}
