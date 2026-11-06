@@ -1,0 +1,543 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:24:6: error(lean.unknownIdentifier): Unknown identifier `Metric.ball_prod_same`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:22:49: error: unsolved goals
+ε : ℝ
+⊢ (ball (1 / 2) ε ×ˢ ball 0 ε) ×ˢ ball 0 ε ×ˢ ball 0 ε = ball ((1 / 2, 0), 0, 0) ε
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:152:6: error: Type mismatch
+  ContDiffOn.contMDiffOn hCF
+has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup Prod.normedSpace
+    LowerTwistSource PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, LowerTwistSource) LowerTwistSource
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf LowerTwistSource) (ℂ × ℂ)
+    Prod.normedAddCommGroup Prod.normedSpace (ℂ × ℂ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℂ × ℂ)
+    (ℂ × ℂ) PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf (ℂ × ℂ)) ∞ (↑C) C.source
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField LowerTwistSource Prod.normedAddCommGroup Prod.normedSpace
+    LowerTwistSource PseudoMetricSpace.toUniformSpace.toTopologicalSpace LowerTwistModel LowerTwistSource
+    instTopologicalSpaceProd (chartedSpaceSelf LowerTwistSource) (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (prodChartedSpace ℂ ℂ ℂ ℂ) ∞ (↑C) C.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:156:6: error: Type mismatch
+  ContDiffOn.contMDiffOn hCI
+has type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace (ℂ × ℂ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ)
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace (chartedSpaceSelf (ℂ × ℂ)) LowerTwistSource
+    Prod.normedAddCommGroup Prod.normedSpace LowerTwistSource PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    𝓘(ℝ, LowerTwistSource) LowerTwistSource PseudoMetricSpace.toUniformSpace.toTopologicalSpace
+    (chartedSpaceSelf LowerTwistSource) ∞ (↑C.symm) C.target
+but is expected to have type
+  @ContMDiffOn ℝ DenselyNormedField.toNontriviallyNormedField (ℂ × ℂ) Prod.normedAddCommGroup Prod.normedSpace
+    (ModelProd ℂ ℂ) (instTopologicalSpaceModelProd ℂ ℂ) 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) instTopologicalSpaceProd
+    (prodChartedSpace ℂ ℂ ℂ ℂ) LowerTwistSource Prod.normedAddCommGroup Prod.normedSpace LowerTwistSource
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace LowerTwistModel LowerTwistSource instTopologicalSpaceProd
+    (chartedSpaceSelf LowerTwistSource) ∞ (↑C.symm) C.target
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:221:6: error: Type mismatch
+  DifferentiableAt.mdifferentiableAt
+    (ContDiffAt.differentiableAt (ContDiffOn.contDiffAt hG (IsOpen.mem_nhds hD₄ hBand))
+      (of_eq_true
+        (Eq.trans (congrArg Not (Eq.trans WithTop.coe_eq_zero._simp_1 ENat.top_ne_zero._simp_1)) not_false_eq_true)))
+has type
+  MDiffAt G q
+but is expected to have type
+  MDiffAt G q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:225:38: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% ?m.3396 ?m.3397
+in the target expression
+  mfderiv% G q = fderiv ℝ G q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e :
+  PartialDiffeomorph ActualFixedSheetTransverseStep.SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ
+    ∞
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+K : Set Plane
+η δ : ℝ
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+A : Set X
+ρ l u : ℝ
+ν : ℝ → ℂ
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hδ : 0 < δ
+hl : l < η / 4
+hu : 1 - η / 4 < u
+hβ : ContMDiff IPlane JFour ∞ β
+hFront : frontier lens ⊆ interior K
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H (interior K)
+hHP : EqOn H (P ∘ seamEdgeChart false) (ActualNativeWhitneyCollarPaste.nativeEdgePatch false η δ)
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+hReg : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P (S ∘ Γ) (η / 2) (1 - η / 2) δ
+hJet : ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ (range S) false H₀ H₁ P γ ν η δ
+U : Plane → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ P
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false
+hρ : 0 < ρ
+_hW : IsOpen W
+hΦSource : Φ.source = W ×ˢ ball 0 ρ
+_hTarget : Φ.target ⊆ A
+hSheet : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγ : ContDiffOn ℝ ∞ γ (Ioo l u)
+_hγinj : InjOn γ (Ioo l u)
+hγne : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hArc :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = (S ∘ Γ) t ∧
+        ↑Φ.symm.toPartialEquiv ((S ∘ Γ) t) = (γ t, 0) ∧
+          (S ∘ ↑e.symm.toPartialEquiv) (γ t) = (S ∘ Γ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) (S ∘ ↑e.symm.toPartialEquiv) W (γ t) Φ
+M : Set ℝ := Ioo (originalJetLower η) (originalJetUpper η)
+J : Set ℝ := Ioo l u
+D : Set (ℝ × ℝ) := edgeBand (originalJetLower η) (originalJetUpper η) δ
+hMReg : M ⊆ Ioo (η / 2) (1 - η / 2)
+hMJ : M ⊆ J
+hMid : 1 / 2 ∈ M
+hAxisPoint : ∀ t ∈ M, (t, 0) ∈ D
+hDOpen : IsOpen D
+hU : ContDiffOn ℝ ∞ U D
+hAxis : ∀ t ∈ M, U (t, 0) = (γ t, 0)
+hAxisJet : ∀ t ∈ M, ((fderiv ℝ U (t, 0)) (0, 1)).2 = ν t
+hUD : ∀ t ∈ M, DifferentiableAt ℝ U (t, 0)
+hγD : ∀ t ∈ M, DifferentiableAt ℝ γ t
+hT : ∀ t ∈ M, (fderiv ℝ U (t, 0)) (1, 0) = ((fderiv ℝ γ t) 1, 0)
+hγV : ContDiffOn ℝ ∞ (fun t => Complex.I * (fderiv ℝ γ t) 1) J
+hγVD : ∀ t ∈ M, DifferentiableAt ℝ (fun x => Complex.I * (fderiv ℝ γ x) 1) t
+hνD : ∀ (t : ℝ), DifferentiableAt ℝ (fun x => Complex.I * ν x) t
+G : LowerTwistSource → ℂ × ℂ := lowerTwistRead U γ ν
+D₄ : Set LowerTwistSource := ⇑lowerTwistTS ⁻¹' D
+hD₄ : IsOpen D₄
+hG : ContDiffOn ℝ ∞ G D₄
+hAt₄ : lowerTwistCenter ∈ D₄
+hGAt : ContDiffAt ℝ ∞ G lowerTwistCenter
+L₄ : LowerTwistSource ≃L[ℝ] ℂ × ℂ
+hL₄ : ↑L₄ = fderiv ℝ (lowerTwistRead U γ ν) (lowerTwistBaseline (1 / 2) 0)
+hDeriv₄ : HasFDerivAt G (↑L₄) lowerTwistCenter
+C₄ : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ)
+hC₄ : lowerTwistCenter ∈ C₄.source
+_hC₄Sub : C₄.source ⊆ D₄
+hC₄F : ContDiffOn ℝ ∞ (↑C₄) C₄.source
+hC₄I : ContDiffOn ℝ ∞ (↑C₄.symm) C₄.target
+hC₄Eq : ∀ (x : LowerTwistSource), ↑C₄ x = G x
+Q : LowerTwistNormalSource → ℝ × ℂ := lowerTwistNormalRead G
+D₃ : Set LowerTwistNormalSource := ⇑lowerTwistInsertSide ⁻¹' D₄
+z₃ : LowerTwistNormalSource := (1 / 2, 0, 0)
+hD₃ : IsOpen D₃
+hAt₃ : z₃ ∈ D₃
+hQ : ContDiffOn ℝ ∞ Q D₃
+L₃ : LowerTwistNormalSource ≃L[ℝ] ℝ × ℂ
+hDeriv₃ : HasFDerivAt (lowerTwistNormalRead (lowerTwistRead U γ ν)) ↑L₃ (1 / 2, 0, 0)
+C₃ : OpenPartialHomeomorph LowerTwistNormalSource (ℝ × ℂ)
+hC₃ : z₃ ∈ C₃.source
+_hC₃Sub : C₃.source ⊆ D₃
+_hC₃F : ContDiffOn ℝ ∞ (↑C₃) C₃.source
+_hC₃I : ContDiffOn ℝ ∞ (↑C₃.symm) C₃.target
+hC₃Eq : ∀ (x : LowerTwistNormalSource), ↑C₃ x = Q x
+hGCenter : G lowerTwistCenter = (γ (1 / 2), 0)
+hCenterInTube : G lowerTwistCenter ∈ Φ.source
+hSel :
+  have z := (1 / 2, 0);
+  have F := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false;
+  β ∘ F =ᶠ[𝓝 z] P ∧
+    β (F z) = P z ∧
+      β (F z) ∈ Φ.target ∧
+        β (F z) ∈ range S ∧
+          (↑(mfderiv% β (F z))).range = (↑(mfderiv% P z)).range ∧
+            ↑Φ.symm.toPartialEquiv (β (F z)) = (γ (1 / 2), 0) ∧
+              ((fderiv ℝ (fun q => ↑Φ.symm.toPartialEquiv (β (F q))) z) (0, 1)).2 = ν (1 / 2)
+V : Set Plane := {q | P q = β (F q)}
+hV : V ∈ 𝓝 (1 / 2, 0)
+hKCenter : (1 / 2, 0) ∈ interior K
+Good : Set LowerTwistSource :=
+  C₄.source ∩
+    (G ⁻¹' Φ.source ∩
+      (⇑lowerTwistDropSide ⁻¹' C₃.source ∩
+        (⇑lowerTwistDropAxis ⁻¹' C₃.source ∩ (D₄ ∩ (⇑lowerTwistTS ⁻¹' interior K ∩ ⇑lowerTwistTS ⁻¹' V)))))
+hGood : Good ∈ 𝓝 lowerTwistCenter
+ε : ℝ
+hε : ε > 0
+hBall : ball lowerTwistCenter ε ⊆ Good
+hAll : lowerTwistBox ε ⊆ Good
+hBoxOpen : IsOpen (lowerTwistBox ε)
+C : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ) := C₄.restrOpen (lowerTwistBox ε) hBoxOpen
+hCS : C.source = lowerTwistBox ε
+hCF : ContDiffOn ℝ ∞ (↑C) C.source
+hCI : ContDiffOn ℝ ∞ (↑C.symm) C.target
+E : PartialDiffeomorph LowerTwistModel TubeModel LowerTwistSource (ℂ × ℂ) ∞ :=
+  let __PartialEquiv := C.toPartialEquiv;
+  { toPartialEquiv := __PartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+hE : ∀ (q : LowerTwistSource), ↑E.toPartialEquiv q = G q
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞ := E.trans Φ
+hΨ : ∀ (q : LowerTwistSource), ↑Ψ.toPartialEquiv q = ↑Φ.toPartialEquiv (G q)
+hΨS : Ψ.source = lowerTwistBox ε
+hΨT : Ψ.target ⊆ Φ.target
+hCen : lowerTwistCenter ∈ Ψ.source
+t : ℝ
+ht : t ∈ ball (1 / 2) ε
+q : LowerTwistSource := lowerTwistBaseline t 0
+hq : q ∈ lowerTwistBox ε
+left✝³ : q ∈ C₄.source
+hTube : q ∈ G ⁻¹' Φ.source
+left✝² : q ∈ ⇑lowerTwistDropSide ⁻¹' C₃.source
+left✝¹ : q ∈ ⇑lowerTwistDropAxis ⁻¹' C₃.source
+hBand : q ∈ D₄
+left✝ : q ∈ ⇑lowerTwistTS ⁻¹' interior K
+right✝ : q ∈ ⇑lowerTwistTS ⁻¹' V
+htM : t ∈ M
+hGAxis : G q = (γ t, 0)
+hGM : MDiffAt G q
+hΦM : MDiffAt ↑Φ.toPartialEquiv (G q)
+⊢ mfderiv% G q = fderiv ℝ G q
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    fderiv ℝ G q
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ) LowerTwistSource
+      instTopologicalSpaceProd Prod.instAddCommGroup.toAddCommMonoid (ℂ × ℂ) instTopologicalSpaceProd
+      Prod.instAddCommGroup.toAddCommMonoid Prod.instModule Prod.instModule
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace LowerTwistModel q) (instTopologicalSpaceTangentSpace LowerTwistModel q)
+      (instAddCommGroupTangentSpace LowerTwistModel q).toAddCommMonoid (TangentSpace 𝓘(ℝ, ℂ × ℂ) (G q))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, ℂ × ℂ) (G q))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, ℂ × ℂ) (G q)).toAddCommMonoid (instModuleTangentSpace LowerTwistModel q)
+      (instModuleTangentSpace 𝓘(ℝ, ℂ × ℂ) (G q))
+  in the application
+    mfderiv% G q = fderiv ℝ G q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:227:48: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e :
+  PartialDiffeomorph ActualFixedSheetTransverseStep.SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ
+    ∞
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+K : Set Plane
+η δ : ℝ
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+A : Set X
+ρ l u : ℝ
+ν : ℝ → ℂ
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hδ : 0 < δ
+hl : l < η / 4
+hu : 1 - η / 4 < u
+hβ : ContMDiff IPlane JFour ∞ β
+hFront : frontier lens ⊆ interior K
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H (interior K)
+hHP : EqOn H (P ∘ seamEdgeChart false) (ActualNativeWhitneyCollarPaste.nativeEdgePatch false η δ)
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+hReg : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P (S ∘ Γ) (η / 2) (1 - η / 2) δ
+hJet : ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ (range S) false H₀ H₁ P γ ν η δ
+U : Plane → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ P
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false
+hρ : 0 < ρ
+_hW : IsOpen W
+hΦSource : Φ.source = W ×ˢ ball 0 ρ
+_hTarget : Φ.target ⊆ A
+hSheet : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγ : ContDiffOn ℝ ∞ γ (Ioo l u)
+_hγinj : InjOn γ (Ioo l u)
+hγne : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hArc :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = (S ∘ Γ) t ∧
+        ↑Φ.symm.toPartialEquiv ((S ∘ Γ) t) = (γ t, 0) ∧
+          (S ∘ ↑e.symm.toPartialEquiv) (γ t) = (S ∘ Γ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) (S ∘ ↑e.symm.toPartialEquiv) W (γ t) Φ
+M : Set ℝ := Ioo (originalJetLower η) (originalJetUpper η)
+J : Set ℝ := Ioo l u
+D : Set (ℝ × ℝ) := edgeBand (originalJetLower η) (originalJetUpper η) δ
+hMReg : M ⊆ Ioo (η / 2) (1 - η / 2)
+hMJ : M ⊆ J
+hMid : 1 / 2 ∈ M
+hAxisPoint : ∀ t ∈ M, (t, 0) ∈ D
+hDOpen : IsOpen D
+hU : ContDiffOn ℝ ∞ U D
+hAxis : ∀ t ∈ M, U (t, 0) = (γ t, 0)
+hAxisJet : ∀ t ∈ M, ((fderiv ℝ U (t, 0)) (0, 1)).2 = ν t
+hUD : ∀ t ∈ M, DifferentiableAt ℝ U (t, 0)
+hγD : ∀ t ∈ M, DifferentiableAt ℝ γ t
+hT : ∀ t ∈ M, (fderiv ℝ U (t, 0)) (1, 0) = ((fderiv ℝ γ t) 1, 0)
+hγV : ContDiffOn ℝ ∞ (fun t => Complex.I * (fderiv ℝ γ t) 1) J
+hγVD : ∀ t ∈ M, DifferentiableAt ℝ (fun x => Complex.I * (fderiv ℝ γ x) 1) t
+hνD : ∀ (t : ℝ), DifferentiableAt ℝ (fun x => Complex.I * ν x) t
+G : LowerTwistSource → ℂ × ℂ := lowerTwistRead U γ ν
+D₄ : Set LowerTwistSource := ⇑lowerTwistTS ⁻¹' D
+hD₄ : IsOpen D₄
+hG : ContDiffOn ℝ ∞ G D₄
+hAt₄ : lowerTwistCenter ∈ D₄
+hGAt : ContDiffAt ℝ ∞ G lowerTwistCenter
+L₄ : LowerTwistSource ≃L[ℝ] ℂ × ℂ
+hL₄ : ↑L₄ = fderiv ℝ (lowerTwistRead U γ ν) (lowerTwistBaseline (1 / 2) 0)
+hDeriv₄ : HasFDerivAt G (↑L₄) lowerTwistCenter
+C₄ : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ)
+hC₄ : lowerTwistCenter ∈ C₄.source
+_hC₄Sub : C₄.source ⊆ D₄
+hC₄F : ContDiffOn ℝ ∞ (↑C₄) C₄.source
+hC₄I : ContDiffOn ℝ ∞ (↑C₄.symm) C₄.target
+hC₄Eq : ∀ (x : LowerTwistSource), ↑C₄ x = G x
+Q : LowerTwistNormalSource → ℝ × ℂ := lowerTwistNormalRead G
+D₃ : Set LowerTwistNormalSource := ⇑lowerTwistInsertSide ⁻¹' D₄
+z₃ : LowerTwistNormalSource := (1 / 2, 0, 0)
+hD₃ : IsOpen D₃
+hAt₃ : z₃ ∈ D₃
+hQ : ContDiffOn ℝ ∞ Q D₃
+L₃ : LowerTwistNormalSource ≃L[ℝ] ℝ × ℂ
+hDeriv₃ : HasFDerivAt (lowerTwistNormalRead (lowerTwistRead U γ ν)) ↑L₃ (1 / 2, 0, 0)
+C₃ : OpenPartialHomeomorph LowerTwistNormalSource (ℝ × ℂ)
+hC₃ : z₃ ∈ C₃.source
+_hC₃Sub : C₃.source ⊆ D₃
+_hC₃F : ContDiffOn ℝ ∞ (↑C₃) C₃.source
+_hC₃I : ContDiffOn ℝ ∞ (↑C₃.symm) C₃.target
+hC₃Eq : ∀ (x : LowerTwistNormalSource), ↑C₃ x = Q x
+hGCenter : G lowerTwistCenter = (γ (1 / 2), 0)
+hCenterInTube : G lowerTwistCenter ∈ Φ.source
+hSel :
+  have z := (1 / 2, 0);
+  have F := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false;
+  β ∘ F =ᶠ[𝓝 z] P ∧
+    β (F z) = P z ∧
+      β (F z) ∈ Φ.target ∧
+        β (F z) ∈ range S ∧
+          (↑(mfderiv% β (F z))).range = (↑(mfderiv% P z)).range ∧
+            ↑Φ.symm.toPartialEquiv (β (F z)) = (γ (1 / 2), 0) ∧
+              ((fderiv ℝ (fun q => ↑Φ.symm.toPartialEquiv (β (F q))) z) (0, 1)).2 = ν (1 / 2)
+V : Set Plane := {q | P q = β (F q)}
+hV : V ∈ 𝓝 (1 / 2, 0)
+hKCenter : (1 / 2, 0) ∈ interior K
+Good : Set LowerTwistSource :=
+  C₄.source ∩
+    (G ⁻¹' Φ.source ∩
+      (⇑lowerTwistDropSide ⁻¹' C₃.source ∩
+        (⇑lowerTwistDropAxis ⁻¹' C₃.source ∩ (D₄ ∩ (⇑lowerTwistTS ⁻¹' interior K ∩ ⇑lowerTwistTS ⁻¹' V)))))
+hGood : Good ∈ 𝓝 lowerTwistCenter
+ε : ℝ
+hε : ε > 0
+hBall : ball lowerTwistCenter ε ⊆ Good
+hAll : lowerTwistBox ε ⊆ Good
+hBoxOpen : IsOpen (lowerTwistBox ε)
+C : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ) := C₄.restrOpen (lowerTwistBox ε) hBoxOpen
+hCS : C.source = lowerTwistBox ε
+hCF : ContDiffOn ℝ ∞ (↑C) C.source
+hCI : ContDiffOn ℝ ∞ (↑C.symm) C.target
+E : PartialDiffeomorph LowerTwistModel TubeModel LowerTwistSource (ℂ × ℂ) ∞ :=
+  let __PartialEquiv := C.toPartialEquiv;
+  { toPartialEquiv := __PartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+hE : ∀ (q : LowerTwistSource), ↑E.toPartialEquiv q = G q
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞ := E.trans Φ
+hΨ : ∀ (q : LowerTwistSource), ↑Ψ.toPartialEquiv q = ↑Φ.toPartialEquiv (G q)
+hΨS : Ψ.source = lowerTwistBox ε
+hΨT : Ψ.target ⊆ Φ.target
+hCen : lowerTwistCenter ∈ Ψ.source
+t : ℝ
+ht : t ∈ ball (1 / 2) ε
+q : LowerTwistSource := lowerTwistBaseline t 0
+hq : q ∈ lowerTwistBox ε
+left✝³ : q ∈ C₄.source
+hTube : q ∈ G ⁻¹' Φ.source
+left✝² : q ∈ ⇑lowerTwistDropSide ⁻¹' C₃.source
+left✝¹ : q ∈ ⇑lowerTwistDropAxis ⁻¹' C₃.source
+hBand : q ∈ D₄
+left✝ : q ∈ ⇑lowerTwistTS ⁻¹' interior K
+right✝ : q ∈ ⇑lowerTwistTS ⁻¹' V
+htM : t ∈ M
+hGAxis : G q = (γ t, 0)
+hGM : MDiffAt G q
+hΦM : MDiffAt ↑Φ.toPartialEquiv (G q)
+hDG : mfderiv% G q = fderiv ℝ G q
+⊢ (fderiv ℝ U (t, 0)) (0, 0) = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_chart/source/NativeWhitneyLowerTwistChartCore.lean:231:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% (↑Φ.toPartialEquiv ∘ G) q) ?v
+in the target expression
+  (mfderiv% (↑Φ.toPartialEquiv ∘ G) (lowerTwistBaseline t 0)) lowerTwistSheetVector =
+    (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (Complex.I * (fderiv ℝ γ t) 1, 0)
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+e :
+  PartialDiffeomorph ActualFixedSheetTransverseStep.SphereModel IPlane (DifferentialGeometry.Topology.CellBoundary 3) ℂ
+    ∞
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+K : Set Plane
+η δ : ℝ
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+A : Set X
+ρ l u : ℝ
+ν : ℝ → ℂ
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hδ : 0 < δ
+hl : l < η / 4
+hu : 1 - η / 4 < u
+hβ : ContMDiff IPlane JFour ∞ β
+hFront : frontier lens ⊆ interior K
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H (interior K)
+hHP : EqOn H (P ∘ seamEdgeChart false) (ActualNativeWhitneyCollarPaste.nativeEdgePatch false η δ)
+γ : ℝ → ℂ := ↑e.toPartialEquiv ∘ Γ
+hReg : ActualNativeWhitneyCompleteEdgeStrip.EdgeRegularOn P (S ∘ Γ) (η / 2) (1 - η / 2) δ
+hJet : ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ (range S) false H₀ H₁ P γ ν η δ
+U : Plane → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ P
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false
+hρ : 0 < ρ
+_hW : IsOpen W
+hΦSource : Φ.source = W ×ˢ ball 0 ρ
+_hTarget : Φ.target ⊆ A
+hSheet : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ range S ↔ z.2 = 0
+hγ : ContDiffOn ℝ ∞ γ (Ioo l u)
+_hγinj : InjOn γ (Ioo l u)
+hγne : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hArc :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = (S ∘ Γ) t ∧
+        ↑Φ.symm.toPartialEquiv ((S ∘ Γ) t) = (γ t, 0) ∧
+          (S ∘ ↑e.symm.toPartialEquiv) (γ t) = (S ∘ Γ) t ∧
+            ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap (range S) (S ∘ ↑e.symm.toPartialEquiv) W (γ t) Φ
+M : Set ℝ := Ioo (originalJetLower η) (originalJetUpper η)
+J : Set ℝ := Ioo l u
+D : Set (ℝ × ℝ) := edgeBand (originalJetLower η) (originalJetUpper η) δ
+hMReg : M ⊆ Ioo (η / 2) (1 - η / 2)
+hMJ : M ⊆ J
+hMid : 1 / 2 ∈ M
+hAxisPoint : ∀ t ∈ M, (t, 0) ∈ D
+hDOpen : IsOpen D
+hU : ContDiffOn ℝ ∞ U D
+hAxis : ∀ t ∈ M, U (t, 0) = (γ t, 0)
+hAxisJet : ∀ t ∈ M, ((fderiv ℝ U (t, 0)) (0, 1)).2 = ν t
+hUD : ∀ t ∈ M, DifferentiableAt ℝ U (t, 0)
+hγD : ∀ t ∈ M, DifferentiableAt ℝ γ t
+hT : ∀ t ∈ M, (fderiv ℝ U (t, 0)) (1, 0) = ((fderiv ℝ γ t) 1, 0)
+hγV : ContDiffOn ℝ ∞ (fun t => Complex.I * (fderiv ℝ γ t) 1) J
+hγVD : ∀ t ∈ M, DifferentiableAt ℝ (fun x => Complex.I * (fderiv ℝ γ x) 1) t
+hνD : ∀ (t : ℝ), DifferentiableAt ℝ (fun x => Complex.I * ν x) t
+G : LowerTwistSource → ℂ × ℂ := lowerTwistRead U γ ν
+D₄ : Set LowerTwistSource := ⇑lowerTwistTS ⁻¹' D
+hD₄ : IsOpen D₄
+hG : ContDiffOn ℝ ∞ G D₄
+hAt₄ : lowerTwistCenter ∈ D₄
+hGAt : ContDiffAt ℝ ∞ G lowerTwistCenter
+L₄ : LowerTwistSource ≃L[ℝ] ℂ × ℂ
+hL₄ : ↑L₄ = fderiv ℝ (lowerTwistRead U γ ν) (lowerTwistBaseline (1 / 2) 0)
+hDeriv₄ : HasFDerivAt G (↑L₄) lowerTwistCenter
+C₄ : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ)
+hC₄ : lowerTwistCenter ∈ C₄.source
+_hC₄Sub : C₄.source ⊆ D₄
+hC₄F : ContDiffOn ℝ ∞ (↑C₄) C₄.source
+hC₄I : ContDiffOn ℝ ∞ (↑C₄.symm) C₄.target
+hC₄Eq : ∀ (x : LowerTwistSource), ↑C₄ x = G x
+Q : LowerTwistNormalSource → ℝ × ℂ := lowerTwistNormalRead G
+D₃ : Set LowerTwistNormalSource := ⇑lowerTwistInsertSide ⁻¹' D₄
+z₃ : LowerTwistNormalSource := (1 / 2, 0, 0)
+hD₃ : IsOpen D₃
+hAt₃ : z₃ ∈ D₃
+hQ : ContDiffOn ℝ ∞ Q D₃
+L₃ : LowerTwistNormalSource ≃L[ℝ] ℝ × ℂ
+hDeriv₃ : HasFDerivAt (lowerTwistNormalRead (lowerTwistRead U γ ν)) ↑L₃ (1 / 2, 0, 0)
+C₃ : OpenPartialHomeomorph LowerTwistNormalSource (ℝ × ℂ)
+hC₃ : z₃ ∈ C₃.source
+_hC₃Sub : C₃.source ⊆ D₃
+_hC₃F : ContDiffOn ℝ ∞ (↑C₃) C₃.source
+_hC₃I : ContDiffOn ℝ ∞ (↑C₃.symm) C₃.target
+hC₃Eq : ∀ (x : LowerTwistNormalSource), ↑C₃ x = Q x
+hGCenter : G lowerTwistCenter = (γ (1 / 2), 0)
+hCenterInTube : G lowerTwistCenter ∈ Φ.source
+hSel :
+  have z := (1 / 2, 0);
+  have F := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart false;
+  β ∘ F =ᶠ[𝓝 z] P ∧
+    β (F z) = P z ∧
+      β (F z) ∈ Φ.target ∧
+        β (F z) ∈ range S ∧
+          (↑(mfderiv% β (F z))).range = (↑(mfderiv% P z)).range ∧
+            ↑Φ.symm.toPartialEquiv (β (F z)) = (γ (1 / 2), 0) ∧
+              ((fderiv ℝ (fun q => ↑Φ.symm.toPartialEquiv (β (F q))) z) (0, 1)).2 = ν (1 / 2)
+V : Set Plane := {q | P q = β (F q)}
+hV : V ∈ 𝓝 (1 / 2, 0)
+hKCenter : (1 / 2, 0) ∈ interior K
+Good : Set LowerTwistSource :=
+  C₄.source ∩
+    (G ⁻¹' Φ.source ∩
+      (⇑lowerTwistDropSide ⁻¹' C₃.source ∩
+        (⇑lowerTwistDropAxis ⁻¹' C₃.source ∩ (D₄ ∩ (⇑lowerTwistTS ⁻¹' interior K ∩ ⇑lowerTwistTS ⁻¹' V)))))
+hGood : Good ∈ 𝓝 lowerTwistCenter
+ε : ℝ
+hε : ε > 0
+hBall : ball lowerTwistCenter ε ⊆ Good
+hAll : lowerTwistBox ε ⊆ Good
+hBoxOpen : IsOpen (lowerTwistBox ε)
+C : OpenPartialHomeomorph LowerTwistSource (ℂ × ℂ) := C₄.restrOpen (lowerTwistBox ε) hBoxOpen
+hCS : C.source = lowerTwistBox ε
+hCF : ContDiffOn ℝ ∞ (↑C) C.source
+hCI : ContDiffOn ℝ ∞ (↑C.symm) C.target
+E : PartialDiffeomorph LowerTwistModel TubeModel LowerTwistSource (ℂ × ℂ) ∞ :=
+  let __PartialEquiv := C.toPartialEquiv;
+  { toPartialEquiv := __PartialEquiv, open_source := ⋯, open_target := ⋯, contMDiffOn_toFun := ⋯,
+    contMDiffOn_invFun := ⋯ }
+hE : ∀ (q : LowerTwistSource), ↑E.toPartialEquiv q = G q
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞ := E.trans Φ
+hΨ : ∀ (q : LowerTwistSource), ↑Ψ.toPartialEquiv q = ↑Φ.toPartialEquiv (G q)
+hΨS : Ψ.source = lowerTwistBox ε
+hΨT : Ψ.target ⊆ Φ.target
+hCen : lowerTwistCenter ∈ Ψ.source
+t : ℝ
+ht : t ∈ ball (1 / 2) ε
+q : LowerTwistSource := lowerTwistBaseline t 0
+hq : q ∈ lowerTwistBox ε
+left✝³ : q ∈ C₄.source
+hTube : q ∈ G ⁻¹' Φ.source
+left✝² : q ∈ ⇑lowerTwistDropSide ⁻¹' C₃.source
+left✝¹ : q ∈ ⇑lowerTwistDropAxis ⁻¹' C₃.source
+hBand : q ∈ D₄
+left✝ : q ∈ ⇑lowerTwistTS ⁻¹' interior K
+right✝ : q ∈ ⇑lowerTwistTS ⁻¹' V
+htM : t ∈ M
+hGAxis : G q = (γ t, 0)
+hGM : MDiffAt G q
+hΦM : MDiffAt ↑Φ.toPartialEquiv (G q)
+hDG : mfderiv% G q = fderiv ℝ G q
+hEval : (fderiv ℝ G q) lowerTwistSheetVector = (Complex.I * (fderiv ℝ γ t) 1, 0)
+hFunction : ↑Ψ.toPartialEquiv = ↑Φ.toPartialEquiv ∘ G
+⊢ (mfderiv% (↑Φ.toPartialEquiv ∘ G) (lowerTwistBaseline t 0)) lowerTwistSheetVector =
+    (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (Complex.I * (fderiv ℝ γ t) 1, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    lowerTwistSheetVector
+  has type
+    LowerTwistSource
+  but is expected to have type
+    TangentSpace LowerTwistModel (lowerTwistBaseline t 0)
+  in the application
+    (mfderiv% (↑Φ.toPartialEquiv ∘ G) (lowerTwistBaseline t 0)) lowerTwistSheetVector
+'Poincare4D.ActualNativeWhitneyLowerTwistChart.nativeWhitneyLowerTwistChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
