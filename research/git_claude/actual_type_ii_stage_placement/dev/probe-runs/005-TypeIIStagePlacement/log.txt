@@ -1,0 +1,18 @@
+TypeIIStagePlacement.lean:63:22: warning: `dite_cond_eq_true` has been deprecated: Use `dite_eq_left_of_eq_true` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵t̵e̵_̵c̵o̵n̵d̵_̵e̵q̵_̵t̵r̵u̵e̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲_̲o̲f̲_̲e̲q̲_̲t̲r̲u̲e̲
+TypeIIStagePlacement.lean:62:78: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+x : Ambient
+h : ‖x.2.2‖ ≤ 2
+⊢ (have p :=
+      stdPath T D ((T.children D) w).fst
+        (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+          (mirrorIf (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true) (x.1, ⟨x.2.2, ⋯⟩)));
+    (p.1, x.2.1, ↑p.2)) =
+    ((place T D w (x.1, ⟨x.2.2, ⋯⟩)).1, x.2.1, ↑(place T D w (x.1, ⟨x.2.2, ⋯⟩)).2)
+
+exit=1 killed=None peak_rss_kb=3827344 secs=6 run=005-TypeIIStagePlacement

@@ -1,0 +1,103 @@
+TypeIIStagePlacement.lean:63:22: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+TypeIIStagePlacement.lean:91:10: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BingShrinking.Whitehead.norm_tubeChart_le_half`
+TypeIIStagePlacement.lean:87:103: error: unsolved goals
+b : Parameters
+h : ‖collarNormal b.1 * ↑b.2‖ ≤ 2
+⊢ ‖(↑tubeChart (b.1, collarNormal b.1 * ↑b.2)).2‖ ≤ 2
+TypeIIStagePlacement.lean:104:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mirrorIf ?m.75 ((↑tubeChart (b.1, collarNormal b.1 * ↑b.2)).1, ⟨(↑tubeChart (b.1, collarNormal b.1 * ↑b.2)).2, ⋯⟩)
+in the target expression
+  ((stdPath T D ((T.children D) w).fst
+          (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+            (mirrorIf (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true)
+              ((diskFramedBox L w₀ (b.1, ↑b.2, y)).1, ⟨(diskFramedBox L w₀ (b.1, ↑b.2, y)).2.2, ⋯⟩)))).1,
+      (diskFramedBox L w₀ (b.1, ↑b.2, y)).2.1,
+      ↑(stdPath T D ((T.children D) w).fst
+            (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+              (mirrorIf (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true)
+                ((diskFramedBox L w₀ (b.1, ↑b.2, y)).1, ⟨(diskFramedBox L w₀ (b.1, ↑b.2, y)).2.2, ⋯⟩)))).2) =
+    ((stdPath T D ((T.children D) w).fst
+          (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+            (diskParam (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true) b))).1,
+      L + w₀ * y,
+      ↑(stdPath T D ((T.children D) w).fst
+            (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+              (diskParam (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true) b))).2)
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L w₀ : ℝ
+b : Parameters
+y : ℝ
+h : ‖(↑tubeChart (b.1, collarNormal b.1 * ↑b.2)).2‖ ≤ 2
+⊢ ((stdPath T D ((T.children D) w).fst
+          (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+            (mirrorIf (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true)
+              ((diskFramedBox L w₀ (b.1, ↑b.2, y)).1, ⟨(diskFramedBox L w₀ (b.1, ↑b.2, y)).2.2, ⋯⟩)))).1,
+      (diskFramedBox L w₀ (b.1, ↑b.2, y)).2.1,
+      ↑(stdPath T D ((T.children D) w).fst
+            (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+              (mirrorIf (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true)
+                ((diskFramedBox L w₀ (b.1, ↑b.2, y)).1, ⟨(diskFramedBox L w₀ (b.1, ↑b.2, y)).2.2, ⋯⟩)))).2) =
+    ((stdPath T D ((T.children D) w).fst
+          (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+            (diskParam (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true) b))).1,
+      L + w₀ * y,
+      ↑(stdPath T D ((T.children D) w).fst
+            (ActualDesignDatum.childChart (T.sign D ((T.children D) w).fst) ((T.children D) w).snd
+              (diskParam (T.sign D ((T.children D) w).fst ((T.children D) w).snd ^^ true) b))).2)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    h
+  has type
+    @LE.le ℝ Real.instLE ‖(↑tubeChart (b.1, collarNormal b.1 * ↑b.2)).2‖ 2
+  but is expected to have type
+    @LE.le ℝ Real.instLE ‖(diskFramedBox L w₀ (b.1, ↑b.2, y)).2.2‖ 2
+  in the application
+    mem_closedBall_zero_iff.mpr h
+TypeIIStagePlacement.lean:122:12: error(lean.unknownIdentifier): Unknown identifier `Poincare4D.BingShrinking.Whitehead.norm_tubeChart_le_half`
+TypeIIStagePlacement.lean:147:6: error: No goals to be solved
+TypeIIStagePlacement.lean:160:20: error: Application type mismatch: The argument
+  rfl
+has type
+  ?m.352 = ?m.352
+but is expected to have type
+  J b ∈ range (stdPath T (D + 1) w) ∧
+    toPair (J b) = (((Fdisk b).1, L + w₀ * y, ↑(Fdisk b).2).1, ((Fdisk b).1, L + w₀ * y, ↑(Fdisk b).2).2.2)
+in the application
+  Exists.intro (J b) rfl
+TypeIIStagePlacement.lean:165:18: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  a ∈ range (stdPath T (D + 1) w) ∧ toPair a = (x.1, x.2.2)
+
+case mpr
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+W w₀ : ℝ
+hw : 0 < w₀
+hwW : w₀ < W
+L : ℝ
+s : Bool := T.sign D ((T.children D) w).fst ((T.children D) w).snd
+J : Parameters ≃ₜ Parameters := diskTwistHomeo.trans (gaugeHomeo s)
+Fdisk : Parameters → Parameters := stdPath T (D + 1) w ∘ ⇑J
+hJ : ∀ (b : Parameters), J b = parameterGauge true s (diskTwist b)
+hF : ∀ (b : Parameters), Fdisk b = stdPath T (D + 1) w (J b)
+hchart :
+  ∀ (b : Parameters),
+    ∀ y ∈ Icc (-1) 1, stagePlacement T D w (diskFramedBox L w₀ (b.1, ↑b.2, y)) = ((Fdisk b).1, L + w₀ * y, ↑(Fdisk b).2)
+hcirc :
+  ∀ (u : Real.Angle),
+    stagePlacement T D w (boxLift W L (innerCircleMap 2 u)) = ((Fdisk (u, two)).1, L, ↑(Fdisk (u, two)).2)
+x : Ambient
+right✝ : x.2.1 ∈ Icc (L - w₀) (L + w₀)
+a : Parameters
+h✝ : a ∈ range (stdPath T (D + 1) w) ∧ toPair a = (x.1, x.2.2)
+⊢ x ∈ stagePlacement T D w '' spanBox 2 L w₀
+
+exit=1 killed=None peak_rss_kb=3783280 secs=14 run=002-TypeIIStagePlacement
