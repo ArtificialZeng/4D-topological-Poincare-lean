@@ -1,3 +1,22 @@
+# CURRENT full original Whitney corners, whole-sheet tubes and interior filling complete; actual collar joins active
+
+Observation 2026-11-06T05:10:11.364822+00:00.
+
+- C26b48f6e4 / I0fae821db / V480cd510, ALL79/std3/closure105767, 11 accepted zero-warning modules. Full T/hT/w supplies both ambient thickenings on the same original F/g/cap/d0/a, repaired S-prime/H/V/E-prime and original L, signs and arcs. Independent source review passed, no independent compilation.
+- C595a79a6f / I9e25a843c / V6054bc63, ALL5/std3/closure50991, 4 accepted zero-warning modules. Actual disk edge tube stays in its original selected ambient room and covers the original trimmed arc. Whole disk incidence is equivalent to zero-normal coordinate.
+- C2695725ee / I6c1dd495c / Ve575b3c9, ALL5/std3/closure51409, 4 accepted zero-warning modules. Actual sphere edge tube in the original selected room, globally smooth puncture coordinates and exact physical arc parameters. Whole sphere incidence includes the puncture in the compact remainder exclusion.
+- Cadbdd1d02 / I1a1bd9d35 / V1c0d0186, ALL15/std3/closure28396, 4 accepted zero-warning modules. The same actual nullhomotopic e gives continuous F on the polynomial lens with exact old arc values at every boundary parameter.
+- C9127dc202 / I32099c8a7 / V541603c3, ALL12/std3/closure35613, 4 accepted zero-warning modules. Same continuous filling moved into the native interior by a homotopy fixed on an open neighborhood of the whole frontier; keeps both exact edge reads and old E/D/F/e.
+
+- CX-ACTUAL-NATIVE-WHITNEY-MIDDLE-TUBE-CHART-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 6090). Prove exact inverse chart on unchanged product and inverse normal kernel equals the native sheet tangent range.
+- CX-ACTUAL-NATIVE-WHITNEY-CORNER-TUBE-INWARD-JET-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 6117). Prove actual t-minus-sigma inward derivatives in the true tube on both original corner edges and same reversed corner.
+
+Use genuine smooth middle-tube inverse on both unchanged products, compare both original inward corner curves to actual sheet tangent ranges, then glue compatible inward ribbons to the exact two corner maps. Use the same ambient-interior lens filling when the compatible collar exists; do not substitute the older two-global-sphere-tube collar.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing and global Whitney collar, embedded disk/DET, infinite Casson/controlled shrinking, actual cancellation and SAME-W remain. Engine disabled, external queues held, old checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/whitney-original-family-tubes-interior-filling-20261106T051011Z.json.
+
+---
+
 # CURRENT both actual Whitney corners thickened and middle-edge rooms complete; actual sheet tubes and original assembly active
 
 Observation 2026-11-06T04:41:40.130817+00:00.
