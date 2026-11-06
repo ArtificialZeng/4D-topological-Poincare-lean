@@ -1,0 +1,7 @@
+# Full original protected cap-finger terminal witness
+
+Root exclusive codex-desk/research/git_codex/actual_original_qt_cap_finger_full_witness. Raw retains every input and output from frozen originalQtProtectedCapFingerTarget Cc82688e1373e788802995c308e42ab3602616f98, appending under exactly same returned G: complete OriginalImmersionWitness T hT w F (G1), plus EVERY specified same native ψ source-chart germ equality (given only center/source conditions). No new successful witness/geometry hypotheses. Raw and full literal before Core.
+
+Consume original cap-finger actual Core once after accepted final source, preserving its entire tuple. Consume CX-ORIGINAL-PROTECTED-FINGER-WITNESS-TRANSFER-20261107 once on SAME F/g/G/Pmove, compact support subset original ball via aCap source, joint smoothness, all-time fixed complement and rank/interiority, and actual Qt avoidance from Q union Qt. No actual geometry replacement. Native helper separately reconstructs literal old-to-new homotopy and reuses specified native chart; adapter must supply all its inputs from parent outputs.
+
+Exact source-derived full witness DAG is attached. Official source binding, finite240s8GiB8M, std3/safety/actualclosure, exact supplier/full-literal gate. No sorry/admit/new axiom/unsafe; not finite clearing, reindexing, DET, Casson or original theorem completion. Existing legacy queues remain held; root sole Git; no new publication requested.
