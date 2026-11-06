@@ -1,0 +1,3 @@
+# Actual Whitney corner-edge overlap and uniform pullback
+
+For both original ends and both sides, derive the actual lens-coordinate read on the full physical intersection of corner patch and completed edge strip. Exact end-range agreement supplies the original open EqOn. From the original corner of radius ε, its genuine smoothness/rank/interiority and literal axis, derive a uniform rectangle in its actual seamRoom around any compact subinterval with positive times smaller than ε. This supplies the original pair collar producer. Exclusive author /root/retained_whitney_lens_filling. Source-bound standard-three audit and finite inherited guards. The original theorem remains unproved.
