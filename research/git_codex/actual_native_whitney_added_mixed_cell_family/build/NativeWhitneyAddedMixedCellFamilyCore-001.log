@@ -1,0 +1,83 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_added_mixed_cell_family/source/NativeWhitneyAddedMixedCellFamilyCore.lean:18:52: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualWholeWhitneyBoundarySection.compact_complexLens`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_added_mixed_cell_family/source/NativeWhitneyAddedMixedCellFamilyCore.lean:29:39: error(lean.unknownIdentifier): Unknown identifier `complexLens`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_added_mixed_cell_family/source/NativeWhitneyAddedMixedCellFamilyCore.lean:30:4: error(lean.unknownIdentifier): Unknown identifier `compact_complexLens.of_isClosed_subset`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_added_mixed_cell_family/source/NativeWhitneyAddedMixedCellFamilyCore.lean:22:47: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+hS : ContMDiff ActualFixedSheetTransverseStep.SphereModel ManifoldRelativeImmersion.JFour ∞ S
+hRank : ∀ (s : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S s)
+hG : Continuous[_, inst✝³] g
+hSphereFin : (ActualNativeWhitneyMiddleEdgeRooms.spherePairs S).Finite
+hGeom : ActualNativeWhitneyTwistSphereReadRetained.correctedAddedHitGeometry C
+d : ℂ → X := ActualNativeWhitneyAddedClosedMixedCell.correctedMixedDisk C
+center : ↑(addedSource C.m) → X := fun q => d (lowerTwistFitSource C.δ ↑q)
+protectedSet : Set X :=
+  d '' frontier ActualWholeWhitneyBoundarySection.complexLens ∪ (g '' closedBall 0 R ∪ sphereDoubleImages S)
+hFinite : (addedSource C.m).Finite
+s : ↑(addedSource C.m) → DifferentialGeometry.Topology.CellBoundary 3
+_hPairFinite : (range fun q => (lowerTwistFitSource C.δ ↑q, s q)).Finite
+hCenter :
+  Injective fun q =>
+    ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m (lowerTwistFitSource C.δ ↑q)
+hPairs :
+  ∀ (q : ↑(addedSource C.m)),
+    have x := lowerTwistFitSource C.δ ↑q;
+    x ∈ interior ActualWholeWhitneyBoundarySection.complexLens ∧
+      x ∈ ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDomain C.δ ∧
+        ManifoldRelativeImmersion.JFour.IsInteriorPoint
+            (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m x) ∧
+          ∃ (h : S (s q) = ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m x),
+            (∀ y ∈ ActualWholeWhitneyBoundarySection.complexLens,
+                ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m y =
+                    ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m x →
+                  y = x) ∧
+              (∀ (t : DifferentialGeometry.Topology.CellBoundary 3),
+                  S t = ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m x → t = s q) ∧
+                IsCompl
+                  (↑(mfderiv% (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m) x)).range
+                  (↑(↑(ActualImmersionSelfPairs.tangentTransport h) ∘SL mfderiv% S (s q))).range
+hEq :
+  ∀ (q : ↑(addedSource C.m)),
+    S (s q) = ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m (lowerTwistFitSource C.δ ↑q)
+hProps :
+  ∀ (q : ↑(addedSource C.m)),
+    (∀ y ∈ ActualWholeWhitneyBoundarySection.complexLens,
+        ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m y =
+            ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m (lowerTwistFitSource C.δ ↑q) →
+          y = lowerTwistFitSource C.δ ↑q) ∧
+      (∀ (t : DifferentialGeometry.Topology.CellBoundary 3),
+          S t =
+              ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m (lowerTwistFitSource C.δ ↑q) →
+            t = s q) ∧
+        IsCompl
+          (↑(mfderiv% (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m)
+                (lowerTwistFitSource C.δ ↑q))).range
+          (↑(↑(ActualImmersionSelfPairs.tangentTransport ⋯) ∘SL mfderiv% S (s q))).range
+this : Finite ↑(addedSource C.m) := Finite.to_subtype hFinite
+U : ↑(addedSource C.m) → Set X
+hU : ∀ (i : ↑(addedSource C.m)), IsOpen[inst✝³] (U i)
+hMem : ∀ (i : ↑(addedSource C.m)), center i ∈ U i
+hDisjoint : Pairwise fun i_1 j => Disjoint (U i_1) (U j)
+⊢ ∃ s,
+    ∃ (h : ∀ (q : ↑(addedSource C.m)), S (s q) = center q),
+      ∃ V P,
+        (addedSource C.m).Finite ∧
+          Injective center ∧
+            (∀ (q : ↑(addedSource C.m)), IsOpen[inst✝³] (V q) ∧ center q ∈ V q ∧ Disjoint (V q) protectedSet) ∧
+              (Pairwise fun q q' => Disjoint (V q) (V q')) ∧
+                (Pairwise fun q q' => Disjoint (mixedCell (P q).plumbing) (mixedCell (P q').plumbing)) ∧
+                  IsCompact (⋃ q, mixedCell (P q).plumbing) ∧ Disjoint (⋃ q, mixedCell (P q).plumbing) protectedSet
+'Poincare4D.ActualNativeWhitneyAddedMixedCellFamily.nativeWhitneyAddedMixedCellFamilyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
