@@ -1,0 +1,9 @@
+# Same actual physical arc in the upper cap-adapted endpoint chart
+
+Task CX-ACTUAL-NATIVE-WHITNEY-PIPING-UPPER-ADAPTED-CHART-20261106. Owner `/root/native_pairs_gate`. Exclusive `research/git_codex/actual_native_whitney_piping_upper_adapted_chart/` in codex-desk. Exact same-arc endpoint theorem C73a4c6312 / Ia9962ca7d / V82e46072. Physical arc supplier C1ce2ed9c2 / Ic1df82faa / Vfc328eba. Original corrected D/C packet C e249c07d5e515b149a9dfeccbe939a3e6e65080a.
+
+Freeze the exact generic local IFT target and its original D/C consumer. The explicit source is `(u,(t,v))` with `u ∈ ℂ` and `t,v ∈ ℝ`. For actual cap-chart arc coordinates `(A(t),N(t))`, the coordinate map is literally `(A(t)+u,N(t)+v • (I * deriv N 1))`. The normal block is locally injective at `(1,0)` because its two real columns are `N'(1)` and `I*N'(1)`. The full derivative is invertible by the first-coordinate identity in `u` and the same normal block. Apply the actual local inverse theorem twice and restrict one common open product radius inside the original chart room and interval.
+
+Use the proved endpoint normal theorem to derive nonzero `N'(1)` for the same β and γ. Compose the exact coordinate chart with the actual D.ΦD and keep the source and inverse axis on a full open interval about time 1. The entire original physical cap is exactly the sheet `t=1, v=0` inside the physical chart, including the inverse read. The literal `g(D.Δ t₀)` is the chart-center value; identification of a unique original compact-cap source with `D.Δ t₀` is outside this contract. The arbitrary whole-arc tube, the other endpoint and two-end gluing, added cell clearance, and the piping move remain separate tasks.
+
+Official compiler `/opt/anaconda3/bin/python3 environment/build.py`. Freeze raw and full literal before Core. Exact source-bound std3 and actual closure at 240 seconds, 8 GiB and 8M. Root owns Git.
