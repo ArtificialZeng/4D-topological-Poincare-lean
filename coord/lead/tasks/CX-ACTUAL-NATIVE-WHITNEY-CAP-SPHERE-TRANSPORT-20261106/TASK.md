@@ -1,0 +1,5 @@
+# Transfer native cap transversality to the exact fixed sphere for Whitney triple exclusion
+
+Use the actual exact-radius sphere q_R = R • sxy. Its entire range is the original compact cap source. At every preimage of a point in the original open cap source ball, prove the actual native derivative of q_R is surjective using the proved original cap-coordinate hemispherical derivative and the actual sphere norm identity. Transfer finite-plane native mixed surjectivity at original interior cap intersections to the native fixed sphere q_R formulation. All sphere parameters must be handled, including the possibility of either non-equatorial sign. The avoidance of the cap boundary is an honest input from the clean cap ledger. A second leaf later consumes this reverse derivative transfer in controlled two-Whitney-source triple exclusion. No assumption of sphere-parametric mixed surjectivity or successful triple removal.
+
+Freeze Target and expanded Literal before suppliers, pinned official 240s/8GiB/8M driver and full standard three axioms/source audit. Root exclusive.
