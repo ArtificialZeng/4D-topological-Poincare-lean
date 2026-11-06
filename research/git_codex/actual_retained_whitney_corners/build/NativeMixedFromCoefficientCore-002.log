@@ -1,0 +1,46 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_retained_whitney_corners/source/NativeMixedFromCoefficientCore.lean:56:4: error: Tactic `rfl` failed: equality lhs
+  v 3 * ((mfderiv% g y) Complex.I).ofLp i +
+    (v 0 * ((mfderiv% S p) u).ofLp i + (v 2 * ((mfderiv% g y) 1).ofLp i + v 1 * ((mfderiv% S p) w).ofLp i))
+is not definitionally equal to rhs
+  v 0 * ((mfderiv% S p) u).ofLp i +
+    (v 1 * ((mfderiv% S p) w).ofLp i + (v 2 * ((mfderiv% g y) 1).ofLp i + v 3 * ((mfderiv% g y) Complex.I).ofLp i))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+h : S p = g y
+u w : EuclideanSpace ℝ (Fin 2)
+hS : MDiffAt S p
+hg : MDiffAt g y
+hCoefficient : orientedSpherePlaneCoefficient oX S g p y h u w ≠ 0
+A : E2 →L[ℝ] E4 := mfderiv% S p
+B : ℂ →L[ℝ] E4 := mfderiv% g y
+M : AmbientMatrix := jointMatrix (sphereNativeColumns S p u w) (planeNativeColumns S g p y h)
+hdet : Matrix.det M ≠ 0
+hmatrix : Surjective (Matrix.mulVec M)
+htransport : ∀ (z : ℂ), (tangentTransport ⋯) ((mfderiv% g y) z) = (mfderiv% g y) z
+a✝ : g (y, p).1 = S (y, p).2
+hq' : (y, p) = (y, p)
+hfst : mfderiv% (g ∘ Prod.fst) (y, p) = mfderiv% g (y, p).1 ∘SL mfderiv% Prod.fst (y, p)
+hsnd : mfderiv% (S ∘ Prod.snd) (y, p) = mfderiv% S (y, p).2 ∘SL mfderiv% Prod.snd (y, p)
+z : E4
+v : Fin 4 → ℝ
+hv : M *ᵥ v = euclideanCoordinates4 z
+a : ℂ := v 2 • 1 + v 3 • Complex.I
+b : E2 := -(v 0 • u + v 1 • w)
+i : Fin 4
+⊢ v 3 * ((mfderiv% g y) Complex.I).ofLp i +
+      (v 0 * ((mfderiv% S p) u).ofLp i + (v 2 * ((mfderiv% g y) 1).ofLp i + v 1 * ((mfderiv% S p) w).ofLp i)) =
+    v 0 * ((mfderiv% S p) u).ofLp i +
+      (v 1 * ((mfderiv% S p) w).ofLp i + (v 2 * ((mfderiv% g y) 1).ofLp i + v 3 * ((mfderiv% g y) Complex.I).ofLp i))
+'Poincare4D.ActualRetainedWhitneyCorners.actual_native_mixed_from_coefficient' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
