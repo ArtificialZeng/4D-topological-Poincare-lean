@@ -1,6 +1,6 @@
 2026-11-07 最新成果与两周对比见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-最新补充：避保护球面的整个开图、首次高度的统一有限余量、任意有限深度的原始后继原像嵌套，共11份Lean源码。原定理未完成，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-safe-window-descendants/MANIFEST.json)；[上一批清单](checkpoint/20261107-verified-original-family-first-height/MANIFEST.json)及全部历史保留。
+最新补充：同一原始条带微分条件、原标记环面精确光滑球面参数化、原始后继片任意有限深度一步高度细化，共14份Lean源码。原定理未完成，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-differential-torus-relevel/MANIFEST.json)；[上一批清单](checkpoint/20261107-verified-safe-window-descendants/MANIFEST.json)及全部历史保留。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
