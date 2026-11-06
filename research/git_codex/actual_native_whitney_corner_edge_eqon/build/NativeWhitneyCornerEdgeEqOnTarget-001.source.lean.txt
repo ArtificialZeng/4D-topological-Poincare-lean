@@ -1,0 +1,60 @@
+import NativeWhitneyCollarPasteTarget
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Metric Topology
+open scoped Manifold ContDiff
+
+namespace Poincare4D.ActualNativeWhitneyCornerEdgeEqOn
+open WholeWhitneyCollar PrescribedLocalCornerPatch
+open ManifoldRelativeImmersion (JFour)
+open ActualNativeWhitneyLensSeamCoordinates
+open ActualNativeWhitneySmoothInwardGerm (nativeStripCoords)
+open ActualNativeWhitneyCollarPaste
+
+/-- The same physical corner patch, read in coordinates of the selected original edge. -/
+def nativeCornerEdgeRead {X : Type} (H : Plane → X) (rev diskSide : Bool) : Plane → X :=
+  H ∘ (seamCornerHomeo rev).symm ∘ seamEdgeChart diskSide
+
+/-- Actual edge-coordinate membership and equality on the physical corner/edge intersection. -/
+def nativeWhitneyCornerEdgeEqOnTarget : Prop :=
+  ∀ (rev diskSide : Bool) (η δ : ℝ),
+    0 < η → η ≤ 1/8 → 0 < δ → δ ≤ η/8 →
+    (∀ p ∈ nativeEdgeStrip η δ, seamEdgeChart diskSide p ∈ nativeCornerPatch rev η →
+      seamTime rev p.1 ∈ Ioo (η/2) (2*η) ∧ 0 < seamScale rev p.1 ∧
+      p ∈ seamRoom rev diskSide η ∧
+      (seamCornerHomeo rev).symm (seamEdgeChart diskSide p) =
+        nativeStripCoords diskSide (seamToStrip rev p)) ∧
+    ∀ (X : Type) (H P : Plane → X),
+      (∀ p ∈ nativeEdgeStrip η δ, seamTime rev p.1 ∈ Ioo (η/2) (2*η) →
+        p ∈ seamRoom rev diskSide η →
+        P p = H (nativeStripCoords diskSide (seamToStrip rev p))) →
+      EqOn (H ∘ (seamCornerHomeo rev).symm) (P ∘ seamEdgeChart diskSide)
+        (nativeCornerPatch rev η ∩ nativeEdgePatch diskSide η δ)
+
+/-- An open endpoint rectangle contains the relevant compact axis segment for either vertex. -/
+def nativeCornerEdgeRectangle (rev : Bool) (η : ℝ) : Set Plane :=
+  {p | seamTime rev p.1 ∈ Ioo (η/4) (7*η/8) ∧ p.2 ∈ Ioo (-η/16) (η/16)}
+
+/-- The same original corner, pulled back to the edge coordinates with its exact original axis. -/
+def nativeWhitneyCornerEdgePullbackTarget : Prop :=
+  ∀ (X : Type) [TopologicalSpace X] [T2Space X]
+    [ChartedSpace (EuclideanHalfSpace 4) X] [IsManifold JFour ∞ X]
+    (rev diskSide : Bool) (η : ℝ) (H : Plane → X) (A : ℝ → X),
+    0 < η → η ≤ 1/8 →
+    ContMDiffOn planeModel JFour ∞ H (openSquare (η/2)) →
+    (∀ z ∈ openSquare (η/2),
+      Injective (mfderiv planeModel JFour H z) ∧ JFour.IsInteriorPoint (H z)) →
+    (∀ t ∈ Ioo (-η) η, H (if diskSide then (0,t) else (t,0)) = A (seamTime rev t)) →
+    let U := seamRoom rev diskSide η
+    let R := nativeCornerEdgeRectangle rev η
+    let P := nativeCornerEdgeRead H rev diskSide
+    IsOpen U ∧ IsOpen R ∧ R ⊆ U ∧
+    (∀ t, seamTime rev t ∈ Icc (η/2) (3*η/4) → (t,0) ∈ R) ∧
+    ContMDiffOn planeModel JFour ∞ P U ∧
+    (∀ p ∈ U, Injective (mfderiv planeModel JFour P p) ∧ JFour.IsInteriorPoint (P p)) ∧
+    (∀ t, (t,0) ∈ R → P (t,0) = A t)
+
+end Poincare4D.ActualNativeWhitneyCornerEdgeEqOn
+#print axioms Poincare4D.ActualNativeWhitneyCornerEdgeEqOn.nativeWhitneyCornerEdgeEqOnTarget
+#print axioms Poincare4D.ActualNativeWhitneyCornerEdgeEqOn.nativeWhitneyCornerEdgePullbackTarget
