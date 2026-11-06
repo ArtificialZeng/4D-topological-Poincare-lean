@@ -85,6 +85,11 @@ for module, source_commit in supplier_commits.items():
     bound_suppliers[module] = dict(source=str(source), source_sha256=source_sha, source_commit=source_commit,
                                   object=str(obj), object_sha256=object_sha,
                                   receipt=str(receipt), receipt_sha256=digest(receipt))
+ift_module = "DifferentialGeometry.Analysis.Calculus.Inverse.LocalInverse"
+ift_object = first_object(ift_module)
+assert ift_object == first_object(ift_module, parent_paths)
+ift_sha256 = "45eaf79d5f8f2898bff933163847e3f238bea3e5d1402596849af74a91f1c1fb"
+assert digest(ift_object) == ift_sha256
 assert {path.stem for path in (root / "source").glob("*.lean")} == modules
 
 attempts = []
@@ -171,6 +176,7 @@ result = dict(
     suppliers=providers, direct_imports=direct_imports, exact_raw_pins=pins,
     parent_environment=dict(path=str(parent_env), sha256=digest(parent_env)),
     bound_parent_suppliers=bound_suppliers,
+    bound_local_inverse=dict(module=ift_module, object=str(ift_object), sha256=ift_sha256),
     attempts_preserved=attempts, official_compiler_calls=len(attempts),
     failed_attempts=sum(row["exit_code"] != 0 for row in attempts),
     guard_hits=sum(bool(row["watchdog_reason"]) for row in attempts),
