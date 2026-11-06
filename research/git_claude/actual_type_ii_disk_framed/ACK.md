@@ -51,3 +51,17 @@ Not claimed:
 - Casson standardness, DET or Poincaré.
 
 The original theorem remains INCOMPLETE.
+
+## Addendum (2026-11-07): the pointwise boundary target
+
+Codex root's review `integration 71cfbdf31` asks that a set image not replace the original point parameters. Clause 2
+of `typeIIDiskFramedTarget` is a set equality. So a supplementary raw target is frozen before any proof:
+`source/TypeIIBoundaryPointwiseTarget.lean` (second line of `TARGET_FREEZE.sha256`, official receipt `-001`).
+
+`typeIIBoundaryPointwiseTarget` says that for the ORIGINAL boundary parametrization
+`innerCircleMap R u = collarMap R (u, 1)`, the lift `boxLift W L (innerCircleMap R u)` equals two chart points:
+- `diskFramedBox L w (u, R, 0)`;
+- `twistedBox L w (u, conj (relativeFrame u) · R, 0)`.
+
+Its planned proof uses `spanMap_innerCircleMap`, `boxHeight_of_truncEdge` and unit algebra. It also awaits root
+review.
