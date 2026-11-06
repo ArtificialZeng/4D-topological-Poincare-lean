@@ -1,0 +1,88 @@
+{
+ "task": "CL-ACTUAL-TYPE-II-SAME-LIMIT-SPATIAL-EXIT",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commit": "4dc9ee7a9",
+ "authority": [
+  "integration 2d35fecdf",
+  "root raw review a2b9b688c"
+ ],
+ "targets": {
+  "originalSameLimitSpatialTraceTarget": "spatialExit_holds",
+  "originalSameLimitSpatialTraceFullLiteralTarget": "spatialExitFullLiteral_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "final_gate": [
+  "limitGeometry_holds invoked once (no helper invokes it)",
+  "no Classical.choose in spatialExit_holds; only label choice in spatial_outputs",
+  "spatialExit_iff_fullLiteral by Iff.rfl",
+  "literal consumes spatialExit_holds"
+ ],
+ "environment_sha256": "498c463de2c25eab082360fae574950fce327f5a5c58a03c5efd1924b8968564",
+ "mathlib_overlay": {
+  "generator": "environment/make_mathlib_overlay.py",
+  "certificate": "1a17cfdf7e7de4b63e3d1ce889ff34e3d997febc1267148ef2840dad5c3726b0",
+  "committed": false
+ },
+ "open_inputs": [
+  "original radial-design shared-prefix identification (next consumer)",
+  "source-branch singleton / diameter control",
+  "global injectivity",
+  "simultaneous separation across disks",
+  "hairs",
+  "mapping cylinder",
+  "Lemma 8.1",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/.gitignore": "6862ebff0e163979ea4fc6c953e1dc97a2fccb1c4d9fd3e708a0185da68ff2bf",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/ACK.md": "e2d650f41339ea1eab7f8363c07a641d4e3b76d70e9b5b514ea4acddf3b7385e",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/REPORT.md": "322aef41f5bb5b21848f7cf1995afcf87ab8491cb0fc55d37094a11583dd77ab",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/TARGET_FREEZE.sha256": "165b317167ff9d76e827cf94585af00b71ac263a4674e4e9397844f84f90bbd0",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/AuditTypeIISpatialExit-001.json": "a1ad816dc967fb356326db8e713ee40872a978d4070401daa498fedbe3b99a8b",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/AuditTypeIISpatialExit-001.log": "4b36d5f99f8f4e610a6893b8568143733e50f306631cf65d7de05d6169c694a6",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/AuditTypeIISpatialExit-001.source.lean.txt": "a8fed8fe41e2a3bc0b14254d1e4cbde809918758485599966f9b53c5fa4d49ed",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExit-001.json": "3f0831c4c26c298134088c8390c5aa007a8eafd9f4d47c1fe44ee181380a03c2",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExit-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExit-001.source.lean.txt": "8d949724cb223ce1ed0fef22374c498e7541d4a250abc10f1c430d7fac776547",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitFullLiteralTarget-001.json": "ccc742c124a65cb97e9b01e30234d855e7193df683262f7448b82c4a417be36f",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitFullLiteralTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitFullLiteralTarget-001.source.lean.txt": "f410f3b5f7056b2e01759a591a72c955a0a8ac5e1dcd7f5806bc24a503543407",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitLiteral-001.json": "ed5a873a1875006066ee0e6fb5a262c819d989e1b559fd6b1564b108d173aa10",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitLiteral-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitLiteral-001.source.lean.txt": "03564bac58f00cb435266a0378608cc1d969869854d0b164e15613283262b6e8",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitTarget-001.json": "572a368415c182e6e3f218243730fc779644375ee82d2c1284a783679dfe07fa",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/build/TypeIISpatialExitTarget-001.source.lean.txt": "0a20f442517ce9ee36034f3e37b125f4463ea3a2456cbad73ceea56f6faee850",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/gen_targets.py": "83d2530cb37289029b7b03e5f1f5f612a88b42d6be9fac21e13126257e8cdc1b",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/001-TypeIISpatialExitTarget/TypeIISpatialExitTarget.lean.txt": "0a20f442517ce9ee36034f3e37b125f4463ea3a2456cbad73ceea56f6faee850",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/001-TypeIISpatialExitTarget/log.txt": "eb65f63fb6d54cf6d17072c93489b57b831b5fa03c628a37eb51108059f54d84",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/002-TypeIISpatialExitFullLiteralTarget/TypeIISpatialExitFullLiteralTarget.lean.txt": "f410f3b5f7056b2e01759a591a72c955a0a8ac5e1dcd7f5806bc24a503543407",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/002-TypeIISpatialExitFullLiteralTarget/log.txt": "7e43365651704a5ecfa6c850af03a34fa469050506ab5aa676eb31cdcc7dfc9c",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/003-DefeqCheck/DefeqCheck.lean.txt": "4336d48a7ecb8f4eb8598772f8f113c96a38840ae1e2118598bd56afc97f94ea",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/003-DefeqCheck/log.txt": "fae538a58d6f500001f7e3453be19c1afab9d1090c3a1e39a6b3adc1f490f246",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/004-TypeIISpatialExit/TypeIISpatialExit.lean.txt": "cba4bfdc5669a4d026f6420a45b3bbc15b2638d9b0ca84fccbf19e793e788bfb",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/004-TypeIISpatialExit/log.txt": "4e73b3335d07319b92d57a28fe2c11ab56d113c8657e469ef01df0bf97782ec4",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/005-TypeIISpatialExit/TypeIISpatialExit.lean.txt": "8d949724cb223ce1ed0fef22374c498e7541d4a250abc10f1c430d7fac776547",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/005-TypeIISpatialExit/log.txt": "5d637850942e55b38955947091824c39d40bf972224125bf65bb1db23c4cb3ba",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/006-TypeIISpatialExitLiteral/TypeIISpatialExitLiteral.lean.txt": "03564bac58f00cb435266a0378608cc1d969869854d0b164e15613283262b6e8",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/006-TypeIISpatialExitLiteral/log.txt": "a000a70bb520396353b409e65f8dc668322ee02ada1913c81d0ec5e804d1ba77",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/007-AuditTypeIISpatialExit/AuditTypeIISpatialExit.lean.txt": "a8fed8fe41e2a3bc0b14254d1e4cbde809918758485599966f9b53c5fa4d49ed",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/007-AuditTypeIISpatialExit/log.txt": "801b27b751db1a6018ea708e6a3a6ea03a62a2bbd24bffe4b5f6a6ca806bc2b3",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/dev/probe-runs/run.py.txt": "eef7cc5c5933433a17bfa8aad6ebce167379e68aabca28d7698f75f4c447b9e1",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/environment/build.py": "1e65d962e36a072aefaff0591757f2e94c315f98ab1d76e571e7c6359ea8f8b3",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/environment/environment.json": "498c463de2c25eab082360fae574950fce327f5a5c58a03c5efd1924b8968564",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/environment/make_mathlib_overlay.py": "d883b66d1d5ab0a145bbc3c5c70ac5b7b2c73aa64f5e1c786ae613e93328ec71",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/AuditTypeIISpatialExit.lean": "a8fed8fe41e2a3bc0b14254d1e4cbde809918758485599966f9b53c5fa4d49ed",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExit.lean": "8d949724cb223ce1ed0fef22374c498e7541d4a250abc10f1c430d7fac776547",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitFullLiteralTarget.lean": "f410f3b5f7056b2e01759a591a72c955a0a8ac5e1dcd7f5806bc24a503543407",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitLiteral.lean": "03564bac58f00cb435266a0378608cc1d969869854d0b164e15613283262b6e8",
+  "research/git_claude/actual_type_ii_same_limit_spatial_exit/source/TypeIISpatialExitTarget.lean": "0a20f442517ce9ee36034f3e37b125f4463ea3a2456cbad73ceea56f6faee850"
+ }
+}

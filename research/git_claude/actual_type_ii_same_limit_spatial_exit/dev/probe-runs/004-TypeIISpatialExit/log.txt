@@ -1,0 +1,395 @@
+TypeIISpatialExit.lean:73:25: error: linarith failed to find a contradiction
+e : List Bool
+W κ ε₀ ηuse : ℝ
+θInf : ℝ × ℝ → ℝ
+hW : W < gapHalfWidth e + ηuse
+hbudget : κ + 2 * ε₀ < W - gapHalfWidth e
+hη : ηuse ≤ min (leftEndpoint e) (1 - rightEndpoint e) / 4
+hInf : ∀ (p : ℝ × ℝ), |θInf p - (gapCentre e + boxHeight W p)| ≤ κ + 2 * ε₀
+p : ℝ × ℝ
+hw₀ : 0 < gapHalfWidth e
+a✝ : W < 0
+⊢ False
+failed
+TypeIISpatialExit.lean:209:62: error: Application type mismatch: The argument
+  hle
+has type
+  ∀ (j : ℕ), |θInf p - θInf p'| ≤ 4 * ε j
+but is expected to have type
+  ∀ (c : ?m.1322), ?m.1326 c ≤ 0
+in the application
+  le_of_tendsto' ?m.1331 hle
+TypeIISpatialExit.lean:226:84: error: unexpected token '('; expected ']'
+TypeIISpatialExit.lean:226:61: error: linarith failed to find a contradiction
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+e : List Bool
+η : ℝ
+hη : 0 < η
+ηuse : ℝ := min η (min (leftEndpoint e) (1 - rightEndpoint e) / 4)
+hηuse_def : ηuse = min η (min (leftEndpoint e) (1 - rightEndpoint e) / 4)
+hm : 0 < min (leftEndpoint e) (1 - rightEndpoint e)
+hηuse : 0 < ηuse
+h1 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    IsCompact (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i) ∧
+      ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i ⊆ interior (hatch i.1)
+h2 :
+  ∀ (i j : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    i ≠ j →
+      Disjoint (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i)
+        (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) j)
+h3 :
+  ∀ (v : ActualTypeIIFirstHeight.Succ T D w),
+    ∀ p ∈ truncDisk 2,
+      sourceRead T D w (gapCentre e) p ∈ tubeOf T (D + 1 + 1) ↑v ↔
+        ∃ h, p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) (h, v)
+W κ : ℝ
+θ₁ : ℝ × ℝ → ℝ
+a : Bool × ActualTypeIIFirstHeight.Succ T D w → ℝ
+δ : ℝ
+c1 : gapHalfWidth e < W
+c2 : W < gapHalfWidth e + ηuse
+c3 : gapCentre e - W ∈ cantorExitLevels
+c4 : gapCentre e + W ∈ cantorExitLevels
+c5 : 0 < κ
+c6 : κ < W - gapHalfWidth e
+c7 : Continuous θ₁
+c8 : Function.Injective a
+c9 : ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w), a i ∈ cantorExitLevels
+hδ : 0 < δ
+hmδ :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w) (y : ℝ),
+    |y - a i| < δ → ∀ (v : List Bool), v.length < e.length + 3 → y ∉ closedGap v
+c10 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w), |a i - if i.1 = true then gapCentre e + W else gapCentre e - W| < κ
+c11 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    ∀ p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i, θ₁ p = a i
+c12 : ∀ (p : ℝ × ℝ), |θ₁ p - (gapCentre e + boxHeight W p)| ≤ κ
+c13 : ∀ p ∉ interior (hatch true), p ∉ interior (hatch false) → θ₁ p = gapCentre e + boxHeight W p
+c14 : ∀ r ∈ Icc (-(1 / 8)) (1 / 8), θ₁ (r, 0) ≠ θ₁ (r + 2 * Real.pi, 0)
+c15 : ∀ p ∈ truncEdge 2, θ₁ p = gapCentre e
+c16 : ∀ p ∈ truncDisk 2, spanMap p ∈ spanClosedTube 2 ∧ θ₁ p ∈ closedGap e ↔ p ∈ truncEdge 2
+c17 : stageBox T D w (gapCentre e) (gapHalfWidth e) = {x | (x.1, x.2.2) ∈ tubeOf T (D + 1) w ∧ x.2.1 ∈ closedGap e}
+c18 : stagePlacement T D w '' spanBox 2 (gapCentre e) (gapHalfWidth e) = stageBox T D w (gapCentre e) (gapHalfWidth e)
+J : ActualSignedRamifiedDesignBridge.Parameters ≃ₜ ActualSignedRamifiedDesignBridge.Parameters
+Fdisk : ActualSignedRamifiedDesignBridge.Parameters → ActualSignedRamifiedDesignBridge.Parameters
+E : OpenPartialHomeomorph Ambient Ambient
+d1 :
+  ∀ (b : ActualSignedRamifiedDesignBridge.Parameters),
+    J b =
+      ActualSignedRamifiedDesignBridge.parameterGauge true (T.sign D ((T.children D) w).fst ((T.children D) w).snd)
+        (ActualTypeIIOriginalChild.diskTwist b)
+d2 : ∀ (b : ActualSignedRamifiedDesignBridge.Parameters), Fdisk b = ActualDepthDesign.stdPath T (D + 1) w (J b)
+d3 : ∀ (b : ActualSignedRamifiedDesignBridge.Parameters), Fdisk (J.symm b) = ActualDepthDesign.stdPath T (D + 1) w b
+d4 : {x | ‖x.2.2‖ ≤ 2} ⊆ E.source
+d5 : ∀ (W' L' : ℝ), boxLift W' L' '' spanDomain ⊆ E.source
+d6 : ∀ (L' w' : ℝ), spanBox 2 L' w' ⊆ E.source
+d7 : ∀ (x : Ambient), ‖x.2.2‖ ≤ 2 → ↑E x = stagePlacement T D w x
+d8 : ∀ x ∈ E.source, (↑E x).2.1 = x.2.1
+d9 : heightLift θ₁ '' spanDomain ⊆ E.source
+d10 :
+  ∀ (u : Real.Angle),
+    stagePlacement T D w (heightLift θ₁ (innerCircleMap 2 u)) =
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+d11 : BingShrinking.IsFlatTwoCell (stagePlacement T D w '' heightLift θ₁ '' truncDisk 2)
+d12 :
+  stagePlacement T D w '' heightLift θ₁ '' truncDisk 2 ∩ stageBox T D w (gapCentre e) (gapHalfWidth e) =
+    range fun u =>
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+hid :
+  ∀ (h : Bool) (v : Desc T D w 0),
+    descPiece T D w (gapCentre e) 0 (h, v) =
+      ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) (h, (ActualTypeIIDescendantTrace.eqDesc0 T D w) v)
+ε₀ : ℝ
+hinv :
+  ActualTypeIIRelevelStep.StageInv T D w e 0 θ₁ (fun i => a (i.1, (ActualTypeIIDescendantTrace.eqDesc0 T D w) i.2)) ε₀
+h4 : 4 * ε₀ ≤ δ
+h5 : κ + 2 * ε₀ < W - gapHalfWidth e
+θ : ℕ → ℝ × ℝ → ℝ
+b : (j : ℕ) → Bool × Desc T D w j → ℝ
+εs r : ℕ → ℝ
+θInf : ℝ × ℝ → ℝ
+hθ0 : θ 0 = θ₁
+hb0 : b 0 = fun i => a (i.1, (ActualTypeIIDescendantTrace.eqDesc0 T D w) i.2)
+hε0 : εs 0 = ε₀
+hinvs : ∀ (j : ℕ), ActualTypeIIRelevelStep.StageInv T D w e j (θ j) (b j) (εs j)
+hsteps :
+  ∀ (j : ℕ),
+    0 < r j ∧
+      εs (j + 1) ≤ εs j / 2 ∧
+        (∀ (i : Bool × Desc T D w (j + 1)), |b (j + 1) i - b j (i.1, par T D w j i.2)| < εs j) ∧
+          (∀ (i : Bool × Desc T D w (j + 1)),
+              (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+                thickening (r j) (descPiece T D w (gapCentre e) (j + 1) i) ⊆
+                  interior (descPiece T D w (gapCentre e) j (i.1, par T D w j i.2))) ∧
+            (∀ (p : ℝ × ℝ),
+                (∀ (i : Bool × Desc T D w j), p ∉ interior (descPiece T D w (gapCentre e) j i)) → θ (j + 1) p = θ j p) ∧
+              (∀ (p : ℝ × ℝ),
+                  (∀ (i : Bool × Desc T D w (j + 1)),
+                      (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+                        p ∉ thickening (r j) (descPiece T D w (gapCentre e) (j + 1) i)) →
+                    θ (j + 1) p = θ j p) ∧
+                ∀ (p : ℝ × ℝ), |θ (j + 1) p - θ j p| ≤ εs j
+hsum : Summable εs
+htail : ∀ (j : ℕ), ∑' (n : ℕ), εs (n + j) ≤ 2 * εs j
+hcont : Continuous θInf
+hunif : TendstoUniformly θ θInf atTop
+hbound : ∀ (j : ℕ) (p : ℝ × ℝ), |θInf p - θ j p| ≤ 2 * εs j
+hfix : ∀ p ∉ interior (spanHatchHigh 2), p ∉ interior (spanHatchLow 2) → θInf p = θ₁ p
+hgap :
+  ∀ (j : ℕ) (i : Bool × Desc T D w j),
+    ∀ p ∈ descPiece T D w (gapCentre e) j i, ∀ (v : List Bool), v.length < e.length + j + 3 → θInf p ∉ closedGap v
+g1 : ∀ (p : ℝ × ℝ), |θInf p - (gapCentre e + boxHeight W p)| ≤ κ + 2 * ε₀
+g2 : ∀ p ∉ interior (spanHatchHigh 2), p ∉ interior (spanHatchLow 2) → θInf p = gapCentre e + boxHeight W p
+g3 : ∀ r ∈ Icc (-(1 / 8)) (1 / 8), θInf (r, 0) ≠ θInf (r + 2 * Real.pi, 0)
+g4 : ∀ p ∈ truncEdge 2, θInf p = gapCentre e
+g5 : ∀ p ∈ truncDisk 2, spanMap p ∈ spanClosedTube 2 ∧ θInf p ∈ closedGap e ↔ p ∈ truncEdge 2
+g6 : heightLift θInf '' spanDomain ⊆ E.source
+g7 :
+  ∀ (u : Real.Angle),
+    stagePlacement T D w (heightLift θInf (innerCircleMap 2 u)) =
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+g8 : BingShrinking.IsFlatTwoCell (stagePlacement T D w '' heightLift θInf '' truncDisk 2)
+g9 :
+  stagePlacement T D w '' heightLift θInf '' truncDisk 2 ∩ stageBox T D w (gapCentre e) (gapHalfWidth e) =
+    range fun u =>
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+a✝ : gapHalfWidth e + η < gapHalfWidth e + ηuse
+⊢ False
+failed
+TypeIISpatialExit.lean:214:67: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+e : List Bool
+η : ℝ
+hη : 0 < η
+ηuse : ℝ := min η (min (leftEndpoint e) (1 - rightEndpoint e) / 4)
+hηuse_def : ηuse = min η (min (leftEndpoint e) (1 - rightEndpoint e) / 4)
+hm : 0 < min (leftEndpoint e) (1 - rightEndpoint e)
+hηuse : 0 < ηuse
+h1 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    IsCompact (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i) ∧
+      ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i ⊆ interior (hatch i.1)
+h2 :
+  ∀ (i j : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    i ≠ j →
+      Disjoint (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i)
+        (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) j)
+h3 :
+  ∀ (v : ActualTypeIIFirstHeight.Succ T D w),
+    ∀ p ∈ truncDisk 2,
+      sourceRead T D w (gapCentre e) p ∈ tubeOf T (D + 1 + 1) ↑v ↔
+        ∃ h, p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) (h, v)
+W κ : ℝ
+θ₁ : ℝ × ℝ → ℝ
+a : Bool × ActualTypeIIFirstHeight.Succ T D w → ℝ
+δ : ℝ
+c1 : gapHalfWidth e < W
+c2 : W < gapHalfWidth e + ηuse
+c3 : gapCentre e - W ∈ cantorExitLevels
+c4 : gapCentre e + W ∈ cantorExitLevels
+c5 : 0 < κ
+c6 : κ < W - gapHalfWidth e
+c7 : Continuous θ₁
+c8 : Function.Injective a
+c9 : ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w), a i ∈ cantorExitLevels
+hδ : 0 < δ
+hmδ :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w) (y : ℝ),
+    |y - a i| < δ → ∀ (v : List Bool), v.length < e.length + 3 → y ∉ closedGap v
+c10 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w), |a i - if i.1 = true then gapCentre e + W else gapCentre e - W| < κ
+c11 :
+  ∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+    ∀ p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i, θ₁ p = a i
+c12 : ∀ (p : ℝ × ℝ), |θ₁ p - (gapCentre e + boxHeight W p)| ≤ κ
+c13 : ∀ p ∉ interior (hatch true), p ∉ interior (hatch false) → θ₁ p = gapCentre e + boxHeight W p
+c14 : ∀ r ∈ Icc (-(1 / 8)) (1 / 8), θ₁ (r, 0) ≠ θ₁ (r + 2 * Real.pi, 0)
+c15 : ∀ p ∈ truncEdge 2, θ₁ p = gapCentre e
+c16 : ∀ p ∈ truncDisk 2, spanMap p ∈ spanClosedTube 2 ∧ θ₁ p ∈ closedGap e ↔ p ∈ truncEdge 2
+c17 : stageBox T D w (gapCentre e) (gapHalfWidth e) = {x | (x.1, x.2.2) ∈ tubeOf T (D + 1) w ∧ x.2.1 ∈ closedGap e}
+c18 : stagePlacement T D w '' spanBox 2 (gapCentre e) (gapHalfWidth e) = stageBox T D w (gapCentre e) (gapHalfWidth e)
+J : ActualSignedRamifiedDesignBridge.Parameters ≃ₜ ActualSignedRamifiedDesignBridge.Parameters
+Fdisk : ActualSignedRamifiedDesignBridge.Parameters → ActualSignedRamifiedDesignBridge.Parameters
+E : OpenPartialHomeomorph Ambient Ambient
+d1 :
+  ∀ (b : ActualSignedRamifiedDesignBridge.Parameters),
+    J b =
+      ActualSignedRamifiedDesignBridge.parameterGauge true (T.sign D ((T.children D) w).fst ((T.children D) w).snd)
+        (ActualTypeIIOriginalChild.diskTwist b)
+d2 : ∀ (b : ActualSignedRamifiedDesignBridge.Parameters), Fdisk b = ActualDepthDesign.stdPath T (D + 1) w (J b)
+d3 : ∀ (b : ActualSignedRamifiedDesignBridge.Parameters), Fdisk (J.symm b) = ActualDepthDesign.stdPath T (D + 1) w b
+d4 : {x | ‖x.2.2‖ ≤ 2} ⊆ E.source
+d5 : ∀ (W' L' : ℝ), boxLift W' L' '' spanDomain ⊆ E.source
+d6 : ∀ (L' w' : ℝ), spanBox 2 L' w' ⊆ E.source
+d7 : ∀ (x : Ambient), ‖x.2.2‖ ≤ 2 → ↑E x = stagePlacement T D w x
+d8 : ∀ x ∈ E.source, (↑E x).2.1 = x.2.1
+d9 : heightLift θ₁ '' spanDomain ⊆ E.source
+d10 :
+  ∀ (u : Real.Angle),
+    stagePlacement T D w (heightLift θ₁ (innerCircleMap 2 u)) =
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+d11 : BingShrinking.IsFlatTwoCell (stagePlacement T D w '' heightLift θ₁ '' truncDisk 2)
+d12 :
+  stagePlacement T D w '' heightLift θ₁ '' truncDisk 2 ∩ stageBox T D w (gapCentre e) (gapHalfWidth e) =
+    range fun u =>
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+hid :
+  ∀ (h : Bool) (v : Desc T D w 0),
+    descPiece T D w (gapCentre e) 0 (h, v) =
+      ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) (h, (ActualTypeIIDescendantTrace.eqDesc0 T D w) v)
+ε₀ : ℝ
+hinv :
+  ActualTypeIIRelevelStep.StageInv T D w e 0 θ₁ (fun i => a (i.1, (ActualTypeIIDescendantTrace.eqDesc0 T D w) i.2)) ε₀
+h4 : 4 * ε₀ ≤ δ
+h5 : κ + 2 * ε₀ < W - gapHalfWidth e
+θ : ℕ → ℝ × ℝ → ℝ
+b : (j : ℕ) → Bool × Desc T D w j → ℝ
+εs r : ℕ → ℝ
+θInf : ℝ × ℝ → ℝ
+hθ0 : θ 0 = θ₁
+hb0 : b 0 = fun i => a (i.1, (ActualTypeIIDescendantTrace.eqDesc0 T D w) i.2)
+hε0 : εs 0 = ε₀
+hinvs : ∀ (j : ℕ), ActualTypeIIRelevelStep.StageInv T D w e j (θ j) (b j) (εs j)
+hsteps :
+  ∀ (j : ℕ),
+    0 < r j ∧
+      εs (j + 1) ≤ εs j / 2 ∧
+        (∀ (i : Bool × Desc T D w (j + 1)), |b (j + 1) i - b j (i.1, par T D w j i.2)| < εs j) ∧
+          (∀ (i : Bool × Desc T D w (j + 1)),
+              (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+                thickening (r j) (descPiece T D w (gapCentre e) (j + 1) i) ⊆
+                  interior (descPiece T D w (gapCentre e) j (i.1, par T D w j i.2))) ∧
+            (∀ (p : ℝ × ℝ),
+                (∀ (i : Bool × Desc T D w j), p ∉ interior (descPiece T D w (gapCentre e) j i)) → θ (j + 1) p = θ j p) ∧
+              (∀ (p : ℝ × ℝ),
+                  (∀ (i : Bool × Desc T D w (j + 1)),
+                      (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+                        p ∉ thickening (r j) (descPiece T D w (gapCentre e) (j + 1) i)) →
+                    θ (j + 1) p = θ j p) ∧
+                ∀ (p : ℝ × ℝ), |θ (j + 1) p - θ j p| ≤ εs j
+hsum : Summable εs
+htail : ∀ (j : ℕ), ∑' (n : ℕ), εs (n + j) ≤ 2 * εs j
+hcont : Continuous θInf
+hunif : TendstoUniformly θ θInf atTop
+hbound : ∀ (j : ℕ) (p : ℝ × ℝ), |θInf p - θ j p| ≤ 2 * εs j
+hfix : ∀ p ∉ interior (spanHatchHigh 2), p ∉ interior (spanHatchLow 2) → θInf p = θ₁ p
+hgap :
+  ∀ (j : ℕ) (i : Bool × Desc T D w j),
+    ∀ p ∈ descPiece T D w (gapCentre e) j i, ∀ (v : List Bool), v.length < e.length + j + 3 → θInf p ∉ closedGap v
+g1 : ∀ (p : ℝ × ℝ), |θInf p - (gapCentre e + boxHeight W p)| ≤ κ + 2 * ε₀
+g2 : ∀ p ∉ interior (spanHatchHigh 2), p ∉ interior (spanHatchLow 2) → θInf p = gapCentre e + boxHeight W p
+g3 : ∀ r ∈ Icc (-(1 / 8)) (1 / 8), θInf (r, 0) ≠ θInf (r + 2 * Real.pi, 0)
+g4 : ∀ p ∈ truncEdge 2, θInf p = gapCentre e
+g5 : ∀ p ∈ truncDisk 2, spanMap p ∈ spanClosedTube 2 ∧ θInf p ∈ closedGap e ↔ p ∈ truncEdge 2
+g6 : heightLift θInf '' spanDomain ⊆ E.source
+g7 :
+  ∀ (u : Real.Angle),
+    stagePlacement T D w (heightLift θInf (innerCircleMap 2 u)) =
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+g8 : BingShrinking.IsFlatTwoCell (stagePlacement T D w '' heightLift θInf '' truncDisk 2)
+g9 :
+  stagePlacement T D w '' heightLift θInf '' truncDisk 2 ∩ stageBox T D w (gapCentre e) (gapHalfWidth e) =
+    range fun u =>
+      ((Fdisk (u, ActualTypeIIStagePlacement.two)).1, gapCentre e, ↑(Fdisk (u, ActualTypeIIStagePlacement.two)).2)
+c2' : W < gapHalfWidth e + η
+⊢ (∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+      IsCompact (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i) ∧
+        ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i ⊆ interior (hatch i.1)) ∧
+    (∀ (i j : Bool × ActualTypeIIFirstHeight.Succ T D w),
+        i ≠ j →
+          Disjoint (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i)
+            (ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) j)) ∧
+      (∀ (v : ActualTypeIIFirstHeight.Succ T D w),
+          ∀ p ∈ truncDisk 2,
+            sourceRead T D w (gapCentre e) p ∈ tubeOf T (D + 1 + 1) ↑v ↔
+              ∃ h, p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) (h, v)) ∧
+        ∃ W κ θ₁ a δ,
+          gapHalfWidth e < W ∧
+            W < gapHalfWidth e + η ∧
+              gapCentre e - W ∈ cantorExitLevels ∧
+                gapCentre e + W ∈ cantorExitLevels ∧
+                  0 < κ ∧
+                    κ < W - gapHalfWidth e ∧
+                      Continuous θ₁ ∧
+                        Function.Injective a ∧
+                          (∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w), a i ∈ cantorExitLevels) ∧
+                            0 < δ ∧
+                              (∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w) (y : ℝ),
+                                  |y - a i| < δ → ∀ (v : List Bool), v.length < e.length + 3 → y ∉ closedGap v) ∧
+                                (∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+                                    |a i - if i.1 = true then gapCentre e + W else gapCentre e - W| < κ) ∧
+                                  (∀ (i : Bool × ActualTypeIIFirstHeight.Succ T D w),
+                                      ∀ p ∈ ActualTypeIIFirstHeight.successorPiece T D w (gapCentre e) i, θ₁ p = a i) ∧
+                                    (∀ (p : ℝ × ℝ), |θ₁ p - (gapCentre e + boxHeight W p)| ≤ κ) ∧
+                                      (∀ p ∉ interior (hatch true),
+                                          p ∉ interior (hatch false) → θ₁ p = gapCentre e + boxHeight W p) ∧
+                                        (∀ r ∈ Icc (-(1 / 8)) (1 / 8), θ₁ (r, 0) ≠ θ₁ (r + 2 * Real.pi, 0)) ∧
+                                          (∀ p ∈ truncEdge 2, θ₁ p = gapCentre e) ∧
+                                            (∀ p ∈ truncDisk 2,
+                                                spanMap p ∈ spanClosedTube 2 ∧ θ₁ p ∈ closedGap e ↔ p ∈ truncEdge 2) ∧
+                                              stageBox T D w (gapCentre e) (gapHalfWidth e) =
+                                                  {x | (x.1, x.2.2) ∈ tubeOf T (D + 1) w ∧ x.2.1 ∈ closedGap e} ∧
+                                                stagePlacement T D w '' spanBox 2 (gapCentre e) (gapHalfWidth e) =
+                                                    stageBox T D w (gapCentre e) (gapHalfWidth e) ∧
+                                                  ∃ J Fdisk E,
+                                                    (∀ (b : ActualSignedRamifiedDesignBridge.Parameters),
+                                                        J b =
+                                                          ActualSignedRamifiedDesignBridge.parameterGauge true
+                                                            (T.sign D ((T.children D) w).fst ((T.children D) w).snd)
+                                                            (ActualTypeIIOriginalChild.diskTwist b)) ∧
+                                                      (∀ (b : ActualSignedRamifiedDesignBridge.Parameters),
+                                                          Fdisk b = ActualDepthDesign.stdPath T (D + 1) w (J b)) ∧
+                                                        (∀ (b : ActualSignedRamifiedDesignBridge.Parameters),
+                                                            Fdisk (J.symm b) =
+                                                              ActualDepthDesign.stdPath T (D + 1) w b) ∧
+                                                          {x | ‖x.2.2‖ ≤ 2} ⊆ E.source ∧
+                                                            (∀ (W' L' : ℝ), boxLift W' L' '' spanDomain ⊆ E.source) ∧
+                                                              (∀ (L' w' : ℝ), spanBox 2 L' w' ⊆ E.source) ∧
+                                                                (∀ (x : Ambient),
+                                                                    ‖x.2.2‖ ≤ 2 → ↑E x = stagePlacement T D w x) ∧
+                                                                  (∀ x ∈ E.source, (↑E x).2.1 = x.2.1) ∧
+                                                                    heightLift θ₁ '' spanDomain ⊆ E.source ∧
+                                                                      (∀ (u : Real.Angle),
+                                                                          stagePlacement T D w
+                                                                              (heightLift θ₁ (innerCircleMap 2 u)) =
+                                                                            ((Fdisk
+                                                                                  (u,
+                                                                                    ActualTypeIIStagePlacement.two)).1,
+                                                                              gapCentre e,
+                                                                              ↑(Fdisk
+                                                                                    (u,
+                                                                                      ActualTypeIIStagePlacement.two)).2)) ∧
+                                                                        BingShrinking.IsFlatTwoCell
+                                                                            (stagePlacement T D w ''
+                                                                              heightLift θ₁ '' truncDisk 2) ∧
+                                                                          (stagePlacement T D w ''
+                                                                                  heightLift θ₁ '' truncDisk 2 ∩
+                                                                                stageBox T D w (gapCentre e)
+                                                                                  (gapHalfWidth e) =
+                                                                              range fun u =>
+                                                                                ((Fdisk
+                                                                                      (u,
+                                                                                        ActualTypeIIStagePlacement.two)).1,
+                                                                                  gapCentre e, ↑⋯.2)) ∧
+                                                                            (∀ (h : Bool) (v : Desc T D w 0),
+                                                                                descPiece T D w (gapCentre e) 0 (h, v) =
+                                                                                  ActualTypeIIFirstHeight.successorPiece
+                                                                                    T D w (gapCentre e)
+                                                                                    (h,
+                                                                                      (ActualTypeIIDescendantTrace.eqDesc0
+                                                                                          T D w)
+                                                                                        v)) ∧
+                                                                              ∃ ε₀,
+                                                                                ActualTypeIIRelevelStep.StageInv T D w e
+                                                                                    0 θ₁ (fun i => a (i.1, ⋯)) ε₀ ∧
+                                                                                  4 * ε₀ ≤ δ ∧
+                                                                                    κ + 2 * ε₀ < W - gapHalfWidth e ∧
+                                                                                      ∃ θ b, ⋯
+
+exit=1 killed=None peak_rss_kb=3864512 secs=25 run=004-TypeIISpatialExit
