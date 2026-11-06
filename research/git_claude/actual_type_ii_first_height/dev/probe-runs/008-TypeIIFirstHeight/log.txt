@@ -1,0 +1,30 @@
+TypeIIFirstHeight.lean:312:13: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+TypeIIFirstHeight.lean:307:108: error: unsolved goals
+r : ℝ
+hr : r ∈ Icc (-(1 / 8)) (1 / 8)
+z : ℂ
+hz : z ∈ closedBall 0 2
+heq : (fun z => (2 * Real.pi - 1 / 8 - wtε * wtr * z.re, -(4 * wtr * z.im))) z = (r, 0)
+h1 : 2 * Real.pi - 1 / 8 - wtε * wtr * z.re = r
+hre : |z.re| ≤ 2
+⊢ False
+TypeIIFirstHeight.lean:324:13: error(lean.unknownIdentifier): Unknown constant `Real.pi_gt_three`
+TypeIIFirstHeight.lean:319:52: error: unsolved goals
+r : ℝ
+hr : r ∈ Icc (-(1 / 8)) (1 / 8)
+z : ℂ
+hz : z ∈ closedBall 0 2
+heq : (fun z => (1 / 8 + wtε * wtr * z.re, 4 * wtr * z.im)) z = (r + 2 * Real.pi, 0)
+h1 : 1 / 8 + wtε * wtr * z.re = r + 2 * Real.pi
+hre : |z.re| ≤ 2
+⊢ False
+TypeIIFirstHeight.lean:403:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Bool × Succ T D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+TypeIIFirstHeight.lean:425:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Fintype (Bool × Succ T D w)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+
+exit=1 killed=None peak_rss_kb=3883568 secs=7 run=008-TypeIIFirstHeight

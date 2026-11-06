@@ -1,0 +1,87 @@
+{
+ "task": "CL-ACTUAL-TYPE-II-FIRST-HEIGHT",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commit": "74c2cf50b",
+ "authority": [
+  "Codex spec CX-TYPE-II-NEXT-ORIGINAL-CONSUMER-SPEC-20261107 (dispatched 2fefa13d7)"
+ ],
+ "targets": {
+  "firstHeightRefinementTarget": "firstHeightRefinement_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "raw_consumers": [
+  "exact_raw_first_height"
+ ],
+ "mathlib_overlay": {
+  "generator": "environment/make_mathlib_overlay.py",
+  "files": 52051,
+  "conflicts": 0,
+  "certificate": "1a17cfdf7e7de4b63e3d1ce889ff34e3d997febc1267148ef2840dad5c3726b0",
+  "committed": false
+ },
+ "deviation": "clasp separation proved by a direct hatch case split (the ORIGINAL hatches meet the clasp arc); statement as in the spec",
+ "open_inputs": [
+  "later refinements, nesting, limit traces, all-depth avoidance (Freedman 6 (1)-(4))",
+  "hairs",
+  "shared-prefix diagonal index (5, pp. 398-402)",
+  "relative Lemma 8.1",
+  "Step 3 / hstar3",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_type_ii_first_height/.gitignore": "6862ebff0e163979ea4fc6c953e1dc97a2fccb1c4d9fd3e708a0185da68ff2bf",
+  "research/git_claude/actual_type_ii_first_height/ACK.md": "3a0f9cee189e26295231ab51d8aa352fa7c8d46fceea9246e572076aa3c1f79b",
+  "research/git_claude/actual_type_ii_first_height/REPORT.md": "b13c72be8e5f1e2c0255ee8bc91b9c702c22aa964c431d0ff5d5b3c606e05e7b",
+  "research/git_claude/actual_type_ii_first_height/TARGET_FREEZE.sha256": "13ecf70670c83eb00c4b6768473374926c3120c862e15ea6850c03e9ce767c1c",
+  "research/git_claude/actual_type_ii_first_height/build/AuditTypeIIFirstHeight-001.json": "9ef126ce958c9854ba1e6a6d6e6cd9ab7af194c6a62f2801eaec6ce7fd49a72b",
+  "research/git_claude/actual_type_ii_first_height/build/AuditTypeIIFirstHeight-001.log": "bab8f23abbf7326cd3e15811e7ca217ce07898a62e465f0609476c97174c9387",
+  "research/git_claude/actual_type_ii_first_height/build/AuditTypeIIFirstHeight-001.source.lean.txt": "0cd06b207d4f0312ae53b6acbd6baa65249c0fd14ff07a81d965e9700e44f27a",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeight-001.json": "5571902ef554402e9515d32d1fc195b99ffc9c52315f1d6ac3522e59cc8acfec",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeight-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeight-001.source.lean.txt": "9ff50c7afea204dc543ac94db8ec3b0e27572966ea35deb752aacde52cfed5cd",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeightTarget-001.json": "614cb62e546d846abbe6ee20dc51b0a6ee625d51786ffceefb2e180f24e0c356",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeightTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_first_height/build/TypeIIFirstHeightTarget-001.source.lean.txt": "6b7c6832bc81f8b244ed7c6182066f28ce0f559bedc879f8c0aa73f264025055",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/001-TypeIIFirstHeightTarget/TypeIIFirstHeightTarget.lean.txt": "6b7c6832bc81f8b244ed7c6182066f28ce0f559bedc879f8c0aa73f264025055",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/001-TypeIIFirstHeightTarget/log.txt": "933f5d3f6e8d50d2c1c0449407ee20b52111de4a6857c714ce704df636430a2d",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/002-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "818f0849ef124db973771289b9484d0460e0061911f0a44373ad60f6ea126fb9",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/002-TypeIIFirstHeight/log.txt": "9e0d6dc1acdb4967285057ad907ab8c1433f581b671eb075fc7bc9f666bf74e9",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/003-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "b2633d4d10b76ba51d22e3e9ec29e80806fc792bdce9478dedd379fb531843d1",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/003-TypeIIFirstHeight/log.txt": "51584c53280b20bb72425ef6a0fb04eee4c277d647bdba3adb60495861815563",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/004-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "3719fbfe8e5bfa95e1e3c6f6b986b978834329070745db5f7925345d8f93372b",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/004-TypeIIFirstHeight/log.txt": "8bb1f4283f986adcc1c7620654f1f3ff61a08b2fc2345ba1cf0d6c10612cb529",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/005-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "8b84165ba19ef9f64715258cb2a6f43372a967a4a49ceb11ea2a7e178c97d5c1",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/005-TypeIIFirstHeight/log.txt": "b20f1c4ae8e773d4e2992b21cd94439f591a62c24c6c14aa32891c204c36242d",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/006-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "8847b829006ed7efa792891b4ac77d3f5d475c930d66a5cd1196887ca2877306",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/006-TypeIIFirstHeight/log.txt": "5c05895c6fa87c67d74244695c05b522470bf1ccb7dae7a54ac682685926ea14",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/007-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "f2ae07cea921f5dd939e3ba800a41946d259aead14aba236607d9c4e9028e96c",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/007-TypeIIFirstHeight/log.txt": "18432d8a2da1adbbab22c7346f927c01cff2d6a97c3c168961cb33b986126d35",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/008-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "7cbb6da47112ef0645bb72ea16cb4b7bc1f13bfde5428fc45766262ef0101995",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/008-TypeIIFirstHeight/log.txt": "edaa0ed5615d88be195f225afe4995b7748d50be4f78adcfa9cf3d8cc4d6912b",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/009-TypeIIFirstHeight/TypeIIFirstHeight.lean.txt": "9ff50c7afea204dc543ac94db8ec3b0e27572966ea35deb752aacde52cfed5cd",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/009-TypeIIFirstHeight/log.txt": "873f36ac47789471b2d5b27da45bbd6cd0fdb81e791d69ca4cb66e928ccb8b72",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/010-AuditTypeIIFirstHeight/AuditTypeIIFirstHeight.lean.txt": "e5ee7e995c1849b608f7e603341139373dc0efb7170ba70e2983166cf9c798be",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/010-AuditTypeIIFirstHeight/log.txt": "3f908a7956dfd2d26280d4ea071d20e7d6a48ea85b0c0b6e6a7a11a95c5ec16b",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/011-AuditTypeIIFirstHeight/AuditTypeIIFirstHeight.lean.txt": "af253b6b19a55202bd0497b6b84d451cb806d3fb6cd1258ba11995111615dfe2",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/011-AuditTypeIIFirstHeight/log.txt": "be6a9aeeaa7ed8b8f5667f505a7bfad743544984a75ae72260edfb1d82eee00c",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/012-AuditTypeIIFirstHeight/AuditTypeIIFirstHeight.lean.txt": "0cd06b207d4f0312ae53b6acbd6baa65249c0fd14ff07a81d965e9700e44f27a",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/012-AuditTypeIIFirstHeight/log.txt": "23690ef0d167d6c9b49a6ab0aa10be3ca135af88e3b03b30fe64cb36025660a0",
+  "research/git_claude/actual_type_ii_first_height/dev/probe-runs/run.py.txt": "f7f0f0ffde7acee1b0f4a51bb72c46af221e2b133fdfe5b22c18a79e64666da9",
+  "research/git_claude/actual_type_ii_first_height/environment/build.py": "4e524d59c9794eb2a59fdf6c71f5f3e22ee5f8b92f007176fc44f1057c08df38",
+  "research/git_claude/actual_type_ii_first_height/environment/environment.json": "f081047b61c62b825c5e5a82cca457c579d89aa60f4afeff0d16853b48d27654",
+  "research/git_claude/actual_type_ii_first_height/environment/make_mathlib_overlay.py": "d883b66d1d5ab0a145bbc3c5c70ac5b7b2c73aa64f5e1c786ae613e93328ec71",
+  "research/git_claude/actual_type_ii_first_height/source/AuditTypeIIFirstHeight.lean": "0cd06b207d4f0312ae53b6acbd6baa65249c0fd14ff07a81d965e9700e44f27a",
+  "research/git_claude/actual_type_ii_first_height/source/TypeIIFirstHeight.lean": "9ff50c7afea204dc543ac94db8ec3b0e27572966ea35deb752aacde52cfed5cd",
+  "research/git_claude/actual_type_ii_first_height/source/TypeIIFirstHeightTarget.lean": "6b7c6832bc81f8b244ed7c6182066f28ce0f559bedc879f8c0aa73f264025055",
+  "research/git_claude/actual_type_ii_first_height/objects/AuditTypeIIFirstHeight.olean (not committed)": "c7d25ab1ccf8503d07f202c32b4474fd523b9229312ac87abcce15c1c6c2fc64",
+  "research/git_claude/actual_type_ii_first_height/objects/TypeIIFirstHeight.olean (not committed)": "6e27a26ec79d763593af2aa9c2d76e76284f7ca9c6b3a31720d3ae8b99cdb8ac",
+  "research/git_claude/actual_type_ii_first_height/objects/TypeIIFirstHeightTarget.olean (not committed)": "dce7e581ae70cd330962ad001ddd2a58516b7e4f5d4e224f10cf2e6ff89196d9"
+ }
+}

@@ -1,0 +1,81 @@
+TypeIIFirstHeight.lean:117:46: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TypeIIFirstHeight.lean:117:50: warning: Unused tactic linter: `ring` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+TypeIIFirstHeight.lean:117:50: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+TypeIIFirstHeight.lean:144:44: error(lean.unknownIdentifier): Unknown constant `Homeomorph.coe_mk`
+TypeIIFirstHeight.lean:144:63: warning: This simp argument is unused:
+  Equiv.coe_fn_mk
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [highMap, affHomeo, Homeomorph.coe_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+TypeIIFirstHeight.lean:155:73: warning: Variable name `p` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _p
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+TypeIIFirstHeight.lean:167:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sourceRead T D w L (1 / 8 + wtε * wtr * z.re, 4 * wtr * z.im)
+in the target expression
+  sourceRead T D w L (lowMap z) ∈ tubeOf T (D + 1 + 1) ↑v
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+v : Succ T D w
+z : ℂ
+hz : ‖z‖ ≤ 2
+h : sourceRead T D w L (lowMap z) ∈ tubeOf T (D + 1 + 1) ↑v
+c : Parameters
+hc : sourceRead T D w L (1 / 8 + wtε * wtr * z.re, 4 * wtr * z.im) = toPair (stdPath T (D + 1) w c)
+hn : ‖↑c.2‖ = ‖z‖
+⊢ ‖z‖ < 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    Succ T D w
+  but is expected to have type
+    { v // ((T.children (D + 1)) v).fst = w }
+  in the application
+    ↑v
+TypeIIFirstHeight.lean:174:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  sourceRead T D w L (2 * Real.pi - 1 / 8 - wtε * wtr * z.re, -(4 * wtr * z.im))
+in the target expression
+  sourceRead T D w L (highMap z) ∈ tubeOf T (D + 1 + 1) ↑v
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+v : Succ T D w
+z : ℂ
+hz : ‖z‖ ≤ 2
+h : sourceRead T D w L (highMap z) ∈ tubeOf T (D + 1 + 1) ↑v
+c : Parameters
+hc : sourceRead T D w L (2 * Real.pi - 1 / 8 - wtε * wtr * z.re, -(4 * wtr * z.im)) = toPair (stdPath T (D + 1) w c)
+hn : ‖↑c.2‖ = ‖z‖
+⊢ ‖z‖ < 2
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    Succ T D w
+  but is expected to have type
+    { v // ((T.children (D + 1)) v).fst = w }
+  in the application
+    ↑v
+
+exit=1 killed=None peak_rss_kb=3861760 secs=17 run=005-TypeIIFirstHeight
