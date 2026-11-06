@@ -1,0 +1,7 @@
+# Smooth free normal thickening of the same cleaned native Whitney lens
+
+Owner `/root/review_full_whitney_thickenings`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_clean_free_thickening`.
+
+Use the same clean native complex-coordinate lens map `β`, retained disk comparison `χ`, original compact protected collar `K` and collar read `C`, literal parameterized edge reads, and actual isolated ambient packet `P` of `β`. Derive contractibility of the literal source from the same `χ`. Apply the existing actual smooth free normal thickening and shrink its product room into the original ambient interior by compactness. Construct native partial-diffeomorphism charts for the same thickening at every product point. Retain the exact zero section and horizontal/vertical derivatives, original edge reads, collar read where the product is defined, and the two zero-section points at each actual packet representative's original physical center. This is the free smooth baseline used to express the prescribed relative framing obstruction. Neither the prescribed extension nor global injectivity is part of the target.
+
+Compile Target and full inline Literal under the inherited bounded 240s/8GiB/8M official driver. Freeze both before Core. Compile the proof and owned/actual-closure standard-three, safety, exact literal and source-binding gates. Preserve all ordinary failed attempts. Host performs Git commits and integration after author release.
