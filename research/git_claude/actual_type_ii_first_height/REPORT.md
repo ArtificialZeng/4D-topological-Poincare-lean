@@ -120,12 +120,44 @@ runner. They are not evidence. The failures were:
   - the flat placed disk;
   - its exact intersection with the stage box, a circle at the gap centre.
 
+## Same-packet completion: the common finite-gap margin (root `3464b8a9c`)
+
+Root's acceptance requires a common positive finite-gap margin for the SAME `a`. It is supplied as the frozen
+expanded literal `firstHeightMarginTarget`. That target is `firstHeightRefinementTarget` with exactly one inserted
+clause after the exit-value clauses of the same `a`. A diff shows only two added lines, and the raw bytes are
+unchanged. The clause is
+`∃ δ > 0, ∀ i y, |y − a i| < δ → ∀ v : List Bool, v.length < e.length + 3 → y ∉ closedGap v`.
+
+**Proof.** `firstHeightMargin_holds` destructures the SAME tuple of `firstHeightRefinement_holds`, so no new `a` is
+chosen. It inserts `common_margin`: for each index, `CantorExit.exists_ball_avoiding_gaps (ha i) (e.length + 3)`,
+then the finite minimum (`Finset.min'`), or `δ = 1` for an empty index.
+
+| module | receipt | peak RSS | time |
+|---|---|---|---|
+| TypeIIFirstHeightMarginTarget (frozen, second line of `TARGET_FREEZE.sha256`) | `-001` | 3.61 GB | 4 s |
+| TypeIIFirstHeightMargin | `-001` | 3.62 GB | 10 s |
+| AuditTypeIIFirstHeightMargin | `-001` | 4.38 GB | 133 s |
+
+All are exit 0 on the first attempt with zero warnings. Probe runs 013–015 are archived, and none failed.
+
+**Audit.** 5 owned declarations pass std3, and the proof has exactly the frozen type. The pairs `common_margin` →
+`exists_ball_avoiding_gaps` and `firstHeightMargin_holds` → `firstHeightRefinement_holds` / `common_margin` are
+consumed. The closure has 87804 names and 1012 project modules.
+
+The raw consumer is `exact_raw_first_height_margin`. It states, for the SAME tuple, with literal hatches, tubes and
+`closedGap`:
+- a continuous `θ₁`, and injective exit values constant on the actual successor traces;
+- ONE margin `δ > 0` that avoids every literal gap of word length `< e.length + 3`;
+- a flat placed disk.
+
 ## Commits
 
 | commit | content |
 |---|---|
 | `74c2cf50b` | ACK of the Codex spec, environment, frozen target with receipt `-001` |
-| (this commit) | Proof, audit, their `-001` receipts, REPORT, MANIFEST and the probe archive |
+| `f7728702e` | Proof, audit, their `-001` receipts, REPORT, MANIFEST and the probe archive |
+| `aa23241f7` | ACK of root `3464b8a9c`; frozen margin target with receipt `-001` |
+| (this commit) | Margin proof, margin audit, their receipts, REPORT/MANIFEST update |
 
 ## Not claimed; next
 

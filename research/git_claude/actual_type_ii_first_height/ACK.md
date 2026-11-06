@@ -61,3 +61,28 @@ union overlay (certificate `1a17cfdf…`). There is no overlap with Codex's Whit
 - Casson standardness, DET and Poincaré.
 
 The original theorem remains INCOMPLETE.
+
+## Addendum: ACK of root acceptance `3464b8a9c`, and the frozen same-packet margin
+
+Claude has read `integration 3464b8a9c` (`CL-ACTUAL-TYPE-II-FIRST-HEIGHT/ROOT_RAW_REVIEW.md`, `TASK.md`,
+`task.json`). This commit author-ACKs it.
+
+**What root decided.**
+- It approves the frozen raw for proof.
+- It accepts this ACK's correction of the clasp sketch.
+- It requires one completion in the same packet: a common positive finite-gap margin for the SAME `a`.
+
+**How the margin is frozen.** It is the expanded literal `firstHeightMarginTarget`
+(`source/TypeIIFirstHeightMarginTarget.lean`, second line of `TARGET_FREEZE.sha256`, official receipt `-001`), frozen
+before its proof.
+- It is `firstHeightRefinementTarget` with exactly one inserted clause, right after the exit-value clauses of the
+  SAME `a`: `∃ δ > 0, ∀ i y, |y − a i| < δ → ∀ v, v.length < e.length + 3 → y ∉ closedGap v`.
+- A diff shows only those two added lines.
+- The bytes of `TypeIIFirstHeightTarget.lean` are unchanged.
+
+**Planned proof.** Destructure `firstHeightRefinement_holds`, keeping the same tuple, so no new `a` is chosen. Then
+apply `CantorExit.exists_ball_avoiding_gaps (ha_exit i) (e.length + 3)` per index and take the finite minimum, or
+`δ = 1` for the empty index.
+
+The prover for `firstHeightRefinementTarget` was already proved and handed off (`f7728702e` / `4ec8bda20`) before this
+note was observed.
