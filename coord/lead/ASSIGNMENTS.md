@@ -1,3 +1,28 @@
+# CURRENT actual global integer Whitney twist and exterior-matched normal coordinates
+
+Observation 2026-11-06T11:50:14.737297+00:00.
+
+Current local progress after the prior publication. Same original Whitney disk, exact whole-sheet protection, actual arbitrary-integer insertion and relative normal-coordinate comparison verified.
+
+- C349ce747e / I70f34d70a / V689008af, ALL97/std3/closure58162, 4 final zero-warning modules. Construct the actual signed Whitney frontier from the original matched pair.
+- C95d830f8b / I9b9e533a3 / Ve26c7f4f, ALL15/std3/closure56789, 5 final zero-warning modules. Retain genuine whole-sheet separation and isolated chart on the same original disk.
+- Ca4f919b74 / I032188bb5 / Vd5039f73, ALL15/std3/closure34371, 4 final zero-warning modules. Produce the same-lens all-time fixed-frontier homotopy and smooth full rank global endpoint from literal local reads.
+- Ccebdc130d / I3541cf4e0 / Vecb719e7, ALL101/std3/closure32137, 5 final zero-warning modules. Fit every actual integer patch into the one isolated box with smooth invertible source, exact old-disk recognition and finite actual new sphere incidence.
+- Cc30465dff / Iae1c29d0c / Va2708442, ALL59/std3/closure60016, 4 final zero-warning modules. One original Whitney disk supplies old signed boundary, exact winding, free normal coordinates and the same actual protected twist room.
+- C6b8b5f0f5 / I5936301cf / V38a4704d, ALL33/std3/closure36506, 5 final zero-warning modules. Actually insert every integer twist into the same selected disk. Entire original frontier and exterior germs fixed, whole closed disk smooth and full rank, globally clean boundary and exact finite added sphere incidence. The selected-room theorem retains the exact same box.
+- Cacec7833d / If66bbef32 / Vde63b033, ALL19/std3/closure31935, 4 final zero-warning modules. Actual bottom derivative range and nonzero original sheet class in the same new disk quotient.
+- C2c7f87be7 / I8480f4f06 / Vcc8f7ffe, ALL13/std3/closure51281, 4 final zero-warning modules. New smooth normal coordinates on the same inserted disk match every old ambient vector over the whole actual unchanged exterior.
+
+- CX-ACTUAL-NATIVE-WHITNEY-TWIST-PATCH-TRANSITION-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 1817). Prove actual new normal quotient factors through the literal model derivative on the whole fitted rectangle; construct continuous and invertible pointwise transition.
+- CX-ACTUAL-NATIVE-WHITNEY-TWIST-TRANSPORTED-SECTION-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Transport the exact old whole frontier lift to the actual new quotient, using signed middle and physical old/new equality and exterior germs.
+- CX-ACTUAL-NATIVE-WHITNEY-TWIST-COMMON-SIGN-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 1863). Prove actual transition orientation is shared by all m in one selected old chart, transporting determinant sign over the axis when fitting scales vary.
+
+Use the source-integrated global integer twist and relative normal coordinates, keeping the SAME original signed disk, old B and actual protected room. Finish the full new quotient transition, literal transported whole section, common orientation for variable positive scales, and actual circle ratio localized to the fitted bottom. Combine the rectangle boundary ratio with the verified bottom excision and integer model winding; then select the canceling integer and construct the actual fixed-boundary extension. The winding change, prescribed zero, embedded Whitney/DET, infinite Casson, actual cancellation, proper same-W product, and original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-original-integer-whitney-twist-20261106T115014Z.json.
+
+---
+
 # CURRENT verified original Whitney signed boundary and exact winding criterion
 
 Observation 2026-11-06T11:10:34.605089+00:00.
