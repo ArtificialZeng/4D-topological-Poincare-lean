@@ -1,0 +1,7 @@
+# Actual lower corner-to-middle signed normal transition
+
+Owner `/root/review_full_whitney_thickenings`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_corner_transition`.
+
+Use the same original corner `G` and original sphere arc `S∘Γ`, sphere tube `Φ` and actual `nativeMiddleArcChartProperty` with `γ=e∘Γ`. At original middle time `t` and corner time `s=seamTime rev t`, retain the literal common physical point. Prove the actual sphere tangent is both the corner inverse axis plane and the tube inverse horizontal plane. Construct the real-linear transition `T` by the true inverse derivatives and prove bijectivity. Differentiate the actual common lower axis at the true reversed time, deriving `T(α′(s))=ε•γ′(t)` with `ε=−1` on the reversed chart and `+1` otherwise. Keep exact reads of the original corner column and the actual middle sphere-side quarter turn. Compute the coefficient sign from the determinant of `T` in the true α′/quarter-turn frame, including the ε factor. No sign compatibility, whole-circle class, obstruction zero or prescribed extension is assumed or output.
+
+Compile Target and fully expanded Literal under inherited 240s/8GiB/8M bounded official driver. Host freezes both before Core; then exact proof and owned/actual closure standard-three/safety/source/target gate. Preserve ordinary failed receipts. Host handles commits and integration after author release.
