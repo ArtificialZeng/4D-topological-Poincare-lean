@@ -139,7 +139,7 @@ for mod in ('NativeWhitneyTwistTransportedSectionTarget','NativeWhitneyTwistTran
 gate_log = Path(accepted[gate_module]['log']).read_text()
 summary, = re.findall(r'^ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) SUPPLIERS (\d+) EXACT_TARGETS (\d+) LITERALS (\d+) STD3 #\[propext, Classical.choice, Quot.sound\]$', gate_log, re.M)
 owned, private, generated, closure, suppliers, exact, literals = map(int, summary)
-assert (suppliers, exact, literals) == (7, 1, 1)
+assert (suppliers, exact, literals) == (8, 1, 1)
 assert len(re.findall(r'^AUDIT ', gate_log, re.M)) == owned
 assert len(re.findall(r'^SUPPLIED ', gate_log, re.M)) == exact
 provider_rows = re.findall(r'^PROVIDER (\S+) (\S+)$', gate_log, re.M)
