@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_prescribed_tube/source/NativeWhitneyTwistPrescribedTubeCore.lean:113:66: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+T : ActualNativeWhitneyTwistCoordinateTube.CorrectedWhitneyCoordinateTube C
+F : ActualNativeWhitneyTwistNormalFrame.WhitneyContinuousNormalFrame C.coordinates C.extension
+c : ↑complexLens → ℂ := prescribedDiskCoordinate C.coordinates C.extension
+hc : Continuous c
+hne : ∀ (z : ↑complexLens), c z ≠ 0
+A : ↑complexLens × ℂ ≃ₜ ↑complexLens × ℂ :=
+  { toFun := fun p => (p.1, c p.1 * p.2), invFun := fun p => (p.1, p.2 / c p.1), left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+hA : ∀ (p : ↑complexLens × ℂ), A p = (p.1, (F.complexChange p.1) p.2)
+inc : ↑complexLens × ℂ → ℂ × ℂ := Prod.map Subtype.val id
+hinc : IsEmbedding inc
+hPar : ∀ (p : ↑complexLens × ℂ), prescribedTubeParameter F p = inc (A p)
+hParam : IsEmbedding (prescribedTubeParameter F)
+Q : Set (ℂ × ℂ) := T.room ×ˢ ball 0 T.radius
+hQ : IsOpen Q
+hCoreRoom : ∀ (z : ↑complexLens), prescribedTubeParameter F (z, 0) ∈ Q
+P : Set (↑complexLens × ℂ) := prescribedTubeParameter F ⁻¹' Q
+hP : IsOpen P
+x✝ : CompactSpace ↑complexLens := isCompact_iff_compactSpace.mp compact_complexLens
+U : Set ↑complexLens
+V : Set ℂ
+hU : IsOpen U
+hV : IsOpen V
+hUV : univ ⊆ U
+h0V : {0} ⊆ V
+hProd : U ×ˢ V ⊆ P
+r : ℝ
+hr : r > 0
+hrV : ball 0 r ⊆ V
+K : Set (↑complexLens × ℂ) := univ ×ˢ ball 0 r
+hK : IsOpen K
+hKQ : ∀ p ∈ K, prescribedTubeParameter F p ∈ Q
+hLocal : ∀ p ∈ K, ∃ U, IsOpen U ∧ p ∈ U ∧ U ⊆ K ∧ IsEmbedding fun q => prescribedTubeMap T F ↑q
+hZero : ∀ (z : ↑complexLens), prescribedTubeMap T F (z, 0) = lowerTwistActualDisk D.β C.Ψ C.δ C.m ↑z
+z : ↑complexLens
+w : ℂ
+L : ℂ →L[ℝ] ℂ := ↑(F.complexChange z)
+f : ℂ → ℂ × ℂ := fun a => (↑z, L a)
+hf0 : f 0 = (↑z, 0)
+hConst : HasMFDerivAt% (fun x => ↑z) 0 0
+hL : HasMFDerivAt% (fun a => L a) 0 L
+hf : HasMFDerivAt% f 0 (ContinuousLinearMap.prod 0 L)
+hH : MDiffAt T.map (f 0)
+⊢ (mfderiv% T.map (↑z, 0) ∘SL ContinuousLinearMap.prod 0 L) w = (mfderiv% T.map (↑z, 0)) (0, L w)
+'Poincare4D.ActualNativeWhitneyTwistPrescribedTube.nativeWhitneyTwistPrescribedTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
