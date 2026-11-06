@@ -1,0 +1,35 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-FIRST-HEIGHT",
+  "owner": "claude",
+  "candidate_sha": "f7728702e",
+  "base_sha": "74c2cf50b",
+  "contract": {
+    "theorem_statement": "/-- The immediate successors of the selected child `w`. -/\ndef Succ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) : Type :=\n  {v : Vertex T (D + 1 + 1) // (T.children (D + 1) v).1 = w}\n\n/-- The ORIGINAL standard tube of a vertex, in `S¹ × ℂ`. -/\ndef tubeOf (T : LevelTree) (n : ℕ) (v : Vertex T n) : Set (Real.Angle × ℂ) :=\n  toPair '' Set.range (stdPath T n v)\n\n/-- The ORIGINAL hatched disks: the upper one for `true`, the lower one for `false`. -/\ndef hatch (h : Bool) : Set (ℝ × ℝ) := if h then spanHatchHigh 2 else spanHatchLow 2\n\n/-- The spatial point read by the SAME placement at the constant level `L`. -/\ndef sourceRead (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) (p : ℝ × ℝ) : Real.Angle × ℂ :=\n  ((stagePlacement T D w (heightLift (fun _ => L) p)).1, (stagePlacement T D w (heightLift (fun _ => L) p)).2.2)\n\n/-- The source piece of a successor tube in a hatch. -/\ndef successorPiece (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) (i : Bool × Succ T D w) :\n    Set (ℝ × ℝ) :=\n  hatch i.1 ∩ sourceRead T D w L ⁻¹' tubeOf T (D + 1 + 1) i.2.val\n\n/-- **The first genuine Cantor-height refinement on the SAME original signed child.** -/\ndef firstHeightRefinementTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (e : List Bool) (ε : ℝ), 0 < ε →\n    -- (1) the exact finite trace\n    (∀ i, IsCompact (successorPiece T D w (gapCentre e) i) ∧\n      successorPiece T D w (gapCentre e) i ⊆ interior (hatch i.1)) ∧\n    (∀ i j, i ≠ j → Disjoint (successorPiece T D w (gapCentre e) i) (successorPiece T D w (gapCentre e) j)) ∧\n    (∀ (v : Succ T D w) (p : ℝ × ℝ), p ∈ truncDisk 2 →\n      (sourceRead T D w (gapCentre e) p ∈ tubeOf T (D + 1 + 1) v.val ↔\n        ∃ h : Bool, p ∈ successorPiece T D w (gapCentre e) (h, v))) ∧\n    -- (2) the produced first height, and (3) boundary, gap, marks, room and flatness\n    ∃ (W κ : ℝ) (θ₁ : ℝ × ℝ → ℝ) (a : Bool × Succ T D w → ℝ),\n      gapHalfWidth e < W ∧ W < gapHalfWidth e + ε ∧\n      gapCentre e - W ∈ cantorExitLevels ∧ gapCentre e + W ∈ cantorExitLevels ∧\n      0 < κ ∧ κ < W - gapHalfWidth e ∧\n      Continuous θ₁ ∧\n      Function.Injective a ∧ (∀ i, a i ∈ cantorExitLevels) ∧\n      (∀ i, |a i - (if i.1 then gapCentre e + W else gapCentre e - W)| < κ) ∧\n      (∀ i, ∀ p ∈ successorPiece T D w (gapCentre e) i, θ₁ p = a i) ∧\n      (∀ p, |θ₁ p - (gapCentre e + boxHeight W p)| ≤ κ) ∧\n      (∀ p, p ∉ interior (hatch true) → p ∉ interior (hatch false) → θ₁ p = gapCentre e + boxHeight W p) ∧\n      (∀ r ∈ Icc (-(1 / 8) : ℝ) (1 / 8), θ₁ (r, 0) ≠ θ₁ (r + 2 * Real.pi, 0)) ∧\n      (∀ p ∈ truncEdge 2, θ₁ p = gapCentre e) ∧\n      (∀ p ∈ truncDisk 2, (spanMap p ∈ spanClosedTube 2 ∧ θ₁ p ∈ closedGap e) ↔ p ∈ truncEdge 2) ∧\n      stageBox T D w (gapCentre e) (gapHalfWidth e) =\n        {x : Ambient | (x.1, x.2.2) ∈ tubeOf T (D + 1) w ∧ x.2.1 ∈ closedGap e} ∧\n      stagePlacement T D w '' spanBox 2 (gapCentre e) (gapHalfWidth e) =\n        stageBox T D w (gapCentre e) (gapHalfWidth e) ∧\n      ∃ (J : Parameters ≃ₜ Parameters) (Fdisk : Parameters → Parameters)\n          (E : OpenPartialHomeomorph Ambient Ambient),\n        (∀ b, J b = parameterGauge true (T.sign D (T.children D w).1 (T.children D w).2) (diskTwist b)) ∧\n        (∀ b, Fdisk b = stdPath T (D + 1) w (J b)) ∧\n        (∀ b, Fdisk (J.symm b) = stdPath T (D + 1) w b) ∧\n        {x : Ambient | ‖x.2.2‖ ≤ 2} ⊆ E.source ∧\n        (∀ W' L' : ℝ, boxLift W' L' '' spanDomain ⊆ E.source) ∧\n        (∀ L' w' : ℝ, spanBox 2 L' w' ⊆ E.source) ∧\n        (∀ x : Ambient, ‖x.2.2‖ ≤ 2 → E x = stagePlacement T D w x) ∧\n        (∀ x ∈ E.source, (E x).2.1 = x.2.1) ∧\n        heightLift θ₁ '' spanDomain ⊆ E.source ∧\n        (∀ u : Real.Angle, stagePlacement T D w (heightLift θ₁ (innerCircleMap 2 u)) =\n          ((Fdisk (u, two)).1, gapCentre e, ((Fdisk (u, two)).2 : ℂ))) ∧\n        Poincare4D.BingShrinking.IsFlatTwoCell (stagePlacement T D w '' (heightLift θ₁ '' truncDisk 2)) ∧\n        stagePlacement T D w '' (heightLift θ₁ '' truncDisk 2) ∩ stageBox T D w (gapCentre e) (gapHalfWidth e) =\n          range (fun u : Real.Angle => (((Fdisk (u, two)).1, gapCentre e, ((Fdisk (u, two)).2 : ℂ)) : Ambient))\n\n-- namespace Poincare4D.ActualTypeIIFirstHeight\ntheorem firstHeightRefinement_holds : firstHeightRefinementTarget\n",
+    "mathematical_source": "Codex spec CX-TYPE-II-NEXT-ORIGINAL-CONSUMER-SPEC-20261107 (item 4 first): Freedman 1982 pp. 407-408, the first Cantor-height refinement of the type II disk on the SAME original signed child: exact finite trace of every immediate successor tube on the ORIGINAL truncated disk (compact pieces strictly inside the two ORIGINAL hatches, pairwise disjoint, exhaustive source biconditional, empty traces allowed), produced continuous theta1 with injective Cantor-exit values near the symmetric exits L +- W constant on the pieces, |theta1 - (L + boxHeight W)| <= kappa with equality off the hatch interiors, clasp separation, theta1 = L on the edge, closed-gap biconditional at the literal gap e, ORIGINAL stage box, same-child J/Fdisk marks, complete open room, pointwise marked boundary, flat placed disk and exact box intersection. Not claimed: later refinements, all-depth (1)-(4), hairs, shared-prefix diagonal index, Lemma 8.1, Step 3, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-OPEN-ROOM",
+      "CL-ACTUAL-TYPE-II-STAGE-PLACEMENT",
+      "CL-ACTUAL-TYPE-II-ORIGINAL-CHILD",
+      "CL-ACTUAL-TYPE-II-DISK-FRAMED"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_first_height/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_first_height/source/TypeIIFirstHeightTarget.lean",
+        "sha256": "6b7c6832bc81f8b244ed7c6182066f28ce0f559bedc879f8c0aa73f264025055"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_first_height/source/TypeIIFirstHeight.lean",
+        "sha256": "9ff50c7afea204dc543ac94db8ec3b0e27572966ea35deb752aacde52cfed5cd"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_first_height/source/AuditTypeIIFirstHeight.lean",
+        "sha256": "0cd06b207d4f0312ae53b6acbd6baa65249c0fd14ff07a81d965e9700e44f27a"
+      }
+    ]
+  }
+}
