@@ -1,3 +1,23 @@
+# CURRENT actual Whitney lower and upper overlap determinant transitions
+
+Observation 2026-11-06T09:52:47.886426+00:00.
+
+- Cca3c06638 / I2456b3a18 / V5b767736, ALL14/std3/closure39014, 4 final zero-warning modules. Exact original upper overlap horizontal derivative, same corner gauge at the marked hit and same middle gauge along the original disk arc.
+- C8e08cff1e / I9f0d9d232 / Vbc56a470, ALL19/std3/closure38209, 6 final zero-warning modules. Actual physical upper transition has zero lower-left block and two bijective diagonal blocks; normalized normal determinant sign equals both ambient gauges times the horizontal determinant sign.
+- C0d4e88aa7 / I185be7201 / V1b61fec4, ALL9/std3/closure36948, 4 final zero-warning modules. Actual lower tube derivative on the corner sphere column factors through the original sphere chart transition and the same middle horizontal block. The normalized determinant is the product.
+- Cfef7d37a4 / I19f6b8025 / V092c5df2, ALL6/std3/closure28603, 4 final zero-warning modules. Actual original quarter-turn is complex multiplication by I. The prescribed local corner frame determinant is the normalized block determinant times a strictly positive norm square.
+
+- CX-ACTUAL-NATIVE-WHITNEY-SPHERE-CHART-SIGN-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Both official mathematical targets and exact gate passed. Finish binding the final audited source before reporting source integration.
+- CX-ACTUAL-NATIVE-WHITNEY-LOWER-OVERLAP-COEFFICIENT-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 73977). Prove the exact nonzero lower coefficient and its four sign factors on the same original overlap, including the true time reversal.
+- CX-ACTUAL-NATIVE-WHITNEY-UPPER-OVERLAP-COEFFICIENT-20261106 (/root/retained_whitney_lens_filling), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove the actual signed upper coefficient in the same normal tube and exact retained inward jet, using the physical gauge and horizontal determinant.
+- CX-ACTUAL-NATIVE-WHITNEY-UPPER-OVERLAP-BLEND-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 73993). Use the actual real test Im(Nw/ν) and kill the original disk tangent space and sheet tangent range. Positive blends retain transversality in the actual clean disk quotient.
+
+Consume the verified exact lower and upper transitions and corner frame determinant in the actual signed overlap coefficients on one retained original pair. The lower coefficient uses the actual normalized marked sphere inverse and both outward chart signs with endpoint time reversal. Compute the endpoint product from the opposite original mixed intersection signs and glue in the same clean quotient, using positivity modulo the actual upper sheet line. Then evaluate the prescribed boundary winding. Prescribed framing zero, embedded Whitney/DET, infinite Casson, actual handle cancellation, same-W proper product and the full original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-overlap-factorization-20261106T095247Z.json.
+
+---
+
 # CURRENT verified original Whitney normal signs snapshot pushed
 
 Observation 2026-11-06T09:33:02.446897+00:00.
