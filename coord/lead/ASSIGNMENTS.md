@@ -1,3 +1,22 @@
+# CURRENT same actual original Whitney collar and clean disk retain the full middle edge jets
+
+Observation 2026-11-06T08:15:05.488050+00:00.
+
+- Ccbdb35dcb / Iec0e60826 / Vc42efed8, ALL32/std3/closure51994, 5 final zero-warning modules. Both original edge maps retain the exact central native inverse axis, nonzero inward jet, whole-sheet incidence, both actual corner germs, and both pure strips. One actual whole collar retains both full open patch reads at one width.
+- Cd5739c496 / I345ce2406 / Vafc7ca76, ALL6/std3/closure53928, 4 final zero-warning modules. The exact supplied original H,V are consumed without reselecting a collar; final clean native immersion has EqOn with H on the open interior of compact K containing the whole frontier, and retains the same original relative fill.
+- C98caab794 / I771d760ab / Vc738aba9, ALL7/std3/closure34900, 4 final zero-warning modules. The actual central native longitudinal column is zero and the inward column is the literal ν; the actual sheet tangent intersection, quotient line, and nonzero transverse quarter-turn follow.
+- Cb6bc89a74 / I9f95cde04 / V2beacfce, ALL6/std3/closure38638, 4 final zero-warning modules. Canonical smooth free quotient coordinates and their exact compact-lens restriction from the same actual Ω, columns and vertical thickening derivative.
+- C48be037d6 / Ie35912929 / V7f424fb1, ALL6/std3/closure30268, 4 final zero-warning modules. For either actual central edge on the same protected disk, exact open germ, physical sheet and tube read, native tangent range equality and original inward derivative are retained by the actual source change.
+
+- CX-ACTUAL-NATIVE-WHITNEY-ORIGINAL-CORNER-COLUMN-20261106 (/root/retained_whitney_lens_filling), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove the actual original corner prescribed first class, with its original chart and distinct sphere-tangent versus disk-transverse sides.
+- CX-ACTUAL-NATIVE-WHITNEY-MIDDLE-SPHERE-LIFT-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove the actual sphere-tangent representative DΦS(iγ′,0) and its continuous nonzero quotient class on the same edge.
+
+Keep the actual original pair parameters, both corner charts and same clean disk while instantiating the verified two native middle tangent/quotient reads. Retain the genuine corner radius certificates in the collar consumer, rather than infer a new chart after selecting H. Construct the original prescribed corner first column. Compare the lower sphere-sheet tangent class with the actual lower representative, and the upper transverse class modulo the sheet line with the actual upper tube quarter-turn on the true central-pure overlaps. Derive both endpoint signs from the actual oriented original pair, including reversed time and positive seam scale. Assemble the whole prescribed section and compute its winding in the same free coordinates. Prescribed zero, embedded Whitney/DET, infinite Casson, actual cancellation, same-W proper product and the original theorem remain unfinished.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/original-whitney-same-collar-jets-20261106T081505Z.json.
+
+---
+
 # CURRENT actual original Whitney collar and immersed lens verified; relative cleanup and framing geometry
 
 Observation 2026-11-06T07:25:35.976949+00:00.
