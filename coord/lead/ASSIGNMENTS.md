@@ -1,3 +1,29 @@
+# CURRENT actual whole-lens isolation and one-cap clearance; sphere-protection gap isolated
+
+Observed 2026-11-06T18:04:36.073026+00:00. Full original theorem ACTIVE/UNPROVED. Prior direct main publication f4a20181c1181a926fd6fdc9f284f0460887bcf9 remains the checked public cutoff; new results below are local source-integrated after that cutoff. Original completion estimate stays subjective62.16%, seven-day confidence5%(2–10%), no reliable ETA. No upward revision for these preparation modules.
+
+Actually completed, source-bound and released; do not redo:
+- Compact cap finger C72c562bd0 / Id27458161, ALL18/private13/generated15/closure47300/std3, full original K terminal collision iff old or two literal new cross-pairs, smooth all-time family.
+- Exact original exit source germ Cfd13803e3 / I36a36c2e9, ALL6/closure36055/std3. SAME literal D.Delta source chart and actual transverse I-direction; original source-retention now supplies its required interior source.
+- Matched physical strip C73e887287 / I92d2bd3d1, ALL5/closure48926/std3. Same axis/full endpoint germs plus positive closed source tube in actual native chart.
+- Root full-lens window Cf1a3ed568 / I30ef68d8f, Veb473034, ALL4/closure20671/std3, actual entire compact-lens remote branch exclusion with same forward/inverse and original sigma/V reads. Four accepted zero-warning modules; one ordinary elaboration failure retained.
+- Original source retention C101032615 / I7190e8ad2, V8e1d173f, ALL17/closure62491/std3; both exact targets retain SAME D.Delta interiority and full-cap unique fiber through the original framed replacement, all old fields retained. Four zero-warning modules.
+- Full fixed-lens compact cap clearance C2632d4c5e / I52ed53310, V618e9cef, ALL7/closure47316/std3; exact mixed source-set deletion of one selected pair and all-time protected Q image/preimage, all original finger output retained. Four zero-warning modules, one namespace failure preserved. Its actual original input suppliers still need assembly.
+
+Concrete mathematical gap, not an auth fault: current fixed-beta package does not exclude beta(p)=g(y)=S(s). Moving that selected cap source can destroy an original sphere-cap incidence. Q-cell protection does not imply protection of range S. Exact consumer diagnosis Cde5373746 / I684fc630f gives the genuine need for same-D/C simultaneous sphere/cap general position and a permitted arc avoiding the entire original sphere. Root is not claiming full original piping/Whitney/DET from the current clearance lemma.
+
+Active actual disjoint authors:
+- root: CX-NATIVE-PIPING-SIMULTANEOUS-WINDOWS-20261107; raw official compiler running, combine two complete source windows preserving smaller final source through the actual inverse.
+- /root/corner_germs: CX-NATIVE-PIPING-ENDPOINT-SOURCE-CHARTS-20261107, raw C1147f778e/Idfe3b8f1e, actual ACK/Core source. Literal a=L inverse after translation and b=Psi inverse, all same forward/inverse fields.
+- /root/native_pairs_gate: CX-NATIVE-PIPING-SELECTED-CAP-ROOMS-20261107, raw C09ac03286/I6c06eb7a2, actual ACK/Core source. Derive real disjoint source rooms from finite mixed feet and compact frontier image; no desired isolation premise.
+- /root/close_mixed_cell: CX-NATIVE-PIPING-SPHERE-PROTECTION-SPEC-20261107, actual read-only diagnosis of the next precise simultaneous transversality supplier; no duplicate proof writer.
+
+Claude actual type-II prototype68492bb87/handoffe0984dc34 sourcead14d6093 is received, four zero-warning author modules, ALL28 and reported closure20425. Full radius2 box, SAME disk-collar boundary pointwise and exact transition to twisted chart. Phase diagnostic source73a99ecb1 is only failure of continuous REAL phase lift; circle-valued fiber coordinate change exists. Both have owned std3/safety and actual frontier/closure records, not independent recompilation or full closure-safety gate. Exact successor CL-ACTUAL-TYPE-II-ORIGINAL-CHILD is Git-dispatched with literal inverse gauge and same old stdPath marks; new author ACK still to verify. Actual4D levels, hairs and Step3 mapping cylinder remain open.
+
+Next: finish exact scoped leaves and original one-cap assembly while explicitly resolving all-S protection; continue actual signed-child transport. Preserve all WIP/history/frozen checkpoints, aliases, counters and240s/8GiB/8M. Engine disabled, old external queues held. No overlapping author/supervisor, no provider/account/payment/security changes. Author compilation/source integration/source semantic review/independent compilation remain distinct. Evidence observations/actual-lens-cap-clearing-20261106T180436Z.json.
+
+---
+
 # CURRENT actual arc tube, endpoint blocks and exact smooth frame germs
 
 Observation 2026-11-06T16:55:44.412118+00:00. Full original theorem ACTIVE/UNPROVED.
