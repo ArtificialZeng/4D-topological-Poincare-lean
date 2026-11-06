@@ -1,0 +1,215 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_endpoint_normal/source/NativeWhitneyPipingEndpointNormalCore.lean:215:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (tangentTransport ?h) ?v
+in the target expression
+  (tangentTransport h₁) ((mfderiv% g (D.Δ t₀)) u) = v₁
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+β : ℂ → X
+O : Set ℂ
+d : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m
+hSupport : closure O ⊆ interior complexLens
+hOff : EqOn β d (closure O)ᶜ
+hSmooth : ContMDiff IPlane JFour ∞ β
+γ : ℝ → ℂ
+y : ℂ
+t₀ : ℝ
+h₀ : g y = β (γ 0)
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hγ₁ : γ 1 = planeCoordinates.symm (upper t₀)
+hγ : ContDiff ℝ ∞ γ
+hReg : deriv γ 0 ≠ 0
+hOut : 0 < deriv (pipingUpperHeight ∘ γ) 1
+hRank : Injective ⇑(mfderiv% β (γ 0))
+hCompl : IsCompl (↑(mfderiv% β (γ 0))).range (↑(↑(tangentTransport h₀) ∘SL mfderiv% g y)).range
+v₀ : TangentSpace JFour ((β ∘ γ) 0) := (mfderiv% (β ∘ γ) 0) 1
+v₁ : TangentSpace JFour ((β ∘ γ) 1) := (mfderiv% (β ∘ γ) 1) 1
+hTimeStrip : t₀ ∈ Ioo (D.η / 2) (1 - D.η / 2)
+hTime : t₀ ∈ Ioo 0 1
+hTimeMiddle : t₀ ∈ Ioo D.l D.u
+t : ↑I := ⟨t₀, ⋯⟩
+q : ℂ := planeCoordinates.symm (upper t₀)
+hUpperFront : upper t₀ ∈ frontier lens
+hqFrontPlane : q ∈ ⇑planeCoordinates ⁻¹' frontier lens
+hFrontEq : ⇑planeCoordinates ⁻¹' frontier lens = frontier complexLens
+hqFront : q ∈ frontier complexLens
+hqOff : q ∉ closure O
+hqOutside : q ∉ lowerTwistActualSupport C.δ
+hRelative : β =ᶠ[𝓝 q] d
+hUnchanged : β =ᶠ[𝓝 q] D.β
+hSeamSmooth : ContDiff ℝ ∞ (seamEdgeChart true)
+hSeamInv : Involutive (seamEdgeChart true)
+hSeamAxis : ∀ (t : ℝ), seamEdgeChart true (t, 0) = if true = true then upper t else WholeWhitneyCollar.diam t
+F : Plane → ℂ := ⇑planeCoordinates.symm ∘ seamEdgeChart true
+ρ : ℝ → Plane := seamEdgeChart true ∘ ⇑planeCoordinates ∘ γ
+hρ : ContDiff ℝ ∞ ρ
+hAxis : seamEdgeChart true (t₀, 0) = upper t₀
+hρ₁ : ρ 1 = (t₀, 0)
+hFR : ∀ (s : ℝ), F (ρ s) = γ s
+hBand : (t₀, 0) ∈ edgeBand (originalJetLower D.η) (originalJetUpper D.η) D.δ
+hStrip : (t₀, 0) ∈ nativeEdgeStrip D.η D.δ
+hOpenStrip : IsOpen (nativeEdgeStrip D.η D.δ)
+hOpenProtect : IsOpen (seamEdgeChart true ⁻¹' interior D.K)
+hProtect : (t₀, 0) ∈ seamEdgeChart true ⁻¹' interior D.K
+hGerm : D.β ∘ F =ᶠ[𝓝 (t₀, 0)] D.Q
+hγT : Tendsto γ (𝓝 1) (𝓝 q)
+hρT : Tendsto ρ (𝓝 1) (𝓝 (t₀, 0))
+hArcGerm : β ∘ γ =ᶠ[𝓝 1] D.Q ∘ ρ
+hEnd : β (γ 1) = D.Q (t₀, 0)
+hUpperAxis : D.Q (t₀, 0) = g (D.Δ t₀)
+h₁ : g (D.Δ t₀) = β (γ 1)
+hΦT : D.Q (t₀, 0) ∈ D.ΦD.target
+hΦ : ContMDiffAt JFour TubeModel ∞ (↑D.ΦD.symm.toPartialEquiv) (D.Q (t₀, 0))
+hOpenBand : IsOpen (edgeBand (D.η / 2) (1 - D.η / 2) D.δ)
+hQ : ContMDiffAt planeModel JFour ∞ D.Q (t₀, 0)
+read : Plane → ℂ × ℂ := ↑D.ΦD.symm.toPartialEquiv ∘ D.Q
+hReadM : ContMDiffAt planeModel TubeModel ∞ read (t₀, 0)
+hRead : ContDiffAt ℝ ∞ read (t₀, 0)
+L : Plane →L[ℝ] ℂ × ℂ := fderiv ℝ read (t₀, 0)
+hAxisDer : HasDerivAt (fun x => (x, 0)) (1, 0) t₀
+hReadAxis : HasDerivAt (fun x => read (x, 0)) (L (1, 0)) t₀
+hNormalAxis : HasDerivAt (fun x => (read (x, 0)).2) (L (1, 0)).2 t₀
+hAxisZero : (fun x => 0) =ᶠ[𝓝 t₀] fun x => (read (x, 0)).2
+hLong : (L (1, 0)).2 = 0
+hIn : (L (0, 1)).2 = D.νD t₀
+w : Plane := deriv ρ 1
+hρDeriv : HasDerivAt ρ w 1
+hSndρ : HasDerivAt (Prod.snd ∘ ρ) w.2 1
+hSndEq : Prod.snd ∘ ρ = fun s => -(pipingUpperHeight ∘ γ) s
+hSndVel : w.2 = -deriv (pipingUpperHeight ∘ γ) 1
+hW : w = w.1 • (1, 0) + w.2 • (0, 1)
+hNormalW : (L w).2 = -deriv (pipingUpperHeight ∘ γ) 1 • D.νD t₀
+hReadρ : HasDerivAt (read ∘ ρ) (L w) 1
+c : ℝ → ℂ × ℂ := ↑D.ΦD.symm.toPartialEquiv ∘ β ∘ γ
+n : ℝ → ℂ := Prod.snd ∘ c
+hnGerm : n =ᶠ[𝓝 1] Prod.snd ∘ read ∘ ρ
+hn : deriv n 1 = (L w).2
+hγM : ContMDiff 𝓘(ℝ, ℝ) IPlane ∞ γ
+hArc : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ (β ∘ γ)
+hΦEnd : ContMDiffAt JFour TubeModel ∞ (↑D.ΦD.symm.toPartialEquiv) (β (γ 1))
+hCAt : ContMDiffAt 𝓘(ℝ, ℝ) TubeModel ∞ c 1
+hProjection : deriv n 1 = ((mfderiv% c 1) 1).2
+hChainEnd : (mfderiv% c 1) 1 = (mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁
+hValue : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁).2 = -deriv (pipingUpperHeight ∘ γ) 1 • D.νD t₀
+hNormalNe : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁).2 ≠ 0
+u : TangentSpace IPlane (D.Δ t₀)
+hu : (tangentTransport h₁) ((mfderiv% g (D.Δ t₀)) u) = v₁
+⊢ (mfderiv% g (D.Δ t₀)) u = v₁
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_endpoint_normal/source/NativeWhitneyPipingEndpointNormalCore.lean:223:37: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+β : ℂ → X
+O : Set ℂ
+d : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m
+hSupport : closure O ⊆ interior complexLens
+hOff : EqOn β d (closure O)ᶜ
+hSmooth : ContMDiff IPlane JFour ∞ β
+γ : ℝ → ℂ
+y : ℂ
+t₀ : ℝ
+h₀ : g y = β (γ 0)
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hγ₁ : γ 1 = planeCoordinates.symm (upper t₀)
+hγ : ContDiff ℝ ∞ γ
+hReg : deriv γ 0 ≠ 0
+hOut : 0 < deriv (pipingUpperHeight ∘ γ) 1
+hRank : Injective ⇑(mfderiv% β (γ 0))
+hCompl : IsCompl (↑(mfderiv% β (γ 0))).range (↑(↑(tangentTransport h₀) ∘SL mfderiv% g y)).range
+v₀ : TangentSpace JFour ((β ∘ γ) 0) := (mfderiv% (β ∘ γ) 0) 1
+v₁ : TangentSpace JFour ((β ∘ γ) 1) := (mfderiv% (β ∘ γ) 1) 1
+hTimeStrip : t₀ ∈ Ioo (D.η / 2) (1 - D.η / 2)
+hTime : t₀ ∈ Ioo 0 1
+hTimeMiddle : t₀ ∈ Ioo D.l D.u
+t : ↑I := ⟨t₀, ⋯⟩
+q : ℂ := planeCoordinates.symm (upper t₀)
+hUpperFront : upper t₀ ∈ frontier lens
+hqFrontPlane : q ∈ ⇑planeCoordinates ⁻¹' frontier lens
+hFrontEq : ⇑planeCoordinates ⁻¹' frontier lens = frontier complexLens
+hqFront : q ∈ frontier complexLens
+hqOff : q ∉ closure O
+hqOutside : q ∉ lowerTwistActualSupport C.δ
+hRelative : β =ᶠ[𝓝 q] d
+hUnchanged : β =ᶠ[𝓝 q] D.β
+hSeamSmooth : ContDiff ℝ ∞ (seamEdgeChart true)
+hSeamInv : Involutive (seamEdgeChart true)
+hSeamAxis : ∀ (t : ℝ), seamEdgeChart true (t, 0) = if true = true then upper t else WholeWhitneyCollar.diam t
+F : Plane → ℂ := ⇑planeCoordinates.symm ∘ seamEdgeChart true
+ρ : ℝ → Plane := seamEdgeChart true ∘ ⇑planeCoordinates ∘ γ
+hρ : ContDiff ℝ ∞ ρ
+hAxis : seamEdgeChart true (t₀, 0) = upper t₀
+hρ₁ : ρ 1 = (t₀, 0)
+hFR : ∀ (s : ℝ), F (ρ s) = γ s
+hBand : (t₀, 0) ∈ edgeBand (originalJetLower D.η) (originalJetUpper D.η) D.δ
+hStrip : (t₀, 0) ∈ nativeEdgeStrip D.η D.δ
+hOpenStrip : IsOpen (nativeEdgeStrip D.η D.δ)
+hOpenProtect : IsOpen (seamEdgeChart true ⁻¹' interior D.K)
+hProtect : (t₀, 0) ∈ seamEdgeChart true ⁻¹' interior D.K
+hGerm : D.β ∘ F =ᶠ[𝓝 (t₀, 0)] D.Q
+hγT : Tendsto γ (𝓝 1) (𝓝 q)
+hρT : Tendsto ρ (𝓝 1) (𝓝 (t₀, 0))
+hArcGerm : β ∘ γ =ᶠ[𝓝 1] D.Q ∘ ρ
+hEnd : β (γ 1) = D.Q (t₀, 0)
+hUpperAxis : D.Q (t₀, 0) = g (D.Δ t₀)
+h₁ : g (D.Δ t₀) = β (γ 1)
+hΦT : D.Q (t₀, 0) ∈ D.ΦD.target
+hΦ : ContMDiffAt JFour TubeModel ∞ (↑D.ΦD.symm.toPartialEquiv) (D.Q (t₀, 0))
+hOpenBand : IsOpen (edgeBand (D.η / 2) (1 - D.η / 2) D.δ)
+hQ : ContMDiffAt planeModel JFour ∞ D.Q (t₀, 0)
+read : Plane → ℂ × ℂ := ↑D.ΦD.symm.toPartialEquiv ∘ D.Q
+hReadM : ContMDiffAt planeModel TubeModel ∞ read (t₀, 0)
+hRead : ContDiffAt ℝ ∞ read (t₀, 0)
+L : Plane →L[ℝ] ℂ × ℂ := fderiv ℝ read (t₀, 0)
+hAxisDer : HasDerivAt (fun x => (x, 0)) (1, 0) t₀
+hReadAxis : HasDerivAt (fun x => read (x, 0)) (L (1, 0)) t₀
+hNormalAxis : HasDerivAt (fun x => (read (x, 0)).2) (L (1, 0)).2 t₀
+hAxisZero : (fun x => 0) =ᶠ[𝓝 t₀] fun x => (read (x, 0)).2
+hLong : (L (1, 0)).2 = 0
+hIn : (L (0, 1)).2 = D.νD t₀
+w : Plane := deriv ρ 1
+hρDeriv : HasDerivAt ρ w 1
+hSndρ : HasDerivAt (Prod.snd ∘ ρ) w.2 1
+hSndEq : Prod.snd ∘ ρ = fun s => -(pipingUpperHeight ∘ γ) s
+hSndVel : w.2 = -deriv (pipingUpperHeight ∘ γ) 1
+hW : w = w.1 • (1, 0) + w.2 • (0, 1)
+hNormalW : (L w).2 = -deriv (pipingUpperHeight ∘ γ) 1 • D.νD t₀
+hReadρ : HasDerivAt (read ∘ ρ) (L w) 1
+c : ℝ → ℂ × ℂ := ↑D.ΦD.symm.toPartialEquiv ∘ β ∘ γ
+n : ℝ → ℂ := Prod.snd ∘ c
+hnGerm : n =ᶠ[𝓝 1] Prod.snd ∘ read ∘ ρ
+hn : deriv n 1 = (L w).2
+hγM : ContMDiff 𝓘(ℝ, ℝ) IPlane ∞ γ
+hArc : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ (β ∘ γ)
+hΦEnd : ContMDiffAt JFour TubeModel ∞ (↑D.ΦD.symm.toPartialEquiv) (β (γ 1))
+hCAt : ContMDiffAt 𝓘(ℝ, ℝ) TubeModel ∞ c 1
+hProjection : deriv n 1 = ((mfderiv% c 1) 1).2
+hChainEnd : (mfderiv% c 1) 1 = (mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁
+hValue : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁).2 = -deriv (pipingUpperHeight ∘ γ) 1 • D.νD t₀
+hNormalNe : ((mfderiv% ↑D.ΦD.symm.toPartialEquiv (β (γ 1))) v₁).2 ≠ 0
+hRangeEnd : v₁ ∉ (↑(↑(tangentTransport h₁) ∘SL mfderiv% g (D.Δ t₀))).range
+A : TangentSpace IPlane (γ 0) →L[ℝ] TangentSpace JFour (β (γ 0)) := mfderiv% β (γ 0)
+⊢ A (deriv γ 0) = A (deriv γ 0)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_endpoint_normal/source/NativeWhitneyPipingEndpointNormalCore.lean:238:42: error(lean.unknownIdentifier): Unknown constant `Submodule.mem_bot.mp`
+'Poincare4D.ActualNativeWhitneyPipingEndpointNormal.nativeWhitneyPipingEndpointNormalTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

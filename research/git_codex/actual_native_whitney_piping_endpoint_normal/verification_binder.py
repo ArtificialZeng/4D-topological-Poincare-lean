@@ -62,6 +62,7 @@ supplier_commits = {
     "NativeWhitneyPipingPhysicalArcTarget": "1ce2ed9c2d919c9ec3559601a00a44f84bc34aed",
     "NativeWhitneyLensSeamCoordinatesCore": "d0dd86132f63e17f4af90c2f34561c26bc155053",
     "NativePairDerivativeAlgebra": "15e74e772ff51b652797b213c900da6e9680cb78",
+    "NativeWhitneyLowerTwistFitCalculus": "cebdc130d81f0f930a110049ba76776f98e87e97",
     "LensBoundaryFacts": "0e0bac38f094e9fb6c9969e0736e568d6ae13e98"
 }
 bound_suppliers = {}
@@ -156,7 +157,7 @@ summary, = re.findall(
     r"^ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) SUPPLIERS (\d+) EXACT_TARGETS (\d+) LITERALS (\d+) STD3 #\[propext, Classical.choice, Quot.sound\]$",
     gate_log, re.M)
 owned, private, generated, closure, suppliers, exact, literals = map(int, summary)
-assert (suppliers, exact, literals) == (15, 1, 1)
+assert (suppliers, exact, literals) == (16, 1, 1)
 assert len(re.findall(r"^AUDIT ", gate_log, re.M)) == owned
 assert len(re.findall(r"^SUPPLIED ", gate_log, re.M)) == exact
 provider_rows = re.findall(r"^PROVIDER (\S+) (\S+)$", gate_log, re.M)
