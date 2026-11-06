@@ -1,3 +1,26 @@
+# CURRENT actual corrected Whitney lens and finite original cap incidences
+
+Observation 2026-11-06T15:19:12.912466+00:00.
+
+Same original matched pair, same corrected disk for the sphere cells, one relative perturbation for the whole-cap interior ledger. Author proofs and the remaining stronger geometry are separately recorded.
+
+- C528b51a76 / Ie88e4ae3b / V2f10e803, ALL19/std3/closure61387, 4 final zero-warning modules. The same corrected disk carries the actual corrected nonzero quotient homotopy, exact C.extension frontier start, fixed physical support, and smooth endpoint-inclusive affine edges.
+- C6041b60a4 / Idcec8772c / V54fecd11, ALL10/std3/closure36292, 5 final zero-warning modules. The whole original frontier has one open lens-interior germ avoiding the full original cap for the old and corrected disk, using its own four corner certificates. All interior cap hits lie on the compact residual.
+- C27f4e1a1e / Ic8609a277 / V6ef8afad, ALL4/std3/closure35997, 4 final zero-warning modules. Actual compact/open support selected around the whole original frontier and the exact full-source closed cell feet. The whole support closure image avoids the physical cell union, and the compact collar control avoids the cap.
+- C75c066b7e / I5c8476ad8 / V2633f553, ALL7/std3/closure52438, 4 final zero-warning modules. Finite actual original-cap pairs for the entire corrected lens interior, with native complementary tangent planes after a single relative perturbation. Its original frontier and exact full-source/physical reads of every selected added cell are preserved.
+- C371a4260b / I53f98a0c7 / V52c83961, ALL8/std3/closure61893, 4 final zero-warning modules. Assemble the same original D with its endpoint certificates, one corrected C, its actual cell family and the protected finite native cap incidence ledger directly from the original matched-pair hypotheses.
+- C87affa4b8 / Ib6221384e / V4f5a7927, ALL12/std3/closure61431, 4 final zero-warning modules. Use the actual corrected relative splice to prove terminal winding zero and extend its literal terminal first column over the same corrected disk with a continuous positive normal frame.
+- Cbc853736d / I5b424e36b / V03e8f194, ALL9/std3/closure52466, 4 final zero-warning modules. A single actual relative perturbation is transverse to the whole fixed compact cap and avoids its entire boundary and finite native double images. Each interior Whitney cap crossing has a unique full cap source.
+
+- CX-ACTUAL-NATIVE-WHITNEY-CAP-SPHERE-TRANSPORT-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 60057). Lift original plane-cap mixed surjectivity to every appropriate preimage under the exact-radius sphere, using the actual non-equatorial rank.
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-SOURCE-ARC-20261106 (/root/native_pairs_gate), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Construct an actual regular smooth arc from a corrected-lens interior crossing to the specified literal upper cap edge, remaining interior up to its endpoint, excluding finite forbidden source points and meeting that edge transversely.
+
+The actual original matched pair now supplies the finite cap incidence ledger on the whole corrected lens interior, with the literal frontier and exact cell reads preserved. One perturbation now gives actual finite interior cap crossings, avoids the cap rim and all original cap double images, and gives a unique whole-cap source at each crossing. Lift mixed transversality to the exact-radius sphere using non-equatorial derivative rank, then remove the other mixed triple pattern (two Whitney sources) on the same protected O. Construct the actual clean interior-to-cap-edge piping arcs and ambient move. The finite ledger and local meridians are only the input geometry. The exact terminal splice already extends with zero winding to a positive continuous full normal frame on the same corrected disk. Realize its literal first column in the next actual embedded frontier tube. The full original theorem, Casson standardness, DET and final same-W product remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-cap-incidence-20261106T151912Z.json.
+
+---
+
 # CURRENT actual prescribed Whitney frontier and isolated added-hit cells
 
 Observation 2026-11-06T14:52:42.475383+00:00.
