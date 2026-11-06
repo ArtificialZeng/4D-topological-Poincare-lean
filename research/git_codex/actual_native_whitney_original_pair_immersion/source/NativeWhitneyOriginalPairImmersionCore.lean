@@ -1,0 +1,15 @@
+import NativeWhitneyOriginalPairImmersionTransfer
+import NativeWhitneyOriginalPairCollarCore
+
+noncomputable section
+set_option autoImplicit false
+
+namespace Poincare4D.ActualNativeWhitneyOriginalPairImmersion
+open ActualNativeWhitneyOriginalPairCollar (nativeWhitneyOriginalPairCollarTarget_holds)
+
+theorem nativeWhitneyOriginalPairImmersionTarget_holds :
+    nativeWhitneyOriginalPairImmersionTarget :=
+  nativeWhitneyOriginalPairImmersion_of_collar nativeWhitneyOriginalPairCollarTarget_holds
+
+end Poincare4D.ActualNativeWhitneyOriginalPairImmersion
+#print axioms Poincare4D.ActualNativeWhitneyOriginalPairImmersion.nativeWhitneyOriginalPairImmersionTarget_holds
