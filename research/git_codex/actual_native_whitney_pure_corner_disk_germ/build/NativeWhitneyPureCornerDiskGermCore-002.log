@@ -1,0 +1,223 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:33:5: warning: Variable name `hη` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hη
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:69:50: error: unsolved goals
+side : Bool
+p : Plane
+a : Plane →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ
+b : Plane →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
+L : Plane →L[ℝ] Plane := if side = true then b.prod (a - b) else (a - b).prod b
+hL : nativeStripCoords side = ⇑L
+hD : mfderiv% ⇑L p = L
+⊢ ¬?m.281 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:58:78: error: unsolved goals
+side : Bool
+p : Plane
+a : Plane →L[ℝ] ℝ := ContinuousLinearMap.fst ℝ ℝ ℝ
+b : Plane →L[ℝ] ℝ := ContinuousLinearMap.snd ℝ ℝ ℝ
+L : Plane →L[ℝ] Plane := if side = true then b.prod (a - b) else (a - b).prod b
+hL : nativeStripCoords side = ⇑L
+hD : mfderiv% ⇑L p = L
+⊢ MDiffAt ⇑L p ∧ Bijective ⇑(mfderiv% ⇑L p)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:165:81: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+C : OriginalPairCornerData S g R Γ Δ rev
+β : ℂ → X
+P : Plane → X
+side : Bool
+η δ : ℝ
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+sheet : Set X
+d : ℂ → X
+γ ν : ℝ → ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hG : ContMDiff IPlane JFour ∞ g
+hSR : ∀ (z : CellBoundary 3), Injective ⇑(mfderiv% S z)
+hΔ : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hRadius : 8 * η ≤ C.radius
+hδ : 0 < δ
+hPure :
+  EqOn P (nativeCornerEdgeRead (originalPairCornerMap S g Γ Δ rev C.chart) rev side)
+    (if rev = true then edgeBand (originalPureRightStart η) (1 - η / 2) δ
+    else edgeBand (η / 2) (originalPureLeftEnd η) δ)
+hClean : CleanOriginalEdgeClasses β P side η Φ sheet d γ ν
+t : ℝ
+ht : t ∈ originalPureCornerOverlap rev η
+z : Plane := (t, 0)
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side
+H : Plane → X := originalPairCornerMap S g Γ Δ rev C.chart
+M : Plane → ℝ × ℝ := nativeStripCoords side ∘ seamToStrip rev
+τ : ℝ := seamTime rev t
+p : Plane := if side = true then (0, τ) else (τ, 0)
+B : Submodule ℝ VFour := (↑(mfderiv% β (F z))).range
+v : VFour := originalNativeCornerColumn C p
+hCentral : t ∈ Ioo (originalJetLower η) (originalJetUpper η)
+hPureTime :
+  if rev = true then t ∈ Ioo (originalPureRightStart η) (1 - η / 2) else t ∈ Ioo (η / 2) (originalPureLeftEnd η)
+hτ : seamTime rev t ∈ Ioo 0 (8 * η)
+hScale : 0 < seamScale rev t
+ht01 : t ∈ Icc 0 1
+hτBall : τ ∈ ball 0 C.radius
+h0Ball : 0 ∈ ball 0 C.radius
+hp : p ∈ ball 0 C.radius ×ˢ ball 0 C.radius
+hSeam : (∃ Φ,
+    Φ.source = {p | 0 < seamScale rev p.1} ∧
+      Φ.target = {q | q.1 < 1} ∧ ↑Φ.toPartialEquiv = seamToStrip rev ∧ ↑Φ.symm.toPartialEquiv = seamFromStrip rev) ∧
+  (∀ (t : ℝ), seamToStrip rev (t, 0) = (seamTime rev t, 0)) ∧
+    (∀ (t : ℝ),
+        0 < seamScale rev t →
+          HasDerivAt (fun s => (seamToStrip rev (t, s)).2) (seamScale rev t)⁻¹ 0 ∧ 0 < (seamScale rev t)⁻¹) ∧
+      ∀ (diskSide : Bool),
+        ∀ ε ≤ 1 / 8,
+          have W := ball 0 ε ×ˢ ball 0 ε;
+          have U := seamRoom rev diskSide ε;
+          IsOpen U ∧
+            (∀ (p : Plane), p ∈ U ↔ 0 < seamScale rev p.1 ∧ seamEdgeChart diskSide p ∈ seamCornerSource rev '' W) ∧
+              (∀ p ∈ U,
+                  seamCornerSource rev (nativeStripCoords diskSide (seamToStrip rev p)) = seamEdgeChart diskSide p) ∧
+                (∀ p ∈ U,
+                    (seamCornerHomeo rev).symm (seamEdgeChart diskSide p) =
+                      nativeStripCoords diskSide (seamToStrip rev p)) ∧
+                  ∀ (t : ℝ),
+                    (t, 0) ∈ U →
+                      (seamCornerHomeo rev).symm (seamEdgeChart diskSide (t, 0)) =
+                        if diskSide = true then (0, seamTime rev t) else (seamTime rev t, 0) :=
+  nativeWhitneyLensSeamCoordinatesTarget_holds.right rev
+hMp : M z = p
+hRoom : z ∈ seamRoom rev side C.radius
+hRoomOpen : IsOpen (seamRoom rev side C.radius)
+left✝⁵ :
+  ∀ (p : Plane),
+    p ∈ seamRoom rev side C.radius ↔
+      0 < seamScale rev p.1 ∧ seamEdgeChart side p ∈ seamCornerSource rev '' ball 0 C.radius ×ˢ ball 0 C.radius
+left✝⁴ :
+  ∀ p ∈ seamRoom rev side C.radius,
+    seamCornerSource rev (nativeStripCoords side (seamToStrip rev p)) = seamEdgeChart side p
+hRoomRead :
+  ∀ p ∈ seamRoom rev side C.radius,
+    (seamCornerHomeo rev).symm (seamEdgeChart side p) = nativeStripCoords side (seamToStrip rev p)
+hRoomAxis :
+  ∀ (t : ℝ),
+    (t, 0) ∈ seamRoom rev side C.radius →
+      (seamCornerHomeo rev).symm (seamEdgeChart side (t, 0)) =
+        if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+hPhysical : (seamCornerHomeo rev).symm (seamEdgeChart side z) = p
+hPureOpen :
+  IsOpen
+    (if rev = true then edgeBand (originalPureRightStart η) (1 - η / 2) δ
+    else edgeBand (η / 2) (originalPureLeftEnd η) δ)
+hzPure :
+  z ∈
+    if rev = true then edgeBand (originalPureRightStart η) (1 - η / 2) δ else edgeBand (η / 2) (originalPureLeftEnd η) δ
+hPureGerm : P =ᶠ[𝓝 z] H ∘ M
+hβP : β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] P
+hβPoint : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) = P (t, 0)
+left✝³ : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) = d (γ t)
+left✝² : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ Φ.target
+left✝¹ : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ sheet
+hB :
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+    (↑(mfderiv% P (t, 0))).range
+right✝¹ :
+  ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))) =
+      (γ t, 0) ∧
+    ((fderiv ℝ
+              (fun q =>
+                ↑Φ.symm.toPartialEquiv
+                  (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) q)))
+              (t, 0))
+            (0, 1)).2 =
+        ν t ∧
+      (↑(ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL
+                mfderiv% ↑Φ.symm.toPartialEquiv
+                  (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))))).ker =
+          (↑(mfderiv% d (γ t))).range ∧
+        (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL
+                mfderiv% ↑Φ.symm.toPartialEquiv
+                  (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))))
+              ((mfderiv% P (t, 0)) (1, 0)) =
+            0 ∧
+          (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL
+                  mfderiv% ↑Φ.symm.toPartialEquiv
+                    (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))))
+                ((mfderiv% P (t, 0)) (0, 1)) =
+              ν t ∧
+            (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range ⊓
+                  (↑(mfderiv% d (γ t))).range =
+                ℝ ∙ (mfderiv% P (t, 0)) (1, 0) ∧
+              Module.finrank ℝ
+                    ↥(Submodule.map
+                        (↑(mfderiv% β
+                                ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side)
+                                  (t, 0)))).range.mkQ
+                        (↑(mfderiv% d (γ t))).range) =
+                  1 ∧
+                (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL
+                        mfderiv% ↑Φ.symm.toPartialEquiv
+                          (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))))
+                      ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) =
+                    Complex.I * ν t ∧
+                  (↑(mfderiv% β
+                              ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side)
+                                (t, 0)))).range.mkQ
+                      ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) ∉
+                    Submodule.map
+                      (↑(mfderiv% β
+                              ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side)
+                                (t, 0)))).range.mkQ
+                      (↑(mfderiv% d (γ t))).range
+hβGerm : β ∘ F =ᶠ[𝓝 z] H ∘ M
+hPPoint : P z = H p
+hTime : seamTime rev τ = t
+hAxis : H p = if side = true then g (Δ t) else S (Γ t)
+E : PartialDiffeomorph planeModel planeModel Plane Plane ∞
+hESrc : E.source = {p | 0 < seamScale rev p.1}
+left✝ : E.target = {q | q.1 < 1}
+hE : ↑E.toPartialEquiv = seamToStrip rev
+right✝ : ↑E.symm.toPartialEquiv = seamFromStrip rev
+hz : z ∈ E.source
+E' : TangentSpace planeModel z ≃L[ℝ] TangentSpace planeModel (↑E.toPartialEquiv z) := ⋯.mfderivToContinuousLinearEquiv ⋯
+hSeamD : MDiffAt (seamToStrip rev) z
+hSeamBij : Bijective ⇑(mfderiv% (seamToStrip rev) z)
+hStripD : MDiffAt (nativeStripCoords side) (seamToStrip rev z)
+hStripBij : Bijective ⇑(mfderiv% (nativeStripCoords side) (seamToStrip rev z))
+hMD : MDiffAt M z
+hMBij : Bijective ⇑(mfderiv% M z)
+hHAt : MDiffAt (originalPairCornerMap S g Γ Δ rev C.chart) p
+hHAt' : MDiffAt H (M z)
+⊢ ↑(tangentSpaceCast JFour ((H ∘ M) z) (P z)) ∘SL mfderiv% H p ∘SL mfderiv% M z = mfderiv% H p ∘SL mfderiv% M z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:189:6: error: Type mismatch: After simplification, term
+  hSheet.left
+ has type
+  originalNativeCornerColumn C (τ, 0) ∈ (↑(mfderiv% S (Γ (seamTime rev τ)))).range
+but is expected to have type
+  originalNativeCornerColumn C (if false = true then (0, τ) else (τ, 0)) ∈ (↑(mfderiv% S (Γ t))).range
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_pure_corner_disk_germ/source/NativeWhitneyPureCornerDiskGermCore.lean:193:4: error: Type mismatch: After simplification, term
+  hSheet.right hin
+ has type
+  originalNativeCornerColumn C (0, τ) ∉ (↑(mfderiv% g (Δ (seamTime rev τ)))).range
+but is expected to have type
+  originalNativeCornerColumn C (if true = true then (0, τ) else (τ, 0)) ∉ (↑(mfderiv% g (Δ t))).range
+'Poincare4D.ActualNativeWhitneyPureCornerDiskGerm.nativeWhitneySelectedPureCornerDiskGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyPureCornerDiskGerm.nativeWhitneyOriginalPureCornerDiskGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
