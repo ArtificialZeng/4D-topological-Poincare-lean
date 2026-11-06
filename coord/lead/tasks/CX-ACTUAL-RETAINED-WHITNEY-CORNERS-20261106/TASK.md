@@ -1,0 +1,9 @@
+# Actual retained Whitney corner velocities
+
+Consume the matched native Whitney circles on the same original S-prime/g, E-prime, radii, original label function L and paired sign coefficients. OriginalMatchedCircleMain has actually compiled; bind the parent final gate and source before claiming full integration.
+
+First reverse the proved coefficient direction: at the exact physical intersection, nonzero orientedSpherePlaneCoefficient implies NativeMixedSurjectiveOn g S {(y,p)}. Use the actual joint derivative columns, nonzero determinant and matrix surjectivity. Recover each sphere/plane native coordinate with the SAME derivatives via chain rule and exact tangentTransport. Preserve the same sign frame data. The old coefficient unit theorem runs in the forward direction only. No new transversality assumption or fresh local charts at this step.
+
+Then use the already-proved nonzero actual endpoint velocities and native mixed surjectivity to prove linear independence of the two actual physical corner vectors, transported across the literal coincidence, at t=0 and t=1 for the same clean arcs. Work on sphere versus original complex disk, not two globally embedded spheres. Supply nonzero coefficients from the retained original signed residual ledger and positive-frame existence, using E-prime's exact source coordinate and coefficient transport. Keep both signs, endpoint ordering, and chosen original L. After actual corner data, build local corner charts and the prescribed boundary framing in the same working space.
+
+Root exclusive codex-desk/research/git_codex/actual_retained_whitney_corners. Official raw/literal freeze before Core, whole parent search path, 240s/8GiB/8M, all attempts retained. This target does not prove prescribed framing zero, an embedded Whitney disk, DET or the full theorem.
