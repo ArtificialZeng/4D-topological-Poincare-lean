@@ -1,3 +1,9 @@
+# Latest publication and actual scope — 2026-11-06T19:16:04.275651+00:00
+
+GitHub main readback694865540a: four new joint-framed-replacement Lean modules and two revised Claude open-room modules, completed frozen source only. Codex generic packet05f72041c/source80fbe74e7 gate complete/lease released; original T/hT/w application not yet proved. Claude revision2e420ad83 accepted/source-integrated/published; successor first-height raw ACK74c2cf50b observed, producer not verified. Full theorem ACTIVE/UNPROVED. Current routing and exact evidence in coord/resumptions/20261105-return2/CURRENT.md; progress/confidence in docs/PROGRESS-20261107-CURRENT.md. No numerical up-rating for these local steps, no fresh full build claim.
+
+---
+
 # CURRENT joint cap/sphere suppliers and actual placed type-II flatness published
 
 Observed 2026-11-06T19:00:07.924128+00:00. Full original sorry-free theorem ACTIVE/UNPROVED. Latest human direct-push/progress request fulfilled: normal non-force main publication 004a0eccc2f2129f03ba5d37fb86ec6751ea8cdb actually read back. Five completed packets/eighteen Lean sources (Codex3/12, Claude2/6), exact frozen source/author receipts; independent export consistency PASS. Existing source checks are not independent recompilation. Fresh-checkout whole build UNVERIFIED. Subjective estimate remains62.16 versus20261025 47.70;14.46pp is rescore with changed scope, not invariant theorem completion. Seven-day subjective confidence5%(2–10), no reliable ETA.

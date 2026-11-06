@@ -1,3 +1,17 @@
+# CURRENT latest completed joint framed proof published; original family application next
+
+Observed 2026-11-06T19:16:04.275651+00:00. Latest explicit human direct-push/progress request fulfilled: normal non-force GitHub main push and actual readback **694865540a62cdf52fdb7b8115d0e19937a06c79**. Published incremental research sources: four new Codex Lean modules and two updated Claude modules, plus unchanged frozen Claude target verified in manifest. Original theorem ACTIVE/UNPROVED; fresh-checkout whole build UNVERIFIED. No active successor WIP published. Independent export/source consistency review PASS; not an independent Lean rebuild.
+
+Completed root 05f72041c438d42a4d6ffe77cd2262a5b7c029c8 / source 80fbe74e784055560a93c4ae5bf6a7b0eb4ae709: full SAME original-pair generic joint framed replacement, ALL10/private0/generated7/closure62508, fifteen genuinely consumed suppliers, exact target1/literal1, four final official zero-warning modules/std3/source binding. Five calls include one preserved ordinary import failure; append-only environment repair recorded. Writer released. SAME final beta finite sphere-hit sources and cap/sphere triple exclusion, source uniqueness, rebuilt N, original prescribed data and terminal transfer are actual outputs. Original T/hT/w application remains unproved; corrected-disk frame plus terminal transfer is not a claimed whole global frame on beta.
+
+Claude open-room revision2e420ad83/source6c54b3eb9 is source-integrated, scoped reviewed and now published; genuine WhiteheadPlacedFlat supplier, same frozen mathematical scope. New author ACK74c2cf50b and official raw TypeIIFirstHeightTarget001 observed for original signed Cantor first-height task. Raw target is not a producer proof. No Lean process was seen in this observation; this alone does not classify the existing author as idle or permit duplication.
+
+Next: Implement and compile/freeze the exact original T/hT/w joint-framed-family raw and full literal before Core, using completed specification in actual_original_joint_framed_family_spec/REPORT.md. Generic completed packet must not be redone. Preserve existing Claude first-height author and verify actual next activity; do not count its raw target as a completed producer.
+
+Progress estimate remains subjective62.16 versus20261025 47.70; scopes changed, so14.46pp is a re-score rather than invariant theorem progress. Seven-day subjective confidence5%(2–10), no calibrated ETA. All immutable checkpoints/WIP/counters/aliases/finite guards preserved; Engine disabled and legacy queues held. Evidence: coord/resumptions/20261105-return2/observations/published-joint-framed-20261106T191604Z.json.
+
+---
+
 # CURRENT joint cap/sphere suppliers and actual placed type-II flatness published
 
 Observed 2026-11-06T19:00:07.924128+00:00. Full original sorry-free theorem ACTIVE/UNPROVED. Latest human direct-push/progress request fulfilled: normal non-force main publication 004a0eccc2f2129f03ba5d37fb86ec6751ea8cdb actually read back. Five completed packets/eighteen Lean sources (Codex3/12, Claude2/6), exact frozen source/author receipts; independent export consistency PASS. Existing source checks are not independent recompilation. Fresh-checkout whole build UNVERIFIED. Subjective estimate remains62.16 versus20261025 47.70;14.46pp is rescore with changed scope, not invariant theorem completion. Seven-day subjective confidence5%(2–10), no reliable ETA.
