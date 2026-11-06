@@ -1,0 +1,324 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_axis_anchor/source/NativeWhitneyCornerAxisAnchorCore.lean:71:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ∘SL ContinuousLinearMap.id ?m.1330 ?m.1335
+in the target expression
+  mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2 =
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)
+
+X ι : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+c₀ c : PartialDiffeomorph JFour 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞
+r : ℝ
+hSrc : S (↑(E i)).1 ∈ c.source
+hCenter : ↑c.toPartialEquiv (S (↑(E i)).1) = 0
+hSubS : c.source ⊆ c₀.source
+hSubT : c.target ⊆ c₀.target
+hSame : ↑c.toPartialEquiv = ↑c₀.toPartialEquiv
+hSameInv : ↑c.symm.toPartialEquiv = ↑c₀.symm.toPartialEquiv
+hr : 0 < r
+hTarget : c.target = ball 0 r ×ˢ ball 0 r
+hDisk :
+  ∀ u ∈ ball 0 r,
+    ↑(↑(E i)).2 + sphereComplexCoordinates u ∈ closedBall 0 R ∧
+      g (↑(↑(E i)).2 + sphereComplexCoordinates u) ∈ c.source ∧
+        ↑c.toPartialEquiv (g (↑(↑(E i)).2 + sphereComplexCoordinates u)) = (u, 0) ∧
+          (u, 0) ∈ c.target ∧ ↑c.symm.toPartialEquiv (u, 0) = g (↑(↑(E i)).2 + sphereComplexCoordinates u)
+hSphere :
+  ∀ v ∈ ball 0 r,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1 + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                  (↑(E i)).1 +
+                v)) ∈
+          c.source ∧
+        ↑c.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))) =
+            (0, v) ∧
+          (0, v) ∈ c.target ∧
+            ↑c.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))
+hAxes :
+  ∀ x ∈ c.source, (x ∈ range S ↔ (↑c.toPartialEquiv x).1 = 0) ∧ (x ∈ g '' closedBall 0 R ↔ (↑c.toPartialEquiv x).2 = 0)
+ε : ℝ
+hε : 0 < ε
+_hα0 : (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) 0 = 0
+_hβ0 : (fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) 0 = 0
+hα :
+  ContDiffOn ℝ ∞ (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+    (ball 0 ε)
+hβ :
+  ContDiffOn ℝ ∞ (fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+    (ball 0 ε)
+_hInjα :
+  InjOn (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) (ball 0 ε)
+_hInjβ :
+  InjOn (fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) (ball 0 ε)
+hRank :
+  ∀ t ∈ ball 0 ε,
+    (fderiv ℝ (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) t) 1 ≠
+        0 ∧
+      (fderiv ℝ (fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) t)
+          1 ≠
+        0
+_hAxis :
+  ∀ t ∈ ball 0 ε,
+    (S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t ∈ c.source ∧
+      (g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t ∈ c.source ∧
+        (Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t ∈ ball 0 R ∧
+          ↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t) =
+              (0,
+                (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) t) ∧
+            ↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t) =
+              ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) t, 0)
+hSmooth :
+  ContMDiffOn 𝓘(ℝ, ℝ × ℝ) JFour ∞
+    (fun z =>
+      ↑c.symm.toPartialEquiv
+        ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+          (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1))
+    (ball 0 ε ×ˢ ball 0 ε)
+_hInj :
+  InjOn
+    (fun z =>
+      ↑c.symm.toPartialEquiv
+        ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+          (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1))
+    (ball 0 ε ×ˢ ball 0 ε)
+hEdges :
+  ∀ t ∈ ball 0 ε,
+    (fun z =>
+            ↑c.symm.toPartialEquiv
+              ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+                (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1))
+          (t, 0) =
+        (S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t ∧
+      (fun z =>
+            ↑c.symm.toPartialEquiv
+              ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+                (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1))
+          (0, t) =
+        (g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t
+hRead :
+  ∀ z ∈ ball 0 ε ×ˢ ball 0 ε,
+    (fun z =>
+            ↑c.symm.toPartialEquiv
+              ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+                (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1))
+          z ∈
+        c.source ∧
+      ↑c.toPartialEquiv
+            ((fun z =>
+                ↑c.symm.toPartialEquiv
+                  ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                      z.2,
+                    (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                      z.1))
+              z) =
+          ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z.2,
+            (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2) z.1) ∧
+        ((fun z =>
+                  ↑c.symm.toPartialEquiv
+                    ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                        z.2,
+                      (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                        z.1))
+                z ∈
+              range S ↔
+            z.2 = 0) ∧
+          ((fun z =>
+                  ↑c.symm.toPartialEquiv
+                    ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                        z.2,
+                      (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                        z.1))
+                z ∈
+              g '' closedBall 0 R ↔
+            z.1 = 0)
+_hThick :
+  ∀ z ∈ ball 0 ε ×ˢ ball 0 ε,
+    ∃ P,
+      (z, 0) ∈ P.source ∧
+        P.source ⊆ Prod.fst ⁻¹' ball 0 ε ×ˢ ball 0 ε ∧
+          ↑P.toPartialEquiv =
+              CornerThickeningChart.thickening
+                (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                (fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1) z ∧
+            (∀ (y : ℝ × ℝ),
+                ↑P.toPartialEquiv (y, 0) =
+                  ((fun t => (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                      y.2,
+                    (fun s => (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                      y.1)) ∧
+              have Ψ := c.trans P.symm;
+              (fun z =>
+                      ↑c.symm.toPartialEquiv
+                        ((fun t =>
+                              (↑c.toPartialEquiv ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                            z.2,
+                          (fun s =>
+                              (↑c.toPartialEquiv ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                            z.1))
+                    z ∈
+                  Ψ.source ∧
+                ↑Ψ.toPartialEquiv
+                      ((fun z =>
+                          ↑c.symm.toPartialEquiv
+                            ((fun t =>
+                                  (↑c.toPartialEquiv
+                                      ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                                z.2,
+                              (fun s =>
+                                  (↑c.toPartialEquiv
+                                      ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                                z.1))
+                        z) =
+                    (z, 0) ∧
+                  (z, 0) ∈ Ψ.target ∧
+                    ↑Ψ.symm.toPartialEquiv (z, 0) =
+                        (fun z =>
+                            ↑c.symm.toPartialEquiv
+                              ((fun t =>
+                                    (↑c.toPartialEquiv
+                                        ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                                  z.2,
+                                (fun s =>
+                                    (↑c.toPartialEquiv
+                                        ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                                  z.1))
+                          z ∧
+                      (∀ (y : ℝ × ℝ),
+                          (y, 0) ∈ P.source →
+                            (fun z =>
+                                    ↑c.symm.toPartialEquiv
+                                      ((fun t =>
+                                            (↑c.toPartialEquiv
+                                                ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                                          z.2,
+                                        (fun s =>
+                                            (↑c.toPartialEquiv
+                                                ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                                          z.1))
+                                  y ∈
+                                Ψ.source ∧
+                              ↑Ψ.toPartialEquiv
+                                    ((fun z =>
+                                        ↑c.symm.toPartialEquiv
+                                          ((fun t =>
+                                                (↑c.toPartialEquiv
+                                                    ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev)
+                                                      t)).1)
+                                              z.2,
+                                            (fun s =>
+                                                (↑c.toPartialEquiv
+                                                    ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev)
+                                                      s)).2)
+                                              z.1))
+                                      y) =
+                                  (y, 0) ∧
+                                (y, 0) ∈ Ψ.target ∧
+                                  ↑Ψ.symm.toPartialEquiv (y, 0) =
+                                    (fun z =>
+                                        ↑c.symm.toPartialEquiv
+                                          ((fun t =>
+                                                (↑c.toPartialEquiv
+                                                    ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev)
+                                                      t)).1)
+                                              z.2,
+                                            (fun s =>
+                                                (↑c.toPartialEquiv
+                                                    ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev)
+                                                      s)).2)
+                                              z.1))
+                                      y) ∧
+                        ∀ x ∈ Ψ.source,
+                          (↑Ψ.toPartialEquiv x).2 = 0 ↔
+                            ∃ y,
+                              (y, 0) ∈ P.source ∧
+                                x =
+                                  (fun z =>
+                                      ↑c.symm.toPartialEquiv
+                                        ((fun t =>
+                                              (↑c.toPartialEquiv
+                                                  ((g ∘ Δ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) t)).1)
+                                            z.2,
+                                          (fun s =>
+                                              (↑c.toPartialEquiv
+                                                  ((S ∘ Γ ∘ ActualNativeWhitneyLensSeamCoordinates.seamTime rev) s)).2)
+                                            z.1))
+                                    y
+ρ : ℝ := min ε (1 / 8)
+hρ : 0 < ρ
+hSub : ball 0 ρ ⊆ ball 0 ε
+hBox : ball 0 ρ ×ˢ ball 0 ρ ⊆ ball 0 ε ×ˢ ball 0 ε
+G : OriginalPairCornerData S g R Γ Δ rev :=
+  { chart := c, radius := ρ, radius_pos := hρ, radius_small := ⋯, axes := hAxes, alpha_smooth := ⋯, beta_smooth := ⋯,
+    axis_rank := ⋯, edges := ⋯, smooth := ⋯, read := ⋯ }
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+hκp : p ∈ κ.source
+hκt : ↑κ.toPartialEquiv p ∈ κ.target
+hκinv : ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) = p
+hcInv : ↑c.symm.toPartialEquiv 0 = S p
+hcT : 0 ∈ c.target
+a : E2 → ℂ := fun u => y + sphereComplexCoordinates u
+shift : E2 → E2 := fun v => ↑κ.toPartialEquiv p + v
+b : E2 → CellBoundary 3 := ↑κ.symm.toPartialEquiv ∘ shift
+L : E2 →L[ℝ] E2 × E2 := ContinuousLinearMap.inl ℝ E2 E2
+M : E2 →L[ℝ] E2 × E2 := ContinuousLinearMap.inr ℝ E2 E2
+ha0 : a 0 = y
+hsh0 : shift 0 = ↑κ.toPartialEquiv p
+hb0 : b 0 = p
+haSm : ContMDiff 𝓘(ℝ, E2) IPlane ∞ a
+hshSm : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ shift
+hκd : MDiffAt ↑κ.symm.toPartialEquiv (shift 0)
+hbD : MDiffAt b 0
+hDa : mfderiv% a 0 = ↑sphereComplexCoordinates
+hDshift : mfderiv% shift 0 = ContinuousLinearMap.id ℝ E2
+⊢ mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2 =
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ E2
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, E2) 0) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) 0)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) 0).toAddCommMonoid (TangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p)).toAddCommMonoid (instModuleTangentSpace 𝓘(ℝ, E2) 0)
+      (instModuleTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+  in the application
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2
+'Poincare4D.ActualNativeWhitneyCornerAxisAnchor.nativeWhitneyCornerAxisAnchorTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
