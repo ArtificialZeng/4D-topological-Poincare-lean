@@ -1,6 +1,6 @@
-2026-11-07 最新成果与两周对比见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
+2026-11-07 最新成果与两周比较见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-最新补充：实际选定帽盘指移、整闭盘双点关系、选定混合交点删除和全时原球面逐点交会保持，共5份Lean源码。原标记环面保护及完整原定理仍未完成，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-selected-cap-finger/MANIFEST.json)；此前全部成果保留。
+本次增加4组已编译成果、23份Lean源码：完整帽盘双点关系、原标记环面中段空间、任意小法向避让及同一原始高度序列连续极限。完整原定理未证明，全新检出完整构建尚未验证。见[本批清单](checkpoint/20261107-verified-double-ledger-torus-limit/MANIFEST.json)；历史成果全部保留。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
