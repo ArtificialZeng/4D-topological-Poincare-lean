@@ -1,3 +1,15 @@
+# CURRENT post-publication differential input completed; exact original relevel successor dispatched
+
+Observed 2026-11-06T20:05:38.742927+00:00. Latest public main remains **1f47167e4509c7803dded1b1bf4917a8f4ebc41f**, actual push/readback verified; user publication/report request fulfilled. Full original goal ACTIVE/UNPROVED. Current report and scores unchanged.
+
+New local result AFTER that publication cutoff: actual_native_piping_strip_differential_inputs Ce33e066bc871af6aab93644747c85d8ee5c0b5dc/I1f7629867e014762a55895a66321a15454dea8d0; five zero-warning official modules, ALL7/generated3/closure29590/std3, six actual supplier checks, exact raw/full literal. One ordinary failed attempt preserved. Actual same beta composed with sigma and translated original g; full closed-axis rank and native start-range disjointness. Author finished/released, no longer wait for binder. Not included in just-pushed checkpoint.
+
+Root next is actual selected sphere-protected cap finger using existing true matched strip and complete-source clearance suppliers, with original marked-torus gap explicit. Claude exact successor CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP dispatched in shared Git d69830390b: real original child compact pieces/parent interiors, SAME first-height tuple base adapter, summable-budget step; AUTHOR ACK PENDING, no execution claimed. Do not start a duplicate author. Prior descendant all-finite-depth trace is completed/source-integrated, not still active.
+
+Evidence coord/resumptions/20261105-return2/observations/post-publication-differential-20261106T200538Z.json. Preserve all WIP/history/old checkpoints/aliases/counters/finite guards. Engine disabled. Publication is not a goal completion or stop.
+
+---
+
 # CURRENT verified sphere-safe ambient window and all-finite-depth descendant traces published
 
 Observed 2026-11-06T20:03:44.413167+00:00. User-authorized normal non-force main push and actual readback **1f47167e4509c7803dded1b1bf4917a8f4ebc41f**. Latest explicit publication/report request fulfilled. Three completed/source-integrated packets, eleven new Lean sources (Codex5 + Claude margin3 + descendant3); exact source/receipt/object binding and independent scoped export/source review PASS, not independent Lean recompilation. Fresh-checkout full build UNVERIFIED; original theorem ACTIVE/UNPROVED. Engineering estimate unchanged62.16 versus47.70 on20261025; scope changed, no invariant net proof gain inferred. Seven-day subjective5%(2–10), no reliable ETA.
