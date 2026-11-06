@@ -1,0 +1,11 @@
+# Exact original joint framed selected family
+
+Root /root exclusive scope `research/git_codex/actual_original_whitney_joint_framed_family` in codex-desk. No edit of old producers, reference sources or other authors. Actual ACK is this root source construction.
+
+Raw entry: `originalWhitneyJointFramedPairTarget` / full `originalWhitneyJointFramedPairLiteralTarget`. Input is only the same original T, NoTerminalVertices, w. Preserve every existing F/g immersion/self-position/unit-plane field, d0/cap/a and whole nested normalization/protected/selected/repaired witnesses. At the original paired-label leaf, retain the old both-thickening result and add the entire literal conclusion of the already supplied `nativeWhitneyJointFramedReplacementFromPairTarget_holds` for SAME S-prime/E-prime/oX/g/R/pair. No pre-proved output or new original geometric hypotheses.
+
+Supply actual positive R, smooth/rank/interior g and finite original double images from the same OriginalImmersionWitness/old full family. Supply repaired expanded ledger finite via finiteJ and E-prime, not the pre-repair sphere. Transport actual native signed coefficients with retained feet/coefficients. Return the same old choices and the generic supplier's one D/C/v/P/O/beta/N/frame/tube tuple. No claim of different k disks simultaneously disjoint, no identification with separately reselected old arcs, no new global frame on beta.
+
+Dependencies: generic source80fbe74e784055560a93c4ae5bf6a7b0eb4ae709/proof05f72041c; original full family source0fae821db and verification480cd5105962d8124688a09eb49001f062a5f09813d7246702bdd9ab132a8771. Precise DAG: actual_original_joint_framed_family_spec/REPORT.md. Raw Target+full Literal officially compile and Git freeze BEFORE Core.
+
+Build each owned module via `python3 environment/build.py MODULE` from owned scope. Inherit official4.35 and all parent paths then append oldfamilyobjects/source only; preserve explicit aliases/240s8GiB8M/failure history. Finish exact target/literal, owned std3/safety and actual dependency closure with real supplier consumption/source binding, report and Git handoff. Original theorem remains unproved; real sphere-protected cap clearing, Whitney/DET and Casson are downstream.
