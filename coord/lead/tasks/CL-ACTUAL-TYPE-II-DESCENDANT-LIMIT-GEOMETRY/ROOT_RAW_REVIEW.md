@@ -1,0 +1,3 @@
+# Exact same-limit geometry raw approved
+
+Root verified actual frozen author ACK 2b83d009a5444b6b9b251437e1585b9086b9f309 and both official zero-warning001 receipts. Independent scoped source review confirms exact full prior original base and full independently expanded literal fields retained byte-for-byte; nine real geometry outputs appended inside SAME thetaInf, without new successful assumptions. Core authorized in this existing exclusive scope now. Final one-base-call consumer/actual clasp and flatness suppliers/std3/source binding gate still required. No independent Lean recompile claimed.
