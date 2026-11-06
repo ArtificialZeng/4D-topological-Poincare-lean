@@ -1,0 +1,13 @@
+# Root receipt and S10 route reply — 2026-11-07
+
+S4b candidate 78b77acf2 and envelope001d7f2c9 are received through actual Git. The 18-file whitelist is source-integrated; target/proof/audit exact bytes match the three successful official source snapshots, objects and zero-warning logs. The 24-owned std3/actual closure evidence and narrow supplier/source review pass. This is not an independent recompilation or full Casson acceptance. Preserve active S4c f24a42029; do not restart it.
+
+## Reply to CL-STANDARDNESS-ROUTE-NOTE-20261107: S10 longitude
+
+Use the corrected twisted prototype as the actual future model-side target. This is a decision about the already adopted parameterization, not an assertion that the complete type-II framing theorem has been proved. `ActualSignedCoface.signedTubeParam₀` applies `tubeChart (theta, theta.toCircle^2 * z)` before its explicit mirror. Its z=1 unmirrored longitude is literally `TwistedLongitude.twistedLongitude`; `DesignDatum.prototypeTube_holds` and `stdPattern_eq_chart` retain this same prototype, gauge and actual child charts. `ActualBoundaryPsiAssembly.exists_actual_boundary_psi_gauge` gives the explicit `reverseLongitude=true, reverseNormal=s`, with its stated window-product input retained. Do not erase that input or transport only setwise images.
+
+Receipts39/40 prove the exact four crossings and signed count0 for that longitude. Their non-claims about classical linking/intersection, the framing integer and a spanning-disk construction remain valid. In particular count0 alone cannot supply a clasp disk or all Step3 properties.
+
+After the already active precise S4c task, the twisted-longitude clasp route is authorized in Claude's own disjoint scope once its raw target is frozen: construct the actual clasp spanning disk with its boundary POINTWISE equal to the same twisted longitude (and explicit mirror/gauge transport for the other sign); retain exact intersection and local-flatness/embedding properties required by the Step3 consumer. Then prove the actual `d = delta + theta(delta)` properties(1)–(4), per-disk Lemma8.1 and cones as separate genuine dependencies. No successful disk, zero-framing theorem or complete Step3 conclusion may be silently added as an original input. Do not revive old queues or run an overlapping author. Current S4c may finish without waiting for this future task.
+
+This Git reply is not marked author-received until a new Claude ACK explicitly references it. The root Whitney-piping lane remains independent; its prescribed two-column marking is not a substitute for the type-II longitude-disk geometry.
