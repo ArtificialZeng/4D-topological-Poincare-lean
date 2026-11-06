@@ -1,0 +1,34 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_pasting/source/NativeWhitneyLowerTwistPastingCore.lean:50:14: error(lean.invalidField): Invalid field `MDifferentiable`: The environment does not contain `PartialDiffeomorph.MDifferentiable`, so it is not possible to project the field `MDifferentiable` from an expression
+  Ψ
+of type
+  PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_pasting/source/NativeWhitneyLowerTwistPastingCore.lean:91:6: error: Type mismatch
+  hLocal w hw
+has type
+  lowerTwistHomotopy β Ψ D b q w = ↑Ψ.toPartialEquiv (lowerTwistInterpolate b q w)
+but is expected to have type
+  (↑Ψ.toPartialEquiv ∘ lowerTwistInterpolate b q) w = lowerTwistHomotopy β Ψ D b q w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_pasting/source/NativeWhitneyLowerTwistPastingCore.lean:95:6: error: Type mismatch
+  hOutside w.1 w.2 hw
+has type
+  lowerTwistHomotopy β Ψ D b q (w.1, w.2) = β w.2
+but is expected to have type
+  (β ∘ Prod.snd) w = lowerTwistHomotopy β Ψ D b q w
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_pasting/source/NativeWhitneyLowerTwistPastingCore.lean:116:12: error: Function expected at
+  ContMDiffAt.comp z (ContMDiffOn.contMDiffAt (PartialDiffeomorph.contMDiffOn Ψ) (IsOpen.mem_nhds Ψ.open_source hqs)) hi
+but this term has type
+  ContMDiffAt IPlane JFour ∞ (↑Ψ.toPartialEquiv ∘ q) z
+
+Note: Expected a function because this term is being applied to the argument
+  .congr_of_eventuallyEq
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_pasting/source/NativeWhitneyLowerTwistPastingCore.lean:123:8: error: Function expected at
+  ContMDiff.contMDiffAt (ContDiff.contMDiff hq)
+but this term has type
+  ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, LowerTwistSource) ∞ q z
+
+Note: Expected a function because this term is being applied to the argument
+  .mdifferentiableAt
+'Poincare4D.ActualNativeWhitneyLowerTwistPasting.nativeWhitneyLowerTwistPastingTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
