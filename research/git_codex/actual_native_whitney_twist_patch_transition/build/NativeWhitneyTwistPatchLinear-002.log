@@ -1,0 +1,63 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchLinear.lean:67:15: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  a = 0
+
+case mpr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet forbidden : Set X
+δ : ℝ
+m : ℤ
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+G : ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData β Ψ r V sphereSheet forbidden δ m
+B :
+  ActualSmoothNormalTrivialization.SmoothNormalCoordinateData (lowerTwistActualDisk β Ψ δ m) ⋯
+    (⇑planeCoordinates ⁻¹' lens)
+d : ℂ → X := lowerTwistActualDisk β Ψ δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+P : (q : ↑rectangle) → Four →L[ℝ] TangentSpace JFour (lowerTwistActualDisk β Ψ δ m (lowerTwistFitSource δ ↑q)) :=
+  fun q => fittedPatchPush β Ψ δ m ↑q
+z : ↑rectangle → ↑(⇑planeCoordinates ⁻¹' lens) := fittedPatchBase G
+τ : Trivialization ℂ TotalSpace.proj := diskTrivialization B
+hτ : τ.baseSet = univ
+x✝ : Trivialization.IsLinear ℝ τ := diskTrivialization_linear B
+C : (q : ↑rectangle) →
+  ActualNormalQuotientBundle.NormalFiber (lowerTwistActualDisk β Ψ δ m) (⇑planeCoordinates ⁻¹' lens) (z q) ≃ₗ[ℝ] ℂ :=
+  fun q => Trivialization.linearEquivAt ℝ τ (z q) ⋯
+n : ↑rectangle → Four →L[ℝ] ℂ :=
+  fun q => LinearMap.toContinuousLinearMap (↑(C q) ∘ₗ (↑(mfderiv% d (F ↑q))).range.mkQ ∘ₗ ↑(P q))
+hn : ∀ (q : ↑rectangle) (w : Four), (n q) w = (↑τ ⟨z q, Submodule.Quotient.mk ((P q) w)⟩).2
+hnSurj : ∀ (q : ↑rectangle), Surjective ⇑(n q)
+hModel :
+  (∀ q ∈ rectangle,
+      0 < ActualIntegerFrequencyQuotient.lengthV m q ∧
+        0 < ActualIntegerFrequencyQuotient.lengthV m q + ActualIntegerFrequencyQuotient.dCoeff m q ∧
+          (↑(multiReading m q)).ker = (↑(fderiv ℝ (multiPatch m) q)).range ∧
+            multiReading m q ∘SL multiRightInverse m q = ContinuousLinearMap.id ℝ ℂ ∧
+              ∃ E, ∀ (w : Four), E (Submodule.Quotient.mk w) = (multiReading m q) w) ∧
+    ContinuousOn (multiReading m) rectangle ∧ ContinuousOn (multiRightInverse m) rectangle
+q : ↑rectangle
+w : Four
+M : Submodule ℝ (TangentSpace JFour (d (F ↑q))) := (↑(mfderiv% d (F ↑q))).range
+a : TangentSpace JFour (d (F ↑q)) ⧸ M := M.mkQ ((P q) w)
+a✝ : a = 0
+⊢ (C q) a = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchLinear.lean:69:35: error: Type mismatch
+  Submodule.Quotient.mk_eq_zero
+has type
+  ∀ (p : Submodule ?m.652 ?m.653), Submodule.Quotient.mk ?m.654 = 0 ↔ ?m.654 ∈ p
+but is expected to have type
+  a = 0 ↔ (P q) w ∈ M
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_patch_transition/source/NativeWhitneyTwistPatchLinear.lean:75:13: error: Application type mismatch: The argument
+  a
+has type
+  TangentSpace JFour (d (F ↑q)) ⧸ M
+but is expected to have type
+  ActualBoundaryTwistStrip.Plane
+in the application
+  Exists.intro a
