@@ -1,0 +1,99 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:102:29: error: Invalid field notation: Function `compactSpace` does not have a usable parameter of type `Function` for which to substitute
+  IsCompact.prod isCompact_Icc isCompact_Icc
+
+Note: Such a parameter must be explicit, or implicit with a unique name, to be used by field notation
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:102:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:124:13: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  p.2 = 0
+
+case refine_2.mpr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+ρ : ℝ
+sheet : Set X
+γ N : ℝ → ℂ
+l a b u : ℝ
+hρ : 0 < ρ
+hΦSource : Φ.source = W ×ˢ ball 0 ρ
+hSheet : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ sheet ↔ z.2 = 0
+hl : l < a
+ha : a ≤ b
+hb : b < u
+hγ : ContDiffOn ℝ ∞ γ (Ioo l u)
+hγinj : InjOn γ (Ioo l u)
+hγreg : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hγW : ∀ t ∈ Ioo l u, γ t ∈ W
+hN : ContDiffOn ℝ ∞ N (Ioo l u)
+hNnz : ∀ t ∈ Ioo l u, N t ≠ 0
+c : ℝ := (l + a) / 2
+d : ℝ := (b + u) / 2
+hc : c < a
+hd : b < d
+hRoom : Icc c d ⊆ Ioo l u
+M : ℝ
+hM : ∀ x ∈ Icc c d, ‖N x‖ ≤ M
+L : ℝ := max M 1
+hL : 1 ≤ L
+hLp : 0 < L
+δ : ℝ := ρ / (2 * L)
+hδ : 0 < δ
+hHalf : δ * L = ρ / 2
+hδρ : δ < ρ
+box : Set (ℝ × ℝ) := Icc c d ×ˢ Icc (-δ) δ
+band : Set (ℝ × ℝ) := Ioo c d ×ˢ Ioo (-δ) δ
+coord : ℝ × ℝ → ℂ × ℂ := fun p => (γ p.1, p.2 • N p.1)
+R : ℝ × ℝ → X := ↑Φ.toPartialEquiv ∘ coord
+hOpen : IsOpen band
+hSub : band ⊆ box
+hSource : ∀ p ∈ box, coord p ∈ Φ.source
+hγBox : ContDiffOn ℝ ∞ (fun p => γ p.1) box
+hNBox : ContDiffOn ℝ ∞ (fun p => N p.1) box
+hNormalBox : ContDiffOn ℝ ∞ (fun p => p.2 • N p.1) box
+hCoordMDiff : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) (IPlane.prod IPlane) ∞ coord box
+hRBox : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) JFour ∞ R box
+hInj : InjOn R box
+this : CompactSpace ↑box := sorry
+hCont : Continuous[_, inst✝³] fun p => R ↑p
+hClosed : IsClosedEmbedding fun p => R ↑p
+hEmbed : IsEmbedding fun p => R ↑p
+hRead : ∀ p ∈ band, coord p ∈ Φ.source ∧ R p ∈ Φ.target ∧ ↑Φ.symm.toPartialEquiv (R p) = coord p
+p : ℝ × ℝ
+hp : p ∈ Ioo c d ×ˢ Ioo (-δ) δ
+a✝ : p.2 = 0
+⊢ p.2 • N p.1 = 0
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:159:4: error: Type mismatch: After simplification, term
+  (ribbon_coord_derivatives γ N (t, 0) (0, 1) hγd hNd).left
+ has type
+  @Eq (ℂ × ℂ) ((fderiv ℝ (fun p => (γ p.1, ↑p.2 * N p.1)) (t, 0)) (0, 1)) (0, N t)
+but is expected to have type
+  @Eq (ℂ × ℂ) ((fderiv ℝ coord (t, 0)) (0, 1)) (0, N t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:115:10: warning: This simp argument is unused:
+  R
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [coord]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_ribbon/source/NativeWhitneyMiddleRibbonCore.lean:115:12: warning: This simp argument is unused:
+  coord
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [R]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeWhitneyMiddleRibbon.nativeWhitneyMiddleRibbonTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
