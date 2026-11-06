@@ -1,0 +1,73 @@
+{
+ "task": "CL-ACTUAL-TYPE-II-DISK-FRAMED",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commits": [
+  "19f7a94ba",
+  "4af8d2c6a"
+ ],
+ "root_approval": "integration 083baf6cb",
+ "targets": {
+  "typeIIDiskFramedTarget": "typeIIDiskFramed_holds",
+  "typeIIBoundaryPointwiseTarget": "typeIIBoundaryPointwise_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "raw_consumers": [
+  "exact_raw_boundary_pointwise",
+  "exact_raw_full_stage"
+ ],
+ "full_stage_note": "Parameters uses closedBall 0 2; full-stage applications use R = 2 (z = 1 is interior there).",
+ "not_claimed": [
+  "actual signed/ramified child transport",
+  "actual 4D level/box identification",
+  "theta properties (1)-(4) beyond box-avoiding",
+  "Cantor hairs",
+  "Step 3 mapping cylinder / star-likeness",
+  "Lemma 8.1 for d",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_type_ii_disk_framed/ACK.md": "8d82cf5614a6c90094fc078145528b952eeea1175f6b4fb5c4b20367cb85d939",
+  "research/git_claude/actual_type_ii_disk_framed/REPORT.md": "78e363e2aa8ed8153d1786b499f5b6e05ac7584f27bd7a0ba963079e4440ef60",
+  "research/git_claude/actual_type_ii_disk_framed/TARGET_FREEZE.sha256": "15c1c09e21af7b6b6e0bd18eb1b8abf39cf5ec13ea9d80f9c854b1cde92fac93",
+  "research/git_claude/actual_type_ii_disk_framed/build/AuditTypeIIDiskFramed-001.json": "2ce327fb3f8ba36c6b7268e4fe637a2e6d6f742c6d595c22e554dc22476e145b",
+  "research/git_claude/actual_type_ii_disk_framed/build/AuditTypeIIDiskFramed-001.log": "227f582bad6978ec9b3c9a42c00a19c69000f122666247da77c53d6335346fc6",
+  "research/git_claude/actual_type_ii_disk_framed/build/AuditTypeIIDiskFramed-001.source.lean.txt": "b6d6ae4db94b4337a5996126a27fcdc42a2fff2d65d82093ce8a1c5e7e223128",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIBoundaryPointwiseTarget-001.json": "4b1761a72ec3c978434060081e168034a5426ff3563f41057b6432a1fee7a769",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIBoundaryPointwiseTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIBoundaryPointwiseTarget-001.source.lean.txt": "df9fdc9bd15c81fab171b71582a2623a4dd43b036fd931b3b7a3c8f2460265dd",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramed-001.json": "dfcff60725e18bb5dc4d1b316c0da2eda46103d79a832410353eec2c88867e40",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramed-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramed-001.source.lean.txt": "8a61a203a3e9419efed39775c1aa7601c2678a9e6874345b6950f0c3e9d664cb",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramedTarget-001.json": "fd4a75e718aabc98b4590fa397b7a1a52084de977446a8549a524245a6f35baf",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramedTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_disk_framed/build/TypeIIDiskFramedTarget-001.source.lean.txt": "2837e01edddb22f741e01991c3da914b23b2807250d708ec19894bbb31f96e23",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/001-TypeIIDiskFramedTarget/TypeIIDiskFramedTarget.lean.txt": "2837e01edddb22f741e01991c3da914b23b2807250d708ec19894bbb31f96e23",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/001-TypeIIDiskFramedTarget/log.txt": "99fcd62a56599dc9a9e405f1110625dbfb207442fe75cd01e466ff017b5d3d6c",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/002-TypeIIBoundaryPointwiseTarget/TypeIIBoundaryPointwiseTarget.lean.txt": "df9fdc9bd15c81fab171b71582a2623a4dd43b036fd931b3b7a3c8f2460265dd",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/002-TypeIIBoundaryPointwiseTarget/log.txt": "31ca0503d2ef273c4d23a0e60785952b7cfad981435134826c8af72a99721027",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/003-TypeIIDiskFramed/TypeIIDiskFramed.lean.txt": "537a800991e114b4888429ab15f7e53a09540406617d9e451f198272096482af",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/003-TypeIIDiskFramed/log.txt": "b8fd9c34e7b327395de09b39d5405dd0d9efcce75a56376b63310ecec1fb9c9e",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/004-TypeIIDiskFramed/TypeIIDiskFramed.lean.txt": "8a61a203a3e9419efed39775c1aa7601c2678a9e6874345b6950f0c3e9d664cb",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/004-TypeIIDiskFramed/log.txt": "8dd995e6d54c5b1d96a2859677ad4cb20e71f350531916f843c04df14e4a1679",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/005-AuditTypeIIDiskFramed/AuditTypeIIDiskFramed.lean.txt": "b6d6ae4db94b4337a5996126a27fcdc42a2fff2d65d82093ce8a1c5e7e223128",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/005-AuditTypeIIDiskFramed/log.txt": "18ece867c546ca3e1f21f8b425dd75d5b7bed906232e8cdef385d72313017bc7",
+  "research/git_claude/actual_type_ii_disk_framed/dev/probe-runs/run.py.txt": "902a00040fefa8a1f5aa21ea252d9b423fe68a467d40c67552ec425bc727aa00",
+  "research/git_claude/actual_type_ii_disk_framed/environment/build.py": "25f88e3b53a62f8d40e4d550812317dbd3956d51737e123e4150de86338f996d",
+  "research/git_claude/actual_type_ii_disk_framed/environment/environment.json": "b3e1f0136f63888fd7509f93656c3bc9c9f2b86e4d83a9522f88cc9a2e942296",
+  "research/git_claude/actual_type_ii_disk_framed/source/AuditTypeIIDiskFramed.lean": "b6d6ae4db94b4337a5996126a27fcdc42a2fff2d65d82093ce8a1c5e7e223128",
+  "research/git_claude/actual_type_ii_disk_framed/source/TypeIIBoundaryPointwiseTarget.lean": "df9fdc9bd15c81fab171b71582a2623a4dd43b036fd931b3b7a3c8f2460265dd",
+  "research/git_claude/actual_type_ii_disk_framed/source/TypeIIDiskFramed.lean": "8a61a203a3e9419efed39775c1aa7601c2678a9e6874345b6950f0c3e9d664cb",
+  "research/git_claude/actual_type_ii_disk_framed/source/TypeIIDiskFramedTarget.lean": "2837e01edddb22f741e01991c3da914b23b2807250d708ec19894bbb31f96e23",
+  "research/git_claude/actual_type_ii_disk_framed/objects/AuditTypeIIDiskFramed.olean (not committed)": "983fa372483862fbaf69a3bd7a43cbebe16fc80ff48d7821ed81b0b5ccb7ac12",
+  "research/git_claude/actual_type_ii_disk_framed/objects/TypeIIBoundaryPointwiseTarget.olean (not committed)": "adc63890b878d908f57c860b1843e7ed3037eba97e3d5f58938fd759f9fba9a0",
+  "research/git_claude/actual_type_ii_disk_framed/objects/TypeIIDiskFramed.olean (not committed)": "c605b8bfcf3e954c413bfa042e4deb78c8f3fdde11c12a22655ee51892acae40",
+  "research/git_claude/actual_type_ii_disk_framed/objects/TypeIIDiskFramedTarget.olean (not committed)": "915879c79c67b933a8ad5152fe88d6f58d1e886bce4b03980eaa5ca0d944fdc8"
+ }
+}
