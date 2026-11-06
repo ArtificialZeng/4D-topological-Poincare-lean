@@ -1,3 +1,17 @@
+# CURRENT joint cap/sphere suppliers and actual placed type-II flatness published
+
+Observed 2026-11-06T19:00:07.924128+00:00. Full original sorry-free theorem ACTIVE/UNPROVED. Latest human direct-push/progress request fulfilled: normal non-force main publication 004a0eccc2f2129f03ba5d37fb86ec6751ea8cdb actually read back. Five completed packets/eighteen Lean sources (Codex3/12, Claude2/6), exact frozen source/author receipts; independent export consistency PASS. Existing source checks are not independent recompilation. Fresh-checkout whole build UNVERIFIED. Subjective estimate remains62.16 versus20261025 47.70;14.46pp is rescore with changed scope, not invariant theorem completion. Seven-day subjective confidence5%(2–10), no reliable ETA.
+
+Completed source-integrated: joint support C5e5d0f04c/I8f6245114; joint ledger Cd41c3a325/I7cfec8520 ALL11/cl52550; sphere-preserving cap uniqueness C85d6c7c2e/I78e6ec172 ALL4/cl52124. Do not redo. Exact whole sphere source preimage and endpoint germs preserved; do not overclaim all-time sphere avoidance inside second support.
+
+Claude original stage placement7912c1fed/Ia2252085f and open room/actual placed disk flatness74d5d01a0/I61f6dd7dc are in this publication. Latest author revision2e420ad83/handoff84526e24a arrived afterward, replaces copied flatness with genuine supplier; received but NOT yet root-accepted or published. Preserve all author bytes and compare exact source/environment before successor use. This revision has no newly claimed mathematical theorem in this checkpoint. Shared successor diagnosis is active with /root/native_pairs_gate; actual ACK. Original signed Cantor height/item4 is prior to model Lemma8.1 transfer; actual disk/fibres identification must not be assumed.
+
+Root exclusive CX-NATIVE-WHITNEY-JOINT-FRAMED-REPLACEMENT-FROM-PAIR-20261107: raw476a4659d/I f919a39da frozen, actual Core002 exit0/std3. Final owned audit/closure/source binder and packet archive PENDING; not included in publication. Additive import repair must be recorded without pretending old raw receipts used the new environment. Next original application must derive finite expanded ledger for SAME repaired S-prime/E-prime from finite J, not the old pre-repair S. Generic full framed replacement is not original full cap-clearing/Whitney/DET.
+
+Next root action: complete that gate and actual original same-choice consumer; retain all original F/g/marks/framing. Independent export review completed; goal continues. Engine disabled/legacy queues held, all old frozen checkpoints/WIP/counters/finiteguards/aliases preserved. Evidence coord/resumptions/20261105-return2/observations/published-joint-open-room-20261106T185914Z.json.
+
+---
+
 # CURRENT joint original support completed; exact joint ledger and sphere-preserving uniqueness active
 
 Observed 2026-11-06T18:40:54.945562+00:00. Original full sorry-free theorem ACTIVE/UNPROVED. Latest explicit publication/report request is fulfilled: remote main re-read f8057abeb11cc22ead840d212ceda747737f66be. Published cutoff15 completed packets/59 Lean sources, source-only; fresh-checkout whole build UNVERIFIED. Report numerical/scope review PASS: subjective47.70→62.16,14.46pp rescore, including8.68pp from changed-scope reembedding preparation. Seven-day subjective confidence5%(2–10%), no reliable ETA. This is not a measured fraction of the original theorem and no score increase for new local leaves.
