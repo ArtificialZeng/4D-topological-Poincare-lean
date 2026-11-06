@@ -1,0 +1,41 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_endpoint_germ_cover/source/NativeWhitneyEndpointGermCoverCore.lean:146:8: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : OriginalPairCornerData S g R Γ Δ rev
+β : ℂ → X
+A P : Plane → X
+K : Set Plane
+side : Bool
+η δ : ℝ
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hRadius : 8 * η ≤ G.radius
+hδ : 0 < δ
+hβ : ContMDiff IPlane JFour ∞ β
+hFront : frontier lens ⊆ interior K
+hβA : EqOn (β ∘ ⇑planeCoordinates.symm) A (interior K)
+hCorner : EqOn A (originalPairCornerMap S g Γ Δ rev G.chart ∘ ⇑(seamCornerHomeo rev).symm) (nativeCornerPatch rev η)
+hEdge : EqOn A (P ∘ seamEdgeChart side) (nativeEdgePatch side η δ)
+hPure :
+  EqOn P (nativeCornerEdgeRead (originalPairCornerMap S g Γ Δ rev G.chart) rev side)
+    (if rev = true then edgeBand (originalPureRightStart η) (1 - η / 2) δ
+    else edgeBand (η / 2) (originalPureLeftEnd η) δ)
+⊢ EndpointCornerDiskGerm G β side η
+'Poincare4D.ActualNativeWhitneyEndpointGermCover.nativeWhitneySelectedEndpointGermCoverTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyEndpointGermCover.nativeWhitneyOriginalEndpointGermCoverTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
