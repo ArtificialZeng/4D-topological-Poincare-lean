@@ -1,0 +1,146 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:48:49: error: unsolved goals
+case fst
+hTransition : ActualNativeWhitneyTwistPatchTransition.nativeWhitneyTwistPatchTransitionTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Ψ : PartialDiffeomorph LowerTwistModel JFour ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData β hβ complexLens
+r : ℝ
+V sphereSheet forbidden : Set X
+χ : WholeWhitneyCollar.Lens ≃ₜ ↑ActualWhitneyCircle.ClosedDisk
+hχ : WholeWhitneyCollar.BoundaryComparison χ
+hr : 0 < r
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ complexLens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s))
+zOld : ↑(ball (1 / 2) r) → ↑complexLens
+A : ↑(ball (1 / 2) r) → ℂ ≃L[ℝ] ℂ
+hAxis : LowerTwistOldAxisRead β Ψ B r zOld A
+middle : ↑(ball (1 / 2) r) := ⟨1 / 2, ⋯⟩
+commonSign : ℤ := orientationSign (A middle)
+hSigns : ∀ (t : ↑(ball (1 / 2) r)), orientationSign (A t) = commonSign
+hSignCase : commonSign = 1 ∨ commonSign = -1
+δ : ℝ
+m : ℤ
+G : ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData β Ψ r V sphereSheet forbidden δ m
+β' : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m
+B' :
+  ActualSmoothNormalTrivialization.SmoothNormalCoordinateData
+    (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m) ⋯ complexLens
+hExtClosed : IsClosed (ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativeExterior δ)
+hExtGerm :
+  ∀ z ∈ ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativeExterior δ,
+    ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m =ᶠ[𝓝 z] β
+hMatch :
+  ∀ (z : ↑complexLens),
+    ↑z ∉ lowerTwistRelativePatchInterior δ →
+      ∀ (v : TangentSpace JFour (β ↑z)),
+        (↑(diskTrivialization B) ⟨z, Submodule.Quotient.mk v⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z,
+                Submodule.Quotient.mk
+                  ((tangentSpaceCast JFour (β ↑z)
+                      (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m ↑z))
+                    v)⟩).2
+z : ↑rectangle → ↑(⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+L : ↑rectangle → ℂ ≃L[ℝ] ℂ
+hZ : ∀ (q : ↑rectangle), ↑(z q) = lowerTwistFitSource δ ↑q
+hL : Continuous fun p => (L p.1) p.2
+hInv : Continuous fun p => (L p.1).symm p.2
+hRead :
+  ∀ (q : ↑rectangle) (w : Four),
+    have x := lowerTwistFitAffine δ (multiPatch m ↑q);
+    have v :=
+      (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x)
+          (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m ↑(z q)))
+        ((mfderiv% ↑Ψ.toPartialEquiv x) ((δ • lowerTwistFitLinear) w));
+    (↑(diskTrivialization B') ⟨z q, Submodule.Quotient.mk v⟩).2 = (L q) ((multiReading m ↑q) w)
+hHalf : 0 < δ / 2
+hTime : lowerTwistSignTime δ ∈ ball (1 / 2) r
+t : ↑(ball (1 / 2) r) := ⟨lowerTwistSignTime δ, hTime⟩
+⊢ 2⁻¹ + -(δ * 2⁻¹) = 2⁻¹ - δ / 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:64:85: error: unsolved goals
+case fst.fst
+hTransition : ActualNativeWhitneyTwistPatchTransition.nativeWhitneyTwistPatchTransitionTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+hβ : ContMDiff IPlane JFour ∞ β
+Ψ : PartialDiffeomorph LowerTwistModel JFour ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData β hβ complexLens
+r : ℝ
+V sphereSheet forbidden : Set X
+χ : WholeWhitneyCollar.Lens ≃ₜ ↑ActualWhitneyCircle.ClosedDisk
+hχ : WholeWhitneyCollar.BoundaryComparison χ
+hr : 0 < r
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ complexLens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s))
+zOld : ↑(ball (1 / 2) r) → ↑complexLens
+A : ↑(ball (1 / 2) r) → ℂ ≃L[ℝ] ℂ
+hAxis : LowerTwistOldAxisRead β Ψ B r zOld A
+middle : ↑(ball (1 / 2) r) := ⟨1 / 2, ⋯⟩
+commonSign : ℤ := orientationSign (A middle)
+hSigns : ∀ (t : ↑(ball (1 / 2) r)), orientationSign (A t) = commonSign
+hSignCase : commonSign = 1 ∨ commonSign = -1
+δ : ℝ
+m : ℤ
+G : ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData β Ψ r V sphereSheet forbidden δ m
+β' : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m
+B' :
+  ActualSmoothNormalTrivialization.SmoothNormalCoordinateData
+    (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m) ⋯ complexLens
+hExtClosed : IsClosed (ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativeExterior δ)
+hExtGerm :
+  ∀ z ∈ ActualNativeWhitneyTwistRelativeCoordinates.lowerTwistRelativeExterior δ,
+    ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m =ᶠ[𝓝 z] β
+hMatch :
+  ∀ (z : ↑complexLens),
+    ↑z ∉ lowerTwistRelativePatchInterior δ →
+      ∀ (v : TangentSpace JFour (β ↑z)),
+        (↑(diskTrivialization B) ⟨z, Submodule.Quotient.mk v⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z,
+                Submodule.Quotient.mk
+                  ((tangentSpaceCast JFour (β ↑z)
+                      (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m ↑z))
+                    v)⟩).2
+z : ↑rectangle → ↑(⇑ActualCollarImmersionBridge.planeCoordinates ⁻¹' WholeWhitneyCollar.lens)
+L : ↑rectangle → ℂ ≃L[ℝ] ℂ
+hZ : ∀ (q : ↑rectangle), ↑(z q) = lowerTwistFitSource δ ↑q
+hL : Continuous fun p => (L p.1) p.2
+hInv : Continuous fun p => (L p.1).symm p.2
+hRead :
+  ∀ (q : ↑rectangle) (w : Four),
+    have x := lowerTwistFitAffine δ (multiPatch m ↑q);
+    have v :=
+      (tangentSpaceCast JFour (↑Ψ.toPartialEquiv x)
+          (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m ↑(z q)))
+        ((mfderiv% ↑Ψ.toPartialEquiv x) ((δ • lowerTwistFitLinear) w));
+    (↑(diskTrivialization B') ⟨z q, Submodule.Quotient.mk v⟩).2 = (L q) ((multiReading m ↑q) w)
+hHalf : 0 < δ / 2
+hTime : lowerTwistSignTime δ ∈ ball (1 / 2) r
+t : ↑(ball (1 / 2) r) := ⟨lowerTwistSignTime δ, hTime⟩
+hZEq : z lowerTwistSignAnchor = zOld t
+hOut : ↑(zOld t) ∉ lowerTwistRelativePatchInterior δ
+hPatch : multiPatch m ↑lowerTwistSignAnchor = straightBaseline ↑lowerTwistSignAnchor
+x : ActualNativeWhitneyLowerTwistChart.LowerTwistSource := lowerTwistBaseline (↑t) 0
+⊢ 2⁻¹ + -(δ * 2⁻¹) = 2⁻¹ - δ / 2
+'Poincare4D.ActualNativeWhitneyTwistCommonSign.nativeWhitneyTwistCommonSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

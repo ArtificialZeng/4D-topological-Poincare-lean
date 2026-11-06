@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:79:20: warning: `ContinuousLinearMap.smul_apply` has been deprecated: Use `smul_apply` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.smul_apply` to `smul_apply x`).
+
+Hint: Replace the deprecated name:
+  C̵o̵n̵t̵i̵n̵u̵o̵u̵s̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵s̲m̲u̲l̲_̲a̲p̲p̲l̲y̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:79:4: error: Type mismatch: After simplification, term
+  hh
+ has type
+  (↑(diskTrivialization B')
+        ⟨zOld t,
+          Submodule.Quotient.mk
+            ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv x)
+                (ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk β Ψ δ m ↑(zOld t)))
+              ((mfderiv% ↑Ψ.toPartialEquiv x) (δ • lowerTwistFitLinear w)))⟩).2 =
+    (L lowerTwistSignAnchor) ((multiReading 0 (0, 0)) w)
+but is expected to have type
+  (↑(diskTrivialization B')
+        ⟨zOld t,
+          Submodule.Quotient.mk
+            (δ •
+              (tangentSpaceCast JFour (β ↑(zOld t)) (β' ↑(zOld t)))
+                ((tangentSpaceCast JFour (↑Ψ.toPartialEquiv x) (β ↑(zOld t)))
+                  ((mfderiv% ↑Ψ.toPartialEquiv x) (lowerTwistFitLinear w))))⟩).2 =
+    (L lowerTwistSignAnchor) ((multiReading 0 (0, 0)) w)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_common_sign/source/NativeWhitneyTwistCommonSignCore.lean:100:6: warning: This simp argument is unused:
+  mul_zero
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Complex.real_smul, Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, zero_mul,
+    sub_zero, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeWhitneyTwistCommonSign.nativeWhitneyTwistCommonSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
