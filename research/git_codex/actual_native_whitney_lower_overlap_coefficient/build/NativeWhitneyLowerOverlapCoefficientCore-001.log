@@ -1,0 +1,528 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:49:31: error: Application type mismatch: The argument
+  ↑c.toPartialEquiv q
+has type
+  ℂ
+of sort `Type` but is expected to have type
+  MDiffAt ?m.472 ?m.474
+of sort `Prop` in the application
+  mfderiv_comp_of_eq (↑c.toPartialEquiv q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:37:63: error: unsolved goals
+x q : CellBoundary 3
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ x
+c : PartialDiffeomorph SphereModel 𝓘(ℝ, ℂ) (CellBoundary 3) ℂ ∞ :=
+  κ.trans sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph
+hq : q ∈ κ.source
+hκq : ↑κ.toPartialEquiv q ∈ κ.target
+hc : q ∈ c.source
+hPoint : sphereComplexCoordinates.symm (↑c.toPartialEquiv q) = ↑κ.toPartialEquiv q
+hSc : HasMFDerivAt% (⇑sphereComplexCoordinates.symm) (↑c.toPartialEquiv q) ↑sphereComplexCoordinates.symm
+⊢ mfderiv% ↑c.symm.toPartialEquiv (↑c.toPartialEquiv q) =
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv q) ∘SL ↑sphereComplexCoordinates.symm
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:82:99: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u t : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hRank : ∀ (q : CellBoundary 3), Injective ⇑(mfderiv% S q)
+heSrc : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hDom : Ioo l u ⊆ Ioo 0 1
+ht : t ∈ Ioo l u
+hAxes : ActualNativeWhitneyAnchoredArcAxes.AnchoredOriginalArcAxes S g R E i G
+hChart :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (range S) ρ l u (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv ∘ Γ) (S ∘ Γ)
+s : ℝ := seamTime rev t
+hs : s ∈ ball 0 G.radius
+p : X := ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0)
+q : CellBoundary 3 := Γ t
+κ : PartialDiffeomorph SphereModel 𝓘(ℝ, ℂ) (CellBoundary 3) ℂ ∞ :=
+  (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+    sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph
+B : TangentSpace JFour p →L[ℝ] TangentSpace TubeModel (↑Φ.symm.toPartialEquiv p) := mfderiv% ↑Φ.symm.toPartialEquiv p
+D : ℂ →L[ℝ] ℂ :=
+  ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv q)
+v : TangentSpace JFour (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0)) :=
+  ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (s, 0)
+V : ℂ := (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1
+ε : ℤ := if rev = true then -1 else 1
+a : ℝ := ((B v).1 / V).im
+hp : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) = S (Γ t)
+left✝¹⁴ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ G.chart.source
+left✝¹³ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ Φ.target
+hκSrc : Γ t ∈ (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).source
+he : Γ t ∈ e.source
+K : E2 ≃L[ℝ] E2
+hK :
+  ↑K =
+    mfderiv% ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+      (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (Γ t))
+left✝¹² :
+  ∀ (w : E2),
+    (mfderiv% ↑Φ.symm.toPartialEquiv
+          (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+        ((mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))))
+          (0, w)) =
+      ((ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+            (↑e.toPartialEquiv (Γ t)))
+          ((mfderiv% ↑e.toPartialEquiv (Γ t)) (K w)),
+        0)
+left✝¹¹ :
+  (ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+        mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)) ∘SL
+          mfderiv% ↑G.chart.symm.toPartialEquiv
+              (↑G.chart.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                  (seamTime rev t, 0))) ∘SL
+            ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)) ∘SL
+      ↑sphereComplexCoordinates.symm =
+    ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+        (↑e.toPartialEquiv (Γ t)) ∘SL
+      mfderiv% ↑e.toPartialEquiv (Γ t) ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm
+hDet :
+  LinearMap.det
+      ↑((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+            mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                  (seamTime rev t, 0)) ∘SL
+              mfderiv% ↑G.chart.symm.toPartialEquiv
+                  (↑G.chart.toPartialEquiv
+                    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                      (seamTime rev t, 0))) ∘SL
+                ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)) ∘SL
+          ↑sphereComplexCoordinates.symm) =
+    LinearMap.det
+        ↑(ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+            (↑e.toPartialEquiv (Γ t))) *
+      LinearMap.det ↑(mfderiv% ↑e.toPartialEquiv (Γ t) ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm)
+left✝¹⁰ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) = S (Γ t)
+left✝⁹ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) =
+    ↑Φ.toPartialEquiv ((↑e.toPartialEquiv ∘ Γ) t, 0)
+left✝⁸ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ G.chart.source
+left✝⁷ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ Φ.target
+left✝⁶ :
+  ∀
+    (w :
+      TangentSpace JFour
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))),
+    ((mfderiv% ↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            w).1 =
+        0 ↔
+      w ∈ (↑(mfderiv% S (Γ t))).range
+left✝⁵ :
+  ∀
+    (w :
+      TangentSpace JFour
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))),
+    ((mfderiv% ↑Φ.symm.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            w).2 =
+        0 ↔
+      w ∈ (↑(mfderiv% S (Γ t))).range
+left✝⁴ :
+  ∀ (w : E2),
+    (mfderiv% ↑G.chart.symm.toPartialEquiv
+          (↑G.chart.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))))
+        (0, w) ∈
+      (↑(mfderiv% S (Γ t))).range
+hBij :
+  Bijective
+    ⇑((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+left✝³ :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1) =
+    (if rev = true then -1 else 1) • (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1
+left✝² :
+  (ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+        mfderiv% ↑Φ.symm.toPartialEquiv
+          (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+      (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      (quarterTurn ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1))
+left✝¹ :
+  (mfderiv% ↑Φ.symm.toPartialEquiv
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+      ((mfderiv% ↑Φ.toPartialEquiv ((↑e.toPartialEquiv ∘ Γ) t, 0))
+        (Complex.I * (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1, 0)) =
+    (Complex.I * (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1, 0)
+A : ℂ ≃L[ℝ] ℂ
+hA1 :
+  A 1 =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1)
+hAI :
+  A Complex.I =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      (quarterTurn ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1))
+left✝ :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+            mfderiv% ↑Φ.symm.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+          (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+        (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im =
+    (if rev = true then -1 else 1) * (LinearMap.det ↑↑A / Complex.normSq (A 1))
+hPos :
+  0 <
+      ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+              mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+          (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im ↔
+    0 < (if rev = true then -1 else 1) * LinearMap.det ↑↑A
+hNeg :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+              mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+          (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im <
+      0 ↔
+    (if rev = true then -1 else 1) * LinearMap.det ↑↑A < 0
+Q : TangentSpace CornerModel (↑G.chart.toPartialEquiv p) →L[ℝ]
+  TangentSpace JFour (↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)) :=
+  mfderiv% ↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)
+T₀ : E2 →L[ℝ] ℂ :=
+  ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL B ∘SL Q ∘SL ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)
+T : ℂ →L[ℝ] ℂ := T₀ ∘SL ↑sphereComplexCoordinates.symm
+L : ℂ →L[ℝ] ℂ := mfderiv% ↑e.toPartialEquiv q ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm
+w : E2 := (fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) s) 1
+hw : w ≠ 0
+hT : Bijective ⇑T
+hColumn : ∀ (z : E2), T (sphereComplexCoordinates z) = T₀ z
+hFrame :
+  0 < Complex.normSq (sphereComplexCoordinates w) ∧
+    LinearMap.det ↑↑A = Complex.normSq (sphereComplexCoordinates w) * LinearMap.det ↑T ∧
+      SignType.sign (LinearMap.det ↑↑A) = SignType.sign (LinearMap.det ↑T)
+hκ :
+  q ∈
+    ((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+        sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).source
+hκD :
+  mfderiv%
+        ↑((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+                sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).symm.toPartialEquiv
+      (↑((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+              sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).toPartialEquiv
+        q) =
+    mfderiv% ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+        (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv q) ∘SL
+      ↑sphereComplexCoordinates.symm
+⊢ L = mfderiv% ↑e.toPartialEquiv q ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:107:82: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(SignType.sign (LinearMap.det ↑L))
+in the target expression
+  ε * (↑(SignType.sign (LinearMap.det ↑D)) * ↑(SignType.sign (LinearMap.det ↑L))) =
+    ε * ↑(SignType.sign (LinearMap.det ↑D)) * sphereChartOutwardSign e q * sphereChartOutwardSign κ q
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+e : PartialDiffeomorph SphereModel IPlane (CellBoundary 3) ℂ ∞
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U : Set X
+ρ l u t : ℝ
+hS : ContMDiff SphereModel JFour ∞ S
+hRank : ∀ (q : CellBoundary 3), Injective ⇑(mfderiv% S q)
+heSrc : e.source = {Γ 0}ᶜ
+hΓ : Injective Γ
+hDom : Ioo l u ⊆ Ioo 0 1
+ht : t ∈ Ioo l u
+hAxes : ActualNativeWhitneyAnchoredArcAxes.AnchoredOriginalArcAxes S g R E i G
+hChart :
+  ActualNativeWhitneyMiddleArcData.nativeMiddleArcChartProperty Φ W U (range S) ρ l u (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv ∘ Γ) (S ∘ Γ)
+s : ℝ := seamTime rev t
+hs : s ∈ ball 0 G.radius
+p : X := ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0)
+q : CellBoundary 3 := Γ t
+κ : PartialDiffeomorph SphereModel 𝓘(ℝ, ℂ) (CellBoundary 3) ℂ ∞ :=
+  (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+    sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph
+B : TangentSpace JFour p →L[ℝ] TangentSpace TubeModel (↑Φ.symm.toPartialEquiv p) := mfderiv% ↑Φ.symm.toPartialEquiv p
+D : ℂ →L[ℝ] ℂ :=
+  ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+    (↑e.toPartialEquiv q)
+v : TangentSpace JFour (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (s, 0)) :=
+  ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (s, 0)
+V : ℂ := (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1
+ε : ℤ := if rev = true then -1 else 1
+a : ℝ := ((B v).1 / V).im
+hp : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) = S (Γ t)
+left✝¹⁴ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ G.chart.source
+left✝¹³ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ Φ.target
+hκSrc : Γ t ∈ (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).source
+he : Γ t ∈ e.source
+K : E2 ≃L[ℝ] E2
+hK :
+  ↑K =
+    mfderiv% ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+      (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (Γ t))
+left✝¹² :
+  ∀ (w : E2),
+    (mfderiv% ↑Φ.symm.toPartialEquiv
+          (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+        ((mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))))
+          (0, w)) =
+      ((ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+            (↑e.toPartialEquiv (Γ t)))
+          ((mfderiv% ↑e.toPartialEquiv (Γ t)) (K w)),
+        0)
+left✝¹¹ :
+  (ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+        mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)) ∘SL
+          mfderiv% ↑G.chart.symm.toPartialEquiv
+              (↑G.chart.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                  (seamTime rev t, 0))) ∘SL
+            ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)) ∘SL
+      ↑sphereComplexCoordinates.symm =
+    ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+        (↑e.toPartialEquiv (Γ t)) ∘SL
+      mfderiv% ↑e.toPartialEquiv (Γ t) ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm
+hDet :
+  LinearMap.det
+      ↑((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+            mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                  (seamTime rev t, 0)) ∘SL
+              mfderiv% ↑G.chart.symm.toPartialEquiv
+                  (↑G.chart.toPartialEquiv
+                    (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart
+                      (seamTime rev t, 0))) ∘SL
+                ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)) ∘SL
+          ↑sphereComplexCoordinates.symm) =
+    LinearMap.det
+        ↑(ActualNativeWhitneyMiddleHorizontalSign.middleHorizontalDerivative Φ (S ∘ ↑e.symm.toPartialEquiv)
+            (↑e.toPartialEquiv (Γ t))) *
+      LinearMap.det ↑(mfderiv% ↑e.toPartialEquiv (Γ t) ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm)
+left✝¹⁰ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) = S (Γ t)
+left✝⁹ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) =
+    ↑Φ.toPartialEquiv ((↑e.toPartialEquiv ∘ Γ) t, 0)
+left✝⁸ :
+  ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ G.chart.source
+left✝⁷ : ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0) ∈ Φ.target
+left✝⁶ :
+  ∀
+    (w :
+      TangentSpace JFour
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))),
+    ((mfderiv% ↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            w).1 =
+        0 ↔
+      w ∈ (↑(mfderiv% S (Γ t))).range
+left✝⁵ :
+  ∀
+    (w :
+      TangentSpace JFour
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))),
+    ((mfderiv% ↑Φ.symm.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            w).2 =
+        0 ↔
+      w ∈ (↑(mfderiv% S (Γ t))).range
+left✝⁴ :
+  ∀ (w : E2),
+    (mfderiv% ↑G.chart.symm.toPartialEquiv
+          (↑G.chart.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))))
+        (0, w) ∈
+      (↑(mfderiv% S (Γ t))).range
+hBij :
+  Bijective
+    ⇑((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+left✝³ :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1) =
+    (if rev = true then -1 else 1) • (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1
+left✝² :
+  (ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+        mfderiv% ↑Φ.symm.toPartialEquiv
+          (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+      (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      (quarterTurn ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1))
+left✝¹ :
+  (mfderiv% ↑Φ.symm.toPartialEquiv
+        (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+      ((mfderiv% ↑Φ.toPartialEquiv ((↑e.toPartialEquiv ∘ Γ) t, 0))
+        (Complex.I * (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1, 0)) =
+    (Complex.I * (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1, 0)
+A : ℂ ≃L[ℝ] ℂ
+hA1 :
+  A 1 =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1)
+hAI :
+  A Complex.I =
+    ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+          mfderiv% ↑Φ.symm.toPartialEquiv
+            (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+        mfderiv% ↑G.chart.symm.toPartialEquiv
+            (↑G.chart.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0))) ∘SL
+          ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2))
+      (quarterTurn ((fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) (seamTime rev t)) 1))
+left✝ :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+            mfderiv% ↑Φ.symm.toPartialEquiv
+              (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+          (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+        (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im =
+    (if rev = true then -1 else 1) * (LinearMap.det ↑↑A / Complex.normSq (A 1))
+hPos :
+  0 <
+      ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+              mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+          (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im ↔
+    0 < (if rev = true then -1 else 1) * LinearMap.det ↑↑A
+hNeg :
+  ((ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL
+              mfderiv% ↑Φ.symm.toPartialEquiv
+                (ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev G.chart (seamTime rev t, 0)))
+            (ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G (seamTime rev t, 0)) /
+          (fderiv ℝ (↑e.toPartialEquiv ∘ Γ) t) 1).im <
+      0 ↔
+    (if rev = true then -1 else 1) * LinearMap.det ↑↑A < 0
+Q : TangentSpace CornerModel (↑G.chart.toPartialEquiv p) →L[ℝ]
+  TangentSpace JFour (↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)) :=
+  mfderiv% ↑G.chart.symm.toPartialEquiv (↑G.chart.toPartialEquiv p)
+T₀ : E2 →L[ℝ] ℂ :=
+  ContinuousLinearMap.fst ℝ ℂ ℂ ∘SL B ∘SL Q ∘SL ContinuousLinearMap.prod 0 (ContinuousLinearMap.id ℝ E2)
+T : ℂ →L[ℝ] ℂ := T₀ ∘SL ↑sphereComplexCoordinates.symm
+L : ℂ →L[ℝ] ℂ := mfderiv% ↑e.toPartialEquiv q ∘SL ↑K ∘SL ↑sphereComplexCoordinates.symm
+w : E2 := (fderiv ℝ (originalPairCornerAlpha S Γ rev G.chart) s) 1
+hw : w ≠ 0
+hT : Bijective ⇑T
+hColumn : ∀ (z : E2), T (sphereComplexCoordinates z) = T₀ z
+hFrame :
+  0 < Complex.normSq (sphereComplexCoordinates w) ∧
+    LinearMap.det ↑↑A = Complex.normSq (sphereComplexCoordinates w) * LinearMap.det ↑T ∧
+      SignType.sign (LinearMap.det ↑↑A) = SignType.sign (LinearMap.det ↑T)
+hκ :
+  q ∈
+    ((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+        sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).source
+hκD :
+  mfderiv%
+        ↑((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+                sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).symm.toPartialEquiv
+      (↑((DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).trans
+              sphereComplexCoordinates.toDiffeomorph.toPartialDiffeomorph).toPartialEquiv
+        q) =
+    mfderiv% ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+        (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv q) ∘SL
+      ↑sphereComplexCoordinates.symm
+hL : L = mfderiv% ↑e.toPartialEquiv q ∘SL mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv q)
+hSph : ↑(SignType.sign (LinearMap.det ↑L)) = sphereChartOutwardSign e q * sphereChartOutwardSign κ q
+εr : ℝ := if rev = true then -1 else 1
+δ : ℝ := LinearMap.det ↑↑A
+hNe : εr * δ ≠ 0
+hε : ↑(SignType.sign εr) = ε
+hReal : a ≠ 0 ∧ SignType.sign a = SignType.sign (εr * δ)
+hDet' : LinearMap.det ↑T = LinearMap.det ↑D * LinearMap.det ↑L
+hSignT : SignType.sign δ = SignType.sign (LinearMap.det ↑T)
+⊢ ε * (↑(SignType.sign (LinearMap.det ↑D)) * ↑(SignType.sign (LinearMap.det ↑L))) =
+    ε * ↑(SignType.sign (LinearMap.det ↑D)) * sphereChartOutwardSign e q * sphereChartOutwardSign κ q
+'Poincare4D.ActualNativeWhitneyLowerOverlapCoefficient.nativeWhitneyLowerOverlapCoefficientTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

@@ -1,0 +1,16 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:51:2: error: 'change' tactic failed, pattern
+  mfderiv% ↑c.symm.toPartialEquiv (↑c.toPartialEquiv q) =
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv q) ∘SL
+      mfderiv% ⇑sphereComplexCoordinates.symm (↑c.toPartialEquiv q)
+is not definitionally equal to target
+  mfderiv% (↑κ.symm.toPartialEquiv ∘ ⇑sphereComplexCoordinates.symm) (↑c.toPartialEquiv q) =
+    mfderiv% ↑κ.symm.toPartialEquiv (sphereComplexCoordinates.symm (↑c.toPartialEquiv q)) ∘SL
+      mfderiv% ⇑sphereComplexCoordinates.symm (↑c.toPartialEquiv q)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_overlap_coefficient/source/NativeWhitneyLowerOverlapCoefficientCore.lean:83:4: warning: Unused tactic linter: `change
+  L = (mfderiv SphereModel IPlane e q).comp (mfderiv IPlane SphereModel κ.symm (κ q))` does nothing.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'Poincare4D.ActualNativeWhitneyLowerOverlapCoefficient.nativeWhitneyLowerOverlapCoefficientTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
