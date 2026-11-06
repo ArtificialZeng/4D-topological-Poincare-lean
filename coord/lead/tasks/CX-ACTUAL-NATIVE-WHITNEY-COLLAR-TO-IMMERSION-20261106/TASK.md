@@ -1,0 +1,5 @@
+# Produce the actual interior Whitney immersion from the same embedded collar and filling
+
+Consume the retained interior F : C(Lens,X) and the actual open smooth full-rank embedded collar on the same frontier. Use the proved same-filling insertion and exact lens global extension, then finite relative smoothing and the actual finite_family_immersion. Run both finite constructions in the original native interior open subtype, with JFour restricted atlas, so the final immersion and every intermediate homotopy image are genuinely interior. Preserve both literal edge parameters and pointwise agreement with the same C on a smaller true open frontier neighborhood, including its embedded restriction. No old TubeArcData, successful smoothing or rank away from the collar is an input.
+
+Exclusive actual_native_whitney_collar_to_immersion only. Official bounded build, exact raw and inline literal frozen before Core, scoped source binding and full owned/closure standard-three gate. Author does not stage or commit.
