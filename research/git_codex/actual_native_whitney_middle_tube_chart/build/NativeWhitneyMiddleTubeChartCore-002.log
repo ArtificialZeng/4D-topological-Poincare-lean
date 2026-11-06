@@ -1,0 +1,106 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_tube_chart/source/NativeWhitneyMiddleTubeChartCore.lean:55:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% d z) ?a
+in the target expression
+  ↑(mfderiv% d z) (L.symm v).1 = v
+
+case refine_2.mp
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S K W : Set ℂ
+U : Set X
+ρ : ℝ
+F : FullDiskNormalFamily d S
+D : SubcoreTube F K U
+hW : IsOpen W
+hWD : W ⊆ D.base
+hρ : 0 < ρ
+hρD : ρ ≤ D.radius
+A : Set (ℂ × ℂ) := W ×ˢ ball 0 ρ
+hSub : A ⊆ D.base ×ˢ ball 0 D.radius
+hLocal : IsLocalDiffeomorphOn (IPlane.prod IPlane) JFour ∞ F.H A
+hInj : InjOn F.H A
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+hSource : Φ.source = W ×ˢ ball 0 ρ
+hTarget : Φ.target = F.H '' W ×ˢ ball 0 ρ
+hMap : ↑Φ.toPartialEquiv = F.H
+hzSrc : ∀ z ∈ W, (z, 0) ∈ Φ.source
+hRead : ∀ z ∈ W, ↑Φ.toPartialEquiv (z, 0) = d z
+z : ℂ
+hz : z ∈ W
+v : TangentSpace JFour (d z)
+_basis : Module.Basis (Fin 2) ℝ (ActualImmersionNormalFrame.DiskNormalQuotient d z)
+_hBasis : ∀ (i : Fin 2), _basis i = Submodule.Quotient.mk (F.frame i z)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hL : mfderiv% F.H (z, 0) = ↑L
+hHoriz : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+_hVert : ∀ (w : ℂ), L (0, w) = (ActualImmersedNormalThickening.frameColumn fun i => F.frame i z) w
+B : TangentSpace (IPlane.prod IPlane) (z, 0) ≃L[ℝ] TangentSpace JFour (↑Φ.toOpenPartialHomeomorph (z, 0)) := ⋯.mfderiv ⋯
+hFwd : mfderiv% ↑Φ.toPartialEquiv (z, 0) = ↑L
+hBL : B = L
+hInverse : (mfderiv% ↑Φ.symm.toPartialEquiv (d z)) v = L.symm v
+hn : (L.symm v).2 = 0
+⊢ ↑(mfderiv% d z) (L.symm v).1 = v
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (L.symm v).1
+  has type
+    ℂ
+  but is expected to have type
+    TangentSpace IPlane z
+  in the application
+    ↑(mfderiv% d z) (L.symm v).1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_tube_chart/source/NativeWhitneyMiddleTubeChartCore.lean:59:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% d z) ?a
+in the target expression
+  (L.symm ((mfderiv% d z) u)).2 = 0
+
+case refine_2.mpr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+d : ℂ → X
+S K W : Set ℂ
+U : Set X
+ρ : ℝ
+F : FullDiskNormalFamily d S
+D : SubcoreTube F K U
+hW : IsOpen W
+hWD : W ⊆ D.base
+hρ : 0 < ρ
+hρD : ρ ≤ D.radius
+A : Set (ℂ × ℂ) := W ×ˢ ball 0 ρ
+hSub : A ⊆ D.base ×ˢ ball 0 D.radius
+hLocal : IsLocalDiffeomorphOn (IPlane.prod IPlane) JFour ∞ F.H A
+hInj : InjOn F.H A
+Φ : PartialDiffeomorph (IPlane.prod IPlane) JFour (ℂ × ℂ) X ∞
+hSource : Φ.source = W ×ˢ ball 0 ρ
+hTarget : Φ.target = F.H '' W ×ˢ ball 0 ρ
+hMap : ↑Φ.toPartialEquiv = F.H
+hzSrc : ∀ z ∈ W, (z, 0) ∈ Φ.source
+hRead : ∀ z ∈ W, ↑Φ.toPartialEquiv (z, 0) = d z
+z : ℂ
+hz : z ∈ W
+_basis : Module.Basis (Fin 2) ℝ (ActualImmersionNormalFrame.DiskNormalQuotient d z)
+_hBasis : ∀ (i : Fin 2), _basis i = Submodule.Quotient.mk (F.frame i z)
+L : (ℂ × ℂ) ≃L[ℝ] TangentSpace JFour (d z)
+hL : mfderiv% F.H (z, 0) = ↑L
+hHoriz : ∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a
+_hVert : ∀ (w : ℂ), L (0, w) = (ActualImmersedNormalThickening.frameColumn fun i => F.frame i z) w
+B : TangentSpace (IPlane.prod IPlane) (z, 0) ≃L[ℝ] TangentSpace JFour (↑Φ.toOpenPartialHomeomorph (z, 0)) := ⋯.mfderiv ⋯
+hFwd : mfderiv% ↑Φ.toPartialEquiv (z, 0) = ↑L
+hBL : B = L
+u : TangentSpace IPlane z
+hInverse : (mfderiv% ↑Φ.symm.toPartialEquiv (d z)) (↑(mfderiv% d z) u) = L.symm (↑(mfderiv% d z) u)
+⊢ (L.symm ((mfderiv% d z) u)).2 = 0
+'Poincare4D.ActualNativeWhitneyMiddleTubeChart.nativeWhitneyMiddleTubeChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

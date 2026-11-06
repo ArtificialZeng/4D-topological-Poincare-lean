@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_tube_chart/source/NativeWhitneyMiddleTubeChartCore.lean:56:51: error: Application type mismatch: The argument
+  ContinuousLinearEquiv.apply_symm_apply L v
+has type
+  L (L.symm v) = v
+but is expected to have type
+  L ((L.symm v).1, 0) = v
+in the application
+  Eq.trans (congrArg (⇑L) (Prod.ext rfl ?m.826)) (ContinuousLinearEquiv.apply_symm_apply L v)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_tube_chart/source/NativeWhitneyMiddleTubeChartCore.lean:56:35: error: Application type mismatch: The argument
+  Eq.symm hn
+has type
+  0 = (L.symm v).2
+but is expected to have type
+  ((L.symm v).1, 0).2 = ((L.symm v).1, 0).2
+in the application
+  Prod.ext rfl (Eq.symm hn)
+'Poincare4D.ActualNativeWhitneyMiddleTubeChart.nativeWhitneyMiddleTubeChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
