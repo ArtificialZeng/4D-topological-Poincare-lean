@@ -1,3 +1,27 @@
+# CURRENT actual prescribed Whitney frontier and isolated added-hit cells
+
+Observation 2026-11-06T14:40:04.680243+00:00.
+
+The literal old boundary lift on the fixed frontier has continuous nonzero quotient on the actual inserted disk. See the immediately preceding observation for the eight earlier source-integrated results in this cycle.
+
+- C54a4ba8d0 / I52b2b9ef0 / V05d26849, ALL45/std3/closure36024, 4 final zero-warning modules. Actual original sphere source centered smoothly at a fitted added hit with exact native tangent range and physical exclusion of the entire remaining sphere source.
+- C6db01bcec / Id350b80be / V274ea6cb, ALL9/std3/closure37190, 4 final zero-warning modules. The exact original upper middle tangent-bundle germ is smooth on its actual open chart and its closed splice interval.
+- Ceee7cc090 / I820db896b / V1d606b41, ALL6/std3/closure50703, 4 final zero-warning modules. The actual reparametrized tube of the same corrected disk embeds over the entire frontier, with closed-product exclusion of the disk exterior and literal prescribed first quotient derivative.
+- C9f5eca927 / Ie2a142447 / V707bcdb5, ALL7/std3/closure36926, 5 final zero-warning modules. The fitted finite added labels have injective physical centers, two unique original whole-source preimages, and complementary physical native tangent planes.
+- Cd001448c8 / I94f68f095 / V5e375db0, ALL33/std3/closure38607, 4 final zero-warning modules. One genuine closed mixed cell per actual fitted hit in a caller room. Both entire original source preimages, their model axes, and the physical common singleton are exact.
+
+- CX-ACTUAL-NATIVE-WHITNEY-ADDED-MIXED-CELL-FAMILY-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 46389). Simultaneously disjoint physical cells with one compact union disjoint from the original frontier, cap and sphere double images.
+- CX-ACTUAL-NATIVE-WHITNEY-CORNER-BRANCH-SMOOTH-GERMS-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN (Lean PID 46066). Prove the actual smooth original signed corner tangent branches from the original endpoint certificates, including the literal vertices.
+- CX-ACTUAL-NATIVE-WHITNEY-ADDED-CELL-MERIDIAN-20261106 (/root/native_pairs_gate), LIVE_BOUNDED_LEAN (Lean PID 46643). Restrict the same physical closed cell chart to the complement of the whole original sphere and retain the exact pointwise original meridian parameter.
+- CX-ACTUAL-NATIVE-WHITNEY-FRONTIER-AWAY-ADDED-CELLS-20261106 (/root/close_mixed_cell), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Shrink the same prescribed frontier tube and its entire closed image away from the actual compact union, keeping its map and all exact original frontier derivatives.
+- CX-ACTUAL-NATIVE-WHITNEY-PUNCTURED-CORRECTED-LENS-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 46714). Delete the actual open source feet from the same corrected lens. Retain the original frontier and exact preimage of each cell on its original source rim, with pointwise attachment parameters.
+
+Complete the actual finite family audit and source integration, then consume the original C family. Puncture the corrected lens at the exact open feet. Use the physical complements and pointwise source meridians to formulate the actual Norman-tubing or Casson stage attachment, including the needed ambient dual and framing hypotheses. The existing compact-frontier tube can shrink away from the entire actual closed-cell union without reselecting its frame or coordinates. For the separate smooth boundary branch, retain the original selected endpoint certificates along with the already proved middle germs and four same-choice blends. The mixed intersection removal, globally embedded separated Whitney disk and DET, infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem are unproved in Lean.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-added-hit-cells-20261106T144004Z.json.
+
+---
+
 # CURRENT actual corrected Whitney native tube and compact frontier embedding
 
 Observation 2026-11-06T14:08:07.847602+00:00.
