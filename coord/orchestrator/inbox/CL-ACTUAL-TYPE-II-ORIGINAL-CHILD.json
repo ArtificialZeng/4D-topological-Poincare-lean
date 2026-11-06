@@ -1,0 +1,34 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-ORIGINAL-CHILD",
+  "owner": "claude",
+  "candidate_sha": "373f8c24c",
+  "base_sha": "6e4c44d43",
+  "contract": {
+    "theorem_statement": "/-- The unit transition `conj (relativeFrame u)` from the disk-framed to the twisted fiber coordinate. -/\ndef kappa (u : Real.Angle) : ℂ := (starRingEnd ℂ) (relativeFrame u)\n\ntheorem norm_kappa (u : Real.Angle) : ‖kappa u‖ = 1 := by\n  rw [kappa, Complex.norm_conj, Poincare4D.ActualTwistedLongitudeFraming.relativeFrame, norm_mul, norm_pow,\n    Circle.norm_coe, one_pow, one_mul, Complex.norm_conj,\n    Poincare4D.BingShrinking.Whitehead.norm_collarNormal]\n\n/-- The fiber twist `(u, z) ↦ (u, kappa u · z)` on the original coface parameters. -/\ndef diskTwist (b : Parameters) : Parameters :=\n  (b.1, ⟨kappa b.1 * (b.2 : ℂ), by\n    rw [mem_closedBall_zero_iff, norm_mul, norm_kappa, one_mul]\n    exact mem_closedBall_zero_iff.1 b.2.property⟩)\n\n/-- The disk-framed signed tube in coface coordinates: `tubeChart (u, collarNormal u · z)`, mirrored in the output\nnormal coordinate when `m = true` (the same packaging as `signedTubeParam₀`). -/\ndef diskParam (m : Bool) (b : Parameters) : Parameters :=\n  let y := tubeChart (b.1, collarNormal b.1 * (b.2 : ℂ))\n  (y.1, ⟨if m then (starRingEnd ℂ) y.2 else y.2, by\n    rw [mem_closedBall_zero_iff]\n    have hy : ‖y.2‖ ≤ 2 := Poincare4D.BingShrinking.Whitehead.norm_tubeChart_le (u := b.1)\n      (by rw [norm_mul, Poincare4D.BingShrinking.Whitehead.norm_collarNormal, one_mul]\n          exact mem_closedBall_zero_iff.1 b.2.property)\n    cases m\n    · exact hy\n    · change ‖(starRingEnd ℂ) y.2‖ ≤ 2\n      simpa only [Complex.norm_conj] using hy⟩)\n\n/-- **The disk-framed type II coordinates on the SAME original signed child.** -/\ndef nativeTypeIIDiskFramedOriginalChildTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)),\n    ∃ (J : Parameters ≃ₜ Parameters) (Fdisk : Parameters → Parameters),\n      (∀ b, J b = parameterGauge true (T.sign D (T.children D w).1 (T.children D w).2) (diskTwist b)) ∧\n      (∀ b, Fdisk b = stdPath T (D + 1) w (J b)) ∧\n      (∀ b, Fdisk b = stdPath T D (T.children D w).1\n          (Poincare4D.ActualDesignDatum.childChart (T.sign D (T.children D w).1) (T.children D w).2\n            (diskParam (T.sign D (T.children D w).1 (T.children D w).2 ^^ true) b))) ∧\n      IsClosedEmbedding Fdisk ∧\n      Set.range Fdisk = Set.range (stdPath T (D + 1) w) ∧\n      (∀ a, Fdisk (J.symm a) = stdPath T (D + 1) w a) ∧\n      (∀ b, ‖((J b).2 : ℂ)‖ = ‖(b.2 : ℂ)‖)\n\n-- namespace Poincare4D.ActualTypeIIOriginalChild\ntheorem nativeTypeIIDiskFramedOriginalChild_holds : nativeTypeIIDiskFramedOriginalChildTarget\n",
+    "mathematical_source": "S10 successor (root 083baf6cb, Lean shape dda0fe009): on the SAME original signed child (T, D, w : Vertex T (D+1), (v,k) = T.children D w, s = T.sign D v k, G = parameterGauge true s, old = stdPath T (D+1) w), J = G o diskTwist with diskTwist (u,z) = (u, conj (relativeFrame u) * z) is a homeomorphism of the original Parameters, Fdisk = old o J = stdPath T D v o childChart (T.sign D v) k o diskParam (s xor true) (diskParam = disk-framed tubeChart (u, collarNormal u * z) with the original output mirror) is a closed embedding with range old, Fdisk (J.symm a) = old a, J preserves the normal norm. Freedman 1982 p. 425 product chart of B for the type II disk. Open inputs, not assumed: 4D box placement P and its disk intersection, signed/ramified Cantor gap and heights, theta (1)-(4), hairs, Lemma 8.1, Step 3 mapping cylinder. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-DISK-FRAMED",
+      "CL-ACTUAL-TWISTED-LONGITUDE-FRAMING",
+      "CL-ACTUAL-DESIGN-DATUM"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_original_child/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_original_child/source/TypeIIOriginalChildTarget.lean",
+        "sha256": "156d17b251bdab11e4971a280728500e2c4bf0fc858eb8212ed57b33369b63c1"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_original_child/source/TypeIIOriginalChild.lean",
+        "sha256": "ed91c07439ccf172b831a75ac5703f4fc4db1e8b750461fd8fbf805efa7ad109"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_original_child/source/AuditTypeIIOriginalChild.lean",
+        "sha256": "f13b1dbd356564b7d0abecc2ef1b1b36a7fe6ed4369538c62559fd25f8f08e76"
+      }
+    ]
+  }
+}
