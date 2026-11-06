@@ -1,0 +1,39 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_endpoint_source_charts/source/NativePipingEndpointSourceChartsCore.lean:23:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  y₀ + L z - y₀
+in the target expression
+  (fun x => L.symm (x - y₀)) ((fun z => y₀ + L z) z) = z
+
+y₀ : ℂ
+L : ℂ ≃L[ℝ] ℂ
+Ψ : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+hΨ₀ : 0 ∈ Ψ.source
+U₀ U₁ : Set ℂ
+hU₀ : IsOpen U₀
+hU₁ : IsOpen U₁
+hy₀ : y₀ ∈ U₀
+hy₁ : ↑Ψ.toPartialEquiv 0 ∈ U₁
+hDisjoint : Disjoint U₀ U₁
+z : ℂ
+h : y₀ + L z - y₀ = L z
+⊢ (fun x => L.symm (x - y₀)) ((fun z => y₀ + L z) z) = z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_endpoint_source_charts/source/NativePipingEndpointSourceChartsCore.lean:26:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  L (L.symm ?c)
+in the target expression
+  (fun z => y₀ + L z) ((fun x => L.symm (x - y₀)) x) = x
+
+y₀ : ℂ
+L : ℂ ≃L[ℝ] ℂ
+Ψ : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+hΨ₀ : 0 ∈ Ψ.source
+U₀ U₁ : Set ℂ
+hU₀ : IsOpen U₀
+hU₁ : IsOpen U₁
+hy₀ : y₀ ∈ U₀
+hy₁ : ↑Ψ.toPartialEquiv 0 ∈ U₁
+hDisjoint : Disjoint U₀ U₁
+x : ℂ
+⊢ (fun z => y₀ + L z) ((fun x => L.symm (x - y₀)) x) = x
+'Poincare4D.ActualNativePipingEndpointSourceCharts.nativePipingEndpointSourceChartsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
