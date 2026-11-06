@@ -1,0 +1,7 @@
+# Both native corner axes on the same actual clean Whitney pair disk
+
+CX-ACTUAL-NATIVE-WHITNEY-ANCHORED-PAIR-DISK-20261106. Exclusive author /root/actual_whitney_collar_route in `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_pair_disk`.
+
+The original thickened pair chooses the two literal corners using the verified canonical anchor producer I3d63a83aa, at the point of construction. Use those very G₀ and G₁ to choose the widths, middle charts and jets, pasted embedded collar, relative clean immersion and four pure corner disk germs. Retain `OriginalCornerAxisAnchor` on `G₀.chart` and `G₁.chart` at marked indices i and j together with the previous geometry and homotopy. The anchor and the disk share these choices throughout. Retain the whole physical fibers of both literal original arcs at every parameter in [0,1]. The sphere fiber is taken in the entire sphere and the disk fiber in the entire original closed disk. Derive uniqueness from the original double-source avoidance by projecting the actual ordered pair.
+
+Freeze the exact raw anchored collar target and anchored clean disk target and their inline literals before suppliers. Then compile exact Lean proofs with the existing source-bound 240s/8GiB/8M watchdog and owned standard-three/safety closure. This supplies the actual same-chart endpoint sign consumer. The endpoint gauge, signed comparison, prescribed framing, DET and the original theorem are separate outputs. Root owns Git sealing and integration.
