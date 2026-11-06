@@ -1,0 +1,27 @@
+TypeIIHatchMeridian.lean:121:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  stagePlacement ?T ?D ?w (diskFramedBox ?L ?w₀ (?b.1, ↑?b.2, ?y))
+in the target expression
+  ((stagePlacement T D w (diskFramedBox L 1 (u, (starRingEnd ℂ) (collarNormal u) * ζ, 0))).1,
+      (stagePlacement T D w (diskFramedBox L 1 (u, (starRingEnd ℂ) (collarNormal u) * ζ, 0))).2.2) =
+    toPair
+      (stdPath T (D + 1) w
+        (parameterGauge true (parentSign T D w) (diskTwist (u, ⟨(starRingEnd ℂ) (collarNormal u) * ζ, ⋯⟩))))
+
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+L : ℝ
+p : ℝ × ℝ
+u : Real.Angle
+ζ : ℂ
+hζ : ‖ζ‖ ≤ 2
+hp : spanMap p = ↑tubeChart (u, ζ)
+hn : collarNormal u * ((starRingEnd ℂ) (collarNormal u) * ζ) = ζ
+hx : heightLift (fun x => L) p = diskFramedBox L 1 (u, (starRingEnd ℂ) (collarNormal u) * ζ, 0)
+⊢ ((stagePlacement T D w (diskFramedBox L 1 (u, (starRingEnd ℂ) (collarNormal u) * ζ, 0))).1,
+      (stagePlacement T D w (diskFramedBox L 1 (u, (starRingEnd ℂ) (collarNormal u) * ζ, 0))).2.2) =
+    toPair
+      (stdPath T (D + 1) w
+        (parameterGauge true (parentSign T D w) (diskTwist (u, ⟨(starRingEnd ℂ) (collarNormal u) * ζ, ⋯⟩))))
+
+exit=1 killed=None peak_rss_kb=3851328 secs=5 run=008-TypeIIHatchMeridian

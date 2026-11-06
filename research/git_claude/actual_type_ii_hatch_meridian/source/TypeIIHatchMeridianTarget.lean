@@ -14,7 +14,7 @@ Codex root dispatched this task (`integration 9ec36e9ef`, `CL-ACTUAL-TYPE-II-HAT
 1. The ENTIRE original hatch-to-meridian source trace on the actual parent port of `w`, with sign `s_w` of `w`'s own
    parent port:
    - `hatch h = q_h '' B₂`;
-   - `U_h` is isometric with inverse `U_h⁻¹`;
+   - `U_h` is an `Isometry` (root raw review `19b7fe031`, revision 2), with inverse `U_h⁻¹` and the norm law;
    - the exact physical read `sourceRead T D w L (q_h z) = toPair (stdPath T (D + 1) w (P_h z))`;
    - for every depth `j` and every actual `v : Desc T D w j`, the equality of WHOLE source subsets
      `descPiece … j (h, v) = q_h '' {z | P_h z ∈ range (relStd T (D + 1) (j + 1) v.val)}`.
@@ -96,6 +96,7 @@ def originalHatchMeridianTarget : Prop :=
   -- (1) the entire actual source trace
   (∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (L : ℝ) (h : Bool),
     hatch h = hatchMap h '' closedBall (0 : ℂ) 2 ∧
+    Isometry (diskU (parentSign T D w) (hatchAngle h)) ∧
     (∀ z : ℂ, diskUinv (parentSign T D w) (hatchAngle h) (diskU (parentSign T D w) (hatchAngle h) z) = z ∧
       diskU (parentSign T D w) (hatchAngle h) (diskUinv (parentSign T D w) (hatchAngle h) z) = z ∧
       ‖diskU (parentSign T D w) (hatchAngle h) z‖ = ‖z‖) ∧

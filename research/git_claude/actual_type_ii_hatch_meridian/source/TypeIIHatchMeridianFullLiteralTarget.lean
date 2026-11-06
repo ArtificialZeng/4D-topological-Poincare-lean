@@ -7,7 +7,8 @@ import WhiteheadSpanningDiskSlice
 /-!
 # CL-ACTUAL-TYPE-II-HATCH-MERIDIAN: frozen complete full literals (root 9ec36e9ef)
 
-These are the two primary contracts of `TypeIIHatchMeridianTarget`, independently written out. They use NO owned
+These are the two primary contracts of `TypeIIHatchMeridianTarget`, independently written out (revision 2 adds
+`Isometry U`, root raw review `19b7fe031`). They use NO owned
 global definition: `conjIf`, `lowMap`, `highMap`, `hatchMap`, `hatchAngle`, `parentSign`, `diskU`, `diskUinv` and
 `hatchParam` are all expanded inline. Only the specification's own local names (`s_w`, `u_h`, `q_h`, `U_h`, `U_h⁻¹`,
 `P_h` and the one-step `x, v, y, ξ`) are kept as local `let`s, each with its literal value.
@@ -49,6 +50,7 @@ def originalHatchMeridianFullLiteralTarget : Prop :=
       split_ifs <;>
         simp only [Complex.norm_conj, norm_mul, norm_pow, Circle.norm_coe, one_pow, one_mul] <;> exact hz⟩)
     hatch h = q '' closedBall (0 : ℂ) 2 ∧
+    Isometry U ∧
     (∀ z : ℂ, Uinv (U z) = z ∧ U (Uinv z) = z ∧ ‖U z‖ = ‖z‖) ∧
     (∀ z : closedBall (0 : ℂ) 2, sourceRead T D w L (q z) = toPair (stdPath T (D + 1) w (P z))) ∧
     (∀ (j : ℕ) (v : Desc T D w j),

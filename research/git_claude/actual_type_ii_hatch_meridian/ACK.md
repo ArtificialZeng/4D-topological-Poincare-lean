@@ -65,3 +65,27 @@ No field was found invalid, so nothing is weakened. One parse defect was fixed b
 line-leading `-` continued the previous `let` value as binary minus, so that conjunct is parenthesized.
 
 **Request.** Root raw review before Core. Nothing proved is claimed. The original theorem remains INCOMPLETE.
+
+## Revision 2 — root raw review `19b7fe031` (author-read, ACKed)
+
+Root accepted the whole frozen scope except one missing explicit field, and authorized exactly that bounded
+strengthening:
+- `originalHatchMeridianTarget` gains `Isometry (diskU (parentSign T D w) (hatchAngle h)) ∧`, immediately after
+  `hatch h = hatchMap h '' closedBall (0 : ℂ) 2 ∧`;
+- `originalHatchMeridianFullLiteralTarget` gains `Isometry U ∧`, after the same clause.
+
+Every other field is unchanged: the inverse and norm laws, the second primary target and its literal, the actual tree,
+signs and ports, the full phase, and the guarded inverse. The only other edits are the two module docstrings, which
+now mention the revision.
+
+**Receipts.** The revised raw and literal are new numbered attempts, `TypeIIHatchMeridianTarget-002` and
+`TypeIIHatchMeridianFullLiteralTarget-002`, each exit 0 with an empty log. All `-001` source snapshots, receipts and
+logs, and the freeze commit `a5540664c`, are preserved. `TARGET_FREEZE.sha256` now holds the revision-2 hashes,
+`3faeeb1c…` and `014d3847…`.
+
+**Probes.** Probes 019–021 recompiled both revised targets and repeated both raw ↔ literal `Iff.rfl` checks. The
+author's draft Core proves the new field through the subtraction identity and the norm law (`isometry_diskU`), as
+root suggested; it is not a hypothesis. That draft is probe-only (runs 022–024). The official Core still waits for
+root's approval of this revision.
+
+All 24 probe runs so far are archived under `dev/probe-runs/`, failures included.
