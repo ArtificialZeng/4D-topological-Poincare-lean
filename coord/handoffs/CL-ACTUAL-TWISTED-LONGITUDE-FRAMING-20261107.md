@@ -99,3 +99,20 @@ Not claimed:
 - Casson standardness, DET or Poincaré.
 
 The original theorem remains INCOMPLETE. No overlap with Codex's Whitney-piping lane.
+
+## 5. Addendum: pointwise boundary target (after root review `71cfbdf31`)
+
+Root's review warns that a set image must not replace the original point parameters. The second clause of
+`typeIIDiskFramedTarget` is a set equality, so a pointwise companion is frozen before any proof, in the same scope:
+`TypeIIBoundaryPointwiseTarget.lean`, official `-001`, commit `4af8d2c6a`.
+
+```lean
+def typeIIBoundaryPointwiseTarget : Prop :=
+  ∀ {R : ℝ}, 0 < R → R ≤ 2 → ∀ (W L w : ℝ) (u : Real.Angle),
+    boxLift W L (innerCircleMap R u) = diskFramedBox L w (u, ((R : ℝ) : ℂ), 0) ∧
+    boxLift W L (innerCircleMap R u) =
+      twistedBox L w (u, (starRingEnd ℂ) (relativeFrame u) * ((R : ℝ) : ℂ), 0)
+```
+
+Here `innerCircleMap R u = collarMap R (u, 1)` is the ORIGINAL boundary parametrization of the truncated disk. Both
+type II targets await root review before proof.
