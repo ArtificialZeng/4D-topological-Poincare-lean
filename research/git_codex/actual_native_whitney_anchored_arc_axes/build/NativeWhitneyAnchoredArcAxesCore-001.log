@@ -1,0 +1,220 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_arc_axes/source/NativeWhitneyAnchoredArcAxesCore.lean:43:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.symm (↑c.toPartialEquiv (g (Δ t)))
+in the target expression
+  ↑c.symm.toPartialEquiv (↑c.toPartialEquiv (g (Δ t))) = g (Δ t)
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+hAnchor : ActualNativeWhitneyCornerAxisAnchor.OriginalCornerAxisAnchor S g R E i G.chart
+hΔInside : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hΓfiber : ∀ t ∈ Icc 0 1, ∀ (q : CellBoundary 3), S q = S (Γ t) → q = Γ t
+hΔfiber : ∀ t ∈ Icc 0 1, ∀ y ∈ closedBall 0 R, g y = g (Δ t) → y = Δ t
+t : ℝ
+ht : t ∈ Icc 0 1
+hs : seamTime rev t ∈ ball 0 G.radius
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞ := G.chart
+u : E2 := (↑c.toPartialEquiv (g (Δ t))).1
+v : E2 := (↑c.toPartialEquiv (S (Γ t))).2
+s : ℝ := seamTime rev t
+H : WholeWhitneyCollar.Plane → X := originalPairCornerMap S g Γ Δ rev c
+hTime : seamTime rev s = t
+hSBase : H (s, 0) = S (Γ t)
+hGBase : H (0, s) = g (Δ t)
+hZero : 0 ∈ ball 0 G.radius
+hSSrc : S (Γ t) ∈ c.source
+hGSrc : g (Δ t) ∈ c.source
+hDinside : Δ t ∈ closedBall 0 R
+hGRead : ↑c.toPartialEquiv (g (Δ t)) = (u, 0)
+hSRead : ↑c.toPartialEquiv (S (Γ t)) = (0, v)
+huT : (u, 0) ∈ c.target
+hvT : (0, v) ∈ c.target
+⊢ ↑c.symm.toPartialEquiv (↑c.toPartialEquiv (g (Δ t))) = g (Δ t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_arc_axes/source/NativeWhitneyAnchoredArcAxesCore.lean:44:56: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c.symm (↑c.toPartialEquiv (S (Γ t)))
+in the target expression
+  ↑c.symm.toPartialEquiv (↑c.toPartialEquiv (S (Γ t))) = S (Γ t)
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+hAnchor : ActualNativeWhitneyCornerAxisAnchor.OriginalCornerAxisAnchor S g R E i G.chart
+hΔInside : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hΓfiber : ∀ t ∈ Icc 0 1, ∀ (q : CellBoundary 3), S q = S (Γ t) → q = Γ t
+hΔfiber : ∀ t ∈ Icc 0 1, ∀ y ∈ closedBall 0 R, g y = g (Δ t) → y = Δ t
+t : ℝ
+ht : t ∈ Icc 0 1
+hs : seamTime rev t ∈ ball 0 G.radius
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞ := G.chart
+u : E2 := (↑c.toPartialEquiv (g (Δ t))).1
+v : E2 := (↑c.toPartialEquiv (S (Γ t))).2
+s : ℝ := seamTime rev t
+H : WholeWhitneyCollar.Plane → X := originalPairCornerMap S g Γ Δ rev c
+hTime : seamTime rev s = t
+hSBase : H (s, 0) = S (Γ t)
+hGBase : H (0, s) = g (Δ t)
+hZero : 0 ∈ ball 0 G.radius
+hSSrc : S (Γ t) ∈ c.source
+hGSrc : g (Δ t) ∈ c.source
+hDinside : Δ t ∈ closedBall 0 R
+hGRead : ↑c.toPartialEquiv (g (Δ t)) = (u, 0)
+hSRead : ↑c.toPartialEquiv (S (Γ t)) = (0, v)
+huT : (u, 0) ∈ c.target
+hvT : (0, v) ∈ c.target
+hGInv : ↑c.symm.toPartialEquiv (u, 0) = g (Δ t)
+⊢ ↑c.symm.toPartialEquiv (↑c.toPartialEquiv (S (Γ t))) = S (Γ t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_arc_axes/source/NativeWhitneyAnchoredArcAxesCore.lean:61:53: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑κ.toPartialEquiv (↑κ.symm (↑κ.toPartialEquiv p + v))
+in the target expression
+  ↑κ.toPartialEquiv (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)) = ↑κ.toPartialEquiv p + v
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+Γ : ℝ → CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+hΔInside : ∀ t ∈ Icc 0 1, Δ t ∈ ball 0 R
+hΓfiber : ∀ t ∈ Icc 0 1, ∀ (q : CellBoundary 3), S q = S (Γ t) → q = Γ t
+hΔfiber : ∀ t ∈ Icc 0 1, ∀ y ∈ closedBall 0 R, g y = g (Δ t) → y = Δ t
+t : ℝ
+ht : t ∈ Icc 0 1
+hs : seamTime rev t ∈ ball 0 G.radius
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞ := G.chart
+u : E2 := (↑c.toPartialEquiv (g (Δ t))).1
+v : E2 := (↑c.toPartialEquiv (S (Γ t))).2
+s : ℝ := seamTime rev t
+H : WholeWhitneyCollar.Plane → X := originalPairCornerMap S g Γ Δ rev c
+hTime : seamTime rev s = t
+hSBase : H (s, 0) = S (Γ t)
+hGBase : H (0, s) = g (Δ t)
+hZero : 0 ∈ ball 0 G.radius
+hSSrc : S (Γ t) ∈ c.source
+hGSrc : g (Δ t) ∈ c.source
+hDinside : Δ t ∈ closedBall 0 R
+hGRead : ↑c.toPartialEquiv (g (Δ t)) = (u, 0)
+hSRead : ↑c.toPartialEquiv (S (Γ t)) = (0, v)
+huT : (u, 0) ∈ c.target
+hvT : (0, v) ∈ c.target
+hGInv : ↑c.symm.toPartialEquiv (u, 0) = g (Δ t)
+hSInv : ↑c.symm.toPartialEquiv (0, v) = S (Γ t)
+_c₀ : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞
+r : ℝ
+_hSrc : S (↑(E i)).1 ∈ G.chart.source
+_hCenter : ↑G.chart.toPartialEquiv (S (↑(E i)).1) = 0
+_hSubS : G.chart.source ⊆ _c₀.source
+_hSubT : G.chart.target ⊆ _c₀.target
+_hSame : ↑G.chart.toPartialEquiv = ↑_c₀.toPartialEquiv
+_hSameInv : ↑G.chart.symm.toPartialEquiv = ↑_c₀.symm.toPartialEquiv
+_hr : 0 < r
+hTarget : G.chart.target = ball 0 r ×ˢ ball 0 r
+hDisk :
+  ∀ u ∈ ball 0 r,
+    ↑(↑(E i)).2 + sphereComplexCoordinates u ∈ closedBall 0 R ∧
+      g (↑(↑(E i)).2 + sphereComplexCoordinates u) ∈ G.chart.source ∧
+        ↑G.chart.toPartialEquiv (g (↑(↑(E i)).2 + sphereComplexCoordinates u)) = (u, 0) ∧
+          (u, 0) ∈ G.chart.target ∧ ↑G.chart.symm.toPartialEquiv (u, 0) = g (↑(↑(E i)).2 + sphereComplexCoordinates u)
+hSphere :
+  ∀ v ∈ ball 0 r,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1 + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                  (↑(E i)).1 +
+                v)) ∈
+          G.chart.source ∧
+        ↑G.chart.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))) =
+            (0, v) ∧
+          (0, v) ∈ G.chart.target ∧
+            ↑G.chart.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))
+right✝ :
+  ↑G.chart.symm.toPartialEquiv 0 = S (↑(E i)).1 ∧
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+          (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1) =
+        (↑(E i)).1 ∧
+      ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1 ∈
+          (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).target ∧
+        (∀ (w : E2),
+            (mfderiv% ↑G.chart.symm.toPartialEquiv 0) (w, 0) = (mfderiv% g ↑(↑(E i)).2) (sphereComplexCoordinates w)) ∧
+          ∀ (w : E2),
+            (mfderiv% ↑G.chart.symm.toPartialEquiv 0) (0, w) =
+              (mfderiv% S (↑(E i)).1)
+                ((mfderiv%
+                      ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                    (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1))
+                  w)
+hu : u ∈ ball 0 r
+hv : v ∈ ball 0 r
+hGActual : Δ t = y + sphereComplexCoordinates u
+hκt : ↑κ.toPartialEquiv p + v ∈ κ.target
+hSActual : Γ t = ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)
+hκs : Γ t ∈ κ.source
+⊢ ↑κ.toPartialEquiv (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)) = ↑κ.toPartialEquiv p + v
+'Poincare4D.ActualNativeWhitneyAnchoredArcAxes.nativeWhitneySelectedAnchoredArcAxesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyAnchoredArcAxes.nativeWhitneyOriginalAnchoredArcAxesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
