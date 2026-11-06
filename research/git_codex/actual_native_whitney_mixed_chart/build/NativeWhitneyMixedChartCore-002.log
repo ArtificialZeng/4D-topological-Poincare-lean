@@ -1,0 +1,343 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:41:24: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+h : S p = g y
+hint : JFour.IsInteriorPoint (S p)
+hMixed : NativeMixedSurjectiveOn g S {(y, p)}
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+q : X := S p
+e : PartialDiffeomorph JFour (𝓡 4) X (EuclideanSpace ℝ (Fin 4)) ∞ :=
+  DifferentialGeometry.Manifold.interiorChart JFour ∞ q
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+shift : E2 → E2 := fun v => ↑κ.toPartialEquiv p + v
+b : E2 → CellBoundary 3 := ↑κ.symm.toPartialEquiv ∘ shift
+U : Set E2 := shift ⁻¹' κ.target
+hκp : p ∈ κ.source
+hκt : ↑κ.toPartialEquiv p ∈ κ.target
+he : q ∈ e.source
+ha0 : a 0 = y
+⊢ ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) = p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:100:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?f ∘SL ContinuousLinearMap.id ?m.1720 ?m.1725
+in the target expression
+  mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2 = ↑K
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+h : S p = g y
+hint : JFour.IsInteriorPoint (S p)
+hMixed : NativeMixedSurjectiveOn g S {(y, p)}
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+q : X := S p
+e : PartialDiffeomorph JFour (𝓡 4) X (EuclideanSpace ℝ (Fin 4)) ∞ :=
+  DifferentialGeometry.Manifold.interiorChart JFour ∞ q
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+shift : E2 → E2 := fun v => ↑κ.toPartialEquiv p + v
+b : E2 → CellBoundary 3 := ↑κ.symm.toPartialEquiv ∘ shift
+U : Set E2 := shift ⁻¹' κ.target
+hκp : p ∈ κ.source
+hκt : ↑κ.toPartialEquiv p ∈ κ.target
+he : q ∈ e.source
+ha0 : a 0 = y
+hb0 : b 0 = p
+hshift0 : shift 0 = ↑κ.toPartialEquiv p
+hU : IsOpen U
+hU0 : 0 ∈ U
+haS : ContMDiff 𝓘(ℝ, E2) IPlane ∞ a
+hShift : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ shift
+hbS : ContMDiffOn 𝓘(ℝ, E2) SphereModel ∞ b U
+hga : ContMDiff 𝓘(ℝ, E2) JFour ∞ (g ∘ a)
+hSb : ContMDiffOn 𝓘(ℝ, E2) JFour ∞ (S ∘ b) U
+Ua : Set E2 := g ∘ a ⁻¹' e.source
+Ub : Set E2 := U ∩ S ∘ b ⁻¹' e.source
+hUa : IsOpen Ua
+hUb : IsOpen Ub
+hUa0 : 0 ∈ Ua
+hUb0 : 0 ∈ Ub
+A : E2 → Z := ↑e.toPartialEquiv ∘ g ∘ a
+B : E2 → Z := ↑e.toPartialEquiv ∘ S ∘ b
+V : Set W := Ua ×ˢ Ub
+F : W → Z := fun z => A z.1 + B z.2 - ↑e.toPartialEquiv q
+hA : ContDiffOn ℝ ∞ A Ua
+hB : ContDiffOn ℝ ∞ B Ub
+hV : IsOpen V
+hV0 : 0 ∈ V
+hF : ContDiffOn ℝ ∞ F V
+D : TangentSpace JFour q ≃L[ℝ] TangentSpace (𝓡 4) (↑e.toPartialEquiv q)
+hD : ↑D = mfderiv% ↑e.toPartialEquiv q
+K :
+  TangentSpace (𝓡 2) (↑κ.toPartialEquiv p) ≃L[ℝ] TangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p))
+hK : ↑K = mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)
+Dg : ℂ →L[ℝ] Z := mfderiv% g y
+DS : E2 →L[ℝ] Z := mfderiv% S p
+hDa : mfderiv% a 0 = ↑Q
+hDshift : mfderiv% shift 0 = ContinuousLinearMap.id ℝ E2
+hκd : MDiffAt ↑κ.symm.toPartialEquiv (shift 0)
+⊢ mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2 = ↑K
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ContinuousLinearMap.id ℝ E2
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, E2) 0) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) 0)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) 0).toAddCommMonoid (TangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+      (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p)).toAddCommMonoid (instModuleTangentSpace 𝓘(ℝ, E2) 0)
+      (instModuleTangentSpace 𝓘(ℝ, E2) (↑κ.toPartialEquiv p))
+  in the application
+    mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p) ∘SL ContinuousLinearMap.id ℝ E2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:117:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  a 0
+in the target expression
+  mfderiv% ↑e.toPartialEquiv ((g ∘ a) 0) ∘SL Dg ∘SL ↑Q = ↑D ∘SL Dg ∘SL ↑Q
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+h : S p = g y
+hint : JFour.IsInteriorPoint (S p)
+hMixed : NativeMixedSurjectiveOn g S {(y, p)}
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+q : X := S p
+e : PartialDiffeomorph JFour (𝓡 4) X (EuclideanSpace ℝ (Fin 4)) ∞ :=
+  DifferentialGeometry.Manifold.interiorChart JFour ∞ q
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+shift : E2 → E2 := fun v => ↑κ.toPartialEquiv p + v
+b : E2 → CellBoundary 3 := ↑κ.symm.toPartialEquiv ∘ shift
+U : Set E2 := shift ⁻¹' κ.target
+hκp : p ∈ κ.source
+hκt : ↑κ.toPartialEquiv p ∈ κ.target
+he : q ∈ e.source
+ha0 : a 0 = y
+hb0 : b 0 = p
+hshift0 : shift 0 = ↑κ.toPartialEquiv p
+hU : IsOpen U
+hU0 : 0 ∈ U
+haS : ContMDiff 𝓘(ℝ, E2) IPlane ∞ a
+hShift : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ shift
+hbS : ContMDiffOn 𝓘(ℝ, E2) SphereModel ∞ b U
+hga : ContMDiff 𝓘(ℝ, E2) JFour ∞ (g ∘ a)
+hSb : ContMDiffOn 𝓘(ℝ, E2) JFour ∞ (S ∘ b) U
+Ua : Set E2 := g ∘ a ⁻¹' e.source
+Ub : Set E2 := U ∩ S ∘ b ⁻¹' e.source
+hUa : IsOpen Ua
+hUb : IsOpen Ub
+hUa0 : 0 ∈ Ua
+hUb0 : 0 ∈ Ub
+A : E2 → Z := ↑e.toPartialEquiv ∘ g ∘ a
+B : E2 → Z := ↑e.toPartialEquiv ∘ S ∘ b
+V : Set W := Ua ×ˢ Ub
+F : W → Z := fun z => A z.1 + B z.2 - ↑e.toPartialEquiv q
+hA : ContDiffOn ℝ ∞ A Ua
+hB : ContDiffOn ℝ ∞ B Ub
+hV : IsOpen V
+hV0 : 0 ∈ V
+hF : ContDiffOn ℝ ∞ F V
+D : TangentSpace JFour q ≃L[ℝ] TangentSpace (𝓡 4) (↑e.toPartialEquiv q)
+hD : ↑D = mfderiv% ↑e.toPartialEquiv q
+K :
+  TangentSpace (𝓡 2) (↑κ.toPartialEquiv p) ≃L[ℝ] TangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p))
+hK : ↑K = mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)
+Dg : ℂ →L[ℝ] Z := mfderiv% g y
+DS : E2 →L[ℝ] Z := mfderiv% S p
+hDa : mfderiv% a 0 = ↑Q
+hDshift : mfderiv% shift 0 = ContinuousLinearMap.id ℝ E2
+hDb : mfderiv% b 0 = ↑K
+hDga : mfderiv% (g ∘ a) 0 = Dg ∘SL ↑Q
+hbD : MDiffAt b 0
+hDSb : mfderiv% (S ∘ b) 0 = DS ∘SL ↑K
+hed : MDiffAt ↑e.toPartialEquiv ((g ∘ a) 0)
+hNorm :
+  (have this := mfderiv% A 0;
+    this) =
+    fderiv ℝ A 0
+⊢ mfderiv% ↑e.toPartialEquiv ((g ∘ a) 0) ∘SL Dg ∘SL ↑Q = ↑D ∘SL Dg ∘SL ↑Q
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    Dg ∘SL ↑Q
+  has type
+    @ContinuousLinearMap ℝ ℝ Real.semiring Real.semiring (RingHom.id ℝ) E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid Z (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 4) → (fun x => ℝ) i)).toAddCommMonoid
+      (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i)) (WithLp.instModule 2 ℝ ((i : Fin 4) → (fun x => ℝ) i))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace 𝓘(ℝ, E2) 0) (instTopologicalSpaceTangentSpace 𝓘(ℝ, E2) 0)
+      (instAddCommGroupTangentSpace 𝓘(ℝ, E2) 0).toAddCommMonoid (TangentSpace JFour ((g ∘ a) 0))
+      (instTopologicalSpaceTangentSpace JFour ((g ∘ a) 0))
+      (instAddCommGroupTangentSpace JFour ((g ∘ a) 0)).toAddCommMonoid (instModuleTangentSpace 𝓘(ℝ, E2) 0)
+      (instModuleTangentSpace JFour ((g ∘ a) 0))
+  in the application
+    mfderiv% ↑e.toPartialEquiv ((g ∘ a) 0) ∘SL Dg ∘SL ↑Q
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:127:33: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  b 0
+in the target expression
+  mfderiv% ↑e.toPartialEquiv ((S ∘ b) 0) ∘SL DS ∘SL ↑K = ↑D ∘SL DS ∘SL ↑K
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+p : CellBoundary 3
+y : ℂ
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff IPlane JFour ∞ g
+h : S p = g y
+hint : JFour.IsInteriorPoint (S p)
+hMixed : NativeMixedSurjectiveOn g S {(y, p)}
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+q : X := S p
+e : PartialDiffeomorph JFour (𝓡 4) X (EuclideanSpace ℝ (Fin 4)) ∞ :=
+  DifferentialGeometry.Manifold.interiorChart JFour ∞ q
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+shift : E2 → E2 := fun v => ↑κ.toPartialEquiv p + v
+b : E2 → CellBoundary 3 := ↑κ.symm.toPartialEquiv ∘ shift
+U : Set E2 := shift ⁻¹' κ.target
+hκp : p ∈ κ.source
+hκt : ↑κ.toPartialEquiv p ∈ κ.target
+he : q ∈ e.source
+ha0 : a 0 = y
+hb0 : b 0 = p
+hshift0 : shift 0 = ↑κ.toPartialEquiv p
+hU : IsOpen U
+hU0 : 0 ∈ U
+haS : ContMDiff 𝓘(ℝ, E2) IPlane ∞ a
+hShift : ContMDiff 𝓘(ℝ, E2) 𝓘(ℝ, E2) ∞ shift
+hbS : ContMDiffOn 𝓘(ℝ, E2) SphereModel ∞ b U
+hga : ContMDiff 𝓘(ℝ, E2) JFour ∞ (g ∘ a)
+hSb : ContMDiffOn 𝓘(ℝ, E2) JFour ∞ (S ∘ b) U
+Ua : Set E2 := g ∘ a ⁻¹' e.source
+Ub : Set E2 := U ∩ S ∘ b ⁻¹' e.source
+hUa : IsOpen Ua
+hUb : IsOpen Ub
+hUa0 : 0 ∈ Ua
+hUb0 : 0 ∈ Ub
+A : E2 → Z := ↑e.toPartialEquiv ∘ g ∘ a
+B : E2 → Z := ↑e.toPartialEquiv ∘ S ∘ b
+V : Set W := Ua ×ˢ Ub
+F : W → Z := fun z => A z.1 + B z.2 - ↑e.toPartialEquiv q
+hA : ContDiffOn ℝ ∞ A Ua
+hB : ContDiffOn ℝ ∞ B Ub
+hV : IsOpen V
+hV0 : 0 ∈ V
+hF : ContDiffOn ℝ ∞ F V
+D : TangentSpace JFour q ≃L[ℝ] TangentSpace (𝓡 4) (↑e.toPartialEquiv q)
+hD : ↑D = mfderiv% ↑e.toPartialEquiv q
+K :
+  TangentSpace (𝓡 2) (↑κ.toPartialEquiv p) ≃L[ℝ] TangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p))
+hK : ↑K = mfderiv% ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)
+Dg : ℂ →L[ℝ] Z := mfderiv% g y
+DS : E2 →L[ℝ] Z := mfderiv% S p
+hDa : mfderiv% a 0 = ↑Q
+hDshift : mfderiv% shift 0 = ContinuousLinearMap.id ℝ E2
+hDb : mfderiv% b 0 = ↑K
+hDga : mfderiv% (g ∘ a) 0 = Dg ∘SL ↑Q
+hbD : MDiffAt b 0
+hDSb : mfderiv% (S ∘ b) 0 = DS ∘SL ↑K
+hDA : fderiv ℝ A 0 = ↑D ∘SL Dg ∘SL ↑Q
+hed : MDiffAt ↑e.toPartialEquiv ((S ∘ b) 0)
+hNorm :
+  (have this := mfderiv% B 0;
+    this) =
+    fderiv ℝ B 0
+⊢ mfderiv% ↑e.toPartialEquiv ((S ∘ b) 0) ∘SL DS ∘SL ↑K = ↑D ∘SL DS ∘SL ↑K
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    ↑K
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace (𝓡 2) (↑κ.toPartialEquiv p)) (instTopologicalSpaceTangentSpace (𝓡 2) (↑κ.toPartialEquiv p))
+      (instAddCommGroupTangentSpace (𝓡 2) (↑κ.toPartialEquiv p)).toAddCommMonoid
+      (TangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)))
+      (instTopologicalSpaceTangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)))
+      (instAddCommGroupTangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p))).toAddCommMonoid
+      (instModuleTangentSpace (𝓡 2) (↑κ.toPartialEquiv p))
+      (instModuleTangentSpace SphereModel (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p)))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Real.semiring (RingHom.id ℝ)
+      (TangentSpace (𝓡 2) (↑κ.toPartialEquiv p)) (instTopologicalSpaceTangentSpace (𝓡 2) (↑κ.toPartialEquiv p))
+      (instAddCommGroupTangentSpace (𝓡 2) (↑κ.toPartialEquiv p)).toAddCommMonoid E2 (PiLp.topologicalSpace 2 fun x => ℝ)
+      (WithLp.instAddCommGroup 2 ((i : Fin 2) → (fun x => ℝ) i)).toAddCommMonoid
+      (instModuleTangentSpace (𝓡 2) (↑κ.toPartialEquiv p)) (WithLp.instModule 2 ℝ ((i : Fin 2) → (fun x => ℝ) i))
+  in the application
+    DS ∘SL ↑K
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:172:34: error: invalid `▸` notation, expected result type of cast is 
+  q ∈ ↑e.toOpenPartialHomeomorph.symm.symm ⁻¹' P.symm.toOpenPartialHomeomorph.source
+however, the equality 
+  hP0
+of type 
+  ↑P.toPartialEquiv 0 = ↑e.toPartialEquiv q
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:188:42: error: invalid `▸` notation, expected result type of cast is 
+  g (a u) ∈ ↑e.toOpenPartialHomeomorph.symm.symm ⁻¹' P.symm.toOpenPartialHomeomorph.source
+however, the equality 
+  hPu
+of type 
+  ↑P.toPartialEquiv (u, 0) = ↑e.toPartialEquiv (g (a u))
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:198:44: error: invalid `▸` notation, expected result type of cast is 
+  S (b v) ∈ ↑e.toOpenPartialHomeomorph.symm.symm ⁻¹' P.symm.toOpenPartialHomeomorph.source
+however, the equality 
+  hPv
+of type 
+  ↑P.toPartialEquiv (0, v) = ↑e.toPartialEquiv (S (b v))
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_mixed_chart/source/NativeWhitneyMixedChartCore.lean:41:79: warning: This simp argument is unused:
+  κ.left_inv hκp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [b, Function.comp_apply, shift, add_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'Poincare4D.ActualNativeWhitneyMixedChart.nativeWhitneyMixedChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
