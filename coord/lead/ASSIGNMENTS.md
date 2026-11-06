@@ -1,3 +1,21 @@
+# CURRENT original Whitney edge seam suppliers and original pair assembly
+
+Observation 2026-11-06T06:44:12.795382+00:00.
+
+- C9f8ccee4b / I2a3dc714f / Vc8ef1174, ALL6/std3/closure35329, 4 final zero-warning modules. On either original corner and either side, compact actual overlap produces a uniform open tube read, exact original inverse source, positive scale and nonzero smooth inward normal.
+- C089ed4763 / I906bd1b95 / V36d943c8, ALL31/std3/closure36691, 4 final zero-warning modules. The actual five-strip construction supplies a smooth regular interior edge on one positive width, with the exact original axis and both old endpoint maps on open overlaps.
+
+- CX-ACTUAL-NATIVE-WHITNEY-CORNER-EDGE-EQON-20261106 (/root/retained_whitney_lens_filling), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Supply the four literal whole-corner/edge open EqOn facts and long thin actual corner pullback strips on a caller compact interval.
+- CX-ACTUAL-NATIVE-WHITNEY-COLLAR-TO-IMMERSION-20261106 (/root/review_full_whitney_thickenings), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Use the actual compatible embedded collar and SAME interior filling to prove a full native interior immersion, retaining all original boundary reads and relative homotopy.
+- CX-ACTUAL-NATIVE-WHITNEY-NULL-CIRCLE-IMMERSION-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 27926). Use the SAME original null circle and exact half traces to produce the continuous fill, native interior replacement and literal relative immersed lens from the supplied actual collar.
+- CX-ACTUAL-NATIVE-WHITNEY-ORIGINAL-PAIR-COLLAR-20261106 (/root/actual_whitney_collar_route), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. For one genuine matched pair from the retained thickened geometry, choose all times and widths, supply both completed edges, and obtain the embedded whole collar with original parameters and marked endpoints.
+
+Complete the same original pair collar. Choose eta from both actual corner radii, construct the same middle rooms and tubes, apply the same-chart positive-scale derivative reads four times, and supply the actual two completed edges using one common thinner width. Use the exact open overlap identities at both ends to paste and derive the embedded whole collar. Use retained e and exact half-parameter nullity to fill the SAME lens, then insert the collar and obtain the relative native interior immersion. Prescribed framing zero, embedded disk/DET, infinite Casson, actual handle cancellation, SAME-W proper product and the original theorem remain open in Lean.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/original-whitney-edge-20261106T064412Z.json.
+
+---
+
 # Active 2026-11-05T18:36:01.008900+00:00
 
 Root: CX-ORIGINAL-EXPANDED-SPHERE-LEDGER-APPLICATION-20261106 exclusive actual_original_expanded_sphere_ledger_application. Belt: actual_masked_residual_native_signs actual Constancy001 compile. Common: independent expanded sphere ledger source review. Handle: independent native chart dictionary/nonsingularity source review. Three completed packets released, exact evidence in CURRENT/observation. Old external queues held.
