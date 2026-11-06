@@ -1,0 +1,20 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_complete_edge_strip/source/NativeWhitneyCompleteEdgeStripCore.lean:80:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  fderiv ℝ (fun x => (γ x.1, (Prod.snd • N ∘ Prod.fst) x)) (v, 0)
+in the target expression
+  ((fderiv ℝ (fun p => (γ p.1, p.2 • N p.1)) (v, 0)) (0, 1)).2 = N v
+
+γ N : ℝ → ℂ
+v : ℝ
+hγ : DifferentiableAt ℝ γ v
+hN : DifferentiableAt ℝ N v
+h :
+  HasFDerivAt (Prod.snd • N ∘ Prod.fst)
+    ((v, 0).2 • fderiv ℝ N v ∘SL ContinuousLinearMap.fst ℝ ℝ ℝ +
+      (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight ((N ∘ Prod.fst) (v, 0)))
+    (v, 0)
+hγ' : HasFDerivAt (fun p => γ p.1) (fderiv ℝ γ v ∘SL ContinuousLinearMap.fst ℝ ℝ ℝ) (v, 0)
+⊢ ((fderiv ℝ (fun p => (γ p.1, p.2 • N p.1)) (v, 0)) (0, 1)).2 = N v
+'Poincare4D.ActualNativeWhitneyCompleteEdgeStrip.nativeWhitneyCompleteEdgeStripTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
