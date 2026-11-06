@@ -1,0 +1,14 @@
+import NativeWhitneyPipingSphereSafeWindowCore
+import NativeWhitneyPipingSphereSafeWindowLiteral
+
+set_option autoImplicit false
+namespace Poincare4D.ActualNativeWhitneyPipingSphereSafeWindow
+
+theorem nativeWhitneyPipingSphereSafeAmbientWindow_literal :
+    nativeWhitneyPipingSphereSafeAmbientWindowLiteralTarget :=
+  nativeWhitneyPipingSphereSafeAmbientWindow_contract_iff.mp
+    nativeWhitneyPipingSphereSafeAmbientWindowTarget_holds
+
+end Poincare4D.ActualNativeWhitneyPipingSphereSafeWindow
+
+#print axioms Poincare4D.ActualNativeWhitneyPipingSphereSafeWindow.nativeWhitneyPipingSphereSafeAmbientWindow_literal
