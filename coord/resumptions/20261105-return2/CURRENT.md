@@ -1,5 +1,28 @@
 # CURRENT actual original Whitney collar and immersed lens verified; relative cleanup and framing geometry
 
+Observation 2026-11-06T07:25:35.976949+00:00.
+
+- Cca5edf681 / I44bc492a4 / V38975cad, ALL24/std3/closure30382, 4 final zero-warning modules. All four literal physical corner/edge overlap identities and true smooth full-rank uniform pullback around any original compact positive-time interval.
+- C886984e20 / I0d4635812 / Vea5ba7f8, ALL7/std3/closure50349, 4 final zero-warning modules. Actual compatible embedded collar and SAME interior filling produce rank two on the entire original lens with literal edges and all-time interior fixed-frontier homotopy.
+- C2c896857c / I4917a159b / V25249af1, ALL11/std3/closure51365, 4 final zero-warning modules. Exact same native interior relative self-transversality in a compactly supported unprotected lens interior with fixed embedded collar and finite actual pairs, transported by actual open inclusion derivative.
+- Cc9a0c1fa2 / I324dcffa6 / V6b742ea2, ALL7/std3/closure51810, 4 final zero-warning modules. Relative self-triple removal and whole-frontier-versus-lens boundary cleanliness with the actual isolated ambient double-point packet; both source feet interior and the exact same compact collar protected.
+- Cb3cb44898 / I9e5bbc883 / Vacbb0511, ALL43/std3/closure51973, 6 final zero-warning modules. Genuine original same-pair embedded whole Whitney collar from both actual thickened corners and true middle charts, four exact physical overlaps, literal Γ/Δ/e and the two old corner chart germs.
+- C732db3bc7 / Iba611f643 / V83382acf, ALL7/std3/closure53639, 5 final zero-warning modules. Original same Whitney pair now supplies actual rank-two native interior immersion on the complete lens, unchanged endpoints, old corner and exact real-interval and half-circle reads, retained original continuous/interior fills and all-time fixed-frontier interior homotopy.
+- Cfb50f3362 / I8599dd954 / V810593a3, ALL22/std3/closure36692, 4 final zero-warning modules. Strengthen actual complete edge to retain true original tube membership, whole-sheet incidence and actual nonzero normal jet on the entire central band of the SAME selected map.
+- C5085c4af8 / Ifd344e33f / Ve9e3ef92, ALL7/std3/closure34698, 4 final zero-warning modules. From actual tube/derivative inputs prove actual tangent intersection line, rank-one actual sheet quotient image, and exact nonzero quarter-turn class.
+- C74a1a451e / I955ac1631 / V72632474, ALL5/std3/closure51012, 4 final zero-warning modules. Same actual clean disk and retained source comparison supply a smooth free normal frame, literal vertical jet and uniform native local diffeomorphism thickening.
+
+- CX-ACTUAL-NATIVE-WHITNEY-EDGE-NORMAL-COLUMNS-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 40807). Convert the actual real inward derivative on the same central band to native derivative columns, then identify actual sheet line and nonzero quarter-turn class at each axis point.
+- CX-ACTUAL-NATIVE-WHITNEY-ORIGINAL-PAIR-CLEAN-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 40554). Compose actual original pair immersion and original-disk protected self-transversality and cleanup, keeping literal original parameters, fixed collar and interior homotopy.
+
+Use the verified SAME-original pair immersion and verified protected self-transverse and boundary-clean disk suppliers for the literal same original pair. The current exact original pair cleanup must preserve Γ/Δ/e/χ, interior filling, both corners, K and all-time relative interior homotopy. Root next uses actual OriginalPairCornerData, both native middle charts, and the audited CompleteEdgeJet to produce strengthened original P/Q and retain central jets plus four exact EqOn. Paste those actual same Γ/Δ/e/charts into one H/V, retaining literal open edge overlap equalities in addition to old corner equalities. For prescribed framing, retain the exact open middle edge identifications and both columns of the actual native derivative on the chosen final collar, not just boundary values. Compose the central normal read with actual sheet quotient geometry and the same free thickening baseline. Complete the prescribed normal boundary section, evaluate its relative obstruction and carry the original geometric move. Prescribed framing zero, embedded Whitney/DET, infinite Casson, actual handle cancellation, same-W proper product and full formalization remain unfinished.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/original-whitney-collar-immersion-20261106T072535Z.json.
+
+---
+
+# CURRENT actual original Whitney collar and immersed lens verified; relative cleanup and framing geometry
+
 Observation 2026-11-06T07:20:23.619986+00:00.
 
 - Cca5edf681 / I44bc492a4 / V38975cad, ALL24/std3/closure30382, 4 final zero-warning modules. All four literal physical corner/edge overlap identities and true smooth full-rank uniform pullback around any original compact positive-time interval.
