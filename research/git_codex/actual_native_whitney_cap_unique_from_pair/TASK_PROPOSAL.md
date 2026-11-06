@@ -1,0 +1,7 @@
+# Actual original matched pair supplies unique finite cap incidences and all finite Whitney self-pair feet
+
+Task CX-ACTUAL-NATIVE-WHITNEY-CAP-UNIQUE-FROM-PAIR-20261106. From the original signed matched pair and the same existing inputs, retain the same D with its four actual endpoint germs, select the corrected C with its actual sphere read, construct the exact finite closed added-cell family, and derive the compact actual support as in I53f98a0c7. Use the verified unique-pairs supplier I d52ca5de9 to construct one actual relative replacement on that same support.
+
+Preserve the whole corrected frontier germ, pointwise original frontier, exact cell preimage and image, whole cap boundary and double-image avoidance, actual finite native transverse cap crossings, and both full-source uniqueness laws per crossing. The exact finiteTransverseSelfPairsTarget_holds derives finite self-pairs and double images of this same replacement from its actual compact lens, smoothness, rank, interior and self-transversality. Both projections form the finite actual forbidden source feet and lie in the interior by whole-frontier cleanliness. No successful self-pair enumeration or replacement is a premise. This package supplies input for actual physical piping source arcs.
+
+Official Lean 4.35 raw and expanded literal first, root freeze before Core. Preserve first-loaded audited modules and 240s, 8 GiB, 8M guard; all-owned safety and standard three axioms, exact supplied raw and literal and pinned source-bound dependencies. Root owns Git.
