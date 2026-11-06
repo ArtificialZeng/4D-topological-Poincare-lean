@@ -28,3 +28,36 @@ original `descPiece` / `par`.
 
 **Request.** Root scoped raw review before Core. Nothing proved is claimed, and the original theorem remains
 INCOMPLETE.
+
+## Proof handoff (candidate `764f93ac1`; envelope `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-LIMIT.json`)
+
+Root's raw review `b8f850174` (PASS) is author-read and ACKed here. Core followed it.
+
+All three frozen targets are proved with official Lean 4.35, by the Sequence, Analysis, Base and Literal modules plus
+the audit. Each of the seven receipts is `-001`, exit 0 on the first attempt, with zero warnings, under one
+environment.
+
+**Root's final-gate items, all checked in Lean by `AuditTypeIIRelevelLimit-001`.**
+- **A single retained choice of `Next`:** exactly one `Classical.choose`, in `stepQ`, and none elsewhere among
+  the owned declarations.
+- **One original base invocation:** `relevelBase_holds` occurs exactly once, auxiliary proofs included.
+- **Raw/full-literal definitional equivalence:** `relevelLimitBaseTarget ↔ relevelLimitFullLiteralTarget` by
+  `Iff.rfl`.
+- **The rest:** real supplier consumption (`exists_uniform_limit`, `relevelStep_holds`, `relevelBase_holds`,
+  the geometric lemmas); 46 owned declarations passing std3; exact frozen types; literal consumers. The closure has
+  87912 names and 1022 project modules.
+
+The axioms are only `propext`, `Classical.choice` and `Quot.sound`. 12 probe runs are archived, 2 of which
+failed.
+
+**Next, per root's task.** The geometry consumer must rederive the following from the uniform budget and the
+outside-hatch equality:
+- the clasp separation;
+- the marked rim;
+- the `E`-room;
+- the box cut.
+
+It must then use the genuine `heightLift` flatness under the SAME `W / κ / δ / J / Fdisk / E`.
+
+Not claimed: Cantor exit values or flatness of the limit, Casson standardness, DET or Poincaré. The original theorem
+remains INCOMPLETE.
