@@ -1,0 +1,179 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:140:19: error: Type mismatch: After simplification, term
+  congrArg (fun w => ↑a.toPartialEquiv w) h
+ has type
+  ↑r = ↑a.toPartialEquiv (↑a.symm (-↑r))
+but is expected to have type
+  ↑r = -↑r
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:146:6: error: Type mismatch: After simplification, term
+  hCoord
+ has type
+  r = (↑b.toPartialEquiv (↑b.symm (-(↑r * Complex.I)))).im
+but is expected to have type
+  r = -r
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:162:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑b.toPartialEquiv (↑b.symm (↑s * Complex.I))
+in the target expression
+  ↑B.toPartialEquiv (exitAxis (↑b.toPartialEquiv (↑b.symm.toPartialEquiv (↑s * Complex.I)))) = q s
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+g f β : ℂ → X
+K L : Set ℂ
+Q : Set X
+a b : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+B : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+Rsrc r : ℝ
+hr : 0 < r
+Pmove : Set ℂ
+haK : a.source ⊆ K
+hbK : b.source ⊆ K
+hab : Disjoint a.source b.source
+hClean : K ∩ g ⁻¹' B.target ⊆ a.source ∪ b.source
+hStart :
+  ∀ x ∈ a.source, startAxis (↑a.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (startAxis (↑a.toPartialEquiv x))
+hExit :
+  ∀ x ∈ b.source, exitAxis (↑b.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (exitAxis (↑b.toPartialEquiv x))
+hRadius : 4 * r < Rsrc
+hBall : closedBall 0 Rsrc ⊆ a.target ∩ b.target
+hTube : ∀ s ∈ Icc 0 (1 + r ^ 2), ∀ (w : ℂ), ‖w‖ ≤ 4 * r → (↑s, w) ∈ B.source
+hMoveSet : Pmove = ↑a.symm.toPartialEquiv '' closedBall 0 (4 * r)
+hMoveSource : Pmove ⊆ a.source
+hFixed : EqOn f g Pmoveᶜ
+hMove : ∀ x ∈ a.source, f x = ↑B.toPartialEquiv (StraightArcCassonMove.move r hr 1 (↑a.toPartialEquiv x))
+hFinal :
+  ∀ x ∈ K,
+    ∀ y ∈ K,
+      f x = f y ↔
+        g x = g y ∨
+          crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r x y ∨
+            crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r y x
+hLens : ∀ x ∈ K, ∀ z ∈ L, f x = β z ↔ x ∉ a.source ∧ g x = β z
+hQ : Disjoint (f '' Pmove) Q
+u : ℝ → ℂ := fun s => ↑a.symm.toPartialEquiv ↑s
+v : ℝ → ℂ := fun s => ↑b.symm.toPartialEquiv (↑s * Complex.I)
+q : ℝ → X := fun s => ↑B.toPartialEquiv (1, ↑s)
+newPairs : Set (ℂ × ℂ) := {(u r, v r), (v r, u r), (u (-r), v (-r)), (v (-r), u (-r))}
+newImages : Set X := {q r, q (-r)}
+hNorm : ∀ (s : ℝ), s = r ∨ s = -r → ‖↑s‖ = r
+hClosed : ∀ (s : ℝ), s = r ∨ s = -r → ↑s ∈ closedBall 0 (4 * r)
+hATarget : ∀ (s : ℝ), s = r ∨ s = -r → ↑s ∈ a.target
+hBTarget : ∀ (s : ℝ), s = r ∨ s = -r → ↑s * Complex.I ∈ b.target
+hu : ∀ (s : ℝ), s = r ∨ s = -r → u s ∈ a.source
+hv : ∀ (s : ℝ), s = r ∨ s = -r → v s ∈ b.source
+hPlus : r = r ∨ r = -r
+hMinus : -r = r ∨ -r = -r
+hKPlus : u r ∈ K
+hKMinus : u (-r) ∈ K
+hVPlus : v r ∈ K
+hVMinus : v (-r) ∈ K
+hrne : r ≠ -r
+hsne : ↑r ≠ ↑(-r)
+huu : u r ≠ u (-r)
+hvv : v r ≠ v (-r)
+huv : ∀ {s t : ℝ}, s = r ∨ s = -r → t = r ∨ t = -r → u s ≠ v t
+hCoord : ∀ (s : ℝ), s = r ∨ s = -r → (1, ↑s) ∈ B.source
+hqq : q r ≠ q (-r)
+hExitModel : ∀ (s : ℝ), exitAxis (↑s * Complex.I) = (1, ↑s)
+s : ℝ
+hs : s = r ∨ s = -r
+⊢ ↑B.toPartialEquiv (exitAxis (↑b.toPartialEquiv (↑b.symm.toPartialEquiv (↑s * Complex.I)))) = q s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:170:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑a.toPartialEquiv (↑a.symm ↑s)
+in the target expression
+  ↑B.toPartialEquiv (StraightArcCassonMove.move r hr 1 (↑a.toPartialEquiv (↑a.symm.toPartialEquiv ↑s))) = q s
+
+X : Type
+inst✝¹ : TopologicalSpace X
+inst✝ : ChartedSpace (EuclideanHalfSpace 4) X
+g f β : ℂ → X
+K L : Set ℂ
+Q : Set X
+a b : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+B : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+Rsrc r : ℝ
+hr : 0 < r
+Pmove : Set ℂ
+haK : a.source ⊆ K
+hbK : b.source ⊆ K
+hab : Disjoint a.source b.source
+hClean : K ∩ g ⁻¹' B.target ⊆ a.source ∪ b.source
+hStart :
+  ∀ x ∈ a.source, startAxis (↑a.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (startAxis (↑a.toPartialEquiv x))
+hExit :
+  ∀ x ∈ b.source, exitAxis (↑b.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (exitAxis (↑b.toPartialEquiv x))
+hRadius : 4 * r < Rsrc
+hBall : closedBall 0 Rsrc ⊆ a.target ∩ b.target
+hTube : ∀ s ∈ Icc 0 (1 + r ^ 2), ∀ (w : ℂ), ‖w‖ ≤ 4 * r → (↑s, w) ∈ B.source
+hMoveSet : Pmove = ↑a.symm.toPartialEquiv '' closedBall 0 (4 * r)
+hMoveSource : Pmove ⊆ a.source
+hFixed : EqOn f g Pmoveᶜ
+hMove : ∀ x ∈ a.source, f x = ↑B.toPartialEquiv (StraightArcCassonMove.move r hr 1 (↑a.toPartialEquiv x))
+hFinal :
+  ∀ x ∈ K,
+    ∀ y ∈ K,
+      f x = f y ↔
+        g x = g y ∨
+          crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r x y ∨
+            crossingPair a.toOpenPartialHomeomorph b.toOpenPartialHomeomorph r y x
+hLens : ∀ x ∈ K, ∀ z ∈ L, f x = β z ↔ x ∉ a.source ∧ g x = β z
+hQ : Disjoint (f '' Pmove) Q
+u : ℝ → ℂ := fun s => ↑a.symm.toPartialEquiv ↑s
+v : ℝ → ℂ := fun s => ↑b.symm.toPartialEquiv (↑s * Complex.I)
+q : ℝ → X := fun s => ↑B.toPartialEquiv (1, ↑s)
+newPairs : Set (ℂ × ℂ) := {(u r, v r), (v r, u r), (u (-r), v (-r)), (v (-r), u (-r))}
+newImages : Set X := {q r, q (-r)}
+hNorm : ∀ (s : ℝ), s = r ∨ s = -r → ‖↑s‖ = r
+hClosed : ∀ (s : ℝ), s = r ∨ s = -r → ↑s ∈ closedBall 0 (4 * r)
+hATarget : ∀ (s : ℝ), s = r ∨ s = -r → ↑s ∈ a.target
+hBTarget : ∀ (s : ℝ), s = r ∨ s = -r → ↑s * Complex.I ∈ b.target
+hu : ∀ (s : ℝ), s = r ∨ s = -r → u s ∈ a.source
+hv : ∀ (s : ℝ), s = r ∨ s = -r → v s ∈ b.source
+hPlus : r = r ∨ r = -r
+hMinus : -r = r ∨ -r = -r
+hKPlus : u r ∈ K
+hKMinus : u (-r) ∈ K
+hVPlus : v r ∈ K
+hVMinus : v (-r) ∈ K
+hrne : r ≠ -r
+hsne : ↑r ≠ ↑(-r)
+huu : u r ≠ u (-r)
+hvv : v r ≠ v (-r)
+huv : ∀ {s t : ℝ}, s = r ∨ s = -r → t = r ∨ t = -r → u s ≠ v t
+hCoord : ∀ (s : ℝ), s = r ∨ s = -r → (1, ↑s) ∈ B.source
+hqq : q r ≠ q (-r)
+hExitModel : ∀ (s : ℝ), exitAxis (↑s * Complex.I) = (1, ↑s)
+hGV : ∀ (s : ℝ), s = r ∨ s = -r → g (v s) = q s
+hFixedB : ∀ x ∈ b.source, f x = g x
+hFV : ∀ (s : ℝ), s = r ∨ s = -r → f (v s) = q s
+s : ℝ
+hs : s = r ∨ s = -r
+⊢ ↑B.toPartialEquiv (StraightArcCassonMove.move r hr 1 (↑a.toPartialEquiv (↑a.symm.toPartialEquiv ↑s))) = q s
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:188:66: error: Application type mismatch: The argument
+  h.left
+has type
+  ↑a.toOpenPartialHomeomorph x = -↑r
+but is expected to have type
+  ↑a.toPartialEquiv x = ↑(-r)
+in the application
+  congrArg (↑a.symm.toPartialEquiv) h.left
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:189:54: error: Application type mismatch: The argument
+  h.right
+has type
+  ↑b.toOpenPartialHomeomorph y = -↑r * Complex.I
+but is expected to have type
+  ↑b.toPartialEquiv y = ↑(-r) * Complex.I
+in the application
+  congrArg (↑b.symm.toPartialEquiv) h.right
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_double_ledger/source/NativeWhitneyCapFingerDoubleLedgerGeometry.lean:193:53: error: Application type mismatch: The argument
+  PartialEquiv.right_inv a.toPartialEquiv (hATarget (-r) hMinus)
+has type
+  ↑a.toPartialEquiv (↑a.symm ↑(-r)) = ↑(-r)
+but is expected to have type
+  ↑a.toOpenPartialHomeomorph (u (-r)) = -↑r
+in the application
+  And.intro (PartialEquiv.right_inv a.toPartialEquiv (hATarget (-r) hMinus))
+'Poincare4D.ActualNativeWhitneyCapFingerDoubleLedger.doubleLedger_of_fingerRead' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
