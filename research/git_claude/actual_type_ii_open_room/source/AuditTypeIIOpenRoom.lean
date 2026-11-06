@@ -30,7 +30,8 @@ run_cmd do
     (W ++ `truncDisk, `WhiteheadSpanningDiskCollarTrunc),
     (W ++ `spanDomain, `WhiteheadSpanningDisk),
     (W ++ `norm_spanMap_snd_le, `WhiteheadSpanningDisk),
-    (`Poincare4D.BingShrinking.IsFlatTwoCell, `FlatCellStar)] do
+    (`Poincare4D.BingShrinking.IsFlatTwoCell, `FlatCellStar),
+    (W ++ `IsFlatTwoCell.image_of_openOn, `WhiteheadPlacedFlat)] do
     let some idx := env.getModuleIdxFor? n | throwError "Missing original declaration: {n}"
     unless env.header.moduleNames[idx.toNat]! == m do
       throwError "Original target/consumed declaration replaced: {n} (module {env.header.moduleNames[idx.toNat]!})"
@@ -87,10 +88,9 @@ run_cmd do
       (N ++ `stageOpenRoom_holds, N ++ `exists_room),
       (N ++ `stageOpenRoom_holds, N ++ `boxLift_spanDomain_region),
       (N ++ `stageOpenRoom_holds, SP ++ `spanBox_subset_region),
-      (N ++ `FlatCopy.flat_image_of_openOn, N ++ `FlatCopy.exists_thin_reparam),
       (N ++ `placedDiskFlat_holds, N ++ `exists_room),
       (N ++ `placedDiskFlat_holds, W ++ `isFlatTwoCell_boxLift),
-      (N ++ `placedDiskFlat_holds, N ++ `FlatCopy.flat_image_of_openOn),
+      (N ++ `placedDiskFlat_holds, W ++ `IsFlatTwoCell.image_of_openOn),
       (N ++ `placedDiskFlat_holds, SP ++ `boxLift_mem_region),
       (N ++ `placedDiskFlat_holds, `OpenPartialHomeomorph.isOpen_image_of_subset_source)] do
     unless (← usedBy p).contains c do throwError "{p} does not consume {c}"

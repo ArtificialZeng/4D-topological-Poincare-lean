@@ -1,6 +1,6 @@
 2026-11-07 最新已验证源码与两周对比见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-最新补充5组完成包、18份Lean源文件，包含联合球面/帽盘控制、原始四维盘放置及局部平坦性。全新检出完整构建尚未验证。见[最新清单](checkpoint/20261107-verified-joint-cap-open-room/MANIFEST.json)；[上一批15组/59份清单](checkpoint/20261107-verified-original-cap-and-child/MANIFEST.json)与所有历史保留。
+最新补充：同一配对的完整带标架联合替换（4份新Lean源码），以及Claude实际type-II盘平坦性依赖修订（更新2份源码）。原定理未完成，全新检出完整构建尚未验证。见[本次清单](checkpoint/20261107-verified-joint-framed-supplement/MANIFEST.json)；[上一批5组/18份清单](checkpoint/20261107-verified-joint-cap-open-room/MANIFEST.json)及全部历史保留。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
