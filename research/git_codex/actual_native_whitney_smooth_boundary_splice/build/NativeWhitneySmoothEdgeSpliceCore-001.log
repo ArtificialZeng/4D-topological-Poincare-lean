@@ -1,0 +1,250 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:35:15: error: don't know how to synthesize implicit argument `f`
+  @ContDiffAt.add ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace VFour (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) t ∞ ((fun x => ?m.385 - r x) • fun x => (↑e (signedSpliceNative β side v x)).2)
+    (r • fun x => (↑e (signedSpliceNative β side w x)).2) (ContDiffAt.smul (ContDiffAt.sub contDiffAt_const hr) hV)
+    (ContDiffAt.smul hr hW)
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+v w : ℝ → VFour
+r : ℝ → ℝ
+t : ℝ
+hv : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side v) t
+hw : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side w) t
+hr : ContDiffAt ℝ ∞ r t
+p : ℝ → X := ⋯
+e : Trivialization VFour TotalSpace.proj := ⋯
+hv' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side v x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side v t).proj)
+            (signedSpliceNative β side v x)).2)
+      t
+hw' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side w x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side w t).proj)
+            (signedSpliceNative β side w x)).2)
+      t
+hBase : ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ p t
+hEvent : ∀ᶠ (x : ℝ) in 𝓝 t, p x ∈ e.baseSet
+hV : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side v x)).2) t
+hW : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side w x)).2) t
+⊢ ℝ → VFour
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:35:16: error: don't know how to synthesize implicit argument `f`
+  @ContDiffAt.smul ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace VFour (PiLp.normedAddCommGroup 2 fun x => ℝ)
+    (PiLp.normedSpace 2 ℝ fun x => ℝ) t ∞ ℝ Real.normedCommRing.toNormedRing Real.instRCLike.toNormedAlgebra
+    (WithLp.instModule 2 ℝ ((i : Fin 4) → (fun x => ℝ) i)) (PiLp.instIsBoundedSMul 2 ℝ fun x => ℝ)
+    (WithLp.instIsScalarTower 2 ℝ) (fun x => ?m.385 - r x) (fun x => (↑e (signedSpliceNative β side v x)).2)
+    (ContDiffAt.sub contDiffAt_const hr) hV
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+v w : ℝ → VFour
+r : ℝ → ℝ
+t : ℝ
+hv : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side v) t
+hw : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side w) t
+hr : ContDiffAt ℝ ∞ r t
+p : ℝ → X := ⋯
+e : Trivialization VFour TotalSpace.proj := ⋯
+hv' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side v x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side v t).proj)
+            (signedSpliceNative β side v x)).2)
+      t
+hw' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side w x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side w t).proj)
+            (signedSpliceNative β side w x)).2)
+      t
+hBase : ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ p t
+hEvent : ∀ᶠ (x : ℝ) in 𝓝 t, p x ∈ e.baseSet
+hV : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side v x)).2) t
+hW : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side w x)).2) t
+⊢ ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:35:17: error: don't know how to synthesize implicit argument `f`
+  @ContDiffAt.sub ℝ DenselyNormedField.toNontriviallyNormedField ℝ Real.normedAddCommGroup
+    RCLike.toInnerProductSpaceReal.toNormedSpace ℝ Real.normedAddCommGroup RCLike.toInnerProductSpaceReal.toNormedSpace
+    t ∞ (fun x => ?m.385) r contDiffAt_const hr
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+v w : ℝ → VFour
+r : ℝ → ℝ
+t : ℝ
+hv : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side v) t
+hw : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side w) t
+hr : ContDiffAt ℝ ∞ r t
+p : ℝ → X := ⋯
+e : Trivialization VFour TotalSpace.proj := ⋯
+hv' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side v x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side v t).proj)
+            (signedSpliceNative β side v x)).2)
+      t
+hw' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side w x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side w t).proj)
+            (signedSpliceNative β side w x)).2)
+      t
+hBase : ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ p t
+hEvent : ∀ᶠ (x : ℝ) in 𝓝 t, p x ∈ e.baseSet
+hV : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side v x)).2) t
+hW : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side w x)).2) t
+⊢ ℝ → ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:35:34: error: don't know how to synthesize placeholder
+context:
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+v w : ℝ → VFour
+r : ℝ → ℝ
+t : ℝ
+hv : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side v) t
+hw : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side w) t
+hr : ContDiffAt ℝ ∞ r t
+p : ℝ → X := ⋯
+e : Trivialization VFour TotalSpace.proj := ⋯
+hv' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side v x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side v t).proj)
+            (signedSpliceNative β side v x)).2)
+      t
+hw' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side w x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side w t).proj)
+            (signedSpliceNative β side w x)).2)
+      t
+hBase : ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ p t
+hEvent : ∀ᶠ (x : ℝ) in 𝓝 t, p x ∈ e.baseSet
+hV : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side v x)).2) t
+hW : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side w x)).2) t
+⊢ ℝ
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:35:7: error: failed to infer `have` declaration type
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:23:85: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+v w : ℝ → VFour
+r : ℝ → ℝ
+t : ℝ
+hv : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side v) t
+hw : ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side w) t
+hr : ContDiffAt ℝ ∞ r t
+p : ℝ → X := fun x => β (signedSpliceSource side x)
+e : Trivialization VFour TotalSpace.proj := trivializationAt VFour (TangentSpace JFour) (p t)
+hv' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side v x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side v t).proj)
+            (signedSpliceNative β side v x)).2)
+      t
+hw' :
+  ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ (fun x => (signedSpliceNative β side w x).proj) t ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) (𝓡 4) ∞
+      (fun x =>
+        (↑(trivializationAt (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) (signedSpliceNative β side w t).proj)
+            (signedSpliceNative β side w x)).2)
+      t
+hBase : ContMDiffAt 𝓘(ℝ, ℝ) JFour ∞ p t
+hEvent : ∀ᶠ (x : ℝ) in 𝓝 t, p x ∈ e.baseSet
+hV : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side v x)).2) t
+hW : ContDiffAt ℝ ∞ (fun x => (↑e (signedSpliceNative β side w x)).2) t
+⊢ ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side fun x => signedEdgeConvex (r x) (v x) (w x)) t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_smooth_boundary_splice/source/NativeWhitneySmoothEdgeSpliceCore.lean:129:53: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+side : Bool
+η : ℝ
+c₀ m c₁ : ℝ → VFour
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hOld : ∀ t ∈ Icc 0 1, signedSpliceQuotientNonzero β side t (signedEdgePaste η c₀ m c₁ t)
+hBlend : signedSpliceBlendNonzero β side η c₀ m c₁
+hGerms : signedSpliceBranchGerms β side η c₀ m c₁
+a : ℝ := signedEdgePasteStart η
+b : ℝ := signedEdgePasteFinish η
+old : ℝ → VFour := signedEdgePaste η c₀ m c₁
+new : ℝ → VFour := smoothSignedEdgePaste η c₀ m c₁
+W : ℝ → ℝ := signedEdgePasteWeight a b
+L : ℝ → ℝ := smoothSignedEdgeWeight a b
+R : ℝ → ℝ := fun t => L (1 - t)
+ha : 0 ≤ a
+hab : a < b
+hb : b ≤ 47 / 96
+hbc : b < 1 - b
+hba : 0 < b - a
+hWMem : ∀ t ∈ Icc a b, W t ∈ Icc 0 1
+hW0 : W a = 0
+hW1 : W b = 1
+hL0 : ∀ t ≤ a, L t = 0
+hL1 : ∀ (t : ℝ), b ≤ t → L t = 1
+hLMem : ∀ (t : ℝ), L t ∈ Icc 0 1
+hLS : ContDiff ℝ ∞ L
+hRS : ContDiff ℝ ∞ R
+hOldFormula :
+  ∀ (t : ℝ),
+    old t =
+      if t ≤ a then c₀ t
+      else
+        if t ≤ b then signedEdgeConvex (W t) (c₀ t) (m t)
+        else if t ≤ 1 - b then m t else if t ≤ 1 - a then signedEdgeConvex (W (1 - t)) (c₁ t) (m t) else c₁ t
+hOldLeft : ∀ t ≤ a, old t = c₀ t
+hOldMid : ∀ t ∈ Icc b (1 - b), old t = m t
+hOldRight : ∀ (t : ℝ), 1 - a ≤ t → old t = c₁ t
+hOldMixL : ∀ t ∈ Icc a b, old t = signedEdgeConvex (W t) (c₀ t) (m t)
+hOldMixR : ∀ t ∈ Icc (1 - b) (1 - a), old t = signedEdgeConvex (W (1 - t)) (c₁ t) (m t)
+t : ℝ
+ht : t ≤ 1 - b
+⊢ (1 - smoothSignedEdgeWeight (signedEdgePasteStart η) (signedEdgePasteFinish η) t) • c₀ t +
+      smoothSignedEdgeWeight (signedEdgePasteStart η) (signedEdgePasteFinish η) t • m t =
+    (1 - L t) • c₀ t + L t • m t
+'Poincare4D.ActualNativeWhitneySmoothBoundarySplice.nativeWhitneySmoothEdgeSpliceTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
