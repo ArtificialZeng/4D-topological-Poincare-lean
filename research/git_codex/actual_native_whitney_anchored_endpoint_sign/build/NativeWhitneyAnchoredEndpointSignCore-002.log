@@ -1,0 +1,131 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_endpoint_sign/source/NativeWhitneyAnchoredEndpointSignCore.lean:112:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (mfderiv% ↑C.toPartialEquiv (S p)) (↑(ActualImmersionSelfPairs.tangentTransport ⋯) ((mfderiv% g y) v))
+in the target expression
+  (mfderiv% ↑C.toPartialEquiv (S p)) ((ActualImmersionSelfPairs.tangentTransport ⋯) ((mfderiv% g y) v)) = (v, 0)
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation JFour X 4
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+c : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+C : PartialDiffeomorph JFour ICoord X (ℂ × ℂ) ∞ := anchoredCornerComplexChart c
+_c₀ : PartialDiffeomorph JFour CornerModel X (E2 × E2) ∞
+_r : ℝ
+hc : S (↑(E i)).1 ∈ c.source
+hc0 : ↑c.toPartialEquiv (S (↑(E i)).1) = 0
+_hSubS : c.source ⊆ _c₀.source
+_hSubT : c.target ⊆ _c₀.target
+_hC : ↑c.toPartialEquiv = ↑_c₀.toPartialEquiv
+_hInv : ↑c.symm.toPartialEquiv = ↑_c₀.symm.toPartialEquiv
+_hr : 0 < _r
+_htgt : c.target = Metric.ball 0 _r ×ˢ Metric.ball 0 _r
+_hDisk :
+  ∀ u ∈ Metric.ball 0 _r,
+    ↑(↑(E i)).2 + sphereComplexCoordinates u ∈ Metric.closedBall 0 R ∧
+      g (↑(↑(E i)).2 + sphereComplexCoordinates u) ∈ c.source ∧
+        ↑c.toPartialEquiv (g (↑(↑(E i)).2 + sphereComplexCoordinates u)) = (u, 0) ∧
+          (u, 0) ∈ c.target ∧ ↑c.symm.toPartialEquiv (u, 0) = g (↑(↑(E i)).2 + sphereComplexCoordinates u)
+_hSphere :
+  ∀ v ∈ Metric.ball 0 _r,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1 + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                  (↑(E i)).1 +
+                v)) ∈
+          c.source ∧
+        ↑c.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))) =
+            (0, v) ∧
+          (0, v) ∈ c.target ∧
+            ↑c.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv
+                      (↑(E i)).1 +
+                    v))
+hcInv : ↑c.symm.toPartialEquiv 0 = S (↑(E i)).1
+_hκInv :
+  ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+      (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1) =
+    (↑(E i)).1
+hκTarget :
+  ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1 ∈
+    (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).target
+hDisk : ∀ (w : E2), (mfderiv% ↑c.symm.toPartialEquiv 0) (w, 0) = (mfderiv% g ↑(↑(E i)).2) (sphereComplexCoordinates w)
+hSphere :
+  ∀ (w : E2),
+    (mfderiv% ↑c.symm.toPartialEquiv 0) (0, w) =
+      (mfderiv% S (↑(E i)).1)
+        ((mfderiv% ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).symm.toPartialEquiv
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1))
+          w)
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+L : (E2 × E2) ≃L[ℝ] ℂ × ℂ := Q.prodCongr Q
+hSource : C.source = c.source
+hCS : S p ∈ C.source
+hcT : 0 ∈ c.target
+hcD : MDiffAt ↑c.toPartialEquiv (↑c.symm.toPartialEquiv 0)
+hIdGerm : ↑c.toPartialEquiv ∘ ↑c.symm.toPartialEquiv =ᶠ[𝓝 0] id
+hId : mfderiv% (↑c.toPartialEquiv ∘ ↑c.symm.toPartialEquiv) 0 = mfderiv% id 0
+hCancel : ∀ (v : E2 × E2), (mfderiv% ↑c.toPartialEquiv (S p)) ((mfderiv% ↑c.symm.toPartialEquiv 0) v) = v
+K :
+  TangentSpace (𝓡 2)
+      (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1) ≃L[ℝ]
+    TangentSpace SphereModel
+      (↑κ.symm.toPartialEquiv
+        (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1))
+hK :
+  ↑K =
+    mfderiv% ↑κ.symm.toPartialEquiv
+      (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ (↑(E i)).1).toPartialEquiv (↑(E i)).1)
+hDiskForward : ∀ (v : ℂ), (mfderiv% ↑c.toPartialEquiv (S p)) ((mfderiv% g y) v) = (Q.symm v, 0)
+hSphereForward : ∀ (v : E2), (mfderiv% ↑c.toPartialEquiv (S p)) ((mfderiv% S p) v) = (0, K.symm v)
+hLC : MDiffAt ⇑L (↑c.toPartialEquiv (S p))
+hDC : mfderiv% ↑C.toPartialEquiv (S p) = ↑L ∘SL mfderiv% ↑c.toPartialEquiv (S p)
+hSphereC : ∀ (v : E2), (nativeChartSphereFirst C S p) v = (0, Q (K.symm v))
+v : ℂ
+hHit : S p = g y
+hTransport :
+  (mfderiv% ↑C.toPartialEquiv (S p)) (↑(ActualImmersionSelfPairs.tangentTransport ⋯) ((mfderiv% g y) v)) =
+    (mfderiv% ↑C.toPartialEquiv (g y)) ((mfderiv% g y) v)
+⊢ (mfderiv% ↑C.toPartialEquiv (S p)) ((ActualImmersionSelfPairs.tangentTransport ⋯) ((mfderiv% g y) v)) = (v, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    v
+  has type
+    ℂ
+  but is expected to have type
+    TangentSpace IPlane y
+  in the application
+    (mfderiv% g y) v
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_anchored_endpoint_sign/source/NativeWhitneyAnchoredEndpointSignCore.lean:120:44: error: Application type mismatch: The argument
+  i
+has type
+  Fin 4
+but is expected to have type
+  ι
+in the application
+  E i
+'Poincare4D.ActualNativeWhitneyAnchoredEndpointSign.nativeWhitneyAnchoredEndpointSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
