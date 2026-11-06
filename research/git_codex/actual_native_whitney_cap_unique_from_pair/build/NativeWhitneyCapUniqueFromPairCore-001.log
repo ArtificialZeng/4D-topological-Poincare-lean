@@ -1,0 +1,234 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_unique_from_pair/source/NativeWhitneyCapUniqueFromPairCore.lean:90:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑planeCoordinates.toHomeomorph ⁻¹' frontier lens
+in the target expression
+  z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+oX : DifferentialGeometry.ManifoldOrientation ManifoldRelativeImmersion.JFour X 4
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+μ : ℤ
+hR : 0 < R
+hS : ContMDiff ActualFixedSheetTransverseStep.SphereModel ManifoldRelativeImmersion.JFour ∞ S
+hg : ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour ∞ g
+hSr : ∀ (z : DifferentialGeometry.Topology.CellBoundary 3), Injective ⇑(mfderiv% S z)
+hSi : ∀ (z : DifferentialGeometry.Topology.CellBoundary 3), ManifoldRelativeImmersion.JFour.IsInteriorPoint (S z)
+hgr : ∀ z ∈ closedBall 0 R, Injective ⇑(mfderiv% g z)
+hgi : ∀ z ∈ closedBall 0 R, ManifoldRelativeImmersion.JFour.IsInteriorPoint (g z)
+hSf : (ActualNativeWhitneyMiddleEdgeRooms.spherePairs S).Finite
+hgf : (ActualImmersionSelfPairs.doublePointImages g (closedBall 0 R)).Finite
+hPair : ActualOriginalPairCornerThickening.matchedCircleWithBothThickeningsForPairProperty S g R E i j
+hμ : μ = 1 ∨ μ = -1
+hi :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E i)).1 v w →
+      ActualNativeChartGlobalSignBridge.orientedSpherePlaneCoefficient oX S g (↑(E i)).1 ↑(↑(E i)).2 ⋯ v w = -μ
+hj :
+  ∀ (v w : ActualSmoothMorseNormalProducts.E2),
+    ActualCompressionCapSign.positiveFrame (↑(E j)).1 v w →
+      ActualNativeChartGlobalSignBridge.orientedSpherePlaneCoefficient oX S g (↑(E j)).1 ↑(↑(E j)).2 ⋯ v w = μ
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+hEnd₀ : ∀ (side : Bool), ActualNativeWhitneyEndpointGermCover.EndpointCornerDiskGerm D.G₀ D.β side D.η
+hEnd₁ : ∀ (side : Bool), ActualNativeWhitneyEndpointGermCover.EndpointCornerDiskGerm D.G₁ D.β side D.η
+right✝¹ :
+  (∀ (side : Bool),
+      ActualNativeWhitneySmoothBoundarySplice.signedSpliceBlendNonzero D.β side D.η
+        (ActualNativeWhitneySmoothBoundarySplice.originalSpliceLeft D side)
+        (ActualNativeWhitneySmoothBoundarySplice.originalSpliceMiddle D side)
+        (ActualNativeWhitneySmoothBoundarySplice.originalSpliceRight D side)) ∧
+    ∃ v,
+      (∀ (t : ↑unitInterval),
+          v (ActualWholeWhitneyBoundarySection.lowerFrontier t) =
+              ActualNativeWhitneySmoothBoundarySplice.originalSmoothSplice D false ↑t ∧
+            v (ActualWholeWhitneyBoundarySection.upperFrontier t) =
+              ActualNativeWhitneySmoothBoundarySplice.originalSmoothSplice D true ↑t) ∧
+        (∀ (side : Bool),
+            ∀ t ∈ Icc 0 1,
+              ContMDiffAt 𝓘(ℝ, ℝ) ManifoldRelativeImmersion.JFour.tangent ∞
+                (ActualNativeWhitneySmoothBoundarySplice.signedSpliceNative D.β side
+                  (ActualNativeWhitneySmoothBoundarySplice.originalSmoothSplice D side))
+                t) ∧
+          Icc (47 / 96) (49 / 96) ⊆ ActualNativeWhitneySmoothBoundarySplice.smoothSpliceFixedRegion D.η ∧
+            (Continuous[_, instTopologicalSpaceTangentBundle] fun q =>
+                ⟨D.β ↑(ActualWholeWhitneyBoundarySection.frontierBase q.2),
+                  ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v q.1 q.2⟩) ∧
+              (Continuous[_, ActualNormalQuotientBundle.normalTotalTopology D.β complexLens] fun q =>
+                  ⟨ActualWholeWhitneyBoundarySection.frontierBase q.2,
+                    Submodule.Quotient.mk
+                      (ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v q.1 q.2)⟩) ∧
+                (∀ (s : ↑unitInterval) (p : ActualWholeWhitneyBoundarySection.Frontier),
+                    Submodule.Quotient.mk
+                        (ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v s p) ≠
+                      0) ∧
+                  (∀ (p : ActualWholeWhitneyBoundarySection.Frontier),
+                      ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v 0 p = D.lift p ∧
+                        ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v 1 p = v p) ∧
+                    ∀ (s t : ↑unitInterval),
+                      ↑t ∈ ActualNativeWhitneySmoothBoundarySplice.smoothSpliceFixedRegion D.η →
+                        ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v s
+                              (ActualWholeWhitneyBoundarySection.lowerFrontier t) =
+                            D.lift (ActualWholeWhitneyBoundarySection.lowerFrontier t) ∧
+                          ActualNativeWhitneySmoothBoundarySplice.originalFrontierSpliceHomotopy D v s
+                              (ActualWholeWhitneyBoundarySection.upperFrontier t) =
+                            D.lift (ActualWholeWhitneyBoundarySection.upperFrontier t)
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+hSphere : ActualNativeWhitneyTwistSphereReadRetained.correctedSphereRead C
+hGeom :
+  have d := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m;
+  InjOn (fun q => d (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ q))
+      (ActualIntegerFrequencyTwistPatch.addedSource C.m) ∧
+    ∀ q ∈ ActualIntegerFrequencyTwistPatch.addedSource C.m,
+      have x := ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ q;
+      have A := mfderiv% (↑C.Ψ.symm.toPartialEquiv ∘ d) x;
+      x ∈ interior complexLens ∧
+        x ∈ ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDomain C.δ ∧
+          d x ∈ C.Ψ.target ∧
+            ↑C.Ψ.symm.toPartialEquiv (d x) =
+                ActualNativeWhitneyLowerTwistFit.lowerTwistFitAffine C.δ
+                  (ActualIntegerFrequencyTwistPatch.multiPatch C.m q) ∧
+              ∃ s,
+                S s = d x ∧
+                  (∀ (t : DifferentialGeometry.Topology.CellBoundary 3), S t = d x → t = s) ∧
+                    have B := mfderiv% (↑C.Ψ.symm.toPartialEquiv ∘ S) s;
+                    (↑B).range = (↑ActualNativeWhitneyTwistNewHitTransverse.correctedChartSheetNormal).ker ∧
+                      Bijective ⇑(ActualNativeWhitneyTwistNewHitTransverse.correctedChartSheetNormal ∘SL A) ∧
+                        IsCompl (↑A).range (↑B).range
+s : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m) → DifferentialGeometry.Topology.CellBoundary 3
+h :
+  ∀ (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)),
+    S (s q) = (fun q => correctedMixedDisk C (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q)) q
+V : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m) → Set X
+P :
+  (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)) →
+    ActualNativeWhitneyAddedClosedMixedCell.AddedClosedMixedCell C (↑q) (s q) ⋯ (V q)
+hFinite : (ActualIntegerFrequencyTwistPatch.addedSource C.m).Finite
+hInjective : Injective fun q => correctedMixedDisk C (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q)
+left✝¹⁴ :
+  ∀ (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)),
+    IsOpen[inst✝³] (V q) ∧
+      (fun q => correctedMixedDisk C (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q)) q ∈ V q ∧
+        Disjoint (V q)
+          (correctedMixedDisk C '' frontier complexLens ∪
+            (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S))
+left✝¹³ : Pairwise fun q q' => Disjoint (V q) (V q')
+hPairwise : Pairwise fun q q' => Disjoint (mixedCell (P q).plumbing) (mixedCell (P q').plumbing)
+hQ : IsCompact (⋃ q, mixedCell (P q).plumbing)
+hQDisj :
+  Disjoint (⋃ q, mixedCell (P q).plumbing)
+    (correctedMixedDisk C '' frontier complexLens ∪
+      (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S))
+d : ℂ → X := correctedMixedDisk C
+Q : Set X := ⋃ q, mixedCell (P q).plumbing
+cap : Set X := g '' closedBall 0 R
+hQCap : Disjoint Q (d '' frontier complexLens ∪ cap)
+U : Set ℂ
+hU : IsOpen U
+hUJ : frontier complexLens ⊆ U
+hUavoid :
+  ∀ z ∈ U ∩ interior complexLens,
+    D.β z ∉ g '' closedBall 0 R ∧
+      ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m z ∉ g '' closedBall 0 R
+right✝ :
+  IsCompact (complexLens \ U) ∧
+    complexLens \ U ⊆ interior complexLens ∧
+      ∀ z ∈ interior complexLens,
+        ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m z ∈ g '' closedBall 0 R →
+          z ∈ complexLens \ U
+U₀ U₁ U₂ : Set ℂ
+left✝¹² :
+  IsCompact
+    (frontier complexLens ∪
+      ⋃ q, closedBall (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q) (P q).plumbing.plumbing.radius)
+left✝¹¹ :
+  frontier complexLens ∪
+      ⋃ q, closedBall (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q) (P q).plumbing.plumbing.radius ⊆
+    complexLens
+left✝¹⁰ : IsOpen U₀
+hU₁ : IsOpen U₁
+left✝⁹ : IsOpen U₂
+left✝⁸ :
+  frontier complexLens ∪
+      ⋃ q, closedBall (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q) (P q).plumbing.plumbing.radius ⊆
+    U₀
+left✝⁷ : closure U₀ ⊆ U₁
+hU₁U₂ : closure U₁ ⊆ U₂
+left✝⁶ : IsCompact (closure U₂)
+hU₂Avoid : MapsTo (correctedMixedDisk C) (closure U₂ ∩ interior complexLens) (g '' closedBall 0 R)ᶜ
+left✝⁵ : IsCompact (complexLens \ U₁)
+left✝⁴ : complexLens \ U₁ ⊆ complexLens
+hKO : complexLens \ U₁ ⊆ interior complexLens \ closure U₀
+hO : IsOpen (interior complexLens \ closure U₀)
+hOLens : closure (interior complexLens \ closure U₀) ⊆ complexLens
+hOProt :
+  Disjoint (closure (interior complexLens \ closure U₀))
+    (frontier complexLens ∪
+      ⋃ q, closedBall (ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q) (P q).plumbing.plumbing.radius)
+left✝³ : IsCompact (closure (interior complexLens \ closure U₀) ∩ closure U₁)
+left✝² : MapsTo (correctedMixedDisk C) (closure (interior complexLens \ closure U₀) ∩ closure U₁) (g '' closedBall 0 R)ᶜ
+hOCell : Disjoint (correctedMixedDisk C '' closure (interior complexLens \ closure U₀)) (⋃ q, mixedCell (P q).plumbing)
+O : Set ℂ := interior complexLens \ closure U₀
+hOI : closure O ⊆ interior complexLens
+hClosureAvoid : ∀ z ∈ closure U₁ ∩ interior complexLens, d z ∉ cap
+hClosedSupport : MapsTo d (closure O) Qᶜ
+β : ℂ → X
+hβ : ContMDiff ManifoldRelativeImmersion.IPlane ManifoldRelativeImmersion.JFour ∞ β
+hRank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% β z)
+hInterior : ∀ z ∈ complexLens, ManifoldRelativeImmersion.JFour.IsInteriorPoint (β z)
+hSelf : ActualImmersionSelfPairs.NativeSelfTransverse β complexLens
+hTrip : ActualFiniteTripleExclusion.selfTriples β complexLens = ∅
+hClean : ∀ z ∈ frontier complexLens, ∀ y ∈ complexLens, β z = β y → z = y
+hRel : ManifoldRelativeImmersion.RelativeReplacement (correctedMixedDisk C) β O
+hEq : EqOn β (correctedMixedDisk C) (closure O)ᶜ
+hβQ : MapsTo β (closure O) (⋃ q, mixedCell (P q).plumbing)ᶜ
+hβH :
+  MapsTo β (closure O)
+    ((⋃ q, mixedCell (P q).plumbing) ∪
+        (g '' sphere 0 R ∪ ActualImmersionSelfPairs.doublePointImages g (closedBall 0 R)))ᶜ
+hβCells :
+  ∀ (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)),
+    complexLens ∩ β ⁻¹' mixedCell (P q).plumbing =
+        closedBall ((fun q => ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q) q)
+          (P q).plumbing.plumbing.radius ∧
+      β '' complexLens ∩ mixedCell (P q).plumbing = correctedMixedDisk C '' complexLens ∩ mixedCell (P q).plumbing
+hHit : ∀ z ∈ interior complexLens, β z ∈ g '' closedBall 0 R → z ∈ O
+hPlane : ActualOriginalMixedTransversality.PlaneMixedSurjectiveOn β g (interior complexLens ×ˢ closedBall 0 R)
+hCompl :
+  ∀ z ∈ interior complexLens,
+    ∀ y ∈ closedBall 0 R,
+      ∀ (hg : g y = β z),
+        IsCompl (↑(mfderiv% β z)).range (↑(↑(ActualImmersionSelfPairs.tangentTransport hg) ∘SL mfderiv% g y)).range
+hCrossings : {p | p.1 ∈ interior complexLens ∧ p.2 ∈ closedBall 0 R ∧ β p.1 = g p.2}.Finite
+hRim : Disjoint (β '' interior complexLens) (g '' sphere 0 R)
+hDouble : Disjoint (β '' interior complexLens) (ActualImmersionSelfPairs.doublePointImages g (closedBall 0 R))
+hUnique :
+  ∀ z ∈ interior complexLens,
+    ∀ y ∈ closedBall 0 R,
+      β z = g y →
+        y ∈ ball 0 R ∧
+          (∀ y' ∈ closedBall 0 R, g y' = g y → y' = y) ∧
+            ∀ z ∈ interior complexLens, ∀ y ∈ closedBall 0 R, β z = g y → ∀ z' ∈ complexLens, β z' = β z → z' = z
+hLens : IsCompact complexLens
+hOCompact : IsCompact (closure O)
+left✝¹ : ∀ p ∈ selfPairs β complexLens, ∃ V ∈ 𝓝 p, ∀ q ∈ V, q ∈ selfPairs β complexLens → q = p
+hSelfPairs : (selfPairs β complexLens).Finite
+left✝ : ActualImmersionSelfPairs.ActualPairInvolution β complexLens
+hSelfDouble : (ActualImmersionSelfPairs.doublePointImages β complexLens).Finite
+hFeet : (Prod.fst '' selfPairs β complexLens ∪ Prod.snd '' selfPairs β complexLens).Finite
+hPairInterior : ∀ p ∈ selfPairs β complexLens, p.1 ∈ interior complexLens ∧ p.2 ∈ interior complexLens
+hFeetInterior : Prod.fst '' selfPairs β complexLens ∪ Prod.snd '' selfPairs β complexLens ⊆ interior complexLens
+hFrontierOff : ∀ z ∈ frontier complexLens, z ∈ (closure O)ᶜ
+hGerm : ∀ z ∈ frontier complexLens, β =ᶠ[𝓝 z] d
+z : ℂ
+hz : z ∈ frontier complexLens
+⊢ z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+'Poincare4D.ActualNativeWhitneyCapUniqueFromPair.nativeWhitneyCapUniqueFromPairTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
