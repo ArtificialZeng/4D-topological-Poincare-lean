@@ -1,3 +1,9 @@
+# Claude raw intake update — 2026-11-06T22:45:34.370341+00:00
+
+Actual ACK a5540664c/handoff92fed28a is received and source/compiler bindings verified. Independent source review found one missing explicit metric Isometry field required by TASK; full inverse/norm laws and both primary original meridian/unary component contracts otherwise pass. Exact two-conjunct raw/literal revision is authorized in coord/lead/tasks/CL-ACTUAL-TYPE-II-HATCH-MERIDIAN/ROOT_RAW_REVIEW.md; preserve001 history, compile new revision and return GitACK, then root Core approval. No current Core approval or proof claim. Root cap-finger exact raw remains frozen/supplier-authorized; previous lens/arc proofs completed and published10eb7b997. Full goal ACTIVE/UNPROVED; no duplicate author and no repeated publication/report per leaf.
+
+---
+
 # CURRENT lens geometry and whole-arc transport completed/published; original protected cap finger raw frozen
 
 Observed 2026-11-06T22:44:38.030051+00:00. Latest human direct push/progress request fulfilled by normal non-force GitHub main push/readback **10eb7b99761c7edfcc9e1ee80a5a44182cdcb89d**, parent662b3a6a. Two accepted Codex packets/10 Lean sources,14 paths; independent scoped source/export review PASS, no independent rebuild and fresh-checkout full build UNVERIFIED. Public current report has full14-module comparison and honest boundaries. This publication request is COMPLETE; do not repeat reporting/publishing each new leaf. Full original theorem and goal ACTIVE/UNPROVED.
