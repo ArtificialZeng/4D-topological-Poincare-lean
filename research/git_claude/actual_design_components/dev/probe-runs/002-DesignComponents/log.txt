@@ -1,0 +1,51 @@
+DesignComponents.lean:72:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignComponents.tube_unique`:
+  [T2Space Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignComponents.lean:76:0: warning: automatically included section variable(s) unused in theorem `Poincare4D.ActualDesignComponents.exists_tube`:
+  [T2Space Z]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [T2Space Z] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+DesignComponents.lean:150:91: error: Application type mismatch: The argument
+  hτ
+has type
+  (D : ℕ) → x✝¹ D → Set Z✝
+of sort `Type` but is expected to have type
+  IsNestedTubes ?m.10 ?m.12 ?m.13
+of sort `Prop` in the application
+  endRel_iff_componentRel hτ
+DesignComponents.lean:247:35: error: Type mismatch: After simplification, term
+  a.2.property
+ has type
+  True
+but is expected to have type
+  ‖↑a.2‖ ≤ 2
+'Poincare4D.ActualDesignComponents.components_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.ActualDesignComponents.parameterWhiteheadStructure_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualDesignComponents.rootComponents_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+        3.93 real         2.04 user         2.37 sys
+          3928915968  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              302334  page reclaims
+                  28  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                1994  voluntary context switches
+               33030  involuntary context switches
+         37490269805  instructions retired
+         15040459730  cycles elapsed
+           629295080  peak memory footprint
+exit=1 run=002-DesignComponents
