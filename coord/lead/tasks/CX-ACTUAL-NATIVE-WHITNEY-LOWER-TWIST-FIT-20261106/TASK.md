@@ -1,0 +1,7 @@
+# Fit the literal integer twist into the same lower Whitney closed box
+
+CX-ACTUAL-NATIVE-WHITNEY-LOWER-TWIST-FIT-20261106. Exclusive author /root/actual_whitney_collar_route in `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit`.
+
+Use the already chosen original disk β, same new chart Ψ, chosen smaller radius r and its actual isolated ambient room V. Fit the genuine codex-2 arbitrary integer multiPatch with the actual cut χ(v)=smoothTransition(4v+2) on the entire compact closure of D=(-1,2)×(-1,3). Affine coordinates retain 1/2 as the exact center. The literal affine source and inverse use the same original lower seam and no older ribbon rescaling. Preserve original disk side, frontier and interior iff, baseline forward/inverse, flat support, and positive-side unchanged patch. Record the affine map smoothness, injectivity of the explicit inverse derivative, nonnegative model rank and exact bottom baseline. The actual physical patch is smooth on D, immersed and injective on its nonnegative part, has the same exact sphere hits and finite added set. All premises are literal chart or isolation projections and arbitrary integer frequency.
+
+This contract supplies the downstream global disk gluing. No pasted global disk, winding change, zero framing or DET. Official exact Target and Literal before root freeze; source-bound 240s/8GiB/8M and std3/safety closure. Root owns Git.
