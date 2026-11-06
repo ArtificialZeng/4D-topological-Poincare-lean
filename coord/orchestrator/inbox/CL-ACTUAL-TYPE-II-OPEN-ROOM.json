@@ -3,11 +3,11 @@
   "version": 1,
   "task_id": "CL-ACTUAL-TYPE-II-OPEN-ROOM",
   "owner": "claude",
-  "candidate_sha": "74d5d01a0",
+  "candidate_sha": "2e420ad83",
   "base_sha": "d477e36bb",
   "contract": {
     "theorem_statement": "/-- **The actual ambient open-chart room of the same-child placement.** -/\ndef stageOpenRoomTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)),\n    ∃ E : OpenPartialHomeomorph Ambient Ambient,\n      {x : Ambient | ‖x.2.2‖ ≤ 2} ⊆ E.source ∧\n      (∀ W L : ℝ, boxLift W L '' spanDomain ⊆ E.source) ∧\n      (∀ L w₀ : ℝ, spanBox 2 L w₀ ⊆ E.source) ∧\n      (∀ x : Ambient, ‖x.2.2‖ ≤ 2 → E x = stagePlacement T D w x) ∧\n      (∀ x ∈ E.source, (E x).2.1 = x.2.1)\n\n/-- **The placed ORIGINAL type II disk is a flat 2-cell.** -/\ndef placedDiskFlatTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) {W : ℝ}, 0 < W → ∀ L : ℝ,\n    Poincare4D.BingShrinking.IsFlatTwoCell (stagePlacement T D w '' (boxLift W L '' truncDisk 2))\n\n-- namespace Poincare4D.ActualTypeIIOpenRoom\ntheorem stageOpenRoom_holds : stageOpenRoomTarget\ntheorem placedDiskFlat_holds : placedDiskFlatTarget\n",
-    "mathematical_source": "Root 97683da35: before Lemma 8.1, an actual ambient open-chart room containing the whole transported disk and its collar, with continuity/inverse/flatness. One OpenPartialHomeomorph E = levelProd ((mirror.trans Psi).trans e) (refl R) of Ambient, from the S4d child homeomorphism Psi (childOpenChart_holds) and the S4d parent stage chart e at (D, v) (openStageChart_holds); its open source contains the whole prototype region {|x.2.2| <= 2} (whole ORIGINAL capsule lift incl. collar, every spanBox 2 L w0), E equals the same-child stagePlacement there and keeps height; the placed ORIGINAL type II disk is a flat 2-cell (isFlatTwoCell_boxLift transported by a verbatim attributed copy of WhiteheadPlacedFlat.IsFlatTwoCell.image_of_openOn @ 0a82af9f6). Freedman 1982 p. 425 (topologically flat d). Not claimed: Lemma 8.1, signed Cantor heights, theta (1)-(4), hairs, Step 3, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
+    "mathematical_source": "Root 97683da35: before Lemma 8.1, an actual ambient open-chart room containing the whole transported disk and its collar, with continuity/inverse/flatness. One OpenPartialHomeomorph E = levelProd ((mirror.trans Psi).trans e) (refl R) of Ambient, from the S4d child homeomorphism Psi (childOpenChart_holds) and the S4d parent stage chart e at (D, v) (openStageChart_holds); its open source contains the whole prototype region {|x.2.2| <= 2} (whole ORIGINAL capsule lift incl. collar, every spanBox 2 L w0), E equals the same-child stagePlacement there and keeps height; the placed ORIGINAL type II disk is a flat 2-cell (isFlatTwoCell_boxLift transported by the genuine Whitehead.IsFlatTwoCell.image_of_openOn (WhiteheadPlacedFlat), revision 2 per root d8e03e8d4). Freedman 1982 p. 425 (topologically flat d). Not claimed: Lemma 8.1, signed Cantor heights, theta (1)-(4), hairs, Step 3, Casson standardness, DET, Poincare. Guard 240 s / 8 GiB / 8M.",
     "dependencies": [
       "CL-ACTUAL-TYPE-II-STAGE-PLACEMENT",
       "CL-ACTUAL-DESIGN-OPEN-CHARTS"
@@ -22,11 +22,11 @@
       },
       {
         "path": "research/git_claude/actual_type_ii_open_room/source/TypeIIOpenRoom.lean",
-        "sha256": "ba31803e3b29245904a82a0e574c18f399ea7d267439610dbc86c2a37f156982"
+        "sha256": "760e7f77958ff397cd081365e4c3c43bc7593faf1e3c4c7c1d139d473c58c279"
       },
       {
         "path": "research/git_claude/actual_type_ii_open_room/source/AuditTypeIIOpenRoom.lean",
-        "sha256": "2268c648d78d316d6a6e50acc1c4d92017635c1ee21ca2618c65500d01e8e677"
+        "sha256": "9a3e78f8d756e2c5c7086ace3e0ecc7288a75ba2d764c7033f6608ab12eedc39"
       }
     ]
   }
