@@ -1,3 +1,13 @@
+# CURRENT original repaired sphere ledger COMPLETE; actual clean arcs ACTIVE
+
+Observation 2026-11-06T00:55:35.598059+00:00. Full SAME-original T/hT/w repaired sphere application COMPLETE C7e250f06e/I6794760a1/Vd9965dee:20 mathematical+1audit finalZERO, ALL108/closure105412/std3,8raw/5full literals. SAME F/g/witness/cap/d0/a/old parameters, identical mixed sources, native germs/coefficients/unit and SAME L retained. Bounded independent SOURCE review Ce962b583b/I3d433557f PASS; not independent fresh compiler or whole-ancestor acceptance. All21 current source/snapshot/object/receipt/log bindings rechecked. Older pending application statements below are historical.
+
+Root current CX-REPAIRED-SPHERE-CLEAN-ARCS-20261106, exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_repaired_sphere_clean_arcs. Exact original-ball arc Target/Literal sources written; new environment directory empty, no successful raw compile or supplier. Prior setup failed before build driver creation; local setup issue, not math/provider/auth failure. Next: Repair new-scope environment preserving inherited first providers; actually compile/freeze original-ball arc raw/literal, then prove supplier and clean physical arcs on the actual repaired sheets. Existing proof/review authors completed; no overlapping writer or external queue revival.
+
+Report PROGRESS_20261106_085535.json: fixed-weight subjective workload59.12%(about59),+0.14pp vs08:24,+1.46pp vsNov4. Only controlled reembedding69 to70. Seven-day full completion subjective5%(2-10),unchanged. Prescribed Whitney zero/embeddedWhitney/DET/infiniteCasson/controlledshrinking/actualcancellation/SAME-W/fulltheorem remain unproved. GoalACTIVE/no freeze; all checkpoints/WIP/counts/guards/aliases retained. Engine disabled/externalqueuesHELD; no residentdaemon claim. Evidence coord/resumptions/20261105-return2/observations/user-report-20261106_085535.json.
+
+---
+
 # CURRENT selected sphere relative general position COMPLETE; original repaired sphere ledger ACTIVE
 
 Observation 2026-11-06T00:24:37.978533+00:00. Actual selected sphere producer COMPLETE Ccf3d3588b/Ic7cb6ab7a/Va61107fe:19 mathematical+1audit finalZERO, ALL44/closure51832/std3,6 raw+6 full literal, source/snapshot/object/log checked again. Genuine native immersed/interior/self-transverse replacement, finite FULL sphere self-pairs, all-time EXACT original mixed source pairs and open fixed germs. Fresh bounded independent SOURCE review C122209712/Ia63257296 found no concrete defect; not independent fresh compile/all-ancestor acceptance. Old pending selected producer statements below are historical.
