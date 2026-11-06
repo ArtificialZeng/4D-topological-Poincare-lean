@@ -1,0 +1,82 @@
+{
+ "task": "CL-ACTUAL-DESIGN-DECOMPOSITION",
+ "authority": "user in Claude Desktop session, 2026-11-06 (接手标准性线 / 继续标准性线); project leader per LEADERSHIP.json is Codex",
+ "lane": "infinite Casson standardness, leaf S3 of SPEC.md",
+ "ack_freeze_commit": "22dcf72cf",
+ "proof_commit": "773be261d",
+ "frozen_targets": {
+  "source/DesignDecompositionTarget.lean": "81903fdf0cbdf7ac2a96b542bd114ff6ad8fe97a81fcb9fa37957f8c63481889"
+ },
+ "sources": {
+  "source/DesignDecomposition.lean": "e638cd8dbf46850c8db7f4a9f6d7809f02f4f6efd378989530b6b19fd822cc2f",
+  "source/DesignDecompositionRoot.lean": "d5afec61dc0fd59ba0061531cfdc463bfbe2d347c35ad5a7db64bccefa6d55e9",
+  "source/AuditDesignDecomposition.lean": "34838b1c20726b763226378c31ab9eba1b56eb5d9f91b22e506df224c2d844d1"
+ },
+ "proved": {
+  "Poincare4D.ActualDesignDecomposition.decompositionHomeomorphTarget": "decompositionHomeomorph_holds",
+  "Poincare4D.ActualDesignDecomposition.rootDecompositionTarget": "rootDecomposition_holds",
+  "Poincare4D.ActualDesignDecomposition.parameterDecompositionTarget": "parameterDecomposition_holds"
+ },
+ "raw_consumer": "Poincare4D.ActualDesignDecompositionAudit.exact_raw_root_decomposition",
+ "audit": {
+  "receipt": "AuditDesignDecomposition-001.json",
+  "owned_declarations": 68,
+  "private_or_generated": 4,
+  "axioms": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "transitive_closure": 87338,
+  "project_modules_in_closure": 987,
+  "supplier_internal_shrink_named_modules": [
+   "DifferentialGeometry.Topology.Cellular.CellularShrinking",
+   "Poincare4D.Freedman.Casson.FiniteCancellation.ActualOuterShrink",
+   "BoxShrink"
+  ]
+ },
+ "dev_probe_runs": "dev/probe-runs (13 runs, 7 failed; development only, not evidence)",
+ "not_claimed": [
+  "standard classes = literal Wh_Q (S4)",
+  "4D K_Q (S5)",
+  "Theorem 5.1 geometric control",
+  "design/gaps+/alpha/beta ABH",
+  "Casson standardness",
+  "DET",
+  "Poincare (original theorem INCOMPLETE)"
+ ],
+ "receipts": {
+  "AuditDesignDecomposition-001.json": {
+   "exit_code": 0,
+   "source_sha256": "34838b1c20726b763226378c31ab9eba1b56eb5d9f91b22e506df224c2d844d1",
+   "log_sha256": "b5933eca79acc01258ea249c3b696b8b55515bb38230e9ff769f01f3509dd7d8",
+   "olean_sha256": "a24e306c2e23fb3d8e552f1140d42f539733d58b9dce6594a7215684a936f6a4",
+   "environment_sha256": "acfada9ebcecd63d5725461aeb39b33600ff09c4bdd932c303885fb19b72abf8",
+   "peak_rss_kb": 4550192
+  },
+  "DesignDecomposition-001.json": {
+   "exit_code": 0,
+   "source_sha256": "e638cd8dbf46850c8db7f4a9f6d7809f02f4f6efd378989530b6b19fd822cc2f",
+   "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "olean_sha256": "1fd6a40e83af94110bc805903fbad65d8191b7b7085428b8b714d42f60b1ec6e",
+   "environment_sha256": "acfada9ebcecd63d5725461aeb39b33600ff09c4bdd932c303885fb19b72abf8",
+   "peak_rss_kb": 3802032
+  },
+  "DesignDecompositionRoot-001.json": {
+   "exit_code": 0,
+   "source_sha256": "d5afec61dc0fd59ba0061531cfdc463bfbe2d347c35ad5a7db64bccefa6d55e9",
+   "log_sha256": "449aae9bae4f061ecf9e62438bcbfe61f2d81f10ed8e1b0d092bd4c44b25dcc0",
+   "olean_sha256": "16a0fef5698f8137fda3a3f5e608eb91fece8724c56ebc896e2fdbdec24427ff",
+   "environment_sha256": "acfada9ebcecd63d5725461aeb39b33600ff09c4bdd932c303885fb19b72abf8",
+   "peak_rss_kb": 3738048
+  },
+  "DesignDecompositionTarget-001.json": {
+   "exit_code": 0,
+   "source_sha256": "81903fdf0cbdf7ac2a96b542bd114ff6ad8fe97a81fcb9fa37957f8c63481889",
+   "log_sha256": "5bec5c0622cd1dd4df103d04cdda9a331b8819b77b237b7be27925d24400cd46",
+   "olean_sha256": "f015cd55ef67a8a86052e4c46329148ad1206c4439b35b0192facde6696021bf",
+   "environment_sha256": "acfada9ebcecd63d5725461aeb39b33600ff09c4bdd932c303885fb19b72abf8",
+   "peak_rss_kb": 3716688
+  }
+ }
+}

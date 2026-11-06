@@ -1,0 +1,23 @@
+Chk.lean:5:35: error(lean.unknownIdentifier): Unknown identifier `ActualDesignComplement.BoundarySphere`
+Chk.lean:6:18: error(lean.unknownIdentifier): Unknown identifier `ActualDepthDesign.Parameters`
+Chk.lean:7:23: error(lean.unknownIdentifier): Unknown identifier `ActualDepthDesign.Parameters`
+@exists_subset_nhds_of_isCompact' : ∀ {X : Type u_1} {ι : Type u_2} [inst : TopologicalSpace X] [Nonempty ι]
+  {V : ι → Set X},
+  Directed (fun x1 x2 => x1 ⊇ x2) V →
+    (∀ (i : ι), IsCompact (V i)) → (∀ (i : ι), IsClosed (V i)) → ∀ {U : Set X}, U ∈ nhdsSet (⋂ i, V i) → ∃ i, V i ⊆ U
+@IsCompact.nonempty_iInter_of_sequence_nonempty_isCompact_isClosed : ∀ {X : Type u_1} [inst : TopologicalSpace X]
+  (t : ℕ → Set X),
+  (∀ (i : ℕ), t (i + 1) ⊆ t i) →
+    (∀ (i : ℕ), (t i).Nonempty) → IsCompact (t 0) → (∀ (i : ℕ), IsClosed (t i)) → (⋂ i, t i).Nonempty
+ActualDesignComplement.rootActualEnds : (T : LevelTree) →
+  Set ↑(ActualSignedRamifiedDesignBridge.BoundarySphere (ActualDepthDesign.rootN T))
+def Poincare4D.ActualDesignComplement.SupportedFamily.exteriorHomeomorph.{u_1, u_2} : {X : Type u_1} →
+  {Y : Type u_2} →
+    [inst : TopologicalSpace X] →
+      [inst_1 : TopologicalSpace Y] → (F : ActualDesignComplement.SupportedFamily X Y) → ↑F.extA ≃ₜ ↑F.extS :=
+fun {X} {Y} [TopologicalSpace X] [TopologicalSpace Y] F =>
+  { toFun := fun x => ⟨F.fwd x, ⋯⟩, invFun := fun y => ⟨F.bwd y, ⋯⟩, left_inv := ⋯, right_inv := ⋯,
+    continuous_toFun := ⋯, continuous_invFun := ⋯ }
+@continuous_quot_lift : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  {r : X → X → Prop} {f : X → Y} (hr : ∀ (a b : X), r a b → f a = f b), Continuous f → Continuous (Quot.lift f hr)
+exit=1 run=001-Chk

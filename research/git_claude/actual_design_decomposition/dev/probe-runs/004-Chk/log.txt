@@ -1,0 +1,7 @@
+@[reducible] def Poincare4D.ActualSignedRamifiedDesignBridge.Parameters : Type :=
+Real.Angle × ↑(Metric.closedBall 0 2)
+@Homeomorph.symm_symm : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X] [inst_1 : TopologicalSpace Y]
+  (h : X ≃ₜ Y), h.symm.symm = h
+@Set.disjoint_image_iff : ∀ {α : Type u_1} {β : Type u_2} {f : α → β} {s t : Set α},
+  Function.Injective f → (Disjoint (f '' s) (f '' t) ↔ Disjoint s t)
+exit=0 run=004-Chk
