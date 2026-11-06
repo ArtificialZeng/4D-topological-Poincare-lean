@@ -1,0 +1,7 @@
+# Same original lens and compact cap: simultaneous chart windows
+
+Exact frozen Target001/Literal001 supplied by NativePipingSimultaneousWindowsCore. Both full compact-lens and full original compact-cap isolation are established in one final chart, retaining the same original forward/inverse maps, all axis reads, source-strip sigma/V and endpoint maps. The inverse equality and actual map_target proof put lens coordinates inside the final smaller chart; a reversed subset inference is not used.
+
+Official Lean4.35 Target001, Literal001, Core002 and Audit001 all exit0, zero warnings. Owned4/private0/generated1/actual closure20958/std3, two substantive suppliers, one exact target and literal. VERIFICATION.json binds actual source/snapshot/object/log/receipt and frozen raw pins. Five official calls, one ordinary Core001 elaboration failure retained, no guard hit. Existing inherited objects and explicitly recorded legacy source-binding limits retained; no fresh independent recompile or whole-project rebuild.
+
+This supplies actual compatibility for the one-cap finger construction. It does not supply whole-original-sphere protection, original global piping, embedded Whitney/DET, Casson standardness, actual handle cancellation or the full Poincare theorem. Whole-sphere protection remains a separately specified genuine input with active frontier/foot/arc leaves and joint-general-position work outstanding.
