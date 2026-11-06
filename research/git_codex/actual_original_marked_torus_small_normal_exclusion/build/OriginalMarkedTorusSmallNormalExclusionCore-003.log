@@ -1,0 +1,48 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_marked_torus_small_normal_exclusion/source/OriginalMarkedTorusSmallNormalExclusionCore.lean:100:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑A.symm (↑A.toPartialEquiv x)
+in the target expression
+  (arcSplitLinear (↑A.symm.toPartialEquiv (↑A.toPartialEquiv x))).2 = n
+
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+Qt : Set ↑(ieSet T v) := ↑(ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+A : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T v) ∞
+ε : ℝ
+hε : 0 < ε
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+q : ℝ × ℝ → ↑(ieSet T v)
+hq : ContMDiff 𝓘(ℝ, ℝ × ℝ) JFour ∞ q
+hRange : range q = ↑(ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+U : Set (ℝ × ℝ) := q ⁻¹' A.target
+hU : IsOpen U
+N : ℝ × ℝ → Fin 3 → ℝ := fun u => (arcSplitLinear (↑A.symm.toPartialEquiv (q u))).2
+hCoordinates : ContMDiffOn 𝓘(ℝ, ℝ × ℝ) 𝓘(ℝ, ℂ × ℂ) ∞ (↑A.symm.toPartialEquiv ∘ q) U
+hN : ContDiffOn ℝ ∞ N U
+hDim : Module.finrank ℝ (ℝ × ℝ) < Module.finrank ℝ (Fin 3 → ℝ)
+μ : Measure (Fin 3 → ℝ) := Measure.addHaar
+hNull : μ (N '' U) = 0
+lift : (Fin 3 → ℝ) → ℂ × ℂ := fun n => arcSplitLinear.symm (0, n)
+hLift : Continuous lift
+W : Set (Fin 3 → ℝ) := lift ⁻¹' ball 0 ε
+hW : IsOpen W
+hW0 : 0 ∈ W
+hNot : ¬W ⊆ N '' U
+n : Fin 3 → ℝ
+hnW : n ∈ W
+hnOutside : n ∉ N '' U
+x : ℂ × ℂ
+hx : x ∈ A.source
+hxQt : ↑A.toPartialEquiv x ∈ Qt
+he : (arcSplitLinear x).2 = n
+u : ℝ × ℝ
+hu : q u = ↑A.toPartialEquiv x
+huU : u ∈ U
+⊢ (arcSplitLinear (↑A.symm.toPartialEquiv (↑A.toPartialEquiv x))).2 = n
+'Poincare4D.ActualOriginalMarkedTorusSmallNormalExclusion.originalMarkedTorusSmallNormalExclusionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

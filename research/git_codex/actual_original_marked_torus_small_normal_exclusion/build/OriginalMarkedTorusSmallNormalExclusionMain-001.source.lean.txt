@@ -1,0 +1,15 @@
+import OriginalMarkedTorusSmallNormalExclusionCore
+import OriginalMarkedTorusSmallNormalExclusionLiteral
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualOriginalMarkedTorusSmallNormalExclusion
+
+theorem originalMarkedTorusSmallNormalExclusion_literal :
+    originalMarkedTorusSmallNormalExclusionLiteral :=
+  originalMarkedTorusSmallNormalExclusionTarget_eq_literal ▸
+    originalMarkedTorusSmallNormalExclusionTarget_holds
+
+end Poincare4D.ActualOriginalMarkedTorusSmallNormalExclusion
+
+#print axioms Poincare4D.ActualOriginalMarkedTorusSmallNormalExclusion.originalMarkedTorusSmallNormalExclusion_literal
