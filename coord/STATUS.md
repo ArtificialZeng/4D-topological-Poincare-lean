@@ -1,3 +1,15 @@
+# CURRENT signed cap doubles, original protected ambient detour and marked limit disk published
+
+Observed 2026-11-06T21:40:59.279029+00:00. Latest direct-push/progress request fulfilled: normal non-force GitHub main push and readback **ec06022ceeb16110bf8b829e11a507897b193d95**, parent63448fcf. Four completed packets/24 Lean sources (Codex19/Claude5),28 paths. Exact official compiled source/receipt/object/environment/log bindings and independent scoped source/export review PASS. No independent Lean recompile; fresh-checkout whole build UNVERIFIED. Original theorem and goal ACTIVE/UNPROVED. Historical47.70 ->62.16 includes changed scopes contributing12.60/14.46pp; not an invariant14.46pp proof gain. Seven-day subjective5%(2-10), no reliable ETA.
+
+Completed, source-integrated and released: signed cap doubles C6ae9e75ef/I40cb11724; generic protected normal detour C511209b6c/Iaf12f4caf; full original marked-torus fixed-end protected ambient detour Cb3a24a7c9/Ic6a4a668d; Claude same original thetaInf actual clasp separation/pointwise rim/placed flat disk/exact stage-box cut ec42d7c7b/handoffde94e28ec/source3756008b8. Do not redo or call these pending. Chart-native opposite signs are not original ambient-orientation transfer; actual Qt-free moved arc is not yet a relative lens or protected cap move. Same flat limit disk is not full Cantor spatial/diameter/hairs/mapping cylinder or infinite Casson.
+
+Root direct original relative lens pasting with compact interior source support and genuine fixed source germs; raw/literal not yet compiled. Claude latest limit geometry COMPLETE/released, next exact all-depth spatial contract not yet dispatched. No author is waiting for a routine review; no duplicate model or historical queue.
+
+Current precise root task: coord/lead/tasks/CX-ORIGINAL-RELATIVE-LENS-DETOUR-20261107/TASK.md; status SPEC_REGISTERED_ROOT_DIRECT_NEXT_RAW_NOT_YET_COMPILED. Existing internal packet writers all released, no pending external proof writer is assumed. Preserve all WIP/old checkpoints/aliases/failure counts/finiteguards; Engine disabled, old queues held. This is a real completed publication and next proof contract, not original-theorem completion or a pause. Evidence coord/resumptions/20261105-return2/observations/published-signed-detour-limit-20261106T214059Z.json.
+
+---
+
 # CURRENT verified double ledger, original torus preparations and continuous limit published
 
 Observed 2026-11-06T21:12:47.803908+00:00. Latest human direct-push/report request fulfilled: normal non-force main push and remote readback **63448fcf429819b56e278ecd7fcd894f3b8df638**, parent4525ebff. Four completed packets/23 Lean sources (Codex16,Claude7),27 paths. Source/receipt/object/environment/log bindings and independent scoped source/export review PASS; no independent Lean recompile, fresh-checkout whole build UNVERIFIED. Original theorem and active goal remain UNPROVED/ACTIVE. Historical47.70→62.16 is a rescore: changed-scope framing preparation and reembedding preparation account for12.60pp of14.46pp; cannot infer invariant proof gain or completion time. Seven-day subjective5%(2–10).
