@@ -1,0 +1,18 @@
+TypeIIOpenRoom.lean:113:75: error(lean.invalidField): Invalid field `image_of_openOn`: The environment does not contain `Exists.image_of_openOn`, so it is not possible to project the field `image_of_openOn` from an expression
+  isFlatTwoCell_boxLift ?m.90 le_rfl hW L
+of type
+  ∃ φ, Topology.IsOpenEmbedding φ ∧ φ '' (BingShrinking.plane ∩ closedBall 0 1) = boxLift W L '' truncDisk 2
+TypeIIOpenRoom.lean:107:55: error: unsolved goals
+T : LevelTree
+D : ℕ
+w : Vertex T (D + 1)
+W : ℝ
+hW : 0 < W
+L : ℝ
+E : OpenPartialHomeomorph Ambient Ambient
+hsrc : {x | ‖x.2.2‖ ≤ 2} ⊆ E.source
+heq : ∀ (x : Ambient), ‖x.2.2‖ ≤ 2 → ↑E x = stagePlacement T D w x
+hd : boxLift W L '' truncDisk 2 ⊆ {x | ‖x.2.2‖ ≤ 2}
+⊢ BingShrinking.IsFlatTwoCell (stagePlacement T D w '' boxLift W L '' truncDisk 2)
+
+exit=1 killed=None peak_rss_kb=3777552 secs=11 run=009-TypeIIOpenRoom
