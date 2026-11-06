@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_pair_squares/source/OriginalSignedPairSquaresCore.lean:27:41: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+A : ℝ → X
+hA : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ A
+reverse : ℝ → ℝ := fun t => 1 - t
+hReverse : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ∞ reverse
+hd : HasDerivAt reverse (-1) 0
+hD : (mfderiv% reverse 0) 1 = -1
+hchain : (mfderiv% (A ∘ reverse) 0) 1 = (mfderiv% A (reverse 0)) ((mfderiv% reverse 0) 1)
+⊢ (mfderiv% A (1 - 0)) 1 = (mfderiv% A 1) 1
+'Poincare4D.ActualOriginalSignedPairSquares.reversed_whitney_velocity' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualOriginalSignedPairSquares.originalSignedPairSquaresTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
