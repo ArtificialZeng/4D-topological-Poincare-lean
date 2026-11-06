@@ -1,0 +1,3 @@
+# Canonical chart axes on the same original marked Whitney corner
+
+Select one actual corner from the existing original thickening with no independent reselection. Keep the exact restricted corner chart and its ancestor chart, both original source-coordinate identities on the same target polydisk, and compute the inverse derivative on both coordinate planes at the literal marked intersection. Reuse the same corner data conversion preserving its actual square. This is the source orientation anchor for the signed Whitney corner-to-tube comparison. Original c maps the disk to the first factor and sphere to the second. No global endpoint sign equality or obstruction zero assertion. Exact raw and literal then bounded Core, owned/closure std3 audit, verification and Git.
