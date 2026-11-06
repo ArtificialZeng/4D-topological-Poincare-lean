@@ -1,0 +1,5 @@
+# Puncture the original corrected Whitney lens at its actual added-hit feet
+
+Use the actual dependent finite closed-cell family, the same `C` and the same corrected map `d`. Delete precisely the union of the open source foot disks. Prove the remaining closed source is compact, retains the whole literal original frontier, and meets the full preimage of each closed physical cell exactly in its literal source rim. Prove the closed feet disjoint and the rim image lies in that cell outside the whole original sphere, with exact original chart read at every point. Retain the entire same family, its disjoint physical closed cells, and compact protected union. Preserve the empty label case. The consumer is actual Whitney disk with holes prior to replacement by a Norman-tube or Casson construction, with gluing data fixed on all source rims. Do not assume a filling or claim global avoidance.
+
+Compile and freeze Target and expanded Literal first. Author is desktop Codex. Build with the pinned official 240s/8GiB/8M runner, std3/safety and source binding.
