@@ -1,0 +1,82 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_transition_blocks/source/NativeWhitneyPipingTransitionBlocksCore.lean:40:26: error: Tactic `rfl` failed: The left-hand side
+  (pipingToArcCoordinates (r • q)).2 ((fun i => i) ⟨0, ⋯⟩)
+is not definitionally equal to the right-hand side
+  ((RingHom.id ℝ) r • pipingToArcCoordinates q).2 ((fun i => i) ⟨0, ⋯⟩)
+
+case snd.«0»
+r : ℝ
+q : PipingParameters
+⊢ (pipingToArcCoordinates (r • q)).2 ((fun i => i) ⟨0, ⋯⟩) =
+    ((RingHom.id ℝ) r • pipingToArcCoordinates q).2 ((fun i => i) ⟨0, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_transition_blocks/source/NativeWhitneyPipingTransitionBlocksCore.lean:40:26: error: Tactic `rfl` failed: The left-hand side
+  (pipingToArcCoordinates (r • q)).2 ((fun i => i) ⟨1, ⋯⟩)
+is not definitionally equal to the right-hand side
+  ((RingHom.id ℝ) r • pipingToArcCoordinates q).2 ((fun i => i) ⟨1, ⋯⟩)
+
+case snd.«1»
+r : ℝ
+q : PipingParameters
+⊢ (pipingToArcCoordinates (r • q)).2 ((fun i => i) ⟨1, ⋯⟩) =
+    ((RingHom.id ℝ) r • pipingToArcCoordinates q).2 ((fun i => i) ⟨1, ⋯⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_transition_blocks/source/NativeWhitneyPipingTransitionBlocksCore.lean:171:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ball (?x, ?y) ?r
+in the target expression
+  ball c δ ×ˢ ball 0 δ ⊆ U.source
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+γ : ℝ → ℂ
+Q : Set X
+T : PartialDiffeomorph ArcModel JFour ArcParameters X ∞
+r c ε : ℝ
+E : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+hc : c ∈ Icc 0 1
+hε : 0 < ε
+hES : E.source = pipingEndpointBox c ε
+hEAxis : ∀ t ∈ ball c ε, ↑E.toPartialEquiv (0, t, 0) = β (γ t)
+hr : 0 < r
+hTaxis : ∀ t ∈ Icc 0 1, ↑T.toPartialEquiv (t, 0) = (β ∘ γ) t
+hTGerm : ∀ t ∈ Icc 0 1, (fun s => ↑T.toPartialEquiv (s, 0)) =ᶠ[𝓝 t] β ∘ γ
+hTbox : ∀ (q : RegularEmbeddedArcTube.ClosedArcTubeDomain r), (↑q.1, ↑q.2) ∈ T.source
+left✝¹ : IsClosedEmbedding fun q => ↑T.toPartialEquiv (↑q.1, ↑q.2)
+left✝ : ∀ (q : RegularEmbeddedArcTube.ClosedArcTubeDomain r), ↑T.toPartialEquiv (↑q.1, ↑q.2) ∉ Q
+right✝ : ∀ z ∈ T.source, JFour.IsInteriorPoint (↑T.toPartialEquiv z)
+U : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞ :=
+  (pipingOrderInverse.toPartialDiffeomorph.trans E).trans T.symm
+hUF : ∀ (z : ArcParameters), ↑U.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E.toPartialEquiv (arcToPipingCoordinates z))
+hUI :
+  ∀ (z : ArcParameters),
+    ↑U.symm.toPartialEquiv z = pipingToArcCoordinates (↑E.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUS : U.source = {z | arcToPipingCoordinates z ∈ E.source ∧ ↑E.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hTSource : (c, 0) ∈ T.source
+hEAt : ∀ s ∈ ball c ε, arcToPipingCoordinates (s, 0) ∈ E.source
+hEEq : ∀ s ∈ ball c ε, ↑E.toPartialEquiv (arcToPipingCoordinates (s, 0)) = β (γ s)
+hCenterE : ↑E.toPartialEquiv (arcToPipingCoordinates (c, 0)) = β (γ c)
+hCenter : (c, 0) ∈ U.source
+axis : ℝ → ArcParameters := fun s => (s, 0)
+hAxisCont : Continuous axis
+A : Set ℝ := axis ⁻¹' T.source ∩ {s | ↑T.toPartialEquiv (s, 0) = (β ∘ γ) s}
+hA : A ∈ 𝓝 c
+rA : ℝ
+hrA : rA > 0
+hAr : ball c rA ⊆ A
+rU : ℝ
+hrU : rU > 0
+hUr : ball (c, 0) rU ⊆ U.source
+δ : ℝ := min (ε / 2) (min rA rU)
+hδ : 0 < δ
+hδε : δ < ε
+hδA : δ ≤ rA
+hδU : δ ≤ rU
+⊢ ball c δ ×ˢ ball 0 δ ⊆ U.source
+'Poincare4D.ActualNativeWhitneyPipingTransitionBlocks.nativePipingAxisBlocksTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyPipingTransitionBlocks.nativeWhitneyPipingTransitionBlocksTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
