@@ -1,3 +1,17 @@
+# CURRENT verified double ledger, original torus preparations and continuous limit published
+
+Observed 2026-11-06T21:12:47.803908+00:00. Latest human direct-push/report request fulfilled: normal non-force main push and remote readback **63448fcf429819b56e278ecd7fcd894f3b8df638**, parent4525ebff. Four completed packets/23 Lean sources (Codex16,Claude7),27 paths. Source/receipt/object/environment/log bindings and independent scoped source/export review PASS; no independent Lean recompile, fresh-checkout whole build UNVERIFIED. Original theorem and active goal remain UNPROVED/ACTIVE. Historical47.70→62.16 is a rescore: changed-scope framing preparation and reembedding preparation account for12.60pp of14.46pp; cannot infer invariant proof gain or completion time. Seven-day subjective5%(2–10).
+
+Completed and released: full cap-double ledger C6e1cf37bc/I7dae648c2; original Qt two free ends and compact middle room C94df64e27/I9df79de31; original entire-torus small-normal exclusion Cc4fd7036b/I3361d6080; Claude same-original relevel sequence/tail/continuous uniform limit C764f93ac1/handoff5b0cece5e/I4846efcf5. All actually final-compiled/std3/source-bound. Do not redo or call them pending. Middle room alone is not Qt-free; small-normal vector is not yet an actual protected ambient detour; continuous limit is not automatically a flat marked disk or Casson standardness.
+
+Actual active internal writer /root/close_mixed_cell owns CX-NATIVE-WHITNEY-CAP-FINGER-SIGNED-DOUBLES-20261107 in codex-desk/actual_native_whitney_cap_finger_signed_doubles. Target001+fullLiteral001 zero-warning compiled and frozen C056e569bb/Ibc5c62ced; actual author ACK after freeze, Core authorized. Preserve writer and scope. Not included in published completed results.
+
+Root: exact same-A fixed-end protected ambient detour raw contract, using completed original Qt middle room and small-normal exclusion; then actual original witness reconstruction. Existing signed-doubles author continues. Claude limit task completed/released; next exact same-limit marked-boundary/flatness geometry contract not yet dispatched or ACKed. No old queues revived.
+
+Full Qt-safe finger/full original F/g reconstruction, native signs and finite iteration, prescribed embedded Whitney/DET, infinite Casson/controlled shrinking, actual cancellation/SAME-W product remain open. Preserve old checkpoints, all WIP/history/attribution/aliases/counters/finiteguards. Engine disabled, legacy queues held, no resident-daemon claim. Evidence coord/resumptions/20261105-return2/observations/published-four-results-20261106T211247Z.json.
+
+---
+
 # CURRENT joint cap/sphere suppliers and actual placed type-II flatness published
 
 Observed 2026-11-06T19:00:07.924128+00:00. Full original sorry-free theorem ACTIVE/UNPROVED. Latest human direct-push/progress request fulfilled: normal non-force main publication 004a0eccc2f2129f03ba5d37fb86ec6751ea8cdb actually read back. Five completed packets/eighteen Lean sources (Codex3/12, Claude2/6), exact frozen source/author receipts; independent export consistency PASS. Existing source checks are not independent recompilation. Fresh-checkout whole build UNVERIFIED. Subjective estimate remains62.16 versus20261025 47.70;14.46pp is rescore with changed scope, not invariant theorem completion. Seven-day subjective confidence5%(2–10), no reliable ETA.
