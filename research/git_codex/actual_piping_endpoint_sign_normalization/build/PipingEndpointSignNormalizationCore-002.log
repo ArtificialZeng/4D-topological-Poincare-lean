@@ -1,0 +1,35 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:76:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (pipingNormalSignChange ?flip) ?v ?i
+in the target expression
+  (pipingToArcCoordinates
+          ((arcToPipingCoordinates z).1, (arcToPipingCoordinates z).2.1,
+            if flip = true then -(arcToPipingCoordinates z).2.2 else (arcToPipingCoordinates z).2.2)).2
+      i =
+    (z.1, (pipingNormalSignChange flip) z.2).2 i
+
+case refine_6.snd
+flip : Bool
+D : PipingParameters ≃ₘ⟮PipingModel, PipingModel⟯ PipingParameters := (pipingExtraSignChange flip).toDiffeomorph
+J : PartialDiffeomorph PipingModel PipingModel PipingParameters PipingParameters ∞ := D.toPartialDiffeomorph
+hMap : ∀ (q : PipingParameters), ↑J.toPartialEquiv q = (q.1, q.2.1, if flip = true then -q.2.2 else q.2.2)
+z : ArcParameters
+i : Fin 3
+⊢ (pipingToArcCoordinates
+          ((arcToPipingCoordinates z).1, (arcToPipingCoordinates z).2.1,
+            if flip = true then -(arcToPipingCoordinates z).2.2 else (arcToPipingCoordinates z).2.2)).2
+      i =
+    (z.1, (pipingNormalSignChange flip) z.2).2 i
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_sign_normalization/source/PipingEndpointSignNormalizationCore.lean:217:6: error: Type mismatch: After simplification, term
+  lt_of_le_of_ne (le_of_not_gt hneg) (Ne.symm (mul_ne_zero hm₀ hm₁))
+ has type
+  @LT.lt ℝ Real.partialOrder.toLT 0 (m₀ * m₁)
+but is expected to have type
+  @LT.lt ℝ Real.instLT 0 (m₀ * if false = true then -m₁ else m₁)
+'Poincare4D.ActualPipingEndpointSignNormalization.pipingExtraReflectionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualPipingEndpointSignNormalization.nativePipingEndpointSignNormalizationTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
