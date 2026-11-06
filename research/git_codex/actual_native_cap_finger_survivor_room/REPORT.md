@@ -1,0 +1,21 @@
+# Stable whole-frontier room and actual cap-finger survivors
+
+Task `CX-NATIVE-CAP-FINGER-SURVIVOR-ROOM-20261107` supplies `Poincare4D.ActualNativeCapFingerSurvivorRoom.nativeCapFingerSurvivorRoomTarget_holds` and `nativeCapFingerSurvivorRightTangentTarget_holds`, with a fully expanded consumer for each. Desktop Codex agent `/root/native_pairs_gate` authored and compiled the two proofs.
+
+Let `β` be the same fixed terminal Whitney lens, `g` the old cap, `G` its actual finger homotopy, `A` the moving-foot source, and `Pmove` its compact moving support. The room is the literal complement of `g '' Pmove ∪ (G 1) '' Pmove`. Both support images are compact. Old moving-foot avoidance excludes the old support image from the entire lens frontier. The exact terminal whole-lens collision law excludes the terminal support image from the same frontier, using `Pmove ⊆ A` and `A ⊆ ball 0 R`. Together these give the actual open room around the whole physical frontier.
+
+For each point in this room the old and terminal cap maps have exactly the same full-source preimage. The whole cap images restricted to the closed source disk therefore agree inside the room, and its full and disk-restricted preimages agree. If an old source maps into the room, every `G t` has the old germ there by closedness of the moving support.
+
+Every actual terminal mixed hit lies outside `A`. The proof gives the unchanged value and all-time fixed germ at that cap source. Its terminal whole-cap fiber is the same singleton if the old fiber was that singleton. The full lens fiber over the surviving value agrees exactly with the old one. This conditional singleton transfer uses the terminal whole-lens law.
+
+The second proof transfers complementary native ranges at that same surviving cap source. It keeps the same lens derivative, obtains equality of the cap derivatives from the fixed germ, and uses the existing equality-certified tangent transport in the underlying native coordinate space.
+
+The original consumer takes `β = B 1`, `G`, `Pmove` and `A = aCap.source` from the same completed original cap finger with its complete terminal witness. The compact support, fixed-exterior law, old frontier avoidance and terminal whole-lens law are all actual fields of that result. Old singleton fibers and complementary tangents come from the same original joint-framed pair and its earlier lens-germ transfer. The current exit chart, a fresh connecting arc from a surviving hit, and finite repetition are separate consumers. The old full `D/C` data include whole-cap conditions that still need reconstruction wherever they are used on the current cap.
+
+## Build and scope evidence
+
+- Target001 and Literal001 match Codex freeze `7e94fc7484fa492cad578aa5940ee8af0095534c` and integration freeze `28ce4bbf867c3fcb22a766199fb670c05a502e65`, including their source snapshots, logs and receipts. Shared authorization is `92539b1fdb884fdcc616c1e7ed90e7a6bf94c9fe`. The two raw and full literal statements passed a separate scoped source review before Core.
+- All five official Lean 4.35 attempts succeeded on Target001, Literal001, Core001, Main001 and Audit001, each with zero warnings. Environment `5606de05fd0fe917110a7c929f5f2527e74ba8aa8a4b1688ad36555eacc3431b` prepends only the two owned paths to all 1,714 parent entries, preserving the compiler, search order, explicit aliases and finite guards.
+- The binder checks the actual original compact lens and native tangent-transport sources, snapshots and receipts, the pinned Mathlib derivative source and resolved object, and the completed parent interface. Both expanded propositions match their frozen Target, Literal and Main bodies.
+- Audit001 checked 11 owned declarations, zero private and three generated, 29,531 actual dependency declarations, three consumed supplier declarations, two exact raw targets and two complete literal consumers. Only `propext`, `Classical.choice` and `Quot.sound` were reported. The audit checks closure safety and unexpected implementation replacements.
+- `VERIFICATION.json` SHA-256 is `f102911a675c77eacf2a5d8eff4b9a318ee10e5e486c03fd493c9b5763212131`. Core source SHA-256 is `1f8e13273a5e40fe5ff4b83b7f6d3ac0f12d4750362ec1f7f814eec4c630569e`. The compilation evidence is from the author's official runs.
