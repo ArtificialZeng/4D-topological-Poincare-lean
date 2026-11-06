@@ -1,0 +1,78 @@
+import NativeWhitneyOriginalPairImmersionLiteral
+import NativeWhitneyNullCircleImmersionCore
+
+noncomputable section
+set_option autoImplicit false
+open Set Function Metric Topology
+open scoped Manifold ContDiff unitInterval
+
+namespace Poincare4D.ActualNativeWhitneyOriginalPairImmersion
+open WholeWhitneyCollar (Plane Lens lens diam upper lensDiam lensUpper)
+open ActualNativeWhitneyOriginalPairCollar (nativeWhitneyOriginalPairCollarTarget)
+open ActualNativeWhitneyNullCircleImmersion (nativeWhitneyNullCircleImmersionTarget_holds)
+
+private theorem vertical_dist (t y s : ℝ) :
+    dist ((t,y+s) : Plane) (t,y) = |s| := by
+  change max (dist t t) (dist (y+s) y) = |s|
+  rw [dist_self,Real.dist_eq,show y+s-y=s by ring,max_eq_right (abs_nonneg _)]
+
+private theorem mem_frontier_of_outside_each_ball {p : Plane} (hp : p ∈ lens)
+    (hout : ∀ r > (0 : ℝ), ∃ q ∈ ball p r, q ∉ lens) : p ∈ frontier lens := by
+  refine ⟨subset_closure hp,?_⟩
+  intro hi
+  obtain ⟨r,hr,hsub⟩ := Metric.mem_nhds_iff.mp (mem_interior_iff_mem_nhds.mp hi)
+  obtain ⟨q,hq,hout⟩ := hout r hr
+  exact hout (hsub hq)
+
+private theorem diam_frontier (t : unitInterval) : diam t ∈ frontier lens := by
+  apply mem_frontier_of_outside_each_ball (lensDiam t).property
+  intro r hr
+  refine ⟨(t,0+(-r/2)),?_,?_⟩
+  · rw [mem_ball,diam,vertical_dist,abs_of_neg (by linarith : -r/2 < 0)]
+    linarith
+  · intro hq
+    have h := hq.2.1
+    change 0 ≤ 0+(-r/2) at h
+    linarith
+
+private theorem upper_frontier (t : unitInterval) : upper t ∈ frontier lens := by
+  apply mem_frontier_of_outside_each_ball (lensUpper t).property
+  intro r hr
+  refine ⟨(t,(t:ℝ)*(1-t)+r/2),?_,?_⟩
+  · rw [mem_ball,upper,vertical_dist,abs_of_pos (by linarith : r/2 > 0)]
+    linarith
+  · intro hq
+    have h := hq.2.2
+    change (t:ℝ)*(1-t)+r/2 ≤ (t:ℝ)*(1-t) at h
+    linarith
+
+/-- The exact retained collar is used for the original null circle, including
+both physical corner equalities and the old marked endpoint parameters. -/
+theorem nativeWhitneyOriginalPairImmersion_of_collar
+    (hCollar : nativeWhitneyOriginalPairCollarTarget) :
+    nativeWhitneyOriginalPairImmersionTarget := by
+  intro X ι _ _ _ _ S g R E i j hR hS hg hSRank hSInterior hgRank hgInterior hSS hgg hPair
+  obtain ⟨Γ,Δ,e,c₀,c₁,η,H,V,hΓ0,hΓ1,hΔ0,hΔ1,heEmb,heNull,heRead,hη,hηMax,
+    hV,hFront,hVCompact,hHSmooth,hHRegular,hHClosed,hHEmbed,hHEdge,hCorner0,hCorner1⟩ :=
+    hCollar X ι S g R E i j hR hS hg hSRank hSInterior hgRank hgInterior hSS hgg hPair
+  have hInterior (t : unitInterval) :
+      ManifoldRelativeImmersion.JFour.IsInteriorPoint (S (Γ t)) ∧
+      ManifoldRelativeImmersion.JFour.IsInteriorPoint (g (Δ t)) := by
+    rw [←(hHEdge t t.property).1, ←(hHEdge t t.property).2]
+    exact ⟨(hHRegular _ (hFront (diam_frontier t))).2,
+      (hHRegular _ (hFront (upper_frontier t))).2⟩
+  obtain ⟨χ,D,F,F',hχ,hD,hF,hF'Interior,hF'Front,d,W,hd,hDInterior,hDRank,
+    hW,hWFront,hWV,hdH,hdEmb,hdRead,K,hKEnd,hKInterior,hKFront⟩ :=
+    nativeWhitneyNullCircleImmersionTarget_holds X (S ∘ Γ) (g ∘ Δ) e H V heNull
+      (fun t => (heRead t).1) (fun t => (heRead t).2) hInterior hV hFront hHSmooth
+      (fun z hz => (hHRegular z hz).1) hHEmbed hHEdge
+  refine ⟨Γ,Δ,e,c₀,c₁,η,H,V,hΓ0,hΓ1,hΔ0,hΔ1,heEmb,heNull,heRead,hη,hηMax,
+    hV,hFront,hVCompact,hHSmooth,hHRegular,hHClosed,hHEmbed,hHEdge,hCorner0,hCorner1,
+    χ,D,F,F',hχ,hD,hF,hF'Interior,hF'Front,d,W,hd,hDInterior,hDRank,hW,hWFront,hWV,hdH,
+    hdEmb,hdRead,?_,K,hKEnd,hKInterior,hKFront⟩
+  intro t ht
+  let q : unitInterval := ⟨t,ht⟩
+  exact ⟨(hdRead q).1.trans (heRead q).1,(hdRead q).2.trans (heRead q).2⟩
+
+end Poincare4D.ActualNativeWhitneyOriginalPairImmersion
+#print axioms Poincare4D.ActualNativeWhitneyOriginalPairImmersion.nativeWhitneyOriginalPairImmersion_of_collar
