@@ -1,0 +1,11 @@
+# Marked sphere chart sign along the original Whitney arc
+
+`nativeWhitneyMarkedSphereChartSignTarget_holds` keeps the actual extended sphere chart centered at the original marked point and normalizes its values with the fixed `sphereComplexCoordinates`. Its source stays the same. If `K` is the actual inverse chart derivative at the marked point, the determinant `anchoredSphereFrameDet K u w` for every original outward-positive frame has exactly the normalized chart's integer outward sign. The proof reads the actual inverse derivative, applies the inverse chart identity at the marked point, and computes the determinant in the resulting two coordinate columns.
+
+`nativeWhitneyMarkedSphereChartArcSignTarget_holds` takes the same original `G`, `E i`, `Γ`, and `AnchoredOriginalArcAxes`. From the original endpoint equality and the corner time bound at `t`, it covers the entire unordered closed interval between `seamTime rev 0` and `t`, including both endpoints. It proves that the original arc stays in the actual chart source and is continuous on that interval. The continuity comes from `G.alpha_smooth` and the exact inverse chart formula in the anchored axes, with the literal reversal applied twice. The earlier locally constant chart sign then equals its value at the marked point throughout the segment.
+
+These results transport the sphere coordinate sign used by the lower-edge Whitney overlap. They leave the complete prescribed boundary comparison and zero relative winding to their actual consumers.
+
+Frozen Target and Literal pins are `03c6c328b8c1b3a38cb5ffe6c83315c8f3c7ab0e` in the writer tree and `72b2bcffb` in integration. The normalized inverse derivative is consumed from the earlier compiled `NativeWhitneyLowerOverlapCoefficientCore`.
+
+Official final receipts are Target001, Literal001, Core002 and Audit001. All four compiled without warnings. The gate reports 11 owned declarations, 1 private names, 4 generated names, 37147 actual closure declarations, 9 dependency suppliers, two exact raw target suppliers and two full literals. It permits only `propext`, `Classical.choice` and `Quot.sound`. Source binding receipt `VERIFICATION.json` SHA-256 is `9f9251547b9b01e9dad92c8ce28e1a87a361a6ba973270c48c03adfcaa496c6f`. The earlier ordinary Core001 diagnostics are preserved. No watchdog fired.
