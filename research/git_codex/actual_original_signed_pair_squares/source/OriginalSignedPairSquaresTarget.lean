@@ -51,17 +51,17 @@ def originalNativeCornerSquareAtProperty {X ι : Type} [TopologicalSpace X]
       let β : ℝ → E2 := fun t => (c (B t)).1
       let H : ℝ × ℝ → X := fun z => c.symm (β z.2, α z.1)
       ∃ ε : ℝ, 0 < ε ∧
-        let I := ball (0:ℝ) ε
+        let interval := ball (0:ℝ) ε
         α 0 = 0 ∧ β 0 = 0 ∧
-        ContDiffOn ℝ ∞ α I ∧ ContDiffOn ℝ ∞ β I ∧
-        InjOn α I ∧ InjOn β I ∧
-        (∀ t ∈ I, fderiv ℝ α t (1:ℝ) ≠ 0 ∧ fderiv ℝ β t (1:ℝ) ≠ 0) ∧
-        (∀ t ∈ I, A t ∈ c.source ∧ B t ∈ c.source ∧ Δ t ∈ ball (0:ℂ) R ∧
+        ContDiffOn ℝ ∞ α interval ∧ ContDiffOn ℝ ∞ β interval ∧
+        InjOn α interval ∧ InjOn β interval ∧
+        (∀ t ∈ interval, fderiv ℝ α t (1:ℝ) ≠ 0 ∧ fderiv ℝ β t (1:ℝ) ≠ 0) ∧
+        (∀ t ∈ interval, A t ∈ c.source ∧ B t ∈ c.source ∧ Δ t ∈ ball (0:ℂ) R ∧
           c (A t) = (0,α t) ∧ c (B t) = (β t,0)) ∧
-        ContMDiffOn 𝓘(ℝ,ℝ × ℝ) JFour ∞ H (I ×ˢ I) ∧
-        InjOn H (I ×ˢ I) ∧
-        (∀ t ∈ I, H (t,0) = A t ∧ H (0,t) = B t) ∧
-        ∀ z ∈ I ×ˢ I,
+        ContMDiffOn 𝓘(ℝ,ℝ × ℝ) JFour ∞ H (interval ×ˢ interval) ∧
+        InjOn H (interval ×ˢ interval) ∧
+        (∀ t ∈ interval, H (t,0) = A t ∧ H (0,t) = B t) ∧
+        ∀ z ∈ interval ×ˢ interval,
           H z ∈ c.source ∧ c (H z) = (β z.2,α z.1) ∧
           (H z ∈ range S ↔ z.2 = 0) ∧
           (H z ∈ g '' closedBall (0 : ℂ) R ↔ z.1 = 0)
