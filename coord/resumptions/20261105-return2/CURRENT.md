@@ -1,3 +1,17 @@
+# CURRENT Qt-safe original window and same-limit spatial EXIT published
+
+Observed 2026-11-06T22:21:37.139212+00:00. Latest human direct push/progress request fulfilled by normal non-force main push/readback **662b3a6a24fbbd092771de6ac8fa68bb87a54ab4**, parent8fc1d6de. Two completed packets/10 Lean sources (Codex5,Claude5),14 paths. Exact official source/receipt/object/environment/log bindings and independent scoped source/export review PASS. No independent Lean recompile; fresh-checkout complete build UNVERIFIED. Original full theorem and goal ACTIVE/UNPROVED. Publication/report completion is not a pause or theorem completion.
+
+Root matched-window task CX-ORIGINAL-QT-SAFE-MATCHED-WINDOW-20261107 COMPLETE/released: Cf1ad9dfed9751db78893df56833dd9b457a28dc6/sourceId38f7be9c2bb36421b6497a5ec2f5cbf89d429ed. Five final zero-warning modules, ALL8/private0/generated2/closure87271/suppliers12/exact1/full literal1/std3;7calls/2retained ordinary failures/0guards. SAME actual original transported chart restricted off Q union Qt retains full closed-axis forward/inverse reads. Do not redo it or classify its raw as pending. Full lens rank/room transfer, protected cap finger, updated complete original witness and finite repetition remain open.
+
+Claude CL-ACTUAL-TYPE-II-SAME-LIMIT-SPATIAL-EXIT COMPLETE/released: candidate0676efc7ba222a53759c0a58ea6764b10a331981/handoffd3360db0933458d905896f4db0fa441759680f59/sourceb7d8d93b1c955564c404b4fe464eea1191a683e8. Actual author ACK of approval and handoff observed,5final zero-warning modules,20owned/private0/generated12/std3/safety,23consumptions/reportedclosure87944. Same original fixed-tree limit disk supplies compact persistent trace/coherent all-depth labels/Cantor EXIT and height equality iff shared all-depth labels. No singleton-branch/diameter decay/varying radial-prefix/hairs/mapping-cylinder/Casson completion. Scoped source/evidence review PASS, no independent compile or full dependency-closure safety claim.
+
+Next root work: actual full original relative-lens geometry and safe cap consumer; exact DAG remains in coord/lead/tasks/CX-ORIGINAL-QT-SAFE-MATCHED-WINDOW-20261107/NEXT_ASSEMBLY_SPEC.md. Claude successor actual meridian-branch geometry is being specified; not dispatched or ACKed. No new writer or compiler claimed. Existing Claude host processes are not proof activity. No duplicate author, old queue, Engine or supervisor revival. Preserve all WIP/history/frozen checkpoints/counters/aliases/finiteguards.
+
+Estimate unchanged62.16 vs47.70 on20261025;12.60/14.46pp arise from changed-scope rows, so no fixed-scope global net gain can be inferred.7-day subjective confidence5%(2-10), no reliable ETA. Full Casson/DET/actual cancellation/SAME-W product remain unclosed. Evidence coord/resumptions/20261105-return2/observations/published-window-spatial-20261106T222137Z.json.
+
+---
+
 # CURRENT relative original lens detour verified, integrated and pushed
 
 Observed 2026-11-06T22:00:38.390553+00:00. Human direct publication/progress request completed: GitHub main normal non-force push/readback **8fc1d6de486b9a2ee42dcd806bbbfd474a0bfc26**, parentec06022c. Five newly accepted Lean sources plus sanitized report/manifest; earlier checkpoints unchanged. Exact official source/receipt/object/environment/log binding and independent scoped source/export review PASS. No independent Lean recompile, fresh-checkout full build UNVERIFIED. Original full theorem and goal ACTIVE/UNPROVED.
