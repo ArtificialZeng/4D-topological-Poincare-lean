@@ -1,0 +1,30 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_new_hit_transverse/source/NativeWhitneyTwistNewHitSphereChart.lean:31:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Ψ.toPartialEquiv (↑Ψ.symm (S z))
+in the target expression
+  ↑Ψ.toPartialEquiv (↑Ψ.symm.toPartialEquiv (S z)) ∈ range S
+
+X : Type
+inst✝² : TopologicalSpace X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+S : CellBoundary 3 → X
+hS : ContMDiff SphereModel JFour ∞ S
+s : CellBoundary 3
+hRank : Injective ⇑(mfderiv% S s)
+hT : S s ∈ Ψ.target
+hRead : ∀ z ∈ Ψ.source, ↑Ψ.toPartialEquiv z ∈ range S ↔ z.2.1 = 0 ∧ z.2.2 = 0
+f : CellBoundary 3 → LowerTwistSource := ↑Ψ.symm.toPartialEquiv ∘ S
+B : TangentSpace SphereModel s →L[ℝ] TangentSpace LowerTwistModel (f s) := mfderiv% f s
+N : LowerTwistSource →L[ℝ] Plane := correctedChartSheetNormal
+z : CellBoundary 3
+hz : z ∈ S ⁻¹' Ψ.target
+hzT : S z ∈ Ψ.target
+⊢ ↑Ψ.toPartialEquiv (↑Ψ.symm.toPartialEquiv (S z)) ∈ range S
+'Poincare4D.ActualNativeWhitneyTwistNewHitTransverse.correctedSphereChart_range_eq_kernel' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyTwistNewHitTransverse.correctedChartRanges_complementary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
