@@ -1,3 +1,27 @@
+# CURRENT actual cap piping geometry and terminal marked tube
+
+Observation 2026-11-06T15:48:23.213651+00:00.
+
+Same original signed pair, same retained corrected disk and actual relative Whitney replacement. The original theorem remains UNPROVED/ACTIVE.
+
+- Cd241a9bc1 / Id52ca5de9 / V67e2628a, ALL6/std3/closure52794, 4 final zero-warning modules. One relative replacement gives finite native transverse interior cap crossings with both whole-source uniqueness; original frontier, cap rim/double avoidance and all old closed-cell reads retained.
+- C245d3ecef / I291d38ca9 / Vdf46f8f5, ALL54/std3/closure61755, 4 final zero-warning modules. Actual physical open/closed frontier tube of the same corrected disk, literal terminal first normal derivative and full continuous frame law; original signed-pair producer included.
+- C1ce2ed9c2 / Ic1df82faa / Vfc328eba, ALL5/std3/closure30229, 4 final zero-warning modules. Actual smooth regular embedded physical arc on the same Whitney replacement, unique whole-lens fibers all along the trace and exact whole-cap intersections only at its two endpoints.
+- Cefff22c61 / I729dd8325 / Vc954be86, ALL8/std3/closure62064, 4 final zero-warning modules. Direct original signed pair supplies same D/C, endpoints, finite selected cells and final relative immersion with both unique cap sources, finite actual self pairs/double images and both source feet inside the lens interior.
+- C48e340bd8 / I7431f1067 / Vd944028d, ALL33/std3/closure37621, 4 final zero-warning modules. Actual finite interior crossing labels supply simultaneously disjoint physical closed plumbing cells and both source feet, full-lens/full-cap recognition, compact union avoiding original frontier, cap rim and given compact Q.
+- C720dab2d9 / I1e723f99a / V1a05b8b3, ALL11/std3/closure39983, 4 final zero-warning modules. Restrict the very same terminal tube T/H/w/F to a strictly smaller base and radius, keeping every terminal read and avoiding the entire actual finite added-cell union.
+
+- CX-ACTUAL-NATIVE-WHITNEY-CAP-PUNCTURED-SOURCE-20261106 (/root), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Supply actual closed cap cells and the compact cap-free punctured source directly from the same original signed pair, keeping literal original frontier and exact circular cell rims.
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-CELL-AVOIDANCE-20261106 (/root/close_mixed_cell), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Choose a physical arc avoiding finite actual centers, then shrink the SAME added cells into its complement with same normal charts, actual subcell laws and full original/relative source reads.
+- CX-ACTUAL-NATIVE-WHITNEY-PIPING-ENDPOINT-NORMAL-20261106 (/root/native_pairs_gate), LIVE_BOUNDED_LEAN. Prove the literal upper normal component and both endpoint native cap tangent-range exclusions on the same physical arc using actual signed boundary germs.
+- CX-ACTUAL-NATIVE-WHITNEY-TERMINAL-TUBE-AFTER-REPLACEMENT-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN. Transfer the same terminal tube to actual final β through unchanged base germs, avoiding both old and new support images and transporting the full local quotient read honestly.
+
+Complete actual cap-free punctured-source and direct original-pair application. Finish physical endpoint normal velocity, actual cell-avoiding arc/subcell construction, and unchanged-base transfer of the same terminal tube to the final relative immersion β. Then construct an actual whole-arc tube in a native finite working region, and the ambient piping modification with both endpoint sheets and prescribed marking retained. Free holes/normal tubes or finite ledgers do not prove the full embedded Whitney disk, DET, infinite Casson standardness/controlled shrinking, actual handle cancellation or same-W product.
+
+Author compile and source integration are recorded; independent semantic acceptance and independent recompilation are separate. Engine disabled, old external queues held, immutable checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-cap-piping-20261106T154823Z.json.
+
+---
+
 # CURRENT actual corrected Whitney lens and finite original cap incidences
 
 Observation 2026-11-06T15:26:13.131036+00:00.
