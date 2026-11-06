@@ -1,3 +1,13 @@
+# CURRENT whole-sheet Whitney chart isolation COMPLETE; original signed proof rebinding and actual square ACTIVE
+
+Observation 2026-11-06T03:50:42.127950+00:00. Same native chart isolates both entire actual source images C9e53b4031/Ic0c555520/Vb7ed1d51 by /root/native_chart_math_plan. Exact equal-radius open polydisk, identical chart maps, original closed disk and full sphere axis iff. 3 math + 1 audit zero warnings, ALL9/std3/closure38221, 6 actual suppliers, exact raw/literal. Compact original source remainders are excluded via actual E and physical hit injectivity.
+
+Root CX-ORIGINAL-SIGNED-WHITNEY-CORNERS-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_whitney_corners. Original family, Main and first scoped audit compiled. Source binder found an inherited homonymous object; renamed the byte-identical exact raw to OriginalSignedWhitneyCornersTarget and froze its recompiled literal. Dependent bounded recompilation in progress. Independent source review PASS. Internal CX-ACTUAL-NATIVE-WHITNEY-ARC-SQUARE-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_arc_square, actual ACK and raw/literal builds. It consumes the same whole-sheet chart and two actual arc germs for the smooth injective local square with exact physical axis intersections. Finish disambiguated exact dependent build and source binding. Then combine original signed pair data with the whole-sheet chart and actual square from each original arc germ. Evidence coord/resumptions/20261105-return2/observations/original-signed-isolated-chart-20261106T035042Z.json.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing zero, Whitney disk, DET, infinite Casson, actual cancellation and SAME-W remain. Engine disabled, legacy external queues HELD, old checkpoints unchanged.
+
+---
+
 # CURRENT actual mixed Whitney chart COMPLETE; original signed family and whole-sheet isolation ACTIVE
 
 Observation 2026-11-06T03:39:57.755692+00:00. Native mixed chart C471fa2fff/I2bc463854/Vdcf96370 by /root/native_chart_math_plan. Actual original sphere chart and fixed disk coordinate identification give exact forward and inverse disk-first axes at the same hit. Genuine interior chart provider; retained two prior compiler diagnostics. Final 3 math + 1 audit zero warnings, ALL9/std3/closure38122, 6 actual suppliers, exact target and full literal. No whole-sheet isolation in this chart packet.
