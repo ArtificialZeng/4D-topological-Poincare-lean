@@ -1,0 +1,400 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:22:2: error: `fun_prop` was unable to prove `ContDiff ℝ ∞ fun q => ![q.1, 0, q.2, 0]`
+
+Issues:
+  No theorems found for `Matrix.vecCons` in order to prove `ContDiff ℝ ∞ fun q2q3 => Matrix.vecCons q2q3.1 q2q3.2`
+  No theorems found for `Matrix.vecCons` in order to prove `ContDiff ℝ ∞ fun q => ![q.1, 0, q.2, 0]`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:42:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerTwistFitInverse δ (lowerTwistFitSource δ ?x)
+in the target expression
+  G (lowerTwistFitSource δ w) ∈ lowerTwistFitSupport
+
+case mp
+fitTarget : nativeWhitneyLowerTwistFitTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+ε : ℝ
+tubeTarget sphereSheet forbidden : Set X
+m : ℤ
+hβ : ContMDiff IPlane JFour ∞ β
+hOld : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(mfderiv% β z) ∧ JFour.IsInteriorPoint (β z)
+hClean : ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalBoundaryClean β
+hSphere : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+r : ℝ
+V : Set X
+hr : 0 < r
+_hrε : r < ε
+hrSmall : r ≤ 1 / 8
+hV : IsOpen[inst✝³] V
+_hCenter : β (planeCoordinates.symm (WholeWhitneyCollar.diam (1 / 2))) ∈ V
+hVsub : V ⊆ tubeTarget
+hExt : Disjoint V (β '' (⇑planeCoordinates ⁻¹' lens \ ActualNativeWhitneyLowerTwistIsolation.lowerTwistDiskRoom ε))
+hAvoid : Disjoint V forbidden
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBoxCompact : IsCompact (↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r)
+hRoom : ↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ V
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s) =
+            β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s))) =
+            ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s
+hOldDisk :
+  ∀ q ∈ ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r,
+    ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+fit : LowerTwistFitData β Ψ r V sphereSheet δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+G : ℂ → ActualBoundaryTwistStrip.Plane := lowerTwistFitInverse δ
+D : Set ℂ := lowerTwistActualDomain δ
+K : Set ℂ := lowerTwistActualSupport δ
+b : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ straightBaseline ∘ G
+q : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m ∘ G
+hD : ∀ (z : ℂ), z ∈ D ↔ G z ∈ lowerTwistFitDomain
+w : ActualBoundaryTwistStrip.Plane
+hw : w ∈ lowerTwistFitSupport
+⊢ G (lowerTwistFitSource δ w) ∈ lowerTwistFitSupport
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:54:4: error: Type mismatch: After simplification, term
+  (fit.baseline (G z) (hDC ((hD z).mp hz))).left
+ has type
+  ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (G z))) = β (lowerTwistFitSource δ (G z))
+but is expected to have type
+  ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline (G z))) = β z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:65:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerTwistFitSource δ (lowerTwistFitInverse δ z)
+in the target expression
+  F (G z) ∈ ⇑planeCoordinates ⁻¹' frontier lens
+
+fitTarget : nativeWhitneyLowerTwistFitTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+ε : ℝ
+tubeTarget sphereSheet forbidden : Set X
+m : ℤ
+hβ : ContMDiff IPlane JFour ∞ β
+hOld : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(mfderiv% β z) ∧ JFour.IsInteriorPoint (β z)
+hClean : ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalBoundaryClean β
+hSphere : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+r : ℝ
+V : Set X
+hr : 0 < r
+_hrε : r < ε
+hrSmall : r ≤ 1 / 8
+hV : IsOpen[inst✝³] V
+_hCenter : β (planeCoordinates.symm (WholeWhitneyCollar.diam (1 / 2))) ∈ V
+hVsub : V ⊆ tubeTarget
+hExt : Disjoint V (β '' (⇑planeCoordinates ⁻¹' lens \ ActualNativeWhitneyLowerTwistIsolation.lowerTwistDiskRoom ε))
+hAvoid : Disjoint V forbidden
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBoxCompact : IsCompact (↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r)
+hRoom : ↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ V
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s) =
+            β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s))) =
+            ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s
+hOldDisk :
+  ∀ q ∈ ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r,
+    ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+fit : LowerTwistFitData β Ψ r V sphereSheet δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+G : ℂ → ActualBoundaryTwistStrip.Plane := lowerTwistFitInverse δ
+D : Set ℂ := lowerTwistActualDomain δ
+K : Set ℂ := lowerTwistActualSupport δ
+b : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ straightBaseline ∘ G
+q : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m ∘ G
+hD : ∀ (z : ℂ), z ∈ D ↔ G z ∈ lowerTwistFitDomain
+hK : ∀ (z : ℂ), z ∈ K ↔ G z ∈ lowerTwistFitSupport
+hSupport : K ⊆ D
+hDC : lowerTwistFitDomain ⊆ lowerTwistFitClosed
+hB : ContDiff ℝ ∞ b
+hQ : ContDiff ℝ ∞ q
+hStart : ∀ z ∈ D, ↑Ψ.toPartialEquiv (b z) = β z
+hCutBottom : ∀ (w : ActualBoundaryTwistStrip.Plane), w.2 = 0 → lowerTwistFitCut m w = straightBaseline w
+z : ℂ
+hz : z ∈ D ∩ ⇑planeCoordinates ⁻¹' frontier lens
+hs : lowerTwistFitSource δ (G z) ∈ ⇑planeCoordinates ⁻¹' frontier lens ↔ (G z).2 = 0
+⊢ F (G z) ∈ ⇑planeCoordinates ⁻¹' frontier lens
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:80:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerTwistFitSource δ (lowerTwistFitInverse δ z)
+in the target expression
+  F (G z) ∈ ⇑planeCoordinates ⁻¹' lens
+
+fitTarget : nativeWhitneyLowerTwistFitTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+ε : ℝ
+tubeTarget sphereSheet forbidden : Set X
+m : ℤ
+hβ : ContMDiff IPlane JFour ∞ β
+hOld : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(mfderiv% β z) ∧ JFour.IsInteriorPoint (β z)
+hClean : ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalBoundaryClean β
+hSphere : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+r : ℝ
+V : Set X
+hr : 0 < r
+_hrε : r < ε
+hrSmall : r ≤ 1 / 8
+hV : IsOpen[inst✝³] V
+_hCenter : β (planeCoordinates.symm (WholeWhitneyCollar.diam (1 / 2))) ∈ V
+hVsub : V ⊆ tubeTarget
+hExt : Disjoint V (β '' (⇑planeCoordinates ⁻¹' lens \ ActualNativeWhitneyLowerTwistIsolation.lowerTwistDiskRoom ε))
+hAvoid : Disjoint V forbidden
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBoxCompact : IsCompact (↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r)
+hRoom : ↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ V
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s) =
+            β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s))) =
+            ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s
+hOldDisk :
+  ∀ q ∈ ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r,
+    ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+fit : LowerTwistFitData β Ψ r V sphereSheet δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+G : ℂ → ActualBoundaryTwistStrip.Plane := lowerTwistFitInverse δ
+D : Set ℂ := lowerTwistActualDomain δ
+K : Set ℂ := lowerTwistActualSupport δ
+b : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ straightBaseline ∘ G
+q : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m ∘ G
+hD : ∀ (z : ℂ), z ∈ D ↔ G z ∈ lowerTwistFitDomain
+hK : ∀ (z : ℂ), z ∈ K ↔ G z ∈ lowerTwistFitSupport
+hSupport : K ⊆ D
+hDC : lowerTwistFitDomain ⊆ lowerTwistFitClosed
+hB : ContDiff ℝ ∞ b
+hQ : ContDiff ℝ ∞ q
+hStart : ∀ z ∈ D, ↑Ψ.toPartialEquiv (b z) = β z
+hCutBottom : ∀ (w : ActualBoundaryTwistStrip.Plane), w.2 = 0 → lowerTwistFitCut m w = straightBaseline w
+hOnBoundary : EqOn q b (D ∩ ⇑planeCoordinates ⁻¹' frontier lens)
+hOldOutside : EqOn q b (D ∩ Kᶜ)
+z : ℂ
+hz : z ∈ D ∩ ⇑planeCoordinates ⁻¹' lens
+hSide : lowerTwistFitSource δ (G z) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ (G z).2
+⊢ F (G z) ∈ ⇑planeCoordinates ⁻¹' lens
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:96:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  lowerTwistFitInverse δ (lowerTwistFitSource δ ?x)
+in the target expression
+  G (F w) ∈ lowerTwistFitDomain
+
+fitTarget : nativeWhitneyLowerTwistFitTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+ε : ℝ
+tubeTarget sphereSheet forbidden : Set X
+m : ℤ
+hβ : ContMDiff IPlane JFour ∞ β
+hOld : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(mfderiv% β z) ∧ JFour.IsInteriorPoint (β z)
+hClean : ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalBoundaryClean β
+hSphere : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+r : ℝ
+V : Set X
+hr : 0 < r
+_hrε : r < ε
+hrSmall : r ≤ 1 / 8
+hV : IsOpen[inst✝³] V
+_hCenter : β (planeCoordinates.symm (WholeWhitneyCollar.diam (1 / 2))) ∈ V
+hVsub : V ⊆ tubeTarget
+hExt : Disjoint V (β '' (⇑planeCoordinates ⁻¹' lens \ ActualNativeWhitneyLowerTwistIsolation.lowerTwistDiskRoom ε))
+hAvoid : Disjoint V forbidden
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBoxCompact : IsCompact (↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r)
+hRoom : ↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ V
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s) =
+            β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s))) =
+            ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s
+hOldDisk :
+  ∀ q ∈ ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r,
+    ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+fit : LowerTwistFitData β Ψ r V sphereSheet δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+G : ℂ → ActualBoundaryTwistStrip.Plane := lowerTwistFitInverse δ
+D : Set ℂ := lowerTwistActualDomain δ
+K : Set ℂ := lowerTwistActualSupport δ
+b : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ straightBaseline ∘ G
+q : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m ∘ G
+hD : ∀ (z : ℂ), z ∈ D ↔ G z ∈ lowerTwistFitDomain
+hK : ∀ (z : ℂ), z ∈ K ↔ G z ∈ lowerTwistFitSupport
+hSupport : K ⊆ D
+hDC : lowerTwistFitDomain ⊆ lowerTwistFitClosed
+hB : ContDiff ℝ ∞ b
+hQ : ContDiff ℝ ∞ q
+hStart : ∀ z ∈ D, ↑Ψ.toPartialEquiv (b z) = β z
+hCutBottom : ∀ (w : ActualBoundaryTwistStrip.Plane), w.2 = 0 → lowerTwistFitCut m w = straightBaseline w
+hOnBoundary : EqOn q b (D ∩ ⇑planeCoordinates ⁻¹' frontier lens)
+hOldOutside : EqOn q b (D ∩ Kᶜ)
+hRank : ∀ z ∈ D ∩ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(fderiv ℝ q z)
+hCont : Continuous[_, inst✝³] (ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q)
+hZero : ∀ (z : ℂ), ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (0, z) = β z
+hFixed :
+  ∀ (a : ↑unitInterval),
+    EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z)) β
+      (⇑planeCoordinates ⁻¹' frontier lens)
+hFixedOut :
+  ∀ (a : ↑unitInterval), EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z)) β Kᶜ
+hAllRoom : ∀ (a : ↑unitInterval), ∀ z ∈ D, ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z) ∈ V
+hInt :
+  ∀ (a : ↑unitInterval),
+    ∀ z ∈ ⇑planeCoordinates ⁻¹' lens,
+      JFour.IsInteriorPoint (ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z))
+hSmooth : ContMDiff IPlane JFour ∞ fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)
+hRead :
+  EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) (↑Ψ.toPartialEquiv ∘ q) D
+hGerm : ∀ z ∈ Kᶜ, (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) =ᶠ[𝓝 z] β
+hFullRank :
+  ∀ z ∈ ⇑planeCoordinates ⁻¹' lens,
+    Injective ⇑((mfderiv% fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) z)
+β' : ℂ → X := lowerTwistActualDisk β Ψ δ m
+w : ActualBoundaryTwistStrip.Plane
+hw : w ∈ lowerTwistFitDomain
+⊢ G (F w) ∈ lowerTwistFitDomain
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:97:11: error(lean.unknownIdentifier): Unknown identifier `lowerTwistHomotopy`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:101:4: error: Type mismatch: After simplification, term
+  hRead' (G z) ((hD z).mp hz)
+ has type
+  β' (F (G z)) = lowerTwistFitMap Ψ δ m (G z)
+but is expected to have type
+  β' z = lowerTwistFitMap Ψ δ m (G z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:127:8: error: Type mismatch: After simplification, term
+  congrArg F hxy
+ has type
+  F (G z) = F (G y)
+but is expected to have type
+  z = y
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_global_integer_twist/source/NativeWhitneyGlobalIntegerTwistCore.lean:141:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  β' z
+in the target expression
+  lowerTwistActualDisk β Ψ δ m z ∈ sphereSheet ↔
+    z ∈ ⇑planeCoordinates ⁻¹' frontier lens ∨ z ∈ lowerTwistFitSource δ '' addedSource m
+
+case refine_2
+fitTarget : nativeWhitneyLowerTwistFitTarget
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+ε : ℝ
+tubeTarget sphereSheet forbidden : Set X
+m : ℤ
+hβ : ContMDiff IPlane JFour ∞ β
+hOld : ∀ z ∈ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(mfderiv% β z) ∧ JFour.IsInteriorPoint (β z)
+hClean : ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalBoundaryClean β
+hSphere : ∀ q ∈ Ψ.source, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+r : ℝ
+V : Set X
+hr : 0 < r
+_hrε : r < ε
+hrSmall : r ≤ 1 / 8
+hV : IsOpen[inst✝³] V
+_hCenter : β (planeCoordinates.symm (WholeWhitneyCollar.diam (1 / 2))) ∈ V
+hVsub : V ⊆ tubeTarget
+hExt : Disjoint V (β '' (⇑planeCoordinates ⁻¹' lens \ ActualNativeWhitneyLowerTwistIsolation.lowerTwistDiskRoom ε))
+hAvoid : Disjoint V forbidden
+hBox : ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ Ψ.source
+hBoxCompact : IsCompact (↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r)
+hRoom : ↑Ψ.toPartialEquiv '' ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r ⊆ V
+hBaseline :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s) =
+            β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (ActualNativeWhitneyLowerTwistIsolation.lowerTwistOriginalSource (t, s))) =
+            ActualNativeWhitneyLowerTwistChart.lowerTwistBaseline t s
+hOldDisk :
+  ∀ q ∈ ActualNativeWhitneyLowerTwistIsolation.lowerTwistClosedBox r,
+    ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+fit : LowerTwistFitData β Ψ r V sphereSheet δ m
+F : ActualBoundaryTwistStrip.Plane → ℂ := lowerTwistFitSource δ
+G : ℂ → ActualBoundaryTwistStrip.Plane := lowerTwistFitInverse δ
+D : Set ℂ := lowerTwistActualDomain δ
+K : Set ℂ := lowerTwistActualSupport δ
+b : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ straightBaseline ∘ G
+q : ℂ → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m ∘ G
+hD : ∀ (z : ℂ), z ∈ D ↔ G z ∈ lowerTwistFitDomain
+hK : ∀ (z : ℂ), z ∈ K ↔ G z ∈ lowerTwistFitSupport
+hSupport : K ⊆ D
+hDC : lowerTwistFitDomain ⊆ lowerTwistFitClosed
+hB : ContDiff ℝ ∞ b
+hQ : ContDiff ℝ ∞ q
+hStart : ∀ z ∈ D, ↑Ψ.toPartialEquiv (b z) = β z
+hCutBottom : ∀ (w : ActualBoundaryTwistStrip.Plane), w.2 = 0 → lowerTwistFitCut m w = straightBaseline w
+hOnBoundary : EqOn q b (D ∩ ⇑planeCoordinates ⁻¹' frontier lens)
+hOldOutside : EqOn q b (D ∩ Kᶜ)
+hRank : ∀ z ∈ D ∩ ⇑planeCoordinates ⁻¹' lens, Injective ⇑(fderiv ℝ q z)
+hCont : Continuous[_, inst✝³] (ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q)
+hZero : ∀ (z : ℂ), ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (0, z) = β z
+hFixed :
+  ∀ (a : ↑unitInterval),
+    EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z)) β
+      (⇑planeCoordinates ⁻¹' frontier lens)
+hFixedOut :
+  ∀ (a : ↑unitInterval), EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z)) β Kᶜ
+hAllRoom : ∀ (a : ↑unitInterval), ∀ z ∈ D, ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z) ∈ V
+hInt :
+  ∀ (a : ↑unitInterval),
+    ∀ z ∈ ⇑planeCoordinates ⁻¹' lens,
+      JFour.IsInteriorPoint (ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (a, z))
+hSmooth : ContMDiff IPlane JFour ∞ fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)
+hRead :
+  EqOn (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) (↑Ψ.toPartialEquiv ∘ q) D
+hGerm : ∀ z ∈ Kᶜ, (fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) =ᶠ[𝓝 z] β
+hFullRank :
+  ∀ z ∈ ⇑planeCoordinates ⁻¹' lens,
+    Injective ⇑((mfderiv% fun z => ActualNativeWhitneyLowerTwistPasting.lowerTwistHomotopy β Ψ D b q (1, z)) z)
+β' : ℂ → X := lowerTwistActualDisk β Ψ δ m
+hRead' : ∀ w ∈ lowerTwistFitDomain, β' (F w) = lowerTwistFitMap Ψ δ m w
+hReadAt : ∀ z ∈ D, β' z = lowerTwistFitMap Ψ δ m (G z)
+hSideAt :
+  ∀ z ∈ D, (z ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ (G z).2) ∧ (z ∈ ⇑planeCoordinates ⁻¹' frontier lens ↔ (G z).2 = 0)
+hOldOfImage : ∀ z ∈ D, z ∈ ⇑planeCoordinates ⁻¹' lens → β' z ∈ β '' ⇑planeCoordinates ⁻¹' lens → β' z = β z
+hFixed' : ∀ z ∈ ⇑planeCoordinates ⁻¹' frontier lens, β' z = β z
+hClean' : ∀ z ∈ ⇑planeCoordinates ⁻¹' frontier lens, ∀ y ∈ ⇑planeCoordinates ⁻¹' lens, β' z = β' y → z = y
+z : ℂ
+hz : z ∈ ⇑planeCoordinates ⁻¹' lens
+hzD : z ∈ lowerTwistActualDomain δ
+⊢ lowerTwistActualDisk β Ψ δ m z ∈ sphereSheet ↔
+    z ∈ ⇑planeCoordinates ⁻¹' frontier lens ∨ z ∈ lowerTwistFitSource δ '' addedSource m
+'Poincare4D.ActualNativeWhitneyGlobalIntegerTwist.nativeWhitneyGlobalIntegerTwistTarget_of_fit' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
