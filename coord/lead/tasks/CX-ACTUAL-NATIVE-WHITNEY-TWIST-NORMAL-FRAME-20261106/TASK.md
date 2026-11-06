@@ -1,0 +1,5 @@
+# Actual full continuous frame of the corrected Whitney immersion
+
+Use the literal global normal coordinates B′ and the nowhere-zero continuous quotient extension on the actual corrected Whitney immersion, retaining the same complex lens and actual physical frontier. Construct a global real-linear continuous normal trivialization. In B′ coordinates the inverse multiplies by the exact nonzero coordinate of the extension, and the forward map divides by it. The second column is its positive quarter-turn, and the determinant of the actual fiber change is positive. Supply a real continuous-linear fiber equivalence and exact first-column formula everywhere, with exact old transported frontier for the genuine CorrectedOriginalWhitneyData.
+
+The previously verified smooth ambient first-vector completion has stronger input and does not provide this continuous quotient frame. No smoothness of this new frame, actual tubular embedding, disk embedding or DET is asserted. Official limits 240 s, 8 GiB and 8M heartbeats. Exact frozen raw and expanded literals precede proof. Root only writes Git.
