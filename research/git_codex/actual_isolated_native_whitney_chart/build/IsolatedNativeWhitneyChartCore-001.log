@@ -1,0 +1,344 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:36:60: error: Application type mismatch: The argument
+  hint
+has type
+  CellBoundary 3
+of sort `Type` but is expected to have type
+  JFour.IsInteriorPoint (S p)
+of sort `Prop` in the application
+  nativeWhitneyMixedChartTarget_holds X S g p y hS hg hqg hint
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:84:4: error: Tactic `assumption` failed
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+hPhys : Injective fun j => S (↑(E j)).1
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff ManifoldRelativeImmersion.IPlane JFour ∞ g
+hint : CellBoundary 3 := (↑(E i)).1
+hMix : ℂ := ↑(↑(E i)).2
+hy : JFour.IsInteriorPoint (S hint)
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+q : X := S p
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+b : E2 → CellBoundary 3 := fun v => ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)
+hqg : q = g y
+c₀ : PartialDiffeomorph JFour 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞
+hq₀ : S p ∈ c₀.source
+hc₀ : ↑c₀.toPartialEquiv (S p) = 0
+r₀ : ℝ
+hr₀ : 0 < r₀
+hAxisD :
+  ∀ u ∈ ball 0 r₀,
+    g (y + sphereComplexCoordinates u) ∈ c₀.source ∧
+      ↑c₀.toPartialEquiv (g (y + sphereComplexCoordinates u)) = (u, 0) ∧
+        (u, 0) ∈ c₀.target ∧ ↑c₀.symm.toPartialEquiv (u, 0) = g (y + sphereComplexCoordinates u)
+hAxisS :
+  ∀ v ∈ ball 0 r₀,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v)) ∈
+          c₀.source ∧
+        ↑c₀.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))) =
+            (0, v) ∧
+          (0, v) ∈ c₀.target ∧
+            ↑c₀.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))
+hUnique :
+  (∀ (p : CellBoundary 3), S p = S (↑(E i)).1 → p = (↑(E i)).1) ∧
+    ∀ (y : ↑(closedBall 0 R)), g ↑y = g ↑(↑(E i)).2 → y = (↑(E i)).2
+U : Set (CellBoundary 3) := κ.source ∩ (fun z => ↑κ.toPartialEquiv z - ↑κ.toPartialEquiv p) ⁻¹' ball 0 r₀
+V : Set ℂ := (fun z => Q.symm (z - y)) ⁻¹' ball 0 r₀
+hU : IsOpen U
+hV : IsOpen V
+hpU : p ∈ U
+hyV : y ∈ V
+BS : Set X := S '' (univ \ U)
+BD : Set X := g '' (closedBall 0 R \ V)
+hBS : IsClosed[inst✝³] BS
+hBD : IsClosed[inst✝³] BD
+hqBS : q ∉ BS
+hqBD : q ∉ BD
+N : Set X := c₀.source ∩ (BS ∪ BD)ᶜ
+hN : IsOpen[inst✝³] N
+hqN : q ∈ N
+L : Set W := c₀.target ∩ ↑c₀.symm.toPartialEquiv ⁻¹' N
+hL : IsOpen L
+hZeroInv : ↑c₀.symm.toPartialEquiv 0 = q
+hL0 : 0 ∈ L
+δ : ℝ
+hδ : δ > 0
+hδBall : ball 0 δ ⊆ L
+ha : Continuous a
+ha0 : a 0 = y
+⊢ y ∈ ball 0 R
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:114:13: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c₀.toPartialEquiv (↑c₀.symm z)
+in the target expression
+  ↑c₀.toPartialEquiv (↑c₀.symm.toPartialEquiv z) ∈ Wopen
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+hPhys : Injective fun j => S (↑(E j)).1
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff ManifoldRelativeImmersion.IPlane JFour ∞ g
+hint : CellBoundary 3 := (↑(E i)).1
+hMix : ℂ := ↑(↑(E i)).2
+hy : JFour.IsInteriorPoint (S hint)
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+q : X := S p
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+b : E2 → CellBoundary 3 := fun v => ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)
+hqg : q = g y
+c₀ : PartialDiffeomorph JFour 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞
+hq₀ : S p ∈ c₀.source
+hc₀ : ↑c₀.toPartialEquiv (S p) = 0
+r₀ : ℝ
+hr₀ : 0 < r₀
+hAxisD :
+  ∀ u ∈ ball 0 r₀,
+    g (y + sphereComplexCoordinates u) ∈ c₀.source ∧
+      ↑c₀.toPartialEquiv (g (y + sphereComplexCoordinates u)) = (u, 0) ∧
+        (u, 0) ∈ c₀.target ∧ ↑c₀.symm.toPartialEquiv (u, 0) = g (y + sphereComplexCoordinates u)
+hAxisS :
+  ∀ v ∈ ball 0 r₀,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v)) ∈
+          c₀.source ∧
+        ↑c₀.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))) =
+            (0, v) ∧
+          (0, v) ∈ c₀.target ∧
+            ↑c₀.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))
+hUnique :
+  (∀ (p : CellBoundary 3), S p = S (↑(E i)).1 → p = (↑(E i)).1) ∧
+    ∀ (y : ↑(closedBall 0 R)), g ↑y = g ↑(↑(E i)).2 → y = (↑(E i)).2
+U : Set (CellBoundary 3) := κ.source ∩ (fun z => ↑κ.toPartialEquiv z - ↑κ.toPartialEquiv p) ⁻¹' ball 0 r₀
+V : Set ℂ := (fun z => Q.symm (z - y)) ⁻¹' ball 0 r₀
+hU : IsOpen U
+hV : IsOpen V
+hpU : p ∈ U
+hyV : y ∈ V
+BS : Set X := S '' (univ \ U)
+BD : Set X := g '' (closedBall 0 R \ V)
+hBS : IsClosed[inst✝³] BS
+hBD : IsClosed[inst✝³] BD
+hqBS : q ∉ BS
+hqBD : q ∉ BD
+N : Set X := c₀.source ∩ (BS ∪ BD)ᶜ
+hN : IsOpen[inst✝³] N
+hqN : q ∈ N
+L : Set W := c₀.target ∩ ↑c₀.symm.toPartialEquiv ⁻¹' N
+hL : IsOpen L
+hZeroInv : ↑c₀.symm.toPartialEquiv 0 = q
+hL0 : 0 ∈ L
+δ : ℝ
+hδ : δ > 0
+hδBall : ball 0 δ ⊆ L
+ha : Continuous a
+ha0 : a 0 = y
+hy0 : 0 ∈ a ⁻¹' ball 0 R
+ε : ℝ
+hε : ε > 0
+hεBall : ball 0 ε ⊆ a ⁻¹' ball 0 R
+r : ℝ := min r₀ (min δ ε) / 2
+hmin : 0 < min r₀ (min δ ε)
+hr : 0 < r
+hr₀lt : r < r₀
+hrδ : r < δ
+hrε : r < ε
+hSmall : ∀ {z : E2}, z ∈ ball 0 r → z ∈ ball 0 r₀
+hDisk : ∀ {u : E2}, u ∈ ball 0 r → a u ∈ closedBall 0 R
+Wopen : Set W := ball 0 r ×ˢ ball 0 r
+hWopen : IsOpen Wopen
+hW0 : 0 ∈ Wopen
+hWL : Wopen ⊆ L
+hWT : Wopen ⊆ c₀.target
+z : W
+hz : z ∈ Wopen
+⊢ ↑c₀.toPartialEquiv (↑c₀.symm.toPartialEquiv z) ∈ Wopen
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:129:9: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑c₀.symm (↑c₀.toPartialEquiv x)
+in the target expression
+  ↑c₀.symm.toPartialEquiv (↑c₀.toPartialEquiv x) ∈ N
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i : ι
+hPhys : Injective fun j => S (↑(E j)).1
+hS : ContMDiff SphereModel JFour ∞ S
+hg : ContMDiff ManifoldRelativeImmersion.IPlane JFour ∞ g
+hint : CellBoundary 3 := (↑(E i)).1
+hMix : ℂ := ↑(↑(E i)).2
+hy : JFour.IsInteriorPoint (S hint)
+p : CellBoundary 3 := (↑(E i)).1
+y : ℂ := ↑(↑(E i)).2
+q : X := S p
+κ : PartialDiffeomorph SphereModel (𝓡 2) (CellBoundary 3) (EuclideanSpace ℝ (Fin 2)) ∞ :=
+  DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p
+Q : E2 ≃L[ℝ] ℂ := sphereComplexCoordinates
+a : E2 → ℂ := fun u => y + Q u
+b : E2 → CellBoundary 3 := fun v => ↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv p + v)
+hqg : q = g y
+c₀ : PartialDiffeomorph JFour 𝓘(ℝ, E2 × E2) X (E2 × E2) ∞
+hq₀ : S p ∈ c₀.source
+hc₀ : ↑c₀.toPartialEquiv (S p) = 0
+r₀ : ℝ
+hr₀ : 0 < r₀
+hAxisD :
+  ∀ u ∈ ball 0 r₀,
+    g (y + sphereComplexCoordinates u) ∈ c₀.source ∧
+      ↑c₀.toPartialEquiv (g (y + sphereComplexCoordinates u)) = (u, 0) ∧
+        (u, 0) ∈ c₀.target ∧ ↑c₀.symm.toPartialEquiv (u, 0) = g (y + sphereComplexCoordinates u)
+hAxisS :
+  ∀ v ∈ ball 0 r₀,
+    ↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v ∈
+        (DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).target ∧
+      S
+            (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+              (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v)) ∈
+          c₀.source ∧
+        ↑c₀.toPartialEquiv
+              (S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))) =
+            (0, v) ∧
+          (0, v) ∈ c₀.target ∧
+            ↑c₀.symm.toPartialEquiv (0, v) =
+              S
+                (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).symm.toPartialEquiv
+                  (↑(DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ p).toPartialEquiv p + v))
+hUnique :
+  (∀ (p : CellBoundary 3), S p = S (↑(E i)).1 → p = (↑(E i)).1) ∧
+    ∀ (y : ↑(closedBall 0 R)), g ↑y = g ↑(↑(E i)).2 → y = (↑(E i)).2
+U : Set (CellBoundary 3) := κ.source ∩ (fun z => ↑κ.toPartialEquiv z - ↑κ.toPartialEquiv p) ⁻¹' ball 0 r₀
+V : Set ℂ := (fun z => Q.symm (z - y)) ⁻¹' ball 0 r₀
+hU : IsOpen U
+hV : IsOpen V
+hpU : p ∈ U
+hyV : y ∈ V
+BS : Set X := S '' (univ \ U)
+BD : Set X := g '' (closedBall 0 R \ V)
+hBS : IsClosed[inst✝³] BS
+hBD : IsClosed[inst✝³] BD
+hqBS : q ∉ BS
+hqBD : q ∉ BD
+N : Set X := c₀.source ∩ (BS ∪ BD)ᶜ
+hN : IsOpen[inst✝³] N
+hqN : q ∈ N
+L : Set W := c₀.target ∩ ↑c₀.symm.toPartialEquiv ⁻¹' N
+hL : IsOpen L
+hZeroInv : ↑c₀.symm.toPartialEquiv 0 = q
+hL0 : 0 ∈ L
+δ : ℝ
+hδ : δ > 0
+hδBall : ball 0 δ ⊆ L
+ha : Continuous a
+ha0 : a 0 = y
+hy0 : 0 ∈ a ⁻¹' ball 0 R
+ε : ℝ
+hε : ε > 0
+hεBall : ball 0 ε ⊆ a ⁻¹' ball 0 R
+r : ℝ := min r₀ (min δ ε) / 2
+hmin : 0 < min r₀ (min δ ε)
+hr : 0 < r
+hr₀lt : r < r₀
+hrδ : r < δ
+hrε : r < ε
+hSmall : ∀ {z : E2}, z ∈ ball 0 r → z ∈ ball 0 r₀
+hDisk : ∀ {u : E2}, u ∈ ball 0 r → a u ∈ closedBall 0 R
+Wopen : Set W := ball 0 r ×ˢ ball 0 r
+hWopen : IsOpen Wopen
+hW0 : 0 ∈ Wopen
+hWL : Wopen ⊆ L
+hWT : Wopen ⊆ c₀.target
+c : PartialDiffeomorph JFour IW X W ∞ :=
+  { toFun := ↑c₀.toPartialEquiv, invFun := ↑c₀.symm.toPartialEquiv, source := c₀.source ∩ ↑c₀.toPartialEquiv ⁻¹' Wopen,
+    target := Wopen, map_source' := ⋯, map_target' := ⋯, left_inv' := ⋯, right_inv' := ⋯, open_source := ⋯,
+    open_target := hWopen, contMDiffOn_toFun := ⋯, contMDiffOn_invFun := ⋯ }
+hqc : q ∈ c.source
+x : X
+hx : x ∈ c.source
+hxN : ↑c₀.symm.toPartialEquiv (↑c₀.toPartialEquiv x) ∈ N
+⊢ x ∈ N
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:152:9: error: Invalid `⟨...⟩` notation: The expected type
+  ActualFixedSheetTransverseStep.NativeMixedSurjectiveOn g S {(hMix, hint)} →
+    hMix ∈ ball 0 R →
+      have κ := DifferentialGeometry.PartialDiffeomorph.extChartAt SphereModel ∞ hint;
+      ∃ c₀ c r,
+        S hint ∈ c.source ∧
+          ↑c.toPartialEquiv (S hint) = 0 ∧
+            c.source ⊆ c₀.source ∧
+              c.target ⊆ c₀.target ∧
+                ↑c.toPartialEquiv = ↑c₀.toPartialEquiv ∧
+                  ↑c.symm.toPartialEquiv = ↑c₀.symm.toPartialEquiv ∧
+                    0 < r ∧
+                      c.target = ball 0 r ×ˢ ball 0 r ∧
+                        (∀ u ∈ ball 0 r,
+                            hMix + sphereComplexCoordinates u ∈ closedBall 0 R ∧
+                              g (hMix + sphereComplexCoordinates u) ∈ c.source ∧
+                                ↑c.toPartialEquiv (g (hMix + sphereComplexCoordinates u)) = (u, 0) ∧
+                                  (u, 0) ∈ c.target ∧
+                                    ↑c.symm.toPartialEquiv (u, 0) = g (hMix + sphereComplexCoordinates u)) ∧
+                          (∀ v ∈ ball 0 r,
+                              ↑κ.toPartialEquiv hint + v ∈ κ.target ∧
+                                S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv hint + v)) ∈ c.source ∧
+                                  ↑c.toPartialEquiv (S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv hint + v))) = (0, v) ∧
+                                    (0, v) ∈ c.target ∧
+                                      ↑c.symm.toPartialEquiv (0, v) =
+                                        S (↑κ.symm.toPartialEquiv (↑κ.toPartialEquiv hint + v))) ∧
+                            ∀ x ∈ c.source,
+                              (x ∈ range S ↔ (↑c.toPartialEquiv x).1 = 0) ∧
+                                (x ∈ g '' closedBall 0 R ↔ (↑c.toPartialEquiv x).2 = 0)
+is not an inductive type
+
+Note: This notation can only be used when the expected type is an inductive type with a single constructor
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_isolated_native_whitney_chart/source/IsolatedNativeWhitneyChartCore.lean:153:8: error: No goals to be solved
+'Poincare4D.ActualIsolatedNativeWhitneyChart.isolatedNativeWhitneyChartTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
