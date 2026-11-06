@@ -1,0 +1,88 @@
+{
+ "task": "CL-ACTUAL-TYPE-II-DESCENDANT-LIMIT-GEOMETRY",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commit": "2b83d009a",
+ "authority": [
+  "integration 98701c2f4",
+  "root raw review b66f7c858"
+ ],
+ "targets": {
+  "limitGeometryTarget": "limitGeometry_holds",
+  "limitGeometryFullLiteralTarget": "limitGeometryFullLiteral_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "final_gate": [
+  "no owned Classical.choose (no reselection)",
+  "relevelLimitBase_holds invoked once",
+  "limitGeometry_iff_fullLiteral by Iff.rfl",
+  "literal consumes limitGeometry_holds"
+ ],
+ "environment_sha256": "84308fc49ca44e4004d1d69bf9a9dfadf30286df2154708dcccb6af5132e0677",
+ "mathlib_overlay": {
+  "generator": "environment/make_mathlib_overlay.py",
+  "certificate": "1a17cfdf7e7de4b63e3d1ce889ff34e3d997febc1267148ef2840dad5c3726b0",
+  "committed": false
+ },
+ "open_inputs": [
+  "full Cantor EXIT values / global injectivity of thetaInf",
+  "diameter decay",
+  "shared-prefix identification",
+  "actual all-depth source/spatial identification (next consumer)",
+  "hairs",
+  "mapping cylinder",
+  "Lemma 8.1",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/.gitignore": "6862ebff0e163979ea4fc6c953e1dc97a2fccb1c4d9fd3e708a0185da68ff2bf",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/ACK.md": "5ad175ea739918375c1f64cfcceb4700d925ce32019338ae44c44d7b3e3382e9",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/REPORT.md": "370810efec35962b0801a0be1b344656d49859dca68fe1e9fe64b78776e224c0",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/TARGET_FREEZE.sha256": "c32d83e83421d988abf97febd5f34b4e841182f520be92d9c3a9753abf872f55",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/AuditTypeIILimitGeometry-001.json": "9dee232f3cca20edae325f29a906ec1b0f439318ac653123c130aaf10bd78074",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/AuditTypeIILimitGeometry-001.log": "eae1efd86c23406b8562d0ad77cbc344ac038858a30792f979459832209f4d1d",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/AuditTypeIILimitGeometry-001.source.lean.txt": "0f39c4bb2f951ba2e2edac9e6949638a6eaacd09982b271ae6b373fea81ec05e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometry-001.json": "c554ed7bcf19a0ffbf54dcd97798506d479cfb065e8f4bdc32bcc382168abfe8",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometry-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometry-001.source.lean.txt": "31aca62aae9cf2b2d24672dbfdbb98bfc999f1db6dec88dd1cf3620324ed7320",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryFullLiteralTarget-001.json": "07f622894f9daf69751d33090e7387588747054e2f9e8508288cfa14c8a6f8c3",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryFullLiteralTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryFullLiteralTarget-001.source.lean.txt": "8761ff9e3d2bef27d50cd679ac96adcccafecff989b18b10f887f9c7587baf0f",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryLiteral-001.json": "03b8afca0f11b1dc830762bc07cdf7644595bc981a5facdbe08c319420b233db",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryLiteral-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryLiteral-001.source.lean.txt": "480ad1505b19b4531ddfafae9900d4570ea1bc38dbe28642992b138e719f204a",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryTarget-001.json": "a0c50ccf7fb0b29a3ea280fde3a392e5f10702b859d25555fb6f01e2405e0947",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/build/TypeIILimitGeometryTarget-001.source.lean.txt": "ab44907a50ec92f2cf6f79f89a5642e339181fce4c175c833ee683462ea07b7e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/gen_targets.py": "880258d2c5793674e2db8b1577a3c869fad0740c9d4f87e95085ec99227af1cc",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/001-TypeIILimitGeometryTarget/TypeIILimitGeometryTarget.lean.txt": "ab44907a50ec92f2cf6f79f89a5642e339181fce4c175c833ee683462ea07b7e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/001-TypeIILimitGeometryTarget/log.txt": "c6ae58fed49d88ef82ff5d1a792c3449d2c82fea4db80f41032e3c3a7426330e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/002-TypeIILimitGeometryFullLiteralTarget/TypeIILimitGeometryFullLiteralTarget.lean.txt": "8761ff9e3d2bef27d50cd679ac96adcccafecff989b18b10f887f9c7587baf0f",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/002-TypeIILimitGeometryFullLiteralTarget/log.txt": "0b199296da34bb2b8c65d2c55fce34d21d0388201a423afc47596be7660894bf",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/003-TypeIILimitGeometry/TypeIILimitGeometry.lean.txt": "6ca8f8b6951a3c7d3d705a08452ec546b3850cadb163bfb120e1bd6447f7cbab",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/003-TypeIILimitGeometry/log.txt": "7351b2bae5153ba48488f0a2bc4f2df2cd0ab43cba5e9b8e30a31176113cf3e2",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/004-TypeIILimitGeometry/TypeIILimitGeometry.lean.txt": "31aca62aae9cf2b2d24672dbfdbb98bfc999f1db6dec88dd1cf3620324ed7320",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/004-TypeIILimitGeometry/log.txt": "88078975883b29e26ea2b043d5b62472366524d646b27dea4ec44987507d13ff",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/005-TypeIILimitGeometryLiteral/TypeIILimitGeometryLiteral.lean.txt": "480ad1505b19b4531ddfafae9900d4570ea1bc38dbe28642992b138e719f204a",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/005-TypeIILimitGeometryLiteral/log.txt": "4f1f5f34f741bf8f389a5244bd2027022792cd428f3ddd82357d4802b9fb7598",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/006-AuditTypeIILimitGeometry/AuditTypeIILimitGeometry.lean.txt": "fdf8f6e1f51c9e117f9daeea3f9cb71e56bf10952d6b25540b3960bf77baf047",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/006-AuditTypeIILimitGeometry/log.txt": "1bfa8d862fb31e3811a5fd959fcf92949517ec5f7999ada87edc33f43af1340f",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/007-AuditTypeIILimitGeometry/AuditTypeIILimitGeometry.lean.txt": "0f39c4bb2f951ba2e2edac9e6949638a6eaacd09982b271ae6b373fea81ec05e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/007-AuditTypeIILimitGeometry/log.txt": "b10b0a26fe134a7e6b79176bbc5eaf0de9fe03190d9fc104790d9933a9731442",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/dev/probe-runs/run.py.txt": "9892427d498a9197f984f80810c44bcc638c2a36c54ca9e5a98fd5eeaeaac016",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/environment/build.py": "a1249bc99aa026018c500e532b3724a690b2be6dff02ba460833e413a79ca2f6",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/environment/environment.json": "84308fc49ca44e4004d1d69bf9a9dfadf30286df2154708dcccb6af5132e0677",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/environment/make_mathlib_overlay.py": "d883b66d1d5ab0a145bbc3c5c70ac5b7b2c73aa64f5e1c786ae613e93328ec71",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/source/AuditTypeIILimitGeometry.lean": "0f39c4bb2f951ba2e2edac9e6949638a6eaacd09982b271ae6b373fea81ec05e",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/source/TypeIILimitGeometry.lean": "31aca62aae9cf2b2d24672dbfdbb98bfc999f1db6dec88dd1cf3620324ed7320",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/source/TypeIILimitGeometryFullLiteralTarget.lean": "8761ff9e3d2bef27d50cd679ac96adcccafecff989b18b10f887f9c7587baf0f",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/source/TypeIILimitGeometryLiteral.lean": "480ad1505b19b4531ddfafae9900d4570ea1bc38dbe28642992b138e719f204a",
+  "research/git_claude/actual_type_ii_descendant_limit_geometry/source/TypeIILimitGeometryTarget.lean": "ab44907a50ec92f2cf6f79f89a5642e339181fce4c175c833ee683462ea07b7e"
+ }
+}
