@@ -1,0 +1,32 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TWISTED-LONGITUDE-FRAMING",
+  "owner": "claude",
+  "candidate_sha": "397fb6a62",
+  "base_sha": "d627df91d",
+  "contract": {
+    "theorem_statement": "/-- The twisted longitude's direction, measured against the original clasp disk's inward collar normal. -/\ndef relativeFrame (u : Real.Angle) : ℂ :=\n  ((u.toCircle : ℂ) ^ 2) * (starRingEnd ℂ) (collarNormal u)\n\n/-- **Relative degree two.** There is an explicit continuous real lift with increment `4π` per period. -/\ndef relativeDegreeTwoTarget : Prop :=\n  ∃ ψ : ℝ → ℝ, Continuous ψ ∧ (∀ σ : ℝ, ψ (σ + 2 * π) = ψ σ + 4 * π) ∧\n    ∀ σ : ℝ, relativeFrame (σ : Real.Angle) = Complex.exp ((ψ σ : ℂ) * Complex.I)\n\n/-- **No collar rotation.** No fiberwise rotation turns the clasp disk's collar normal into the twisted direction. -/\ndef noCollarRotationTarget : Prop :=\n  ¬ ∃ φ : Real.Angle → ℝ, Continuous φ ∧\n    ∀ u : Real.Angle, Complex.exp ((φ u : ℂ) * Complex.I) * collarNormal u = ((u.toCircle : ℂ) ^ 2)\n\n/-- **The two longitudes in the same chart.** -/\ndef twistedLongitude_frameTarget : Prop :=\n  ∀ u : Real.Angle, twistedLongitude u = tubeChart (u, relativeFrame u * collarNormal u)\n\n-- namespace Poincare4D.ActualTwistedLongitudeFraming\ntheorem relativeDegreeTwo_holds : relativeDegreeTwoTarget\ntheorem noCollarRotation_holds : noCollarRotationTarget\ntheorem twistedLongitude_frame_holds : twistedLongitude_frameTarget\n",
+    "mathematical_source": "S10 route certificate (root 0b7dd5669, diagnostic receipt 27999394b): the twisted zero-framed longitude tubeChart (u, u.toCircle^2) has relative degree exactly two against the ORIGINAL clasp disk inward collar normal collarNormal (explicit continuous lift psi = 2 sigma - pi + corrCircle, psi(sigma + 2 pi) = psi sigma + 4 pi); hence no continuous REAL phase phi has exp(i phi) * collarNormal = u.toCircle^2 (design v2 of actual_twisted_clasp_disk withdrawn). A circle-valued fiber rotation (multiplication by relativeFrame) does exist; the frozen docstrings' phrase 'no fiberwise rotation' is corrected by the REPORT erratum. Freedman 1982 p. 407/p. 425: the type II disk is attached along the disk-collar longitude. Not claimed: linking numbers, the general one-clasp framing obstruction (mathematics only), any clasp disk, the framing integer, Casson standardness, DET or Poincare. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-TWISTED-CLASP-DISK (frozen raw twistedLongitude only)"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_twisted_longitude_framing/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_twisted_longitude_framing/source/TwistedFramingTarget.lean",
+        "sha256": "1d808649a00341553fb2cbf591cee9353a98e346a5cfba4116dfd1489f1020db"
+      },
+      {
+        "path": "research/git_claude/actual_twisted_longitude_framing/source/TwistedFraming.lean",
+        "sha256": "d63957cabd2638fb7eb1acbfc77abb0828c799563e440085ba5c8f3f370c1fb0"
+      },
+      {
+        "path": "research/git_claude/actual_twisted_longitude_framing/source/AuditTwistedFraming.lean",
+        "sha256": "125899678eca73fb490ffe0615e4504a5788aae71d31d6fb7cf4f6be46ad8907"
+      }
+    ]
+  }
+}
