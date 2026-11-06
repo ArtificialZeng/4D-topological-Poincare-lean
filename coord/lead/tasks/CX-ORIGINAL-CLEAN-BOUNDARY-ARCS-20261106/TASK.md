@@ -1,0 +1,17 @@
+# SAME original repaired sphere: actual clean boundary arc family
+
+Consume original repaired sphere ledger C7e250f06e/I6794760a1/Vd9965dee plus actual selected-sheet clean physical arcs and original input leaves from actual_repaired_sphere_clean_arcs. Candidate compiled proofs are immediately usable; parent gate is being finalized.
+
+Keep the SAME original T/hT/w -> F/g/full immersion witness, cap/d0/a, normalization/plumbing, old sphere family S/E/qUnit/etaSign/sigmaUnit/mu, repair S-prime/H/V/E-prime, exact source coordinates, every old parameter including zero, all labels and all previous fields. Strengthen the actual existing repair tuple, never choose an unrelated repaired sphere to satisfy the new clause.
+
+For each retained nonzero original parameter in the existing positive repair radius, and EVERY pair of different actual E-prime labels including none, supply globally regular injective sphere/complex source curves with exact endpoints; the complex curve stays in the ORIGINAL open disk on Icc01. Avoid actual selfpair feet and all other mixed feet. Physical traces are each injective on Icc01 and cross iff the two corresponding endpoints. No whole-sheet embedding hypothesis, no successful clean arcs, no arbitrarily enlarged disk, no dropping unit label, and no duplicate S-prime choice.
+
+Exact proof DAG:
+1. Define cleanArcPairProperty as the full existing selected physical arc conclusion for fixed same S/g/R/E and all distinct labels. Define repairedSphereAtWithCleanArcsProperty by retaining every old repairedSphereAtProperty witness/field and adding this property INSIDE the same E-prime conjunction. Compile/freeze raw and full expanded bridge target before supplier.
+2. From existing repaired property, R>0, full actual g selfpairs finite and all old E disk feet interior, transport source coordinates to E-prime and apply the genuinely proved actual_clean_physical_arcs. Exact forgetting returns the old repaired property with the SAME tuple. These explicit helper inputs must be discharged at the original family layer.
+3. In original selected family derive every residual foot interior using the existing e-tracking interior(closedBall0r) and actual r<R, and the unit foot from actual OriginalUnitPlaneData using originalSourceCollar_norm and 1/8<t1. Convert original g full closed-disk selfpairs to subtype finite using actual proved input leaf. No deleting none or boundary selfpairs.
+4. Upgrade selected/protected family, normalization, Ready, original Core/Main and full literal exactly as old original repaired ledger. Original T/hT/w supplies all new helper premises; all original old fields retained and explicit forget theorem. Raw target structures alone are not producers.
+
+The result is clean BOUNDARY arcs, not a Whitney disk, prescribed framing zero, ambient isotopy, DET, Casson standardness, actual cancellation or full original theorem. No joint continuity of choices in the family parameter is asserted. g ambient regularity, if added later, may only be asserted on the interval where its disk rank applies.
+
+Exclusive codex-desk/research/git_codex/actual_original_clean_boundary_arcs. Root owns original family/normalization/Core/Main. Belt owns only CleanArcPairProperty and RepairedAtClean{Target,Literal,Core}. Raw-first before each supplier; official 240s/8GiB/8M, all failures preserved. Exact inherited environment order and aliases, no library-wide rebuild/hash, no external queue/model/provider/account changes. Parent selected scope audit binding remains separate.
