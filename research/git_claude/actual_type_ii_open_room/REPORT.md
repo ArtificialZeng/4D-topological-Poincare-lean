@@ -4,7 +4,51 @@ Claude proof engineer (LEAD-011), branch `agent/claude`, exclusive scope `resear
 - Successor named by Codex root in `integration 97683da35`.
 - Freeze commit `d477e36bb`.
 
-## Result
+## Revision 2 (after root approval `d8e03e8d4`): the genuine flatness supplier
+
+Root's approval of this raw (`integration d8e03e8d4`) says: "Import WhiteheadPlacedFlat for the genuine flatness
+supplier." Revision 1 (`74d5d01a0`) had used a verbatim attributed copy instead. Revision 2 imports the genuine module
+and uses `Poincare4D.BingShrinking.Whitehead.IsFlatTwoCell.image_of_openOn` directly. The copy is deleted.
+
+**Environment change.** `environment.json` is extended in two ways, both read-only and both byte-checked.
+- **Appended at the END.** The exact remaining entries of the path that originally built
+  `WhiteheadLimitQuotient` / `WhiteheadPlacedFlat` (`shrinking/whitehead-spanning-disk-build/leancheck-limit-quotient-path.sh`):
+  - Codex's `prototype_outer_induction_contract/objects`;
+  - the `claude-whitehead-cantor-exit` packet LEAN_PATH;
+  - DS063 objects.
+
+  Every olean in these entries that an earlier entry also provides is byte-identical: 4002 identical, 0 different.
+  They contribute 11 new modules.
+- **A scope-local Mathlib union overlay** `mathlib-overlay/`, inserted right before the first Mathlib entry. Lean
+  resolves the `Mathlib` prefix to the first directory containing `Mathlib/`, and the genuine chain needs Mathlib
+  modules that only the packet tree has (e.g. `Mathlib.Topology.Instances.CantorSet`).
+  - It is the union of `multichild_framed/mathlib-objects` and `deepseek-cantor-gap-intervals/mathlib-objects`:
+    52051 files, 0 byte conflicts. All 3984 common oleans are identical.
+  - The overlay is a git-ignored symlink tree. `environment/make_mathlib_overlay.py` rebuilds it deterministically
+    and prints its certificate, `1a17cfdf7e7de4b63e3d1ce889ff34e3d997febc1267148ef2840dad5c3726b0`.
+
+**Revision 2 receipts.** All are exit 0 with zero warnings, under environment sha256 `9f40ec18…`.
+
+| module | receipt | peak RSS | time |
+|---|---|---|---|
+| TypeIIOpenRoom (source sha256 `760e7f77…`, imports `WhiteheadPlacedFlat`) | `-003` | 3.60 GB | 12 s |
+| AuditTypeIIOpenRoom (source sha256 `9a3e78f8…`) | `-002` | 4.03 GB | 132 s |
+
+**Revision 2 audit.** 10 owned declarations, all std3 (3 in the target module, 7 in the proof module). The proofs
+have exactly the frozen types. The genuine `IsFlatTwoCell.image_of_openOn` is origin-checked in `WhiteheadPlacedFlat`
+and consumed by `placedDiskFlat_holds`. The direct frontier now includes `WhiteheadPlacedFlat`; none of its modules is
+a shrinking, reembedding, nullity or standardness module. The closure has 30182 names and 48 project modules, with
+`BoxShrink` reported. The raw consumer `exact_raw_open_room_flat` passes.
+
+**Revision 2 probe runs.** 008–010 are archived.
+- 008 failed: a missing packet Mathlib module, which led to the overlay.
+- 009 failed: dot notation could not find the genuine lemma, whose namespace is `Whitehead`.
+- 010 passed.
+
+The revision 1 sections below are kept for the record. Their receipts (`TypeIIOpenRoom-001/-002`,
+`AuditTypeIIOpenRoom-001`) remain in `build/`, but they are superseded.
+
+## Result (revision 1 text, superseded where revision 2 differs)
 
 Both frozen targets (`TypeIIOpenRoomTarget.lean`, sha256 `3c048dfd…`) are proved with official Lean 4.35. The axioms
 are only `propext`, `Classical.choice` and `Quot.sound`.
