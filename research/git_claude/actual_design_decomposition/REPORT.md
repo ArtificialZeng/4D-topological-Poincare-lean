@@ -134,7 +134,7 @@ Not claimed:
 
 The original 4D topological Poincaré theorem remains INCOMPLETE.
 
-The audit shows that `DepthTubes`' standard patterns are built through `WhiteheadModel`, which bears on S4. Per
+(Corrected 2026-11-06 in `actual_design_components/ACK.md`.) `WhiteheadModel` appears in the supplier frontier only as model infrastructure: `Real.Angle` instances and the solid-torus model. It defines no Whitehead curves, so it does not bear on the knot type in S4. Per
 `SPEC.md`, the next leaves are:
 1. S4: identify the standard classes with `Wh_Q`;
 2. S10: Edwards Step 3 and Theorem 8.1 in the model;
