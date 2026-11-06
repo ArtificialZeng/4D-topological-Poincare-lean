@@ -1,0 +1,50 @@
+DesignDatum.lean:56:73: warning: Variable name `a` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _a
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+DesignDatum.lean:56:75: warning: Variable name `b` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+DesignDatum.lean:83:68: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined
+DesignDatum.lean:83:64: error: invalid `▸` notation, the equality
+  e
+has type 
+  childPoint sign j b = childPoint sign k a
+but neither side of the equality is mentioned in the type
+  ?m.74
+DesignDatum.lean:78:72: error: unsolved goals
+n : ℕ
+sign : Fin n → Bool
+k j : Fin n
+h : k ≠ j
+a b : Parameters
+hb : childChart sign j b = childChart sign k a
+e : childPoint sign j b = childPoint sign k a
+⊢ False
+'Poincare4D.ActualDesignDatum.prototypeTube_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Poincare4D.ActualDesignDatum.childChart_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'Poincare4D.ActualDesignDatum.standardStages_holds' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+        7.44 real         2.47 user         4.10 sys
+          3901587456  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              299341  page reclaims
+                 695  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               11299  voluntary context switches
+               44714  involuntary context switches
+         37698696450  instructions retired
+         17987734343  cycles elapsed
+           602179512  peak memory footprint
+exit=1 run=002-DesignDatum

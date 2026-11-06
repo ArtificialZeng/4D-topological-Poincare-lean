@@ -1,0 +1,15 @@
+import DesignDatum
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  for n in [`Poincare4D.ActualMultiChildFramed.patternStd, `Poincare4D.ActualMultiChildFramed.cofaceHomeomorph,
+      `Poincare4D.ActualMultiChildFramed.multiTarget, `Poincare4D.ActualSignedRamifiedDesignBridge.signedTubeParam₀,
+      `Poincare4D.ActualSignedRamifiedDesignBridge.parameterGauge, `Poincare4D.ActualBoundaryPsi.target,
+      `Poincare4D.BingShrinking.Whitehead.tubeChart, `Poincare4D.ActualDepthDesign.stdPattern,
+      `Poincare4D.ActualDepthDesign.stdPath, `Poincare4D.ActualDepthDesign.interiorP,
+      `Poincare4D.ActualMultiChildFramed.phase_norm, `Poincare4D.CassonDesignRealization.ArbitraryFinite.targetBlock,
+      `Poincare4D.CassonDesignRealization.ArbitraryFinite.block_base_lt] do
+    match env.getModuleIdxFor? n with
+    | some i => liftIO <| IO.println s!"{n}\t{env.header.moduleNames[i.toNat]!}"
+    | none => liftIO <| IO.println s!"{n}\tNONE"
