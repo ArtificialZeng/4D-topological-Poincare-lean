@@ -1,0 +1,47 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_winding_excision/source/NativeWhitneyTwistWindingExcisionCore.lean:38:46: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  integerWinding (oldRead.comp j)
+in the target expression
+  integerWinding newLoop - integerWinding oldLoop = -integerWinding (loopQuotient (newRead.comp bC) (oldRead.comp j))
+
+δ : ℝ
+m sign : ℤ
+hδ : 0 < δ
+hδsmall : δ ≤ 1 / 8
+b : Circle ≃ₜ ↑(frontier rectangle)
+hb : ∀ (z : Circle), ↑(b z) = RectangleRadialExcision.boundaryPoint (1 / 2) z
+oldRead : C(↑rectangle, Punctured)
+newRead : C(↑(frontier rectangle), Punctured)
+oldLoop newLoop : C(Circle, Punctured)
+ell : C(↑unitInterval, Punctured)
+hIndex : integerWinding (newRead.comp { toFun := ⇑b, continuous_toFun := ⋯ }) = -sign * m
+hEll0 : ell 0 = oneP
+hEll1 : ell 1 = oneP
+hBottom :
+  ∀ (q : ↑(frontier rectangle)) (hq : (↑q).re ∈ Icc 0 1),
+    (↑q).im = 0 → (fittedRectangleRatio oldRead newRead) q = ell ⟨(↑q).re, hq⟩
+hSide :
+  ∀ (q : ↑(frontier rectangle)),
+    (↑q).re = 0 ∨ (↑q).re = 1 ∨ (↑q).im = 2 → newRead q = oldRead (fittedRectangleInclusion q)
+hUpper :
+  ∀ (z : Circle),
+    0 ≤ (↑z).im →
+      (loopQuotient newLoop oldLoop) z =
+        ell
+          (projIcc 0 1 nativeWhitneyTwistWindingExcisionTarget._proof_4
+            ((↑(ActualWhitneyCircle.circleTime z) - 1 / 2) / δ + 1 / 2))
+hLower : ∀ (z : Circle), (↑z).im ≤ 0 → (loopQuotient newLoop oldLoop) z = oneP
+bC : C(Circle, ↑(frontier rectangle)) := { toFun := ⇑b, continuous_toFun := ⋯ }
+j : C(Circle, ↑rectangle) := fittedRectangleInclusion.comp bC
+ratio : C(↑(frontier rectangle), Punctured) := fittedRectangleRatio oldRead newRead
+hSideRatio : ∀ (q : ↑(frontier rectangle)), (↑q).re = 0 ∨ (↑q).re = 1 ∨ (↑q).im = 2 → ratio q = oneP
+hRatio : ratio.comp bC = loopQuotient (newRead.comp bC) (oldRead.comp j)
+hOld : integerWinding (oldRead.comp j) = 0
+hDifference : integerWinding (loopQuotient newLoop oldLoop) = integerWinding newLoop - integerWinding oldLoop
+hExcision :
+  integerWinding newLoop - integerWinding oldLoop = -integerWinding (loopQuotient (newRead.comp bC) (oldRead.comp j))
+hNew : integerWinding (newRead.comp bC) = -sign * m
+⊢ integerWinding newLoop = integerWinding oldLoop + sign * m
+'Poincare4D.ActualNativeWhitneyTwistWindingExcision.nativeWhitneyTwistWindingExcisionTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
