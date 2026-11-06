@@ -1,0 +1,3 @@
+# Read the original Whitney corner in the actual middle tube
+
+For either original end and either side, use the unchanged original corner map, unchanged middle tube and true compact overlap. Produce expanded positive-width room, exact original lens inverse read, smooth native coordinate map with original axis and normal derivative, positive inward scale, and nonzero smooth derivative field. Derive all overlap membership from the actual compact axis. This supplies one of the four reads to the complete edge theorem. Exclusive author /root/actual_whitney_collar_route; official source bound exact contracts and standard-three-only closure. No changes to the original theorem status.
