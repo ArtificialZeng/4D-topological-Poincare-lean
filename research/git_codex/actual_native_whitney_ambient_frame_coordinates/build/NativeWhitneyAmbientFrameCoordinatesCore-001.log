@@ -1,0 +1,38 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_ambient_frame_coordinates/source/NativeWhitneyAmbientFrameCoordinatesCore.lean:50:8: error: Tactic `apply` failed: could not unify the conclusion of `Prod.ext rfl`
+  ?m.571 = ?m.571
+with the goal
+  ((p.1, p.2 / a p.1).1, a (p.1, p.2 / a p.1).1 * (p.1, p.2 / a p.1).2) = p
+
+Note: The full type of `Prod.ext rfl` is
+  ?m.571.2 = ?m.571.2 → ?m.571 = ?m.571
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+F : ActualNativeWhitneyTwistNormalFrame.WhitneyContinuousNormalFrame C.coordinates C.extension
+c : ↑complexLens → ℂ := prescribedDiskCoordinate C.coordinates C.extension
+hc : Continuous c
+hne : ∀ (z : ↑complexLens), c z ≠ 0
+x✝ : TietzeExtension ℂ := TietzeExtension.of_homeo Complex.equivRealProdCLM.toHomeomorph
+a : C(ℂ, ℂ)
+ha : ContinuousMap.restrict ActualOriginalDiskIsolation.complexLens a = { toFun := c, continuous_toFun := hc }
+ha' : ∀ (z : ↑complexLens), a ↑z = c z
+O : Set ℂ := {z | a z ≠ 0}
+hO : IsOpen O
+hSO : complexLens ⊆ O
+p : ℂ × ℂ
+hp : p ∈ O ×ˢ univ
+⊢ ((p.1, p.2 / a p.1).1, a (p.1, p.2 / a p.1).1 * (p.1, p.2 / a p.1).2) = p
+'Poincare4D.ActualNativeWhitneyAmbientFrameCoordinates.nativeWhitneyAmbientFrameCoordinatesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
