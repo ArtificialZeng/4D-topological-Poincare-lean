@@ -62,6 +62,25 @@ for pin in env['existing_free_thickening_suppliers']:
     assert r['exit_code'] == 0 and r['source_sha256'] == pin['source_sha256']
     assert r['olean_sha256'] == pin['object_sha256']
 
+chart_module = 'CapPairingCompletionCharts'
+chart_root = base / 'research/git_codex/actual_compression_cap_pairing'
+chart_receipt = chart_root / 'build/CapPairingCompletionCharts-001.json'
+chart = read(chart_receipt)
+chart_source = chart_root / 'source/CapPairingCompletionCharts.lean'
+chart_intended_source = base.parent / 'codex-2/research/git_codex/manifold_relative_completion/source/NativeInteriorCharts.lean'
+chart_object = first_object(chart_module)
+assert chart['module'] == chart_module and chart['exit_code'] == 0
+assert chart_source.read_bytes() == chart_intended_source.read_bytes()
+assert digest(chart_source) == chart['source_sha256'] == digest(chart['source_snapshot'])
+assert chart_object == first_object(chart_module,parent_paths)
+assert chart_object.resolve() == Path(chart['olean_path']).resolve()
+assert digest(chart_object) == chart['olean_sha256']
+assert digest(chart['log_path']) == chart['log_sha256']
+assert not re.search(r'warning:|error:|sorryAx', Path(chart['log_path']).read_text())
+chart_pin = dict(module=chart_module, source=str(chart_source), intended_source=str(chart_intended_source),
+    source_sha256=chart['source_sha256'], receipt=str(chart_receipt), receipt_sha256=digest(chart_receipt),
+    object=str(chart_object), object_sha256=chart['olean_sha256'], log=chart['log_path'], log_sha256=chart['log_sha256'])
+
 gate_module = 'AuditNativeWhitneyCleanFreeThickening'
 groups = ('NativeWhitneyCleanFreeThickening',)
 expected = {prefix+suffix for prefix in groups for suffix in ('Target','Literal','Core')} | {gate_module}
@@ -135,7 +154,7 @@ for mod in ('NativeWhitneyCleanFreeThickeningTarget','NativeWhitneyCleanFreeThic
 gate_log = Path(accepted[gate_module]['log']).read_text()
 summary, = re.findall(r'^ALL (\d+) private (\d+) generated (\d+) CLOSURE (\d+) SUPPLIERS (\d+) EXACT_TARGETS (\d+) LITERALS (\d+) STD3 #\[propext, Classical.choice, Quot.sound\]$', gate_log, re.M)
 owned, private, generated, closure, suppliers, exact, literals = map(int, summary)
-assert (suppliers, exact, literals) == (6, 1, 1)
+assert (suppliers, exact, literals) == (7, 1, 1)
 assert len(re.findall(r'^AUDIT ', gate_log, re.M)) == owned
 assert len(re.findall(r'^SUPPLIED ', gate_log, re.M)) == exact
 provider_rows = re.findall(r'^PROVIDER (\S+) (\S+)$', gate_log, re.M)
@@ -147,7 +166,7 @@ result = dict(status='AUTHOR_COMPILED_SOURCE_BOUND_STD3_NATIVE_CLEAN_FREE_THICKE
     accepted=list(accepted.values()), accepted_mathematical_modules=3, accepted_gate_modules=1,
     owned=owned, private=private, generated=generated, actual_closure=closure,
     exact_targets=exact, full_literals=literals, standard_axioms=std3,
-    suppliers=providers, direct_imports=direct_imports,
+    suppliers=providers, direct_imports=direct_imports, explicit_compatible_native_chart_import=chart_pin,
     attempts_preserved=attempts, official_compiler_calls=len(attempts),
     failed_attempts=sum(r['exit_code'] != 0 for r in attempts),
     guard_hits=sum(bool(r['watchdog_reason']) for r in attempts),
