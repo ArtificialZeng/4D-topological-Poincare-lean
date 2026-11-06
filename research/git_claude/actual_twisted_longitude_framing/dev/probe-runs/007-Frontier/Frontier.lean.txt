@@ -1,0 +1,17 @@
+import TwistedFraming
+import Lean
+open Lean Elab Command in
+run_cmd do
+  let env := (← getEnv).setExporting false
+  let modOf (n : Name) : Name := match env.getModuleIdxFor? n with
+    | some idx => env.header.moduleNames[idx.toNat]!
+    | none => `none
+  let owned : Array Name := #[`TwistedFramingTarget, `TwistedFraming]
+  let watch : Array Name := #[`LevelLoop, `WhiteheadModel, `ActualBoundaryPsiTorusChartSurf]
+  let mut out : Std.HashSet String := {}
+  for (n, ci) in env.constants.toList do
+    if owned.contains (modOf n) then
+      let used := ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map Expr.getUsedConstants).getD #[]
+      for c in used do
+        if watch.contains (modOf c) then out := out.insert s!"{modOf c}\t{c}"
+  for s in out.toList do liftIO <| IO.println s
