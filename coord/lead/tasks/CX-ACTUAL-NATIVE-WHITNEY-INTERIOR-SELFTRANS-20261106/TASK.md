@@ -1,0 +1,3 @@
+# Actual interior self-transverse Whitney immersion on the retained lens
+
+The output of the native collar immersion gives actual all-plane interiority and genuine embedding on an open frontier neighborhood. Construct compact protection from that open embedding. Use finite self-transversality in the actual native-interior open subtype to keep the entire homotopy in the ambient interior, and transfer complementary derivative ranges through the derivative isomorphism of the actual inclusion. Preserve compact support strictly in the unprotected lens interior, the exact whole collar germ, actual finite self-pairs and finite images. No global injectivity or no triples premise. Raw exact and literal first, then core and standard-three closure/safety gate.
