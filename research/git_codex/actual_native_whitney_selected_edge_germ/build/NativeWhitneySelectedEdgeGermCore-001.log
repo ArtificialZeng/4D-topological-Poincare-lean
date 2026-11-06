@@ -1,0 +1,115 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:12:51: error(lean.unknownIdentifier): Unknown constant `Poincare4D.ActualCollarImmersionBridge.lensDiam`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:22:25: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:25:44: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:27:5: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm.contDiff.comp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:29:13: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.contDiff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:31:31: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:36:11: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:86:27: error: unexpected token ':='; expected ')', ',' or ':'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:68:13: error(lean.unknownIdentifier): Unknown identifier `lens_frontier_iff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:69:13: error(lean.unknownIdentifier): Unknown identifier `lens_frontier_iff`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:81:5: error(lean.unknownIdentifier): Unknown identifier `planeCoordinates.symm.contDiff.comp`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:86:10: error: Function expected at
+  EventuallyEq.mfderiv_eq heq
+but this term has type
+  mfderiv% (β ∘ F) z = ↑(tangentSpaceCast ?m.590 (P z) ((β ∘ F) z)) ∘SL mfderiv% P z
+
+Note: Expected a function because this term is being applied to the argument
+  failed to pretty print term (use 'set_option pp.rawOnError true' for raw representation)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_selected_edge_germ/source/NativeWhitneySelectedEdgeGermCore.lean:47:43: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+O : Set Plane
+side : Bool
+η δ : ℝ
+Φ : PartialDiffeomorph ActualNativeWhitneyCornerTubeInwardJet.TubeModel JFour (ℂ × ℂ) X ∞
+sheet : Set X
+γ ν : ℝ → ℂ
+hβ : ContMDiff IPlane JFour ∞ β
+hO : IsOpen O
+hFront : frontier lens ⊆ O
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H O
+hη : 0 < η
+hδ : 0 < δ
+hHP : EqOn H (P ∘ seamEdgeChart side) (nativeEdgePatch side η δ)
+hJet : ActualNativeWhitneyOriginalPairCollarJets.OriginalPairEdgeJetRead Φ sheet side H₀ H₁ P γ ν η δ
+t : ℝ
+ht : t ∈ Ioo (originalJetLower η) (originalJetUpper η)
+z : Plane := (t, 0)
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side
+hSeam :
+  ∀ (diskSide : Bool),
+    ContDiff ℝ ∞ (seamEdgeChart diskSide) ∧
+      Involutive (seamEdgeChart diskSide) ∧
+        ∀ (t : ℝ), seamEdgeChart diskSide (t, 0) = if diskSide = true then upper t else WholeWhitneyCollar.diam t
+right✝ :
+  ∀ (rev : Bool),
+    (∃ Φ,
+        Φ.source = {p | 0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev p.1} ∧
+          Φ.target = {q | q.1 < 1} ∧
+            ↑Φ.toPartialEquiv = ActualNativeWhitneyLensSeamCoordinates.seamToStrip rev ∧
+              ↑Φ.symm.toPartialEquiv = ActualNativeWhitneyLensSeamCoordinates.seamFromStrip rev) ∧
+      (∀ (t : ℝ),
+          ActualNativeWhitneyLensSeamCoordinates.seamToStrip rev (t, 0) =
+            (ActualNativeWhitneyLensSeamCoordinates.seamTime rev t, 0)) ∧
+        (∀ (t : ℝ),
+            0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t →
+              HasDerivAt (fun s => (ActualNativeWhitneyLensSeamCoordinates.seamToStrip rev (t, s)).2)
+                  (ActualNativeWhitneyLensSeamCoordinates.seamScale rev t)⁻¹ 0 ∧
+                0 < (ActualNativeWhitneyLensSeamCoordinates.seamScale rev t)⁻¹) ∧
+          ∀ (diskSide : Bool),
+            ∀ ε ≤ 1 / 8,
+              have W := ball 0 ε ×ˢ ball 0 ε;
+              have U := ActualNativeWhitneyLensSeamCoordinates.seamRoom rev diskSide ε;
+              IsOpen U ∧
+                (∀ (p : Plane),
+                    p ∈ U ↔
+                      0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev p.1 ∧
+                        seamEdgeChart diskSide p ∈ ActualNativeWhitneyLensSeamCoordinates.seamCornerSource rev '' W) ∧
+                  (∀ p ∈ U,
+                      ActualNativeWhitneyLensSeamCoordinates.seamCornerSource rev
+                          (ActualNativeWhitneySmoothInwardGerm.nativeStripCoords diskSide
+                            (ActualNativeWhitneyLensSeamCoordinates.seamToStrip rev p)) =
+                        seamEdgeChart diskSide p) ∧
+                    (∀ p ∈ U,
+                        (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart diskSide p) =
+                          ActualNativeWhitneySmoothInwardGerm.nativeStripCoords diskSide
+                            (ActualNativeWhitneyLensSeamCoordinates.seamToStrip rev p)) ∧
+                      ∀ (t : ℝ),
+                        (t, 0) ∈ U →
+                          (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm
+                              (seamEdgeChart diskSide (t, 0)) =
+                            if diskSide = true then (0, ActualNativeWhitneyLensSeamCoordinates.seamTime rev t)
+                            else (ActualNativeWhitneyLensSeamCoordinates.seamTime rev t, 0)
+hs : ContDiff ℝ ∞ (seamEdgeChart side)
+hi : Involutive (seamEdgeChart side)
+hAxis : ∀ (t : ℝ), seamEdgeChart side (t, 0) = if side = true then upper t else WholeWhitneyCollar.diam t
+hlo : η / 2 < t
+hhi : t < 1 - η / 2
+ht01 : t ∈ Icc 0 1
+hzStrip : z ∈ nativeEdgeStrip η δ
+hzBand : z ∈ edgeBand (originalJetLower η) (originalJetUpper η) δ
+hzFront : seamEdgeChart side z ∈ frontier lens
+hStripOpen : IsOpen (nativeEdgeStrip η δ)
+hpreOpen : IsOpen (seamEdgeChart side ⁻¹' O)
+heq : β ∘ F =ᶠ[𝓝 z] P
+hpoint : β (F z) = P z
+hF : ContMDiff planeModel IPlane ∞ F
+hSurj : Surjective ⇑(mfderiv% F z)
+hDP : mfderiv% P z = mfderiv% β (F z) ∘SL mfderiv% F z
+⊢ β ∘ F =ᶠ[𝓝 z] P ∧
+    β (F z) = P z ∧
+      β (F z) ∈ Φ.target ∧
+        β (F z) ∈ sheet ∧
+          (↑(mfderiv% β (F z))).range = (↑(mfderiv% P z)).range ∧
+            ↑Φ.symm.toPartialEquiv (β (F z)) = (γ t, 0) ∧
+              ((fderiv ℝ (fun q => ↑Φ.symm.toPartialEquiv (β (F q))) z) (0, 1)).2 = ν t
+'Poincare4D.ActualNativeWhitneySelectedEdgeGerm.nativeWhitneySelectedEdgeGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
