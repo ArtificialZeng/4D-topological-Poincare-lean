@@ -1,3 +1,13 @@
+# CURRENT full original Whitney boundary and matching-label nullity COMPLETE; actual retained corner geometry ACTIVE
+
+Observation 2026-11-06T02:51:47.242343+00:00. Full original T/hT/w retained Whitney boundary C578b738f6/If1876b43c/V41363d67. Same F/g/cap/d0/a, same repaired S-prime/H/V/E-prime, exact old signs and original L. Actual clean matched arcs produce the same native closed embedded boundary circle, with matching-label nullity and no ambient simple connectivity input. Author compile/source binding/source integration: 11 math + 1 audit, zero final warnings, ALL88/std3/closure105558, 20 real suppliers, 6 exact targets, 3 literal contracts. Independent scoped SOURCE review PASS, separate from fresh independent compilation.
+
+Root CX-ACTUAL-RETAINED-WHITNEY-CORNERS-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_retained_whitney_corners. Both actual endpoint velocities on the same circle compiled. Finish the exact retained original signed coefficient bridge using unchanged E/E-prime and a positive source frame. Runtime NO_LIVE_LEAN_AT_OBSERVATION. Exact launch/PID/receipts and current head in coord/resumptions/20261105-return2/observations/original-matched-circle-complete-20261106T025147Z.json. Existing signs on the same repaired hits supply the exact local transversality. Use the native complementary ranges to prove independence of both actual endpoint velocities. Then use actual IFT and isolation from the original compact sheet remainders to get corner charts and prescribed framing.
+
+Original theorem UNPROVED/ACTIVE. No framing zero, Whitney disk, DET, infinite Casson, cancellation or SAME-W completion. Engine disabled and external queues HELD. All old checkpoints and build history retained.
+
+---
+
 # CURRENT same actual matched Whitney boundary nullity COMPLETE; full original integration ACTIVE
 
 Observation 2026-11-06T02:22:52.350407+00:00. Actual matched-sheet native embedded circle nullity Cf773ccdc9/I03aa75a26/V8b22a363, 9 math + 1 audit final zero-warning, ALL14/std3/closure39934,3 exact targets/3 full literals/8 actual providers. Equal retained group labels give endpoint-relative homotopy of the two actual physical paths and nullity of the same embedded two-half circle, without ambient simple connectivity. The original radius, arcs, avoidance and velocity data stay in the selected contract. Full original T/hT/w application of this strengthened output remains downstream. Author compiler/source binding and integration complete, no fresh independent review.
