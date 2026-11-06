@@ -1,0 +1,207 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:131:4: error: Type mismatch
+  Injective.comp (ContinuousLinearEquiv.injective hChart) (lowerTwistFitModel_rank hδ m q hs)
+has type
+  Injective (⇑hChart ∘ ⇑(fderiv ℝ (lowerTwistFitAffine δ ∘ lowerTwistFitCut m) q))
+but is expected to have type
+  Injective
+    ⇑(mfderiv% ↑Ψ.toPartialEquiv (G q) ∘SL
+        ↑(NormedSpace.fromTangentSpace (G q)).symm ∘SL fderiv ℝ G q ∘SL ↑(NormedSpace.fromTangentSpace q))
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:167:45: error(lean.invalidField): Invalid field `contMDiffOn`: The environment does not contain `Exists.contMDiffOn`, so it is not possible to project the field `contMDiffOn` from an expression
+  hG
+of type
+  ∃ p, HasFTaylorSeriesUpTo ∞ G p
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:180:42: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet : Set X
+m : ℤ
+hr : 0 < r
+hrMax : r ≤ 1 / 8
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+hRoom : MapsTo (↑Ψ.toPartialEquiv) (lowerTwistClosedBox r) V
+hSheet : ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+hOld :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (lowerTwistOriginalSource (t, s))) = lowerTwistBaseline t s
+hDisk :
+  ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+hδ : 0 < δ
+hδr : δ ≤ r
+hCutFit : MapsTo (lowerTwistFitAffine δ ∘ lowerTwistFitCut m) lowerTwistFitClosed (lowerTwistClosedBox r)
+hBaseFit : MapsTo (lowerTwistFitAffine δ ∘ straightBaseline) lowerTwistFitClosed (lowerTwistClosedBox r)
+G : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m
+hG : ContDiff ℝ ∞ G
+hSrc : MapsTo G lowerTwistFitDomain Ψ.source
+hBaseline :
+  ∀ q ∈ lowerTwistFitClosed,
+    ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline q)) = β (lowerTwistFitSource δ q) ∧
+      ↑Ψ.symm.toPartialEquiv (β (lowerTwistFitSource δ q)) = lowerTwistFitAffine δ (straightBaseline q)
+hPhysicalRank : ∀ q ∈ lowerTwistFitDomain, 0 ≤ q.2 → Injective ⇑(mfderiv% (lowerTwistFitMap Ψ δ m) q)
+hOff : ∀ q ∈ lowerTwistFitDomain, q ∉ lowerTwistFitSupport → lowerTwistFitMap Ψ δ m q = β (lowerTwistFitSource δ q)
+q : Plane
+hq : q ∈ lowerTwistFitDomain ∩ {q | 0 ≤ q.2}
+p : Plane
+hp : p ∈ lowerTwistFitDomain ∩ {q | 0 ≤ q.2}
+he : lowerTwistFitMap Ψ δ m q = lowerTwistFitMap Ψ δ m p
+hEq : lowerTwistFitAffine δ (lowerTwistFitCut m q) = lowerTwistFitAffine δ (lowerTwistFitCut m p)
+hModel : lowerTwistFitCut m q = lowerTwistFitCut m p
+a✝ : q.2 < -1 / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:181:40: error: linarith failed to find a contradiction
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet : Set X
+m : ℤ
+hr : 0 < r
+hrMax : r ≤ 1 / 8
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+hRoom : MapsTo (↑Ψ.toPartialEquiv) (lowerTwistClosedBox r) V
+hSheet : ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+hOld :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (lowerTwistOriginalSource (t, s))) = lowerTwistBaseline t s
+hDisk :
+  ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+hδ : 0 < δ
+hδr : δ ≤ r
+hCutFit : MapsTo (lowerTwistFitAffine δ ∘ lowerTwistFitCut m) lowerTwistFitClosed (lowerTwistClosedBox r)
+hBaseFit : MapsTo (lowerTwistFitAffine δ ∘ straightBaseline) lowerTwistFitClosed (lowerTwistClosedBox r)
+G : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m
+hG : ContDiff ℝ ∞ G
+hSrc : MapsTo G lowerTwistFitDomain Ψ.source
+hBaseline :
+  ∀ q ∈ lowerTwistFitClosed,
+    ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline q)) = β (lowerTwistFitSource δ q) ∧
+      ↑Ψ.symm.toPartialEquiv (β (lowerTwistFitSource δ q)) = lowerTwistFitAffine δ (straightBaseline q)
+hPhysicalRank : ∀ q ∈ lowerTwistFitDomain, 0 ≤ q.2 → Injective ⇑(mfderiv% (lowerTwistFitMap Ψ δ m) q)
+hOff : ∀ q ∈ lowerTwistFitDomain, q ∉ lowerTwistFitSupport → lowerTwistFitMap Ψ δ m q = β (lowerTwistFitSource δ q)
+q : Plane
+hq : q ∈ lowerTwistFitDomain ∩ {q | 0 ≤ q.2}
+p : Plane
+hp : p ∈ lowerTwistFitDomain ∩ {q | 0 ≤ q.2}
+he : lowerTwistFitMap Ψ δ m q = lowerTwistFitMap Ψ δ m p
+hEq : lowerTwistFitAffine δ (lowerTwistFitCut m q) = lowerTwistFitAffine δ (lowerTwistFitCut m p)
+hModel : multiPatch m q = lowerTwistFitCut m p
+a✝ : p.2 < -1 / 4
+⊢ False
+failed
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:193:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Ψ.toPartialEquiv ((lowerTwistFitAffine δ ∘ lowerTwistFitCut m) q) ∈ β '' ⇑planeCoordinates ⁻¹' lens
+in the target expression
+  ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (lowerTwistFitCut m q)) ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔
+    lowerTwistFitCut m q 1 = 0 ∧ lowerTwistFitCut m q 3 = 0 ∧ 0 ≤ lowerTwistFitCut m q 2
+
+case refine_3
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet : Set X
+m : ℤ
+hr : 0 < r
+hrMax : r ≤ 1 / 8
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+hRoom : MapsTo (↑Ψ.toPartialEquiv) (lowerTwistClosedBox r) V
+hSheet : ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+hOld :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (lowerTwistOriginalSource (t, s))) = lowerTwistBaseline t s
+hDisk :
+  ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+hδ : 0 < δ
+hδr : δ ≤ r
+hCutFit : MapsTo (lowerTwistFitAffine δ ∘ lowerTwistFitCut m) lowerTwistFitClosed (lowerTwistClosedBox r)
+hBaseFit : MapsTo (lowerTwistFitAffine δ ∘ straightBaseline) lowerTwistFitClosed (lowerTwistClosedBox r)
+G : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m
+hG : ContDiff ℝ ∞ G
+hSrc : MapsTo G lowerTwistFitDomain Ψ.source
+hBaseline :
+  ∀ q ∈ lowerTwistFitClosed,
+    ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline q)) = β (lowerTwistFitSource δ q) ∧
+      ↑Ψ.symm.toPartialEquiv (β (lowerTwistFitSource δ q)) = lowerTwistFitAffine δ (straightBaseline q)
+hPhysicalRank : ∀ q ∈ lowerTwistFitDomain, 0 ≤ q.2 → Injective ⇑(mfderiv% (lowerTwistFitMap Ψ δ m) q)
+hOff : ∀ q ∈ lowerTwistFitDomain, q ∉ lowerTwistFitSupport → lowerTwistFitMap Ψ δ m q = β (lowerTwistFitSource δ q)
+q : Plane
+hq : q ∈ lowerTwistFitClosed
+⊢ ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (lowerTwistFitCut m q)) ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔
+    lowerTwistFitCut m q 1 = 0 ∧ lowerTwistFitCut m q 3 = 0 ∧ 0 ≤ lowerTwistFitCut m q 2
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_twist_fit/source/NativeWhitneyLowerTwistFitCore.lean:199:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑Ψ.toPartialEquiv ((lowerTwistFitAffine δ ∘ lowerTwistFitCut m) q) ∈ sphereSheet
+in the target expression
+  ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (lowerTwistFitCut m q)) ∈ sphereSheet ↔ q.2 = 0 ∨ q ∈ addedSource m
+
+case refine_4
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+Ψ : PartialDiffeomorph LowerTwistModel JFour LowerTwistSource X ∞
+r : ℝ
+V sphereSheet : Set X
+m : ℤ
+hr : 0 < r
+hrMax : r ≤ 1 / 8
+hBox : lowerTwistClosedBox r ⊆ Ψ.source
+hRoom : MapsTo (↑Ψ.toPartialEquiv) (lowerTwistClosedBox r) V
+hSheet : ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ sphereSheet ↔ q.2.1 = 0 ∧ q.2.2 = 0
+hOld :
+  ∀ t ∈ closedBall (1 / 2) r,
+    ∀ s ∈ closedBall 0 r,
+      (lowerTwistOriginalSource (t, s) ∈ ⇑planeCoordinates ⁻¹' lens ↔ 0 ≤ s) ∧
+        ↑Ψ.toPartialEquiv (lowerTwistBaseline t s) = β (lowerTwistOriginalSource (t, s)) ∧
+          ↑Ψ.symm.toPartialEquiv (β (lowerTwistOriginalSource (t, s))) = lowerTwistBaseline t s
+hDisk :
+  ∀ q ∈ lowerTwistClosedBox r, ↑Ψ.toPartialEquiv q ∈ β '' ⇑planeCoordinates ⁻¹' lens ↔ q.1.2 = 0 ∧ q.2.2 = 0 ∧ 0 ≤ q.2.1
+δ : ℝ
+hδ : 0 < δ
+hδr : δ ≤ r
+hCutFit : MapsTo (lowerTwistFitAffine δ ∘ lowerTwistFitCut m) lowerTwistFitClosed (lowerTwistClosedBox r)
+hBaseFit : MapsTo (lowerTwistFitAffine δ ∘ straightBaseline) lowerTwistFitClosed (lowerTwistClosedBox r)
+G : Plane → LowerTwistSource := lowerTwistFitAffine δ ∘ lowerTwistFitCut m
+hG : ContDiff ℝ ∞ G
+hSrc : MapsTo G lowerTwistFitDomain Ψ.source
+hBaseline :
+  ∀ q ∈ lowerTwistFitClosed,
+    ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (straightBaseline q)) = β (lowerTwistFitSource δ q) ∧
+      ↑Ψ.symm.toPartialEquiv (β (lowerTwistFitSource δ q)) = lowerTwistFitAffine δ (straightBaseline q)
+hPhysicalRank : ∀ q ∈ lowerTwistFitDomain, 0 ≤ q.2 → Injective ⇑(mfderiv% (lowerTwistFitMap Ψ δ m) q)
+hOff : ∀ q ∈ lowerTwistFitDomain, q ∉ lowerTwistFitSupport → lowerTwistFitMap Ψ δ m q = β (lowerTwistFitSource δ q)
+q : Plane
+hq : q ∈ lowerTwistFitDomain
+hv : 0 ≤ q.2
+⊢ ↑Ψ.toPartialEquiv (lowerTwistFitAffine δ (lowerTwistFitCut m q)) ∈ sphereSheet ↔ q.2 = 0 ∨ q ∈ addedSource m
+'Poincare4D.ActualNativeWhitneyLowerTwistFit.nativeWhitneyLowerTwistFitTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
