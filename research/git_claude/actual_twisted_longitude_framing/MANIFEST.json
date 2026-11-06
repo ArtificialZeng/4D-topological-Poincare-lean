@@ -1,0 +1,67 @@
+{
+ "task": "CL-ACTUAL-TWISTED-LONGITUDE-FRAMING",
+ "author": "Claude proof engineer (LEAD-011)",
+ "branch": "agent/claude",
+ "freeze_commit": "d627df91d",
+ "targets": {
+  "relativeDegreeTwoTarget": "relativeDegreeTwo_holds",
+  "noCollarRotationTarget": "noCollarRotation_holds",
+  "twistedLongitude_frameTarget": "twistedLongitude_frame_holds"
+ },
+ "axioms": [
+  "propext",
+  "Classical.choice",
+  "Quot.sound"
+ ],
+ "raw_consumers": [
+  "exact_raw_no_design_v2_rotation",
+  "exact_raw_relative_degree_two"
+ ],
+ "not_claimed": [
+  "classical linking number",
+  "general one-clasp framing obstruction (mathematics only)",
+  "any clasp disk",
+  "framing integer",
+  "Casson standardness",
+  "DET",
+  "Poincare"
+ ],
+ "files": {
+  "research/git_claude/actual_twisted_longitude_framing/ACK.md": "ae899daf11ad103af7488de5df999b35e4f1861f5d984680cb387de48efdc457",
+  "research/git_claude/actual_twisted_longitude_framing/REPORT.md": "332c1e2a482ac8e78c133779be4c4e74255e17b37987cebcd03bceed8a9e1a3b",
+  "research/git_claude/actual_twisted_longitude_framing/TARGET_FREEZE.sha256": "35bbf0113aa0161afdacd09cf67d37ad6d70637abda88cf97abbaa30fb89f063",
+  "research/git_claude/actual_twisted_longitude_framing/build/AuditTwistedFraming-001.json": "8277b4578c58966b6cdcd2c4acf2dab18c9124fcfd3f6a1e5bcb0d3ba8749a2c",
+  "research/git_claude/actual_twisted_longitude_framing/build/AuditTwistedFraming-001.log": "eade57f8b08c92a506e00dbfea87394a8dd0307f4dacffbf1294394b2b9b5cec",
+  "research/git_claude/actual_twisted_longitude_framing/build/AuditTwistedFraming-001.source.lean.txt": "125899678eca73fb490ffe0615e4504a5788aae71d31d6fb7cf4f6be46ad8907",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFraming-001.json": "9fcdb16808736d4d86809999ca21d785b003a6f8b0c709680734568dbdcc0e0f",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFraming-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFraming-001.source.lean.txt": "d63957cabd2638fb7eb1acbfc77abb0828c799563e440085ba5c8f3f370c1fb0",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFramingTarget-001.json": "856129e0b3cfdd6a2079ab1095be13bd36579d09a2ef268d4323a5d8996b7482",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFramingTarget-001.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "research/git_claude/actual_twisted_longitude_framing/build/TwistedFramingTarget-001.source.lean.txt": "1d808649a00341553fb2cbf591cee9353a98e346a5cfba4116dfd1489f1020db",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/001-TwistedFramingTarget/TwistedFramingTarget.lean.txt": "1d808649a00341553fb2cbf591cee9353a98e346a5cfba4116dfd1489f1020db",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/001-TwistedFramingTarget/log.txt": "1fbe9f13f1339fc792b927edb0a6198659d09eada8373f6d3df22d4e12bb12e8",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/002-TwistedFraming/TwistedFraming.lean.txt": "6231f27356bb4237aaafbc80e0d5e3c5dbf4efaaaa024315a19fbc1a9a9202b6",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/002-TwistedFraming/log.txt": "3dfc35cc802cd75bff57c128d169c09742f572c10db847c695cd3c0377d2b03e",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/003-TwistedFraming/TwistedFraming.lean.txt": "d63957cabd2638fb7eb1acbfc77abb0828c799563e440085ba5c8f3f370c1fb0",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/003-TwistedFraming/log.txt": "27a90a249c3ea2a517743d669cbfe6cd06b52055f18a81ab78b7da89fad97d3d",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/004-TwistedFraming/TwistedFraming.lean.txt": "d63957cabd2638fb7eb1acbfc77abb0828c799563e440085ba5c8f3f370c1fb0",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/004-TwistedFraming/log.txt": "996c8681ee1d06cfaa7390a4f73859144a991fe07f71d4ce616d88d18f2554e6",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/005-Ax/Ax.lean.txt": "1a2dc53060ec3f56425ef87909ffcee20ba21068cb6aeb49b290245ab7243dec",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/005-Ax/log.txt": "8e8a04d641bd3a0d092e98f7d6e6b2d233750dbe0b8e2c5eab950a016498b7a7",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/006-AuditTwistedFraming/AuditTwistedFraming.lean.txt": "125899678eca73fb490ffe0615e4504a5788aae71d31d6fb7cf4f6be46ad8907",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/006-AuditTwistedFraming/log.txt": "c01eea3a8e5e2f74cbbcd5b8829abe591cc6f323443ab03b471531c73682f83b",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/007-Frontier/Frontier.lean.txt": "84fc78ccfc56233b40d29edc3ea25519f64c83b28300bd78bb971c694a0fb074",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/007-Frontier/log.txt": "e2552b860fa47fc66099fad1985a2698367a5d13e596e814dbabfb41ab9d5a4d",
+  "research/git_claude/actual_twisted_longitude_framing/dev/probe-runs/run.py.txt": "1b19e0fd372c77288cb9ffea2964a18cd959082894bedf44b64bc9c866897399",
+  "research/git_claude/actual_twisted_longitude_framing/environment/build.py": "fabe4babd569344551a1d62992be0d425e76230a709207ec1f0dc3ddc4d5d0fb",
+  "research/git_claude/actual_twisted_longitude_framing/environment/environment.json": "61d07c5400af317577999edcb1330b2ee388735c2d69510717d2a1783d0fda80",
+  "research/git_claude/actual_twisted_longitude_framing/source/AuditTwistedFraming.lean": "125899678eca73fb490ffe0615e4504a5788aae71d31d6fb7cf4f6be46ad8907",
+  "research/git_claude/actual_twisted_longitude_framing/source/TwistedFraming.lean": "d63957cabd2638fb7eb1acbfc77abb0828c799563e440085ba5c8f3f370c1fb0",
+  "research/git_claude/actual_twisted_longitude_framing/source/TwistedFramingTarget.lean": "1d808649a00341553fb2cbf591cee9353a98e346a5cfba4116dfd1489f1020db",
+  "research/git_claude/actual_twisted_longitude_framing/objects/AuditTwistedFraming.olean (not committed)": "68d6d6ad9c9231f37c66f1d1f770558024cfbaecd75a7305eab1e888f58c1571",
+  "research/git_claude/actual_twisted_longitude_framing/objects/TwistedFraming.olean (not committed)": "cb02290487284ae106029704fe02c5153ea8593a8b71aa03195bb14c92331b3a",
+  "research/git_claude/actual_twisted_longitude_framing/objects/TwistedFramingTarget.olean (not committed)": "0345b43cd8c75a6073bb17cdb3bb888873dbe412ddd2aa343c010f4b11992a59"
+ },
+ "erratum": "Frozen target commentary (module docstring line 22, noCollarRotationTarget docstring line 54) says \"no fiberwise rotation\"; the proved content is exactly no continuous REAL phase lift (Codex root 27999394b). Frozen bytes unchanged."
+}
