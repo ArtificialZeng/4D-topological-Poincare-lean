@@ -1,0 +1,7 @@
+# Perturbation support for the actual corrected Whitney lens against the original cap
+
+Task CX-ACTUAL-NATIVE-WHITNEY-CAP-PERTURB-SUPPORT-20261106. Keep the same C and exact dependent finite added cell family P. Their union is compact and disjoint from the original frontier image and cap, and the cap-relative supplier gives an open frontier room U with clean lens-interior image. The exact closed feet are the full lens preimages of their physical cells.
+
+Let A be the original frontier together with all closed feet. Construct three nested open complex-source neighborhoods of A with successively contained closures, with compact outer closure and cap-free image on the lens interior. Use the literal K = lens minus U₁, O = interior lens minus closure U₀, B = closure O intersect closure U₁. Supply compact K contained in O, open O with closure in the lens and disjoint from A, compact B with image in the cap complement, and disjointness of the full closure O image from the physical cell union. These are the actual compact-open supports for the original compact-plane transversality theorem. No perturbation is part of this producer.
+
+Dependencies are I825be2d46 (actual family), I94f68f095 (closed cell), and I0481de5f2 (frozen cap-relative frontier support). Official target and expanded literal first. Pin the existing Lean driver, 240s, 8 GiB and 8M heartbeats. Final standard three axioms, owned safety, exact source-bound target/literal and actual dependencies. Root registers/finalizes Git.
