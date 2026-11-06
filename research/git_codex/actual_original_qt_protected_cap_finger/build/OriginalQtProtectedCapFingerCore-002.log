@@ -1,0 +1,885 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_qt_protected_cap_finger/source/OriginalQtProtectedCapFingerCore.lean:96:70: error(lean.invalidField): Invalid field notation: Field projection operates on types of the form `C ...` where C is a constant. The expression
+  (hAQAxis t ht).left
+has type `AQt.toPartialEquiv.3 (axis t)` which does not have the necessary form.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_qt_protected_cap_finger/source/OriginalQtProtectedCapFingerCore.lean:122:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  g x
+in the target expression
+  x ∈ g ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+
+case refine_2.left.mp
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+R : ℝ := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+K : Set ℂ := closedBall 0 R
+Qt : Set ↑(ieSet T v) := ↑(ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+F g : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+ι : Type
+S : CellBoundary 3 → ↑(ieSet T ((T.children 1) w).fst)
+s₀ : CellBoundary 3
+E : ι ≃ expandedSphereHits S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+iPair jPair : ι
+D : ProtectedOriginalSignedBoundaryData S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) E iPair jPair
+C : CorrectedOriginalWhitneyData D
+β : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+O : Set ℂ
+p y : ℂ
+t₀ : ℝ
+Favoid : Set ℂ
+γ : ℝ → ℂ
+Q : Set ↑(ieSet T ((T.children 1) w).fst)
+A : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T ((T.children 1) w).fst) ∞
+hMixed :
+  {q |
+      q.1 ∈ interior complexLens ∧
+        q.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β q.1 = g q.2}.Finite
+hp : p ∈ interior complexLens
+hy : y ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hExit : D.Δ t₀ ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hDifferent : y ≠ D.Δ t₀
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hArc : pipingArcAvoidanceRead D β p y t₀ Favoid γ
+hyUnique : ∀ z ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g z = g y → z = y
+hExitUnique :
+  ∀ z ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g z = g (D.Δ t₀) → z = D.Δ t₀
+hTrans : ∀ (h : g y = β p), IsCompl (↑(mfderiv% β p)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g y)).range
+hO : IsOpen O
+hOC : IsCompact (closure O)
+hOI : closure O ⊆ interior complexLens
+hEq : EqOn β (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure O)ᶜ
+hβS : ContMDiff IPlane JFour ∞ β
+hRank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% β z)
+hQC : IsCompact Q
+hUnit : S s₀ = g ↑(originalDiskGluing T w (originalHit T w))
+hβ : Continuous β
+hγ : Continuous γ
+hSQ : range S ⊆ Q
+hASafe : A.target ⊆ Qᶜ
+hAxis : ∀ t ∈ Icc 0 1, axis t ∈ A.source ∧ ↑A.toPartialEquiv (axis t) = β (γ t)
+hInterior : ∀ t ∈ Ioo 0 1, γ t ∈ interior complexLens
+hFiber : ∀ t ∈ Icc 0 1, ∀ z ∈ complexLens, β z = β (γ t) → z = γ t
+hCapHit :
+  ∀ t ∈ Icc 0 1, β (γ t) ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ↔ t = 0 ∨ t = 1
+hW : OriginalImmersionWitness T hT w F g
+hQtCap :
+  ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ∩
+      g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) =
+    {g ↑(originalDiskGluing T w (originalHit T w))}
+hQtSphere :
+  ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ∩
+      g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ⊆
+    range S
+qT : CellBoundary 3 → ↑(ieSet T ((T.children 1) w).fst)
+hq : ContMDiff SphereModel JFour ∞ qT
+hqRange : range qT = ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+a b δ : ℝ
+ha : 0 < a
+hab : a < b
+hb : b < 1
+hδ : 0 < δ
+hEnd :
+  Disjoint (β ∘ γ '' (Icc 0 a ∪ Icc b 1))
+    (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+hRoom :
+  cthickening δ (axis '' Icc a b) ⊆
+    A.source ∩
+      ↑A.toPartialEquiv ⁻¹'
+        (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens)ᶜ
+hRoomC : IsCompact (↑A.toPartialEquiv '' cthickening δ (axis '' Icc a b))
+hRoomD :
+  Disjoint (↑A.toPartialEquiv '' cthickening δ (axis '' Icc a b))
+    (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+      range S)
+P : Set (ℂ × ℂ)
+Φ : ℝ → (ℂ × ℂ) ≃ₘ[ℝ] ℂ × ℂ
+H : ℝ → ↑(ieSet T ((T.children 1) w).fst) ≃ₘ⟮JFour, JFour⟯ ↑(ieSet T ((T.children 1) w).fst)
+hPC : IsCompact P
+hPRoom : P ⊆ cthickening δ (axis '' Icc a b)
+hPEnd : Disjoint P (axis '' (Icc 0 a ∪ Icc b 1))
+hΦ : ContDiff ℝ ∞ fun q => (Φ q.1) q.2
+hΦI : ContDiff ℝ ∞ fun q => (Φ q.1).symm q.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) ∞
+hFix : ∀ (t : ℝ), ∀ x ∉ P, (Φ t) x = x ∧ (Φ t).symm x = x
+hMaps : ∀ (t : ℝ), MapsTo (⇑(Φ t)) A.source A.source ∧ MapsTo (⇑(Φ t).symm) A.source A.source
+hFirst :
+  ∀ (t : ℝ) (x : ℂ × ℂ),
+    (ManifoldArcRealization.arcSplitLinear ((Φ t) x)).1 = (ManifoldArcRealization.arcSplitLinear x).1
+hH : ContMDiff (𝓘(ℝ, ℝ).prod JFour) JFour ∞ fun q => (H q.1) q.2
+hHI : ContMDiff (𝓘(ℝ, ℝ).prod JFour) JFour ∞ fun q => (H q.1).symm q.2
+hH0 : H 0 = Diffeomorph.refl JFour ↑(ieSet T ((T.children 1) w).fst) ∞
+hFormula :
+  ∀ (t : ℝ) (x : ↑(ieSet T ((T.children 1) w).fst)), (H t) x = A.symm.toOpenPartialHomeomorph.extendById (⇑(Φ t)) x
+hIFormula :
+  ∀ (t : ℝ) (x : ↑(ieSet T ((T.children 1) w).fst)),
+    (H t).symm x = A.symm.toOpenPartialHomeomorph.extendById (⇑(Φ t).symm) x
+hConjugate :
+  ∀ (t : ℝ),
+    ∀ x ∈ A.source,
+      (H t) (↑A.toPartialEquiv x) = ↑A.toPartialEquiv ((Φ t) x) ∧
+        (H t).symm (↑A.toPartialEquiv x) = ↑A.toPartialEquiv ((Φ t).symm x)
+hPhysicalC : IsCompact (↑A.toPartialEquiv '' P)
+hPhysicalD :
+  Disjoint (↑A.toPartialEquiv '' P)
+    (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+      range S)
+hOutside : ∀ (t : ℝ), ∀ x ∉ ↑A.toPartialEquiv '' P, (H t) x = x ∧ (H t).symm x = x
+hGerms :
+  ∀ (t : ℝ),
+    ∀
+      x ∈
+        g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+          range S,
+      (fun y => (H t) y) =ᶠ[𝓝 x] id ∧ (fun y => (H t).symm y) =ᶠ[𝓝 x] id
+hEndFixed : ∀ (t s : ℝ), s ∈ Icc 0 a ∪ Icc b 1 → (H t) (β (γ s)) = β (γ s) ∧ (H t).symm (β (γ s)) = β (γ s)
+hFinal :
+  ∀ s ∈ Icc 0 1,
+    (H 1) (β (γ s)) ∉ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+Csrc : Set ℂ
+B : ℝ → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hCDef : Csrc = complexLens ∩ β ⁻¹' ↑A.toPartialEquiv '' P
+hC : IsCompact Csrc
+hCInt : Csrc ⊆ interior complexLens
+hB : Continuous fun q => B q.1 q.2
+hBS : ContMDiff IPlane JFour ∞ β → ContMDiff (𝓘(ℝ, ℝ).prod IPlane) JFour ∞ fun q => B q.1 q.2
+hB0 : B 0 = β
+hBOn : ∀ (t : ℝ), ∀ z ∈ complexLens, B t z = (H t) (β z)
+hBOff : ∀ (t : ℝ), ∀ z ∉ Csrc, B t z = β z
+hBOutside : ∀ (t : ℝ), ∀ z ∉ complexLens, B t z = β z
+hBFibre :
+  ∀ (t : ℝ) (z : ℂ),
+    ∀ y ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ Q ∪ range S,
+      B t z = y ↔ β z = y
+hBGerm :
+  ∀ (t : ℝ) (z : ℂ),
+    β z ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ Q ∪ range S → B t =ᶠ[𝓝 z] β
+hBEnds : ∀ (t s : ℝ), s ∈ Icc 0 a ∪ Icc b 1 → B t (γ s) = β (γ s)
+hBArc : ∀ (t s : ℝ), s ∈ Icc 0 1 → B t (γ s) = (H t) (β (γ s))
+hBQt :
+  ∀ s ∈ Icc 0 1,
+    B 1 (γ s) ∉ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+hQtC : IsCompact (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+hOpen : IsOpen (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+AQt : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T ((T.children 1) w).fst) ∞
+hAQt :
+  AQt =
+    ManifoldArcRealization.manifoldAmbientWindow (A.trans (H 1).toPartialDiffeomorph)
+      (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ hOpen
+hA₁Source : (A.trans (H 1).toPartialDiffeomorph).source = A.source
+hAQSource :
+  AQt.source =
+    (A.trans (H 1).toPartialDiffeomorph).source ∩
+      ↑(A.trans (H 1).toPartialDiffeomorph).toPartialEquiv ⁻¹'
+        (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQTarget :
+  AQt.target =
+    (A.trans (H 1).toPartialDiffeomorph).target ∩
+      (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQ : ∀ (x : ℂ × ℂ), ↑AQt.toPartialEquiv x = (H 1) (↑A.toPartialEquiv x)
+hAQInv : ∀ (y : ↑(ieSet T ((T.children 1) w).fst)), ↑AQt.symm.toPartialEquiv y = ↑A.symm.toPartialEquiv ((H 1).symm y)
+hAQSafe :
+  AQt.target ⊆ (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQAxis :
+  ∀ s ∈ Icc 0 1,
+    axis s ∈ AQt.source ∧
+      ↑AQt.toPartialEquiv (axis s) = B 1 (γ s) ∧ B 1 (γ s) ∈ AQt.target ∧ ↑AQt.symm.toPartialEquiv (B 1 (γ s)) = axis s
+hB₁S : ContMDiff IPlane JFour ∞ (B 1)
+hB₁Rank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% (B 1) z)
+hFront : ∀ z ∈ frontier complexLens, B 1 =ᶠ[𝓝 z] β
+hSelf : selfPairs (B 1) complexLens = selfPairs β complexLens
+hMixedEq :
+  {z |
+      z.1 ∈ interior complexLens ∧
+        z.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ B 1 z.1 = g z.2} =
+    {z |
+      z.1 ∈ interior complexLens ∧
+        z.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β z.1 = g z.2}
+hProtected : ∀ y ∈ Q ∪ range S, B 1 ⁻¹' {y} = β ⁻¹' {y}
+hCapGerm : ∀ (z : ℂ), β z ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) → B 1 =ᶠ[𝓝 z] β
+U : Set ℂ
+hU : IsOpen U
+hCU : Csrc ⊆ U
+hUC : IsCompact (closure U)
+hUI : closure U ⊆ interior complexLens
+hOU : IsOpen (O ∪ U)
+hOUC : IsCompact (closure (O ∪ U))
+hOUI : closure (O ∪ U) ⊆ interior complexLens
+hEq₁ : EqOn (B 1) (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure (O ∪ U))ᶜ
+hArc₁ : pipingArcAvoidanceRead D (B 1) p y t₀ Favoid γ
+hβp : β p = g y
+hGerm : B 1 =ᶠ[𝓝 p] β
+hTrans₁ : ∀ (h : g y = B 1 p), IsCompl (↑(mfderiv% (B 1) p)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g y)).range
+hMixed₁ : {q | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ B 1 q.1 = g q.2}.Finite
+left✝³ : Continuous F
+left✝² :
+  ∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w t₁),
+    F ↑(originalDiskGluing T w y) = ActualTruncatedThirdCoreIncidence.truncC3Map T w y
+left✝¹ : range F = range (ActualTruncatedThirdCoreIncidence.truncC3Map T w)
+hgS : ContMDiff IPlane JFour ∞ g
+hgRank : ∀ z ∈ OriginalExpandedDisk T w, Injective ⇑(mfderiv% g z)
+hgInterior : ∀ (z : ℂ), JFour.IsInteriorPoint (g z)
+left✝ : Continuous g
+right✝ :
+  ∃ r,
+    0 < r ∧
+      closedBall (↑(originalDiskGluing T w (originalHit T w))) r ⊆
+          ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+        g =ᶠ[𝓝 ↑(originalDiskGluing T w (originalHit T w))] F ∧
+          ∃ C,
+            IsCompact C ∧
+              C ⊆ ball 0 (3 * ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+                (∀ z ∉ C, g =ᶠ[𝓝 z] F) ∧
+                  ∃ H,
+                    (∀ (z : ℂ), H (0, z) = F z ∧ H (1, z) = g z) ∧
+                      (∀ (t : ↑unitInterval),
+                          ∀ z ∈ closedBall (↑(originalDiskGluing T w (originalHit T w))) r, H (t, z) = F z) ∧
+                        (∀ (t : ↑unitInterval),
+                            ∀ z ∉ ball 0 (3 * ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))),
+                              H (t, z) = F z) ∧
+                          (∀ (t : ↑unitInterval),
+                              ∀ z ∈ OriginalExpandedDisk T w,
+                                H (t, z) ∈
+                                    ↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                            ((T.children 1) w).snd).toPartialEquiv ''
+                                      unitTorus ↔
+                                  z = ↑(originalDiskGluing T w (originalHit T w))) ∧
+                            (∀ (t : ↑unitInterval),
+                                ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                  (ActualThirdCoreTrack.crossingAngles
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                  (-(ActualThirdCoreTrack.crossingAngles
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)
+                                  (fun y => H (t, ↑y)) (originalDiskGluing T w (originalHit T w))) ∧
+                              ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                  (ActualThirdCoreTrack.crossingAngles
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                  (-(ActualThirdCoreTrack.crossingAngles
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)
+                                  (fun y => g ↑y) (originalDiskGluing T w (originalHit T w)) ∧
+                                ∃ ψ,
+                                  (1 / 8, 7 / 36) ∈ ψ.source ∧
+                                    ↑ψ (1 / 8, 7 / 36) = originalDiskGluing T w (originalHit T w) ∧
+                                      (∀ x ∈ ψ.source,
+                                          0 < x.1 ∧
+                                            x.1 < 1 / 4 ∧
+                                              1 / 8 < x.2 ∧
+                                                x.2 < 1 / 4 ∧
+                                                  ↑(↑ψ x) =
+                                                    originalSourceCollar (T.kinkCount 2 w)
+                                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) x) ∧
+                                        0 <
+                                            sourcePlaneDet ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                                              ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (0, 1)) ∧
+                                          diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 ActualThirdCoreTrack.nativeCrossing]
+                                              ActualThirdCoreTrack.nativeTrack
+                                                (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                                (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ∧
+                                            MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ)
+                                                ActualThirdCoreTrack.nativeCrossing ∧
+                                              ActualPhaseLiftCompression.NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ)
+                                                𝓘(ℝ, ActualSmoothMorseNormalProducts.E2)
+                                                (ActualPhaseLiftCompression.originalTorusPatch
+                                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                                  (ActualThirdCoreTrack.crossingAngles
+                                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                                  (-(ActualThirdCoreTrack.crossingAngles
+                                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2))
+                                                (diskChartedC3 T w (fun y => g ↑y) ψ) 0
+                                                ActualThirdCoreTrack.nativeCrossing
+hgRankK : ∀ x ∈ K, Injective ⇑(mfderiv% g x)
+aCap bCap : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+BCap : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T v) ∞
+RsrcCap rCap : ℝ
+hrCap : 0 < rCap
+Pmove : Set ℂ
+G : ℝ → ℂ → ↑(ieSet T v)
+ha₀ : 0 ∈ aCap.target
+hb₀ : 0 ∈ bCap.target
+haCenter : ↑aCap.symm.toPartialEquiv 0 = y
+hbCenter : ↑bCap.symm.toPartialEquiv 0 = D.Δ t₀
+haBall : aCap.source ⊆ ball 0 R
+hbBall : bCap.source ⊆ ball 0 R
+habCap : Disjoint aCap.source bCap.source
+haFront : Disjoint aCap.source (g ⁻¹' B 1 '' frontier complexLens)
+hBA : BCap.target ⊆ AQt.target
+hAxisB :
+  ∀ t ∈ Icc 0 1,
+    axis t ∈ BCap.source ∧ ↑BCap.toPartialEquiv (axis t) = B 1 (γ t) ∧ ↑BCap.symm.toPartialEquiv (B 1 (γ t)) = axis t
+hClean : closedBall 0 R ∩ g ⁻¹' BCap.target ⊆ aCap.source ∪ bCap.source
+hStart :
+  ∀ x ∈ aCap.source,
+    ActualArcCassonTransport.startAxis (↑aCap.toPartialEquiv x) ∈ BCap.source ∧
+      g x = ↑BCap.toPartialEquiv (ActualArcCassonTransport.startAxis (↑aCap.toPartialEquiv x))
+hExitRead :
+  ∀ x ∈ bCap.source,
+    ActualArcCassonTransport.exitAxis (↑bCap.toPartialEquiv x) ∈ BCap.source ∧
+      g x = ↑BCap.toPartialEquiv (ActualArcCassonTransport.exitAxis (↑bCap.toPartialEquiv x))
+hLensRead :
+  ∀ z ∈ complexLens,
+    B 1 z ∈ BCap.target → ∃ v_1, (v_1, 0) ∈ BCap.source ∧ v_1.re ≤ 1 ∧ B 1 z = ↑BCap.toPartialEquiv (v_1, 0)
+hRsrc : 0 < RsrcCap
+hRadius : 4 * rCap < RsrcCap
+hrOne : rCap < 1
+hBall : closedBall 0 RsrcCap ⊆ aCap.target ∩ bCap.target
+hTube : ∀ s ∈ Icc 0 (1 + rCap ^ 2), ∀ (w_1 : ℂ), ‖w_1‖ ≤ 4 * rCap → (↑s, w_1) ∈ BCap.source
+hMoveSet : Pmove = ↑aCap.symm.toPartialEquiv '' closedBall 0 (4 * rCap)
+hMoveCompact : IsCompact Pmove
+hMoveSource : Pmove ⊆ aCap.source
+hSmooth : ContMDiff (𝓘(ℝ, ℝ).prod IPlane) JFour ∞ fun q => G q.1 q.2
+hZero : G 0 = g
+hFixed : ∀ (t : ℝ), EqOn (G t) g Pmoveᶜ
+hRankG : ∀ (t : ℝ), ∀ x ∈ closedBall 0 R, Injective ⇑(mfderiv% (G t) x) ∧ JFour.IsInteriorPoint (G t x)
+hMove :
+  ∀ (t : ℝ),
+    ∀ x ∈ aCap.source,
+      StraightArcCassonMove.move rCap hrCap t (↑aCap.toPartialEquiv x) ∈ BCap.source ∧
+        G t x = ↑BCap.toPartialEquiv (StraightArcCassonMove.move rCap hrCap t (↑aCap.toPartialEquiv x))
+hFinalG :
+  ∀ x ∈ closedBall 0 R,
+    ∀ x' ∈ closedBall 0 R,
+      G 1 x = G 1 x' ↔
+        g x = g x' ∨
+          StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x x' ∨
+            StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x' x
+hLens : ∀ x ∈ closedBall 0 R, ∀ z ∈ complexLens, G 1 x = B 1 z ↔ x ∉ aCap.source ∧ g x = B 1 z
+hMixedFinal :
+  {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ B 1 q.1 = G 1 q.2} =
+    {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ B 1 q.1 = g q.2} \ {(p, y)}
+hQ :
+  ∀ (t : ℝ),
+    Disjoint (G t '' Pmove) (Q ∪ Qt) ∧
+      closedBall 0 R ∩ G t ⁻¹' (Q ∪ Qt) = closedBall 0 R ∩ g ⁻¹' (Q ∪ Qt) ∧
+        G t '' closedBall 0 R ∩ (Q ∪ Qt) = g '' closedBall 0 R ∩ (Q ∪ Qt)
+hSphere : ∀ (t : ℝ) (s : CellBoundary 3) (x : ℂ), S s = G t x ↔ S s = g x
+hQGerm : ∀ (t : ℝ) (x : ℂ), g x ∈ Q ∪ Qt → G t =ᶠ[𝓝 x] g
+hFrontGerm : ∀ (t : ℝ) (x : ℂ), g x ∈ B 1 '' frontier complexLens → G t =ᶠ[𝓝 x] g
+hRimGerm : ∀ (t : ℝ), ∀ x ∈ sphere 0 R, G t =ᶠ[𝓝 x] g
+huPlus : ↑aCap.symm.toPartialEquiv ↑rCap ∈ closedBall 0 R
+huMinus : ↑aCap.symm.toPartialEquiv ↑(-rCap) ∈ closedBall 0 R
+hvPlus : ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I) ∈ closedBall 0 R
+hvMinus : ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I) ∈ closedBall 0 R
+huu : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑aCap.symm.toPartialEquiv ↑(-rCap)
+huvPP : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)
+huvPM : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+huvMP : ↑aCap.symm.toPartialEquiv ↑(-rCap) ≠ ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)
+huvMM : ↑aCap.symm.toPartialEquiv ↑(-rCap) ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+hvv : ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I) ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+hqq : ↑BCap.toPartialEquiv (1, ↑rCap) ≠ ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hFPlus : G 1 (↑aCap.symm.toPartialEquiv ↑rCap) = ↑BCap.toPartialEquiv (1, ↑rCap)
+hEPlus : G 1 (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)) = ↑BCap.toPartialEquiv (1, ↑rCap)
+hFMinus : G 1 (↑aCap.symm.toPartialEquiv ↑(-rCap)) = ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hEMinus : G 1 (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)) = ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hFiberPlus :
+  closedBall 0 R ∩ G 1 ⁻¹' {↑BCap.toPartialEquiv (1, ↑rCap)} =
+    {↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)}
+hFiberMinus :
+  closedBall 0 R ∩ G 1 ⁻¹' {↑BCap.toPartialEquiv (1, ↑(-rCap))} =
+    {↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)}
+hPairs :
+  selfPairs (G 1) (closedBall 0 R) =
+    selfPairs g (closedBall 0 R) ∪
+      {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+        (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+        (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+        (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))}
+hImages :
+  doublePointImages (G 1) (closedBall 0 R) =
+    doublePointImages g (closedBall 0 R) ∪ {↑BCap.toPartialEquiv (1, ↑rCap), ↑BCap.toPartialEquiv (1, ↑(-rCap))}
+hPairsDisjoint :
+  Disjoint
+    {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+      (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+      (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+      (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))}
+    (selfPairs g (closedBall 0 R))
+hImagesDisjoint :
+  Disjoint {↑BCap.toPartialEquiv (1, ↑rCap), ↑BCap.toPartialEquiv (1, ↑(-rCap))}
+    (doublePointImages g (closedBall 0 R) ∪ (Q ∪ Qt ∪ B 1 '' complexLens))
+hTriples : selfTriples (G 1) (closedBall 0 R) = selfTriples g (closedBall 0 R)
+hPairsFinite : (selfPairs g (closedBall 0 R)).Finite → (selfPairs (G 1) (closedBall 0 R)).Finite
+hImagesFinite : (doublePointImages g (closedBall 0 R)).Finite → (doublePointImages (G 1) (closedBall 0 R)).Finite
+hNoTriples : selfTriples g (closedBall 0 R) = ∅ → selfTriples (G 1) (closedBall 0 R) = ∅
+hqPlus : ↑BCap.toPartialEquiv (1, ↑rCap) ∈ BCap.target
+hqMinus : ↑BCap.toPartialEquiv (1, ↑(-rCap)) ∈ BCap.target
+hReadPlus : ↑BCap.symm.toPartialEquiv (↑BCap.toPartialEquiv (1, ↑rCap)) = (1, ↑rCap)
+hReadMinus : ↑BCap.symm.toPartialEquiv (↑BCap.toPartialEquiv (1, ↑(-rCap))) = (1, ↑(-rCap))
+hNew :
+  ∀ (x y : ℂ),
+    (x, y) ∈
+        {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+          (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+          (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+          (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))} →
+      ∀ (h : G 1 x = G 1 y), IsCompl (↑(mfderiv% (G 1) x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% (G 1) y)).range
+hSigns :
+  ∃ (hPlus : G 1 (↑aCap.symm.toPartialEquiv ↑rCap) = G 1 (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I))) (hMinus :
+    G 1 (↑aCap.symm.toPartialEquiv ↑(-rCap)) = G 1 (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I))),
+    have sigmaPlus :=
+      nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑aCap.symm.toPartialEquiv ↑rCap)
+        (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)) hPlus;
+    have sigmaMinus :=
+      nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑aCap.symm.toPartialEquiv ↑(-rCap))
+        (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)) hMinus;
+    (sigmaPlus = 1 ∨ sigmaPlus = -1) ∧
+      sigmaMinus = -sigmaPlus ∧
+        nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I))
+              (↑aCap.symm.toPartialEquiv ↑rCap) ⋯ =
+            sigmaPlus ∧
+          nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I))
+              (↑aCap.symm.toPartialEquiv ↑(-rCap)) ⋯ =
+            sigmaMinus
+hTransfer : NativeSelfTransverse g (closedBall 0 R) → NativeSelfTransverse (G 1) (closedBall 0 R)
+hQtValue : ∀ (t : ℝ) (x : ℂ), ∀ q ∈ Qt, G t x = q ↔ g x = q
+t : ℝ
+x : ℂ
+hx : x ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hqx : x ∈ G t ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+⊢ x ∈ g ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_qt_protected_cap_finger/source/OriginalQtProtectedCapFingerCore.lean:126:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  G t x
+in the target expression
+  x ∈ G t ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+
+case refine_2.left.mpr
+T : LevelTree
+hT : CoreCassonTarget.NoTerminalVertices T
+w : Vertex T 2
+v : Fin (T.width 1) := ((T.children 1) w).fst
+j : Fin (T.kinkCount 1 ((T.children 1) w).fst) := ((T.children 1) w).snd
+this✝ : ChartedSpace (EuclideanHalfSpace 4) ↑(ieSet T v) := lChartedSpace ⋯
+this : IsManifold (𝓡∂ 4) ∞ ↑(ieSet T v) := lIsManifold (ieFamily T v)
+R : ℝ := (1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)
+K : Set ℂ := closedBall 0 R
+Qt : Set ↑(ieSet T v) := ↑(ieMarkedChart T v hT j).toPartialEquiv '' unitTorus
+F g : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+ι : Type
+S : CellBoundary 3 → ↑(ieSet T ((T.children 1) w).fst)
+s₀ : CellBoundary 3
+E : ι ≃ expandedSphereHits S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+iPair jPair : ι
+D : ProtectedOriginalSignedBoundaryData S g ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) E iPair jPair
+C : CorrectedOriginalWhitneyData D
+β : ℂ → ↑(ieSet T ((T.children 1) w).fst)
+O : Set ℂ
+p y : ℂ
+t₀ : ℝ
+Favoid : Set ℂ
+γ : ℝ → ℂ
+Q : Set ↑(ieSet T ((T.children 1) w).fst)
+A : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T ((T.children 1) w).fst) ∞
+hMixed :
+  {q |
+      q.1 ∈ interior complexLens ∧
+        q.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β q.1 = g q.2}.Finite
+hp : p ∈ interior complexLens
+hy : y ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hExit : D.Δ t₀ ∈ ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hDifferent : y ≠ D.Δ t₀
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hArc : pipingArcAvoidanceRead D β p y t₀ Favoid γ
+hyUnique : ∀ z ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g z = g y → z = y
+hExitUnique :
+  ∀ z ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)), g z = g (D.Δ t₀) → z = D.Δ t₀
+hTrans : ∀ (h : g y = β p), IsCompl (↑(mfderiv% β p)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g y)).range
+hO : IsOpen O
+hOC : IsCompact (closure O)
+hOI : closure O ⊆ interior complexLens
+hEq : EqOn β (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure O)ᶜ
+hβS : ContMDiff IPlane JFour ∞ β
+hRank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% β z)
+hQC : IsCompact Q
+hUnit : S s₀ = g ↑(originalDiskGluing T w (originalHit T w))
+hβ : Continuous β
+hγ : Continuous γ
+hSQ : range S ⊆ Q
+hASafe : A.target ⊆ Qᶜ
+hAxis : ∀ t ∈ Icc 0 1, axis t ∈ A.source ∧ ↑A.toPartialEquiv (axis t) = β (γ t)
+hInterior : ∀ t ∈ Ioo 0 1, γ t ∈ interior complexLens
+hFiber : ∀ t ∈ Icc 0 1, ∀ z ∈ complexLens, β z = β (γ t) → z = γ t
+hCapHit :
+  ∀ t ∈ Icc 0 1, β (γ t) ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ↔ t = 0 ∨ t = 1
+hW : OriginalImmersionWitness T hT w F g
+hQtCap :
+  ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ∩
+      g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) =
+    {g ↑(originalDiskGluing T w (originalHit T w))}
+hQtSphere :
+  ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus ∩
+      g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ⊆
+    range S
+qT : CellBoundary 3 → ↑(ieSet T ((T.children 1) w).fst)
+hq : ContMDiff SphereModel JFour ∞ qT
+hqRange : range qT = ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+a b δ : ℝ
+ha : 0 < a
+hab : a < b
+hb : b < 1
+hδ : 0 < δ
+hEnd :
+  Disjoint (β ∘ γ '' (Icc 0 a ∪ Icc b 1))
+    (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+hRoom :
+  cthickening δ (axis '' Icc a b) ⊆
+    A.source ∩
+      ↑A.toPartialEquiv ⁻¹'
+        (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens)ᶜ
+hRoomC : IsCompact (↑A.toPartialEquiv '' cthickening δ (axis '' Icc a b))
+hRoomD :
+  Disjoint (↑A.toPartialEquiv '' cthickening δ (axis '' Icc a b))
+    (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+      range S)
+P : Set (ℂ × ℂ)
+Φ : ℝ → (ℂ × ℂ) ≃ₘ[ℝ] ℂ × ℂ
+H : ℝ → ↑(ieSet T ((T.children 1) w).fst) ≃ₘ⟮JFour, JFour⟯ ↑(ieSet T ((T.children 1) w).fst)
+hPC : IsCompact P
+hPRoom : P ⊆ cthickening δ (axis '' Icc a b)
+hPEnd : Disjoint P (axis '' (Icc 0 a ∪ Icc b 1))
+hΦ : ContDiff ℝ ∞ fun q => (Φ q.1) q.2
+hΦI : ContDiff ℝ ∞ fun q => (Φ q.1).symm q.2
+hΦ0 : Φ 0 = Diffeomorph.refl 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) ∞
+hFix : ∀ (t : ℝ), ∀ x ∉ P, (Φ t) x = x ∧ (Φ t).symm x = x
+hMaps : ∀ (t : ℝ), MapsTo (⇑(Φ t)) A.source A.source ∧ MapsTo (⇑(Φ t).symm) A.source A.source
+hFirst :
+  ∀ (t : ℝ) (x : ℂ × ℂ),
+    (ManifoldArcRealization.arcSplitLinear ((Φ t) x)).1 = (ManifoldArcRealization.arcSplitLinear x).1
+hH : ContMDiff (𝓘(ℝ, ℝ).prod JFour) JFour ∞ fun q => (H q.1) q.2
+hHI : ContMDiff (𝓘(ℝ, ℝ).prod JFour) JFour ∞ fun q => (H q.1).symm q.2
+hH0 : H 0 = Diffeomorph.refl JFour ↑(ieSet T ((T.children 1) w).fst) ∞
+hFormula :
+  ∀ (t : ℝ) (x : ↑(ieSet T ((T.children 1) w).fst)), (H t) x = A.symm.toOpenPartialHomeomorph.extendById (⇑(Φ t)) x
+hIFormula :
+  ∀ (t : ℝ) (x : ↑(ieSet T ((T.children 1) w).fst)),
+    (H t).symm x = A.symm.toOpenPartialHomeomorph.extendById (⇑(Φ t).symm) x
+hConjugate :
+  ∀ (t : ℝ),
+    ∀ x ∈ A.source,
+      (H t) (↑A.toPartialEquiv x) = ↑A.toPartialEquiv ((Φ t) x) ∧
+        (H t).symm (↑A.toPartialEquiv x) = ↑A.toPartialEquiv ((Φ t).symm x)
+hPhysicalC : IsCompact (↑A.toPartialEquiv '' P)
+hPhysicalD :
+  Disjoint (↑A.toPartialEquiv '' P)
+    (g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+      range S)
+hOutside : ∀ (t : ℝ), ∀ x ∉ ↑A.toPartialEquiv '' P, (H t) x = x ∧ (H t).symm x = x
+hGerms :
+  ∀ (t : ℝ),
+    ∀
+      x ∈
+        g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ β '' frontier complexLens ∪ Q ∪
+          range S,
+      (fun y => (H t) y) =ᶠ[𝓝 x] id ∧ (fun y => (H t).symm y) =ᶠ[𝓝 x] id
+hEndFixed : ∀ (t s : ℝ), s ∈ Icc 0 a ∪ Icc b 1 → (H t) (β (γ s)) = β (γ s) ∧ (H t).symm (β (γ s)) = β (γ s)
+hFinal :
+  ∀ s ∈ Icc 0 1,
+    (H 1) (β (γ s)) ∉ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+Csrc : Set ℂ
+B : ℝ → ℂ → ↑(ieSet T ((T.children 1) w).fst)
+hCDef : Csrc = complexLens ∩ β ⁻¹' ↑A.toPartialEquiv '' P
+hC : IsCompact Csrc
+hCInt : Csrc ⊆ interior complexLens
+hB : Continuous fun q => B q.1 q.2
+hBS : ContMDiff IPlane JFour ∞ β → ContMDiff (𝓘(ℝ, ℝ).prod IPlane) JFour ∞ fun q => B q.1 q.2
+hB0 : B 0 = β
+hBOn : ∀ (t : ℝ), ∀ z ∈ complexLens, B t z = (H t) (β z)
+hBOff : ∀ (t : ℝ), ∀ z ∉ Csrc, B t z = β z
+hBOutside : ∀ (t : ℝ), ∀ z ∉ complexLens, B t z = β z
+hBFibre :
+  ∀ (t : ℝ) (z : ℂ),
+    ∀ y ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ Q ∪ range S,
+      B t z = y ↔ β z = y
+hBGerm :
+  ∀ (t : ℝ) (z : ℂ),
+    β z ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∪ Q ∪ range S → B t =ᶠ[𝓝 z] β
+hBEnds : ∀ (t s : ℝ), s ∈ Icc 0 a ∪ Icc b 1 → B t (γ s) = β (γ s)
+hBArc : ∀ (t s : ℝ), s ∈ Icc 0 1 → B t (γ s) = (H t) (β (γ s))
+hBQt :
+  ∀ s ∈ Icc 0 1,
+    B 1 (γ s) ∉ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+hQtC : IsCompact (↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)
+hOpen : IsOpen (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+AQt : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T ((T.children 1) w).fst) ∞
+hAQt :
+  AQt =
+    ManifoldArcRealization.manifoldAmbientWindow (A.trans (H 1).toPartialDiffeomorph)
+      (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ hOpen
+hA₁Source : (A.trans (H 1).toPartialDiffeomorph).source = A.source
+hAQSource :
+  AQt.source =
+    (A.trans (H 1).toPartialDiffeomorph).source ∩
+      ↑(A.trans (H 1).toPartialDiffeomorph).toPartialEquiv ⁻¹'
+        (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQTarget :
+  AQt.target =
+    (A.trans (H 1).toPartialDiffeomorph).target ∩
+      (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQ : ∀ (x : ℂ × ℂ), ↑AQt.toPartialEquiv x = (H 1) (↑A.toPartialEquiv x)
+hAQInv : ∀ (y : ↑(ieSet T ((T.children 1) w).fst)), ↑AQt.symm.toPartialEquiv y = ↑A.symm.toPartialEquiv ((H 1).symm y)
+hAQSafe :
+  AQt.target ⊆ (Q ∪ ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus)ᶜ
+hAQAxis :
+  ∀ s ∈ Icc 0 1,
+    axis s ∈ AQt.source ∧
+      ↑AQt.toPartialEquiv (axis s) = B 1 (γ s) ∧ B 1 (γ s) ∈ AQt.target ∧ ↑AQt.symm.toPartialEquiv (B 1 (γ s)) = axis s
+hB₁S : ContMDiff IPlane JFour ∞ (B 1)
+hB₁Rank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% (B 1) z)
+hFront : ∀ z ∈ frontier complexLens, B 1 =ᶠ[𝓝 z] β
+hSelf : selfPairs (B 1) complexLens = selfPairs β complexLens
+hMixedEq :
+  {z |
+      z.1 ∈ interior complexLens ∧
+        z.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ B 1 z.1 = g z.2} =
+    {z |
+      z.1 ∈ interior complexLens ∧
+        z.2 ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧ β z.1 = g z.2}
+hProtected : ∀ y ∈ Q ∪ range S, B 1 ⁻¹' {y} = β ⁻¹' {y}
+hCapGerm : ∀ (z : ℂ), β z ∈ g '' closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) → B 1 =ᶠ[𝓝 z] β
+U : Set ℂ
+hU : IsOpen U
+hCU : Csrc ⊆ U
+hUC : IsCompact (closure U)
+hUI : closure U ⊆ interior complexLens
+hOU : IsOpen (O ∪ U)
+hOUC : IsCompact (closure (O ∪ U))
+hOUI : closure (O ∪ U) ⊆ interior complexLens
+hEq₁ : EqOn (B 1) (lowerTwistActualDisk D.β C.Ψ C.δ C.m) (closure (O ∪ U))ᶜ
+hArc₁ : pipingArcAvoidanceRead D (B 1) p y t₀ Favoid γ
+hβp : β p = g y
+hGerm : B 1 =ᶠ[𝓝 p] β
+hTrans₁ : ∀ (h : g y = B 1 p), IsCompl (↑(mfderiv% (B 1) p)).range (↑(↑(tangentTransport h) ∘SL mfderiv% g y)).range
+hMixed₁ : {q | q.1 ∈ interior complexLens ∧ q.2 ∈ K ∧ B 1 q.1 = g q.2}.Finite
+left✝³ : Continuous F
+left✝² :
+  ∀ (y : ActualTruncatedThirdCoreIncidence.TruncatedC3Source T w t₁),
+    F ↑(originalDiskGluing T w y) = ActualTruncatedThirdCoreIncidence.truncC3Map T w y
+left✝¹ : range F = range (ActualTruncatedThirdCoreIncidence.truncC3Map T w)
+hgS : ContMDiff IPlane JFour ∞ g
+hgRank : ∀ z ∈ OriginalExpandedDisk T w, Injective ⇑(mfderiv% g z)
+hgInterior : ∀ (z : ℂ), JFour.IsInteriorPoint (g z)
+left✝ : Continuous g
+right✝ :
+  ∃ r,
+    0 < r ∧
+      closedBall (↑(originalDiskGluing T w (originalHit T w))) r ⊆
+          ball 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w)) ∧
+        g =ᶠ[𝓝 ↑(originalDiskGluing T w (originalHit T w))] F ∧
+          ∃ C,
+            IsCompact C ∧
+              C ⊆ ball 0 (3 * ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))) ∧
+                (∀ z ∉ C, g =ᶠ[𝓝 z] F) ∧
+                  ∃ H,
+                    (∀ (z : ℂ), H (0, z) = F z ∧ H (1, z) = g z) ∧
+                      (∀ (t : ↑unitInterval),
+                          ∀ z ∈ closedBall (↑(originalDiskGluing T w (originalHit T w))) r, H (t, z) = F z) ∧
+                        (∀ (t : ↑unitInterval),
+                            ∀ z ∉ ball 0 (3 * ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))),
+                              H (t, z) = F z) ∧
+                          (∀ (t : ↑unitInterval),
+                              ∀ z ∈ OriginalExpandedDisk T w,
+                                H (t, z) ∈
+                                    ↑(ieMarkedChart T ((T.children 1) w).fst hT
+                                            ((T.children 1) w).snd).toPartialEquiv ''
+                                      unitTorus ↔
+                                  z = ↑(originalDiskGluing T w (originalHit T w))) ∧
+                            (∀ (t : ↑unitInterval),
+                                ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                  (ActualThirdCoreTrack.crossingAngles
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                  (-(ActualThirdCoreTrack.crossingAngles
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)
+                                  (fun y => H (t, ↑y)) (originalDiskGluing T w (originalHit T w))) ∧
+                              ActualPhaseLiftCompression.OriginalSingleTorusIncidence
+                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                  (ActualThirdCoreTrack.crossingAngles
+                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                  (-(ActualThirdCoreTrack.crossingAngles
+                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2)
+                                  (fun y => g ↑y) (originalDiskGluing T w (originalHit T w)) ∧
+                                ∃ ψ,
+                                  (1 / 8, 7 / 36) ∈ ψ.source ∧
+                                    ↑ψ (1 / 8, 7 / 36) = originalDiskGluing T w (originalHit T w) ∧
+                                      (∀ x ∈ ψ.source,
+                                          0 < x.1 ∧
+                                            x.1 < 1 / 4 ∧
+                                              1 / 8 < x.2 ∧
+                                                x.2 < 1 / 4 ∧
+                                                  ↑(↑ψ x) =
+                                                    originalSourceCollar (T.kinkCount 2 w)
+                                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) x) ∧
+                                        0 <
+                                            sourcePlaneDet ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (1, 0))
+                                              ((fderiv ℝ (fun x => ↑(↑ψ x)) (1 / 8, 7 / 36)) (0, 1)) ∧
+                                          diskChartedC3 T w (fun y => g ↑y) ψ =ᶠ[𝓝 ActualThirdCoreTrack.nativeCrossing]
+                                              ActualThirdCoreTrack.nativeTrack
+                                                (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                                (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd) ∧
+                                            MDiffAt (diskChartedC3 T w (fun y => g ↑y) ψ)
+                                                ActualThirdCoreTrack.nativeCrossing ∧
+                                              ActualPhaseLiftCompression.NativeSheetTransverse 𝓘(ℝ, ℝ × ℝ)
+                                                𝓘(ℝ, ActualSmoothMorseNormalProducts.E2)
+                                                (ActualPhaseLiftCompression.originalTorusPatch
+                                                  (ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd)
+                                                  (ActualThirdCoreTrack.crossingAngles
+                                                      (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).1
+                                                  (-(ActualThirdCoreTrack.crossingAngles
+                                                        (T.sign 1 ((T.children 1) w).fst ((T.children 1) w).snd)).2))
+                                                (diskChartedC3 T w (fun y => g ↑y) ψ) 0
+                                                ActualThirdCoreTrack.nativeCrossing
+hgRankK : ∀ x ∈ K, Injective ⇑(mfderiv% g x)
+aCap bCap : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+BCap : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) ↑(ieSet T v) ∞
+RsrcCap rCap : ℝ
+hrCap : 0 < rCap
+Pmove : Set ℂ
+G : ℝ → ℂ → ↑(ieSet T v)
+ha₀ : 0 ∈ aCap.target
+hb₀ : 0 ∈ bCap.target
+haCenter : ↑aCap.symm.toPartialEquiv 0 = y
+hbCenter : ↑bCap.symm.toPartialEquiv 0 = D.Δ t₀
+haBall : aCap.source ⊆ ball 0 R
+hbBall : bCap.source ⊆ ball 0 R
+habCap : Disjoint aCap.source bCap.source
+haFront : Disjoint aCap.source (g ⁻¹' B 1 '' frontier complexLens)
+hBA : BCap.target ⊆ AQt.target
+hAxisB :
+  ∀ t ∈ Icc 0 1,
+    axis t ∈ BCap.source ∧ ↑BCap.toPartialEquiv (axis t) = B 1 (γ t) ∧ ↑BCap.symm.toPartialEquiv (B 1 (γ t)) = axis t
+hClean : closedBall 0 R ∩ g ⁻¹' BCap.target ⊆ aCap.source ∪ bCap.source
+hStart :
+  ∀ x ∈ aCap.source,
+    ActualArcCassonTransport.startAxis (↑aCap.toPartialEquiv x) ∈ BCap.source ∧
+      g x = ↑BCap.toPartialEquiv (ActualArcCassonTransport.startAxis (↑aCap.toPartialEquiv x))
+hExitRead :
+  ∀ x ∈ bCap.source,
+    ActualArcCassonTransport.exitAxis (↑bCap.toPartialEquiv x) ∈ BCap.source ∧
+      g x = ↑BCap.toPartialEquiv (ActualArcCassonTransport.exitAxis (↑bCap.toPartialEquiv x))
+hLensRead :
+  ∀ z ∈ complexLens,
+    B 1 z ∈ BCap.target → ∃ v_1, (v_1, 0) ∈ BCap.source ∧ v_1.re ≤ 1 ∧ B 1 z = ↑BCap.toPartialEquiv (v_1, 0)
+hRsrc : 0 < RsrcCap
+hRadius : 4 * rCap < RsrcCap
+hrOne : rCap < 1
+hBall : closedBall 0 RsrcCap ⊆ aCap.target ∩ bCap.target
+hTube : ∀ s ∈ Icc 0 (1 + rCap ^ 2), ∀ (w_1 : ℂ), ‖w_1‖ ≤ 4 * rCap → (↑s, w_1) ∈ BCap.source
+hMoveSet : Pmove = ↑aCap.symm.toPartialEquiv '' closedBall 0 (4 * rCap)
+hMoveCompact : IsCompact Pmove
+hMoveSource : Pmove ⊆ aCap.source
+hSmooth : ContMDiff (𝓘(ℝ, ℝ).prod IPlane) JFour ∞ fun q => G q.1 q.2
+hZero : G 0 = g
+hFixed : ∀ (t : ℝ), EqOn (G t) g Pmoveᶜ
+hRankG : ∀ (t : ℝ), ∀ x ∈ closedBall 0 R, Injective ⇑(mfderiv% (G t) x) ∧ JFour.IsInteriorPoint (G t x)
+hMove :
+  ∀ (t : ℝ),
+    ∀ x ∈ aCap.source,
+      StraightArcCassonMove.move rCap hrCap t (↑aCap.toPartialEquiv x) ∈ BCap.source ∧
+        G t x = ↑BCap.toPartialEquiv (StraightArcCassonMove.move rCap hrCap t (↑aCap.toPartialEquiv x))
+hFinalG :
+  ∀ x ∈ closedBall 0 R,
+    ∀ x' ∈ closedBall 0 R,
+      G 1 x = G 1 x' ↔
+        g x = g x' ∨
+          StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x x' ∨
+            StraightArcWholeMove.crossingPair aCap.toOpenPartialHomeomorph bCap.toOpenPartialHomeomorph rCap x' x
+hLens : ∀ x ∈ closedBall 0 R, ∀ z ∈ complexLens, G 1 x = B 1 z ↔ x ∉ aCap.source ∧ g x = B 1 z
+hMixedFinal :
+  {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ B 1 q.1 = G 1 q.2} =
+    {q | q.1 ∈ interior complexLens ∧ q.2 ∈ closedBall 0 R ∧ B 1 q.1 = g q.2} \ {(p, y)}
+hQ :
+  ∀ (t : ℝ),
+    Disjoint (G t '' Pmove) (Q ∪ Qt) ∧
+      closedBall 0 R ∩ G t ⁻¹' (Q ∪ Qt) = closedBall 0 R ∩ g ⁻¹' (Q ∪ Qt) ∧
+        G t '' closedBall 0 R ∩ (Q ∪ Qt) = g '' closedBall 0 R ∩ (Q ∪ Qt)
+hSphere : ∀ (t : ℝ) (s : CellBoundary 3) (x : ℂ), S s = G t x ↔ S s = g x
+hQGerm : ∀ (t : ℝ) (x : ℂ), g x ∈ Q ∪ Qt → G t =ᶠ[𝓝 x] g
+hFrontGerm : ∀ (t : ℝ) (x : ℂ), g x ∈ B 1 '' frontier complexLens → G t =ᶠ[𝓝 x] g
+hRimGerm : ∀ (t : ℝ), ∀ x ∈ sphere 0 R, G t =ᶠ[𝓝 x] g
+huPlus : ↑aCap.symm.toPartialEquiv ↑rCap ∈ closedBall 0 R
+huMinus : ↑aCap.symm.toPartialEquiv ↑(-rCap) ∈ closedBall 0 R
+hvPlus : ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I) ∈ closedBall 0 R
+hvMinus : ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I) ∈ closedBall 0 R
+huu : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑aCap.symm.toPartialEquiv ↑(-rCap)
+huvPP : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)
+huvPM : ↑aCap.symm.toPartialEquiv ↑rCap ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+huvMP : ↑aCap.symm.toPartialEquiv ↑(-rCap) ≠ ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)
+huvMM : ↑aCap.symm.toPartialEquiv ↑(-rCap) ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+hvv : ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I) ≠ ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)
+hqq : ↑BCap.toPartialEquiv (1, ↑rCap) ≠ ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hFPlus : G 1 (↑aCap.symm.toPartialEquiv ↑rCap) = ↑BCap.toPartialEquiv (1, ↑rCap)
+hEPlus : G 1 (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)) = ↑BCap.toPartialEquiv (1, ↑rCap)
+hFMinus : G 1 (↑aCap.symm.toPartialEquiv ↑(-rCap)) = ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hEMinus : G 1 (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)) = ↑BCap.toPartialEquiv (1, ↑(-rCap))
+hFiberPlus :
+  closedBall 0 R ∩ G 1 ⁻¹' {↑BCap.toPartialEquiv (1, ↑rCap)} =
+    {↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)}
+hFiberMinus :
+  closedBall 0 R ∩ G 1 ⁻¹' {↑BCap.toPartialEquiv (1, ↑(-rCap))} =
+    {↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)}
+hPairs :
+  selfPairs (G 1) (closedBall 0 R) =
+    selfPairs g (closedBall 0 R) ∪
+      {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+        (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+        (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+        (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))}
+hImages :
+  doublePointImages (G 1) (closedBall 0 R) =
+    doublePointImages g (closedBall 0 R) ∪ {↑BCap.toPartialEquiv (1, ↑rCap), ↑BCap.toPartialEquiv (1, ↑(-rCap))}
+hPairsDisjoint :
+  Disjoint
+    {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+      (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+      (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+      (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))}
+    (selfPairs g (closedBall 0 R))
+hImagesDisjoint :
+  Disjoint {↑BCap.toPartialEquiv (1, ↑rCap), ↑BCap.toPartialEquiv (1, ↑(-rCap))}
+    (doublePointImages g (closedBall 0 R) ∪ (Q ∪ Qt ∪ B 1 '' complexLens))
+hTriples : selfTriples (G 1) (closedBall 0 R) = selfTriples g (closedBall 0 R)
+hPairsFinite : (selfPairs g (closedBall 0 R)).Finite → (selfPairs (G 1) (closedBall 0 R)).Finite
+hImagesFinite : (doublePointImages g (closedBall 0 R)).Finite → (doublePointImages (G 1) (closedBall 0 R)).Finite
+hNoTriples : selfTriples g (closedBall 0 R) = ∅ → selfTriples (G 1) (closedBall 0 R) = ∅
+hqPlus : ↑BCap.toPartialEquiv (1, ↑rCap) ∈ BCap.target
+hqMinus : ↑BCap.toPartialEquiv (1, ↑(-rCap)) ∈ BCap.target
+hReadPlus : ↑BCap.symm.toPartialEquiv (↑BCap.toPartialEquiv (1, ↑rCap)) = (1, ↑rCap)
+hReadMinus : ↑BCap.symm.toPartialEquiv (↑BCap.toPartialEquiv (1, ↑(-rCap))) = (1, ↑(-rCap))
+hNew :
+  ∀ (x y : ℂ),
+    (x, y) ∈
+        {(↑aCap.symm.toPartialEquiv ↑rCap, ↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)),
+          (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I), ↑aCap.symm.toPartialEquiv ↑rCap),
+          (↑aCap.symm.toPartialEquiv ↑(-rCap), ↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)),
+          (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I), ↑aCap.symm.toPartialEquiv ↑(-rCap))} →
+      ∀ (h : G 1 x = G 1 y), IsCompl (↑(mfderiv% (G 1) x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% (G 1) y)).range
+hSigns :
+  ∃ (hPlus : G 1 (↑aCap.symm.toPartialEquiv ↑rCap) = G 1 (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I))) (hMinus :
+    G 1 (↑aCap.symm.toPartialEquiv ↑(-rCap)) = G 1 (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I))),
+    have sigmaPlus :=
+      nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑aCap.symm.toPartialEquiv ↑rCap)
+        (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I)) hPlus;
+    have sigmaMinus :=
+      nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑aCap.symm.toPartialEquiv ↑(-rCap))
+        (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I)) hMinus;
+    (sigmaPlus = 1 ∨ sigmaPlus = -1) ∧
+      sigmaMinus = -sigmaPlus ∧
+        nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑bCap.symm.toPartialEquiv (↑rCap * Complex.I))
+              (↑aCap.symm.toPartialEquiv ↑rCap) ⋯ =
+            sigmaPlus ∧
+          nativeChartPlaneCoefficient BCap.symm (G 1) (G 1) (↑bCap.symm.toPartialEquiv (↑(-rCap) * Complex.I))
+              (↑aCap.symm.toPartialEquiv ↑(-rCap)) ⋯ =
+            sigmaMinus
+hTransfer : NativeSelfTransverse g (closedBall 0 R) → NativeSelfTransverse (G 1) (closedBall 0 R)
+hQtValue : ∀ (t : ℝ) (x : ℂ), ∀ q ∈ Qt, G t x = q ↔ g x = q
+t : ℝ
+x : ℂ
+hx : x ∈ closedBall 0 ((1 + t₁) * FiniteKinkPorts.outerRadius (T.kinkCount 2 w))
+hqx : x ∈ g ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+⊢ x ∈ G t ⁻¹' ↑(ieMarkedChart T ((T.children 1) w).fst hT ((T.children 1) w).snd).toPartialEquiv '' unitTorus
+'Poincare4D.ActualOriginalQtProtectedCapFinger.originalQtProtectedCapFingerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
