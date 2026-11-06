@@ -1,0 +1,18 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:37:4: error: 'change' tactic failed, pattern
+  planeCoordinates.symm (1, 1 - 2 * t₀) = planeCoordinates.symm (1, 1 * (1 - (t₀ + 0)) + (t₀ + 0) * (0 - 1))
+is not definitionally equal to target
+  planeCoordinates.symm (1, 1 - 2 * t₀) =
+    (↑planeCoordinates.symm ∘SL
+        (ContinuousLinearMap.toSpanSingleton ℝ 1).prod
+          (ContinuousLinearMap.toSpanSingleton ℝ (1 * ((fun x => 1) - fun u => t₀ + u) 0 + (t₀ + 0) * (0 - 1))))
+      1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:94:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.hasDerivAt (ContinuousLinearMap.hasFDerivAt realAxis)
+ has type
+  HasDerivAt (⇑((ContinuousLinearMap.id ℝ ℝ).smulRight 1)) 1 1
+but is expected to have type
+  HasDerivAt (fun t => ↑t) 1 1
+'Poincare4D.ActualNativePipingLensHalfPlaneStrip.nativePipingLensHalfPlaneStripTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

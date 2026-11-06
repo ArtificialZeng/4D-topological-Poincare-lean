@@ -1,0 +1,213 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:35:2: error: 'change' tactic failed, pattern
+  planeCoordinates.symm (1, 1 - 2 * t₀) = planeCoordinates.symm (1, 1 * (1 - (t₀ + 0)) + (t₀ + 0) * (0 - 1))
+is not definitionally equal to target
+  exitCurve t₀ = ⇑planeCoordinates.symm ∘ fun x => (t₀ + x, ((fun u => t₀ + u) * ((fun x => 1) - fun u => t₀ + u)) x)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:91:4: error: Type mismatch: After simplification, term
+  HasFDerivAt.hasDerivAt (ContinuousLinearMap.hasFDerivAt Complex.ofRealCLM)
+ has type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup NormedSpace.complexToReal.toModule
+    PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (⇑Complex.ofRealCLM) 1 1
+but is expected to have type
+  @HasDerivAt ℝ DenselyNormedField.toNontriviallyNormedField ℂ Complex.addCommGroup
+    instInnerProductSpaceRealComplex.toModule PseudoMetricSpace.toUniformSpace.toTopologicalSpace ⋯ (fun t => ↑t) 1 1
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:134:12: error: invalid `▸` notation, expected result type of cast is 
+  ↑t ∈ ↑σ.toPartialEquiv ⁻¹' interior complexLens
+however, the equality 
+  hAxis t
+of type 
+  ↑σ.toPartialEquiv ↑t = γ t
+does not contain the expected result type on either the left or the right hand side
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:173:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:174:2: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:190:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:196:8: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  d̵i̵f̵_̵p̵o̵s̵d̲i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:205:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑σ.toPartialEquiv (↑σ.symm ↑x)
+in the target expression
+  ↑σ.toPartialEquiv (↑σ.symm.toPartialEquiv ↑x) = ↑x
+
+case refine_1
+σ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+V : Set ℂ
+hV : IsOpen V
+hVσ : V ⊆ σ.source
+hAxisV : Complex.ofReal '' Icc 0 1 ⊆ V
+hSide : ∀ z ∈ V, ↑σ.toPartialEquiv z ∈ complexLens ↔ z.re ≤ 1
+γ : ℝ → ℂ
+hAxis : ∀ (t : ℝ), ↑σ.toPartialEquiv ↑t = γ t
+e : OpenPartialHomeomorph ℂ ℂ := σ.toOpenPartialHomeomorph.restrOpen V hV
+heSource : e.source = V
+heTarget : e.target = ↑σ.toPartialEquiv '' V
+A : Set ℂ := {z | z.re ≤ 1}
+this✝ : Nonempty ↑A := Nonempty.intro ⟨0, of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro))⟩
+this : Nonempty ↑complexLens :=
+  Nonempty.intro
+    ⟨↑σ.toPartialEquiv 0,
+      (hSide 0
+            (hAxisV
+              (Exists.intro 0
+                ⟨of_eq_true
+                    (Eq.trans mem_Icc._simp_1
+                      (Eq.trans
+                        (Eq.trans
+                          (congr
+                            (congrArg And
+                              (eq_true
+                                (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl true))))
+                            (eq_true
+                              (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))))
+                          (and_self True))
+                        (eq_true True.intro))),
+                  of_eq_true (eq_self 0)⟩))).mpr
+        (of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro)))⟩
+heSide : ∀ z ∈ e.source, z ∈ A ↔ ↑e z ∈ complexLens
+b : OpenPartialHomeomorph ↑A ↑complexLens := pairRestriction e A complexLens heSide
+d : OpenPartialHomeomorph ↑complexLens ↑A := b.symm
+hdSource : d.source = Subtype.val ⁻¹' ↑σ.toPartialEquiv '' V
+hdTarget : d.target = Subtype.val ⁻¹' V
+hdForward : ∀ x ∈ d.source, ↑(↑d x) = ↑σ.symm.toPartialEquiv ↑x
+hdInverse : ∀ z ∈ d.target, ↑(↑d.symm z) = ↑σ.toPartialEquiv ↑z
+x : ↑complexLens
+hx : x ∈ d.source
+hxt : ↑x ∈ σ.target
+⊢ ↑σ.toPartialEquiv (↑σ.symm.toPartialEquiv ↑x) = ↑x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:209:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑σ.symm (↑σ.toPartialEquiv ↑z)
+in the target expression
+  ↑σ.symm.toPartialEquiv (↑σ.toPartialEquiv ↑z) = ↑z
+
+case refine_2
+σ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+V : Set ℂ
+hV : IsOpen V
+hVσ : V ⊆ σ.source
+hAxisV : Complex.ofReal '' Icc 0 1 ⊆ V
+hSide : ∀ z ∈ V, ↑σ.toPartialEquiv z ∈ complexLens ↔ z.re ≤ 1
+γ : ℝ → ℂ
+hAxis : ∀ (t : ℝ), ↑σ.toPartialEquiv ↑t = γ t
+e : OpenPartialHomeomorph ℂ ℂ := σ.toOpenPartialHomeomorph.restrOpen V hV
+heSource : e.source = V
+heTarget : e.target = ↑σ.toPartialEquiv '' V
+A : Set ℂ := {z | z.re ≤ 1}
+this✝ : Nonempty ↑A := Nonempty.intro ⟨0, of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro))⟩
+this : Nonempty ↑complexLens :=
+  Nonempty.intro
+    ⟨↑σ.toPartialEquiv 0,
+      (hSide 0
+            (hAxisV
+              (Exists.intro 0
+                ⟨of_eq_true
+                    (Eq.trans mem_Icc._simp_1
+                      (Eq.trans
+                        (Eq.trans
+                          (congr
+                            (congrArg And
+                              (eq_true
+                                (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl true))))
+                            (eq_true
+                              (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))))
+                          (and_self True))
+                        (eq_true True.intro))),
+                  of_eq_true (eq_self 0)⟩))).mpr
+        (of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro)))⟩
+heSide : ∀ z ∈ e.source, z ∈ A ↔ ↑e z ∈ complexLens
+b : OpenPartialHomeomorph ↑A ↑complexLens := pairRestriction e A complexLens heSide
+d : OpenPartialHomeomorph ↑complexLens ↑A := b.symm
+hdSource : d.source = Subtype.val ⁻¹' ↑σ.toPartialEquiv '' V
+hdTarget : d.target = Subtype.val ⁻¹' V
+hdForward : ∀ x ∈ d.source, ↑(↑d x) = ↑σ.symm.toPartialEquiv ↑x
+hdInverse : ∀ z ∈ d.target, ↑(↑d.symm z) = ↑σ.toPartialEquiv ↑z
+z : { z // z.re ≤ 1 }
+hz : z ∈ d.target
+hzσ : ↑z ∈ σ.source
+⊢ ↑σ.symm.toPartialEquiv (↑σ.toPartialEquiv ↑z) = ↑z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:225:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑σ.symm (↑σ.toPartialEquiv ↑t)
+in the target expression
+  ↑σ.symm.toPartialEquiv (↑σ.toPartialEquiv ↑t) = ↑t
+
+σ : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ ∞
+V : Set ℂ
+hV : IsOpen V
+hVσ : V ⊆ σ.source
+hAxisV : Complex.ofReal '' Icc 0 1 ⊆ V
+hSide : ∀ z ∈ V, ↑σ.toPartialEquiv z ∈ complexLens ↔ z.re ≤ 1
+γ : ℝ → ℂ
+hAxis : ∀ (t : ℝ), ↑σ.toPartialEquiv ↑t = γ t
+e : OpenPartialHomeomorph ℂ ℂ := σ.toOpenPartialHomeomorph.restrOpen V hV
+heSource : e.source = V
+heTarget : e.target = ↑σ.toPartialEquiv '' V
+A : Set ℂ := {z | z.re ≤ 1}
+this✝ : Nonempty ↑A := Nonempty.intro ⟨0, of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro))⟩
+this : Nonempty ↑complexLens :=
+  Nonempty.intro
+    ⟨↑σ.toPartialEquiv 0,
+      (hSide 0
+            (hAxisV
+              (Exists.intro 0
+                ⟨of_eq_true
+                    (Eq.trans mem_Icc._simp_1
+                      (Eq.trans
+                        (Eq.trans
+                          (congr
+                            (congrArg And
+                              (eq_true
+                                (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                  (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero) (Eq.refl true))))
+                            (eq_true
+                              (Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+                                (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl true))))
+                          (and_self True))
+                        (eq_true True.intro))),
+                  of_eq_true (eq_self 0)⟩))).mpr
+        (of_eq_true (Eq.trans zero_le_one._simp_1 (eq_true True.intro)))⟩
+heSide : ∀ z ∈ e.source, z ∈ A ↔ ↑e z ∈ complexLens
+b : OpenPartialHomeomorph ↑A ↑complexLens := pairRestriction e A complexLens heSide
+d : OpenPartialHomeomorph ↑complexLens ↑A := b.symm
+hdSource : d.source = Subtype.val ⁻¹' ↑σ.toPartialEquiv '' V
+hdTarget : d.target = Subtype.val ⁻¹' V
+hdForward : ∀ x ∈ d.source, ↑(↑d x) = ↑σ.symm.toPartialEquiv ↑x
+hdInverse : ∀ z ∈ d.target, ↑(↑d.symm z) = ↑σ.toPartialEquiv ↑z
+t : ℝ
+ht : t ∈ Icc 0 1
+htV : ↑t ∈ V
+z : ↑A := ⟨↑t, ⋯⟩
+hγt : γ t ∈ complexLens
+x : ↑complexLens := ⟨γ t, hγt⟩
+hx : x ∈ d.source
+hz : z ∈ d.target
+⊢ ↑σ.symm.toPartialEquiv (↑σ.toPartialEquiv ↑t) = ↑t
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_lens_halfplane_strip/source/NativePipingLensHalfPlaneStripCore.lean:237:4: error: Type mismatch: After simplification, term
+  hStrip t ht 0 (Eq.mpr (id (congrFun' (congrArg LE.le abs_zero) ε)) (LT.lt.le hε))
+ has type
+  @Membership.mem ℂ (Set CleanArcRealization.Plane) Set.instMembership σ.source { re := t, im := 0 }
+but is expected to have type
+  @Membership.mem ℂ (Set ℂ) Set.instMembership σ.source ↑t
+'Poincare4D.ActualNativePipingLensHalfPlaneStrip.nativePipingLensHalfPlaneStripTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
