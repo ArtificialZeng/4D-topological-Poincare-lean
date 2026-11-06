@@ -1,0 +1,5 @@
+# Actual original matched-pair cap ledger
+
+Select D together with its own four original endpoint certificates from the completed signed smooth splice supplier. Apply the actual retained sphere read to this D to produce the same C for both branches. Obtain the real selected finite mixed cells from the literal original S, g, C. Apply the actual relative frontier room and compact nested support to the same cell family. Consume the native cap perturbation theorem to return the one relative replacement β with finite actual original cap pairs and complementary native derivatives, whole original frontier germ, and unchanged exact source and physical disk reads at each selected cell. Return D/C and the selected family with its own pairwise separation. No successful cap position, support or perturbation is an input. This is the actual finite cap crossing input to piping, with cap-boundary and mixed triple exclusions still to be supplied.
+
+Official Target and expanded Literal first. Full standard three axioms, source, actual dependency closure, exact target and source freeze. Use pinned 240s/8GiB/8M official runner. Root exclusive scope.
