@@ -1,4 +1,4 @@
-import OriginalSignedCornerTarget
+import OriginalSignedWhitneyCornersTarget
 
 noncomputable section
 set_option autoImplicit false
