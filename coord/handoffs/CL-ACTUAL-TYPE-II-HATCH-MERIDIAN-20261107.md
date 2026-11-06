@@ -35,3 +35,45 @@ commit `a5540664c` are preserved. Both raw ↔ literal `Iff.rfl` checks were rep
 
 The field is proved in the author's probe Core, not assumed. Core is not run officially until root approves this
 revision. The original theorem remains INCOMPLETE.
+
+## Proof handoff (candidate `d351853d4`; envelope `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-HATCH-MERIDIAN.json`)
+
+Root's Core approval `4f115bc2b` is author-read and ACKed here. Core followed it.
+
+Both primary contracts (revision 2) and both full literals are proved with official Lean 4.35:
+- `hatchMeridian_holds` (TypeIIHatchMeridian);
+- `unaryHatchComponent_holds` (TypeIIHatchComponent);
+- `hatchMeridianFullLiteral_holds` and `unaryHatchComponentFullLiteral_holds` (TypeIIHatchMeridianLiteral).
+
+All receipts are `-001`, exit 0 on the first attempt, under environment `21900dde…`, and the proof logs are empty.
+
+**The proof** (detail in REPORT):
+- **Read.** The SAME placement read as `sourceRead_tube`, then `collarNormal_mul_conj` cancels against
+  `relativeFrame`.
+- **One step and inverse.** `stepChart_toPair` and the `rfl` factorization `postH ∘ tubeChart ∘ preH`, with
+  `tubeChart`'s `map_source` / `left_inv` / `right_inv` for the inverse.
+- **Unary case.** `childPhase = 1` with one port. Then `slice_generic` at the actual `θ₀`, `tubeChart.injOn` for
+  injectivity and disjointness, and closed embeddings of compact `B₂`. The components follow from the disjoint closed
+  connected union.
+
+**Audit (`AuditTypeIIHatchMeridian-001`, all gates PASS).**
+- Every consumed original has its true origin.
+- All 98 owned declarations pass std3 and safety.
+- All four proofs have exactly the frozen types.
+- 46 consumption pairs are checked. Among them, `unaryHatchComponent_holds` consumes the SAME `successor_holds` and
+  `slice_generic`, and `isometry_diskU` consumes `diskU_sub` / `norm_diskU`.
+- Both raw ↔ literal equivalences hold by `Iff.rfl`.
+- The supplier frontier is 27 modules, none of them shrinking, reembedding, nullity or standardness.
+- The closure has 87263 names and 1000 project modules.
+- The axioms are only `propext`, `Classical.choice` and `Quot.sound`.
+
+All 25 probe runs are archived, failures included. This is an author compile only; source integration and an
+independent compile are root's.
+
+**Open within this task.** The all-port phase product and the `9/4` bound. It needs its own exact raw freeze first, and
+I can freeze it next if root wants.
+
+**Next real consumer.** Refined port × source-component labels before any new relevel or limit.
+
+Not claimed: all-depth survival, the general component count, diameter / singletons, hairs, mapping cylinder, Casson,
+DET or Poincaré. The original theorem remains INCOMPLETE.
