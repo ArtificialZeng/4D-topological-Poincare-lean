@@ -1,0 +1,5 @@
+# Actual thickening of both retained Whitney corner squares
+
+Root owns only codex-desk/research/git_codex/actual_original_pair_corner_thickening. Consume the same matched pair e, Γ, Δ and both actual square witnesses c₀/c/r/ε. Append the actual fixed-center P and Ψ at every point of the same original open squares. Reuse the exact true native thickening supplier from CX-ACTUAL-NATIVE-WHITNEY-SQUARE-THICKENING-20261106. No re-selection of either square, chart, radius, e or arcs. Keep the literal affine reversal at the second end, all sheet incidence and nullity. Full original T/hT/w family lift is the next consumer, followed by clean-arc middle strips and same-boundary collar gluing. No prescribed frame is asserted.
+
+Frozen target and literal require standard three axioms and zero warnings before the Core supplier. Preserve the exact ordered parent environment, appending only the unshadowed second-branch paths in order. Run full owned safety, actual closure, exact target and source binding gate, then exact Git archive.
