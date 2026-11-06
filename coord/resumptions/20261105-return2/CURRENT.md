@@ -1,3 +1,17 @@
+# CURRENT verified sphere-safe ambient window and all-finite-depth descendant traces published
+
+Observed 2026-11-06T20:03:44.413167+00:00. User-authorized normal non-force main push and actual readback **1f47167e4509c7803dded1b1bf4917a8f4ebc41f**. Latest explicit publication/report request fulfilled. Three completed/source-integrated packets, eleven new Lean sources (Codex5 + Claude margin3 + descendant3); exact source/receipt/object binding and independent scoped export/source review PASS, not independent Lean recompilation. Fresh-checkout full build UNVERIFIED; original theorem ACTIVE/UNPROVED. Engineering estimate unchanged62.16 versus47.70 on20261025; scope changed, no invariant net proof gain inferred. Seven-day subjective5%(2–10), no reliable ETA.
+
+Completed: SAME beta/arc/closed cells and whole Qsafe ambient window C6319da876/Ib88eafae1, ALL10/closure58131/std3,5 final zero modules; same-output-a finite-gap margin Cd064b0a52/Ibd94b788d; exact original all-FINITE-depth descendant source traces C28d66151e/handofff82e17ca6/I607ab71d0,26owned/22consumptions/closure87553reported,3 final zero modules. Authors released on these scopes; do not redo. No actual finger or all-depth continuous height limit claimed.
+
+Existing internal author /root/native_pairs_gate has actual ACK and frozen raw Cc776ec67b/I3ca9947c0 for CX-NATIVE-PIPING-STRIP-DIFFERENTIAL-INPUTS-20261107, exclusive actual_native_piping_strip_differential_inputs. Actual Core002/Main001/Audit001 exit0; final binder/packet handoff pending at this observation, excluded from publication. One ordinary Core001 rewrite failure preserved. No duplicate writer. Read-only Claude arbitrary-depth finite relevel successor specification active; actual next ACK not yet claimed.
+
+Concrete original geometry gap: the whole window protects the original sphere/cap rim/double images but does not yet protect the original marked torus Qt. The arc endpoints are Qt-free; interior Qt-avoidance still needs a real supplier. Do not give the moved g a full OriginalImmersionWitness before all original fields are proved. Arbitrary finite-depth nested traces do not provide a continuous all-depth height limit. Next: finish differential gate and actual selected cap finger, and exact finite relevel using child compact pieces inside parent interiors, retaining original choices. Full Whitney/DET, infinite Casson/controlled shrinking, actual handle cancellation/SAME-W product remain unproved.
+
+All old checkpoints/WIP/history/attribution/aliases/counters/finiteguards preserved; Engine disabled and old external queues held. Publication is not a stop of the active original goal. Evidence coord/resumptions/20261105-return2/observations/published-safe-window-descendants-20261106T200344Z.json.
+
+---
+
 # CURRENT exact sphere-safe window and all-depth original descendant-trace authors active
 
 Observed 2026-11-06T19:48:07.095424+00:00. Latest publication main27f0402f9930e7a40fca98624d1a9467e3fc4ec6 verified. Original full theorem ACTIVE/UNPROVED; score unchanged62.16 with scope-change warning; seven-day subjective5%(2–10), no reliable ETA. Current exact live tasks:
