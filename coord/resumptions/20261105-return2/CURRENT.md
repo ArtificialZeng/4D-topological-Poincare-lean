@@ -6,13 +6,15 @@ The literal old boundary lift on the fixed frontier has continuous nonzero quoti
 
 - Cf6b72c1cb / Ic39faf97d / Ve64166cc, ALL11/std3/closure37538, 4 final zero-warning modules. Transport the exact old whole frontier lift to the actual new quotient, using signed middle and physical old/new equality and exterior germs.
 
-- CX-ACTUAL-NATIVE-WHITNEY-TWIST-PATCH-TRANSITION-20261106 (/root), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove actual new normal quotient factors through the literal model derivative on the whole fitted rectangle; construct continuous and invertible pointwise transition.
+- CX-ACTUAL-NATIVE-WHITNEY-TWIST-PATCH-TRANSITION-20261106 (/root), LIVE_BOUNDED_LEAN (Lean PID 4581). Prove actual new normal quotient factors through the literal model derivative on the whole fitted rectangle; construct continuous and invertible pointwise transition.
 - CX-ACTUAL-NATIVE-WHITNEY-TWIST-COMMON-SIGN-20261106 (/root/retained_whitney_lens_filling), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove actual transition orientation is shared by all m in one selected old chart, transporting determinant sign over the axis when fitting scales vary.
 - CX-ACTUAL-NATIVE-WHITNEY-TWIST-CIRCLE-RATIO-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 4156). Localize ratio of the actual old/new same-source circle loops to the fitted bottom arc using exact exterior matching and original circle parametrization.
 
 Use the source-integrated global integer twist and relative normal coordinates, keeping the SAME original signed disk, old B and actual protected room. Consume the now verified continuous nonzero transported whole section. Finish the full patch transition (original combined Core reached 240s; derivative004 passed and pointwise/continuity split is running), actual common orientation for variable positive scales, and actual circle ratio localized to the fitted bottom. Choose a smaller radius at most 1/16 inside the SAME original chart to obtain the exact prescribed old sheet-vector read on the ENTIRE fitted bottom, including the flat portions. Combine the rectangle boundary ratio with the verified bottom excision and integer model winding; then select the canceling integer and construct the actual fixed-boundary extension. The winding change, prescribed zero, embedded Whitney/DET, infinite Casson, actual cancellation, proper same-W product, and original theorem remain unproved.
 
 Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-transported-prescribed-frontier-20261106T120035Z.json.
+
+Runtime follow-up 2026-11-06T12:02:08.767789+00:00. Derivative004 is final zero-warning. Updated pointwise Linear003 is actually running after the previous dependent quotient diagnostics. Evidence coord/resumptions/20261105-return2/observations/actual-twist-patch-split-retry-20261106T120208Z.json.
 
 ---
 
