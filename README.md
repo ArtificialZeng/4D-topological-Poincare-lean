@@ -1,4 +1,4 @@
-2026-11-06 已验收 Lean 进展与两周对比见[最新进展快照](checkpoint/20261106-verified-original-whitney-disk/README.md)。
+2026-11-06 已验证 Lean 进展与两周对比见[最新进展快照](checkpoint/20261106-verified-whitney-signs/README.md)。
 
 最新增量源码清单：[checkpoint/LATEST.json](checkpoint/LATEST.json)。初次全工作树 checkpoint 及其分支继续保留；原题完整形式化仍未完成。
 
