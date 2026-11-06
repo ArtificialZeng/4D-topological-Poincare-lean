@@ -1,0 +1,11 @@
+# Same original cap exit source germ
+
+Task `CX-NATIVE-PIPING-EXIT-SOURCE-GERM-20261107`. The exact input uses the original corrected Whitney disk β, original cap g, original boundary path D.Δ, and the same actual arc γ and normalized strip scale c and chart σ. The intermediate nonzero normal component is the actual upper derivative conclusion of `nativeWhitneyPipingEndpointNormalTarget_holds` in the compiled endpoint-normal packet. The final native range exclusion is a separate obligation proved in this packet.
+
+The map `ψ(z) = D.Δ(t₀+c*z.re)+z.im • (I*deriv D.Δ t₀)` has a real linear isomorphism as its derivative at zero. The real inverse function theorem produces a partial diffeomorphism on the same original cap source. Its target lies in the original `D.WD` intersected with the caller's open room. The actual correction fixes the original frontier and retains the exact shared upper germ. Its derivative gives the common tangent along the cap curve.
+
+In the original `D.ΦD` chart, the arc velocity has nonzero normal component. The normal projection vanishes on the whole cap tangent plane. Its range criterion and the local chart's invertible derivative yield injectivity of the original g derivative at the exit point. A tangent of `β ∘ σ` with zero normal component has zero real-axis coefficient. Its other component is along the shared edge, which cannot equal the image of the quarter-turn of the cap curve tangent. This gives the exact native exit range exclusion used by the actual matched physical strip.
+
+Selecting the original cap ball as the room requires the literal original source-point membership from the same retained cap selection. The full matched physical strip, compact support surgery and final theorem are subsequent obligations.
+
+The accepted source-bound runs are Target001, Literal001, Core006 and Audit001, all with zero warnings. The audit covers 6 owned declarations, 36,055 dependency declarations, 8 named suppliers and 1 exact target with its literal. The accepted proof depends on the standard three axioms. Core001–004 diagnostics and the two ordinary linter warnings in Core005 remain in the attempt history. See `VERIFICATION.json` for the source and object pins. This is author compilation and audit.
