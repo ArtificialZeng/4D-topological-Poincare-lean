@@ -1,0 +1,11 @@
+# One joint relative perturbation of the original corrected Whitney lens
+
+Task `CX-NATIVE-WHITNEY-JOINT-CAP-LEDGER-20261107`. The exact supplier constructs one smooth relative replacement of the original corrected disk. Its finite fixed family contains the original sphere, the exact radius-R cap cover, the actual cap rim and constant maps for each cap double image and each original sphere–cap intersection image. The last finite set is the image of the supplied finite expanded source ledger, with the two original source coordinates kept in its construction.
+
+The two compact controls preserve the physical cell exclusion on the support closure and avoid both sheets on the transition annulus. Native mixed surjectivity holds against the original sphere and the original cap cover on the same compact residual. Every interior cap hit is outside the closure of the middle source room. The exact cover transports the cap derivative and complementary ranges to the original cap parameters. The curve obstruction excludes the cap rim, cap double images and every old sphere–cap intersection image from the perturbed interior. The resulting cap ledger is finite and the original cap source of each hit is unique.
+
+The interior sphere-hit source set lies in the union of the finite transverse residual projection and the original finite fitted sources. Outside the residual, the joint annulus excludes sphere hits and the unchanged corrected disk retains only its fitted sources. The original frontier, corrected relative homotopy and every actual closed-cell source preimage and physical image are retained.
+
+This result supplies the exact input for the smaller sphere-free cap uniqueness perturbation. Its application in the original same-witness framed replacement and subsequent protected cap clearing remain separate.
+
+Target001, Literal001, Core001 and Audit001 all finished with zero warnings. The author audit covers 11 owned declarations, 52,550 dependency declarations, 12 named suppliers and the exact target and literal. The proof uses only the standard three axioms. The verification binds ten exact upstream source and object pairs, including the first matching codex-4 finite-family object and the original fixed-sphere mixed-triple object. See `VERIFICATION.json` for exact source pins, objects and receipts.
