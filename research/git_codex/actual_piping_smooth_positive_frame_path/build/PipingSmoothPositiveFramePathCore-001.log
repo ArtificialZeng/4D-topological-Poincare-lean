@@ -1,0 +1,37 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_smooth_positive_frame_path/source/PipingSmoothPositiveFramePathCore.lean:62:94: error: unsolved goals
+l : List (TransvectionStruct (Fin 3) ℝ)
+t : ℝ
+ht : 1 ≤ t
+⊢ (List.map (fun v => transvection v.i v.j v.c) l).prod = (List.map TransvectionStruct.toMatrix l).prod
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_smooth_positive_frame_path/source/PipingSmoothPositiveFramePathCore.lean:63:66: warning: This simp argument is unused:
+  TransvectionStruct.toMatrix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [transvectionPath, Real.smoothTransition.one_of_one_le ht]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_smooth_positive_frame_path/source/PipingSmoothPositiveFramePathCore.lean:196:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  transvectionPath l t
+in the target expression
+  (fun t => transvectionPath l t * D t * transvectionPath r t) t = (fun x => B) t
+
+case refine_3
+B : Matrix (Fin 3) (Fin 3) ℝ
+hB : 0 < B.det
+l r : List (TransvectionStruct (Fin 3) ℝ)
+d : Fin 3 → ℝ
+hBfactor :
+  B = (List.map TransvectionStruct.toMatrix l).prod * Matrix.diagonal d * (List.map TransvectionStruct.toMatrix r).prod
+hd : 0 < ∏ i, d i
+D : ℝ → FrameMatrix
+hDs : ContDiff ℝ ∞ D
+hDdet : ∀ (t : ℝ), 0 < det (D t)
+hDleft : EqOn D (fun x => 1) (Iic 0)
+hDright : EqOn D (fun x => Matrix.diagonal d) (Ici 1)
+t : ℝ
+ht : 1 ≤ t
+⊢ (fun t => transvectionPath l t * D t * transvectionPath r t) t = (fun x => B) t
+'Poincare4D.ActualPipingSmoothPositiveFramePath.pipingSmoothPositiveFramePathTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
