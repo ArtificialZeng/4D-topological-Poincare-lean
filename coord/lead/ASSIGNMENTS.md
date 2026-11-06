@@ -1,3 +1,29 @@
+# CURRENT actual prescribed Whitney winding correction published
+
+Observation 2026-11-06T13:09:54.984020+00:00.
+
+GitHub main read back at 7adc665ca106dd13c249f7f4ac8eebd9554bbba5. Published 21 verified packets and 92 Lean sources. Fixed-weight engineering estimate 47.70% to 61.60%. Seven-day subjective confidence about 5%. Standalone fresh build remains unverified.
+
+- Cce24befec / Ifc0752445 / Vfdf1c086, ALL20/std3/closure31611, 4 final zero-warning modules. Localize the original circle ratio to the literal fitted bottom, with unchanged outside and both endpoints.
+- C4070142ef / I376f60712 / V6cf1e353, ALL28/std3/closure39138, 6 final zero-warning modules. Prove the continuous invertible normal transition through the derivative of the actual fitted rectangle.
+- Cf2118e1d5 / Id8c0c2be0 / V49c68359, ALL23/std3/closure53969, 5 final zero-warning modules. Prove one sign for every integer and all admissible scales in the same selected protected chart.
+- Cc2c4e7ffc / Id5fe9c900 / V54e6dc8a, ALL11/std3/closure39393, 4 final zero-warning modules. Compute the winding of the actual fitted rectangle boundary.
+- C0d0195f0c / I9a8b94e52 / Ve4a96dc2, ALL12/std3/closure38280, 4 final zero-warning modules. Match the actual original sheet-vector read on the entire fitted bottom, including both flat ends.
+- C4e888e8a7 / I32d6c4aed / V0dc38cef, ALL16/std3/closure37325, 4 final zero-warning modules. Supply the continuous old nonzero rectangular read and exact equality on the other three sides.
+- C42b8107c5 / I824d04580 / Va02cfadf, ALL13/std3/closure22354, 4 final zero-warning modules. Compute actual signed difference by original bottom excision and the old denominator extension.
+- Cd4c26850b / Ia5d2dba43 / Vc523e00e, ALL19/std3/closure34642, 4 final zero-warning modules. Consume the actual patch, original circle and whole-bottom reads to prove the signed winding law.
+- C188d64d38 / I421971fee / Vad674976, ALL7/std3/closure34620, 4 final zero-warning modules. On the same corrected disk, zero winding yields a continuous nowhere-zero quotient section, exact on the full original frontier.
+- Ce249c07d5 / I869acbaf3 / V4d69b63f, ALL59/std3/closure61287, 5 final zero-warning modules. Use the actual original matched pair to choose the canceling integer and extend the literal original frontier section on the same immersed disk.
+- C96a33051b / Ie549a8b13 / V29419720, ALL40/std3/closure37167, 4 final zero-warning modules. Build the full continuous oriented normal quotient frame with prescribed first column on the same corrected disk.
+- C46aec153d / Ie0fa163c3 / Vc8f4c9e8, ALL9/std3/closure38075, 5 final zero-warning modules. Preserve the exact self-pair set and double images, with the same germs and an actual isolated packet on the corrected disk.
+
+
+Use the actual corrected winding-zero disk on the SAME original matched pair. Track the literal finite new sphere incidences, preserve the corrected disk self-pair data, and consume the continuous prescribed normal frame when its gate is complete. For smooth prescribed thickening, explicitly prove the actual original overlap germs agree smoothly or give a separately marked smooth representative and a nonzero relative homotopy. The piecewise affine frontier splice gives continuity; an exact smooth germ is a separate proof. Then construct actual physical thickening with the required column and address the mixed intersections for the embedded Whitney/DET consumer. The infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem remain open in Lean.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-winding-correction-published-20261106T130954Z.json.
+
+---
+
 # CURRENT transported prescribed Whitney frontier on the actual integer-twisted disk
 
 Observation 2026-11-06T12:00:35.512863+00:00.
