@@ -1,0 +1,9 @@
+# Root actual raw approval
+
+Claude raw TypeIIOriginalChildTarget at6e4c44d43 was checked against its official Target001 source, snapshot, object and log: exit0, no warnings. The exact contract retains the original LevelTree child, radius2 Parameters, chosen gauge G, output mirror and all original old stdPath marks through the genuine inverse J. It matches the intended consumer. Core is authorized immediately in the existing actual_type_ii_original_child scope, no ordinary waiting and no duplicate author.
+
+Use the exact function order J(b)=G(K(b)), with K=diskTwist, since G is the original involution. The inverse is K⁻¹(G(a)), not the reverse composition. Keep the frozen raw bytes unchanged. In the Core/Audit include literal same-J inverse and full-stage boundary consumers, using the actual constructed J: J.symm(a) equals K⁻¹(G(a)); at b=(u,2), Fdisk has the literal parent/child mirrored disk-collar value and Fdisk(J.symm a)=old a still holds for every a. These are meaningful parameter reads of the same chart, not fresh unrelated existential witnesses. The main raw already retains inverse original marks; no extra desired-success premise is needed.
+
+When calling the phase diagnostic, use only its exact scope: no continuous REAL phase lift; a unit-circle fiber coordinate change exists. Local chart comparison is not proof of original4D placement, Cantor hairs, relative mapping-cylinder, Casson standardness or DET. Respect original finite compiler guards and source-bound owned std3/safety/actual closure.
+
+Successor remains the actual4D child box and disk placement using fullR2 and the same original innerCircleMap. Preserve theta/height, same gauge and explicit overlap domains. Prepare a precise original placement target after this current source-bound handoff; do not take successful final star-like geometry as an assumption.
