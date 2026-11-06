@@ -1,4 +1,4 @@
-2026-11-07 已验证 Lean 进展与两周对比见[最新进展快照](checkpoint/20261107-verified-arc-transition/README.md)。
+2026-11-07 最新进度、两周比较与估算口径见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
 
 最新增量源码清单见[本次清单](checkpoint/20261107-verified-cap-piping/MANIFEST.json)。历史 checkpoint 和分支继续保留。
 
