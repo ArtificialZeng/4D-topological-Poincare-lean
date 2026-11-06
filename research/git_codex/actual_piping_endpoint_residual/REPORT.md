@@ -1,0 +1,9 @@
+# Supported actual endpoint correction with global time shear
+
+Author `/root/native_pairs_gate`. Task `CX-ACTUAL-PIPING-ENDPOINT-RESIDUAL-20261107`. Exact raw and full inline literal frozen at author `42b2f27f9bccc305df0b2d9f2a5d8e2b6200fa79` and integration `fef50c61df52b539daaf4cee8e4c6d581bbca388`.
+
+The theorem `Poincare4D.ActualPipingEndpointResidual.actualPipingEndpointResidualTarget_holds` consumes the same actual transition U, original overlap rectangle, and actual derivative blocks a(t), B(t). It constructs a smooth bump χ supported strictly inside that original overlap. Its correction is literally `R(t,w)=χ(t,w) • (U(t,w)−(t,B(t)w))` and its global time shear is literally `σ(t)=χ(t,0) • a(t)`. Both are smooth on their whole domains. The correction vanishes on the full axis and its exact full-axis derivative is `(s,w) ↦ (σ(t)w,0)`.
+
+On the smaller actual endpoint box, adding the correction to the actual normal baseline recovers U pointwise. The proof differentiates the moving normal baseline, uses the actual native block read inside the overlap, and uses the bump's genuine zero germ elsewhere. A later compatible whole-axis chart can therefore retain the original local time shear directly when it combines two corrections with the globally glued normal block. The compatible whole-axis chart and actual piping replacement have their own proof obligations.
+
+Target001, Literal001, Core004 and Audit001 passed with zero warnings. The source-bound gate checked 11 owned declarations, 10 actual suppliers, one exact target and full literal, and a closure of 46714 declarations. The only axioms are `propext`, `Classical.choice` and `Quot.sound`. The three earlier Core diagnostics are preserved and no guard was hit. Verification SHA-256 `e7ba5bc286eb4d3bfc5f380c2d52c307bedc4160f5c57c0282b20990384b8b10`.

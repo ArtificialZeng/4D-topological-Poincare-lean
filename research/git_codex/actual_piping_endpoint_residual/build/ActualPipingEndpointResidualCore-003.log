@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_piping_endpoint_residual/source/ActualPipingEndpointResidualCore.lean:160:4: error: unsolved goals
+case neg
+U : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+c δ : ℝ
+a : ℝ → PipingNormal →L[ℝ] ℝ
+B : ℝ → PipingNormal →L[ℝ] PipingNormal
+J : Set ℝ := ball c δ
+box : Set (ℝ × PipingNormal) := J ×ˢ ball 0 δ
+hδ : 0 < δ
+hSource : box ⊆ U.source
+hAxis : ∀ t ∈ J, ↑U.toPartialEquiv (t, 0) = (t, 0)
+hCoefficients : ContDiffOn ℝ ∞ (fun t => (a t, B t)) J
+hBlock : ∀ t ∈ J, ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U.toPartialEquiv (t, 0)) (s, w) = (s + (a t) w, (B t) w)
+x : ArcParameters := (c, 0)
+ε : ℝ := δ / 4
+hε : 0 < ε
+hεδ : ε < δ
+b : ContDiffBump x := { rIn := ε, rOut := δ / 2, rIn_pos := hε, rIn_lt_rOut := ⋯ }
+χ : ArcParameters → ℝ := ↑b
+R : ArcParameters → ArcParameters := pipingEndpointResidual U B χ
+σ : ℝ → PipingNormal →L[ℝ] ℝ := fun t => χ (t, 0) • a t
+small : Set (ℝ × PipingNormal) := ball c ε ×ˢ ball 0 ε
+hBox : box = ball x δ
+hSmall : small = ball x ε
+hSmallBox : small ⊆ box
+hOpen : IsOpen box
+hχ : ContDiff ℝ ∞ χ
+hχSupp : tsupport χ ⊆ box
+hRSupp : tsupport R ⊆ box
+f : ArcParameters → ArcParameters := ↑U.toPartialEquiv
+S : Set ArcParameters := U.source
+hMF : ContMDiffOn ArcModel ArcModel ∞ f S
+hf : ContDiffOn ℝ ∞ f S
+ha : ContDiffOn ℝ ∞ a J
+hB : ContDiffOn ℝ ∞ B J
+hBT : ContDiffOn ℝ ∞ (B ∘ Prod.fst) box
+hBase : ContDiffOn ℝ ∞ (pipingEndpointNormalBase B) box
+hRBox : ContDiffOn ℝ ∞ R box
+hZeroGerm : ∀ z ∉ tsupport χ, R =ᶠ[𝓝 z] fun x => 0
+hR : ContDiff ℝ ∞ R
+axis : ℝ → ArcParameters := fun t => (t, 0)
+hAxisSmooth : ContDiff ℝ ∞ axis
+hχAxis : ContDiff ℝ ∞ (χ ∘ axis)
+hσJ : ContDiffOn ℝ ∞ σ J
+hOutside : ∀ t ∉ J, axis t ∉ tsupport χ
+hσGerm : ∀ t ∉ J, σ =ᶠ[𝓝 t] fun x => 0
+hσ : ContDiff ℝ ∞ σ
+hAxisDiff : ∀ t ∈ J, f (t, 0) - pipingEndpointNormalBase B (t, 0) = 0
+hRZero : ∀ (t : ℝ), R (t, 0) = 0
+t s : ℝ
+w : PipingNormal
+ht : t ∉ J
+hD : HasFDerivAt R 0 (t, 0)
+hσ0 : σ t = 0
+⊢ 0 = (0, 0)
+'Poincare4D.ActualPipingEndpointResidual.actualPipingEndpointResidualTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
