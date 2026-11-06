@@ -1,3 +1,13 @@
+# CURRENT same actual matched Whitney boundary nullity COMPLETE; full original integration ACTIVE
+
+Observation 2026-11-06T02:22:52.350407+00:00. Actual matched-sheet native embedded circle nullity Cf773ccdc9/I03aa75a26/V8b22a363, 9 math + 1 audit final zero-warning, ALL14/std3/closure39934,3 exact targets/3 full literals/8 actual providers. Equal retained group labels give endpoint-relative homotopy of the two actual physical paths and nullity of the same embedded two-half circle, without ambient simple connectivity. The original radius, arcs, avoidance and velocity data stay in the selected contract. Full original T/hT/w application of this strengthened output remains downstream. Author compiler/source binding and integration complete, no fresh independent review.
+
+Root CX-ORIGINAL-MATCHED-WHITNEY-CIRCLE-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_matched_whitney_circle. Matched-at and full original Target/Literal sources written, actual bounded compiler sessions41299/46198 started, PID/receipts in observation. Compile and freeze matched-at and full original raw/literals, then insert actual matched native circle at the SAME existing S-prime/H/V/E-prime using the existing transport of each ORIGINAL L. The full T/hT/w consumer supplies original g rank/smoothness and radius, keeps original pair coefficients and every previous field. Then work on actual corner and prescribed framing.
+
+Original theorem UNPROVED/ACTIVE. No framed or embedded disk, DET, infinite Casson, actual cancellation or SAME-W claim. Engine disabled/external queues HELD; all prior source/attempts/guards/aliases/checkpoints retained. Evidence coord/resumptions/20261105-return2/observations/matched-boundary-complete-20261106T022252Z.json.
+
+---
+
 # CURRENT actual same-sheet Whitney boundary circle COMPLETE; retained group label path homotopy ACTIVE
 
 Observation 2026-11-06T02:05:36.634789+00:00. Selected native circle consumer C613e9ce49/I40bdd0319/V85913011 complete, 6 math + 1 audit final zero-warning, ALL12/std3/closure36322,2 exact targets/2 full literals/5 actual providers. Same clean sphere and original-disk arcs retained with exact half-parameter and range laws, physical native nonzero velocities on Icc and circle lift smooth regular on each open half. Full original clean arc application already Ca04bb36d2/I893d17ff7/V394cb0ee; whole original circle/label assembly still downstream. Owner compiler + source binding; independent source review pending.
