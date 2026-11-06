@@ -1,0 +1,65 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_coordinate_tube/source/NativeWhitneyTwistCoordinateTubeCore.lean:55:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Complex.re ?c • ?b 0 + Complex.im ?c • ?b 1
+in the target expression
+  (basisCoordinate b) (w.re • b 0 + w.im • b 1) = w
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+d : ℂ → X := lowerTwistActualDisk D.β C.Ψ C.δ C.m
+B : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData (lowerTwistActualDisk D.β C.Ψ C.δ C.m) ⋯ complexLens :=
+  C.coordinates
+O : Set ℂ := ↑B.room.omega
+hO : IsOpen O
+hSO : complexLens ⊆ O
+hind : ∀ z ∈ complexLens, LinearIndependent ℝ fun i_1 => Submodule.Quotient.mk (B.frame i_1 z)
+Ω : Set ℂ
+hΩ : IsOpen Ω
+hSΩ : complexLens ⊆ Ω
+hΩO : Ω ⊆ O
+_hRank : ∀ z ∈ Ω, Injective ⇑(mfderiv% d z)
+_hInterior : ∀ z ∈ Ω, JFour.IsInteriorPoint (d z)
+r : ℝ
+hr : 0 < r
+H : ℂ × ℂ → X
+hH : ContMDiffOn (IPlane.prod IPlane) JFour ∞ H (Ω ×ˢ ball 0 r)
+hZero : ∀ z ∈ Ω, H (z, 0) = d z
+hJet :
+  ∀ z ∈ Ω,
+    ∃ L,
+      mfderiv% H (z, 0) = ↑L ∧
+        (∀ (a : ℂ), L (a, 0) = (mfderiv% d z) a) ∧ ∀ (w : ℂ), L (0, w) = w.re • B.frame 0 z + w.im • B.frame 1 z
+_hFull : ∀ p ∈ Ω ×ˢ ball 0 r, Injective ⇑(mfderiv% H p)
+hLocal : IsLocalDiffeomorphOn (IPlane.prod IPlane) JFour ∞ H (Ω ×ˢ ball 0 r)
+hv : ∀ z ∈ Ω, ∀ (w : ℂ), (mfderiv% H (z, 0)) (0, w) = w.re • B.frame 0 z + w.im • B.frame 1 z
+z : ↑complexLens
+w : ℂ
+b : Module.Basis (Fin 2) ℝ (DiskNormalQuotient (lowerTwistActualDisk D.β C.Ψ C.δ C.m) ↑((diskInclusion B) z)) :=
+  B.basis ((diskInclusion B) z)
+q : TangentSpace JFour (d ↑z) →ₗ[ℝ] TangentSpace JFour (d ↑z) ⧸ (↑(mfderiv% d ↑z)).range := (↑(mfderiv% d ↑z)).range.mkQ
+hb : ∀ (i_1 : Fin 2), q (B.frame i_1 ↑z) = b i_1
+⊢ (basisCoordinate b) (w.re • b 0 + w.im • b 1) = w
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    b 0
+  has type
+    DiskNormalQuotient (lowerTwistActualDisk D.β C.Ψ C.δ C.m) ↑((diskInclusion B) z)
+  but is expected to have type
+    TangentSpace JFour (d ↑z) ⧸ (↑(mfderiv% d ↑z)).range
+  in the application
+    w.re • b 0
+'Poincare4D.ActualNativeWhitneyTwistCoordinateTube.nativeWhitneyTwistCoordinateTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
