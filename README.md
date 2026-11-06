@@ -1,6 +1,6 @@
-2026-11-07 最新成果与两周比较见[当前进展报告](docs/PROGRESS-20261107-CURRENT.md)。
+2026-11-07 最新成果和两周比较见[当前报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-本次增加4组已编译成果、23份Lean源码：完整帽盘双点关系、原标记环面中段空间、任意小法向避让及同一原始高度序列连续极限。完整原定理未证明，全新检出完整构建尚未验证。见[本批清单](checkpoint/20261107-verified-double-ledger-torus-limit/MANIFEST.json)；历史成果全部保留。
+新增4组已验证成果、24份Lean源码：新增双点相反符号、紧支撑光滑法向同痕、原标记环面的实际受保护绕行，以及同一原始连续极限的带标记平坦盘。完整原定理未证明，全新检出完整构建尚未验证。见[本批清单](checkpoint/20261107-verified-signed-detour-limit-geometry/MANIFEST.json)。此前所有成果保留。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
