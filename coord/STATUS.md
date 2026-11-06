@@ -2,7 +2,7 @@
 
 Observation 2026-11-06T16:55:44.412118+00:00. Full original theorem ACTIVE/UNPROVED.
 
-Latest user-authorized direct normal push to GitHub main verified at 9cac7468bca9de1b489457e43e90c47c2d6563cc; 6 newly completed packets / 23 Lean sources (4 Codex / 17 sources, 2 Claude / 6 sources), cutoff excludes ongoing successors. Fixed-weight estimate47.70% (2026-10-25) to62.16% now, +14.46pp; seven-day subjective completion confidence5%. New fresh-checkout full build not verified. Report docs/PROGRESS-20261107-ARC-TRANSITION.md. Publication is not a completion or stop of the original goal.
+Latest user-authorized direct main push read back at be8ea895f1767a3eabf1794502542a3ce895c815; completed source snapshot9cac7468b preserved; 6 newly completed packets / 23 Lean sources (4 Codex / 17 sources, 2 Claude / 6 sources), cutoff excludes ongoing successors. Fixed-weight estimate47.70% (2026-10-25) to62.16% now, +14.46pp; seven-day subjective completion confidence5%. New fresh-checkout full build not verified. Clarified current report docs/PROGRESS-20261107-CURRENT.md. Same-weight subjective re-scoring is not a fixed mathematical completion rubric; no reliable completion date. Prior public snapshot was already62.16, this increment changes estimate by0. Publication is not a completion or stop of the original goal.
 
 Completed exact original suppliers; do not redo:
 - Whole physical arc tube Ceb3c00f65 / I2126def01, Vdfccf0ff: ALL14/std3/closure57366, 4 final zero modules; SAME original full arc, endpoint germs, closed embedded tube and actual interior/Q-avoidance.
@@ -13,12 +13,15 @@ Completed exact original suppliers; do not redo:
 
 Current exact consumer writers and post-publication completion (raw Target/Literal officially compiled and Git-frozen):
 - /root/close_mixed_cell: CX-ACTUAL-PIPING-COMPATIBLE-AXIS-CHART-20261107, actual_piping_compatible_axis_chart, C347792d39 / I312033d8c. Actual Geometry compiler/source; final nonlinear same-endpoint chart not yet accepted.
-- /root/native_pairs_gate: CX-ACTUAL-PIPING-ENDPOINT-RESIDUAL-20261107, actual_piping_endpoint_residual, C42b2f27f9 / Ifef50c61d. Actual supported R and global time-shear producer compiler; exact all-axis derivative and original endpoints.
+- COMPLETED after publication cutoff: CX-ACTUAL-PIPING-ENDPOINT-RESIDUAL-20261107, C2e681af3d / I235e0e63d, Ve7ba5bc2, ALL11/std3/closure46714, 4 final zero modules. Actual supported R and global time-shear producer, exact all-axis derivative and original endpoints; writer released. Its author is sent the new disjoint physical T-composed-with-G raw-target preparation, and raw authorization still requires actual compilation/Git freeze.
 - COMPLETED after the publication cutoff: CX-ACTUAL-PIPING-ENDPOINT-SIGN-NORMALIZATION-20261107, C93a504650 / I7c1c08430, V53e4966f, ALL39/std3/closure35145, 4 final zero modules and 2 exact targets. Writer released. Same actual upper chart extra-axis reflection, original source/target/cap/axis retained, positive endpoint determinant product; terminal two-column Whitney marking is separate. Root consumer may use it immediately; not included in public9cac7468b.
 
 Use the completed root matrix-germ producer in the active exact compatible-axis chart. Actual endpoint residual and determinant normalization authors continue without duplicate processes. Then compose with the SAME physical tube and retain original whole-sheet reads before the actual piping move. Claude S4d is a newer author candidate; S10 corrected twisted-longitude clasp route is actually ACKed. No claim of DET, Casson standardness, handle cancellation or the original theorem.
 
 Original frame/parameter/witness fields remain fixed. All old checkpoints unchanged, Engine disabled, legacy queues held, no provider/account/payment/security changes. Author compile, source integration, independent source semantics and independent recompilation are separate. Live source/receipt/PID evidence: coord/resumptions/20261105-return2/observations/published-arc-transition-20261106T165544Z.json.
+
+
+Compatible-axis Core001 has actual author std3/zero-warning compilation; helper cleanup and final gate ongoing. Do not mark the packet fully source-bound until final verification.
 
 ---
 
