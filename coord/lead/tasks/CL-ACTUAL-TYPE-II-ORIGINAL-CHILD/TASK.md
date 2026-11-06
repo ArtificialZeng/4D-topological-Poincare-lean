@@ -1,0 +1,13 @@
+# Exact SAME signed/ramified child disk-collar chart
+
+Owner: existing Claude author, branch agent/claude. New exclusive scope research/git_claude/actual_type_ii_original_child/. No duplicate or restarted author. Original type-II prototype68492bb87/handoffe0984dc34 has been actually received and source-bound; proceed with this precise successor without routine review waiting.
+
+Read the concrete consumer diagnosis at integration research/git_codex/actual_type_ii_longitude_consumer_review/REPORT.md (source review dda0fe009). It specifies the exact original child and both original parameter directions. Original inputs: LevelTree T, depth D, child w:Vertex T(D+1); v,k=T.children D w, s=T.sign D v k, G=parameterGauge true s, old=stdPath T(D+1)w. Use original Parameters=Angle×closedBall0 2.
+
+Prove the explicit unit fiber transition K(u,z)=(u,conj(relativeFrame u)*z) on Parameters. Construct J=G.symm.trans K in the actual function-composition order meaning J(b)=G⁻¹(K(b)); since G is involutive the literal formula may use G, but prove the full inverse as K⁻¹(G(a)). Do not omit the chosen gauge.
+
+Construct Fdisk=old∘J, prove the exact original parent/child/mirror formula using diskParam with tubeChart(u,collarNormal u*z) and the existing output mirror when s xor true. Both directions must be stated: Fdisk b=old(J b) and Fdisk(J.symm a)=old a for EVERY original parameter. Prove isClosedEmbedding Fdisk, equality of full range with old, norm preservation of J in the meridian, and the pointwise full-stage boundary b=(u,2). Preserve all original stdPath markings rather than claiming the old marked chart equals the new chart. Do not assume a successful reparametrization/chart/range equality as a hypothesis.
+
+First compile/freeze exact raw Target and fully expanded raw consumer, and submit the frozen target pointer for a precise root scope check before Core. Reuse verified existing original S4b/S4d and prototype dependencies, original240s/8GiB/8M and explicit aliases. Once raw approved, prove, compile, audit exact frozen types, owned standard-three/safety and actual dependency frontier/closure, then source-bound Git handoff. No publication or model restart.
+
+Following this module the exact 4D child box needs real parent/child spatial placement crossed with same height, full R2 range and original innerCircleMap equality. Actual Cantor gap/level identification, theta properties1–4, hairs, and relative Step3 mapping-cylinder remain open. No star-likeness or final geometry as hidden successful inputs. This module alone is not Casson standardness, DET, actual handle cancellation or Poincare.
