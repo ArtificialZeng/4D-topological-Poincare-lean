@@ -1,6 +1,6 @@
 # CURRENT actual prescribed Whitney frontier and isolated added-hit cells
 
-Observation 2026-11-06T14:50:28.934496+00:00.
+Observation 2026-11-06T14:52:42.475383+00:00.
 
 The same corrected Whitney disk and original sphere are retained. Independent scoped source review checked the actual embedded frontier, physical tangent-pair ledger and closed-cell source recognition against their existing author receipts.
 
@@ -16,11 +16,12 @@ The same corrected Whitney disk and original sphere are retained. Independent sc
 - C161ede7d3 / Iab8592664 / V1d19871f, ALL4/std3/closure39659, 4 final zero-warning modules. Delete the actual open source feet from the same corrected lens. Retain the original frontier and exact preimage of each cell on its original source rim, with pointwise attachment parameters.
 - C558fea2b6 / Ia8d3b5f05 / V64d7f990, ALL10/std3/closure60103, 4 final zero-warning modules. Retain all four original endpoint certificates through the existing original matched-pair construction and combine with the actual middle germs and relative smooth splice.
 
-- CX-ACTUAL-NATIVE-WHITNEY-CAP-RELATIVE-SUPPORT-20261106 (/root/native_pairs_gate), LIVE_BOUNDED_LEAN (Lean PID 50067). Supply the original compact support and actual whole-frontier cap avoidance needed by the fixed compact plane perturbation, using retained upper/middle and both corner data.
+- CX-ACTUAL-NATIVE-WHITNEY-SMOOTH-SPLICE-TRANSPORT-20261106 (/root/corner_germs), LIVE_BOUNDED_LEAN (Lean PID 50707). Transport the actual nonzero same-choice splice homotopy to the original corrected normal quotient with exact fixed central support and literal edge smoothness.
+- CX-ACTUAL-NATIVE-WHITNEY-CAP-RELATIVE-SUPPORT-20261106 (/root/native_pairs_gate), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Supply the original compact support and actual whole-frontier cap avoidance needed by the fixed compact plane perturbation, using retained upper/middle and both corner data.
 
 The physical added-cell family is now available from the original C. The actual punctured source now retains the entire frontier and exact pointwise meridian rims. For actual Casson piping, supply the missing whole-cap interior frontier germ and the finite corrected-disk versus cap mixed ledger with the original parameters retained. Fixed-S Norman tubing requires a geometrically dual sphere to the whole original S; the current local meridians do not supply it. The actual compact-frontier tube avoids the entire actual closed-cell union using the same frame and coordinates. The original same-choice smooth splice now retains all four endpoint certificates. Transport its nonzero homotopy to the same corrected disk using the fixed central band and exterior derivative equality. The mixed intersection removal, globally embedded separated Whitney disk and DET, infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem are unproved in Lean.
 
-Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-added-hit-cells-20261106T145028Z.json.
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-added-hit-cells-20261106T145242Z.json.
 
 ---
 
