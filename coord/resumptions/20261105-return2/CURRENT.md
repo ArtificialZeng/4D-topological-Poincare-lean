@@ -1,3 +1,22 @@
+# CURRENT joint original support completed; exact joint ledger and sphere-preserving uniqueness active
+
+Observed 2026-11-06T18:40:54.945562+00:00. Original full sorry-free theorem ACTIVE/UNPROVED. Latest explicit publication/report request is fulfilled: remote main re-read f8057abeb11cc22ead840d212ceda747737f66be. Published cutoff15 completed packets/59 Lean sources, source-only; fresh-checkout whole build UNVERIFIED. Report numerical/scope review PASS: subjective47.70→62.16,14.46pp rescore, including8.68pp from changed-scope reembedding preparation. Seven-day subjective confidence5%(2–10%), no reliable ETA. This is not a measured fraction of the original theorem and no score increase for new local leaves.
+
+Completed since that public cutoff, locally source-integrated:
+- Joint original perturbation support C5e5d0f04ccb9f1eefbf598477963833c46167a8e / I8f6245114a914190c86c1899728497952026edf5, V08b4f229, ALL4/closure36878/std3/safety, four final official zero-warning modules. SAME closed cells/feet/radii; actual nested opens, support closure inside original lens interior, transition annulus avoiding BOTH cap and full original sphere. Empty family retained. Not a final joint general-position producer. Author lease released.
+- Claude original4D type-II stage placement candidate7912c1fed/handoff0c75800a0/sourcea2252085f: exact entire prototype placement, full stage radius2/pointwise marks, actual disk-box intersection. ALL24/reportedclosure87342,3 final zero modules; owned std3/safety/source-bound, no full closure safety/independent recompile claim. Does not yet assert ambient open chart or local flatness.
+
+Actual live exact authors:
+- /root/native_pairs_gate owns CX-NATIVE-WHITNEY-JOINT-CAP-LEDGER-20261107, actual_native_whitney_joint_cap_ledger. Root Target001+Literal001 officially compiled and Git frozen Cce2eb240f/Iaadea73cd before Core, then exclusive supplier ownership transferred in I87163367a; actual new author ACK received. No root concurrent Core writer. Prove same beta cap/sphere simultaneous transversality, finite original sphere hit sources and triple exclusion using explicit finite original expanded ledger; preserve same P/all fields.
+- /root/close_mixed_cell owns CX-NATIVE-WHITNEY-JOINT-CAP-UNIQUE-20261107, actual_native_whitney_joint_cap_unique. Actual ACK/raw source/official Target compiler observed. Root freeze required after Target+Literal pass and before Core. Consume fixed B predicates, restrict second perturbation away from entire original sphere, preserve exact full sphere preimage/germs and add whole cap source uniqueness.
+- Existing Claude CL-ACTUAL-TYPE-II-OPEN-ROOM author raw ACKd477e36bb, root shared approvald8e03e8d4. Actual new source/Core official compilation; audit in progress. Receipt of newer root approval not claimed. SAME original full ambient open chart and actual placed disk flatness, then original Cantor levels/hairs/relative mapping cylinder. Do not duplicate/restart author.
+
+Next root assembly is the strengthened SAME-choice original framed-replacement consumer after the exact B/C suppliers, retaining every existing source parameter/normal field/tube/cell output. Finite sphere intersections/triple exclusion are explicit unresolved upstream inputs to the already proved conditional sphere-avoiding arc. Full Whitney/DET, infiniteCasson, real cancellation and SAME-W product remain unproved. Existing source/scope reviews and official author compiles are not independent recompile.
+
+Preserve WIP/history/frozen checkpoints/counters/240s8GiB8M/explicit aliases. Engine disabled, legacy external queues held. Publication and local task completion do not stop the active original goal. Evidence coord/resumptions/20261105-return2/observations/joint-support-verified-publication-20261106T184054Z.json.
+
+---
+
 # CURRENT published original cap geometry and same signed-child chart; joint protection active
 
 Observed 2026-11-06T18:28:15.097094+00:00. Original full sorry-free theorem ACTIVE/UNPROVED. Latest explicit human request to push newest verified results and assess progress is fulfilled by normal non-force main push f8057abeb11cc22ead840d212ceda747737f66be, read back exactly.15 completed packets/59 Lean sources (12 Codex/49,3 Claude/10), preserving all public and private history. Source-only checkpoint; fresh-checkout whole-project build UNVERIFIED. Current estimate remains subjective62.16 (~62), historical47.70 comparison is a re-scored estimate, not an invariant theorem completion rate; seven-day subjective confidence5%(2–10%), no reliable ETA.
