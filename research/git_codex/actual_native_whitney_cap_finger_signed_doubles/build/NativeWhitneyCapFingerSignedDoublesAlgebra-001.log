@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_signed_doubles/source/NativeWhitneyCapFingerSignedDoublesAlgebra.lean:33:34: warning: This simp argument is unused:
+  Module.Basis.repr_reindex_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [jointMatrix, complexSheetMatrix, complexPairCoordinates, e, LinearMap.toMatrix_apply,
+    Module.Basis.reindex_apply, h0, h1, h2, h3, Module.Basis.prod_apply, Module.Basis.prod_repr_inl,
+    Module.Basis.prod_repr_inr, Complex.coe_basisOneI_repr, Complex.coe_basisOneI]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_signed_doubles/source/NativeWhitneyCapFingerSignedDoublesAlgebra.lean:38:70: error: unsolved goals
+case hl.snd
+A B : ℂ →L[ℝ] ℂ × ℂ
+P Q : ℂ →L[ℝ] ℂ
+z : ℂ
+⊢ (((A ∘SL P).coprod (B ∘SL Q) ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) z).2 =
+    (((A.coprod B ∘SL P.prodMap Q) ∘SL ContinuousLinearMap.inl ℝ ℂ ℂ) z).2
+
+case hr.fst
+A B : ℂ →L[ℝ] ℂ × ℂ
+P Q : ℂ →L[ℝ] ℂ
+z : ℂ
+⊢ (((A ∘SL P).coprod (B ∘SL Q) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) z).1 =
+    (((A.coprod B ∘SL P.prodMap Q) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) z).1
+
+case hr.snd
+A B : ℂ →L[ℝ] ℂ × ℂ
+P Q : ℂ →L[ℝ] ℂ
+z : ℂ
+⊢ (((A ∘SL P).coprod (B ∘SL Q) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) z).2 =
+    (((A.coprod B ∘SL P.prodMap Q) ∘SL ContinuousLinearMap.inr ℝ ℂ ℂ) z).2
+'Poincare4D.ActualNativeWhitneyCapFingerSignedDoubles.det_complex_joint_coprod' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyCapFingerSignedDoubles.source_det_product_uniform_sign' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

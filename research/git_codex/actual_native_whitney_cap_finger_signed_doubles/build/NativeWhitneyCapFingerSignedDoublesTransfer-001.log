@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_signed_doubles/source/NativeWhitneyCapFingerSignedDoublesTransfer.lean:23:2: error: Type mismatch
+  ActualLocalPairTransversality.tangentTransport_apply_native h (A u)
+has type
+  (tangentTransport h) (A u) = A u
+but is expected to have type
+  ((have this := ↑(tangentTransport h) ∘SL A;
+          this)
+          u).ofLp
+      i✝ =
+    (A u).ofLp i✝
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_finger_signed_doubles/source/NativeWhitneyCapFingerSignedDoublesTransfer.lean:81:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := ↑(tangentTransport ⋯) ∘SL ?A;
+  this
+in the target expression
+  Disjoint (↑(mfderiv% g x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% g y)).range ∧
+    (↑(mfderiv% g x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% g y)).range = ⊤
+
+case inl
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : T2Space X
+inst✝ : IsManifold JFour ∞ X
+g f : ℂ → X
+K Pmove : Set ℂ
+newPairs : Set (ℂ × ℂ)
+a b : PartialDiffeomorph IPlane IPlane ℂ ℂ ∞
+B : PartialDiffeomorph 𝓘(ℝ, ℂ × ℂ) JFour (ℂ × ℂ) X ∞
+hClean : K ∩ g ⁻¹' B.target ⊆ a.source ∪ b.source
+hStart :
+  ∀ x ∈ a.source, startAxis (↑a.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (startAxis (↑a.toPartialEquiv x))
+hExit :
+  ∀ x ∈ b.source, exitAxis (↑b.toPartialEquiv x) ∈ B.source ∧ g x = ↑B.toPartialEquiv (exitAxis (↑b.toPartialEquiv x))
+hCompact : IsCompact Pmove
+hP : Pmove ⊆ a.source
+hFixed : EqOn f g Pmoveᶜ
+hPairs : selfPairs f K = selfPairs g K ∪ newPairs
+hNew :
+  ∀ (x y : ℂ),
+    (x, y) ∈ newPairs →
+      ∀ (h : f x = f y), IsCompl (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range
+hOld : NativeSelfTransverse g K
+x : ℂ
+hx : x ∈ K
+y : ℂ
+hy : y ∈ K
+hne : x ≠ y
+hf : f x = f y
+ho : (x, y) ∈ selfPairs g K
+hg : g x = g y
+hpx : x ∉ Pmove
+hpy : y ∉ Pmove
+hGerm : ∀ {z : ℂ}, z ∉ Pmove → f =ᶠ[𝓝 z] g
+hDeriv :
+  ∀ {z : ℂ},
+    z ∉ Pmove →
+      (have this := mfderiv% f z;
+        this) =
+        have this := mfderiv% g z;
+        this
+hs :
+  Disjoint (↑(mfderiv% g x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% g y)).range ∧
+    (↑(mfderiv% g x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% g y)).range = ⊤
+⊢ Disjoint (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range ∧
+    (↑(mfderiv% f x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range = ⊤
+'Poincare4D.ActualNativeWhitneyCapFingerSignedDoubles.nativeSelfTransverse_of_finger_ledger' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
