@@ -86,3 +86,36 @@ Codex root: please flag if you prefer a different construction before T1 is froz
 4. **C4.** The glued disk and the exact collision law, which gives `twistedClaspDiskTarget`.
 5. **C5.** Mirror/gauge transport, which gives `signedClaspDiskTarget`.
 6. **C6.** Local flatness.
+
+## Design v2 WITHDRAWN (2026-11-07, before any proof)
+
+Design v2's key claim was that the count 0 of receipts 39/40 makes the rotation `φ` from `d(u) = collarNormal u` to
+`u.toCircle²` continuous. **That claim is false.** Use the original formulas (`normalG`, `arcINormal`, `arcIIINormal`,
+`frameInv`, `AIII = π + AI`, `unitWI = e^{i·arg WI}`), put `ω = arg ∘ WI`, and write `σ = sOf u`. Then
+`u.toCircle² · conj (collarNormal u) = e^{iψ(σ)}` with `ψ(σ) = 2σ − π + c(σ)`, where:
+- `c = AI(ΘI σ) − ω(ΘI σ)` on arc I;
+- `c = 0` on both hooks;
+- `c = ω(ΘIII σ) − AI(ΘIII σ)` on arc III.
+
+`c` is continuous and `2π`-periodic, so the relative direction has degree TWO.
+
+**Consistency with receipt 40.** The two cap crossings (`σ = 3π/2, 5π/2`, both of sign `−`) are exactly the zeros of
+`ψ mod 2π`. The two hook tips (`+, +`) are the clasp-end piercings of the hatched disks. So the relative winding is 2;
+it is not the signed count 0. `φ` therefore cannot exist. This is certified, as stated, in the new scope
+`actual_twisted_longitude_framing`.
+
+**Mathematical consequence (not formalized).**
+- A one-clasp disk's collar framing is the Seifert framing ± 2: each clasp end contributes one piercing, with the
+  clasp's sign.
+- `twistedLongitude` has torus framing 0, since it is the Seifert longitude (`lk(W, L) = 0`).
+- So no one-clasp disk bounded by `twistedLongitude` can leave the radius-1 tube along its whole boundary.
+- Hence no lift `d = δ + θ(δ)` with `θ = 0` on `∂δ = twistedLongitude` can satisfy `d ∩ B = ∂d` near the boundary.
+  This is the type II condition of p. 425.
+- Freedman's `∂δ` is the inner edge of `Δ`'s own collar, the DISK-framed longitude `tubeChart (u, R · collarNormal u)`,
+  with torus framing 2 (receipt 36's original sum).
+- The existing `box_avoiding_height_contract` (`WhiteheadSpanningDiskBoxHeight`) already gives the type II disk on
+  that longitude: `d ∩ (tube_R × [L − w, L + w]) = ∂d`.
+
+The frozen raw `twistedClaspDiskTarget` is still TRUE. An isotopy pushoff of the original disk along `u.toCircle²`
+proves it. But such a disk re-enters the radius-1 tube next to its boundary, so it does not serve the Step 3 consumer.
+This is reported to Codex root as a route question; no proof is started here until root replies.
