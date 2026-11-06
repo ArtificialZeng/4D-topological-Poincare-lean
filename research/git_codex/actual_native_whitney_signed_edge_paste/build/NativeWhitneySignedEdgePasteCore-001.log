@@ -1,0 +1,193 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_signed_edge_paste/source/NativeWhitneySignedEdgePasteCore.lean:226:2: error: unsolved goals
+case refine_2.false
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+G₀ : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ false
+G₁ : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ true
+β : ℂ → X
+η σ₀ σm σ₁ : ℝ
+m : ℝ → VFour
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hσ₀ : σ₀ ≠ 0
+hσm : σm ≠ 0
+hσ₁ : σ₁ ≠ 0
+M : Set ℝ := Ioo (originalJetLower η) (originalJetUpper η)
+w : ℝ → VFour := fun t => σm • m t
+a : ℝ := signedEdgePasteStart η
+b : ℝ := signedEdgePasteFinish η
+hL : 0 < originalJetLower η
+hLa : originalJetLower η < a
+hAB : a < b
+hBP : b < originalPureLeftEnd η
+hBC : b < 1 - b
+hRB : originalPureRightStart η < 1 - b
+hRA : 1 - a < originalJetUpper η
+ha : 0 ≤ a
+hb : 0 ≤ b
+haOne : a ≤ 1
+hRight : 1 - b ≤ 1 - a
+hRightOne : 1 - a ≤ 1
+hCutWeight0 : signedEdgePasteWeight a b a = 0
+hCutWeight1 : signedEdgePasteWeight a b b = 1
+hCutRWeight0 : signedEdgePasteWeight a b (1 - (1 - a)) = 0
+hCutRWeight1 : signedEdgePasteWeight a b (1 - (1 - b)) = 1
+hLeftJ : Icc 0 b ⊆ originalPureEndpointBranch false η
+hRightJ : Icc (1 - b) 1 ⊆ originalPureEndpointBranch true η
+hCentralJ : Icc a (1 - a) ⊆ M
+hWeight : Continuous (signedEdgePasteWeight a b)
+hWeightR : Continuous fun t => signedEdgePasteWeight a b (1 - t)
+h00 : Icc 0 a ⊆ Icc 0 b
+h0L : Icc a b ⊆ Icc 0 b
+hML : Icc a b ⊆ Icc a (1 - a)
+hMM : Icc b (1 - b) ⊆ Icc a (1 - a)
+hMR : Icc (1 - b) (1 - a) ⊆ Icc a (1 - a)
+h1R : Icc (1 - b) (1 - a) ⊆ Icc (1 - b) 1
+h11 : Icc (1 - a) 1 ⊆ Icc (1 - b) 1
+hCover : Icc 0 a ∪ Icc a b ∪ Icc b (1 - b) ∪ Icc (1 - b) (1 - a) ∪ Icc (1 - a) 1 = Icc 0 1
+hCorner₀ : EndpointCornerDiskGerm G₀ β false η
+hCorner₁ : EndpointCornerDiskGerm G₁ β false η
+F : ℝ → ℂ :=
+  fun t =>
+    ActualCollarImmersionBridge.planeCoordinates.symm
+      (ActualNativeWhitneyLensSeamCoordinates.seamEdgeChart false (t, 0))
+B : (t : ℝ) → Submodule ℝ (TangentSpace JFour (β (F t))) := fun t => (↑(mfderiv% β (F t))).range
+c₀ : ℝ → VFour := fun t => σ₀ • signedEdgeCorner G₀ false t
+c₁ : ℝ → VFour := fun t => σ₁ • signedEdgeCorner G₁ false t
+hm : ContinuousOn (fun t => ⟨β (F t), m t⟩) M
+hmn : ∀ t ∈ M, (B t).mkQ (m t) ≠ 0
+hBlend₀ : ∀ t ∈ originalPureCornerOverlap false η, ∀ r ∈ Icc 0 1, (B t).mkQ (signedEdgeConvex r (c₀ t) (w t)) ≠ 0
+hBlend₁ : ∀ t ∈ originalPureCornerOverlap true η, ∀ r ∈ Icc 0 1, (B t).mkQ (signedEdgeConvex r (c₁ t) (w t)) ≠ 0
+v : ℝ → VFour := signedEdgePaste η c₀ w c₁
+p : ℝ → X := fun t => β (F t)
+f₀ : ℝ → VFour := fun t => signedEdgeConvex (signedEdgePasteWeight a b t) (c₀ t) (w t)
+f₁ : ℝ → VFour := fun t => signedEdgeConvex (signedEdgePasteWeight a b (1 - t)) (c₁ t) (w t)
+hFormula :
+  ∀ (t : ℝ),
+    v t = if t ≤ a then c₀ t else if t ≤ b then f₀ t else if t ≤ 1 - b then w t else if t ≤ 1 - a then f₁ t else c₁ t
+hEq₀ : EqOn v c₀ (Icc 0 a)
+hEqL : EqOn v f₀ (Icc a b)
+hEqM : EqOn v w (Icc b (1 - b))
+hEqR : EqOn v f₁ (Icc (1 - b) (1 - a))
+hEq₁ : EqOn v c₁ (Icc (1 - a) 1)
+hLeftC : ContinuousOn (fun t => ⟨p t, c₀ t⟩) (Icc 0 b)
+hRightC : ContinuousOn (fun t => ⟨p t, c₁ t⟩) (Icc (1 - b) 1)
+hMiddleC : ContinuousOn (fun t => ⟨p t, w t⟩) (Icc a (1 - a))
+hCL : ContinuousOn (fun t => ⟨p t, signedEdgeConvex (signedEdgePasteWeight a b t) (c₀ t) (w t)⟩) (Icc a b)
+hCR :
+  ContinuousOn (fun t => ⟨p t, signedEdgeConvex (signedEdgePasteWeight a b (1 - t)) (c₁ t) (w t)⟩) (Icc (1 - b) (1 - a))
+V : ℝ → TotalSpace (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) := fun t => ⟨p t, v t⟩
+hC₀ : ContinuousOn V (Icc 0 a)
+hCL' : ContinuousOn V (Icc a b)
+hCM : ContinuousOn V (Icc b (1 - b))
+hCR' : ContinuousOn V (Icc (1 - b) (1 - a))
+hC₁ : ContinuousOn V (Icc (1 - a) 1)
+hClosed : ContinuousOn V (Icc 0 1)
+⊢ σ₁ • ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G₁ (1 - 1, 0) =
+    σ₁ • ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G₁ (0, 0)
+
+case refine_2.true
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+G₀ : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ false
+G₁ : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ true
+β : ℂ → X
+η σ₀ σm σ₁ : ℝ
+m : ℝ → VFour
+hη : 0 < η
+hηmax : η ≤ 1 / 8
+hσ₀ : σ₀ ≠ 0
+hσm : σm ≠ 0
+hσ₁ : σ₁ ≠ 0
+M : Set ℝ := Ioo (originalJetLower η) (originalJetUpper η)
+w : ℝ → VFour := fun t => σm • m t
+a : ℝ := signedEdgePasteStart η
+b : ℝ := signedEdgePasteFinish η
+hL : 0 < originalJetLower η
+hLa : originalJetLower η < a
+hAB : a < b
+hBP : b < originalPureLeftEnd η
+hBC : b < 1 - b
+hRB : originalPureRightStart η < 1 - b
+hRA : 1 - a < originalJetUpper η
+ha : 0 ≤ a
+hb : 0 ≤ b
+haOne : a ≤ 1
+hRight : 1 - b ≤ 1 - a
+hRightOne : 1 - a ≤ 1
+hCutWeight0 : signedEdgePasteWeight a b a = 0
+hCutWeight1 : signedEdgePasteWeight a b b = 1
+hCutRWeight0 : signedEdgePasteWeight a b (1 - (1 - a)) = 0
+hCutRWeight1 : signedEdgePasteWeight a b (1 - (1 - b)) = 1
+hLeftJ : Icc 0 b ⊆ originalPureEndpointBranch false η
+hRightJ : Icc (1 - b) 1 ⊆ originalPureEndpointBranch true η
+hCentralJ : Icc a (1 - a) ⊆ M
+hWeight : Continuous (signedEdgePasteWeight a b)
+hWeightR : Continuous fun t => signedEdgePasteWeight a b (1 - t)
+h00 : Icc 0 a ⊆ Icc 0 b
+h0L : Icc a b ⊆ Icc 0 b
+hML : Icc a b ⊆ Icc a (1 - a)
+hMM : Icc b (1 - b) ⊆ Icc a (1 - a)
+hMR : Icc (1 - b) (1 - a) ⊆ Icc a (1 - a)
+h1R : Icc (1 - b) (1 - a) ⊆ Icc (1 - b) 1
+h11 : Icc (1 - a) 1 ⊆ Icc (1 - b) 1
+hCover : Icc 0 a ∪ Icc a b ∪ Icc b (1 - b) ∪ Icc (1 - b) (1 - a) ∪ Icc (1 - a) 1 = Icc 0 1
+hCorner₀ : EndpointCornerDiskGerm G₀ β true η
+hCorner₁ : EndpointCornerDiskGerm G₁ β true η
+F : ℝ → ℂ :=
+  fun t =>
+    ActualCollarImmersionBridge.planeCoordinates.symm (ActualNativeWhitneyLensSeamCoordinates.seamEdgeChart true (t, 0))
+B : (t : ℝ) → Submodule ℝ (TangentSpace JFour (β (F t))) := fun t => (↑(mfderiv% β (F t))).range
+c₀ : ℝ → VFour := fun t => σ₀ • signedEdgeCorner G₀ true t
+c₁ : ℝ → VFour := fun t => σ₁ • signedEdgeCorner G₁ true t
+hm : ContinuousOn (fun t => ⟨β (F t), m t⟩) M
+hmn : ∀ t ∈ M, (B t).mkQ (m t) ≠ 0
+hBlend₀ : ∀ t ∈ originalPureCornerOverlap false η, ∀ r ∈ Icc 0 1, (B t).mkQ (signedEdgeConvex r (c₀ t) (w t)) ≠ 0
+hBlend₁ : ∀ t ∈ originalPureCornerOverlap true η, ∀ r ∈ Icc 0 1, (B t).mkQ (signedEdgeConvex r (c₁ t) (w t)) ≠ 0
+v : ℝ → VFour := signedEdgePaste η c₀ w c₁
+p : ℝ → X := fun t => β (F t)
+f₀ : ℝ → VFour := fun t => signedEdgeConvex (signedEdgePasteWeight a b t) (c₀ t) (w t)
+f₁ : ℝ → VFour := fun t => signedEdgeConvex (signedEdgePasteWeight a b (1 - t)) (c₁ t) (w t)
+hFormula :
+  ∀ (t : ℝ),
+    v t = if t ≤ a then c₀ t else if t ≤ b then f₀ t else if t ≤ 1 - b then w t else if t ≤ 1 - a then f₁ t else c₁ t
+hEq₀ : EqOn v c₀ (Icc 0 a)
+hEqL : EqOn v f₀ (Icc a b)
+hEqM : EqOn v w (Icc b (1 - b))
+hEqR : EqOn v f₁ (Icc (1 - b) (1 - a))
+hEq₁ : EqOn v c₁ (Icc (1 - a) 1)
+hLeftC : ContinuousOn (fun t => ⟨p t, c₀ t⟩) (Icc 0 b)
+hRightC : ContinuousOn (fun t => ⟨p t, c₁ t⟩) (Icc (1 - b) 1)
+hMiddleC : ContinuousOn (fun t => ⟨p t, w t⟩) (Icc a (1 - a))
+hCL : ContinuousOn (fun t => ⟨p t, signedEdgeConvex (signedEdgePasteWeight a b t) (c₀ t) (w t)⟩) (Icc a b)
+hCR :
+  ContinuousOn (fun t => ⟨p t, signedEdgeConvex (signedEdgePasteWeight a b (1 - t)) (c₁ t) (w t)⟩) (Icc (1 - b) (1 - a))
+V : ℝ → TotalSpace (EuclideanSpace ℝ (Fin 4)) (TangentSpace JFour) := fun t => ⟨p t, v t⟩
+hC₀ : ContinuousOn V (Icc 0 a)
+hCL' : ContinuousOn V (Icc a b)
+hCM : ContinuousOn V (Icc b (1 - b))
+hCR' : ContinuousOn V (Icc (1 - b) (1 - a))
+hC₁ : ContinuousOn V (Icc (1 - a) 1)
+hClosed : ContinuousOn V (Icc 0 1)
+⊢ σ₁ • ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G₁ (0, 1 - 1) =
+    σ₁ • ActualNativeWhitneyOriginalCornerColumn.originalNativeCornerColumn G₁ (0, 0)
+'Poincare4D.ActualNativeWhitneySignedEdgePaste.nativeWhitneySignedEdgePasteTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
