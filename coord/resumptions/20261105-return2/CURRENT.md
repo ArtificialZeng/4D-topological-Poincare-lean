@@ -1,3 +1,21 @@
+# CURRENT compatible model chart complete; original physical tube actively compiling
+
+Observation 2026-11-06T17:14:58.944897+00:00. Full original theorem ACTIVE/UNPROVED.
+
+User-authorized direct main publication read back at ed6e41038040a2747c4df8fb4f0f473e30c8cf49; fixed completed source snapshot dcf121d57cd42c251d236e8cfcee97e3b409043c, 4 packets / 16 Lean sources (3 Codex / 13, 1 Claude / 3). Prior published history preserved. Current progress remains subjective62.16%; real20261025 score47.70%, same-weight subjective difference14.46pp, not an invariant mathematical measurement. Seven-day subjective confidence5%. Fresh-checkout whole build unverified. See docs/PROGRESS-20261107-CURRENT.md. Publication does not stop the original goal.
+
+Completed: endpoint residual C2e681af3d/I235e0e63d; sign normalization C93a504650/I7c1c08430; compatible-axis Cfd5232d00/I8270e4111, ALL41/std3/closure48478 and5zero modules. G matches both original nonlinear endpoint charts forward/inverse in true open boxes and gives a uniform closed embedded tube within the caller open set. This is NOT full Whitney-strip straightening. Claude S4d candidateaaca52ddf source54bb5b34a,3zero,ALL63/closure21037, original standard-side stdPath open charts and conditional levelProd input. All source-bound, no fresh independent recompile.
+
+Active CX-ACTUAL-NATIVE-WHITNEY-PIPING-COMPATIBLE-PHYSICAL-TUBE-20261107, exclusive codex-desk/research/git_codex/actual_native_whitney_piping_compatible_physical_tube, /root/native_pairs_gate. Raw def9f5dab/If35161b29 was officially frozen; actual ACK, source and compiler observed. Core001 had one concrete rewrite pattern error; Core002 repair underway. Do not claim completed until actual final receipts/gate, do not duplicate writer.
+
+Next exact geometric specification is codex-desk/research/git_codex/actual_native_whitney_piping_move_spec/REPORT.md (read-only completed, no proof). The actual cap sheet is moved while the SAME Whitney beta stays fixed. Need real whole-lens strip plus exit half-plane; naive model transport into parallel endpoint caps can create a collision circle. Original selected upper parameter membership must be carried from same-choice collar supplier, not inferred from cap image membership. Existing physical-arc cap/Q avoidance does not establish avoidance of every original S sheet.
+
+Claude twisted-clasp author remains active; root design-v2 reply in shared Git c6b73629e requires actual C1 full tube/capsule classification and exact C2 phase/lift; intersection count zero is not an established framing extension. Git author receipt of this reply is not yet confirmed.
+
+Next: Finish same-original physical tube producer and owned gate, then exact full Whitney source strip/exit half-plane and actual cap finger; carry original source membership and preserve full target scope. Do not treat axis tube as a whole-sheet straightening or arbitrary model finger transport. Preserve same original witnesses/parameters/frame, old checkpoints, all WIP/history, finite guards and counters. Engine disabled, old external queues held. Actual evidence observations/published-compatible-axis-20261106T171458Z.json.
+
+---
+
 # CURRENT actual arc tube, endpoint blocks and exact smooth frame germs
 
 Observation 2026-11-06T16:55:44.412118+00:00. Full original theorem ACTIVE/UNPROVED.
