@@ -1,0 +1,9 @@
+# Actual piping normal-frame endpoint germs
+
+Root author `/root`; task CX-ACTUAL-PIPING-SMOOTH-FRAME-GERMS-20261107, exact scope released after this handoff. Raw C595f4f774 / I2d98ba2ed precedes helper/Core. Official Lean 4.35, finite 240s/8GiB/8M guards retained.
+
+The frozen target is now proved without a successful global path/frame assumption. For two actual smooth nonsingular local 3×3 normal blocks of the same determinant sign at times 0 and 1, construct a globally smooth nonsingular matrix curve agreeing exactly with both original germs. Smooth clamps are identity near the endpoints and constant outside small windows. The genuine positive-frame path connects the two center matrices. The explicit product L(t) A0⁻¹ H(t) A1⁻¹ R(t) gives exact original germs and never crosses a singular matrix. The same arbitrary input B0/B1 and their local radii are retained.
+
+Final accepted Target001, Literal001, Clamp001, Core001, Audit003: all zero warnings, source/snapshot/object/log bound. ALL8/private0/generated1/actual closure46994; 4 actual required suppliers, 1 exact raw type and 1 complete inline literal; standard three axioms and safety gate PASS. Seven official calls, two failed audit-only adapter attempts preserved (literal name and implication-vs-iff shape); no guard hit. Positive path source is pinned C633f7ae633 / I2a85d64111 and verified through its existing binding. VERIFICATION sha256 2ff46c714b641bee79eb2e2d5757e8b9a44ff68f30fadec61e94997a9a62eabf.
+
+Consumer: actual endpoint sign-normalized transition normal matrices feed the active compatible-axis chart, together with the true supported nonlinear endpoint residuals. This finite-dimensional supplier does not complete that geometric chart or the original Whitney move/DET/Casson/Poincare. Author compilation/source binding; no independent semantic acceptance or recompilation claimed. Original theorem remains UNPROVED.
