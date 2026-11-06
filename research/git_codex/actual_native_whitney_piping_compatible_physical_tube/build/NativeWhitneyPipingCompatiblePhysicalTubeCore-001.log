@@ -1,0 +1,147 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_compatible_physical_tube/source/NativeWhitneyPipingCompatiblePhysicalTubeCore.lean:147:21: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑E₀.toPartialEquiv (arcToPipingCoordinates z) ∈ β '' ActualWholeWhitneyBoundarySection.complexLens
+in the target expression
+  (↑E₀.toPartialEquiv ∘ arcToPipingCoordinates) z ∈ β '' ActualWholeWhitneyBoundarySection.complexLens ↔
+    z.2 0 = 0 ∧ z.2 1 = 0
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β g : ℂ → X
+γ : ℝ → ℂ
+R : ℝ
+Q : Set X
+T : PartialDiffeomorph ArcModel JFour ArcParameters X ∞
+r : ℝ
+hQ : IsCompact Q
+ε₀ ε₁ : ℝ
+E₀ E₁ : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+hε₀ : 0 < ε₀
+hε₁ : 0 < ε₁
+hE₀ : E₀.source = ActualNativeWhitneyPipingUpperAdaptedChart.pipingEndpointBox 0 ε₀
+hE₁ : E₁.source = ActualNativeWhitneyPipingUpperAdaptedChart.pipingEndpointBox 1 ε₁
+hAxis₀ : ∀ t ∈ ball 0 ε₀, ↑E₀.toPartialEquiv (0, t, 0) = β (γ t)
+hAxis₁ : ∀ t ∈ ball 1 ε₁, ↑E₁.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₀ : pipingEndpointCapRead E₀ 0 (g '' closedBall 0 R)
+hCap₁ : pipingEndpointCapRead E₁ 1 (g '' closedBall 0 R)
+hDisk₀ : pipingEndpointDiskRead E₀ (β '' ActualWholeWhitneyBoundarySection.complexLens)
+flip : Bool
+E₁' : PartialDiffeomorph PipingModel JFour PipingParameters X ∞
+U₀ _U₁ U₁' : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+δ₀ _δ₁ δ₁' : ℝ
+a₀ _a₁ a₁' : ℝ → PipingNormal →L[ℝ] ℝ
+B₀ _B₁ B₁' : ℝ → PipingNormal →L[ℝ] PipingNormal
+hE₁'s : E₁'.source = E₁.source
+hE₁'t : E₁'.target = E₁.target
+hReflection : ∀ (q : PipingParameters), ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv ((pipingExtraSignChange flip) q)
+hInverseReflection : ∀ (x : X), ↑E₁'.symm.toPartialEquiv x = (pipingExtraSignChange flip) (↑E₁.symm.toPartialEquiv x)
+hCapSlice : ∀ (q : PipingParameters), q.2.1 = 1 → q.2.2 = 0 → ↑E₁'.toPartialEquiv q = ↑E₁.toPartialEquiv q
+_hAxis₁' : ∀ t ∈ ball 1 ε₁, ↑E₁'.toPartialEquiv (0, t, 0) = β (γ t)
+hCap₁' : pipingEndpointCapRead E₁' 1 (g '' closedBall 0 R)
+hDisk : pipingEndpointDiskRead E₀ (β '' ActualWholeWhitneyBoundarySection.complexLens)
+_hTransition₁ : pipingEndpointConcreteTransition T E₁ 1 ε₁ _δ₁ _U₁ _a₁ _B₁
+_hFlip : flip = true ↔ (pipingNormalMatrix (B₀ 0)).det * (pipingNormalMatrix (_B₁ 1)).det < 0
+_hNormalSign :
+  ∀ t ∈ ball 1 _δ₁ ∩ ball 1 δ₁',
+    have Jₙ := ↑(pipingNormalSignChange flip);
+    a₁' t = _a₁ t ∘SL Jₙ ∧
+      B₁' t = _B₁ t ∘SL Jₙ ∧
+        (pipingNormalMatrix (B₁' t)).det =
+          if flip = true then -(pipingNormalMatrix (_B₁ t)).det else (pipingNormalMatrix (_B₁ t)).det
+hDet : 0 < (pipingNormalMatrix (B₀ 0)).det * (pipingNormalMatrix (B₁' 1)).det
+hU₀ :
+  ∀ (z : ArcParameters), ↑U₀.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₀.toPartialEquiv (arcToPipingCoordinates z))
+hUi₀ :
+  ∀ (z : ArcParameters),
+    ↑U₀.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₀.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUs₀ : U₀.source = {z | arcToPipingCoordinates z ∈ E₀.source ∧ ↑E₀.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₀ : 0 < δ₀
+hδ₀ε : δ₀ < ε₀
+hRect₀ : ball 0 δ₀ ×ˢ ball 0 δ₀ ⊆ U₀.source
+hUAxis₀ : ∀ t ∈ ball 0 δ₀, ↑U₀.toPartialEquiv (t, 0) = (t, 0)
+hSmooth₀ : ContDiffOn ℝ ∞ (fun t => (a₀ t, B₀ t)) (ball 0 δ₀)
+_hJoint₀ : ContDiffOn ℝ ∞ (fun z => ((a₀ z.1) z.2, (B₀ z.1) z.2)) (ball 0 δ₀ ×ˢ univ)
+hBlock₀ :
+  ∀ t ∈ ball 0 δ₀,
+    (∃ L, ↑L = B₀ t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₀.toPartialEquiv (t, 0)) (s, w) = (s + (a₀ t) w, (B₀ t) w)
+hU₁' :
+  ∀ (z : ArcParameters), ↑U₁'.toPartialEquiv z = ↑T.symm.toPartialEquiv (↑E₁'.toPartialEquiv (arcToPipingCoordinates z))
+hUi₁' :
+  ∀ (z : ArcParameters),
+    ↑U₁'.symm.toPartialEquiv z = pipingToArcCoordinates (↑E₁'.symm.toPartialEquiv (↑T.toPartialEquiv z))
+hUs₁' :
+  U₁'.source = {z | arcToPipingCoordinates z ∈ E₁'.source ∧ ↑E₁'.toPartialEquiv (arcToPipingCoordinates z) ∈ T.target}
+hδ₁' : 0 < δ₁'
+hδ₁'ε : δ₁' < ε₁
+hRect₁' : ball 1 δ₁' ×ˢ ball 0 δ₁' ⊆ U₁'.source
+hUAxis₁' : ∀ t ∈ ball 1 δ₁', ↑U₁'.toPartialEquiv (t, 0) = (t, 0)
+hSmooth₁' : ContDiffOn ℝ ∞ (fun t => (a₁' t, B₁' t)) (ball 1 δ₁')
+_hJoint₁' : ContDiffOn ℝ ∞ (fun z => ((a₁' z.1) z.2, (B₁' z.1) z.2)) (ball 1 δ₁' ×ˢ univ)
+hBlock₁' :
+  ∀ t ∈ ball 1 δ₁',
+    (∃ L, ↑L = B₁' t) ∧
+      ∀ (s : ℝ) (w : PipingNormal), (mfderiv% ↑U₁'.toPartialEquiv (t, 0)) (s, w) = (s + (a₁' t) w, (B₁' t) w)
+hr : 0 < r
+_hTAxis : ∀ t ∈ Icc 0 1, ↑T.toPartialEquiv (t, 0) = (β ∘ γ) t
+hTGerm : ∀ t ∈ Icc 0 1, (fun s => ↑T.toPartialEquiv (s, 0)) =ᶠ[𝓝 t] β ∘ γ
+hTClosed : ∀ (q : ClosedArcTubeDomain r), (↑q.1, ↑q.2) ∈ T.source
+_hTEmbed : IsClosedEmbedding fun q => ↑T.toPartialEquiv (↑q.1, ↑q.2)
+hTClear : ∀ (q : ClosedArcTubeDomain r), ↑T.toPartialEquiv (↑q.1, ↑q.2) ∉ Q
+hTInterior : ∀ z ∈ T.source, JFour.IsInteriorPoint (↑T.toPartialEquiv z)
+W : Set ArcParameters := T.source ∩ ↑T.toPartialEquiv ⁻¹' Qᶜ
+hW : IsOpen W
+hWAxis : ∀ t ∈ Icc 0 1, (t, 0) ∈ W
+G : PartialDiffeomorph ArcModel ArcModel ArcParameters ArcParameters ∞
+ρ η : ℝ
+hρ : 0 < ρ
+hη : 0 < η
+hηρ : η ≤ ρ
+hηδ₀ : η < δ₀
+hηδ₁' : η < δ₁'
+hGTarget : G.target ⊆ W
+hGAxis : ∀ (t : ℝ), ↑G.toPartialEquiv (t, 0) = (t, 0)
+hGClosed : ∀ (q : ClosedArcTubeDomain ρ), (↑q.1, ↑q.2) ∈ G.source
+_hGEmbed : IsClosedEmbedding fun q => ↑G.toPartialEquiv (↑q.1, ↑q.2)
+hLow : ball 0 η ×ˢ ball 0 η ⊆ G.source ∩ U₀.source
+hHigh : ball 1 η ×ˢ ball 0 η ⊆ G.source ∩ U₁'.source
+hG₀ : EqOn (↑G.toPartialEquiv) (↑U₀.toPartialEquiv) (ball 0 η ×ˢ ball 0 η)
+hG₁' : EqOn (↑G.toPartialEquiv) (↑U₁'.toPartialEquiv) (ball 1 η ×ˢ ball 0 η)
+hGi₀ : EqOn (↑G.symm.toPartialEquiv) (↑U₀.symm.toPartialEquiv) (↑U₀.toPartialEquiv '' ball 0 η ×ˢ ball 0 η)
+hGi₁' : EqOn (↑G.symm.toPartialEquiv) (↑U₁'.symm.toPartialEquiv) (↑U₁'.toPartialEquiv '' ball 1 η ×ˢ ball 0 η)
+F : PartialDiffeomorph ArcModel JFour ArcParameters X ∞ := G.trans T
+hGT : G.target ⊆ T.source
+hFS : F.source = G.source
+hFT : F.target ⊆ T.target ∩ Qᶜ
+hFGerm : ∀ t ∈ Icc 0 1, (fun s => ↑F.toPartialEquiv (s, 0)) =ᶠ[𝓝 t] fun s => β (γ s)
+hFAxis : ∀ t ∈ Icc 0 1, ↑F.toPartialEquiv (t, 0) = β (γ t)
+hFClosed : ∀ (q : ClosedArcTubeDomain ρ), (↑q.1, ↑q.2) ∈ F.source
+hFEmbed : IsClosedEmbedding fun q => ↑F.toPartialEquiv (↑q.1, ↑q.2)
+hFRead : nativeWholeArcTubeRead (β ∘ γ) Q F ρ
+hFiGerm : ∀ t ∈ Icc 0 1, (fun s => ↑F.symm.toPartialEquiv (β (γ s))) =ᶠ[𝓝 t] fun s => (s, 0)
+hMap₀ : MapsTo arcToPipingCoordinates (ball 0 η ×ˢ ball 0 η) E₀.source
+hForward₀ : EqOn (↑(G.trans T).toPartialEquiv) (↑E₀.toPartialEquiv ∘ arcToPipingCoordinates) (ball 0 η ×ˢ ball 0 η)
+hBackward₀ :
+  EqOn (↑(G.trans T).symm.toPartialEquiv) (pipingToArcCoordinates ∘ ↑E₀.symm.toPartialEquiv)
+    (↑(G.trans T).toPartialEquiv '' ball 0 η ×ˢ ball 0 η)
+hMap₁ : MapsTo arcToPipingCoordinates (ball 1 η ×ˢ ball 0 η) E₁'.source
+hForward₁ : EqOn (↑(G.trans T).toPartialEquiv) (↑E₁'.toPartialEquiv ∘ arcToPipingCoordinates) (ball 1 η ×ˢ ball 0 η)
+hBackward₁ :
+  EqOn (↑(G.trans T).symm.toPartialEquiv) (pipingToArcCoordinates ∘ ↑E₁'.symm.toPartialEquiv)
+    (↑(G.trans T).toPartialEquiv '' ball 1 η ×ˢ ball 0 η)
+low : Set ArcParameters := ball 0 η ×ˢ ball 0 η
+high : Set ArcParameters := ball 1 η ×ˢ ball 0 η
+hFLow : low ⊆ F.source
+hFHigh : high ⊆ F.source
+hFCap₀ : ∀ z ∈ low, ↑F.toPartialEquiv z ∈ g '' closedBall 0 R ↔ z.1 = 0 ∧ z.2 2 = 0
+hFCap₁ : ∀ z ∈ high, ↑F.toPartialEquiv z ∈ g '' closedBall 0 R ↔ z.1 = 1 ∧ z.2 2 = 0
+z : ArcParameters
+hz : z ∈ low
+⊢ (↑E₀.toPartialEquiv ∘ arcToPipingCoordinates) z ∈ β '' ActualWholeWhitneyBoundarySection.complexLens ↔
+    z.2 0 = 0 ∧ z.2 1 = 0
+'Poincare4D.ActualNativeWhitneyPipingCompatiblePhysicalTube.nativeWhitneyPipingCompatiblePhysicalTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
