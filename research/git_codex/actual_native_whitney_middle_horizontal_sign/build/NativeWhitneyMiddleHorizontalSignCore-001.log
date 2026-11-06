@@ -1,0 +1,60 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_horizontal_sign/source/NativeWhitneyMiddleHorizontalSignCore.lean:24:45: error(lean.invalidField): Invalid field `fst`: The environment does not contain `Function.fst`, so it is not possible to project the field `fst` from an expression
+  hRead
+of type
+  ∀ x ∈ Ω, ContMDiffWithinAt IPlane TubeModel ∞ read Ω x
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_middle_horizontal_sign/source/NativeWhitneyMiddleHorizontalSignCore.lean:39:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(NormedSpace.fromTangentSpace (?m.760 ?m.761)).symm ∘SL
+    fderiv ?m.752 ?m.760 ?m.761 ∘SL ↑(NormedSpace.fromTangentSpace ?m.761)
+in the target expression
+  middleHorizontalDerivative Φ d z = fderiv ℝ F z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+W : Set ℂ
+U sheet : Set X
+ρ l u : ℝ
+d : ℂ → X
+γ : ℝ → ℂ
+A : ℝ → X
+hd : ContMDiff IPlane JFour ∞ d
+hRank : ∀ t ∈ Ioo l u, Injective ⇑(mfderiv% d (γ t))
+D : ℝ → ℂ →L[ℝ] ℂ := fun t => middleHorizontalDerivative Φ d (γ t)
+det : ℝ → ℝ := fun t => LinearMap.det ↑(D t)
+left✝⁶ : 0 < ρ
+left✝⁵ : IsOpen W
+left✝⁴ : Φ.source = W ×ˢ Metric.ball 0 ρ
+left✝³ : Φ.target ⊆ U
+left✝² : ∀ z ∈ Φ.source, ↑Φ.toPartialEquiv z ∈ sheet ↔ z.2 = 0
+hγ : ContDiffOn ℝ ∞ γ (Ioo l u)
+left✝¹ : InjOn γ (Ioo l u)
+left✝ : ∀ t ∈ Ioo l u, (fderiv ℝ γ t) 1 ≠ 0
+hData :
+  ∀ t ∈ Ioo l u,
+    γ t ∈ W ∧
+      ↑Φ.toPartialEquiv (γ t, 0) = A t ∧
+        ↑Φ.symm.toPartialEquiv (A t) = (γ t, 0) ∧
+          d (γ t) = A t ∧ ActualNativeWhitneyCornerTubeInwardJet.middleTubeOverlap sheet d W (γ t) Φ
+Ω : Set ℂ := d ⁻¹' Φ.target
+read : ℂ → ℂ × ℂ := ↑Φ.symm.toPartialEquiv ∘ d
+F : ℂ → ℂ := Prod.fst ∘ read
+hΩ : IsOpen Ω
+hΓΩ : MapsTo γ (Ioo l u) Ω
+hRead : ContMDiffOn IPlane TubeModel ∞ read Ω
+hSmooth : ContDiffOn ℝ ∞ F Ω
+t : ℝ
+ht : t ∈ Ioo l u
+z : ℂ := γ t
+hΦD : MDiffAt ↑Φ.symm.toPartialEquiv (d z)
+hdD : MDiffAt d z
+hReadD : MDiffAt read z
+hMf : mfderiv% F z = mfderiv% Prod.fst (read z) ∘SL mfderiv% read z
+hFst : mfderiv% Prod.fst (read z) = ContinuousLinearMap.fst ℝ ℂ ℂ
+⊢ middleHorizontalDerivative Φ d z = fderiv ℝ F z
+'Poincare4D.ActualNativeWhitneyMiddleHorizontalSign.nativeWhitneyMiddleHorizontalSignTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
