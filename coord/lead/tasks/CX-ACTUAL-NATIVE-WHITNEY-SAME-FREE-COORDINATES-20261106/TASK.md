@@ -1,0 +1,7 @@
+# Exact smooth quotient coordinates of the same free native Whitney thickening
+
+Owner `/root/review_full_whitney_thickenings`. Exclusive scope `/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_same_free_coordinates`.
+
+Use the actual open source room `Ω`, original immersion `d`, its smooth free sections `v`, and the same thickening `H` with exact zero section and vertical-jet quotient basis. Retain the literal complex-coordinate lens. Form the original `RegularRoom` and `roomCharts` without selecting a new free frame, and construct the smooth basis coordinates by applying the existing smooth quotient section theorem to the actual `v`. Supply the global canonical smooth ℝ-linear trivialization and its actual continuous compact-disk restriction. Prove chart values for arbitrary quotient vectors, inverse reads as the quotient of `mfderiv H (z,0) (0,w)`, and the literal compact-disk vertical read `w`. Keep the zero section of the same `H` on the lens. These are the exact free baseline coordinates for a later prescribed boundary-loop comparison, without any prescribed extension or zero winding claim.
+
+Compile Target and complete inline Literal under the inherited bounded official driver. Freeze both before Core. Then prove the exact target and gate owned/actual closure, standard three, safety, source pins and exact literal. Preserve every ordinary failed attempt. Host handles Git commits and integration after release.
