@@ -1,0 +1,3 @@
+# Same original Whitney pair through the actual native interior immersion
+
+From the original two thickened corners on S,g,R,E,i,j, call the actual pair collar producer once, then use the retained null circle and actual collar with the same original source arcs, endpoints, and both exact half reads. Preserve the original boundary circle, both charts and full corner equality, literal real interval and half-circle reads, the actual lens comparison and original continuous and interior fillings, all-time native interior relative homotopy, full-rank immersion and a smaller embedded open collar germ. No successful collar premise in the exact final target. Exclusive /root/retained_whitney_lens_filling. Raw then Core then std3 exact source audit, inherited bounded compiler.
