@@ -1,0 +1,62 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_transverse_ledger/source/NativeWhitneyCapTransverseLedgerCore.lean:39:11: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier (⇑planeCoordinates.toHomeomorph ⁻¹' lens)
+in the target expression
+  z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+hg : ContMDiff IPlane JFour ∞ g
+d : ℂ → X := ActualNativeWhitneyAddedClosedMixedCell.correctedMixedDisk C
+x : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m) → ℂ :=
+  fun q => ActualNativeWhitneyLowerTwistFit.lowerTwistFitSource C.δ ↑q
+s : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m) → DifferentialGeometry.Topology.CellBoundary 3
+h : ∀ (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)), S (s q) = d (x q)
+V : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m) → Set X
+P :
+  (q : ↑(ActualIntegerFrequencyTwistPatch.addedSource C.m)) →
+    ActualNativeWhitneyAddedClosedMixedCell.AddedClosedMixedCell C (↑q) (s q) ⋯ (V q)
+A O : Set ℂ
+cap : Set X := g '' closedBall 0 R
+Q : Set X := ⋃ q, mixedCell (P q).plumbing
+K : Set ℂ := complexLens \ A
+hA : IsOpen A
+hO : IsOpen O
+hKO : K ⊆ O
+hOI : closure O ⊆ interior complexLens
+hCap : ∀ z ∈ closure A ∩ interior complexLens, d z ∉ cap
+hQ : IsCompact Q
+hdQ : MapsTo d (closure O) Qᶜ
+hLens : IsCompact complexLens
+hFrontier : IsCompact (frontier complexLens)
+z : ℂ
+hz : z ∈ frontier complexLens
+y : ℂ
+hy : y ∈ complexLens
+hEq : d z = d y
+⊢ z ∈ ⇑planeCoordinates ⁻¹' frontier lens
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_transverse_ledger/source/NativeWhitneyCapTransverseLedgerCore.lean:84:21: error: Type mismatch: After simplification, term
+  hcell
+ has type
+  z ∈ β ⁻¹' mixedCell (P q).plumbing
+but is expected to have type
+  z ∈ ActualNativeWhitneyAddedClosedMixedCell.correctedMixedDisk C ⁻¹' mixedCell (P q).plumbing
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_transverse_ledger/source/NativeWhitneyCapTransverseLedgerCore.lean:86:21: error: Type mismatch: After simplification, term
+  hcell
+ has type
+  z ∈ ActualNativeWhitneyAddedClosedMixedCell.correctedMixedDisk C ⁻¹' mixedCell (P q).plumbing
+but is expected to have type
+  z ∈ β ⁻¹' mixedCell (P q).plumbing
+'Poincare4D.ActualNativeWhitneyCapTransverseLedger.nativeWhitneyCapTransverseLedgerTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
