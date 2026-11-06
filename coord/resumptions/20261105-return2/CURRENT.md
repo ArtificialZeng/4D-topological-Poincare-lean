@@ -1,3 +1,23 @@
+# CURRENT both actual Whitney corners thickened and middle-edge rooms complete; actual sheet tubes and original assembly active
+
+Observation 2026-11-06T04:41:40.130817+00:00.
+
+- Ce60797936 / I1b5661739 / V8d80b6ff, ALL12/std3/closure40384, 4 accepted zero-warning modules. Both original corner squares on unchanged e/Γ/Δ, actual lower and upper sign inputs, exact t↦1−t and negative endpoint velocities. Scoped independent source review PASS on math; no independent recompilation.
+- Cf665396d9 / I29e14bf00 / V40a478c3, ALL4/std3/closure35689, 4 accepted zero-warning modules. Each point of same original square has actual local ambient chart P/Ψ and exact zero-normal read in both directions.
+- C371d33c6c / I5113ca387 / V2ddcf94d, ALL9/std3/closure37234, 4 accepted zero-warning modules. Both actual square witnesses c/r/ε, same Γ/Δ/e and reversed second germs now carry actual local ambient thickenings. Full T/hT/w lift follows.
+- Cfd1e5c69b / I4d0b56bd5 / V22e0d189, ALL8/std3/closure27583, 4 accepted zero-warning modules. Two disjoint real open rooms avoid the entire opposing sheets and own self-images; full original source restrictions are closed embeddings.
+
+- CX-ACTUAL-NATIVE-WHITNEY-DISK-MIDDLE-TUBE-20261106 (/root), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove exact whole-disk incidence in a smaller actual tube on original trimmed Δ.
+- CX-ACTUAL-NATIVE-WHITNEY-SPHERE-MIDDLE-TUBE-20261106 (/root/actual_whitney_collar_route), NO_EXECUTION_OBSERVED. Actual native puncture + same middle arc + whole original sphere exclusion and tube.
+- CX-ORIGINAL-WHITNEY-THICKENED-FAMILY-20261106 (/root/original_full_corner_plan), LIVE_BOUNDED_LEAN (Lean PID 98772). Finish actual full T/hT/w lift of the same corners, exact literal and audit.
+- CX-ACTUAL-RETAINED-WHITNEY-LENS-FILLING-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 98652). Check zero-warning exact lens filling gate on same retained null circle and exact boundary read.
+
+Complete actual disk and sphere middle-edge tubes on unchanged arcs, including whole-source zero-section incidence, then build compatible inward ribbons and actual joins to both corner patches. Consume the same native lens filling only along this actual boundary. Do not substitute the older two-global-sphere-tube collar.
+
+Original theorem UNPROVED/ACTIVE. Prescribed framing and global Whitney collar, embedded disk/DET, infinite Casson/controlled shrinking, actual cancellation and SAME-W remain. Engine disabled, external queues held, old checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/whitney-thickened-corners-middle-rooms-20261106T044140Z.json.
+
+---
+
 # CURRENT full original signed Whitney boundary and actual local square COMPLETE; two-endpoint original assembly ACTIVE
 
 Observation 2026-11-06T04:02:51.233890+00:00. Full original signed corner family C3dfd60878/I6992a934e/Vb3308a61 retains original F/g/cap/d0/a, same repaired S-prime/H/V/E-prime and original L, original ±mu, same two arcs and null circle, with actual endpoint velocities. 11 math + 1 audit zero final warnings, ALL78/std3/closure105604,16 suppliers,5 exact targets,2 literals. An inherited module name collision was corrected by disambiguating byte-identical raw and rechecking dependent modules. Scoped independent source review passed.
