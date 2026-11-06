@@ -1,0 +1,105 @@
+import TypeIIRelevelLimitTarget
+import TypeIIRelevelLimitFullLiteralTarget
+import TypeIIRelevelStep
+import WhiteheadSpanningDiskReLevel
+
+noncomputable section
+
+set_option autoImplicit false
+
+namespace Poincare4D.ActualTypeIIRelevelStep
+
+open Set Metric Filter Topology
+open Poincare4D.FiniteBranchingPlumbingTower (LevelTree Vertex)
+open Poincare4D.BingShrinking.Whitehead
+open Poincare4D.ActualTypeIIDescendantTrace (Desc par descPiece eqDesc0)
+open DS045CantorGapIntervals (closedGap)
+open Poincare4D.BingShrinking.Whitehead.CantorExit (cantorExitLevels gapCentre gapHalfWidth)
+
+/-! ### Sequence -/
+
+/-- The full transition relation of the frozen relevel step, for consecutive states and a radius. -/
+def StepRel (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (e : List Bool) (j : ℕ) (θ : ℝ × ℝ → ℝ)
+    (b : Bool × Desc T D w j → ℝ) (ε : ℝ) (θ' : ℝ × ℝ → ℝ) (b' : Bool × Desc T D w (j + 1) → ℝ) (ε' r : ℝ) :
+    Prop :=
+  StageInv T D w e (j + 1) θ' b' ε' ∧ 0 < r ∧ ε' ≤ ε / 2 ∧
+  (∀ i : Bool × Desc T D w (j + 1), |b' i - b (i.1, par T D w j i.2)| < ε) ∧
+  (∀ i : Bool × Desc T D w (j + 1), (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+    thickening r (descPiece T D w (gapCentre e) (j + 1) i) ⊆
+      interior (descPiece T D w (gapCentre e) j (i.1, par T D w j i.2))) ∧
+  (∀ p, (∀ i : Bool × Desc T D w j, p ∉ interior (descPiece T D w (gapCentre e) j i)) → θ' p = θ p) ∧
+  (∀ p, (∀ i : Bool × Desc T D w (j + 1), (descPiece T D w (gapCentre e) (j + 1) i).Nonempty →
+    p ∉ thickening r (descPiece T D w (gapCentre e) (j + 1) i)) → θ' p = θ p) ∧
+  (∀ p, |θ' p - θ p| ≤ ε)
+
+/-- A stage: a height, values and scale with the invariant. -/
+structure State (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)) (e : List Bool) (j : ℕ) where
+  θ : ℝ × ℝ → ℝ
+  b : Bool × Desc T D w j → ℝ
+  ε : ℝ
+  inv : StageInv T D w e j θ b ε
+
+variable {T : LevelTree} {D : ℕ} {w : Vertex T (D + 1)} {e : List Bool}
+
+theorem step_exists {j : ℕ} (s : State T D w e j) :
+    ∃ q : (ℝ × ℝ → ℝ) × (Bool × Desc T D w (j + 1) → ℝ) × ℝ × ℝ,
+      StepRel T D w e j s.θ s.b s.ε q.1 q.2.1 q.2.2.1 q.2.2.2 := by
+  obtain ⟨θ', b', ε', r, h⟩ := relevelStep_holds T D w e j s.θ s.b s.ε s.inv
+  exact ⟨(θ', b', ε', r), h⟩
+
+/-- The ONE chosen step from a stage. -/
+def stepQ {j : ℕ} (s : State T D w e j) : (ℝ × ℝ → ℝ) × (Bool × Desc T D w (j + 1) → ℝ) × ℝ × ℝ :=
+  Classical.choose (step_exists s)
+
+theorem stepQ_spec {j : ℕ} (s : State T D w e j) :
+    StepRel T D w e j s.θ s.b s.ε (stepQ s).1 (stepQ s).2.1 (stepQ s).2.2.1 (stepQ s).2.2.2 :=
+  Classical.choose_spec (step_exists s)
+
+/-- The next stage, from the SAME chosen step. -/
+def next {j : ℕ} (s : State T D w e j) : State T D w e (j + 1) :=
+  ⟨(stepQ s).1, (stepQ s).2.1, (stepQ s).2.2.1, (stepQ_spec s).1⟩
+
+/-- The stages, by dependent recursion. -/
+def seqState (s0 : State T D w e 0) (j : ℕ) : State T D w e j :=
+  Nat.rec (motive := fun j => State T D w e j) s0 (fun _ s => next s) j
+
+/-- The radius of step `j`, from the SAME chosen step. -/
+def seqR (s0 : State T D w e 0) (j : ℕ) : ℝ := (stepQ (seqState s0 j)).2.2.2
+
+theorem seq_step (s0 : State T D w e 0) (j : ℕ) :
+    StepRel T D w e j (seqState s0 j).θ (seqState s0 j).b (seqState s0 j).ε (seqState s0 (j + 1)).θ
+      (seqState s0 (j + 1)).b (seqState s0 (j + 1)).ε (seqR s0 j) :=
+  stepQ_spec (seqState s0 j)
+
+/-! ### Analysis -/
+
+theorem seq_eps_pos (s0 : State T D w e 0) (j : ℕ) : 0 < (seqState s0 j).ε := (seqState s0 j).inv.2.2.2.1
+
+theorem seq_eps_geom (s0 : State T D w e 0) (j : ℕ) :
+    ∀ n : ℕ, (seqState s0 (n + j)).ε ≤ (seqState s0 j).ε * (1 / 2) ^ n := by
+  intro n
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    have h := (seq_step s0 (n + j)).2.2.1
+    have e1 : n + 1 + j = n + j + 1 := by ring
+    rw [e1, pow_succ]
+    calc (seqState s0 (n + j + 1)).ε ≤ (seqState s0 (n + j)).ε / 2 := h
+      _ ≤ (seqState s0 j).ε * (1 / 2) ^ n / 2 := by linarith
+      _ = (seqState s0 j).ε * ((1 / 2) ^ n * (1 / 2)) := by ring
+
+theorem seq_summable (s0 : State T D w e 0) : Summable fun j => (seqState s0 j).ε := by
+  refine Summable.of_nonneg_of_le (fun j => (seq_eps_pos s0 j).le) (fun j => ?_)
+    (summable_geometric_two.mul_left (seqState s0 0).ε)
+  have := seq_eps_geom s0 0 j
+  simpa using this
+
+theorem seq_tail (s0 : State T D w e 0) (j : ℕ) :
+    ∑' n : ℕ, (seqState s0 (n + j)).ε ≤ 2 * (seqState s0 j).ε := by
+  have hs : Summable fun n => (seqState s0 (n + j)).ε := (summable_nat_add_iff j).2 (seq_summable s0)
+  calc ∑' n : ℕ, (seqState s0 (n + j)).ε ≤ ∑' n : ℕ, (seqState s0 j).ε * (1 / 2) ^ n :=
+        hs.tsum_le_tsum (seq_eps_geom s0 j) (summable_geometric_two.mul_left _)
+    _ = (seqState s0 j).ε * 2 := by rw [tsum_mul_left, tsum_geometric_two]
+    _ = 2 * (seqState s0 j).ε := by ring
+
+end Poincare4D.ActualTypeIIRelevelStep
