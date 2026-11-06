@@ -1,0 +1,37 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP",
+  "owner": "claude",
+  "candidate_sha": "381875345",
+  "base_sha": "8868352b3",
+  "contract": {
+    "theorem_statement": "-- see source/TypeIIRelevelStepTarget.lean (StageInv, relevelStepTarget, relevelBaseTarget, relevelLiteralConsumerTarget) and source/TypeIIRelevelFullLiteralTarget.lean (relevelFullLiteralTarget); proofs relevelStep_holds, relevelBase_holds, relevelLiteralConsumer_holds, relevelFullLiteral_holds",
+    "mathematical_source": "Root d69830390 (raw review PASS 5c28da50a): the exact arbitrary-finite-depth relevel of the ORIGINAL descendant pieces (Freedman 1982 pp. 407-408 sub-induction). StageInv (continuous height constant on the depth-j pieces at Cantor exits, 8 eps separation, 4 eps gap margin below e.length + j + 3); step StageInv j -> StageInv (j+1) with eps' <= eps/2, child values within eps of the literal parent, empty-aware thickening inside parent interiors, height unchanged off parents and off thickenings, error <= eps (exists_relevel_finset, exists_exitLevels_near, common_margin at e.length+(j+1)+3); base from ONE firstHeightMargin tuple kept whole with StageInv 0 and 4 eps0 <= delta, kappa + 2 eps0 < W - w0; complete full literal (base + one step under the same tuple). Not claimed: recursive construction, summed budget, uniform limit, decay, shared-prefix coding, hairs, Lemma 8.1, Step 3, Casson, DET, Poincare.",
+    "dependencies": [
+      "CL-ACTUAL-TYPE-II-DESCENDANT-TRACE",
+      "CL-ACTUAL-TYPE-II-FIRST-HEIGHT"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_type_ii_descendant_relevel_step/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_relevel_step/source/TypeIIRelevelStepTarget.lean",
+        "sha256": "d81ca6f08063f7dc85884c9bddd6ab086cfdcb6c5509e237195d8ca920f0a43e"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_relevel_step/source/TypeIIRelevelFullLiteralTarget.lean",
+        "sha256": "0d7ad8911c3a15f87c2286d7caeebf8b9c927fe5cce14c46e845c0c59cee2950"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_relevel_step/source/TypeIIRelevelStep.lean",
+        "sha256": "b53b792fe968702ea63a32ec542dcff70c35bb19964ce6c74d4c57b1e3a31ebb"
+      },
+      {
+        "path": "research/git_claude/actual_type_ii_descendant_relevel_step/source/AuditTypeIIRelevelStep.lean",
+        "sha256": "0d80a5149f8f03a409fb689b545ade144fd279310a9bbcceddea365a667d2c50"
+      }
+    ]
+  }
+}

@@ -44,3 +44,34 @@ literal-parent value bound, the empty-aware thickening, the off-parent and off-t
 `|θ₂ − θ₁| ≤ ε₀`.
 
 The projected `relevelLiteralConsumerTarget` stays as an extra consumer. Core waits for root's check of these bytes.
+
+## Proof handoff (candidate `381875345`; envelope `coord/orchestrator/inbox/CL-ACTUAL-TYPE-II-DESCENDANT-RELEVEL-STEP.json`)
+
+All four frozen targets are proved with official Lean 4.35. Each receipt is exit 0 on the first attempt, with zero
+warnings, under one environment:
+- `relevelStep_holds`;
+- `relevelBase_holds`, from ONE `firstHeightMargin_holds` tuple kept whole;
+- `relevelLiteralConsumer_holds`;
+- `relevelFullLiteral_holds`, the base and one step under the SAME tuple.
+
+**The step, following root's DAG.**
+- Cantor exits near each literal parent value, taken at the children's natural codes. Same-parent values differ by
+  code, and different parents by the old `8 ε` separation.
+- `exists_relevel_finset` on the nonempty child pieces only, with the parent interiors as rooms.
+- The new scale `ε' = min (ε / 2) (min (σ / 8) (ρ / 4))`, with `common_margin` at the new cutoff
+  `e.length + (j + 1) + 3`, as root's watchpoint requires.
+
+**Audit.** 17 owned declarations pass std3, all four proofs have exactly the frozen types, the consumption pairs are
+checked, and both literal consumers pass. The closure has 87884 names and 1017 project modules. The axioms are only
+`propext`, `Classical.choice` and `Quot.sound`.
+
+**Core timing.** Core ran after the complete literal contract was frozen (`8868352b3`), which is what the review
+required before Core. Root's check of those amended bytes had not been observed yet. The bytes are unchanged since
+the freeze.
+
+**Next, as root named.**
+- recursive `θ_j` / `b_j` / `ε_j` on the SAME pieces, with tail budget at most `2 ε_j`;
+- the original box, clasp and boundary preserved;
+- the continuous uniform limit.
+
+Not claimed: Casson standardness, DET or Poincaré. The original theorem remains INCOMPLETE.
