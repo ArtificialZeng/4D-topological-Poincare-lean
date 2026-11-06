@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_lower_middle_smooth_germ/source/NativeWhitneyLowerMiddleSmoothGermCore.lean:76:59: error: unsolved goals
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+a : ℝ := signedEdgePasteStart D.η
+hRead : ∀ t ∈ Ioo D.l D.u, D.β (signedSpliceSource false t) = S (D.Γ t)
+hLower :
+  have v := fun t =>
+    (mfderiv% ↑D.ΦS.toPartialEquiv ((↑D.eS.toPartialEquiv ∘ D.Γ) t, 0))
+      (Complex.I * (fderiv ℝ (↑D.eS.toPartialEquiv ∘ D.Γ) t) 1, 0);
+  ∀ t ∈ Ioo D.l D.u,
+    ((fun s => D.β (signedSpliceSource false s)) =ᶠ[𝓝 t] fun s =>
+        ↑D.ΦS.toPartialEquiv ((↑D.eS.toPartialEquiv ∘ D.Γ) s, 0)) ∧
+      ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative D.β false v) t
+hA : D.η / 4 < a
+hSub : Icc a (1 - a) ⊆ Ioo D.l D.u
+t : ℝ
+⊢ (mfderiv% ↑D.ΦS.toPartialEquiv (↑D.eS.toPartialEquiv (D.Γ t), 0))
+      (Complex.I * deriv (↑D.eS.toPartialEquiv ∘ D.Γ) t, 0) =
+    (mfderiv% ↑D.ΦS.toPartialEquiv (↑D.eS.toPartialEquiv (D.Γ t), 0))
+      (Complex.I * deriv (↑D.eS.toPartialEquiv ∘ D.Γ) t, 0)
+'Poincare4D.ActualNativeWhitneyLowerMiddleSmoothGerm.nativeWhitneyLowerMiddleSmoothGermTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyLowerMiddleSmoothGerm.nativeWhitneyProtectedLowerMiddleSmoothGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
