@@ -1,0 +1,99 @@
+DesignOpenCharts.lean:38:14: error(lean.unknownIdentifier): Unknown identifier `«H».symm`
+DesignOpenCharts.lean:39:15: error(lean.unknownIdentifier): Unknown identifier `«H».symm`
+DesignOpenCharts.lean:46:23: error(lean.unknownIdentifier): Unknown identifier `«H».symm.continuous.comp`
+DesignOpenCharts.lean:48:24: error(lean.unknownIdentifier): Unknown identifier `«H».symm.continuous.comp`
+DesignOpenCharts.lean:40:16: error: unsolved goals
+u : ℂ → Circle
+hu : Continuous u
+θ : Real.Angle
+z : ℂ
+⊢ (sorry, z) = (θ, z)
+DesignOpenCharts.lean:43:17: error: unsolved goals
+u : ℂ → Circle
+hu : Continuous u
+θ : Real.Angle
+z : ℂ
+⊢ (sorry, z) = (θ, z)
+DesignOpenCharts.lean:42:15: warning: This simp argument is unused:
+  Homeomorph.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [inv_mul_cancel_left, Homeomorph.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:42:44: warning: This simp argument is unused:
+  inv_mul_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.apply_symm_apply, Homeomorph.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:42:65: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.apply_symm_apply, inv_mul_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:45:15: warning: This simp argument is unused:
+  Homeomorph.apply_symm_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [mul_inv_cancel_left, Homeomorph.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:45:44: warning: This simp argument is unused:
+  mul_inv_cancel_left
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.apply_symm_apply, Homeomorph.symm_apply_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:45:65: warning: This simp argument is unused:
+  Homeomorph.symm_apply_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Homeomorph.apply_symm_apply, mul_inv_cancel_left]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+DesignOpenCharts.lean:97:6: error(lean.unknownIdentifier): Unknown identifier `«H».continuous.comp`
+DesignOpenCharts.lean:99:7: error(lean.unknownIdentifier): Unknown identifier `«H».continuous.comp`
+DesignOpenCharts.lean:112:9: warning: Variable name `z` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _z
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+DesignOpenCharts.lean:127:77: error: Application type mismatch: The argument
+  Continuous.const_smul continuous_id ?m.39
+has type
+  Continuous[?m.34, ?m.34] (?m.39 • id)
+but is expected to have type
+  Continuous (HSMul.hSMul (FiniteKinkPorts.outerRadius 1 / 2))
+in the application
+  Continuous.comp (continuous_clampB (FiniteKinkPorts.outerRadius 1) outerRadius_one_pos)
+    (Continuous.const_smul continuous_id ?m.39)
+DesignOpenCharts.lean:141:90: error: don't know how to synthesize implicit argument `n`
+  @childC_ne (?m.15 sign childHomeo k)
+context:
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+⊢ ℕ
+DesignOpenCharts.lean:141:83: error: don't know how to synthesize implicit argument `n`
+  @childC (?m.15 sign childHomeo k)
+context:
+n : ℕ
+sign : Fin n → Bool
+k : Fin n
+⊢ ℕ
+DesignOpenCharts.lean:153:9: error: ambiguous term, use fully qualified name, possible interpretations [@ActualDesignDatum.childChart,
+ ActualSignedRamifiedDesignBridge.childChart]
+DesignOpenCharts.lean:210:39: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gaugeH]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit=1 run=003-DesignOpenCharts

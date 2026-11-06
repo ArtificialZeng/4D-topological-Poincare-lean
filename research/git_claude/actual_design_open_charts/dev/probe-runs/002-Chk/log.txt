@@ -1,0 +1,24 @@
+@Homeomorph.toOpenPartialHomeomorph : {X : Type u_1} →
+  {Y : Type u_2} → [inst : TopologicalSpace X] → [inst_1 : TopologicalSpace Y] → X ≃ₜ Y → OpenPartialHomeomorph X Y
+@Homeomorph.toOpenPartialHomeomorph_source : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : X ≃ₜ Y), e.toOpenPartialHomeomorph.source = Set.univ
+@Homeomorph.toOpenPartialHomeomorph_apply : ∀ {X : Type u_1} {Y : Type u_2} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] (e : X ≃ₜ Y), ↑e.toOpenPartialHomeomorph = ⇑e
+@OpenPartialHomeomorph.coe_trans : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (e : OpenPartialHomeomorph X Y)
+  (e' : OpenPartialHomeomorph Y Z), ↑(e.trans e') = ↑e' ∘ ↑e
+@OpenPartialHomeomorph.trans_source : ∀ {X : Type u_1} {Y : Type u_2} {Z : Type u_3} [inst : TopologicalSpace X]
+  [inst_1 : TopologicalSpace Y] [inst_2 : TopologicalSpace Z] (e : OpenPartialHomeomorph X Y)
+  (e' : OpenPartialHomeomorph Y Z), (e.trans e').source = e.source ∩ ↑e ⁻¹' e'.source
+AddCircle.homeomorphCircle'_apply : ∀ (θ : Real.Angle), AddCircle.homeomorphCircle' θ = θ.toCircle
+AddCircle.homeomorphCircle'_symm_apply : ∀ (x : Circle), AddCircle.homeomorphCircle'.symm x = ↑(↑x).arg
+Complex.arg_real_mul : ∀ (x : ℂ) {r : ℝ}, 0 < r → (↑r * x).arg = x.arg
+@BingShrinking.Whitehead.mem_tubeChart_source : ∀ {x : Real.Angle × ℂ},
+  ‖x.2‖ < BingShrinking.Whitehead.wtR → x ∈ BingShrinking.Whitehead.tubeChart.source
+@ActualBoundaryPsi.norm_tubeChart_le_half : ∀ {u : Real.Angle} {ζ : ℂ},
+  ‖ζ‖ ≤ 2 → ‖(↑BingShrinking.Whitehead.tubeChart (u, ζ)).2‖ ≤ 1 / 2
+Circle.coe_pow : ∀ (z : Circle) (n : ℕ), ↑(z ^ n) = ↑z ^ n
+Circle.coe_inv : ∀ (z : Circle), ↑z⁻¹ = (↑z)⁻¹
+@ActualDepthDesign.stdPattern_interior : ∀ {n : ℕ} (sign : Fin n → Bool) (k : Fin n)
+  (a : ActualSignedRamifiedDesignBridge.Parameters), ‖↑(ActualDepthDesign.stdPattern sign k a).2‖ < 2
+exit=0 run=002-Chk

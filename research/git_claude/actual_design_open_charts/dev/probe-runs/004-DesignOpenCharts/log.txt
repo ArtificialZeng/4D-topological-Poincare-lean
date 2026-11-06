@@ -1,0 +1,25 @@
+DesignOpenCharts.lean:103:45: error: Application type mismatch: The argument
+  Continuous.mul
+    (Continuous.comp continuous_subtype_val
+      (Continuous.inv (Continuous.pow (Continuous.comp (Homeomorph.continuous angleH) continuous_fst) 2)))
+    continuous_snd
+has type
+  Continuous (Subtype.val ∘ (⇑angleH ∘ Prod.fst ^ 2)⁻¹ * Prod.snd)
+but is expected to have type
+  Continuous fun p => ↑(angleH p.1 ^ 2)⁻¹ * p.2
+in the application
+  Continuous.prodMk continuous_fst
+    (Continuous.mul
+      (Continuous.comp continuous_subtype_val
+        (Continuous.inv (Continuous.pow (Continuous.comp (Homeomorph.continuous angleH) continuous_fst) 2)))
+      continuous_snd)
+DesignOpenCharts.lean:158:9: error: Tactic `unfold` failed to unfold `childChart` in
+  (childHomeo sign k) (toPair b) = toPair (ActualDesignDatum.childChart sign k b)
+DesignOpenCharts.lean:215:39: warning: This simp argument is unused:
+  h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [gaugeH]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+exit=1 run=004-DesignOpenCharts
