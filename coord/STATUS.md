@@ -4,7 +4,9 @@ Observation 2026-11-06T04:02:51.233890+00:00. Full original signed corner family
 
 Native mixed chart C471fa2fff/I2bc463854, whole-sheet restriction C9e53b4031/Ic0c555520, actual smooth injective local square C826a48eed/Ic2ca363b4. Each has 3 math + 1 audit zero final warnings and standard three; fixed native axes, exact whole-original-sheet iff, and literal local arc square with exact same-sheet intersections. Chart and isolation independent scoped source review passed. Square source binding and source integration passed.
 
-Root CX-ORIGINAL-SIGNED-PAIR-SQUARES-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_pair_squares. Actual raw/literal compiler started, LIVE_BOUNDED_LEAN. Finish/freeze both exact actual endpoint square raw/literal. Supply singleton native transversality from original signed coefficients, same original E-prime unique fibers and strict actual disk interior. Assemble both original arcs with literal reversed second germs, then actual corner thickening. Evidence coord/resumptions/20261105-return2/observations/original-signed-both-squares-start-20261106T040251Z.json.
+Root CX-ORIGINAL-SIGNED-PAIR-SQUARES-20261106 exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_signed_pair_squares. Both exact raw and literal compiled zero warnings/std3 and frozen C9790f4e5a/Ia70c0e7a8; Core next. Prove the frozen exact both-corner square target using actual signed transversality, whole-sheet isolation and same arc germs with literal second reversal; then add actual corner thickening. Evidence coord/resumptions/20261105-return2/observations/private-progress-published-20261106T040821Z.json.
+
+Private GitHub main fast-forwarded and independently ref-verified at 6227429432a9441cd032c6b690ff3c380b83a25c. Curated 49 Lean sources, audit manifest and 14-module progress report, standalone remote checkout build unverified.
 
 Original theorem UNPROVED/ACTIVE. Prescribed framing zero, embedded Whitney disk, DET, infinite Casson, actual cancellation and SAME-W remain. Engine disabled, legacy external queues held, old checkpoints unchanged.
 
