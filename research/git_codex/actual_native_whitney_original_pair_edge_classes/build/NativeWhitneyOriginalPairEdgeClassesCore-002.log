@@ -1,0 +1,76 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:170:48: error: unsolved goals
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+O : Set Plane
+side : Bool
+η δ ρ l u : ℝ
+W : Set ℂ
+U sheet : Set X
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+d : ℂ → X
+γ ν : ℝ → ℂ
+A : ℝ → X
+hβ : ContMDiff IPlane JFour ∞ β
+hO : IsOpen O
+hFront : frontier lens ⊆ O
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H O
+hη : 0 < η
+hδ : 0 < δ
+hMiddle : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u
+hHP : EqOn H (P ∘ seamEdgeChart side) (nativeEdgePatch side η δ)
+hJet : OriginalPairEdgeJetRead Φ sheet side H₀ H₁ P γ ν η δ
+hChart : nativeMiddleArcChartProperty Φ W U sheet ρ l u d γ A
+hP : EdgeRegularOn P A (η / 2) (1 - η / 2) δ
+hRank : ∀ t ∈ Ioo (originalJetLower η) (originalJetUpper η), Injective ⇑(mfderiv% d (γ t))
+hOuter : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo (η / 2) (1 - η / 2)
+t : ℝ
+ht : t ∈ Ioo (originalJetLower η) (originalJetUpper η)
+z : Plane := (t, 0)
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side
+B : Submodule ℝ VFour := (↑(mfderiv% β (F z))).range
+D : Plane →L[ℝ] VFour := mfderiv% P z
+L : Submodule ℝ VFour := (↑(mfderiv% d (γ t))).range
+N : VFour →L[ℝ] ℂ := ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (β (F z))
+v : VFour := (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)
+hGerm : β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] P
+hPoint : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) = P (t, 0)
+hTgt : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ Φ.target
+hSheet : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ sheet
+hRange :
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+    (↑(mfderiv% P (t, 0))).range
+hRead :
+  ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))) =
+    (γ t, 0)
+hJetβ :
+  ((fderiv ℝ
+          (fun q =>
+            ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) q)))
+          (t, 0))
+        (0, 1)).2 =
+    ν t
+hAxis : (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (t, 0))) ((mfderiv% P (t, 0)) (1, 0)) = 0
+hIn : (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (t, 0))) ((mfderiv% P (t, 0)) (0, 1)) = ν t
+hInter : (↑(mfderiv% P (t, 0))).range ⊓ (↑(mfderiv% d (γ t))).range = ℝ ∙ (mfderiv% P (t, 0)) (1, 0)
+hDim : Module.finrank ℝ ↥(Submodule.map (↑(mfderiv% P (t, 0))).range.mkQ (↑(mfderiv% d (γ t))).range) = 1
+hNv :
+  (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (t, 0)))
+      ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) =
+    Complex.I * ν t
+_hNonzero : Submodule.Quotient.mk ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) ≠ 0
+hDPoint : P z = d (γ t)
+hBase : β (F z) = d (γ t)
+⊢ ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P (t, 0)) =
+    ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P z)
+'Poincare4D.ActualNativeWhitneyOriginalPairEdgeClasses.nativeWhitneyOriginalPairCollarJetsWithArcDomainTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyOriginalPairEdgeClasses.nativeWhitneyOriginalPairEdgeClassesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

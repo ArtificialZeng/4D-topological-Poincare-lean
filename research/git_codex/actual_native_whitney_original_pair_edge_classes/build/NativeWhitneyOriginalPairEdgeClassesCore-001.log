@@ -1,0 +1,198 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:132:39: error(lean.unknownIdentifier): Unknown identifier `lens`
+
+Note: It is not possible to treat `lens` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:170:55: error(lean.unknownIdentifier): Unknown constant `ContinuousLinearMap.snd_apply`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:170:4: error: Type mismatch: After simplification, term
+  hOverlap.right.right.right.right.right w
+ has type
+  ((mfderiv% ↑Φ.symm.toPartialEquiv (d (γ t))) w).2 = 0 ↔ w ∈ (↑(mfderiv% d (γ t))).range
+but is expected to have type
+  (ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (β (F z))) w = 0 ↔ w ∈ L
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:173:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range
+in the target expression
+  B ⊓ L = ℝ ∙ D (1, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+O : Set Plane
+side : Bool
+η δ ρ l u : ℝ
+W : Set ℂ
+U sheet : Set X
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+d : ℂ → X
+γ ν : ℝ → ℂ
+A : ℝ → X
+hβ : ContMDiff IPlane JFour ∞ β
+hO : IsOpen O
+hFront : frontier sorry ⊆ O
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H O
+hη : 0 < η
+hδ : 0 < δ
+hMiddle : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u
+hHP : EqOn H (P ∘ seamEdgeChart side) (nativeEdgePatch side η δ)
+hJet : OriginalPairEdgeJetRead Φ sheet side H₀ H₁ P γ ν η δ
+hChart : nativeMiddleArcChartProperty Φ W U sheet ρ l u d γ A
+hP : EdgeRegularOn P A (η / 2) (1 - η / 2) δ
+hRank : ∀ t ∈ Ioo (originalJetLower η) (originalJetUpper η), Injective ⇑(mfderiv% d (γ t))
+hOuter : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo (η / 2) (1 - η / 2)
+t : ℝ
+ht : t ∈ Ioo (originalJetLower η) (originalJetUpper η)
+z : Plane := (t, 0)
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side
+B : Submodule ℝ (TangentSpace JFour (β (F z))) := (↑(mfderiv% β (F z))).range
+D : TangentSpace planeModel z →L[ℝ] TangentSpace JFour (P z) := mfderiv% P z
+L : Submodule ℝ (TangentSpace JFour (d (γ t))) := (↑(mfderiv% d (γ t))).range
+N : TangentSpace JFour (β (F z)) →L[ℝ] ℂ := ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (β (F z))
+v : TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0)) := (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)
+hGerm : β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] P
+hPoint : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) = P (t, 0)
+hTgt : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ Φ.target
+hSheet : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ sheet
+hRange :
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+    (↑(mfderiv% P (t, 0))).range
+hRead :
+  ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))) =
+    (γ t, 0)
+hJetβ :
+  ((fderiv ℝ
+          (fun q =>
+            ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) q)))
+          (t, 0))
+        (0, 1)).2 =
+    ν t
+hAxis : N ((mfderiv% P (t, 0)) (1, 0)) = 0
+hIn : N ((mfderiv% P (t, 0)) (0, 1)) = ν t
+hInter : (↑(mfderiv% P (t, 0))).range ⊓ (↑(mfderiv% d (γ t))).range = ℝ ∙ (mfderiv% P (t, 0)) (1, 0)
+hDim : Module.finrank ℝ ↥(Submodule.map (↑(mfderiv% P (t, 0))).range.mkQ (↑(mfderiv% d (γ t))).range) = 1
+hNv : N ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) = Complex.I * ν t
+_hNonzero : Submodule.Quotient.mk ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) ≠ 0
+hDPoint : P z = d (γ t)
+hBase : β (F z) = d (γ t)
+hN : N = ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P z)
+hKer : (↑N).ker = L
+⊢ B ⊓ L = ℝ ∙ D (1, 0)
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    L
+  has type
+    @Submodule ℝ (TangentSpace JFour (d (γ t))) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace JFour (d (γ t))).toAddCommMonoid (instModuleTangentSpace JFour (d (γ t)))
+  but is expected to have type
+    @Submodule ℝ (TangentSpace JFour (β (F z))) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace JFour (β (F z))).toAddCommMonoid (instModuleTangentSpace JFour (β (F z)))
+  in the application
+    B ⊓ L
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:173:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range
+in the target expression
+  Module.finrank ℝ ↥(Submodule.map B.mkQ L) = 1
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+β : ℂ → X
+H H₀ H₁ P : Plane → X
+O : Set Plane
+side : Bool
+η δ ρ l u : ℝ
+W : Set ℂ
+U sheet : Set X
+Φ : PartialDiffeomorph TubeModel JFour (ℂ × ℂ) X ∞
+d : ℂ → X
+γ ν : ℝ → ℂ
+A : ℝ → X
+hβ : ContMDiff IPlane JFour ∞ β
+hO : IsOpen O
+hFront : frontier sorry ⊆ O
+hβH : EqOn (β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm) H O
+hη : 0 < η
+hδ : 0 < δ
+hMiddle : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo l u
+hHP : EqOn H (P ∘ seamEdgeChart side) (nativeEdgePatch side η δ)
+hJet : OriginalPairEdgeJetRead Φ sheet side H₀ H₁ P γ ν η δ
+hChart : nativeMiddleArcChartProperty Φ W U sheet ρ l u d γ A
+hP : EdgeRegularOn P A (η / 2) (1 - η / 2) δ
+hRank : ∀ t ∈ Ioo (originalJetLower η) (originalJetUpper η), Injective ⇑(mfderiv% d (γ t))
+hOuter : Ioo (originalJetLower η) (originalJetUpper η) ⊆ Ioo (η / 2) (1 - η / 2)
+t : ℝ
+ht : t ∈ Ioo (originalJetLower η) (originalJetUpper η)
+z : Plane := (t, 0)
+F : Plane → ℂ := ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side
+B : Submodule ℝ (TangentSpace JFour (β (F z))) := (↑(mfderiv% β (F z))).range
+D : TangentSpace planeModel z →L[ℝ] TangentSpace JFour (P z) := mfderiv% P z
+L : Submodule ℝ (TangentSpace JFour (d (γ t))) := (↑(mfderiv% d (γ t))).range
+N : TangentSpace JFour (β (F z)) →L[ℝ] ℂ := ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (β (F z))
+v : TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0)) := (mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)
+hGerm : β ∘ ⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] P
+hPoint : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) = P (t, 0)
+hTgt : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ Φ.target
+hSheet : β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)) ∈ sheet
+hRange :
+  (↑(mfderiv% β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0)))).range =
+    (↑(mfderiv% P (t, 0))).range
+hRead :
+  ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) (t, 0))) =
+    (γ t, 0)
+hJetβ :
+  ((fderiv ℝ
+          (fun q =>
+            ↑Φ.symm.toPartialEquiv (β ((⇑ActualCollarImmersionBridge.planeCoordinates.symm ∘ seamEdgeChart side) q)))
+          (t, 0))
+        (0, 1)).2 =
+    ν t
+hAxis : N ((mfderiv% P (t, 0)) (1, 0)) = 0
+hIn : N ((mfderiv% P (t, 0)) (0, 1)) = ν t
+hInter : (↑(mfderiv% P (t, 0))).range ⊓ (↑(mfderiv% d (γ t))).range = ℝ ∙ (mfderiv% P (t, 0)) (1, 0)
+hDim : Module.finrank ℝ ↥(Submodule.map (↑(mfderiv% P (t, 0))).range.mkQ (↑(mfderiv% d (γ t))).range) = 1
+hNv : N ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) = Complex.I * ν t
+_hNonzero : Submodule.Quotient.mk ((mfderiv% ↑Φ.toPartialEquiv (γ t, 0)) (0, Complex.I * ν t)) ≠ 0
+hDPoint : P z = d (γ t)
+hBase : β (F z) = d (γ t)
+hN : N = ContinuousLinearMap.snd ℝ ℂ ℂ ∘SL mfderiv% ↑Φ.symm.toPartialEquiv (P z)
+hKer : (↑N).ker = L
+⊢ Module.finrank ℝ ↥(Submodule.map B.mkQ L) = 1
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    L
+  has type
+    @Submodule ℝ (TangentSpace JFour (d (γ t))) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace JFour (d (γ t))).toAddCommMonoid (instModuleTangentSpace JFour (d (γ t)))
+  but is expected to have type
+    @Submodule ℝ (TangentSpace JFour (β (F z))) Real.instRing.toSemiring
+      (instAddCommGroupTangentSpace JFour (β (F z))).toAddCommMonoid (instModuleTangentSpace JFour (β (F z)))
+  in the application
+    Submodule.map B.mkQ L
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:179:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0))) (TangentSpace JFour (β (F z))) ?m.730
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:180:14: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0))) (TangentSpace JFour (β (F z))) ?m.765
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:194:22: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  HSub (TangentSpace JFour (↑Φ.toPartialEquiv (γ t, 0))) (TangentSpace JFour (β (F z))) ?m.922
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_pair_edge_classes/source/NativeWhitneyOriginalPairEdgeClassesCore.lean:203:8: warning: declaration uses `sorry`
+'Poincare4D.ActualNativeWhitneyOriginalPairEdgeClasses.nativeWhitneyOriginalPairCollarJetsWithArcDomainTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyOriginalPairEdgeClasses.nativeWhitneyOriginalPairEdgeClassesTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
