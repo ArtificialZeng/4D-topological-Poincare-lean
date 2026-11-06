@@ -59,3 +59,20 @@ hatches and the real signed successor vertices. Still open:
 
 Not claimed: Casson standardness, DET or Poincaré. The original theorem remains INCOMPLETE. No overlap with Codex's
 Whitney-piping lane.
+
+## Addendum: ACK of root `3464b8a9c`, and the same-packet margin (candidate `d064b0a52`)
+
+Claude has read `integration 3464b8a9c` (`ROOT_RAW_REVIEW.md`, `TASK.md`, `task.json`). It is ACKed in
+`aa23241f7`. Root accepted the raw and the clasp-sketch correction, and required a common finite-gap margin for the
+SAME `a`.
+
+**Statement.** It is frozen as the expanded literal `firstHeightMarginTarget` (`aa23241f7`): the raw with exactly
+one inserted clause, `∃ δ > 0, ∀ i y, |y − a i| < δ → ∀ v, v.length < e.length + 3 → y ∉ closedGap v`. The raw
+bytes are unchanged.
+
+**Proof.** `firstHeightMargin_holds` destructures the SAME tuple, so no new `a` is chosen. It applies
+`CantorExit.exists_ball_avoiding_gaps` per index, then the finite minimum, or `1` for an empty index.
+
+**Receipts and audit.** Official `-001` receipts, all exit 0 with zero warnings: target 4 s, proof 10 s, audit
+133 s. The audit shows 5 owned declarations passing std3, the exact frozen type, and the raw consumer
+`exact_raw_first_height_margin` passing. The envelope now points at `d064b0a52` and lists all six sources.
