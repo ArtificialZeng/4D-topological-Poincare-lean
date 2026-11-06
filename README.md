@@ -1,6 +1,6 @@
 2026-11-07 最新成果和两周比较见[当前报告](docs/PROGRESS-20261107-CURRENT.md)。
 
-新增4组已验证成果、24份Lean源码：新增双点相反符号、紧支撑光滑法向同痕、原标记环面的实际受保护绕行，以及同一原始连续极限的带标记平坦盘。完整原定理未证明，全新检出完整构建尚未验证。见[本批清单](checkpoint/20261107-verified-signed-detour-limit-geometry/MANIFEST.json)。此前所有成果保留。
+新增原始相对透镜拼接5份已编译Lean源码：同一环境变形在整个原盘上完成相对粘合，支撑紧且在内部，保护全部指定原像和源芽。前一批双点相反符号、法向同痕、原环境绕行和Claude带标记平坦极限盘均保留。完整原定理未证明，全新检出完整构建尚未验证。见[新增清单](checkpoint/20261107-verified-relative-lens-detour/MANIFEST.json)。
 
 # Freedman 4D Topological Poincaré — private source checkpoint
 
