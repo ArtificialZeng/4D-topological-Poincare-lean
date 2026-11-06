@@ -1,0 +1,50 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_original_corner_column/source/NativeWhitneyOriginalCornerColumnCore.lean:57:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  mfderiv% (↑C.chart.toPartialEquiv ∘ ↑C.chart.symm.toPartialEquiv) (q p)
+in the target expression
+  (mfderiv% (↑C.chart.toPartialEquiv ∘ C.chart.toPartialEquiv.2) (q p)) (v p) =
+    (mfderiv% ↑C.chart.toPartialEquiv (C.chart.toPartialEquiv.2 (q p)))
+      ((mfderiv% C.chart.toPartialEquiv.2 (q p)) (v p))
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+rev : Bool
+C : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+α : ℝ → E2 := ActualNativeWhitneyOriginalPairCollar.originalPairCornerAlpha S Γ rev C.chart
+β : ℝ → E2 := ActualNativeWhitneyOriginalPairCollar.originalPairCornerBeta g Δ rev C.chart
+H : Plane → X := ActualNativeWhitneyOriginalPairCollar.originalPairCornerMap S g Γ Δ rev C.chart
+B : Set (ℝ × ℝ) := ball 0 C.radius ×ˢ ball 0 C.radius
+q : Plane → E2 × E2 := fun p => (β p.2, α p.1)
+v : Plane → E2 × E2 := fun p => (0, quarterTurn ((fderiv ℝ α p.1) 1))
+hB : IsOpen B
+hQTarget : ∀ p ∈ B, q p ∈ C.chart.target
+hQ : ContinuousOn q B
+hEval : Continuous fun D => D 1
+hVel : ContinuousOn (fun t => (fderiv ℝ α t) 1) (ball 0 C.radius)
+hV : ContinuousOn v B
+sec : Plane → TangentBundle CornerModel (E2 × E2) := fun p => ⟨q p, v p⟩
+hSec : ContinuousOn sec B
+p : ℝ × ℝ
+hp : p ∈ B
+D : TangentSpace planeModel p →L[ℝ] TangentSpace JFour (H p) := mfderiv% H p
+A : TangentSpace JFour (H p) →L[ℝ] TangentSpace CornerModel (↑C.chart.toPartialEquiv (H p)) :=
+  mfderiv% ↑C.chart.toPartialEquiv (H p)
+ht : q p ∈ C.chart.target
+hs : H p ∈ C.chart.source
+hInv : ↑C.chart.toPartialEquiv ∘ ↑C.chart.symm.toPartialEquiv =ᶠ[𝓝 (q p)] id
+hComp :
+  (mfderiv% (↑C.chart.toPartialEquiv ∘ C.chart.toPartialEquiv.2) (q p)) (v p) =
+    (mfderiv% ↑C.chart.toPartialEquiv (C.chart.toPartialEquiv.2 (q p)))
+      ((mfderiv% C.chart.toPartialEquiv.2 (q p)) (v p))
+⊢ A (originalNativeCornerColumn C p) = v p
+'Poincare4D.ActualNativeWhitneyOriginalCornerColumn.nativeWhitneyOriginalCornerColumnTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
