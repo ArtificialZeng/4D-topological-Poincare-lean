@@ -1,0 +1,5 @@
+# Exact lower ratio in the same Whitney normal quotient
+
+Exclusive root scope actual_native_whitney_lower_overlap_quotient. Real consumer is the whole prescribed nonzero boundary section. On every actual lower overlap, preserve β and the actual strip P, both original corner maps and their supplied jet and germ. Use MiddleSphereLift (same original Φ, P, ν), original corner sheet column and LowerCornerTransition. In the actual tube derivative, the same longitudinal disk vector reads (V,0), the middle vector (I*V,0), and the corner vector lies in the sphere tangent range and reads (b,0). Expand b/V into real and imaginary parts; the real component is the actual longitudinal disk tangent vector. The clean disk quotient removes exactly that summand and the surviving coefficient is the same nonzero signed coefficient from LowerOverlapCoefficient. Do not assume sign compatibility or a successful section.
+
+Compile and freeze Target and Literal before Core, with scoped source-bound safety/standard-three-axiom audit.
