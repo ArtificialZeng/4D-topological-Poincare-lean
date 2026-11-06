@@ -1,0 +1,56 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_protected_normal_axis_detour/source/NativeProtectedNormalAxisDetourLiteral.lean:31:86: error: unsolved goals
+⊢ (∀ (O U V : Set AxisSpace),
+      IsOpen O →
+        IsOpen U →
+          IsOpen V →
+            U ⊆ O →
+              V ⊆ O →
+                CleanArcRealization.axis '' Icc 0 1 ⊆ O →
+                  (∀ s ∈ Icc 0 1, CleanArcRealization.axis s ∉ V → CleanArcRealization.axis s ∈ U) →
+                    (∀ (ε : ℝ),
+                        0 < ε →
+                          ∃ n,
+                            ‖ManifoldArcRealization.arcSplitLinear.symm (0, n)‖ < ε ∧
+                              ∀ x ∈ O, (ManifoldArcRealization.arcSplitLinear x).2 = n → x ∈ V) →
+                      ∃ K Φ,
+                        IsCompact K ∧
+                          K ⊆ U ∧
+                            (ContDiff ℝ ∞ fun z => (Φ z.1) z.2) ∧
+                              (ContDiff ℝ ∞ fun z => (Φ z.1).symm z.2) ∧
+                                Φ 0 = Diffeomorph.refl 𝓘(ℝ, AxisSpace) AxisSpace ∞ ∧
+                                  ((∀ (x : ℝ), ∀ x_1 ∉ K, (Φ x) x_1 = x_1) ∧
+                                      ∀ (x : ℝ), ∀ x_1 ∉ K, (Φ x).symm x_1 = x_1) ∧
+                                    (∀ s ∈ Icc 0 1, (Φ 1) (CleanArcRealization.axis s) ∈ V) ∧
+                                      (∀ (t : ℝ) (x : AxisSpace),
+                                          (ManifoldArcRealization.arcSplitLinear ((Φ t) x)).1 =
+                                            (ManifoldArcRealization.arcSplitLinear x).1) ∧
+                                        (∀ (x : ℝ) ⦃x_1 : AxisSpace⦄, x_1 ∈ O → (Φ x) x_1 ∈ O) ∧
+                                          ∀ (x : ℝ) ⦃x_1 : AxisSpace⦄, x_1 ∈ O → (Φ x).symm x_1 ∈ O) =
+    ∀ (O U V : Set (ℂ × ℂ)),
+      IsOpen O →
+        IsOpen U →
+          IsOpen V →
+            U ⊆ O →
+              V ⊆ O →
+                (fun s => (↑s, 0)) '' Icc 0 1 ⊆ O →
+                  (∀ s ∈ Icc 0 1, (↑s, 0) ∉ V → (↑s, 0) ∈ U) →
+                    (∀ (ε : ℝ),
+                        0 < ε →
+                          ∃ n,
+                            ‖({ re := 0, im := n 0 }, { re := n 1, im := n 2 })‖ < ε ∧
+                              ∀ x ∈ O, ![x.1.im, x.2.re, x.2.im] = n → x ∈ V) →
+                      ∃ K Φ,
+                        IsCompact K ∧
+                          K ⊆ U ∧
+                            (ContDiff ℝ ∞ fun z => (Φ z.1) z.2) ∧
+                              (ContDiff ℝ ∞ fun z => (Φ z.1).symm z.2) ∧
+                                Φ 0 = Diffeomorph.refl 𝓘(ℝ, ℂ × ℂ) (ℂ × ℂ) ∞ ∧
+                                  ((∀ (x : ℝ), ∀ x_1 ∉ K, (Φ x) x_1 = x_1) ∧
+                                      ∀ (x : ℝ), ∀ x_1 ∉ K, (Φ x).symm x_1 = x_1) ∧
+                                    (∀ s ∈ Icc 0 1, (Φ 1) (↑s, 0) ∈ V) ∧
+                                      (∀ (t : ℝ) (x : ℂ × ℂ), ((Φ t) x).1.re = x.1.re) ∧
+                                        (∀ (x : ℝ), ∀ x_1 ∈ O, (Φ x) x_1 ∈ O) ∧ ∀ (x : ℝ), ∀ x_1 ∈ O, (Φ x).symm x_1 ∈ O
+'Poincare4D.ActualNativeProtectedNormalAxisDetour.nativeProtectedNormalAxisDetourTarget_eq_literal' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
