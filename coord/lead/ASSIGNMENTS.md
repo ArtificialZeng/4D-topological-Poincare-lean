@@ -1,3 +1,28 @@
+# CURRENT signed original Whitney overlaps and same-quotient representatives
+
+Observation 2026-11-06T10:44:08.008904+00:00.
+
+- Cc0064d764 / Iaa53895cd / V0904e404, ALL16/std3/closure37730, 4 final zero-warning modules. Sphere charts have actual outward signs and exact transition determinant product. Original author proof and audit preserved; root finished the administrative source binder after the inactive writer was interrupted.
+- Ce89e7c470 / I3ce3948bd / V83c9d2d9, ALL7/std3/closure40147, 4 final zero-warning modules. Both actual upper overlap coefficients have the literal corner gauge × tube gauge × horizontal determinant sign.
+- C3769db9a7 / Ic3dc427c1 / V90b146c3, ALL6/std3/closure39386, 4 final zero-warning modules. The actual lower coefficient is nonzero with sign equal to the reversal factor times the middle horizontal and both actual outward chart signs.
+- Cde16d8149 / Id3f114b28 / V8298841a, ALL13/std3/closure35417, 4 final zero-warning modules. The real coordinate test on the actual upper overlap kills the disk tangent plane and the original sheet tangent plane. Positively aligned blends remain transverse in the actual clean quotient.
+- C6a8bdd57c / I422b5b5c5 / V9f925154, ALL11/std3/closure37147, 4 final zero-warning modules. Match the outward marked sphere sign to the original positive frame and prove its constancy along the actual original closed corner segment.
+- C2ed01e740 / I9554873a5 / Vaac0a8a4, ALL7/std3/closure39767, 4 final zero-warning modules. The lower corner class in the same Whitney disk quotient is exactly the previously computed coefficient times the actual nonzero middle class.
+- Ccd6c3a8bb / Ie939b1d81 / Vbb11d303, ALL21/std3/closure56767, 4 final zero-warning modules. All four pure branches extend to the two true original endpoints with continuous and nonzero actual corner lifts in the same quotient.
+- Ce356f85cb / Ifc8f5966e / Vc535a19c, ALL14/std3/closure40647, 4 final zero-warning modules. Use the actual opposite original signed coefficients and the actual transition formulas to choose compatible corner and middle signs on the original pair.
+- C915b362f0 / I34f6e5c1e / Veff3b8b1, ALL4/std3/closure37878, 4 final zero-warning modules. Prove the three actual middle signs constant on the original common parameter interval.
+- Ca7a2ad925 / I69932b394 / V3dff7ff4, ALL9/std3/closure31535, 4 final zero-warning modules. Prove actual upper middle tangent and quotient section continuous at the same physical β base.
+
+- CX-ACTUAL-NATIVE-WHITNEY-SIGNED-EDGE-PASTE-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 84905). Paste actual pure corner and middle tangent lifts along one closed edge, with actual endpoint values and only true-overlap blends.
+- CX-ACTUAL-NATIVE-WHITNEY-LOWER-LIFT-CONTINUITY-20261106 (/root/review_full_whitney_thickenings), LIVE_BOUNDED_LEAN (Lean PID 84856). Consume verified lower middle geometry to obtain continuous literal β-based native and normal quotient lifts.
+- CX-ACTUAL-NATIVE-WHITNEY-SIGNED-FRONTIER-LOOP-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 84943). Paste two actual same-beta continuous signed edge lifts into one frontier section, then read it in the same free normal coordinates. If raw accepted and registry missing, bind and seal the exact existing registry before Core.
+
+Consume the verified original both-end sign choice Ifc8f5966e on one retained original signed pair. Use the exact same-disk lower quotient proportionality and upper transverse convex blend on the true overlap cut intervals, and the actual nonzero full pure endpoint branches and same-beta continuous middle lifts. Use signed edge paste twice with the very same two signed corner endpoint vectors and the shared middle sign from Ifc8f5966e. Combine the two actual edge sections using the verified lens frontier pasting API, then read and normalize in the same free normal coordinates. The next root contract is the original-geometry consumer of these two edge and one frontier suppliers, without assuming a successful boundary section. Evaluate the relative winding only after that assembly. Prescribed framing zero, embedded Whitney/DET, infinite Casson, actual handle cancellation, same-W proper product and the full original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-signed-boundary-coefficients-20261106T104408Z.json.
+
+---
+
 # CURRENT actual Whitney lower and upper overlap determinant transitions
 
 Observation 2026-11-06T09:52:47.886426+00:00.
