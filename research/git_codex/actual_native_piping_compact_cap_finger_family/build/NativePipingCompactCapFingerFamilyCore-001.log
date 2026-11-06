@@ -1,0 +1,36 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_compact_cap_finger_family/source/NativePipingCompactCapFingerFamilyCore.lean:51:4: error: Tactic `apply` failed: could not unify the conclusion of `@funext`
+  ?f = ?g
+with the goal
+  ↑e.target = ↑e.symm.source
+
+Note: The full type of `@funext` is
+  ∀ {α : Sort ?u.137} {β : α → Sort ?u.136} {f g : (x : α) → β x}, (∀ (x : α), f x = g x) → f = g
+
+case e'_1
+K : Set ℂ
+e : OpenPartialHomeomorph ℂ ℂ
+hK : e.source ⊆ K
+h0 : 0 ∈ e.target
+inv : ℂ → ↑K := fun z => if hz : z ∈ e.target then ⟨↑e.symm z, ⋯⟩ else ⟨↑e.symm 0, ⋯⟩
+hInv : ∀ z ∈ e.target, ↑(inv z) = ↑e.symm z
+hContinuous : Continuous (MapsTo.restrict (↑e.symm) e.symm.source K ⋯)
+⊢ ↑e.target = ↑e.symm.source
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_compact_cap_finger_family/source/NativePipingCompactCapFingerFamilyCore.lean:82:18: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_compact_cap_finger_family/source/NativePipingCompactCapFingerFamilyCore.lean:92:20: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_piping_compact_cap_finger_family/source/NativePipingCompactCapFingerFamilyCore.lean:125:22: error: Function expected at
+  PartialDiffeomorph.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ a ha
+but this term has type
+  IsLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (↑a.toPartialEquiv) x
+
+Note: Expected a function because this term is being applied to the argument
+  .isDiffImmersionAt
+'Poincare4D.ActualNativePipingCompactCapFingerFamily.nativePipingCompactCapFingerFamilyTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
