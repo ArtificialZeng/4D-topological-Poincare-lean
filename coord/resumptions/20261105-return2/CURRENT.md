@@ -1,3 +1,23 @@
+# CURRENT verified original Whitney normal signs snapshot pushed
+
+Observation 2026-11-06T09:33:02.446897+00:00.
+
+Direct GitHub main push read back at e1455e20bbde9b6bc6e1b08b39473af2d9943bc3. Snapshot has 16 author-compiled and source-bound packets and 67 Lean files. Same-weight engineering estimate 47.70% → 61.12%, +13.42 percentage points. Independent standalone rebuild remains unverified.
+
+- Cd7d8871d8 / I812a6091d / Vd76a8e27, ALL18/std3/closure38913, 4 final zero-warning modules. Actual lower corner transition computes the signed tangent quotient coefficient with literal endpoint time reversal.
+- C711a2ca70 / I2fa351460 / V74dc760d, ALL14/std3/closure56748, 4 final zero-warning modules. Exact original inverse coordinate derivatives at both noncentral overlap points, using original branch fibers.
+- Cec737c8e3 / I7a34bb205 / V0a363c8a, ALL8/std3/closure35535, 4 final zero-warning modules. The actual horizontal derivative is continuous and invertible on the original arc and its determinant has constant sign.
+
+- CX-ACTUAL-NATIVE-WHITNEY-UPPER-GAUGE-BLOCK-20261106 (/root/retained_whitney_lens_filling), ACTUAL_SOURCE_OR_RECEIPTS_NO_LIVE_LEAN_AT_OBSERVATION. Prove the actual upper transition block identity and ambient orientation sign. Core001 reported a missing local identifier hOverlap.
+- CX-ACTUAL-NATIVE-WHITNEY-UPPER-SIGN-TRANSPORT-20261106 (/root/actual_whitney_collar_route), LIVE_BOUNDED_LEAN (Lean PID 69135). Transport the actual two gauges and identify the true horizontal derivative at the upper overlaps.
+- CX-ACTUAL-NATIVE-WHITNEY-SPHERE-CHART-SIGN-20261106 (/root/review_full_whitney_thickenings), LIVE_BOUNDED_LEAN (Lean PID 69246). Prove outward orientation signs in actual sphere charts and sign of the actual transition.
+
+Use the same actual anchored pair on one clean disk. Supply the sphere-side horizontal transition factorization using the noncentral original inverse derivative columns and the literal sphere chart inverse cancellation. Combine both endpoint sign computations with the actual original opposite intersection coefficients. Interpolate the upper representatives modulo the true sheet tangent line, then assemble the actual prescribed boundary section and evaluate the relative winding. Prescribed framing zero, embedded Whitney/DET, infinite Casson standardness and control, actual handle cancellation, same-W proper product and original theorem remain unproved.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/verified-whitney-signs-published-20261106T093302Z.json.
+
+---
+
 # CURRENT actual original Whitney corner and overlap signs
 
 Observation 2026-11-06T09:13:12.571784+00:00.
