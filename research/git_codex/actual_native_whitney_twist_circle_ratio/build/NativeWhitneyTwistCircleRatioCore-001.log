@@ -1,0 +1,159 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:33:22: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:33:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:38:22: warning: Unused tactic linter: `<;>` should be replaced with `;` or be removed.
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:38:22: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:166:49: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ell 0
+in the target expression
+  (loopQuotient newLoop D.loop) z = ell ⟨0, ⋯⟩
+
+case pos
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+Ψ :
+  PartialDiffeomorph ActualNativeWhitneyLowerTwistChart.LowerTwistModel ManifoldRelativeImmersion.JFour
+    ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+r δ : ℝ
+V : Set X
+m : ℤ
+hTwist :
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β Ψ r V (range S)
+    (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) δ m
+hr : r ≤ 1 / 8
+β' : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β Ψ δ m
+v : (p : Frontier) → TangentSpace ManifoldRelativeImmersion.JFour (β' ↑(frontierBase p)) :=
+  fun p => (tangentSpaceCast ManifoldRelativeImmersion.JFour (D.β ↑(frontierBase p)) (β' ↑(frontierBase p))) (D.lift p)
+Q : Frontier → ActualNormalQuotientBundle.NormalTotal β' ActualWholeWhitneyBoundarySection.complexLens :=
+  fun p => ⟨frontierBase p, Submodule.Quotient.mk (v p)⟩
+B' : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData β' ⋯ ActualWholeWhitneyBoundarySection.complexLens
+hMatch :
+  ∀ (z : ↑ActualWholeWhitneyBoundarySection.complexLens),
+    ↑z ∉ lowerTwistRelativePatchInterior δ →
+      ∀ (w : TangentSpace ManifoldRelativeImmersion.JFour (D.β ↑z)),
+        (↑(diskTrivialization D.B) ⟨z, Submodule.Quotient.mk w⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z, Submodule.Quotient.mk ((tangentSpaceCast ManifoldRelativeImmersion.JFour (D.β ↑z) (β' ↑z)) w)⟩).2
+hQ : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology β' ActualWholeWhitneyBoundarySection.complexLens] Q
+hNZ : ∀ (p : Frontier), Submodule.Quotient.mk (v p) ≠ 0
+hδ : 0 < δ
+hδr : δ ≤ 1 / 8
+κ : ↑I → ↑I := fun u => ⟨lowerTwistCircleFitTime δ ↑u, ⋯⟩
+hκ : Continuous κ
+hLower : Continuous lowerFrontier
+hEdge : Continuous (lowerFrontier ∘ κ)
+τ : Bundle.Trivialization ℂ Bundle.TotalSpace.proj := diskTrivialization B'
+hτ : τ.baseSet = univ
+x✝ : Bundle.Trivialization.IsLinear ℝ τ := diskTrivialization_linear B'
+hRead✝ : Continuous fun p => (↑τ (Q p)).2
+c' : C(Frontier, Punctured) := { toFun := fun p => ⟨(↑τ (Q p)).2, ⋯⟩, continuous_toFun := ⋯ }
+f : C(Circle, Frontier) := { toFun := circleFrontier D.χ ⋯, continuous_toFun := ⋯ }
+newLoop : C(Circle, Punctured) := c'.comp f
+ell : C(↑I, Punctured) :=
+  { toFun := fun u => ⟨↑(c' (lowerFrontier (κ u))) / ↑(D.c (lowerFrontier (κ u))), ⋯⟩, continuous_toFun := ⋯ }
+hAgree : ∀ (p : Frontier), ↑(frontierBase p) ∉ lowerTwistRelativePatchInterior δ → ↑(c' p) = ↑(D.c p)
+hCircleOutside :
+  ∀ (z : Circle),
+    ↑(frontierBase (circleFrontier D.χ ⋯ z)) ∉ lowerTwistRelativePatchInterior δ →
+      (loopQuotient newLoop D.loop) z = oneP
+hEllOutside : ∀ (u : ↑I), ↑(frontierBase (lowerFrontier (κ u))) ∉ lowerTwistRelativePatchInterior δ → ell u = oneP
+h₀ : ell 0 = oneP
+h₁ : ell 1 = oneP
+z : Circle
+hz : 0 ≤ (↑z).im
+x : ℝ := unfittedTime δ ↑(circleTime z)
+hRead : circleFrontier D.χ ⋯ z = lowerFrontier (circleTime z)
+hx0 : x ≤ 0
+⊢ (loopQuotient newLoop D.loop) z = ell ⟨0, ⋯⟩
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_twist_circle_ratio/source/NativeWhitneyTwistCircleRatioCore.lean:171:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ell 1
+in the target expression
+  (loopQuotient newLoop D.loop) z = ell ⟨1, ⋯⟩
+
+case pos
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold ManifoldRelativeImmersion.JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ ActualExpandedSphereResidualLedger.expandedSphereHits S g R
+i j : ι
+D : ActualNativeWhitneySignedBoundaryProtectedRoom.ProtectedOriginalSignedBoundaryData S g R E i j
+Ψ :
+  PartialDiffeomorph ActualNativeWhitneyLowerTwistChart.LowerTwistModel ManifoldRelativeImmersion.JFour
+    ActualNativeWhitneyLowerTwistChart.LowerTwistSource X ∞
+r δ : ℝ
+V : Set X
+m : ℤ
+hTwist :
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β Ψ r V (range S)
+    (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) δ m
+hr : r ≤ 1 / 8
+β' : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β Ψ δ m
+v : (p : Frontier) → TangentSpace ManifoldRelativeImmersion.JFour (β' ↑(frontierBase p)) :=
+  fun p => (tangentSpaceCast ManifoldRelativeImmersion.JFour (D.β ↑(frontierBase p)) (β' ↑(frontierBase p))) (D.lift p)
+Q : Frontier → ActualNormalQuotientBundle.NormalTotal β' ActualWholeWhitneyBoundarySection.complexLens :=
+  fun p => ⟨frontierBase p, Submodule.Quotient.mk (v p)⟩
+B' : ActualSmoothNormalTrivialization.SmoothNormalCoordinateData β' ⋯ ActualWholeWhitneyBoundarySection.complexLens
+hMatch :
+  ∀ (z : ↑ActualWholeWhitneyBoundarySection.complexLens),
+    ↑z ∉ lowerTwistRelativePatchInterior δ →
+      ∀ (w : TangentSpace ManifoldRelativeImmersion.JFour (D.β ↑z)),
+        (↑(diskTrivialization D.B) ⟨z, Submodule.Quotient.mk w⟩).2 =
+          (↑(diskTrivialization B')
+              ⟨z, Submodule.Quotient.mk ((tangentSpaceCast ManifoldRelativeImmersion.JFour (D.β ↑z) (β' ↑z)) w)⟩).2
+hQ : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology β' ActualWholeWhitneyBoundarySection.complexLens] Q
+hNZ : ∀ (p : Frontier), Submodule.Quotient.mk (v p) ≠ 0
+hδ : 0 < δ
+hδr : δ ≤ 1 / 8
+κ : ↑I → ↑I := fun u => ⟨lowerTwistCircleFitTime δ ↑u, ⋯⟩
+hκ : Continuous κ
+hLower : Continuous lowerFrontier
+hEdge : Continuous (lowerFrontier ∘ κ)
+τ : Bundle.Trivialization ℂ Bundle.TotalSpace.proj := diskTrivialization B'
+hτ : τ.baseSet = univ
+x✝ : Bundle.Trivialization.IsLinear ℝ τ := diskTrivialization_linear B'
+hRead✝ : Continuous fun p => (↑τ (Q p)).2
+c' : C(Frontier, Punctured) := { toFun := fun p => ⟨(↑τ (Q p)).2, ⋯⟩, continuous_toFun := ⋯ }
+f : C(Circle, Frontier) := { toFun := circleFrontier D.χ ⋯, continuous_toFun := ⋯ }
+newLoop : C(Circle, Punctured) := c'.comp f
+ell : C(↑I, Punctured) :=
+  { toFun := fun u => ⟨↑(c' (lowerFrontier (κ u))) / ↑(D.c (lowerFrontier (κ u))), ⋯⟩, continuous_toFun := ⋯ }
+hAgree : ∀ (p : Frontier), ↑(frontierBase p) ∉ lowerTwistRelativePatchInterior δ → ↑(c' p) = ↑(D.c p)
+hCircleOutside :
+  ∀ (z : Circle),
+    ↑(frontierBase (circleFrontier D.χ ⋯ z)) ∉ lowerTwistRelativePatchInterior δ →
+      (loopQuotient newLoop D.loop) z = oneP
+hEllOutside : ∀ (u : ↑I), ↑(frontierBase (lowerFrontier (κ u))) ∉ lowerTwistRelativePatchInterior δ → ell u = oneP
+h₀ : ell 0 = oneP
+h₁ : ell 1 = oneP
+z : Circle
+hz : 0 ≤ (↑z).im
+x : ℝ := unfittedTime δ ↑(circleTime z)
+hRead : circleFrontier D.χ ⋯ z = lowerFrontier (circleTime z)
+hx0 : ¬x ≤ 0
+hx1 : 1 ≤ x
+⊢ (loopQuotient newLoop D.loop) z = ell ⟨1, ⋯⟩
+'Poincare4D.ActualNativeWhitneyTwistCircleRatio.nativeWhitneyTwistCircleRatioTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
