@@ -1,3 +1,26 @@
+# CURRENT actual corrected Whitney native tube and compact frontier embedding
+
+Observation 2026-11-06T13:55:59.929836+00:00.
+
+Use the same corrected Whitney disk. The native tube uses the exact previously selected smooth normal coordinates; the compact frontier is embedded with an ambient open separator. Added-hit transversality and the smooth relative splice are scoped to their explicit inputs.
+
+- Cd23d7e7d5 / I0ab34e15c / V4d69bba6, ALL31/std3/closure49907, 4 final zero-warning modules. Actual smooth local-diffeomorphism tube of the same corrected immersion from its already chosen smooth coordinates, with exact full vertical derivative and original normal-coordinate read.
+- Ce9d914724 / I30b751f5f / V47100b3f, ALL5/std3/closure36401, 4 final zero-warning modules. Same corrected frontier embeds on a source neighborhood and its compact closure, with a physical open separator from the remaining original lens image.
+- Cead798507 / Ica0a3b7fe / Vd47c85ff, ALL11/std3/closure37557, 6 final zero-warning modules. Actual fitted added crossings have injective physical labels, unique original sphere sources and complementary derivative ranges in the same chart, using its exact sphere read.
+- C24f398b80 / I17c2682c5 / V5146388c, ALL32/std3/closure37781, 5 final zero-warning modules. The two literal affine edges admit a flat-weight native splice and a jointly continuous nonzero quotient homotopy fixing pure regions, with actual branch smoothness and exact old blend conditions explicit.
+- C068a427f0 / I065967275 / Vac2e77ad, ALL33/std3/closure50296, 5 final zero-warning modules. Reparametrize the actual native tube over the compact lens by its full continuous prescribed frame, with relative local embeddings and exact actual fiber derivative.
+- C030e889eb / Ia5d2b7cfb / V70fe7927, ALL4/std3/closure21204, 4 final zero-warning modules. Restrict the same native tube to an actual embedded open product about the original frontier and a closed product separated from the corrected disk exterior.
+- C39897e56a / I6c7f1fc8f / V119b9bb2, ALL13/std3/closure61456, 4 final zero-warning modules. Retain the sphere plane read at the actual chosen twist chart and obtain the added transverse-hit geometry on the same corrected disk directly from original matched-pair inputs.
+- Cba8f3c16b / I08547aacf / V93db005d, ALL17/std3/closure60027, 5 final zero-warning modules. Retain the actual four same-choice all-weight overlap certificates through the original protected boundary producer. Native branch smooth germs are a separate issue.
+
+- CX-ACTUAL-NATIVE-WHITNEY-LOWER-MIDDLE-SMOOTH-GERM-20261106 (/root/retained_whitney_lens_filling), LIVE_BOUNDED_LEAN (Lean PID 29757). Use the retained actual lower tube and exact middle-time base germ to prove smoothness of the original lower branch on its exact splice interval.
+
+Keep the SAME corrected Whitney immersion and the literal original frontier. Use its verified same-coordinate actual smooth tube and embedded compact-frontier neighborhood. Use the actual fiber-reparametrized prescribed tube with exact first column on the frontier, and the embedded restriction of the same smooth native tube. The original matched-pair supplier now retains the literal sphere chart and its verified added-hit transversality. Transport the complementary chart ranges to the physical native derivatives and derive unique full-source fibers. Obtain the actual centered original sphere branch and use the isolated-mixed-plumbing supplier with compact exterior control. Use the verified all-four blend certificates and prove the original pure branch smooth germs for a compatible smooth marked representative. The mixed intersection cleanup, embedded Whitney disks and DET, infinite Casson standardness and controlled shrinking, actual handle cancellation, proper same-W product and original theorem remain open in Lean.
+
+Original theorem UNPROVED/ACTIVE. Engine disabled, legacy external queues held and historical checkpoints unchanged. Evidence coord/resumptions/20261105-return2/observations/actual-whitney-corrected-tubes-20261106T135559Z.json.
+
+---
+
 # CURRENT actual prescribed Whitney winding correction published
 
 Observation 2026-11-06T13:09:54.984020+00:00.
