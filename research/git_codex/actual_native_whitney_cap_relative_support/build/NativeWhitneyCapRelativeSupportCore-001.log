@@ -1,0 +1,81 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:123:79: warning: `if_false` has been deprecated: Use `ite_false` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵f̵a̵l̵s̵e̵i̲t̲e̲_̲f̲a̲l̲s̲e̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:123:6: error: Type mismatch: After simplification, term
+  original_edge_cap_avoidance D h₀ h₁ false t
+ has type
+  ∀ᶠ (z : Plane) in 𝓝 (if false = true then upper ↑t else WholeWhitneyCollar.diam ↑t),
+    z ∈ interior lens → D.β (planeCoordinates.symm z) ∉ g '' closedBall 0 R
+but is expected to have type
+  good ∈ 𝓝 ↑(lensDiam t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:126:78: warning: `if_true` has been deprecated: Use `ite_true` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵t̵r̵u̵e̵i̲t̲e̲_̲t̲r̲u̲e̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:126:6: error: Type mismatch: After simplification, term
+  original_edge_cap_avoidance D h₀ h₁ true t
+ has type
+  ∀ᶠ (z : Plane) in 𝓝 (upper ↑t), z ∈ interior lens → D.β (planeCoordinates.symm z) ∉ g '' closedBall 0 R
+but is expected to have type
+  good ∈ 𝓝 ↑(lensUpper t)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:131:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  frontier (⇑planeCoordinates.toHomeomorph ⁻¹' lens)
+in the target expression
+  frontier complexLens ⊆ U
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+h₀ : ∀ (side : Bool), EndpointCornerDiskGerm D.G₀ D.β side D.η
+h₁ : ∀ (side : Bool), EndpointCornerDiskGerm D.G₁ D.β side D.η
+cap : Set X := g '' closedBall 0 R
+d : ℂ → X := lowerTwistActualDisk D.β C.Ψ C.δ C.m
+good : Set Plane := {q | q ∈ interior lens → D.β (planeCoordinates.symm q) ∉ cap}
+hGood : frontier lens ⊆ interior good
+U : Set ℂ := ⇑planeCoordinates ⁻¹' interior good
+hU : IsOpen U
+⊢ frontier complexLens ⊆ U
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_cap_relative_support/source/NativeWhitneyCapRelativeSupportCore.lean:139:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  interior (⇑planeCoordinates.toHomeomorph ⁻¹' lens)
+in the target expression
+  z ∈ U ∩ interior complexLens
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+C : ActualNativeWhitneyTwistCorrectPrescribed.CorrectedOriginalWhitneyData D
+h₀ : ∀ (side : Bool), EndpointCornerDiskGerm D.G₀ D.β side D.η
+h₁ : ∀ (side : Bool), EndpointCornerDiskGerm D.G₁ D.β side D.η
+cap : Set X := g '' closedBall 0 R
+d : ℂ → X := lowerTwistActualDisk D.β C.Ψ C.δ C.m
+good : Set Plane := {q | q ∈ interior lens → D.β (planeCoordinates.symm q) ∉ cap}
+hGood : frontier lens ⊆ interior good
+U : Set ℂ := ⇑planeCoordinates ⁻¹' interior good
+hU : IsOpen U
+hFrontier : frontier complexLens ⊆ U
+hResidual : complexLens \ U ⊆ interior complexLens
+z : ℂ
+hz : z ∈ U ∩ interior complexLens
+⊢ planeCoordinates z ∈ interior lens
+'Poincare4D.ActualNativeWhitneyCapRelativeSupport.nativeWhitneyCapRelativeSupportTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
