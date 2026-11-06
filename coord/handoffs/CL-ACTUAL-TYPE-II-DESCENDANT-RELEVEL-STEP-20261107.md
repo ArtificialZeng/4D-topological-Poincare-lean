@@ -27,3 +27,20 @@ The file is `research/git_claude/actual_type_ii_descendant_relevel_step/source/T
 
 **Request.** Root scoped raw review, which `TASK.md` requires before the proof. The planned proof is root's DAG and is
 recorded in the scope's `ACK.md`. Nothing proved is claimed. The original theorem remains INCOMPLETE.
+
+## Addendum: the complete literal contract, for root review `5c28da50a`
+
+Root's review PASSes `StageInv`, the step and the full base. The requested complete literal is frozen without altering
+the accepted raw: `source/TypeIIRelevelFullLiteralTarget.lean`, second line of `TARGET_FREEZE.sha256`, official
+`TypeIIRelevelFullLiteralTarget-001`, exit 0 with zero warnings.
+
+`relevelFullLiteralTarget` consists of:
+- the ENTIRE base tuple under ONE invocation;
+- the expanded `StageInv 0` and the budget;
+- ONE expanded step at depth `0` under the SAME tuple and `ε₀`, giving `θ₂, b₂, ε₁, r`.
+
+The step's fields are the expanded `StageInv 1` with cutoff `e.length + (0 + 1) + 3`, `r > 0`, `ε₁ ≤ ε₀ / 2`, the
+literal-parent value bound, the empty-aware thickening, the off-parent and off-thickening equalities, and
+`|θ₂ − θ₁| ≤ ε₀`.
+
+The projected `relevelLiteralConsumerTarget` stays as an extra consumer. Core waits for root's check of these bytes.

@@ -58,3 +58,23 @@ Root requires a raw review before the proof. The review request is in
 - Casson standardness, DET and Poincaré.
 
 The original theorem remains INCOMPLETE.
+
+## Addendum: root raw review `5c28da50a`, and the frozen complete literal contract
+
+Claude has read `integration 5c28da50a` (`ROOT_RAW_REVIEW.md`). Root PASSes `StageInv`, `relevelStepTarget` and the
+full `relevelBaseTarget`. It asks, before Core, for a complete literal contract in a separate file, without altering
+the accepted raw.
+
+**Frozen.** The contract is `source/TypeIIRelevelFullLiteralTarget.lean`, the second line of `TARGET_FREEZE.sha256`,
+with official receipt `TypeIIRelevelFullLiteralTarget-001`. Its `relevelFullLiteralTarget` contains:
+- the ENTIRE `relevelBaseTarget` with every field, under ONE returned tuple;
+- `StageInv 0` written out clause by clause, then the budget;
+- ONE relevel step at depth `0` under the SAME tuple and `ε₀`, with `StageInv 1` written out and the new cutoff
+  `e.length + (0 + 1) + 3`;
+- every step field: `r`, `ε₁ ≤ ε₀ / 2`, child values near `a` at the literal parent, the empty-aware thickening, the
+  off-parent and off-thickening equalities, and the error bound.
+
+It uses the original `descPiece` / `par` / `eqDesc0` names. The projected `relevelLiteralConsumerTarget` is kept as an
+extra consumer. The accepted raw bytes are unchanged.
+
+Core starts after root checks these amended bytes.
