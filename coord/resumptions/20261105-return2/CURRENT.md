@@ -1,3 +1,24 @@
+# CURRENT physical tube, whole source strip and full compact cap isolation complete
+
+Observed 2026-11-06T17:38:19.300952+00:00; full original theorem ACTIVE/UNPROVED. User-authorized normal main push was read back at f4a20181c1181a926fd6fdc9f284f0460887bcf9; latest 3 completed packets /12 Lean sources, prior checkpoints/history preserved. No WIP published. Fresh-checkout full build remains unverified. Progress stays subjective62.16% versus20261025 47.70%; +14.46pp is a re-scored same-weight estimate with clarified scope, not fixed mathematical measurement. Seven-day subjective confidence5%(2–10%). See docs/PROGRESS-20261107-CURRENT.md and independent read-only report research/git_codex/actual_progress_comparison_review/REPORT.md.
+
+Completed and author-source-bound; do not redo:
+- Physical tube C34d9e4d5ac15b180bcc438703c2fa4b423641c19 / I63540f8b670a06c1dc1a1c73d6b170986c4923c3, V63151b4a, ALL6/std3/closure48656, four final zero-warning modules. SAME original F=G.transT, full axis, original cap endpoints, closed embedded tube and actual room; full Whitney sheet straightening still separate.
+- Whole original lens source strip C03d6dc48c89de0f8ae049a56ee0aff7c228a07d9 / I54bab49ccec3ee85f11ee638595d03fa76f7d00e, V636178cd, ALL13/private9/generated10/closure35875, four final zero-warning modules. Same gamma all real-axis reads, literal signed upper exit, actual lens iff re<=1 within open V and both inverse reads.
+- Root full compact cap isolation Cbc6a00672431ce0b03451d016b32805a2c617f77 / Ia176e8afe0c05b6592460e085b8a0dc78e89dc27, Vbdbda6f5, ALL6/generated3/closure20932, six actual suppliers, one exact target/literal, four final zero-warning modules. Closedness derived on original compact K only, full K preimage in same two endpoint windows, all forward/inverse maps retained. No global properness assumption; no actual finger yet. Historical dependency evidence honestly recorded, no independent recompile.
+
+Active exact authors, raw frozen before Core:
+- /root/native_pairs_gate: CX-NATIVE-PIPING-EXIT-SOURCE-GERM-20261107, actual_native_piping_exit_source_germ, C83286b79/I75bcb401. Actual ACK, source and compiler observed. Supplies actual same original Delta cap source chart and true transverse exit direction; no assumption of desired exclusion, no inference of source membership from image membership.
+- /root/close_mixed_cell: CX-NATIVE-PIPING-COMPACT-CAP-FINGER-FAMILY-20261107, actual_native_piping_compact_cap_finger_family, C78581374/I043d4c943. Actual ACK/source/Core002 build observed. Full original compact K collision iff old pair or two literal new pairs, global joint smoothness and all-time rank/interior on K. No all-plane rank/properness.
+
+Claude b635913f5 is a committed author-compiled phase diagnostic candidate after raw ACKd627df91d; old clasp designv2 was withdrawn. It proves a relative degree-two phase on the cover and no real-valued periodic phase. This does NOT say no arbitrary circle-valued fiber rotation. Root scoped correction27999394b is in shared Git, author ACK not yet observed. Exact type-II boundary may be original disk-collar longitude rather than the independently chosen twisted longitude; /root/corner_germs is performing a bounded read-only concrete-defect consumer audit. Do not silently replace original pointwise parameters, do not confuse this Casson-route framing with the separately proved Whitney-lens normal field. No Casson/DET/original completion claimed.
+
+Next: Finish exact cap exit chart and compact cap finger author proofs; supply actual matched ambient Whitney strip and full-lens remote-sheet exclusion before original cap-clearing consumer. Inspect committed Claude phase certificate, correct only the precise type-II boundary contract with original pointwise parameters; no unproved route jump.
+
+Evidence observations/published-physical-strip-20261106T173819Z.json. Preserve all WIP, counters, finite guards240s/8GiB/8M, explicit aliases and frozen history. Engine disabled; no old queue revival or overlapping supervisor. Publication/task completion is not a stop of the active original goal. Author compile, source integration, independent source semantics and independent recompile remain separate.
+
+---
+
 # CURRENT compatible model chart complete; original physical tube actively compiling
 
 Observation 2026-11-06T17:14:58.944897+00:00. Full original theorem ACTIVE/UNPROVED.
