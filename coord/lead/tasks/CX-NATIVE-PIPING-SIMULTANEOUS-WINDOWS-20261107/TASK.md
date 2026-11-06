@@ -1,0 +1,5 @@
+# Same chart simultaneous whole-source windows
+
+Root direct proof, exclusive codex-desk/research/git_codex/actual_native_piping_simultaneous_windows. Real consumer: same original one-cap clearing. Combine full original lens window f1a3ed568 and whole compact cap window bc6a00672 without losing either source containment. The second restriction retains both coordinate functions; use actual inverse and map_target to prove lens-plane coordinates remain in the smaller final source. Retain both entire source-domain controls, all original forward/inverse maps, endpoint maps, exact original sigma/V reads and whole-axis data. No successful simultaneous isolation hypothesis. This does not solve the separately diagnosed all-sphere protection supplier.
+
+Frozen raw/literal official compilation before Core, source-bound/std3/safety/actual dependencies. Keep complete inherited parent environment plus explicitly pinned compact-cap producer, original aliases and finite240s8GiB8M; no extra model or Git by helpers.
