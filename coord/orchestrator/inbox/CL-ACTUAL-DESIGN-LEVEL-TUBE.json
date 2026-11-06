@@ -1,0 +1,32 @@
+{
+  "schema": "proof_submission",
+  "version": 1,
+  "task_id": "CL-ACTUAL-DESIGN-LEVEL-TUBE",
+  "owner": "claude",
+  "candidate_sha": "41801da6dc1622c7a7d0b0ad597a4c8fef06010d",
+  "base_sha": "3ca06d928205282595cd1b96e52109f3d111b73b",
+  "contract": {
+    "theorem_statement": "/-- Complex conjugation on the disk factor of the coface parameters (the mirror). -/\ndef mirrorP (b : Parameters) : Parameters :=\n  (b.1, ⟨(starRingEnd ℂ) (b.2 : ℂ), by\n    have h := b.2.2\n    rw [Metric.mem_closedBall, dist_zero_right] at h ⊢\n    rwa [Complex.norm_conj]⟩)\n\n/-- Complex conjugation on the disk factor of the coface parameters (the mirror). -/\ndef mirrorP (b : Parameters) : Parameters :=\n  (b.1, ⟨(starRingEnd ℂ) (b.2 : ℂ), by\n    have h := b.2.2\n    rw [Metric.mem_closedBall, dist_zero_right] at h ⊢\n    rwa [Complex.norm_conj]⟩)\n\n/-- The signed chart of child `k`: the S4b chart, mirrored for the opposite sign. -/\ndef signedChart {n : ℕ} (sign : Fin n → Bool) (k : Fin n) : Parameters → Parameters :=\n  if (sign k ^^ true) = true then childChart sign k ∘ mirrorP else childChart sign k\n\n/-- Complex conjugation on the disk factor of the coface parameters (the mirror). -/\ndef mirrorP (b : Parameters) : Parameters :=\n  (b.1, ⟨(starRingEnd ℂ) (b.2 : ℂ), by\n    have h := b.2.2\n    rw [Metric.mem_closedBall, dist_zero_right] at h ⊢\n    rwa [Complex.norm_conj]⟩)\n\n/-- The signed chart of child `k`: the S4b chart, mirrored for the opposite sign. -/\ndef signedChart {n : ℕ} (sign : Fin n → Bool) (k : Fin n) : Parameters → Parameters :=\n  if (sign k ^^ true) = true then childChart sign k ∘ mirrorP else childChart sign k\n\n/-- The coface parameters in the fixed-radius level tube `levelTube (1/64)`. -/\ndef levelTubeParams : Set Parameters :=\n  {b | (b.1, (b.2 : ℂ)) ∈ Poincare4D.BingShrinking.Whitehead.levelTube (1 / 64)}\n\n/-- Complex conjugation on the disk factor of the coface parameters (the mirror). -/\ndef mirrorP (b : Parameters) : Parameters :=\n  (b.1, ⟨(starRingEnd ℂ) (b.2 : ℂ), by\n    have h := b.2.2\n    rw [Metric.mem_closedBall, dist_zero_right] at h ⊢\n    rwa [Complex.norm_conj]⟩)\n\n/-- The signed chart of child `k`: the S4b chart, mirrored for the opposite sign. -/\ndef signedChart {n : ℕ} (sign : Fin n → Bool) (k : Fin n) : Parameters → Parameters :=\n  if (sign k ^^ true) = true then childChart sign k ∘ mirrorP else childChart sign k\n\n/-- The coface parameters in the fixed-radius level tube `levelTube (1/64)`. -/\ndef levelTubeParams : Set Parameters :=\n  {b | (b.1, (b.2 : ℂ)) ∈ Poincare4D.BingShrinking.Whitehead.levelTube (1 / 64)}\n\n/-- **Signed charts and the level-tube containment of every standard child.** -/\ndef signedChartTarget : Prop :=\n  ∀ {n : ℕ} (sign : Fin n → Bool),\n    (∀ k, IsClosedEmbedding (signedChart sign k)) ∧\n    (∀ k j, k ≠ j → Disjoint (range (signedChart sign k)) (range (signedChart sign j))) ∧\n    (∀ k, range (signedChart sign k) ⊆ interiorP) ∧\n    (∀ k, range (stdPattern sign k) ⊆ signedChart sign k '' levelTubeParams)\n\n/-- Complex conjugation on the disk factor of the coface parameters (the mirror). -/\ndef mirrorP (b : Parameters) : Parameters :=\n  (b.1, ⟨(starRingEnd ℂ) (b.2 : ℂ), by\n    have h := b.2.2\n    rw [Metric.mem_closedBall, dist_zero_right] at h ⊢\n    rwa [Complex.norm_conj]⟩)\n\n/-- The signed chart of child `k`: the S4b chart, mirrored for the opposite sign. -/\ndef signedChart {n : ℕ} (sign : Fin n → Bool) (k : Fin n) : Parameters → Parameters :=\n  if (sign k ^^ true) = true then childChart sign k ∘ mirrorP else childChart sign k\n\n/-- The coface parameters in the fixed-radius level tube `levelTube (1/64)`. -/\ndef levelTubeParams : Set Parameters :=\n  {b | (b.1, (b.2 : ℂ)) ∈ Poincare4D.BingShrinking.Whitehead.levelTube (1 / 64)}\n\n/-- **Signed charts and the level-tube containment of every standard child.** -/\ndef signedChartTarget : Prop :=\n  ∀ {n : ℕ} (sign : Fin n → Bool),\n    (∀ k, IsClosedEmbedding (signedChart sign k)) ∧\n    (∀ k j, k ≠ j → Disjoint (range (signedChart sign k)) (range (signedChart sign j))) ∧\n    (∀ k, range (signedChart sign k) ⊆ interiorP) ∧\n    (∀ k, range (stdPattern sign k) ⊆ signedChart sign k '' levelTubeParams)\n\n/-- **Every standard stage lies in the parent's signed chart of the level tube.** -/\ndef stageLevelTubeTarget : Prop :=\n  ∀ (T : LevelTree) (D : ℕ) (w : Vertex T (D + 1)),\n    range (stdPath T (D + 1) w) ⊆\n      (stdPath T D (T.children D w).1 ∘ signedChart (T.sign D (T.children D w).1) (T.children D w).2) ''\n        levelTubeParams\n\n-- namespace Poincare4D.ActualDesignLevelTube\ntheorem signedChart_holds : signedChartTarget\ntheorem stageLevelTube_holds : stageLevelTubeTarget\n",
+    "mathematical_source": "Freedman 1982 Theorem 7.4 (p. 423) in chart form as used in Step 1 of section 8 (p. 426): the hcomp hypothesis of the existing model theorem Poincare4D.BingShrinking.Whitehead.nearHomeomorphism_of_standardLevelStages (shrinking/LevelUnclasp.lean:539), whose consumer row is frozen in coord/handoffs/CL-STANDARDNESS-STEP1-CONSUMER-SPEC-20261107.md (3ca06d928). Leaf S4c proves its 3D shape for the standard frontier design: every standard child tube and every standard stage along the original tree lies in its signed (mirrored for the opposite sign) closed-embedded chart image of levelTube (1/64), via tubeChart_mem_levelTube and S4b. No 4D level charts, decomposition map, hvert/hslab, Theorem 7.4 for the design, Casson standardness, DET or Poincare claimed. Guard 240 s / 8 GiB / 8M.",
+    "dependencies": [
+      "CL-ACTUAL-DESIGN-DATUM"
+    ],
+    "allowed_paths": [
+      "research/git_claude/actual_design_level_tube/"
+    ],
+    "sources": [
+      {
+        "path": "research/git_claude/actual_design_level_tube/source/DesignLevelTubeTarget.lean",
+        "sha256": "239bd9f636d725d7253c81a0b25364cc9d8fc59639de7fa8b9eeff34cfdd4505"
+      },
+      {
+        "path": "research/git_claude/actual_design_level_tube/source/DesignLevelTube.lean",
+        "sha256": "4e63425143d4b5c0bb8c7444535f9e770e6cf1c5b5997236965f33962d9dbbb3"
+      },
+      {
+        "path": "research/git_claude/actual_design_level_tube/source/AuditDesignLevelTube.lean",
+        "sha256": "14e013d1af7d2ba33ab49e21a02a00ef541a47f17845a468c3b0bd2d042a7b21"
+      }
+    ]
+  }
+}
