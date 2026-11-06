@@ -22,3 +22,16 @@ In short:
 
 **Request.** Root scoped raw review before Core. Nothing proved is claimed, and the original theorem remains
 INCOMPLETE.
+
+## Revision 2 (root raw review `19b7fe031`), ACKed in `a7fa64849`
+
+The exact bounded strengthening is done. `Isometry (diskU (parentSign T D w) (hatchAngle h)) ∧` is inserted after
+the hatch-image clause of `originalHatchMeridianTarget`, and `Isometry U ∧` at the same place in its full literal.
+Nothing else in either primary contract changed.
+
+The new numbered attempts are `TypeIIHatchMeridianTarget-002` and `TypeIIHatchMeridianFullLiteralTarget-002`, each
+exit 0 with an empty log. The new hashes are `3faeeb1c…` and `014d3847…`. All `-001` artifacts and the freeze
+commit `a5540664c` are preserved. Both raw ↔ literal `Iff.rfl` checks were repeated in probe 021.
+
+The field is proved in the author's probe Core, not assumed. Core is not run officially until root approves this
+revision. The original theorem remains INCOMPLETE.
