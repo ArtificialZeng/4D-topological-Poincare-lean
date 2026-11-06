@@ -1,0 +1,9 @@
+# Full original compact cap isolation in the same matched charts
+
+The exact frozen `nativePipingCompactCapChartsTarget` is supplied. Restrict the original cap map to its actual closed source ball K; its continuity and compactness make this restriction a closed map. The original unique endpoint fibers and clean open arc then exclude every remote K sheet from a genuine open ambient neighborhood. Source windows retain the exact original forward and inverse maps, both endpoint formulas, the entire arc, and source containment in the original open cap. No global properness or closedness of the plane-defined map is assumed.
+
+Official accepted builds: Target003, Literal001, Core002, Audit001, all zero warnings. All6 owned declarations, generated3, actual dependency closure20932, six actual suppliers, one exact raw target and one fully expanded literal; standard axioms only. Failed Target001/002 and Core001 ordinary compiler attempts retained, no guard hit. Raw C d7c91868dd3e469f57b3d14bf2acd8ac494ef3f0 / source819dfae27bf6099af510288d80b58043a536058f precedes proof.
+
+Historical matched-radius/whole-move helpers are reused using archived author-success objects and frozen source611ef5cff. `INPUT_BINDING.json` records the stronger available source/object evidence and the legacy StraightArcWholeMove limitation. Current actual proof dependency closure has been traversed for axioms and unsafe/replaced declarations. No new independent compilation or whole-chain semantic acceptance is claimed.
+
+Real consumer: the same original cap finger, after an actual whole-sheet matched ambient chart and original source endpoint charts are supplied. This package does not construct that physical matched chart, the finger family, embedded Whitney disk, DET, infinite Casson standardness, actual handle cancellation, SAME-W product or the original Poincaré theorem. Original geometry and parameters cannot be replaced by unrelated witnesses.
