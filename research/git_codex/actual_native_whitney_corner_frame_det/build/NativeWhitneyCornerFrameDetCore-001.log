@@ -1,0 +1,22 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_frame_det/source/NativeWhitneyCornerFrameDetCore.lean:36:52: error: unsolved goals
+L : ℂ →L[ℝ] ℂ
+a : ActualSmoothMorseNormalProducts.E2
+A : ℂ ≃L[ℝ] ℂ
+hL : Bijective ⇑L
+ha : a ≠ 0
+hOne : A 1 = L (sphereComplexCoordinates a)
+hI : A Complex.I = L (sphereComplexCoordinates (quarterTurn a))
+B : ℂ ≃L[ℝ] ℂ := (LinearEquiv.ofBijective (↑L) hL).toContinuousLinearEquiv
+z : ℂ := sphereComplexCoordinates a
+hz : z ≠ 0
+hPos : 0 < Complex.normSq z
+hDetB : LinearMap.det ↑↑B = LinearMap.det ↑L
+hA₀ : A 1 = z.re • B 1 + z.im • B Complex.I
+⊢ L (Complex.I * sphereComplexCoordinates a) = B (Complex.I * z)
+'Poincare4D.ActualNativeWhitneyCornerFrameDet.nativeWhitneyCornerQuarterTurnCoordinatesTarget_holds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyCornerFrameDet.nativeWhitneyCornerFrameDetTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
