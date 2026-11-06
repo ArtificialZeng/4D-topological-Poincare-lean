@@ -1,3 +1,13 @@
+# CURRENT selected clean arcs COMPLETE; full original clean arc Core compiled
+
+Observation 2026-11-06T01:46:09.037954+00:00. Selected sheet clean arcs + original unit-foot strict interior and complete disk subtype self-pair inputs COMPLETE C0ab64a879/Ic1ae07069/V3e6b0ce4, 12 math + 1 audit final zero-warning, ALL31/std3/closure83326, 17 actual calls/4 failures/0 guards. Same original disk and immersed sheets with no extra physical crossings. Bounded planar raw, finite-foot raw, and original inputs all supplied.
+
+Root CX-ORIGINAL-CLEAN-BOUNDARY-ARCS-20261106, exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_original_clean_boundary_arcs. Original raw and fully expanded literal frozen C787c10998/Ibe4304016; same actual repaired S-prime/H/V/E-prime bridge and forget, protected family, normalization and full original-only Core have actual zero-warning successful receipts. Original Core derives the original disk strict interior for every label including unit, retains every old field and supplies clean arcs for every distinct pair at each allowed nonzero parameter. Main/owned gate/source integration of the full original scope are separate checks in progress. Prior internal author limit events, completed raw contributions and root handoff preserved. Root command session91536 was launched, current actual processes recorded in observation.
+
+Next Finish full inline OriginalCleanArcMain; run owned standard-axiom and exact dependency closure gate; bind source/objects/receipts and source integrate. Next consume the same arcs as physical paths for embedded Whitney boundaries, then prescribed framing obstruction. Original theorem UNPROVED, goal ACTIVE. No freeze. Historical progress report 59.12 percent predates this milestone. Engine disabled and external queues HELD. Evidence coord/resumptions/20261105-return2/observations/clean-arcs-original-20261106T014609Z.json.
+
+---
+
 # CURRENT original repaired sphere ledger COMPLETE; actual clean arcs ACTIVE
 
 Observation 2026-11-06T00:55:35.598059+00:00. Full SAME-original T/hT/w repaired sphere application COMPLETE C7e250f06e/I6794760a1/Vd9965dee:20 mathematical+1audit finalZERO, ALL108/closure105412/std3,8raw/5full literals. SAME F/g/witness/cap/d0/a/old parameters, identical mixed sources, native germs/coefficients/unit and SAME L retained. Bounded independent SOURCE review Ce962b583b/I3d433557f PASS; not independent fresh compiler or whole-ancestor acceptance. All21 current source/snapshot/object/receipt/log bindings rechecked. Older pending application statements below are historical.
