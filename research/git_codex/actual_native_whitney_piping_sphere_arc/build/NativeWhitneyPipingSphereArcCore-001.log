@@ -1,0 +1,103 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_sphere_arc/source/NativeWhitneyPipingSphereArcCore.lean:191:20: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (g ∘ D.Δ) t₀
+in the target expression
+  g (D.Δ t₀) ∈ range S
+
+case pos
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+C : CorrectedOriginalWhitneyData D
+β : ℂ → X
+O : Set ℂ
+d : ℂ → X := ActualNativeWhitneyGlobalIntegerTwist.lowerTwistActualDisk D.β C.Ψ C.δ C.m
+cap : Set X := g '' closedBall 0 R
+hits : Set (ℂ × ℂ) := {z | z.1 ∈ interior complexLens ∧ z.2 ∈ closedBall 0 R ∧ β z.1 = g z.2}
+hSupport : closure O ⊆ interior complexLens
+hOff : EqOn β d (closure O)ᶜ
+hSmooth : ContMDiff ManifoldRelativeImmersion.IPlane JFour ∞ β
+hRank : ∀ z ∈ complexLens, Injective ⇑(mfderiv% β z)
+hClean : ∀ z ∈ frontier complexLens, ∀ w ∈ complexLens, β z = β w → z = w
+hSelf : (ActualImmersionSelfPairs.selfPairs β complexLens).Finite
+hHits : hits.Finite
+x : ↑(addedSource C.m) → ℂ := fun a => lowerTwistFitSource C.δ ↑a
+s : ↑(addedSource C.m) → CellBoundary 3
+h : ∀ (a : ↑(addedSource C.m)), S (s a) = d (x a)
+V : ↑(addedSource C.m) → Set X
+P : (a : ↑(addedSource C.m)) → AddedClosedMixedCell C (↑a) (s a) ⋯ (V a)
+Q : Set X := ⋃ a, mixedCell (P a).plumbing
+hFinite : (addedSource C.m).Finite
+hPairwise : Pairwise fun a a' => Disjoint (mixedCell (P a).plumbing) (mixedCell (P a').plumbing)
+hDisj : Disjoint Q (d '' frontier complexLens ∪ cap)
+hβQ : MapsTo β (closure O) Qᶜ
+hβPre :
+  ∀ (a : ↑(addedSource C.m)),
+    complexLens ∩ β ⁻¹' mixedCell (P a).plumbing = closedBall (x a) (P a).plumbing.plumbing.radius
+p y : ℂ
+t₀ : ℝ
+hPair : (p, y) ∈ hits
+hUnique : ∀ w ∈ complexLens, β w = β p → w = p
+ht₀ : t₀ ∈ Ioo (originalJetLower D.η) (originalJetUpper D.η)
+hSphereFeet : {z | z ∈ interior complexLens ∧ β z ∈ range S}.Finite
+hpSphere : β p ∉ range S
+this : Finite ↑(addedSource C.m) := Finite.to_subtype hFinite
+hCenterFinite : (range x).Finite
+hCellQ : ∀ (a : ↑(addedSource C.m)) {v : X}, v ∈ mixedCell (P a).plumbing → v ∈ Q
+hCenter : ∀ (a : ↑(addedSource C.m)), x a ∈ complexLens ∧ d (x a) ∈ mixedCell (P a).plumbing
+hCellEq : ∀ (a : ↑(addedSource C.m)), ∀ z ∈ complexLens, ∀ v ∈ mixedCell (P a).plumbing, β z = v ↔ d z = v
+hCenterEq : ∀ (a : ↑(addedSource C.m)), β (x a) = d (x a)
+hpB : p ∉ range x
+q : ℂ := planeCoordinates.symm (upper t₀)
+hTime : t₀ ∈ Ioo 0 1
+t✝ : ↑I := ⟨t₀, ⋯⟩
+hqFrontOld : q ∈ ⇑planeCoordinates ⁻¹' frontier lens
+hFrontEq : ⇑planeCoordinates ⁻¹' frontier lens = frontier complexLens
+hqFront : q ∈ frontier complexLens
+hqB : q ∉ range x
+sphereFeet : Set ℂ := {z | z ∈ interior complexLens ∧ β z ∈ range S}
+avoid : Set ℂ := range x ∪ sphereFeet
+hAvoidFinite : avoid.Finite
+hpAvoid : p ∉ avoid
+hqAvoid : q ∉ avoid
+γ : ℝ → ℂ
+hγ₀ : γ 0 = p
+hγ₁ : γ 1 = planeCoordinates.symm (upper t₀)
+hInj : Injective γ
+hSmoothArc : ContDiff ℝ ∞ γ
+hReg : ∀ (t : ℝ), deriv γ t ≠ 0
+hInt : ∀ t ∈ Ico 0 1, γ t ∈ interior complexLens
+hSlopeEq :
+  deriv (ActualNativeWhitneyPipingSourceArc.pipingUpperHeight ∘ γ) 1 =
+    (planeCoordinates (deriv γ 1)).2 - (1 - 2 * t₀) * (planeCoordinates (deriv γ 1)).1
+hSlope : 0 < deriv (ActualNativeWhitneyPipingSourceArc.pipingUpperHeight ∘ γ) 1
+hPhys : ContMDiff 𝓘(ℝ, ℝ) JFour ∞ (β ∘ γ)
+hNativeReg : ∀ t ∈ Icc 0 1, (mfderiv% (β ∘ γ) t) 1 ≠ 0
+hEmb : IsClosedEmbedding fun t => β (γ ↑t)
+hFiber : ∀ t ∈ Icc 0 1, ∀ w ∈ complexLens, β w = β (γ t) → w = γ t
+hStart : β (γ 0) = g y
+hEnd : β (γ 1) = g (D.Δ t₀)
+hCapTrace : ∀ t ∈ Icc 0 1, β (γ t) ∈ g '' closedBall 0 R ↔ t = 0 ∨ t = 1
+hCapImage : β ∘ γ '' Icc 0 1 ∩ g '' closedBall 0 R = {g y, g (D.Δ t₀)}
+hAvoid : ∀ t ∈ Icc 0 1, γ t ∉ avoid
+hArc : pipingArcAvoidanceRead D β p y t₀ (range x) γ
+trace : Set X := β ∘ γ '' Icc 0 1
+t : ℝ
+ht : t ∈ Icc 0 1
+hv : g (D.Δ t₀) ∈ range S
+hOne : t = 1
+hStripTime : t₀ ∈ Ioo (D.η / 2) (1 - D.η / 2)
+hBand : (t₀, 0) ∈ edgeBand (originalJetLower D.η) (originalJetUpper D.η) D.δ
+hRoom : D.Q (t₀, 0) ∈ D.ΦD.target
+⊢ False
+'Poincare4D.ActualNativeWhitneyPipingSphereArc.nativeWhitneyPipingSphereArcTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
