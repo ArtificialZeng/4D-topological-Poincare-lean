@@ -1,0 +1,136 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:37:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tangentTransport ⋯) ∘SL ?D
+in the target expression
+  Disjoint (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range ∧
+    (↑(mfderiv% f x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range = ⊤
+
+case mp
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f : ℂ → X
+S : Set ℂ
+hTransport : ∀ {a b : X} (h : a = b) (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)), ↑(tangentTransport h) ∘SL D = D
+h : NativeSelfTransverse f S
+x : ℂ
+hx : x ∈ S
+y : ℂ
+hy : y ∈ S
+hxy : x ≠ y
+he : f x = f y
+hc :
+  Disjoint (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range ∧
+    (↑(mfderiv% f x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range = ⊤
+⊢ let A := (↑(mfderiv% f x)).range;
+  let B := (↑(mfderiv% f y)).range;
+  Disjoint A B ∧ A ⊔ B = ⊤
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:41:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ↑(tangentTransport ⋯) ∘SL ?D
+in the target expression
+  Disjoint (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range ∧
+    (↑(mfderiv% f x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range = ⊤
+
+case mpr
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+f : ℂ → X
+S : Set ℂ
+hTransport : ∀ {a b : X} (h : a = b) (D : ℂ →L[ℝ] EuclideanSpace ℝ (Fin 4)), ↑(tangentTransport h) ∘SL D = D
+h :
+  ∀ x ∈ S,
+    ∀ y ∈ S,
+      x ≠ y →
+        f x = f y →
+          let A := (↑(mfderiv% f x)).range;
+          let B := (↑(mfderiv% f y)).range;
+          Disjoint A B ∧ A ⊔ B = ⊤
+x : ℂ
+hx : x ∈ S
+y : ℂ
+hy : y ∈ S
+hxy : x ≠ y
+he : f x = f y
+⊢ Disjoint (↑(mfderiv% f x)).range (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range ∧
+    (↑(mfderiv% f x)).range ⊔ (↑(↑(tangentTransport ⋯) ∘SL mfderiv% f y)).range = ⊤
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:89:43: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (?g ∘ₛₗ ?f).range
+in the target expression
+  Disjoint (Submodule.map (↑(mfderiv% j (f x))) (↑(mfderiv% f x)).range)
+        (↑(mfderiv% j (f x)) ∘ₗ ↑(mfderiv% f y)).range ∧
+      Submodule.map (↑(mfderiv% j (f x))) (↑(mfderiv% f x)).range ⊔ (↑(mfderiv% j (f x)) ∘ₗ ↑(mfderiv% f y)).range = ⊤ ↔
+    Disjoint (↑(mfderiv% f x)).range (↑(mfderiv% f y)).range ∧ (↑(mfderiv% f x)).range ⊔ (↑(mfderiv% f y)).range = ⊤
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ω : TopologicalSpace.Opens X
+f : ℂ → ↥Ω
+hf : ContMDiff IPlane JFour ∞ f
+S : Set ℂ
+j : ↥Ω → X := Subtype.val
+hjS : ContMDiff JFour JFour ∞ j
+hjL : IsLocalDiffeomorph JFour JFour ∞ j
+hD : ∀ (z : ℂ), ↑(mfderiv% (j ∘ f) z) = ↑(mfderiv% j (f z)) ∘ₗ ↑(mfderiv% f z)
+x y : ℂ
+he : f x = f y
+⊢ Disjoint (Submodule.map (↑(mfderiv% j (f x))) (↑(mfderiv% f x)).range)
+        (↑(mfderiv% j (f x)) ∘ₗ ↑(mfderiv% f y)).range ∧
+      Submodule.map (↑(mfderiv% j (f x))) (↑(mfderiv% f x)).range ⊔ (↑(mfderiv% j (f x)) ∘ₗ ↑(mfderiv% f y)).range = ⊤ ↔
+    Disjoint (↑(mfderiv% f x)).range (↑(mfderiv% f y)).range ∧ (↑(mfderiv% f x)).range ⊔ (↑(mfderiv% f y)).range = ⊤
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    mfderiv% f y
+  has type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace IPlane y) (instTopologicalSpaceTangentSpace IPlane y)
+      (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid (TangentSpace JFour (f y))
+      (instTopologicalSpaceTangentSpace JFour (f y)) (instAddCommGroupTangentSpace JFour (f y)).toAddCommMonoid
+      (instModuleTangentSpace IPlane y) (instModuleTangentSpace JFour (f y))
+  but is expected to have type
+    @ContinuousLinearMap ℝ ℝ Field.toSemifield.toSemiring Field.toSemifield.toSemiring (RingHom.id ℝ)
+      (TangentSpace IPlane y) (instTopologicalSpaceTangentSpace IPlane y)
+      (instAddCommGroupTangentSpace IPlane y).toAddCommMonoid (TangentSpace JFour (f x))
+      (instTopologicalSpaceTangentSpace JFour (f x)) (instAddCommGroupTangentSpace JFour (f x)).toAddCommMonoid
+      (instModuleTangentSpace IPlane y) (instModuleTangentSpace JFour (f x))
+  in the application
+    ↑(mfderiv% f y)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:119:28: error: Application type mismatch: The argument
+  hFK ⟨subset_closure hz.left, hi⟩
+has type
+  planeCoordinates z ∈ interior K
+but is expected to have type
+  z ∈ interior P
+in the application
+  interior_subset (hFK ⟨subset_closure hz.left, hi⟩)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:129:8: error(lean.unknownIdentifier): Unknown identifier `contMDiff_iff_contMDiffAt`
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:137:4: error: Type mismatch
+  Injective.of_comp hr
+has type
+  Injective fun x => x
+but is expected to have type
+  Injective ⇑(mfderiv% f z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:156:15: warning: `Set.mem_setOf_eq` has been deprecated: Use `Set.mem_ofPred_eq` instead
+
+Hint: Replace the deprecated name:
+  m̵e̵m̵_̵s̵e̵t̵O̵f̵_̵e̵q̵m̲e̲m̲_̲o̲f̲P̲r̲e̲d̲_̲e̲q̲
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:174:4: warning: Try this: 
+  letI̵
+
+The goal is a proposition, so `let` is preferred over `letI`.
+The difference between `let` and `letI` is that `letI` inlines the value.
+But this is not relevant for proofs because of proof irrelevance.
+
+Note: This linter can be disabled with `set_option linter.style.haveILetI false`
+'Poincare4D.ActualNativeWhitneyInteriorSelfTrans.nativeWhitneyInteriorSelfTransTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]

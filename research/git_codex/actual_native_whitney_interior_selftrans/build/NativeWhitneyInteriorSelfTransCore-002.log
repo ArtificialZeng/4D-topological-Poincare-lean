@@ -1,0 +1,61 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:47:12: error: Type mismatch
+  ↑(tangentTransport ⋯) ∘SL mfderiv% f y
+has type
+  TangentSpace IPlane y →L[ℝ] TangentSpace JFour (f x)
+but is expected to have type
+  ℂ →ₗ[ℝ] EuclideanSpace ℝ (Fin 4)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:54:12: error: Type mismatch
+  ↑(tangentTransport ⋯) ∘SL mfderiv% f y
+has type
+  TangentSpace IPlane y →L[ℝ] TangentSpace JFour (f x)
+but is expected to have type
+  ℂ →ₗ[ℝ] EuclideanSpace ℝ (Fin 4)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_interior_selftrans/source/NativeWhitneyInteriorSelfTransCore.lean:104:8: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  have this := ↑(mfderiv% (j ∘ f) x);
+  this
+in the target expression
+  Disjoint (↑(mfderiv% (j ∘ f) x)).range (↑(mfderiv% (j ∘ f) y)).range ∧
+      (↑(mfderiv% (j ∘ f) x)).range ⊔ (↑(mfderiv% (j ∘ f) y)).range = ⊤ ↔
+    Disjoint (D x).range (D y).range ∧ (D x).range ⊔ (D y).range = ⊤
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+Ω : TopologicalSpace.Opens X
+f : ℂ → ↥Ω
+hf : ContMDiff IPlane JFour ∞ f
+S : Set ℂ
+j : ↥Ω → X := Subtype.val
+hjS : ContMDiff JFour JFour ∞ j
+hjL : IsLocalDiffeomorph JFour JFour ∞ j
+D : ℂ → ℂ →ₗ[ℝ] EuclideanSpace ℝ (Fin 4) := fun z => ↑(mfderiv% f z)
+L : ↥Ω → EuclideanSpace ℝ (Fin 4) →ₗ[ℝ] EuclideanSpace ℝ (Fin 4) := fun w => ↑(mfderiv% j w)
+hD :
+  ∀ (z : ℂ),
+    (have this := ↑(mfderiv% (j ∘ f) z);
+      this) =
+      L (f z) ∘ₗ D z
+x y : ℂ
+he : f x = f y
+⊢ Disjoint (↑(mfderiv% (j ∘ f) x)).range (↑(mfderiv% (j ∘ f) y)).range ∧
+      (↑(mfderiv% (j ∘ f) x)).range ⊔ (↑(mfderiv% (j ∘ f) y)).range = ⊤ ↔
+    Disjoint (D x).range (D y).range ∧ (D x).range ⊔ (D y).range = ⊤
+
+Note: The target expression is not type-correct under the `implicit` transparency level, which may have triggered the failure. This is usually caused by unfolding of semireducible definitions in prior tactic steps. Use `set_option linter.tacticCheckInstances true` to investigate the source of the issue.
+Full error:
+  Application type mismatch: The argument
+    (↑(mfderiv% (j ∘ f) y)).range
+  has type
+    @Submodule ℝ (TangentSpace JFour ((j ∘ f) y)) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace JFour ((j ∘ f) y)).toAddCommMonoid (instModuleTangentSpace JFour ((j ∘ f) y))
+  but is expected to have type
+    @Submodule ℝ (TangentSpace JFour ((j ∘ f) x)) Field.toSemifield.toSemiring
+      (instAddCommGroupTangentSpace JFour ((j ∘ f) x)).toAddCommMonoid (instModuleTangentSpace JFour ((j ∘ f) x))
+  in the application
+    Disjoint (↑(mfderiv% (j ∘ f) x)).range (↑(mfderiv% (j ∘ f) y)).range
+'Poincare4D.ActualNativeWhitneyInteriorSelfTrans.nativeWhitneyInteriorSelfTransTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
