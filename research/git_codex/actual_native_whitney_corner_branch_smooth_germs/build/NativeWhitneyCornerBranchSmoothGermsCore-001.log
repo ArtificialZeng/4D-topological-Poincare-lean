@@ -1,0 +1,98 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_branch_smooth_germs/source/NativeWhitneyCornerBranchSmoothGermsCore.lean:35:44: error: unexpected token ':'; expected ')'
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_corner_branch_smooth_germs/source/NativeWhitneyCornerBranchSmoothGermsCore.lean:28:49: error: unsolved goals
+case hAxis
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+rev side : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+β : ℂ → X
+η σ : ℝ
+hCorner : EndpointCornerDiskGerm G β side η
+q : ℝ → Plane := fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+H : Plane → X := originalPairCornerMap S g Γ Δ rev G.chart
+t : ℝ
+ht : t ∈ originalPureEndpointBranch rev η
+hPoint :
+  have z := (t, 0);
+  have p := (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t;
+  have B := (↑(mfderiv% β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z))).range;
+  have v := originalNativeCornerColumn G p;
+  seamTime rev t ∈ Ico 0 (8 * η) ∧
+    0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t ∧
+      p ∈ ball 0 G.radius ×ˢ ball 0 G.radius ∧
+        (nativeStripCoords side ∘ seamToStrip rev) z = p ∧
+          (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side z) = p ∧
+            β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 z]
+                originalPairCornerMap S g Γ Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev ∧
+              β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z) = originalPairCornerMap S g Γ Δ rev G.chart p ∧
+                (originalPairCornerMap S g Γ Δ rev G.chart p = if side = true then g (Δ t) else S (Γ t)) ∧
+                  Bijective ⇑(mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z) ∧
+                    Surjective ⇑(mfderiv% (⇑planeCoordinates.symm ∘ seamEdgeChart side) z) ∧
+                      mfderiv% (β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) z =
+                          mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p ∘SL
+                            mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z ∧
+                        B = (↑(mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p)).range ∧ B.mkQ v ≠ 0
+hRoom : q t ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+hPlaneGerm : β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] H ∘ nativeStripCoords side ∘ seamToStrip rev
+⊢ Continuous fun s => (s, 0)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : DifferentialGeometry.Topology.CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+Γ : ℝ → DifferentialGeometry.Topology.CellBoundary 3
+Δ : ℝ → ℂ
+rev side : Bool
+G : ActualNativeWhitneyOriginalPairCollar.OriginalPairCornerData S g R Γ Δ rev
+β : ℂ → X
+η σ : ℝ
+hCorner : EndpointCornerDiskGerm G β side η
+q : ℝ → Plane := fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)
+H : Plane → X := originalPairCornerMap S g Γ Δ rev G.chart
+t : ℝ
+ht : t ∈ originalPureEndpointBranch rev η
+hPoint :
+  have z := (t, 0);
+  have p := (fun t => if side = true then (0, seamTime rev t) else (seamTime rev t, 0)) t;
+  have B := (↑(mfderiv% β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z))).range;
+  have v := originalNativeCornerColumn G p;
+  seamTime rev t ∈ Ico 0 (8 * η) ∧
+    0 < ActualNativeWhitneyLensSeamCoordinates.seamScale rev t ∧
+      p ∈ ball 0 G.radius ×ˢ ball 0 G.radius ∧
+        (nativeStripCoords side ∘ seamToStrip rev) z = p ∧
+          (ActualNativeWhitneyLensSeamCoordinates.seamCornerHomeo rev).symm (seamEdgeChart side z) = p ∧
+            β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 z]
+                originalPairCornerMap S g Γ Δ rev G.chart ∘ nativeStripCoords side ∘ seamToStrip rev ∧
+              β ((⇑planeCoordinates.symm ∘ seamEdgeChart side) z) = originalPairCornerMap S g Γ Δ rev G.chart p ∧
+                (originalPairCornerMap S g Γ Δ rev G.chart p = if side = true then g (Δ t) else S (Γ t)) ∧
+                  Bijective ⇑(mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z) ∧
+                    Surjective ⇑(mfderiv% (⇑planeCoordinates.symm ∘ seamEdgeChart side) z) ∧
+                      mfderiv% (β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side) z =
+                          mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p ∘SL
+                            mfderiv% (nativeStripCoords side ∘ seamToStrip rev) z ∧
+                        B = (↑(mfderiv% (originalPairCornerMap S g Γ Δ rev G.chart) p)).range ∧ B.mkQ v ≠ 0
+hRoom : q t ∈ ball 0 G.radius ×ˢ ball 0 G.radius
+hPlaneGerm : β ∘ ⇑planeCoordinates.symm ∘ seamEdgeChart side =ᶠ[𝓝 (t, 0)] H ∘ nativeStripCoords side ∘ seamToStrip rev
+hAxis : Continuous fun s => (s, 0)
+⊢ ((fun s => β (signedSpliceSource side s)) =ᶠ[𝓝 t] fun s => H (q s)) ∧
+    ContMDiffAt 𝓘(ℝ, ℝ) JFour.tangent ∞ (signedSpliceNative β side fun s => σ • signedEdgeCorner G side s) t
+'Poincare4D.ActualNativeWhitneyCornerBranchSmoothGerms.nativeWhitneyCornerBranchSmoothGermTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyCornerBranchSmoothGerms.nativeWhitneyProtectedCornerBranchSmoothGermsTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
