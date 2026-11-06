@@ -1,0 +1,9 @@
+# CX-NATIVE-WHITNEY-JOINT-PERTURB-SUPPORT-20261107
+
+Owner /root/native_pairs_gate; exclusive /Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_joint_perturb_support.
+
+Exact original joint cap/sphere transition support. Reuse nativeWhitneyCapPerturbSupportTarget full SAME X,ι,S,g,R,E,i,j,D,C,s,h,room,P,cell/foot definitions and output. Original input permits ContMDiff IPlane JFour ∞ g (actual original producer supplies it), compact cells and Disjoint cells (d''frontier Λ ∪ cap), and the actual two EndpointCornerDiskGerm families for D.G0/G1. Derive both open frontier rooms using existing cap/sphere relative producers; derive each whole-foot room from the completed same-P foot supplier. Do NOT add a successful new joint room or transition-control premise.
+
+Let Xadd=range(fun a:addedSource C.m => lowerTwistFitSource C.δ a.val). Produce the ENTIRE old nested U0/U1/U2, compact A/frontier+samefeet, Kres=Λ\U1, O=interior Λ\closure U0, B=closure O∩closure U1 output; strengthen closure O⊆interior Λ; retain all old cap/cell control. Add ∀z∈closure U2∩interior Λ, d z∉cap ∧ (d z∈range S→z∈Xadd), and MapsTo d B (cap∪range S)ᶜ. All original P radii/normalform/centers fixed. Proof V=(Uc∩Us)∪⋃a Ua, compact nested opens as old Core; Xadd⊆A rules out sphere hits on B. Empty addedSource case required.
+
+Dependencies: same sphere relative supplier Cfe3ba5df/I20600de16; whole-foot Cc67aec673/I0dd0cc20a; old actual_native_whitney_cap_perturb_support and cap-relative support. Consumer: exact original sphere-cap simultaneous fixed-family general position of b0520cad spec, then real protected cap-clearing; not final DET. Official Target+full Literal first, root Git freeze BEFORE Core. Exclusive source scope only, no Git by author. Retain parent environment/source pins/aliases/failure history/240s8GiB8M; full owned std3/safety/actual closure/raw consumers+binder+REPORT.
