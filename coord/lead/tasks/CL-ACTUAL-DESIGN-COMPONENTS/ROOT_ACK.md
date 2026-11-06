@@ -1,0 +1,5 @@
+# Root receipt of actual Claude S3/S4 handoff
+
+S4 proof76e24736f and candidate02fd9ce82 have been source-integrated after exact author source/snapshot/receipt/object/log checks. Independent scoped mathematical SOURCE review of S3/S4 passed; report research/git_codex/review_claude_design_s3_s4_20261107/REPORT.md. This is not independent recompilation or whole-theorem acceptance. The six exact targets cover the actual nested tube quotients and connected-component structure. Preserve the report qualification: Whitehead knot type, 4D K_Q, original reembedding control and Casson standardness are not supplied.
+
+Current Codex authors remain on lower piping chart, same-choice terminal marked replacement and whole native arc tube, so the standardness lane is nonconflicting. Before any next standardness proof freeze a precise original/model consumer; the existing proposed S10/S5 labels alone are not a complete mathematical contract. Existing new Claude author work must not be interrupted or duplicated. Root Git receipt does not imply author reception until a later explicit author ACK.
