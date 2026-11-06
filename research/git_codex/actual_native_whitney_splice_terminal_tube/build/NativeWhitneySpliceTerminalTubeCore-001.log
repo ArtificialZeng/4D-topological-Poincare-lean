@@ -1,0 +1,59 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_splice_terminal_tube/source/NativeWhitneySpliceTerminalTubeCore.lean:62:6: error: Tactic `rewrite` failed: motive is not type correct:
+  fun _a => (F.complexChange z) 1 = _a
+Error: Application type mismatch: The argument
+  C.twist
+has type
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β C.Ψ C.r C.V (range S)
+    (g '' closedBall 0 R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) C.δ C.m
+but is expected to have type
+  ActualNativeWhitneyGlobalIntegerTwist.GlobalIntegerTwistData D.β C.Ψ C.r C.V (range S)
+    (g '' closedBall _a R ∪ ActualNativeWhitneyMiddleEdgeRooms.sphereDoubleImages S) C.δ C.m
+in the application
+  C.twist.smooth
+
+Explanation: The rewrite tactic rewrites an expression 'e' using an equality 'a = b' by the following process. First, it looks for all 'a' in 'e'. Second, it tries to abstract these occurrences of 'a' to create a function 'm := fun _a => ...', called the *motive*, with the property that 'm a' is definitionally equal to 'e'. Third, we observe that 'congrArg' implies that 'm a = m b', which can be used with lemmas such as 'Eq.mpr' to change the goal. However, if 'e' depends on specific properties of 'a', then the motive 'm' might not typecheck.
+
+Possible solutions: use rewrite's 'occs' configuration option to limit which occurrences are rewritten, or use 'simp' or 'conv' mode, which have strategies for certain kinds of dependencies (these tactics can handle proofs and 'Decidable' instances whose types depend on the rewritten term, and 'simp' can apply user-defined '@[congr]' theorems as well).
+
+X ι : Type
+inst✝³ : TopologicalSpace X
+inst✝² : T2Space X
+inst✝¹ : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝ : IsManifold JFour ∞ X
+S : CellBoundary 3 → X
+g : ℂ → X
+R : ℝ
+E : ι ≃ expandedSphereHits S g R
+i j : ι
+D : ProtectedOriginalSignedBoundaryData S g R E i j
+C : CorrectedOriginalWhitneyData D
+w : (z : ↑complexLens) → DiskNormalQuotient (correctedSpliceDisk C) ↑z
+F : WhitneyContinuousNormalFrame C.coordinates w
+c : ↑complexLens → ℂ := prescribedDiskCoordinate C.coordinates w
+hOne : Continuous fun z => (z, 1)
+hw : Continuous[_, ActualNormalQuotientBundle.normalTotalTopology (correctedSpliceDisk C) complexLens] fun z => ⟨z, w z⟩
+hc : Continuous c
+z : ↑complexLens
+h : c z = 0
+hM : (F.complexChange z) 1 = 0
+⊢ False
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_splice_terminal_tube/source/NativeWhitneySpliceTerminalTubeCore.lean:216:39: error: Application type mismatch: The argument
+  isCompact_closedBall
+has type
+  ∀ (x : ?m.2232) (r : ℝ), IsCompact (closedBall x r)
+but is expected to have type
+  IsCompact (closedBall 0 ρ)
+in the application
+  IsCompact.prod hWc isCompact_closedBall
+'Poincare4D.ActualNativeWhitneySpliceTerminalTube.nativeWhitneyContinuousFrameFrontierTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneySpliceTerminalTube.nativeWhitneySpliceTerminalTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneySpliceTerminalTube.nativeWhitneySpliceTerminalTubeFromPairTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
