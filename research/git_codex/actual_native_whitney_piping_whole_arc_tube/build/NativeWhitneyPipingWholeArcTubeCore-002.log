@@ -1,0 +1,69 @@
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_whole_arc_tube/source/NativeWhitneyPipingWholeArcTubeCore.lean:91:16: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inc (↑Φ.symm z)
+in the target expression
+  inc (↑Φ.symm.toPartialEquiv z) = z
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+V : Opens ↥(nativeInteriorOpen X)
+inst✝ : Nonempty ↥V
+this✝ : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+this : IsManifold IFour ∞ ↥(nativeInteriorOpen X) := nativeInteriorIsManifold X
+inc : ↥V → X := fun v => ↑↑v
+hi : IsLocalDiffeomorph IFour JFour ∞ inc
+ho : IsOpenEmbedding inc
+e : OpenPartialHomeomorph (↥V) X := IsOpenEmbedding.toOpenPartialHomeomorph inc ho
+x : ↥V
+hy : inc x ∈ e.target
+Φ : PartialDiffeomorph IFour JFour (↥V) X ∞
+hx : x ∈ Φ.source
+hΦ : EqOn inc (↑Φ.toPartialEquiv) Φ.source
+htarget : inc x ∈ Φ.target
+z : X
+hz : z ∈ Φ.target
+⊢ inc (↑Φ.symm.toPartialEquiv z) = z
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_whole_arc_tube/source/NativeWhitneyPipingWholeArcTubeCore.lean:96:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  inc (↑Φ.symm z)
+in the target expression
+  z = inc (↑Φ.symm.toPartialEquiv z)
+
+X : Type
+inst✝³ : TopologicalSpace X
+inst✝² : ChartedSpace (EuclideanHalfSpace 4) X
+inst✝¹ : IsManifold JFour ∞ X
+V : Opens ↥(nativeInteriorOpen X)
+inst✝ : Nonempty ↥V
+this✝ : ChartedSpace EFour ↥(nativeInteriorOpen X) := nativeInteriorAtlas X
+this : IsManifold IFour ∞ ↥(nativeInteriorOpen X) := nativeInteriorIsManifold X
+inc : ↥V → X := fun v => ↑↑v
+hi : IsLocalDiffeomorph IFour JFour ∞ inc
+ho : IsOpenEmbedding inc
+e : OpenPartialHomeomorph (↥V) X := IsOpenEmbedding.toOpenPartialHomeomorph inc ho
+x : ↥V
+hy : inc x ∈ e.target
+Φ : PartialDiffeomorph IFour JFour (↥V) X ∞
+hx : x ∈ Φ.source
+hΦ : EqOn inc (↑Φ.toPartialEquiv) Φ.source
+htarget : inc x ∈ Φ.target
+z : X
+hz : z ∈ Φ.target
+hzrange : z ∈ range inc
+⊢ z = inc (↑Φ.symm.toPartialEquiv z)
+/Users/zeng/Lean4D-worktrees/codex-desk/research/git_codex/actual_native_whitney_piping_whole_arc_tube/source/NativeWhitneyPipingWholeArcTubeCore.lean:202:34: error: Application type mismatch: The argument
+  hinter s hs
+has type
+  γ s ∈ interior complexLens
+but is expected to have type
+  s ∈ interior (γ ⁻¹' complexLens)
+in the application
+  interior_subset (hinter s hs)
+'Poincare4D.ActualNativeWhitneyPipingWholeArcTube.nativeWholeArcTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'Poincare4D.ActualNativeWhitneyPipingWholeArcTube.nativeWhitneyPipingWholeArcTubeTarget_holds' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
